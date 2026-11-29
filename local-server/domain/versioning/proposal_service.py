@@ -41,6 +41,10 @@ from typing import TYPE_CHECKING, Any, Callable, Collection, Iterable, Mapping, 
 from uuid import uuid4
 
 from domain.interchange.services import get_current_batch_run_id, set_batch_run_context
+from domain.mapping.entities import Mapping as RuleMapping
+from domain.mapping.exceptions import MappingError
+from domain.mapping.rules import check_params, check_settings
+from domain.mapping.value_objects import EntityKind, RuleReference
 from domain.ontology.datasets import resolve_dataset_id
 from domain.ontology.entities import Class, PropertyDefinition, validate_relationship_attributes
 from domain.ontology.events import GraphInvalidated
@@ -122,18 +126,18 @@ from domain.versioning.proposals import (
     TypeChange,
     classify_scope,
 )
+from domain.versioning.provenance import (
+    SOURCE_ID,
+    EntitySource,
+    entity_sources,
+    evidence_problem,
+)
 from domain.versioning.reversal import plan_reversal
 from domain.versioning.text_edits import (
     TEXT_EDIT_FIELDS,
     TextEditError,
     apply_text_edits,
     parse_text_edits,
-)
-from domain.versioning.provenance import (
-    SOURCE_ID,
-    EntitySource,
-    entity_sources,
-    evidence_problem,
 )
 from domain.versioning.yielding import (
     DatasetImpact,
@@ -146,6 +150,7 @@ from domain.versioning.yielding import (
 
 if TYPE_CHECKING:
     from domain.extraction.ports import SourceRepository
+    from domain.mapping.services import MappingService
     from domain.ontology.entities import AttributeDefinition
     from domain.ontology.ports import OntologyRepository
     from domain.ontology.services import OntologyService
@@ -209,11 +214,17 @@ _ENTITY_TYPES: dict[OperationKind, str] = {
     K.PREDICATE: "predicate",
     K.INDIVIDUAL: "individual",
     K.RELATIONSHIP: "relationship",
+    K.MAPPING: "mapping",
+    K.MAPPING_RULE: "mapping_rule",
 }
 
 # Fields that follow another entity rather than being set on this one: a class's
 # taxonomy_id follows its scheme's. Staleness ignores them.
-_DERIVED_FIELDS: dict[OperationKind, frozenset[str]] = {K.CLASS: frozenset({"taxonomy_id"})}
+# A mapping rule's position moves as rules are added, moved and deleted around it.
+_DERIVED_FIELDS: dict[OperationKind, frozenset[str]] = {
+    K.CLASS: frozenset({"taxonomy_id"}),
+    K.MAPPING_RULE: frozenset({"position"}),
+}
 
 # A class's operational definition (see Class): wording, set and cleared like
 # its description.
@@ -231,10 +242,16 @@ _TEXT_FIELDS = frozenset(
         "canonical_predicate",
         "datatype",
         "default_value",
+        # A mapping rule's kind (domain.mapping.value_objects.RuleKind)
+        "kind",
     }
 )
 _BOOL_FIELDS = frozenset({"is_required", "is_relevant", "derived", "hierarchy", "symmetric"})
-_INT_FIELDS = frozenset({"sort_order", "min_per_source", "max_per_source", "max_per_target"})
+_INT_FIELDS = frozenset(
+    {"sort_order", "min_per_source", "max_per_source", "max_per_target", "position"}
+)
+# JSON objects: a mapping rule's params and curation, a mapping's settings
+_OBJECT_FIELDS = frozenset({"params", "curation", "settings"})
 # A relationship type's structure (see PropertyDefinition)
 _STRUCTURE_FIELDS = frozenset(STRUCTURE_FIELDS)
 _TEXT_LIST_FIELDS = frozenset({"allowed_values", "class_ids", "evidence_signals"})
@@ -290,6 +307,16 @@ ID_FIELDS: dict[str, tuple[OperationKind, ...]] = {
     "property_definition_id": (K.PROPERTY,),
     "source_id": (K.CLASS, K.INDIVIDUAL),
     "target_id": (K.CLASS, K.INDIVIDUAL),
+    "target_taxonomy_id": (K.TAXONOMY,),
+    "mapping_id": (K.MAPPING,),
+}
+
+# The operation kind of each entity kind a mapping rule names, for "$ref" ids
+_RULE_REF_KINDS: dict[EntityKind, OperationKind] = {
+    EntityKind.CLASS: K.CLASS,
+    EntityKind.PREDICATE: K.PREDICATE,
+    EntityKind.PROPERTY: K.PROPERTY,
+    EntityKind.ATTRIBUTE: K.ATTRIBUTE,
 }
 
 
@@ -429,6 +456,23 @@ OPERATION_FIELDS: dict[OperationKind, OperationFields] = {
         create=frozenset({"source_id", "target_id", "property_definition_id", "attributes"}),
         required=frozenset({"source_id", "target_id", "property_definition_id"}),
         update=frozenset({"attributes"}),
+    ),
+    # A mapping's source taxonomy is the proposal's (domain.mapping, #1752)
+    K.MAPPING: OperationFields(
+        create=frozenset({"identifier", "title", "description", "target_taxonomy_id", "settings"}),
+        required=frozenset({"identifier", "title", "target_taxonomy_id"}),
+        update=frozenset({"title", "description", "settings"}),
+        clearable=frozenset({"description"}),
+    ),
+    # A rule's kind is fixed (a new kind is a delete and a create); a move
+    # changes its position among the rules of its kind
+    K.MAPPING_RULE: OperationFields(
+        create=frozenset(
+            {"mapping_id", "kind", "params", "position", "identifier", "description", "curation"}
+        ),
+        required=frozenset({"mapping_id", "kind", "params"}),
+        update=frozenset({"params", "identifier", "description", "curation"}),
+        clearable=frozenset({"identifier", "description", "curation"}),
     ),
 }
 
@@ -629,6 +673,8 @@ def _has_field_type(name: str, value: Any) -> bool:
         return isinstance(value, bool)
     if name in _INT_FIELDS:
         return isinstance(value, int) and not isinstance(value, bool)
+    if name in _OBJECT_FIELDS:
+        return isinstance(value, dict)
     if name == "external_references":
         return isinstance(value, list) and all(isinstance(item, dict) for item in value)
     if name == "distinguish_from":
@@ -667,6 +713,7 @@ class ProposalService:
         event_publisher: EventPublisher | None = None,
         entity_sources: EntitySourceRepository | None = None,
         source_repo: SourceRepository | None = None,
+        mapping_service: MappingService | None = None,
     ) -> None:
         """
         Args:
@@ -691,6 +738,8 @@ class ProposalService:
             source_repo: Reads a source's text, to check that a passage a
                 reviewer adds quotes it at its offsets; without it only the
                 passage's shape is checked
+            mapping_service: The write path for mappings and their rules
+                (#1752); without it mapping operations are refused
         """
         self._proposals = proposals
         self._ontology = ontology_service
@@ -702,6 +751,7 @@ class ProposalService:
         self._event_publisher = event_publisher
         self._sources = entity_sources
         self._source_repo = source_repo
+        self._mappings = mapping_service
         # One lock per proposal: a desktop app runs one process, so two requests
         # deciding on the same proposal are serialized here.
         self._locks: dict[str, threading.Lock] = {}
@@ -835,6 +885,8 @@ class ProposalService:
         seen_seqs: set[int] = set()
         # Predicates earlier creates in the proposal add: {identifier: ref or None}
         planned: dict[str, str | None] = {}
+        # Mappings earlier creates in the proposal add: {ref: target taxonomy}
+        mapping_targets: dict[str, str] = {}
         for draft in sorted(operations, key=lambda d: d.seq):
             try:
                 seq = draft.seq
@@ -848,6 +900,7 @@ class ProposalService:
                 self._check_alternatives(operation, taxonomy_id, dataset_id)
                 self._check_predicate(operation, taxonomy_id, planned)
                 self._check_predicate_op(operation, taxonomy_id, planned, deleted)
+                self._check_mapping_op(operation, taxonomy_id, refs, mapping_targets)
                 self._check_conflicts(operation, touched, deleted)
                 built.append(operation)
             except _Invalid as exc:
@@ -1294,6 +1347,10 @@ class ProposalService:
                 return self._taxonomies((K.CLASS,), entity.class_id)
             if kind is K.PREDICATE:
                 return {entity.taxonomy_id}
+            if kind is K.MAPPING:
+                return {entity.source_taxonomy_id}  # a mapping belongs to its source
+            if kind is K.MAPPING_RULE:
+                return self._taxonomies((K.MAPPING,), entity.mapping_id)
             if kind is K.INDIVIDUAL:
                 found: set[str] = set()
                 for class_id in entity.class_ids:
@@ -1779,6 +1836,154 @@ class ProposalService:
                     "in_use",
                     f"Predicate {predicate.identifier!r} is used by {len(users)} relationship"
                     f" type(s) ({names}): name a replacement predicate to move them to",
+                )
+
+    def _check_mapping_op(
+        self,
+        operation: ProposedOperation,
+        taxonomy_id: str,
+        refs: Mapping[str, OperationKind],
+        mapping_targets: dict[str, str],
+    ) -> None:
+        """
+        A mapping operation must be on a mapping from the proposal's taxonomy,
+        and say something well formed: a rule's params fit its kind, and every
+        entity it (or a mapping's settings) names exists, is of the kind the
+        rule says and sits on its side, source or target, with each guard value
+        one its attribute allows. A "$ref" id names an earlier create of the
+        right kind; what it makes is checked when the rule is applied.
+
+        Records the target taxonomy of a mapping the proposal creates, for the
+        rules after it that name it by ref.
+        """
+        if operation.kind not in (K.MAPPING, K.MAPPING_RULE):
+            return
+        if self._mappings is None:
+            raise _Invalid("invalid", "This server has no mappings to change")
+        fields = operation.fields
+        if operation.kind is K.MAPPING:
+            if operation.op is OperationType.CREATE:
+                self._check_mapping_create(operation, taxonomy_id, mapping_targets)
+                return
+            mapping = self._load(K.MAPPING, operation.target_id)  # type: ignore[arg-type]
+            self._check_mapping_owner(mapping, taxonomy_id)
+            if "settings" in fields and isinstance(fields["settings"], dict):
+                try:
+                    _, mentioned = check_settings(fields["settings"])
+                except ValueError as exc:
+                    raise _Invalid("invalid", f"settings: {exc}") from exc
+                self._check_rule_refs(
+                    mentioned, refs, mapping.source_taxonomy_id, mapping.target_taxonomy_id
+                )
+            return
+
+        rule = None
+        if operation.op is OperationType.CREATE:
+            mapping_id: str = fields.get("mapping_id") or ""
+        else:
+            rule = self._load(K.MAPPING_RULE, operation.target_id)  # type: ignore[arg-type]
+            mapping_id = rule.mapping_id
+        existing: Any = None
+        target: str | None
+        if _is_ref(mapping_id):
+            source, target = taxonomy_id, mapping_targets.get(mapping_id[1:])
+        else:
+            existing = self._load(K.MAPPING, mapping_id)
+            self._check_mapping_owner(existing, taxonomy_id)
+            source, target = existing.source_taxonomy_id, existing.target_taxonomy_id
+        if operation.op is OperationType.MOVE or operation.op is OperationType.CREATE:
+            position = fields.get("position")
+            if position is not None and position < 0:
+                raise _Invalid("invalid", "position can't be negative")
+        if "params" not in fields:
+            self._check_rule_identifier(operation, existing, rule)
+            return
+        kind = rule.kind if rule is not None else fields.get("kind")
+        try:
+            _, mentioned = check_params(kind, fields["params"])  # type: ignore[arg-type]
+        except ValueError as exc:
+            raise _Invalid("invalid", f"params: {exc}") from exc
+        self._check_rule_refs(mentioned, refs, source, target)
+        self._check_rule_identifier(operation, existing, rule)
+
+    def _check_mapping_create(
+        self, operation: ProposedOperation, taxonomy_id: str, mapping_targets: dict[str, str]
+    ) -> None:
+        fields = operation.fields
+        target = fields.get("target_taxonomy_id")
+        if _is_ref(target):
+            raise _Invalid("invalid", "target_taxonomy_id must name an existing taxonomy")
+        try:
+            mapping = RuleMapping(
+                id="proposed",
+                identifier=fields.get("identifier") or "",
+                title=fields.get("title") or "",
+                source_taxonomy_id=taxonomy_id,
+                target_taxonomy_id=target,  # type: ignore[arg-type]
+                description=fields.get("description"),
+                settings=fields.get("settings") or {},
+            )
+        except ValueError as exc:
+            raise _Invalid("invalid", str(exc)) from exc
+        assert self._mappings is not None
+        if any(
+            m.identifier == mapping.identifier and m.source_taxonomy_id == taxonomy_id
+            for m in self._mappings.list_mappings(taxonomy_id)
+        ):
+            raise _Invalid(
+                "duplicate",
+                f"taxonomy {taxonomy_id} already has a mapping '{mapping.identifier}'",
+            )
+        self._check_rule_refs(mapping.references, {}, taxonomy_id, mapping.target_taxonomy_id)
+        if operation.ref:
+            mapping_targets[operation.ref] = mapping.target_taxonomy_id
+
+    @staticmethod
+    def _check_mapping_owner(mapping: Any, taxonomy_id: str) -> None:
+        if mapping is not None and mapping.source_taxonomy_id != taxonomy_id:
+            raise _Invalid(
+                "wrong_taxonomy",
+                f"mapping {mapping.id} maps taxonomy {mapping.source_taxonomy_id}; propose"
+                " its changes on that taxonomy",
+            )
+
+    def _check_rule_refs(
+        self,
+        mentioned: Sequence[RuleReference],
+        refs: Mapping[str, OperationKind],
+        source: str,
+        target: str | None,
+    ) -> None:
+        """What a rule names exists in the right taxonomy (a "$ref" is the right kind)."""
+        assert self._mappings is not None
+        for ref in mentioned:
+            if not _is_ref(ref.entity_id):
+                continue
+            made = refs.get(ref.entity_id[1:])
+            if made is None:
+                raise _Invalid("unknown_ref", f"{ref.role} {ref.entity_id} names no create earlier")
+            if made is not _RULE_REF_KINDS[ref.kind]:
+                raise _Invalid(
+                    "invalid",
+                    f"{ref.role} {ref.entity_id} is a {made.value}, not a {ref.kind.value}",
+                )
+        problems = self._mappings.reference_problems(source, target or "", mentioned)
+        if target is None:
+            problems = [p for p in problems if "target taxonomy" not in p]
+        if problems:
+            raise _Invalid("invalid_reference", "; ".join(problems))
+
+    def _check_rule_identifier(self, operation: ProposedOperation, mapping: Any, rule: Any) -> None:
+        """A rule's identifier is unique within its mapping."""
+        identifier = operation.fields.get("identifier")
+        if not identifier or mapping is None:
+            return
+        assert self._mappings is not None
+        for other in self._mappings.list_rules(mapping.id):
+            if other.identifier == identifier and (rule is None or other.id != rule.id):
+                raise _Invalid(
+                    "duplicate",
+                    f"mapping {mapping.id} already has a rule '{identifier}' ({other.id})",
                 )
 
     def _predicate_taxonomy(self, operation: ProposedOperation) -> str | None:
@@ -3211,6 +3416,9 @@ class ProposalService:
                 name: self._resolved(value, refs) if name in ID_FIELDS else value
                 for name, value in operation.fields.items()
             }
+            if operation.kind is K.MAPPING_RULE and isinstance(fields.get("params"), dict):
+                # A rule names the entities it maps anywhere in its params
+                fields["params"] = self._resolved_within(fields["params"], refs)
             if operation.restore:
                 return self._restore(operation, fields, run_id)
             if operation.op is not OperationType.CREATE:
@@ -3408,6 +3616,14 @@ class ProposalService:
             seq = f" (seq {source.seq})" if source is not None else ""
             raise _ApplyFailed(UNRESOLVED_REF, f"{value}{seq} is {state}, not applied")
         return source.result_entity_id
+
+    def _resolved_within(self, value: Any, refs: dict[str, ProposedOperation]) -> Any:
+        """`_resolved` through nested objects and lists (a mapping rule's params)."""
+        if isinstance(value, dict):
+            return {key: self._resolved_within(item, refs) for key, item in value.items()}
+        if isinstance(value, list):
+            return [self._resolved_within(item, refs) for item in value]
+        return self._resolved(value, refs)
 
     def _check_fresh(self, operation: ProposedOperation, forced: bool) -> None:
         """Fail if the target is gone, or (unless forced) its touched fields changed."""
@@ -4127,6 +4343,7 @@ class ProposalService:
         refs: dict[str, OperationKind] = {}
         deleted: dict[str, int] = {}
         planned: dict[str, str | None] = {}
+        mapping_targets: dict[str, str] = {}
         taxonomy_id = proposal.taxonomy_id
         dataset_id = proposal.dataset_id
         drafts = [*replace, *add]
@@ -4149,6 +4366,7 @@ class ProposalService:
                 for check in (
                     lambda: self._check_predicate(kept, taxonomy_id, planned),
                     lambda: self._check_predicate_op(kept, taxonomy_id, planned, deleted),
+                    lambda: self._check_mapping_op(kept, taxonomy_id, refs, mapping_targets),
                 ):
                     try:
                         check()
@@ -4163,6 +4381,7 @@ class ProposalService:
                 self._check_alternatives(operation, taxonomy_id, dataset_id)
                 self._check_predicate(operation, taxonomy_id, planned)
                 self._check_predicate_op(operation, taxonomy_id, planned, deleted)
+                self._check_mapping_op(operation, taxonomy_id, refs, mapping_targets)
                 changed[seq] = operation
             except _Invalid as exc:
                 errors.append(OperationError(seq, exc.code, exc.message))
@@ -4988,6 +5207,8 @@ class ProposalService:
             K.INDIVIDUAL: self._repo.get_individual,
             K.RELATIONSHIP: self._repo.get_relationship,
             K.PREDICATE: self._repo.get_predicate,
+            K.MAPPING: self._mappings.get_mapping if self._mappings else _nothing,
+            K.MAPPING_RULE: self._mappings.get_rule if self._mappings else _nothing,
         }[kind]
         if not isinstance(entity_id, str):
             return None
@@ -5017,6 +5238,9 @@ class ProposalService:
             name: value if name == DATA_FIELD else decode_field(name, value)
             for name, value in fields.items()
         }
+
+        if kind in (K.MAPPING, K.MAPPING_RULE):
+            return self._dispatch_mapping(kind, op, target, values, proposal)
 
         if op is OperationType.DELETE:
             delete = {
@@ -5048,6 +5272,39 @@ class ProposalService:
             return self._move_class(target, values)  # type: ignore[arg-type]
 
         return self._update(kind, target, values)  # type: ignore[arg-type]
+
+    def _dispatch_mapping(
+        self,
+        kind: OperationKind,
+        op: OperationType,
+        target: str | None,
+        values: dict[str, Any],
+        proposal: ChangeProposal,
+    ) -> str:
+        """Make a mapping or mapping rule change through MappingService."""
+        mappings = self._mappings
+        if mappings is None:
+            raise ValueError("This server has no mappings to change")
+        try:
+            if kind is K.MAPPING:
+                if op is OperationType.CREATE:
+                    return mappings.create_mapping(
+                        source_taxonomy_id=proposal.taxonomy_id, **values
+                    ).id
+                if op is OperationType.DELETE:
+                    mappings.delete_mapping(target)  # type: ignore[arg-type]
+                    return target  # type: ignore[return-value]
+                return mappings.update_mapping(target, **values).id  # type: ignore[arg-type]
+            if op is OperationType.CREATE:
+                return mappings.create_rule(**values).id
+            if op is OperationType.DELETE:
+                mappings.delete_rule(target)  # type: ignore[arg-type]
+                return target  # type: ignore[return-value]
+            if op is OperationType.MOVE:
+                return mappings.move_rule(target, values["position"]).id  # type: ignore[arg-type]
+            return mappings.update_rule(target, **values).id  # type: ignore[arg-type]
+        except MappingError as exc:
+            raise ValueError(str(exc)) from exc
 
     def _create(
         self, kind: OperationKind, v: dict[str, Any], run_id: str, dataset_id: str | None = None
@@ -5155,6 +5412,11 @@ class ProposalService:
                 ) from exc
             return target
         return svc.move_class(target, v["parent_class_id"]).id
+
+
+def _nothing(_entity_id: str) -> None:
+    """A getter for a kind this service has no store for."""
+    return None
 
 
 def _closed_as_duplicate(operation: ProposedOperation) -> bool:

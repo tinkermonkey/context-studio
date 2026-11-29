@@ -9093,7 +9093,9 @@ export interface components {
       | "attribute"
       | "individual"
       | "relationship"
-      | "predicate";
+      | "predicate"
+      | "mapping"
+      | "mapping_rule";
     /**
      * OperationStatus
      * @description Where an operation stands.

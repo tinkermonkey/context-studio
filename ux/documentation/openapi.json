@@ -17960,7 +17960,9 @@
           "attribute",
           "individual",
           "relationship",
-          "predicate"
+          "predicate",
+          "mapping",
+          "mapping_rule"
         ],
         "title": "OperationKind",
         "description": "The kind of ontology entity an operation targets."

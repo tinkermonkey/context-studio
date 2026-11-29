@@ -15,6 +15,14 @@ from typing import Any, Optional
 
 from domain.extraction.events import ExtractionCompleted
 from domain.interchange.services import get_current_batch_run_id
+from domain.mapping.events import (
+    MappingCreated,
+    MappingDeleted,
+    MappingRuleCreated,
+    MappingRuleDeleted,
+    MappingRuleUpdated,
+    MappingUpdated,
+)
 from domain.ontology.events import (
     AttributeDefinitionCreated,
     AttributeDefinitionDeleted,
@@ -100,8 +108,20 @@ class ChangeEventRecorder:
             (RelationshipCreated, self.on_relationship_created),
             (RelationshipUpdated, self.on_relationship_updated),
             (RelationshipDeleted, self.on_relationship_deleted),
+            *self.mapping_handlers(),
         ):
             publisher.subscribe(event, handler)
+
+    def mapping_handlers(self) -> list[tuple[type, Any]]:
+        """The mapping context's events and the handler recording each (#1752)."""
+        return [
+            (MappingCreated, self.on_mapping_created),
+            (MappingUpdated, self.on_mapping_updated),
+            (MappingDeleted, self.on_mapping_deleted),
+            (MappingRuleCreated, self.on_mapping_rule_created),
+            (MappingRuleUpdated, self.on_mapping_rule_updated),
+            (MappingRuleDeleted, self.on_mapping_rule_deleted),
+        ]
 
     def on_extraction_completed(self, event: ExtractionCompleted) -> None:
         """
@@ -503,4 +523,68 @@ class ChangeEventRecorder:
             operation=ChangeOperation.DELETE,
             previous_state=event.snapshot,
             change_reason="Individual deleted",
+        )
+
+    # --- Mapping Event Handlers ---
+
+    def on_mapping_created(self, event: MappingCreated) -> None:
+        """Handle MappingCreated events."""
+        self._record(
+            entity_id=event.mapping_id,
+            entity_type="mapping",
+            operation=ChangeOperation.CREATE,
+            new_state=event.snapshot,
+            change_reason="Mapping created",
+        )
+
+    def on_mapping_updated(self, event: MappingUpdated) -> None:
+        """Handle MappingUpdated events."""
+        self._record(
+            entity_id=event.mapping_id,
+            entity_type="mapping",
+            operation=ChangeOperation.UPDATE,
+            new_state=event.new_values,
+            previous_state=event.old_values,
+            change_reason=f"Mapping updated: {', '.join(event.new_values)}",
+        )
+
+    def on_mapping_deleted(self, event: MappingDeleted) -> None:
+        """Handle MappingDeleted events."""
+        self._record(
+            entity_id=event.mapping_id,
+            entity_type="mapping",
+            operation=ChangeOperation.DELETE,
+            previous_state=event.snapshot,
+            change_reason="Mapping deleted",
+        )
+
+    def on_mapping_rule_created(self, event: MappingRuleCreated) -> None:
+        """Handle MappingRuleCreated events."""
+        self._record(
+            entity_id=event.rule_id,
+            entity_type="mapping_rule",
+            operation=ChangeOperation.CREATE,
+            new_state=event.snapshot,
+            change_reason="Mapping rule created",
+        )
+
+    def on_mapping_rule_updated(self, event: MappingRuleUpdated) -> None:
+        """Handle MappingRuleUpdated events."""
+        self._record(
+            entity_id=event.rule_id,
+            entity_type="mapping_rule",
+            operation=ChangeOperation.UPDATE,
+            new_state=event.new_values,
+            previous_state=event.old_values,
+            change_reason=f"Mapping rule updated: {', '.join(event.new_values)}",
+        )
+
+    def on_mapping_rule_deleted(self, event: MappingRuleDeleted) -> None:
+        """Handle MappingRuleDeleted events."""
+        self._record(
+            entity_id=event.rule_id,
+            entity_type="mapping_rule",
+            operation=ChangeOperation.DELETE,
+            previous_state=event.snapshot,
+            change_reason="Mapping rule deleted",
         )

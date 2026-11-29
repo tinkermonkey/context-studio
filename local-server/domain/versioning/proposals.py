@@ -11,7 +11,7 @@ Scope follows the DR design charter's vocabulary. The system classifies it
 (`classify_scope`); an agent's claim can only make it stricter:
 
 - editorial: wording or presentation only (title, description, vision, color,
-  sort order)
+  sort order, a mapping rule's label or curation)
 - additive: something new, or more of something (a create, an extra allowed
   value, an extra class on an individual, a new reference, an extra attribute
   on a relationship)
@@ -163,6 +163,11 @@ class OperationKind(str, Enum):
     RELATIONSHIP = "relationship"
     # A predicate in the proposal's taxonomy's catalog
     PREDICATE = "predicate"
+    # A mapping from the proposal's taxonomy to another, and one of its rules
+    # (domain.mapping, #1752): a mapping belongs to its source taxonomy, so its
+    # changes are proposed there
+    MAPPING = "mapping"
+    MAPPING_RULE = "mapping_rule"
 
 
 class ResolutionStrategy(str, Enum):
@@ -246,6 +251,8 @@ EDITORIAL_FIELDS = frozenset(
         "distinguish_from",
         "evidence_signals",
         "standard_reference",
+        # Who made a mapping rule and how sure they are: it changes nothing mapped
+        "curation",
     }
 )
 # List fields where a superset of the current value only adds.
@@ -260,6 +267,8 @@ ADDITIVE_MAP_FIELDS = frozenset({"attributes"})
 MOVE_FIELDS = {
     OperationKind.SCHEME: frozenset({"taxonomy_id"}),
     OperationKind.CLASS: frozenset({"parent_class_id", "concept_scheme_id"}),
+    # A mapping rule moves among its mapping's rules of the same kind
+    OperationKind.MAPPING_RULE: frozenset({"position"}),
 }
 
 
@@ -300,6 +309,8 @@ def _computed_scope(op: OperationType, fields: dict[str, Any], base: dict[str, A
     for name, value in fields.items():
         if name in EDITORIAL_FIELDS or (name in base and _same_value(base[name], value)):
             continue  # wording only, or a field set to the value it already has
+        if name == "params" and name in base and _only_label_changed(base[name], value):
+            continue  # a mapping rule's label is how its arrow reads, not what it maps
         if name in ADDITIVE_LIST_FIELDS and name in base and _only_adds(base[name], value):
             scope = ChangeScope.ADDITIVE
             continue
@@ -308,6 +319,16 @@ def _computed_scope(op: OperationType, fields: dict[str, Any], base: dict[str, A
             continue
         return ChangeScope.BREAKING
     return scope
+
+
+def _only_label_changed(current: Any, proposed: Any) -> bool:
+    """Whether two mapping rule params differ in their label alone."""
+    if not isinstance(current, dict) or not isinstance(proposed, dict):
+        return False
+    return _same_value(
+        {k: v for k, v in current.items() if k != "label"},
+        {k: v for k, v in proposed.items() if k != "label"},
+    )
 
 
 def _same_value(a: Any, b: Any) -> bool:
@@ -631,9 +652,7 @@ class ProposedOperation:
             if self.op is not OperationType.UPDATE:
                 raise ValueError("Only an update can carry text edits")
             if not set(self.text_edits) <= TEXT_EDIT_FIELDS & set(self.fields):
-                raise ValueError(
-                    "Text edits apply only to an update's description or vision"
-                )
+                raise ValueError("Text edits apply only to an update's description or vision")
         if self.alternatives and (
             self.op is not OperationType.CREATE or self.kind is not OperationKind.INDIVIDUAL
         ):
@@ -668,8 +687,11 @@ class ProposedOperation:
             raise ValueError("probability must be between 0 and 1")
         if self.proposed_replacement_id is not None and (
             self.op is not OperationType.DELETE
-            or self.kind
-            not in (OperationKind.PROPERTY, OperationKind.CLASS, OperationKind.PREDICATE)
+            or self.kind not in (
+                OperationKind.PROPERTY,
+                OperationKind.CLASS,
+                OperationKind.PREDICATE,
+            )
         ):
             raise ValueError(
                 "Only a property (relationship type), class or predicate delete can name a"
