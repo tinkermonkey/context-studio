@@ -344,7 +344,8 @@ class TestIndividualSelectionApply:
     def test_relationship_between_existing_individuals_is_reverted(
         self, client, pipeline_repo, ontology_repo
     ):
-        save_in_dataset(ontology_repo, Individual(id="ind-globex", class_ids=[CLASS_ID], title="Globex")
+        save_in_dataset(
+            ontology_repo, Individual(id="ind-globex", class_ids=[CLASS_ID], title="Globex")
         )
         ontology_repo.save_property_definition(
             PropertyDefinition(id="prop-partner", identifier="partners_with", title="partners with")

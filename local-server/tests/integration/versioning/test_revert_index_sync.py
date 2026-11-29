@@ -322,7 +322,9 @@ def test_delete_then_revert_restores_individual_exactly_with_its_relationships(
     ontology_repo.save_property_definition(
         PropertyDefinition(id=PROP_ID, identifier="partners_with", title="partners with")
     )
-    save_in_dataset(ontology_repo, Individual(
+    save_in_dataset(
+        ontology_repo,
+        Individual(
             id="ind-acme",
             class_ids=[CLASS_ID, OTHER_CLASS_ID],
             title="Acme Corp",
@@ -340,7 +342,7 @@ def test_delete_then_revert_restores_individual_exactly_with_its_relationships(
                 )
             ],
             status=Status.PUBLISHED,
-        )
+        ),
     )
     individual_index.index_individual("ind-acme", "Acme Corp", "Maker of anvils.")
     partner = ontology_service.create_individual(title="Globex", class_ids=[CLASS_ID])

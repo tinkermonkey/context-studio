@@ -810,9 +810,9 @@ def relationship_diagnostics(
         classes_of.setdefault(name_key(p.title), set()).update(p.class_refs)
     invalid = sum(1 for r in relationships if not schema_valid(r, classes_of))
     return {
-        "relationship_pair_recall": round(sum(p in pairs for p in gold_pairs) / len(gold_pairs), 4)
-        if gold_pairs
-        else 0.0,
+        "relationship_pair_recall": (
+            round(sum(p in pairs for p in gold_pairs) / len(gold_pairs), 4) if gold_pairs else 0.0
+        ),
         "schema_invalid_relationships": invalid,
         "relationships_scored": len(relationships),
     }
@@ -841,15 +841,18 @@ def selftest() -> None:
             take = {
                 "document": document_id,
                 "individuals": [
-                    {"title": g.title, "class": g.class_ref, "quote": g.evidence[0].quote}
-                    if mode == "quotes"
-                    else {
-                        "title": g.title,
-                        "classes": [g.class_ref],
-                        "passages": [
-                            {"start": e.start, "end": e.end, "quote": e.quote} for e in g.evidence
-                        ],
-                    }
+                    (
+                        {"title": g.title, "class": g.class_ref, "quote": g.evidence[0].quote}
+                        if mode == "quotes"
+                        else {
+                            "title": g.title,
+                            "classes": [g.class_ref],
+                            "passages": [
+                                {"start": e.start, "end": e.end, "quote": e.quote}
+                                for e in g.evidence
+                            ],
+                        }
+                    )
                     for g in gold.individuals
                 ],
                 "relationships": [

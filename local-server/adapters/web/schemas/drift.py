@@ -26,9 +26,7 @@ class DriftEntryResponse(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
-    kind: str = Field(
-        ..., description="taxonomy, scheme, class, property, attribute or predicate"
-    )
+    kind: str = Field(..., description="taxonomy, scheme, class, property, attribute or predicate")
     source_id: str = Field(
         ..., description="Its id in the source (a DR id; an attribute's is '<node id>#<name>')"
     )

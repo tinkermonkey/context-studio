@@ -3,3 +3,13 @@
 # back up, and lint-staged's default backup goes through the git stash, which every
 # worktree and session shares.
 cd ux && npx lint-staged --no-stash
+
+# Python formatting: black is pinned in local-server/requirements-dev.txt and configured in
+# local-server/pyproject.toml. Check the staged files under local-server/ (nothing is rewritten).
+cd ../local-server
+staged_py=$(git diff --cached --name-only --diff-filter=ACM -- 'local-server/*.py' | sed 's#^local-server/##')
+if [ -n "$staged_py" ]; then
+  black_bin=$PWD/.venv/bin/black
+  [ -x "$black_bin" ] || black_bin=black
+  echo "$staged_py" | xargs "$black_bin" --check || { echo "black: run it on the files above"; exit 1; }
+fi

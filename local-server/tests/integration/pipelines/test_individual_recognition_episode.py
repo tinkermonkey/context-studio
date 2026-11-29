@@ -118,7 +118,8 @@ def _run_episode(service, repo, index, episode):
                 cls = by_alias.get(entity["class_ref"].strip().lower())
                 assert cls is not None, f"class_ref {entity['class_ref']} not in DR ontology"
                 node_id = str(uuid4())
-                save_in_dataset(repo, Individual(id=node_id, class_ids=[str(cls.id)], title=mention["surface"])
+                save_in_dataset(
+                    repo, Individual(id=node_id, class_ids=[str(cls.id)], title=mention["surface"])
                 )
                 index.index_individual(node_id, mention["surface"], None)
                 title = mention["surface"]

@@ -26,13 +26,13 @@ extraction_results, individual_classes) predates this revision and is left out.
 Downgrade drops the proposal tables, detaches change events from proposal runs,
 deletes those runs, and restores the CHECK.
 """
+
 from alembic import op
 import sqlalchemy as sa
 
-
 # revision identifiers, used by Alembic.
-revision = '8de28edb4953'
-down_revision = 'ae41ea8d5adc'
+revision = "8de28edb4953"
+down_revision = "ae41ea8d5adc"
 branch_labels = None
 depends_on = None
 
@@ -80,52 +80,67 @@ def _rebuild_batch_runs(constraints: list[str]) -> None:
 def upgrade() -> None:
     _rebuild_batch_runs([BATCH_ID_FK])
 
-    op.create_table('change_proposals',
-    sa.Column('id', sa.String(length=36), nullable=False),
-    sa.Column('taxonomy_id', sa.String(length=36), nullable=False),
-    sa.Column('title', sa.String(length=255), nullable=False),
-    sa.Column('rationale', sa.Text(), nullable=True),
-    sa.Column('source', sa.String(length=20), nullable=False),
-    sa.Column('source_detail', sa.String(length=255), nullable=True),
-    sa.ForeignKeyConstraint(['id'], ['batch_runs.id'], ondelete='CASCADE'),
-    sa.PrimaryKeyConstraint('id')
+    op.create_table(
+        "change_proposals",
+        sa.Column("id", sa.String(length=36), nullable=False),
+        sa.Column("taxonomy_id", sa.String(length=36), nullable=False),
+        sa.Column("title", sa.String(length=255), nullable=False),
+        sa.Column("rationale", sa.Text(), nullable=True),
+        sa.Column("source", sa.String(length=20), nullable=False),
+        sa.Column("source_detail", sa.String(length=255), nullable=True),
+        sa.ForeignKeyConstraint(["id"], ["batch_runs.id"], ondelete="CASCADE"),
+        sa.PrimaryKeyConstraint("id"),
     )
-    op.create_index(op.f('ix_change_proposals_source'), 'change_proposals', ['source'], unique=False)
-    op.create_index(op.f('ix_change_proposals_taxonomy_id'), 'change_proposals', ['taxonomy_id'], unique=False)
-    op.create_table('proposal_operations',
-    sa.Column('id', sa.String(length=36), nullable=False),
-    sa.Column('proposal_id', sa.String(length=36), nullable=False),
-    sa.Column('seq', sa.Integer(), nullable=False),
-    sa.Column('op', sa.String(length=10), nullable=False),
-    sa.Column('kind', sa.String(length=20), nullable=False),
-    sa.Column('target_id', sa.String(length=36), nullable=True),
-    sa.Column('ref', sa.String(length=100), nullable=True),
-    sa.Column('fields', sa.JSON(), nullable=False),
-    sa.Column('base', sa.JSON(), nullable=False),
-    sa.Column('rationale', sa.Text(), nullable=True),
-    sa.Column('evidence', sa.JSON(), nullable=False),
-    sa.Column('probability', sa.Float(), nullable=True),
-    sa.Column('scope', sa.String(length=10), nullable=False),
-    sa.Column('status', sa.String(length=10), nullable=False),
-    sa.Column('result_entity_id', sa.String(length=36), nullable=True),
-    sa.Column('reason', sa.Text(), nullable=True),
-    sa.ForeignKeyConstraint(['proposal_id'], ['change_proposals.id'], ondelete='CASCADE'),
-    sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('proposal_id', 'seq', name='uq_proposal_operation_seq')
+    op.create_index(
+        op.f("ix_change_proposals_source"), "change_proposals", ["source"], unique=False
     )
-    op.create_index(op.f('ix_proposal_operations_proposal_id'), 'proposal_operations', ['proposal_id'], unique=False)
-    op.create_index(op.f('ix_proposal_operations_status'), 'proposal_operations', ['status'], unique=False)
-    op.create_index(op.f('ix_proposal_operations_target_id'), 'proposal_operations', ['target_id'], unique=False)
+    op.create_index(
+        op.f("ix_change_proposals_taxonomy_id"), "change_proposals", ["taxonomy_id"], unique=False
+    )
+    op.create_table(
+        "proposal_operations",
+        sa.Column("id", sa.String(length=36), nullable=False),
+        sa.Column("proposal_id", sa.String(length=36), nullable=False),
+        sa.Column("seq", sa.Integer(), nullable=False),
+        sa.Column("op", sa.String(length=10), nullable=False),
+        sa.Column("kind", sa.String(length=20), nullable=False),
+        sa.Column("target_id", sa.String(length=36), nullable=True),
+        sa.Column("ref", sa.String(length=100), nullable=True),
+        sa.Column("fields", sa.JSON(), nullable=False),
+        sa.Column("base", sa.JSON(), nullable=False),
+        sa.Column("rationale", sa.Text(), nullable=True),
+        sa.Column("evidence", sa.JSON(), nullable=False),
+        sa.Column("probability", sa.Float(), nullable=True),
+        sa.Column("scope", sa.String(length=10), nullable=False),
+        sa.Column("status", sa.String(length=10), nullable=False),
+        sa.Column("result_entity_id", sa.String(length=36), nullable=True),
+        sa.Column("reason", sa.Text(), nullable=True),
+        sa.ForeignKeyConstraint(["proposal_id"], ["change_proposals.id"], ondelete="CASCADE"),
+        sa.PrimaryKeyConstraint("id"),
+        sa.UniqueConstraint("proposal_id", "seq", name="uq_proposal_operation_seq"),
+    )
+    op.create_index(
+        op.f("ix_proposal_operations_proposal_id"),
+        "proposal_operations",
+        ["proposal_id"],
+        unique=False,
+    )
+    op.create_index(
+        op.f("ix_proposal_operations_status"), "proposal_operations", ["status"], unique=False
+    )
+    op.create_index(
+        op.f("ix_proposal_operations_target_id"), "proposal_operations", ["target_id"], unique=False
+    )
 
 
 def downgrade() -> None:
-    op.drop_index(op.f('ix_proposal_operations_target_id'), table_name='proposal_operations')
-    op.drop_index(op.f('ix_proposal_operations_status'), table_name='proposal_operations')
-    op.drop_index(op.f('ix_proposal_operations_proposal_id'), table_name='proposal_operations')
-    op.drop_table('proposal_operations')
-    op.drop_index(op.f('ix_change_proposals_taxonomy_id'), table_name='change_proposals')
-    op.drop_index(op.f('ix_change_proposals_source'), table_name='change_proposals')
-    op.drop_table('change_proposals')
+    op.drop_index(op.f("ix_proposal_operations_target_id"), table_name="proposal_operations")
+    op.drop_index(op.f("ix_proposal_operations_status"), table_name="proposal_operations")
+    op.drop_index(op.f("ix_proposal_operations_proposal_id"), table_name="proposal_operations")
+    op.drop_table("proposal_operations")
+    op.drop_index(op.f("ix_change_proposals_taxonomy_id"), table_name="change_proposals")
+    op.drop_index(op.f("ix_change_proposals_source"), table_name="change_proposals")
+    op.drop_table("change_proposals")
     op.execute(
         "UPDATE change_events SET batch_run_id = NULL WHERE batch_run_id IN "
         "(SELECT id FROM batch_runs WHERE run_type = 'proposal')"

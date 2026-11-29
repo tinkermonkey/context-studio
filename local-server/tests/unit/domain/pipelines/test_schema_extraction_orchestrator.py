@@ -222,16 +222,16 @@ class TestWarningEmissions:
 
         # Both the unknown relationship and unknown property should
         # generate warnings (no provenance in text)
-        assert len(conn_warnings) > 0, (
-            "Expected at least one connection_proposal warning for unknown terms"
-        )
+        assert (
+            len(conn_warnings) > 0
+        ), "Expected at least one connection_proposal warning for unknown terms"
         assert any(
             "UnknownA" in w.get("error", "") or "UnknownB" in w.get("error", "")
             for w in conn_warnings
         ), "Expected warning to mention unknown relationship"
-        assert any("UnknownProperty" in w.get("error", "") for w in conn_warnings), (
-            "Expected warning to mention unknown property"
-        )
+        assert any(
+            "UnknownProperty" in w.get("error", "") for w in conn_warnings
+        ), "Expected warning to mention unknown property"
 
     @pytest.mark.asyncio
     async def test_finalize_includes_warnings_in_result(self, orchestrator):

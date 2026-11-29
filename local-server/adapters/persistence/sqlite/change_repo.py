@@ -228,9 +228,7 @@ class SQLiteChangeRepository:
             query = (
                 select(ChangeEvent)
                 .where(~ChangeEvent.processed)
-                .order_by(
-                    ChangeEvent.timestamp.asc(), literal_column("change_events.rowid").asc()
-                )
+                .order_by(ChangeEvent.timestamp.asc(), literal_column("change_events.rowid").asc())
                 .limit(limit)
             )
 

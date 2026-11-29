@@ -18,7 +18,9 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(
 from adapters.reference import dbpedia
 from adapters.reference.dbpedia import DBpediaSource
 
-FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "reference" / "dbpedia_lookup_bicycle.json"
+FIXTURE = (
+    Path(__file__).resolve().parents[2] / "fixtures" / "reference" / "dbpedia_lookup_bicycle.json"
+)
 
 
 @pytest.fixture

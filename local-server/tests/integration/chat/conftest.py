@@ -130,7 +130,8 @@ def dr_workspace():
             (LIST_CLASSES_ID, "List Classes", OPERATION_ID),
             (HEALTH_MONITORING_ID, "Health Monitoring", SERVICE_CLASS_ID),
         ):
-            save_in_dataset(repository, Individual(id=individual_id, class_ids=[class_id], title=title)
+            save_in_dataset(
+                repository, Individual(id=individual_id, class_ids=[class_id], title=title)
             )
         repository.save_relationship(
             Relationship(

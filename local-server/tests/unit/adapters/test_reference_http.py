@@ -7,7 +7,9 @@ from unittest.mock import MagicMock
 import httpx
 import pytest
 
-sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
+sys.path.append(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+)
 
 from adapters.reference import conceptnet, dbpedia, wikidata
 from adapters.reference.http_headers import USER_AGENT
@@ -29,7 +31,9 @@ class FakeGet:
 
     def __call__(self, url, **kwargs):
         self.headers.append(kwargs.get("headers") or {})
-        return httpx.Response(self.status_code, json=self.payload, request=httpx.Request("GET", url))
+        return httpx.Response(
+            self.status_code, json=self.payload, request=httpx.Request("GET", url)
+        )
 
 
 @pytest.mark.parametrize("module,source_class", SOURCES)

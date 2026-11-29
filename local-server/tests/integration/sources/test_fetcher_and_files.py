@@ -47,7 +47,9 @@ def test_a_proxied_site_is_fetched_through_the_proxy_under_its_own_url():
 
     def handler(request: httpx.Request) -> httpx.Response:
         requested.append(str(request.url))
-        return httpx.Response(200, content=b"<p>ribosome</p>", headers={"content-type": "text/html"})
+        return httpx.Response(
+            200, content=b"<p>ribosome</p>", headers={"content-type": "text/html"}
+        )
 
     fetcher = HttpPageFetcher(
         transport=httpx.MockTransport(handler),

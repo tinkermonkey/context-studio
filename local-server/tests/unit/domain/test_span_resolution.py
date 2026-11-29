@@ -115,7 +115,7 @@ class TestResolveSpanNormalizedMatch:
         assert span.start is not None
         assert span.end is not None
         # Verify the text slice is correct (normalized form)
-        assert source_text[span.start:span.end].casefold().split() == quote.casefold().split()
+        assert source_text[span.start : span.end].casefold().split() == quote.casefold().split()
 
     def test_normalized_match_case_difference(self):
         """Case differences are ignored in normalized matching."""
@@ -129,7 +129,7 @@ class TestResolveSpanNormalizedMatch:
         assert span.start is not None
         assert span.end is not None
         # Verify the text slice matches (case-folded comparison)
-        assert source_text[span.start:span.end].casefold() == quote.casefold()
+        assert source_text[span.start : span.end].casefold() == quote.casefold()
 
     def test_normalized_match_mixed_whitespace(self):
         """Various whitespace characters normalized to single spaces."""
@@ -142,7 +142,7 @@ class TestResolveSpanNormalizedMatch:
         assert span.start is not None
         assert span.end is not None
         # Verify the normalized slice matches (whitespace normalized)
-        assert source_text[span.start:span.end].casefold().split() == quote.casefold().split()
+        assert source_text[span.start : span.end].casefold().split() == quote.casefold().split()
 
     def test_normalized_match_with_hint(self):
         """Normalized match with hint disambiguates multiple matches."""
@@ -405,7 +405,7 @@ class TestFindAllSpans:
         assert len(spans) == 2
         # Verify each slice matches (case-folded)
         for span in spans:
-            assert source_text[span.start:span.end].casefold() == term.casefold()
+            assert source_text[span.start : span.end].casefold() == term.casefold()
         # Each quote is the source's own text, so an exact comparison highlights it
         assert [span.quote for span in spans] == ["REST API", "rest api"]
 
@@ -490,7 +490,7 @@ class TestFindAllSpans:
         assert len(spans) == 3
         # Verify each slice matches (case-folded)
         for span in spans:
-            assert source_text[span.start:span.end].casefold() == term.casefold()
+            assert source_text[span.start : span.end].casefold() == term.casefold()
 
     def test_find_all_spans_returns_empty_when_no_match(self):
         """find_all_spans returns empty when no match is found (exact or normalized only)."""
@@ -665,7 +665,7 @@ class TestCasefoldExpansion:
         assert span.start is not None
         assert span.end is not None
         # Verify the matched text
-        assert source_text[span.start:span.end].casefold() == quote.casefold()
+        assert source_text[span.start : span.end].casefold() == quote.casefold()
 
     def test_find_all_spans_with_casefold_expansion(self):
         """find_all_spans handles casefold expansion correctly."""
@@ -677,7 +677,7 @@ class TestCasefoldExpansion:
         # Should find both case-variant occurrences
         assert len(spans) == 2
         for span in spans:
-            assert source_text[span.start:span.end].casefold() == term.casefold()
+            assert source_text[span.start : span.end].casefold() == term.casefold()
 
     def test_normalized_match_casefold_expansion_position_mapping(self):
         """Position mapping correctly handles casefold expansion of ß → ss."""
@@ -692,7 +692,7 @@ class TestCasefoldExpansion:
         assert span.quote == quote
         assert span.start is not None
         assert span.end is not None
-        assert source_text[span.start:span.end].casefold() == quote.casefold()
+        assert source_text[span.start : span.end].casefold() == quote.casefold()
 
 
 class TestPdfTypography:

@@ -508,7 +508,9 @@ class FakeOntologyRepository:
             if dataset_id is None or i.dataset_id == dataset_id
         ]
 
-    def count_by_scheme(self, taxonomy_id: str, dataset_id: str | None = None) -> list[SchemeCounts]:
+    def count_by_scheme(
+        self, taxonomy_id: str, dataset_id: str | None = None
+    ) -> list[SchemeCounts]:
         schemes = sorted(
             (s for s in self._schemes.values() if s.taxonomy_id == taxonomy_id),
             key=lambda s: s.title,

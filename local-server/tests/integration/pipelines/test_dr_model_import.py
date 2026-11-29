@@ -35,6 +35,7 @@ from tests.integration.pipelines._harness.dr_spec import (
 
 MODEL_DIR = DEFAULT_VIEWER_DIR / "documentation-robotics" / "model"
 
+
 def _manifest_layer_counts() -> dict[str, int]:
     """Element count per layer, as declared by the model's manifest.yaml."""
     manifest = yaml.safe_load((MODEL_DIR / "manifest.yaml").read_text())

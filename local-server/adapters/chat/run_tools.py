@@ -118,9 +118,7 @@ class RunRefinementTool(ToolBase):
                     "description": "Pipeline type to run",
                 },
                 "scope": {
-                    "description": (
-                        "What to refine, e.g. entity ids or a layer (pipeline-specific)"
-                    ),
+                    "description": "What to refine, e.g. entity ids or a layer (pipeline-specific)",
                 },
                 "options": {
                     "type": "object",

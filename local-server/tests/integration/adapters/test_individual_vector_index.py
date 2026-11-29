@@ -47,7 +47,9 @@ def _seed(factory, individuals):
         )
         for ind_id, title, class_ids in individuals:
             session.add(
-                OntologyEntity(id=ind_id, node_type="individual", title=title, dataset_id=SEED_DATASET_ID)
+                OntologyEntity(
+                    id=ind_id, node_type="individual", title=title, dataset_id=SEED_DATASET_ID
+                )
             )
         # No ORM relationship links these tables, so flush the entities before
         # their memberships to satisfy the foreign keys.

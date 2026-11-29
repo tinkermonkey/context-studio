@@ -631,9 +631,7 @@ class ProposedOperation:
             if self.op is not OperationType.UPDATE:
                 raise ValueError("Only an update can carry text edits")
             if not set(self.text_edits) <= TEXT_EDIT_FIELDS & set(self.fields):
-                raise ValueError(
-                    "Text edits apply only to an update's description or vision"
-                )
+                raise ValueError("Text edits apply only to an update's description or vision")
         if self.alternatives and (
             self.op is not OperationType.CREATE or self.kind is not OperationKind.INDIVIDUAL
         ):

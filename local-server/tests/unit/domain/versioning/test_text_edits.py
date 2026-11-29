@@ -30,7 +30,10 @@ def test_replace_and_delete():
 
 
 def test_edits_apply_in_order_each_to_what_the_last_left():
-    edits = [{"replace": "Fixing", "with": "Mending"}, {"after": "Mending", "insert": " and fixing"}]
+    edits = [
+        {"replace": "Fixing", "with": "Mending"},
+        {"after": "Mending", "insert": " and fixing"},
+    ]
     assert "Mending and fixing things" in apply_text_edits(VISION, edits)
 
 

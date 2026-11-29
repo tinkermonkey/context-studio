@@ -641,9 +641,9 @@ class TestSchemaExtractionAgainstCanon:
         assert result_state.current_status == PipelineRunStatus.COMPLETED
         assert result_state.result is not None
         candidate_count = result_state.result.get("candidate_count", 0)
-        assert candidate_count > 0, (
-            f"Expected ≥1 candidate; got {candidate_count}. result={result_state.result}"
-        )
+        assert (
+            candidate_count > 0
+        ), f"Expected ≥1 candidate; got {candidate_count}. result={result_state.result}"
 
     def test_canon_candidates_include_microservice_terminology(self):
         """At least one produced candidate must match a canon expected entity label."""

@@ -1,6 +1,6 @@
 pytest>=9.0
 pytest-asyncio>=1.0
-black
+black==26.5.1
 ruff
 mypy
 typing-extensions

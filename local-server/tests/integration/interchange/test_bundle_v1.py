@@ -91,9 +91,10 @@ def test_v1_changes_plan_predicate_structure_and_edge_attribute_operations(impor
     assert ops[("update", "property")].fields == {"max_per_target": 3}
     weight = ops[("create", "attribute")].fields
     assert (weight["identifier"], weight["datatype"]) == ("weight", "number")
-    assert weight["property_definition_id"] == repo.get_property_definition_by_identifier(
-        "house_activity_requires_resource"
-    ).id
+    assert (
+        weight["property_definition_id"]
+        == repo.get_property_definition_by_identifier("house_activity_requires_resource").id
+    )
 
 
 def test_a_v0_bundle_with_a_new_predicate_plans_it(importer, repo):
@@ -113,7 +114,13 @@ def _kit_export_with_new_edge(importer, repo, attributes):
     load_bundle(importer, _kit_bundle())
     exported = BundleExporter(repo).export(_taxonomy_id(repo, "house"))
     exported["individuals"].append(
-        {"id": "nails", "classes": ["house_resource"], "title": "Nails", "description": None, "data": {}}
+        {
+            "id": "nails",
+            "classes": ["house_resource"],
+            "title": "Nails",
+            "description": None,
+            "data": {},
+        }
     )
     exported["relationships"].append(
         {
@@ -164,7 +171,9 @@ def test_a_v1_edge_retype_applies_before_the_relationship_using_it(importer, rep
 def test_a_v0_import_leaves_a_class_attribute_default_alone(importer, service, repo):
     load_bundle(importer, copy.deepcopy(BUNDLE))
     [estimate] = [
-        a for a in repo.list_attribute_definitions(limit=None) if a.identifier == "house_estimate_minutes"
+        a
+        for a in repo.list_attribute_definitions(limit=None)
+        if a.identifier == "house_estimate_minutes"
     ]
     service.update_attribute_definition(estimate.id, default_value="15")
 
@@ -175,9 +184,27 @@ def test_v1_defaults_are_typed_json(importer, repo, authored):
     exported = BundleExporter(repo).export(authored["taxonomy"].id)
     bed = by_key(exported["classes"], "identifier", "garden_bed")
     bed["attributes"] += [
-        {"identifier": "g_int", "title": "Int", "datatype": "integer", "description": None, "default": 5},
-        {"identifier": "g_flag", "title": "Flag", "datatype": "boolean", "description": None, "default": True},
-        {"identifier": "g_text", "title": "Text", "datatype": "string", "description": None, "default": "x"},
+        {
+            "identifier": "g_int",
+            "title": "Int",
+            "datatype": "integer",
+            "description": None,
+            "default": 5,
+        },
+        {
+            "identifier": "g_flag",
+            "title": "Flag",
+            "datatype": "boolean",
+            "description": None,
+            "default": True,
+        },
+        {
+            "identifier": "g_text",
+            "title": "Text",
+            "datatype": "string",
+            "description": None,
+            "default": "x",
+        },
     ]
 
     load_bundle(importer, exported)
@@ -197,7 +224,13 @@ def test_a_list_default_is_refused_by_name(repo, authored):
     exported = BundleExporter(repo).export(authored["taxonomy"].id)
     bed = by_key(exported["classes"], "identifier", "garden_bed")
     bed["attributes"].append(
-        {"identifier": "g_list", "title": "List", "datatype": "string", "description": None, "default": [1]}
+        {
+            "identifier": "g_list",
+            "title": "List",
+            "datatype": "string",
+            "description": None,
+            "default": [1],
+        }
     )
 
     with pytest.raises(BundleError, match="g_list"):

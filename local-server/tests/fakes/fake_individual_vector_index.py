@@ -46,9 +46,7 @@ class FakeIndividualVectorIndex(IndividualVectorIndex):
         if self._repo is not None:
             existing_entity = self._repo.get_individual(individual_id)
             class_ids = list(existing_entity.class_ids) if existing_entity else []
-            self._datasets[individual_id] = (
-                existing_entity.dataset_id if existing_entity else None
-            )
+            self._datasets[individual_id] = existing_entity.dataset_id if existing_entity else None
         else:
             existing = self._individuals.get(individual_id)
             class_ids = existing[1] if existing else []

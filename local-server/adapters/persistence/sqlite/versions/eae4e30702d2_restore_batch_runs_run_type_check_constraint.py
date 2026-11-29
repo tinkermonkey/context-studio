@@ -112,7 +112,9 @@ def upgrade() -> None:
         .all()
     )
     if invalid:
-        raise RuntimeError(f"batch_runs contains run_type values not allowed by the model: {invalid}")
+        raise RuntimeError(
+            f"batch_runs contains run_type values not allowed by the model: {invalid}"
+        )
 
     _rebuild_batch_runs([RUN_TYPE_CHECK, BATCH_ID_FK])
 

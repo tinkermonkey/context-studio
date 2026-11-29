@@ -7,7 +7,13 @@ Uses add_browser_guards, the same wiring app.py installs, on a small app.
 import os
 import sys
 
-sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))))
+sys.path.append(
+    os.path.dirname(
+        os.path.dirname(
+            os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        )
+    )
+)
 
 import pytest
 from fastapi import FastAPI, WebSocket
@@ -155,13 +161,19 @@ class TestHostHeader:
     """On a loopback server, a non-local Host header (DNS rebinding) is refused."""
 
     def test_rebinding_host_is_refused_even_as_same_origin(self) -> None:
-        client, applied = _client(ServerConfig(host="127.0.0.1"), base_url="http://evil.example:8000")
-        response = client.post("/api/v1/things/apply", headers={"Origin": "http://evil.example:8000"})
+        client, applied = _client(
+            ServerConfig(host="127.0.0.1"), base_url="http://evil.example:8000"
+        )
+        response = client.post(
+            "/api/v1/things/apply", headers={"Origin": "http://evil.example:8000"}
+        )
         assert response.status_code == 403
         assert applied == []
         assert client.get("/api/v1/things").status_code == 403
 
-    @pytest.mark.parametrize("host", ["localhost:8000", "127.0.0.1:8000", "[::1]:8000", "localhost"])
+    @pytest.mark.parametrize(
+        "host", ["localhost:8000", "127.0.0.1:8000", "[::1]:8000", "localhost"]
+    )
     def test_loopback_hosts_pass(self, host: str) -> None:
         client, _ = _client(ServerConfig(host="127.0.0.1"))
         assert client.get("/api/v1/things", headers={"Host": host}).status_code == 200

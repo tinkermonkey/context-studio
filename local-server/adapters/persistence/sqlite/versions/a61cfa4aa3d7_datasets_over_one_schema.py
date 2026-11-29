@@ -17,16 +17,16 @@ Revises: 7512875103f3
 Create Date: 2026-11-09 19:10:01.587570
 
 """
+
 import uuid
 from datetime import datetime, timezone
 
 import sqlalchemy as sa
 from alembic import op
 
-
 # revision identifiers, used by Alembic.
-revision = 'a61cfa4aa3d7'
-down_revision = '7512875103f3'
+revision = "a61cfa4aa3d7"
+down_revision = "7512875103f3"
 branch_labels = None
 depends_on = None
 
@@ -96,72 +96,75 @@ def _backfill_default_datasets() -> None:
 
 def upgrade() -> None:
     # The old table never held rows: the feature only flipped a flag.
-    op.drop_index(op.f('ix_datasets_is_active'), table_name='datasets')
-    op.drop_index(op.f('ix_datasets_title'), table_name='datasets')
-    op.drop_table('datasets')
+    op.drop_index(op.f("ix_datasets_is_active"), table_name="datasets")
+    op.drop_index(op.f("ix_datasets_title"), table_name="datasets")
+    op.drop_table("datasets")
     op.create_table(
-        'datasets',
-        sa.Column('id', sa.String(length=36), nullable=False),
-        sa.Column('taxonomy_id', sa.String(length=36), nullable=False),
-        sa.Column('identifier', sa.String(length=255), nullable=False),
-        sa.Column('title', sa.String(length=255), nullable=False),
-        sa.Column('yields_to_schema', sa.Boolean(), server_default=sa.text('0'), nullable=False),
-        sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
-        sa.Column('last_modified', sa.DateTime(timezone=True), nullable=False),
+        "datasets",
+        sa.Column("id", sa.String(length=36), nullable=False),
+        sa.Column("taxonomy_id", sa.String(length=36), nullable=False),
+        sa.Column("identifier", sa.String(length=255), nullable=False),
+        sa.Column("title", sa.String(length=255), nullable=False),
+        sa.Column("yields_to_schema", sa.Boolean(), server_default=sa.text("0"), nullable=False),
+        sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),
+        sa.Column("last_modified", sa.DateTime(timezone=True), nullable=False),
         sa.ForeignKeyConstraint(
-            ['taxonomy_id'], ['ontology_entities.id'],
-            name='fk_datasets_taxonomy_id', ondelete='CASCADE',
+            ["taxonomy_id"],
+            ["ontology_entities.id"],
+            name="fk_datasets_taxonomy_id",
+            ondelete="CASCADE",
         ),
-        sa.PrimaryKeyConstraint('id'),
-        sa.UniqueConstraint('taxonomy_id', 'identifier', name='uk_dataset_taxonomy_identifier'),
+        sa.PrimaryKeyConstraint("id"),
+        sa.UniqueConstraint("taxonomy_id", "identifier", name="uk_dataset_taxonomy_identifier"),
     )
-    op.create_index(op.f('ix_datasets_taxonomy_id'), 'datasets', ['taxonomy_id'], unique=False)
+    op.create_index(op.f("ix_datasets_taxonomy_id"), "datasets", ["taxonomy_id"], unique=False)
 
-    with op.batch_alter_table('ontology_entities', schema=None) as batch_op:
-        batch_op.add_column(sa.Column('dataset_id', sa.String(length=36), nullable=True))
-        batch_op.create_index(
-            op.f('ix_ontology_entities_dataset_id'), ['dataset_id'], unique=False
-        )
+    with op.batch_alter_table("ontology_entities", schema=None) as batch_op:
+        batch_op.add_column(sa.Column("dataset_id", sa.String(length=36), nullable=True))
+        batch_op.create_index(op.f("ix_ontology_entities_dataset_id"), ["dataset_id"], unique=False)
         batch_op.create_foreign_key(
-            'fk_ontology_entities_dataset_id', 'datasets',
-            ['dataset_id'], ['id'], ondelete='CASCADE',
+            "fk_ontology_entities_dataset_id",
+            "datasets",
+            ["dataset_id"],
+            ["id"],
+            ondelete="CASCADE",
         )
 
     _backfill_default_datasets()
 
-    with op.batch_alter_table('ontology_entities', schema=None) as batch_op:
+    with op.batch_alter_table("ontology_entities", schema=None) as batch_op:
         batch_op.create_check_constraint(
-            'check_individual_dataset',
+            "check_individual_dataset",
             "node_type != 'individual' OR dataset_id IS NOT NULL",
         )
 
 
 def downgrade() -> None:
-    with op.batch_alter_table('ontology_entities', schema=None) as batch_op:
-        batch_op.drop_constraint('check_individual_dataset', type_='check')
-        batch_op.drop_constraint('fk_ontology_entities_dataset_id', type_='foreignkey')
-        batch_op.drop_index(op.f('ix_ontology_entities_dataset_id'))
-        batch_op.drop_column('dataset_id')
+    with op.batch_alter_table("ontology_entities", schema=None) as batch_op:
+        batch_op.drop_constraint("check_individual_dataset", type_="check")
+        batch_op.drop_constraint("fk_ontology_entities_dataset_id", type_="foreignkey")
+        batch_op.drop_index(op.f("ix_ontology_entities_dataset_id"))
+        batch_op.drop_column("dataset_id")
 
-    op.drop_index(op.f('ix_datasets_taxonomy_id'), table_name='datasets')
-    op.drop_table('datasets')
+    op.drop_index(op.f("ix_datasets_taxonomy_id"), table_name="datasets")
+    op.drop_table("datasets")
     op.create_table(
-        'datasets',
-        sa.Column('id', sa.String(length=36), nullable=False),
-        sa.Column('title', sa.String(length=255), nullable=False),
-        sa.Column('filename', sa.String(length=255), nullable=False),
-        sa.Column('description', sa.Text(), nullable=True),
-        sa.Column('created_at', sa.DateTime(timezone=True), nullable=False),
-        sa.Column('last_accessed', sa.DateTime(timezone=True), nullable=True),
-        sa.Column('schema_version', sa.String(length=20), nullable=False),
-        sa.Column('layers_count', sa.Integer(), nullable=False),
-        sa.Column('domains_count', sa.Integer(), nullable=False),
-        sa.Column('terms_count', sa.Integer(), nullable=False),
-        sa.Column('relationships_count', sa.Integer(), nullable=False),
-        sa.Column('individuals_count', sa.Integer(), nullable=False),
-        sa.Column('is_active', sa.Boolean(), nullable=False),
-        sa.Column('version', sa.Integer(), nullable=False),
-        sa.PrimaryKeyConstraint('id'),
+        "datasets",
+        sa.Column("id", sa.String(length=36), nullable=False),
+        sa.Column("title", sa.String(length=255), nullable=False),
+        sa.Column("filename", sa.String(length=255), nullable=False),
+        sa.Column("description", sa.Text(), nullable=True),
+        sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),
+        sa.Column("last_accessed", sa.DateTime(timezone=True), nullable=True),
+        sa.Column("schema_version", sa.String(length=20), nullable=False),
+        sa.Column("layers_count", sa.Integer(), nullable=False),
+        sa.Column("domains_count", sa.Integer(), nullable=False),
+        sa.Column("terms_count", sa.Integer(), nullable=False),
+        sa.Column("relationships_count", sa.Integer(), nullable=False),
+        sa.Column("individuals_count", sa.Integer(), nullable=False),
+        sa.Column("is_active", sa.Boolean(), nullable=False),
+        sa.Column("version", sa.Integer(), nullable=False),
+        sa.PrimaryKeyConstraint("id"),
     )
-    op.create_index(op.f('ix_datasets_is_active'), 'datasets', ['is_active'], unique=False)
-    op.create_index(op.f('ix_datasets_title'), 'datasets', ['title'], unique=False)
+    op.create_index(op.f("ix_datasets_is_active"), "datasets", ["is_active"], unique=False)
+    op.create_index(op.f("ix_datasets_title"), "datasets", ["title"], unique=False)

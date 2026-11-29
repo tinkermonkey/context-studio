@@ -170,7 +170,6 @@ class TestTaxonomyCRUD:
         assert updated.title == "Updated Biology"
         assert updated.version == old_version + 1
 
-
     def test_taxonomy_vision_persists(self, repo, sample_taxonomy):
         """The vision column is written, read back and cleared."""
         sample_taxonomy.vision = "# Vision\n\nFirst."
@@ -493,7 +492,8 @@ class TestIndividualCRUD:
         # Create individual with single class
         save_in_dataset(repo, Individual(id="ind-1", class_ids=[sample_class.id], title="I1"))
         # Create individual with multiple classes including sample_class
-        save_in_dataset(repo, Individual(id="ind-2", class_ids=[sample_class.id, class2.id], title="I2")
+        save_in_dataset(
+            repo, Individual(id="ind-2", class_ids=[sample_class.id, class2.id], title="I2")
         )
         # Create individual with only class2
         save_in_dataset(repo, Individual(id="ind-3", class_ids=[class2.id], title="I3"))
@@ -959,9 +959,11 @@ def test_new_entities_keep_a_given_created_at(
                 created_at=ORIGINAL_CREATED_AT,
             )
         ),
-        "individual": save_in_dataset(repo, Individual(
+        "individual": save_in_dataset(
+            repo,
+            Individual(
                 id="ind-2", class_ids=[sample_class.id], title="I2", created_at=ORIGINAL_CREATED_AT
-            )
+            ),
         ),
         "property": repo.save_property_definition(
             PropertyDefinition(

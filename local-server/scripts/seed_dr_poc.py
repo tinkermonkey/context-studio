@@ -54,7 +54,9 @@ EMBEDDING_MODEL = "all-MiniLM-L12-v2"
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawTextHelpFormatter
+    )
     parser.add_argument(
         "--db-dir",
         type=Path,
@@ -156,7 +158,9 @@ def main() -> int:
     imported_individuals = sum(
         c.individuals_created + c.individuals_updated + c.individuals_unchanged for c in layers
     )
-    imported_relationships = sum(c.relationships_created + c.relationships_unchanged for c in layers)
+    imported_relationships = sum(
+        c.relationships_created + c.relationships_unchanged for c in layers
+    )
     source_elements = imported_individuals + sum(c.individuals_skipped for c in layers)
     source_relationships = imported_relationships + sum(c.relationships_skipped for c in layers)
 

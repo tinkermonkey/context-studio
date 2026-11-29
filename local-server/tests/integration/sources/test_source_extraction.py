@@ -411,9 +411,8 @@ class TestExtractRoute:
             "schema-extraction-default",
         )
         assert another_implementations.status_code == 422
-        assert (
-            "is a configuration of the open_v1 implementation"
-            in (another_implementations.json()["detail"])
+        assert "is a configuration of the open_v1 implementation" in (
+            another_implementations.json()["detail"]
         )
         assert cannot_extract.status_code == 422
         assert "can extract a source (one of: default)" in cannot_extract.json()["detail"]

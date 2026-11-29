@@ -72,7 +72,9 @@ def large_ontology(ontology_repo):
         for i in range(CLASS_COUNT)
     ]
     individuals = [
-        save_in_dataset(ontology_repo, Individual(id=str(uuid.uuid4()), class_ids=[classes[0].id], title=f"Ind {i:03d}")
+        save_in_dataset(
+            ontology_repo,
+            Individual(id=str(uuid.uuid4()), class_ids=[classes[0].id], title=f"Ind {i:03d}"),
         )
         for i in range(INDIVIDUAL_COUNT)
     ]
