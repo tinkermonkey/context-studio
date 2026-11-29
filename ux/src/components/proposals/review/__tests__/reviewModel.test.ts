@@ -19,6 +19,8 @@ import {
   reasonLabel,
   relationshipsOf,
   RECENT_CLASSES,
+  applyFailureNote,
+  applyFailures,
   forgetPick,
   rememberPick,
   reviewSourceId,
@@ -299,5 +301,42 @@ describe("classes and reasons", () => {
     expect(formatDuration(0)).toBe("0:00");
     expect(formatDuration(65_400)).toBe("1:05");
     expect(formatDuration(3_725_000)).toBe("62:05");
+  });
+});
+
+describe("relationships that will fail at apply", () => {
+  const relationship = (id: string, overrides: Partial<ProposedOperation> = {}) =>
+    createProposedOperation({
+      id,
+      op: "create",
+      kind: "relationship",
+      target_id: null,
+      fields: { property_definition_id: "prop-1", source_id: "$a", target_id: "$b" },
+      ...overrides,
+    });
+
+  it("lists an awaiting relationship with a rejected end, or ends that don't fit its type", () => {
+    const operations = [
+      element("a"),
+      element("b", { status: "rejected" }),
+      relationship("r-rejected"),
+      relationship("r-misfit", {
+        fields: { property_definition_id: "prop-1", source_id: "$a", target_id: "ext-1" },
+        domain_range_mismatch: "target is Tag, not Property",
+      }),
+      relationship("r-fine", {
+        fields: { property_definition_id: "prop-1", source_id: "$a", target_id: "ext-1" },
+      }),
+      relationship("r-decided", { status: "applied", domain_range_mismatch: "target is Tag" }),
+    ];
+    const failures = applyFailures(operations);
+    expect([...failures]).toEqual([
+      ["r-rejected", "end_rejected"],
+      ["r-misfit", "misfit"],
+    ]);
+    expect(applyFailureNote([operations[2], operations[3]], failures)).toBe(
+      "2 would fail at apply (1 with a rejected end, 1 that doesn't fit its type): left for you to reject or correct.",
+    );
+    expect(applyFailureNote([], failures)).toBeUndefined();
   });
 });

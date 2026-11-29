@@ -30,6 +30,7 @@ import {
   noPassageHeldIds,
   noPassageHeldNote,
 } from "./sourceModel";
+import { applyFailureNote, applyFailures } from "./review/reviewModel";
 import { keptNote } from "./tieredModel";
 
 export type Edits = Record<string, Record<string, unknown>>;
@@ -108,6 +109,8 @@ export function bulkSummary(
   nearMatches: ProposedOperation[] = [],
   /** Operations without a passage (and what names them) held back to accept one by one. */
   noPassage: ProposedOperation[] = [],
+  /** What was skipped because it would fail at apply (applyFailureNote). */
+  wouldFail?: string,
 ): ["success" | "info", string, string | undefined] {
   const sentIds = new Set(sent);
   const outcomes = (after?.operations ?? []).filter((o) => sentIds.has(o.id));
@@ -125,6 +128,7 @@ export function bulkSummary(
     stale > 0 && `${plural(stale, "stale operation")} left for Apply anyway.`,
     nearMatchHeldNote(nearMatches),
     noPassageHeldNote(noPassage),
+    wouldFail,
   ].filter(Boolean);
   return [failed > 0 || sent.length === 0 ? "info" : "success", title, left.join(" ") || undefined];
 }
@@ -326,11 +330,18 @@ export function useProposalActions(proposal: ChangeProposal | undefined) {
     const held = nearMatchHeldIds(proposal.operations);
     // Nothing shows where an operation without a passage came from: accepted one by one.
     const unplaced = noPassageHeldIds(proposal.operations);
-    const chosen = operationIds.filter((opId) => !held.has(opId) && !unplaced.has(opId));
+    // A relationship with a rejected end, or ends that don't fit its type, would fail at apply.
+    const failures = applyFailures(proposal.operations);
+    const chosen = operationIds.filter(
+      (opId) => !held.has(opId) && !unplaced.has(opId) && !failures.has(opId),
+    );
     const asked = (o: ProposedOperation) => operationIds.includes(o.id);
     const nearMatches = proposal.operations.filter((o) => held.has(o.id) && asked(o));
     const noPassage = proposal.operations.filter(
       (o) => unplaced.has(o.id) && !held.has(o.id) && asked(o),
+    );
+    const failing = proposal.operations.filter(
+      (o) => failures.has(o.id) && !held.has(o.id) && !unplaced.has(o.id) && asked(o),
     );
     const { unblocked, blocked } = splitBlocked(proposal.operations, chosen);
     const { fresh, stale } = splitStale(proposal.operations, unblocked);
@@ -340,7 +351,15 @@ export function useProposalActions(proposal: ChangeProposal | undefined) {
       if (outcome.error || outcome.cancelled) return; // send says why
     }
     toast(
-      ...bulkSummary(fresh, blocked.length, stale.length, outcome.proposal, nearMatches, noPassage),
+      ...bulkSummary(
+        fresh,
+        blocked.length,
+        stale.length,
+        outcome.proposal,
+        nearMatches,
+        noPassage,
+        applyFailureNote(failing, failures),
+      ),
     );
   };
 
