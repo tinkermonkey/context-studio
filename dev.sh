@@ -4,6 +4,10 @@
 # Usage: ./dev.sh [--migrate]
 #   --migrate   upgrade local.db and operations.db to head before starting
 #
+# Needs curl and lsof (plain ./dev.sh); a worktree instance needs git, curl,
+# and sqlite3 for --from-workspace. A missing tool stops it before it does
+# anything, with a line naming the tool and how to install it.
+#
 # The back end runs from local-server/ so it reads local-server/config.json
 # and local-server/.env. Ctrl-C stops both servers.
 #
@@ -34,6 +38,30 @@ FRONTEND_PORT=3100
 HEALTH_URL="http://127.0.0.1:$BACKEND_PORT/api/v1/admin/health"
 
 fail() { echo "error: $*" >&2; exit 1; }
+
+# Stop with one line naming every missing external tool and how to install it.
+require_tools() {
+  local tool missing=() hints=()
+  for tool in "$@"; do
+    command -v "$tool" >/dev/null 2>&1 && continue
+    missing+=("$tool")
+    case "$tool" in
+      sqlite3) hints+=("sqlite3: apt install sqlite3 | brew install sqlite") ;;
+      lsof) hints+=("lsof: apt install lsof | brew install lsof") ;;
+      curl) hints+=("curl: apt install curl | brew install curl") ;;
+      git) hints+=("git: apt install git | brew install git") ;;
+      python3) hints+=("python3: apt install python3 python3-venv | brew install python") ;;
+      npm) hints+=("npm: install Node.js from https://nodejs.org or brew install node") ;;
+      *) hints+=("$tool") ;;
+    esac
+  done
+  if [[ ${#missing[@]} -gt 0 ]]; then
+    local list="${missing[0]}" hint_list="${hints[0]}" i
+    for ((i = 1; i < ${#missing[@]}; i++)); do list+=", ${missing[i]}"; hint_list+="; ${hints[i]}"; done
+    fail "missing ${list}; install: ${hint_list}"
+  fi
+}
+
 usage() { awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"; }
 
 migrate=false
@@ -354,8 +382,6 @@ worktree_start() {
   fi
   choose_ports
   [[ "$QA_BACKEND_PORT" != 8000 && "$QA_FRONTEND_PORT" != 3100 ]] || fail "refusing the main ports 8000/3100"
-  command -v sqlite3 >/dev/null || fail "sqlite3 is not installed"
-
   setup_links
   [[ -x "$UX_DIR/node_modules/.bin/vite" ]] || fail "ux/node_modules has no vite"
 
@@ -388,7 +414,9 @@ worktree_restart_backend() {
 
 # Stop the servers and remove the instance's data (everything in .qa-instance/
 # except the record of the links). The links stay: tests need them.
+# With "quiet", it does not mention the links (--teardown removes them next).
 worktree_stop() {
+  local quiet="${1:-}"
   if [[ ! -d "$STATE_DIR" ]]; then
     echo "No QA instance or links in this worktree."
     return 0
@@ -398,7 +426,9 @@ worktree_stop() {
   stop_server BACKEND_PID app.py
   find "$STATE_DIR" -mindepth 1 -maxdepth 1 ! -name links -exec rm -rf {} +
   echo "    removed .qa-instance/ data (database copies, config, logs)"
-  if [[ -f "$LINKS_FILE" ]]; then
+  if [[ "$quiet" == quiet ]]; then
+    return 0
+  elif [[ -f "$LINKS_FILE" ]]; then
     echo "    kept the links (venv, .env, node_modules); ./dev.sh --worktree --teardown removes them"
   else
     rmdir "$STATE_DIR"
@@ -407,7 +437,7 @@ worktree_stop() {
 
 # --stop, then remove the links this command made and the rest of .qa-instance/.
 worktree_teardown() {
-  worktree_stop
+  worktree_stop quiet
   [[ -d "$STATE_DIR" ]] || return 0
   echo "==> Removing the links"
   remove_links
@@ -419,7 +449,22 @@ if $worktree; then
   if [[ "$action" != start ]] && { $from_workspace || [[ -n "$port_offset" ]]; }; then
     fail "--from-workspace and --port-offset apply only when starting an instance"
   fi
+  require_tools git
   require_worktree
+  case "$action" in
+    start|setup|restart-backend) require_tools curl ;;
+  esac
+  case "$action" in
+    start|setup)
+      # The tools setup_links falls back on when the main checkout has nothing to link.
+      [[ -e "$SERVER_DIR/.venv" || -e "$MAIN/local-server/.venv" ]] || require_tools python3
+      if [[ ! -e "$UX_DIR/node_modules" ]] \
+        && ! { [[ -d "$MAIN/ux/node_modules" ]] && cmp -s "$UX_DIR/package-lock.json" "$MAIN/ux/package-lock.json"; }; then
+        require_tools npm
+      fi
+      ;;
+  esac
+  if [[ "$action" == start ]] && $from_workspace; then require_tools sqlite3; fi
   case "$action" in
     start) worktree_start ;;
     setup) setup_links; echo "==> Linked. Run ./dev.sh --worktree --teardown to remove the links." ;;
@@ -434,6 +479,7 @@ fi
 # Main servers (8000/3100)
 # ---------------------------------------------------------------------------
 
+require_tools curl lsof
 [[ -x "$SERVER_DIR/.venv/bin/python" ]] || fail "missing local-server/.venv — run: cd local-server && python -m venv .venv && .venv/bin/pip install -r requirements.txt"
 [[ -f "$SERVER_DIR/config.json" ]] || fail "missing local-server/config.json"
 [[ -x "$UX_DIR/node_modules/.bin/vite" ]] || fail "missing ux/node_modules — run: cd ux && npm install"
