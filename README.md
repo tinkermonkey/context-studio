@@ -15,7 +15,7 @@ You need Python 3.14, Node.js 24, and an API key for Anthropic, OpenAI or OpenRo
    ```bash
    cd local-server
    python -m venv .venv
-   .venv/bin/pip install -r requirements.txt
+   .venv/bin/pip install -r requirements.txt -r requirements-dev.txt
    cp config.example.json config.json
    ```
 
