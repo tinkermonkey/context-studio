@@ -1,0 +1,46 @@
+id: changeset-1795949632658-xdevgz58s
+name: advocates
+description: |-
+  Advocates: reusable persona agents, each speaking for one constituent, assigned to taxonomies as a panel, give opinions on a change proposal's operations when a person or an agent asks. Opinions change nothing; people decide, and agents use them to amend.
+
+  **In scope**
+  - `Advocate` (name, constituent, perspective, optional `configuration_ref`) and the per-taxonomy panel, in a new `domain/advocacy/` context stored in local.db
+  - `AdvocateOpinion` per operation and advocate (support, oppose, concern, no view; rationale; cited entity ids; a suggested change as text), stale once its operation is amended
+  - An `advocate_review` pipeline type that briefs each advocate with the proposal, an evidence pack and the schema neighbourhood per operation; taxonomy lookup tools follow
+  - REST, MCP and chat tools to manage advocates, ask the panel and read opinions; an Advocates page, panel assignment and opinions in the proposal review surface
+
+  **Done when** a person or an MCP agent can ask a taxonomy's panel about a proposal and read every advocate's opinion per operation, in the review surface and over MCP, with stale opinions marked.
+created: 2026-11-29T10:53:52.708Z
+modified: 2026-11-29T10:56:33.570Z
+status: staged
+baseSnapshot: v2:sha256:5ca27d72da67b6b80a2a2f8aeaf6b38392027360f732260ff495456187d18c28
+origin:
+  kind: cli
+purpose: plan
+stats:
+  additions: 61
+  modifications: 0
+  deletions: 0
+lastSequence: 62
+unstaged:
+  - sequence: 17
+    removedAt: 22
+    change:
+      type: add
+      elementId: application.applicationcomponent.sq-lite-advocate-repository
+      layerName: application
+      after:
+        id: bc987e39-00fe-4dd6-9402-709eabea58bd
+        path: application.applicationcomponent.sq-lite-advocate-repository
+        spec_node_id: application.applicationcomponent
+        type: applicationcomponent
+        layer_id: application
+        name: SQLite Advocate Repository
+        description: Stores advocates, taxonomy panels and opinions in local.db.
+        attributes:
+          type: internal
+        metadata:
+          created_at: 2026-11-29T10:54:53.296Z
+          updated_at: 2026-11-29T10:54:53.296Z
+          version: 1
+      timestamp: 2026-11-29T10:54:53.332Z
