@@ -16,6 +16,7 @@ from domain.mapping.entities import Mapping, MappingRule
 from domain.mapping.exceptions import DuplicateMappingError, MappingNotFoundError
 from domain.mapping.value_objects import Curation
 from domain.ontology.entities import Taxonomy
+from domain.ontology.exceptions import EntityInUseError
 from tests.unit.domain.mapping import c4_rules
 
 
@@ -173,8 +174,8 @@ def test_deleting_a_mapping_deletes_its_rules(repo, mapping):
     assert repo.mappings_referencing("c4.person") == []
 
 
-def test_deleting_a_taxonomy_deletes_its_mappings(repo, mapping, session_factory):
+def test_a_mapped_taxonomy_cannot_be_deleted(repo, mapping, session_factory):
     _save_all(repo)
-    SQLiteOntologyRepository(session_factory).delete_taxonomy("c4")
-    assert repo.get_mapping("m1") is None
-    assert repo.rules_referencing("security.actor") == []
+    with pytest.raises(EntityInUseError, match="mapping"):
+        SQLiteOntologyRepository(session_factory).delete_taxonomy("c4")
+    assert repo.get_mapping("m1") is not None
