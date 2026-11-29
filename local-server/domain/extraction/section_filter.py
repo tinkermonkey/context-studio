@@ -71,6 +71,10 @@ HEADING_HITS = 3
 MAX_HEADING_CHARS = 80
 MAX_HEADING_WORDS = 10
 PREVIEW_CHARS = 80
+# A text this long with fewer headings than this is one the skip can't see
+# the sections of (a 133-page manual came in with none, #1680)
+BLIND_MIN_CHARS = 20_000
+BLIND_MAX_HEADINGS = 2
 
 _WORD = re.compile(r"[^\W\d_]+")
 _LINE = re.compile(r"[^\n]*\n?")
@@ -372,4 +376,21 @@ def skip_note(sections: Sequence[SkippedSection]) -> str:
     return (
         f"Skipped {len(sections)} {noun} as boilerplate or another language ({counts});"
         f" set {SKIP_INPUT} to false to extract them"
+    )
+
+
+def sections_unseen_note(text: str, heading_count: int) -> str | None:
+    """
+    A run warning when the text is long and has no or very few headings, so
+    the skip splits it only at page starts, blank lines and heading-like lines
+    and can miss other-language copies and boilerplate; None otherwise.
+    """
+    count = heading_count
+    if len(text) < BLIND_MIN_CHARS or count > BLIND_MAX_HEADINGS:
+        return None
+    found = "no headings" if count == 0 else f"only {count} heading{'s' if count > 1 else ''}"
+    return (
+        f"The source has {found} detected, so the boilerplate skip could not see its sections;"
+        " other-language copies and warranty, safety, legal or contact text may be extracted."
+        " Check the text and select its pages to leave them out"
     )

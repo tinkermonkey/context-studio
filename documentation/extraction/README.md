@@ -150,7 +150,7 @@ Stop doing: drawing conclusions from single recordings or differences under the 
 
 Found in [Gate D](experiments/2026-11-21-gate-d-real-documents.md) (2026-11-21):
 
-- **A PDF with no detected headings defeats the boilerplate skip.** The refrigerator manual came in with none, so its French and Spanish copies and its warranty would have been extracted. Only 3 safety sections were skipped, and nothing warned about it. A page range chosen by hand worked around it.
+- **A PDF with no detected headings defeats the boilerplate skip.** The refrigerator manual came in with none, so its French and Spanish copies and its warranty would have been extracted; a page range chosen by hand worked around it. A run now warns when a long source (20,000 characters or more) has fewer than 3 detected headings: the warning is in the run's `warnings` (schema extraction: `text_ingestion` parse warnings) and in the log (#1680). The skip itself still can't see those sections; detecting the language of a page or paragraph block is #1791.
 - **A run doesn't record its cost.** It keeps one total token count with no split into input, cache and output, so spend can only be bounded. This is the run-cost item of #1573.
 
 ## Where things live
