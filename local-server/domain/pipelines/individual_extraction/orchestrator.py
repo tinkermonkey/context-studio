@@ -49,6 +49,7 @@ from domain.extraction.section_filter import (
     SkippedSection,
     skip_note,
     skip_summary,
+    sections_unseen_note,
     skipped_sections,
 )
 from domain.pipelines.entities import PipelineRunStatus
@@ -288,6 +289,14 @@ class IndividualExtractionOrchestrator(PipelineOrchestrator):
                 if skipped:
                     warnings = [skip_note(skipped), *warnings]
                     outcome_keys = {**outcome_keys, **skip_summary(skipped, text, page_starts)}
+                unseen = (
+                    sections_unseen_note(text, len(headings))
+                    if _skip_boilerplate(state.input_data)
+                    else None
+                )
+                if unseen:
+                    _logger.warning(f"Run {state.run_id}: {unseen}")
+                    warnings = [*warnings, unseen]
                 if self._proposer is not None and state.input_data.get("source_id"):
                     try:
                         outcome = self._proposer.propose_individuals(

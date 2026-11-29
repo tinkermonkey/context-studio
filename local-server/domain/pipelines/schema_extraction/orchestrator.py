@@ -47,6 +47,7 @@ from domain.extraction.section_filter import (
     SkippedSection,
     skip_note,
     skip_summary,
+    sections_unseen_note,
     skipped_sections,
 )
 from domain.extraction.span_resolution import find_all_spans, resolve_span
@@ -336,6 +337,16 @@ def _readable_text(text: str, input_data: dict[str, Any]) -> tuple[str, list[Ski
     return "".join(parts), skipped
 
 
+def _sections_unseen(text: str, input_data: dict[str, Any]) -> str | None:
+    """The warning that the skip can't see a source's sections, when it applies."""
+    if input_data.get(SKIP_INPUT, True) is not True:
+        return None
+    if not any(input_data.get(key) is not None for key in _SOURCE_KEYS):
+        return None
+    headings = [h for h in input_data.get("headings") or [] if isinstance(h, dict)]
+    return sections_unseen_note(text, len(headings))
+
+
 @dataclass
 class CandidateClass:
     """
@@ -562,6 +573,9 @@ class SchemaExtractionOrchestrator(PipelineOrchestrator):
             )
 
         page_starts = schema_state.input_data.get("page_starts") or []
+        unseen = _sections_unseen(whole_text, schema_state.input_data)
+        if unseen:
+            _logger.warning(f"Run {schema_state.run_id}: {unseen}")
         schema_state = replace(
             schema_state,
             source_text=source_text,
@@ -569,6 +583,7 @@ class SchemaExtractionOrchestrator(PipelineOrchestrator):
             parse_warnings=[
                 *schema_state.parse_warnings,
                 *([{"stage": "text_ingestion", "error": skip_note(skipped)}] if skipped else []),
+                *([{"stage": "text_ingestion", "error": unseen}] if unseen else []),
             ],
             current_status=PipelineRunStatus.RUNNING,
         )

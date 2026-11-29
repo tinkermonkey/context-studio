@@ -967,6 +967,28 @@ class TestSkipBoilerplate:
             input_data=self._input(**extra),
         )
 
+    async def test_a_long_source_with_no_headings_warns_the_skip_cannot_see_sections(
+        self, orchestrator
+    ):
+        long_text = " ".join([_ENGLISH] * 200)
+        state = await orchestrator.execute(
+            self._state(source_id="src-1", documents=[long_text], page_starts=[0], headings=[])
+        )
+
+        errors = [w["error"] for w in state.parse_warnings]
+        assert any("no headings detected" in e for e in errors)
+
+    async def test_a_long_source_with_headings_has_no_such_warning(self, orchestrator):
+        long_text = " ".join([_ENGLISH] * 200)
+        headings = [{"start": i * 50, "title": f"H{i}", "level": 1} for i in range(3)]
+        state = await orchestrator.execute(
+            self._state(
+                source_id="src-1", documents=[long_text], page_starts=[0], headings=headings
+            )
+        )
+
+        assert not any("could not see" in w["error"] for w in state.parse_warnings)
+
     async def test_skipped_sections_are_blanked_and_reported(self, orchestrator):
         state = await orchestrator.execute(self._state(source_id="src-1"))
 

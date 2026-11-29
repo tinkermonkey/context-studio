@@ -783,6 +783,36 @@ class TestSkipBoilerplate:
         assert "Support se fixe" in read and "Moen warrants" in read
         assert "skipped_sections" not in state.result
 
+    async def test_a_long_source_with_no_headings_warns_the_skip_cannot_see_sections(self):
+        extraction = _FakeExtraction()
+        text = _long_text(400)
+
+        state = await _orchestrator(extraction).execute(
+            _state(text=text, source_id="src-1", headings=[])
+        )
+
+        assert "no headings detected" in state.result["warnings"][-1]
+
+    async def test_a_long_source_with_headings_has_no_such_warning(self):
+        extraction = _FakeExtraction()
+        text = _long_text(400)
+        headings = [{"start": i * 100, "title": f"H{i}", "level": 1} for i in range(3)]
+
+        state = await _orchestrator(extraction).execute(
+            _state(text=text, source_id="src-1", headings=headings)
+        )
+
+        assert not any("could not see" in w for w in state.result["warnings"])
+
+    async def test_no_such_warning_when_skipping_is_off(self):
+        extraction = _FakeExtraction()
+
+        state = await _orchestrator(extraction).execute(
+            _state(text=_long_text(400), source_id="src-1", skip_boilerplate=False)
+        )
+
+        assert not any("could not see" in w for w in state.result["warnings"])
+
     async def test_pasted_text_is_never_filtered(self):
         extraction = _FakeExtraction()
 

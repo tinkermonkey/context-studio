@@ -15,6 +15,7 @@ from domain.extraction.section_filter import (
     SAFETY,
     WARRANTY,
     skip_note,
+    sections_unseen_note,
     skip_summary,
     skipped_by_reason,
     skipped_sections,
@@ -302,3 +303,23 @@ class TestRealContentIsKept:
         )
 
         assert [s.reason for s in skipped_sections(text)] == [SAFETY]
+
+
+class TestSectionsUnseenNote:
+    """A long text with no or few headings says the skip can't see its sections (#1680)."""
+
+    def test_long_text_with_no_headings_is_warned_about(self):
+        note = sections_unseen_note("word " * 5000, 0)
+
+        assert note is not None
+        assert "no headings" in note
+        assert "boilerplate skip could not see its sections" in note
+
+    def test_long_text_with_two_headings_is_warned_about(self):
+        assert "only 2 headings" in sections_unseen_note("word " * 5000, 2)
+
+    def test_long_text_with_headings_is_not_warned_about(self):
+        assert sections_unseen_note("word " * 5000, 3) is None
+
+    def test_short_text_with_no_headings_is_not_warned_about(self):
+        assert sections_unseen_note("A short sheet.", 0) is None
