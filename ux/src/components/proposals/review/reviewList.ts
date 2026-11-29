@@ -71,6 +71,8 @@ const KIND_GROUP_LABELS: Record<ProposedOperation["kind"], string> = {
   individual: "Individuals",
   relationship: "Relationships",
   predicate: "Predicates",
+  mapping: "Mappings",
+  mapping_rule: "Mapping rules",
 };
 
 function rows(operations: ProposedOperation[]): ListItem[] {

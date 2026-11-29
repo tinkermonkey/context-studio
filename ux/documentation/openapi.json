@@ -10091,6 +10091,122 @@
           }
         }
       }
+    },
+    "/api/mappings": {
+      "get": {
+        "tags": [
+          "mappings"
+        ],
+        "summary": "List Mappings",
+        "description": "Every mapping, or those from or to one taxonomy.",
+        "operationId": "list_mappings_api_mappings_get",
+        "parameters": [
+          {
+            "name": "taxonomy_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only mappings from or to it",
+              "title": "Taxonomy Id"
+            },
+            "description": "Only mappings from or to it"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MappingListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mappings/{mapping_id}": {
+      "get": {
+        "tags": [
+          "mappings"
+        ],
+        "summary": "Get Mapping",
+        "description": "A mapping with its settings and rules, each entity named by id and title.",
+        "operationId": "get_mapping_api_mappings__mapping_id__get",
+        "parameters": [
+          {
+            "name": "mapping_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Mapping Id"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/RuleKind"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only the rules of this kind",
+              "title": "Kind"
+            },
+            "description": "Only the rules of this kind"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MappingResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No mapping with this id"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -17642,6 +17758,295 @@
         ],
         "title": "ListResponse[VersioningChangeEventResponse]"
       },
+      "MappingListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MappingSummaryResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "MappingListResponse",
+        "description": "Mappings, by identifier."
+      },
+      "MappingResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "identifier": {
+            "type": "string",
+            "title": "Identifier",
+            "description": "Its name on the source taxonomy"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "source_taxonomy": {
+            "$ref": "#/components/schemas/MappingTaxonomySchema",
+            "description": "The taxonomy it reads"
+          },
+          "target_taxonomy": {
+            "$ref": "#/components/schemas/MappingTaxonomySchema",
+            "description": "The taxonomy it reads it as"
+          },
+          "rule_count": {
+            "type": "integer",
+            "title": "Rule Count"
+          },
+          "last_modified": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Last Modified"
+          },
+          "settings": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Settings",
+            "description": "Mapping-wide values (e.g. merge_by_name)"
+          },
+          "settings_references": {
+            "items": {
+              "$ref": "#/components/schemas/RuleReferenceResponse"
+            },
+            "type": "array",
+            "title": "Settings References",
+            "description": "The entities the settings name"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/MappingRuleResponse"
+            },
+            "type": "array",
+            "title": "Rules",
+            "description": "By kind, then position"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "identifier",
+          "title",
+          "source_taxonomy",
+          "target_taxonomy",
+          "rule_count",
+          "last_modified",
+          "settings",
+          "settings_references",
+          "created_at",
+          "rules"
+        ],
+        "title": "MappingResponse",
+        "description": "A mapping with its settings and its rules in the order they apply."
+      },
+      "MappingRuleResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind",
+            "description": "element, identity, containment, fold, relationship or derived"
+          },
+          "position": {
+            "type": "integer",
+            "title": "Position",
+            "description": "Its order among the rules of its kind (0 first)"
+          },
+          "identifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Identifier"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "params": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Params",
+            "description": "What the rule says, by kind"
+          },
+          "curation": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Curation",
+            "description": "Who made it and how sure they are (SSSOM's fields that are set)"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/RuleReferenceResponse"
+            },
+            "type": "array",
+            "title": "References",
+            "description": "The entities it names"
+          },
+          "last_modified": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Last Modified"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "position",
+          "params",
+          "references",
+          "last_modified"
+        ],
+        "title": "MappingRuleResponse",
+        "description": "One rule of a mapping."
+      },
+      "MappingSummaryResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "identifier": {
+            "type": "string",
+            "title": "Identifier",
+            "description": "Its name on the source taxonomy"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "source_taxonomy": {
+            "$ref": "#/components/schemas/MappingTaxonomySchema",
+            "description": "The taxonomy it reads"
+          },
+          "target_taxonomy": {
+            "$ref": "#/components/schemas/MappingTaxonomySchema",
+            "description": "The taxonomy it reads it as"
+          },
+          "rule_count": {
+            "type": "integer",
+            "title": "Rule Count"
+          },
+          "last_modified": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Last Modified"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "identifier",
+          "title",
+          "source_taxonomy",
+          "target_taxonomy",
+          "rule_count",
+          "last_modified"
+        ],
+        "title": "MappingSummaryResponse",
+        "description": "A mapping as a list shows it."
+      },
+      "MappingTaxonomySchema": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "The taxonomy's id"
+          },
+          "identifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Identifier",
+            "description": "Its identifier (None if it is gone)"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title",
+            "description": "Its title (None if it is gone)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "MappingTaxonomySchema",
+        "description": "One side of a mapping."
+      },
       "McpConnectionResponse": {
         "properties": {
           "url": {
@@ -17960,7 +18365,9 @@
           "attribute",
           "individual",
           "relationship",
-          "predicate"
+          "predicate",
+          "mapping",
+          "mapping_rule"
         ],
         "title": "OperationKind",
         "description": "The kind of ontology entity an operation targets."
@@ -21627,6 +22034,90 @@
         "type": "object",
         "title": "ReviewAnnotationRequest",
         "description": "What a reviewer notes for gold beside a decision."
+      },
+      "RuleKind": {
+        "type": "string",
+        "enum": [
+          "element",
+          "identity",
+          "containment",
+          "fold",
+          "relationship",
+          "derived"
+        ],
+        "title": "RuleKind",
+        "description": "The six kinds of mapping rule.\n\n- element: a source class (with an optional guard on one of its attributes)\n  becomes a target class; first match wins within a mapping\n- identity: two source elements joined by a predicate are one target element\n- containment: a source relationship type means parent and child in the target\n- fold: a source element with no target class attaches to the element at the\n  other end of a predicate\n- relationship: a source predicate becomes a target relation, kept or flipped\n- derived: a target relation stands for a two-link path through a source element"
+      },
+      "RuleReferenceResponse": {
+        "properties": {
+          "side": {
+            "type": "string",
+            "title": "Side",
+            "description": "source or target: the taxonomy it is in"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind",
+            "description": "class, predicate, property or attribute"
+          },
+          "entity_id": {
+            "type": "string",
+            "title": "Entity Id",
+            "description": "Its id"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role",
+            "description": "Where it appears in the params (e.g. source_class, when.attribute)"
+          },
+          "values": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Values",
+            "description": "For a guard's attribute, the values the guard uses"
+          },
+          "identifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Identifier",
+            "description": "Its identifier"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title",
+            "description": "Its title"
+          },
+          "found": {
+            "type": "boolean",
+            "title": "Found",
+            "description": "The entity still exists"
+          }
+        },
+        "type": "object",
+        "required": [
+          "side",
+          "kind",
+          "entity_id",
+          "role",
+          "found"
+        ],
+        "title": "RuleReferenceResponse",
+        "description": "One entity a rule, or the mapping's settings, names."
       },
       "RunCountsResponse": {
         "properties": {

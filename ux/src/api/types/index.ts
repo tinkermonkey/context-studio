@@ -4571,6 +4571,46 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/mappings": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List Mappings
+     * @description Every mapping, or those from or to one taxonomy.
+     */
+    get: operations["list_mappings_api_mappings_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/mappings/{mapping_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Mapping
+     * @description A mapping with its settings and rules, each entity named by id and title.
+     */
+    get: operations["get_mapping_api_mappings__mapping_id__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -8906,6 +8946,161 @@ export interface components {
       offset: number;
     };
     /**
+     * MappingListResponse
+     * @description Mappings, by identifier.
+     */
+    MappingListResponse: {
+      /** Items */
+      items: components["schemas"]["MappingSummaryResponse"][];
+      /** Total */
+      total: number;
+    };
+    /**
+     * MappingResponse
+     * @description A mapping with its settings and its rules in the order they apply.
+     */
+    MappingResponse: {
+      /** Id */
+      id: string;
+      /**
+       * Identifier
+       * @description Its name on the source taxonomy
+       */
+      identifier: string;
+      /** Title */
+      title: string;
+      /** Description */
+      description?: string | null;
+      /** @description The taxonomy it reads */
+      source_taxonomy: components["schemas"]["MappingTaxonomySchema"];
+      /** @description The taxonomy it reads it as */
+      target_taxonomy: components["schemas"]["MappingTaxonomySchema"];
+      /** Rule Count */
+      rule_count: number;
+      /**
+       * Last Modified
+       * Format: date-time
+       */
+      last_modified: string;
+      /**
+       * Settings
+       * @description Mapping-wide values (e.g. merge_by_name)
+       */
+      settings: {
+        [key: string]: unknown;
+      };
+      /**
+       * Settings References
+       * @description The entities the settings name
+       */
+      settings_references: components["schemas"]["RuleReferenceResponse"][];
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /**
+       * Rules
+       * @description By kind, then position
+       */
+      rules: components["schemas"]["MappingRuleResponse"][];
+    };
+    /**
+     * MappingRuleResponse
+     * @description One rule of a mapping.
+     */
+    MappingRuleResponse: {
+      /** Id */
+      id: string;
+      /**
+       * Kind
+       * @description element, identity, containment, fold, relationship or derived
+       */
+      kind: string;
+      /**
+       * Position
+       * @description Its order among the rules of its kind (0 first)
+       */
+      position: number;
+      /** Identifier */
+      identifier?: string | null;
+      /** Description */
+      description?: string | null;
+      /**
+       * Params
+       * @description What the rule says, by kind
+       */
+      params: {
+        [key: string]: unknown;
+      };
+      /**
+       * Curation
+       * @description Who made it and how sure they are (SSSOM's fields that are set)
+       */
+      curation?: {
+        [key: string]: unknown;
+      } | null;
+      /**
+       * References
+       * @description The entities it names
+       */
+      references: components["schemas"]["RuleReferenceResponse"][];
+      /**
+       * Last Modified
+       * Format: date-time
+       */
+      last_modified: string;
+    };
+    /**
+     * MappingSummaryResponse
+     * @description A mapping as a list shows it.
+     */
+    MappingSummaryResponse: {
+      /** Id */
+      id: string;
+      /**
+       * Identifier
+       * @description Its name on the source taxonomy
+       */
+      identifier: string;
+      /** Title */
+      title: string;
+      /** Description */
+      description?: string | null;
+      /** @description The taxonomy it reads */
+      source_taxonomy: components["schemas"]["MappingTaxonomySchema"];
+      /** @description The taxonomy it reads it as */
+      target_taxonomy: components["schemas"]["MappingTaxonomySchema"];
+      /** Rule Count */
+      rule_count: number;
+      /**
+       * Last Modified
+       * Format: date-time
+       */
+      last_modified: string;
+    };
+    /**
+     * MappingTaxonomySchema
+     * @description One side of a mapping.
+     */
+    MappingTaxonomySchema: {
+      /**
+       * Id
+       * @description The taxonomy's id
+       */
+      id: string;
+      /**
+       * Identifier
+       * @description Its identifier (None if it is gone)
+       */
+      identifier?: string | null;
+      /**
+       * Title
+       * @description Its title (None if it is gone)
+       */
+      title?: string | null;
+    };
+    /**
      * McpConnectionResponse
      * @description What an MCP client such as Claude Code needs to connect to /mcp.
      */
@@ -9093,7 +9288,9 @@ export interface components {
       | "attribute"
       | "individual"
       | "relationship"
-      | "predicate";
+      | "predicate"
+      | "mapping"
+      | "mapping_rule";
     /**
      * OperationStatus
      * @description Where an operation stands.
@@ -11136,6 +11333,67 @@ export interface components {
        * @description Classes of the taxonomy that would also be right for it, by id
        */
       also_defensible?: string[] | null;
+    };
+    /**
+     * RuleKind
+     * @description The six kinds of mapping rule.
+     *
+     *     - element: a source class (with an optional guard on one of its attributes)
+     *       becomes a target class; first match wins within a mapping
+     *     - identity: two source elements joined by a predicate are one target element
+     *     - containment: a source relationship type means parent and child in the target
+     *     - fold: a source element with no target class attaches to the element at the
+     *       other end of a predicate
+     *     - relationship: a source predicate becomes a target relation, kept or flipped
+     *     - derived: a target relation stands for a two-link path through a source element
+     * @enum {string}
+     */
+    RuleKind: "element" | "identity" | "containment" | "fold" | "relationship" | "derived";
+    /**
+     * RuleReferenceResponse
+     * @description One entity a rule, or the mapping's settings, names.
+     */
+    RuleReferenceResponse: {
+      /**
+       * Side
+       * @description source or target: the taxonomy it is in
+       */
+      side: string;
+      /**
+       * Kind
+       * @description class, predicate, property or attribute
+       */
+      kind: string;
+      /**
+       * Entity Id
+       * @description Its id
+       */
+      entity_id: string;
+      /**
+       * Role
+       * @description Where it appears in the params (e.g. source_class, when.attribute)
+       */
+      role: string;
+      /**
+       * Values
+       * @description For a guard's attribute, the values the guard uses
+       */
+      values?: string[];
+      /**
+       * Identifier
+       * @description Its identifier
+       */
+      identifier?: string | null;
+      /**
+       * Title
+       * @description Its title
+       */
+      title?: string | null;
+      /**
+       * Found
+       * @description The entity still exists
+       */
+      found: boolean;
     };
     /**
      * RunCountsResponse
@@ -18573,6 +18831,79 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["DecisionModelListResponse"];
+        };
+      };
+    };
+  };
+  list_mappings_api_mappings_get: {
+    parameters: {
+      query?: {
+        /** @description Only mappings from or to it */
+        taxonomy_id?: string | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["MappingListResponse"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_mapping_api_mappings__mapping_id__get: {
+    parameters: {
+      query?: {
+        /** @description Only the rules of this kind */
+        kind?: components["schemas"]["RuleKind"] | null;
+      };
+      header?: never;
+      path: {
+        mapping_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["MappingResponse"];
+        };
+      };
+      /** @description No mapping with this id */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
         };
       };
     };

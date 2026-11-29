@@ -1,5 +1,7 @@
 """
-JSON-safe snapshots of ontology entities.
+JSON-safe snapshots of ontology entities. Another context whose entities change
+and revert the same way registers them with `register_snapshot_type` (the
+mapping context's mappings and rules do).
 
 A deleted entity's change event stores its snapshot, and reverting the delete
 rebuilds the entity from it with the same id and fields. The derived `embedding`
@@ -64,6 +66,19 @@ _DECODERS: dict[str, Callable[[Any], Any]] = {
 }
 
 
+def register_snapshot_type(
+    entity_type: str, entity_cls: type, decoders: dict[str, Callable[[Any], Any]] | None = None
+) -> None:
+    """
+    Let another context's dataclass entity snapshot and rebuild as these do.
+
+    decoders turn its non-JSON fields back into their types, by field name; a
+    value object field encodes through its own `to_json`.
+    """
+    _ENTITY_TYPES[entity_type] = entity_cls
+    _DECODERS.update(decoders or {})
+
+
 def _encode(value: Any) -> Any:
     if isinstance(value, Enum):
         return value.value
@@ -71,6 +86,8 @@ def _encode(value: Any) -> Any:
         return value.isoformat()
     if isinstance(value, (ExternalReference, SourceRevision)):
         return value.to_dict()
+    if callable(getattr(value, "to_json", None)) and not isinstance(value, type):
+        return value.to_json()
     if isinstance(value, (LexicalSense, DataPropertyValue, OntologyMapping)):
         return asdict(value)
     if isinstance(value, list):

@@ -27,6 +27,7 @@ from sqlalchemy.exc import OperationalError
 from adapters.chat.claim_tools import build_claim_tools
 from adapters.chat.context import ConfigChatSettings, OntologyWorkspaceContext
 from adapters.chat.interchange_tools import build_interchange_tools
+from adapters.chat.mapping_tools import build_mapping_tools
 from adapters.chat.proposal_tools import (
     AmendProposalTool,
     DrSpecDriftTool,
@@ -63,6 +64,7 @@ from adapters.persistence.sqlite.claim_repo import SQLiteClaimRepository
 
 # Import adapters
 from adapters.persistence.sqlite.connection import DatabaseManager
+from adapters.persistence.sqlite.entity_source_repo import SQLiteEntitySourceRepository
 from adapters.persistence.sqlite.extraction_repo import SQLiteExtractionRepository
 from adapters.persistence.sqlite.extraction_run_repo import (
     SQLiteExtractionRunRepository,
@@ -71,6 +73,7 @@ from adapters.persistence.sqlite.individual_vector_index import (
     SqliteIndividualVectorIndex,
 )
 from adapters.persistence.sqlite.interchange_repo import SQLiteInterchangeRepository
+from adapters.persistence.sqlite.mapping_repo import SQLiteMappingRepository
 from adapters.persistence.sqlite.models import OntologyEntity
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.persistence.sqlite.pipeline_config_repo import (
@@ -80,7 +83,6 @@ from adapters.persistence.sqlite.pipeline_config_repo import (
     load_user_configurations,
 )
 from adapters.persistence.sqlite.pipeline_run_repo import PipelineRepository
-from adapters.persistence.sqlite.entity_source_repo import SQLiteEntitySourceRepository
 from adapters.persistence.sqlite.proposal_repo import SQLiteChangeProposalRepository
 from adapters.persistence.sqlite.schema_vector_index import SqliteSchemaVectorIndex
 from adapters.persistence.sqlite.source_repo import SQLiteSourceRepository
@@ -113,6 +115,8 @@ from adapters.web.extraction_examples import load_extraction_examples
 from adapters.web.extraction_routes import router as extraction_router
 from adapters.web.graph_routes import router as graph_router
 from adapters.web.interchange_routes import router as interchange_router
+from adapters.web.llm_errors import add_llm_error_handlers
+from adapters.web.mapping_routes import router as mappings_router
 
 # Import routes
 from adapters.web.ontology_routes import router as ontology_router
@@ -121,7 +125,6 @@ from adapters.web.pipelines_routes import router as pipelines_router
 from adapters.web.proposal_comparison_routes import router as proposal_comparison_router
 from adapters.web.proposals_routes import router as proposals_router
 from adapters.web.reference_routes import router as reference_router
-from adapters.web.llm_errors import add_llm_error_handlers
 from adapters.web.request_guard import add_browser_guards
 from adapters.web.sources_routes import router as sources_router
 from adapters.web.versioning_routes import router as versioning_router
@@ -137,6 +140,7 @@ from domain.extraction.sources import SourceService
 from domain.graph.services import GraphAnalysisService
 from domain.interchange.bundle import BundleExporter
 from domain.interchange.services import ImportRunService
+from domain.mapping.services import MappingService
 from domain.ontology.events import (
     AttributeDefinitionCreated,
     AttributeDefinitionDeleted,
@@ -170,10 +174,10 @@ from domain.ontology.events import (
 from domain.ontology.ports import OntologyRepository
 from domain.ontology.services import OntologyService
 from domain.pipelines.bootstrap import register_pipelines
-from domain.pipelines.proposal_comparison import ProposalComparisonService
 from domain.pipelines.individual_extraction.apply_service import (
     IndividualExtractionApplyService,
 )
+from domain.pipelines.proposal_comparison import ProposalComparisonService
 from domain.pipelines.registry import (
     PipelineConfigurationRegistry,
     PipelineImplementationRegistry,
@@ -186,7 +190,6 @@ from domain.pipelines.schema_extraction.apply_service import (
 from domain.pipelines.schema_extraction.recognition_preview import (
     SchemaRecognitionPreviewService,
 )
-from domain.pipelines.source_extraction import SourceExtractionService
 from domain.pipelines.schema_node_connection_refinement.apply_service import (
     SchemaConnectionRefinementApplyService,
 )
@@ -197,6 +200,7 @@ from domain.pipelines.schema_node_grounding.apply_service import (
     SchemaGroundingApplyService,
 )
 from domain.pipelines.schema_node_grounding.scoring import GroundingScorer
+from domain.pipelines.source_extraction import SourceExtractionService
 from domain.versioning.approval_policy import ApprovalPolicyService
 from domain.versioning.bundle_import import BundleImportService
 from domain.versioning.claims import ClaimService
@@ -558,9 +562,16 @@ async def lifespan(app: FastAPI):
 
         from domain.versioning.revert_service import RevertService
 
+        # Mappings share the ontology's sessions, so a proposal apply or a revert
+        # changes rules in the same transaction as the classes they name.
+        mapping_repo = SQLiteMappingRepository(shared_session_factory)
+        mapping_service = MappingService(
+            mapping_repo, cast(OntologyRepository, ontology_repo), event_publisher
+        )
         revert_service = RevertService(
             change_repo=change_repo,
             ontology_repo=cast(OntologyRepository, ontology_repo),
+            mapping_repo=mapping_repo,
             schema_index=schema_vector_index,
             individual_index=individual_vector_index,
             event_publisher=event_publisher,
@@ -597,6 +608,7 @@ async def lifespan(app: FastAPI):
             event_publisher=event_publisher,
             entity_sources=SQLiteEntitySourceRepository(shared_session_factory),
             source_repo=SQLiteSourceRepository(local_session_factory),
+            mapping_service=mapping_service,
         )
         approval_policy_service = ApprovalPolicyService(
             approval_policy_repo, cast(OntologyRepository, ontology_repo)
@@ -791,6 +803,9 @@ async def lifespan(app: FastAPI):
         event_publisher.subscribe(PredicateCreated, change_recorder.on_predicate_created)
         event_publisher.subscribe(PredicateUpdated, change_recorder.on_predicate_updated)
         event_publisher.subscribe(PredicateDeleted, change_recorder.on_predicate_deleted)
+        for mapping_event, handler in change_recorder.mapping_handlers():
+            event_publisher.subscribe(mapping_event, handler)
+        logger.info("Event subscription: Mapping*/MappingRule* -> ChangeEventRecorder.on_mapping_*")
         logger.info(
             "Event subscription: AttributeDefinitionCreated/Updated/Deleted ->"
             " ChangeEventRecorder.on_attribute_definition_*"
@@ -804,6 +819,7 @@ async def lifespan(app: FastAPI):
         app.state.versioning_service = versioning_service
         app.state.revert_service = revert_service
         app.state.proposal_service = proposal_service
+        app.state.mapping_service = mapping_service
         app.state.proposal_comparison_service = ProposalComparisonService(
             proposal_service, cast(OntologyRepository, ontology_repo)
         )
@@ -908,7 +924,7 @@ async def lifespan(app: FastAPI):
             schema_index=schema_vector_index,
             individual_index=individual_vector_index,
             sources_of=proposal_service.sources_of,
-        )
+        ) + build_mapping_tools(mapping_service)
         app.state.chat_service = ChatService(
             model=llm_router,
             tools=[
@@ -1028,6 +1044,7 @@ app.include_router(sources_router)
 app.include_router(bundle_router)
 app.include_router(drift_router)
 app.include_router(decision_router)
+app.include_router(mappings_router)
 # A route rather than a mount, so POST /mcp is served without a redirect to /mcp/
 app.add_route("/mcp", mcp_endpoint, include_in_schema=False)
 

@@ -2267,3 +2267,130 @@ class Dataset(Base):  # type: ignore[valid-type,misc]
 
     def __repr__(self) -> str:
         return f"<Dataset(id={self.id}, identifier={self.identifier})>"
+
+
+class MappingRecord(Base):  # type: ignore[valid-type,misc]
+    """
+    A mapping from one taxonomy to another (domain.mapping.entities.Mapping).
+
+    It belongs to its source taxonomy and is deleted with either taxonomy.
+    """
+
+    __tablename__ = "mappings"
+
+    id = Column(String(36), primary_key=True, nullable=False)
+    source_taxonomy_id = Column(
+        String(36),
+        ForeignKey("ontology_entities.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    target_taxonomy_id = Column(
+        String(36),
+        ForeignKey("ontology_entities.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    identifier = Column(String(255), nullable=False, doc="Slug, unique on the source taxonomy")
+    title = Column(String(255), nullable=False)
+    description = Column(Text, nullable=True)
+    settings = Column(JSON, nullable=False, default=dict)
+    created_at = Column(UtcDateTime(), nullable=False, default=lambda: datetime.now(timezone.utc))
+    last_modified = Column(
+        UtcDateTime(),
+        nullable=False,
+        default=lambda: datetime.now(timezone.utc),
+        onupdate=lambda: datetime.now(timezone.utc),
+    )
+
+    __table_args__ = (
+        UniqueConstraint("source_taxonomy_id", "identifier", name="uk_mapping_source_identifier"),
+        CheckConstraint(
+            "source_taxonomy_id != target_taxonomy_id", name="check_mapping_taxonomies_differ"
+        ),
+    )
+
+    def __repr__(self) -> str:
+        return f"<MappingRecord(id={self.id}, identifier={self.identifier})>"
+
+
+class MappingRuleRecord(Base):  # type: ignore[valid-type,misc]
+    """One rule of a mapping (domain.mapping.entities.MappingRule)."""
+
+    __tablename__ = "mapping_rules"
+
+    id = Column(String(36), primary_key=True, nullable=False)
+    mapping_id = Column(
+        String(36),
+        ForeignKey("mappings.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    kind = Column(String(20), nullable=False)
+    position = Column(Integer, nullable=False, doc="Order among the mapping's rules of its kind")
+    identifier = Column(String(255), nullable=True, doc="Optional name, unique in the mapping")
+    params = Column(JSON, nullable=False, default=dict)
+    description = Column(Text, nullable=True)
+    curation = Column(JSON(none_as_null=True), nullable=True, doc="SSSOM-style curation fields")
+    created_at = Column(UtcDateTime(), nullable=False, default=lambda: datetime.now(timezone.utc))
+    last_modified = Column(
+        UtcDateTime(),
+        nullable=False,
+        default=lambda: datetime.now(timezone.utc),
+        onupdate=lambda: datetime.now(timezone.utc),
+    )
+
+    __table_args__ = (
+        UniqueConstraint("mapping_id", "identifier", name="uk_mapping_rule_identifier"),
+        CheckConstraint(
+            "kind IN ('element', 'identity', 'containment', 'fold', 'relationship', 'derived')",
+            name="check_mapping_rule_kind",
+        ),
+        CheckConstraint("position >= 0", name="check_mapping_rule_position"),
+    )
+
+    def __repr__(self) -> str:
+        return f"<MappingRuleRecord(id={self.id}, kind={self.kind}, position={self.position})>"
+
+
+class MappingRuleRefRecord(Base):  # type: ignore[valid-type,misc]
+    """
+    One entity a mapping rule (or a mapping's settings, rule_id NULL) names,
+    kept so the rules using an entity are a lookup. Rewritten whenever its rule
+    or mapping is saved. entity_id has no foreign key: it may name a class, a
+    predicate, a relationship type or an attribute, each in its own table.
+    """
+
+    __tablename__ = "mapping_rule_refs"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    mapping_id = Column(
+        String(36),
+        ForeignKey("mappings.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    rule_id = Column(
+        String(36),
+        ForeignKey("mapping_rules.id", ondelete="CASCADE"),
+        nullable=True,
+        index=True,
+    )
+    side = Column(String(10), nullable=False)
+    entity_kind = Column(String(20), nullable=False)
+    entity_id = Column(String(36), nullable=False, index=True)
+    role = Column(String(100), nullable=False, doc="Where in the rule it appears")
+    guard_values = Column(
+        JSON(none_as_null=True), nullable=True, doc="A guard's values on this attribute"
+    )
+
+    __table_args__ = (
+        CheckConstraint("side IN ('source', 'target')", name="check_mapping_ref_side"),
+        CheckConstraint(
+            "entity_kind IN ('class', 'predicate', 'property', 'attribute')",
+            name="check_mapping_ref_entity_kind",
+        ),
+    )
+
+    def __repr__(self) -> str:
+        return f"<MappingRuleRefRecord(rule={self.rule_id}, entity={self.entity_id})>"

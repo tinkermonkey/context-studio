@@ -420,6 +420,26 @@ class ProposeChangesTool(_ProposalTool):
         " clears each. Id fields"
         f' ({", ".join(sorted(ID_FIELDS))}) take an existing id or "$<ref>" of an'
         " earlier create in the same proposal.\n"
+        "Kind mapping reads the proposal's taxonomy (its source) as another taxonomy"
+        " (target_taxonomy_id, e.g. the DR spec as C4); settings are"
+        ' {"merge_by_name": [target class ids], "fold_depth": n}. Kind mapping_rule is one'
+        " rule of a mapping: kind is element, identity, containment, fold, relationship or"
+        " derived (fixed once created), position its place among the mapping's rules of"
+        " that kind (element rules apply first match wins; omit it to add at the end; a"
+        " move changes only position), and params by kind, every id an existing id of"
+        " the side named (source: the proposal's taxonomy; target: the mapping's) or a"
+        ' "$<ref>": element {source_class, target_class, when?: {attribute, in | not_in:'
+        " [values its allowed_values hold]}, set?: [{attribute (target), value | from"
+        " (source attribute) | from_name: true, suffix?}], match?: a skos match};"
+        " identity {predicate, target_class}; containment {relationship_type (a source"
+        " property), parent: source|target, mode: strict|shared}; fold {predicate,"
+        " folded: source|target, classes?, set?}; relationship {predicate,"
+        " target_relation (a target predicate), direction: keep|flip, label?}; derived"
+        " {via_classes, from and to: {predicate, via_end: source|target,"
+        " target_classes?}, target_relation, label}. curation is"
+        " {justification (a SEMAPV term), confidence 0-1, author_id, reviewer_id,"
+        " mapping_date, comment}. A rule's description, label or curation change is"
+        " editorial, a new rule additive, anything else breaking.\n"
         "To change part of a long description or vision, send anchored edits instead of"
         ' the whole text: "vision": {"edits": [{"after": anchor, "insert": text},'
         ' {"replace": anchor, "with": text}, {"delete": anchor}]}. They apply in order;'

@@ -16,12 +16,14 @@ from typing import TYPE_CHECKING, Any, Callable, Collection, Optional
 from domain.ontology.datasets import resolve_dataset_id
 from domain.ontology.entities import Individual
 from domain.ontology.events import GraphInvalidated
+from domain.ontology.ports import EntityReference
 from domain.ontology.snapshots import entity_field_names, entity_from_snapshot, entity_snapshot
 from domain.ontology.value_objects import DataPropertyValue, DataType, ExternalReference
 from domain.versioning.exceptions import RevertConflictError, RevertRefusedError
 from domain.versioning.value_objects import ChangeOperation
 
 if TYPE_CHECKING:
+    from domain.mapping.ports import MappingRepository
     from domain.ontology.ports import (
         IndividualVectorIndex,
         OntologyRepository,
@@ -60,6 +62,7 @@ class RevertService:
         individual_index: IndividualVectorIndex | None = None,
         event_publisher: EventPublisher | None = None,
         transaction_scope: TransactionScope | None = None,
+        mapping_repo: MappingRepository | None = None,
     ) -> None:
         """
         Initialize the RevertService.
@@ -78,6 +81,8 @@ class RevertService:
                 change events recording them commit together, or none do. Both
                 repositories must take part in it. Without one, a revert that
                 fails partway keeps what it already undid.
+            mapping_repo: Mappings and their rules (#1752), for runs that
+                changed them; without it a run's mapping events can't be undone
         """
         self._change_repo = change_repo
         self._ontology_repo = ontology_repo
@@ -85,6 +90,7 @@ class RevertService:
         self._individual_index = individual_index
         self._event_publisher = event_publisher
         self._transaction_scope = transaction_scope
+        self._mapping_repo = mapping_repo
 
     def revert(self, batch_run_id: str) -> int:
         """
@@ -380,8 +386,18 @@ class RevertService:
             "property_definition": self._ontology_repo.get_property_definition,
             "attribute_definition": self._ontology_repo.get_attribute_definition,
             "predicate": self._ontology_repo.get_predicate,
+            **self._mapping_getters(),
         }.get(entity_type)
         return getter(entity_id) if getter is not None else None
+
+    def _mapping_getters(self) -> dict[str, Callable[[str], Any]]:
+        """Getters for the mapping context's entity types, when it has a repository."""
+        if self._mapping_repo is None:
+            return {}
+        return {
+            "mapping": self._mapping_repo.get_mapping,
+            "mapping_rule": self._mapping_repo.get_rule,
+        }
 
     def _should_skip_revert(self, event, all_events) -> bool:
         """
@@ -548,7 +564,10 @@ class RevertService:
         if not deleted_ids:
             return
         outside: dict[str, list] = {}
-        for ref in self._ontology_repo.find_references(sorted(deleted_ids)):
+        for ref in [
+            *self._ontology_repo.find_references(sorted(deleted_ids)),
+            *self._mapping_references(deleted_ids),
+        ]:
             if ref.dependent_id not in deleted_ids:
                 outside.setdefault(ref.referenced_id, []).append(ref)
 
@@ -595,6 +614,28 @@ class RevertService:
         if blocking:
             raise RevertConflictError(batch_run_id, blocking)
 
+    def _mapping_references(self, entity_ids: Collection[str]) -> list[EntityReference]:
+        """
+        What deleting these entities would cascade into in the mapping context:
+        a mapping's rules, and the mappings from or to a taxonomy.
+        """
+        repo = self._mapping_repo
+        if repo is None:
+            return []
+        found: list[EntityReference] = []
+        for entity_id in sorted(entity_ids):
+            if repo.get_mapping(entity_id) is not None:
+                found += [
+                    EntityReference(entity_id, rule.id, "mapping_rule")
+                    for rule in repo.list_rules(entity_id)
+                ]
+            elif self._ontology_repo.get_taxonomy(entity_id) is not None:
+                found += [
+                    EntityReference(entity_id, mapping.id, "mapping")
+                    for mapping in repo.list_mappings(entity_id)
+                ]
+        return found
+
     def _exists(self, entity_id: str, entity_type: str) -> bool:
         return self._current_entity(entity_id, entity_type) is not None
 
@@ -614,6 +655,7 @@ class RevertService:
             "individual": self._ontology_repo.get_individual,
             "property_definition": self._ontology_repo.get_property_definition,
             "attribute_definition": self._ontology_repo.get_attribute_definition,
+            **self._mapping_getters(),
         }.get(ref.dependent_kind)
         entity = getter(ref.dependent_id) if getter is not None else None
         if entity is None:
@@ -789,7 +831,10 @@ class RevertService:
         outside the run. Deleting it would cascade into that, so the revert is
         refused (and, in a transaction scope, rolled back).
         """
-        refs = self._ontology_repo.find_references([entity_id])
+        refs = [
+            *self._ontology_repo.find_references([entity_id]),
+            *self._mapping_references([entity_id]),
+        ]
         if refs:
             raise RevertConflictError(
                 batch_run_id, [(r.dependent_kind, r.dependent_id, r.referenced_id) for r in refs]
@@ -847,6 +892,11 @@ class RevertService:
             if self._ontology_repo.get_predicate(entity_id):
                 self._ontology_repo.delete_predicate(entity_id)
                 return True
+        elif entity_type in ("mapping", "mapping_rule"):
+            repo = self._mappings(entity_type)
+            if entity_type == "mapping":
+                return repo.delete_mapping(entity_id)
+            return repo.delete_rule(entity_id)
         else:
             raise ValueError(f"Unknown entity type for create revert: {entity_type}")
         return False
@@ -921,6 +971,15 @@ class RevertService:
                 self._restore_entity_state(predicate, previous_state)
                 self._ontology_repo.save_predicate(predicate)
                 return True
+        elif entity_type in ("mapping", "mapping_rule"):
+            current = self._current_entity(entity_id, entity_type)
+            if current is not None:
+                # Rebuilt through the entity, so restored params and settings are checked
+                state = {**entity_snapshot(current), **previous_state}
+                self._save_mapping_entity(
+                    entity_type, entity_from_snapshot(entity_type, state, entity_id)
+                )
+                return True
         else:
             raise ValueError(f"Unknown entity type for update revert: {entity_type}")
         return False
@@ -949,6 +1008,11 @@ class RevertService:
                 f"Cannot revert DELETE for {entity_type} {entity_id}: "
                 "no snapshot of the deleted entity in the change event"
             )
+        if entity_type in ("mapping", "mapping_rule"):
+            self._save_mapping_entity(
+                entity_type, entity_from_snapshot(entity_type, snapshot, entity_id)
+            )
+            return True
         savers = {
             "taxonomy": self._ontology_repo.save_taxonomy,
             "concept_scheme": self._ontology_repo.save_concept_scheme,
@@ -973,6 +1037,18 @@ class RevertService:
         except Exception as exc:
             _logger.error(f"Failed to recreate {entity_type} {entity_id}: {exc}", exc_info=exc)
             raise
+
+    def _mappings(self, entity_type: str) -> MappingRepository:
+        if self._mapping_repo is None:
+            raise ValueError(f"Can't revert a {entity_type}: no mapping repository")
+        return self._mapping_repo
+
+    def _save_mapping_entity(self, entity_type: str, entity: Any) -> None:
+        repo = self._mappings(entity_type)
+        if entity_type == "mapping":
+            repo.save_mapping(entity)
+        else:
+            repo.save_rule(entity)
 
     def _with_default_dataset(self, individual: Individual) -> Individual:
         """
