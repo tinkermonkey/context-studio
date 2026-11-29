@@ -687,7 +687,8 @@ class ProposedOperation:
             raise ValueError("probability must be between 0 and 1")
         if self.proposed_replacement_id is not None and (
             self.op is not OperationType.DELETE
-            or self.kind not in (
+            or self.kind
+            not in (
                 OperationKind.PROPERTY,
                 OperationKind.CLASS,
                 OperationKind.PREDICATE,
