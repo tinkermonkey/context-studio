@@ -1,2 +1,4 @@
 # black reformat of local-server (#1729)
 c6f7f0ed395e34743e7bf9f64565d864d3dce449
+# squash merge of #1798 (the black reformat, with the config)
+2a632bd335e461680ac9d8de0e128bbf8a81a0dc
