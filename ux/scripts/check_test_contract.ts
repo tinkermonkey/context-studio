@@ -1,6 +1,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import * as yaml from "js-yaml";
+import * as prettier from "prettier";
 
 interface SelectorEntry {
   selector: string;
@@ -137,10 +138,25 @@ function resolveEntry(
 }
 
 function serializeEntry(e: SelectorEntry): string {
-  return `  - selector: ${e.selector}\n    component: ${e.component}\n    description: ${e.description}\n`;
+  // JSON.stringify gives a double-quoted YAML scalar, so "TODO: describe" stays valid YAML.
+  return (
+    `  - selector: ${JSON.stringify(e.selector)}\n` +
+    `    component: ${JSON.stringify(e.component)}\n` +
+    `    description: ${JSON.stringify(e.description)}\n`
+  );
 }
 
-function main() {
+/** Append to the registry and re-run prettier over it, so the file stays prettier-clean. */
+async function appendToRegistry(block: string): Promise<void> {
+  const options = (await prettier.resolveConfig(registryPath)) ?? {};
+  const formatted = await prettier.format(fs.readFileSync(registryPath, "utf-8") + block, {
+    ...options,
+    filepath: registryPath,
+  });
+  fs.writeFileSync(registryPath, formatted);
+}
+
+async function main() {
   const registry = loadRegistry();
   const registered = new Set(registry.selectors.map((s) => s.selector));
 
@@ -168,7 +184,7 @@ function main() {
     const block =
       `\n  # ── Auto-added by \`validate-selectors --write\` — review the TODO descriptions ──\n` +
       [...newEntries.values()].map(serializeEntry).join("");
-    fs.appendFileSync(registryPath, block);
+    await appendToRegistry(block);
     console.log(
       `✍️  Added ${newEntries.size} registry entr${newEntries.size === 1 ? "y" : "ies"} for ${uniqueUnregistered.length} unregistered testid(s). Review and edit descriptions in selector-registry.yaml.`,
     );
@@ -195,4 +211,4 @@ function main() {
   console.log(`✅ Selector contract valid (${registered.size} registered, ${usedSet.size} in use)`);
 }
 
-main();
+await main();
