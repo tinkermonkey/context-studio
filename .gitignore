@@ -43,6 +43,9 @@ ux/.vite/
 # QA instance of a git worktree (./dev.sh --worktree): database copies, config, logs
 /.qa-instance/
 
+# DR's old active-changeset marker (it now lives in .dr/active-changeset)
+/documentation-robotics/changesets/.active
+
 # Screenshots (Claude debugging/review artifacts)
 screenshots/
 
