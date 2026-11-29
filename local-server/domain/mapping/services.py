@@ -75,6 +75,14 @@ class MappingService:
     def list_rules(self, mapping_id: str) -> list[MappingRule]:
         return self._mappings.list_rules(mapping_id)
 
+    def get_taxonomy(self, taxonomy_id: str) -> Any:
+        """A mapping's source or target taxonomy; None when it is gone."""
+        return self._ontology.get_taxonomy(taxonomy_id)
+
+    def referenced_entity(self, ref: RuleReference) -> Any:
+        """The entity a reference names, as its kind; None when there is none."""
+        return self._entity(ref.kind, ref.entity_id)[0]
+
     # ---------------------------------------------------------------- checks
 
     def reference_problems(

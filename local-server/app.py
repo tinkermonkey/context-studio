@@ -27,6 +27,7 @@ from sqlalchemy.exc import OperationalError
 from adapters.chat.claim_tools import build_claim_tools
 from adapters.chat.context import ConfigChatSettings, OntologyWorkspaceContext
 from adapters.chat.interchange_tools import build_interchange_tools
+from adapters.chat.mapping_tools import build_mapping_tools
 from adapters.chat.proposal_tools import (
     AmendProposalTool,
     DrSpecDriftTool,
@@ -115,6 +116,7 @@ from adapters.web.extraction_routes import router as extraction_router
 from adapters.web.graph_routes import router as graph_router
 from adapters.web.interchange_routes import router as interchange_router
 from adapters.web.llm_errors import add_llm_error_handlers
+from adapters.web.mapping_routes import router as mappings_router
 
 # Import routes
 from adapters.web.ontology_routes import router as ontology_router
@@ -922,7 +924,7 @@ async def lifespan(app: FastAPI):
             schema_index=schema_vector_index,
             individual_index=individual_vector_index,
             sources_of=proposal_service.sources_of,
-        )
+        ) + build_mapping_tools(mapping_service)
         app.state.chat_service = ChatService(
             model=llm_router,
             tools=[
@@ -1042,6 +1044,7 @@ app.include_router(sources_router)
 app.include_router(bundle_router)
 app.include_router(drift_router)
 app.include_router(decision_router)
+app.include_router(mappings_router)
 # A route rather than a mount, so POST /mcp is served without a redirect to /mcp/
 app.add_route("/mcp", mcp_endpoint, include_in_schema=False)
 
