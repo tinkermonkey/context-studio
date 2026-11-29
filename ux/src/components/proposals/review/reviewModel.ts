@@ -339,6 +339,49 @@ export function endsToDecide(
   };
 }
 
+/**
+ * Why an awaiting relationship create will fail when it is applied, by the
+ * reviewer's own decisions so far: an end of it was rejected ("end_rejected"),
+ * or an end's class changed (or another change) so the ends no longer fit
+ * the relationship type's domain or range ("misfit", the server's
+ * domain_range_mismatch). Bulk accept skips both; each is decided on its own.
+ */
+export type ApplyFailure = "end_rejected" | "misfit";
+
+/** The awaiting relationships that will fail at apply, by why (see ApplyFailure). */
+export function applyFailures(operations: ProposedOperation[]): Map<string, ApplyFailure> {
+  const failures = new Map<string, ApplyFailure>();
+  for (const operation of operations) {
+    if (!isRelationship(operation) || !isAwaiting(operation)) continue;
+    if (endsToDecide(operation, operations).rejected.length > 0) {
+      failures.set(operation.id, "end_rejected");
+    } else if (operation.domain_range_mismatch) {
+      failures.set(operation.id, "misfit");
+    }
+  }
+  return failures;
+}
+
+/**
+ * What a bulk accept skipped among `skipped` (see applyFailures): "2 would
+ * fail at apply (an end was rejected) and 1 (its ends don't fit its type)".
+ */
+export function applyFailureNote(
+  skipped: ProposedOperation[],
+  failures: ReadonlyMap<string, ApplyFailure>,
+): string | undefined {
+  const rejected = skipped.filter((o) => failures.get(o.id) === "end_rejected").length;
+  const misfit = skipped.filter((o) => failures.get(o.id) === "misfit").length;
+  const parts = [
+    rejected > 0 && `${rejected} with a rejected end`,
+    misfit > 0 &&
+      `${misfit} that ${misfit === 1 ? "doesn't" : "don't"} fit ${misfit === 1 ? "its" : "their"} type`,
+  ].filter(Boolean);
+  if (parts.length === 0) return undefined;
+  const total = rejected + misfit;
+  return `${total} would fail at apply (${parts.join(", ")}): left for you to reject or correct.`;
+}
+
 /** "#2 and #1" */
 export function seqList(ends: RelationshipEnd[]): string {
   return [...new Set(ends.map((e) => `#${e.seq}`))].join(" and ");

@@ -618,7 +618,7 @@ export function ReviewInspector({
       )}
       {operation.domain_range_mismatch && (
         <FormCallout variant="warn" icon="alert" data-testid="review-domain-range-callout">
-          {`It doesn't fit its relationship type: ${operation.domain_range_mismatch}. Applying it fails; reject it, or change the type's domain or range first.`}
+          {`It doesn't fit its relationship type: ${operation.domain_range_mismatch}. Applying it fails; reject it, or change its type or an end under Or correct it.`}
         </FormCallout>
       )}
       {!!operation.dataset_impact?.length && (
