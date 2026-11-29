@@ -612,7 +612,9 @@ async def test_mcp_tool_groups_filters_and_pages_the_drift(world, spec, monkeypa
     report = json.loads((await tool.execute({"spec_dir": str(spec)})).content)
 
     assert report["total"] == 4
-    groups = {(g["kind"], g["change"], tuple(g.get("fields", ()))): g["count"] for g in report["groups"]}
+    groups = {
+        (g["kind"], g["change"], tuple(g.get("fields", ()))): g["count"] for g in report["groups"]
+    }
     assert groups[("class", "update", ("description",))] == 3
     assert groups[("property", "create", ())] == 1
     (create,) = [e for e in report["entries"] if e["change"] == "create"]
@@ -620,17 +622,13 @@ async def test_mcp_tool_groups_filters_and_pages_the_drift(world, spec, monkeypa
     assert create["fields"] and all(v["taxonomy"] is None for v in create["fields"].values())
     assert all(v["source"] not in (None, [], {}) for v in create["fields"].values())
 
-    narrowed = json.loads(
-        (await tool.execute({"spec_dir": str(spec), "kind": "property"})).content
-    )
+    narrowed = json.loads((await tool.execute({"spec_dir": str(spec), "kind": "property"})).content)
     assert narrowed["matching"] == 1 and narrowed["total"] == 4
     assert [e["kind"] for e in narrowed["entries"]] == ["property"]
 
     # One entry per page: the note gives the next offset and names no review page
     monkeypatch.setattr("adapters.chat.proposal_tools.MAX_PROPOSAL_CHARS", 1)
-    first = json.loads(
-        (await tool.execute({"spec_dir": str(spec), "change": "update"})).content
-    )
+    first = json.loads((await tool.execute({"spec_dir": str(spec), "change": "update"})).content)
     assert len(first["entries"]) == 1
     assert "pass offset 1" in first["truncated"]
     assert "review page" not in first["truncated"] + first.get("clipped", "")

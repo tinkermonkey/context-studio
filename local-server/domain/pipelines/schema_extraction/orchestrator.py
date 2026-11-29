@@ -933,9 +933,11 @@ class SchemaExtractionOrchestrator(PipelineOrchestrator):
             {
                 "existing_classes": _existing_classes_text(classes),
                 "candidates": "\n".join(
-                    f"- {c.label}: {c.proposed_definition}"
-                    if c.proposed_definition
-                    else f"- {c.label}"
+                    (
+                        f"- {c.label}: {c.proposed_definition}"
+                        if c.proposed_definition
+                        else f"- {c.label}"
+                    )
                     for c in state.candidate_classes
                 ),
                 "value_types": ", ".join(ATTRIBUTE_VALUE_TYPES),
@@ -1040,9 +1042,11 @@ class SchemaExtractionOrchestrator(PipelineOrchestrator):
         if not parents:
             return state
         classes = [
-            c
-            if c.proposed_parent
-            else replace(c, proposed_parent=parents.get(class_title_key(c.label)))
+            (
+                c
+                if c.proposed_parent
+                else replace(c, proposed_parent=parents.get(class_title_key(c.label)))
+            )
             for c in state.candidate_classes
         ]
         classes, cut = _break_parent_cycles(classes, state.existing_classes)

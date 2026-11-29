@@ -774,6 +774,7 @@ def rewrite_gold(
                 edited.append((rel, operation, decision))
             elif status == "applied":
                 checked_relationships[triple] = (decision, proposal_id)
+
     def end_key(value: Any) -> str | None:
         """An end's gold key: the "$ref" of a gold element, or the entity an element made."""
         if isinstance(value, str) and value.startswith("$"):

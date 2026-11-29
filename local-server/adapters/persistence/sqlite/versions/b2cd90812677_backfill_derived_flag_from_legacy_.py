@@ -14,12 +14,12 @@ Revises: d8b3aea1f6bf
 Create Date: 2026-11-10 08:02:50.617620
 
 """
+
 from alembic import op
 
-
 # revision identifiers, used by Alembic.
-revision = 'b2cd90812677'
-down_revision = 'd8b3aea1f6bf'
+revision = "b2cd90812677"
+down_revision = "d8b3aea1f6bf"
 branch_labels = None
 depends_on = None
 

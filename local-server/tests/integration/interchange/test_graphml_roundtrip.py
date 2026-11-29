@@ -328,7 +328,7 @@ class TestGraphMLVisionColorIdentifier:
                 identifier="vision_taxonomy",
                 title="Vision Taxonomy",
                 description="One-paragraph summary",
-                vision="# Vision\n\nWhat this taxonomy is for, with <markup> & \"quotes\".",
+                vision='# Vision\n\nWhat this taxonomy is for, with <markup> & "quotes".',
                 color="#a3f2e4",
             )
         )

@@ -51,8 +51,10 @@ FIELDS = {
     "takes": "takes per arm, a number, or null when it does not apply",
     "cost_usd": "what it spent in dollars, a number, or null when not recorded",
     "verdict": " | ".join(VERDICTS),
-    "reproducible": " | ".join(REPRODUCIBLE)
-    + " (yes: replays from the repository; partly: some of it; no: scratch)",
+    "reproducible": (
+        " | ".join(REPRODUCIBLE)
+        + " (yes: replays from the repository; partly: some of it; no: scratch)"
+    ),
 }
 
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")

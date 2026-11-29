@@ -1669,9 +1669,7 @@ class TestTypeConceptObjects:
         # Expect ExtractionError to be raised with underlying RuntimeError chained
         with pytest.raises(ExtractionError, match="Concept-object typing step failed"):
             with caplog.at_level(logging.ERROR):
-                service._type_concept_objects(
-                    relationship_triples, individual_triples, ontology
-                )
+                service._type_concept_objects(relationship_triples, individual_triples, ontology)
 
         # Assert error is logged with context
         assert any(

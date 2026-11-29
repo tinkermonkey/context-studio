@@ -149,9 +149,11 @@ def dr_cardinality(structure: PropertyDefinition | Mapping[str, Any]) -> str | N
     for cardinality, fields in DR_CARDINALITIES.items():
         # type() so that True and False don't pass for 1 and 0
         if all(
-            values[name] is None
-            if value is None
-            else (type(values[name]) is int and values[name] == value)
+            (
+                values[name] is None
+                if value is None
+                else (type(values[name]) is int and values[name] == value)
+            )
             for name, value in fields.items()
         ):
             return cardinality

@@ -37,20 +37,17 @@ class TestTripleCandidateMapping:
                 "kind": "individual",
                 "id": "john_doe",
                 "label": "John Doe",
-                "class_ids": ["person"]
+                "class_ids": ["person"],
             },
-            "predicate": {
-                "property_definition_id": "works_for",
-                "label": "works for"
-            },
+            "predicate": {"property_definition_id": "works_for", "label": "works for"},
             "object": {
                 "kind": "individual",
                 "id": "acme_corp",
                 "label": "ACME Corp",
-                "class_ids": ["organization"]
+                "class_ids": ["organization"],
             },
             "confidence": 0.95,
-            "provenance": []
+            "provenance": [],
         }
 
         result = _map_triple_candidate("triple-0", triple_dict)
@@ -84,19 +81,11 @@ class TestTripleCandidateMapping:
     def test_map_triple_candidate_with_new_nodes(self):
         """Triple with new (unmapped) nodes produces NodeReference with None id."""
         triple_dict = {
-            "subject": {
-                "kind": "individual",
-                "label": "Jane Smith"
-            },
-            "predicate": {
-                "label": "manages"
-            },
-            "object": {
-                "kind": "individual",
-                "label": "Project X"
-            },
+            "subject": {"kind": "individual", "label": "Jane Smith"},
+            "predicate": {"label": "manages"},
+            "object": {"kind": "individual", "label": "Project X"},
             "confidence": 0.85,
-            "provenance": []
+            "provenance": [],
         }
 
         result = _map_triple_candidate("triple-0", triple_dict)
@@ -118,22 +107,11 @@ class TestTripleCandidateMapping:
     def test_map_triple_candidate_with_literal_object(self):
         """Triple with literal object has kind=literal, value, datatype."""
         triple_dict = {
-            "subject": {
-                "kind": "individual",
-                "id": "person_1",
-                "label": "John Doe"
-            },
-            "predicate": {
-                "property_definition_id": "age",
-                "label": "has age"
-            },
-            "object": {
-                "kind": "literal",
-                "value": "30",
-                "datatype": "integer"
-            },
+            "subject": {"kind": "individual", "id": "person_1", "label": "John Doe"},
+            "predicate": {"property_definition_id": "age", "label": "has age"},
+            "object": {"kind": "literal", "value": "30", "datatype": "integer"},
             "confidence": 0.99,
-            "provenance": []
+            "provenance": [],
         }
 
         result = _map_triple_candidate("triple-0", triple_dict)
@@ -148,28 +126,13 @@ class TestTripleCandidateMapping:
     def test_map_triple_candidate_with_provenance_dict_in_list(self):
         """Provenance list with dict (text_offset_start/end/raw) normalized to SourceSpanSchema."""
         triple_dict = {
-            "subject": {
-                "kind": "individual",
-                "id": "john",
-                "label": "John"
-            },
-            "predicate": {
-                "property_definition_id": "works_for",
-                "label": "works for"
-            },
-            "object": {
-                "kind": "individual",
-                "id": "acme",
-                "label": "ACME"
-            },
+            "subject": {"kind": "individual", "id": "john", "label": "John"},
+            "predicate": {"property_definition_id": "works_for", "label": "works for"},
+            "object": {"kind": "individual", "id": "acme", "label": "ACME"},
             "confidence": 0.9,
             "provenance": [
-                {
-                    "text_offset_start": 0,
-                    "text_offset_end": 25,
-                    "raw": "John works for ACME Corp"
-                }
-            ]
+                {"text_offset_start": 0, "text_offset_end": 25, "raw": "John works for ACME Corp"}
+            ],
         }
 
         result = _map_triple_candidate("triple-0", triple_dict)
@@ -190,8 +153,8 @@ class TestTripleCandidateMapping:
             "confidence": 0.8,
             "provenance": [
                 {"quote": "first occurrence", "start": 0, "end": 16},
-                {"quote": "second occurrence", "start": 30, "end": 47}
-            ]
+                {"quote": "second occurrence", "start": 30, "end": 47},
+            ],
         }
 
         result = _map_triple_candidate("triple-0", triple_dict)
@@ -209,7 +172,7 @@ class TestTripleCandidateMapping:
             "predicate": {"label": "p"},
             "object": {"kind": "individual", "id": "o", "label": "O"},
             "confidence": 0.5,
-            "provenance": []
+            "provenance": [],
         }
 
         result = _map_triple_candidate("triple-0", triple_dict)
@@ -223,11 +186,12 @@ class TestTripleCandidateMapping:
             "predicate": {"label": "p"},
             "object": {"kind": "individual", "id": "o", "label": "O"},
             "confidence": 1.5,  # Out of bounds
-            "provenance": []
+            "provenance": [],
         }
 
         # Pydantic's ge=0.0, le=1.0 constraint rejects out-of-bounds values
         from pydantic import ValidationError
+
         with pytest.raises(ValidationError):
             _map_triple_candidate("triple-0", triple_dict)
 
@@ -261,7 +225,7 @@ class TestTripleCandidateMapping:
             "predicate": {},  # Empty dict
             "object": {"kind": "individual", "label": "O"},
             "confidence": 0.7,
-            "provenance": None  # None provenance
+            "provenance": None,  # None provenance
         }
 
         result = _map_triple_candidate("triple-0", triple_dict)
@@ -339,26 +303,19 @@ class TestIndividualExtractionCandidatesEndpoint:
                             "kind": "individual",
                             "id": "john_doe",
                             "label": "John Doe",
-                            "class_ids": ["person"]
+                            "class_ids": ["person"],
                         },
-                        "predicate": {
-                            "property_definition_id": "works_for",
-                            "label": "works for"
-                        },
+                        "predicate": {"property_definition_id": "works_for", "label": "works for"},
                         "object": {
                             "kind": "individual",
                             "id": "acme_corp",
                             "label": "ACME Corp",
-                            "class_ids": ["organization"]
+                            "class_ids": ["organization"],
                         },
                         "confidence": 0.95,
                         "provenance": [
-                            {
-                                "quote": "John Doe works for ACME Corp",
-                                "start": 0,
-                                "end": 30
-                            }
-                        ]
+                            {"quote": "John Doe works for ACME Corp", "start": 0, "end": 30}
+                        ],
                     }
                 ]
             },
@@ -428,25 +385,13 @@ class TestIndividualExtractionCandidatesEndpoint:
             output_summary={
                 "triples": [
                     {
-                        "subject": {
-                            "kind": "individual",
-                            "label": "Jane Smith"
-                        },
-                        "predicate": {
-                            "label": "manages"
-                        },
-                        "object": {
-                            "kind": "individual",
-                            "label": "Project Alpha"
-                        },
+                        "subject": {"kind": "individual", "label": "Jane Smith"},
+                        "predicate": {"label": "manages"},
+                        "object": {"kind": "individual", "label": "Project Alpha"},
                         "confidence": 0.85,
                         "provenance": [
-                            {
-                                "quote": "Jane Smith manages Project Alpha",
-                                "start": 0,
-                                "end": 32
-                            }
-                        ]
+                            {"quote": "Jane Smith manages Project Alpha", "start": 0, "end": 32}
+                        ],
                     }
                 ]
             },
@@ -520,4 +465,3 @@ class TestIndividualExtractionCandidatesEndpoint:
         candidates = response.json()
         assert isinstance(candidates, list)
         assert len(candidates) == 0
-

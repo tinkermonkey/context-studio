@@ -94,7 +94,11 @@ def test_only_an_update_takes_edits(service, ontology, taxonomy):
                     1,
                     T.CREATE,
                     K.CLASS,
-                    fields={"concept_scheme_id": scheme, "title": "Room", "description": INSERT_BUYING},
+                    fields={
+                        "concept_scheme_id": scheme,
+                        "title": "Room",
+                        "description": INSERT_BUYING,
+                    },
                 )
             ],
             ProposalSource.MCP,
@@ -105,7 +109,9 @@ def test_only_an_update_takes_edits(service, ontology, taxonomy):
 def test_a_class_description_takes_edits(service, ontology, taxonomy):
     scheme = ontology.create_scheme(taxonomy_id=taxonomy, title="Vocabulary").id
     room = ontology.create_class(scheme, "Room", description="A room. Has walls.").id
-    fields = {"description": {"edits": [{"replace": "Has walls.", "with": "Has walls and a door."}]}}
+    fields = {
+        "description": {"edits": [{"replace": "Has walls.", "with": "Has walls and a door."}]}
+    }
     operation = _propose(service, taxonomy, fields, kind=K.CLASS, target=room).operations[0]
     assert operation.fields["description"] == "A room. Has walls and a door."
 
@@ -161,7 +167,8 @@ def test_amending_reapplies_the_edits_to_the_current_text(service, ontology, tax
     ontology.update_taxonomy(taxonomy, vision=VISION.replace("repairs.", "repairs and upkeep."))
     edits = {"edits": [{"after": "upkeep.", "insert": " Weekly."}]}
     amended = service.amend(
-        proposal.id, replace=[OperationDraft(1, T.UPDATE, K.TAXONOMY, taxonomy, fields={"vision": edits})]
+        proposal.id,
+        replace=[OperationDraft(1, T.UPDATE, K.TAXONOMY, taxonomy, fields={"vision": edits})],
     ).operations[0]
     assert amended.text_edits == {"vision": edits["edits"]}
     assert amended.base == {"vision": VISION.replace("repairs.", "repairs and upkeep.")}

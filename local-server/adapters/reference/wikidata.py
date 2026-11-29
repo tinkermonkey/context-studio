@@ -71,9 +71,7 @@ class WikidataSource:
                 timeout=self._timeout,
             )
             if response.status_code != 200:
-                logger.warning(
-                    f"Wikidata availability check answered HTTP {response.status_code}"
-                )
+                logger.warning(f"Wikidata availability check answered HTTP {response.status_code}")
                 return False
             return True
         except httpx.TimeoutException as e:

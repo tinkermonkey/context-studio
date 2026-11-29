@@ -326,9 +326,7 @@ class TestRunParameters:
 
         assert calls == [("named", 0.3, 700)]
 
-    def test_what_the_input_leaves_out_is_the_configurations(
-        self, sample_classes, session_factory
-    ):
+    def test_what_the_input_leaves_out_is_the_configurations(self, sample_classes, session_factory):
         calls = self._run(
             session_factory,
             sample_classes["class1"].id,

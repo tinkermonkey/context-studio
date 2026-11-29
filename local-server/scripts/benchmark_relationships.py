@@ -136,13 +136,10 @@ predicate -> the classes its target may have.
 
 _RULE_START = '- predicate: one predicate from the list above, so that "source predicate target" is'
 B_PREDICATE_RULE = _RULE_START + "\n  what the document says;"
-R1_PREDICATE_RULE = (
-    _RULE_START
-    + """
+R1_PREDICATE_RULE = _RULE_START + """
   what the document says and the relationship is one of the allowed relationship types
   for the classes you gave its source and its target. When no allowed type fits what the
   document says about two individuals, leave that relationship out;"""
-)
 
 
 def r1_system() -> str:

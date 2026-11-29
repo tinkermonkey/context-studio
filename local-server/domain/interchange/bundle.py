@@ -370,7 +370,9 @@ class _Planner:
             specs = list(self._bundle.get("predicates") or [])
         else:
             named = dict.fromkeys(
-                str(p["predicate"]) for p in self._bundle.get("properties", []) if p.get("predicate")
+                str(p["predicate"])
+                for p in self._bundle.get("properties", [])
+                if p.get("predicate")
             )
             specs = [{"identifier": name} for name in named]
         for spec in specs:
@@ -671,9 +673,7 @@ class _Planner:
                 self._update(K.ATTRIBUTE, existing.id, changed)
             counts.record("updated" if changed else "unchanged")
 
-    def _widens(
-        self, name: str, existing: AttributeDefinition, changed: dict[str, Any]
-    ) -> bool:
+    def _widens(self, name: str, existing: AttributeDefinition, changed: dict[str, Any]) -> bool:
         """
         Whether an edge attribute's update changes what it admits (datatype or
         allowed values) and a value the bundle's relationships give it fails the
@@ -744,7 +744,9 @@ class _Planner:
                 self._plan_type_attributes(spec, identifier, ids[identifier], {}, edge_names, None)
                 counts.record("created")
                 continue
-            references = _with_listed(self._references(existing, identifier, metadata, keep_derived=True), listed)
+            references = _with_listed(
+                self._references(existing, identifier, metadata, keep_derived=True), listed
+            )
             derived = _derived(spec, spec.get("constraints"), existing, where)
             if derived:
                 self._derived_ids.add(existing.id)
@@ -1161,7 +1163,12 @@ class _Planner:
         for position, existing in enumerate(references):
             if existing.source == self._source:
                 legacy = dict(existing.metadata or {})
-                if keep_derived and self._v1 and "derived" in legacy and "derived" not in (metadata or {}):
+                if (
+                    keep_derived
+                    and self._v1
+                    and "derived" in legacy
+                    and "derived" not in (metadata or {})
+                ):
                     metadata = {**(metadata or {}), "derived": legacy["derived"]}
                 wanted = self._reference(identifier, metadata)
                 references[position] = replace(existing, metadata=wanted.metadata)

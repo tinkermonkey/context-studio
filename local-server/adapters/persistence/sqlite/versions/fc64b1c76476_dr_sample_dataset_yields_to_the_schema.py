@@ -9,12 +9,12 @@ Revises: a61cfa4aa3d7
 Create Date: 2026-11-09 19:48:46.650069
 
 """
+
 from alembic import op
 
-
 # revision identifiers, used by Alembic.
-revision = 'fc64b1c76476'
-down_revision = 'a61cfa4aa3d7'
+revision = "fc64b1c76476"
+down_revision = "a61cfa4aa3d7"
 branch_labels = None
 depends_on = None
 

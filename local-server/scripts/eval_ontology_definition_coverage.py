@@ -38,9 +38,7 @@ def _cosine_similarity(vec1: list[float], vec2: list[float]) -> float:
     return float(dot_product / denominator)
 
 
-def check_definition_coverage(
-    embedding=None, ontology_repo=None
-) -> dict[str, int | float]:
+def check_definition_coverage(embedding=None, ontology_repo=None) -> dict[str, int | float]:
     """
     Check class-definition coverage in the evaluation ontology.
 

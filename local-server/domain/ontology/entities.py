@@ -461,7 +461,9 @@ def edge_value_problem(definition: "AttributeDefinition", value: Any) -> str | N
     """Why a non-null edge value doesn't fit its attribute definition."""
     datatype = getattr(definition.datatype, "value", definition.datatype)
     types = _EDGE_VALUE_TYPES.get(datatype, ())
-    if not isinstance(value, types) or (datatype in ("integer", "number") and isinstance(value, bool)):
+    if not isinstance(value, types) or (
+        datatype in ("integer", "number") and isinstance(value, bool)
+    ):
         return f"is {datatype}, so {value!r} doesn't fit"
     if datatype == "date" and not _ISO_DATE.fullmatch(value):
         return f"is a date (YYYY-MM-DD), so {value!r} doesn't fit"
@@ -524,9 +526,7 @@ def edge_attribute_values(
             if problem:
                 problems.append(f"{name!r} {problem}")
     if problems:
-        raise ValueError(
-            f"Relationship type {type_identifier!r}: attribute " + "; ".join(problems)
-        )
+        raise ValueError(f"Relationship type {type_identifier!r}: attribute " + "; ".join(problems))
     return values
 
 

@@ -340,7 +340,7 @@ def benchmark_ontology() -> BenchmarkOntology:
     # The only taxonomy in this database is the DR one
     classes = repo.list_classes(limit=None)
     class_refs = {
-        c.id: (c.external_references[0].identifier if c.external_references else c.identifier)
+        c.id: c.external_references[0].identifier if c.external_references else c.identifier
         for c in classes
     }
     predicates = {p.id: p.identifier for p in repo.list_predicates(taxonomy.id)}
