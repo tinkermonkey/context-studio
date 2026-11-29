@@ -94,7 +94,7 @@ The new back-end uses a **hexagonal (ports & adapters) architecture** organized 
 
 ### Bounded Contexts
 
-The back-end is organized into six bounded contexts, each owning its domain entities, ports, and use cases:
+The back-end is organized into bounded contexts, each owning its domain entities, ports, and use cases:
 
 1. **Ontology Management** — taxonomies, concept schemes, classes, relationships, property definitions
 2. **Graph Analysis** — in-memory graph construction, traversal, SPARQL, network metrics
@@ -102,6 +102,7 @@ The back-end is organized into six bounded contexts, each owning its domain enti
 4. **LLM Pipeline Management** — pipeline configurations and execution tracking
 5. **Version Control & Collaboration** — change events, change proposals (review and apply), revert, sync
 6. **System Administration** — health, background tasks, configuration
+7. **Mappings** — mappings between taxonomies: typed, ordered rules that read one taxonomy as another (stored, reviewed and checked here; run by clients)
 
 ### Database Files
 

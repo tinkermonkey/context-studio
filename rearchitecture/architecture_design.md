@@ -116,7 +116,7 @@ All dependencies point inward. The domain core has **zero imports** from infrast
 
 ## 4. Bounded Contexts
 
-The system decomposes into six bounded contexts. Each context owns its domain entities, ports, and use cases. A context may depend on another context's ports (reading its repository ports included), entities, value objects, exceptions, public functions and its application service's public methods; the service is injected at the composition root, never constructed. It never touches another context's repository implementations, adapters or private members, and never shares state through ambient globals. The rule, the dependency graph and its one known exception are in `domain_model_design.md` §11, and `scripts/check_domain_imports.py` checks it.
+The system decomposes into the bounded contexts below. Each context owns its domain entities, ports, and use cases. A context may depend on another context's ports (reading its repository ports included), entities, value objects, exceptions, public functions and its application service's public methods; the service is injected at the composition root, never constructed. It never touches another context's repository implementations, adapters or private members, and never shares state through ambient globals. The rule, the dependency graph and its one known exception are in `domain_model_design.md` §11, and `scripts/check_domain_imports.py` checks it.
 
 ### 4.1 Ontology Management (Core)
 
@@ -235,6 +235,21 @@ The system decomposes into six bounded contexts. Each context owns its domain en
 - `ConfigurationStore` — persistence for config
 - `MetricsCollector` — system metrics gathering
 
+### 4.7 Mappings
+
+**Responsibility:** Mappings between taxonomies (#1733): a directional, ordered set of typed rules that reads a model in a source taxonomy as a model in a target taxonomy, such as the DR spec as C4. Context Studio stores, reviews and checks mappings; a client such as DR's engine runs them. A mapping belongs to its source taxonomy, so its changes are proposed there, as `mapping` and `mapping_rule` operations.
+
+**Domain Entities:**
+- `Mapping` — source and target taxonomy, identifier, settings
+- `MappingRule` — one of six kinds (element, identity, containment, fold, relationship, derived), its params, position and SSSOM-style `Curation`
+- `RuleReference` — each entity a rule or a mapping's settings names, with its side and role
+
+**Driving Ports:**
+- `MappingService` — the write path (each write publishes a `Mapping*` or `MappingRule*` event the change recorder stores) and the reads
+
+**Driven Ports:**
+- `MappingRepository` — mappings, rules and their references
+
 ---
 
 ## 5. Target Directory Structure
@@ -287,6 +302,14 @@ local-server/
 │   │   ├── value_objects.py        # ChangeOperation, SyncStatus, SyncResult
 │   │   ├── services.py             # VersioningService (history, sync)
 │   │   └── ports.py                # ChangeRepository, ChangeProposalRepository, SyncTarget
+│   │
+│   ├── mapping/                    # Bounded context: Mappings between taxonomies
+│   │   ├── entities.py             # Mapping, MappingRule
+│   │   ├── rules.py                # Per-kind params checks (check_params, check_settings)
+│   │   ├── value_objects.py        # RuleKind, Side, EntityKind, RuleReference, Curation
+│   │   ├── events.py               # Mapping*, MappingRule* events
+│   │   ├── services.py             # MappingService
+│   │   └── ports.py                # MappingRepository
 │   │
 │   └── admin/                      # Bounded context: System Administration
 │       ├── __init__.py
