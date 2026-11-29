@@ -557,7 +557,7 @@ ORDER BY config_ref, scenario, timestamp DESC;
 
 ## Network Blocking
 
-The `block_network` fixture (in parent conftest) is autouse — it blocks all network calls by default.
+The `block_network` fixture (in parent conftest) is autouse. It lets loopback (127.0.0.1, `::1`, localhost) through, so a test can run a real listener with no override, and refuses every other outbound connection.
 
 Tests can opt-out with `@pytest.mark.external_network`:
 
