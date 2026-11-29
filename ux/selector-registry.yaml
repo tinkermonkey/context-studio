@@ -555,13 +555,13 @@ selectors:
     description: "List of the class's distinguish_from entries (view and edit mode)"
   - selector: class-distinguish-entry-*
     component: src/components/ontology/OperationalDefinition.tsx
-    description: "One distinguish_from entry, by the other class's id: its label (or id with \"class not found\") and when to use it instead"
+    description: 'One distinguish_from entry, by the other class''s id: its label (or id with "class not found") and when to use it instead'
   - selector: class-distinguish-remove-*
     component: src/components/ontology/OperationalDefinition.tsx
     description: "Remove button for a distinguish_from entry, by class id"
   - selector: class-distinguish-when-*
     component: src/components/ontology/OperationalDefinition.tsx
-    description: "Editable \"when\" text of a distinguish_from entry, by class id; saves on blur or Enter"
+    description: 'Editable "when" text of a distinguish_from entry, by class id; saves on blur or Enter'
   - selector: class-distinguish-add-row
     component: src/components/ontology/OperationalDefinition.tsx
     description: "Row for adding a distinguish_from entry: sibling class picker, when text, add button"
@@ -597,7 +597,7 @@ selectors:
     description: "Click-to-edit display of the class's standard reference"
   - selector: class-drawer-standard-reference-field-input
     component: src/components/ui/EditableField.tsx
-    description: "Text input for the class's standard reference; saves on blur or Enter (\"\" clears it)"
+    description: 'Text input for the class''s standard reference; saves on blur or Enter ("" clears it)'
   - selector: taxonomy-delete-confirm
     component: src/components/ontology/TaxonomyDrawer.tsx
     description: Message body of the taxonomy delete confirmation dialog
@@ -1681,7 +1681,7 @@ selectors:
     description: Heimdall ToolBlock for one tool call; data-status is running, success or error
   - selector: chat-pending
     component: src/components/chat/ChatPanel.tsx
-    description: 'Thinking… placeholder before the first streamed output'
+    description: "Thinking… placeholder before the first streamed output"
   - selector: chat-turn-error
     component: src/components/chat/ChatPanel.tsx
     description: Inline error for a failed turn (role=alert)
@@ -1955,7 +1955,6 @@ selectors:
   - selector: batch-detail-page
     component: src/routes/app/pipelines/batches/$batchId.tsx
     description: Batch detail page placeholder showing deferred batch execution feature unavailability message
-
 
   - selector: run-detail-close-button
     component: src/components/pipeline/RunDetailDrawer.tsx
@@ -2615,10 +2614,10 @@ selectors:
     description: "Existing-match cell in a schema candidate row (extraction-review-schema-existing-{key}): exists (reused on apply), similar (advisory vector match) or new"
   - selector: extraction-review-schema-parent-*
     component: src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
-    description: "Muted \"under {parent}\" line under a class candidate's label (extraction-review-schema-parent-{key}); absent for top-level classes"
+    description: 'Muted "under {parent}" line under a class candidate''s label (extraction-review-schema-parent-{key}); absent for top-level classes'
   - selector: extraction-review-schema-of-class-*
     component: src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
-    description: "Of-class cell in an attribute candidate row (extraction-review-schema-of-class-{key}); \"no class · skipped on apply\" when none resolves"
+    description: 'Of-class cell in an attribute candidate row (extraction-review-schema-of-class-{key}); "no class · skipped on apply" when none resolves'
   - selector: extraction-review-schema-inspector-match
     component: src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
     description: "Existing-match section of the schema inspector for the selected candidate"
@@ -2666,7 +2665,7 @@ selectors:
     description: "Canonical title of the existing node a mapped NodeReference resolves to"
   - selector: extraction-review-node-class
     component: src/components/pipeline/extraction-review/ReviewParts.tsx
-    description: "Class line of a NodeReference: \"L<nn> · \" DR layer prefix (when the class is a DR layer class) plus the class title"
+    description: 'Class line of a NodeReference: "L<nn> · " DR layer prefix (when the class is a DR layer class) plus the class title'
   - selector: extraction-review-apply-result-created
     component: src/components/pipeline/extraction-review/ReviewParts.tsx
     description: "Post-apply summary of entities created (and accepted items already in the graph)"
@@ -2925,7 +2924,7 @@ selectors:
     description: "Taxonomy segmented control (all taxonomies, or one with proposals)"
   - selector: proposals-count
     component: src/components/proposals/ProposalsListPage.tsx
-    description: "\"N of M proposals\" count beside the filters"
+    description: '"N of M proposals" count beside the filters'
   - selector: proposals-table
     component: src/components/proposals/ProposalsListPage.tsx
     description: "Wrapper of the proposals table; each row opens the proposal"
@@ -2937,10 +2936,10 @@ selectors:
     description: "Proposal title link in a list row, by proposal id"
   - selector: proposal-origin-*
     component: src/components/proposals/ProposalsListPage.tsx
-    description: "Chip under a pipeline proposal's title: the implementation and configuration version that produced it, with the digest's first characters (\"find_then_type v1 · 3f2a9c\"); absent when no run recorded one"
+    description: 'Chip under a pipeline proposal''s title: the implementation and configuration version that produced it, with the digest''s first characters ("find_then_type v1 · 3f2a9c"); absent when no run recorded one'
   - selector: proposal-pending-*
     component: src/components/proposals/ProposalsListPage.tsx
-    description: "Needs-decision \"N of M\" label (failed operations included) and decided ProgressBar in a list row, by proposal id"
+    description: 'Needs-decision "N of M" label (failed operations included) and decided ProgressBar in a list row, by proposal id'
 
   # Claims (/app/claims): a taxonomy's triaged claims and their verdicts (#1524)
   - selector: claims-page
@@ -2960,16 +2959,16 @@ selectors:
     description: "Triage validity FilterDropdown trigger (any, or one validity the triage chose)"
   - selector: claims-triage-filter
     component: src/components/claims/ClaimsPage.tsx
-    description: "Triage SegmentedControl (radiogroup \"Triage\"): all, triaged, untriaged"
+    description: 'Triage SegmentedControl (radiogroup "Triage"): all, triaged, untriaged'
   - selector: claims-verdict-filter
     component: src/components/claims/ClaimsPage.tsx
-    description: "Verdict SegmentedControl (radiogroup \"Verdict\"): all, with verdict, no verdict"
+    description: 'Verdict SegmentedControl (radiogroup "Verdict"): all, with verdict, no verdict'
   - selector: claims-subject-filter
     component: src/components/claims/ClaimsPage.tsx
     description: "Subject class picker (EntitySearchPicker); only claims about the picked class"
   - selector: claims-count
     component: src/components/claims/ClaimsPage.tsx
-    description: "\"N claims\" total matching the filters"
+    description: '"N claims" total matching the filters'
   - selector: claims-pick-taxonomy
     component: src/components/claims/ClaimsPage.tsx
     description: "Prompt shown until a taxonomy is chosen"
@@ -3029,7 +3028,7 @@ selectors:
     description: "Note shown instead of the triage when the claim is not triaged"
   - selector: claim-verdict-form
     component: src/components/claims/ClaimVerdictForm.tsx
-    description: "Verdict form (form \"Verdict\"): validity, category, severity, fix scope, rationale"
+    description: 'Verdict form (form "Verdict"): validity, category, severity, fix scope, rationale'
   - selector: claim-verdict-recorded
     component: src/components/claims/ClaimVerdictForm.tsx
     description: "The recorded verdict: validity chip, who adjudicated and when"
@@ -3070,10 +3069,10 @@ selectors:
     description: "Chip beside the status: the pipeline implementation and configuration version that produced the proposal, with the digest's first characters; its title names the whole origin. Absent when no run recorded one"
   - selector: proposal-tally
     component: src/components/proposals/ProposalDetailPage.tsx
-    description: "Banner headline: \"X of N need a decision\" (pending or failed), or \"All N decided\""
+    description: 'Banner headline: "X of N need a decision" (pending or failed), or "All N decided"'
   - selector: proposal-decided-counts
     component: src/components/proposals/ProposalDetailPage.tsx
-    description: "Banner sub-line: \"A applied · R rejected\""
+    description: 'Banner sub-line: "A applied · R rejected"'
   - selector: proposal-progress-pills
     component: src/components/proposals/ProposalDetailPage.tsx
     description: "Group of breakdown pills (to accept or reject, in-use choice, failed, stale), each only when non-zero"
@@ -3094,16 +3093,16 @@ selectors:
     description: "Scope filter (Any scope, breaking · N, additive · N, editorial · N) narrowing the primary filter; shown when the proposal has more than one scope"
   - selector: proposal-op-mix
     component: src/components/proposals/ProposalDetailPage.tsx
-    description: "Op mix and scope mix, e.g. \"7 update · 15 delete · all breaking\""
+    description: 'Op mix and scope mix, e.g. "7 update · 15 delete · all breaking"'
   - selector: operation-status-*
     component: src/components/proposals/review/RowFlags.tsx
     description: "A review-list row's flags beside its status (stale, near match, no passage, doesn't fit type, in use, resolved, replacement); the status itself is the row's chip and data-verdict"
   - selector: operation-resolved-*
     component: src/components/proposals/review/RowFlags.tsx
-    description: "Neutral record chip on a decided delete applied with a resolution: \"moved N relationships\" / \"dropped N relationships\", by operation id"
+    description: 'Neutral record chip on a decided delete applied with a resolution: "moved N relationships" / "dropped N relationships", by operation id'
   - selector: operation-stale-*
     component: src/components/proposals/review/RowFlags.tsx
-    description: "\"stale\" chip on an operation whose target changed since proposed: rose while awaiting, neutral once decided, by operation id"
+    description: '"stale" chip on an operation whose target changed since proposed: rose while awaiting, neutral once decided, by operation id'
   - selector: operation-diff-*
     component: src/components/proposals/OperationDiff.tsx
     description: "An operation's change cell (triple diff or field change), by operation id; data-op holds the op"
@@ -3163,7 +3162,7 @@ selectors:
     description: "In place of the inspector while no operation is selected"
   - selector: proposal-landed
     component: src/components/proposals/ProposalDetailPage.tsx
-    description: "\"landed\" chip in the status strip once the client has landed the proposal in the taxonomy's source"
+    description: '"landed" chip in the status strip once the client has landed the proposal in the taxonomy''s source'
   - selector: proposal-supersede-*
     component: src/components/proposals/ProposalDetailPage.tsx
     description: "proposal-supersede-supersedes / proposal-supersede-superseded_by: the proposal this one replaces or is replaced by (#1624), a chip and a link"
@@ -3172,7 +3171,7 @@ selectors:
     description: "A change row's seq and op, before its title"
   - selector: review-row-amended-*
     component: src/components/proposals/review/ReviewElementsPane.tsx
-    description: "\"amended\" on a row its proposer changed since it was first proposed (amended_at, #1624)"
+    description: '"amended" on a row its proposer changed since it was first proposed (amended_at, #1624)'
   - selector: review-fold-source
     component: src/components/proposals/review/ReviewSourcePane.tsx
     description: "‹ in the source pane's header: folds it to its rail (aria-keyshortcuts [)"
@@ -3181,10 +3180,10 @@ selectors:
     description: "‹ in the list's header, beside its filter: folds it to its rail (aria-keyshortcuts ]); only with a source pane"
   - selector: review-source-rail
     component: src/components/proposals/ProposalDetailPage.tsx
-    description: "The folded source (Heimdall PaneRail, .pane-rail): expand button, a toolbar \"Highlights in the source\" of one mark per highlight in its verdict's tone (named \"<verdict>: <quote>\"), the selection's notch, the key ["
+    description: 'The folded source (Heimdall PaneRail, .pane-rail): expand button, a toolbar "Highlights in the source" of one mark per highlight in its verdict''s tone (named "<verdict>: <quote>"), the selection''s notch, the key ['
   - selector: review-list-rail
     component: src/components/proposals/ProposalDetailPage.tsx
-    description: "The folded list (Heimdall PaneRail): expand button, a toolbar \"Operations in the list\" of one mark per row in list order (named \"<status>: <title>\"), the selection's notch and its place (\"2 / 4\"), the key ]"
+    description: 'The folded list (Heimdall PaneRail): expand button, a toolbar "Operations in the list" of one mark per row in list order (named "<status>: <title>"), the selection''s notch and its place ("2 / 4"), the key ]'
   - selector: review-rail-card
     component: src/components/proposals/ProposalDetailPage.tsx
     description: "A rail mark's hover card: the item's pill card (an element's), else its title and status"
@@ -3193,7 +3192,7 @@ selectors:
     description: "Select ▾, a disclosure (aria-expanded, aria-controls): checks rows for the bulk bar; not on gold checks"
   - selector: review-bulk-select-menu
     component: src/components/proposals/review/ReviewBulk.tsx
-    description: "Select ▾'s panel (role=group, \"Select operations\"): its choices as buttons and the threshold slider"
+    description: 'Select ▾''s panel (role=group, "Select operations"): its choices as buttons and the threshold slider'
   - selector: review-bulk-select-ready
     component: src/components/proposals/review/ReviewBulk.tsx
     description: "Select ▾: All ready · N (eligible, awaiting, not stale, blocked or held back) among the rows shown"
@@ -3217,10 +3216,10 @@ selectors:
     description: '"INDIVIDUAL · p 0.97" or "RELATIONSHIP · p 0.90"'
   - selector: review-inspector-title
     component: src/components/proposals/review/ReviewInspector.tsx
-    description: "An element's title (h2, 20px), or a relationship's title as a sentence (h2.review-head__sentence: source, predicate pill review-title-predicate, target; aria-label \"source predicate target\")"
+    description: 'An element''s title (h2, 20px), or a relationship''s title as a sentence (h2.review-head__sentence: source, predicate pill review-title-predicate, target; aria-label "source predicate target")'
   - selector: review-inspector-class
     component: src/components/proposals/review/ReviewInspector.tsx
-    description: "The element's class under its title: the large class tag (.review-pill--class.review-pill--lg, a button, aria-label \"Class <label>\") whose hover explains it; elements only"
+    description: 'The element''s class under its title: the large class tag (.review-pill--class.review-pill--lg, a button, aria-label "Class <label>") whose hover explains it; elements only'
   - selector: review-inspector-status
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "Verdict chip: awaiting (amber), correct (emerald), class changed (violet), not an element (rose), added (cyan)"
@@ -3241,28 +3240,28 @@ selectors:
     description: "Show more / Show less (aria-expanded) for a class definition longer than 240 characters, clamped to 4 lines"
   - selector: review-ends-callout
     component: src/components/proposals/review/ReviewInspector.tsx
-    description: "A relationship whose new ends are undecided (\"Decide #n first\", Correct disabled) or rejected (\"#n was rejected … Reject it too\", no Correct: review-reject-end instead)"
+    description: 'A relationship whose new ends are undecided ("Decide #n first", Correct disabled) or rejected ("#n was rejected … Reject it too", no Correct: review-reject-end instead)'
   - selector: review-reject-end
     component: src/components/proposals/review/ReviewInspector.tsx
-    description: "Reject: an end was rejected (primary, key X) on a relationship whose end was rejected; rejects with reason_code other and the typed note, else \"An end was rejected: #n is not an element\""
+    description: 'Reject: an end was rejected (primary, key X) on a relationship whose end was rejected; rejects with reason_code other and the typed note, else "An end was rejected: #n is not an element"'
   - selector: review-relationships-callout
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "On a rejected element: how many relationships using it still await a decision, with review-reject-relationships"
   - selector: review-reject-relationships
     component: src/components/proposals/review/ReviewInspector.tsx
-    description: "Reject it / them too: rejects the awaiting relationships that use a rejected element (reason_code other, \"An end was rejected\" note); a toast offers the same right after the element is rejected"
+    description: 'Reject it / them too: rejects the awaiting relationships that use a rejected element (reason_code other, "An end was rejected" note); a toast offers the same right after the element is rejected'
   - selector: review-class-locked
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "Note that the existing individual a near match uses keeps its classes; suggestions, picker and keys 1-3 are disabled while it is chosen"
   - selector: review-correct
     component: src/components/proposals/review/ReviewInspector.tsx
-    description: "Correct button (key A); applies the operation as proposed with review_ms, or as the chosen existing individual (chosen_alternatives) for a near match (\"Correct: use existing\")"
+    description: 'Correct button (key A); applies the operation as proposed with review_ms, or as the chosen existing individual (chosen_alternatives) for a near match ("Correct: use existing")'
   - selector: review-better-class
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "OR A BETTER CLASS: suggestions and the class picker"
   - selector: review-suggestion-*
     component: src/components/proposals/review/ReviewInspector.tsx
-    description: "Suggested classes as class tags (.review-suggestion__pick, keys 1-3 on the first three, aria-label \"Accept as <class>\", the definition as title): gold's acceptable ones, then the two picked most recently; review-suggestion-{n}-remove (.review-forget) removes a recent one"
+    description: 'Suggested classes as class tags (.review-suggestion__pick, keys 1-3 on the first three, aria-label "Accept as <class>", the definition as title): gold''s acceptable ones, then the two picked most recently; review-suggestion-{n}-remove (.review-forget) removes a recent one'
   - selector: review-class-picker
     component: src/components/proposals/review/ReviewClassPicker.tsx
     description: 'EntityPicker over the taxonomy''s non-derived classes ("Search all N classes")'
@@ -3271,10 +3270,10 @@ selectors:
     description: "OR NOT AN ELEMENT, BECAUSE: reason buttons (role=group); Not an element and X focus the first"
   - selector: review-reasons-block
     component: src/components/proposals/review/ReviewInspector.tsx
-    description: "The reason step's block (section, aria-label \"Not an element\" / \"Not a relationship\"): the reasons, the note and its message; .review-block--prompt once Not an element or X opened it"
+    description: 'The reason step''s block (section, aria-label "Not an element" / "Not a relationship"): the reasons, the note and its message; .review-block--prompt once Not an element or X opened it'
   - selector: review-reasons-prompt
     component: src/components/proposals/review/ReviewInspector.tsx
-    description: "The reason step's live region (role=status), always rendered and empty until Not an element or X opens the step, then: \"Pick a reason to reject it.\", or in gold mode with no note \"Write why in the note, then pick a reason to reject it.\""
+    description: 'The reason step''s live region (role=status), always rendered and empty until Not an element or X opens the step, then: "Pick a reason to reject it.", or in gold mode with no note "Write why in the note, then pick a reason to reject it."'
   - selector: review-reason-*
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "A reason button by code, the codes that fit the operation (creates: not_in_text, too_generic, mentioned_only, out_of_scope, duplicate, other; updates, moves, deletes and type changes: out_of_scope, incorrect, keep_current, outdated, other; outdated first when stale); rejects with reason_code, note and review_ms"
@@ -3304,13 +3303,13 @@ selectors:
     description: "ITS RELATIONSHIPS · N: relationship operations with this element at either end"
   - selector: review-relationship-*
     component: src/components/proposals/review/ReviewInspector.tsx
-    description: "review-relationship-block: THE RELATIONSHIP (section, aria-label \"The relationship\"): FROM end card, the predicate between (review-predicate-pill, review-ends-fit or review-ends-misfit, review-predicate-definition), TO end card. review-relationship-{id}: one of an element's relationships, a link card (.review-relrow, data-direction in|out) read as a sentence with \"this\" for the element, its status chip, then the other end's class tag. review-relationship-editor: OR CORRECT IT"
+    description: 'review-relationship-block: THE RELATIONSHIP (section, aria-label "The relationship"): FROM end card, the predicate between (review-predicate-pill, review-ends-fit or review-ends-misfit, review-predicate-definition), TO end card. review-relationship-{id}: one of an element''s relationships, a link card (.review-relrow, data-direction in|out) read as a sentence with "this" for the element, its status chip, then the other end''s class tag. review-relationship-editor: OR CORRECT IT'
   - selector: review-pill-overlay
     component: src/components/proposals/review/ReviewPills.tsx
     description: "The hover overlay (role=tooltip, .definition-overlay, beside the inspector) of a class, individual or predicate pill: definition, layer, and for a class the relationships the schema allows from and to it"
   - selector: review-end-*
     component: src/components/proposals/review/ReviewRelationship.tsx
-    description: "An end card of the relationship block: review-end-{source,target} (FROM / TO), with its -individual (bold text with a dot, .review-pill--individual; a link when it is an element of the proposal), -status (its verdict chip, or \"in the workspace\"), -class (class tag); review-end-search-{role} and review-end-option-{role}: an open Source / Target row's search and results (this proposal's elements that aren't rejected, by their $ref, and the dataset's individuals); review-end-empty-{role}: why nothing is listed (no individual of the class the type needs, or none matching the text)"
+    description: 'An end card of the relationship block: review-end-{source,target} (FROM / TO), with its -individual (bold text with a dot, .review-pill--individual; a link when it is an element of the proposal), -status (its verdict chip, or "in the workspace"), -class (class tag); review-end-search-{role} and review-end-option-{role}: an open Source / Target row''s search and results (this proposal''s elements that aren''t rejected, by their $ref, and the dataset''s individuals); review-end-empty-{role}: why nothing is listed (no individual of the class the type needs, or none matching the text)'
   - selector: review-reverse
     component: src/components/proposals/review/ReviewRelationship.tsx
     description: "OR CORRECT IT: Reverse (ghost, aria-pressed) swaps the draft's source and target; when the predicate doesn't allow the reversed direction the predicate row opens on the ones that do"
@@ -3319,10 +3318,10 @@ selectors:
     description: "OR CORRECT IT: the draft's ends don't fit its predicate (after Reverse or another end): which predicates are allowed instead, or that none is; Accept with these changes is disabled"
   - selector: review-editor-pending
     component: src/components/proposals/review/ReviewRelationship.tsx
-    description: "OR CORRECT IT: an end picked among this proposal's elements hasn't applied yet (\"Decide #4 Feedback first: this end follows its choice.\"); Accept with these changes is disabled"
+    description: 'OR CORRECT IT: an end picked among this proposal''s elements hasn''t applied yet ("Decide #4 Feedback first: this end follows its choice."); Accept with these changes is disabled'
   - selector: review-editor-rejected-end
     component: src/components/proposals/review/ReviewRelationship.tsx
-    description: "OR CORRECT IT: an end the draft keeps (after Reverse) was rejected (\"#2 Reference check was rejected: pick another end.\"); Accept with these changes is disabled"
+    description: 'OR CORRECT IT: an end the draft keeps (after Reverse) was rejected ("#2 Reference check was rejected: pick another end."); Accept with these changes is disabled'
   - selector: review-show-in-source
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "A relationship's EVIDENCE: Show in source, scrolls the source to its first passage"
@@ -3340,7 +3339,7 @@ selectors:
     description: 'The change rows (dl.review-diff); "No field changes recorded." when there are none'
   - selector: review-diff-*
     component: src/components/proposals/review/ReviewChange.tsx
-    description: "review-diff-row-{field}: one field (data-op), its was (.review-diff__was, struck on an update) and now (.review-diff__now); review-diff-text-{field}: a long text change as one inline word diff (p.review-word-diff, del/ins, a folded run .review-word-diff__folded); review-diff-added-{field} / review-diff-removed-{field}: what a list gains and loses; review-diff-reordered-{field}: \"Reordered\" over a was → now, for a list whose items only moved; review-diff-anchored-{field}: the note over a field proposed as anchored edits (#1630), applied to the text as it is at accept; review-diff-unchanged: how many other fields stay as they are"
+    description: 'review-diff-row-{field}: one field (data-op), its was (.review-diff__was, struck on an update) and now (.review-diff__now); review-diff-text-{field}: a long text change as one inline word diff (p.review-word-diff, del/ins, a folded run .review-word-diff__folded); review-diff-added-{field} / review-diff-removed-{field}: what a list gains and loses; review-diff-reordered-{field}: "Reordered" over a was → now, for a list whose items only moved; review-diff-anchored-{field}: the note over a field proposed as anchored edits (#1630), applied to the text as it is at accept; review-diff-unchanged: how many other fields stay as they are'
   - selector: review-quote-*
     component: src/components/proposals/review/ReviewChange.tsx
     description: "A sourceless operation's evidence (1-based): a figure with the quote (a plain blockquote) and its caption (claim, entity, url)"
@@ -3391,7 +3390,7 @@ selectors:
     description: "✓ both ends fit the schema, beside the predicate between a relationship's ends"
   - selector: review-ends-misfit
     component: src/components/proposals/review/ReviewRelationship.tsx
-    description: "In place of the green fit line when the relationship's ends don't fit its type (role=alert): the predicate pill turns misfit (.review-pill--misfit, dashed rose) and the text says which end is wrong (\"source is x; realizes needs y\"); Correct is disabled"
+    description: 'In place of the green fit line when the relationship''s ends don''t fit its type (role=alert): the predicate pill turns misfit (.review-pill--misfit, dashed rose) and the text says which end is wrong ("source is x; realizes needs y"); Correct is disabled'
   - selector: review-hint-overlay
     component: src/components/proposals/review/ReviewPills.tsx
     description: "A HintLabel's overlay (role=tooltip): e.g. the tier label's rule, how the scorer counts core and supporting"
@@ -3420,13 +3419,13 @@ selectors:
     description: "The source text wrapper (tabindex -1: focus returns here when the add form closes) whose text selection (mouse up, or a Shift key up outside fields with the selection in the source) opens the add form; offsets are counted across highlight marks and sent as code points"
   - selector: review-source-hint
     component: src/components/proposals/review/ReviewSourcePane.tsx
-    description: "Hint under the source: \"Select any text to add an element the pipeline missed. Click a highlight to open it.\" when the proposal takes additions, else \"Click a highlight to open it.\""
+    description: 'Hint under the source: "Select any text to add an element the pipeline missed. Click a highlight to open it." when the proposal takes additions, else "Click a highlight to open it."'
   - selector: review-add-unavailable
     component: src/components/proposals/review/ReviewSourcePane.tsx
     description: "Why no element can be added (reverted, landed, or no recorded source and dataset)"
   - selector: review-add-popover
     component: src/components/proposals/review/AddElementPopover.tsx
-    description: "Add form (role=dialog, \"Selected text · not in the proposal\"), fixed at the selection; Escape or Cancel closes it"
+    description: 'Add form (role=dialog, "Selected text · not in the proposal"), fixed at the selection; Escape or Cancel closes it'
   - selector: review-add-quote
     component: src/components/proposals/review/AddElementPopover.tsx
     description: "The selected text (trimmed), the passage sent"
@@ -3435,7 +3434,7 @@ selectors:
     description: "Title input, prefilled with the selection; required, its error clears on change"
   - selector: review-add-class
     component: src/components/proposals/review/AddElementPopover.tsx
-    description: "\"Add as\": the chosen class (the most recently picked one to start with) and the picker"
+    description: '"Add as": the chosen class (the most recently picked one to start with) and the picker'
   - selector: review-add-class-chosen
     component: src/components/proposals/review/AddElementPopover.tsx
     description: "The chosen class chip"
@@ -3444,13 +3443,13 @@ selectors:
     description: "Class picker over the non-derived classes, the chosen class's layer-mates first"
   - selector: review-add-class-error
     component: src/components/proposals/review/AddElementPopover.tsx
-    description: "\"Choose its class.\" until a class is chosen"
+    description: '"Choose its class." until a class is chosen'
   - selector: review-add-error
     component: src/components/proposals/review/AddElementPopover.tsx
-    description: "The server's refusal (422/409), e.g. \"<title> already exists in this dataset as <class>.\"; clears on change"
+    description: 'The server''s refusal (422/409), e.g. "<title> already exists in this dataset as <class>."; clears on change'
   - selector: review-add-submit
     component: src/components/proposals/review/AddElementPopover.tsx
-    description: "\"Add element\": POST /api/proposals/{id}/operations with title, class_ids, passage and review_ms"
+    description: '"Add element": POST /api/proposals/{id}/operations with title, class_ids, passage and review_ms'
   - selector: review-add-cancel
     component: src/components/proposals/review/AddElementPopover.tsx
     description: "Cancel: closes the add form"
@@ -3461,10 +3460,10 @@ selectors:
     description: "A gold check's split (dev / holdout) chip in the status strip"
   - selector: review-gold-holdout
     component: src/components/proposals/ProposalDetailPage.tsx
-    description: "Gold mode, holdout only: \"Holdout: check it like the others; its element-level errors are never shown where pipelines are tuned.\""
+    description: 'Gold mode, holdout only: "Holdout: check it like the others; its element-level errors are never shown where pipelines are tuned."'
   - selector: review-gold-aliases
     component: src/components/proposals/review/ReviewInspector.tsx
-    description: "Gold mode: the element's gold aliases under its title (\"Also called …\")"
+    description: 'Gold mode: the element''s gold aliases under its title ("Also called …")'
   - selector: review-tier
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "Gold mode: Tier control (core / supporting) starting from the gold tier (an element's, or a relationship's by seq); a change is sent as annotations[op].tier. -label is a HintLabel (hover: the scorer's rule), -hint the rule in one line"
@@ -3473,10 +3472,10 @@ selectors:
     description: "review-tier-label (the label, a button whose overlay gives the rule) and review-tier-hint (one line under the control: what core and supporting mean, or that a relationship's tier is only recorded)"
   - selector: review-defensible-*
     component: src/components/proposals/review/ReviewInspector.tsx
-    description: "Gold mode: \"Also defensible\" toggle (aria-pressed) beside suggested class N (the gold's acceptable classes first), sent in annotations[op].also_defensible; for a class already in the gold's acceptable_classes it is pressed, disabled and reads \"Acceptable in gold\""
+    description: 'Gold mode: "Also defensible" toggle (aria-pressed) beside suggested class N (the gold''s acceptable classes first), sent in annotations[op].also_defensible; for a class already in the gold''s acceptable_classes it is pressed, disabled and reads "Acceptable in gold"'
   - selector: review-keep-old
     component: src/components/proposals/review/ReviewInspector.tsx
-    description: "Gold mode: checkbox \"Keep <class> as also defensible\" (off): picking a better class keeps the old one in also_defensible"
+    description: 'Gold mode: checkbox "Keep <class> as also defensible" (off): picking a better class keeps the old one in also_defensible'
   - selector: review-note-required
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "Gold mode, elements only: shown while the note is empty; the Not-an-element reasons stay disabled until it has text (it becomes the excluded entry's reason)"
@@ -3488,16 +3487,16 @@ selectors:
     description: "A gold check's document id in its table row, by proposal id"
   - selector: review-definition-loading
     component: src/components/proposals/review/ReviewInspector.tsx
-    description: "\"Loading…\" in place of the class definition until the taxonomy's classes load (class labels show \"…\", the picker reads \"Loading classes…\" and is disabled, rows group under review-group-loading)"
+    description: '"Loading…" in place of the class definition until the taxonomy''s classes load (class labels show "…", the picker reads "Loading classes…" and is disabled, rows group under review-group-loading)'
   - selector: gold-page
     component: src/components/proposals/gold/BenchmarkGoldPage.tsx
     description: "Root of the Benchmark gold page (/app/pipelines/gold)"
   - selector: gold-header
     component: src/components/proposals/gold/BenchmarkGoldPage.tsx
-    description: "PageHeader \"Benchmark gold\""
+    description: 'PageHeader "Benchmark gold"'
   - selector: gold-documents
     component: src/components/proposals/gold/BenchmarkGoldPage.tsx
-    description: "Table (region \"Documents\") of the gold checks: document, split, individuals, relationships, checked progress, status, action"
+    description: 'Table (region "Documents") of the gold checks: document, split, individuals, relationships, checked progress, status, action'
   - selector: gold-status-*
     component: src/components/proposals/gold/BenchmarkGoldPage.tsx
     description: "Status chip by proposal id: model-made (amber) while any operation awaits, checked (emerald); reverted checks are left out"
@@ -3524,10 +3523,10 @@ selectors:
     description: "Copyable write-gold command by proposal id"
   - selector: gold-replay
     component: src/components/proposals/gold/BenchmarkGoldPage.tsx
-    description: "Copyable \"python scripts/benchmark_replay.py --all\""
+    description: 'Copyable "python scripts/benchmark_replay.py --all"'
   - selector: gold-replay-external
     component: src/components/proposals/gold/BenchmarkGoldPage.tsx
-    description: "Copyable \"python scripts/benchmark_external.py replay\""
+    description: 'Copyable "python scripts/benchmark_external.py replay"'
   - selector: gold-check-command
     component: src/components/proposals/gold/BenchmarkGoldPage.tsx
     description: "Copyable check command for another document"
@@ -3538,7 +3537,7 @@ selectors:
   # Compare two pipelines (/app/proposals/$proposalId/compare/$otherId, #1615)
   - selector: proposal-compare
     component: src/components/proposals/compare/CompareEntry.tsx
-    description: "\"Compare with another pipeline\" on the proposal page (CompareEntry): shown when another open extraction of the same source and dataset by another implementation exists"
+    description: '"Compare with another pipeline" on the proposal page (CompareEntry): shown when another open extraction of the same source and dataset by another implementation exists'
   - selector: compare-entry
     component: src/components/proposals/compare/CompareEntry.tsx
     description: "CompareEntry default root: the button, or with several candidates the wrapper of its menu"
@@ -3556,16 +3555,16 @@ selectors:
     description: "Root of the Compare page (/app/proposals/$proposalId/compare/$otherId)"
   - selector: compare-header
     component: src/components/proposals/compare/ComparePage.tsx
-    description: "PageHeader: \"SOURCE <title> · TWO OPEN PROPOSALS\", \"Compare pipelines\", the explanation, Finish comparison"
+    description: 'PageHeader: "SOURCE <title> · TWO OPEN PROPOSALS", "Compare pipelines", the explanation, Finish comparison'
   - selector: compare-finish
     component: src/components/proposals/compare/ComparePage.tsx
-    description: "\"Finish comparison\": back to proposal A"
+    description: '"Finish comparison": back to proposal A'
   - selector: compare-load-error
     component: src/components/proposals/compare/ComparePage.tsx
     description: "Why the two proposals can't be compared (422 not_comparable, the server's message)"
   - selector: compare-origin-*
     component: src/components/proposals/compare/ComparePage.tsx
-    description: "Origin card per side (a violet, b cyan; aria-label \"Proposal A/B\"): origin chip (-chip), model if recorded, individuals, relationships, run date"
+    description: 'Origin card per side (a violet, b cyan; aria-label "Proposal A/B"): origin chip (-chip), model if recorded, individuals, relationships, run date'
   - selector: compare-counts
     component: src/components/proposals/compare/ComparePage.tsx
     description: "StatGrid of the four groups"
@@ -3574,7 +3573,7 @@ selectors:
     description: "StatTile per group: same_class (emerald), class_differs (violet), only_a (amber), only_b (cyan)"
   - selector: compare-differences
     component: src/components/proposals/compare/ComparePage.tsx
-    description: "Panel \"Where they differ\" (region) with the pair filter and table"
+    description: 'Panel "Where they differ" (region) with the pair filter and table'
   - selector: compare-filter
     component: src/components/proposals/compare/ComparePage.tsx
     description: "SegmentedControl: Differences / Agreements / Sample / All, each with its count"
@@ -3589,19 +3588,19 @@ selectors:
     description: "A pair's row by pair id: compare-row--<group> and --<state> (open, decided, partly_decided, failed), --sample when in the sample; time on the row runs from pointer enter or focus"
   - selector: compare-sample-*
     component: src/components/proposals/compare/ComparePage.tsx
-    description: "\"sample\" chip on a pair in the agreements' sample"
+    description: '"sample" chip on a pair in the agreements'' sample'
   - selector: compare-decide-*
     component: src/components/proposals/compare/ComparePage.tsx
     description: "Decision button by pair id and verdict: a_class / b_class / not_element (Neither) for class_differs, keep / not_element otherwise; not_element opens the reasons"
   - selector: compare-reasons-*
     component: src/components/proposals/compare/ComparePage.tsx
-    description: "Reason buttons group (role=group \"Not an element, because\") for a pair"
+    description: 'Reason buttons group (role=group "Not an element, because") for a pair'
   - selector: compare-reason-*
     component: src/components/proposals/compare/ComparePage.tsx
     description: "A reason button by pair id and reason code: decides not_element with that reason_code"
   - selector: compare-outcome-*
     component: src/components/proposals/compare/ComparePage.tsx
-    description: "A decided pair, read-only: \"A class: <class>\" / \"Kept as <class>\" (--landed) or \"Not an element: <reason>\" (--rejected)"
+    description: 'A decided pair, read-only: "A class: <class>" / "Kept as <class>" (--landed) or "Not an element: <reason>" (--rejected)'
   - selector: compare-failed-*
     component: src/components/proposals/compare/ComparePage.tsx
     description: "A failed pair's reason (alert); its buttons stay to retry"
@@ -3610,19 +3609,19 @@ selectors:
     description: "A refused decision (422 invalid_decision, 409 already_decided) or failed landing, beside the pair (alert)"
   - selector: compare-agreements
     component: src/components/proposals/compare/ComparePage.tsx
-    description: "Aside \"Agreements\": count, the not-proof note, Check a sample, Accept the rest, sample progress"
+    description: 'Aside "Agreements": count, the not-proof note, Check a sample, Accept the rest, sample progress'
   - selector: compare-agreements-count
     component: src/components/proposals/compare/ComparePage.tsx
-    description: "\"N elements both pipelines found with the same class.\""
+    description: '"N elements both pipelines found with the same class."'
   - selector: compare-check-sample
     component: src/components/proposals/compare/ComparePage.tsx
-    description: "\"Check a sample of N\": filters the table to the sample pairs"
+    description: '"Check a sample of N": filters the table to the sample pairs'
   - selector: compare-accept-rest
     component: src/components/proposals/compare/ComparePage.tsx
-    description: "\"Accept the rest\": enabled once the server's sample stats say it is all checked and agreements remain open"
+    description: '"Accept the rest": enabled once the server''s sample stats say it is all checked and agreements remain open'
   - selector: compare-sample-progress
     component: src/components/proposals/compare/ComparePage.tsx
-    description: "\"Sample: checked / size checked · changed changed\""
+    description: '"Sample: checked / size checked · changed changed"'
   - selector: compare-rest-result
     component: src/components/proposals/compare/ComparePage.tsx
     description: "What Accept the rest did (status): accepted, left for a person, failed"
@@ -3631,7 +3630,7 @@ selectors:
     description: "A refused Accept the rest (409 sample_unchecked, 422 sample_too_small)"
   - selector: compare-feeds
     component: src/components/proposals/compare/ComparePage.tsx
-    description: "\"What this feeds\" note"
+    description: '"What this feeds" note'
 
   # Review queue: decisions (#1361)
   - selector: proposal-actions
@@ -3645,7 +3644,7 @@ selectors:
     description: "Revert proposal button of an unlanded proposal (the header's revert control, #1668); opens a ConfirmDialog saying what it undoes"
   - selector: proposal-propose-reversal
     component: src/components/proposals/RevertControl.tsx
-    description: "\"Propose the reversal…\" button of a landed proposal (the header's revert control, #1668); opens the propose-reversal dialog. Hidden while a reversal is under way and on a reversal itself"
+    description: '"Propose the reversal…" button of a landed proposal (the header''s revert control, #1668); opens the propose-reversal dialog. Hidden while a reversal is under way and on a reversal itself'
   - selector: propose-reversal-dialog
     component: src/components/proposals/ProposeReversalDialog.tsx
     description: "Propose-reversal confirm dialog body: why a landed proposal can't be undone in place, what the reversal holds, and that it is decided like any proposal"
@@ -3654,7 +3653,7 @@ selectors:
     description: "Propose-reversal dialog: what the new proposal undoes (the count of changes the proposal applied)"
   - selector: proposal-reversal-reverses
     component: src/components/proposals/ProposalDetailPage.tsx
-    description: "On a reversal's status strip (#1668): a \"reverses\" chip and a link to the proposal it undoes"
+    description: 'On a reversal''s status strip (#1668): a "reverses" chip and a link to the proposal it undoes'
   - selector: proposal-reversal-reversed_by
     component: src/components/proposals/ProposalDetailPage.tsx
     description: "On the original's status strip (#1668): its reversal's state (reversal open, reversal not landed, reversal rejected, reversed by) and a link to it"
@@ -3663,13 +3662,13 @@ selectors:
     description: "proposals-list-reversal-{id}: in the Proposals list's status cell, the chip of a reversal under way (reversal open, reversal not landed)"
   - selector: proposal-reversal-count
     component: src/components/proposals/ProposalDetailPage.tsx
-    description: "On a reversed proposal's strip: how many of its changes the reversal undid (\"N of M changes reversed\")"
+    description: 'On a reversed proposal''s strip: how many of its changes the reversal undid ("N of M changes reversed")'
   - selector: proposal-revert-message
     component: src/components/proposals/RevertProposalDialog.tsx
     description: "What a revert undoes, in the revert ConfirmDialog"
   - selector: proposal-busy
     component: src/components/proposals/ProposalDetailPage.tsx
-    description: "Banner status while an apply or reject runs: spinner and \"Applying N operations…\""
+    description: 'Banner status while an apply or reject runs: spinner and "Applying N operations…"'
   - selector: proposal-force-message
     component: src/components/proposals/ProposalDetailPage.tsx
     description: "Apply anyway ConfirmDialog body: each stale operation and what changed, or that its target is gone"
@@ -3693,25 +3692,25 @@ selectors:
     description: "One operation in a conflict card: its change, kind, p, state and rationale, by operation id"
   - selector: conflict-select-*
     component: src/components/proposals/review/ConflictCard.tsx
-    description: "\"seq N\" toggle button selecting a conflict card's operation for the inspector (aria-pressed), by operation id"
+    description: '"seq N" toggle button selecting a conflict card''s operation for the inspector (aria-pressed), by operation id'
   - selector: conflict-kept-*
     component: src/components/proposals/review/ConflictCard.tsx
-    description: "\"Seq N is applied.\": a member of the conflict is applied, by cluster id"
+    description: '"Seq N is applied.": a member of the conflict is applied, by cluster id'
   - selector: conflict-reject-rest-*
     component: src/components/proposals/review/ConflictCard.tsx
-    description: "\"Reject the rest (conflict: kept seq N)\" once a member is applied, by cluster id"
+    description: '"Reject the rest (conflict: kept seq N)" once a member is applied, by cluster id'
   - selector: conflict-back-*
     component: src/components/proposals/review/ConflictCard.tsx
     description: "Back from Keep both to the conflict's choices, by cluster id"
   - selector: conflict-keep-*
     component: src/components/proposals/review/ConflictCard.tsx
-    description: "\"Keep seq N\": applies that operation and rejects the others (\"conflict: kept seq N\"), by operation id"
+    description: '"Keep seq N": applies that operation and rejects the others ("conflict: kept seq N"), by operation id'
   - selector: conflict-keep-all-*
     component: src/components/proposals/review/ConflictCard.tsx
-    description: "\"Keep both\" / \"Keep all\": changes nothing, decide each in the inspector; by cluster id"
+    description: '"Keep both" / "Keep all": changes nothing, decide each in the inspector; by cluster id'
   - selector: conflict-reject-all-*
     component: src/components/proposals/review/ConflictCard.tsx
-    description: "\"Reject both\" / \"Reject all N\" of a conflict cluster, by cluster id"
+    description: '"Reject both" / "Reject all N" of a conflict cluster, by cluster id'
   - selector: conflict-individual-*
     component: src/components/proposals/review/ConflictCard.tsx
     description: "Shown after Keep both: decide each in the inspector, by cluster id"
@@ -3723,7 +3722,7 @@ selectors:
     description: "One sorting question's radio group, by question (source_for, target_for, predicate_for)"
   - selector: reflection-option-*
     component: src/components/proposals/review/TypeQuestions.tsx
-    description: "One option of a sorting question with its probability bar and current/plan marks, by question and option; data-defined=\"true\" when it has a definition"
+    description: 'One option of a sorting question with its probability bar and current/plan marks, by question and option; data-defined="true" when it has a definition'
   - selector: reflection-definition
     component: src/components/proposals/review/TypeQuestions.tsx
     description: "Overlay (role=tooltip) beside the inspector with a reflection answer's definition, shown on hover or focus of the option"
@@ -3738,7 +3737,7 @@ selectors:
     description: "Bulk bar shown while operations are checked"
   - selector: proposal-selection-count
     component: src/components/proposals/review/ReviewBulk.tsx
-    description: "\"N selected\""
+    description: '"N selected"'
   - selector: proposal-selection-clear
     component: src/components/proposals/review/ReviewBulk.tsx
     description: "Unchecks every operation"
@@ -3759,7 +3758,7 @@ selectors:
     description: "Accept (Apply anyway when stale, Apply again when failed)"
   - selector: operation-edit
     component: src/components/proposals/review/TypeDecision.tsx
-    description: "\"Edit, then accept\" (update) or \"Replace instead\" (delete) for a DR relationship type"
+    description: '"Edit, then accept" (update) or "Replace instead" (delete) for a DR relationship type'
   - selector: operation-edit-panel
     component: src/components/proposals/review/ReviewTripleEditor.tsx
     description: "Accept-with-edit editor for a DR relationship type's triple"
@@ -3828,7 +3827,7 @@ selectors:
     description: "Outcome chip (plus violet edited chip), by operation id"
   - selector: apply-result-*
     component: src/components/proposals/ApplyResults.tsx
-    description: "What an operation made or changed, or \"<code>: <detail>\" on a failure, by operation id"
+    description: 'What an operation made or changed, or "<code>: <detail>" on a failure, by operation id'
   - selector: apply-retry-*
     component: src/components/proposals/ApplyResults.tsx
     description: "Applies a failed operation again: with its last edit (Retry edit), else Retry / Apply anyway, by operation id"
@@ -3854,16 +3853,19 @@ selectors:
   # Review queue: relationship-type deletes still in use (#1393)
   - selector: operation-blocked-*
     component: src/components/proposals/review/RowFlags.tsx
-    description: "Amber \"N in use: move or drop\" chip on an awaiting relationship-type delete whose type relationships still use, by operation id"
+    description: 'Amber "N in use: move or drop" chip on an awaiting relationship-type delete whose type relationships still use, by operation id'
   - selector: operation-domain-range-*
     component: src/components/proposals/review/RowFlags.tsx
-    description: "Amber \"doesn't fit type\" chip on an awaiting relationship create whose ends break its type's domain or range (title says why), by operation id"
+    description: 'Amber "doesn''t fit type" chip on an awaiting relationship create whose ends break its type''s domain or range (title says why), by operation id'
+  - selector: operation-end-rejected-*
+    component: src/components/proposals/review/RowFlags.tsx
+    description: 'Rose "end rejected" chip on an awaiting relationship create with a rejected end (applying it fails; bulk accept skips it), by operation id'
   - selector: operation-domain-range-callout
     component: src/components/proposals/review/TypeDecision.tsx
     description: "Warn callout in the Decision section of a relationship create that doesn't fit its type's domain or range: why, and that applying it fails"
   - selector: proposal-selection-note
     component: src/components/proposals/review/ReviewBulk.tsx
-    description: "Selection bar text: stale and blocked operations Accept selected leaves out, else how it applies"
+    description: "Selection bar text: stale, blocked and would-fail-at-apply operations Accept selected leaves out, else how it applies"
   - selector: operation-dataset-impact
     component: src/components/proposals/review/TypeDecision.tsx
     description: "Information callout: what a schema operation does to data of datasets that yield to the schema (#1485)"
@@ -3884,7 +3886,7 @@ selectors:
     description: "List of the relationships using the type (source and target, with their classes)"
   - selector: operation-blocker-edge-*
     component: src/components/proposals/InUseResolver.tsx
-    description: "One relationship using the type, by relationship id; \"fits <type>\" while moving"
+    description: 'One relationship using the type, by relationship id; "fits <type>" while moving'
   - selector: operation-resolution-strategy
     component: src/components/proposals/InUseResolver.tsx
     description: "Move them / Delete them too segmented control (Move disabled when no type fits)"
@@ -3896,7 +3898,7 @@ selectors:
     description: "Move to: the relationship types every relationship fits"
   - selector: operation-resolution-apply
     component: src/components/proposals/InUseResolver.tsx
-    description: "Applies the delete with the resolution; names its scope (\"Apply: delete 2 relationships and the type\")"
+    description: 'Applies the delete with the resolution; names its scope ("Apply: delete 2 relationships and the type")'
   - selector: apply-resolution-*
     component: src/components/proposals/ApplyResults.tsx
     description: "The relationships an applied resolution moved or deleted, by operation id"
@@ -3910,10 +3912,10 @@ selectors:
     description: "Proposal title link in the chat card"
   - selector: chat-proposal-counts
     component: src/components/proposals/ProposalCard.tsx
-    description: "\"N operations · M applied · K pending\" in the chat card"
+    description: '"N operations · M applied · K pending" in the chat card'
   - selector: chat-proposal-review
     component: src/components/proposals/ProposalCard.tsx
-    description: "\"Review N pending\" link to the proposal page in the chat card"
+    description: '"Review N pending" link to the proposal page in the chat card'
   - selector: pending-operations
     component: src/components/entity/PendingProposalOperations.tsx
     description: "Pending operations in open proposals that touch a class, property or taxonomy"
@@ -3997,22 +3999,22 @@ selectors:
     description: "Decision: a relationship create whose end is an undecided (or rejected) create in the proposal; Accept is disabled"
   - selector: operation-near-match
     component: src/components/proposals/SourcePassage.tsx
-    description: "Decision: \"Already in dataset …?\" radio group of a near match (each existing individual with its similarity, or Create new)"
+    description: 'Decision: "Already in dataset …?" radio group of a near match (each existing individual with its similarity, or Create new)'
   - selector: operation-near-match-option-*
     component: src/components/proposals/SourcePassage.tsx
-    description: "Near-match choice: one option by existing individual id, or \"new\" for Create new"
+    description: 'Near-match choice: one option by existing individual id, or "new" for Create new'
   - selector: operation-near-match-chip-*
     component: src/components/proposals/review/RowFlags.tsx
-    description: "Operations table status cell: \"near match\" on an individual create with alternatives, \"used existing\" once it applied as one"
+    description: 'Operations table status cell: "near match" on an individual create with alternatives, "used existing" once it applied as one'
   - selector: operation-no-passage-*
     component: src/components/proposals/review/RowFlags.tsx
-    description: "Operations table status cell: amber \"no passage\" chip (role note) on an extraction's operation that cites no passage in its source (no_passage), by operation id; bulk accepts hold it back"
+    description: 'Operations table status cell: amber "no passage" chip (role note) on an extraction''s operation that cites no passage in its source (no_passage), by operation id; bulk accepts hold it back'
   - selector: entity-sources
     component: src/components/entity/EntitySources.tsx
     description: "Entity provenance: the source passages a proposal applied an individual or relationship from"
   - selector: entity-sources-summary
     component: src/components/entity/EntitySources.tsx
-    description: "Entity provenance: \"N passages in M sources\""
+    description: 'Entity provenance: "N passages in M sources"'
   - selector: entity-sources-loading
     component: src/components/entity/EntitySources.tsx
     description: "Entity provenance: loading note"
@@ -4044,43 +4046,43 @@ selectors:
     description: 'Sources page: the "Add a source" section (file, web page or text)'
   - selector: add-source-mode
     component: src/components/sources/AddSourcePanel.tsx
-    description: 'Add a source: File / Web page / Text segmented control'
+    description: "Add a source: File / Web page / Text segmented control"
   - selector: add-source-dataset
     component: src/components/sources/AddSourcePanel.tsx
-    description: 'Add a source: dataset choice, shown when all datasets are listed and the taxonomy has several'
+    description: "Add a source: dataset choice, shown when all datasets are listed and the taxonomy has several"
   - selector: add-source-default-dataset
     component: src/components/sources/AddSourcePanel.tsx
     description: 'Add a source: note that a taxonomy without a dataset gets a new "default" one with its first source'
   - selector: add-source-dropzone
     component: src/components/sources/AddSourcePanel.tsx
-    description: 'Add a source: file drop zone (a label for the hidden file input)'
+    description: "Add a source: file drop zone (a label for the hidden file input)"
   - selector: add-source-file-input
     component: src/components/sources/AddSourcePanel.tsx
-    description: 'Add a source: visually hidden file input; choosing a file uploads it'
+    description: "Add a source: visually hidden file input; choosing a file uploads it"
   - selector: add-source-url-input
     component: src/components/sources/AddSourcePanel.tsx
-    description: 'Add a source: web page URL input'
+    description: "Add a source: web page URL input"
   - selector: add-source-fetch-button
     component: src/components/sources/AddSourcePanel.tsx
     description: 'Add a source: "Fetch page" button'
   - selector: add-source-title-input
     component: src/components/sources/AddSourcePanel.tsx
-    description: 'Add a source: pasted text''s title input'
+    description: "Add a source: pasted text's title input"
   - selector: add-source-text-input
     component: src/components/sources/AddSourcePanel.tsx
-    description: 'Add a source: pasted text area'
+    description: "Add a source: pasted text area"
   - selector: add-source-submit
     component: src/components/sources/AddSourcePanel.tsx
     description: 'Add a source: "Add source" button for pasted text'
   - selector: extract-chunk-list
     component: src/components/sources/ChunkList.tsx
-    description: 'Extract page: chunks aside (estimated count, then per-chunk progress and results)'
+    description: "Extract page: chunks aside (estimated count, then per-chunk progress and results)"
   - selector: extract-chunk-count
     component: src/components/sources/ChunkList.tsx
-    description: 'Extract page: chunk count in the chunks aside header'
+    description: "Extract page: chunk count in the chunks aside header"
   - selector: extract-schema-run
     component: src/components/sources/ExtractRunPanel.tsx
-    description: 'Extract page: schema extraction run''s status line, with its proposal link when done'
+    description: "Extract page: schema extraction run's status line, with its proposal link when done"
   - selector: extract-review-schema-proposal
     component: src/components/sources/ExtractRunPanel.tsx
     description: 'Extract page: "Review schema proposal" button'
@@ -4095,13 +4097,13 @@ selectors:
     description: 'Extract page: "Cancel run" button'
   - selector: extract-progress-bar
     component: src/components/sources/ExtractRunPanel.tsx
-    description: 'Extract page: progress bar (role=progressbar) of chunks read, or of the stage a run reports'
+    description: "Extract page: progress bar (role=progressbar) of chunks read, or of the stage a run reports"
   - selector: extract-stage-steps
     component: src/components/sources/ExtractRunPanel.tsx
-    description: 'Extract page: stages of a run that reports them (single-call, find-then-type): done, in progress, waiting'
+    description: "Extract page: stages of a run that reports them (single-call, find-then-type): done, in progress, waiting"
   - selector: extract-run-tally
     component: src/components/sources/ExtractRunPanel.tsx
-    description: 'Extract page: run id, pipeline and configuration under the progress bar'
+    description: "Extract page: run id, pipeline and configuration under the progress bar"
   - selector: extract-done-panel
     component: src/components/sources/ExtractRunPanel.tsx
     description: 'Extract page: "Proposal ready" panel after the run completes'
@@ -4110,31 +4112,31 @@ selectors:
     description: 'Proposal ready: "Produced by" line, shown when the proposal records its origin'
   - selector: extract-proposal-origin
     component: src/components/sources/ExtractRunPanel.tsx
-    description: 'Proposal ready: chip naming the implementation and configuration version that produced the proposal'
+    description: "Proposal ready: chip naming the implementation and configuration version that produced the proposal"
   - selector: extract-count-operations
     component: src/components/sources/ExtractRunPanel.tsx
-    description: 'Proposal ready: operations count tile'
+    description: "Proposal ready: operations count tile"
   - selector: extract-count-individuals
     component: src/components/sources/ExtractRunPanel.tsx
-    description: 'Proposal ready: new individuals count tile'
+    description: "Proposal ready: new individuals count tile"
   - selector: extract-count-relationships
     component: src/components/sources/ExtractRunPanel.tsx
-    description: 'Proposal ready: relationships count tile'
+    description: "Proposal ready: relationships count tile"
   - selector: extract-count-near-matches
     component: src/components/sources/ExtractRunPanel.tsx
-    description: 'Proposal ready: near matches count tile (creates with alternatives)'
+    description: "Proposal ready: near matches count tile (creates with alternatives)"
   - selector: extract-no-proposal
     component: src/components/sources/ExtractRunPanel.tsx
-    description: 'Extract result: why a completed run made no proposal (no candidates found, or found but none could be proposed)'
+    description: "Extract result: why a completed run made no proposal (no candidates found, or found but none could be proposed)"
   - selector: extract-skipped
     component: src/components/sources/ExtractRunPanel.tsx
-    description: 'Extract result: candidates not proposed, counted by reason, when a run made no proposal'
+    description: "Extract result: candidates not proposed, counted by reason, when a run made no proposal"
   - selector: extract-empty-chunks
     component: src/components/sources/ExtractRunPanel.tsx
-    description: 'Proposal ready: warning naming chunks that gave no candidates'
+    description: "Proposal ready: warning naming chunks that gave no candidates"
   - selector: extract-failed-chunks
     component: src/components/sources/ExtractRunPanel.tsx
-    description: 'Extract result: how many chunks failed and which, so what they hold is missing'
+    description: "Extract result: how many chunks failed and which, so what they hold is missing"
   - selector: extract-back
     component: src/components/sources/ExtractRunPanel.tsx
     description: 'Extract page: "Back to sources" button after a run ends'
@@ -4143,37 +4145,37 @@ selectors:
     description: 'Extract page: "Review proposal" button, opens /app/proposals/{id}'
   - selector: extract-stopped-panel
     component: src/components/sources/ExtractRunPanel.tsx
-    description: 'Extract page: panel for a failed or cancelled run'
+    description: "Extract page: panel for a failed or cancelled run"
   - selector: extract-stopped-reason
     component: src/components/sources/ExtractRunPanel.tsx
-    description: 'Extract page: why the run failed, or that it was cancelled'
+    description: "Extract page: why the run failed, or that it was cancelled"
   - selector: extract-retry
     component: src/components/sources/ExtractRunPanel.tsx
     description: 'Extract page: "Extract again" button after a failed or cancelled run'
   - selector: extract-configure-panel
     component: src/components/sources/ExtractSourcePage.tsx
-    description: 'Extract page: configure panel (dataset, configuration, schema, pages, estimate)'
+    description: "Extract page: configure panel (dataset, configuration, schema, pages, estimate)"
   - selector: extract-dataset
     component: src/components/sources/ExtractSourcePage.tsx
-    description: 'Extract page: dataset segmented control'
+    description: "Extract page: dataset segmented control"
   - selector: extract-schema-toggle
     component: src/components/sources/ExtractSourcePage.tsx
     description: 'Extract page: "Also suggest schema changes" checkbox; disabled for a mirrored taxonomy'
   - selector: extract-schema-hint
     component: src/components/sources/ExtractSourcePage.tsx
-    description: 'Extract page: what the schema option does, or why a mirrored taxonomy does not offer it'
+    description: "Extract page: what the schema option does, or why a mirrored taxonomy does not offer it"
   - selector: extract-skip-boilerplate-toggle
     component: src/components/sources/ExtractSourcePage.tsx
     description: 'Extract page: "Skip boilerplate and other languages" checkbox, on by default'
   - selector: extract-pages
     component: src/components/sources/ExtractSourcePage.tsx
-    description: 'Extract page: optional page range input (multi-page sources only)'
+    description: "Extract page: optional page range input (multi-page sources only)"
   - selector: extract-estimate
     component: src/components/sources/ExtractSourcePage.tsx
-    description: 'Extract page: chunk count and rough cost estimate callout'
+    description: "Extract page: chunk count and rough cost estimate callout"
   - selector: extract-start-error
     component: src/components/sources/ExtractSourcePage.tsx
-    description: 'Extract page: why the extraction could not start'
+    description: "Extract page: why the extraction could not start"
   - selector: extract-cancel
     component: src/components/sources/ExtractSourcePage.tsx
     description: 'Extract page: "Cancel" button, back to the Sources page without starting'
@@ -4182,67 +4184,67 @@ selectors:
     description: 'Extract page: "Start extraction" button'
   - selector: extract-source-page
     component: src/components/sources/ExtractSourcePage.tsx
-    description: 'Extract page (/app/data/sources/{id}/extract) root'
+    description: "Extract page (/app/data/sources/{id}/extract) root"
   - selector: extract-not-ready
     component: src/components/sources/ExtractSourcePage.tsx
-    description: 'Extract page: warning for a source that is fetching or failed'
+    description: "Extract page: warning for a source that is fetching or failed"
   - selector: sources-page
     component: src/components/sources/SourcesPage.tsx
-    description: 'Sources page (/app/data/sources) root'
+    description: "Sources page (/app/data/sources) root"
   - selector: sources-taxonomy-select
     component: src/components/sources/SourcesPage.tsx
-    description: 'Sources page: taxonomy select, shown with two or more taxonomies'
+    description: "Sources page: taxonomy select, shown with two or more taxonomies"
   - selector: sources-dataset-filter
     component: src/components/sources/SourcesPage.tsx
-    description: 'Sources page: dataset filter segmented control, shown when the taxonomy has two or more datasets'
+    description: "Sources page: dataset filter segmented control, shown when the taxonomy has two or more datasets"
   - selector: sources-count
     component: src/components/sources/SourcesPage.tsx
-    description: 'Sources page: number of sources listed'
+    description: "Sources page: number of sources listed"
   - selector: sources-table
     component: src/components/sources/SourcesPage.tsx
-    description: 'Sources page: sources table wrapper (aria-busy while loading)'
+    description: "Sources page: sources table wrapper (aria-busy while loading)"
   - selector: extract-stage-step-*
     component: src/components/sources/ExtractRunPanel.tsx
-    description: 'Extract page: one stage of the run, with the stage key as suffix (find_mentions, type_mention, derive_relationships); aria-current=step on the one in progress'
+    description: "Extract page: one stage of the run, with the stage key as suffix (find_mentions, type_mention, derive_relationships); aria-current=step on the one in progress"
   - selector: extract-chunk-*
     component: src/components/sources/ChunkList.tsx
-    description: 'Extract page: one chunk row, with dynamic 1-based chunk number suffix; a failed chunk has its reason at extract-chunk-<n>-reason'
+    description: "Extract page: one chunk row, with dynamic 1-based chunk number suffix; a failed chunk has its reason at extract-chunk-<n>-reason"
   - selector: source-row-*
     component: src/components/sources/SourcesPage.tsx
-    description: 'Sources table: title and detail cell, with dynamic source ID suffix'
+    description: "Sources table: title and detail cell, with dynamic source ID suffix"
   - selector: source-status-*
     component: src/components/sources/SourcesPage.tsx
-    description: 'Sources table: status chip and failure note, with dynamic source ID suffix'
+    description: "Sources table: status chip and failure note, with dynamic source ID suffix"
   - selector: source-last-extraction-*
     component: src/components/sources/LastExtractionCell.tsx
-    description: 'Sources table: last extraction cell, with dynamic source ID suffix'
+    description: "Sources table: last extraction cell, with dynamic source ID suffix"
   - selector: source-extract-*
     component: src/components/sources/SourcesPage.tsx
-    description: 'Sources table: Extract / Extract again button, with dynamic source ID suffix'
+    description: "Sources table: Extract / Extract again button, with dynamic source ID suffix"
   - selector: source-remove-*
     component: src/components/sources/SourcesPage.tsx
-    description: 'Sources table: remove button (opens a confirm), with dynamic source ID suffix'
+    description: "Sources table: remove button (opens a confirm), with dynamic source ID suffix"
   - selector: source-follow-run-*
     component: src/components/sources/LastExtractionCell.tsx
-    description: 'Sources table: link to a running or ended extraction run''s page, with dynamic source ID suffix'
+    description: "Sources table: link to a running or ended extraction run's page, with dynamic source ID suffix"
   - selector: source-no-proposal-reason-*
     component: src/components/sources/LastExtractionCell.tsx
-    description: 'Sources table: why a completed extraction made no proposal (the run''s reason, or found and skipped counts), with dynamic source ID suffix'
+    description: "Sources table: why a completed extraction made no proposal (the run's reason, or found and skipped counts), with dynamic source ID suffix"
   - selector: source-open-proposal-*
     component: src/components/sources/LastExtractionCell.tsx
-    description: 'Sources table: link to the last extraction''s proposal, with dynamic source ID suffix'
+    description: "Sources table: link to the last extraction's proposal, with dynamic source ID suffix"
   - selector: source-open-schema-proposal-*
     component: src/components/sources/LastExtractionCell.tsx
-    description: 'Sources table: link to the last extraction''s schema proposal, with dynamic source ID suffix'
+    description: "Sources table: link to the last extraction's schema proposal, with dynamic source ID suffix"
   - selector: extract-run-error
     component: src/components/sources/ExtractRunPanel.tsx
-    description: 'Extract page: panel shown when the followed run can''t be loaded (e.g. a stale ?run= link)'
+    description: "Extract page: panel shown when the followed run can't be loaded (e.g. a stale ?run= link)"
   - selector: extract-run-error-reason
     component: src/components/sources/ExtractRunPanel.tsx
-    description: 'Extract page: why the run couldn''t be loaded (gone, or the server''s error)'
+    description: "Extract page: why the run couldn't be loaded (gone, or the server's error)"
   - selector: dashboard-daemon-status
     component: src/routes/app/index.tsx
-    description: 'Dashboard: the API health (graph daemon healthy, degraded or unavailable); a degraded one lists its issues in the tooltip'
+    description: "Dashboard: the API health (graph daemon healthy, degraded or unavailable); a degraded one lists its issues in the tooltip"
   - selector: config-model-input
     component: components/pipeline/ConfigEditor.tsx
     description: Free-text model id of a configuration, with suggestions from the registered configurations

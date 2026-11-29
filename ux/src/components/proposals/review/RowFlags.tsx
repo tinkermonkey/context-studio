@@ -3,7 +3,9 @@ import type { ProposedOperation } from "@/api/services/proposals";
 import { blockersOf, flagVariant, resolutionChip } from "../decisionModel";
 import { replacementDeletedFlag, replacementEndLabel, replacementFlag } from "../proposalModel";
 import { isNearMatch, lacksPassage } from "../sourceModel";
+
 import type { OperationContext } from "../useOperationContext";
+import type { ApplyFailure } from "./reviewModel";
 
 /**
  * What a row flags beside its status: stale, a near match (or the existing
@@ -13,10 +15,14 @@ import type { OperationContext } from "../useOperationContext";
 export function RowFlags({
   operation,
   context,
+  failure,
 }: {
   operation: ProposedOperation;
   context: OperationContext;
+  /** Why it will fail at apply, when it will (see applyFailures). */
+  failure?: ApplyFailure;
 }) {
+  const endRejected = failure === "end_rejected";
   const blockers = blockersOf(operation);
   const resolved = resolutionChip(operation);
   return (
@@ -52,6 +58,15 @@ export function RowFlags({
           data-testid={`operation-no-passage-${operation.id}`}
         >
           no passage
+        </Chip>
+      )}
+      {endRejected && (
+        <Chip
+          variant="rose"
+          data-testid={`operation-end-rejected-${operation.id}`}
+          title="An end of this relationship was rejected, so applying it fails. Reject it too, or give it another end."
+        >
+          end rejected
         </Chip>
       )}
       {operation.domain_range_mismatch && (
