@@ -39,6 +39,7 @@ from adapters.persistence.sqlite.models import (
 )
 from adapters.persistence.sqlite.models import (
     IndividualClass,
+    MappingRecord,
     OntologyEntity,
 )
 from adapters.persistence.sqlite.models import (
@@ -411,6 +412,25 @@ class SQLiteOntologyRepository:
 
             if orm_entity is None:
                 return False
+
+            # Mappings from or to it would go with it (ON DELETE CASCADE) with no
+            # change event recorded, so a revert couldn't bring them back.
+            mappings = (
+                session.query(MappingRecord.identifier)
+                .filter(
+                    or_(
+                        MappingRecord.source_taxonomy_id == taxonomy_id,
+                        MappingRecord.target_taxonomy_id == taxonomy_id,
+                    )
+                )
+                .all()
+            )
+            if mappings:
+                names = ", ".join(sorted(str(row[0]) for row in mappings))
+                raise EntityInUseError(
+                    f"Taxonomy '{taxonomy_id}' is mapped from or to by {len(mappings)}"
+                    f" mapping(s) ({names}): delete those mappings first"
+                )
 
             session.delete(orm_entity)
             try:

@@ -74,7 +74,7 @@ class MappingResponse(MappingSummaryResponse):
 
 
 class MappingListResponse(BaseModel):
-    """Mappings, newest change first as stored."""
+    """Mappings, by identifier."""
 
     items: list[MappingSummaryResponse]
     total: int

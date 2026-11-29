@@ -21,6 +21,7 @@ from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.persistence.sqlite.proposal_repo import SQLiteChangeProposalRepository
 from adapters.persistence.sqlite.transaction import SharedSessionFactory, SqliteTransactionScope
 from domain.mapping.services import MappingService
+from domain.ontology.exceptions import EntityInUseError
 from domain.ontology.services import OntologyService
 from domain.versioning.exceptions import ProposalValidationError, RevertConflictError
 from domain.versioning.proposal_service import ProposalService
@@ -504,3 +505,106 @@ class TestRefusals:
                 )
             )
         assert errors_of(excinfo) == {(1, "duplicate")}
+
+
+class TestReviewFixes:
+    """Found in review of PR #1760."""
+
+    def test_a_dollar_label_is_text_and_a_settings_ref_resolves(self, world):
+        mapping, _ = world.a_mapping()
+        scheme = world.repo.get_class(world.person.id).concept_scheme_id
+        proposal = world.propose(
+            OperationDraft(
+                1,
+                T.CREATE,
+                K.CLASS,
+                ref="sys",
+                fields={"concept_scheme_id": scheme, "title": "Software system"},
+            ),
+            world.rule_draft(
+                2,
+                {
+                    "predicate": world.serves.id,
+                    "target_relation": world.uses.id,
+                    "direction": "flip",
+                    "label": "$costs",
+                },
+                mapping=mapping.id,
+                kind="relationship",
+            ),
+            OperationDraft(
+                3,
+                T.UPDATE,
+                K.MAPPING,
+                target_id=mapping.id,
+                fields={"settings": {"merge_by_name": ["$sys"]}},
+            ),
+        )
+        applied = world.apply_all(proposal)
+        assert [o.status for o in applied.operations] == [OperationStatus.APPLIED] * 3, [
+            o.reason for o in applied.operations
+        ]
+        system_id = applied.operations[0].result_entity_id
+        rule = world.mapping_repo.get_rule(applied.operations[1].result_entity_id)
+        assert rule.params["label"] == "$costs"
+        assert world.mapping_repo.get_mapping(mapping.id).settings == {"merge_by_name": [system_id]}
+
+    def test_a_mapping_create_may_name_a_class_the_proposal_creates(self, world):
+        scheme = world.repo.get_class(world.person.id).concept_scheme_id
+        proposal = world.propose(
+            OperationDraft(
+                1,
+                T.CREATE,
+                K.CLASS,
+                ref="sys",
+                fields={"concept_scheme_id": scheme, "title": "Software system"},
+            ),
+            world.mapping_draft(2, settings={"merge_by_name": ["$sys"]}),
+            taxonomy_id=world.dr.id,
+        )
+        applied = world.apply_all(proposal)
+        assert all(o.status is OperationStatus.APPLIED for o in applied.operations), [
+            o.reason for o in applied.operations
+        ]
+
+    def test_bad_curation_is_refused_when_proposed(self, world):
+        mapping, _ = world.a_mapping()
+        params = world.element(world.persona.id, world.external.id)
+        with pytest.raises(ProposalValidationError) as excinfo:
+            world.propose(
+                world.rule_draft(1, params, mapping=mapping.id, curation={"confidence": "high"}),
+                world.rule_draft(
+                    2, params, mapping=mapping.id, curation={"mapping_date": 20261129}
+                ),
+                world.rule_draft(
+                    3, params, mapping=mapping.id, curation={"mapping_date": "yesterday"}
+                ),
+            )
+        assert errors_of(excinfo) == {(1, "invalid"), (2, "invalid"), (3, "invalid")}
+
+    def test_two_creates_cant_claim_one_identifier(self, world):
+        mapping, _ = world.a_mapping()
+        params = {"predicate": world.serves.id, "target_class": world.person.id}
+        with pytest.raises(ProposalValidationError) as excinfo:
+            world.propose(
+                world.rule_draft(1, params, mapping=mapping.id, kind="identity", identifier="x"),
+                world.rule_draft(2, params, mapping=mapping.id, kind="identity", identifier="x"),
+                world.mapping_draft(3, ref="m1", identifier="again"),
+                world.mapping_draft(4, ref="m2", identifier="again"),
+            )
+        assert errors_of(excinfo) == {(2, "duplicate"), (4, "duplicate")}
+
+    def test_a_mapped_taxonomy_cant_be_deleted_out_from_under_its_mapping(self, world):
+        mapping, _ = world.a_mapping()
+        with pytest.raises(EntityInUseError, match="mapping"):
+            world.repo.delete_taxonomy(world.c4.id)
+        assert world.mapping_repo.get_mapping(mapping.id) is not None
+
+    def test_mapping_operations_are_never_inside_one_taxonomy(self, world):
+        mapping, _ = world.a_mapping()
+        proposal = world.propose(
+            world.rule_draft(
+                1, world.element(world.persona.id, world.external.id), mapping=mapping.id
+            )
+        )
+        assert not world.service._inside_taxonomy(proposal.operations[0], world.dr.id)

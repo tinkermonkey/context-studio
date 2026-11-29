@@ -111,8 +111,17 @@ class Curation:
     comment: str | None = None
 
     def __post_init__(self) -> None:
-        if self.confidence is not None and not 0 <= self.confidence <= 1:
-            raise ValueError("Curation confidence must be between 0 and 1")
+        for name in ("justification", "author_id", "reviewer_id", "comment"):
+            value = getattr(self, name)
+            if value is not None and not isinstance(value, str):
+                raise ValueError(f"Curation {name} must be text")
+        if self.confidence is not None:
+            if isinstance(self.confidence, bool) or not isinstance(self.confidence, (int, float)):
+                raise ValueError("Curation confidence must be a number between 0 and 1")
+            if not 0 <= self.confidence <= 1:
+                raise ValueError("Curation confidence must be between 0 and 1")
+        if self.mapping_date is not None and not isinstance(self.mapping_date, date):
+            raise ValueError("Curation mapping_date must be a date (YYYY-MM-DD)")
 
     def to_json(self) -> dict[str, Any]:
         """The fields that are set, as JSON values."""
@@ -144,11 +153,16 @@ class Curation:
         if unknown:
             raise ValueError(f"Unknown curation fields: {', '.join(sorted(unknown))}")
         when = data.get("mapping_date")
+        if isinstance(when, str):
+            try:
+                when = date.fromisoformat(when)
+            except ValueError:
+                raise ValueError("Curation mapping_date must be a date (YYYY-MM-DD)") from None
         return cls(
             justification=data.get("justification"),
             confidence=data.get("confidence"),
             author_id=data.get("author_id"),
             reviewer_id=data.get("reviewer_id"),
-            mapping_date=date.fromisoformat(when) if isinstance(when, str) else when,
+            mapping_date=when,
             comment=data.get("comment"),
         )

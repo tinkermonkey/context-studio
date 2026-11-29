@@ -56,11 +56,15 @@ _ENDS = ("source", "target")
 class _Reader:
     """Reads one params object, collecting the references it makes."""
 
-    def __init__(self, params: Any, path: str = "") -> None:
+    def __init__(
+        self, params: Any, path: str = "", resolve: Callable[[str], str] | None = None
+    ) -> None:
         if not isinstance(params, dict):
             raise InvalidMappingRuleError(f"{path or 'params'} must be an object")
         self.params = params
         self.path = path
+        # Maps each entity id as it is stored (a proposal's "$ref" to the id it made)
+        self.resolve: Callable[[str], str] = resolve or (lambda value: value)
         self.refs: list[RuleReference] = []
         self.out: Params = {}
 
@@ -84,7 +88,7 @@ class _Reader:
         if not isinstance(value, str) or not value.strip():
             raise InvalidMappingRuleError(f"{self._role(key)} must be an entity id")
         self.refs.append(RuleReference(side, kind, value, self._role(key), values))
-        self.out[key] = value
+        self.out[key] = self.resolve(value)
         return value
 
     def ids(self, key: str, side: Side, kind: EntityKind, required: bool) -> None:
@@ -101,7 +105,7 @@ class _Reader:
             self.refs.append(RuleReference(side, kind, item, self._role(key)))
         if len(set(value)) != len(value):
             raise InvalidMappingRuleError(f"{self._role(key)} names an id twice")
-        self.out[key] = list(value)
+        self.out[key] = [self.resolve(item) for item in value]
 
     def choice(self, key: str, options: tuple[str, ...]) -> None:
         value = self.params.get(key)
@@ -125,7 +129,7 @@ class _Reader:
             if required:
                 raise InvalidMappingRuleError(f"{self._role(key)} is required")
             return
-        inner = _Reader(value, self._role(key))
+        inner = _Reader(value, self._role(key), self.resolve)
         read(inner)
         self.refs.extend(inner.refs)
         self.out[key] = inner.out
@@ -139,7 +143,7 @@ class _Reader:
         out = []
         targets = []
         for index, item in enumerate(value):
-            inner = _Reader(item, f"{self._role(key)}[{index}]")
+            inner = _Reader(item, f"{self._role(key)}[{index}]", self.resolve)
             _setter(inner)
             self.refs.extend(inner.refs)
             out.append(inner.out)
@@ -261,9 +265,15 @@ _READERS: dict[RuleKind, Callable[[_Reader], None]] = {
 }
 
 
-def check_params(kind: RuleKind | str, params: Any) -> tuple[Params, list[RuleReference]]:
+def check_params(
+    kind: RuleKind | str, params: Any, resolve: Callable[[str], str] | None = None
+) -> tuple[Params, list[RuleReference]]:
     """
     Validate a rule's params for its kind.
+
+    resolve, when given, maps each entity id in the params as stored (a
+    proposal's "$ref" to the id its create made); text such as a label or a
+    setter's value is never passed to it. The references keep the ids as given.
 
     Returns:
         The params as stored (only known keys, lists copied) and the references
@@ -278,19 +288,21 @@ def check_params(kind: RuleKind | str, params: Any) -> tuple[Params, list[RuleRe
         raise InvalidMappingRuleError(
             f"Unknown rule kind '{kind}'. Must be one of: {', '.join(k.value for k in RuleKind)}"
         ) from None
-    reader = _Reader(params)
+    reader = _Reader(params, resolve=resolve)
     _READERS[kind](reader)
     return reader.out, reader.refs
 
 
-def check_settings(settings: Any) -> tuple[Params, list[RuleReference]]:
+def check_settings(
+    settings: Any, resolve: Callable[[str], str] | None = None
+) -> tuple[Params, list[RuleReference]]:
     """
-    Validate a mapping's settings.
+    Validate a mapping's settings; resolve maps entity ids as in check_params.
 
     Raises:
         InvalidMappingRuleError: if a key is unknown or a value malformed
     """
-    reader = _Reader(settings if settings is not None else {}, "settings")
+    reader = _Reader(settings if settings is not None else {}, "settings", resolve)
     reader.allow_only("merge_by_name", "fold_depth")
     reader.ids("merge_by_name", Side.TARGET, EntityKind.CLASS, required=False)
     depth = reader.params.get("fold_depth")
