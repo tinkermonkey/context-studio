@@ -8,12 +8,12 @@
     type: businessobject
     layer_id: business
     name: Advocate
-    description: "A reusable persona that speaks for one constituent of a taxonomy (a maintainer, a downstream client, a domain expert, a newcomer): its name, the constituent, its perspective (what it cares about and would object to) and how it runs. Defined once in the workspace and assigned to any number of taxonomies."
+    description: "A reusable persona that speaks for one constituent of a taxonomy: its name, the constituent, its perspective (what it cares about and would object to) and how it runs. Defined once in the workspace and assigned to taxonomies, one panel per taxonomy. Five starter advocates ship in code and are copied into the workspace on first start: Senior Ontologist (default on every panel), and Senior Software Architect, Senior Product Manager, Senior Software Engineer and Senior Quality Assurance Engineer (default on a taxonomy imported from the DR spec)."
     metadata:
       created_at: 2026-11-29T10:54:13.510Z
       updated_at: 2026-11-29T10:54:13.510Z
       version: 1
-  timestamp: 2026-11-29T10:54:13.541Z
+  timestamp: 2026-11-29T11:24:42.075Z
   sequenceNumber: 0
 - type: add
   elementId: business.businessobject.advocate-opinion
@@ -76,12 +76,12 @@
     type: applicationfunction
     layer_id: application
     name: Advocate lookup tools
-    description: "Later step: advocates call taxonomy-scoped read-only lookups (search, get entity, neighbours, relationships) through the ChatModel port, in a storage-free tool loop taken out of ChatService, with a round budget; each call is recorded on the opinion."
+    description: "Second iteration (decided 2026-11-29): advocates call taxonomy-scoped read-only lookups (search, get entity, neighbours, relationships) through the ChatModel port, in a storage-free tool loop taken out of ChatService, with a round budget; each call is recorded on the opinion. The first iteration briefs advocates without tools."
     metadata:
       created_at: 2026-11-29T10:54:18.392Z
       updated_at: 2026-11-29T10:54:18.392Z
       version: 1
-  timestamp: 2026-11-29T10:54:18.421Z
+  timestamp: 2026-11-29T11:24:44.665Z
   sequenceNumber: 4
 - type: add
   elementId: data-model.objectschema.advocate
@@ -199,7 +199,7 @@
     type: requirement
     layer_id: motivation
     name: Advocates advise and people decide
-    description: "An advocate's opinion changes nothing: it is not a decision, the approval policy does not read it, and only a person accepts or rejects an operation. Agents read opinions to amend their proposals."
+    description: "An advocate's opinion changes nothing: it is not a decision, the approval policy does not read it (decided 2026-11-29: not in v1), and only a person accepts or rejects an operation. Agents read opinions to amend their proposals. The panel runs only when asked."
     attributes:
       requirementType: functional
       priority: high
@@ -207,7 +207,7 @@
       created_at: 2026-11-29T10:54:48.783Z
       updated_at: 2026-11-29T10:54:48.783Z
       version: 1
-  timestamp: 2026-11-29T10:54:48.816Z
+  timestamp: 2026-11-29T11:24:43.284Z
   sequenceNumber: 11
 - type: add
   elementId: motivation.requirement.an-opinion-goes-stale-when-its-operation-changes
