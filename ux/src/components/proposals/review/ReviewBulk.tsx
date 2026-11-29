@@ -167,6 +167,9 @@ interface BulkBarProps {
   nearMatches?: ProposedOperation[];
   /** Selected operations without a passage and what names them: Accept selected holds them back. */
   noPassage?: ProposedOperation[];
+  /** What names the selected relationships that would fail at apply (Accept selected skips them). */
+  wouldFail?: string;
+  wouldFailCount?: number;
   busy?: boolean;
   /** An apply is running: Accept selected says so (aria-busy). */
   applying?: boolean;
@@ -182,13 +185,16 @@ export function BulkBar({
   blocked = 0,
   nearMatches = [],
   noPassage = [],
+  wouldFail,
+  wouldFailCount = 0,
   busy,
   applying,
   onClear,
   onReject,
   onAccept,
 }: BulkBarProps) {
-  const acceptable = selected - stale - blocked - nearMatches.length - noPassage.length;
+  const acceptable =
+    selected - stale - blocked - nearMatches.length - noPassage.length - wouldFailCount;
   const unplaced = noPassage.length;
   const notes = [
     stale > 0 &&
@@ -198,6 +204,7 @@ export function BulkBar({
     nearMatchHeldNote(nearMatches),
     unplaced > 0 &&
       `${unplaced} without a passage: Accept selected holds ${unplaced === 1 ? "it" : "them"} back; accept ${unplaced === 1 ? "it" : "each"} on its own.`,
+    wouldFail,
   ].filter(Boolean);
   return (
     <div

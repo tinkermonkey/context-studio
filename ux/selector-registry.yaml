@@ -3858,12 +3858,15 @@ selectors:
   - selector: operation-domain-range-*
     component: src/components/proposals/review/RowFlags.tsx
     description: "Amber \"doesn't fit type\" chip on an awaiting relationship create whose ends break its type's domain or range (title says why), by operation id"
+  - selector: operation-end-rejected-*
+    component: src/components/proposals/review/RowFlags.tsx
+    description: "Rose \"end rejected\" chip on an awaiting relationship create with a rejected end (applying it fails; bulk accept skips it), by operation id"
   - selector: operation-domain-range-callout
     component: src/components/proposals/review/TypeDecision.tsx
     description: "Warn callout in the Decision section of a relationship create that doesn't fit its type's domain or range: why, and that applying it fails"
   - selector: proposal-selection-note
     component: src/components/proposals/review/ReviewBulk.tsx
-    description: "Selection bar text: stale and blocked operations Accept selected leaves out, else how it applies"
+    description: "Selection bar text: stale, blocked and would-fail-at-apply operations Accept selected leaves out, else how it applies"
   - selector: operation-dataset-impact
     component: src/components/proposals/review/TypeDecision.tsx
     description: "Information callout: what a schema operation does to data of datasets that yield to the schema (#1485)"

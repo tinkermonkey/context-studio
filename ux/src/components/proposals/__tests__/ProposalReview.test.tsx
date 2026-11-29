@@ -802,6 +802,59 @@ describe("the review page", () => {
     expect(rejects[0]).toMatchObject({ note: "Edit Check is out", reason_code: "other" });
   });
 
+  it("flags a relationship whose end was rejected on its row", async () => {
+    proposal.operations.find((o) => o.id === "op-edit")!.status = "rejected";
+    await renderPage();
+    expect(screen.getByTestId("operation-end-rejected-op-rel")).toHaveTextContent("end rejected");
+    expect(screen.queryByTestId("operation-end-rejected-op-ref")).not.toBeInTheDocument();
+  });
+
+  it("skips relationships that would fail at apply when accepting in bulk, and says how many", async () => {
+    proposal.operations.find((o) => o.id === "op-edit")!.status = "rejected";
+    const user = await renderPage();
+    await user.click(screen.getByTestId("review-bulk-select"));
+    // The ready count leaves out the relationship, the menu says why.
+    expect(screen.getByTestId("review-bulk-select-ready")).toHaveTextContent("All ready · 2");
+    expect(screen.getByTestId("review-bulk-select-note")).toHaveTextContent(
+      "Relationships that would fail at apply",
+    );
+    await user.click(screen.getByTestId("review-bulk-select-awaiting"));
+    expect(screen.getByTestId("proposal-selection-count")).toHaveTextContent("3 selected");
+    expect(screen.getByTestId("proposal-selection-note")).toHaveTextContent(
+      "1 would fail at apply (1 with a rejected end): left for you to reject or correct.",
+    );
+    await user.click(screen.getByTestId("proposal-selection-accept"));
+    await waitFor(() => expect(applies).toHaveLength(1));
+    expect(applies[0].operation_ids).toEqual(["op-ref", "op-region"]);
+    expect(await screen.findByTestId("toast-success")).toHaveTextContent(
+      "1 would fail at apply (1 with a rejected end)",
+    );
+  });
+
+  it("skips a relationship whose ends no longer fit its type when accepting in bulk", async () => {
+    Object.assign(proposal.operations.find((o) => o.id === "op-rel")!, {
+      domain_range_mismatch: "target is Feature, not Capability",
+    });
+    const user = await renderPage();
+    expect(screen.getByTestId("operation-domain-range-op-rel")).toHaveTextContent(
+      "doesn't fit type",
+    );
+    await user.click(screen.getByTestId("review-bulk-select"));
+    await user.click(screen.getByTestId("review-bulk-select-awaiting"));
+    expect(screen.getByTestId("proposal-selection-note")).toHaveTextContent(
+      "1 would fail at apply (1 that doesn't fit its type)",
+    );
+    await user.click(screen.getByTestId("proposal-selection-accept"));
+    await waitFor(() => expect(applies).toHaveLength(1));
+    expect(applies[0].operation_ids).not.toContain("op-rel");
+    // Its inspector offers rejecting it or correcting its type or an end.
+    await user.click(screen.getByTestId("review-row-op-rel"));
+    expect(screen.getByTestId("review-domain-range-callout")).toHaveTextContent(
+      "reject it, or change its type or an end under Or correct it",
+    );
+    expect(screen.getByTestId("review-relationship-editor")).toBeInTheDocument();
+  });
+
   it("offers on a rejected element to reject the relationships still awaiting that use it", async () => {
     proposal.operations.find((o) => o.id === "op-edit")!.status = "rejected";
     const user = await renderPage();

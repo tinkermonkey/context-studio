@@ -67,6 +67,7 @@ import {
   type Picks,
   type ReflectionOption,
 } from "./tieredModel";
+import { applyFailureNote, applyFailures } from "./review/reviewModel";
 import { nearMatchHeldIds, nearMatchHeldNote, noPassageHeldIds } from "./sourceModel";
 import { ProposalLink } from "./ProposalLink";
 import { ProposalOriginChip } from "./ProposalOrigin";
@@ -352,7 +353,12 @@ export function ProposalDetailPage({
   // Operations without a passage (and what names them) are held back by Accept
   // selected, which says how many: each is accepted on its own.
   const passageHeld = useMemo(() => noPassageHeldIds(operations), [operations]);
-  const bulkReady = bulkOps.filter((o) => !o.stale && !isBlocked(o) && !passageHeld.has(o.id));
+  // A relationship with a rejected end, or ends that don't fit its type, would fail at apply:
+  // Accept selected skips it, and says so.
+  const failing = useMemo(() => applyFailures(operations), [operations]);
+  const bulkReady = bulkOps.filter(
+    (o) => !o.stale && !isBlocked(o) && !passageHeld.has(o.id) && !failing.has(o.id),
+  );
   // Bulk decisions on every proposal decided here (extractions included), never on a gold check.
   const bulk = decidesHere && !goldCheck && awaitingOps.length > 0;
   // Select ▾ picks only from what the filters show, so it never checks hidden rows.
@@ -375,6 +381,8 @@ export function ProposalDetailPage({
       nearMatchHeldNote(shownHeld)?.replace(/\.$/, ""),
       shownBulk.some((o) => passageHeld.has(o.id)) &&
         "Operations without a passage are held back to accept one by one",
+      shownBulk.some((o) => failing.has(o.id) && !passageHeld.has(o.id)) &&
+        "Relationships that would fail at apply (a rejected end, or ends that don't fit the type) are left to reject or correct",
     ]
       .filter(Boolean)
       .join(". ") || undefined;
@@ -669,7 +677,9 @@ export function ProposalDetailPage({
           : formatProbability(operation.probability),
       ...status,
       amended: !!operation.amended_at,
-      flags: <RowFlags operation={operation} context={context} />,
+      flags: (
+        <RowFlags operation={operation} context={context} failure={failing.get(operation.id)} />
+      ),
     };
     if (isElement(operation)) {
       const detail = inspector.names.classLabel(shownClassId(operation));
@@ -736,6 +746,9 @@ export function ProposalDetailPage({
   const checkedNear = operations.filter((o) => checked.has(o.id) && nearHeld.has(o.id));
   const checkedNoPassage = operations.filter(
     (o) => checked.has(o.id) && passageHeld.has(o.id) && !nearHeld.has(o.id),
+  );
+  const checkedFailing = operations.filter(
+    (o) => checked.has(o.id) && failing.has(o.id) && !isHeld(o),
   );
   const force = actions.forceRequest;
   const forceStale = force
@@ -1108,6 +1121,8 @@ export function ProposalDetailPage({
                       blocked={checkedBlocked}
                       nearMatches={checkedNear}
                       noPassage={checkedNoPassage}
+                      wouldFail={applyFailureNote(checkedFailing, failing)}
+                      wouldFailCount={checkedFailing.length}
                       busy={actions.busy}
                       applying={actions.pending?.action === "apply"}
                       onClear={() => setChecked([])}
