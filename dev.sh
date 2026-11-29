@@ -18,8 +18,11 @@
 #   ./dev.sh --worktree --setup             only link the venv, .env and node_modules
 #                                           (enough for tests and the E2E harness)
 #   ./dev.sh --worktree --restart-backend   re-migrate the copies, restart the back end
-#   ./dev.sh --worktree --stop              stop both servers, remove .qa-instance/
-#                                           and the links the command created
+#   ./dev.sh --worktree --stop              stop both servers, remove the database copies,
+#                                           config and logs; keep the links, so tests
+#                                           still run without --setup
+#   ./dev.sh --worktree --teardown          --stop, then remove the links the command
+#                                           created: for a worktree that is done with
 
 set -euo pipefail
 
@@ -48,6 +51,7 @@ while [[ $# -gt 0 ]]; do
     --setup) action=setup; worktree=true ;;
     --restart-backend) action=restart-backend; worktree=true ;;
     --stop) action=stop; worktree=true ;;
+    --teardown) action=teardown; worktree=true ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Unknown option: $1" >&2; exit 1 ;;
   esac
@@ -308,7 +312,7 @@ stop_server() {
     kill -9 "$pid" 2>/dev/null || true
     echo "    stopped $pattern (pid $pid)"
   fi
-  [[ -f "$STATE_FILE" ]] && state_set "$key" ""
+  if [[ -f "$STATE_FILE" ]]; then state_set "$key" ""; fi
 }
 
 choose_ports() {
@@ -338,7 +342,7 @@ print_urls() {
   echo "    API  http://localhost:$(state_get BACKEND_PORT)"
   echo "    Data .qa-instance/ ($(state_get SOURCE))"
   echo "    Restart the back end: ./dev.sh --worktree --restart-backend"
-  echo "    Stop and clean up:    ./dev.sh --worktree --stop"
+  echo "    Stop (keeps the links): ./dev.sh --worktree --stop"
 }
 
 worktree_start() {
@@ -382,6 +386,8 @@ worktree_restart_backend() {
   print_urls
 }
 
+# Stop the servers and remove the instance's data (everything in .qa-instance/
+# except the record of the links). The links stay: tests need them.
 worktree_stop() {
   if [[ ! -d "$STATE_DIR" ]]; then
     echo "No QA instance or links in this worktree."
@@ -390,9 +396,22 @@ worktree_stop() {
   echo "==> Stopping the QA instance"
   stop_server FRONTEND_PID vite
   stop_server BACKEND_PID app.py
+  find "$STATE_DIR" -mindepth 1 -maxdepth 1 ! -name links -exec rm -rf {} +
+  echo "    removed .qa-instance/ data (database copies, config, logs)"
+  if [[ -f "$LINKS_FILE" ]]; then
+    echo "    kept the links (venv, .env, node_modules); ./dev.sh --worktree --teardown removes them"
+  else
+    rmdir "$STATE_DIR"
+  fi
+}
+
+# --stop, then remove the links this command made and the rest of .qa-instance/.
+worktree_teardown() {
+  worktree_stop
+  [[ -d "$STATE_DIR" ]] || return 0
+  echo "==> Removing the links"
   remove_links
   rm -rf "$STATE_DIR"
-  echo "    removed .qa-instance/ (database copies, config, logs)"
 }
 
 if $worktree; then
@@ -403,9 +422,10 @@ if $worktree; then
   require_worktree
   case "$action" in
     start) worktree_start ;;
-    setup) setup_links; echo "==> Linked. Run ./dev.sh --worktree --stop to remove the links." ;;
+    setup) setup_links; echo "==> Linked. Run ./dev.sh --worktree --teardown to remove the links." ;;
     restart-backend) worktree_restart_backend ;;
     stop) worktree_stop ;;
+    teardown) worktree_teardown ;;
   esac
   exit 0
 fi
