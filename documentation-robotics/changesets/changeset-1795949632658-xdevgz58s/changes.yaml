@@ -1,0 +1,860 @@
+- type: add
+  elementId: business.businessobject.advocate
+  layerName: business
+  after:
+    id: ddb953ba-76fd-4f17-8918-bf7188afca06
+    path: business.businessobject.advocate
+    spec_node_id: business.businessobject
+    type: businessobject
+    layer_id: business
+    name: Advocate
+    description: "A reusable persona that speaks for one constituent of a taxonomy: its name, the constituent, its perspective (what it cares about and would object to) and how it runs. Defined once in the workspace and assigned to taxonomies, one panel per taxonomy. Five starter advocates ship in code and are copied into the workspace on first start: Senior Ontologist (default on every panel), and Senior Software Architect, Senior Product Manager, Senior Software Engineer and Senior Quality Assurance Engineer (default on a taxonomy imported from the DR spec)."
+    metadata:
+      created_at: 2026-11-29T10:54:13.510Z
+      updated_at: 2026-11-29T10:54:13.510Z
+      version: 1
+  timestamp: 2026-11-29T11:24:42.075Z
+  sequenceNumber: 0
+- type: add
+  elementId: business.businessobject.advocate-opinion
+  layerName: business
+  after:
+    id: 7862f95f-0873-482d-ad5d-45ac5bcecdf2
+    path: business.businessobject.advocate-opinion
+    spec_node_id: business.businessobject
+    type: businessobject
+    layer_id: business
+    name: Advocate Opinion
+    description: "One advocate's view of one proposal operation: a stance (support, oppose, concern, no view), its rationale, the entities it cites and, optionally, a suggested change in words. Advice that changes nothing."
+    metadata:
+      created_at: 2026-11-29T10:54:14.192Z
+      updated_at: 2026-11-29T10:54:14.192Z
+      version: 1
+  timestamp: 2026-11-29T10:54:14.222Z
+  sequenceNumber: 1
+- type: add
+  elementId: business.businessprocess.ask-the-advocates
+  layerName: business
+  after:
+    id: a1f0bfca-2a06-4713-a1c9-1305f55b17eb
+    path: business.businessprocess.ask-the-advocates
+    spec_node_id: business.businessprocess
+    type: businessprocess
+    layer_id: business
+    name: Ask the advocates
+    description: A person in the review surface, or an agent over MCP, asks a taxonomy's panel (or chosen advocates) about a proposal; each advocate reads a briefing on every operation and gives its opinion; people and agents read the opinions to refine the proposal before it is decided.
+    metadata:
+      created_at: 2026-11-29T10:54:14.918Z
+      updated_at: 2026-11-29T10:54:14.918Z
+      version: 1
+  timestamp: 2026-11-29T10:54:14.950Z
+  sequenceNumber: 2
+- type: add
+  elementId: application.applicationprocess.advocate-review-pipeline
+  layerName: application
+  after:
+    id: ad589605-f150-4fbb-9883-c504c5530406
+    path: application.applicationprocess.advocate-review-pipeline
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Advocate Review Pipeline
+    description: "The advocate_review pipeline type (domain/pipelines/advocacy/): input {proposal_id, advocate_ids?, seqs?}; one item per advocate. Each advocate gets the taxonomy summary, the proposal and a briefing per operation (an evidence pack and the schema neighbourhood), answers in JSON, and its opinions are recorded with the run id and the persona digest. Written as a function other orchestrators (extraction) can call later."
+    metadata:
+      created_at: 2026-11-29T10:54:17.694Z
+      updated_at: 2026-11-29T10:54:17.694Z
+      version: 1
+  timestamp: 2026-11-29T10:54:17.733Z
+  sequenceNumber: 3
+- type: add
+  elementId: application.applicationfunction.advocate-lookup-tools
+  layerName: application
+  after:
+    id: b6063396-399b-4a19-94f6-99bc8a333599
+    path: application.applicationfunction.advocate-lookup-tools
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Advocate lookup tools
+    description: "Second iteration (decided 2026-11-29): advocates call taxonomy-scoped read-only lookups (search, get entity, neighbours, relationships) through the ChatModel port, in a storage-free tool loop taken out of ChatService, with a round budget; each call is recorded on the opinion. The first iteration briefs advocates without tools."
+    metadata:
+      created_at: 2026-11-29T10:54:18.392Z
+      updated_at: 2026-11-29T10:54:18.392Z
+      version: 1
+  timestamp: 2026-11-29T11:24:44.665Z
+  sequenceNumber: 4
+- type: add
+  elementId: data-model.objectschema.advocate
+  layerName: data-model
+  after:
+    id: 9a23a2eb-5234-4bc7-9684-b71b565e5628
+    path: data-model.objectschema.advocate
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Advocate
+    description: "{id, name, constituent, perspective (markdown), configuration_ref?, version, digest, retired_at?, created_at, updated_at}"
+    attributes:
+      type: object
+    metadata:
+      created_at: 2026-11-29T10:54:20.431Z
+      updated_at: 2026-11-29T10:54:20.431Z
+      version: 1
+  timestamp: 2026-11-29T10:54:20.459Z
+  sequenceNumber: 5
+- type: add
+  elementId: data-model.objectschema.advocate-opinion
+  layerName: data-model
+  after:
+    id: e7db2c1b-5015-4988-9c3b-ff4b4d1c78dc
+    path: data-model.objectschema.advocate-opinion
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Advocate Opinion
+    description: "{id, proposal_id, operation_id?, seq?, advocate_id, advocate_version, advocate_digest, run_id, stance, rationale, cited_ids[], suggested_change?, operation_state (amended_at or hash), created_at}; operation_id null = an opinion on the whole proposal"
+    attributes:
+      type: object
+    metadata:
+      created_at: 2026-11-29T10:54:21.165Z
+      updated_at: 2026-11-29T10:54:21.165Z
+      version: 1
+  timestamp: 2026-11-29T10:54:21.193Z
+  sequenceNumber: 6
+- type: add
+  elementId: data-store.collection.advocates
+  layerName: data-store
+  after:
+    id: b5407320-a2ce-4070-a6c2-958cc3be2f36
+    path: data-store.collection.advocates
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: advocates
+    description: Advocate personas (local.db).
+    metadata:
+      created_at: 2026-11-29T10:54:21.946Z
+      updated_at: 2026-11-29T10:54:21.946Z
+      version: 1
+  timestamp: 2026-11-29T10:54:21.980Z
+  sequenceNumber: 7
+- type: add
+  elementId: data-store.collection.taxonomy-advocates
+  layerName: data-store
+  after:
+    id: 81fc7d3f-f6ee-4685-83c5-6c19edea9c4a
+    path: data-store.collection.taxonomy-advocates
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: taxonomy_advocates
+    description: Which advocates sit on each taxonomy's panel (local.db).
+    metadata:
+      created_at: 2026-11-29T10:54:22.680Z
+      updated_at: 2026-11-29T10:54:22.680Z
+      version: 1
+  timestamp: 2026-11-29T10:54:22.711Z
+  sequenceNumber: 8
+- type: add
+  elementId: data-store.collection.advocate-opinions
+  layerName: data-store
+  after:
+    id: d953cc08-c9ee-494b-b64e-447486a80fe7
+    path: data-store.collection.advocate-opinions
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: advocate_opinions
+    description: Opinions per proposal, operation and advocate (local.db).
+    metadata:
+      created_at: 2026-11-29T10:54:23.404Z
+      updated_at: 2026-11-29T10:54:23.404Z
+      version: 1
+  timestamp: 2026-11-29T10:54:23.443Z
+  sequenceNumber: 9
+- type: add
+  elementId: data-store.collection.advocate-review-runs
+  layerName: data-store
+  after:
+    id: b14af3e9-7f1f-448d-977c-19ba585a93be
+    path: data-store.collection.advocate-review-runs
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: advocate_review_runs
+    description: The advocate_review run subclass table (pipeline_runs family).
+    metadata:
+      created_at: 2026-11-29T10:54:24.094Z
+      updated_at: 2026-11-29T10:54:24.094Z
+      version: 1
+  timestamp: 2026-11-29T10:54:24.127Z
+  sequenceNumber: 10
+- type: add
+  elementId: motivation.requirement.advocates-advise-and-people-decide
+  layerName: motivation
+  after:
+    id: 92442117-96e3-401e-bd0a-be660e14d2fa
+    path: motivation.requirement.advocates-advise-and-people-decide
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Advocates advise and people decide
+    description: "An advocate's opinion changes nothing: it is not a decision, the approval policy does not read it (decided 2026-11-29: not in v1), and only a person accepts or rejects an operation. Agents read opinions to amend their proposals. The panel runs only when asked."
+    attributes:
+      requirementType: functional
+      priority: high
+    metadata:
+      created_at: 2026-11-29T10:54:48.783Z
+      updated_at: 2026-11-29T10:54:48.783Z
+      version: 1
+  timestamp: 2026-11-29T11:24:43.284Z
+  sequenceNumber: 11
+- type: add
+  elementId: motivation.requirement.an-opinion-goes-stale-when-its-operation-changes
+  layerName: motivation
+  after:
+    id: 57067c83-7a9f-4a5f-99a0-e60a0bcebb90
+    path: motivation.requirement.an-opinion-goes-stale-when-its-operation-changes
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: An opinion goes stale when its operation changes
+    description: An opinion records the operation as it was when given (its amended_at, or a hash of fields and base). Once the operation is amended the opinion shows as stale; it is kept, never deleted.
+    attributes:
+      requirementType: functional
+      priority: high
+    metadata:
+      created_at: 2026-11-29T10:54:49.655Z
+      updated_at: 2026-11-29T10:54:49.655Z
+      version: 1
+  timestamp: 2026-11-29T10:54:49.688Z
+  sequenceNumber: 12
+- type: add
+  elementId: product.feature.advocates-page
+  layerName: product
+  after:
+    id: b2d495ed-2913-4abe-965b-c36ecd0fda6f
+    path: product.feature.advocates-page
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Advocates page
+    description: Define, edit and retire advocates, and assign a panel of them to each taxonomy.
+    attributes:
+      priority: medium
+      status: proposed
+    metadata:
+      created_at: 2026-11-29T10:54:50.383Z
+      updated_at: 2026-11-29T10:54:50.383Z
+      version: 1
+  timestamp: 2026-11-29T10:54:50.418Z
+  sequenceNumber: 13
+- type: add
+  elementId: product.feature.advocate-opinions-in-review
+  layerName: product
+  after:
+    id: 29b798cb-7b86-49fa-8dad-90170c885927
+    path: product.feature.advocate-opinions-in-review
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Advocate opinions in review
+    description: The proposal review surface shows each operation's opinions (stance per advocate, rationale on open, stale ones marked) and a panel summary, with an Ask the advocates action.
+    attributes:
+      priority: medium
+      status: proposed
+    metadata:
+      created_at: 2026-11-29T10:54:51.104Z
+      updated_at: 2026-11-29T10:54:51.104Z
+      version: 1
+  timestamp: 2026-11-29T10:54:51.138Z
+  sequenceNumber: 14
+- type: add
+  elementId: application.applicationservice.advocate-service
+  layerName: application
+  after:
+    id: cfa6a01d-206a-4558-beb7-bfb3f15d277c
+    path: application.applicationservice.advocate-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Advocate Service
+    description: "domain/advocacy/: create, update and retire advocates (each edit bumps its version and digest), set a taxonomy's panel, record and read opinions, and work out which are stale against the proposal's operations."
+    attributes:
+      serviceType: synchronous
+    metadata:
+      created_at: 2026-11-29T10:54:51.859Z
+      updated_at: 2026-11-29T10:54:51.859Z
+      version: 1
+  timestamp: 2026-11-29T10:54:51.893Z
+  sequenceNumber: 15
+- type: add
+  elementId: application.applicationcomponent.advocate-chat-tools
+  layerName: application
+  after:
+    id: 7cc24c20-e800-419e-9b93-6c3f73dcbd76
+    path: application.applicationcomponent.advocate-chat-tools
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Advocate Chat Tools
+    description: "adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates, ask_advocates (starts an advocate_review run, returns its run id) and get_opinions (a proposal's opinions per operation, stale marked)."
+    attributes:
+      type: internal
+    metadata:
+      created_at: 2026-11-29T10:54:52.585Z
+      updated_at: 2026-11-29T10:54:52.585Z
+      version: 1
+  timestamp: 2026-11-29T10:54:52.617Z
+  sequenceNumber: 16
+- type: add
+  elementId: api.operation.ask-advocates
+  layerName: api
+  after:
+    id: 0fbad2cd-0339-46c5-ae6f-f3e65a472573
+    path: api.operation.ask-advocates
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Ask advocates
+    description: "POST /api/proposals/{id}/opinions/runs: start an advocate_review run on a proposal for its taxonomy's panel or named advocates."
+    attributes:
+      operationId: askAdvocates
+      summary: Ask the advocates about a proposal
+      tags: advocates
+    metadata:
+      created_at: 2026-11-29T10:54:54.076Z
+      updated_at: 2026-11-29T10:54:54.076Z
+      version: 1
+  timestamp: 2026-11-29T10:54:54.124Z
+  sequenceNumber: 18
+- type: add
+  elementId: api.operation.list-proposal-opinions
+  layerName: api
+  after:
+    id: 35f2304e-8411-40b8-b87d-c31907881048
+    path: api.operation.list-proposal-opinions
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: List proposal opinions
+    description: "GET /api/proposals/{id}/opinions: every opinion on a proposal, by operation, stale ones marked."
+    attributes:
+      operationId: listProposalOpinions
+      summary: List a proposal's opinions
+      tags: advocates
+    metadata:
+      created_at: 2026-11-29T10:54:54.883Z
+      updated_at: 2026-11-29T10:54:54.883Z
+      version: 1
+  timestamp: 2026-11-29T10:54:54.941Z
+  sequenceNumber: 19
+- type: add
+  elementId: api.operation.manage-advocates
+  layerName: api
+  after:
+    id: 28051b5c-23ee-45db-bcea-3515af4ac9e8
+    path: api.operation.manage-advocates
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Manage advocates
+    description: GET/POST /api/advocates, GET/PATCH/DELETE /api/advocates/{id}, PUT /api/taxonomies/{id}/advocates (the panel).
+    attributes:
+      operationId: manageAdvocates
+      summary: Create, read, update and retire advocates; set a taxonomy panel
+      tags: advocates
+    metadata:
+      created_at: 2026-11-29T10:54:55.726Z
+      updated_at: 2026-11-29T10:54:55.726Z
+      version: 1
+  timestamp: 2026-11-29T10:54:55.774Z
+  sequenceNumber: 20
+- type: add
+  elementId: testing.testcoveragetarget.advocates
+  layerName: testing
+  after:
+    id: 6cb0a5f2-6349-4de7-9c31-03389de1b833
+    path: testing.testcoveragetarget.advocates
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Advocates
+    description: Domain unit tests with fake ports (staleness, digest, panel), the pipeline over a recorded LLM cassette, repository and route tests, MCP tool tests, UI component tests for the review surface.
+    attributes:
+      targetType: application-component
+    metadata:
+      created_at: 2026-11-29T10:54:56.463Z
+      updated_at: 2026-11-29T10:54:56.463Z
+      version: 1
+  timestamp: 2026-11-29T10:54:56.500Z
+  sequenceNumber: 21
+- type: add
+  elementId: application.applicationcomponent.sqlite-advocate-repository
+  layerName: application
+  after:
+    id: ebaf0e31-73fc-4e1a-98a5-a62158a7eb53
+    path: application.applicationcomponent.sqlite-advocate-repository
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: SQLite Advocate Repository
+    description: Stores advocates, taxonomy panels and opinions in local.db (adapters/persistence/sqlite/advocate_repo.py).
+    attributes:
+      type: internal
+    metadata:
+      created_at: 2026-11-29T10:55:13.234Z
+      updated_at: 2026-11-29T10:55:13.234Z
+      version: 1
+  timestamp: 2026-11-29T10:55:13.266Z
+  sequenceNumber: 23
+- type: relationship-add
+  elementId: motivation.requirement.advocates-advise-and-people-decide::realizes::motivation.principle.agents-propose-and-people-decide
+  layerName: motivation
+  after:
+    source: motivation.requirement.advocates-advise-and-people-decide
+    target: motivation.principle.agents-propose-and-people-decide
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-11-29T10:55:14.441Z
+  sequenceNumber: 24
+- type: relationship-add
+  elementId: motivation.requirement.advocates-advise-and-people-decide::aggregates::motivation.requirement.an-opinion-goes-stale-when-its-operation-changes
+  layerName: motivation
+  after:
+    source: motivation.requirement.advocates-advise-and-people-decide
+    target: motivation.requirement.an-opinion-goes-stale-when-its-operation-changes
+    predicate: aggregates
+    layer: motivation
+    category: structural
+  timestamp: 2026-11-29T10:55:15.595Z
+  sequenceNumber: 25
+- type: relationship-add
+  elementId: business.businessprocess.ask-the-advocates::accesses::business.businessobject.advocate
+  layerName: business
+  after:
+    source: business.businessprocess.ask-the-advocates
+    target: business.businessobject.advocate
+    predicate: accesses
+    layer: business
+    category: structural
+  timestamp: 2026-11-29T10:55:16.923Z
+  sequenceNumber: 26
+- type: relationship-add
+  elementId: business.businessprocess.ask-the-advocates::accesses::business.businessobject.advocate-opinion
+  layerName: business
+  after:
+    source: business.businessprocess.ask-the-advocates
+    target: business.businessobject.advocate-opinion
+    predicate: accesses
+    layer: business
+    category: structural
+  timestamp: 2026-11-29T10:55:18.008Z
+  sequenceNumber: 27
+- type: relationship-add
+  elementId: business.businessprocess.ask-the-advocates::accesses::business.businessobject.change-proposal
+  layerName: business
+  after:
+    source: business.businessprocess.ask-the-advocates
+    target: business.businessobject.change-proposal
+    predicate: accesses
+    layer: business
+    category: structural
+  timestamp: 2026-11-29T10:55:19.124Z
+  sequenceNumber: 28
+- type: relationship-add
+  elementId: application.applicationprocess.advocate-review-pipeline::realizes::business.businessprocess.ask-the-advocates
+  layerName: application
+  after:
+    source: application.applicationprocess.advocate-review-pipeline
+    target: business.businessprocess.ask-the-advocates
+    predicate: realizes
+    layer: application
+    targetLayer: business
+    category: structural
+  timestamp: 2026-11-29T10:55:21.347Z
+  sequenceNumber: 29
+- type: relationship-add
+  elementId: application.applicationprocess.advocate-review-pipeline::realizes::application.applicationservice.pipeline-selection-service
+  layerName: application
+  after:
+    source: application.applicationprocess.advocate-review-pipeline
+    target: application.applicationservice.pipeline-selection-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-11-29T10:55:22.556Z
+  sequenceNumber: 30
+- type: relationship-add
+  elementId: application.applicationprocess.advocate-review-pipeline::depends-on::application.applicationfunction.evidence-pack-building
+  layerName: application
+  after:
+    source: application.applicationprocess.advocate-review-pipeline
+    target: application.applicationfunction.evidence-pack-building
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-11-29T10:55:23.847Z
+  sequenceNumber: 31
+- type: relationship-add
+  elementId: application.applicationprocess.advocate-review-pipeline::satisfies::motivation.requirement.advocates-advise-and-people-decide
+  layerName: application
+  after:
+    source: application.applicationprocess.advocate-review-pipeline
+    target: motivation.requirement.advocates-advise-and-people-decide
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-11-29T10:55:25.102Z
+  sequenceNumber: 32
+- type: relationship-add
+  elementId: application.applicationservice.advocate-service::serves::application.applicationprocess.advocate-review-pipeline
+  layerName: application
+  after:
+    source: application.applicationservice.advocate-service
+    target: application.applicationprocess.advocate-review-pipeline
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-11-29T10:55:26.229Z
+  sequenceNumber: 33
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::serves::application.applicationprocess.advocate-review-pipeline
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: application.applicationprocess.advocate-review-pipeline
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-11-29T10:55:27.458Z
+  sequenceNumber: 34
+- type: relationship-add
+  elementId: application.applicationservice.advocate-service::satisfies::motivation.requirement.an-opinion-goes-stale-when-its-operation-changes
+  layerName: application
+  after:
+    source: application.applicationservice.advocate-service
+    target: motivation.requirement.an-opinion-goes-stale-when-its-operation-changes
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-11-29T10:55:28.774Z
+  sequenceNumber: 35
+- type: relationship-add
+  elementId: application.applicationservice.advocate-service::accesses::data-model.objectschema.advocate
+  layerName: application
+  after:
+    source: application.applicationservice.advocate-service
+    target: data-model.objectschema.advocate
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-11-29T10:55:29.949Z
+  sequenceNumber: 36
+- type: relationship-add
+  elementId: application.applicationservice.advocate-service::accesses::data-model.objectschema.advocate-opinion
+  layerName: application
+  after:
+    source: application.applicationservice.advocate-service
+    target: data-model.objectschema.advocate-opinion
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-11-29T10:55:31.154Z
+  sequenceNumber: 37
+- type: relationship-add
+  elementId: application.applicationservice.chat-model::serves::application.applicationfunction.advocate-lookup-tools
+  layerName: application
+  after:
+    source: application.applicationservice.chat-model
+    target: application.applicationfunction.advocate-lookup-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-11-29T10:55:33.767Z
+  sequenceNumber: 38
+- type: relationship-add
+  elementId: application.applicationcomponent.sqlite-advocate-repository::realizes::application.applicationservice.advocate-service
+  layerName: application
+  after:
+    source: application.applicationcomponent.sqlite-advocate-repository
+    target: application.applicationservice.advocate-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-11-29T10:55:37.513Z
+  sequenceNumber: 39
+- type: relationship-add
+  elementId: data-model.objectschema.advocate::maps-to::data-store.collection.advocates
+  layerName: data-model
+  after:
+    source: data-model.objectschema.advocate
+    target: data-store.collection.advocates
+    predicate: maps-to
+    layer: data-model
+    targetLayer: data-store
+    category: structural
+  timestamp: 2026-11-29T10:55:38.972Z
+  sequenceNumber: 40
+- type: relationship-add
+  elementId: data-model.objectschema.advocate::maps-to::data-store.collection.taxonomy-advocates
+  layerName: data-model
+  after:
+    source: data-model.objectschema.advocate
+    target: data-store.collection.taxonomy-advocates
+    predicate: maps-to
+    layer: data-model
+    targetLayer: data-store
+    category: structural
+  timestamp: 2026-11-29T10:55:40.622Z
+  sequenceNumber: 41
+- type: relationship-add
+  elementId: data-model.objectschema.advocate-opinion::maps-to::data-store.collection.advocate-opinions
+  layerName: data-model
+  after:
+    source: data-model.objectschema.advocate-opinion
+    target: data-store.collection.advocate-opinions
+    predicate: maps-to
+    layer: data-model
+    targetLayer: data-store
+    category: structural
+  timestamp: 2026-11-29T10:55:41.874Z
+  sequenceNumber: 42
+- type: relationship-add
+  elementId: data-model.objectschema.advocate-opinion::satisfies::motivation.requirement.an-opinion-goes-stale-when-its-operation-changes
+  layerName: data-model
+  after:
+    source: data-model.objectschema.advocate-opinion
+    target: motivation.requirement.an-opinion-goes-stale-when-its-operation-changes
+    predicate: satisfies
+    layer: data-model
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-11-29T10:55:43.078Z
+  sequenceNumber: 43
+- type: relationship-add
+  elementId: product.feature.advocates-page::satisfies::motivation.requirement.advocates-advise-and-people-decide
+  layerName: product
+  after:
+    source: product.feature.advocates-page
+    target: motivation.requirement.advocates-advise-and-people-decide
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-11-29T10:55:47.631Z
+  sequenceNumber: 44
+- type: relationship-add
+  elementId: product.feature.advocate-opinions-in-review::satisfies::motivation.requirement.an-opinion-goes-stale-when-its-operation-changes
+  layerName: product
+  after:
+    source: product.feature.advocate-opinions-in-review
+    target: motivation.requirement.an-opinion-goes-stale-when-its-operation-changes
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-11-29T10:55:48.967Z
+  sequenceNumber: 45
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::api.operation.ask-advocates
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: api.operation.ask-advocates
+    predicate: covers
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-11-29T10:55:52.653Z
+  sequenceNumber: 46
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::ux.subview.review-inspector
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: ux.subview.review-inspector
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-11-29T10:55:53.904Z
+  sequenceNumber: 47
+- type: relationship-add
+  elementId: api.operation.ask-advocates::references::application.applicationservice.advocate-service
+  layerName: api
+  after:
+    source: api.operation.ask-advocates
+    target: application.applicationservice.advocate-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-11-29T10:56:10.539Z
+  sequenceNumber: 48
+- type: relationship-add
+  elementId: api.operation.list-proposal-opinions::references::application.applicationservice.advocate-service
+  layerName: api
+  after:
+    source: api.operation.list-proposal-opinions
+    target: application.applicationservice.advocate-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-11-29T10:56:11.896Z
+  sequenceNumber: 49
+- type: relationship-add
+  elementId: api.operation.manage-advocates::references::application.applicationservice.advocate-service
+  layerName: api
+  after:
+    source: api.operation.manage-advocates
+    target: application.applicationservice.advocate-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-11-29T10:56:13.249Z
+  sequenceNumber: 50
+- type: relationship-add
+  elementId: api.operation.ask-advocates::exposes::product.feature.advocate-opinions-in-review
+  layerName: api
+  after:
+    source: api.operation.ask-advocates
+    target: product.feature.advocate-opinions-in-review
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-11-29T10:56:15.116Z
+  sequenceNumber: 51
+- type: relationship-add
+  elementId: api.operation.list-proposal-opinions::exposes::product.feature.advocate-opinions-in-review
+  layerName: api
+  after:
+    source: api.operation.list-proposal-opinions
+    target: product.feature.advocate-opinions-in-review
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-11-29T10:56:17.097Z
+  sequenceNumber: 52
+- type: relationship-add
+  elementId: api.operation.manage-advocates::exposes::product.feature.advocates-page
+  layerName: api
+  after:
+    source: api.operation.manage-advocates
+    target: product.feature.advocates-page
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-11-29T10:56:19.148Z
+  sequenceNumber: 53
+- type: relationship-add
+  elementId: application.applicationcomponent.advocate-chat-tools::realizes::application.applicationservice.chat-tool
+  layerName: application
+  after:
+    source: application.applicationcomponent.advocate-chat-tools
+    target: application.applicationservice.chat-tool
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-11-29T10:56:20.853Z
+  sequenceNumber: 54
+- type: relationship-add
+  elementId: application.applicationcomponent.mcp-server::uses::application.applicationcomponent.advocate-chat-tools
+  layerName: application
+  after:
+    source: application.applicationcomponent.mcp-server
+    target: application.applicationcomponent.advocate-chat-tools
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-11-29T10:56:22.523Z
+  sequenceNumber: 55
+- type: relationship-add
+  elementId: application.applicationprocess.advocate-review-pipeline::depends-on::application.applicationfunction.advocate-lookup-tools
+  layerName: application
+  after:
+    source: application.applicationprocess.advocate-review-pipeline
+    target: application.applicationfunction.advocate-lookup-tools
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-11-29T10:56:24.150Z
+  sequenceNumber: 56
+- type: relationship-add
+  elementId: application.applicationfunction.advocate-lookup-tools::realizes::application.applicationservice.chat-tool
+  layerName: application
+  after:
+    source: application.applicationfunction.advocate-lookup-tools
+    target: application.applicationservice.chat-tool
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-11-29T10:56:25.970Z
+  sequenceNumber: 57
+- type: relationship-add
+  elementId: product.feature.advocates-page::serves::product.persona.ontology-curator
+  layerName: product
+  after:
+    source: product.feature.advocates-page
+    target: product.persona.ontology-curator
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-11-29T10:56:28.100Z
+  sequenceNumber: 58
+- type: relationship-add
+  elementId: product.feature.advocate-opinions-in-review::serves::product.persona.ontology-curator
+  layerName: product
+  after:
+    source: product.feature.advocate-opinions-in-review
+    target: product.persona.ontology-curator
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-11-29T10:56:29.631Z
+  sequenceNumber: 59
+- type: relationship-add
+  elementId: product.feature.advocate-opinions-in-review::realizes::product.softwarecapability.proposal-review-and-apply
+  layerName: product
+  after:
+    source: product.feature.advocate-opinions-in-review
+    target: product.softwarecapability.proposal-review-and-apply
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-11-29T10:56:30.852Z
+  sequenceNumber: 60
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::api.operation.list-proposal-opinions
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: api.operation.list-proposal-opinions
+    predicate: covers
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-11-29T10:56:32.152Z
+  sequenceNumber: 61
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::application.applicationcomponent.advocate-chat-tools
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: application.applicationcomponent.advocate-chat-tools
+    predicate: covers
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-11-29T10:56:33.558Z
+  sequenceNumber: 62
