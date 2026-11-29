@@ -1219,9 +1219,7 @@ def test_an_integer_edge_attribute_round_trips_without_a_retype(
     ]
     service.update_attribute_definition(quantity.id, datatype="integer")
 
-    _assert_round_trip_writes_nothing(
-        importer, repo, session_factory, _taxonomy_id(repo, "house")
-    )
+    _assert_round_trip_writes_nothing(importer, repo, session_factory, _taxonomy_id(repo, "house"))
 
 
 def test_a_retype_applies_before_a_new_relationship_that_needs_it(importer, repo):

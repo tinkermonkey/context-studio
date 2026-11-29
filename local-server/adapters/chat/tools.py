@@ -238,8 +238,10 @@ def _choice(args: Mapping[str, Any], name: str, choices: Sequence[str], default:
 
 _DATASET_SCHEMA = {
     "type": "string",
-    "description": "A dataset (identifier or id; see list_datasets). Needed only when the"
-    " taxonomy has several datasets",
+    "description": (
+        "A dataset (identifier or id; see list_datasets). Needed only when the"
+        " taxonomy has several datasets"
+    ),
 }
 
 

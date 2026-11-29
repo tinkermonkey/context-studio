@@ -19,7 +19,7 @@ You need Python 3.14, Node.js 24, and an API key for Anthropic, OpenAI or OpenRo
    cp config.example.json config.json
    ```
 
-   The back end runs on Python 3.14 everywhere: the venv, CI (`unit-and-frontend-checks.yml`, `pipeline-quality-tests.yml`), `Dockerfile.agent`, and the mypy and black settings. `local-server/.python-version` says so for pyenv and uv, so `python -m venv` needs a 3.14 interpreter (or `uv venv`, which reads that file). The packaged app will ship its own interpreter, so end users never choose one.
+   The back end runs on Python 3.14 everywhere: the venv, CI (`unit-and-frontend-checks.yml`, `pipeline-quality-tests.yml`), `Dockerfile.agent`, and and the mypy settings. black targets `py313` (the owner's decision of 2026-11-24), pinned in `local-server/requirements-dev.txt` and checked in CI and the pre-commit hook. `local-server/.python-version` says so for pyenv and uv, so `python -m venv` needs a 3.14 interpreter (or `uv venv`, which reads that file). The packaged app will ship its own interpreter, so end users never choose one.
 
    Put your key in `config.json` under `llm`: `anthropic_api_key`, `openai_api_key` or `openrouter_api_key`. The file holds secrets, so git ignores it.
 

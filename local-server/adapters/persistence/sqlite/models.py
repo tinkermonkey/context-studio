@@ -1927,9 +1927,7 @@ class EntitySourceRecord(Base):  # type: ignore[valid-type,misc]
     start = Column(Integer, nullable=False)
     end = Column(Integer, nullable=False)
     quote = Column(Text, nullable=True)
-    created_at = Column(
-        UtcDateTime(), nullable=False, default=lambda: datetime.now(timezone.utc)
-    )
+    created_at = Column(UtcDateTime(), nullable=False, default=lambda: datetime.now(timezone.utc))
 
     def __repr__(self) -> str:
         return f"<EntitySourceRecord(entity={self.entity_id}, source={self.source_id})>"

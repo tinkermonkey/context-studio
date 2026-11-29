@@ -119,9 +119,7 @@ class GraphAnalysisService:
         if dataset_id is None:
             return list(entities), list(relationships)
         dropped = {
-            str(e.id)
-            for e in entities
-            if isinstance(e, Individual) and e.dataset_id != dataset_id
+            str(e.id) for e in entities if isinstance(e, Individual) and e.dataset_id != dataset_id
         }
         return (
             [e for e in entities if str(e.id) not in dropped],

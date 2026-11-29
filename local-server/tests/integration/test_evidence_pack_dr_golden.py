@@ -54,7 +54,8 @@ from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.integration.pipelines._harness.dr_spec import GOLDEN_DR_SPEC_VERSION, dr_spec_dir
 
 DR_EVIDENCE = {
-    "motivation.requirement.realizes.motivation.goal": """\
+    "motivation.requirement.realizes.motivation.goal": (
+        """\
 Relationship schemas between motivation.requirement, motivation.goal (exact list, 9 schemas):
   motivation.goal.aggregates.motivation.goal  (aggregates: Whole-part relationship where part can exist independently)
   motivation.goal.aggregates.motivation.requirement  (aggregates: Whole-part relationship where part can exist independently)
@@ -66,8 +67,10 @@ Relationship schemas between motivation.requirement, motivation.goal (exact list
   motivation.requirement.associated-with.motivation.goal  (associated-with: Generic relationship indicating elements are related or connected)
   motivation.requirement.realizes.motivation.goal  (realizes: Element implements or makes concrete another element)
 
-Relationship motivation.requirement.realizes.motivation.goal: predicate realizes (Element implements or makes concrete another element); all predicates motivation.requirement -> motivation.goal: [aggregates, associated-with, realizes]; reverse direction motivation.goal -> motivation.requirement: [aggregates, influence]""",
-    "testing.testcasesketch.validates.testing.coveragerequirement": """\
+Relationship motivation.requirement.realizes.motivation.goal: predicate realizes (Element implements or makes concrete another element); all predicates motivation.requirement -> motivation.goal: [aggregates, associated-with, realizes]; reverse direction motivation.goal -> motivation.requirement: [aggregates, influence]"""
+    ),
+    "testing.testcasesketch.validates.testing.coveragerequirement": (
+        """\
 Relationship schemas between testing.testcasesketch, testing.coveragerequirement (exact list, 6 schemas):
   testing.coveragerequirement.flows-to.testing.coveragerequirement  (flows-to: Data or control flows from one element to another)
   testing.coveragerequirement.flows-to.testing.testcasesketch  (flows-to: Data or control flows from one element to another)
@@ -76,21 +79,27 @@ Relationship schemas between testing.testcasesketch, testing.coveragerequirement
   testing.testcasesketch.tests.testing.coveragerequirement  (tests: Element validates or verifies another element)
   testing.testcasesketch.validates.testing.coveragerequirement  (validates: Test element validates that a requirement or target is satisfied)
 
-Relationship testing.testcasesketch.validates.testing.coveragerequirement: predicate validates (Test element validates that a requirement or target is satisfied); all predicates testing.testcasesketch -> testing.coveragerequirement: [references, tests, validates]; reverse direction testing.coveragerequirement -> testing.testcasesketch: [flows-to]""",
-    "application.applicationservice.realizes.business.businessservice": """\
+Relationship testing.testcasesketch.validates.testing.coveragerequirement: predicate validates (Test element validates that a requirement or target is satisfied); all predicates testing.testcasesketch -> testing.coveragerequirement: [references, tests, validates]; reverse direction testing.coveragerequirement -> testing.testcasesketch: [flows-to]"""
+    ),
+    "application.applicationservice.realizes.business.businessservice": (
+        """\
 Relationship schemas between application.applicationservice, business.businessservice (exact list, 1 schemas):
   application.applicationservice.realizes.business.businessservice  (realizes: Element implements or makes concrete another element)
 
-Relationship application.applicationservice.realizes.business.businessservice: predicate realizes (Element implements or makes concrete another element); all predicates application.applicationservice -> business.businessservice: [realizes]; reverse direction business.businessservice -> application.applicationservice: [none]""",
+Relationship application.applicationservice.realizes.business.businessservice: predicate realizes (Element implements or makes concrete another element); all predicates application.applicationservice -> business.businessservice: [realizes]; reverse direction business.businessservice -> application.applicationservice: [none]"""
+    ),
 }
 
 CS_TEXT = {
-    "application.applicationservice.realizes.business.businessservice": """\
+    "application.applicationservice.realizes.business.businessservice": (
+        """\
 Relationship types between application_applicationservice, business_businessservice (exact list, 1 types):
   application_applicationservice --[realizes]--> business_businessservice [applicationservice_realizes_businessservice]  (realizes: Element implements or makes concrete another element)
 
-Relationship type application_applicationservice --[realizes]--> business_businessservice [applicationservice_realizes_businessservice]: predicate realizes (Element implements or makes concrete another element); all predicates application_applicationservice -> business_businessservice: [realizes]; reverse direction business_businessservice -> application_applicationservice: [none]""",
-    "motivation.requirement.realizes.motivation.goal": """\
+Relationship type application_applicationservice --[realizes]--> business_businessservice [applicationservice_realizes_businessservice]: predicate realizes (Element implements or makes concrete another element); all predicates application_applicationservice -> business_businessservice: [realizes]; reverse direction business_businessservice -> application_applicationservice: [none]"""
+    ),
+    "motivation.requirement.realizes.motivation.goal": (
+        """\
 Relationship types between motivation_requirement, motivation_goal (exact list, 9 types):
   motivation_goal --[aggregates]--> motivation_goal [goal_aggregates_goal]  (aggregates: Whole-part relationship where part can exist independently)
   motivation_goal --[aggregates]--> motivation_requirement [goal_aggregates_requirement]  (aggregates: Whole-part relationship where part can exist independently)
@@ -102,8 +111,10 @@ Relationship types between motivation_requirement, motivation_goal (exact list, 
   motivation_requirement --[associated-with]--> motivation_goal [requirement_associated_with_goal]  (associated-with: Generic relationship indicating elements are related or connected)
   motivation_requirement --[realizes]--> motivation_goal [requirement_realizes_goal]  (realizes: Element implements or makes concrete another element)
 
-Relationship type motivation_requirement --[realizes]--> motivation_goal [requirement_realizes_goal]: predicate realizes (Element implements or makes concrete another element); all predicates motivation_requirement -> motivation_goal: [aggregates, associated-with, realizes]; reverse direction motivation_goal -> motivation_requirement: [aggregates, influence]""",
-    "testing.testcasesketch.validates.testing.coveragerequirement": """\
+Relationship type motivation_requirement --[realizes]--> motivation_goal [requirement_realizes_goal]: predicate realizes (Element implements or makes concrete another element); all predicates motivation_requirement -> motivation_goal: [aggregates, associated-with, realizes]; reverse direction motivation_goal -> motivation_requirement: [aggregates, influence]"""
+    ),
+    "testing.testcasesketch.validates.testing.coveragerequirement": (
+        """\
 Relationship types between testing_testcasesketch, testing_coveragerequirement (exact list, 6 types):
   testing_coveragerequirement --[flows-to]--> testing_coveragerequirement [coveragerequirement_flows_to_coveragerequirement]  (flows-to: Data or control flows from one element to another)
   testing_coveragerequirement --[flows-to]--> testing_testcasesketch [coveragerequirement_flows_to_testcasesketch]  (flows-to: Data or control flows from one element to another)
@@ -112,7 +123,8 @@ Relationship types between testing_testcasesketch, testing_coveragerequirement (
   testing_testcasesketch --[tests]--> testing_coveragerequirement [testcasesketch_tests_coveragerequirement]  (tests: Element validates or verifies another element)
   testing_testcasesketch --[validates]--> testing_coveragerequirement [testcasesketch_validates_coveragerequirement]  (validates: Test element validates that a requirement or target is satisfied)
 
-Relationship type testing_testcasesketch --[validates]--> testing_coveragerequirement [testcasesketch_validates_coveragerequirement]: predicate validates (Test element validates that a requirement or target is satisfied); all predicates testing_testcasesketch -> testing_coveragerequirement: [references, tests, validates]; reverse direction testing_coveragerequirement -> testing_testcasesketch: [flows-to]""",
+Relationship type testing_testcasesketch --[validates]--> testing_coveragerequirement [testcasesketch_validates_coveragerequirement]: predicate validates (Test element validates that a requirement or target is satisfied); all predicates testing_testcasesketch -> testing_coveragerequirement: [references, tests, validates]; reverse direction testing_coveragerequirement -> testing_testcasesketch: [flows-to]"""
+    ),
 }
 
 DR_ATTRIBUTE_EVIDENCE = """\

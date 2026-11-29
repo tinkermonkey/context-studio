@@ -1,0 +1,109 @@
+id: changeset-1795949632658-xdevgz58s
+name: advocates
+description: |-
+  Advocates: reusable persona agents, each speaking for one constituent, assigned to taxonomies as a panel, give opinions on a change proposal's operations when a person or an agent asks. Opinions change nothing; people decide, and agents use them to amend.
+
+  **In scope**
+  - `Advocate` (name, constituent, perspective, optional `configuration_ref`) and the per-taxonomy panel, in a new `domain/advocacy/` context stored in local.db
+  - `AdvocateOpinion` per operation and advocate (support, oppose, concern, no view; rationale; cited entity ids; a suggested change as text), stale once its operation is amended
+  - An `advocate_review` pipeline type that briefs each advocate with the proposal, an evidence pack and the schema neighbourhood per operation; taxonomy lookup tools follow
+  - REST, MCP and chat tools to manage advocates, ask the panel and read opinions; an Advocates page, panel assignment and opinions in the proposal review surface
+
+  **Done when** a person or an MCP agent can ask a taxonomy's panel about a proposal and read every advocate's opinion per operation, in the review surface and over MCP, with stale opinions marked.
+created: 2026-11-29T10:53:52.708Z
+modified: 2026-11-29T11:24:44.689Z
+status: staged
+baseSnapshot: v2:sha256:5ca27d72da67b6b80a2a2f8aeaf6b38392027360f732260ff495456187d18c28
+origin:
+  kind: cli
+purpose: plan
+stats:
+  additions: 61
+  modifications: 0
+  deletions: 0
+lastSequence: 65
+unstaged:
+  - sequence: 17
+    removedAt: 22
+    change:
+      type: add
+      elementId: application.applicationcomponent.sq-lite-advocate-repository
+      layerName: application
+      after:
+        id: bc987e39-00fe-4dd6-9402-709eabea58bd
+        path: application.applicationcomponent.sq-lite-advocate-repository
+        spec_node_id: application.applicationcomponent
+        type: applicationcomponent
+        layer_id: application
+        name: SQLite Advocate Repository
+        description: Stores advocates, taxonomy panels and opinions in local.db.
+        attributes:
+          type: internal
+        metadata:
+          created_at: 2026-11-29T10:54:53.296Z
+          updated_at: 2026-11-29T10:54:53.296Z
+          version: 1
+      timestamp: 2026-11-29T10:54:53.332Z
+  - sequence: 0
+    removedAt: 63
+    change:
+      type: add
+      elementId: business.businessobject.advocate
+      layerName: business
+      after:
+        id: ddb953ba-76fd-4f17-8918-bf7188afca06
+        path: business.businessobject.advocate
+        spec_node_id: business.businessobject
+        type: businessobject
+        layer_id: business
+        name: Advocate
+        description: "A reusable persona that speaks for one constituent of a taxonomy (a maintainer, a downstream client, a domain expert, a newcomer): its name, the constituent, its perspective (what it cares about and would object to) and how it runs. Defined once in the workspace and assigned to any number of taxonomies."
+        metadata:
+          created_at: 2026-11-29T10:54:13.510Z
+          updated_at: 2026-11-29T10:54:13.510Z
+          version: 1
+      timestamp: 2026-11-29T10:54:13.541Z
+    rewritten: true
+  - sequence: 11
+    removedAt: 64
+    change:
+      type: add
+      elementId: motivation.requirement.advocates-advise-and-people-decide
+      layerName: motivation
+      after:
+        id: 92442117-96e3-401e-bd0a-be660e14d2fa
+        path: motivation.requirement.advocates-advise-and-people-decide
+        spec_node_id: motivation.requirement
+        type: requirement
+        layer_id: motivation
+        name: Advocates advise and people decide
+        description: "An advocate's opinion changes nothing: it is not a decision, the approval policy does not read it, and only a person accepts or rejects an operation. Agents read opinions to amend their proposals."
+        attributes:
+          requirementType: functional
+          priority: high
+        metadata:
+          created_at: 2026-11-29T10:54:48.783Z
+          updated_at: 2026-11-29T10:54:48.783Z
+          version: 1
+      timestamp: 2026-11-29T10:54:48.816Z
+    rewritten: true
+  - sequence: 4
+    removedAt: 65
+    change:
+      type: add
+      elementId: application.applicationfunction.advocate-lookup-tools
+      layerName: application
+      after:
+        id: b6063396-399b-4a19-94f6-99bc8a333599
+        path: application.applicationfunction.advocate-lookup-tools
+        spec_node_id: application.applicationfunction
+        type: applicationfunction
+        layer_id: application
+        name: Advocate lookup tools
+        description: "Later step: advocates call taxonomy-scoped read-only lookups (search, get entity, neighbours, relationships) through the ChatModel port, in a storage-free tool loop taken out of ChatService, with a round budget; each call is recorded on the opinion."
+        metadata:
+          created_at: 2026-11-29T10:54:18.392Z
+          updated_at: 2026-11-29T10:54:18.392Z
+          version: 1
+      timestamp: 2026-11-29T10:54:18.421Z
+    rewritten: true

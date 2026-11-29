@@ -247,9 +247,7 @@ class TestRealContentIsKept:
 
         skipped = skipped_sections(text)
 
-        assert [(s.start, s.end, s.reason) for s in skipped] == [
-            (0, len(MAGNET_WARNING), SAFETY)
-        ]
+        assert [(s.start, s.end, s.reason) for s in skipped] == [(0, len(MAGNET_WARNING), SAFETY)]
 
     def test_a_french_copy_with_spaced_steps_is_still_skipped(self):
         text = "\n\n".join(
@@ -269,9 +267,7 @@ class TestRealContentIsKept:
 
         skipped = skipped_sections(text)
 
-        assert [(s.start, s.end, s.reason) for s in skipped] == [
-            (0, len(MAGNET_WARNING), SAFETY)
-        ]
+        assert [(s.start, s.end, s.reason) for s in skipped] == [(0, len(MAGNET_WARNING), SAFETY)]
         kept = _kept_text(text, [0], skipped)
         assert all(step in kept for step in SPACED_STEPS)
 

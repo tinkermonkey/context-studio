@@ -83,7 +83,9 @@ def apply_text_edits(text: str | None, edits: list[dict[str, str]]) -> str:
         assert anchor is not None  # parse_text_edits guarantees one
         count = _occurrences(result, anchor)
         if count == 0:
-            raise TextEditError(index, f"anchor {_quoted(anchor)} is not in the text", ANCHOR_NOT_FOUND)
+            raise TextEditError(
+                index, f"anchor {_quoted(anchor)} is not in the text", ANCHOR_NOT_FOUND
+            )
         if count > 1:
             raise TextEditError(
                 index,

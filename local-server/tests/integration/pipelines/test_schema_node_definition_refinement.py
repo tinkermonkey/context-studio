@@ -372,8 +372,7 @@ class TestPropertyDefinitionRefinement:
         assert "Property label: exposes" in prompt
         assert "Domain class (subject): REST (definition: A web style.)" in prompt
         assert (
-            "Range class (object): HTTP API (definition: An interface reached over HTTP.)"
-            in prompt
+            "Range class (object): HTTP API (definition: An interface reached over HTTP.)" in prompt
         )
         system_prompt = llm.last_call_args["system_prompt"]
         assert "property (a relationship type between classes)" in system_prompt

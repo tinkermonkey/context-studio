@@ -46,9 +46,7 @@ def model(repo):
         identifier="uses", title="Uses", domain_class_id=component.id
     )
     router = service.create_individual(class_ids=[component.id], title="Router")
-    gateway = service.create_individual(
-        class_ids=[component.id, service_cls.id], title="Gateway"
-    )
+    gateway = service.create_individual(class_ids=[component.id, service_cls.id], title="Gateway")
     api = service.create_individual(class_ids=[service_cls.id], title="API")
     service.create_relationship(router.id, api.id, realizes.id)
     service.create_relationship(gateway.id, api.id, realizes.id)

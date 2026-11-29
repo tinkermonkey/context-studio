@@ -122,4 +122,6 @@ def test_mcp_propose_and_amend_take_edits(client, ontology, house):
         "description": "Under the roof. Low ceiling. Damp.",
         "title": "Loft",
     }
-    assert operation["text_edits"] == {"description": [{"after": "roof.", "insert": " Low ceiling."}]}
+    assert operation["text_edits"] == {
+        "description": [{"after": "roof.", "insert": " Low ceiling."}]
+    }

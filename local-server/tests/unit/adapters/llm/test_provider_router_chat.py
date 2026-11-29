@@ -222,7 +222,9 @@ class TestRouterStreamChat:
 
     async def test_connection_failure_after_streaming_started_propagates(self):
         error = httpx.ReadTimeout("stalled")
-        anthropic_model = FakeChatModel([TextDelta("partial")], error=error, raise_after_events=True)
+        anthropic_model = FakeChatModel(
+            [TextDelta("partial")], error=error, raise_after_events=True
+        )
         openrouter = FakeChatModel([_end()])
         router = _router(
             {"anthropic": StubProvider([MODEL]), "openrouter": StubProvider([MODEL])},

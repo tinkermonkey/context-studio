@@ -11,9 +11,7 @@ import sys
 
 # Add parent directories to path for imports
 _file_path = os.path.abspath(__file__)
-_four_levels_up = os.path.dirname(os.path.dirname(os.path.dirname(
-    os.path.dirname(_file_path)
-)))
+_four_levels_up = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(_file_path))))
 sys.path.append(_four_levels_up)
 
 from domain.extraction.services import _serialize_triple_provenance  # noqa: E402

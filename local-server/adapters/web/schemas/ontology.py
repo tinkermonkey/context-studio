@@ -845,7 +845,9 @@ class AttributeDefinitionResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: str = Field(..., description="Unique identifier (UUID)")
-    class_id: Optional[str] = Field(None, description="Parent class ID (null for an edge attribute)")
+    class_id: Optional[str] = Field(
+        None, description="Parent class ID (null for an edge attribute)"
+    )
     property_definition_id: Optional[str] = Field(
         None, description="Relationship type an edge attribute is on (null for a class attribute)"
     )

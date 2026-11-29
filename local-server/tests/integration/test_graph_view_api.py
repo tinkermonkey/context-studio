@@ -100,7 +100,9 @@ def populated_repository(repository):
             range_class_id=CLS_OPERATION,
         )
     )
-    save_in_dataset(repository, Individual(id=IND_A, class_ids=[CLS_OPERATION, CLS_SERVICE], title="POST /orders")
+    save_in_dataset(
+        repository,
+        Individual(id=IND_A, class_ids=[CLS_OPERATION, CLS_SERVICE], title="POST /orders"),
     )
     save_in_dataset(repository, Individual(id=IND_B, class_ids=[CLS_SERVICE], title="Checkout"))
     repository.save_relationship(

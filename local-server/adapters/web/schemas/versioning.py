@@ -15,6 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from domain.versioning.value_objects import ChangeOperation
 
+
 class VersioningChangeEventResponse(BaseModel):
     """Response representing a versioning change event"""
 
