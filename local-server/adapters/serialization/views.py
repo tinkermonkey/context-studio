@@ -5,7 +5,7 @@ The proposal routes, the bundle route and the chat/MCP tools all serialize
 through these, so what an agent sees is what the UI sees.
 """
 
-from typing import Any
+from typing import Any, Sequence
 
 from pydantic import BaseModel
 
@@ -28,7 +28,6 @@ from domain.ontology.entities import (
     Relationship,
     Taxonomy,
 )
-from domain.versioning.exceptions import ChangeProposalNotFoundError
 from domain.versioning.proposal_service import ProposalService
 from domain.versioning.proposals import (
     ChangeProposal,
@@ -83,39 +82,65 @@ _INVERSE_KIND = {"supersedes": "superseded_by", "reverses": "reversed_by"}
 
 def proposal_links(service: ProposalService, proposal_id: str) -> list[ProposalLinkResponse]:
     """The proposal's links to other proposals, seen from it, with each other's title and status."""
-    links = []
-    for link in service.links_of(proposal_id):
-        outgoing = link.source_proposal_id == proposal_id
-        other_id = link.target_proposal_id if outgoing else link.source_proposal_id
-        try:
-            other = service.get(other_id)
-        except ChangeProposalNotFoundError:
-            other = None
-        # Seen from the original, its reversal's outcome: how many of the changes it planned
-        # were applied ("38 of 41 changes reversed")
-        counted = (
-            other is not None
-            and link.kind is ProposalLinkKind.REVERSES
-            and not outgoing
-            and other.status is ProposalStatus.DONE
-        )
-        links.append(
-            ProposalLinkResponse(
-                kind=link.kind.value if outgoing else _INVERSE_KIND[link.kind.value],
-                proposal_id=other_id,
-                title=other.title if other else None,
-                status=other.status if other else None,
-                created_at=link.created_at,
-                note=link.note,
-                operations_applied=(
-                    sum(o.status is OperationStatus.APPLIED for o in other.operations)
-                    if counted
-                    else None
-                ),
-                operations_total=len(other.operations) if counted else None,
+    return proposal_links_many(service, [proposal_id])[proposal_id]
+
+
+def proposal_links_many(
+    service: ProposalService, proposal_ids: Sequence[str]
+) -> dict[str, list[ProposalLinkResponse]]:
+    """
+    proposal_links for a page of proposals, in a fixed number of reads: their links, the
+    linked proposals without their operations, and the operation tallies of reversals.
+    """
+    links_by_id = service.links_of_many(proposal_ids)
+    other_ids = list(
+        dict.fromkeys(
+            (
+                link.target_proposal_id
+                if link.source_proposal_id == proposal_id
+                else link.source_proposal_id
             )
+            for proposal_id, links in links_by_id.items()
+            for link in links
         )
-    return links
+    )
+    others = service.get_many(other_ids, with_operations=False) if other_ids else {}
+    # Seen from the original, its reversal's outcome: how many of the changes it planned
+    # were applied ("38 of 41 changes reversed")
+    reversals = [i for i, other in others.items() if other.status is ProposalStatus.DONE]
+    tallies = service.operation_tallies(reversals) if reversals else {}
+    result: dict[str, list[ProposalLinkResponse]] = {}
+    for proposal_id, links in links_by_id.items():
+        responses = []
+        for link in links:
+            outgoing = link.source_proposal_id == proposal_id
+            other_id = link.target_proposal_id if outgoing else link.source_proposal_id
+            other = others.get(other_id)
+            counted = (
+                other is not None
+                and link.kind is ProposalLinkKind.REVERSES
+                and not outgoing
+                and other.status is ProposalStatus.DONE
+            )
+            counts = tallies.get(other_id, []) if counted else []
+            responses.append(
+                ProposalLinkResponse(
+                    kind=link.kind.value if outgoing else _INVERSE_KIND[link.kind.value],
+                    proposal_id=other_id,
+                    title=other.title if other else None,
+                    status=other.status if other else None,
+                    created_at=link.created_at,
+                    note=link.note,
+                    operations_applied=(
+                        sum(c.count for c in counts if c.status is OperationStatus.APPLIED)
+                        if counted
+                        else None
+                    ),
+                    operations_total=sum(c.count for c in counts) if counted else None,
+                )
+            )
+        result[proposal_id] = responses
+    return result
 
 
 def rest_fields(entity: Any) -> dict[str, Any]:
