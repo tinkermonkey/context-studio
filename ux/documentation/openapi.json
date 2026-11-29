@@ -17778,7 +17778,7 @@
           "total"
         ],
         "title": "MappingListResponse",
-        "description": "Mappings, newest change first as stored."
+        "description": "Mappings, by identifier."
       },
       "MappingResponse": {
         "properties": {

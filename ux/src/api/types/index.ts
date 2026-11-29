@@ -8947,7 +8947,7 @@ export interface components {
     };
     /**
      * MappingListResponse
-     * @description Mappings, newest change first as stored.
+     * @description Mappings, by identifier.
      */
     MappingListResponse: {
       /** Items */
