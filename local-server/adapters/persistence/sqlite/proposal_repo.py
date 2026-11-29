@@ -99,6 +99,20 @@ class SQLiteChangeProposalRepository:
                 return None
             return _to_domain(run, _operations(session, [proposal_id]).get(proposal_id, []))
 
+    def get_many(
+        self, proposal_ids: Sequence[str], with_operations: bool = True
+    ) -> dict[str, ChangeProposal]:
+        if not proposal_ids:
+            return {}
+        with self._session_factory() as session:
+            runs = (
+                session.query(ChangeProposalRun)
+                .filter(ChangeProposalRun.id.in_(list(proposal_ids)))
+                .all()
+            )
+            operations = _operations(session, [r.id for r in runs]) if with_operations else {}
+            return {run.id: _to_domain(run, operations.get(run.id, [])) for run in runs}
+
     def list_proposals(
         self,
         filters: ProposalFilter,
@@ -240,6 +254,30 @@ class SQLiteChangeProposalRepository:
                 )
                 session.commit()
 
+    def links_of_many(self, proposal_ids: Sequence[str]) -> dict[str, list[ProposalLink]]:
+        found: dict[str, list[ProposalLink]] = {i: [] for i in proposal_ids}
+        if not proposal_ids:
+            return found
+        ids = list(proposal_ids)
+        with self._session_factory() as session:
+            rows = (
+                session.query(ProposalLinkRecord)
+                .filter(
+                    or_(
+                        ProposalLinkRecord.source_proposal_id.in_(ids),
+                        ProposalLinkRecord.target_proposal_id.in_(ids),
+                    )
+                )
+                .order_by(ProposalLinkRecord.created_at, ProposalLinkRecord.id)
+                .all()
+            )
+            for row in rows:
+                link = _link_to_domain(row)
+                for end in {link.source_proposal_id, link.target_proposal_id}:
+                    if end in found:
+                        found[end].append(link)
+        return found
+
     def links_of(self, proposal_id: str) -> list[ProposalLink]:
         with self._session_factory() as session:
             rows = (
@@ -253,16 +291,7 @@ class SQLiteChangeProposalRepository:
                 .order_by(ProposalLinkRecord.created_at, ProposalLinkRecord.id)
                 .all()
             )
-            return [
-                ProposalLink(
-                    source_proposal_id=row.source_proposal_id,  # type: ignore[arg-type]
-                    kind=ProposalLinkKind(row.kind),
-                    target_proposal_id=row.target_proposal_id,  # type: ignore[arg-type]
-                    created_at=row.created_at,  # type: ignore[arg-type]
-                    note=row.note,  # type: ignore[arg-type]
-                )
-                for row in rows
-            ]
+            return [_link_to_domain(row) for row in rows]
 
     def save_operations(
         self,
@@ -732,6 +761,16 @@ def _operation_to_domain(row: ProposalOperation) -> ProposedOperation:
         amended_at=row.amended_at,  # type: ignore[arg-type]
         amendments=[dict(a) for a in row.amendments or []],  # type: ignore[union-attr]
         text_edits=dict(row.text_edits or {}),  # type: ignore[arg-type]
+    )
+
+
+def _link_to_domain(row: ProposalLinkRecord) -> ProposalLink:
+    return ProposalLink(
+        source_proposal_id=row.source_proposal_id,  # type: ignore[arg-type]
+        kind=ProposalLinkKind(row.kind),
+        target_proposal_id=row.target_proposal_id,  # type: ignore[arg-type]
+        created_at=row.created_at,  # type: ignore[arg-type]
+        note=row.note,  # type: ignore[arg-type]
     )
 
 
