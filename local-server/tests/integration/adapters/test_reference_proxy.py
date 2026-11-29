@@ -9,11 +9,9 @@ failing to start the sources call their APIs directly.
 
 import asyncio
 import json
-import socket
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from unittest.mock import patch
 
 import httpx
 import pytest
@@ -32,30 +30,12 @@ from adapters.web import reference_routes
 from adapters.web.reference_routes import router as reference_router
 from config import ReferenceProxyConfig
 
-LOOPBACK_HOSTS = {"127.0.0.1", "::1", "localhost"}
-_original_connect = socket.socket.connect
-
 # One body answers all three APIs: each adapter reads only its own key.
 UPSTREAM_BODY = {
     "edges": [{"start": {"@id": "/c/en/water", "label": "water"}}],
     "docs": [{"resource": ["http://dbpedia.org/resource/Water"], "label": ["Water"]}],
     "search": [{"id": "Q283", "label": "water", "description": "chemical compound"}],
 }
-
-
-def _loopback_only_connect(sock, address):
-    """Refuse any connection that leaves this machine."""
-    host = address[0] if isinstance(address, tuple) else address
-    if sock.family in (socket.AF_INET, socket.AF_INET6) and host not in LOOPBACK_HOSTS:
-        raise RuntimeError(f"Network access is blocked during test runs: {address}")
-    return _original_connect(sock, address)
-
-
-@pytest.fixture(autouse=True)
-def block_network():
-    """Overrides the integration conftest: these tests run servers on loopback only."""
-    with patch.object(socket.socket, "connect", _loopback_only_connect):
-        yield
 
 
 class FakeUpstream:

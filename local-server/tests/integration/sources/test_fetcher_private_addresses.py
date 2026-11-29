@@ -10,7 +10,6 @@ import socket
 import threading
 from collections.abc import Callable, Iterator
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from unittest.mock import patch
 
 import httpcore
 import pytest
@@ -24,23 +23,6 @@ from adapters.sources.network_guard import (
 from domain.extraction.exceptions import SourceFailedError
 
 BLOCKED_DETAIL = "must resolve to a public web address"
-LOOPBACK_HOSTS = {"127.0.0.1", "::1"}
-_original_connect = socket.socket.connect
-
-
-def _loopback_only_connect(sock, address):
-    """Refuse any connection that leaves this machine."""
-    host = address[0] if isinstance(address, tuple) else address
-    if sock.family in (socket.AF_INET, socket.AF_INET6) and host not in LOOPBACK_HOSTS:
-        raise RuntimeError(f"Network access is blocked during test runs: {address}")
-    return _original_connect(sock, address)
-
-
-@pytest.fixture(autouse=True)
-def block_network():
-    """Overrides the integration conftest: these tests run listeners on loopback only."""
-    with patch.object(socket.socket, "connect", _loopback_only_connect):
-        yield
 
 
 class Listener:

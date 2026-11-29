@@ -8,6 +8,7 @@ Provides common infrastructure for all integration tests:
 - LLM mock fixtures
 """
 
+import ipaddress
 import socket as socket_module
 import tempfile
 from pathlib import Path
@@ -19,26 +20,53 @@ from sqlalchemy.orm import sessionmaker
 
 from adapters.persistence.sqlite.models import Base
 
-_original_socket = socket_module.socket
+_original_connect = socket_module.socket.connect
+_original_connect_ex = socket_module.socket.connect_ex
 
 
-def _blocking_socket(family=socket_module.AF_INET, *args, **kwargs):
-    """Block outgoing network calls, but allow local sockets."""
-    # Block network sockets (AF_INET, AF_INET6)
-    if family in (socket_module.AF_INET, socket_module.AF_INET6):
+def _is_loopback(host) -> bool:
+    """Whether a connect target is this machine: 127.0.0.0/8, ::1 or localhost."""
+    if not isinstance(host, str):
+        return False
+    if host == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(host.split("%")[0]).is_loopback
+    except ValueError:
+        return False
+
+
+def _refuse_non_loopback(sock, address) -> None:
+    """Raise unless the socket is local (AF_UNIX) or the address is on loopback."""
+    if sock.family not in (socket_module.AF_INET, socket_module.AF_INET6):
+        return
+    host = address[0] if isinstance(address, tuple) else address
+    if not _is_loopback(host):
         raise RuntimeError(
-            "Network access is blocked during test runs. "
+            f"Network access is blocked during test runs: {address}. "
+            "Only loopback (127.0.0.1, ::1) is allowed. "
             "If this test requires external network access, "
             "mark it with @pytest.mark.external_network"
         )
 
-    # Allow all other socket families
-    return _original_socket(family, *args, **kwargs)
+
+def _loopback_only_connect(sock, address):
+    _refuse_non_loopback(sock, address)
+    return _original_connect(sock, address)
+
+
+def _loopback_only_connect_ex(sock, address):
+    _refuse_non_loopback(sock, address)
+    return _original_connect_ex(sock, address)
 
 
 @pytest.fixture(autouse=True)
 def block_network(request):
-    """Block outgoing network calls by default.
+    """Block outgoing network calls by default; loopback stays open.
+
+    A test can run a real listener on 127.0.0.1 or ::1 (a fake upstream, a
+    redirect server) and connect to it with no override. A connection to any
+    other address, DNS lookups included, raises.
 
     Tests can opt-out with @pytest.mark.external_network marker. Per the
     marker registration in pytest.ini, @pytest.mark.real_llm also implies
@@ -54,7 +82,10 @@ def block_network(request):
         yield
         return
 
-    with patch.object(socket_module, "socket", side_effect=_blocking_socket):
+    with (
+        patch.object(socket_module.socket, "connect", _loopback_only_connect),
+        patch.object(socket_module.socket, "connect_ex", _loopback_only_connect_ex),
+    ):
         yield
 
 

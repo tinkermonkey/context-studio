@@ -61,7 +61,7 @@ REVERSED = "data-model.objectschema.maps-to.api.response"
 RENAMED = "api.operation.composes.api.requestbody"
 AFTER_REVERSE = "api.response.maps-to.data-model.objectschema"
 AFTER_RENAME = "api.operation.uses.api.requestbody"
-# Used by 4 relationships; its pair reversed is another type's. The spec has no
+# Used by several of the model's relationships (counted below); its pair reversed is another type's. The spec has no
 # applicationevent-triggers-applicationservice type, so retargeting to it makes a new one.
 RETARGETED = "application.applicationevent.triggers.application.applicationprocess"
 REVERSED_TWIN = "application.applicationprocess.triggers.application.applicationevent"
@@ -215,13 +215,17 @@ def _model_relationship_count(type_id: str) -> int:
     )
 
 
-def test_the_model_uses_both_types(parts):
+def test_the_model_uses_the_types_under_test(parts):
+    """A type the model stops using would let its tests pass on empty edge sets: pick another in-use one."""
     repo = parts.repo
     reversed_count = _model_relationship_count(REVERSED)
     renamed_count = _model_relationship_count(RENAMED)
+    retargeted_count = _model_relationship_count(RETARGETED)
     assert reversed_count > 1 and renamed_count > 1
+    assert retargeted_count > 0, f"the model no longer uses {RETARGETED}; pick an in-use type"
     assert len(edges(repo, prop_by_dr_id(repo, REVERSED))) == reversed_count
     assert len(edges(repo, prop_by_dr_id(repo, RENAMED))) == renamed_count
+    assert len(edges(repo, prop_by_dr_id(repo, RETARGETED))) == retargeted_count
 
 
 def test_a_reverse_swaps_in_place_and_a_rename_keeps_the_models_relationships(parts):
