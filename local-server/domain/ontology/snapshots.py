@@ -1,6 +1,7 @@
 """
-JSON-safe snapshots of ontology entities (and of the mapping context's
-mappings and rules, which change and revert the same way).
+JSON-safe snapshots of ontology entities. Another context whose entities change
+and revert the same way registers them with `register_snapshot_type` (the
+mapping context's mappings and rules do).
 
 A deleted entity's change event stores its snapshot, and reverting the delete
 rebuilds the entity from it with the same id and fields. The derived `embedding`
@@ -14,8 +15,6 @@ from datetime import datetime
 from enum import Enum
 from typing import Any, Callable
 
-from domain.mapping.entities import Mapping, MappingRule
-from domain.mapping.value_objects import Curation
 from domain.ontology.entities import (
     AttributeDefinition,
     Class,
@@ -45,9 +44,6 @@ _ENTITY_TYPES: dict[str, type] = {
     "property_definition": PropertyDefinition,
     "attribute_definition": AttributeDefinition,
     "predicate": Predicate,
-    # The mapping context's entities snapshot the same way (#1752)
-    "mapping": Mapping,
-    "mapping_rule": MappingRule,
 }
 
 _EXCLUDED_FIELDS = {"embedding"}
@@ -67,8 +63,20 @@ _DECODERS: dict[str, Callable[[Any], Any]] = {
     "data_properties": lambda values: [DataPropertyValue(**v) for v in values],
     "ontology_mapping": lambda mapping: OntologyMapping(**mapping),
     "source_revision": SourceRevision.from_dict,
-    "curation": Curation.from_json,
 }
+
+
+def register_snapshot_type(
+    entity_type: str, entity_cls: type, decoders: dict[str, Callable[[Any], Any]] | None = None
+) -> None:
+    """
+    Let another context's dataclass entity snapshot and rebuild as these do.
+
+    decoders turn its non-JSON fields back into their types, by field name; a
+    value object field encodes through its own `to_json`.
+    """
+    _ENTITY_TYPES[entity_type] = entity_cls
+    _DECODERS.update(decoders or {})
 
 
 def _encode(value: Any) -> Any:
@@ -78,7 +86,7 @@ def _encode(value: Any) -> Any:
         return value.isoformat()
     if isinstance(value, (ExternalReference, SourceRevision)):
         return value.to_dict()
-    if isinstance(value, Curation):
+    if callable(getattr(value, "to_json", None)) and not isinstance(value, type):
         return value.to_json()
     if isinstance(value, (LexicalSense, DataPropertyValue, OntologyMapping)):
         return asdict(value)

@@ -16,6 +16,7 @@ from typing import Any
 
 from domain.mapping.rules import check_params, check_settings
 from domain.mapping.value_objects import Curation, RuleKind, RuleReference
+from domain.ontology.snapshots import register_snapshot_type
 from domain.ontology.value_objects import validate_identifier
 
 
@@ -110,3 +111,8 @@ class MappingRule:
     def references(self) -> list[RuleReference]:
         """The entities it names."""
         return check_params(self.kind, self.params)[1]
+
+
+# Mappings and rules change, are recorded and revert as ontology entities do
+register_snapshot_type("mapping", Mapping)
+register_snapshot_type("mapping_rule", MappingRule, {"curation": Curation.from_json})
