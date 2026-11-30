@@ -18,7 +18,7 @@ from domain.pipelines.entities import PipelineRunStatus
 from domain.pipelines.source_extraction import LastExtraction, LastExtractionRun
 
 _DATASET = Field(
-    None,
+    default=None,
     max_length=255,
     description="The dataset (identifier or id); defaults to the taxonomy's only dataset",
 )
@@ -29,9 +29,11 @@ class SourceCreateRequest(BaseModel):
 
     taxonomy_id: str = Field(..., min_length=1)
     dataset: Optional[str] = _DATASET
-    url: Optional[str] = Field(None, description="An http or https page; one page, no crawling")
-    title: Optional[str] = Field(None, max_length=500, description="Required with `text`")
-    text: Optional[str] = Field(None, description="Pasted text")
+    url: Optional[str] = Field(
+        default=None, description="An http or https page; one page, no crawling"
+    )
+    title: Optional[str] = Field(default=None, max_length=500, description="Required with `text`")
+    text: Optional[str] = Field(default=None, description="Pasted text")
 
     @model_validator(mode="after")
     def _one_kind(self) -> "SourceCreateRequest":
@@ -48,7 +50,9 @@ class SourceUploadForm(BaseModel):
     file: bytes = Field(..., json_schema_extra={"format": "binary"})
     taxonomy_id: str
     dataset: Optional[str] = _DATASET
-    title: Optional[str] = Field(None, max_length=500, description="Defaults to the file's own")
+    title: Optional[str] = Field(
+        default=None, max_length=500, description="Defaults to the file's own"
+    )
 
 
 class SourceHeadingSchema(BaseModel):
@@ -69,10 +73,10 @@ class LastExtractionRunSchema(BaseModel):
     run_id: str
     pipeline: Literal["individual_extraction", "schema_extraction"]
     status: PipelineRunStatus
-    items_done: Optional[int] = Field(None, description="Chunks done; null until reported")
-    items_total: Optional[int] = Field(None, description="Chunks in all; null until known")
+    items_done: Optional[int] = Field(default=None, description="Chunks done; null until reported")
+    items_total: Optional[int] = Field(default=None, description="Chunks in all; null until known")
     stage: Optional[str] = Field(
-        None,
+        default=None,
         description=(
             "The stage the run last reported being in (single_call: find_individuals, "
             "derive_relationships; find_then_type: find_mentions, type_mention, "
@@ -80,11 +84,13 @@ class LastExtractionRunSchema(BaseModel):
         ),
     )
     stage_done: Optional[int] = Field(
-        None, description="How far through that stage the run is, in what the stage counts"
+        default=None, description="How far through that stage the run is, in what the stage counts"
     )
-    stage_total: Optional[int] = Field(None, description="What the stage counts, in all")
-    proposal_id: Optional[str] = Field(None, description="The proposal the run produced")
-    operations: Optional[int] = Field(None, description="How many operations that proposal has")
+    stage_total: Optional[int] = Field(default=None, description="What the stage counts, in all")
+    proposal_id: Optional[str] = Field(default=None, description="The proposal the run produced")
+    operations: Optional[int] = Field(
+        default=None, description="How many operations that proposal has"
+    )
 
     @classmethod
     def from_domain(cls, run: LastExtractionRun) -> "LastExtractionRunSchema":
@@ -129,7 +135,7 @@ class SourceExtractRequest(BaseModel):
         ..., min_length=1, max_length=255, description="The dataset (identifier or id)"
     )
     implementation_id: Optional[str] = Field(
-        None,
+        default=None,
         max_length=255,
         description=(
             "The individual-extraction implementation that reads the source, one that"
@@ -138,7 +144,7 @@ class SourceExtractRequest(BaseModel):
         ),
     )
     configuration_ref: Optional[str] = Field(
-        None,
+        default=None,
         max_length=255,
         description=(
             "An individual-extraction configuration of the implementation; its default"
@@ -146,7 +152,7 @@ class SourceExtractRequest(BaseModel):
         ),
     )
     schema_implementation_id: Optional[str] = Field(
-        None,
+        default=None,
         max_length=255,
         description=(
             "With schema: the schema-extraction implementation, one that extracts_sources;"
@@ -154,7 +160,7 @@ class SourceExtractRequest(BaseModel):
         ),
     )
     schema_configuration_ref: Optional[str] = Field(
-        None,
+        default=None,
         max_length=255,
         description=(
             "With schema: a schema-extraction configuration of that implementation; its"
@@ -162,15 +168,15 @@ class SourceExtractRequest(BaseModel):
         ),
     )
     pages: Optional[str] = Field(
-        None, max_length=200, description='Pages to extract, such as "12-30" or "1-3, 7"'
+        default=None, max_length=200, description='Pages to extract, such as "12-30" or "1-3, 7"'
     )
     schema_: bool = Field(
-        False,
+        default=False,
         alias="schema",
         description="Also run schema extraction, proposing classes and relationship types",
     )
     skip_boilerplate: bool = Field(
-        True,
+        default=True,
         description=(
             "Skip warranty, safety, legal and contact sections and copies in other"
             " languages; each run's output lists the skipped_sections"
@@ -206,7 +212,9 @@ class SourceResponse(BaseModel):
     dataset_id: str
     kind: SourceKind
     title: str
-    origin: Optional[str] = Field(None, description="The URL or file name; null for pasted text")
+    origin: Optional[str] = Field(
+        default=None, description="The URL or file name; null for pasted text"
+    )
     content_type: Optional[str] = None
     bytes: int
     pages: int
@@ -221,10 +229,10 @@ class SourceResponse(BaseModel):
     created_at: datetime
     updated_at: datetime
     removed_at: Optional[datetime] = Field(
-        None, description="Set once removed; a removed source still answers for provenance"
+        default=None, description="Set once removed; a removed source still answers for provenance"
     )
     last_extraction: Optional[LastExtractionSchema] = Field(
-        None,
+        default=None,
         description=(
             "The runs of the most recent extract call, with their progress and proposals;"
             " null when never extracted"
@@ -264,7 +272,9 @@ class SourceTextResponse(BaseModel):
     """A source's text: one page, or all of it."""
 
     source_id: str
-    page: Optional[int] = Field(None, description="The page (from 1); null for all the text")
+    page: Optional[int] = Field(
+        default=None, description="The page (from 1); null for all the text"
+    )
     pages: int
     start: int = Field(..., description="Offset of `text` in the source's whole text")
     end: int

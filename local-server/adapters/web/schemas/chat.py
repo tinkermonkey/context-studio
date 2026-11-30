@@ -53,8 +53,10 @@ class PageContextSchema(BaseModel):
     """The page the user is viewing when sending a message."""
 
     route: str = Field(..., min_length=1, max_length=500, description="Current app route")
-    entity_kind: Optional[EntityKind] = Field(None, description="Kind of the viewed entity")
-    entity_id: Optional[str] = Field(None, max_length=100, description="Id of the viewed entity")
+    entity_kind: Optional[EntityKind] = Field(default=None, description="Kind of the viewed entity")
+    entity_id: Optional[str] = Field(
+        default=None, max_length=100, description="Id of the viewed entity"
+    )
 
     def to_domain(self) -> PageContext:
         return PageContext(route=self.route, entity_kind=self.entity_kind, entity_id=self.entity_id)

@@ -73,14 +73,14 @@ class TaxonomyCreateRequest(BaseModel):
 
     title: str = Field(..., description="Display name for the taxonomy", min_length=1)
     identifier: Optional[str] = Field(
-        None,
+        default=None,
         description="Optional slug-style identifier (e.g. 'tax_life'); auto-generated from title",
     )
     description: Optional[str] = Field(
-        None, description="One-paragraph summary of what the taxonomy is for"
+        default=None, description="One-paragraph summary of what the taxonomy is for"
     )
-    vision: Optional[str] = Field(None, description="Full vision statement (markdown)")
-    color: Optional[str] = Field(None, description="Optional hex color '#rrggbb'")
+    vision: Optional[str] = Field(default=None, description="Full vision statement (markdown)")
+    color: Optional[str] = Field(default=None, description="Optional hex color '#rrggbb'")
 
     @field_validator("title")
     @classmethod
@@ -98,14 +98,18 @@ class TaxonomyCreateRequest(BaseModel):
 class TaxonomyUpdateRequest(BaseModel):
     """Request to update a taxonomy. Identifier is immutable post-create."""
 
-    title: Optional[str] = Field(None, description="New title for the taxonomy", min_length=1)
-    description: Optional[str] = Field(None, description="New one-paragraph summary")
-    vision: Optional[str] = Field(
-        None, description="New vision statement (markdown); empty string clears it"
+    title: Optional[str] = Field(
+        default=None, description="New title for the taxonomy", min_length=1
     )
-    color: Optional[str] = Field(None, description="New hex color '#rrggbb' or null to clear")
+    description: Optional[str] = Field(default=None, description="New one-paragraph summary")
+    vision: Optional[str] = Field(
+        default=None, description="New vision statement (markdown); empty string clears it"
+    )
+    color: Optional[str] = Field(
+        default=None, description="New hex color '#rrggbb' or null to clear"
+    )
     mirrored: Optional[bool] = Field(
-        None,
+        default=None,
         description=(
             "Whether the taxonomy mirrors an external source of truth; a governance"
             " setting, recorded without a change event"
@@ -157,13 +161,13 @@ class DatasetResponse(BaseModel):
     identifier: str = Field(..., description="Slug, unique within the taxonomy")
     title: str
     yields_to_schema: bool = Field(
-        False,
+        default=False,
         description="Schema operations never block on its data, which follows them instead "
         "(set by the DR model loader; no UI toggle)",
     )
-    individual_count: int = Field(0, description="Individuals in the dataset")
+    individual_count: int = Field(default=0, description="Individuals in the dataset")
     relationship_count: int = Field(
-        0, description="Relationships in the dataset (by their source individual)"
+        default=0, description="Relationships in the dataset (by their source individual)"
     )
     created_at: Optional[datetime] = None
     last_modified: Optional[datetime] = None
@@ -214,8 +218,8 @@ class ExternalReferenceResponse(BaseModel):
 
     source: str = Field(..., description="Source of the reference")
     identifier: str = Field(..., description="External identifier")
-    uri: Optional[str] = Field(None, description="External URI")
-    metadata: Optional[dict[str, Any]] = Field(None, description="Source-specific metadata")
+    uri: Optional[str] = Field(default=None, description="External URI")
+    metadata: Optional[dict[str, Any]] = Field(default=None, description="Source-specific metadata")
 
 
 class SourceRevisionSchema(BaseModel):
@@ -223,10 +227,10 @@ class SourceRevisionSchema(BaseModel):
 
     model_config = ConfigDict(extra="forbid", from_attributes=True)
 
-    repo: Optional[str] = Field(None, min_length=1, description="The source repository")
-    commit: Optional[str] = Field(None, min_length=1, description="The commit")
+    repo: Optional[str] = Field(default=None, min_length=1, description="The source repository")
+    commit: Optional[str] = Field(default=None, min_length=1, description="The commit")
     spec_version: Optional[str] = Field(
-        None, min_length=1, description="The source's own version label"
+        default=None, min_length=1, description="The source's own version label"
     )
 
     def to_domain(self) -> SourceRevision:
@@ -248,16 +252,18 @@ class TaxonomyResponse(BaseModel):
     id: str = Field(..., description="Unique identifier (UUID)")
     identifier: str = Field(..., description="Slug-style identifier (e.g. 'tax_life')")
     title: str = Field(..., description="Display name")
-    description: Optional[str] = Field(None, description="One-paragraph summary")
-    vision: Optional[str] = Field(None, description="Full vision statement (markdown)")
-    color: Optional[str] = Field(None, description="Optional hex color '#rrggbb'")
+    description: Optional[str] = Field(default=None, description="One-paragraph summary")
+    vision: Optional[str] = Field(default=None, description="Full vision statement (markdown)")
+    color: Optional[str] = Field(default=None, description="Optional hex color '#rrggbb'")
     external_references: list[ExternalReferenceResponse] = Field(
         default_factory=list,
         description="References to the source it was imported from (dr_spec: the DR spec, "
         "whose metadata holds the predicate catalog)",
     )
-    created_at: Optional[datetime] = Field(None, description="Creation timestamp")
-    last_modified: Optional[datetime] = Field(None, description="Last modification timestamp")
+    created_at: Optional[datetime] = Field(default=None, description="Creation timestamp")
+    last_modified: Optional[datetime] = Field(
+        default=None, description="Last modification timestamp"
+    )
     version: int = Field(default=1, description="Version number for optimistic concurrency control")
     status: Literal["draft", "published"] = Field(
         default="draft", description="Publication status (draft or published)"
@@ -271,7 +277,7 @@ class TaxonomyResponse(BaseModel):
         ),
     )
     source_revision: Optional[SourceRevisionSchema] = Field(
-        None, description="The source revision the taxonomy was last imported at"
+        default=None, description="The source revision the taxonomy was last imported at"
     )
 
 
@@ -283,11 +289,11 @@ class ConceptSchemeCreateRequest(BaseModel):
 
     title: str = Field(..., description="Display name for the concept scheme", min_length=1)
     identifier: Optional[str] = Field(
-        None,
+        default=None,
         description="Optional slug-style identifier (e.g. 'scheme_ecology'); auto-generated",
     )
     description: Optional[str] = Field(
-        None, description="Scope note: what belongs in the scheme and what does not"
+        default=None, description="Scope note: what belongs in the scheme and what does not"
     )
 
     @field_validator("title")
@@ -301,10 +307,14 @@ class ConceptSchemeCreateRequest(BaseModel):
 class ConceptSchemeUpdateRequest(BaseModel):
     """Request to update a concept scheme. Identifier is immutable post-create."""
 
-    title: Optional[str] = Field(None, description="New title", min_length=1)
-    description: Optional[str] = Field(None, description="New scope note")
-    color: Optional[str] = Field(None, description="New hex color '#rrggbb' or null to clear")
-    taxonomy_id: Optional[str] = Field(None, description="Move scheme to a different taxonomy")
+    title: Optional[str] = Field(default=None, description="New title", min_length=1)
+    description: Optional[str] = Field(default=None, description="New scope note")
+    color: Optional[str] = Field(
+        default=None, description="New hex color '#rrggbb' or null to clear"
+    )
+    taxonomy_id: Optional[str] = Field(
+        default=None, description="Move scheme to a different taxonomy"
+    )
 
     @field_validator("color")
     @classmethod
@@ -321,10 +331,12 @@ class ConceptSchemeResponse(BaseModel):
     taxonomy_id: str = Field(..., description="Parent taxonomy ID")
     identifier: str = Field(..., description="Slug-style identifier (e.g. 'scheme_ecology')")
     title: str = Field(..., description="Display name")
-    description: Optional[str] = Field(None, description="Scope note")
-    color: Optional[str] = Field(None, description="Optional hex color '#rrggbb'")
-    created_at: Optional[datetime] = Field(None, description="Creation timestamp")
-    last_modified: Optional[datetime] = Field(None, description="Last modification timestamp")
+    description: Optional[str] = Field(default=None, description="Scope note")
+    color: Optional[str] = Field(default=None, description="Optional hex color '#rrggbb'")
+    created_at: Optional[datetime] = Field(default=None, description="Creation timestamp")
+    last_modified: Optional[datetime] = Field(
+        default=None, description="Last modification timestamp"
+    )
     version: int = Field(default=1, description="Version number for optimistic concurrency control")
     status: Literal["draft", "published"] = Field(
         default="draft", description="Publication status (draft or published)"
@@ -339,8 +351,8 @@ class ExternalReferenceRequest(BaseModel):
 
     source: str = Field(..., description="Source of the reference (e.g., 'dbpedia', 'wikidata')")
     identifier: str = Field(..., description="External identifier")
-    uri: Optional[str] = Field(None, description="URI to external resource")
-    metadata: Optional[dict[str, Any]] = Field(None, description="Source-specific metadata")
+    uri: Optional[str] = Field(default=None, description="URI to external resource")
+    metadata: Optional[dict[str, Any]] = Field(default=None, description="Source-specific metadata")
 
 
 class LexicalSenseRequest(BaseModel):
@@ -357,7 +369,7 @@ class DataPropertyValueRequest(BaseModel):
     property_identifier: str = Field(..., description="Property identifier")
     value: str | int | float | bool | None = Field(..., description="Value of the property")
     datatype: Optional[str] = Field(
-        None, description="Type of the value (e.g., 'xsd:string', 'xsd:integer')"
+        default=None, description="Type of the value (e.g., 'xsd:string', 'xsd:integer')"
     )
 
 
@@ -372,13 +384,13 @@ class ClassDefinitionFields(BaseModel):
     """A class's operational definition (DR's x-dr-distinguish, -evidence, -standard)."""
 
     distinguish_from: Optional[list[DistinguishFromSchema]] = Field(
-        None, description="When to use a sibling class instead; [] clears it"
+        default=None, description="When to use a sibling class instead; [] clears it"
     )
     evidence_signals: Optional[list[str]] = Field(
-        None, description="Observable signals that something is an instance; [] clears them"
+        default=None, description="Observable signals that something is an instance; [] clears them"
     )
     standard_reference: Optional[str] = Field(
-        None, description='The standard the class follows; "" clears it'
+        default=None, description='The standard the class follows; "" clears it'
     )
 
     def definition_kwargs(self) -> dict:
@@ -391,12 +403,12 @@ class ClassCreateRequest(ClassDefinitionFields):
 
     title: str = Field(..., description="Display name for the class", min_length=1)
     identifier: Optional[str] = Field(
-        None,
+        default=None,
         description="Optional slug-style identifier (e.g. 'cls_gene'); auto-generated from title",
     )
-    description: Optional[str] = Field(None, description="Optional longer description")
+    description: Optional[str] = Field(default=None, description="Optional longer description")
     parent_class_id: Optional[str] = Field(
-        None, description="Optional ID of parent class for hierarchy"
+        default=None, description="Optional ID of parent class for hierarchy"
     )
 
     @field_validator("title")
@@ -410,9 +422,11 @@ class ClassCreateRequest(ClassDefinitionFields):
 class ClassUpdateRequest(ClassDefinitionFields):
     """Request to update a class. Identifier is immutable post-create."""
 
-    title: Optional[str] = Field(None, description="New title", min_length=1)
-    description: Optional[str] = Field(None, description="New description")
-    color: Optional[str] = Field(None, description="New hex color '#rrggbb' or null to clear")
+    title: Optional[str] = Field(default=None, description="New title", min_length=1)
+    description: Optional[str] = Field(default=None, description="New description")
+    color: Optional[str] = Field(
+        default=None, description="New hex color '#rrggbb' or null to clear"
+    )
 
     @field_validator("color")
     @classmethod
@@ -447,7 +461,7 @@ class DataPropertyValueResponse(BaseModel):
         description="Value of the property: text, number, boolean, null, or a JSON array or "
         "object for an array or object attribute",
     )
-    datatype: Optional[str] = Field(None, description="Type of the value")
+    datatype: Optional[str] = Field(default=None, description="Type of the value")
 
 
 class ClassResponse(BaseModel):
@@ -460,11 +474,11 @@ class ClassResponse(BaseModel):
     taxonomy_id: str = Field(..., description="Parent taxonomy ID")
     identifier: str = Field(..., description="Slug-style identifier (e.g. 'cls_organism')")
     title: str = Field(..., description="Display name")
-    description: Optional[str] = Field(None, description="Optional description")
-    color: Optional[str] = Field(None, description="Optional hex color '#rrggbb'")
-    parent_class_id: Optional[str] = Field(None, description="Optional parent class ID")
+    description: Optional[str] = Field(default=None, description="Optional description")
+    color: Optional[str] = Field(default=None, description="Optional hex color '#rrggbb'")
+    parent_class_id: Optional[str] = Field(default=None, description="Optional parent class ID")
     structural_property_id: Optional[str] = Field(
-        None, description="Optional structural property ID"
+        default=None, description="Optional structural property ID"
     )
     derived: bool = Field(
         default=False,
@@ -479,13 +493,19 @@ class ClassResponse(BaseModel):
     evidence_signals: list[str] = Field(
         default_factory=list, description="Observable signals that something is an instance"
     )
-    standard_reference: Optional[str] = Field(None, description="The standard the class follows")
+    standard_reference: Optional[str] = Field(
+        default=None, description="The standard the class follows"
+    )
     external_references: list[ExternalReferenceResponse] = Field(default_factory=list)
     lexical_senses: list[LexicalSenseResponse] = Field(default_factory=list)
     data_properties: list[DataPropertyValueResponse] = Field(default_factory=list)
-    embedding: Optional[list[float]] = Field(None, description="Optional semantic embedding")
-    created_at: Optional[datetime] = Field(None, description="Creation timestamp")
-    last_modified: Optional[datetime] = Field(None, description="Last modification timestamp")
+    embedding: Optional[list[float]] = Field(
+        default=None, description="Optional semantic embedding"
+    )
+    created_at: Optional[datetime] = Field(default=None, description="Creation timestamp")
+    last_modified: Optional[datetime] = Field(
+        default=None, description="Last modification timestamp"
+    )
     version: int = Field(default=1, description="Version number for optimistic concurrency control")
     status: Literal["draft", "published"] = Field(
         default="draft", description="Publication status (draft or published)"
@@ -505,7 +525,7 @@ class RelationshipCreateRequest(BaseModel):
         description="Relationship type identifier (e.g., 'related_to', 'parent_of')",
     )
     attributes: Optional[dict[str, str | int | float | bool | None]] = Field(
-        None,
+        default=None,
         description="Values carried on the edge; only names the relationship type allows",
     )
 
@@ -521,7 +541,7 @@ class RelationshipResponse(BaseModel):
     property_definition_id: str = Field(
         ..., description="Property definition ID (relationship type)"
     )
-    created_at: Optional[datetime] = Field(None, description="Creation timestamp")
+    created_at: Optional[datetime] = Field(default=None, description="Creation timestamp")
     attributes: dict[str, str | int | float | bool | None] = Field(
         default_factory=dict,
         description=(
@@ -539,9 +559,9 @@ class PropertyDefinitionCreateRequest(BaseModel):
 
     identifier: str = Field(..., description="Machine-readable identifier", min_length=1)
     title: str = Field(..., description="Display name for the property", min_length=1)
-    description: Optional[str] = Field(None, description="Optional longer description")
+    description: Optional[str] = Field(default=None, description="Optional longer description")
     canonical_predicate: Optional[str] = Field(
-        None,
+        default=None,
         description=(
             "The predicate (relation verb, e.g. 'navigates-to') this relationship type"
             " uses, from its taxonomy's predicate catalog (the taxonomy of its domain"
@@ -549,25 +569,30 @@ class PropertyDefinitionCreateRequest(BaseModel):
         ),
     )
     domain_class_id: Optional[str] = Field(
-        None, description="Class the relationship's source must belong to"
+        default=None, description="Class the relationship's source must belong to"
     )
     range_class_id: Optional[str] = Field(
-        None, description="Class the relationship's target must belong to"
+        default=None, description="Class the relationship's target must belong to"
     )
     min_per_source: Optional[int] = Field(
-        None, ge=0, description="Fewest relationships of this type a source has (default 0)"
+        default=None, ge=0, description="Fewest relationships of this type a source has (default 0)"
     )
     max_per_source: Optional[int] = Field(
-        None, ge=1, description="Most relationships of this type a source has (null: no limit)"
+        default=None,
+        ge=1,
+        description="Most relationships of this type a source has (null: no limit)",
     )
     max_per_target: Optional[int] = Field(
-        None, ge=1, description="Most relationships of this type a target has (null: no limit)"
+        default=None,
+        ge=1,
+        description="Most relationships of this type a target has (null: no limit)",
     )
     hierarchy: Optional[bool] = Field(
-        None, description="Its relationships form no cycles (needs the same domain and range)"
+        default=None,
+        description="Its relationships form no cycles (needs the same domain and range)",
     )
     symmetric: Optional[bool] = Field(
-        None,
+        default=None,
         description="A relationship one way holds the other way too (same domain and range)",
     )
 
@@ -575,10 +600,10 @@ class PropertyDefinitionCreateRequest(BaseModel):
 class PropertyDefinitionUpdateRequest(BaseModel):
     """Request to update a property definition."""
 
-    title: Optional[str] = Field(None, description="New title", min_length=1)
-    description: Optional[str] = Field(None, description="New description")
+    title: Optional[str] = Field(default=None, description="New title", min_length=1)
+    description: Optional[str] = Field(default=None, description="New description")
     canonical_predicate: Optional[str] = Field(
-        None,
+        default=None,
         description=(
             "New predicate (relation verb) from the taxonomy's catalog, added when it's"
             " missing. Only applied when the field is present in the request body; a"
@@ -586,18 +611,18 @@ class PropertyDefinitionUpdateRequest(BaseModel):
         ),
     )
     is_relevant: Optional[bool] = Field(
-        None,
+        default=None,
         description="Relevance flag (None=not evaluated, True=relevant, False=irrelevant)",
     )
-    min_per_source: Optional[int] = Field(None, ge=0, description="New minimum per source")
+    min_per_source: Optional[int] = Field(default=None, ge=0, description="New minimum per source")
     max_per_source: Optional[int] = Field(
-        None, ge=1, description="New maximum per source; null removes the limit"
+        default=None, ge=1, description="New maximum per source; null removes the limit"
     )
     max_per_target: Optional[int] = Field(
-        None, ge=1, description="New maximum per target; null removes the limit"
+        default=None, ge=1, description="New maximum per target; null removes the limit"
     )
-    hierarchy: Optional[bool] = Field(None, description="New hierarchy flag")
-    symmetric: Optional[bool] = Field(None, description="New symmetric flag")
+    hierarchy: Optional[bool] = Field(default=None, description="New hierarchy flag")
+    symmetric: Optional[bool] = Field(default=None, description="New symmetric flag")
 
 
 class PredicateResponse(BaseModel):
@@ -611,7 +636,7 @@ class PredicateResponse(BaseModel):
         ..., description="The relation verb (e.g. 'part_of'), unique in the taxonomy"
     )
     title: str = Field(..., description="Display name")
-    description: Optional[str] = Field(None, description="What the relation means")
+    description: Optional[str] = Field(default=None, description="What the relation means")
     external_references: list[ExternalReferenceResponse] = Field(
         default_factory=list,
         description=(
@@ -619,8 +644,10 @@ class PredicateResponse(BaseModel):
             " ride in its documentation_robotics reference"
         ),
     )
-    created_at: Optional[datetime] = Field(None, description="Creation timestamp")
-    last_modified: Optional[datetime] = Field(None, description="Last modification timestamp")
+    created_at: Optional[datetime] = Field(default=None, description="Creation timestamp")
+    last_modified: Optional[datetime] = Field(
+        default=None, description="Last modification timestamp"
+    )
     version: int = Field(default=1, description="Version number")
 
 
@@ -632,37 +659,38 @@ class PropertyDefinitionResponse(BaseModel):
     id: str = Field(..., description="Unique identifier")
     identifier: str = Field(..., description="Machine-readable identifier")
     title: str = Field(..., description="Display name")
-    description: Optional[str] = Field(None, description="Optional description")
+    description: Optional[str] = Field(default=None, description="Optional description")
     canonical_predicate: Optional[str] = Field(
-        None,
+        default=None,
         description=(
             "Identifier of the predicate this relationship type uses (e.g. "
             "'navigates-to'), or null if it has none"
         ),
     )
     predicate_id: Optional[str] = Field(
-        None, description="ID of that predicate in its taxonomy's predicate catalog"
+        default=None, description="ID of that predicate in its taxonomy's predicate catalog"
     )
     domain_class_id: Optional[str] = Field(
-        None, description="Class the relationship's source must belong to, if constrained"
+        default=None, description="Class the relationship's source must belong to, if constrained"
     )
     range_class_id: Optional[str] = Field(
-        None, description="Class the relationship's target must belong to, if constrained"
+        default=None, description="Class the relationship's target must belong to, if constrained"
     )
     min_per_source: int = Field(
-        0, description="Fewest relationships of this type a source has (0: optional)"
+        default=0, description="Fewest relationships of this type a source has (0: optional)"
     )
     max_per_source: Optional[int] = Field(
-        None, description="Most relationships of this type a source has (null: no limit)"
+        default=None, description="Most relationships of this type a source has (null: no limit)"
     )
     max_per_target: Optional[int] = Field(
-        None, description="Most relationships of this type a target has (null: no limit)"
+        default=None, description="Most relationships of this type a target has (null: no limit)"
     )
     hierarchy: bool = Field(
-        False, description="Its relationships form no cycles (needs the same domain and range)"
+        default=False,
+        description="Its relationships form no cycles (needs the same domain and range)",
     )
     symmetric: bool = Field(
-        False,
+        default=False,
         description="A relationship one way holds the other way too (same domain and range)",
     )
     derived: bool = Field(
@@ -673,7 +701,7 @@ class PropertyDefinitionResponse(BaseModel):
         ),
     )
     is_relevant: Optional[bool] = Field(
-        None,
+        default=None,
         description=("Relevance flag (None=not evaluated, True=relevant, False=irrelevant)"),
     )
     lexical_senses: list[LexicalSenseResponse] = Field(
@@ -684,8 +712,10 @@ class PropertyDefinitionResponse(BaseModel):
             "or 'clock') carries one LexicalSense per sense."
         ),
     )
-    created_at: Optional[datetime] = Field(None, description="Creation timestamp")
-    last_modified: Optional[datetime] = Field(None, description="Last modification timestamp")
+    created_at: Optional[datetime] = Field(default=None, description="Creation timestamp")
+    last_modified: Optional[datetime] = Field(
+        default=None, description="Last modification timestamp"
+    )
     version: int = Field(default=1, description="Version number for optimistic concurrency control")
     status: Literal["draft", "published"] = Field(
         default="draft", description="Publication status (draft or published)"
@@ -703,9 +733,9 @@ class IndividualCreateRequest(BaseModel):
         description="ID(s) of the class(es) this individual instantiates (≥1 required)",
     )
     title: str = Field(..., description="Display name for the individual", min_length=1)
-    description: Optional[str] = Field(None, description="Optional longer description")
+    description: Optional[str] = Field(default=None, description="Optional longer description")
     dataset_id: Optional[str] = Field(
-        None,
+        default=None,
         description="The dataset to create it in; may be omitted while the classes' taxonomy "
         "has at most one dataset",
     )
@@ -728,8 +758,10 @@ class IndividualCreateRequest(BaseModel):
 class IndividualUpdateRequest(BaseModel):
     """Request to update an individual."""
 
-    title: Optional[str] = Field(None, description="New title for the individual", min_length=1)
-    description: Optional[str] = Field(None, description="New description")
+    title: Optional[str] = Field(
+        default=None, description="New title for the individual", min_length=1
+    )
+    description: Optional[str] = Field(default=None, description="New description")
 
 
 class IndividualResponse(BaseModel):
@@ -739,13 +771,17 @@ class IndividualResponse(BaseModel):
 
     id: str = Field(..., description="Unique identifier")
     class_ids: list[str] = Field(..., description="Ordered list of parent class IDs")
-    dataset_id: Optional[str] = Field(None, description="The dataset the individual belongs to")
+    dataset_id: Optional[str] = Field(
+        default=None, description="The dataset the individual belongs to"
+    )
     title: str = Field(..., description="Display name")
-    description: Optional[str] = Field(None, description="Optional description")
+    description: Optional[str] = Field(default=None, description="Optional description")
     data_properties: list[DataPropertyValueResponse] = Field(default_factory=list)
     external_references: list[ExternalReferenceResponse] = Field(default_factory=list)
-    created_at: Optional[datetime] = Field(None, description="Creation timestamp")
-    last_modified: Optional[datetime] = Field(None, description="Last modification timestamp")
+    created_at: Optional[datetime] = Field(default=None, description="Creation timestamp")
+    last_modified: Optional[datetime] = Field(
+        default=None, description="Last modification timestamp"
+    )
     version: int = Field(default=1, description="Version number for optimistic concurrency control")
     status: Literal["draft", "published"] = Field(
         default="draft", description="Publication status (draft or published)"
@@ -779,11 +815,17 @@ class AttributeDefinitionCreateRequest(BaseModel):
         description="Data type ('string', 'integer', 'number', 'date' as YYYY-MM-DD, 'boolean', 'array' or 'object')",
         min_length=1,
     )
-    description: Optional[str] = Field(None, description="Optional longer description")
-    is_required: bool = Field(False, description="Whether attribute is required on instances")
-    allowed_values: Optional[list[str]] = Field(None, description="Optional enum constraint")
-    default_value: Optional[str] = Field(None, description="Optional default value")
-    sort_order: int = Field(0, description="Display order within the class's attribute list")
+    description: Optional[str] = Field(default=None, description="Optional longer description")
+    is_required: bool = Field(
+        default=False, description="Whether attribute is required on instances"
+    )
+    allowed_values: Optional[list[str]] = Field(
+        default=None, description="Optional enum constraint"
+    )
+    default_value: Optional[str] = Field(default=None, description="Optional default value")
+    sort_order: int = Field(
+        default=0, description="Display order within the class's attribute list"
+    )
 
     @field_validator("title")
     @classmethod
@@ -808,21 +850,21 @@ class AttributeDefinitionCreateRequest(BaseModel):
 class AttributeDefinitionUpdateRequest(BaseModel):
     """Request to update an attribute definition (partial update)."""
 
-    title: Optional[str] = Field(None, description="New title", min_length=1)
-    description: Optional[str] = Field(None, description="New description")
+    title: Optional[str] = Field(default=None, description="New title", min_length=1)
+    description: Optional[str] = Field(default=None, description="New description")
     datatype: Optional[str] = Field(
-        None,
+        default=None,
         description="New data type ('string', 'integer', 'number', 'date' as YYYY-MM-DD, 'boolean', 'array' or 'object')",
         min_length=1,
     )
-    is_required: Optional[bool] = Field(None, description="Update required flag")
+    is_required: Optional[bool] = Field(default=None, description="Update required flag")
     allowed_values: Optional[list[str]] = Field(
-        None, description="Update enum constraint; pass [] to clear"
+        default=None, description="Update enum constraint; pass [] to clear"
     )
     default_value: Optional[str] = Field(
-        None, description="Update default value; pass empty string to clear"
+        default=None, description="Update default value; pass empty string to clear"
     )
-    sort_order: Optional[int] = Field(None, description="Update display order")
+    sort_order: Optional[int] = Field(default=None, description="Update display order")
 
     @field_validator("datatype")
     @classmethod
@@ -846,32 +888,37 @@ class AttributeDefinitionResponse(BaseModel):
 
     id: str = Field(..., description="Unique identifier (UUID)")
     class_id: Optional[str] = Field(
-        None, description="Parent class ID (null for an edge attribute)"
+        default=None, description="Parent class ID (null for an edge attribute)"
     )
     property_definition_id: Optional[str] = Field(
-        None, description="Relationship type an edge attribute is on (null for a class attribute)"
+        default=None,
+        description="Relationship type an edge attribute is on (null for a class attribute)",
     )
     identifier: str = Field(..., description="Machine-readable identifier")
     title: str = Field(..., description="Display name")
     datatype: str = Field(
         ..., description="Data type: string, integer, number, date, boolean, array or object"
     )
-    description: Optional[str] = Field(None, description="Optional description")
-    is_required: bool = Field(False, description="Whether this attribute is required")
-    allowed_values: Optional[list[str]] = Field(None, description="Optional enum constraint")
-    default_value: Optional[str] = Field(None, description="Optional default value")
-    sort_order: int = Field(0, description="Display order within the class's attributes")
+    description: Optional[str] = Field(default=None, description="Optional description")
+    is_required: bool = Field(default=False, description="Whether this attribute is required")
+    allowed_values: Optional[list[str]] = Field(
+        default=None, description="Optional enum constraint"
+    )
+    default_value: Optional[str] = Field(default=None, description="Optional default value")
+    sort_order: int = Field(default=0, description="Display order within the class's attributes")
     external_references: list[ExternalReferenceResponse] = Field(
         default_factory=list, description="References to external knowledge bases"
     )
-    created_at: Optional[datetime] = Field(None, description="Creation timestamp")
-    last_modified: Optional[datetime] = Field(None, description="Last modification timestamp")
+    created_at: Optional[datetime] = Field(default=None, description="Creation timestamp")
+    last_modified: Optional[datetime] = Field(
+        default=None, description="Last modification timestamp"
+    )
     version: int = Field(default=1, description="Version number for optimistic concurrency control")
     status: Literal["draft", "published"] = Field(
         default="draft", description="Publication status (draft or published)"
     )
     source_run_id: Optional[str] = Field(
-        None,
+        default=None,
         description="ID of the pipeline run that created or last modified this entity",
     )
 
@@ -897,4 +944,4 @@ class ErrorResponse(BaseModel):
     """Error response."""
 
     detail: str = Field(..., description="Error message")
-    error_code: Optional[str] = Field(None, description="Error code for client handling")
+    error_code: Optional[str] = Field(default=None, description="Error code for client handling")

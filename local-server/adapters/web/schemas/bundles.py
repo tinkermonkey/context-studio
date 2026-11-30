@@ -21,7 +21,7 @@ class BundleImportResponse(BaseModel):
 
     source: str = Field(..., description="The bundle's source")
     taxonomy_id: Optional[str] = Field(
-        None, description="The bundle's taxonomy; None on a dry run that would create it"
+        default=None, description="The bundle's taxonomy; None on a dry run that would create it"
     )
     taxonomy_created: bool = Field(
         ..., description="The import created the taxonomy (on a dry run: would create it)"
@@ -33,7 +33,7 @@ class BundleImportResponse(BaseModel):
         default_factory=list, description="The entities the plan deletes, described"
     )
     proposal: Optional[ChangeProposalResponse] = Field(
-        None,
+        default=None,
         description=(
             "The proposal (not stored on a dry run); None when the workspace already matches"
             " the bundle, or on a dry run that would create the taxonomy"

@@ -36,6 +36,9 @@ jobs:
     - name: Check formatting (black)
       run: black --check .
 
+    - name: Type-check (mypy)
+      run: mypy
+
     - name: Check domain imports
       run: python scripts/check_domain_imports.py
 

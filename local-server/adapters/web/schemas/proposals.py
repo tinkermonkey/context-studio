@@ -62,7 +62,7 @@ class AlternativeRequest(BaseModel):
         ..., min_length=1, description="An individual in the proposal's taxonomy and dataset"
     )
     similarity: Optional[float] = Field(
-        None, ge=0.0, le=1.0, description="How alike the two are, 0 to 1"
+        default=None, ge=0.0, le=1.0, description="How alike the two are, 0 to 1"
     )
 
 
@@ -73,10 +73,10 @@ class ProposedOperationRequest(BaseModel):
     op: OperationType = Field(..., description="create, update, move or delete")
     kind: OperationKind = Field(..., description="The kind of entity targeted")
     target_id: Optional[str] = Field(
-        None, description="The existing entity (update, move, delete); omit for a create"
+        default=None, description="The existing entity (update, move, delete); omit for a create"
     )
     ref: Optional[str] = Field(
-        None,
+        default=None,
         description="A name a create gives its new entity; later operations point at it "
         'as "$<ref>"',
     )
@@ -90,15 +90,15 @@ class ProposedOperationRequest(BaseModel):
         "operation read back has the text they made in fields and the edits in text_edits: "
         "to keep them as edits on amend, send them here again",
     )
-    rationale: Optional[str] = Field(None, description="Why this change")
+    rationale: Optional[str] = Field(default=None, description="Why this change")
     notes: Optional[str] = Field(
-        None,
+        default=None,
         description="Free-text notes kept with the operation (e.g. a maintainer's notes); "
         "never applied to the entity. Blank notes are stored as null",
     )
     evidence: list[dict[str, Any]] = Field(default_factory=list, description=EVIDENCE_DESCRIPTION)
     probability: Optional[float] = Field(
-        None, ge=0.0, le=1.0, description="The proposer's confidence, 0 to 1"
+        default=None, ge=0.0, le=1.0, description="The proposer's confidence, 0 to 1"
     )
     alternatives: list[AlternativeRequest] = Field(
         default_factory=list,
@@ -107,10 +107,10 @@ class ProposedOperationRequest(BaseModel):
         '"entity_id"} creates nothing and points its "$ref" uses at that individual',
     )
     scope: Optional[ChangeScope] = Field(
-        None, description="A claimed scope; it can only make the computed scope stricter"
+        default=None, description="A claimed scope; it can only make the computed scope stricter"
     )
     replacement: Optional[str] = Field(
-        None,
+        default=None,
         description="A property (relationship type) or class delete only: what replaces it, "
         'by id, identifier or "$<ref>" of an earlier create of the same kind. A relationship '
         "type's domain and range are compared with the deleted type's (see replacement_check); "
@@ -123,10 +123,10 @@ class ChangeProposalLandedRequest(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    repo: Optional[str] = Field(None, min_length=1, description="The source repository")
+    repo: Optional[str] = Field(default=None, min_length=1, description="The source repository")
     commit: str = Field(..., min_length=1, description="The commit that holds the change")
     spec_version: Optional[str] = Field(
-        None, min_length=1, description="The source's version label at that commit"
+        default=None, min_length=1, description="The source's version label at that commit"
     )
 
 
@@ -155,13 +155,13 @@ class ChangeProposalCreateRequest(BaseModel):
 
     taxonomy_id: str = Field(..., description="The taxonomy the changes are about")
     title: str = Field(..., min_length=1, description="A short summary")
-    rationale: Optional[str] = Field(None, description="Why these changes, as a whole")
+    rationale: Optional[str] = Field(default=None, description="Why these changes, as a whole")
     source: ProposalSource = Field(ProposalSource.USER, description="Who or what proposed them")
     source_detail: Optional[str] = Field(
-        None, description="More about the source (MCP client, conversation id, bundle file)"
+        default=None, description="More about the source (MCP client, conversation id, bundle file)"
     )
     source_revision: Optional[SourceRevisionSchema] = Field(
-        None,
+        default=None,
         description=(
             "The revision of the taxonomy's external source the proposal was drafted"
             " against; defaults to the revision the taxonomy was last imported at"
@@ -169,12 +169,12 @@ class ChangeProposalCreateRequest(BaseModel):
     )
     operations: list[ProposedOperationRequest] = Field(..., description="The operations")
     dataset_id: Optional[str] = Field(
-        None,
+        default=None,
         description="The dataset its individual and relationship operations are in; may be "
         "omitted while the taxonomy has at most one dataset",
     )
     client_metadata: Optional[dict[str, Any]] = Field(
-        None,
+        default=None,
         description="Kept on the proposal for the proposing client (JSON values). A source_id "
         "names the source it was extracted from (a source of the taxonomy), and an origin the "
         "pipeline that made it ({pipeline_type, implementation_id, configuration_ref, "
@@ -183,7 +183,7 @@ class ChangeProposalCreateRequest(BaseModel):
         "extraction_started_at, partial) can't be set here",
     )
     review_only: bool = Field(
-        False,
+        default=False,
         description="Keep the taxonomy's approval policy off it: a person decides every "
         "operation, none auto-applies (e.g. a benchmark gold check)",
     )
@@ -212,7 +212,7 @@ class InUseResolutionRequest(BaseModel):
         "delete them too. Either way the type is deleted afterwards",
     )
     replacement_property_id: Optional[str] = Field(
-        None,
+        default=None,
         description="The type they move to (a move only); every relationship must fit its "
         "domain and range (inheritance-aware) and allow its attributes",
     )
@@ -230,10 +230,10 @@ class ReviewAnnotationRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     tier: Optional[Literal["core", "supporting"]] = Field(
-        None, description="How central the element is (the extraction benchmark's tier)"
+        default=None, description="How central the element is (the extraction benchmark's tier)"
     )
     also_defensible: Optional[list[str]] = Field(
-        None, description="Classes of the taxonomy that would also be right for it, by id"
+        default=None, description="Classes of the taxonomy that would also be right for it, by id"
     )
 
 
@@ -323,18 +323,18 @@ class ChangeProposalWithdrawRequest(BaseModel):
     """Withdraw an open proposal, as its proposer (#1624)."""
 
     superseded_by: Optional[str] = Field(
-        None, description="The proposal that replaces it; the two are linked (supersedes)"
+        default=None, description="The proposal that replaces it; the two are linked (supersedes)"
     )
-    note: Optional[str] = Field(None, description="Why, kept on the link")
+    note: Optional[str] = Field(default=None, description="Why, kept on the link")
 
 
 class ChangeProposalRejectRequest(BaseModel):
     """Operations to reject; without operation_ids, every pending or failed one."""
 
-    operation_ids: Optional[list[str]] = Field(None, description="Operations to reject")
-    note: Optional[str] = Field(None, description="Why; stored as each operation's reason")
+    operation_ids: Optional[list[str]] = Field(default=None, description="Operations to reject")
+    note: Optional[str] = Field(default=None, description="Why; stored as each operation's reason")
     reason_code: Optional[RejectionReason] = Field(
-        None,
+        default=None,
         description="Why, as a code, for every operation rejected; stored on each operation "
         "and its decision beside the note",
     )
@@ -380,13 +380,14 @@ class AddIndividualRequest(BaseModel):
     )
     passage: AddedPassageRequest
     review_ms: Optional[int] = Field(
-        None,
+        default=None,
         ge=0,
         le=MAX_REVIEW_MS,
         description="The milliseconds the reviewer spent on it, recorded in its decision",
     )
     annotation: Optional[ReviewAnnotationRequest] = Field(
-        None, description="What the reviewer notes for gold (its tier), recorded in its decision"
+        default=None,
+        description="What the reviewer notes for gold (its tier), recorded in its decision",
     )
 
 
@@ -409,7 +410,7 @@ class SplitIndividualRequest(BaseModel):
         "named is carried to every part",
     )
     review_ms: Optional[int] = Field(
-        None,
+        default=None,
         ge=0,
         le=MAX_REVIEW_MS,
         description="The milliseconds the reviewer spent on the split, recorded in the "
@@ -432,7 +433,7 @@ class EdgeEndResponse(BaseModel):
     )
     class_titles: list[str] = Field(default_factory=list)
     dataset_id: Optional[str] = Field(
-        None, description="An individual end's dataset (null for a class end)"
+        default=None, description="An individual end's dataset (null for a class end)"
     )
 
 
@@ -446,7 +447,7 @@ class BlockingEdgeResponse(BaseModel):
     target: EdgeEndResponse
     attributes: dict[str, Any] = Field(default_factory=dict)
     dataset_id: Optional[str] = Field(
-        None, description="The relationship's dataset: its source individual's"
+        default=None, description="The relationship's dataset: its source individual's"
     )
 
 
@@ -461,11 +462,13 @@ class DatasetImpactResponse(BaseModel):
     dataset_id: str
     identifier: str
     title: str
-    relationships_moved: int = Field(0, description="Moved to the delete's replacement type")
+    relationships_moved: int = Field(
+        default=0, description="Moved to the delete's replacement type"
+    )
     relationships_dropped: int = 0
-    individuals_untyped: int = Field(0, description="Lose the deleted class, keep others")
-    individuals_dropped: int = Field(0, description="The deleted class was their only one")
-    values_dropped: int = Field(0, description="Values of the deleted attribute")
+    individuals_untyped: int = Field(default=0, description="Lose the deleted class, keep others")
+    individuals_dropped: int = Field(default=0, description="The deleted class was their only one")
+    values_dropped: int = Field(default=0, description="Values of the deleted attribute")
 
 
 class ReplacementTypeResponse(BaseModel):
@@ -477,7 +480,7 @@ class ReplacementTypeResponse(BaseModel):
     identifier: str
     title: str
     reversed: bool = Field(
-        False,
+        default=False,
         description="Its domain and range are the deleted type's reversed: moving re-creates "
         "each relationship with its source and target swapped",
     )
@@ -496,7 +499,7 @@ class DeleteBlockersResponse(BaseModel):
         "empty when none does",
     )
     move_unavailable_reason: Optional[str] = Field(
-        None, description="Why no type fits, when replacements is empty"
+        default=None, description="Why no type fits, when replacements is empty"
     )
 
 
@@ -511,7 +514,8 @@ class ResolvedEdgeResponse(BaseModel):
     source_title: str
     target_title: str
     moved_to_id: Optional[str] = Field(
-        None, description="The relationship of the replacement type made in its place (a move)"
+        default=None,
+        description="The relationship of the replacement type made in its place (a move)",
     )
 
 
@@ -524,7 +528,7 @@ class InUseResolutionResponse(BaseModel):
     replacement_property_id: Optional[str] = None
     replacement_identifier: Optional[str] = None
     reversed: bool = Field(
-        False,
+        default=False,
         description="A move to a reversed type: each relationship was re-created with its "
         "ends swapped (edges keep the original ends)",
     )
@@ -550,7 +554,8 @@ class ChainLinkResponse(BaseModel):
     replacement_id: str = Field(..., description='The type: an id or "$<ref>"')
     identifier: Optional[str] = None
     deleted_by_seq: Optional[int] = Field(
-        None, description="The delete of this proposal that removes it; null where the chain ends"
+        default=None,
+        description="The delete of this proposal that removes it; null where the chain ends",
     )
 
 
@@ -561,7 +566,7 @@ class ReplacementCheckResponse(BaseModel):
 
     replacement_id: str = Field(..., description='The replacement as proposed: an id or "$<ref>"')
     property_id: Optional[str] = Field(
-        None,
+        default=None,
         description="The replacement type once it exists; null for a $ref whose create isn't "
         "applied yet, or a replacement since deleted",
     )
@@ -575,10 +580,10 @@ class ReplacementCheckResponse(BaseModel):
     )
     deleted_domain: ClassEndResponse
     deleted_range: ClassEndResponse
-    domain: Optional[ClassEndResponse] = Field(None, description="Null when missing")
-    range: Optional[ClassEndResponse] = Field(None, description="Null when missing")
+    domain: Optional[ClassEndResponse] = Field(default=None, description="Null when missing")
+    range: Optional[ClassEndResponse] = Field(default=None, description="Null when missing")
     replacement_deleted: bool = Field(
-        False, description="The proposal also deletes the replacement (flagged)"
+        default=False, description="The proposal also deletes the replacement (flagged)"
     )
     chain: list[ChainLinkResponse] = Field(
         default_factory=list,
@@ -587,7 +592,7 @@ class ReplacementCheckResponse(BaseModel):
         "deleted_by_seq) or until it comes back round",
     )
     cycle: bool = Field(
-        False,
+        default=False,
         description="The chain comes back round to a type already in it: every type in it "
         "is deleted, so nothing replaces this one",
     )
@@ -607,7 +612,7 @@ class ReflectionOptionResponse(BaseModel):
     option: str = Field(..., description='A class label, a predicate, "reverse:<p>" or "none"')
     probability: float
     class_id: Optional[str] = Field(
-        None,
+        default=None,
         description="The class the option names (source and target questions); null for a "
         "predicate, none, or an operation proposed before class ids were kept",
     )
@@ -631,11 +636,13 @@ class ReflectionResponse(BaseModel):
         ...,
         description="remove-duplicate, rename-predicate, reverse, retarget, compound or conflict",
     )
-    p: Optional[float] = Field(None, description="The minimum probability of the change")
+    p: Optional[float] = Field(default=None, description="The minimum probability of the change")
     current: Optional[ReflectionTripleResponse] = Field(
-        None, description="The type's triple when reflected (null on older proposals)"
+        default=None, description="The type's triple when reflected (null on older proposals)"
     )
-    replacement: Optional[str] = Field(None, description='The plan\'s triple, "source p target"')
+    replacement: Optional[str] = Field(
+        default=None, description='The plan\'s triple, "source p target"'
+    )
     questions: list[ReflectionQuestionResponse]
     evidence_pack: list[str] = Field(
         default_factory=list, description="The evidence pack the decision model read, by block"
@@ -671,9 +678,9 @@ class AlternativeResponse(BaseModel):
 
     kind: Literal["existing"] = Field(..., description='Always "existing"')
     entity_id: str = Field(..., description="The existing individual")
-    similarity: Optional[float] = Field(None, description="How alike the two are, 0 to 1")
+    similarity: Optional[float] = Field(default=None, description="How alike the two are, 0 to 1")
     title: Optional[str] = Field(
-        None, description="The individual's current title; null if it no longer exists"
+        default=None, description="The individual's current title; null if it no longer exists"
     )
 
 
@@ -695,7 +702,8 @@ class ProposedOperationResponse(BaseModel):
     )
     rationale: Optional[str] = None
     notes: Optional[str] = Field(
-        None, description="Free-text notes kept with the operation; never applied to the entity"
+        default=None,
+        description="Free-text notes kept with the operation; never applied to the entity",
     )
     evidence: list[dict[str, Any]] = Field(default_factory=list, description=EVIDENCE_DESCRIPTION)
     probability: Optional[float] = None
@@ -708,34 +716,34 @@ class ProposedOperationResponse(BaseModel):
     scope: ChangeScope
     status: OperationStatus
     result_entity_id: Optional[str] = Field(
-        None,
+        default=None,
         description="The entity made or changed; for a matched create, the existing individual",
     )
     matched: bool = Field(
-        False,
+        default=False,
         description="Applied as one of its alternatives: the create made nothing, and "
         'result_entity_id is the existing individual its "$ref" uses point at',
     )
     reason: Optional[str] = Field(
-        None, description='Why it failed ("<code>: <detail>") or was rejected'
+        default=None, description='Why it failed ("<code>: <detail>") or was rejected'
     )
     reason_code: Optional[RejectionReason] = Field(
-        None, description="Why a reviewer rejected it, as a code; null otherwise"
+        default=None, description="Why a reviewer rejected it, as a code; null otherwise"
     )
     applied_fields: Optional[dict[str, Any]] = Field(
-        None,
+        default=None,
         description="Set when a reviewer edited the operation: the fields actually applied, "
         "as an update for a property operation (an edited delete applies as an update), or an "
         "individual create's fields merged with the edit. Null = applied as proposed, or not "
         "applied",
     )
     resolution: Optional[InUseResolutionResponse] = Field(
-        None,
+        default=None,
         description="Set when a relationship-type delete or retarget was applied with a "
         "resolution: what happened to the relationships that used it. Null otherwise",
     )
     stale: bool = Field(
-        False,
+        default=False,
         description="Pending or failed, and its target is gone or a field it touches "
         "changed since proposed; applying it needs force_stale",
     )
@@ -746,21 +754,21 @@ class ProposedOperationResponse(BaseModel):
         "that yields to the schema. Information only; that data never blocks it",
     )
     type_usage: Optional[DeleteBlockersResponse] = Field(
-        None,
+        default=None,
         description="A pending or failed relationship-type update that keeps its pair (a "
         "rename or reverse) while relationships use the type: those relationships and the "
         "types they all fit. Applying it as proposed needs nothing, but an edit that "
         "retargets the type needs a resolution of them. Null otherwise",
     )
     blockers: Optional[DeleteBlockersResponse] = Field(
-        None,
+        default=None,
         description="A pending or failed relationship-type delete, or update that retargets "
         "the type, whose type relationships still use: applying it as proposed fails; it "
         "needs a resolution. Null otherwise. "
         "The proposed replacement, when it fits, is listed first",
     )
     domain_range_mismatch: Optional[str] = Field(
-        None,
+        default=None,
         description="A pending or failed relationship create whose source or target doesn't "
         "fit its type's domain or range (inheritance-aware: an individual of a subclass "
         "fits): why, e.g. 'target is Place, not Room'. Applying it fails "
@@ -768,42 +776,42 @@ class ProposedOperationResponse(BaseModel):
         "otherwise, and in proposal lists (read the proposal for it)",
     )
     proposed_replacement_id: Optional[str] = Field(
-        None,
+        default=None,
         description="A relationship-type or class delete only: the type the proposer names "
         'as its replacement (an id, or "$<ref>" of a create of the same kind in this '
         "proposal). A class's replacement is informational: it tells a client that mirrors "
         "the taxonomy what to migrate the deleted class's elements to",
     )
     replacement_check: Optional[ReplacementCheckResponse] = Field(
-        None,
+        default=None,
         description="Set when a relationship-type delete's proposed_replacement_id is: how "
         "its pair compares",
     )
     no_passage: bool = Field(
-        False,
+        default=False,
         description="An operation of an extraction from a source that cites no passage in it: "
         "the extraction couldn't place its quote in the text. The approval policy never "
         "auto-applies it, and the review's bulk accept leaves it to be accepted on its own",
     )
     auto_apply: Optional[bool] = Field(
-        None,
+        default=None,
         description="A dry run only: eligible to auto-apply, i.e. the taxonomy's approval "
         "policy would apply it as soon as proposed and no in-use blockers stop it (applying "
         "can still fail). Null otherwise",
     )
     added_by_reviewer: bool = Field(
-        False,
+        default=False,
         description="Added to the proposal by its reviewer (an element the extraction "
         "missed, found in its source), not proposed",
     )
     split_from: Optional[str] = Field(
-        None,
+        default=None,
         description="Made by a reviewer's split: a part's, the individual create it was "
         "split from; a relationship carried over to a part's, the relationship create it "
         "copies. Null otherwise",
     )
     amended_at: Optional[datetime] = Field(
-        None,
+        default=None,
         description="When its proposer last amended it, or added it to the stored proposal; "
         "null if it is as first proposed: a reviewer who read it should read it again",
     )
@@ -820,7 +828,7 @@ class ProposedOperationResponse(BaseModel):
         "it is stale only when an anchor no longer matches. Empty otherwise",
     )
     reflection: Optional[ReflectionResponse] = Field(
-        None,
+        default=None,
         description="A schema relationship reflection operation's plan row: kind, p, the "
         "ranked answers to its sorting questions and the evidence pack. Null otherwise",
     )
@@ -881,17 +889,19 @@ class ProposalLinkResponse(BaseModel):
         "proposal it undoes",
     )
     proposal_id: str = Field(..., description="The other proposal")
-    title: Optional[str] = Field(None, description="The other proposal's title")
-    status: Optional[ProposalStatus] = Field(None, description="The other proposal's status")
+    title: Optional[str] = Field(default=None, description="The other proposal's title")
+    status: Optional[ProposalStatus] = Field(
+        default=None, description="The other proposal's status"
+    )
     created_at: datetime
     note: Optional[str] = None
     operations_applied: Optional[int] = Field(
-        None,
+        default=None,
         description="On a reversed_by link: how many of the reversal's operations were applied, "
         "that is how many changes it undid",
     )
     operations_total: Optional[int] = Field(
-        None, description="On a reversed_by link: how many operations the reversal has"
+        default=None, description="On a reversed_by link: how many operations the reversal has"
     )
 
 
@@ -909,10 +919,10 @@ class ChangeProposalResponse(BaseModel):
     created_at: datetime
     status: ProposalStatus
     source_revision: Optional[SourceRevisionSchema] = Field(
-        None, description="The source revision the proposal was drafted against"
+        default=None, description="The source revision the proposal was drafted against"
     )
     landed: Optional[LandingResponse] = Field(
-        None,
+        default=None,
         description=(
             "Set once the client landed the decided proposal in its source; null while unlanded"
         ),
@@ -926,7 +936,7 @@ class ChangeProposalResponse(BaseModel):
         description="Its operations in seq order; empty in a list's summary form (fields=summary)",
     )
     review_only: bool = Field(
-        False,
+        default=False,
         description="Set at create time: the approval policy never applies any of it",
     )
     links: list[ProposalLinkResponse] = Field(
@@ -941,7 +951,7 @@ class ChangeProposalResponse(BaseModel):
         "too, where operations is empty)",
     )
     dataset_id: Optional[str] = Field(
-        None, description="The dataset its individual and relationship operations are in"
+        default=None, description="The dataset its individual and relationship operations are in"
     )
     client_metadata: dict[str, Any] = Field(
         default_factory=dict,
@@ -950,7 +960,7 @@ class ChangeProposalResponse(BaseModel):
         "on none of it",
     )
     origin: Optional[ProposalOriginResponse] = Field(
-        None,
+        default=None,
         description="The pipeline run configuration that produced it (pipeline type, "
         "implementation, configuration and version). Null for a proposal no pipeline run made, "
         "and for one made before runs recorded their origin. A new whole extraction of a source "
@@ -1108,17 +1118,21 @@ class EntitySourceResponse(BaseModel):
     )
     proposal_id: str = Field(..., description="The proposal whose operation recorded it")
     op_seq: int = Field(..., description="That operation's seq")
-    page: Optional[int] = Field(None, description="The passage's page, if the source has pages")
+    page: Optional[int] = Field(
+        default=None, description="The passage's page, if the source has pages"
+    )
     start: int = Field(..., description="The passage's start offset in the source's text")
     end: int = Field(..., description="The passage's end offset (exclusive)")
-    quote: Optional[str] = Field(None, description="The passage's text")
+    quote: Optional[str] = Field(default=None, description="The passage's text")
     created_at: datetime
 
 
 class OperationErrorResponse(BaseModel):
     """Why one proposed operation is invalid."""
 
-    seq: Optional[int] = Field(None, description="The operation, or null for the whole proposal")
+    seq: Optional[int] = Field(
+        default=None, description="The operation, or null for the whole proposal"
+    )
     code: str = Field(
         ..., description="Stable code, e.g. target_not_found, unknown_ref, missing_field"
     )
@@ -1180,8 +1194,10 @@ class RevertPreviewItem(BaseModel):
     entity_type: str = Field(description="class, individual, relationship, ...")
     label: str = Field(description="The entity's title or identifier, as it is now")
     field: str
-    applied_value: Any = Field(None, description="What the proposal's newest update set it to")
-    current_value: Any = Field(None, description="What it is now; the revert replaces it")
+    applied_value: Any = Field(
+        default=None, description="What the proposal's newest update set it to"
+    )
+    current_value: Any = Field(default=None, description="What it is now; the revert replaces it")
 
 
 class RevertPreviewResponse(BaseModel):
@@ -1215,20 +1231,20 @@ class DrDecisionResponse(BaseModel):
     op_id: str
     status: OperationStatus
     fields: Optional[DrTripleFields] = Field(
-        None, description="Only on an edited operation; absent (not null) otherwise"
+        default=None, description="Only on an edited operation; absent (not null) otherwise"
     )
     resolution: Optional[InUseResolutionResponse] = Field(
-        None,
+        default=None,
         description="Only on a delete or retarget applied with a resolution: the strategy, the "
         "replacement type and the relationships moved or deleted; absent (not null) otherwise",
     )
     reason: Optional[str] = None
     result_entity_id: Optional[str] = None
     decided_at: Optional[str] = Field(
-        None, description="When the operation was decided (ISO 8601); null if undecided"
+        default=None, description="When the operation was decided (ISO 8601); null if undecided"
     )
     decided_by: Optional[str] = Field(
-        None,
+        default=None,
         description="Who decided: user, policy, an agent source, or unknown (decided "
         "before decisions were recorded); null if undecided",
     )
@@ -1265,35 +1281,38 @@ class GoldDecisionResponse(BaseModel):
         "rationale, notes, evidence, probability, scope, proposed_replacement_id",
     )
     applied_fields: Optional[dict[str, Any]] = Field(
-        None, description="The fields finally applied (the edit, if edited); null when rejected"
+        default=None,
+        description="The fields finally applied (the edit, if edited); null when rejected",
     )
     result_entity_id: Optional[str] = None
-    reason: Optional[str] = Field(None, description="Why (a reject note)")
+    reason: Optional[str] = Field(default=None, description="Why (a reject note)")
     reason_code: Optional[RejectionReason] = Field(
-        None, description="Why a reviewer rejected it, as a code; null otherwise"
+        default=None, description="Why a reviewer rejected it, as a code; null otherwise"
     )
     review_ms: Optional[int] = Field(
-        None, description="Milliseconds the reviewer spent on it, when the client measured it"
+        default=None,
+        description="Milliseconds the reviewer spent on it, when the client measured it",
     )
     resolution: Optional[dict[str, Any]] = Field(
-        None, description="An applied relationship-type delete's or retarget's in-use resolution"
+        default=None,
+        description="An applied relationship-type delete's or retarget's in-use resolution",
     )
     chosen_alternative: Optional[dict[str, Any]] = Field(
-        None, description="The alternative the reviewer chose, when there is one"
+        default=None, description="The alternative the reviewer chose, when there is one"
     )
     probability: Optional[float] = None
     model: Optional[str] = Field(
-        None, description="The decision model that produced the probability, if one did"
+        default=None, description="The decision model that produced the probability, if one did"
     )
     superseded_at: Optional[datetime] = None
     superseded_by: Optional[str] = None
     annotations: Optional[dict[str, Any]] = Field(
-        None,
+        default=None,
         description="What the reviewer noted for gold: {tier?, also_defensible?: [class id]}; "
         "null when nothing was noted",
     )
     comparison: Optional[dict[str, Any]] = Field(
-        None,
+        default=None,
         description="Set when decided comparing two proposals of one source: "
         "{with_proposal_id, with_operation_id (the other copy, or null), verdict (kept, "
         "class_changed or not_element, from this operation's pipeline's view), sample (a "
@@ -1301,7 +1320,7 @@ class GoldDecisionResponse(BaseModel):
         "else null)}",
     )
     added: bool = Field(
-        False,
+        default=False,
         description="The operation was added by the reviewer (an element the extraction "
         "missed), not proposed",
     )
@@ -1319,10 +1338,10 @@ class AutoApplyRuleSchema(BaseModel):
 
     model_config = ConfigDict(extra="forbid", populate_by_name=True)
 
-    op: Optional[OperationType] = Field(None, description="Only this operation type")
-    kind: Optional[OperationKind] = Field(None, description="Only this kind of entity")
+    op: Optional[OperationType] = Field(default=None, description="Only this operation type")
+    kind: Optional[OperationKind] = Field(default=None, description="Only this kind of entity")
     class_: Optional[str] = Field(
-        None,
+        default=None,
         alias="class",
         description="Only entities typed by this class (id or identifier) or a subclass of "
         "it: an individual's classes (for a create, the class_ids it is given), an "
@@ -1330,7 +1349,7 @@ class AutoApplyRuleSchema(BaseModel):
         "the classes of a relationship's source and target. Every class an entity is typed "
         "by must be covered, by a rule naming it or an ancestor, or by a rule with no class",
     )
-    scope: Optional[ChangeScope] = Field(None, description="Only this scope")
+    scope: Optional[ChangeScope] = Field(default=None, description="Only this scope")
 
 
 class ApprovalPolicyRequest(BaseModel):
@@ -1344,7 +1363,7 @@ class ApprovalPolicyRequest(BaseModel):
         "deletes, taxonomy creates and anything outside this taxonomy never do",
     )
     min_probability: float = Field(
-        0.0,
+        default=0.0,
         ge=0.0,
         le=1.0,
         description="An operation also needs at least this probability. One that states no "

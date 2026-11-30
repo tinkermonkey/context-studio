@@ -218,7 +218,8 @@ python app.py
 ```
 
 - The `.venv` directory lives at `local-server/.venv` and is gitignored
-- `requirements-dev.txt` holds `pytest`, `pytest-asyncio` and `black`; the tests need it
+- `requirements-dev.txt` holds `pytest`, `pytest-asyncio`, `black` and `mypy`; the tests need it
+- Type-check with `mypy` from `local-server/` (venv active). `mypy.ini` sets `files = .`, so it checks the whole tree (`domain/`, `adapters/`, `experiments/`, `scripts/`, `tests/`) in about two minutes; CI runs the same command and fails on any error. Fix the type; where a `# type: ignore[code]` is unavoidable, add a one-line reason
 - Server logs are at `local-server/logs/context_studio.log`
 
 **From a git worktree**, don't hand-link the venv, copy databases or edit config. Run a QA instance of the branch with `./dev.sh --worktree --from-workspace` from the worktree root. It prints the UI and API URLs (ports 8000+N and 3100+N; pick N with `--port-offset N`). After a back-end change run `./dev.sh --worktree --restart-backend`, and when done with the instance `./dev.sh --worktree --stop`, which removes the database copies and the generated config but keeps the venv, `.env` and `node_modules` links, so tests still run. `./dev.sh --worktree --teardown` also removes the links; use it when the worktree is finished. `./dev.sh --worktree --setup` only links the venv, `.env` and `node_modules` (when the main checkout has no venv it creates one and installs both requirements files), which is enough for the tests and the E2E harness. The command refuses to run in the main checkout and only reads the workspace databases. See the README's "A QA instance from a git worktree".

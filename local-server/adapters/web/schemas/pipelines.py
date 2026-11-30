@@ -67,28 +67,28 @@ class ImplementationResponse(BaseModel):
     id: str = Field(..., description="Implementation identifier")
     pipeline_type: str = Field(..., description="Pipeline type for this implementation")
     is_default: bool = Field(
-        False,
+        default=False,
         description=(
             "The pipeline type's default implementation: the one a run uses when it names"
             " none. A type has exactly one"
         ),
     )
     default_configuration: Optional[str] = Field(
-        None,
+        default=None,
         description=(
             "The implementation's default configuration (its config_ref): the one a run uses"
             " when it names none"
         ),
     )
     extracts_sources: bool = Field(
-        False,
+        default=False,
         description=(
             "It can extract a source (POST /api/sources/{id}/extract): read it chunk by chunk"
             " and end in one change proposal"
         ),
     )
     source_configuration: Optional[str] = Field(
-        None,
+        default=None,
         description=(
             "Superseded by extracts_sources and default_configuration, and kept until the"
             " Extract page reads those: default_configuration when extracts_sources, else null"
@@ -124,10 +124,10 @@ class PipelineConfigurationParameters(BaseModel):
     """
 
     temperature: Optional[float] = Field(
-        None, description="Sampling temperature in effect; null when none is set"
+        default=None, description="Sampling temperature in effect; null when none is set"
     )
     max_tokens: Optional[int] = Field(
-        None,
+        default=None,
         description=(
             "Output-token limit in effect: the most output tokens one model call of a run"
             " may produce; null when none is set"
@@ -143,8 +143,10 @@ class PipelineConfigurationParameterValues(BaseModel):
     without its bounds: a listing shows a stored value as it is.
     """
 
-    temperature: Optional[float] = Field(None, description="Sampling temperature; null = unset")
-    max_tokens: Optional[int] = Field(None, description="Output-token limit; null = unset")
+    temperature: Optional[float] = Field(
+        default=None, description="Sampling temperature; null = unset"
+    )
+    max_tokens: Optional[int] = Field(default=None, description="Output-token limit; null = unset")
     top_p: float = Field(default=0.9, description="Nucleus sampling probability")
 
 
@@ -177,9 +179,9 @@ class PipelineConfigurationParameterSettings(BaseModel):
 class StagePromptPayload(BaseModel):
     """A configuration's prompts for one stage; a blank or missing field keeps the default."""
 
-    system: Optional[str] = Field(None, description="System prompt")
+    system: Optional[str] = Field(default=None, description="System prompt")
     user: Optional[str] = Field(
-        None, description="User prompt template; {placeholder} names are filled per call"
+        default=None, description="User prompt template; {placeholder} names are filled per call"
     )
 
 
@@ -207,11 +209,13 @@ class PipelineConfigurationCreateRequest(BaseModel):
     """Request body for creating a new user pipeline configuration."""
 
     name: str = Field(..., min_length=1, max_length=120, description="Configuration display name")
-    description: Optional[str] = Field(None, max_length=1000, description="Optional description")
+    description: Optional[str] = Field(
+        default=None, max_length=1000, description="Optional description"
+    )
     provider: str = Field(..., description="LLM provider (openai or anthropic)")
     model: str = Field(..., description="Model identifier")
     stage_prompts: Optional[dict[str, Optional[StagePromptPayload]]] = Field(
-        None, description=STAGE_PROMPTS_FIELD_DESCRIPTION
+        default=None, description=STAGE_PROMPTS_FIELD_DESCRIPTION
     )
     parameters: PipelineConfigurationParameterSettings = Field(
         default_factory=PipelineConfigurationParameterSettings,
@@ -224,11 +228,13 @@ class PipelineConfigurationUpdateRequest(BaseModel):
     """Request body for updating an existing user pipeline configuration."""
 
     name: str = Field(..., min_length=1, max_length=120, description="Configuration display name")
-    description: Optional[str] = Field(None, max_length=1000, description="Optional description")
+    description: Optional[str] = Field(
+        default=None, max_length=1000, description="Optional description"
+    )
     provider: str = Field(..., description="LLM provider (openai or anthropic)")
     model: str = Field(..., description="Model identifier")
     stage_prompts: Optional[dict[str, Optional[StagePromptPayload]]] = Field(
-        None, description=STAGE_PROMPTS_FIELD_DESCRIPTION
+        default=None, description=STAGE_PROMPTS_FIELD_DESCRIPTION
     )
     parameters: PipelineConfigurationParameterSettings = Field(
         default_factory=PipelineConfigurationParameterSettings,
@@ -250,15 +256,15 @@ class PipelineConfigurationResponse(BaseModel):
     pipeline_type: str = Field(..., description="Pipeline type identifier")
     implementation_id: str = Field(..., description="Implementation identifier")
     name: str = Field(..., description="Configuration display name")
-    description: Optional[str] = Field(None, description="Optional description")
-    provider: Optional[str] = Field(None, description="LLM provider")
-    model: Optional[str] = Field(None, description="Model identifier")
+    description: Optional[str] = Field(default=None, description="Optional description")
+    provider: Optional[str] = Field(default=None, description="LLM provider")
+    model: Optional[str] = Field(default=None, description="Model identifier")
     stage_prompts: Optional[list[StagePromptView]] = Field(
-        None,
+        default=None,
         description="The prompts sent at each LLM stage; null when the implementation has none",
     )
     parameters: Optional[PipelineConfigurationParameters] = Field(
-        None,
+        default=None,
         description=(
             "The LLM parameters in effect: what the configuration's runs are given, a value"
             " it leaves unset shown as the implementation's default configuration's (null"
@@ -267,7 +273,7 @@ class PipelineConfigurationResponse(BaseModel):
         ),
     )
     parameter_settings: Optional[PipelineConfigurationParameterValues] = Field(
-        None,
+        default=None,
         description=(
             "What the configuration itself sets, in the shape of the create and update"
             " bodies' `parameters`: a null temperature or max_tokens is unset, and its run"
@@ -281,15 +287,15 @@ class PipelineConfigurationResponse(BaseModel):
         description="Whether this configuration is active; a disabled one starts no run",
     )
     is_default: bool = Field(
-        False,
+        default=False,
         description=(
             "The implementation's default configuration: the one a run uses when it names none"
         ),
     )
     version: int = Field(..., description="Configuration version number")
     is_system: bool = Field(..., description="True for code-defined system configurations")
-    created_at: Optional[datetime] = Field(None, description="Creation timestamp")
-    updated_at: Optional[datetime] = Field(None, description="Last update timestamp")
+    created_at: Optional[datetime] = Field(default=None, description="Creation timestamp")
+    updated_at: Optional[datetime] = Field(default=None, description="Last update timestamp")
 
 
 class ExtractionExampleResponse(BaseModel):
@@ -306,7 +312,8 @@ class ExtractionExampleResponse(BaseModel):
         ..., min_length=1, description="Pipeline types the example is written for"
     )
     taxonomy_hint: Optional[str] = Field(
-        None, description="Identifier of the taxonomy the example suits (e.g. dr_spec), if any"
+        default=None,
+        description="Identifier of the taxonomy the example suits (e.g. dr_spec), if any",
     )
     text: str = Field(..., min_length=1, description="The paragraph")
 
@@ -348,7 +355,7 @@ class IndividualExtractionRunRequest(PipelineRunRequest):
     text: str = Field(..., min_length=1, description="Source text to extract from")
     ontology_id: str = Field(..., min_length=1, description="Target ontology ID")
     dataset_id: Optional[str] = Field(
-        None,
+        default=None,
         description="The dataset to extract into: recognition and apply stay inside it. "
         "May be omitted while the taxonomy has at most one dataset",
     )
@@ -358,25 +365,25 @@ class SchemaExtractionRunRequest(PipelineRunRequest):
     """Request to invoke schema_extraction pipeline."""
 
     documents: list[str] = Field(..., min_length=1, description="Source documents")
-    scope: Optional[str] = Field(None, description="Extraction scope (optional)")
+    scope: Optional[str] = Field(default=None, description="Extraction scope (optional)")
 
 
 class SchemaGroundingRunRequest(PipelineRunRequest):
     """Request to invoke schema_node_grounding pipeline."""
 
     node_id: Optional[str] = Field(
-        None,
+        default=None,
         min_length=1,
         description="Class to ground (its title is the label)",
     )
     node_label: Optional[str] = Field(
-        None, min_length=1, description="Label to ground directly, instead of node_id"
+        default=None, min_length=1, description="Label to ground directly, instead of node_id"
     )
     node_type: Literal["Class", "PropertyDefinition"] = Field(
-        "Class", description="Node type of node_label"
+        default="Class", description="Node type of node_label"
     )
     sources: Optional[list[str]] = Field(
-        None,
+        default=None,
         min_length=1,
         description="External knowledge sources (default: the configuration's sources)",
     )
@@ -390,10 +397,10 @@ class SchemaDefinitionRefinementRunRequest(PipelineRunRequest):
     )
     current_definition: str = Field(..., description="Current definition to refine")
     groundings: Optional[list[dict[str, Any]]] = Field(
-        None, description="External groundings (optional)"
+        default=None, description="External groundings (optional)"
     )
     extraction_usages: Optional[list[dict[str, Any]]] = Field(
-        None, description="Extraction usage examples (optional)"
+        default=None, description="Extraction usage examples (optional)"
     )
 
 
@@ -405,10 +412,10 @@ class SchemaConnectionRefinementRunRequest(PipelineRunRequest):
         ..., description="Current connections for the scope"
     )
     groundings: Optional[list[dict[str, Any]]] = Field(
-        None, description="External groundings (optional)"
+        default=None, description="External groundings (optional)"
     )
     extraction_usages: Optional[list[dict[str, Any]]] = Field(
-        None, description="Extraction usage examples (optional)"
+        default=None, description="Extraction usage examples (optional)"
     )
 
 
@@ -440,30 +447,32 @@ class PipelineRunResponse(BaseModel):
     llm_metadata: dict[str, Any] = Field(default_factory=dict, description="LLM execution metadata")
     status: str = Field(..., description="Current status")
     created_at: Optional[datetime] = Field(
-        None, description="Creation timestamp (reserved for future use)"
+        default=None, description="Creation timestamp (reserved for future use)"
     )
     updated_at: Optional[datetime] = Field(
-        None, description="Last update timestamp (reserved for future use)"
+        default=None, description="Last update timestamp (reserved for future use)"
     )
     started_at: Optional[datetime] = Field(
-        None, description="Timestamp when run transitioned to RUNNING"
+        default=None, description="Timestamp when run transitioned to RUNNING"
     )
-    failure_reason: Optional[str] = Field(None, description="Failure reason if status=FAILED")
+    failure_reason: Optional[str] = Field(
+        default=None, description="Failure reason if status=FAILED"
+    )
     source_text: Optional[str] = Field(
-        None,
+        default=None,
         description=(
             "Input text the run extracted from; provenance span offsets index into it. "
             "Returned by run detail and run execution; omitted (null) in run lists."
         ),
     )
     items_done: Optional[int] = Field(
-        None, description="Work items finished so far (null until the run reports progress)"
+        default=None, description="Work items finished so far (null until the run reports progress)"
     )
     items_total: Optional[int] = Field(
-        None, description="Work items the run will process (null until known)"
+        default=None, description="Work items the run will process (null until known)"
     )
     stage: Optional[str] = Field(
-        None,
+        default=None,
         description=(
             "The stage the run last reported being in: the key of one of its "
             "implementation's stages (single_call: find_individuals, derive_relationships; "
@@ -472,16 +481,16 @@ class PipelineRunResponse(BaseModel):
         ),
     )
     stage_done: Optional[int] = Field(
-        None,
+        default=None,
         description=(
             "How far through that stage the run is, in what the stage counts (find_mentions "
             "and derive_relationships: chunks; type_mention: distinct mentions; "
             "find_individuals: sections of the text, one for most)"
         ),
     )
-    stage_total: Optional[int] = Field(None, description="What the stage counts, in all")
+    stage_total: Optional[int] = Field(default=None, description="What the stage counts, in all")
     proposal_id: Optional[str] = Field(
-        None, description="The change proposal the run produced, if it produced one"
+        default=None, description="The change proposal the run produced, if it produced one"
     )
 
 
@@ -622,7 +631,7 @@ class RecognitionDecisionSchema(BaseModel):
         ),
     )
     individual_id: Optional[str] = Field(
-        None, description="Merge target individual id; required when decision is merge"
+        default=None, description="Merge target individual id; required when decision is merge"
     )
 
     @model_validator(mode="after")
@@ -639,7 +648,7 @@ class ApplyRunRequest(BaseModel):
     """
 
     accepted_candidate_ids: Optional[list[str]] = Field(
-        None,
+        default=None,
         description=(
             "candidate_ids to apply (extraction, grounding and refinement runs). When "
             "present this is the full selection: every other candidate is skipped and "
@@ -647,7 +656,7 @@ class ApplyRunRequest(BaseModel):
         ),
     )
     recognition_decisions: Optional[list[RecognitionDecisionSchema]] = Field(
-        None,
+        default=None,
         description=(
             "Per-mention merge/separate decisions (individual_extraction only; 422 for "
             "other pipeline types). Mentions without a decision use recognition as usual."
@@ -730,13 +739,14 @@ class SchemaClassCandidate(CandidateBase):
     candidate_type: Literal["schema_class"] = "schema_class"
     label: str = Field(..., description="Class label/name")
     proposed_definition: Optional[str] = Field(
-        None, description="Proposed definition or description of the class"
+        default=None, description="Proposed definition or description of the class"
     )
     disambiguation_rationale: Optional[str] = Field(
-        None, description="Rationale for this candidate when multiple senses are disambiguated"
+        default=None,
+        description="Rationale for this candidate when multiple senses are disambiguated",
     )
     proposed_parent: Optional[str] = Field(
-        None,
+        default=None,
         description=(
             "Title of the class it is a kind of: an existing class of the taxonomy or another"
             " class candidate; null for a top-level class"
@@ -751,19 +761,19 @@ class SchemaAttributeCandidate(CandidateBase):
     candidate_type: Literal["schema_attribute"] = "schema_attribute"
     label: str = Field(..., description="Attribute label/name")
     proposed_definition: Optional[str] = Field(
-        None, description="Proposed definition of the attribute"
+        default=None, description="Proposed definition of the attribute"
     )
     of_class: Optional[str] = Field(
-        None,
+        default=None,
         description=(
             "Title of the class it describes; null when the run named none that resolves"
             " (it is then skipped on apply as no_class)"
         ),
     )
     value_type: str = Field(
-        "string", description="Its datatype: string, integer, number, date or boolean"
+        default="string", description="Its datatype: string, integer, number, date or boolean"
     )
-    unit: Optional[str] = Field(None, description='Its unit, such as "V" or "%"')
+    unit: Optional[str] = Field(default=None, description='Its unit, such as "V" or "%"')
 
 
 class SchemaPropertyCandidate(CandidateBase):
@@ -775,13 +785,13 @@ class SchemaPropertyCandidate(CandidateBase):
     candidate_type: Literal["schema_property"] = "schema_property"
     label: str = Field(..., description="Property label/name")
     proposed_definition: Optional[str] = Field(
-        None, description="Proposed definition or semantics of the property"
+        default=None, description="Proposed definition or semantics of the property"
     )
     proposed_domain: Optional[str] = Field(
-        None, description="Proposed domain (subject class) for this property"
+        default=None, description="Proposed domain (subject class) for this property"
     )
     proposed_range: Optional[str] = Field(
-        None, description="Proposed range (object class) for this property"
+        default=None, description="Proposed range (object class) for this property"
     )
 
 
@@ -809,19 +819,19 @@ class NodeReference(BaseModel):
     kind: str = Field(..., description="Node kind: individual, class, or literal")
     label: str = Field(..., description="Node label/name")
     id: Optional[str] = Field(
-        None,
+        default=None,
         description="Ontology entity ID (empty/None=new, non-empty=mapped)",
     )
     title: Optional[str] = Field(
-        None,
+        default=None,
         description="Canonical title of the mapped entity when id resolves to an existing node",
     )
     class_ids: Optional[list[str]] = Field(
-        None, description="Class IDs if this node is an individual instance"
+        default=None, description="Class IDs if this node is an individual instance"
     )
-    value: Optional[str] = Field(None, description="Literal value (only for kind=literal)")
+    value: Optional[str] = Field(default=None, description="Literal value (only for kind=literal)")
     datatype: Optional[str] = Field(
-        None, description="Literal data type URI (only for kind=literal)"
+        default=None, description="Literal data type URI (only for kind=literal)"
     )
 
 
@@ -837,7 +847,7 @@ class PredicateReference(BaseModel):
     kind: str = Field(..., description="Predicate kind: property or relation type")
     label: str = Field(..., description="Predicate label/name")
     property_definition_id: Optional[str] = Field(
-        None,
+        default=None,
         description="Property definition ID; empty/None = new candidate, non-empty = mapped",
     )
 
@@ -939,8 +949,12 @@ class BatchResponse(BaseModel):
         description="Status: pending, running, completed, failed, or cancelled",
     )
     created_at: datetime = Field(..., description="UTC timestamp of batch creation")
-    started_at: Optional[datetime] = Field(None, description="UTC timestamp when batch started")
-    completed_at: Optional[datetime] = Field(None, description="UTC timestamp when batch completed")
+    started_at: Optional[datetime] = Field(
+        default=None, description="UTC timestamp when batch started"
+    )
+    completed_at: Optional[datetime] = Field(
+        default=None, description="UTC timestamp when batch completed"
+    )
     last_updated: datetime = Field(..., description="UTC timestamp of last update")
     run_count: int = Field(..., ge=0, description="Total number of runs in batch")
     run_counts: RunCountsResponse = Field(..., description="Breakdown of runs by status")
@@ -961,7 +975,9 @@ class EnqueueBatchRunsRequest(BaseModel):
             "input_data is executed by the background workers; one without stays pending)"
         ),
     )
-    idempotency_key: Optional[str] = Field(None, description="Optional idempotency key for replay")
+    idempotency_key: Optional[str] = Field(
+        default=None, description="Optional idempotency key for replay"
+    )
 
 
 class EnqueueBatchRunsResponse(BaseModel):

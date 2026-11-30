@@ -18,7 +18,7 @@ class DrSpecDriftRequest(BaseModel):
         min_length=1,
         description="The DR checkout's spec/ directory on this machine (holds dist/manifest.json)",
     )
-    dry_run: bool = Field(True, description="Report the drift only; store nothing")
+    dry_run: bool = Field(default=True, description="Report the drift only; store nothing")
 
 
 class DriftEntryResponse(BaseModel):
@@ -37,7 +37,9 @@ class DriftEntryResponse(BaseModel):
             " or delete (only in the taxonomy)"
         ),
     )
-    entity_id: Optional[str] = Field(None, description="The taxonomy's entity (None for a create)")
+    entity_id: Optional[str] = Field(
+        default=None, description="The taxonomy's entity (None for a create)"
+    )
     fields: dict[str, dict[str, Any]] = Field(
         default_factory=dict,
         description=(
@@ -52,12 +54,12 @@ class DriftResponse(BaseModel):
 
     taxonomy_id: str = Field(..., description="The mirrored taxonomy")
     source_revision: Optional[SourceRevisionSchema] = Field(
-        None, description="The source's revision as read"
+        default=None, description="The source's revision as read"
     )
     dry_run: bool = Field(..., description="Nothing was stored")
     entries: list[DriftEntryResponse] = Field(..., description="What differs, by entity")
     proposal: Optional[ChangeProposalResponse] = Field(
-        None,
+        default=None,
         description=(
             "The proposal that removes the drift; None when nothing differs. On a dry run"
             " it is not stored, so its id can't be fetched"

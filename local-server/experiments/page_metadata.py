@@ -163,6 +163,8 @@ def check(directory: Optional[Union[Path, str]] = None) -> list[str]:
     for page in pages(directory):
         try:
             header, _ = split(page.read_text())
+            if header is None:
+                raise MetadataError("the page has no metadata header")
             validate(header)
             # A page is named after its date; a history page spans months, so only its month
             prefix = header["date"][:7] if header["kind"] == "history" else header["date"]
