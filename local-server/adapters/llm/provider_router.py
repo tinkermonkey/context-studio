@@ -19,7 +19,7 @@ and LLM Pipeline services.
 """
 
 import re
-from typing import AsyncIterator, Literal, Sequence
+from typing import AsyncIterator, Literal, Protocol, Sequence
 
 import anthropic
 import httpx
@@ -31,7 +31,6 @@ from adapters.llm.openai_provider import OpenAIProvider
 from adapters.llm.openrouter_chat import OpenRouterChatModel
 from adapters.llm.openrouter_provider import OpenRouterProvider
 from domain.chat.entities import ChatMessage
-from domain.chat.ports import ChatModel
 from domain.chat.value_objects import ModelEvent, ToolSpec
 from domain.pipelines.exceptions import (
     LLM_NOT_CONFIGURED_MESSAGE,
@@ -147,6 +146,22 @@ def _is_connection_failure(error: BaseException | None) -> bool:
     return False
 
 
+class _ProviderChatModel(Protocol):
+    """What the router asks of one provider's chat adapter (the router decides supports_model)."""
+
+    def list_models(self) -> list[str]: ...
+
+    def stream_chat(
+        self,
+        *,
+        system: str,
+        messages: Sequence[ChatMessage],
+        tools: Sequence[ToolSpec],
+        model: str,
+        max_tokens: int = 16000,
+    ) -> AsyncIterator[ModelEvent]: ...
+
+
 class LLMProviderRouter:
     """
     Routes LLM requests to appropriate providers based on model.
@@ -189,7 +204,7 @@ class LLMProviderRouter:
         self._providers: dict[str, LLMProvider] = {}
         # Streaming tool-calling chat models, keyed by the same provider names.
         # OpenAI has none, so chat routes to Anthropic or OpenRouter only.
-        self._chat_models: dict[str, ChatModel] = {}
+        self._chat_models: dict[str, _ProviderChatModel] = {}
         self._rejected_providers: set[str] = set()
         init_errors: dict[str, Exception] = {}
 

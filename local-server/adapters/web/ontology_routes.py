@@ -19,7 +19,7 @@ No business logic lives here—all validation and constraints are in the domain 
 Error handling translates domain exceptions to appropriate HTTP responses.
 """
 
-from typing import Optional
+from typing import Literal, Optional, cast
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
@@ -746,7 +746,9 @@ async def list_classes(
             limit=limit,
             offset=offset,
             sort_by=sort_by,
-            sort_order=sort_order,
+            sort_order=cast(
+                Literal["asc", "desc"], sort_order
+            ),  # the Query pattern allows only these
             query=q,
             ids=ids,
         )

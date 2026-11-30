@@ -7,8 +7,9 @@ all pipeline types. Uses SQLAlchemy ORM for database access.
 
 from __future__ import annotations
 
+import builtins
 from datetime import datetime, timezone
-from typing import TYPE_CHECKING, Any, Callable, TypeVar
+from typing import TYPE_CHECKING, Any, Callable, TypeVar, cast
 
 from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError, OperationalError, SQLAlchemyError
@@ -528,7 +529,8 @@ class PipelineRepository:
             if output_summary is not None:
                 orm_obj.output_summary = output_summary  # type: ignore[assignment]
             if llm_metadata is not None:
-                earlier = (orm_obj.llm_metadata or {}).get(EARLIER_ATTEMPTS)
+                stored_metadata: dict[str, Any] = cast(dict[str, Any], orm_obj.llm_metadata) or {}
+                earlier = stored_metadata.get(EARLIER_ATTEMPTS)
                 if earlier:
                     llm_metadata = {**llm_metadata, EARLIER_ATTEMPTS: earlier}
                 orm_obj.llm_metadata = llm_metadata  # type: ignore[assignment]
@@ -788,7 +790,7 @@ class PipelineRepository:
 
         return self._write("claim a pending pipeline run", claim)
 
-    def mark_running_interrupted(self) -> list[str]:
+    def mark_running_interrupted(self) -> builtins.list[str]:
         """
         Mark every RUNNING run INTERRUPTED (at startup: no worker is running them).
 
@@ -877,13 +879,12 @@ class PipelineRepository:
             orm_obj.stage_done = None  # type: ignore[assignment]
             orm_obj.stage_total = None  # type: ignore[assignment]
             orm_obj.proposal_id = None  # type: ignore[assignment]
-            ended_attempt = dict(orm_obj.llm_metadata or {})
+            ended_attempt: dict[str, Any] = dict(cast(dict[str, Any], orm_obj.llm_metadata) or {})
             earlier = list(ended_attempt.pop(EARLIER_ATTEMPTS, []))
             if ended_attempt:
                 earlier.append(ended_attempt)
-            orm_obj.llm_metadata = (  # type: ignore[assignment]
-                {EARLIER_ATTEMPTS: earlier} if earlier else {}
-            )
+            earlier_attempts: dict[str, Any] = {EARLIER_ATTEMPTS: earlier} if earlier else {}
+            orm_obj.llm_metadata = earlier_attempts  # type: ignore[assignment]
             return True
 
         return self._write("re-queue a pipeline run", requeue)
@@ -935,7 +936,7 @@ class PipelineRepository:
 
         return self._write("link a pipeline run to its proposal", update)
 
-    def list_source_runs(self, source_ids: list[str]) -> list[SourceRun]:
+    def list_source_runs(self, source_ids: builtins.list[str]) -> builtins.list[SourceRun]:
         """
         Every extraction run on these sources (input_summary.source_id), with
         only the columns a source's last extraction shows: one query, never

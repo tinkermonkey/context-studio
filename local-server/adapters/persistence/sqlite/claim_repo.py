@@ -7,9 +7,10 @@ from datetime import datetime, timezone
 from typing import Any, Optional, Sequence
 
 from sqlalchemy import func
-from sqlalchemy.orm import Query, Session, sessionmaker
+from sqlalchemy.orm import Query, Session
 
 from adapters.persistence.sqlite.models import ClaimRecord
+from adapters.persistence.sqlite.transaction import SessionFactory
 from domain.versioning.claims import Claim, ClaimFilter, ClaimTriage, ClaimVerdict
 
 
@@ -85,7 +86,7 @@ def _content(claim: Claim) -> dict[str, Any]:
 class SQLiteClaimRepository:
     """ClaimRepository over local.db's claims table."""
 
-    def __init__(self, session_factory: sessionmaker) -> None:
+    def __init__(self, session_factory: SessionFactory) -> None:
         self._session_factory = session_factory
 
     def upsert(self, claims: Sequence[Claim]) -> list[Claim]:

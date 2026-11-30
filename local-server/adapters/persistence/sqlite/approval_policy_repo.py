@@ -4,16 +4,15 @@ from __future__ import annotations
 
 from typing import Optional
 
-from sqlalchemy.orm import sessionmaker
-
 from adapters.persistence.sqlite.models import ApprovalPolicyRecord
+from adapters.persistence.sqlite.transaction import SessionFactory
 from domain.versioning.approval_policy import ApprovalPolicy
 
 
 class SQLiteApprovalPolicyRepository:
     """ApprovalPolicyRepository over local.db; one row per taxonomy."""
 
-    def __init__(self, session_factory: sessionmaker) -> None:
+    def __init__(self, session_factory: SessionFactory) -> None:
         self._session_factory = session_factory
 
     def get(self, taxonomy_id: str) -> Optional[ApprovalPolicy]:

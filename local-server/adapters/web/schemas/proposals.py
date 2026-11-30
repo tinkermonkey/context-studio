@@ -918,7 +918,7 @@ class ChangeProposalResponse(BaseModel):
         ),
     )
     dry_run: bool = Field(
-        False,
+        default=False,
         description="Validated only: nothing was stored or applied, and the ids are not kept",
     )
     operations: list[ProposedOperationResponse] = Field(

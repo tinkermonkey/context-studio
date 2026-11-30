@@ -5,16 +5,15 @@ from __future__ import annotations
 from datetime import timezone
 from typing import Sequence
 
-from sqlalchemy.orm import sessionmaker
-
 from adapters.persistence.sqlite.models import EntitySourceRecord
+from adapters.persistence.sqlite.transaction import SessionFactory
 from domain.versioning.provenance import EntitySource
 
 
 class SQLiteEntitySourceRepository:
     """EntitySourceRepository over local.db."""
 
-    def __init__(self, session_factory: sessionmaker) -> None:
+    def __init__(self, session_factory: SessionFactory) -> None:
         self._session_factory = session_factory
 
     def add(self, sources: Sequence[EntitySource]) -> None:

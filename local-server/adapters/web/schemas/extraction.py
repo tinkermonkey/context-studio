@@ -131,7 +131,7 @@ class RecognitionPreviewRequest(BaseModel):
         "Matches below this threshold are not reported.",
     )
     taxonomy_id: Optional[str] = Field(
-        None,
+        default=None,
         description="Taxonomy the run would be applied to. Required for "
         "schema_extraction runs, whose candidates are matched against every class "
         "in it; ignored for individual_extraction runs.",

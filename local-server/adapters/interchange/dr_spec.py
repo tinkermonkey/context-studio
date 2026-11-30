@@ -257,7 +257,11 @@ def _attribute_records(path: Path, attributes: dict[str, Any]) -> tuple[Attribut
             ) from exc
         enum = schema.get("enum")
         strings = isinstance(enum, list) and all(isinstance(v, str) for v in enum)
-        allowed = tuple(enum) if strings else (const,) if isinstance(const, str) else None
+        allowed = (
+            tuple(enum)
+            if isinstance(enum, list) and strings
+            else (const,) if isinstance(const, str) else None
+        )
         held = {
             "type",
             "description",

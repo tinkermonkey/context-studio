@@ -16,6 +16,7 @@ text_delta / tool_start / tool_end, then exactly one message_end or error.
 
 from collections.abc import AsyncIterable
 from contextlib import aclosing
+from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from fastapi.sse import EventSourceResponse, ServerSentEvent
@@ -127,7 +128,10 @@ async def send_message(
     try:
         # aclosing: if this stream stops early the turn is closed at once, so it
         # stores the results of tools that already ran.
-        async with aclosing(service.send(conversation.id, request.text, page_context)) as events:
+        # service.send is an async generator that its AsyncIterator annotation hides aclose of
+        async with aclosing(  # type: ignore[type-var]
+            service.send(conversation.id, request.text, page_context)
+        ) as events:
             async for event in events:
                 yield _sse(stream_event_from_domain(event))
     except ConversationNotFoundError:
@@ -137,5 +141,9 @@ async def send_message(
         yield _sse(ErrorEvent(message="The chat turn failed unexpectedly."))
 
 
-def _sse(payload) -> ServerSentEvent:
+def _sse(payload: Any) -> Any:
+    """
+    One event as a ServerSentEvent. FastAPI takes it in place of the data model
+    the route declares, so the type here is Any rather than the declared one.
+    """
     return ServerSentEvent(event=payload.type, data=payload)

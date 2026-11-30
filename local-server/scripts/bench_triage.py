@@ -95,7 +95,10 @@ def run_bench(
         if c.triage is not None and c.triage.triaged_at >= started
     ]
     return BenchResult(
-        score_triage(triaged_now), triaged_now, len(judged), list(result.get("errors") or [])
+        score_triage(triaged_now),
+        triaged_now,
+        len(judged),
+        list((result or {}).get("errors") or []),
     )
 
 

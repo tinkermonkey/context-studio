@@ -21,10 +21,9 @@ from adapters.web.dependencies import get_approval_policy_service, get_proposal_
 from adapters.web.schemas.ontology import ListResponse
 from adapters.web.schemas.proposals import (
     AddIndividualRequest,
-    SplitIndividualRequest,
-    ChangeProposalAmendRequest,
     ApprovalPolicyRequest,
     ApprovalPolicyResponse,
+    ChangeProposalAmendRequest,
     ChangeProposalApplyRequest,
     ChangeProposalCreateRequest,
     ChangeProposalLandedRequest,
@@ -38,9 +37,10 @@ from adapters.web.schemas.proposals import (
     DrDecisionResponse,
     GoldDecisionResponse,
     ProposedOperationRequest,
-    ReviewAnnotationRequest,
     RevertPreviewItem,
     RevertPreviewResponse,
+    ReviewAnnotationRequest,
+    SplitIndividualRequest,
     proposal_summary,
 )
 from domain.ontology.exceptions import EntityNotFoundError
@@ -70,8 +70,8 @@ router = APIRouter(prefix="/api", tags=["proposals"])
 
 _logger = get_logger(__name__)
 
-_NOT_FOUND = {404: {"description": "Change proposal not found"}}
-_STATE_CONFLICT = {
+_NOT_FOUND: dict[int | str, dict[str, Any]] = {404: {"description": "Change proposal not found"}}
+_STATE_CONFLICT: dict[int | str, dict[str, Any]] = {
     409: {
         "description": (
             "The proposal is reverted or withdrawn, an operation is already applied,"
@@ -192,7 +192,7 @@ async def list_proposals(
     List proposals, newest first. In full each operation has its stale flag; the
     summary form leaves the operations out and keeps their counts.
     """
-    filters = dict(
+    filters: dict[str, Any] = dict(
         taxonomy_id=taxonomy_id,
         status=proposal_status,
         source=source,
@@ -1091,7 +1091,7 @@ async def export_gold(
 # ==================== Approval policy ====================
 # Set by a person only: never exposed as an agent (chat or MCP) tool.
 
-_TAXONOMY_NOT_FOUND = {404: {"description": "Taxonomy not found"}}
+_TAXONOMY_NOT_FOUND: dict[int | str, dict[str, Any]] = {404: {"description": "Taxonomy not found"}}
 
 
 def _policy_error(exc: Exception) -> HTTPException:

@@ -116,7 +116,7 @@ class DBpediaSource:
             results.append(
                 ReferenceResult(
                     uri=uri,
-                    label=_strip_highlights(_first(doc, "label") or ""),
+                    label=_strip_highlights(_first(doc, "label") or "") or "",
                     description=_strip_highlights(_first(doc, "comment")) or None,
                     source=self.source_name,
                 )

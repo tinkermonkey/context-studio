@@ -52,7 +52,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from statistics import mean
-from typing import Any
+from typing import Any, cast
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -256,6 +256,8 @@ def call_job(
     client: Any, ledger: Ledger, arm: str, document_id: str, take: int, started: threading.Event
 ) -> None:
     gold = arm.endswith("-gold")
+    lists: tuple[str, ...]
+    extra: dict[str, Any]
     if arm == "R1":
         prompt, lists = r1_prompt(document_id), ("individuals", "relationships")
         extra = {"relationships_validated": True}
@@ -398,6 +400,7 @@ class GivenIndividualsService(ExtractionService):
 
 def record_r0(take: int, documents: list[str], gold: bool, cassettes: Path, ledger: Ledger):
     """A take of R0 (or R0-gold) through the real pipeline, every relate call metered."""
+    from adapters.llm.anthropic_provider import AnthropicProvider
     from adapters.llm.provider_router import LLMProviderRouter
     from scripts.benchmark_replay import benchmark_ontology, extract_document, resolve_target
     from tests.integration.pipelines._harness.cassettes import RecordingLLMProvider
@@ -405,7 +408,7 @@ def record_r0(take: int, documents: list[str], gold: bool, cassettes: Path, ledg
     arm = "R0-gold" if gold else "R0"
     target = resolve_target("find_then_type", "extraction-find-then-type")
     router = LLMProviderRouter(anthropic_api_key=anthropic_key())  # Anthropic only
-    client = router._providers["anthropic"]._client
+    client = cast(AnthropicProvider, router._providers["anthropic"])._client
     create = client.messages.create
     calls: list[dict[str, Any]] = []
     current = [""]

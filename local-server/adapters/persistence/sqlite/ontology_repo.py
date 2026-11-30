@@ -17,7 +17,7 @@ from typing import Any, Literal, Optional, Sequence, cast
 
 from sqlalchemy import func, or_
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session, aliased, sessionmaker
+from sqlalchemy.orm import Session, aliased
 from sqlalchemy.orm.attributes import flag_modified
 
 from adapters.persistence.sqlite.mappers import (
@@ -51,6 +51,7 @@ from adapters.persistence.sqlite.models import (
 from adapters.persistence.sqlite.models import (
     Relationship as RelationshipORM,
 )
+from adapters.persistence.sqlite.transaction import SessionFactory
 from domain.ontology.entities import (
     AttributeDefinition,
     Class,
@@ -220,7 +221,7 @@ class SQLiteOntologyRepository:
         session_factory: SQLAlchemy sessionmaker for creating isolated sessions
     """
 
-    def __init__(self, session_factory: sessionmaker) -> None:
+    def __init__(self, session_factory: SessionFactory) -> None:
         """
         Initialize the repository with a database session factory.
 
@@ -1787,7 +1788,8 @@ class SQLiteOntologyRepository:
 
         # No autoflush: flush only at the commit below, where an IntegrityError is
         # mapped (an autoflush on the update path's lookup would raise it raw).
-        with self.session_factory() as session, session.no_autoflush:
+        # the 1.4 stubs type no_autoflush as optional
+        with self.session_factory() as session, session.no_autoflush:  # type: ignore[union-attr]
             # Check identifier uniqueness (same session)
             existing = (
                 session.query(OntologyEntity)
