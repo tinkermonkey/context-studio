@@ -163,8 +163,12 @@ def _list(text: str) -> list[str]:
 def _dr_facts(evidence: str) -> dict:
     """The facts in a DR claimEvidence block."""
     pair_block, predicate_block = evidence.split("\n\n")
-    pair = sorted(_PAIR_ROW.match(row).groups() for row in pair_block.splitlines()[1:])
-    rel_id, predicate, meaning, same, reverse = _PREDICATE_LINE.match(predicate_block).groups()
+    pair_rows = [_PAIR_ROW.match(row) for row in pair_block.splitlines()[1:]]
+    assert all(pair_rows), pair_block
+    pair = sorted(row.groups() for row in pair_rows if row)
+    predicate_match = _PREDICATE_LINE.match(predicate_block)
+    assert predicate_match, predicate_block
+    rel_id, predicate, meaning, same, reverse = predicate_match.groups()
     return {
         "pair": pair,
         "predicate": (rel_id, predicate, meaning),

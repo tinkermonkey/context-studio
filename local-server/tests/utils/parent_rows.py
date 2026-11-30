@@ -27,8 +27,8 @@ def create_batch_row(session_source: SessionSource, batch_id: Optional[str] = No
     """
     batch_id = batch_id or str(uuid4())
     now = datetime.now(timezone.utc)
-    owns_session = callable(session_source)
-    session = session_source() if owns_session else session_source
+    owns_session = not isinstance(session_source, Session)
+    session = session_source() if not isinstance(session_source, Session) else session_source
     try:
         session.add(Batch(id=batch_id, status="pending", created_at=now, last_updated=now))
         session.commit()
@@ -50,8 +50,8 @@ def create_batch_run_row(session_source: SessionSource, run_id: Optional[str] = 
         run_id: Id to use; a new UUID when omitted.
     """
     run_id = run_id or str(uuid4())
-    owns_session = callable(session_source)
-    session = session_source() if owns_session else session_source
+    owns_session = not isinstance(session_source, Session)
+    session = session_source() if not isinstance(session_source, Session) else session_source
     try:
         session.execute(
             text(

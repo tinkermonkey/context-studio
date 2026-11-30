@@ -30,7 +30,7 @@ def _element(
     return params
 
 
-ELEMENT = [
+ELEMENT: list[dict[str, Any]] = [
     _element("product.persona", "person"),
     _element("business.businessrole", "person"),
     _element("business.businessactor", "person"),
@@ -69,7 +69,7 @@ ELEMENT = [
     _element("application.applicationprocess", "component"),
 ]
 
-IDENTITY = [{"predicate": "p:references", "target_class": "c4.person"}]
+IDENTITY: list[dict[str, Any]] = [{"predicate": "p:references", "target_class": "c4.person"}]
 
 
 def _contains(source: str, predicate: str, target: str, mode: str) -> dict[str, Any]:
@@ -80,7 +80,7 @@ def _contains(source: str, predicate: str, target: str, mode: str) -> dict[str, 
     }
 
 
-CONTAINMENT = [
+CONTAINMENT: list[dict[str, Any]] = [
     _contains(
         "application.applicationcomponent", "composes", "application.applicationcomponent", "strict"
     ),
@@ -107,7 +107,7 @@ CONTAINMENT = [
     ),
 ]
 
-FOLD = [
+FOLD: list[dict[str, Any]] = [
     {
         "predicate": "p:serves",
         "folded": "source",
@@ -124,7 +124,7 @@ FOLD = [
     ),
 ]
 
-RELATIONSHIP = [
+RELATIONSHIP: list[dict[str, Any]] = [
     *(
         {"predicate": f"p:{p}", "target_relation": USES, "direction": "keep"}
         for p in (
@@ -141,7 +141,7 @@ RELATIONSHIP = [
     {"predicate": "p:serves", "target_relation": USES, "direction": "flip", "label": "uses"},
 ]
 
-DERIVED = [
+DERIVED: list[tuple[str, dict[str, Any]]] = [
     (
         "person-uses-what-realizes-their-feature",
         {

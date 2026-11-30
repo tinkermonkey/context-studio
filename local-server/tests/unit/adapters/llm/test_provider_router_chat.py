@@ -17,6 +17,7 @@ from pathlib import Path
 
 import anthropic
 import httpx
+import httpx2
 import pytest
 
 from adapters.llm.openrouter_chat import OpenRouterChatModel
@@ -172,9 +173,9 @@ class TestRouterStreamChat:
     @pytest.mark.parametrize(
         "error",
         [
-            anthropic.APITimeoutError(request=httpx.Request("POST", "https://api.anthropic.com")),
+            anthropic.APITimeoutError(request=httpx2.Request("POST", "https://api.anthropic.com")),
             anthropic.APIConnectionError(
-                request=httpx.Request("POST", "https://api.anthropic.com")
+                request=httpx2.Request("POST", "https://api.anthropic.com")
             ),
             httpx.ConnectError("no route"),
             httpx.ReadTimeout("slow"),

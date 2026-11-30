@@ -44,6 +44,7 @@ class FakeLLMProvider:
         response_format: Literal["json", "text"] | None = None,
         timeout: float | None = None,
         seed: int | None = None,
+        effort: str | None = None,
     ) -> LLMResponse:
         """
         Request a completion from the fake LLM.
@@ -57,6 +58,7 @@ class FakeLLMProvider:
             response_format: Optional response format
             timeout: Request timeout in seconds
             seed: Optional random seed
+            effort: Optional thinking effort, accepted and ignored
 
         Returns:
             LLMResponse with canned content and token counts

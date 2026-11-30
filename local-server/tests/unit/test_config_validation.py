@@ -268,7 +268,9 @@ class TestChatConfigValidation:
 
     def test_settings_include_chat_section(self) -> None:
         """Settings parses a chat section from config.json data."""
-        settings = Settings(chat={"model": "anthropic/claude-opus-4-7", "max_tool_rounds": 4})
+        settings = Settings.model_validate(
+            {"chat": {"model": "anthropic/claude-opus-4-7", "max_tool_rounds": 4}}
+        )
         assert settings.chat.model == "anthropic/claude-opus-4-7"
         assert settings.chat.max_tool_rounds == 4
 
@@ -309,7 +311,7 @@ class TestCorsOriginsDefault:
         assert config.cors_origins == ["*"]
 
     def test_settings_loaded_from_a_section_without_cors_origins(self) -> None:
-        settings = Settings(server={"host": "127.0.0.1", "port": 8000})
+        settings = Settings.model_validate({"server": {"host": "127.0.0.1", "port": 8000}})
         assert settings.server.cors_origins == ["http://localhost:3100"]
 
     def test_example_config_allows_only_the_vite_dev_origin(self) -> None:
@@ -332,7 +334,12 @@ class TestSourcesConfig:
     def test_private_urls_are_refused_unless_the_config_allows_them(self) -> None:
         assert SourcesConfig().allow_private_urls is False
         assert Settings().sources.allow_private_urls is False
-        assert Settings(sources={"allow_private_urls": True}).sources.allow_private_urls is True
+        assert (
+            Settings.model_validate(
+                {"sources": {"allow_private_urls": True}}
+            ).sources.allow_private_urls
+            is True
+        )
 
     def test_absolute_roots_are_kept_and_home_expands(self) -> None:
         config = SourcesConfig(allowed_roots=["/data/docs", "~/notes"])
@@ -350,7 +357,7 @@ class TestMcpConfig:
         assert Settings().mcp.auth_token == ""
 
     def test_auth_token_is_read_from_the_mcp_section(self) -> None:
-        assert Settings(mcp={"auth_token": "abc"}).mcp.auth_token == "abc"
+        assert Settings.model_validate({"mcp": {"auth_token": "abc"}}).mcp.auth_token == "abc"
 
 
 class TestUrlOrigin:

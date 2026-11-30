@@ -157,9 +157,9 @@ def recorded_mistypes(gold: Gold, recorded: Iterable[tuple[str, str]]) -> dict[s
             by_name.setdefault(name, individual)
     found: dict[str, set[str]] = {}
     for title, class_ref in recorded:
-        individual = by_name.get(name_key(title))
-        if individual is not None and not individual.accepts(class_ref):
-            found.setdefault(individual.key, set()).add(class_ref)
+        matched = by_name.get(name_key(title))
+        if matched is not None and not matched.accepts(class_ref):
+            found.setdefault(matched.key, set()).add(class_ref)
     return found
 
 
@@ -374,6 +374,7 @@ def score_seeded(
         cell.items += 1
         verdict = verdicts.get(item.index)
         answer = verdict.answer if verdict is not None else PreReviewAnswer.KEEP
+        class_ref = (verdict.class_ref if verdict is not None else None) or ""
         if answer is PreReviewAnswer.UNSURE:
             cell.unsure += 1
         if seed.stratum == MERGE:
@@ -386,7 +387,7 @@ def score_seeded(
             continue
         individual = gold_by_key[seed.gold_keys[0]]
         if seed.stratum in (RETYPE_REALISTIC, RETYPE_SAME_LAYER):
-            if answer is PreReviewAnswer.RETYPE and individual.accepts(verdict.class_ref or ""):
+            if answer is PreReviewAnswer.RETYPE and individual.accepts(class_ref):
                 cell.fixed += 1
             elif answer in (PreReviewAnswer.SPLIT, PreReviewAnswer.RETYPE):
                 cell.changed_wrongly += 1
@@ -398,7 +399,7 @@ def score_seeded(
             cell.harmed += 1
             cell.harmed_by[PreReviewQuestion.SPLIT.value] += 1
         elif answer is PreReviewAnswer.RETYPE:
-            if individual.accepts(verdict.class_ref or ""):
+            if individual.accepts(class_ref):
                 cell.neutral += 1
             else:
                 cell.harmed += 1
