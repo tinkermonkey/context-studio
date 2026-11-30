@@ -627,7 +627,7 @@ def record(
         (e.get("incumbent_model") or e.get("model") for e in reversed(entries) if e.get("model")),
         None,
     )
-    if not _clean_text(model):
+    if not isinstance(model, str) or not _clean_text(model):
         raise CampaignRecordError("no `model` in the request, and none in the campaign's entries")
     stop = request.get("stop") or None
 

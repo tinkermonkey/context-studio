@@ -27,7 +27,7 @@ class ComparedProposalResponse(BaseModel):
     proposal_id: str
     status: str = Field(..., description="open, done or reverted")
     origin: Optional[ProposalOriginResponse] = Field(
-        None, description="The pipeline implementation and version that produced it"
+        default=None, description="The pipeline implementation and version that produced it"
     )
 
 
@@ -44,7 +44,7 @@ class ComparedAlternativeResponse(BaseModel):
     kind: Literal["existing"] = "existing"
     entity_id: str
     similarity: Optional[float] = None
-    title: Optional[str] = Field(None, description="Its current title; null if it is gone")
+    title: Optional[str] = Field(default=None, description="Its current title; null if it is gone")
 
 
 class ComparedOperationResponse(BaseModel):
@@ -62,10 +62,10 @@ class ComparedOperationResponse(BaseModel):
     evidence: list[dict[str, Any]] = Field(default_factory=list)
     alternatives: list[ComparedAlternativeResponse] = Field(default_factory=list)
     lacks_passage: bool = Field(
-        False, description="It cites no passage in the source: a person decides it"
+        default=False, description="It cites no passage in the source: a person decides it"
     )
     comparison: Optional[dict[str, Any]] = Field(
-        None,
+        default=None,
         description="Its decision's comparison record, when it was decided comparing: "
         "{with_proposal_id, with_operation_id, verdict, sample, bulk}",
     )
@@ -78,8 +78,12 @@ class PairResponse(BaseModel):
     group: ComparisonGroup
     in_sample: bool = Field(..., description="One of the agreements to check first")
     state: PairState
-    a: Optional[ComparedOperationResponse] = Field(None, description="A's copy; null if none")
-    b: Optional[ComparedOperationResponse] = Field(None, description="B's copy; null if none")
+    a: Optional[ComparedOperationResponse] = Field(
+        default=None, description="A's copy; null if none"
+    )
+    b: Optional[ComparedOperationResponse] = Field(
+        default=None, description="B's copy; null if none"
+    )
 
 
 class SampleResponse(BaseModel):
@@ -121,11 +125,11 @@ class PairDecisionRequest(BaseModel):
     """A decision on one pair, taken once for both proposals."""
 
     a_operation_id: Optional[str] = Field(
-        None,
+        default=None,
         description="A's copy (from the pair). Name both copies; one alone only when the "
         "pair has one, or the other is already decided",
     )
-    b_operation_id: Optional[str] = Field(None, description="B's copy (from the pair)")
+    b_operation_id: Optional[str] = Field(default=None, description="B's copy (from the pair)")
     verdict: Verdict = Field(
         ...,
         description="keep: land A's copy (or the only one given), whose classes the copies "
@@ -133,13 +137,13 @@ class PairDecisionRequest(BaseModel):
         "copy given. The other copy closes as a duplicate of the landed one",
     )
     reason_code: Optional[RejectionReason] = Field(
-        None, description="not_element only: why (other when omitted)"
+        default=None, description="not_element only: why (other when omitted)"
     )
     match_entity_id: Optional[str] = Field(
-        None, description="A near match the landing copy lists, to apply it as instead"
+        default=None, description="A near match the landing copy lists, to apply it as instead"
     )
     review_ms: Optional[int] = Field(
-        None,
+        default=None,
         ge=0,
         le=MAX_REVIEW_MS,
         description="The time spent on the pair, recorded whole on the landed copy's decision",

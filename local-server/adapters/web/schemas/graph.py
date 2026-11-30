@@ -45,7 +45,7 @@ class SPARQLRequest(BaseModel):
         description="SPARQL SELECT query string (max 10000 characters)",
     )
     dataset_id: Optional[str] = Field(
-        None,
+        default=None,
         description="Query the schema plus this dataset's data (all data when omitted)",
     )
 
@@ -222,7 +222,7 @@ class GraphViewTaxonomyResponse(BaseModel):
 
     id: str = Field(..., description="Taxonomy ID")
     title: str = Field(..., description="Taxonomy title")
-    identifier: Optional[str] = Field(None, description="Taxonomy identifier")
+    identifier: Optional[str] = Field(default=None, description="Taxonomy identifier")
 
 
 class GraphViewLayerResponse(BaseModel):
@@ -232,7 +232,7 @@ class GraphViewLayerResponse(BaseModel):
 
     id: str = Field(..., description="Concept scheme ID")
     title: str = Field(..., description="Concept scheme title")
-    identifier: Optional[str] = Field(None, description="Concept scheme identifier")
+    identifier: Optional[str] = Field(default=None, description="Concept scheme identifier")
     taxonomy_id: str = Field(..., description="ID of the taxonomy the concept scheme belongs to")
 
 
@@ -244,13 +244,13 @@ class GraphViewNodeResponse(BaseModel):
     id: str = Field(..., description="Entity ID")
     label: str = Field(..., description="Entity title")
     node_type: Literal["class", "individual"] = Field(..., description="Entity kind")
-    identifier: Optional[str] = Field(None, description="Entity identifier (classes only)")
-    description: Optional[str] = Field(None, description="Entity description")
+    identifier: Optional[str] = Field(default=None, description="Entity identifier (classes only)")
+    description: Optional[str] = Field(default=None, description="Entity description")
     concept_scheme_id: Optional[str] = Field(
-        None,
+        default=None,
         description="Layer (concept scheme) of the node; individuals take it from their first class",
     )
-    taxonomy_id: Optional[str] = Field(None, description="Taxonomy of the node")
+    taxonomy_id: Optional[str] = Field(default=None, description="Taxonomy of the node")
     class_ids: list[str] = Field(
         default_factory=list, description="Classes an individual belongs to (empty for classes)"
     )
@@ -271,8 +271,10 @@ class GraphViewEdgeResponse(BaseModel):
             "instance_of = individual -> class; subclass_of = class -> parent class"
         ),
     )
-    predicate_id: Optional[str] = Field(None, description="Property definition ID, when any")
-    predicate: Optional[str] = Field(None, description="Human-readable predicate label")
+    predicate_id: Optional[str] = Field(
+        default=None, description="Property definition ID, when any"
+    )
+    predicate: Optional[str] = Field(default=None, description="Human-readable predicate label")
 
 
 class GraphViewResponse(BaseModel):

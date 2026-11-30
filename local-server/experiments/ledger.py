@@ -297,10 +297,10 @@ def read_entries(ledger_path: LedgerPaths = None) -> list[dict[str, Any]]:
     """
     if ledger_path is None:
         paths = [LEDGER_PATH]
-    elif isinstance(ledger_path, (list, tuple)):
-        paths = [Path(path) for path in ledger_path]
-    else:
+    elif isinstance(ledger_path, (str, Path)):
         paths = [Path(ledger_path)]
+    else:
+        paths = [Path(path) for path in ledger_path]
     seen: set[str] = set()
     dated: list[tuple[str, int, dict[str, Any]]] = []
     for path in paths:

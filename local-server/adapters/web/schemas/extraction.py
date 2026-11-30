@@ -23,16 +23,16 @@ class SourceSpanSchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     quote: Optional[str] = Field(
-        None,
+        default=None,
         description="The verbatim or matched text from the source, or None if unresolved",
     )
     start: Optional[int] = Field(
-        None,
+        default=None,
         ge=0,
         description="Zero-indexed character position where the span begins, or None if unresolved",
     )
     end: Optional[int] = Field(
-        None,
+        default=None,
         ge=0,
         description=(
             "Zero-indexed character position where the span ends "
@@ -51,13 +51,16 @@ class ExtractedEntitySchema(BaseModel):
     entity_type: str = Field(..., description="Classification of the entity")
     source_layer: int = Field(..., description="Which layer extracted this entity (0-3)")
     confidence: float = Field(..., ge=0.0, le=1.0, description="Confidence score from 0.0 to 1.0")
-    uri: Optional[str] = Field(None, description="Optional URI to external knowledge base")
-    description: Optional[str] = Field(None, description="Optional description of the entity")
+    uri: Optional[str] = Field(default=None, description="Optional URI to external knowledge base")
+    description: Optional[str] = Field(
+        default=None, description="Optional description of the entity"
+    )
     matched_class_id: Optional[str] = Field(
-        None, description="ID of matched ontology class, if any"
+        default=None, description="ID of matched ontology class, if any"
     )
     span: Optional[SourceSpanSchema] = Field(
-        None, description="Optional span with provenance information (quote and character offsets)"
+        default=None,
+        description="Optional span with provenance information (quote and character offsets)",
     )
     properties: dict = Field(default_factory=dict, description="Optional metadata key-value pairs")
 
@@ -72,7 +75,7 @@ class ExtractionLayerResultSchema(BaseModel):
     entities_found: int = Field(..., description="Count of entities extracted by this layer")
     duration_ms: int = Field(..., description="Execution time in milliseconds")
     success: bool = Field(..., description="Whether layer completed successfully")
-    error_message: Optional[str] = Field(None, description="Error message if layer failed")
+    error_message: Optional[str] = Field(default=None, description="Error message if layer failed")
 
 
 class ExtractionResultSchema(BaseModel):
@@ -145,19 +148,19 @@ class RecognitionPreviewHitSchema(BaseModel):
 
     mention_label: str = Field(..., description="The extracted mention's surface text")
     resolved_individual_id: Optional[str] = Field(
-        None,
+        default=None,
         description="ID of the matched existing individual, or None if no match",
     )
     resolved_individual_title: Optional[str] = Field(
-        None,
+        default=None,
         description="Canonical title of the matched individual, or None if no match",
     )
     match_method: Optional[str] = Field(
-        None,
+        default=None,
         description='Match method when resolved: "exact", "vector", or "llm", or None',
     )
     match_score: Optional[float] = Field(
-        None,
+        default=None,
         ge=0.0,
         le=1.0,
         description="Confidence of the match (0.0–1.0), or None if no match",
@@ -193,20 +196,20 @@ class SchemaRecognitionHitSchema(BaseModel):
         "(exact matches only)",
     )
     existing_entity_id: Optional[str] = Field(
-        None,
+        default=None,
         description="ID of the matched class, property definition or relationship, or None",
     )
     existing_entity_title: Optional[str] = Field(
-        None, description="Title of the matched entity, or None"
+        default=None, description="Title of the matched entity, or None"
     )
     match_method: Optional[Literal["exact", "vector"]] = Field(
-        None,
+        default=None,
         description='"exact": same rule apply uses to deduplicate; "vector" (classes '
         "only): advisory — the label is close to an existing class title, but apply "
         "still creates a new class",
     )
     match_score: Optional[float] = Field(
-        None, ge=0.0, le=1.0, description="Similarity of the match (1.0 for exact), or None"
+        default=None, ge=0.0, le=1.0, description="Similarity of the match (1.0 for exact), or None"
     )
 
 

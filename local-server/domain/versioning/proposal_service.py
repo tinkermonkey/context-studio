@@ -5785,11 +5785,7 @@ def _split_carry(
         if chosen is None:
             targets[relationship.id] = list(range(count))
             continue
-        if (
-            isinstance(chosen, str)
-            or not chosen
-            or not all(isinstance(i, int) and not isinstance(i, bool) for i in chosen)
-        ):
+        if not chosen or not all(isinstance(i, int) and not isinstance(i, bool) for i in chosen):
             raise ValueError(
                 f"seq {relationship.seq} must be carried to a non-empty list of part indexes"
             )

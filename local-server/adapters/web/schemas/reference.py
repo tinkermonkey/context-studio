@@ -25,9 +25,9 @@ class ReferenceSearchRequest(BaseModel):
     """Request to search for references across available sources."""
 
     term: str = Field(..., description="Search term", min_length=1)
-    limit: int = Field(10, description="Maximum results per source", ge=1, le=100)
+    limit: int = Field(default=10, description="Maximum results per source", ge=1, le=100)
     sources: Optional[list[str]] = Field(
-        None, description="Specific sources to search (if None, searches all available)"
+        default=None, description="Specific sources to search (if None, searches all available)"
     )
 
 
@@ -35,9 +35,9 @@ class ReferenceRelationsRequest(BaseModel):
     """Request to retrieve relationships for a reference URI."""
 
     uri: str = Field(..., description="Reference URI", min_length=1)
-    limit: int = Field(10, description="Maximum relations to return", ge=1, le=100)
+    limit: int = Field(default=10, description="Maximum relations to return", ge=1, le=100)
     sources: Optional[list[str]] = Field(
-        None, description="Specific sources to query (if None, queries all available)"
+        default=None, description="Specific sources to query (if None, queries all available)"
     )
 
 
@@ -48,8 +48,8 @@ class ReferenceResultSchema(BaseModel):
 
     uri: str = Field(..., description="Unique URI for this resource")
     label: str = Field(..., description="Human-readable label")
-    description: Optional[str] = Field(None, description="Optional description")
-    confidence: float = Field(1.0, ge=0.0, le=1.0, description="Confidence score (0.0-1.0)")
+    description: Optional[str] = Field(default=None, description="Optional description")
+    confidence: float = Field(default=1.0, ge=0.0, le=1.0, description="Confidence score (0.0-1.0)")
     source: str = Field(..., description="Reference source name")
 
 
@@ -61,7 +61,7 @@ class ReferenceRelationSchema(BaseModel):
     subject_uri: str = Field(..., description="Source concept URI")
     predicate: str = Field(..., description="Relationship type")
     object_uri: str = Field(..., description="Target concept URI")
-    weight: Optional[float] = Field(None, description="Optional relationship weight")
+    weight: Optional[float] = Field(default=None, description="Optional relationship weight")
     source: str = Field(..., description="Reference source name")
 
 
@@ -84,7 +84,7 @@ class ReferenceSearchResponseSchema(BaseModel):
         description="Names of sources that failed or were unavailable",
     )
     total_results: int = Field(
-        0,
+        default=0,
         description="Total number of results returned",
     )
 
@@ -108,7 +108,7 @@ class ReferenceRelationsResponseSchema(BaseModel):
         description="Names of sources that failed or were unavailable",
     )
     total_relations: int = Field(
-        0,
+        default=0,
         description="Total number of relations returned",
     )
 
@@ -121,7 +121,7 @@ class ReferenceSourceStatusSchema(BaseModel):
     name: str = Field(..., description="Source name")
     available: bool = Field(..., description="Whether source is currently available")
     last_checked: Optional[str] = Field(
-        None,
+        default=None,
         description="ISO 8601 timestamp of last availability check",
     )
 
@@ -136,7 +136,7 @@ class ReferenceStatusResponseSchema(BaseModel):
         description="Status of each reference source",
     )
     sources_available: int = Field(
-        0,
+        default=0,
         description="Count of available sources",
     )
     timestamp: str = Field(..., description="ISO 8601 timestamp of this status check")
@@ -158,19 +158,23 @@ class GroundingWorkflowCreate(BaseModel):
         default_factory=list,
         description="List of class IDs or names to scope enrichment",
     )
-    description: Optional[str] = Field(None, description="Optional description")
+    description: Optional[str] = Field(default=None, description="Optional description")
 
 
 class GroundingWorkflowUpdate(BaseModel):
     """Request to update an existing grounding workflow."""
 
-    title: Optional[str] = Field(None, description="Human-readable workflow name", min_length=1)
-    source: Optional[str] = Field(None, description="External knowledge source name")
-    class_scope: Optional[list[str]] = Field(
-        None, description="List of class IDs or names to scope enrichment"
+    title: Optional[str] = Field(
+        default=None, description="Human-readable workflow name", min_length=1
     )
-    status: Optional[str] = Field(None, description="Workflow status: active, inactive, error")
-    description: Optional[str] = Field(None, description="Optional description")
+    source: Optional[str] = Field(default=None, description="External knowledge source name")
+    class_scope: Optional[list[str]] = Field(
+        default=None, description="List of class IDs or names to scope enrichment"
+    )
+    status: Optional[str] = Field(
+        default=None, description="Workflow status: active, inactive, error"
+    )
+    description: Optional[str] = Field(default=None, description="Optional description")
 
 
 class GroundingWorkflowResponse(BaseModel):
@@ -180,16 +184,18 @@ class GroundingWorkflowResponse(BaseModel):
 
     id: str = Field(..., description="Workflow UUID")
     title: str = Field(..., description="Human-readable workflow name")
-    description: Optional[str] = Field(None, description="Optional description")
+    description: Optional[str] = Field(default=None, description="Optional description")
     source: str = Field(..., description="External knowledge source name")
     class_scope: list[str] = Field(
         default_factory=list,
         description="List of class IDs or names to scope enrichment",
     )
     status: str = Field(..., description="Workflow status: active, inactive, error")
-    last_run: Optional[str] = Field(None, description="ISO 8601 timestamp of most recent run")
+    last_run: Optional[str] = Field(
+        default=None, description="ISO 8601 timestamp of most recent run"
+    )
     last_run_record_count: Optional[int] = Field(
-        None, description="Record count from most recent run"
+        default=None, description="Record count from most recent run"
     )
 
 
@@ -201,6 +207,8 @@ class WorkflowRunResponse(BaseModel):
     id: str = Field(..., description="Run UUID")
     workflow_id: str = Field(..., description="Parent workflow UUID")
     status: str = Field(..., description="Run status: running, success, failed")
-    record_count: int = Field(0, description="Number of records processed")
+    record_count: int = Field(default=0, description="Number of records processed")
     timestamp: str = Field(..., description="ISO 8601 timestamp when run was initiated")
-    error_message: Optional[str] = Field(None, description="Error message if status is failed")
+    error_message: Optional[str] = Field(
+        default=None, description="Error message if status is failed"
+    )

@@ -16,7 +16,7 @@ from domain.versioning.claims import (
     Validity,
 )
 
-SCORE = Field(None, ge=0, le=3, description="0 to 3")
+SCORE = Field(default=None, ge=0, le=3, description="0 to 3")
 
 
 class ClaimInput(BaseModel):
@@ -26,9 +26,9 @@ class ClaimInput(BaseModel):
     text: str = Field(..., min_length=1, description="The claim, in a sentence or two")
     note_ref: str = Field(..., min_length=1, max_length=255, description="The note it came from")
     note_source: NoteSource = Field(..., description="maintainer or reviewer")
-    note_text: Optional[str] = Field(None, description="The note's full text")
-    subject_id: Optional[str] = Field(None, description="The entity the note was about")
-    category_hint: Optional[str] = Field(None, max_length=100)
+    note_text: Optional[str] = Field(default=None, description="The note's full text")
+    subject_id: Optional[str] = Field(default=None, description="The entity the note was about")
+    category_hint: Optional[str] = Field(default=None, max_length=100)
     affected_ids: list[str] = Field(
         default_factory=list,
         description="Entities the claim names; ids that match none move to unresolved_refs",
@@ -53,10 +53,10 @@ class ClaimTriageSchema(BaseModel):
     validity_probabilities: dict[str, float] = Field(default_factory=dict)
     category: Optional[str] = None
     category_probabilities: dict[str, float] = Field(default_factory=dict)
-    severity: Optional[int] = Field(None, description="0 cosmetic to 3 blocking")
-    fix_scope: Optional[int] = Field(None, description="0 wording to 3 roadmap")
+    severity: Optional[int] = Field(default=None, description="0 cosmetic to 3 blocking")
+    fix_scope: Optional[int] = Field(default=None, description="0 wording to 3 roadmap")
     addressed_by_proposal: Optional[float] = Field(
-        None, description="Probability the pending definition already resolves it"
+        default=None, description="Probability the pending definition already resolves it"
     )
     model: str
     calibrated: bool
@@ -74,7 +74,7 @@ class ClaimVerdictRequest(BaseModel):
     """A person's verdict on a claim."""
 
     validity: Validity
-    category: Optional[str] = Field(None, max_length=100)
+    category: Optional[str] = Field(default=None, max_length=100)
     severity: Optional[int] = SCORE
     fix_scope: Optional[int] = SCORE
     rationale: str = ""

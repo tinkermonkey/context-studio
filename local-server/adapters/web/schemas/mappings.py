@@ -10,8 +10,10 @@ class MappingTaxonomySchema(BaseModel):
     """One side of a mapping."""
 
     id: str = Field(..., description="The taxonomy's id")
-    identifier: Optional[str] = Field(None, description="Its identifier (None if it is gone)")
-    title: Optional[str] = Field(None, description="Its title (None if it is gone)")
+    identifier: Optional[str] = Field(
+        default=None, description="Its identifier (None if it is gone)"
+    )
+    title: Optional[str] = Field(default=None, description="Its title (None if it is gone)")
 
 
 class RuleReferenceResponse(BaseModel):
@@ -26,8 +28,8 @@ class RuleReferenceResponse(BaseModel):
     values: list[str] = Field(
         default_factory=list, description="For a guard's attribute, the values the guard uses"
     )
-    identifier: Optional[str] = Field(None, description="Its identifier")
-    title: Optional[str] = Field(None, description="Its title")
+    identifier: Optional[str] = Field(default=None, description="Its identifier")
+    title: Optional[str] = Field(default=None, description="Its title")
     found: bool = Field(..., description="The entity still exists")
 
 
@@ -43,7 +45,7 @@ class MappingRuleResponse(BaseModel):
     description: Optional[str] = None
     params: dict[str, Any] = Field(..., description="What the rule says, by kind")
     curation: Optional[dict[str, Any]] = Field(
-        None, description="Who made it and how sure they are (SSSOM's fields that are set)"
+        default=None, description="Who made it and how sure they are (SSSOM's fields that are set)"
     )
     references: list[RuleReferenceResponse] = Field(..., description="The entities it names")
     last_modified: datetime
