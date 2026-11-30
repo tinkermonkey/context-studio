@@ -37,6 +37,15 @@ class FakeChangeProposalRepository:
         found = self._proposals.get(proposal_id)
         return copy.deepcopy(found) if found else None
 
+    def get_many(
+        self, proposal_ids: Sequence[str], with_operations: bool = True
+    ) -> dict[str, ChangeProposal]:
+        found = {i: copy.deepcopy(self._proposals[i]) for i in proposal_ids if i in self._proposals}
+        if not with_operations:
+            for proposal in found.values():
+                proposal.operations = []
+        return found
+
     def list_proposals(
         self,
         filters: ProposalFilter,
@@ -112,6 +121,9 @@ class FakeChangeProposalRepository:
             for link in self.links
             if proposal_id in (link.source_proposal_id, link.target_proposal_id)
         ]
+
+    def links_of_many(self, proposal_ids: Sequence[str]) -> dict[str, list[ProposalLink]]:
+        return {i: self.links_of(i) for i in proposal_ids}
 
     def save_operations(
         self,

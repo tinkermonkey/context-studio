@@ -153,6 +153,8 @@ python scripts/run_migrations.py operations upgrade head
 python scripts/run_migrations.py all upgrade head
 ```
 
+`tests/integration/test_migrations_match_models.py` migrates empty databases to head and fails when autogenerate would find a difference, so a model change without its migration fails CI.
+
 **Never write migration SQL by hand.** Always use autogenerate. The `--version-path` flag is required when using multiple `version_locations` to specify which directory receives the generated migration script.
 
 ### Code Structure
@@ -211,14 +213,15 @@ All Python work — virtual environment, dependency installation, running the se
 cd local-server
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt -r requirements-dev.txt
 python app.py
 ```
 
 - The `.venv` directory lives at `local-server/.venv` and is gitignored
+- `requirements-dev.txt` holds `pytest`, `pytest-asyncio` and `black`; the tests need it
 - Server logs are at `local-server/logs/context_studio.log`
 
-**From a git worktree**, don't hand-link the venv, copy databases or edit config. Run a QA instance of the branch with `./dev.sh --worktree --from-workspace` from the worktree root. It prints the UI and API URLs (ports 8000+N and 3100+N; pick N with `--port-offset N`). After a back-end change run `./dev.sh --worktree --restart-backend`, and when done with the instance `./dev.sh --worktree --stop`, which removes the database copies and the generated config but keeps the venv, `.env` and `node_modules` links, so tests still run. `./dev.sh --worktree --teardown` also removes the links; use it when the worktree is finished. `./dev.sh --worktree --setup` only links the venv, `.env` and `node_modules`, which is enough for the tests and the E2E harness. The command refuses to run in the main checkout and only reads the workspace databases. See the README's "A QA instance from a git worktree".
+**From a git worktree**, don't hand-link the venv, copy databases or edit config. Run a QA instance of the branch with `./dev.sh --worktree --from-workspace` from the worktree root. It prints the UI and API URLs (ports 8000+N and 3100+N; pick N with `--port-offset N`). After a back-end change run `./dev.sh --worktree --restart-backend`, and when done with the instance `./dev.sh --worktree --stop`, which removes the database copies and the generated config but keeps the venv, `.env` and `node_modules` links, so tests still run. `./dev.sh --worktree --teardown` also removes the links; use it when the worktree is finished. `./dev.sh --worktree --setup` only links the venv, `.env` and `node_modules` (when the main checkout has no venv it creates one and installs both requirements files), which is enough for the tests and the E2E harness. The command refuses to run in the main checkout and only reads the workspace databases. See the README's "A QA instance from a git worktree".
 
 ### Dependency Rule
 

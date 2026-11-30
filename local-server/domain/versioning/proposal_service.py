@@ -4773,6 +4773,16 @@ class ProposalService:
         """Every link from or to the proposal (supersedes, reverses), oldest first."""
         return self._proposals.links_of(proposal_id)
 
+    def links_of_many(self, proposal_ids: Sequence[str]) -> dict[str, list[ProposalLink]]:
+        """Each proposal's links, as links_of reads them, in one read."""
+        return self._proposals.links_of_many(proposal_ids)
+
+    def get_many(
+        self, proposal_ids: Sequence[str], with_operations: bool = True
+    ) -> dict[str, ChangeProposal]:
+        """The proposals that exist, by id, in one read (operations left out when asked)."""
+        return self._proposals.get_many(proposal_ids, with_operations)
+
     def _duplicates_of(self, proposal: ChangeProposal) -> dict[str, list[str]]:
         """
         Other proposals' operations closed as duplicates of what this one landed

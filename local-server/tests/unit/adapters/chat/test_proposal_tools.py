@@ -156,6 +156,9 @@ class FakeProposalService:
     def links_of(self, proposal_id):
         return []
 
+    def links_of_many(self, proposal_ids):
+        return {i: [] for i in proposal_ids}
+
     def list_proposals(
         self, taxonomy_id=None, status=None, source=None, limit=50, offset=0, landed=None
     ):

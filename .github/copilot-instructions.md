@@ -95,7 +95,7 @@ All databases use SQLite with the SQLiteVector extension for embedding storage a
 
 - Set up a Python virtual environment: `python -m venv .venv`
 - Activate the environment: `source .venv/bin/activate`
-- Install dependencies: `pip install -r requirements.txt`
+- Install dependencies: `pip install -r requirements.txt -r requirements-dev.txt`
 - Run the server: `python app.py`
 - Server logs are available at `./logs/context_studio.log`
 

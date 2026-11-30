@@ -121,6 +121,12 @@ class ChangeProposalRepository(Protocol):
         """Return the proposal with its operations in seq order, or None."""
         ...
 
+    def get_many(
+        self, proposal_ids: Sequence[str], with_operations: bool = True
+    ) -> dict[str, ChangeProposal]:
+        """Each of these proposals that exists, by id, in one read; operations left out when asked."""
+        ...
+
     def list_proposals(
         self,
         filters: ProposalFilter,
@@ -175,6 +181,10 @@ class ChangeProposalRepository(Protocol):
 
     def links_of(self, proposal_id: str) -> list[ProposalLink]:
         """Every link from or to the proposal, oldest first."""
+        ...
+
+    def links_of_many(self, proposal_ids: Sequence[str]) -> dict[str, list[ProposalLink]]:
+        """Every link from or to each of these proposals, oldest first, in one read (none: empty list)."""
         ...
 
     def save_operations(

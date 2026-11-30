@@ -392,6 +392,33 @@ def test_links_are_read_from_either_end_and_recorded_once(repo):
     assert repo.links_of("p-none") == []
 
 
+def test_links_of_many_reads_each_proposals_links_as_links_of_does(repo):
+    """#1746: a page's links in one read."""
+    for proposal_id in ("a", "b", "c"):
+        repo.create(_proposal(proposal_id))
+    repo.add_link(ProposalLink("b", ProposalLinkKind.SUPERSEDES, "a", NOW))
+    repo.add_link(ProposalLink("c", ProposalLinkKind.REVERSES, "b", NOW))
+
+    many = repo.links_of_many(["a", "b", "p-none"])
+
+    assert many == {"a": repo.links_of("a"), "b": repo.links_of("b"), "p-none": []}
+    assert len(many["b"]) == 2
+    assert repo.links_of_many([]) == {}
+
+
+def test_get_many_reads_the_existing_proposals_with_or_without_operations(repo):
+    repo.create(_proposal("a"))
+    repo.create(_proposal("b"))
+
+    full = repo.get_many(["a", "b", "p-none"])
+    bare = repo.get_many(["a"], with_operations=False)
+
+    assert set(full) == {"a", "b"}
+    assert full["a"] == repo.get("a")
+    assert bare["a"].operations == []
+    assert repo.get_many([]) == {}
+
+
 def test_amend_operations_rewrites_what_an_amendment_changes(repo):
     """#1624: fields, base, scope, status and the amendment history, by id."""
     created = repo.create(_proposal())

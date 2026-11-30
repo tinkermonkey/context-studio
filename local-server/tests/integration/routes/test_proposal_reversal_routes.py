@@ -18,6 +18,7 @@ from pathlib import Path
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from sqlalchemy import event
 from sqlalchemy.orm import sessionmaker
 
 from adapters.events.in_process import InProcessEventPublisher
@@ -281,6 +282,66 @@ class TestOneOpenReversal:
             original["id"]: [("reversed_by", "open")],
             reversal["id"]: [("reverses", "done")],
         }
+
+
+class TestTheSummaryListsLinkReads:
+    """#1746: a page's links cost a fixed number of queries, whatever its length."""
+
+    @staticmethod
+    def _reversed_pairs(client, graph, ontology, count, first=0):
+        for n in range(first, first + count):
+            room = ontology.create_class(graph["vocab"], f"Room {n}", description="A room")
+            original = _landed(client, graph, _describe(room.id, f"Where people sit {n}"))
+            _reverse(client, original["id"])
+
+    @staticmethod
+    def _summary_queries(client, session_factory):
+        statements = []
+
+        def record(conn, cursor, statement, parameters, context, executemany):
+            statements.append(statement)
+
+        engine = session_factory.kw["bind"]
+        event.listen(engine, "before_cursor_execute", record)
+        try:
+            response = client.get("/api/proposals", params={"fields": "summary", "limit": 500})
+        finally:
+            event.remove(engine, "before_cursor_execute", record)
+        assert response.status_code == 200
+        return response.json()["items"], len(statements)
+
+    def test_the_query_count_does_not_grow_with_the_page(
+        self, client, graph, ontology, session_factory
+    ):
+        self._reversed_pairs(client, graph, ontology, 2)
+        small_items, small = self._summary_queries(client, session_factory)
+        self._reversed_pairs(client, graph, ontology, 4, first=2)
+        large_items, large = self._summary_queries(client, session_factory)
+
+        assert (len(small_items), len(large_items)) == (4, 12)
+        assert large == small
+
+    def test_the_links_match_the_single_proposals_links(self, client, graph, ontology):
+        original = _landed(
+            client,
+            graph,
+            _describe(graph["room"], "Where people sit", seq=1),
+            _describe(graph["hall"], "Where people walk", seq=2),
+        )
+        reversal = _reverse(client, original["id"]).json()
+        first, second = (o["id"] for o in reversal["operations"])
+        url = f"/api/proposals/{reversal['id']}"
+        client.post(f"{url}/apply", json={"operation_ids": [first]})
+        client.post(f"{url}/reject", json={"operation_ids": [second], "reason_code": "other"})
+        client.put(f"{url}/landed", json={"commit": "def456"})
+
+        items = client.get("/api/proposals", params={"fields": "summary"}).json()["items"]
+
+        assert {p["id"] for p in items} == {original["id"], reversal["id"]}
+        for item in items:
+            assert item["links"] == client.get(f"/api/proposals/{item['id']}").json()["links"]
+        [link] = next(p for p in items if p["id"] == original["id"])["links"]
+        assert (link["operations_applied"], link["operations_total"]) == (1, 2)
 
 
 class TestMarkingTheOriginalReversed:
