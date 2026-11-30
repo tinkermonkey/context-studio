@@ -485,7 +485,7 @@ class ExtractSourceTool(_SourceTool):
             "next": (
                 "Poll get_run with each run_id until it has a proposal_id, then read it with"
                 " get_proposal. A run that completes with none proposed nothing; its"
-                " no_proposal_reason says why. " + _REVIEW
+                " no_proposal_reason says why. Tell the person any warnings. " + _REVIEW
             ),
         }
         return ToolOutcome(
