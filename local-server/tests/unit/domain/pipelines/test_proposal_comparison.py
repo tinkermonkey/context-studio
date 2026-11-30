@@ -512,6 +512,7 @@ class TestVerdicts:
             ("a_class", "ab", {"reason_code": RejectionReason.OTHER}, "only for not_element"),
             ("b_class", "ab", {"match_entity_id": "nope"}, "not a near match"),
             ("not_element", "ab", {"match_entity_id": "nope"}, "only for an element"),
+            ("not_element", "ab", {"reason_code": RejectionReason.SPLIT}, "Only a split"),
             ("keep", "", {}, "Name the A or the B"),
         ],
     )

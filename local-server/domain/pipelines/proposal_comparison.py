@@ -500,6 +500,10 @@ class ProposalComparisonService:
         verdict = Verdict(decision.verdict)
         if decision.reason_code is not None and verdict is not Verdict.NOT_ELEMENT:
             raise InvalidPairDecisionError("A reason_code is only for not_element")
+        if decision.reason_code is not None and (
+            RejectionReason(decision.reason_code) is RejectionReason.SPLIT
+        ):
+            raise InvalidPairDecisionError("Only a split rejects with reason_code split")
         if verdict in (Verdict.A_CLASS, Verdict.B_CLASS) and (a is None or b is None):
             raise InvalidPairDecisionError(f"{verdict.value} needs both operations")
         if verdict is Verdict.KEEP and a is not None and b is not None:

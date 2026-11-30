@@ -4239,6 +4239,7 @@ class ProposalService:
             made = {o.id for o in split}
             made |= {r.id for o in split for r in _carried_by_split(proposal, o)}
             unsplit = [o for o in proposal.operations if o.split_from in made]
+            _check_unsplit(proposal, unsplit)
             gone = _with_dependents(proposal, unsplit) if unsplit else []
             reopened = _with_dependents(proposal, chosen)
             gone_ids = {o.id for o in gone}
@@ -5787,6 +5788,32 @@ def _carried_by_split(
         and o.reason_code is RejectionReason.SPLIT
         and any(o.fields.get(end) == named for end in _ENDS)
     ]
+
+
+def _check_unsplit(proposal: ChangeProposal, unsplit: Sequence[ProposedOperation]) -> None:
+    """
+    Refuse to undo a split while what it made was split again, or is still
+    named by "$ref" by an undecided operation it didn't make (#1679).
+
+    Raises:
+        ChangeProposalStateError: If so
+    """
+    ids = {o.id for o in unsplit}
+    sources = {o.split_from for o in proposal.operations if o.split_from}
+    resplit = sorted(o.seq for o in unsplit if o.id in sources)
+    if resplit:
+        raise ChangeProposalStateError(
+            f"seq {resplit} were split again since; undo that split first"
+        )
+    users = sorted(
+        o.seq
+        for o in proposal.operations
+        if o.id not in ids and not o.decided and any(u.ref and _uses_ref(o, u.ref) for u in unsplit)
+    )
+    if users:
+        raise ChangeProposalStateError(
+            f"seq {users} use the parts of the split; decide or remove them first"
+        )
 
 
 def _free_ref(stem: str, used: set[str]) -> str:

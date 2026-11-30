@@ -339,3 +339,37 @@ class TestUndoSplit:
         assert after[5].status is OperationStatus.PENDING
         assert after[6].status is OperationStatus.APPLIED
         assert after[1].reason_code is RejectionReason.SPLIT
+
+    def test_a_split_whose_part_was_split_again_cant_be_undone(self, service, graph, source):
+        proposal = extracted(service, graph, source)
+        result = split(service, proposal)
+        service.reopen(result.id, [by_seq(result)[5].id])
+        service.split(result.id, by_seq(result)[5].id, ["Snug", "Nook"])
+
+        with pytest.raises(ChangeProposalStateError, match="split again"):
+            service.reopen(result.id, [by_seq(result)[1].id])
+
+    def test_a_split_whose_part_an_undecided_operation_names_cant_be_undone(
+        self, service, graph, source
+    ):
+        proposal = extracted(service, graph, source)
+        result = split(service, proposal)
+        part = by_seq(result)[5]
+        service.amend(
+            result.id,
+            add=[
+                OperationDraft(
+                    seq=11,
+                    op=T.CREATE,
+                    kind=K.RELATIONSHIP,
+                    fields={
+                        "property_definition_id": graph["near"],
+                        "source_id": f"${part.ref}",
+                        "target_id": graph["den"],
+                    },
+                )
+            ],
+        )
+
+        with pytest.raises(ChangeProposalStateError, match="use the parts"):
+            service.reopen(result.id, [by_seq(result)[1].id])
