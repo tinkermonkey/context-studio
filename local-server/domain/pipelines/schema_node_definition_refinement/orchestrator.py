@@ -310,10 +310,12 @@ class DefinitionRefinementOrchestrator(PipelineOrchestrator):
         if isinstance(neighborhood, PropertyNeighborhood):
             context_parts = _property_context(neighborhood, current_definition)
             node_kind = "property"
+            node_label = neighborhood.property_label
             node_kind_detail = "property (a relationship type between classes)"
         else:
             context_parts = _class_context(neighborhood, current_definition)
             node_kind = "class"
+            node_label = neighborhood.class_label
             node_kind_detail = "schema class"
 
         if groundings:
@@ -376,14 +378,14 @@ class DefinitionRefinementOrchestrator(PipelineOrchestrator):
         except (json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
             error_type = "parse" if isinstance(exc, json.JSONDecodeError) else "structure"
             _logger.error(
-                f"Failed to {error_type} LLM response for node {neighborhood.class_label}: {exc}",
+                f"Failed to {error_type} LLM response for node {node_label}: {exc}",
                 exc_info=True,
             )
-            sanitized_msg = f"LLM response validation failed for {neighborhood.class_label}"
+            sanitized_msg = f"LLM response validation failed for {node_label}"
             raise PipelineExecutionError(sanitized_msg) from exc
         except Exception as exc:
             _logger.error(
-                f"Unexpected error parsing LLM response for node {neighborhood.class_label}: {exc}",
+                f"Unexpected error parsing LLM response for node {node_label}: {exc}",
                 exc_info=True,
             )
             raise

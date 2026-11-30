@@ -465,7 +465,7 @@ def edge_value_problem(definition: "AttributeDefinition", value: Any) -> str | N
         datatype in ("integer", "number") and isinstance(value, bool)
     ):
         return f"is {datatype}, so {value!r} doesn't fit"
-    if datatype == "date" and not _ISO_DATE.fullmatch(value):
+    if datatype == "date" and not _ISO_DATE.fullmatch(str(value)):
         return f"is a date (YYYY-MM-DD), so {value!r} doesn't fit"
     allowed = definition.allowed_values
     text = value if isinstance(value, str) else json.dumps(value)

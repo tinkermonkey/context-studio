@@ -1328,7 +1328,7 @@ class BundleExporter:
                     {"identifier": s.identifier, "title": s.title, "description": s.description}
                     for s in schemes
                 ),
-                key=lambda s: s["identifier"],
+                key=lambda s: s["identifier"] or "",
             ),
             "predicates": [_predicate(p, source) for p in self._repo.list_predicates(taxonomy_id)],
             "classes": sorted(
@@ -1559,7 +1559,7 @@ def _property(
     class_keys: dict[str, str],
     edge_attributes: list[AttributeDefinition],
 ) -> dict[str, Any]:
-    spec = {
+    spec: dict[str, Any] = {
         "identifier": prop.identifier,
         "title": prop.title,
         "description": prop.description,

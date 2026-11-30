@@ -80,7 +80,7 @@ class ClaimStateRenderer:
             subject,
             named_class_ids=[c.id for c in named.classes if c.id != subject],
             relationship_type_ids=[p.id for p in named.properties],
-            attributes=[(a.class_id, a.identifier) for a in named.attributes],
+            attributes=[(a.class_id, a.identifier) for a in named.attributes if a.class_id],
             policy=policy,
         ).text
 
@@ -123,7 +123,7 @@ class ClaimStateRenderer:
         if (prop := repo.get_property_definition(entity_id)) is not None:
             return prop.identifier or prop.title
         if (attribute := repo.get_attribute_definition(entity_id)) is not None:
-            owner = repo.get_class(attribute.class_id)
+            owner = repo.get_class(attribute.class_id) if attribute.class_id else None
             return f"{(owner.identifier or owner.title) if owner else '?'}.{attribute.identifier}"
         if (scheme := repo.get_concept_scheme(entity_id)) is not None:
             return scheme.identifier or scheme.title

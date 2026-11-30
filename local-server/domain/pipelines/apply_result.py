@@ -22,6 +22,9 @@ SkipReason = Literal[
 ]
 
 
+MergeSource = Literal["decision", "recognition", "existing_title"]
+
+
 @dataclass(frozen=True)
 class MergedMention:
     """
@@ -38,7 +41,7 @@ class MergedMention:
 
     mention_label: str
     individual_id: str
-    source: Literal["decision", "recognition", "existing_title"]
+    source: MergeSource
 
 
 @dataclass

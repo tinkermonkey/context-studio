@@ -308,7 +308,7 @@ def _judge(section: str, heading_title: str | None) -> str | None | bool:
     hits = {topic: len(pattern.findall(lowered)) for topic, pattern in _TERMS.items()}
     first = _first_line(section)
     titles = [heading_title or "", first if _heading_like(first) else ""]
-    headed = {_heading_topic(title) for title in titles if title} - {None}
+    headed = {topic for title in titles if title if (topic := _heading_topic(title)) is not None}
     for topic in headed:
         hits[topic] += HEADING_HITS
     for topic in sorted(hits, key=lambda topic: hits[topic], reverse=True):

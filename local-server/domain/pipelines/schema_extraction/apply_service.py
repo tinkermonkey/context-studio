@@ -344,12 +344,12 @@ class SchemaExtractionApplyService:
             if candidate.get("kind") != "attribute":
                 continue
             label = (candidate.get("label") or "").strip()
-            identifier = attribute_identifier(label)
+            attr_identifier = attribute_identifier(label)
             if not _is_selected(candidate_id, candidate.get("confidence", 0.0)):
                 result.attributes_skipped += 1
                 result.skip(candidate_id, unselected_reason)
                 continue
-            if not identifier:
+            if not attr_identifier:
                 result.attributes_skipped += 1
                 result.skip(candidate_id, "invalid")
                 continue
@@ -359,7 +359,7 @@ class SchemaExtractionApplyService:
                 result.skip(candidate_id, "no_class")
                 continue
             if any(
-                a.identifier == identifier
+                a.identifier == attr_identifier
                 for a in self._repo.list_attribute_definitions(class_id=class_id, limit=None)
             ):
                 result.attributes_skipped += 1
@@ -367,7 +367,7 @@ class SchemaExtractionApplyService:
                 continue
             new_attribute = self._ontology_service.create_attribute_definition(
                 class_id=class_id,
-                identifier=identifier,
+                identifier=attr_identifier,
                 title=label,
                 datatype=attribute_datatype(candidate),
                 description=attribute_description(candidate),
@@ -464,6 +464,8 @@ class SchemaExtractionApplyService:
                 result.relationships_skipped += 1
                 result.skip(candidate_id, unresolved)
                 continue
+            # Unresolved is None only when both ends and the predicate resolved.
+            assert src_id and tgt_id and prop_def
 
             existing_rels = self._repo.list_relationships(
                 source_id=src_id,

@@ -368,10 +368,10 @@ class EvidencePackBuilder:
             property_id=prop.id,
             identifier=prop.identifier,
             domain_class_id=prop.domain_class_id or "",
-            domain_label=_label(classes[prop.domain_class_id]),
+            domain_label=_label(classes[prop.domain_class_id or ""]),
             predicate=predicate,
             range_class_id=prop.range_class_id or "",
-            range_label=_label(classes[prop.range_class_id]),
+            range_label=_label(classes[prop.range_class_id or ""]),
             meaning=_clip(meaning),
         )
 

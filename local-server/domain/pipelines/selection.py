@@ -215,7 +215,7 @@ class PipelineResolver:
             if latest.config.get("enabled") is not False
         ]
         named = bool(configuration_ref)
-        if not named:
+        if not configuration_ref:
             configuration_ref = self._configurations.default_configuration(
                 pipeline_type, implementation_id
             )

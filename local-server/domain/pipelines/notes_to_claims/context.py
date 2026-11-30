@@ -74,7 +74,7 @@ class NoteContextRenderer:
         if isinstance(subject, Class):
             return self._class_context(subject)
         if isinstance(subject, AttributeDefinition):
-            owner = self._repo.get_class(subject.class_id)
+            owner = self._repo.get_class(subject.class_id) if subject.class_id else None
             return self._class_context(owner) if owner else "(the attribute's class is gone)"
         if isinstance(subject, PropertyDefinition):
             return self._property_context(subject)

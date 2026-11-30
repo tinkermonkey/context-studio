@@ -384,7 +384,8 @@ def _enrichment(cls: Class, content: str, siblings: list[Class]) -> _Enrichment:
     if not isinstance(answer, dict):
         raise PipelineExecutionError("the answer is not a JSON object")
     by_label = {_label(s): s.id for s in siblings} | {s.id: s.id for s in siblings}
-    distinguish, dropped = [], []
+    distinguish: list[dict[str, Any]] = []
+    dropped: list[str] = []
     for entry in answer.get("distinguish_from") or []:
         if not isinstance(entry, dict):
             continue
