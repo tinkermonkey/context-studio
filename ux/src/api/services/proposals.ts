@@ -12,6 +12,8 @@ export type ChangeProposalRejectRequest = components["schemas"]["ChangeProposalR
 export type ChangeProposalReopenRequest = components["schemas"]["ChangeProposalReopenRequest"];
 /** An individual the extraction missed, as the reviewer found it in the proposal's source. */
 export type AddIndividualRequest = components["schemas"]["AddIndividualRequest"];
+/** An individual create that names several things, split into one per part. */
+export type SplitIndividualRequest = components["schemas"]["SplitIndividualRequest"];
 /** What a reviewer notes for benchmark gold on a decision: the tier, and also defensible classes. */
 export type ReviewAnnotation = components["schemas"]["ReviewAnnotationRequest"];
 /** Why a reviewer rejected an operation, as a code (sent with a reject, kept on the operation). */
@@ -163,6 +165,17 @@ class ProposalsService extends BaseService {
    */
   async addIndividual(id: string, data: AddIndividualRequest): Promise<ChangeProposal> {
     return this.post<ChangeProposal>(`/api/proposals/${id}/operations`, data);
+  }
+
+  /**
+   * Split an individual create into one individual per part: the parts are
+   * applied, the element rejected as split, and its undecided relationships
+   * carried over to the parts as pending copies. 422 (detail.errors with a code,
+   * or a message) when a part or the carry is invalid; 409 when the proposal
+   * takes no additions or the element is decided.
+   */
+  async splitIndividual(id: string, data: SplitIndividualRequest): Promise<ChangeProposal> {
+    return this.post<ChangeProposal>(`/api/proposals/${id}/split`, data);
   }
 
   async revertProposal(id: string): Promise<ChangeProposalRevertResponse> {

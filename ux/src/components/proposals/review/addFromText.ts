@@ -148,3 +148,25 @@ export function addErrorMessage(
   }
   return error instanceof Error ? error.message : "The element couldn't be added.";
 }
+
+/**
+ * What a refused split says beside its form: a taken title as "<title> already
+ * exists in this dataset", otherwise the server's message, or the error's own.
+ */
+export function splitErrorMessage(error: unknown): string {
+  if (isTimeout(error)) {
+    return "The server is taking longer than expected. The proposal was refreshed: check whether the element was split before splitting it again.";
+  }
+  if (error instanceof ApiError) {
+    const errors = (error.body as { errors?: ValidationError[] } | undefined)?.errors ?? [];
+    const first = errors[0];
+    if (first?.code === "duplicate_title") {
+      const title = /titled '([^']*)'/.exec(first.message ?? "")?.[1];
+      return title
+        ? `${title} already exists in this dataset.`
+        : "A part's title already exists in this dataset.";
+    }
+    return first?.message || error.detail;
+  }
+  return error instanceof Error ? error.message : "The element couldn't be split.";
+}

@@ -31,6 +31,7 @@ import type {
   ChangeProposalApplyRequest,
   ChangeProposalRejectRequest,
   ProposedOperation,
+  SplitIndividualRequest,
 } from "@/api/services/proposals";
 import type { Source, SourceText } from "@/api/services/sources";
 import { useToasts } from "@/components/ui/Toast";
@@ -2375,5 +2376,138 @@ describe("comparing with another pipeline", () => {
     );
     await renderPage({ onCompare: vi.fn() });
     expect(screen.queryByTestId("proposal-compare")).not.toBeInTheDocument();
+  });
+});
+
+describe("splitting an element (#1679)", () => {
+  let splits: SplitIndividualRequest[];
+  /** A 422 the next split answers with. */
+  let refuseSplit: { code: string; message: string } | undefined;
+
+  beforeEach(() => {
+    splits = [];
+    refuseSplit = undefined;
+    server.use(
+      http.post("*/api/proposals/:id/split", async ({ request }) => {
+        const body = (await request.json()) as SplitIndividualRequest;
+        splits.push(body);
+        if (refuseSplit) {
+          return HttpResponse.json(
+            { detail: { message: "Invalid", errors: [{ seq: 6, ...refuseSplit }] } },
+            { status: 422 },
+          );
+        }
+        const element = proposal.operations.find((o) => o.id === body.operation_id)!;
+        Object.assign(element, { status: "rejected", reason_code: "split" });
+        body.parts.forEach((title, i) =>
+          proposal.operations.push(
+            individual(`op-part-${i + 1}`, title, "cls-capability", "Edit Check", {
+              seq: 6 + i,
+              status: "applied",
+              added_by_reviewer: true,
+              split_from: element.id,
+              result_entity_id: `ind-part-${i + 1}`,
+            }),
+          ),
+        );
+        return HttpResponse.json(proposal, { status: 201 });
+      }),
+    );
+  });
+
+  async function openSplit(user: ReturnType<typeof userEvent.setup>) {
+    await user.click(screen.getByTestId("review-row-op-edit"));
+    const block = screen.getByTestId("review-split");
+    expect(block).toHaveClass("review-block");
+    await user.click(within(block).getByTestId("review-split-open"));
+    return screen.getByTestId("review-split-form");
+  }
+
+  it("splits into parts from the title, the relationship going to the part picked", async () => {
+    const user = await renderPage();
+    const form = await openSplit(user);
+    expect(form).toHaveClass("review-split");
+    expect(form).toHaveAttribute("aria-label", "Split into parts");
+    // The title doesn't cut, so it starts as the first part, with an empty second.
+    expect(screen.getByTestId("review-split-part-1")).toHaveValue("Edit Check");
+    expect(screen.getByTestId("review-split-part-1")).toHaveFocus();
+    await user.type(screen.getByTestId("review-split-part-2"), "Paste Check");
+    // Its relationship goes to every part unless one is picked.
+    expect(screen.getByTestId("review-split-carry-op-rel")).toHaveValue("all");
+    await user.selectOptions(screen.getByTestId("review-split-carry-op-rel"), "Paste Check");
+    await user.click(screen.getByTestId("review-split-submit"));
+
+    await waitFor(() => expect(splits).toHaveLength(1));
+    expect(splits[0]).toEqual({
+      operation_id: "op-edit",
+      parts: ["Edit Check", "Paste Check"],
+      carry: { "op-rel": [1] },
+      review_ms: expect.any(Number),
+    });
+    await waitFor(() =>
+      expect(screen.getByTestId("toast-success")).toHaveTextContent(
+        "Split Edit Check | Into Edit Check, Paste Check",
+      ),
+    );
+    await showAll(user);
+    await user.click(screen.getByTestId("review-row-op-edit"));
+    expect(screen.getByTestId("review-inspector-status")).toHaveTextContent("split");
+    expect(screen.getByTestId("review-decided-split")).toHaveTextContent(
+      /Split into.*Edit Check.*Paste Check/,
+    );
+    expect(screen.getByTestId("review-change-note")).toHaveTextContent(
+      "Changing it undoes the split",
+    );
+  });
+
+  it("says a part needs a title, and clears it as the part is typed", async () => {
+    const user = await renderPage();
+    await openSplit(user);
+    await user.click(screen.getByTestId("review-split-submit"));
+    expect(screen.getByRole("alert")).toHaveTextContent("Give every part a title.");
+    expect(splits).toHaveLength(0);
+    await user.type(screen.getByTestId("review-split-part-2"), "E");
+    expect(screen.queryByText("Give every part a title.")).not.toBeInTheDocument();
+    await user.clear(screen.getByTestId("review-split-part-2"));
+    await user.type(screen.getByTestId("review-split-part-2"), "Edit Check");
+    await user.click(screen.getByTestId("review-split-submit"));
+    expect(screen.getByText("Each part needs its own title.")).toBeInTheDocument();
+    expect(splits).toHaveLength(0);
+  });
+
+  it("adds and removes parts, never below two", async () => {
+    const user = await renderPage();
+    await openSplit(user);
+    expect(screen.queryByTestId("review-split-remove-1")).not.toBeInTheDocument();
+    await user.click(screen.getByTestId("review-split-add-part"));
+    expect(screen.getByTestId("review-split-submit")).toHaveTextContent("Split into 3");
+    await user.click(screen.getByRole("button", { name: "Remove part 3" }));
+    expect(screen.getByTestId("review-split-submit")).toHaveTextContent("Split into 2");
+    await user.click(screen.getByTestId("review-split-cancel"));
+    expect(screen.getByTestId("review-split-open")).toBeInTheDocument();
+  });
+
+  it("shows a taken title beside the form, and clears it on an edit", async () => {
+    refuseSplit = {
+      code: "duplicate_title",
+      message: "An individual titled 'Paste Check' is already in class cls-capability",
+    };
+    const user = await renderPage();
+    await openSplit(user);
+    await user.type(screen.getByTestId("review-split-part-2"), "Paste Check");
+    await user.click(screen.getByTestId("review-split-submit"));
+    expect(await screen.findByTestId("review-split-error")).toHaveTextContent(
+      "Paste Check already exists in this dataset.",
+    );
+    await user.type(screen.getByTestId("review-split-part-2"), "r");
+    expect(screen.queryByTestId("review-split-error")).not.toBeInTheDocument();
+  });
+
+  it("isn't offered on a decided element", async () => {
+    const user = await renderPage();
+    await showAll(user);
+    await user.click(screen.getByTestId("review-row-op-added"));
+    expect(screen.getByTestId("review-inspector")).toBeInTheDocument();
+    expect(screen.queryByTestId("review-split")).not.toBeInTheDocument();
   });
 });

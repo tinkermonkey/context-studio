@@ -58,6 +58,8 @@ interface ProposedOperation {
   seq: number;
   status: string;
   added_by_reviewer?: boolean;
+  split_from?: string | null;
+  ref?: string | null;
   fields?: Record<string, unknown>;
   result_entity_id?: string | null;
   reason?: string | null;
@@ -659,6 +661,79 @@ test.describe("Proposal review against the source", () => {
     );
     const decision = gold.items.find((d) => d.operation_id === added!.id);
     expect(decision).toMatchObject({ decision: "applied", added: true });
+  });
+
+  test("splits an element into parts, then undoes the split by deciding it again", async ({
+    page,
+  }) => {
+    const seed = await seedReviewProposal(page);
+    const { proposal, ops, scheme, taxonomy } = seed;
+
+    await openProposal(page, proposal.id, scheme.id);
+    await row(page, ops.gateway).click();
+    await expect(page.getByTestId("review-inspector-title")).toHaveText("Mail Gateway");
+
+    // 1. Open the split: the parts start from the title.
+    await page
+      .getByTestId("review-split")
+      .getByRole("button", { name: "Split into parts" })
+      .click();
+    const form = page.getByRole("form", { name: "Split into parts" });
+    await expect(form.getByLabel("Part 1")).toHaveValue("Mail Gateway");
+    await expect(form.getByLabel("Part 1")).toBeFocused();
+    await form.getByLabel("Part 2").fill("SMTP Relay");
+
+    // 2. Its relationship (Mail Gateway serves Customers) goes to the first part only.
+    await form.getByRole("button", { name: /^Parts for / }).click();
+    await page.getByRole("option", { name: "Mail Gateway" }).click();
+    await form.getByRole("button", { name: "Split into 2" }).click();
+
+    // 3. Split: the element is recorded as split, the parts applied as added.
+    await expect
+      .poll(async () => (await operationOf(page, proposal.id, ops.gateway)).reason_code)
+      .toBe("split");
+    const after = await apiRequest<ChangeProposal>(page, `/api/proposals/${proposal.id}`);
+    expect(after.operations.find((o) => o.id === ops.gateway)?.status).toBe("rejected");
+    const parts = after.operations.filter((o) => o.split_from === ops.gateway);
+    expect(parts.map((o) => [o.fields?.title, o.status, o.added_by_reviewer])).toEqual([
+      ["Mail Gateway", "applied", true],
+      ["SMTP Relay", "applied", true],
+    ]);
+    const serves = after.operations.find((o) => o.id === ops.serves);
+    expect(serves).toMatchObject({ status: "rejected", reason_code: "split" });
+    const carried = after.operations.filter((o) => o.split_from === ops.serves);
+    expect(carried.map((o) => [o.status, o.fields?.source_id])).toEqual([
+      ["pending", "$" + parts[0].ref],
+    ]);
+
+    const gold = await apiRequest<GoldPage>(
+      page,
+      `/api/taxonomies/${taxonomy.id}/gold?proposal_id=${proposal.id}`,
+    );
+    expect(gold.items.find((d) => d.operation_id === ops.gateway)).toMatchObject({
+      decision: "rejected",
+    });
+    expect(gold.items.filter((d) => d.added)).toHaveLength(2);
+
+    // 4. The split element reads as split, its parts beside it.
+    await filterOption(page, "All · 7").click();
+    await row(page, ops.gateway).click();
+    await expect(page.getByTestId("review-inspector-status")).toHaveText("split");
+    await expect(page.getByTestId("review-decided-split")).toContainText("SMTP Relay");
+
+    // 5. Deciding it again undoes the split: the parts go, the relationship awaits again.
+    await page.getByRole("button", { name: "Change the decision" }).click();
+    await page.getByTestId("review-correct").click();
+    await expect
+      .poll(async () => (await operationOf(page, proposal.id, ops.gateway)).status)
+      .toBe("applied");
+    const undone = await apiRequest<ChangeProposal>(page, `/api/proposals/${proposal.id}`);
+    expect(undone.operations.filter((o) => o.split_from).map((o) => o.status)).toEqual([
+      "withdrawn",
+      "withdrawn",
+      "withdrawn",
+    ]);
+    expect((await operationOf(page, proposal.id, ops.serves)).status).toBe("pending");
   });
 
   test("gold mode: flips a tier and records it with the decision", async ({ page }) => {

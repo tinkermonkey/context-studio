@@ -7,7 +7,12 @@ import { createClass } from "@/api/services/__tests__/fixtures/ontology.fixtures
 import type { ProposedOperation } from "@/api/services/proposals";
 import {
   REJECTION_REASONS,
+  carriedBySplit,
+  isSplit,
+  partsOf,
   reasonsFor,
+  suggestParts,
+  verdictLabel,
   VERDICT_CHIP,
   VERDICT_LABEL,
   classLabel,
@@ -255,6 +260,7 @@ describe("classes and reasons", () => {
       "Keep as it is",
       "Out of date",
       "Other",
+      "Split into parts",
     ]);
     expect(reasonLabel("mentioned_only")).toBe("Mentioned only");
     expect(reasonLabel(null)).toBeUndefined();
@@ -338,5 +344,77 @@ describe("relationships that will fail at apply", () => {
       "2 would fail at apply (1 with a rejected end, 1 that doesn't fit its type): left for you to reject or correct.",
     );
     expect(applyFailureNote([], failures)).toBeUndefined();
+  });
+});
+
+describe("splitting an element (#1679)", () => {
+  it("suggests the parts a title names, carrying shared words", () => {
+    expect(suggestParts("Torx T20, T25")).toEqual(["Torx T20", "Torx T25"]);
+    expect(suggestParts("Copper water supply kits WX8X2, WX8X3, WX8X4")).toEqual([
+      "Copper water supply kits WX8X2",
+      "Copper water supply kits WX8X3",
+      "Copper water supply kits WX8X4",
+    ]);
+    expect(suggestParts("Straight and Phillips blade screwdriver")).toEqual([
+      "Straight blade screwdriver",
+      "Phillips blade screwdriver",
+    ]);
+    expect(suggestParts("Compression nut and ferrule")).toEqual(["Compression nut", "ferrule"]);
+    expect(suggestParts("Salt & pepper / vinegar")).toEqual(["Salt", "pepper", "vinegar"]);
+    // A title that doesn't cut: itself, and an empty part to fill in.
+    expect(suggestParts("Edit Check")).toEqual(["Edit Check", ""]);
+    // "and" inside a word doesn't cut.
+    expect(suggestParts("Sandpaper")).toEqual(["Sandpaper", ""]);
+  });
+
+  it("labels a split element and a relationship moved to its parts", () => {
+    const element = createProposedOperation({
+      id: "op-e",
+      op: "create",
+      kind: "individual",
+      status: "rejected",
+      reason_code: "split",
+    });
+    const moved = createProposedOperation({
+      op: "create",
+      kind: "relationship",
+      status: "rejected",
+      reason_code: "split",
+    });
+    const part = createProposedOperation({
+      op: "create",
+      kind: "individual",
+      status: "applied",
+      split_from: "op-e",
+    });
+    expect(isSplit(element) && isSplit(moved)).toBe(true);
+    expect(verdictLabel(element)).toBe("split");
+    expect(verdictLabel(moved)).toBe("moved to parts");
+    expect(partsOf(element, [element, moved, part])).toEqual([part]);
+    const other = createProposedOperation({ status: "rejected", reason_code: "other" });
+    expect(isSplit(other)).toBe(false);
+  });
+
+  it("carries the awaiting relationships that name the element by its ref", () => {
+    const element = createProposedOperation({ op: "create", kind: "individual", ref: "both" });
+    const rel = (status: ProposedOperation["status"], source: string) =>
+      createProposedOperation({
+        op: "create",
+        kind: "relationship",
+        status,
+        fields: { property_definition_id: "p", source_id: source, target_id: "ind-1" },
+      });
+    const pending = rel("pending", "$both");
+    const failed = rel("failed", "$both");
+    expect(
+      carriedBySplit(element, [
+        element,
+        pending,
+        failed,
+        rel("rejected", "$both"),
+        rel("pending", "$x"),
+      ]),
+    ).toEqual([pending, failed]);
+    expect(carriedBySplit({ ...element, ref: null }, [pending])).toEqual([]);
   });
 });

@@ -6,6 +6,7 @@ import {
 } from "@/api/services/__tests__/fixtures/proposals.fixtures";
 import {
   addErrorMessage,
+  splitErrorMessage,
   addedOperation,
   additionsBlocked,
   proposalSourceId,
@@ -180,5 +181,24 @@ describe("additions", () => {
       "ECONNABORTED",
     );
     expect(addErrorMessage(timeout, names)).toMatch(/^The server is taking longer than expected/);
+  });
+});
+
+describe("a refused split (#1679)", () => {
+  it("words a taken part title, else the server's message", () => {
+    const duplicate = new ApiError("Invalid", 422, "Invalid", {
+      errors: [
+        {
+          seq: 7,
+          code: "duplicate_title",
+          message:
+            "An individual titled 'Torx T25' is already in class c in the proposal's dataset",
+        },
+      ],
+    });
+    expect(splitErrorMessage(duplicate)).toBe("Torx T25 already exists in this dataset.");
+    const conflict = new ApiError("x", 409, "seq 1 is already rejected");
+    expect(splitErrorMessage(conflict)).toBe("seq 1 is already rejected");
+    expect(splitErrorMessage(new Error("Network Error"))).toBe("Network Error");
   });
 });

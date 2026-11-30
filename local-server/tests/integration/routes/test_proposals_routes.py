@@ -1661,3 +1661,152 @@ class TestListFiltersAndSummary:
         assert full["items"][0]["counts"] == expected
         assert len(full["items"][0]["operations"]) == 1
         assert client.get("/api/proposals", params={"fields": "nope"}).status_code == 422
+
+
+class TestSplitIndividual(_ExtractedFromSource):
+    """#1679: POST /api/proposals/{id}/split splits an element into one per part."""
+
+    def _extracted_with_link(self, client, ontology, graph, source):
+        """ "Study and Pantry" (seq 1), near the Den (seq 2)."""
+        near = ontology.create_property_definition(
+            "near", "near", domain_class_id=graph["room"], range_class_id=graph["room"]
+        )
+        start = self.TEXT.index("Study")
+        quote = {"source_id": source.id, "start": start, "end": start + 5, "quote": "Study"}
+        return client.app.state.proposal_service.propose(
+            graph["taxonomy"],
+            "Extracted",
+            [
+                OperationDraft(
+                    seq=1,
+                    op="create",
+                    kind="individual",
+                    ref="both",
+                    fields={"class_ids": [graph["room"]], "title": "Study and Pantry"},
+                    evidence=[quote],
+                ),
+                OperationDraft(
+                    seq=2,
+                    op="create",
+                    kind="relationship",
+                    fields={
+                        "property_definition_id": near.id,
+                        "source_id": "$both",
+                        "target_id": graph["den"],
+                    },
+                ),
+            ],
+            ProposalSource.PIPELINE,
+            client_metadata={"source_id": source.id, "pipeline": "individual_extraction"},
+        )
+
+    def test_splits_applies_the_parts_and_carries_the_relationship(
+        self, client, ontology, graph, source
+    ):
+        proposal = self._extracted_with_link(client, ontology, graph, source)
+        [element, link] = proposal.operations
+
+        response = client.post(
+            f"/api/proposals/{proposal.id}/split",
+            json={
+                "operation_id": element.id,
+                "parts": ["Study", "Pantry"],
+                "carry": {link.id: [1]},
+                "review_ms": 2500,
+            },
+        )
+
+        assert response.status_code == 201, response.text
+        ops = _by_seq(response.json())
+        assert (ops[1]["status"], ops[1]["reason_code"]) == ("rejected", "split")
+        assert (ops[2]["status"], ops[2]["reason_code"]) == ("rejected", "split")
+        study, pantry, carried = ops[3], ops[4], ops[5]
+        assert [study["fields"]["title"], pantry["fields"]["title"]] == ["Study", "Pantry"]
+        assert all(p["status"] == "applied" and p["added_by_reviewer"] for p in (study, pantry))
+        assert study["split_from"] == pantry["split_from"] == element.id
+        assert study["evidence"][0]["quote"] == "Study"
+        assert carried["status"] == "pending" and carried["split_from"] == link.id
+        assert carried["fields"]["source_id"] == f"${pantry['ref']}"
+        url = f"/api/taxonomies/{graph['taxonomy']}/gold"
+        decisions = {d["seq"]: d for d in client.get(url).json()["items"]}
+        assert sorted(decisions) == [1, 3, 4]
+        assert (decisions[1]["reason_code"], decisions[1]["review_ms"]) == ("split", 2500)
+        assert decisions[3]["added"] and decisions[3]["proposed"]["split_from"] == element.id
+
+        applied = client.post(
+            f"/api/proposals/{proposal.id}/apply", json={"operation_ids": [carried["id"]]}
+        )
+        assert _by_seq(applied.json())[5]["status"] == "applied"
+        [relationship] = ontology.list_relationships(limit=None)
+        assert relationship.source_id == pantry["result_entity_id"]
+
+    def test_reopening_the_element_undoes_the_split(self, client, ontology, graph, source):
+        proposal = self._extracted_with_link(client, ontology, graph, source)
+        [element, link] = proposal.operations
+        split = client.post(
+            f"/api/proposals/{proposal.id}/split",
+            json={"operation_id": element.id, "parts": ["Study", "Pantry"]},
+        ).json()
+        carried = [o["id"] for o in split["operations"] if o["split_from"] == link.id]
+        client.post(f"/api/proposals/{proposal.id}/apply", json={"operation_ids": carried})
+        assert len(ontology.list_relationships(limit=None)) == 2
+
+        response = client.post(
+            f"/api/proposals/{proposal.id}/reopen", json={"operation_ids": [element.id]}
+        )
+
+        assert response.status_code == 200, response.text
+        ops = _by_seq(response.json())
+        assert [ops[s]["status"] for s in (1, 2)] == ["pending", "pending"]
+        assert {ops[s]["status"] for s in (3, 4, 5, 6)} == {"withdrawn"}
+        titles = {i.title for i in ontology.list_individuals(class_id=graph["room"], limit=None)}
+        assert titles == {"Den"}
+        assert ontology.list_relationships(limit=None) == []
+        url = f"/api/taxonomies/{graph['taxonomy']}/gold"
+        assert client.get(url).json()["items"] == []
+
+    def test_a_plain_reject_as_split_is_422(self, client, ontology, graph, source):
+        proposal = self._extracted_with_link(client, ontology, graph, source)
+
+        response = client.post(
+            f"/api/proposals/{proposal.id}/reject",
+            json={"operation_ids": [proposal.operations[0].id], "reason_code": "split"},
+        )
+
+        assert response.status_code == 422
+
+    @pytest.mark.parametrize(
+        "change",
+        [
+            {"parts": ["Study"]},
+            {"parts": ["Study", ""]},
+            {"parts": ["Study", "Study"]},
+            {"parts": ["Study", "Den"]},
+            {"carry": {"nope": [0]}},
+            {"operation_id": "nope"},
+        ],
+    )
+    def test_a_bad_split_is_422_and_changes_nothing(self, client, ontology, graph, source, change):
+        proposal = self._extracted_with_link(client, ontology, graph, source)
+        body = {"operation_id": proposal.operations[0].id, "parts": ["Study", "Pantry"], **change}
+
+        response = client.post(f"/api/proposals/{proposal.id}/split", json=body)
+
+        assert response.status_code == 422, response.text
+        shown = client.get(f"/api/proposals/{proposal.id}").json()["operations"]
+        assert [o["status"] for o in shown] == ["pending", "pending"]
+
+    def test_a_decided_element_is_409(self, client, ontology, graph, source):
+        proposal = self._extracted_with_link(client, ontology, graph, source)
+        element = proposal.operations[0]
+        client.post(
+            f"/api/proposals/{proposal.id}/reject",
+            json={"operation_ids": [element.id], "reason_code": "other"},
+        )
+
+        response = client.post(
+            f"/api/proposals/{proposal.id}/split",
+            json={"operation_id": element.id, "parts": ["Study", "Pantry"]},
+        )
+
+        assert response.status_code == 409

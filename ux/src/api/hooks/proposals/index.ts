@@ -13,6 +13,7 @@ export {
   useRevertChangeProposal,
   useProposeReversal,
   useAddProposalIndividual,
+  useSplitProposalIndividual,
   useExportProposalDecisions,
 } from "./useProposalMutations";
 export { useApprovalPolicy, useSetApprovalPolicy } from "./useApprovalPolicy";

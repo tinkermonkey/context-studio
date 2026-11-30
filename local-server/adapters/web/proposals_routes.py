@@ -21,6 +21,7 @@ from adapters.web.dependencies import get_approval_policy_service, get_proposal_
 from adapters.web.schemas.ontology import ListResponse
 from adapters.web.schemas.proposals import (
     AddIndividualRequest,
+    SplitIndividualRequest,
     ChangeProposalAmendRequest,
     ApprovalPolicyRequest,
     ApprovalPolicyResponse,
@@ -523,6 +524,66 @@ async def add_individual(
             request.passage.model_dump(),
             review_ms=request.review_ms,
             annotation=_annotation(request.annotation),
+        )
+        return proposal_response(service, proposal)
+
+    try:
+        return await run_sync_in_executor(run)
+    except Exception as exc:
+        raise _http_error(exc, unknown_ids_are_invalid=True) from exc
+
+
+@router.post(
+    "/proposals/{proposal_id}/split",
+    response_model=ChangeProposalResponse,
+    status_code=status.HTTP_201_CREATED,
+    responses={
+        **_NOT_FOUND,
+        409: {
+            "description": (
+                "The proposal is reverted, landed or superseded by a newer extraction "
+                "of its source, or is not an extraction of individuals from a source, "
+                "or the operation is already decided"
+            )
+        },
+        422: {
+            "model": ChangeProposalValidationErrorResponse,
+            "description": (
+                "The operation is not in the proposal or is not an individual create, the "
+                "parts are blank or repeated, carry names a relationship or part that "
+                "isn't there, or a part is invalid as an added individual is "
+                "(duplicate_title: detail.errors, by the seq it would have had). Nothing "
+                "changed"
+            ),
+        },
+    },
+)
+async def split_individual(
+    proposal_id: str,
+    request: SplitIndividualRequest,
+    service: ProposalService = Depends(get_proposal_service),
+) -> ChangeProposalResponse:
+    """
+    Split an individual create that names several things into one individual
+    per part (#1679).
+
+    Each part becomes an individual create with the next seq, the part's title
+    and the element's classes and evidence, marked added_by_reviewer and
+    split_from the element, and is applied at once, as an added element is.
+    The element is rejected with reason_code split, its decision carrying
+    review_ms. Each undecided relationship create naming the element by $ref is
+    carried over to the parts carry gives it (every part by default) as pending
+    copies split_from it, and is itself rejected with reason_code split, with
+    no decision. Reopening the element undoes the split.
+    """
+
+    def run() -> ChangeProposalResponse:
+        proposal = service.split(
+            proposal_id,
+            request.operation_id,
+            request.parts,
+            carry=request.carry,
+            review_ms=request.review_ms,
         )
         return proposal_response(service, proposal)
 
