@@ -1,11 +1,8 @@
 """add split_from to proposal operations (#1679)
 
-The schema drift autogenerate also reported on individual_classes and
-extraction_results indexes is left out: it is not this change's.
-
-Revision ID: e48cf35c8db5
-Revises: 20f79c420cd6
-Create Date: 2026-11-29 13:33:53.985933
+Revision ID: 359759132723
+Revises: 33965c9195eb
+Create Date: 2026-11-30 17:05:22.834619
 
 """
 
@@ -13,8 +10,8 @@ from alembic import op
 import sqlalchemy as sa
 
 # revision identifiers, used by Alembic.
-revision = "e48cf35c8db5"
-down_revision = "20f79c420cd6"
+revision = "359759132723"
+down_revision = "33965c9195eb"
 branch_labels = None
 depends_on = None
 
