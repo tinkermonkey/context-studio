@@ -1699,7 +1699,7 @@ class ProposalOperation(Base):  # type: ignore[valid-type,misc]
         reason: Why it failed or was rejected
         reason_code: Why a reviewer rejected it, as a code (not_in_text, too_generic,
             mentioned_only, out_of_scope, duplicate, incorrect, keep_current, outdated,
-            other); null otherwise
+            split, other); null otherwise
         applied_fields: JSON of the fields actually applied when a reviewer edited the
             operation (as an update, or an individual create's merged fields); null when
             applied as proposed or not applied
@@ -1716,6 +1716,9 @@ class ProposalOperation(Base):  # type: ignore[valid-type,misc]
             {kind: "existing", entity_id, similarity}; [] otherwise
         added_by_reviewer: Added by the proposal's reviewer (an element the
             extraction missed), not proposed
+        split_from: Made by a reviewer's split (#1679): a part's, the individual
+            create it was split from; a carried relationship's, the relationship
+            create it copies; null otherwise
     """
 
     __tablename__ = "proposal_operations"
@@ -1770,6 +1773,7 @@ class ProposalOperation(Base):  # type: ignore[valid-type,misc]
         doc="An update's anchored edits by field ({field: [edit, ...]}); fields holds the"
         " text they resolved to (#1630)",
     )
+    split_from = Column(String(36), nullable=True)
 
     __table_args__ = (UniqueConstraint("proposal_id", "seq", name="uq_proposal_operation_seq"),)
 

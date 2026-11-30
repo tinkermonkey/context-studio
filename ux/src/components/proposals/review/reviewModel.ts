@@ -122,6 +122,9 @@ export function verdictOf(operation: ProposedOperation): Verdict {
 /** A verdict's label for this operation: a relationship is "edited" or "not a relationship". */
 export function verdictLabel(operation: ProposedOperation): string {
   const verdict = verdictOf(operation);
+  if (verdict === "rejected" && isSplit(operation)) {
+    return isRelationship(operation) ? "moved to parts" : "split";
+  }
   if (isRelationship(operation)) {
     if (verdict === "changed") return "edited";
     if (verdict === "rejected") return "not a relationship";
@@ -433,6 +436,8 @@ export const REJECTION_REASONS: {
   { code: "keep_current", label: "Keep as it is", appliesTo: ["change"] },
   { code: "outdated", label: "Out of date", appliesTo: ["change"] },
   { code: "other", label: "Other", appliesTo: ["create", "change"] },
+  // Recorded by a split (#1679), never offered as a reason to pick.
+  { code: "split", label: "Split into parts", appliesTo: [] },
 ];
 
 export function scopeOf(operation: ProposedOperation): OperationScope {
@@ -461,4 +466,70 @@ export function reasonsFor(
 
 export function reasonLabel(code: RejectionReason | null | undefined): string | undefined {
   return REJECTION_REASONS.find((r) => r.code === code)?.label;
+}
+
+// ==================== Split (#1679) ====================
+
+/** Rejected by a split: an element split into parts, or a relationship moved to them. */
+export function isSplit(operation: ProposedOperation): boolean {
+  return operation.status === "rejected" && operation.reason_code === "split";
+}
+
+/** The parts of a split element: the elements split from it, in seq order. */
+export function partsOf(
+  element: ProposedOperation,
+  operations: ProposedOperation[],
+): ProposedOperation[] {
+  return operations.filter((o) => o.split_from === element.id && isElement(o));
+}
+
+const HAS_DIGIT = /\d/;
+
+/**
+ * The parts a title that names several things suggests, as the starting point
+ * of a split: it is cut at commas, "and", "&" and "/", then a bare code after
+ * the first part takes the first part's leading words ("Torx T20, T25" gives
+ * Torx T20 and Torx T25), and a bare word before a last part of several words
+ * takes the last part's trailing words ("Straight and Phillips blade
+ * screwdriver" gives Straight blade screwdriver and Phillips blade
+ * screwdriver). A title that doesn't cut gives itself and an empty part.
+ */
+export function suggestParts(title: string): string[] {
+  const pieces = title
+    .split(/\s*(?:,|&|\/|\band\b)\s*/i)
+    .map((piece) => piece.trim())
+    .filter(Boolean);
+  if (pieces.length < 2) return [title.trim(), ""];
+  const words = pieces.map((piece) => piece.split(/\s+/));
+  const first = words[0];
+  const last = words[words.length - 1];
+  return words.map((piece, i) => {
+    const bare = piece.length === 1;
+    if (i > 0 && bare && HAS_DIGIT.test(piece[0]) && first.length > 1) {
+      return [...first.slice(0, -1), piece[0]].join(" ");
+    }
+    if (i < words.length - 1 && bare && !HAS_DIGIT.test(piece[0]) && last.length > 1) {
+      return [piece[0], ...last.slice(1)].join(" ");
+    }
+    return piece.join(" ");
+  });
+}
+
+/**
+ * The relationships a split carries over to the parts: those awaiting a
+ * decision that name the element by its "$ref" (the server carries exactly these).
+ */
+export function carriedBySplit(
+  element: ProposedOperation,
+  operations: ProposedOperation[],
+): ProposedOperation[] {
+  if (!element.ref) return [];
+  const named = `$${element.ref}`;
+  return operations.filter(
+    (o) =>
+      isRelationship(o) &&
+      o.op === "create" &&
+      isAwaiting(o) &&
+      (o.fields?.source_id === named || o.fields?.target_id === named),
+  );
 }

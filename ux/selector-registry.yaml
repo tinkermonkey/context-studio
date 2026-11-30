@@ -4416,3 +4416,36 @@ selectors:
   - selector: individual-extraction-dataset
     component: components/pipeline/RunDatasetField.tsx
     description: Dataset select of the individual extraction run wizard; shown when the taxonomy has several datasets
+  - selector: review-split
+    component: src/components/proposals/review/ReviewInspector.tsx
+    description: "OR SPLIT IT: the block that splits an element awaiting its decision into parts (#1679); only where the proposal takes additions"
+  - selector: review-split-open
+    component: src/components/proposals/review/SplitElement.tsx
+    description: '"Split into parts": opens the split form'
+  - selector: review-split-form
+    component: src/components/proposals/review/SplitElement.tsx
+    description: The split form (aria-label "Split into parts"); the parts start from the element's title
+  - selector: review-split-part-*
+    component: src/components/proposals/review/SplitElement.tsx
+    description: A part's title input, by position from 1
+  - selector: review-split-remove-*
+    component: src/components/proposals/review/SplitElement.tsx
+    description: Removes a part, by position from 1; shown only above two parts
+  - selector: review-split-add-part
+    component: src/components/proposals/review/SplitElement.tsx
+    description: '"Add a part": adds an empty part'
+  - selector: review-split-carry
+    component: src/components/proposals/review/SplitElement.tsx
+    description: ITS RELATIONSHIPS GO TO, one row per awaiting relationship that uses the element
+  - selector: review-split-carry-*
+    component: src/components/proposals/review/SplitElement.tsx
+    description: A relationship's select, by its operation id - Every part, or one part
+  - selector: review-split-error
+    component: src/components/proposals/review/SplitElement.tsx
+    description: The server's refusal (422/409), e.g. "<title> already exists in this dataset."; clears on change
+  - selector: review-split-submit
+    component: src/components/proposals/review/SplitElement.tsx
+    description: '"Split into N": POST /api/proposals/{id}/split with operation_id, parts, carry and review_ms'
+  - selector: review-split-cancel
+    component: src/components/proposals/review/SplitElement.tsx
+    description: Cancel - closes the split form and resets the parts

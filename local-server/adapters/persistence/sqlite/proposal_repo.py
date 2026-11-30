@@ -681,6 +681,7 @@ def _operation_to_orm(proposal_id: str, operation: ProposedOperation) -> Proposa
         amended_at=operation.amended_at,
         amendments=[dict(a) for a in operation.amendments],
         text_edits={name: list(edits) for name, edits in operation.text_edits.items()},
+        split_from=operation.split_from,
     )
 
 
@@ -732,6 +733,7 @@ def _operation_to_domain(row: ProposalOperation) -> ProposedOperation:
         amended_at=row.amended_at,  # type: ignore[arg-type]
         amendments=[dict(a) for a in row.amendments or []],  # type: ignore[union-attr]
         text_edits=dict(row.text_edits or {}),  # type: ignore[arg-type]
+        split_from=row.split_from,  # type: ignore[arg-type]
     )
 
 

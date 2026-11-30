@@ -3933,6 +3933,36 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/proposals/{proposal_id}/split": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Split Individual
+     * @description Split an individual create that names several things into one individual
+     *     per part (#1679).
+     *
+     *     Each part becomes an individual create with the next seq, the part's title
+     *     and the element's classes and evidence, marked added_by_reviewer and
+     *     split_from the element, and is applied at once, as an added element is.
+     *     The element is rejected with reason_code split, its decision carrying
+     *     review_ms. Each undecided relationship create naming the element by $ref is
+     *     carried over to the parts carry gives it (every part by default) as pending
+     *     copies split_from it, and is itself rejected with reason_code split, with
+     *     no decision. Reopening the element undoes the split.
+     */
+    post: operations["split_individual_api_proposals__proposal_id__split_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/proposals/{proposal_id}/apply": {
     parameters: {
       query?: never;
@@ -10466,6 +10496,11 @@ export interface components {
        */
       added_by_reviewer: boolean;
       /**
+       * Split From
+       * @description Made by a reviewer's split: a part's, the individual create it was split from; a relationship carried over to a part's, the relationship create it copies. Null otherwise
+       */
+      split_from?: string | null;
+      /**
        * Amended At
        * @description When its proposer last amended it, or added it to the stored proposal; null if it is as first proposed: a reviewer who read it should read it again
        */
@@ -10998,6 +11033,7 @@ export interface components {
       | "incorrect"
       | "keep_current"
       | "outdated"
+      | "split"
       | "other";
     /**
      * RelationshipCreateRequest
@@ -12052,6 +12088,34 @@ export interface components {
       end: number;
       /** Text */
       text: string;
+    };
+    /**
+     * SplitIndividualRequest
+     * @description An individual create that names several things, split into one per part.
+     */
+    SplitIndividualRequest: {
+      /**
+       * Operation Id
+       * @description The pending or failed individual create to split
+       */
+      operation_id: string;
+      /**
+       * Parts
+       * @description The parts' titles, each distinct; each part keeps the element's classes and evidence
+       */
+      parts: string[];
+      /**
+       * Carry
+       * @description Relationship operation id -> the indexes into parts it is carried to, for the undecided relationship creates naming the element by $ref; one not named is carried to every part
+       */
+      carry?: {
+        [key: string]: number[];
+      };
+      /**
+       * Review Ms
+       * @description The milliseconds the reviewer spent on the split, recorded in the element's rejected decision
+       */
+      review_ms?: number | null;
     };
     /**
      * StagePromptPayload
@@ -17472,6 +17536,55 @@ export interface operations {
         content?: never;
       };
       /** @description The title, a class or the passage is invalid, or an individual of one of the classes already has the title in the dataset (duplicate_title); detail.errors, by the seq it would have had. Nothing was added */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ChangeProposalValidationErrorResponse"];
+        };
+      };
+    };
+  };
+  split_individual_api_proposals__proposal_id__split_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        proposal_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SplitIndividualRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ChangeProposalResponse"];
+        };
+      };
+      /** @description Change proposal not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The proposal is reverted, landed or superseded by a newer extraction of its source, or is not an extraction of individuals from a source, or the operation is already decided */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The operation is not in the proposal or is not an individual create, the parts are blank or repeated, carry names a relationship or part that isn't there, or a part is invalid as an added individual is (duplicate_title: detail.errors, by the seq it would have had). Nothing changed */
       422: {
         headers: {
           [name: string]: unknown;

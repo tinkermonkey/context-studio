@@ -32,6 +32,7 @@ import {
   type NearMatchChoice as Choice,
 } from "../sourceModel";
 import { ReviewClassPicker } from "./ReviewClassPicker";
+import { SplitElement } from "./SplitElement";
 import { TierControl } from "./TierControl";
 import {
   ClassPill,
@@ -53,6 +54,9 @@ import type { ReviewSchema } from "./reviewSchema";
 import type { GoldDraft, Tier } from "./goldModel";
 import {
   END_REJECTED_REASON,
+  carriedBySplit,
+  isSplit,
+  partsOf,
   reasonsFor,
   VERDICT_CHIP,
   endRejectedNote,
@@ -147,6 +151,11 @@ export interface ReviewInspectorProps {
   /** Accept a relationship with another predicate, source or target. */
   onAcceptEdited: (edit: Record<string, string>) => void;
   onReject: (reasonCode: RejectionReason, note: string) => void;
+  /**
+   * Split an element awaiting its decision into parts (#1679): absent where the
+   * proposal takes no additions. Resolves with why the server refused, if it did.
+   */
+  onSplit?: (parts: string[], carry: Record<string, number[]>) => Promise<string | undefined>;
   /** A rejected element: reject the relationships still awaiting a decision that use it. */
   onRejectRelationships?: () => void;
   /** Show one of the operation's passages in the source. */
@@ -264,9 +273,11 @@ function Definition({ text }: { text?: string | null }) {
 /** How a decided operation was decided, its classes and predicates as pills. */
 function Decided({
   operation,
+  operations,
   endOf,
 }: {
   operation: ProposedOperation;
+  operations: ProposedOperation[];
   endOf: (value: unknown) => EndInfo;
 }) {
   const verdict = verdictOf(operation);
@@ -275,7 +286,37 @@ function Decided({
   const shown = shownClassId(operation);
   let body;
   if (verdict === "withdrawn") {
-    body = <span>Withdrawn by its proposer: it is no longer part of this review.</span>;
+    body = operation.split_from ? (
+      <span>Made by a split that was undone: it is no longer part of this review.</span>
+    ) : (
+      <span>Withdrawn by its proposer: it is no longer part of this review.</span>
+    );
+  } else if (isSplit(operation) && element) {
+    const parts = partsOf(operation, operations);
+    body = (
+      <span className="review-chips" data-testid="review-decided-split">
+        Split into
+        {parts.map((part) => (
+          <IndividualPill
+            key={part.id}
+            title={shownFields(part).title as string}
+            classId={shownClassId(part)}
+            status={verdictLabel(part)}
+            verdict={verdictOf(part)}
+            operationId={part.id}
+          />
+        ))}
+      </span>
+    );
+  } else if (isSplit(operation)) {
+    const copies = operations.filter((o) => o.split_from === operation.id);
+    body = (
+      <span data-testid="review-decided-split">
+        {copies.length > 0
+          ? `Moved to the parts of a split element, as ${copies.map((o) => `#${o.seq}`).join(", ")}.`
+          : "Moved to the parts of a split element."}
+      </span>
+    );
   } else if (verdict === "rejected") {
     body = (
       <span>{`Not ${element ? "an element" : "a relationship"}${reason ? `: ${reason}` : ""}.`}</span>
@@ -344,7 +385,7 @@ function Decided({
   return (
     <div className="review-decided" data-testid="review-decided">
       {body}
-      {verdict === "rejected" && operation.reason && (
+      {verdict === "rejected" && !isSplit(operation) && operation.reason && (
         <span className="review-muted" data-testid="review-decided-note">
           {operation.reason}
         </span>
@@ -454,6 +495,7 @@ export function ReviewInspector({
   onAcceptEdited,
   onReject,
   onRejectRelationships,
+  onSplit,
   onShowPassage,
   gold,
   classesLoading = false,
@@ -489,7 +531,8 @@ export function ReviewInspector({
   const kind = element ? "an element" : "a relationship";
   // Only an individual or relationship create can be reopened to decide it again,
   // and never one its proposer withdrew (#1624): it was never decided.
-  const reopens = !change && operation.status !== "withdrawn";
+  // A relationship a split moved to the parts reopens with that element, never alone.
+  const reopens = !change && operation.status !== "withdrawn" && !(isSplit(operation) && !element);
   const verdict = verdictOf(operation);
   const awaiting = verdict === "awaiting";
   // Key hints show only where the keys work, on an operation awaiting its decision.
@@ -888,7 +931,7 @@ export function ReviewInspector({
           deciding={deciding}
         />
       ) : (
-        <Decided operation={operation} endOf={endOf} />
+        <Decided operation={operation} operations={operations} endOf={endOf} />
       )}
       {!change && decidedBy && (
         <span className="review-block__subtitle" data-testid="review-decided-by">
@@ -910,9 +953,11 @@ export function ReviewInspector({
             </Button>
           </div>
           <span className="review-block__subtitle" data-testid="review-change-note">
-            {element
-              ? "Changing it reopens this individual and the relationships that use it."
-              : "Changing it reopens this relationship."}
+            {isSplit(operation)
+              ? "Changing it undoes the split: its parts go, and its relationships await a decision again."
+              : element
+                ? "Changing it reopens this individual and the relationships that use it."
+                : "Changing it reopens this relationship."}
           </span>
         </>
       )}
@@ -1139,6 +1184,18 @@ export function ReviewInspector({
               )
             : decide}
           {betterClass}
+          {canDecide && awaiting && element && extraction && onSplit && (
+            <Block label="Or split it" data-testid="review-split">
+              <Eyebrow>OR SPLIT IT</Eyebrow>
+              <SplitElement
+                operation={operation}
+                relationships={carriedBySplit(operation, operations)}
+                relationshipTitle={names.titleOf}
+                busy={busy}
+                onSplit={onSplit}
+              />
+            </Block>
+          )}
           {canDecide && relationshipEnds && (
             <RelationshipEditor
               key={operation.id}

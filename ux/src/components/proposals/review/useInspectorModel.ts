@@ -2,6 +2,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { SMALL_SET_LIMIT } from "@/api/config";
 import { useTaxonomyClasses } from "@/api/hooks/ontology/useClasses";
 import { useIndividuals, useIndividualsByIds } from "@/api/hooks/ontology/useIndividuals";
+import { useSplitProposalIndividual } from "@/api/hooks/proposals";
 import { useSchemes } from "@/api/hooks/ontology/useSchemes";
 import type { ChangeProposal, ProposedOperation, RejectionReason } from "@/api/services/proposals";
 import { useToasts } from "@/components/ui/Toast";
@@ -21,6 +22,7 @@ import type { ReviewInspectorProps, ReviewNames } from "./ReviewInspector";
 import type { OperationLink, ReviewPillsValue } from "./ReviewPills";
 import type { EndCandidate, EndInfo } from "./ReviewRelationship";
 import { useReviewSchema } from "./useReviewSchema";
+import { additionsBlocked, splitErrorMessage } from "./addFromText";
 import type { useReviewClock } from "./useReviewClock";
 import {
   END_REJECTED_REASON,
@@ -330,6 +332,20 @@ export function useInspectorModel(
         isAwaiting(o) &&
         operations.some((before) => before.id === o.id && !isAwaiting(before)),
     );
+    // Reopening a split element undoes the split (#1679): its parts go.
+    const unsplit = after.operations.filter(
+      (o) =>
+        o.status === "withdrawn" &&
+        isElement(o) &&
+        operations.some((before) => before.id === o.id && before.status !== "withdrawn"),
+    );
+    if (unsplit.length > 0) {
+      toast(
+        "info",
+        `Split undone: ${unsplit.length} part${unsplit.length === 1 ? "" : "s"} removed`,
+        unsplit.map((o) => shownTitle(o)).join(", "),
+      );
+    }
     if (withIt.length > 0) {
       toast(
         "info",
@@ -443,6 +459,44 @@ export function useInspectorModel(
     moveOn(after);
   };
 
+  // Splitting an element that names several things (#1679): only where additions are taken.
+  const splitIndividual = useSplitProposalIndividual();
+  const splits = !!proposal && extraction && !additionsBlocked(proposal);
+  const split = async (
+    element: ProposedOperation,
+    parts: string[],
+    carry: Record<string, number[]>,
+  ): Promise<string | undefined> => {
+    if (!proposal || !deciding || actions.busy || splitIndividual.isPending) return undefined;
+    try {
+      const after = await splitIndividual.mutateAsync({
+        id: proposal.id,
+        data: {
+          operation_id: element.id,
+          parts,
+          carry,
+          review_ms: clock ? clock.spentOn(element.id) : undefined,
+        },
+      });
+      const failed = after.operations.filter(
+        (o) => o.split_from === element.id && o.status === "failed",
+      );
+      if (failed.length > 0) {
+        toast(
+          "error",
+          `Split ${shownTitle(element)}, but ${failed.length} part${failed.length === 1 ? "" : "s"} didn't apply`,
+          failed[0].reason ?? undefined,
+        );
+      } else {
+        toast("success", `Split ${shownTitle(element)}`, `Into ${parts.join(", ")}`);
+      }
+      onDecided?.(element.id, after.operations);
+      return undefined;
+    } catch (error) {
+      return splitErrorMessage(error);
+    }
+  };
+
   /** The inspector's props for `operation`, but for what only the page knows. */
   const inspectorProps = (
     operation: ProposedOperation,
@@ -475,12 +529,13 @@ export function useInspectorModel(
       recentIds: recentClasses,
       onForgetClass: (classId) => setRecentClasses((recent) => forgetPick(recent, classId)),
       deciding,
-      busy: actions.busy,
+      busy: actions.busy || splitIndividual.isPending,
       onCorrect: () => void decide(operation, { kind: "correct" }),
       onPickClass: (classId) => void decide(operation, { kind: "class", classId }),
       onReject: (reasonCode, note) => void decide(operation, { kind: "reject", reasonCode, note }),
       onAcceptEdited: (edit) => void decide(operation, { kind: "edit", edit }),
       onRejectRelationships: () => void rejectRelationshipsOf(operation),
+      onSplit: splits ? (parts, carry) => split(operation, parts, carry) : undefined,
       gold: gold
         ? {
             goldTier: goldTierOf(gold, operation),

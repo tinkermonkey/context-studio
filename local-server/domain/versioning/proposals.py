@@ -210,6 +210,9 @@ class RejectionReason(str, Enum):
     KEEP_CURRENT = "keep_current"
     # The proposal was made against a state that has since changed
     OUTDATED = "outdated"
+    # It names several things: the reviewer split it into one element each
+    # (ProposalService.split, #1679). Only a split records it
+    SPLIT = "split"
     OTHER = "other"
 
 
@@ -611,6 +614,10 @@ class ProposedOperation:
         amendments: Its earlier versions, oldest first, each {"fields",
             "base", "rationale", "probability", "evidence", "amended_at"}: what
             an amendment replaced (#1624)
+        split_from: Made by a reviewer's split (ProposalService.split): for a
+            part, the individual create it was split from; for a relationship
+            carried over to a part, the relationship create it copies. None
+            otherwise
         text_edits: An update only: the anchored edits (see
             `domain.versioning.text_edits`) it was proposed with, by field
             (description or vision). `fields` holds the text they resolved to
@@ -645,6 +652,7 @@ class ProposedOperation:
     amended_at: datetime | None = None
     amendments: list[dict[str, Any]] = field(default_factory=list)
     text_edits: dict[str, list[dict[str, str]]] = field(default_factory=dict)
+    split_from: str | None = None
     id: str = field(default_factory=lambda: str(uuid4()))
 
     def __post_init__(self) -> None:
@@ -789,6 +797,8 @@ class CopyDecision:
             raise ValueError("Rejecting every copy needs a reason_code")
         if self.land is not None and self.reason_code is not None:
             raise ValueError("A copy that lands closes the others as duplicates")
+        if self.reason_code is RejectionReason.SPLIT:
+            raise ValueError("Only a split rejects with reason_code split")
         refs = self.refs
         if len(set(refs)) != len(refs):
             raise ValueError("A copy can only be named once")

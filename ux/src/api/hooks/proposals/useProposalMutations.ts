@@ -8,6 +8,7 @@ import {
   type ChangeProposalCreateRequest,
   type ChangeProposalRejectRequest,
   type ChangeProposalReopenRequest,
+  type SplitIndividualRequest,
 } from "@/api/services/proposals";
 
 /** Create (auto-apply), apply and revert change the ontology: refresh all a proposal can touch. */
@@ -110,6 +111,27 @@ export function useAddProposalIndividual() {
       invalidateOntology(queryClient);
     },
     // A timed-out addition may still be running, or have finished, on the server: show where it got.
+    onError: (error) => {
+      if (isTimeout(error)) invalidateOntology(queryClient);
+    },
+  });
+}
+
+/**
+ * Split an element that names several things into one per part; the parts are
+ * applied in the same call. The caller shows a refusal (422, 409) next to its
+ * form, so the global toast is skipped.
+ */
+export function useSplitProposalIndividual() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, data }: { id: string; data: SplitIndividualRequest }) =>
+      proposalsService.splitIndividual(id, data),
+    meta: { skipGlobalErrorToast: true },
+    onSuccess: (proposal) => {
+      queryClient.setQueryData(QUERY_KEYS.changeProposal(proposal.id), proposal);
+      invalidateOntology(queryClient);
+    },
     onError: (error) => {
       if (isTimeout(error)) invalidateOntology(queryClient);
     },

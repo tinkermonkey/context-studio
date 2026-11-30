@@ -390,6 +390,33 @@ class AddIndividualRequest(BaseModel):
     )
 
 
+class SplitIndividualRequest(BaseModel):
+    """An individual create that names several things, split into one per part."""
+
+    operation_id: str = Field(
+        ..., min_length=1, description="The pending or failed individual create to split"
+    )
+    parts: list[Annotated[str, Field(min_length=1)]] = Field(
+        ...,
+        min_length=2,
+        description="The parts' titles, each distinct; each part keeps the element's "
+        "classes and evidence",
+    )
+    carry: dict[str, list[int]] = Field(
+        default_factory=dict,
+        description="Relationship operation id -> the indexes into parts it is carried "
+        "to, for the undecided relationship creates naming the element by $ref; one not "
+        "named is carried to every part",
+    )
+    review_ms: Optional[int] = Field(
+        None,
+        ge=0,
+        le=MAX_REVIEW_MS,
+        description="The milliseconds the reviewer spent on the split, recorded in the "
+        "element's rejected decision",
+    )
+
+
 # ==================== Responses ====================
 
 
@@ -768,6 +795,12 @@ class ProposedOperationResponse(BaseModel):
         False,
         description="Added to the proposal by its reviewer (an element the extraction "
         "missed, found in its source), not proposed",
+    )
+    split_from: Optional[str] = Field(
+        None,
+        description="Made by a reviewer's split: a part's, the individual create it was "
+        "split from; a relationship carried over to a part's, the relationship create it "
+        "copies. Null otherwise",
     )
     amended_at: Optional[datetime] = Field(
         None,

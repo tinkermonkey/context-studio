@@ -7877,6 +7877,65 @@
         }
       }
     },
+    "/api/proposals/{proposal_id}/split": {
+      "post": {
+        "tags": [
+          "proposals"
+        ],
+        "summary": "Split Individual",
+        "description": "Split an individual create that names several things into one individual\nper part (#1679).\n\nEach part becomes an individual create with the next seq, the part's title\nand the element's classes and evidence, marked added_by_reviewer and\nsplit_from the element, and is applied at once, as an added element is.\nThe element is rejected with reason_code split, its decision carrying\nreview_ms. Each undecided relationship create naming the element by $ref is\ncarried over to the parts carry gives it (every part by default) as pending\ncopies split_from it, and is itself rejected with reason_code split, with\nno decision. Reopening the element undoes the split.",
+        "operationId": "split_individual_api_proposals__proposal_id__split_post",
+        "parameters": [
+          {
+            "name": "proposal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Proposal Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SplitIndividualRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangeProposalResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Change proposal not found"
+          },
+          "409": {
+            "description": "The proposal is reverted, landed or superseded by a newer extraction of its source, or is not an extraction of individuals from a source, or the operation is already decided"
+          },
+          "422": {
+            "description": "The operation is not in the proposal or is not an individual create, the parts are blank or repeated, carry names a relationship or part that isn't there, or a part is invalid as an added individual is (duplicate_title: detail.errors, by the seq it would have had). Nothing changed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangeProposalValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/proposals/{proposal_id}/apply": {
       "post": {
         "tags": [
@@ -20616,6 +20675,18 @@
             "description": "Added to the proposal by its reviewer (an element the extraction missed, found in its source), not proposed",
             "default": false
           },
+          "split_from": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Split From",
+            "description": "Made by a reviewer's split: a part's, the individual create it was split from; a relationship carried over to a part's, the relationship create it copies. Null otherwise"
+          },
           "amended_at": {
             "anyOf": [
               {
@@ -21459,6 +21530,7 @@
           "incorrect",
           "keep_current",
           "outdated",
+          "split",
           "other"
         ],
         "title": "RejectionReason",
@@ -23322,6 +23394,58 @@
         ],
         "title": "SourceTextResponse",
         "description": "A source's text: one page, or all of it."
+      },
+      "SplitIndividualRequest": {
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Operation Id",
+            "description": "The pending or failed individual create to split"
+          },
+          "parts": {
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": "array",
+            "minItems": 2,
+            "title": "Parts",
+            "description": "The parts' titles, each distinct; each part keeps the element's classes and evidence"
+          },
+          "carry": {
+            "additionalProperties": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Carry",
+            "description": "Relationship operation id -> the indexes into parts it is carried to, for the undecided relationship creates naming the element by $ref; one not named is carried to every part"
+          },
+          "review_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Ms",
+            "description": "The milliseconds the reviewer spent on the split, recorded in the element's rejected decision"
+          }
+        },
+        "type": "object",
+        "required": [
+          "operation_id",
+          "parts"
+        ],
+        "title": "SplitIndividualRequest",
+        "description": "An individual create that names several things, split into one per part."
       },
       "StagePromptPayload": {
         "properties": {
