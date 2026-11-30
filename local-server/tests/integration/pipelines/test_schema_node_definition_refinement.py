@@ -19,6 +19,7 @@ import asyncio
 import json
 import tempfile
 from pathlib import Path
+from typing import cast
 from uuid import uuid4
 
 import pytest
@@ -357,7 +358,7 @@ def _run_refinement(traversal, node_id: str) -> tuple[DefinitionRefinementState,
         pipeline_type=PipelineType.SCHEMA_NODE_DEFINITION_REFINEMENT,
         input_data={"node_id": node_id, "current_definition": "Links things."},
     )
-    return asyncio.run(orchestrator.execute(state)), llm
+    return cast(DefinitionRefinementState, asyncio.run(orchestrator.execute(state))), llm
 
 
 class TestPropertyDefinitionRefinement:

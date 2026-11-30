@@ -2,7 +2,7 @@
 Fake DecisionModel for tests: answers from scripted probabilities, records calls.
 """
 
-from typing import Mapping, Optional
+from typing import Any, Mapping, Optional
 
 from domain.decision.exceptions import (
     DecisionModelNotConfiguredError,
@@ -67,7 +67,7 @@ class FakeDecisionModel:
         self.calls.append((state, dict(questions)))
         if self._error is not None:
             raise self._error
-        meta = {"model": self._name, "latency_ms": 0.0, "cost_usd": self._cost}
+        meta: dict[str, Any] = {"model": self._name, "latency_ms": 0.0, "cost_usd": self._cost}
         answers: dict[str, Answer] = {}
         for name, question in questions.items():
             if isinstance(question, ChoiceQuestion):

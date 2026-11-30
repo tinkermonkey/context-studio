@@ -15,19 +15,21 @@ from adapters.web.decision_routes import router
 from config import DecisionModelsConfig
 from tests.fakes.fake_llm_provider import FakeLLMProvider
 
-CONFIG = DecisionModelsConfig(
-    default="primary",
-    models={
-        "primary": {
-            "adapter": "workers_ai",
-            "model": "@cf/vendor/model-large",
-            "price_per_mtok_in": 0.24,
-            "options": {"account_id": "acct-secret-id", "api_token": "token-secret"},
-            "fallback": "llm",
+CONFIG = DecisionModelsConfig.model_validate(
+    {
+        "default": "primary",
+        "models": {
+            "primary": {
+                "adapter": "workers_ai",
+                "model": "@cf/vendor/model-large",
+                "price_per_mtok_in": 0.24,
+                "options": {"account_id": "acct-secret-id", "api_token": "token-secret"},
+                "fallback": "llm",
+            },
+            "unset": {"adapter": "workers_ai", "model": "@cf/vendor/model-small"},
+            "llm": {"adapter": "llm", "model": "test-model"},
         },
-        "unset": {"adapter": "workers_ai", "model": "@cf/vendor/model-small"},
-        "llm": {"adapter": "llm", "model": "test-model"},
-    },
+    }
 )
 
 

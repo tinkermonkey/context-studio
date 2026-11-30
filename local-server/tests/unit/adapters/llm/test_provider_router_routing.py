@@ -14,10 +14,10 @@ Tests verify:
 """
 
 import json
+from typing import Any
 from unittest.mock import Mock, patch
 
 import anthropic as anthropic_sdk
-import httpx
 import httpx2
 import openai as openai_sdk
 import pytest
@@ -573,7 +573,7 @@ class TestLLMProviderRouterAuthFallback:
             ):
                 pass
 
-    _REQUEST = httpx.Request("POST", "https://api.example.invalid/v1/messages")
+    _REQUEST = httpx2.Request("POST", "https://api.example.invalid/v1/messages")
     _SECRET = "sk-ant-0123456789abcdef"
 
     # A failure of the direct provider that outlasted the SDK's own retries,
@@ -582,7 +582,7 @@ class TestLLMProviderRouterAuthFallback:
         "anthropic-overloaded": (
             lambda: anthropic_sdk.InternalServerError(
                 f"Overloaded {TestLLMProviderRouterAuthFallback._SECRET}",
-                response=httpx.Response(529, request=TestLLMProviderRouterAuthFallback._REQUEST),
+                response=httpx2.Response(529, request=TestLLMProviderRouterAuthFallback._REQUEST),
                 body=None,
             ),
             "The anthropic provider answered with a server error: 529",
@@ -590,7 +590,7 @@ class TestLLMProviderRouterAuthFallback:
         "openai-unavailable": (
             lambda: openai_sdk.InternalServerError(
                 f"upstream {TestLLMProviderRouterAuthFallback._SECRET}",
-                response=httpx.Response(503, request=TestLLMProviderRouterAuthFallback._REQUEST),
+                response=httpx2.Response(503, request=TestLLMProviderRouterAuthFallback._REQUEST),
                 body=None,
             ),
             "The anthropic provider answered with a server error: 503",
@@ -690,7 +690,7 @@ class TestLLMProviderRouterAuthFallback:
 
 def _stream_with_error_event(error_type: str) -> bytes:
     """A streamed response that starts, then sends an error event part-way through."""
-    message = {
+    message: dict[str, Any] = {
         "id": "msg_test",
         "type": "message",
         "role": "assistant",

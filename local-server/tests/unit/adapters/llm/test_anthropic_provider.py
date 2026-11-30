@@ -15,6 +15,7 @@ Tests verify:
 
 import json
 from types import SimpleNamespace
+from typing import Any
 
 import pytest
 
@@ -316,7 +317,7 @@ class TestAnthropicProviderPromptCaching:
 
 def _sse(model: str, text: str) -> str:
     """A streamed Messages API response holding one text block."""
-    message = {
+    message: dict[str, Any] = {
         "id": "msg_test",
         "type": "message",
         "role": "assistant",

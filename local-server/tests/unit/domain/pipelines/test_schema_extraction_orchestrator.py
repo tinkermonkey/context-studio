@@ -8,6 +8,7 @@ properties lack concrete provenance in the source text.
 import json
 import os
 import sys
+from typing import Literal
 
 sys.path.append(
     os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
@@ -29,6 +30,7 @@ from domain.pipelines.schema_extraction.orchestrator import (
     join_documents,
     run_taxonomy_id,
 )
+from tests.fakes.fake_llm_provider import FakeLLMProvider
 from tests.fakes.fake_ontology_repository import FakeOntologyRepository
 
 
@@ -391,13 +393,24 @@ class TestFencedJsonReplies:
         assert llm.response_formats == ["json"]
 
 
-class _DisambiguationLLM:
+class _DisambiguationLLM(FakeLLMProvider):
     """Returns a fixed disambiguation reply; only the disambiguation stage is called."""
 
-    def __init__(self, content: str):
+    def __init__(self, content: str) -> None:
+        super().__init__()
         self.content = content
 
-    async def complete_async(self, system_prompt, user_prompt, model, **kwargs) -> LLMResponse:
+    async def complete_async(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        model: str,
+        temperature: float = 0.0,
+        max_tokens: int = 2000,
+        response_format: Literal["json", "text"] | None = None,
+        timeout: float | None = None,
+        seed: int | None = None,
+    ) -> LLMResponse:
         return LLMResponse(
             content=self.content,
             tokens_in=1,

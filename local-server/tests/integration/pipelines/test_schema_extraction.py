@@ -8,7 +8,7 @@ read endpoints through the FastAPI test client with a schema-aware mock LLM.
 import asyncio
 import json
 from pathlib import Path
-from typing import cast
+from typing import Literal, cast
 from unittest.mock import MagicMock
 from uuid import uuid4
 
@@ -30,6 +30,7 @@ from domain.pipelines.schema_extraction.orchestrator import (
     SchemaExtractionOrchestrator,
     SchemaExtractionState,
 )
+from tests.fakes.fake_llm_provider import FakeLLMProvider
 from tests.fixtures.schema_extraction_fixtures import get_microservices_text
 from tests.integration.fixtures.pipelines.harness import (
     run_pipeline_against_fixture,
@@ -85,9 +86,9 @@ class _SchemaExtractionMockLLM:
         model: str,
         temperature: float = 0.0,
         max_tokens: int = 2000,
-        response_format=None,
-        timeout=None,
-        seed=None,
+        response_format: Literal["json", "text"] | None = None,
+        timeout: float | None = None,
+        seed: int | None = None,
     ) -> LLMResponse:
         return self.complete(
             system_prompt=system_prompt,
@@ -523,7 +524,7 @@ def _load_canon_paper(name: str) -> dict:
     return json.loads((_CANON_DIR / f"paper_{name}.json").read_text(encoding="utf-8"))
 
 
-class _CanonSchemaLLM:
+class _CanonSchemaLLM(FakeLLMProvider):
     """
     Mock LLM that returns canon-aware responses for the 7-stage schema-extraction
     flow. Responses are derived from the active canon paper's expected_entities
@@ -532,6 +533,7 @@ class _CanonSchemaLLM:
     """
 
     def __init__(self, paper: dict) -> None:
+        super().__init__()
         self._paper = paper
         self._candidate_labels = [e["label"] for e in paper.get("expected_entities", [])]
         self._definitions = {
@@ -548,9 +550,10 @@ class _CanonSchemaLLM:
         model: str,
         temperature: float = 0.0,
         max_tokens: int = 2000,
-        response_format=None,
-        timeout=None,
-        seed=None,
+        response_format: Literal["json", "text"] | None = None,
+        timeout: float | None = None,
+        seed: int | None = None,
+        effort: str | None = None,
     ) -> LLMResponse:
         self.call_count += 1
         if "Return a JSON object mapping each label" in system_prompt:

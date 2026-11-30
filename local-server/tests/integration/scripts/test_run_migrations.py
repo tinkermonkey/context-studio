@@ -15,7 +15,7 @@ LOCAL_SERVER_ROOT = Path(__file__).resolve().parents[3]
 SCRIPT = LOCAL_SERVER_ROOT / "scripts" / "run_migrations.py"
 
 sys.path.insert(0, str(LOCAL_SERVER_ROOT / "scripts"))
-import run_migrations  # noqa: E402
+import run_migrations  # type: ignore[import-not-found]  # noqa: E402  # scripts/ is put on sys.path above
 
 
 def write_config(path: Path, local_db: str, operations_db: str) -> Path:

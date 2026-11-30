@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
-from typing import Optional
+from typing import Callable, Optional
 
 from domain.extraction.exceptions import SourceFailedError
 from domain.extraction.sources import (
@@ -96,7 +96,9 @@ class FakePageFetcher:
     def __init__(self) -> None:
         self.pages: dict[str, FetchedPage] = {}
         self.fetched: list[str] = []
-        self.before_answer = None  # called just before a page is returned
+        self.before_answer: Callable[[], None] | None = (
+            None  # called just before a page is returned
+        )
 
     def add(self, url: str, body: bytes, content_type: str = "text/html", file_name=None) -> None:
         self.pages[url] = FetchedPage(

@@ -13,6 +13,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 from pathlib import Path
+from typing import Any
 
 sys.path.append(
     os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
@@ -72,7 +73,7 @@ def make_model(handler, **kwargs) -> WorkersAIDecisionModel:
     for key in ("account_id", "api_token", "request_model", "base_url"):
         if key in kwargs:
             option_values[key] = kwargs.pop(key)
-    defaults = dict(
+    defaults: dict[str, Any] = dict(
         model="@cf/vendor/some-model",
         options=WorkersAIOptions(**option_values),
         price_per_mtok_in=0.09,

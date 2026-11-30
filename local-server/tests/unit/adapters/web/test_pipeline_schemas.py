@@ -19,11 +19,13 @@ class TestPipelineRunRequestExtraFieldPreservation:
 
     def test_individual_extraction_text_field_survives_model_dump(self) -> None:
         """Test that text field is preserved in model_dump() for IndividualExtractionRunRequest."""
-        request = IndividualExtractionRunRequest(
-            text="sample text for extraction",
-            ontology_id="test_ontology",
-            implementation_id="default",
-            configuration_ref="default",
+        request = IndividualExtractionRunRequest.model_validate(
+            {
+                "text": "sample text for extraction",
+                "ontology_id": "test_ontology",
+                "implementation_id": "default",
+                "configuration_ref": "default",
+            }
         )
 
         dumped = request.model_dump()
@@ -33,11 +35,13 @@ class TestPipelineRunRequestExtraFieldPreservation:
 
     def test_individual_extraction_ontology_id_survives_model_dump(self) -> None:
         """Test that ontology_id field is preserved in model_dump()."""
-        request = IndividualExtractionRunRequest(
-            text="sample text",
-            ontology_id="my_ontology",
-            implementation_id="default",
-            configuration_ref="default",
+        request = IndividualExtractionRunRequest.model_validate(
+            {
+                "text": "sample text",
+                "ontology_id": "my_ontology",
+                "implementation_id": "default",
+                "configuration_ref": "default",
+            }
         )
 
         dumped = request.model_dump()
@@ -75,10 +79,12 @@ class TestPipelineRunRequestExtraFieldPreservation:
 
     def test_schema_grounding_node_id_field_survives_model_dump(self) -> None:
         """Test that node_id is preserved in model_dump() for SchemaGroundingRunRequest."""
-        request = SchemaGroundingRunRequest(
-            node_id="cls-1",
-            implementation_id="default",
-            configuration_ref="grounding-default",
+        request = SchemaGroundingRunRequest.model_validate(
+            {
+                "node_id": "cls-1",
+                "implementation_id": "default",
+                "configuration_ref": "grounding-default",
+            }
         )
 
         dumped = request.model_dump()
@@ -90,11 +96,13 @@ class TestPipelineRunRequestExtraFieldPreservation:
     def test_schema_grounding_sources_field_survives_model_dump(self) -> None:
         """Test that sources field is preserved in model_dump()."""
         sources = ["dbpedia", "wikidata", "conceptnet"]
-        request = SchemaGroundingRunRequest(
-            node_id="n1",
-            sources=sources,
-            implementation_id="default",
-            configuration_ref="default",
+        request = SchemaGroundingRunRequest.model_validate(
+            {
+                "node_id": "n1",
+                "sources": sources,
+                "implementation_id": "default",
+                "configuration_ref": "default",
+            }
         )
 
         dumped = request.model_dump()
@@ -147,11 +155,13 @@ class TestPipelineRunRequestExtraFieldPreservation:
 
     def test_base_fields_preserved_in_all_request_types(self) -> None:
         """Test that base request fields are preserved for all types."""
-        request = IndividualExtractionRunRequest(
-            text="sample",
-            ontology_id="test",
-            implementation_id="my_impl",
-            configuration_ref="my_config",
+        request = IndividualExtractionRunRequest.model_validate(
+            {
+                "text": "sample",
+                "ontology_id": "test",
+                "implementation_id": "my_impl",
+                "configuration_ref": "my_config",
+            }
         )
 
         dumped = request.model_dump()
@@ -164,9 +174,11 @@ class TestPipelineRunRequestExtraFieldPreservation:
         original_text = "extraction text with special chars: éàü"
         original_ontology = "ontology_123"
 
-        request = IndividualExtractionRunRequest(
-            text=original_text,
-            ontology_id=original_ontology,
+        request = IndividualExtractionRunRequest.model_validate(
+            {
+                "text": original_text,
+                "ontology_id": original_ontology,
+            }
         )
 
         dumped = request.model_dump()

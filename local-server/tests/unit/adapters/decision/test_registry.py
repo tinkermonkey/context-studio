@@ -33,8 +33,8 @@ QUESTIONS = {"kind": ChoiceQuestion(instructions="?", criteria={"a": "A", "b": "
 
 def config_with_default(default: str) -> DecisionModelsConfig:
     """The decision_models section as config.json would hold it."""
-    return Settings(
-        **{
+    return Settings.model_validate(
+        {
             "decision_models": {
                 "default": default,
                 "models": {
@@ -120,12 +120,14 @@ def test_workers_ai_without_credentials_is_unconfigured():
 
 
 def fallback_registry(primary: FakeDecisionModel, backup: FakeDecisionModel):
-    config = DecisionModelsConfig(
-        default="primary",
-        models={
-            "primary": {"adapter": "fake-primary", "model": "m", "fallback": "backup"},
-            "backup": {"adapter": "fake-backup", "model": "m"},
-        },
+    config = DecisionModelsConfig.model_validate(
+        {
+            "default": "primary",
+            "models": {
+                "primary": {"adapter": "fake-primary", "model": "m", "fallback": "backup"},
+                "backup": {"adapter": "fake-backup", "model": "m"},
+            },
+        }
     )
     builders = {"fake-primary": lambda _n, _c: primary, "fake-backup": lambda _n, _c: backup}
     return build_decision_models(config, builders=builders)

@@ -18,7 +18,7 @@ sys.path.append(
 
 import pytest
 
-import update_api_specs
+import update_api_specs  # type: ignore[import-not-found]  # scripts/ is put on sys.path above
 
 SPEC = {"openapi": "3.1.0", "paths": {"/health": {"get": {}}}}
 
