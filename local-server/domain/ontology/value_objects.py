@@ -24,7 +24,7 @@ _HEX_COLOR_PATTERN = re.compile(r"^#[0-9a-f]{6}$")
 _PREDICATE_PATTERN = re.compile(r"^[a-z][a-z0-9_-]{0,254}$")
 
 
-def validate_predicate_identifier(identifier: str) -> str:
+def validate_predicate_identifier(identifier: str | None) -> str:
     """
     Validate a predicate identifier: a bare relation verb such as "part_of" or
     "navigates-to" (lowercase letters, digits, "_" and "-", starting with a letter).

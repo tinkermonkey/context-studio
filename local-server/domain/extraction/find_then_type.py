@@ -273,6 +273,7 @@ def parse_mentions(content: str, text: str) -> tuple[list[Mention], list[str]]:
         if not name:
             continue
         quote = item.get("quote")
+        kind = item.get("kind")
         span = resolve_span(
             quote if isinstance(quote, str) and quote.strip() else None, None, None, text
         )
@@ -280,7 +281,7 @@ def parse_mentions(content: str, text: str) -> tuple[list[Mention], list[str]]:
         mentions.append(
             Mention(
                 name=name,
-                kind=item.get("kind") if item.get("kind") in _KINDS else _KINDS[0],
+                kind=kind if isinstance(kind, str) and kind in _KINDS else _KINDS[0],
                 quote=span.quote,
                 start=span.start,
                 end=span.end,

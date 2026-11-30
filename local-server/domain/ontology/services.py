@@ -1337,7 +1337,7 @@ class OntologyService:
         refs_changed = external_references is not None and list(external_references) != list(
             old_references
         )
-        if refs_changed:
+        if refs_changed and external_references is not None:
             cls.external_references = list(external_references)
 
         old_derived = cls.derived
@@ -2018,7 +2018,11 @@ class OntologyService:
     def _swap_ends(self, relationship: Relationship) -> None:
         old = {"source_id": relationship.source_id, "target_id": relationship.target_id}
         new = {"source_id": relationship.target_id, "target_id": relationship.source_id}
-        self._repository.save_relationship(replace(relationship, **new))
+        self._repository.save_relationship(
+            replace(
+                relationship, source_id=relationship.target_id, target_id=relationship.source_id
+            )
+        )
         self._publish_or_warn(
             RelationshipUpdated(
                 relationship_id=relationship.id,

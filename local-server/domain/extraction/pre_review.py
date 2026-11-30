@@ -36,7 +36,7 @@ import re
 import time
 from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, TypedDict
 
 from domain.pipelines.ports import LLMProvider
 from domain.pipelines.stage_prompts import StagePrompt, render
@@ -234,6 +234,16 @@ def parse_reviews(
     return verdicts, warnings
 
 
+class _VerdictBasis(TypedDict):
+    """The fields every verdict but a keep carries, whatever the answer."""
+
+    reasoning: str
+    original_title: str
+    original_class_ref: str
+    compared: tuple[str, ...]
+    model: str
+
+
 def _verdict(
     review: Mapping[str, Any],
     text: str,
@@ -264,7 +274,7 @@ def _verdict(
         for ref in review.get("compared") or ()
         if str(ref).strip().lower() in class_refs
     )
-    common = {
+    common: _VerdictBasis = {
         "reasoning": reasoning,
         "original_title": individual.mention.name,
         "original_class_ref": individual.class_ref,

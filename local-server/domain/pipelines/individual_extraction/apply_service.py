@@ -33,7 +33,7 @@ from domain.ontology.exceptions import (
     DuplicateEntityError,
     EntityNotFoundError,
 )
-from domain.pipelines.apply_result import ApplyResult, MergedMention
+from domain.pipelines.apply_result import ApplyResult, MergedMention, MergeSource
 from domain.pipelines.apply_selection import (
     MERGE,
     SEPARATE,
@@ -241,7 +241,12 @@ class IndividualExtractionApplyService:
             # Resolve the subject: in-pass cache first, then a reviewer merge
             # decision, then an explicit ID, then an exact label+class lookup.
             resolved_id = self._cached_individual_id(subject_label, class_ids, individual_key_to_id)
-            if resolved_id is None and decision is not None and decision.decision == MERGE:
+            if (
+                resolved_id is None
+                and decision is not None
+                and decision.decision == MERGE
+                and decision.individual_id is not None
+            ):
                 resolved_id = decision.individual_id
                 result.individuals_recognized += 1
                 result.recognized_individual_ids.append(resolved_id)
@@ -601,7 +606,7 @@ class IndividualExtractionApplyService:
         reported: set[str],
         mention_label: str,
         individual_id: str,
-        source: str,
+        source: MergeSource,
     ) -> None:
         """Record a mention merged into a pre-existing individual, once per mention."""
         key = mention_key(mention_label)

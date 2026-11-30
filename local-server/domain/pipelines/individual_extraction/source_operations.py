@@ -212,8 +212,8 @@ def plan_individual_operations(
         relationship = _relationship(triple, repo, resolved, keys, planned, fit, dataset_id, plan)
         if relationship is None:
             continue
-        key = (relationship.source, relationship.property_id, relationship.target)
-        found = relationships.setdefault(key, relationship)
+        edge_key = (relationship.source, relationship.property_id, relationship.target)
+        found = relationships.setdefault(edge_key, relationship)
         found.evidence = merged_evidence(found.evidence, _evidence(triple, source_id, page_starts))
         found.confidences.append(triple.get("confidence"))
 
@@ -299,12 +299,13 @@ def _with_alternatives(
     added = []
     for match in near_matches if isinstance(near_matches, list) else []:
         entity_id = match.get("entity_id") if isinstance(match, dict) else None
-        if _existing_individual(repo, entity_id, dataset_id) is None:
+        existing_id = _existing_individual(repo, entity_id, dataset_id)
+        if existing_id is None:
             continue
         similarity = best_probability(match.get("similarity"))
         added.append(
             _existing_alternative(
-                entity_id, round(similarity, 4) if similarity is not None else None
+                existing_id, round(similarity, 4) if similarity is not None else None
             )
         )
     return _merged_alternatives(current, added)

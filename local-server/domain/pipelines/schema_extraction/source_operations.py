@@ -164,23 +164,23 @@ def plan_schema_operations(
         if candidate.get("kind") != "attribute":
             continue
         label = str(candidate.get("label") or "").strip()
-        identifier = attribute_identifier(label)
-        if not identifier:
+        attr_identifier = attribute_identifier(label)
+        if not attr_identifier:
             plan.skip(label or "(no label)", "invalid")
             continue
         class_id = classes.get(class_title_key(candidate.get("of")))
         if not class_id:
             plan.skip(label, "no_class")
             continue
-        if (class_id, identifier) in planned_attributes or _has_attribute(
-            repo, class_id, identifier
+        if (class_id, attr_identifier) in planned_attributes or _has_attribute(
+            repo, class_id, attr_identifier
         ):
             plan.skip(label, "exists")
             continue
-        planned_attributes.add((class_id, identifier))
+        planned_attributes.add((class_id, attr_identifier))
         fields = {
             "class_id": class_id,
-            "identifier": identifier,
+            "identifier": attr_identifier,
             "title": label,
             "datatype": attribute_datatype(candidate),
         }

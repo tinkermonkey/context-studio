@@ -122,7 +122,7 @@ class NotesToClaimsOrchestrator(PipelineOrchestrator):
         if not categories:
             raise PipelineInputError("The configuration lists no categories")
         self._llm = llm_parameters(state.input_data, self._config, 4000)
-        scope = state.input_data.get("scope")
+        scope: Any = state.input_data.get("scope")
         in_scope = self._notes(taxonomy_id, scope)
         written = [note for note in in_scope if note.text.strip()]
         force = scope.get(FORCE) is True

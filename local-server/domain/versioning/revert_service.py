@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Callable, Collection, Optional
 
 from domain.ontology.datasets import resolve_dataset_id
-from domain.ontology.entities import Individual
+from domain.ontology.entities import Class, Individual, PropertyDefinition
 from domain.ontology.events import GraphInvalidated
 from domain.ontology.ports import EntityReference
 from domain.ontology.snapshots import entity_field_names, entity_from_snapshot, entity_snapshot
@@ -354,7 +354,7 @@ class RevertService:
             for name, value in (event.new_state or {}).items():
                 fields_left.setdefault(name, value)
 
-        overwritten = []
+        overwritten: list[OverwrittenEdit] = []
         for (entity_id, entity_type), values in reversed(list(applied.items())):
             entity = self._current_entity(entity_id, entity_type)
             if entity is None:
@@ -662,7 +662,8 @@ class RevertService:
             return True
         state = {**entity_snapshot(entity), **restored.get(ref.dependent_id, {})}
         if ref.dependent_kind == "class":
-            scheme_fields = restored.get(state.get("concept_scheme_id"), {})
+            scheme_id = state.get("concept_scheme_id")
+            scheme_fields = restored.get(scheme_id, {}) if scheme_id is not None else {}
             if "taxonomy_id" in scheme_fields:
                 state["taxonomy_id"] = scheme_fields["taxonomy_id"]
         state.pop("id", None)
@@ -684,6 +685,7 @@ class RevertService:
         entity is unsearchable until the next reindex.
         """
         try:
+            entity: Individual | Class | PropertyDefinition | None
             if entity_type == "individual":
                 individual = self._ontology_repo.get_individual(entity_id)
                 if individual is None:
@@ -1013,7 +1015,7 @@ class RevertService:
                 entity_type, entity_from_snapshot(entity_type, snapshot, entity_id)
             )
             return True
-        savers = {
+        savers: dict[str, Callable[[Any], Any]] = {
             "taxonomy": self._ontology_repo.save_taxonomy,
             "concept_scheme": self._ontology_repo.save_concept_scheme,
             "class": self._ontology_repo.save_class,

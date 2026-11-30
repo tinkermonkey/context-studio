@@ -185,8 +185,6 @@ class AppConfiguration:
         if self.sync is not None:
             result["sync"] = self.sync
         return result
-        if not self.schema_version or not self.schema_version.strip():
-            raise ValueError("Schema version cannot be empty")
 
     def rename(self, new_title: str) -> None:
         """Rename the dataset."""

@@ -165,7 +165,11 @@ def _individual_nodes(triple: dict[str, Any]) -> list[dict[str, Any]]:
 def _typing(triple: dict[str, Any]) -> tuple[str, str] | None:
     """A typing triple's individual label and the class it names (as triples match), else None."""
     subject, obj = triple.get("subject"), triple.get("object") or {}
-    if not is_typing_triple(triple) or not any(n is subject for n in _individual_nodes(triple)):
+    if (
+        not is_typing_triple(triple)
+        or subject is None
+        or not any(n is subject for n in _individual_nodes(triple))
+    ):
         return None
     return str(subject["label"]), mention_key(str(obj.get("label") or ""))
 

@@ -216,8 +216,8 @@ class TaxonomyUpdated(DomainEvent):
     _aggregate_id_field: ClassVar[str] = "taxonomy_id"
     taxonomy_id: str = ""
     changed_fields: tuple[str, ...] = field(default_factory=tuple)
-    old_values: dict[str, str | None] = field(default_factory=dict)
-    new_values: dict[str, str | None] = field(default_factory=dict)
+    old_values: dict[str, Any] = field(default_factory=dict)
+    new_values: dict[str, Any] = field(default_factory=dict)
     commit_message: str | None = None
 
 

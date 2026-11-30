@@ -247,7 +247,7 @@ def reflection_view(evidence: Sequence[Mapping[str, Any]]) -> ReflectionView | N
     probabilities = _json(item.get("probabilities"))
     current_json = _json(item.get("current"))
     parts = [current_json.get(k) for k in ("source", "predicate", "target")]
-    current = Triple(*parts) if all(isinstance(x, str) for x in parts) else None
+    current = Triple(*(str(x) for x in parts)) if all(isinstance(x, str) for x in parts) else None
     picks = {k: v for k, v in _json(item.get("picks")).items() if isinstance(v, str)}
     if not picks:
         picks = _alternative_picks(str(item.get("alternatives") or "").split("; "))

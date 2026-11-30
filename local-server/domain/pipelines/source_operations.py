@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, TypeGuard
 
 from domain.extraction.chunking import page_of
 from domain.versioning.proposals import OperationDraft
@@ -102,5 +102,5 @@ def best_probability(*values: Any) -> float | None:
     return max(0.0, min(1.0, max(numbers))) if numbers else None
 
 
-def _is_offset(value: Any) -> bool:
+def _is_offset(value: Any) -> TypeGuard[int]:
     return isinstance(value, int) and not isinstance(value, bool) and value >= 0

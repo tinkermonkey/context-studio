@@ -47,7 +47,12 @@ from domain.mapping.exceptions import MappingError
 from domain.mapping.rules import check_params, check_settings
 from domain.mapping.value_objects import Curation, EntityKind, RuleReference
 from domain.ontology.datasets import resolve_dataset_id
-from domain.ontology.entities import Class, PropertyDefinition, validate_relationship_attributes
+from domain.ontology.entities import (
+    Class,
+    Predicate,
+    PropertyDefinition,
+    validate_relationship_attributes,
+)
 from domain.ontology.events import GraphInvalidated
 from domain.ontology.exceptions import (
     DatasetMismatchError,
@@ -1029,7 +1034,7 @@ class ProposalService:
         return errors
 
     def _client_metadata_errors(
-        self, taxonomy_id: str, client_metadata: Mapping[str, Any] | None
+        self, taxonomy_id: str, client_metadata: Any
     ) -> list[OperationError]:
         """
         What is wrong with the client_metadata a proposer gives, if anything.
@@ -1265,6 +1270,7 @@ class ProposalService:
             class_ids = [target] if target else [parent] if parent is not None else []
         elif operation.kind is K.RELATIONSHIP:
             relationship = self._repo.get_relationship(target) if target else None
+            ends: list[Any]
             if relationship is not None:
                 ends = [relationship.source_id, relationship.target_id]
             else:
@@ -1303,8 +1309,10 @@ class ProposalService:
             if create is None or create.kind is not K.CLASS:
                 return set()
             identifier = create.fields.get("identifier")
-            keys = {identifier} if isinstance(identifier, str) and identifier else set()
-            return keys | self._class_keys(create.fields.get("parent_class_id"), creates, inspector)
+            created_keys = {identifier} if isinstance(identifier, str) and identifier else set()
+            return created_keys | self._class_keys(
+                create.fields.get("parent_class_id"), creates, inspector
+            )
         keys: set[str] = set()
         for ancestor_id in inspector.ancestors_of(class_id):
             keys.add(ancestor_id)
@@ -1659,6 +1667,7 @@ class ProposalService:
                     f"replacement {name} is a {ref_kind.value}, not a {kind.value}",
                 )
             return name
+        found: PropertyDefinition | Predicate | Class | None
         if kind is K.PROPERTY:
             found = self._repo.get_property_definition(
                 name
@@ -2613,7 +2622,7 @@ class ProposalService:
         """
         if not isinstance(passage, Mapping):
             raise _Invalid("invalid_passage", "The passage must be an object")
-        item = {
+        item: dict[str, Any] = {
             SOURCE_ID: passage.get(SOURCE_ID),
             "start": passage.get("start"),
             "end": passage.get("end"),
@@ -2626,7 +2635,7 @@ class ProposalService:
             problem = "The passage's end must come after its start"
         if problem is not None:
             raise _Invalid("invalid_passage", problem)
-        source_id = (proposal.client_metadata or {}).get(SOURCE_ID)
+        source_id: Any = (proposal.client_metadata or {}).get(SOURCE_ID)
         if item[SOURCE_ID] != source_id:
             raise _Invalid(
                 "invalid_passage", f"The passage must be in the proposal's source ({source_id})"
@@ -3482,7 +3491,8 @@ class ProposalService:
             if operation.kind is K.PROPERTY and operation.op is OperationType.DELETE:
                 using = self._repo.list_relationships(property_id=operation.target_id, limit=None)
                 _check_uncovered((r.id for r in using), covered, needs_resolution=True)
-                before = self._type_fields(operation.target_id)  # type: ignore[arg-type]
+                assert operation.target_id is not None  # a property delete names its type
+                before = self._type_fields(operation.target_id)
                 change = self._delete_change(before, operation, refs)
                 with self._atomic():
                     inspector = InUseInspector(self._repo)
@@ -4935,10 +4945,17 @@ class ProposalService:
             prop = types[property_id]
             if prop is None:
                 continue
-            ends = [self._planned_classes(fields.get(n), creates, fit) for n in _ENDS]
-            if ends[0] is None or ends[1] is None:
+            source_classes, target_classes = (
+                self._planned_classes(fields.get(n), creates, fit) for n in _ENDS
+            )
+            if source_classes is None or target_classes is None:
                 continue
-            chain = {a for classes in ends for c in classes for a in fit.ancestors_of(c)}
+            chain = {
+                a
+                for classes in (source_classes, target_classes)
+                for c in classes
+                for a in fit.ancestors_of(c)
+            }
             if (
                 property_id in retyped
                 or reclassed & {fields.get(n) for n in _ENDS}
@@ -4946,7 +4963,7 @@ class ProposalService:
             ):
                 deferred.add(operation.id)
                 continue
-            misfit = fit.misfit(prop, ends[0], ends[1])
+            misfit = fit.misfit(prop, source_classes, target_classes)
             if misfit is not None:
                 mismatches[operation.id] = misfit
         return mismatches, deferred
@@ -5107,15 +5124,19 @@ class ProposalService:
             if not replacement_id or operation.kind is not K.PROPERTY:
                 continue
             deleted = (operation.base.get("domain_class_id"), operation.base.get("range_class_id"))
-            ends = {
-                "deleted_domain": self._class_end(deleted[0], creates),
-                "deleted_range": self._class_end(deleted[1], creates),
-            }
+            deleted_domain = self._class_end(deleted[0], creates)
+            deleted_range = self._class_end(deleted[1], creates)
             values = self._replacement_values(proposal, replacement_id, creates, deletes)
             chain, cycle = self._replacement_chain(proposal, operation, creates, deletes)
             if values is None:
                 checks[operation.id] = ReplacementCheck(
-                    replacement_id, None, None, None, PairMatch.MISSING, **ends
+                    replacement_id,
+                    None,
+                    None,
+                    None,
+                    PairMatch.MISSING,
+                    deleted_domain=deleted_domain,
+                    deleted_range=deleted_range,
                 )
                 continue
             pair = (values.get("domain_class_id"), values.get("range_class_id"))
@@ -5125,7 +5146,8 @@ class ProposalService:
                 values.get("identifier"),
                 values.get("title"),
                 compare_pair(deleted, pair),
-                **ends,
+                deleted_domain=deleted_domain,
+                deleted_range=deleted_range,
                 domain=self._class_end(pair[0], creates),
                 range=self._class_end(pair[1], creates),
                 chain=chain,
@@ -5259,7 +5281,7 @@ class ProposalService:
             )
         return chosen
 
-    def _load(self, kind: OperationKind, entity_id: str) -> Any:
+    def _load(self, kind: OperationKind, entity_id: str | None) -> Any:
         getter: Callable[[str], Any] = {
             K.TAXONOMY: self._repo.get_taxonomy,
             K.SCHEME: self._repo.get_concept_scheme,
@@ -5315,8 +5337,9 @@ class ProposalService:
                 K.RELATIONSHIP: svc.delete_relationship,
                 K.PREDICATE: svc.delete_predicate,
             }[kind]
+            assert target is not None  # a delete names its target
             delete(target)
-            return target  # type: ignore[return-value]
+            return target
 
         if (kind in (K.PROPERTY, K.PREDICATE) and op is OperationType.CREATE) or (
             kind is K.PROPERTY and op is OperationType.UPDATE
@@ -5328,12 +5351,13 @@ class ProposalService:
         if op is OperationType.CREATE:
             return self._create(kind, values, proposal.id, proposal.dataset_id)
 
+        assert target is not None  # every other operation names its target
         if op is OperationType.MOVE:
             if kind is K.SCHEME:
                 return svc.update_concept_scheme(target, taxonomy_id=values["taxonomy_id"]).id
-            return self._move_class(target, values)  # type: ignore[arg-type]
+            return self._move_class(target, values)
 
-        return self._update(kind, target, values)  # type: ignore[arg-type]
+        return self._update(kind, target, values)
 
     def _dispatch_mapping(
         self,
@@ -5436,7 +5460,9 @@ class ProposalService:
 
     def _update_individual(self, target: str, v: dict[str, Any]) -> str:
         svc = self._ontology
-        text = {name: v[name] for name in ("title", "external_references") if name in v}
+        text: dict[str, Any] = {
+            name: v[name] for name in ("title", "external_references") if name in v
+        }
         if "description" in v:
             text["description"] = v["description"] if v["description"] is not None else ""
         if DATA_FIELD in v:
