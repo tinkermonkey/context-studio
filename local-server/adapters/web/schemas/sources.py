@@ -189,6 +189,13 @@ class SourceExtractResponse(BaseModel):
     """The runs an extract call started, individual extraction first."""
 
     runs: list[SourceExtractRun]
+    warnings: list[str] = Field(
+        default_factory=list,
+        description=(
+            "What to know before the runs finish: the boilerplate skip could not see the"
+            " source's sections (a long source with no or few headings)"
+        ),
+    )
 
 
 class SourceResponse(BaseModel):

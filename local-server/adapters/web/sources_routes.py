@@ -295,7 +295,7 @@ async def extract_source(
             detail="Background pipeline runs are not available",
         )
     try:
-        runs = await run_sync_in_executor(
+        started = await run_sync_in_executor(
             service.extract,
             source_id,
             body.dataset,
@@ -313,6 +313,7 @@ async def extract_source(
     return SourceExtractResponse(
         runs=[
             SourceExtractRun.model_validate({"run_id": run.id, "pipeline": run.pipeline_type.value})
-            for run in runs
-        ]
+            for run in started.runs
+        ],
+        warnings=started.warnings,
     )

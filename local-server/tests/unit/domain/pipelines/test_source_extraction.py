@@ -12,6 +12,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from domain.extraction.chunking import Heading
 from domain.extraction.sources import Source, SourceKind
 from domain.ontology.services import OntologyService
 from domain.pipelines.entities import PipelineType
@@ -128,13 +129,35 @@ class TestImplementationChoice:
     def test_a_named_implementation_runs_with_its_own_configuration(
         self, service, submitter, source, registries
     ):
-        runs = service.extract(source.id, "home", implementation_id="find_then_type")
+        runs = service.extract(source.id, "home", implementation_id="find_then_type").runs
 
         [run] = submitter.submitted
         assert runs == [run]
         assert run.implementation_id == "find_then_type"
         assert run.configuration_ref == "extraction-find-then-type"
         assert run.input_data["source_id"] == source.id
+
+    def test_a_long_source_with_no_headings_warns_the_sections_are_unseen(self, service, source):
+        source.text = "word " * 5000
+        service._sources.save(source)
+
+        started = service.extract(source.id, "home")
+
+        assert len(started.warnings) == 1
+        assert "no headings detected" in started.warnings[0]
+
+    def test_a_long_source_with_headings_warns_of_nothing(self, service, source):
+        source.text = "word " * 5000
+        source.headings = [Heading(start=i * 100, title=f"Part {i}", level=1) for i in range(3)]
+        service._sources.save(source)
+
+        assert service.extract(source.id, "home").warnings == []
+
+    def test_no_warning_when_the_skip_is_off(self, service, source):
+        source.text = "word " * 5000
+        service._sources.save(source)
+
+        assert service.extract(source.id, "home", skip_boilerplate=False).warnings == []
 
     def test_the_runs_input_names_no_model_of_its_own(self, service, submitter, source):
         # The service names none: the submitter stores each run with its

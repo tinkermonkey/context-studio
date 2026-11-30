@@ -4176,6 +4176,12 @@ selectors:
   - selector: extract-start-error
     component: src/components/sources/ExtractSourcePage.tsx
     description: "Extract page: why the extraction could not start"
+  - selector: extract-warnings
+    component: src/components/sources/ExtractSourcePage.tsx
+    description: "Extract page: the warnings the extract call returned, above the run (a source whose sections the boilerplate skip cannot see)"
+  - selector: extract-warning
+    component: src/components/sources/ExtractSourcePage.tsx
+    description: "Extract page: one warning callout, with its advice"
   - selector: extract-cancel
     component: src/components/sources/ExtractSourcePage.tsx
     description: 'Extract page: "Cancel" button, back to the Sources page without starting'
