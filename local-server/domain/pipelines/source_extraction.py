@@ -22,7 +22,12 @@ from uuid import uuid4
 from domain.extraction.chunking import Heading, chunk_text, parse_page_range
 from domain.extraction.exceptions import SourceNotReadyError
 from domain.extraction.ports import SourceRepository
-from domain.extraction.section_filter import NOTHING_LEFT, SKIP_INPUT, skipped_sections
+from domain.extraction.section_filter import (
+    NOTHING_LEFT,
+    SKIP_INPUT,
+    sections_unseen_note,
+    skipped_sections,
+)
 from domain.extraction.sources import Source, SourceStatus
 from domain.ontology.exceptions import EntityNotFoundError
 from domain.ontology.ports import OntologyRepository
@@ -77,6 +82,21 @@ class LastExtraction:
     runs: list[LastExtractionRun]
 
 
+@dataclass(frozen=True)
+class StartedExtraction:
+    """
+    What an extract call started.
+
+    Attributes:
+        runs: The pending runs, individual extraction first
+        warnings: What the person should know before the runs finish, such as
+            that the boilerplate skip can't see the source's sections
+    """
+
+    runs: list[PipelineRun]
+    warnings: list[str]
+
+
 class SourceExtractionService:
     """Starts extraction runs on sources and reports each source's last extraction."""
 
@@ -108,7 +128,7 @@ class SourceExtractionService:
         implementation_id: str | None = None,
         schema_implementation_id: str | None = None,
         schema_configuration_ref: str | None = None,
-    ) -> list[PipelineRun]:
+    ) -> StartedExtraction:
         """
         Start extracting a source: an individual-extraction run, and with
         `schema` a schema-extraction run too, each ending in its own proposal.
@@ -137,7 +157,9 @@ class SourceExtractionService:
                 implementation's configurations; its default when omitted
 
         Returns:
-            The pending runs, individual extraction first
+            The pending runs, individual extraction first, and the warnings
+            (the boilerplate skip can't see the sections of a long source with
+            no or few headings; none when skip_boilerplate is false)
 
         Raises:
             EntityNotFoundError: If the source, or the named dataset in its
@@ -216,7 +238,10 @@ class SourceExtractionService:
                     },
                 )
             )
-        return runs
+        unseen = (
+            sections_unseen_note(source.text, len(source.headings)) if skip_boilerplate else None
+        )
+        return StartedExtraction(runs=runs, warnings=[unseen] if unseen else [])
 
     def last_extractions(self, source_ids: Sequence[str]) -> dict[str, LastExtraction]:
         """

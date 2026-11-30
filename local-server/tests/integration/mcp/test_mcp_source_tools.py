@@ -545,6 +545,20 @@ class TestExtractSource:
             "extraction-single-call",
         )
 
+    async def test_a_long_source_without_headings_returns_the_sections_unseen_warning(
+        self, setup, house
+    ):
+        long_text = "word " * 4000  # the shortest text the skip warns about, within MAX_BYTES
+        async with mcp_client(setup.workspace, write_tools=setup.tools()) as client:
+            _, source, _ = await call(client, "add_source", add_text(house, text=long_text))
+            _, started, _ = await call(client, "extract_source", {"source_id": source["id"]})
+            _, short, _ = await call(client, "add_source", add_text(house))
+            _, quiet, _ = await call(client, "extract_source", {"source_id": short["id"]})
+
+        [warning] = started["warnings"]
+        assert "no headings detected" in warning
+        assert quiet["warnings"] == []
+
     async def test_get_source_and_list_sources_give_the_stage_a_run_is_in(self, setup, house):
         async with mcp_client(setup.workspace, write_tools=setup.tools()) as client:
             _, source, _ = await call(client, "add_source", add_text(house))

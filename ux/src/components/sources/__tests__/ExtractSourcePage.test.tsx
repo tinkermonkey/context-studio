@@ -13,6 +13,7 @@ import {
   createProposedOperation,
 } from "@/api/services/__tests__/fixtures/proposals.fixtures";
 import type { Source } from "@/api/services/sources";
+import { useState } from "react";
 import { ExtractSourcePage, type ExtractSourcePageProps } from "../ExtractSourcePage";
 import { createConfiguration, createRun, createSource } from "./fixtures";
 import type { components } from "@/api/types";
@@ -1362,5 +1363,63 @@ describe("progress bar track", () => {
     const rule = /\.progress-bar\s*\{[^}]*\}/.exec(appOverrides)?.[0] ?? "";
     expect(rule).toContain("background-color: rgb(var(--canvas-border));");
     expect(rule).not.toContain("shell-surface");
+  });
+});
+
+describe("ExtractSourcePage — warnings from the extract call", () => {
+  const WARNING =
+    "The source has no headings detected, so the boilerplate skip could not see its sections;" +
+    " other-language copies and warranty, safety, legal or contact text may be extracted." +
+    " Check the text and select its pages to leave them out";
+
+  /** The page as its route runs it: the started run's id comes back as a prop. */
+  function RoutedPage() {
+    const [runId, setRunId] = useState<string>();
+    return (
+      <ExtractSourcePage
+        sourceId="src-1"
+        runId={runId}
+        onRunsStarted={(runs) => setRunId(runs[0].run_id)}
+        onReset={() => setRunId(undefined)}
+        onBack={vi.fn()}
+        onReview={vi.fn()}
+      />
+    );
+  }
+
+  const started = (warnings?: string[]) => () =>
+    HttpResponse.json(
+      {
+        runs: [{ run_id: "run-1234abcd", pipeline: "individual_extraction" }],
+        ...(warnings ? { warnings } : {}),
+      },
+      { status: 202 },
+    );
+  const running = { "run-1234abcd": createRun({ id: "run-1234abcd", status: "running" }) };
+
+  it("shows the sections-unseen warning beside the run after a submit", async () => {
+    serve({ extract: started([WARNING]), runs: running });
+    const user = userEvent.setup();
+    render(<RoutedPage />);
+
+    await user.click(await screen.findByTestId("extract-start"));
+
+    const warning = await screen.findByTestId("extract-warning");
+    expect(warning).toHaveClass("form-callout--warn");
+    expect(warning).toHaveTextContent(WARNING);
+    expect(warning).toHaveAttribute("role", "status");
+    expect(await screen.findByTestId("extract-running-panel")).toBeInTheDocument();
+  });
+
+  it("shows no warning for a source whose sections were seen", async () => {
+    serve({ extract: started([]), runs: running });
+    const user = userEvent.setup();
+    render(<RoutedPage />);
+
+    await user.click(await screen.findByTestId("extract-start"));
+
+    expect(await screen.findByTestId("extract-running-panel")).toBeInTheDocument();
+    expect(screen.queryByTestId("extract-warnings")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("extract-warning")).not.toBeInTheDocument();
   });
 });

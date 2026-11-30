@@ -82,6 +82,8 @@ interface ConfigureFormProps {
    */
   mirrored: boolean | undefined;
   onRunsStarted: (runs: ExtractionRunRef[]) => void;
+  /** What the server warned of when it started the runs. */
+  onWarnings: (warnings: string[]) => void;
   onBack: () => void;
   onPagesChange: (pages: number[]) => void;
 }
@@ -92,6 +94,7 @@ function ConfigureForm({
   datasets,
   mirrored,
   onRunsStarted,
+  onWarnings,
   onBack,
   onPagesChange,
 }: ConfigureFormProps) {
@@ -147,7 +150,10 @@ function ConfigureForm({
         },
       },
       {
-        onSuccess: (response) => onRunsStarted(response.runs),
+        onSuccess: (response) => {
+          onWarnings(response.warnings ?? []);
+          onRunsStarted(response.runs);
+        },
         onError: (err) =>
           setStartError(err instanceof ApiError && err.detail ? err.detail : copy.startFailed),
       },
@@ -327,6 +333,9 @@ export function ExtractSourcePage({
   const { data: schemaRun } = useExtractionRun(schemaRunId);
   const cancelRun = useCancelExtractionRun();
   const [selectedPages, setSelectedPages] = useState<number[]>([]);
+  // The warnings of the extract call that started the runs followed here; the
+  // page stays mounted while the URL takes the run ids, so they outlast the form.
+  const [warnings, setWarnings] = useState<string[]>([]);
 
   if (error) {
     return (
@@ -380,6 +389,21 @@ export function ExtractSourcePage({
       />
       <div className="extract-layout">
         <div className="extract-layout__main">
+          {runId && warnings.length > 0 && (
+            <div className="stack" data-testid="extract-warnings">
+              {warnings.map((warning) => (
+                <FormCallout
+                  key={warning}
+                  variant="warn"
+                  icon="alert"
+                  role="status"
+                  data-testid="extract-warning"
+                >
+                  {warning}
+                </FormCallout>
+              ))}
+            </div>
+          )}
           {runId ? (
             <ExtractRunPanel
               run={run}
@@ -392,7 +416,10 @@ export function ExtractSourcePage({
               cancelling={cancelRun.isPending}
               onReview={onReview}
               onBack={onBack}
-              onRetry={onReset}
+              onRetry={() => {
+                setWarnings([]);
+                onReset();
+              }}
             />
           ) : source.status !== "ready" ? (
             <FormCallout variant="warn" icon="alert" data-testid="extract-not-ready">
@@ -404,6 +431,7 @@ export function ExtractSourcePage({
               datasets={taxonomyDatasets}
               mirrored={taxonomy?.mirrored}
               onRunsStarted={onRunsStarted}
+              onWarnings={setWarnings}
               onBack={onBack}
               onPagesChange={setSelectedPages}
             />

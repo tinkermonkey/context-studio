@@ -463,6 +463,25 @@ class TestExtractRoute:
         [run] = response.json()["runs"]
         assert app.state.runs.get(run["run_id"]).input_summary["skip_boilerplate"] is False
 
+    def test_a_long_source_without_headings_returns_the_sections_unseen_warning(
+        self, client, house
+    ):
+        pages = [[f"Line {n} of the long manual describes the rinse cycle." for n in range(60)]] * 8
+        source = add_pdf(client, house, pages=pages, name="long.pdf")
+        assert source["headings"] == []
+
+        body = extract(client, source["id"]).json()
+
+        [warning] = body["warnings"]
+        assert "no headings detected" in warning
+        assert "select its pages" in warning
+        assert extract(client, source["id"], skip_boilerplate=False).json()["warnings"] == []
+
+    def test_a_short_source_returns_no_warning(self, client, house):
+        source = add_pdf(client, house)
+
+        assert extract(client, source["id"]).json()["warnings"] == []
+
     def test_a_never_extracted_source_has_no_last_extraction(self, client, house):
         source = add_pdf(client, house)
         assert source["last_extraction"] is None

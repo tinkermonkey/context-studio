@@ -462,7 +462,7 @@ class ExtractSourceTool(_SourceTool):
         if not isinstance(skip_boilerplate, bool):
             raise ToolArgumentError("'skip_boilerplate' must be true or false")
         dataset = optional_str(args, "dataset") or self._sources.get(source_id).dataset_id
-        runs = self._extraction.extract(
+        started = self._extraction.extract(
             source_id,
             dataset,
             configuration_ref=optional_str(args, "configuration"),
@@ -474,8 +474,10 @@ class ExtractSourceTool(_SourceTool):
             schema_implementation_id=optional_str(args, "schema_implementation"),
             schema_configuration_ref=optional_str(args, "schema_configuration"),
         )
+        runs = started.runs
         payload = {
             "source_id": source_id,
+            "warnings": started.warnings,
             "runs": [
                 {"run_id": run.id, "pipeline": run.pipeline_type.value, "status": run.status.value}
                 for run in runs
@@ -483,7 +485,7 @@ class ExtractSourceTool(_SourceTool):
             "next": (
                 "Poll get_run with each run_id until it has a proposal_id, then read it with"
                 " get_proposal. A run that completes with none proposed nothing; its"
-                " no_proposal_reason says why. " + _REVIEW
+                " no_proposal_reason says why. Tell the person any warnings. " + _REVIEW
             ),
         }
         return ToolOutcome(
