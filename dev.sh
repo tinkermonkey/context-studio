@@ -155,10 +155,14 @@ setup_links() {
     echo "    local-server/.venv: none in the main checkout, creating one"
     python3 -m venv "$SERVER_DIR/.venv"
     record_link local-server/.venv
-    "$SERVER_DIR/.venv/bin/pip" install -q -r "$SERVER_DIR/requirements.txt"
+    "$SERVER_DIR/.venv/bin/pip" install -q -r "$SERVER_DIR/requirements.txt" -r "$SERVER_DIR/requirements-dev.txt"
   fi
-  if [[ -L "$SERVER_DIR/.venv" ]] && ! cmp -s "$SERVER_DIR/requirements.txt" "$MAIN/local-server/requirements.txt"; then
-    echo "    warning: requirements.txt differs from the main checkout; the linked venv may lack new packages"
+  if [[ -L "$SERVER_DIR/.venv" ]]; then
+    for req in requirements.txt requirements-dev.txt; do
+      if ! cmp -s "$SERVER_DIR/$req" "$MAIN/local-server/$req"; then
+        echo "    warning: $req differs from the main checkout; the linked venv may lack new packages"
+      fi
+    done
   fi
 
   link_from_main local-server/.env || echo "    local-server/.env: none in the main checkout, skipped"
