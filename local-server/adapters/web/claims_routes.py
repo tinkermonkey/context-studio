@@ -11,7 +11,7 @@ verdict. Claims change nothing in the taxonomy.
 - DELETE /api/claims/{claim_id}/verdict                Clear it
 """
 
-from typing import Optional
+from typing import Any, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from fastapi.responses import StreamingResponse
@@ -30,7 +30,7 @@ logger = get_logger(__name__)
 router = APIRouter(prefix="/api", tags=["claims"])
 
 
-_NOT_FOUND = {404: {"description": "Taxonomy or claim not found"}}
+_NOT_FOUND: dict[int | str, dict[str, Any]] = {404: {"description": "Taxonomy or claim not found"}}
 
 
 def _http_error(exc: Exception) -> HTTPException:

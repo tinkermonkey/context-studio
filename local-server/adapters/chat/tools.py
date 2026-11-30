@@ -31,7 +31,12 @@ from domain.ontology.entities import (
     Taxonomy,
 )
 from domain.ontology.exceptions import EntityNotFoundError
-from domain.ontology.ports import EmbeddingService, IndividualVectorIndex, SchemaVectorIndex
+from domain.ontology.ports import (
+    EmbeddingService,
+    IndividualVectorIndex,
+    SchemaKind,
+    SchemaVectorIndex,
+)
 from domain.ontology.services import OntologyService
 from domain.versioning.provenance import EntitySource
 from utils.async_executor import run_sync_in_executor
@@ -513,25 +518,25 @@ class SearchEntitiesTool(_Tool):
             return {}
         embedding = self._embedding.embed(query)
         scores: dict[str, float] = {}
-        schema_kinds = [
-            k
-            for k, wanted in (("class", "class"), ("property_definition", "property"))
-            if wanted in kinds
-        ]
+        schema_kinds: list[SchemaKind] = []
+        if "class" in kinds:
+            schema_kinds.append("class")
+        if "property" in kinds:
+            schema_kinds.append("property_definition")
         if self._schema_index is not None and schema_kinds:
             for match in self._schema_index.search(
                 embedding, kinds=schema_kinds, top_k=limit, threshold=VECTOR_THRESHOLD
             ):
                 scores[match.entity_id] = max(scores.get(match.entity_id, 0.0), match.score)
         if self._individual_index is not None and "individual" in kinds:
-            for match in self._individual_index.search(
+            for individual_match in self._individual_index.search(
                 embedding,
                 class_ids=[],
                 top_k=limit,
                 threshold=VECTOR_THRESHOLD,
                 dataset_id=dataset_id,
             ):
-                scores[match.individual_id] = match.score
+                scores[individual_match.individual_id] = individual_match.score
         return scores
 
 

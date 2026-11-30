@@ -254,6 +254,7 @@ def spec_changes_for(
             continue  # a retirement: see _retirements
         why = _not_exported(operation)
         change = None
+        found: dict[str, Any] | str | None
         if why is None and operation.kind is OperationKind.PREDICATE:
             found = _predicate_change(operation, repo, dr_taxonomy_id)
             found_in, change = predicate_changes, found if isinstance(found, dict) else None
@@ -514,12 +515,14 @@ def _update(
             values["cardinality"] = _cardinality(after, label)
     if "external_references" in applied:
         after = _attributes(applied["external_references"])
-        before = _attributes(base["external_references"]) if "external_references" in base else None
+        previous_attributes = (
+            _attributes(base["external_references"]) if "external_references" in base else None
+        )
         for key in DR_ATTRIBUTE_KEYS:
-            if before is None:
+            if previous_attributes is None:
                 if key in after:
                     values[key] = after[key]
-            elif after.get(key) != before.get(key):
+            elif after.get(key) != previous_attributes.get(key):
                 values[key] = after.get(key, [] if key == "evidence" else None)
     entry = _entry(operation, "update", triple, value("identifier"), values)
     if previous != triple.id:
@@ -1018,7 +1021,7 @@ def _node_update(
                 f"(source {DR_SOURCE!r}), so it can't land in DR's spec; give it one"
             )
         return None
-    values = {
+    values: dict[str, Any] = {
         key: fields[key]
         for key in ("title", "description")
         if key in fields and fields[key] != base.get(key)

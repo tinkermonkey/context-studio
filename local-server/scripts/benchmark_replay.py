@@ -340,8 +340,9 @@ def benchmark_ontology() -> BenchmarkOntology:
     # The only taxonomy in this database is the DR one
     classes = repo.list_classes(limit=None)
     class_refs = {
-        c.id: c.external_references[0].identifier if c.external_references else c.identifier
+        c.id: ref
         for c in classes
+        if (ref := c.external_references[0].identifier if c.external_references else c.identifier)
     }
     predicates = {p.id: p.identifier for p in repo.list_predicates(taxonomy.id)}
     return BenchmarkOntology(
@@ -457,7 +458,9 @@ def predictions_from_plan(
         prop = properties.get(draft.fields.get("property_definition_id"))
         source, target = (titles.get(draft.fields.get(k), "") for k in ("source_id", "target_id"))
         predicate = (
-            ontology.predicates.get(prop.predicate_id) or prop.canonical_predicate if prop else None
+            ontology.predicates.get(prop.predicate_id or "") or prop.canonical_predicate
+            if prop
+            else None
         )
         if predicate and source and target:
             relationships.append(PredictedRelationship(source, predicate, target))

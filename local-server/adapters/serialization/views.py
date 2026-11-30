@@ -5,7 +5,7 @@ The proposal routes, the bundle route and the chat/MCP tools all serialize
 through these, so what an agent sees is what the UI sees.
 """
 
-from typing import Any, Sequence
+from typing import Any, Literal, Sequence
 
 from pydantic import BaseModel
 
@@ -76,8 +76,16 @@ def proposal_response(
     )
 
 
-# A link read from its target's side (#1624)
-_INVERSE_KIND = {"supersedes": "superseded_by", "reverses": "reversed_by"}
+# A link read from its source's side, and from its target's side (#1624)
+_LinkKindName = Literal["supersedes", "superseded_by", "reverses", "reversed_by"]
+_OUTGOING_KIND: dict[ProposalLinkKind, _LinkKindName] = {
+    ProposalLinkKind.SUPERSEDES: "supersedes",
+    ProposalLinkKind.REVERSES: "reverses",
+}
+_INVERSE_KIND: dict[ProposalLinkKind, _LinkKindName] = {
+    ProposalLinkKind.SUPERSEDES: "superseded_by",
+    ProposalLinkKind.REVERSES: "reversed_by",
+}
 
 
 def proposal_links(service: ProposalService, proposal_id: str) -> list[ProposalLinkResponse]:
@@ -125,7 +133,7 @@ def proposal_links_many(
             counts = tallies.get(other_id, []) if counted else []
             responses.append(
                 ProposalLinkResponse(
-                    kind=link.kind.value if outgoing else _INVERSE_KIND[link.kind.value],
+                    kind=_OUTGOING_KIND[link.kind] if outgoing else _INVERSE_KIND[link.kind],
                     proposal_id=other_id,
                     title=other.title if other else None,
                     status=other.status if other else None,

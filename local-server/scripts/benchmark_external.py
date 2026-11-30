@@ -39,7 +39,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -577,13 +577,14 @@ def export_a_take1() -> None:
 
 def record_a(take: int, documents: list[str], cassettes: Path, ledger: Ledger) -> None:
     """Record a new take of arm A through the real pipeline, every call metered."""
+    from adapters.llm.anthropic_provider import AnthropicProvider
     from adapters.llm.provider_router import LLMProviderRouter
     from scripts.benchmark_replay import benchmark_ontology, extract_document, resolve_target
     from tests.integration.pipelines._harness.cassettes import RecordingLLMProvider
 
     target = resolve_target("find_then_type", "extraction-find-then-type")
     router = LLMProviderRouter(anthropic_api_key=anthropic_key())  # Anthropic only
-    client = router._providers["anthropic"]._client
+    client = cast(AnthropicProvider, router._providers["anthropic"])._client
     create = client.messages.create
     calls: list[dict[str, Any]] = []
     worst = cost_usd(
@@ -873,6 +874,7 @@ def selftest() -> None:
         replayed = asyncio.run(replay_document(document_id, resolve_target("find_then_type")))
         saved = json.loads(take_path("A", document_id, 1).read_text())
         mine = score_take(saved)["metrics"]
+        assert replayed.score is not None
         theirs = replayed.score.metrics
         differ = {k: (theirs[k], mine[k]) for k in theirs if abs(theirs[k] - mine[k]) > 1e-9}
         print(

@@ -11,9 +11,9 @@ from typing import Optional, cast
 
 from sqlalchemy import func, literal_column, select
 from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.orm import sessionmaker
 
 from adapters.persistence.sqlite.models import ChangeEvent
+from adapters.persistence.sqlite.transaction import SessionFactory
 from domain.versioning.entities import ChangeEvent as DomainChangeEvent
 from domain.versioning.exceptions import VersionNotFoundError
 from domain.versioning.value_objects import ChangeHistoryResult, ChangeOperation
@@ -30,7 +30,7 @@ class SQLiteChangeRepository:
         session_factory: SQLAlchemy sessionmaker for creating isolated sessions
     """
 
-    def __init__(self, session_factory: sessionmaker) -> None:
+    def __init__(self, session_factory: SessionFactory) -> None:
         """
         Initialize the repository with a database session factory.
 

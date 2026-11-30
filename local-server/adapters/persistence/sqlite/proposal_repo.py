@@ -14,7 +14,7 @@ from typing import Optional, Sequence
 from uuid import uuid4
 
 from sqlalchemy import and_, func, not_, or_
-from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.orm import Session
 
 from adapters.persistence.sqlite.models import (
     BatchRun,
@@ -24,6 +24,7 @@ from adapters.persistence.sqlite.models import (
     ProposalLinkRecord,
     ProposalOperation,
 )
+from adapters.persistence.sqlite.transaction import SessionFactory
 from domain.ontology.value_objects import SourceRevision
 from domain.versioning.bundle_import import MATCHED_PREFIX, SUPERSEDED_PREFIX
 from domain.versioning.gold import (
@@ -58,7 +59,7 @@ from domain.versioning.provenance import SOURCE_ID
 class SQLiteChangeProposalRepository:
     """ChangeProposalRepository over local.db."""
 
-    def __init__(self, session_factory: sessionmaker) -> None:
+    def __init__(self, session_factory: SessionFactory) -> None:
         self._session_factory = session_factory
 
     def create(self, proposal: ChangeProposal) -> ChangeProposal:
@@ -110,8 +111,8 @@ class SQLiteChangeProposalRepository:
                 .filter(ChangeProposalRun.id.in_(list(proposal_ids)))
                 .all()
             )
-            operations = _operations(session, [r.id for r in runs]) if with_operations else {}
-            return {run.id: _to_domain(run, operations.get(run.id, [])) for run in runs}
+            operations = _operations(session, [str(r.id) for r in runs]) if with_operations else {}
+            return {str(run.id): _to_domain(run, operations.get(str(run.id), [])) for run in runs}
 
     def list_proposals(
         self,
@@ -212,7 +213,7 @@ class SQLiteChangeProposalRepository:
             if session.get(ChangeProposalRun, proposal_id) is None:
                 raise ValueError(f"No proposal {proposal_id}")
             rows = {
-                row.id: row
+                str(row.id): row
                 for row in session.query(ProposalOperation).filter(
                     ProposalOperation.proposal_id == proposal_id,
                     ProposalOperation.id.in_([o.id for o in operations]),
@@ -303,7 +304,7 @@ class SQLiteChangeProposalRepository:
             if session.get(ChangeProposalRun, proposal_id) is None:
                 raise ValueError(f"No proposal {proposal_id}")
             rows = {
-                row.id: row
+                str(row.id): row
                 for row in session.query(ProposalOperation).filter(
                     ProposalOperation.proposal_id == proposal_id,
                     ProposalOperation.id.in_([o.id for o in operations]),

@@ -6,13 +6,14 @@ from typing import Optional
 
 from sqlalchemy import delete, or_, select
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.orm import Session
 
 from adapters.persistence.sqlite.models import (
     MappingRecord,
     MappingRuleRecord,
     MappingRuleRefRecord,
 )
+from adapters.persistence.sqlite.transaction import SessionFactory
 from domain.mapping.entities import Mapping, MappingRule
 from domain.mapping.exceptions import DuplicateMappingError, MappingNotFoundError
 from domain.mapping.value_objects import Curation, RuleKind, RuleReference
@@ -71,7 +72,7 @@ def _sort_rules(rules: list[MappingRule]) -> list[MappingRule]:
 class SQLiteMappingRepository:
     """MappingRepository over local.db."""
 
-    def __init__(self, session_factory: sessionmaker) -> None:
+    def __init__(self, session_factory: SessionFactory) -> None:
         self._session_factory = session_factory
 
     # Mappings

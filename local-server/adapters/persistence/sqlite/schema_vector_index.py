@@ -20,7 +20,7 @@ from typing import cast
 
 import numpy as np
 from sqlalchemy import or_
-from sqlalchemy.orm import aliased, sessionmaker
+from sqlalchemy.orm import aliased
 
 from adapters.persistence.sqlite.mappers import (
     _deserialize_embedding,
@@ -28,6 +28,7 @@ from adapters.persistence.sqlite.mappers import (
 )
 from adapters.persistence.sqlite.models import OntologyEntity
 from adapters.persistence.sqlite.models import Relationship as RelationshipORM
+from adapters.persistence.sqlite.transaction import SessionFactory
 from domain.ontology.ports import (
     EmbeddingService,
     MatchedField,
@@ -92,7 +93,7 @@ class SqliteSchemaVectorIndex(SchemaVectorIndex):
 
     def __init__(
         self,
-        session_factory: sessionmaker,
+        session_factory: SessionFactory,
         embedding_service: EmbeddingService,
         matching_mode: MatchingMode = "max",
     ) -> None:

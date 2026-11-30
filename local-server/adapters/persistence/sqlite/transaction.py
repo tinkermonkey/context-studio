@@ -121,6 +121,10 @@ class SharedSessionFactory:
             scope.session.close()
 
 
+# What a repository accepts: a plain sessionmaker, or one wrapped for a transaction scope.
+SessionFactory = sessionmaker | SharedSessionFactory
+
+
 class SqliteTransactionScope:
     """TransactionScope over the repositories built on one SharedSessionFactory."""
 

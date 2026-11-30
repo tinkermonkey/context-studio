@@ -101,7 +101,8 @@ def run_migrations_online() -> None:
         # child rows with foreign keys on. Turn them off explicitly, outside any
         # transaction (the pragma is a no-op inside one).
         connection.exec_driver_sql("PRAGMA foreign_keys=OFF")
-        connection.commit()  # end SQLAlchemy's autobegun transaction before Alembic's
+        # end SQLAlchemy's autobegun transaction before Alembic's (the 1.4 stubs lack commit)
+        connection.commit()  # type: ignore[attr-defined]
         context.configure(connection=connection, target_metadata=target_metadata)
 
         with context.begin_transaction():

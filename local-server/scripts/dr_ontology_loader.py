@@ -558,6 +558,8 @@ def _upsert_property_definitions(
         if existing is None:
             # New entity: safe to set the external reference directly at creation time,
             # there is nothing pre-existing that a wholesale write could discard.
+            # Its cardinality fields name create_property_definition's own parameters
+            structure: dict[str, Any] = record.structure
             prop = service.create_property_definition(
                 identifier=identifier,
                 title=title,
@@ -569,7 +571,7 @@ def _upsert_property_definitions(
                     _attributes_reference(record.full_identifier, record.attributes)
                 ],
                 create_missing_predicate=True,
-                **record.structure,
+                **structure,
             )
             summary.property_definitions_created += 1
         else:
@@ -651,7 +653,7 @@ def import_dr_ontology(
         for cls in dr_classes
         for attr in ontology_repo.list_attribute_definitions(class_id=cls.id, limit=None)
     ]
-    candidates = [
+    candidates: list[SpecEntity] = [
         *dr_classes,
         *ontology_repo.list_property_definitions(limit=None),
         *dr_attributes,

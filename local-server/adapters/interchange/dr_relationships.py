@@ -355,7 +355,7 @@ class Triple:
         }
 
 
-def dr_relationship_id(external_references: Iterable[Any]) -> str | None:
+def dr_relationship_id(external_references: Iterable[Any] | None) -> str | None:
     """The DR relationship id among external references (objects or their dicts), if any."""
     for ref in external_references or []:
         source = ref.get("source") if isinstance(ref, dict) else getattr(ref, "source", None)

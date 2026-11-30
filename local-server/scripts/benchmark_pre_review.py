@@ -45,7 +45,7 @@ import sys
 import time
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -65,6 +65,7 @@ from domain.extraction.pre_review import (  # noqa: E402
 )
 from domain.extraction.prompts import PRE_REVIEW_STAGE  # noqa: E402
 from domain.extraction.single_call import build_catalog, parse_individuals  # noqa: E402
+from domain.pipelines.ports import LLMProvider  # noqa: E402
 from tests.integration.pipelines._harness.benchmark import (  # noqa: E402
     BENCHMARK_DIR,
     DEV_DOCUMENTS,
@@ -299,6 +300,7 @@ def seeded_documents() -> list[tuple[Any, SeededDocument]]:
 
 def record_seeded(arm: str) -> None:
     """Record every missing take of an arm with the live model, each call metered."""
+    from adapters.llm.anthropic_provider import AnthropicProvider
     from adapters.llm.provider_router import LLMProviderRouter
     from scripts.benchmark_external import Ledger, anthropic_key, cost_usd, usage_of
     from tests.integration.pipelines._harness.cassettes import RecordingLLMProvider
@@ -306,7 +308,7 @@ def record_seeded(arm: str) -> None:
     model, _ = ARMS[arm]
     ledger = Ledger(RESULTS / "ledger.jsonl", BUDGET_USD)
     router = LLMProviderRouter(anthropic_api_key=anthropic_key())  # Anthropic only
-    client = router._providers["anthropic"]._client
+    client = cast(AnthropicProvider, router._providers["anthropic"])._client
     create = client.messages.create
     where = {"document": "", "take": 0}
 
@@ -512,11 +514,12 @@ def arm_cassette(arm: str, document_id: str, take: int) -> Path:
 
 def _metered_router(ledger: Any, where: dict[str, Any], phase: int) -> Any:
     """The Anthropic router with every call, streamed or not, metered on the ledger."""
+    from adapters.llm.anthropic_provider import AnthropicProvider
     from adapters.llm.provider_router import LLMProviderRouter
     from scripts.benchmark_external import anthropic_key, cost_usd, usage_of
 
     router = LLMProviderRouter(anthropic_api_key=anthropic_key())  # Anthropic only
-    client = router._providers["anthropic"]._client
+    client = cast(AnthropicProvider, router._providers["anthropic"])._client
     create, stream = client.messages.create, client.messages.stream
 
     def worst(kwargs: Mapping[str, Any]) -> float:
@@ -593,7 +596,7 @@ def record_benchmark(arm: str) -> None:
     import asyncio
 
     from scripts.benchmark_external import Ledger
-    from scripts.benchmark_replay import benchmark_ontology, extract_document
+    from scripts.benchmark_replay import BenchmarkTarget, benchmark_ontology, extract_document
     from tests.integration.pipelines._harness.cassettes import (
         CassetteLLMProvider,
         RecordingLLMProvider,
@@ -623,7 +626,10 @@ def record_benchmark(arm: str) -> None:
             try:
                 asyncio.run(
                     extract_document(
-                        benchmark_ontology(), _Chain(replays, recorder), document_id, target
+                        benchmark_ontology(),
+                        cast(LLMProvider, _Chain(replays, recorder)),
+                        document_id,
+                        cast(BenchmarkTarget, target),
                     )
                 )
             except Exception as exc:  # a failed take records nothing, so it is recorded again
@@ -664,7 +670,7 @@ def score_benchmark_take(arm: str, document_id: str, take: int) -> dict[str, Any
     """Replay one take of an arm and score it; None when it is not recorded or stale."""
     import asyncio
 
-    from scripts.benchmark_replay import benchmark_ontology, extract_document
+    from scripts.benchmark_replay import BenchmarkTarget, benchmark_ontology, extract_document
     from tests.integration.pipelines._harness.benchmark import score
     from tests.integration.pipelines._harness.cassettes import CassetteLLMProvider
 
@@ -676,7 +682,12 @@ def score_benchmark_take(arm: str, document_id: str, take: int) -> dict[str, Any
     target = _ArmTarget(base_target(), REVIEW_SETTINGS.get(arm))
     try:
         individuals, relationships = asyncio.run(
-            extract_document(benchmark_ontology(), chain, document_id, target)
+            extract_document(
+                benchmark_ontology(),
+                cast(LLMProvider, chain),
+                document_id,
+                cast(BenchmarkTarget, target),
+            )
         )
     except Exception as exc:
         return {"status": "stale" if chain.misses else "failed", "detail": str(exc)[:200]}

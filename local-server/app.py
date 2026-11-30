@@ -1046,7 +1046,8 @@ app.include_router(drift_router)
 app.include_router(decision_router)
 app.include_router(mappings_router)
 # A route rather than a mount, so POST /mcp is served without a redirect to /mcp/
-app.add_route("/mcp", mcp_endpoint, include_in_schema=False)
+# mcp_endpoint is an ASGI app, which Route serves as one; the stubs only list request handlers
+app.add_route("/mcp", mcp_endpoint, include_in_schema=False)  # type: ignore[arg-type]
 
 
 # ==================== Exception Handlers ====================

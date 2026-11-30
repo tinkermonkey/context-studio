@@ -359,7 +359,7 @@ def build_orchestrator_services(
     app_state: Any,
     config: dict[str, Any],
     run_id: str,
-    status_writer: PipelineRunStatusWriter,
+    status_writer: PipelineRunStatusWriter | None,
 ) -> dict[str, Any]:
     """
     The services dict create_orchestrator draws on, from the app's wired adapters.
@@ -368,7 +368,7 @@ def build_orchestrator_services(
         app_state: The FastAPI app.state holding the wired adapters (missing ones are None)
         config: The run's pinned configuration
         run_id: The run being executed
-        status_writer: Where the orchestrator writes the run's status and progress
+        status_writer: Where the orchestrator writes the run's status and progress (None: nowhere)
 
     Returns:
         Services dict for create_orchestrator

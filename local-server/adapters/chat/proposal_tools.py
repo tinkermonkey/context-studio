@@ -1319,14 +1319,15 @@ class DrSpecDriftTool(ToolBase):
             )
         plan, proposal = result.plan, result.proposal
         revision = plan.source_revision
-        stored = proposal is not None and not result.dry_run
+        stored_proposal = proposal if proposal is not None and not result.dry_run else None
+        stored = stored_proposal is not None
         payload: dict[str, Any] = _compact(
             {
                 "taxonomy_id": plan.taxonomy_id,
                 "source_revision": revision.to_dict() if revision else None,
                 "dry_run": result.dry_run,
                 "total": len(plan.entries),
-                "proposal": _proposal_summary(proposal) if stored else None,  # type: ignore[arg-type]
+                "proposal": _proposal_summary(stored_proposal) if stored_proposal else None,
                 "operations": len(proposal.operations) if proposal and not stored else None,
             }
         )
@@ -1355,12 +1356,12 @@ class DrSpecDriftTool(ToolBase):
         )
         content, _ = _capped(payload, "entries", note, len(matching), offset, whole)
         summary = f"{len(plan.entries)} entities differ" + (
-            f"; proposed as {proposal.title}" if stored else ""
-        )  # type: ignore[union-attr]
+            f"; proposed as {stored_proposal.title}" if stored_proposal else ""
+        )
         return ToolOutcome(
             content=content,
             summary=summary,
-            entities=(proposal_ref(proposal),) if stored else (),  # type: ignore[arg-type]
+            entities=(proposal_ref(stored_proposal),) if stored_proposal else (),
         )
 
 

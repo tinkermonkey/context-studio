@@ -11,6 +11,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any, Optional
 
+from sqlalchemy import desc
 from sqlalchemy.orm import sessionmaker
 
 from adapters.persistence.sqlite.operations.models import ChatConversation, ChatMessageRecord
@@ -79,7 +80,7 @@ class SqliteConversationRepository:
         with self._session_factory() as session:
             rows = (
                 session.query(ChatConversation)
-                .order_by(ChatConversation.updated_at.desc())
+                .order_by(desc(ChatConversation.updated_at))
                 .limit(limit)
                 .all()
             )

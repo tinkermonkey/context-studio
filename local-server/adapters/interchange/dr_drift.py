@@ -340,6 +340,9 @@ class _Planner:
                 stored.get(predicate_id),
             )
             if spec is None:
+                assert (
+                    existing is not None
+                )  # listed from the catalog or the store, and not in the catalog
                 self._deletes[K.PREDICATE].append(
                     OperationDraft(seq=0, op=T.DELETE, kind=K.PREDICATE, target_id=existing.id)
                 )
@@ -444,14 +447,16 @@ class _Planner:
         spec_ids = {node.spec_node_id for node in nodes}
         by_id: dict[str, Class] = {}
         gone: dict[str, list[tuple[str, Class]]] = {}
-        for cls in self._taxonomy_classes():
-            ref = _dr_ref(cls)
+        for stored_class in self._taxonomy_classes():
+            ref = _dr_ref(stored_class)
             if ref is None:
                 continue
             if ref.identifier in spec_ids:
-                by_id[ref.identifier] = cls
+                by_id[ref.identifier] = stored_class
             else:
-                gone.setdefault(_type_name(ref.identifier), []).append((ref.identifier, cls))
+                gone.setdefault(_type_name(ref.identifier), []).append(
+                    (ref.identifier, stored_class)
+                )
         # The class each node type is now, matched as the loop below matches them,
         # so x-dr-distinguish can name any of them (a type new in this spec has no
         # class yet; the next re-import names it, once its create has applied).
@@ -515,7 +520,7 @@ class _Planner:
             if cls.concept_scheme_id != scheme_id:
                 move = {"concept_scheme_id": scheme_id, "parent_class_id": None}
             # distinguish shows in DR's terms, as x-dr-distinguish
-            compare = {
+            compare: dict[str, tuple[Any, Any]] = {
                 "distinguish_from": (
                     _as_distinguish(cls.distinguish_from, dr_ids),
                     _as_distinguish(definition["distinguish_from"], dr_ids),
@@ -612,8 +617,12 @@ class _Planner:
         spec_ids = {r.full_identifier for r in records}
         gone = {dr_id: prop for dr_id, prop in by_id.items() if dr_id not in spec_ids}
         by_triple: dict[tuple[str | None, str | None, str | None], list[str]] = {}
-        for dr_id, prop in gone.items():
-            key = (prop.domain_class_id, prop.canonical_predicate, prop.range_class_id)
+        for dr_id, gone_prop in gone.items():
+            key = (
+                gone_prop.domain_class_id,
+                gone_prop.canonical_predicate,
+                gone_prop.range_class_id,
+            )
             by_triple.setdefault(key, []).append(dr_id)
         matched: dict[str, PropertyDefinition] = {}
         for record in records:

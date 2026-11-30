@@ -43,7 +43,7 @@ from collections.abc import Collection, Mapping
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeGuard
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -510,7 +510,7 @@ class GoldRewrite:
     origins: dict[str, str] = field(default_factory=dict)
 
 
-def _by_reviewer(decision: dict[str, Any] | None) -> bool:
+def _by_reviewer(decision: dict[str, Any] | None) -> TypeGuard[dict[str, Any]]:
     return decision is not None and decision.get("decided_by") not in NOT_A_REVIEWER
 
 
@@ -733,16 +733,16 @@ def rewrite_gold(
         if operation["kind"] == "individual":
             if operation.get("added_by_reviewer"):
                 if status == "applied":
-                    item = _added_individual(
+                    new_item = _added_individual(
                         operation, decision, class_ref, taken, proposal_id, notes
                     )
-                    if _already_there(item, result["individuals"] + added):
+                    if _already_there(new_item, result["individuals"] + added):
                         continue
-                    taken.add(item["key"])
-                    origins[item["key"]] = _origin(operation)
-                    added.append(item)
+                    taken.add(new_item["key"])
+                    origins[new_item["key"]] = _origin(operation)
+                    added.append(new_item)
                     if operation.get("result_entity_id"):
-                        key_of[operation["result_entity_id"]] = item["key"]
+                        key_of[operation["result_entity_id"]] = new_item["key"]
                 continue
             element = elements.get(operation.get("ref"))
             item = items.get(element["key"]) if element else None
@@ -804,10 +804,10 @@ def rewrite_gold(
     relationships = []
     present = {(r["source"], r["predicate"], r["target"]) for r in result["relationships"]}
     for rel in list(result["relationships"]):
-        new_triple = replacements.get((rel["source"], rel["predicate"], rel["target"]))
-        if new_triple is not None and new_triple not in present:
-            present.add(new_triple)
-            source, predicate, target = new_triple
+        replacement = replacements.get((rel["source"], rel["predicate"], rel["target"]))
+        if replacement is not None and replacement not in present:
+            present.add(replacement)
+            source, predicate, target = replacement
             result["relationships"].append(
                 {**rel, "source": source, "predicate": predicate, "target": target}
             )
