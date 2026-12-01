@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Context Studio</title>
+    <style>
+      html, body { height: 100%; margin: 0; }
+      body {
+        display: flex; align-items: center; justify-content: center;
+        font: 15px -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #0b1220; color: #cbd5e1;
+      }
+      main { max-width: 40em; padding: 0 24px; text-align: center; }
+      #detail { color: #fca5a5; white-space: pre-wrap; }
+      #log { color: #94a3b8; font-size: 13px; }
+      button {
+        margin-top: 16px; padding: 8px 20px; border: 1px solid #22d3ee; border-radius: 6px;
+        background: transparent; color: #22d3ee; font: inherit; cursor: pointer;
+      }
+      button:hover { background: rgba(34, 211, 238, 0.12); }
+      [hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <main data-testid="splash">
+      <p id="status" role="status">Starting Context Studio…</p>
+      <p id="detail" data-testid="splash-error"></p>
+      <p id="log"></p>
+      <button id="restart" type="button" data-testid="splash-restart" hidden>Restart</button>
+    </main>
+    <script>
+      // The shell sends the page back here with ?error=...&log=... when the server fails.
+      const params = new URLSearchParams(location.search);
+      const error = params.get("error");
+      if (error) {
+        document.getElementById("status").textContent = "Context Studio could not start.";
+        document.getElementById("detail").textContent = error;
+        const log = params.get("log");
+        if (log) document.getElementById("log").textContent = "Log folder: " + log;
+        const restart = document.getElementById("restart");
+        restart.hidden = false;
+        restart.addEventListener("click", () => {
+          restart.disabled = true;
+          window.__TAURI__.core.invoke("restart_server");
+        });
+      }
+    </script>
+  </body>
+</html>
