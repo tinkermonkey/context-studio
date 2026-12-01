@@ -8,6 +8,7 @@ all pipeline types. Uses SQLAlchemy ORM for database access.
 from __future__ import annotations
 
 import builtins
+from uuid import uuid4
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Any, Callable, TypeVar, cast
 
@@ -166,8 +167,6 @@ class PipelineRepository:
             ValueError: If pipeline_type is invalid
             PipelineStorageError: If database operation fails
         """
-        from uuid import uuid4
-
         orm_class = _PIPELINE_TYPE_TO_ORM.get(pipeline_type)
         if not orm_class:
             raise ValueError(f"Unknown pipeline type: {pipeline_type.value}")

@@ -11,8 +11,6 @@ from __future__ import annotations
 
 from typing import Any, AsyncIterator, Sequence
 
-import anthropic
-
 from adapters.llm.anthropic_provider import AnthropicProvider
 from domain.chat.entities import ChatMessage
 from domain.chat.value_objects import (
@@ -37,7 +35,8 @@ _REASONING_BLOCK_TYPES = ("thinking", "redacted_thinking")
 # A short connect timeout and one retry, so an unreachable API fails within
 # seconds and the router can fall through to the next provider; reads keep the
 # SDK's long default, since a turn can stream for minutes.
-_TIMEOUT = anthropic.Timeout(600.0, connect=3.0)
+_READ_TIMEOUT_SECONDS = 600.0
+_CONNECT_TIMEOUT_SECONDS = 3.0
 _MAX_RETRIES = 1
 
 _STOP_REASONS = {
@@ -60,8 +59,14 @@ class AnthropicChatModel:
             api_key: Anthropic API key
             http_client: Optional HTTP client for the SDK (tests inject a mock transport)
         """
+        # Deferred: the SDK is heavy and only a configured provider needs it
+        import anthropic
+
         self._client = anthropic.AsyncAnthropic(
-            api_key=api_key, http_client=http_client, timeout=_TIMEOUT, max_retries=_MAX_RETRIES
+            api_key=api_key,
+            http_client=http_client,
+            timeout=anthropic.Timeout(_READ_TIMEOUT_SECONDS, connect=_CONNECT_TIMEOUT_SECONDS),
+            max_retries=_MAX_RETRIES,
         )
 
     def list_models(self) -> list[str]:

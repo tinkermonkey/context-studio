@@ -7,14 +7,6 @@ Provides integration with OpenAI's API for language model completions.
 import time
 from typing import Any, Literal
 
-try:
-    import openai
-
-    HAS_OPENAI = True
-except ImportError:
-    HAS_OPENAI = False
-    openai = None  # type: ignore[assignment]
-
 from opentelemetry import trace
 from opentelemetry.trace import Status, StatusCode
 
@@ -45,10 +37,13 @@ class OpenAIProvider:
         """
         self._api_key = api_key
         self._client: Any = None
-        if HAS_OPENAI:
-            self._client = openai.OpenAI(api_key=api_key)
-        else:
+        try:
+            # Deferred: the SDK is heavy and only a configured provider needs it
+            import openai
+        except ImportError:
             logger.warning("openai package not installed — completions will fail")
+        else:
+            self._client = openai.OpenAI(api_key=api_key)
 
     def complete(
         self,

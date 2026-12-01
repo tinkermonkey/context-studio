@@ -92,6 +92,7 @@ from .value_objects import (
     normalize_distinguish_from,
     normalize_evidence_signals,
     validate_default_value_against_allowed_values,
+    validate_hex_color,
     validate_identifier,
 )
 
@@ -455,9 +456,7 @@ class OntologyService:
 
         if color is not None:
             # Re-validate via the entity's helper by reassigning + post-init equivalent.
-            from .value_objects import validate_hex_color as _vc
-
-            taxonomy.color = _vc(color)
+            taxonomy.color = validate_hex_color(color)
 
         if external_references is not None:
             taxonomy.external_references = list(external_references)
@@ -1328,9 +1327,7 @@ class OntologyService:
             cls.description = description
 
         if color is not None:
-            from .value_objects import validate_hex_color as _vc
-
-            cls.color = _vc(color)
+            cls.color = validate_hex_color(color)
 
         color_changed = color is not None and cls.color != old_color
 
@@ -3066,9 +3063,7 @@ class OntologyService:
             scheme.description = description
 
         if color is not None:
-            from .value_objects import validate_hex_color as _vc
-
-            scheme.color = _vc(color)
+            scheme.color = validate_hex_color(color)
 
         current_values: dict[str, str | None] = {
             "title": scheme.title,

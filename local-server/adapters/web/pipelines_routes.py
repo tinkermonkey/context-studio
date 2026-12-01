@@ -96,6 +96,7 @@ from domain.ontology.exceptions import (
     EntityInUseError,
     EntityNotFoundError,
 )
+from domain.pipelines.apply_result import ApplyResult
 from domain.pipelines.apply_selection import RecognitionDecision
 from domain.pipelines.candidate_ids import (
     enumerate_items,
@@ -2131,8 +2132,6 @@ async def apply_pipeline_run(
 
             else:
                 # NO_OP and any future types return empty result
-                from domain.pipelines.apply_result import ApplyResult
-
                 apply_result = ApplyResult()
 
         except ApplySelectionError as exc:
