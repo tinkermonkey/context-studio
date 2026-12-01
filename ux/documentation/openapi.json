@@ -10334,6 +10334,52 @@
           }
         }
       }
+    },
+    "/api/mappings/{mapping_id}/check": {
+      "get": {
+        "tags": [
+          "mappings"
+        ],
+        "summary": "Check Mapping",
+        "description": "What is wrong with a mapping that proposals didn't catch (a first import, a direct\nwrite): rules naming something that is gone or in the wrong taxonomy, guard values the\nattribute no longer allows, and element rules an earlier unguarded rule for the same\nclass makes unreachable (first match wins). Whether a rule ever fires on real models\nis not checked here: only an engine that runs the mapping can say.",
+        "operationId": "check_mapping_api_mappings__mapping_id__check_get",
+        "parameters": [
+          {
+            "name": "mapping_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Mapping Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MappingCheckResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No mapping with this id"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -17885,6 +17931,67 @@
         ],
         "title": "ListResponse[VersioningChangeEventResponse]"
       },
+      "MappingCheckResponse": {
+        "properties": {
+          "mapping_id": {
+            "type": "string",
+            "title": "Mapping Id"
+          },
+          "rules_checked": {
+            "type": "integer",
+            "title": "Rules Checked"
+          },
+          "ok": {
+            "type": "boolean",
+            "title": "Ok",
+            "description": "Nothing is wrong"
+          },
+          "problems": {
+            "items": {
+              "$ref": "#/components/schemas/MappingProblemResponse"
+            },
+            "type": "array",
+            "title": "Problems",
+            "description": "Settings first, then by rule in the order they apply"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mapping_id",
+          "rules_checked",
+          "ok",
+          "problems"
+        ],
+        "title": "MappingCheckResponse",
+        "description": "What is wrong with a mapping that proposals didn't catch."
+      },
+      "MappingInUseResponse": {
+        "properties": {
+          "uses": {
+            "items": {
+              "$ref": "#/components/schemas/MappingUseResponse"
+            },
+            "type": "array",
+            "title": "Uses",
+            "description": "The rules, by mapping and position"
+          },
+          "order": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Order",
+            "description": "The steps that let it through, in order: a fix on the taxonomy that owns rules of another taxonomy comes first (a proposal covers one taxonomy), then rules of this one in this proposal ahead of the operation, then applying the operation again"
+          }
+        },
+        "type": "object",
+        "required": [
+          "uses",
+          "order"
+        ],
+        "title": "MappingInUseResponse",
+        "description": "What stops an operation from applying because mapping rules name what it removes."
+      },
       "MappingListResponse": {
         "properties": {
           "items": {
@@ -17906,6 +18013,109 @@
         ],
         "title": "MappingListResponse",
         "description": "Mappings, by identifier."
+      },
+      "MappingProblemResponse": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind",
+            "description": "broken_reference (a rule names something that is gone, of another kind or in the wrong taxonomy), guard_value_not_allowed (its attribute no longer allows a value the guard tests) or unreachable_rule (an earlier unguarded element rule for the same class matches first)"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "description": "It in a line"
+          },
+          "rule_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule Id",
+            "description": "The rule (None: the settings)"
+          },
+          "rule_kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule Kind"
+          },
+          "rule_identifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule Identifier"
+          },
+          "rule_position": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule Position",
+            "description": "Among the rules of its kind"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role",
+            "description": "Where it names the entity"
+          },
+          "entity_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entity Id",
+            "description": "The entity it names"
+          },
+          "shadowed_by_rule_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shadowed By Rule Id",
+            "description": "For an unreachable rule, the earlier rule that matches first"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "message"
+        ],
+        "title": "MappingProblemResponse",
+        "description": "One thing wrong with a mapping."
       },
       "MappingResponse": {
         "properties": {
@@ -18173,6 +18383,139 @@
         ],
         "title": "MappingTaxonomySchema",
         "description": "One side of a mapping."
+      },
+      "MappingUseResponse": {
+        "properties": {
+          "mapping_id": {
+            "type": "string",
+            "title": "Mapping Id"
+          },
+          "mapping_identifier": {
+            "type": "string",
+            "title": "Mapping Identifier"
+          },
+          "mapping_title": {
+            "type": "string",
+            "title": "Mapping Title"
+          },
+          "owner_taxonomy_id": {
+            "type": "string",
+            "title": "Owner Taxonomy Id",
+            "description": "The taxonomy that owns the mapping (its source): its rules change only in a proposal on it"
+          },
+          "owner_taxonomy_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Owner Taxonomy Title"
+          },
+          "rule_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule Id",
+            "description": "The rule (None: the settings)"
+          },
+          "rule_kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule Kind"
+          },
+          "rule_identifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule Identifier"
+          },
+          "rule_position": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule Position"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role",
+            "description": "Where it names the entity (e.g. source_class)"
+          },
+          "side": {
+            "type": "string",
+            "title": "Side",
+            "description": "source or target: the mapping's taxonomy it is in"
+          },
+          "entity_kind": {
+            "type": "string",
+            "title": "Entity Kind",
+            "description": "class, predicate, property or attribute"
+          },
+          "entity_id": {
+            "type": "string",
+            "title": "Entity Id"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail",
+            "description": "E.g. the removed allowed values its guard tests"
+          },
+          "fixed_by_seq": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fixed By Seq",
+            "description": "The seq of the operation of this proposal that deletes or updates the rule so it no longer names the entity; that one applies first. Null when none does or the rule is on another taxonomy"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mapping_id",
+          "mapping_identifier",
+          "mapping_title",
+          "owner_taxonomy_id",
+          "role",
+          "side",
+          "entity_kind",
+          "entity_id"
+        ],
+        "title": "MappingUseResponse",
+        "description": "A rule, or a mapping's settings, that names an entity a change would remove."
       },
       "McpConnectionResponse": {
         "properties": {
@@ -20695,6 +21038,17 @@
             ],
             "title": "Domain Range Mismatch",
             "description": "A pending or failed relationship create whose source or target doesn't fit its type's domain or range (inheritance-aware: an individual of a subclass fits): why, e.g. 'target is Place, not Room'. Applying it fails (domain_range_mismatch) and the approval policy never auto-applies it. Null otherwise, and in proposal lists (read the proposal for it)"
+          },
+          "mapping_in_use": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MappingInUseResponse"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A pending or failed delete of a class (or its attributes), predicate, relationship type or attribute that a mapping rule (or a mapping's settings) names, or an attribute update that stops allowing a value a rule's guard tests: the rules involved, on either taxonomy, and the order to fix them in. Applying it fails (mapping_in_use) until no rule names it; the approval policy never auto-applies it. Rules of another taxonomy are fixed by a proposal on that taxonomy first. Null otherwise, and in proposal lists (read the proposal for it)"
           },
           "proposed_replacement_id": {
             "anyOf": [

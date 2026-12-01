@@ -440,6 +440,15 @@ class ProposeChangesTool(_ProposalTool):
         " {justification (a SEMAPV term), confidence 0-1, author_id, reviewer_id,"
         " mapping_date, comment}. A rule's description, label or curation change is"
         " editorial, a new rule additive, anything else breaking.\n"
+        "A delete of a class, predicate, relationship type or attribute that a mapping rule"
+        " names, or an attribute update that stops allowing a value a rule's guard tests,"
+        " has mapping_in_use: the rules (on either taxonomy) and the order to fix them in."
+        " It never applies while a rule names the entity (mapping_in_use). Rules of this"
+        " taxonomy: update or delete them in the same proposal, with a lower seq than the"
+        " change. Rules of another taxonomy (the mapping's owner, e.g. C4's rules naming a"
+        " DR class): this proposal can't change them, so first propose the rule fix on the"
+        " owning taxonomy and let it land, then apply this change again (or propose it"
+        " again). check_mapping lists what is wrong with a stored mapping.\n"
         "To change part of a long description or vision, send anchored edits instead of"
         ' the whole text: "vision": {"edits": [{"after": anchor, "insert": text},'
         ' {"replace": anchor, "with": text}, {"delete": anchor}]}. They apply in order;'
@@ -866,6 +875,7 @@ _OUTCOME_KEYS = (
     "reason",
     "blockers",
     "domain_range_mismatch",
+    "mapping_in_use",
 )
 _DRY_RUN_KEYS = (
     "seq",
@@ -876,6 +886,7 @@ _DRY_RUN_KEYS = (
     "stale",
     "blockers",
     "domain_range_mismatch",
+    "mapping_in_use",
     "dataset_impact",
 )
 
@@ -937,6 +948,12 @@ def _dry_run(view: dict[str, Any], tool: str = "propose_changes") -> ToolOutcome
     ]
     if blocked:
         notes.append(f"{blocked} blocked by relationships still using the type.")
+    mapped = sum(1 for o in operations if "mapping_in_use" in o)
+    if mapped:
+        notes.append(
+            f"{mapped} would be refused at apply while mapping rules name what they remove"
+            " (see mapping_in_use for the order to fix them in)."
+        )
     notes.append(f"Call {tool} again without dry_run to store it.")
     payload: dict[str, Any] = {
         "stored": False,
@@ -970,6 +987,7 @@ def _needs_attention(operation: dict[str, Any]) -> bool:
         operation.get("blockers")
         or operation.get("stale")
         or operation.get("domain_range_mismatch")
+        or operation.get("mapping_in_use")
         or flagged
     )
 
@@ -1033,7 +1051,8 @@ class GetProposalTool(_ProposalTool):
         " the replacement too (chain follows each delete's replacement; cycle means the"
         " deletes name each other and none survives). A pending relationship-type delete"
         " still in use has blockers, and a relationship create that doesn't fit its"
-        " type has domain_range_mismatch (see propose_changes). Each operation also has its"
+        " type has domain_range_mismatch, and a delete that a mapping rule names has"
+        " mapping_in_use (see propose_changes). Each operation also has its"
         " base (the touched values when proposed; a delete's whole entity), rationale,"
         " notes, evidence (source passages carry source_id, page, start and end) and"
         " probability; no_passage is true on an extraction's operation that cites no"

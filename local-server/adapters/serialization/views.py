@@ -73,6 +73,7 @@ def proposal_response(
         service.alternative_titles(proposal),
         service.domain_range_mismatches(proposal) if with_usage else None,
         links=proposal_links(service, proposal.id),
+        mapping_uses=service.mapping_uses(proposal) if with_usage else None,
     )
 
 

@@ -10,7 +10,9 @@ from typing import Annotated, Any, Collection, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from adapters.web.schemas.mappings import MappingInUseResponse
 from adapters.web.schemas.ontology import SourceRevisionSchema
+from domain.mapping.in_use import MappingUse
 from domain.pipelines.schema_relationship_reflection.drafts import (
     ReflectionView,
     reflection_view,
@@ -775,6 +777,16 @@ class ProposedOperationResponse(BaseModel):
         "(domain_range_mismatch) and the approval policy never auto-applies it. Null "
         "otherwise, and in proposal lists (read the proposal for it)",
     )
+    mapping_in_use: Optional[MappingInUseResponse] = Field(
+        default=None,
+        description="A pending or failed delete of a class (or its attributes), predicate, "
+        "relationship type or attribute that a mapping rule (or a mapping's settings) names, "
+        "or an attribute update that stops allowing a value a rule's guard tests: the rules "
+        "involved, on either taxonomy, and the order to fix them in. Applying it fails "
+        "(mapping_in_use) until no rule names it; the approval policy never auto-applies "
+        "it. Rules of another taxonomy are fixed by a proposal on that taxonomy first. "
+        "Null otherwise, and in proposal lists (read the proposal for it)",
+    )
     proposed_replacement_id: Optional[str] = Field(
         default=None,
         description="A relationship-type or class delete only: the type the proposer names "
@@ -980,6 +992,7 @@ class ChangeProposalResponse(BaseModel):
         alternative_titles: Optional[dict[str, str]] = None,
         domain_range_mismatches: Optional[dict[str, str]] = None,
         links: Collection[ProposalLinkResponse] = (),
+        mapping_uses: Optional[dict[str, list[MappingUse]]] = None,
     ) -> "ChangeProposalResponse":
         """
         Build the response, flagging the operations in stale_ids, with their blockers.
@@ -992,6 +1005,7 @@ class ChangeProposalResponse(BaseModel):
             dataset_impacts: See ProposalService.dataset_impacts
             alternative_titles: See ProposalService.alternative_titles
             domain_range_mismatches: See ProposalService.domain_range_mismatches
+            mapping_uses: See ProposalService.mapping_uses
         """
         blockers = blockers or {}
         checks = replacement_checks or {}
@@ -1030,6 +1044,11 @@ class ChangeProposalResponse(BaseModel):
         for operation, source in zip(response.operations, proposal.operations):
             operation.domain_range_mismatch = mismatches.get(operation.id)
             operation.no_passage = proposal.lacks_passage(source)
+            found = (mapping_uses or {}).get(operation.id)
+            if found:
+                operation.mapping_in_use = MappingInUseResponse.from_domain(
+                    found, proposal.taxonomy_id
+                )
         titles = alternative_titles or {}
         for operation in response.operations:
             for alternative in operation.alternatives:

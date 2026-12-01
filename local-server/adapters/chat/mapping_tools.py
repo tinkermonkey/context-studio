@@ -20,6 +20,7 @@ from adapters.chat.tools import (
     required_str,
 )
 from adapters.serialization.mapping_views import mapping_summary, mapping_view
+from adapters.web.schemas.mappings import MappingCheckResponse
 from domain.chat.value_objects import ToolOutcome
 from domain.mapping.services import MappingService
 from domain.mapping.value_objects import RuleKind
@@ -95,6 +96,39 @@ class GetMappingTool(_MappingTool):
         return _outcome(view, "rules", f"{mapping.title}: {len(rules)} rules", [])
 
 
+class CheckMappingTool(_MappingTool):
+    """What is wrong with a mapping that proposals didn't catch."""
+
+    name = "check_mapping"
+    description = (
+        "Check a mapping for what proposals didn't catch (a first import, a direct write):"
+        " broken_reference (a rule names an entity that is gone, of another kind or in the"
+        " wrong taxonomy), guard_value_not_allowed (a guard's attribute no longer allows a"
+        " value it tests) and unreachable_rule (an earlier unguarded element rule for the"
+        " same class matches first, so this one never applies). Each problem names its"
+        " rule. Fix them with propose_changes (kind mapping_rule, on the mapping's source"
+        " taxonomy). Whether a rule ever fires on real models is not checked here."
+    )
+    input_schema = {
+        "type": "object",
+        "properties": {"mapping_id": {"type": "string", "description": "The mapping"}},
+        "required": ["mapping_id"],
+    }
+
+    def run(self, args: dict[str, Any]) -> ToolOutcome:
+        mapping_id = required_str(args, "mapping_id")
+        mapping = self._mappings.get_mapping(mapping_id)
+        if mapping is None:
+            return error_outcome(f"No mapping found with id {mapping_id!r}.", "Mapping not found")
+        report = MappingCheckResponse.from_domain(self._mappings.check_mapping(mapping_id))
+        summary = (
+            f"{mapping.title}: {len(report.problems)} problem(s) in {report.rules_checked} rules"
+            if report.problems
+            else f"{mapping.title}: no problems in {report.rules_checked} rules"
+        )
+        return _outcome(report.model_dump(mode="json"), "problems", summary, [])
+
+
 def build_mapping_tools(mappings: MappingService) -> list[ToolBase]:
     """The mapping read tools, offered after the ontology read tools."""
-    return [ListMappingsTool(mappings), GetMappingTool(mappings)]
+    return [ListMappingsTool(mappings), GetMappingTool(mappings), CheckMappingTool(mappings)]

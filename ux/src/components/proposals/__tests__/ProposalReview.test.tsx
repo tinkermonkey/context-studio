@@ -810,6 +810,38 @@ describe("the review page", () => {
     expect(screen.queryByTestId("operation-end-rejected-op-ref")).not.toBeInTheDocument();
   });
 
+  it("flags an operation whose removal mapping rules name, with the order to fix them in", async () => {
+    Object.assign(proposal.operations.find((o) => o.id === "op-edit")!, {
+      mapping_in_use: {
+        uses: [
+          {
+            mapping_id: "map-1",
+            mapping_identifier: "c4",
+            mapping_title: "DR spec as C4",
+            owner_taxonomy_id: "tax-2",
+            owner_taxonomy_title: "DR spec",
+            rule_id: "rule-1",
+            rule_kind: "element",
+            rule_position: 1,
+            role: "target_class",
+            side: "target",
+            entity_kind: "class",
+            entity_id: "cls-1",
+          },
+        ],
+        order: ["Propose the fix on taxonomy DR spec (tax-2).", "Then apply this operation again."],
+      },
+    });
+    await renderPage();
+    expect(screen.getByTestId("operation-mapping-in-use-op-edit")).toHaveTextContent(
+      "1 mapping rule use it",
+    );
+    expect(screen.queryByTestId("operation-mapping-in-use-op-rel")).not.toBeInTheDocument();
+    const callout = await screen.findByTestId("review-mapping-in-use-callout");
+    expect(callout).toHaveTextContent("element rule #2 of mapping c4 (target_class), on DR spec");
+    expect(callout).toHaveTextContent("Propose the fix on taxonomy DR spec (tax-2).");
+  });
+
   it("skips relationships that would fail at apply when accepting in bulk, and says how many", async () => {
     proposal.operations.find((o) => o.id === "op-edit")!.status = "rejected";
     const user = await renderPage();

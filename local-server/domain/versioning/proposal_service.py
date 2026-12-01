@@ -43,7 +43,8 @@ from uuid import uuid4
 
 from domain.interchange.services import get_current_batch_run_id, set_batch_run_context
 from domain.mapping.entities import Mapping as RuleMapping
-from domain.mapping.exceptions import MappingError
+from domain.mapping.exceptions import InvalidMappingRuleError, MappingError
+from domain.mapping.in_use import MappingUse, refusal as mapping_refusal
 from domain.mapping.rules import check_params, check_settings
 from domain.mapping.value_objects import Curation, EntityKind, RuleReference
 from domain.ontology.datasets import resolve_dataset_id
@@ -182,6 +183,8 @@ INVALID_EVIDENCE = "invalid_evidence"
 RULE_REFUSED = "refused"
 UNRESOLVABLE = "unresolvable"
 DOMAIN_RANGE_MISMATCH = "domain_range_mismatch"
+# A delete, or an allowed-value removal, that a mapping rule names (#1753)
+MAPPING_IN_USE = "mapping_in_use"
 
 REVERTED_REASON = "proposal reverted"
 # Why an operation is withdrawn (#1624): its proposer removed it, or withdrew the proposal
@@ -483,6 +486,53 @@ OPERATION_FIELDS: dict[OperationKind, OperationFields] = {
         clearable=frozenset({"identifier", "description", "curation"}),
     ),
 }
+
+
+# The kinds a mapping rule names, whose delete would orphan it (#1753)
+_MAPPED_KINDS = frozenset({K.CLASS, K.PREDICATE, K.PROPERTY, K.ATTRIBUTE})
+
+
+def _stops_naming(
+    operation: ProposedOperation, use: MappingUse, removed: Collection[str] | None
+) -> bool:
+    """
+    Whether an operation, once applied, leaves the rule (or settings) of a use
+    no longer naming its entity: it deletes the rule or its mapping, or updates
+    its params (settings) so they don't name it, or not with the removed values.
+    """
+    if operation.op not in (OperationType.UPDATE, OperationType.DELETE):
+        return False
+    if operation.kind is K.MAPPING and operation.target_id == use.mapping_id:
+        if operation.op is OperationType.DELETE:
+            return True
+        return use.rule_id is None and _names_no_more(
+            lambda: check_settings(operation.fields["settings"])[1], use, removed
+        )
+    if operation.kind is K.MAPPING_RULE and use.rule_id and operation.target_id == use.rule_id:
+        if operation.op is OperationType.DELETE:
+            return True
+        rule = operation.fields.get("params")
+        return rule is not None and _names_no_more(
+            lambda: check_params(use.rule_kind, rule)[1],  # type: ignore[arg-type]
+            use,
+            removed,
+        )
+    return False
+
+
+def _names_no_more(
+    read_refs: Callable[[], list[RuleReference]],
+    use: MappingUse,
+    removed: Collection[str] | None,
+) -> bool:
+    """Whether the references an update gives still name the entity (with a removed value)."""
+    try:
+        refs = read_refs()
+    except (InvalidMappingRuleError, KeyError, TypeError):
+        return False
+    return not any(
+        r.entity_id == use.entity_id and (not removed or set(r.values) & set(removed)) for r in refs
+    )
 
 
 @dataclass
@@ -1238,7 +1288,12 @@ class ProposalService:
         if not allowed:
             return allowed
         mismatches, deferred = self._fit_review(proposal)
-        blocked = self.in_use_blockers(proposal).keys() | mismatches.keys() | deferred
+        blocked = (
+            self.in_use_blockers(proposal).keys()
+            | mismatches.keys()
+            | deferred
+            | self.mapping_uses(proposal).keys()
+        )
         return [i for i in allowed if i not in blocked]
 
     def _classes(
@@ -3200,6 +3255,7 @@ class ProposalService:
 
         def run() -> str:
             self._check_fresh(operation, forced)
+            self._check_mapping_uses(operation, operation.fields, self._get(run_id).taxonomy_id)
             target_id: str = operation.target_id  # type: ignore[assignment]
             before = self._type_fields(target_id)
             unused = self._delete_change(before, operation, refs)
@@ -3620,6 +3676,7 @@ class ProposalService:
                 return self._restore(operation, fields, run_id)
             if operation.op is not OperationType.CREATE:
                 self._check_fresh(operation, forced)
+            self._check_mapping_uses(operation, fields, proposal.taxonomy_id)
             if operation.text_edits:
                 self._rebase_text_edits(operation)
                 fields.update({name: operation.fields[name] for name in operation.text_edits})
@@ -5077,6 +5134,122 @@ class ProposalService:
         classes) while relationships use it.
         """
         return self.in_use(proposal, with_usage=False)[0]
+
+    def mapping_uses(self, proposal: ChangeProposal) -> dict[str, list[MappingUse]]:
+        """
+        For each pending or failed operation that would orphan a mapping rule
+        (#1753): the rules (and mappings' settings) that name what it removes,
+        on either taxonomy: a delete of a class (or its attributes), predicate,
+        relationship type or attribute, or an attribute update that stops
+        allowing a value a rule's guard tests. Applying one fails
+        (mapping_in_use) while any rule still names the entity.
+
+        A use is marked fixed_by_seq when another pending operation of the
+        proposal deletes or updates that rule (or its mapping) so it no longer
+        names the entity; that operation must apply first. Rules of another
+        taxonomy are never fixed by a proposal on this one.
+        """
+        if self._mappings is None:
+            return {}
+        found: dict[str, list[MappingUse]] = {}
+        for operation in proposal.pending:
+            uses = self._operation_mapping_uses(operation, operation.fields)
+            if not uses:
+                continue
+            removed = self._removed_values(operation, operation.fields)
+            found[operation.id] = [
+                replace(u, fixed_by_seq=self._fixed_by(proposal, u, removed)) for u in uses
+            ]
+        return found
+
+    def _fixed_by(
+        self, proposal: ChangeProposal, use: MappingUse, removed: Collection[str] | None
+    ) -> int | None:
+        """The seq of the first pending operation that stops the rule naming the entity."""
+        if use.owner_taxonomy_id != proposal.taxonomy_id:
+            return None
+        for operation in proposal.pending:
+            if _stops_naming(operation, use, removed):
+                return operation.seq
+        return None
+
+    def _operation_mapping_uses(
+        self, operation: ProposedOperation, fields: Mapping[str, Any]
+    ) -> list[MappingUse]:
+        """The mapping rules an operation as given would orphan (see `mapping_uses`)."""
+        if self._mappings is None or not isinstance(operation.target_id, str):
+            return []
+        if _is_ref(operation.target_id):
+            return []
+        removed = self._removed_values(operation, fields)
+        if operation.op is OperationType.DELETE and operation.kind in _MAPPED_KINDS:
+            entity_ids = [operation.target_id, *self._parts_of(operation)]
+            removed = None
+        elif removed:
+            entity_ids = [operation.target_id]
+        else:
+            return []
+        uses: list[MappingUse] = []
+        for entity_id in entity_ids:
+            uses.extend(self._mappings.uses_of(entity_id, removed))
+        return uses
+
+    def _parts_of(self, operation: ProposedOperation) -> list[str]:
+        """The attributes that go with a class or relationship type when it is deleted."""
+        target = str(operation.target_id)
+        if operation.kind is K.CLASS:
+            attributes = self._repo.list_attribute_definitions(class_id=target, limit=None)
+        elif operation.kind is K.PROPERTY:
+            attributes = self._repo.list_attribute_definitions(
+                property_definition_id=target, limit=None
+            )
+        else:
+            return []
+        return [a.id for a in attributes]
+
+    def _removed_values(
+        self, operation: ProposedOperation, fields: Mapping[str, Any]
+    ) -> set[str] | None:
+        """
+        The allowed values an attribute update takes away (an empty set when it
+        takes none); None for any other operation.
+        """
+        if operation.kind is not K.ATTRIBUTE or operation.op is not OperationType.UPDATE:
+            return None
+        if "allowed_values" not in fields:
+            return set()
+        current = self._repo.get_attribute_definition(str(operation.target_id))
+        proposed = fields["allowed_values"]
+        if current is None or not isinstance(proposed, list) or not proposed:
+            return set()  # an attribute with no allowed values allows any
+        return set(current.allowed_values or []) - set(proposed)
+
+    def _check_mapping_uses(
+        self, operation: ProposedOperation, fields: Mapping[str, Any], taxonomy_id: str
+    ) -> None:
+        """
+        Fail a delete, or an allowed-value removal, that a mapping rule still
+        names, with the order to fix the rules in (#1753). Checked as the
+        operation applies, so a rule fix applied earlier in the same call lets
+        it through.
+        """
+        uses = self._operation_mapping_uses(operation, fields)
+        if not uses:
+            return
+        entity = self._load(operation.kind, operation.target_id)
+        name = getattr(entity, "identifier", None) or getattr(entity, "title", None)
+        label = f"{operation.kind.value} {name or operation.target_id}"
+        if operation.op is OperationType.UPDATE:
+            removed = ", ".join(sorted(self._removed_values(operation, fields) or ()))
+            label = f"the allowed value(s) {removed} of {label}"
+        _logger.info(
+            "Mapping rules block %s %s of %s: %s",
+            operation.op.value,
+            label,
+            operation.target_id,
+            ", ".join(sorted({u.rule_id or u.mapping_id for u in uses})),
+        )
+        raise _ApplyFailed(MAPPING_IN_USE, mapping_refusal(uses, taxonomy_id, label))
 
     def domain_range_mismatches(self, proposal: ChangeProposal) -> dict[str, str]:
         """

@@ -45,6 +45,24 @@ export function datasetImpactText(impact: DatasetImpact): string {
   return `${impact.identifier}: ${parts.join(", ")}`;
 }
 
+// ==================== Mapping rules that name what a change removes ====================
+
+export type MappingUse = components["schemas"]["MappingUseResponse"];
+
+/**
+ * One mapping rule that names what an operation removes, e.g. "element rule #2 of
+ * mapping c4 (when.attribute), on DR spec, its guard tests human: fixed by seq 1".
+ */
+export function mappingUseText(use: MappingUse): string {
+  const where = use.rule_kind
+    ? `${use.rule_kind} rule #${(use.rule_position ?? 0) + 1}${use.rule_identifier ? ` '${use.rule_identifier}'` : ""} of mapping ${use.mapping_identifier}`
+    : `the settings of mapping ${use.mapping_identifier}`;
+  const owner = use.owner_taxonomy_title ? `, on ${use.owner_taxonomy_title}` : "";
+  const detail = use.detail ? `, ${use.detail}` : "";
+  const fix = use.fixed_by_seq != null ? `: fixed by seq ${use.fixed_by_seq}` : "";
+  return `${where} (${use.role})${owner}${detail}${fix}`;
+}
+
 // ==================== Who can decide ====================
 
 /** A proposal takes decisions until it is reverted, or reversed by a landed reversal. */

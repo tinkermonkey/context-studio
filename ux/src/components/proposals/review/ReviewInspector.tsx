@@ -6,6 +6,7 @@ import {
   datasetImpactText,
   decidedRecord,
   decisionState,
+  mappingUseText,
   staleCauseText,
   type StaleCause,
 } from "../decisionModel";
@@ -662,6 +663,25 @@ export function ReviewInspector({
       {operation.domain_range_mismatch && (
         <FormCallout variant="warn" icon="alert" data-testid="review-domain-range-callout">
           {`It doesn't fit its relationship type: ${operation.domain_range_mismatch}. Applying it fails; reject it, or change its type or an end under Or correct it.`}
+        </FormCallout>
+      )}
+      {operation.mapping_in_use && (
+        <FormCallout variant="warn" icon="alert" data-testid="review-mapping-in-use-callout">
+          Mapping rules name what this removes, so applying it fails until they are fixed.
+          <ul className="review-impact" aria-label="Mapping rules that name it">
+            {operation.mapping_in_use.uses.map((use) => (
+              <li
+                key={`${use.mapping_id}-${use.rule_id ?? "settings"}-${use.role}-${use.entity_id}`}
+              >
+                {mappingUseText(use)}
+              </li>
+            ))}
+          </ul>
+          <ol className="review-impact" aria-label="The order to fix them in">
+            {operation.mapping_in_use.order.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
         </FormCallout>
       )}
       {!!operation.dataset_impact?.length && (

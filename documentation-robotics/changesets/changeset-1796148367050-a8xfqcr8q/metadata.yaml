@@ -1,0 +1,20 @@
+id: changeset-1796148367050-a8xfqcr8q
+name: mapping-rules-survive-deletes
+description: |-
+  Deletes and allowed-value removals that would orphan a mapping rule are flagged on review and refused at apply; `check_mapping` reports what proposals missed.
+
+  **In scope:** `application.applicationfunction.in-use-inspection` (a sibling for mapping rules), a mapping check function, the check_mapping chat/MCP tool and the GET /api/mappings/{id}/check operation.
+
+  **Done when:** the PR for #1753 merges with its tests green.
+created: 2026-12-01T18:06:07.061Z
+modified: 2026-12-01T18:06:26.228Z
+status: staged
+baseSnapshot: v2:sha256:97a77024d1dab18bc9170492467983f5fc81ef93ac7837f429317de39e300432
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 7
+  modifications: 0
+  deletions: 0
+lastSequence: 6

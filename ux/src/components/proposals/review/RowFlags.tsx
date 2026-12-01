@@ -78,6 +78,16 @@ export function RowFlags({
           doesn't fit type
         </Chip>
       )}
+      {operation.mapping_in_use && (
+        <Chip
+          variant="amber"
+          data-testid={`operation-mapping-in-use-${operation.id}`}
+          title="Mapping rules name what this removes, so applying it fails until they are fixed."
+        >
+          {operation.mapping_in_use.uses.length} mapping rule
+          {operation.mapping_in_use.uses.length === 1 ? "" : "s"} use it
+        </Chip>
+      )}
       {blockers && (
         <Chip variant="amber" data-testid={`operation-blocked-${operation.id}`}>
           {blockers.edges.length} in use: move or drop
