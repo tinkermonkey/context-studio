@@ -1,0 +1,16 @@
+technology.technologyprocess.build-desktop-payload:
+  id: d7ffd1c8-9143-4c87-b19f-9e07fac63dd0
+  path: technology.technologyprocess.build-desktop-payload
+  spec_node_id: technology.technologyprocess
+  type: technologyprocess
+  layer_id: technology
+  name: Build Desktop Payload
+  description: "app/build_payload.sh: unpacks the pinned python-build-standalone interpreter (digest checked), installs requirements-runtime.txt into it, copies the server's runtime code, builds the same-origin UI (npm run build:desktop), downloads the embedding model to a plain folder, strips what the app never runs and compiles bytecode. Apple silicon macOS only."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: app/build_payload.sh
+  metadata:
+    created_at: 2026-12-01T21:45:29.056Z
+    updated_at: 2026-12-01T21:45:29.056Z
+    version: 1

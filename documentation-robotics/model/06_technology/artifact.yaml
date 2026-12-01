@@ -1,0 +1,36 @@
+technology.artifact.desktop-runtime-payload:
+  id: 7e4c3d40-5db6-4409-8400-f2d7e1a458ea
+  path: technology.artifact.desktop-runtime-payload
+  spec_node_id: technology.artifact
+  type: artifact
+  layer_id: technology
+  name: Desktop Runtime Payload
+  description: "app/payload/ (git-ignored): python/, server/, ui/ and model/, about 1.6 GB, which the desktop shell bundles as a Tauri resource and starts with python -I -B server/desktop_entry.py --ui-dir ui --model-dir model. Built by app/build_payload.sh; app/check_payload.py runs it as the shell does."
+  attributes:
+    artifactType: archive
+  source_reference:
+    provenance: manual
+    locations:
+      - file: app/check_payload.py
+  metadata:
+    created_at: 2026-12-01T21:45:29.056Z
+    updated_at: 2026-12-01T21:45:29.056Z
+    version: 1
+technology.artifact.runtime-requirements:
+  id: f769f4ab-41e3-4b11-9b85-d090cefa5d1f
+  path: technology.artifact.runtime-requirements
+  spec_node_id: technology.artifact
+  type: artifact
+  layer_id: technology
+  name: Runtime Requirements
+  description: "local-server/requirements-runtime.txt: requirements.txt without the benchmark-only packages (arxiv, datasets, langgraph) and the mypy extra; tests/unit/test_requirements_runtime.py keeps it in step."
+  attributes:
+    artifactType: configuration
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/requirements-runtime.txt
+  metadata:
+    created_at: 2026-12-01T21:45:29.056Z
+    updated_at: 2026-12-01T21:45:29.056Z
+    version: 1

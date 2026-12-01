@@ -1,0 +1,15 @@
+id: changeset-1796161521102-hawnpci15
+name: bundled-runtime-build
+description: "#1722: build the desktop app's runtime payload (interpreter, server, UI, embedding model) with app/build_payload.sh from requirements-runtime.txt, and check it with check_payload.py"
+created: 2026-12-01T21:45:21.112Z
+modified: 2026-12-01T21:57:21.961Z
+status: committed
+baseSnapshot: v2:sha256:5187af8eb4c17ebbe21cf8eb4ea11e0d6f0899b69a93fc1e631a699d596a706b
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 11
+  modifications: 0
+  deletions: 0
+lastSequence: 10
