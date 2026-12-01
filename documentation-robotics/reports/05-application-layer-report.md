@@ -16,10 +16,10 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 200   |
-| Intra-Layer Relationships | 436   |
-| Inter-Layer Relationships | 472   |
-| Inbound Relationships     | 244   |
+| Elements                  | 201   |
+| Intra-Layer Relationships | 438   |
+| Inter-Layer Relationships | 473   |
+| Inbound Relationships     | 245   |
 | Outbound Relationships    | 228   |
 
 **Cross-Layer References**:
@@ -33,7 +33,7 @@ Application components, services, and interactions.
 
 | Element                                                                     | Type                       | Relationships |
 | --------------------------------------------------------------------------- | -------------------------- | ------------- |
-| `application.applicationcollaboration.hexagonal-port-adapter-wiring`        | `applicationcollaboration` | 12            |
+| `application.applicationcollaboration.hexagonal-port-adapter-wiring`        | `applicationcollaboration` | 13            |
 | `application.applicationcomponent.anthropic-chat-model`                     | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.anthropic-llm-provider`                   | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.background-run-executor`                  | `applicationcomponent`     | 10            |
@@ -145,11 +145,12 @@ Application components, services, and interactions.
 | `application.applicationinteraction.llm-provider-request`                   | `applicationinteraction`   | 1             |
 | `application.applicationinterface.mcp-interface`                            | `applicationinterface`     | 1             |
 | `application.applicationinterface.rest-api-interface`                       | `applicationinterface`     | 2             |
-| `application.applicationprocess.alembic-migration-runner`                   | `applicationprocess`       | 1             |
+| `application.applicationprocess.alembic-migration-runner`                   | `applicationprocess`       | 2             |
 | `application.applicationprocess.background-task-executor`                   | `applicationprocess`       | 6             |
 | `application.applicationprocess.claim-triage-pipeline`                      | `applicationprocess`       | 8             |
 | `application.applicationprocess.find-then-type-individual-extraction`       | `applicationprocess`       | 3             |
 | `application.applicationprocess.individual-extraction-pipeline`             | `applicationprocess`       | 6             |
+| `application.applicationprocess.local-server-start-up`                      | `applicationprocess`       | 2             |
 | `application.applicationprocess.no-op-pipeline`                             | `applicationprocess`       | 3             |
 | `application.applicationprocess.notes-to-claims-pipeline`                   | `applicationprocess`       | 7             |
 | `application.applicationprocess.open-individual-extraction`                 | `applicationprocess`       | 8             |
@@ -687,6 +688,7 @@ flowchart TB
 | `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.anthropic-sdk`                                   | `application.applicationcomponent.anthropic-chat-model`                                      | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.anthropic-sdk`                                   | `application.applicationcomponent.llm-provider-router`                                       | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.boto3`                                           | `application.applicationcomponent.s3-sync-adapter`                                           | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.certifi`                                         | `application.applicationcomponent.cached-reference-source`                                   | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.duck-db`                                         | `application.applicationcomponent.duck-db-sync-adapter`                                      | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.fast-api`                                        | `application.applicationcomponent.request-guard`                                             | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.git`                                             | `application.applicationcomponent.dr-spec-reader`                                            | `application` | `serves`     | many-to-many | medium   |
@@ -767,6 +769,7 @@ Composition root collaboration: app.py wires domain services to infrastructure a
 | intra-layer | `application.applicationinteraction.external-reference-enrichment` | `assigned-to` | outbound  |
 | intra-layer | `application.applicationinteraction.llm-provider-request`          | `assigned-to` | outbound  |
 | intra-layer | `application.applicationprocess.alembic-migration-runner`          | `assigned-to` | outbound  |
+| intra-layer | `application.applicationprocess.local-server-start-up`             | `assigned-to` | outbound  |
 | intra-layer | `application.applicationprocess.reference-data-import-process`     | `assigned-to` | outbound  |
 | intra-layer | `application.applicationinterface.rest-api-interface`              | `provides`    | outbound  |
 
@@ -863,6 +866,7 @@ In-process caching HTTP proxy in front of the external reference sources (Concep
 
 | Type        | Related Element                                                 | Predicate  | Direction |
 | ----------- | --------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `technology.systemsoftware.certifi`                             | `serves`   | inbound   |
 | inter-layer | `technology.systemsoftware.reference-api-buddy`                 | `serves`   | inbound   |
 | intra-layer | `application.applicationservice.extraction-service`             | `realizes` | outbound  |
 | intra-layer | `application.applicationcomponent.concept-net-reference-source` | `uses`     | outbound  |
@@ -2001,7 +2005,7 @@ Infrastructure adapter fetching type and property definitions from schema.org vo
 
 **Type**: `applicationcomponent`
 
-Infrastructure adapter wrapping the sentence-transformers library — provides lazy-loaded semantic embedding generation (all-MiniLM-L12-v2) with sync and async interfaces for single and batch text encoding
+Infrastructure adapter wrapping the sentence-transformers library — provides lazy-loaded semantic embedding generation (all-MiniLM-L12-v2) with sync and async interfaces for single and batch text encoding. With embedding.model_path set (the desktop app's bundled model) it loads the model from that folder instead of downloading it.
 
 #### Attributes
 
@@ -3274,13 +3278,14 @@ HTTP REST interface exposed by FastAPI, providing all routes for ontology manage
 
 **Type**: `applicationprocess`
 
-Database schema migration process managed by Alembic, runs on application startup to apply pending migrations to local.db and operations.db. scripts/run_migrations.py runs the same migrations by hand: it resolves both databases from the config the app loads (CONFIG_PATH, else local-server/config.json; relative paths relative to local-server/), from any working directory, unless --local-db-url or --operations-db-url is given.
+Database schema migration process managed by Alembic. The desktop entry point runs it before serving (adapters/persistence/sqlite/migrate.py upgrade_to_head): each database that is behind is copied to &lt;name&gt;.pre-&lt;revision&gt;.bak first (once per revision, through SQLite's backup API), then upgraded to head; a database already at head is left alone. scripts/run_migrations.py runs the same migrations by hand: it resolves both databases from the config the app loads (CONFIG_PATH, else local-server/config.json; relative paths relative to local-server/), from any working directory, unless --local-db-url or --operations-db-url is given.
 
 #### Relationships
 
 | Type        | Related Element                                                      | Predicate     | Direction |
 | ----------- | -------------------------------------------------------------------- | ------------- | --------- |
 | intra-layer | `application.applicationcollaboration.hexagonal-port-adapter-wiring` | `assigned-to` | inbound   |
+| intra-layer | `application.applicationprocess.local-server-start-up`               | `flows-to`    | inbound   |
 
 ### Background Task Executor {#background-task-executor}
 
@@ -3359,6 +3364,27 @@ Default individual-extraction orchestration: mentions, typing against the taxono
 | intra-layer | `application.applicationservice.extraction-port`            | `serves`      | inbound   |
 | intra-layer | `application.applicationservice.llmprovider`                | `serves`      | inbound   |
 | intra-layer | `application.applicationservice.pipeline-run-status-writer` | `serves`      | inbound   |
+
+### Local Server Start-Up {#local-server-start-up}
+
+**ID**: `application.applicationprocess.local-server-start-up`
+
+**Type**: `applicationprocess`
+
+Desktop start-up (desktop_entry.py, run by the shell as python -I -B desktop_entry.py --data-dir D --log-dir L --model-dir M): sets SSL_CERT_FILE to certifi's bundle unless set, makes the data and log folders (0700), writes config.json with every database in the data folder on first run (0600) and points embedding.model_path at the bundled model each run, sets the log folder, upgrades local.db and operations.db to head (backing an existing one up first), then imports the app and serves it. serve() is the seam for the loopback sockets, the ready line and runtime.json (#1719).
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                         |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | Steps: configure_tls; make_folders; chdir to the data folder and set CONFIG_PATH; prepare_config; set_log_dir; upgrade_databases; import app; serve. Result: the server listening with nothing written inside its own folder. |
+
+#### Relationships
+
+| Type        | Related Element                                                      | Predicate     | Direction |
+| ----------- | -------------------------------------------------------------------- | ------------- | --------- |
+| intra-layer | `application.applicationcollaboration.hexagonal-port-adapter-wiring` | `assigned-to` | inbound   |
+| intra-layer | `application.applicationprocess.alembic-migration-runner`            | `flows-to`    | outbound  |
 
 ### No-Op Pipeline {#no-op-pipeline}
 
@@ -5663,4 +5689,4 @@ Hexagonal port: describes the workspace and the viewed page to the chat model.
 
 ---
 
-Generated: 2026-12-01T14:45:32.634Z | Model Version: 0.1.0
+Generated: 2026-12-01T17:56:29.507Z | Model Version: 0.1.0

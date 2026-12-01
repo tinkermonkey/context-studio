@@ -5,9 +5,7 @@ application.applicationprocess.background-task-executor:
   type: applicationprocess
   layer_id: application
   name: Background Task Executor
-  description: Asynchronous background task executor that processes long-running
-    operations (graph builds, extraction runs, sync operations) off the request
-    thread
+  description: Asynchronous background task executor that processes long-running operations (graph builds, extraction runs, sync operations) off the request thread
   source_reference:
     provenance: extracted
     locations:
@@ -24,18 +22,12 @@ application.applicationprocess.alembic-migration-runner:
   type: applicationprocess
   layer_id: application
   name: Alembic Migration Runner
-  description: "Database schema migration process managed by Alembic, runs on
-    application startup to apply pending migrations to local.db and
-    operations.db. scripts/run_migrations.py runs the same migrations by hand:
-    it resolves both databases from the config the app loads (CONFIG_PATH, else
-    local-server/config.json; relative paths relative to local-server/), from
-    any working directory, unless --local-db-url or --operations-db-url is
-    given."
+  description: "Database schema migration process managed by Alembic. The desktop entry point runs it before serving (adapters/persistence/sqlite/migrate.py upgrade_to_head): each database that is behind is copied to <name>.pre-<revision>.bak first (once per revision, through SQLite's backup API), then upgraded to head; a database already at head is left alone. scripts/run_migrations.py runs the same migrations by hand: it resolves both databases from the config the app loads (CONFIG_PATH, else local-server/config.json; relative paths relative to local-server/), from any working directory, unless --local-db-url or --operations-db-url is given."
   source_reference:
-    provenance: extracted
+    provenance: manual
     locations:
-      - file: local-server/scripts/run_migrations.py
-        symbol: run_migrations
+      - file: local-server/adapters/persistence/sqlite/migrate.py
+        symbol: upgrade_to_head
   metadata:
     created_at: 2026-05-11T12:03:34.066Z
     updated_at: 2026-05-11T12:03:34.066Z
@@ -47,8 +39,7 @@ application.applicationprocess.reference-data-import-process:
   type: applicationprocess
   layer_id: application
   name: Reference Data Import Process
-  description: Batch import process for loading external reference data from
-    ConceptNet, DBpedia, schema.org into reference.db
+  description: Batch import process for loading external reference data from ConceptNet, DBpedia, schema.org into reference.db
   source_reference:
     provenance: extracted
     locations:
@@ -65,8 +56,7 @@ application.applicationprocess.individual-extraction-pipeline:
   type: applicationprocess
   layer_id: application
   name: Individual Extraction Pipeline
-  description: "Default individual-extraction orchestration: mentions, typing
-    against the taxonomy, recognition, proposal."
+  description: "Default individual-extraction orchestration: mentions, typing against the taxonomy, recognition, proposal."
   source_reference:
     provenance: extracted
     locations:
@@ -83,8 +73,7 @@ application.applicationprocess.find-then-type-individual-extraction:
   type: applicationprocess
   layer_id: application
   name: Find-Then-Type Individual Extraction
-  description: Individual extraction that finds mentions first, then types them
-    against the full cached class catalog.
+  description: Individual extraction that finds mentions first, then types them against the full cached class catalog.
   source_reference:
     provenance: extracted
     locations:
@@ -101,8 +90,7 @@ application.applicationprocess.single-call-individual-extraction:
   type: applicationprocess
   layer_id: application
   name: Single-Call Individual Extraction
-  description: Individual extraction in one LLM call over the source and catalog
-    (the default implementation).
+  description: Individual extraction in one LLM call over the source and catalog (the default implementation).
   source_reference:
     provenance: extracted
     locations:
@@ -136,8 +124,7 @@ application.applicationprocess.schema-extraction-pipeline:
   type: applicationprocess
   layer_id: application
   name: Schema Extraction Pipeline
-  description: Extracts candidate classes, attributes, property definitions and
-    connections from text, with disambiguation and placement.
+  description: Extracts candidate classes, attributes, property definitions and connections from text, with disambiguation and placement.
   source_reference:
     provenance: extracted
     locations:
@@ -171,8 +158,7 @@ application.applicationprocess.schema-node-grounding-pipeline:
   type: applicationprocess
   layer_id: application
   name: Schema Node Grounding Pipeline
-  description: Grounds schema nodes in external references (Wikidata, DBpedia,
-    ConceptNet, schema.org) and scores candidates.
+  description: Grounds schema nodes in external references (Wikidata, DBpedia, ConceptNet, schema.org) and scores candidates.
   source_reference:
     provenance: extracted
     locations:
@@ -189,8 +175,7 @@ application.applicationprocess.schema-definition-refinement-pipeline:
   type: applicationprocess
   layer_id: application
   name: Schema Definition Refinement Pipeline
-  description: Proposes improved definitions for schema nodes from their
-    neighborhood and enrichment.
+  description: Proposes improved definitions for schema nodes from their neighborhood and enrichment.
   source_reference:
     provenance: extracted
     locations:
@@ -224,8 +209,7 @@ application.applicationprocess.schema-relationship-reflection-pipeline:
   type: applicationprocess
   layer_id: application
   name: Schema Relationship Reflection Pipeline
-  description: Asks the decision model sorting questions about relationship types
-    and proposes the planned changes.
+  description: Asks the decision model sorting questions about relationship types and proposes the planned changes.
   source_reference:
     provenance: extracted
     locations:
@@ -242,8 +226,7 @@ application.applicationprocess.claim-triage-pipeline:
   type: applicationprocess
   layer_id: application
   name: Claim Triage Pipeline
-  description: Triages a taxonomy's claims with decision-model questions and saves
-    each claim's answers.
+  description: Triages a taxonomy's claims with decision-model questions and saves each claim's answers.
   source_reference:
     provenance: extracted
     locations:
@@ -260,8 +243,7 @@ application.applicationprocess.notes-to-claims-pipeline:
   type: applicationprocess
   layer_id: application
   name: Notes To Claims Pipeline
-  description: Splits notes into claims against the taxonomy and stores them,
-    keeping verdicts on rerun.
+  description: Splits notes into claims against the taxonomy and stores them, keeping verdicts on rerun.
   source_reference:
     provenance: extracted
     locations:
@@ -287,4 +269,23 @@ application.applicationprocess.no-op-pipeline:
   metadata:
     created_at: 2026-11-19T14:52:22.373Z
     updated_at: 2026-11-19T14:52:22.373Z
+    version: 1
+application.applicationprocess.local-server-start-up:
+  id: 0b08db42-2db8-4cb4-8b57-4ca0019666a0
+  path: application.applicationprocess.local-server-start-up
+  spec_node_id: application.applicationprocess
+  type: applicationprocess
+  layer_id: application
+  name: Local Server Start-Up
+  description: "Desktop start-up (desktop_entry.py, run by the shell as python -I -B desktop_entry.py --data-dir D --log-dir L --model-dir M): sets SSL_CERT_FILE to certifi's bundle unless set, makes the data and log folders (0700), writes config.json with every database in the data folder on first run (0600) and points embedding.model_path at the bundled model each run, sets the log folder, upgrades local.db and operations.db to head (backing an existing one up first), then imports the app and serves it. serve() is the seam for the loopback sockets, the ready line and runtime.json (#1719)."
+  attributes:
+    documentation: "Steps: configure_tls; make_folders; chdir to the data folder and set CONFIG_PATH; prepare_config; set_log_dir; upgrade_databases; import app; serve. Result: the server listening with nothing written inside its own folder."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/desktop_entry.py
+        symbol: main
+  metadata:
+    created_at: 2026-12-01T17:50:17.566Z
+    updated_at: 2026-12-01T17:50:17.566Z
     version: 1
