@@ -23,30 +23,30 @@ _KIND_ORDER = {kind.value: index for index, kind in enumerate(RuleKind)}
 
 def _to_mapping(row: MappingRecord) -> Mapping:
     return Mapping(
-        id=row.id,  # type: ignore[arg-type]
-        identifier=row.identifier,  # type: ignore[arg-type]
-        title=row.title,  # type: ignore[arg-type]
-        source_taxonomy_id=row.source_taxonomy_id,  # type: ignore[arg-type]
-        target_taxonomy_id=row.target_taxonomy_id,  # type: ignore[arg-type]
-        description=row.description,  # type: ignore[arg-type]
-        settings=dict(row.settings or {}),  # type: ignore[arg-type]
-        created_at=row.created_at,  # type: ignore[arg-type]
-        last_modified=row.last_modified,  # type: ignore[arg-type]
+        id=row.id,
+        identifier=row.identifier,
+        title=row.title,
+        source_taxonomy_id=row.source_taxonomy_id,
+        target_taxonomy_id=row.target_taxonomy_id,
+        description=row.description,
+        settings=dict(row.settings or {}),
+        created_at=row.created_at,
+        last_modified=row.last_modified,
     )
 
 
 def _to_rule(row: MappingRuleRecord) -> MappingRule:
     return MappingRule(
-        id=row.id,  # type: ignore[arg-type]
-        mapping_id=row.mapping_id,  # type: ignore[arg-type]
+        id=row.id,
+        mapping_id=row.mapping_id,
         kind=RuleKind(row.kind),
-        position=row.position,  # type: ignore[arg-type]
-        params=dict(row.params or {}),  # type: ignore[arg-type]
-        identifier=row.identifier,  # type: ignore[arg-type]
-        description=row.description,  # type: ignore[arg-type]
+        position=row.position,
+        params=dict(row.params or {}),
+        identifier=row.identifier,
+        description=row.description,
         curation=Curation.from_json(row.curation),
-        created_at=row.created_at,  # type: ignore[arg-type]
-        last_modified=row.last_modified,  # type: ignore[arg-type]
+        created_at=row.created_at,
+        last_modified=row.last_modified,
     )
 
 
@@ -83,13 +83,13 @@ class SQLiteMappingRepository:
             if row is None:
                 row = MappingRecord(id=str(mapping.id), created_at=mapping.created_at)
                 session.add(row)
-            row.source_taxonomy_id = str(mapping.source_taxonomy_id)  # type: ignore[assignment]
-            row.target_taxonomy_id = str(mapping.target_taxonomy_id)  # type: ignore[assignment]
-            row.identifier = mapping.identifier  # type: ignore[assignment]
-            row.title = mapping.title  # type: ignore[assignment]
-            row.description = mapping.description  # type: ignore[assignment]
-            row.settings = dict(mapping.settings)  # type: ignore[assignment]
-            row.last_modified = mapping.last_modified  # type: ignore[assignment]
+            row.source_taxonomy_id = str(mapping.source_taxonomy_id)
+            row.target_taxonomy_id = str(mapping.target_taxonomy_id)
+            row.identifier = mapping.identifier
+            row.title = mapping.title
+            row.description = mapping.description
+            row.settings = dict(mapping.settings)
+            row.last_modified = mapping.last_modified
             self._execute(
                 session,
                 delete(MappingRuleRefRecord).where(
@@ -151,14 +151,14 @@ class SQLiteMappingRepository:
             if row is None:
                 row = MappingRuleRecord(id=str(rule.id), created_at=rule.created_at)
                 session.add(row)
-            row.mapping_id = str(rule.mapping_id)  # type: ignore[assignment]
-            row.kind = rule.kind.value  # type: ignore[assignment]
-            row.position = rule.position  # type: ignore[assignment]
-            row.identifier = rule.identifier  # type: ignore[assignment]
-            row.params = dict(rule.params)  # type: ignore[assignment]
-            row.description = rule.description  # type: ignore[assignment]
-            row.curation = rule.curation.to_json() if rule.curation else None  # type: ignore[assignment]
-            row.last_modified = rule.last_modified  # type: ignore[assignment]
+            row.mapping_id = str(rule.mapping_id)
+            row.kind = rule.kind.value
+            row.position = rule.position
+            row.identifier = rule.identifier
+            row.params = dict(rule.params)
+            row.description = rule.description
+            row.curation = rule.curation.to_json() if rule.curation else None
+            row.last_modified = rule.last_modified
             self._execute(
                 session,
                 delete(MappingRuleRefRecord).where(MappingRuleRefRecord.rule_id == str(rule.id)),

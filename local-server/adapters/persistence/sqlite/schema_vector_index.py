@@ -145,10 +145,8 @@ class SqliteSchemaVectorIndex(SchemaVectorIndex):
             for row, title_vec, def_vec, title, description in zip(
                 rows, title_vecs, def_vecs, titles, descriptions
             ):
-                row.title_embedding = _serialize_embedding(  # type: ignore[assignment]
-                    title_vec if title.strip() else None
-                )
-                row.definition_embedding = _serialize_embedding(  # type: ignore[assignment]
+                row.title_embedding = _serialize_embedding(title_vec if title.strip() else None)
+                row.definition_embedding = _serialize_embedding(
                     def_vec if description.strip() else None
                 )
             session.commit()

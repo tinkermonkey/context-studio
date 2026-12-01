@@ -81,7 +81,7 @@ from typing import Any
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import httpx
-from datasets import load_dataset  # type: ignore[import-untyped]
+from datasets import load_dataset
 
 from scripts import compare_benchmarks
 from utils.logger import get_logger

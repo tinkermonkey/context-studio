@@ -704,7 +704,7 @@ class TestCreateOrchestratorUnknownClass:
 
         with pytest.raises(ValueError) as exc_info:
             create_orchestrator(
-                UnknownOrchestrator,  # type: ignore
+                UnknownOrchestrator,
                 llm_provider=mock_llm_provider,
             )
 
@@ -876,7 +876,7 @@ class TestCreatePipelineStateUnknownType:
         with pytest.raises(ValueError, match="No state class registered"):
             create_pipeline_state(
                 run_id="run-test",
-                pipeline_type=UnknownPipelineType(),  # type: ignore
+                pipeline_type=UnknownPipelineType(),
                 input_data={},
                 llm_provider=mock_llm_provider,
             )

@@ -495,17 +495,17 @@ async def update_grounding_workflow(
         )
 
     if request.title is not None:
-        workflow.title = request.title  # type: ignore[assignment]
+        workflow.title = request.title
     if request.description is not None:
-        workflow.description = request.description  # type: ignore[assignment]
+        workflow.description = request.description
     if request.source is not None:
-        workflow.source = request.source  # type: ignore[assignment]
+        workflow.source = request.source
     if request.class_scope is not None:
-        workflow.class_scope = request.class_scope  # type: ignore[assignment]
+        workflow.class_scope = request.class_scope
     if request.status is not None:
-        workflow.status = request.status  # type: ignore[assignment]
+        workflow.status = request.status
 
-    workflow.updated_at = datetime.now(timezone.utc)  # type: ignore[assignment]
+    workflow.updated_at = datetime.now(timezone.utc)
     db.commit()
     db.refresh(workflow)
     return _workflow_to_response(workflow)
@@ -579,8 +579,8 @@ async def run_grounding_workflow(
     db.add(run)
 
     # Update last_run on the workflow
-    workflow.last_run = run.timestamp  # type: ignore[assignment]
-    workflow.updated_at = datetime.now(timezone.utc)  # type: ignore[assignment]
+    workflow.last_run = run.timestamp
+    workflow.updated_at = datetime.now(timezone.utc)
 
     db.commit()
     db.refresh(run)
@@ -618,7 +618,7 @@ async def list_workflow_runs(
     runs = (
         db.query(WorkflowRun)
         .filter(WorkflowRun.workflow_id == workflow_id)
-        .order_by(WorkflowRun.timestamp.desc())  # type: ignore[attr-defined]
+        .order_by(WorkflowRun.timestamp.desc())
         .all()
     )
     return [_run_to_response(r) for r in runs]

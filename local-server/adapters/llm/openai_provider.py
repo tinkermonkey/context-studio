@@ -46,7 +46,7 @@ class OpenAIProvider:
         self._api_key = api_key
         self._client: Any = None
         if HAS_OPENAI:
-            self._client = openai.OpenAI(api_key=api_key)  # type: ignore[attr-defined]
+            self._client = openai.OpenAI(api_key=api_key)
         else:
             logger.warning("openai package not installed — completions will fail")
 
@@ -119,9 +119,7 @@ class OpenAIProvider:
                     kwargs["timeout"] = timeout
 
                 start_time = time.perf_counter()
-                response = (  # type: ignore[union-attr]
-                    self._client.chat.completions.create(**kwargs)
-                )
+                response = self._client.chat.completions.create(**kwargs)
                 elapsed_time = time.perf_counter() - start_time
                 duration_ms = elapsed_time * 1000
 

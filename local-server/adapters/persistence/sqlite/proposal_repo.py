@@ -184,7 +184,7 @@ class SQLiteChangeProposalRepository:
             proposal = session.get(ChangeProposalRun, proposal_id)
             if proposal is None:
                 raise ValueError(f"No proposal {proposal_id}")
-            proposal.landed = landed.to_dict() if landed else None  # type: ignore[assignment]
+            proposal.landed = landed.to_dict() if landed else None
             session.commit()
 
     def add_operations(self, proposal_id: str, operations: Sequence[ProposedOperation]) -> None:
@@ -315,18 +315,18 @@ class SQLiteChangeProposalRepository:
                 raise ValueError(f"Proposal {proposal_id} has no operations {missing}")
             for operation in operations:
                 row = rows[operation.id]
-                row.status = operation.status.value  # type: ignore[assignment]
-                row.result_entity_id = operation.result_entity_id  # type: ignore[assignment]
-                row.reason = operation.reason  # type: ignore[assignment]
-                row.reason_code = _reason_code(operation.reason_code)  # type: ignore[assignment]
-                row.scope = operation.scope.value  # type: ignore[assignment]
-                row.applied_fields = operation.applied_fields  # type: ignore[assignment]
-                row.resolution = _resolution_json(operation)  # type: ignore[assignment]
-                row.type_change = _type_change_json(operation)  # type: ignore[assignment]
-                row.base = dict(operation.base)  # type: ignore[assignment]
+                row.status = operation.status.value
+                row.result_entity_id = operation.result_entity_id
+                row.reason = operation.reason
+                row.reason_code = _reason_code(operation.reason_code)
+                row.scope = operation.scope.value
+                row.applied_fields = operation.applied_fields
+                row.resolution = _resolution_json(operation)
+                row.type_change = _type_change_json(operation)
+                row.base = dict(operation.base)
                 if operation.text_edits:
                     # Applying anchored edits records the text they made (#1630).
-                    row.fields = dict(operation.fields)  # type: ignore[assignment]
+                    row.fields = dict(operation.fields)
             session.flush()
             for decision in decisions:
                 session.add(_decision_to_orm(decision))
@@ -345,7 +345,7 @@ class SQLiteChangeProposalRepository:
             )
             if row is None:
                 raise ValueError(f"Operation {operation_id} has no standing decision")
-            row.comparison = dict(comparison)  # type: ignore[assignment]
+            row.comparison = dict(comparison)
             session.commit()
 
     def supersede_decisions(self, proposal_id: str, superseded_at: datetime, by: str) -> int:
@@ -453,10 +453,10 @@ class SQLiteChangeProposalRepository:
             )
             proposals: dict[str, ChangeProposal] = {}
             for row in rows:
-                proposal_id: str = row.proposal_id  # type: ignore[assignment]
+                proposal_id: str = row.proposal_id
                 if proposal_id not in proposals:
                     run = session.get(ChangeProposalRun, proposal_id)
-                    proposals[proposal_id] = _to_domain(run, [])  # type: ignore[arg-type]
+                    proposals[proposal_id] = _to_domain(run, [])
                 proposal = proposals[proposal_id]
                 operation = _operation_to_domain(row)
                 decided_at = proposal.created_at
@@ -491,7 +491,7 @@ class SQLiteChangeProposalRepository:
             run = session.get(ChangeProposalRun, proposal_id)
             if run is None:
                 raise ValueError(f"No proposal {proposal_id}")
-            run.status = status.value  # type: ignore[assignment]
+            run.status = status.value
             session.commit()
 
     def set_dataset(self, proposal_id: str, dataset_id: Optional[str]) -> None:
@@ -499,7 +499,7 @@ class SQLiteChangeProposalRepository:
             run = session.get(ChangeProposalRun, proposal_id)
             if run is None:
                 raise ValueError(f"No proposal {proposal_id}")
-            run.dataset_id = dataset_id  # type: ignore[assignment]
+            run.dataset_id = dataset_id
             session.commit()
 
 
@@ -599,35 +599,33 @@ def _decision_to_orm(decision: ProposalDecision) -> ProposalDecisionRecord:
 
 def _decision_to_domain(row: ProposalDecisionRecord) -> ProposalDecision:
     return ProposalDecision(
-        id=row.id,  # type: ignore[arg-type]
-        operation_id=row.operation_id,  # type: ignore[arg-type]
-        proposal_id=row.proposal_id,  # type: ignore[arg-type]
-        taxonomy_id=row.taxonomy_id,  # type: ignore[arg-type]
-        seq=row.seq,  # type: ignore[arg-type]
+        id=row.id,
+        operation_id=row.operation_id,
+        proposal_id=row.proposal_id,
+        taxonomy_id=row.taxonomy_id,
+        seq=row.seq,
         kind=OperationKind(row.kind),
         op=OperationType(row.op),
         decision=DecisionKind(row.decision),
         decided_at=_utc(row.decided_at),  # type: ignore[arg-type]
-        decided_by=row.decided_by,  # type: ignore[arg-type]
-        proposed=dict(row.proposed or {}),  # type: ignore[arg-type]
-        applied_fields=dict(row.applied_fields) if row.applied_fields is not None else None,  # type: ignore[arg-type]
-        result_entity_id=row.result_entity_id,  # type: ignore[arg-type]
-        reason=row.reason,  # type: ignore[arg-type]
+        decided_by=row.decided_by,
+        proposed=dict(row.proposed or {}),
+        applied_fields=dict(row.applied_fields) if row.applied_fields is not None else None,
+        result_entity_id=row.result_entity_id,
+        reason=row.reason,
         reason_code=RejectionReason(row.reason_code) if row.reason_code else None,
-        review_ms=row.review_ms,  # type: ignore[arg-type]
-        resolution=dict(row.resolution) if row.resolution is not None else None,  # type: ignore[arg-type]
+        review_ms=row.review_ms,
+        resolution=dict(row.resolution) if row.resolution is not None else None,
         chosen_alternative=(
-            dict(row.chosen_alternative)  # type: ignore[arg-type]
-            if row.chosen_alternative is not None
-            else None
+            dict(row.chosen_alternative) if row.chosen_alternative is not None else None
         ),
-        probability=row.probability,  # type: ignore[arg-type]
-        model=row.model,  # type: ignore[arg-type]
-        superseded_at=_utc(row.superseded_at),  # type: ignore[arg-type]
-        superseded_by=row.superseded_by,  # type: ignore[arg-type]
+        probability=row.probability,
+        model=row.model,
+        superseded_at=_utc(row.superseded_at),
+        superseded_by=row.superseded_by,
         added=bool(row.added),
-        annotations=dict(row.annotations) if row.annotations is not None else None,  # type: ignore[arg-type]
-        comparison=dict(row.comparison) if row.comparison is not None else None,  # type: ignore[arg-type]
+        annotations=dict(row.annotations) if row.annotations is not None else None,
+        comparison=dict(row.comparison) if row.comparison is not None else None,
     )
 
 
@@ -678,7 +676,7 @@ def _operations(session: Session, proposal_ids: list[str]) -> dict[str, list[Pro
         .order_by(ProposalOperation.proposal_id, ProposalOperation.seq)
     )
     for row in rows:
-        found.setdefault(row.proposal_id, []).append(_operation_to_domain(row))  # type: ignore[arg-type]
+        found.setdefault(row.proposal_id, []).append(_operation_to_domain(row))
     return found
 
 
@@ -729,51 +727,47 @@ def _type_change_json(operation: ProposedOperation) -> Optional[dict]:
 
 def _operation_to_domain(row: ProposalOperation) -> ProposedOperation:
     return ProposedOperation(
-        id=row.id,  # type: ignore[arg-type]
-        seq=row.seq,  # type: ignore[arg-type]
+        id=row.id,
+        seq=row.seq,
         op=OperationType(row.op),
         kind=OperationKind(row.kind),
-        target_id=row.target_id,  # type: ignore[arg-type]
-        ref=row.ref,  # type: ignore[arg-type]
+        target_id=row.target_id,
+        ref=row.ref,
         fields=dict(row.fields or {}),
         base=dict(row.base or {}),
-        rationale=row.rationale,  # type: ignore[arg-type]
-        notes=row.notes,  # type: ignore[arg-type]
+        rationale=row.rationale,
+        notes=row.notes,
         evidence=list(row.evidence or []),
-        probability=row.probability,  # type: ignore[arg-type]
+        probability=row.probability,
         scope=ChangeScope(row.scope),
         status=OperationStatus(row.status),
-        result_entity_id=row.result_entity_id,  # type: ignore[arg-type]
-        reason=row.reason,  # type: ignore[arg-type]
+        result_entity_id=row.result_entity_id,
+        reason=row.reason,
         reason_code=RejectionReason(row.reason_code) if row.reason_code else None,
         applied_fields=dict(row.applied_fields) if row.applied_fields is not None else None,
         resolution=(
-            InUseResolution.from_json(dict(row.resolution))  # type: ignore[arg-type]
-            if row.resolution is not None
-            else None
+            InUseResolution.from_json(dict(row.resolution)) if row.resolution is not None else None
         ),
-        proposed_replacement_id=row.proposed_replacement_id,  # type: ignore[arg-type]
+        proposed_replacement_id=row.proposed_replacement_id,
         type_change=(
-            TypeChange.from_json(dict(row.type_change))  # type: ignore[arg-type]
-            if row.type_change is not None
-            else None
+            TypeChange.from_json(dict(row.type_change)) if row.type_change is not None else None
         ),
-        alternatives=[dict(a) for a in row.alternatives or []],  # type: ignore[union-attr]
+        alternatives=[dict(a) for a in row.alternatives or []],
         added_by_reviewer=bool(row.added_by_reviewer),
-        amended_at=row.amended_at,  # type: ignore[arg-type]
-        amendments=[dict(a) for a in row.amendments or []],  # type: ignore[union-attr]
-        text_edits=dict(row.text_edits or {}),  # type: ignore[arg-type]
-        split_from=row.split_from,  # type: ignore[arg-type]
+        amended_at=row.amended_at,
+        amendments=[dict(a) for a in row.amendments or []],
+        text_edits=dict(row.text_edits or {}),
+        split_from=row.split_from,
     )
 
 
 def _link_to_domain(row: ProposalLinkRecord) -> ProposalLink:
     return ProposalLink(
-        source_proposal_id=row.source_proposal_id,  # type: ignore[arg-type]
+        source_proposal_id=row.source_proposal_id,
         kind=ProposalLinkKind(row.kind),
-        target_proposal_id=row.target_proposal_id,  # type: ignore[arg-type]
-        created_at=row.created_at,  # type: ignore[arg-type]
-        note=row.note,  # type: ignore[arg-type]
+        target_proposal_id=row.target_proposal_id,
+        created_at=row.created_at,
+        note=row.note,
     )
 
 
@@ -782,22 +776,20 @@ def _to_domain(run: ChangeProposalRun, operations: list[ProposedOperation]) -> C
     if created_at is not None and created_at.tzinfo is None:  # stored as UTC, zone dropped
         created_at = created_at.replace(tzinfo=timezone.utc)
     return ChangeProposal(
-        id=run.id,  # type: ignore[arg-type]
-        taxonomy_id=run.taxonomy_id,  # type: ignore[arg-type]
-        title=run.title,  # type: ignore[arg-type]
-        rationale=run.rationale,  # type: ignore[arg-type]
+        id=run.id,
+        taxonomy_id=run.taxonomy_id,
+        title=run.title,
+        rationale=run.rationale,
         source=ProposalSource(run.source),
-        source_detail=run.source_detail,  # type: ignore[arg-type]
-        created_at=created_at,  # type: ignore[arg-type]
+        source_detail=run.source_detail,
+        created_at=created_at,
         status=ProposalStatus(run.status),
         operations=operations,
         source_revision=(
-            SourceRevision.from_dict(run.source_revision)  # type: ignore[arg-type]
-            if run.source_revision
-            else None
+            SourceRevision.from_dict(run.source_revision) if run.source_revision else None
         ),
-        landed=Landing.from_dict(run.landed) if run.landed else None,  # type: ignore[arg-type]
-        client_metadata=dict(run.client_metadata or {}),  # type: ignore[arg-type]
-        dataset_id=run.dataset_id,  # type: ignore[arg-type]
+        landed=Landing.from_dict(run.landed) if run.landed else None,
+        client_metadata=dict(run.client_metadata or {}),
+        dataset_id=run.dataset_id,
         review_only=bool(run.review_only),
     )

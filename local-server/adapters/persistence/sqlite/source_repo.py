@@ -27,20 +27,20 @@ def _to_domain(row: SourceRecord, with_text: bool = True) -> Source:
         dataset_id=str(row.dataset_id),
         kind=row.kind,  # type: ignore[arg-type]
         title=str(row.title),
-        origin=row.origin,  # type: ignore[arg-type]
-        content_type=row.content_type,  # type: ignore[arg-type]
-        bytes=int(row.bytes),  # type: ignore[arg-type]
-        pages=int(row.pages),  # type: ignore[arg-type]
-        chars=int(row.chars),  # type: ignore[arg-type]
+        origin=row.origin,
+        content_type=row.content_type,
+        bytes=int(row.bytes),
+        pages=int(row.pages),
+        chars=int(row.chars),
         text=str(row.text) if with_text else "",
-        page_starts=[int(s) for s in row.page_starts or []],  # type: ignore[union-attr]
-        headings=[SourceHeading(**h) for h in row.headings or []],  # type: ignore[union-attr]
+        page_starts=[int(s) for s in row.page_starts or []],
+        headings=[SourceHeading(**h) for h in row.headings or []],
         status=row.status,  # type: ignore[arg-type]
         failure=row.failure,  # type: ignore[arg-type]
-        failure_detail=row.failure_detail,  # type: ignore[arg-type]
+        failure_detail=row.failure_detail,
         created_at=_utc(row.created_at),  # type: ignore[arg-type]
         updated_at=_utc(row.updated_at),  # type: ignore[arg-type]
-        removed_at=_utc(row.removed_at),  # type: ignore[arg-type]
+        removed_at=_utc(row.removed_at),
     )
 
 

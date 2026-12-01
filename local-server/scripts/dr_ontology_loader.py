@@ -147,8 +147,8 @@ def _upsert_taxonomy(
         summary.taxonomies_updated += 1
     catalog = read_predicate_catalog(spec_dir)
     if catalog is not None:
-        _upsert_predicates(service, repo, taxonomy, catalog)  # type: ignore[arg-type]
-    return taxonomy  # type: ignore[return-value]
+        _upsert_predicates(service, repo, taxonomy, catalog)
+    return taxonomy
 
 
 def _upsert_predicates(
@@ -214,7 +214,7 @@ def _upsert_concept_schemes(
                 existing.id, title=title, description=description
             )
             summary.concept_schemes_updated += 1
-        scheme_id_by_layer[layer_id] = scheme.id  # type: ignore[union-attr]
+        scheme_id_by_layer[layer_id] = scheme.id
     return scheme_id_by_layer
 
 
@@ -352,7 +352,7 @@ def _upsert_classes(
             cls = service.update_class(existing.id, title=node.title, description=node.description)
             summary.classes_updated += 1
         _sync_external_reference(repo.save_class, cls, node.spec_node_id)
-        class_id_by_spec_node_id[node.spec_node_id] = cls.id  # type: ignore[union-attr]
+        class_id_by_spec_node_id[node.spec_node_id] = cls.id
     # Once every class exists, so x-dr-distinguish can name any node type
     for node in nodes:
         _sync_class_definition(service, node, class_id_by_spec_node_id, summary)
@@ -594,7 +594,7 @@ def _upsert_property_definitions(
                 structure=record.structure,
             )
             summary.property_definitions_updated += 1
-            _sync_relationship_reference(repo, prop, record)  # type: ignore[arg-type]
+            _sync_relationship_reference(repo, prop, record)
         property_ids.add(prop.id)
     return property_ids
 

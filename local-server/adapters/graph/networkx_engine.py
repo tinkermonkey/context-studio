@@ -25,7 +25,7 @@ class NetworkXGraphEngine:
 
     def __init__(self) -> None:
         """Initialize the NetworkX graph engine with an empty directed graph."""
-        self._graph: nx.DiGraph = nx.DiGraph()  # type: ignore[type-arg]
+        self._graph: nx.DiGraph = nx.DiGraph()
 
     def build_from_data(
         self, nodes: Sequence[dict[str, Any]], edges: Sequence[dict[str, Any]]

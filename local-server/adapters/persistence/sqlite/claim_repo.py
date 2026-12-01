@@ -53,17 +53,17 @@ def _to_domain(row: ClaimRecord) -> Claim:
         text=str(row.text),
         note_ref=str(row.note_ref),
         note_source=row.note_source,  # type: ignore[arg-type]
-        note_text=row.note_text,  # type: ignore[arg-type]
-        subject_id=row.subject_id,  # type: ignore[arg-type]
-        category_hint=row.category_hint,  # type: ignore[arg-type]
+        note_text=row.note_text,
+        subject_id=row.subject_id,
+        category_hint=row.category_hint,
         affected_ids=list(row.affected_ids or []),
         unresolved_refs=list(row.unresolved_refs or []),
-        proposed_change=row.proposed_change,  # type: ignore[arg-type]
-        source_run_id=row.source_run_id,  # type: ignore[arg-type]
-        triage=triage_from_json(row.triage) if row.triage else None,  # type: ignore[arg-type]
-        verdict=verdict_from_json(row.verdict) if row.verdict else None,  # type: ignore[arg-type]
-        created_at=_utc(row.created_at),  # type: ignore[arg-type]
-        updated_at=_utc(row.updated_at),  # type: ignore[arg-type]
+        proposed_change=row.proposed_change,
+        source_run_id=row.source_run_id,
+        triage=triage_from_json(row.triage) if row.triage else None,
+        verdict=verdict_from_json(row.verdict) if row.verdict else None,
+        created_at=_utc(row.created_at),
+        updated_at=_utc(row.updated_at),
     )
 
 
@@ -114,11 +114,11 @@ class SQLiteClaimRepository:
                 else:
                     if row.text != claim.text:
                         # Answers about the old wording don't hold for the new one
-                        row.triage = None  # type: ignore[assignment]
-                        row.verdict = None  # type: ignore[assignment]
+                        row.triage = None
+                        row.verdict = None
                     for name, value in _content(claim).items():
                         setattr(row, name, value)
-                    row.updated_at = now  # type: ignore[assignment]
+                    row.updated_at = now
                 ids.append(str(row.id))
             session.commit()
             rows = {
@@ -174,7 +174,7 @@ class SQLiteClaimRepository:
                 return
             for name, value in values.items():
                 setattr(row, name, value)
-            row.updated_at = datetime.now(timezone.utc)  # type: ignore[assignment]
+            row.updated_at = datetime.now(timezone.utc)
             session.commit()
 
     @staticmethod

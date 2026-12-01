@@ -108,7 +108,7 @@ class SKOSSerializer(OntologySerializer):
         self.graph.bind("dct", DCT)
         self.graph.bind("local", LOCAL)
 
-        try:  # type: ignore[unreachable]
+        try:
             match scope.scope_type:
                 case SerializationScopeType.WHOLE_GRAPH:
                     self._serialize_whole_graph()
@@ -127,7 +127,7 @@ class SKOSSerializer(OntologySerializer):
             # Ensure result is bytes
             if isinstance(result, str):
                 return result.encode("utf-8")
-            return result  # type: ignore[unreachable,return-value]
+            return result  # type: ignore[unreachable]
         except ValueError:
             raise
         except Exception as e:

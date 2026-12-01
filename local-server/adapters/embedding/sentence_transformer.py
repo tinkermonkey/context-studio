@@ -166,7 +166,7 @@ class SentenceTransformerEmbedding:
         """
         try:
             import numpy as np
-            from sklearn.metrics.pairwise import cosine_similarity  # type: ignore[import-untyped]
+            from sklearn.metrics.pairwise import cosine_similarity
 
             # Convert to numpy arrays and compute cosine similarity
             arr_a = np.array(embedding_a).reshape(1, -1)

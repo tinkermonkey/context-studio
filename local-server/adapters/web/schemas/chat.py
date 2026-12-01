@@ -46,7 +46,7 @@ class EntityRefSchema(BaseModel):
 
     @classmethod
     def from_domain(cls, ref: EntityRef) -> "EntityRefSchema":
-        return cls(id=ref.id, kind=ref.kind, title=ref.title)  # type: ignore[arg-type]
+        return cls(id=ref.id, kind=ref.kind, title=ref.title)
 
 
 class PageContextSchema(BaseModel):
@@ -65,7 +65,7 @@ class PageContextSchema(BaseModel):
     def from_domain(cls, page_context: PageContext) -> "PageContextSchema":
         return cls(
             route=page_context.route,
-            entity_kind=page_context.entity_kind,  # type: ignore[arg-type]
+            entity_kind=page_context.entity_kind,
             entity_id=page_context.entity_id,
         )
 
@@ -169,7 +169,7 @@ class ChatMessageResponse(BaseModel):
         return cls(
             id=message.id,
             seq=message.seq,
-            role=message.role.value,  # type: ignore[arg-type]
+            role=message.role.value,
             blocks=blocks,
             page_context=(
                 PageContextSchema.from_domain(message.page_context)
@@ -274,7 +274,7 @@ def stream_event_from_domain(event: ChatEvent) -> BaseModel:
         )
     if isinstance(event, TurnCompleted):
         return MessageEndEvent(
-            stop_reason=event.stop_reason.value,  # type: ignore[arg-type]
+            stop_reason=event.stop_reason.value,
             tokens_in=event.tokens_in,
             tokens_out=event.tokens_out,
         )

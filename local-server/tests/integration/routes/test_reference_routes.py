@@ -47,7 +47,7 @@ def app_with_sources(app):
     source1 = FakeReferenceSource(name="source-1")
     source2 = FakeReferenceSource(name="source-2")
     source3 = FakeReferenceSource(name="source-3-down", should_fail=True)
-    source3.is_available = lambda: False  # type: ignore[method-assign]
+    source3.is_available = lambda: False
 
     # Inject into app state
     app.state.reference_sources = [source1, source2, source3]
@@ -142,7 +142,7 @@ class TestReferenceStatusEndpoint:
             await asyncio.sleep(5)
             return True
 
-        slow.is_available_async = never_answers  # type: ignore[method-assign]
+        slow.is_available_async = never_answers
         app.state.reference_sources = [FakeReferenceSource(name="fast"), slow]
 
         started = time.monotonic()
@@ -242,7 +242,7 @@ class TestReferenceSearchEndpoint:
         """Search endpoint continues when a source fails."""
         # Make one source fail
         sources = app_with_sources.state.reference_sources
-        sources[0].should_fail = True  # type: ignore[attr-defined]
+        sources[0].should_fail = True
 
         client = TestClient(app_with_sources)
         request_body = {"term": "test", "limit": 10}
@@ -359,7 +359,7 @@ class TestReferenceRelationsEndpoint:
         """Relations endpoint continues when a source fails."""
         # Make one source fail
         sources = app_with_sources.state.reference_sources
-        sources[0].should_fail = True  # type: ignore[attr-defined]
+        sources[0].should_fail = True
 
         client = TestClient(app_with_sources)
         request_body = {"uri": "fake://test", "limit": 10}

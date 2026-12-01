@@ -470,9 +470,9 @@ class PipelineRepository:
             orm_obj = session.query(PipelineRun).filter(PipelineRun.id == run_id).first()
             if not orm_obj:
                 return False
-            orm_obj.status = status.value  # type: ignore[assignment]
+            orm_obj.status = status.value
             if status == PipelineRunStatus.PENDING:
-                orm_obj.failure_reason = None  # type: ignore[assignment]
+                orm_obj.failure_reason = None
             session.flush()
             session.commit()
             logger.info(f"Updated pipeline run status: {run_id} → {status.value}")
@@ -525,15 +525,15 @@ class PipelineRepository:
                 return False
 
             if input_summary is not None:
-                orm_obj.input_summary = input_summary  # type: ignore[assignment]
+                orm_obj.input_summary = input_summary
             if output_summary is not None:
-                orm_obj.output_summary = output_summary  # type: ignore[assignment]
+                orm_obj.output_summary = output_summary
             if llm_metadata is not None:
                 stored_metadata: dict[str, Any] = cast(dict[str, Any], orm_obj.llm_metadata) or {}
                 earlier = stored_metadata.get(EARLIER_ATTEMPTS)
                 if earlier:
                     llm_metadata = {**llm_metadata, EARLIER_ATTEMPTS: earlier}
-                orm_obj.llm_metadata = llm_metadata  # type: ignore[assignment]
+                orm_obj.llm_metadata = llm_metadata
 
             session.flush()
             session.commit()
@@ -576,8 +576,8 @@ class PipelineRepository:
             orm_obj = session.query(PipelineRun).filter(PipelineRun.id == run_id).first()
             if not orm_obj:
                 return False
-            orm_obj.status = PipelineRunStatus.RUNNING.value  # type: ignore[assignment]
-            orm_obj.started_at = started_at  # type: ignore[assignment]
+            orm_obj.status = PipelineRunStatus.RUNNING.value
+            orm_obj.started_at = started_at
             session.flush()
             session.commit()
             logger.info(f"Updated pipeline run to RUNNING: {run_id}")
@@ -626,10 +626,10 @@ class PipelineRepository:
             orm_obj = session.query(PipelineRun).filter(PipelineRun.id == run_id).first()
             if not orm_obj:
                 return False
-            orm_obj.status = PipelineRunStatus.FAILED.value  # type: ignore[assignment]
-            orm_obj.failure_reason = failure_reason  # type: ignore[assignment]
+            orm_obj.status = PipelineRunStatus.FAILED.value
+            orm_obj.failure_reason = failure_reason
             if output_summary is not None:
-                orm_obj.output_summary = output_summary  # type: ignore[assignment]
+                orm_obj.output_summary = output_summary
             session.flush()
             session.commit()
             logger.info(f"Updated pipeline run to FAILED: {run_id}")
@@ -669,7 +669,7 @@ class PipelineRepository:
             orm_obj = session.query(PipelineRun).filter(PipelineRun.id == run_id).first()
             if not orm_obj:
                 return False
-            orm_obj.started_at = started_at  # type: ignore[assignment]
+            orm_obj.started_at = started_at
             session.flush()
             session.commit()
             logger.info(f"Updated pipeline run started_at: {run_id}")
@@ -709,7 +709,7 @@ class PipelineRepository:
             orm_obj = session.query(PipelineRun).filter(PipelineRun.id == run_id).first()
             if not orm_obj:
                 return False
-            orm_obj.failure_reason = failure_reason  # type: ignore[assignment]
+            orm_obj.failure_reason = failure_reason
             session.flush()
             session.commit()
             logger.info(f"Updated pipeline run failure_reason: {run_id}")
@@ -783,7 +783,7 @@ class PipelineRepository:
                 )
                 if claimed:
                     orm_obj = session.query(PipelineRun).filter(PipelineRun.id == run_id).one()
-                    orm_obj.started_at = datetime.now(timezone.utc)  # type: ignore[assignment]
+                    orm_obj.started_at = datetime.now(timezone.utc)
                     session.flush()
                     return self._orm_to_domain(orm_obj), dict(orm_obj.input_data or {})
             return None
@@ -869,22 +869,22 @@ class PipelineRepository:
             )
             if not orm_obj:
                 return False
-            orm_obj.input_data = {**orm_obj.input_data, **input_updates}  # type: ignore[assignment]
-            orm_obj.status = PipelineRunStatus.PENDING.value  # type: ignore[assignment]
-            orm_obj.failure_reason = None  # type: ignore[assignment]
-            orm_obj.started_at = None  # type: ignore[assignment]
-            orm_obj.items_done = None  # type: ignore[assignment]
-            orm_obj.items_total = None  # type: ignore[assignment]
-            orm_obj.stage = None  # type: ignore[assignment]
-            orm_obj.stage_done = None  # type: ignore[assignment]
-            orm_obj.stage_total = None  # type: ignore[assignment]
-            orm_obj.proposal_id = None  # type: ignore[assignment]
+            orm_obj.input_data = {**(orm_obj.input_data or {}), **input_updates}
+            orm_obj.status = PipelineRunStatus.PENDING.value
+            orm_obj.failure_reason = None
+            orm_obj.started_at = None
+            orm_obj.items_done = None
+            orm_obj.items_total = None
+            orm_obj.stage = None
+            orm_obj.stage_done = None
+            orm_obj.stage_total = None
+            orm_obj.proposal_id = None
             ended_attempt: dict[str, Any] = dict(cast(dict[str, Any], orm_obj.llm_metadata) or {})
             earlier = list(ended_attempt.pop(EARLIER_ATTEMPTS, []))
             if ended_attempt:
                 earlier.append(ended_attempt)
             earlier_attempts: dict[str, Any] = {EARLIER_ATTEMPTS: earlier} if earlier else {}
-            orm_obj.llm_metadata = earlier_attempts  # type: ignore[assignment]
+            orm_obj.llm_metadata = earlier_attempts
             return True
 
         return self._write("re-queue a pipeline run", requeue)
@@ -909,12 +909,12 @@ class PipelineRepository:
             orm_obj = session.query(PipelineRun).filter(PipelineRun.id == run_id).first()
             if not orm_obj:
                 return False
-            orm_obj.items_done = items_done  # type: ignore[assignment]
-            orm_obj.items_total = items_total  # type: ignore[assignment]
+            orm_obj.items_done = items_done
+            orm_obj.items_total = items_total
             if stage is not None:
-                orm_obj.stage = stage.stage  # type: ignore[assignment]
-                orm_obj.stage_done = stage.done  # type: ignore[assignment]
-                orm_obj.stage_total = stage.total  # type: ignore[assignment]
+                orm_obj.stage = stage.stage
+                orm_obj.stage_done = stage.done
+                orm_obj.stage_total = stage.total
             return True
 
         return self._write("update pipeline run progress", update)
@@ -931,7 +931,7 @@ class PipelineRepository:
             orm_obj = session.query(PipelineRun).filter(PipelineRun.id == run_id).first()
             if not orm_obj:
                 return False
-            orm_obj.proposal_id = proposal_id  # type: ignore[assignment]
+            orm_obj.proposal_id = proposal_id
             return True
 
         return self._write("link a pipeline run to its proposal", update)
@@ -1090,45 +1090,45 @@ class PipelineRepository:
         # Dispatch based on ORM type
         if isinstance(orm_obj, NoOpPipelineRun):
             return DomainNoOpPipelineRun(
-                **common,  # type: ignore[arg-type]
+                **common,
             )
         elif isinstance(orm_obj, IndividualExtractionRun):
             return DomainIndividualExtractionRun(
-                **common,  # type: ignore[arg-type]
-                source_text_hash=orm_obj.source_text_hash,  # type: ignore[arg-type]
-                source_document_uri=orm_obj.source_document_uri,  # type: ignore[arg-type]
+                **common,
+                source_text_hash=orm_obj.source_text_hash,
+                source_document_uri=orm_obj.source_document_uri,
             )
         elif isinstance(orm_obj, SchemaExtractionRun):
             return DomainSchemaExtractionRun(
-                **common,  # type: ignore[arg-type]
+                **common,
             )
         elif isinstance(orm_obj, SchemaGroundingRun):
             return DomainSchemaGroundingRun(
-                **common,  # type: ignore[arg-type]
+                **common,
             )
         elif isinstance(orm_obj, SchemaDefinitionRefinementRun):
             return DomainSchemaDefinitionRefinementRun(
-                **common,  # type: ignore[arg-type]
+                **common,
             )
         elif isinstance(orm_obj, SchemaConnectionRefinementRun):
             return DomainSchemaConnectionRefinementRun(
-                **common,  # type: ignore[arg-type]
+                **common,
             )
         elif isinstance(orm_obj, SchemaRelationshipReflectionRun):
             return DomainSchemaRelationshipReflectionRun(
-                **common,  # type: ignore[arg-type]
+                **common,
             )
         elif isinstance(orm_obj, ClaimTriageRun):
             return DomainClaimTriageRun(
-                **common,  # type: ignore[arg-type]
+                **common,
             )
         elif isinstance(orm_obj, NotesToClaimsRun):
             return DomainNotesToClaimsRun(
-                **common,  # type: ignore[arg-type]
+                **common,
             )
         else:
             # Fallback for unknown types (should not happen in practice)
             return DomainPipelineRun(
-                **common,  # type: ignore[arg-type]
+                **common,
                 pipeline_type=PipelineType(orm_obj.pipeline_type),
             )
