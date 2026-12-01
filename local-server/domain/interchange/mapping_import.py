@@ -349,6 +349,17 @@ class MappingImporter:
         """
         stored = self._mappings.list_rules(mapping.id)
         matched = _match(rules, stored)
+        holders = {r.identifier: r for r in stored if r.identifier}
+        for index, rule in enumerate(rules):
+            holder = holders.get(rule.identifier) if rule.identifier else None
+            if holder is not None and matched.get(index) is not holder:
+                # A proposal checks an identifier against the stored rules, so one a
+                # rule being replaced still holds can't be given to another rule.
+                raise BundleError(
+                    f"Mapping {mapping.identifier!r} {rule.label}: a stored {holder.kind.value}"
+                    f" rule already has the identifier {rule.identifier!r}; a rule can't change"
+                    " kind under the same identifier, so give the new rule another identifier"
+                )
         used = {rule.id for rule in matched.values()}
         changed = False
         for old in stored:

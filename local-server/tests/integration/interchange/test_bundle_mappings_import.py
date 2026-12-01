@@ -426,6 +426,17 @@ def test_the_round_trip_gives_the_same_mapping_back(session_factory):
             engine.dispose()
 
 
+def test_a_rule_cannot_change_kind_under_the_same_identifier(workspace):
+    landed(workspace.import_bundle(dr_bundle(), apply=True))
+    changed = dr_bundle()
+    rule = changed["mappings"][0]["rules"][0]
+    rule["kind"] = "identity"
+    rule["params"] = {"predicate": "serves", "target_class": "c4:c4_person"}
+
+    with pytest.raises(BundleError, match="persona-is-person.*can't change kind"):
+        workspace.import_bundle(changed, dry_run=True)
+
+
 def test_a_class_leaves_with_the_rule_that_names_it(workspace):
     landed(workspace.import_bundle(dr_bundle(), apply=True))
     smaller = dr_bundle()
