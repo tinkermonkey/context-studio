@@ -60,6 +60,9 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> DesktopPaths:
         help="folder with the sentence-transformer model; loaded from disk, never downloaded",
     )
     args = parser.parse_args(argv)
+    if args.model_dir is not None and not args.model_dir.expanduser().is_dir():
+        # A broken bundle: say so now, not as an embedding error later
+        parser.error(f"--model-dir {args.model_dir} is not a folder")
     return DesktopPaths(
         data_dir=args.data_dir.expanduser().resolve(),
         log_dir=args.log_dir.expanduser().resolve(),

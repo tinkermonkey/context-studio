@@ -23,7 +23,9 @@ def paths(tmp_path: Path) -> DesktopPaths:
 
 
 class TestParseArgs:
-    def test_folders_become_absolute(self) -> None:
+    def test_folders_become_absolute(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.chdir(tmp_path)
+        (tmp_path / "model").mkdir()
         parsed = desktop_entry.parse_args(
             ["--data-dir", "data", "--log-dir", "logs", "--model-dir", "model"]
         )
@@ -31,6 +33,12 @@ class TestParseArgs:
         assert parsed.log_dir == Path("logs").resolve()
         assert parsed.model_dir == Path("model").resolve()
         assert parsed.config_path == Path("data").resolve() / "config.json"
+
+    def test_a_model_dir_that_is_not_a_folder_is_refused(self, tmp_path: Path) -> None:
+        with pytest.raises(SystemExit):
+            desktop_entry.parse_args(
+                ["--data-dir", "d", "--log-dir", "l", "--model-dir", str(tmp_path / "missing")]
+            )
 
     def test_model_dir_is_optional(self) -> None:
         parsed = desktop_entry.parse_args(["--data-dir", "d", "--log-dir", "l"])
