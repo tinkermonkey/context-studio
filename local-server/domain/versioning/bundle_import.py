@@ -40,6 +40,7 @@ from domain.versioning.proposals import (
 )
 
 if TYPE_CHECKING:
+    from domain.mapping.ports import MappingRepository
     from domain.ontology.ports import OntologyRepository
     from domain.ontology.services import OntologyService
     from domain.versioning.proposal_service import ProposalService
@@ -81,7 +82,14 @@ class BundleImportService:
         proposals: ProposalService,
         ontology_service: OntologyService,
         ontology_repo: OntologyRepository,
+        mappings: MappingRepository | None = None,
     ) -> None:
+        """
+        Args:
+            mappings: Reads the stored mappings, so a bundle's `mappings` are
+                planned against them; without it a bundle that carries some is refused
+        """
+        self._mappings = mappings
         self._proposals = proposals
         self._ontology = ontology_service
         self._repo = ontology_repo
@@ -118,7 +126,7 @@ class BundleImportService:
         named = dataset or (bundle.get("dataset") or {}).get("identifier")
         with self._lock:
             dataset_id = self._dataset_id(bundle, named, create=not dry_run)
-            plan = plan_bundle(self._repo, bundle, dataset_id)
+            plan = plan_bundle(self._repo, bundle, dataset_id, self._mappings)
             if dry_run:
                 proposal = None
                 if plan.taxonomy_id is not None and plan.operations:
@@ -137,7 +145,7 @@ class BundleImportService:
             try:
                 if created_taxonomy_id is not None:
                     dataset_id = self._dataset_id(bundle, named, create=True)
-                    plan = plan_bundle(self._repo, bundle, dataset_id)
+                    plan = plan_bundle(self._repo, bundle, dataset_id, self._mappings)
                 proposal = self._propose(plan, file_name, dataset_id) if plan.operations else None
             except Exception:
                 # Whatever went wrong, a first import leaves no empty taxonomy behind.
