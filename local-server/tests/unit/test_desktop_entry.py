@@ -122,9 +122,7 @@ class TestPrepareConfig:
         config = json.loads(paths.config_path.read_text())
         assert config["server"] == {"port": 8123, "ui_dir": "/new/bundle/ui"}
 
-    def test_first_run_without_a_ui_dir_writes_no_server_section(
-        self, paths: DesktopPaths
-    ) -> None:
+    def test_first_run_without_a_ui_dir_writes_no_server_section(self, paths: DesktopPaths) -> None:
         desktop_entry.make_folders(paths)
         desktop_entry.prepare_config(paths)
         assert "server" not in json.loads(paths.config_path.read_text())
