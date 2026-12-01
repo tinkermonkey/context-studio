@@ -74,20 +74,38 @@ def wait_for_embedding_model(base: str) -> None:
 def main() -> None:
     app_dir = Path(__file__).resolve().parent
     payload = Path(sys.argv[1] if len(sys.argv) > 1 else app_dir / "payload").resolve()
-    for part in ("python/bin/python3", "server/desktop_entry.py", "ui/index.html", "model/modules.json"):
+    for part in (
+        "python/bin/python3",
+        "server/desktop_entry.py",
+        "ui/index.html",
+        "model/modules.json",
+    ):
         if not (payload / part).exists():
             fail(f"{payload / part} is missing: run app/build_payload.sh")
 
     with tempfile.TemporaryDirectory() as scratch:
         data_dir = Path(scratch) / "data"
         command = [
-            str(payload / "python/bin/python3"), "-I", "-B", str(payload / "server/desktop_entry.py"),
-            "--data-dir", str(data_dir), "--log-dir", str(Path(scratch) / "logs"),
-            "--ui-dir", str(payload / "ui"), "--model-dir", str(payload / "model"),
+            str(payload / "python/bin/python3"),
+            "-I",
+            "-B",
+            str(payload / "server/desktop_entry.py"),
+            "--data-dir",
+            str(data_dir),
+            "--log-dir",
+            str(Path(scratch) / "logs"),
+            "--ui-dir",
+            str(payload / "ui"),
+            "--model-dir",
+            str(payload / "model"),
             "--exit-on-stdin-eof",
-        ]  # fmt: skip
+        ]
         process = subprocess.Popen(
-            command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
+            command,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
         )
         try:
             port = wait_for_ready_line(process)
@@ -99,7 +117,7 @@ def main() -> None:
                 fail(f"runtime.json names port {runtime['port']}, ready line {port}")
 
             status, page = get(f"{base}/")
-            if status != 200 or "<div id=\"root\"" not in page:
+            if status != 200 or '<div id="root"' not in page:
                 fail("the UI's index.html is not served at /")
             print("UI served")
 
