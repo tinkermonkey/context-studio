@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.9.0
 spec_version: 0.15.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-01T20:24:18.210Z
+updated: 2026-12-01T20:54:02.985Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -73,7 +73,7 @@ layers:
     enabled: true
     elements:
       applicationcollaboration: 1
-      applicationcomponent: 78
+      applicationcomponent: 79
       applicationevent: 4
       applicationfunction: 24
       applicationinteraction: 3
@@ -261,6 +261,9 @@ changeset_history:
     action: committed
   - name: loopback-sockets-with-port-fallback
     committed_at: 2026-12-01T20:24:18.208Z
+    action: committed
+  - name: server-serves-the-built-ui
+    committed_at: 2026-12-01T20:54:02.982Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code
