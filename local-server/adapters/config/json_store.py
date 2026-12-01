@@ -56,7 +56,7 @@ class JSONFileConfigStore:
                 logging=settings.logging.model_dump(),
                 llm=settings.llm.model_dump(),
                 nlp=settings.nlp if settings.nlp else {},
-                embedding=settings.embedding if settings.embedding else {},
+                embedding=settings.embedding.model_dump(mode="json"),
                 reference_sources=(settings.reference.model_dump() if settings.reference else {}),
                 sync=settings.sync.model_dump() if settings.sync else None,
                 chat=settings.chat.model_dump(),
@@ -147,7 +147,7 @@ class JSONFileConfigStore:
                 logging=default_settings.logging.model_dump(),
                 llm=default_settings.llm.model_dump(),
                 nlp=default_settings.nlp if default_settings.nlp else {},
-                embedding=(default_settings.embedding if default_settings.embedding else {}),
+                embedding=default_settings.embedding.model_dump(mode="json"),
                 reference_sources=(
                     default_settings.reference.model_dump() if default_settings.reference else {}
                 ),
