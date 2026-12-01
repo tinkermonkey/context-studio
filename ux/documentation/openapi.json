@@ -7465,6 +7465,24 @@
             "description": "Only proposals a run of this pipeline type made (their origin's pipeline_type), e.g. \"individual_extraction\""
           },
           {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Search text: every word is in the title or rationale (case-insensitive), or, when the text looks like an id (4 or more hex characters), the proposal's id starts with it, e.g. the 8-character short id",
+              "title": "Q"
+            },
+            "description": "Search text: every word is in the title or rationale (case-insensitive), or, when the text looks like an id (4 or more hex characters), the proposal's id starts with it, e.g. the 8-character short id"
+          },
+          {
             "name": "fields",
             "in": "query",
             "required": false,

@@ -4988,6 +4988,7 @@ class ProposalService:
         dataset_id: str | None = None,
         source_id: str | None = None,
         pipeline_type: str | None = None,
+        query: str | None = None,
         with_operations: bool = True,
     ) -> list[ChangeProposal]:
         """
@@ -4996,7 +4997,8 @@ class ProposalService:
         landed yet: never one with no applied operation, a re-import or a
         dataset proposal (#1634). implementation_id and pipeline_type list
         those whose origin names that pipeline implementation (e.g.
-        "gold_check") or type. with_operations False leaves the operations out
+        "gold_check") or type. query matches words in the title and rationale,
+        or the start of the id (see ProposalFilter). with_operations False leaves the operations out
         (read operation_tallies for their counts).
         """
         filters = ProposalFilter(
@@ -5008,6 +5010,7 @@ class ProposalService:
             dataset_id=dataset_id,
             source_id=source_id,
             pipeline_type=pipeline_type,
+            query=query,
         )
         return self._proposals.list_proposals(filters, limit, offset, with_operations)
 
@@ -5021,6 +5024,7 @@ class ProposalService:
         dataset_id: str | None = None,
         source_id: str | None = None,
         pipeline_type: str | None = None,
+        query: str | None = None,
     ) -> int:
         """How many proposals match the filters (as list_proposals reads them)."""
         return self._proposals.count_proposals(
@@ -5033,6 +5037,7 @@ class ProposalService:
                 dataset_id=dataset_id,
                 source_id=source_id,
                 pipeline_type=pipeline_type,
+                query=query,
             )
         )
 

@@ -23,6 +23,7 @@ import { usePageBreadcrumbs } from "@/hooks/usePageBreadcrumbs";
 import { linkPath } from "@/lib/entityPaths";
 import { ApplyResults } from "./ApplyResults";
 import { OperationDiff, operationTitle } from "./OperationDiff";
+import { ProposalShortId, shortProposalId } from "./ProposalShortId";
 import { RejectReasonPicker } from "./RejectReasonPicker";
 import { RevertConflict } from "./RevertConflict";
 import { RevertControl } from "./RevertControl";
@@ -761,7 +762,7 @@ export function ProposalDetailPage({
       <PageHeader
         eyebrow={`PROPOSAL · ${taxonomyLabel} · ${proposal.source}`}
         title={proposal.title}
-        idChip={proposal.id.slice(0, 8)}
+        idChip={shortProposalId(proposal.id)}
         subtitle={subtitle}
       />
 
@@ -776,6 +777,7 @@ export function ProposalDetailPage({
         data-testid="proposal-summary"
       >
         <div className="proposal-summary__row">
+          <ProposalShortId proposalId={proposal.id} />
           <Chip variant={PROPOSAL_STATUS_VARIANT[proposal.status]} data-testid="proposal-status">
             {proposal.status}
           </Chip>

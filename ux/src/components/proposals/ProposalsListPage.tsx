@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import {
   Chip,
@@ -6,6 +6,7 @@ import {
   ProgressBar,
   SegmentedControl,
   Table,
+  TextInput,
   type Column,
 } from "@tinkermonkey/heimdall-ui";
 import { useChangeProposals } from "@/api/hooks/proposals";
@@ -15,6 +16,7 @@ import type { ChangeProposal } from "@/api/services/proposals";
 import { ErrorBanner } from "@/components/ui/ErrorBanner";
 import { pendingReversal, reversalChips, type ReversalChip } from "./reversalModel";
 import { ProposalLink } from "./ProposalLink";
+import { ProposalShortId } from "./ProposalShortId";
 import { ProposalOriginChip, type ProposalOrigin } from "./ProposalOrigin";
 import {
   PROPOSAL_STATUS_VARIANT,
@@ -47,6 +49,9 @@ const STATUS_OPTIONS: Array<{ value: ProposalStatusFilter; label: string }> = [
 
 const ALL_TAXONOMIES = "all";
 
+/** How long typing pauses before the list is searched again (ms). */
+const SEARCH_DELAY_MS = 250;
+
 interface ProposalRow {
   id: string;
   title: string;
@@ -77,6 +82,7 @@ const columns: Column<ProposalRow>[] = [
         >
           {row.title}
         </ProposalLink>
+        <ProposalShortId proposalId={row.id} data-testid={`proposal-short-id-${row.id}`} />
         {row.sourceDetail && <span className="proposal-cell__detail">{row.sourceDetail}</span>}
         {row.origin && (
           <span className="proposal-cell__origin">
@@ -157,7 +163,13 @@ interface ProposalsListPageProps {
   status: ProposalStatusFilter;
   /** A taxonomy id, or undefined for all. */
   taxonomyId?: string;
-  onFiltersChange: (filters: { status: ProposalStatusFilter; taxonomyId?: string }) => void;
+  /** The search text: words in the title or rationale, or the start of an id. */
+  query?: string;
+  onFiltersChange: (filters: {
+    status: ProposalStatusFilter;
+    taxonomyId?: string;
+    query?: string;
+  }) => void;
 }
 
 /**
@@ -165,12 +177,29 @@ interface ProposalsListPageProps {
  * with each one's pending count and strictest scope worked out from its
  * counts (the list's summary form: no operations are downloaded).
  */
-export function ProposalsListPage({ status, taxonomyId, onFiltersChange }: ProposalsListPageProps) {
+export function ProposalsListPage({
+  status,
+  taxonomyId,
+  query,
+  onFiltersChange,
+}: ProposalsListPageProps) {
   const navigate = useNavigate();
+  const [searchText, setSearchText] = useState(query ?? "");
+  // Search once typing pauses; the URL holds the text that was searched.
+  useEffect(() => {
+    const text = searchText.trim();
+    if (text === (query ?? "")) return;
+    const timer = setTimeout(
+      () => onFiltersChange({ status, taxonomyId, query: text || undefined }),
+      SEARCH_DELAY_MS,
+    );
+    return () => clearTimeout(timer);
+  }, [searchText, query, status, taxonomyId, onFiltersChange]);
   const { data, isLoading, error, refetch } = useChangeProposals({
     ...(status === "unlanded"
       ? { status: "done", landed: false }
       : { status: status === "all" ? undefined : status }),
+    q: query || undefined,
     limit: LIST_LIMIT,
     fields: "summary",
   });
@@ -219,10 +248,19 @@ export function ProposalsListPage({ status, taxonomyId, onFiltersChange }: Propo
 
       <div className="proposals-filters" data-testid="proposals-filters">
         <div className="proposals-filters__controls">
+          <TextInput
+            type="search"
+            value={searchText}
+            onChange={(event) => setSearchText(event.target.value)}
+            placeholder="Search titles, rationales or an id"
+            aria-label="Search proposals"
+            className="proposals-search"
+            data-testid="proposals-search"
+          />
           <SegmentedControl
             value={status}
             onChange={(value) =>
-              onFiltersChange({ status: value as ProposalStatusFilter, taxonomyId })
+              onFiltersChange({ status: value as ProposalStatusFilter, taxonomyId, query })
             }
             options={STATUS_OPTIONS}
             aria-label="Status"
@@ -234,6 +272,7 @@ export function ProposalsListPage({ status, taxonomyId, onFiltersChange }: Propo
               onFiltersChange({
                 status,
                 taxonomyId: value === ALL_TAXONOMIES ? undefined : String(value),
+                query,
               })
             }
             options={taxonomyOptions}

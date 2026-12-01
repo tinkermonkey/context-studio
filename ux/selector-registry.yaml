@@ -2934,6 +2934,12 @@ selectors:
   - selector: proposal-link-*
     component: src/components/proposals/ProposalsListPage.tsx
     description: "Proposal title link in a list row, by proposal id"
+  - selector: proposals-search
+    component: src/components/proposals/ProposalsListPage.tsx
+    description: "Search box: words in a proposal's title or rationale, or the start of an id (the 8-character short id); sent as q"
+  - selector: proposal-short-id-*
+    component: src/components/proposals/ProposalsListPage.tsx
+    description: "A list row's 8-character short id, a button that copies it, by proposal id"
   - selector: proposal-origin-*
     component: src/components/proposals/ProposalsListPage.tsx
     description: 'Chip under a pipeline proposal''s title: the implementation and configuration version that produced it, with the digest''s first characters ("find_then_type v1 · 3f2a9c"); absent when no run recorded one'
@@ -3061,6 +3067,15 @@ selectors:
   - selector: proposal-summary
     component: src/components/proposals/ProposalDetailPage.tsx
     description: "Decision progress banner: status chip, headline, op mix, actions, breakdown pills and ProgressBar; proposal-summary--open (amber) while anything awaits, --done (emerald) once all decided"
+  - selector: proposal-short-id
+    component: src/components/proposals/ProposalShortId.tsx
+    description: "The proposal's 8-character short id in the summary strip, a button that copies it"
+  - selector: proposal-id-ambiguous
+    component: src/components/proposals/ProposalIdResolver.tsx
+    description: "/app/proposals/<id start> when several proposals' ids start with it: the list to choose from"
+  - selector: proposal-id-match-*
+    component: src/components/proposals/ProposalIdResolver.tsx
+    description: "A proposal link in the ambiguous short-id list, by proposal id"
   - selector: proposal-status
     component: src/components/proposals/ProposalDetailPage.tsx
     description: "Proposal status chip (open / done / reverted)"
