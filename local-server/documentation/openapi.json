@@ -10136,7 +10136,7 @@
               "schema": {
                 "type": "object",
                 "additionalProperties": true,
-                "description": "A context-studio-bundle document (v1; v0 still imports)",
+                "description": "A context-studio-bundle document (v2; v0 and v1 still import)",
                 "title": "Bundle"
               }
             }
