@@ -345,6 +345,7 @@ export function ChangeBlock({
   context,
   schema,
   onWide,
+  omit = [],
 }: {
   operation: ProposedOperation;
   operations: ProposedOperation[];
@@ -352,10 +353,13 @@ export function ChangeBlock({
   schema: ReviewSchema;
   /** Open a long text change in the wide diff; without it, no Wide control shows. */
   onWide?: (field: string) => void;
+  /** Fields shown elsewhere (a mapping rule's params, as chips). */
+  omit?: string[];
 }) {
   const wide = onWide ? longChangeFields(operation) : [];
-  const rows = changeRows(operation).filter((row) => operation.op !== "update" || row.changed);
-  const unchanged = operation.op === "update" ? changeRows(operation).length - rows.length : 0;
+  const shown = changeRows(operation).filter((row) => !omit.includes(row.field));
+  const rows = shown.filter((row) => operation.op !== "update" || row.changed);
+  const unchanged = operation.op === "update" ? shown.length - rows.length : 0;
   return (
     <>
       {rows.length > 0 ? (

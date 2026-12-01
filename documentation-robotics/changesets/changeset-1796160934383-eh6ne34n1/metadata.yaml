@@ -1,0 +1,20 @@
+id: changeset-1796160934383-eh6ne34n1
+name: mapping-pages
+description: |-
+  Read-only mapping page, a review renderer for mapping and mapping-rule operations, and 'Used by mapping rules' lists (#1758, #1733).
+
+  **In scope:** `ux.view.mapping-detail-view` and its route, the mapping rule chips shared with the review inspector, the used-by panel on class and relationship-type pages, and the taxonomy page's mappings list.
+
+  **Done when:** the pages render, visual QA passes in both canvas modes and E2E covers reviewing a rule operation.
+created: 2026-12-01T21:35:34.392Z
+modified: 2026-12-01T21:36:17.134Z
+status: staged
+baseSnapshot: v2:sha256:1dd2973f2a6be560121ed1669997d60ea12aa27d1d496bea483820d3a107d7e3
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 41
+  modifications: 0
+  deletions: 0
+lastSequence: 40

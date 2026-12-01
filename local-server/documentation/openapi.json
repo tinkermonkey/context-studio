@@ -10271,6 +10271,54 @@
         }
       }
     },
+    "/api/mappings/uses": {
+      "get": {
+        "tags": [
+          "mappings"
+        ],
+        "summary": "Mapping Uses",
+        "description": "The mapping rules, and mapping settings, that name any of these entities.",
+        "operationId": "mapping_uses_api_mappings_uses_get",
+        "parameters": [
+          {
+            "name": "entity_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "A class, predicate, relationship type or attribute (repeat for several)",
+              "title": "Entity Id"
+            },
+            "description": "A class, predicate, relationship type or attribute (repeat for several)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MappingUsesResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/mappings/{mapping_id}": {
       "get": {
         "tags": [
@@ -18516,6 +18564,28 @@
         ],
         "title": "MappingUseResponse",
         "description": "A rule, or a mapping's settings, that names an entity a change would remove."
+      },
+      "MappingUsesResponse": {
+        "properties": {
+          "uses": {
+            "items": {
+              "$ref": "#/components/schemas/MappingUseResponse"
+            },
+            "type": "array",
+            "title": "Uses"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "uses",
+          "total"
+        ],
+        "title": "MappingUsesResponse",
+        "description": "Where mappings name some entities: the rules, by mapping and position."
       },
       "McpConnectionResponse": {
         "properties": {

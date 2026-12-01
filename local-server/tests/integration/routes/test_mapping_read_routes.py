@@ -71,6 +71,25 @@ def test_a_mapping_shows_its_rules_in_order_with_what_they_name(world, client):
     assert attribute["values"] == ["human"]
 
 
+def test_uses_lists_the_rules_naming_any_of_the_entities(world, client):
+    mapping, rules = world.a_mapping()
+    response = client.get(
+        "/api/mappings/uses",
+        params=[("entity_id", world.actor.id), ("entity_id", world.actor_type.id)],
+    )
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["total"] == len(body["uses"]) > 0
+    assert {u["mapping_id"] for u in body["uses"]} == {mapping.id}
+    assert {u["entity_id"] for u in body["uses"]} <= {world.actor.id, world.actor_type.id}
+    assert {u["entity_kind"] for u in body["uses"]} == {"class", "attribute"}
+    assert client.get("/api/mappings/uses", params={"entity_id": "nothing"}).json() == {
+        "uses": [],
+        "total": 0,
+    }
+    assert client.get("/api/mappings/uses").status_code == 422
+
+
 def test_a_kind_filter_and_a_missing_mapping(world, client):
     mapping, _ = world.a_mapping()
     response = client.get(f"/api/mappings/{mapping.id}?kind=fold")

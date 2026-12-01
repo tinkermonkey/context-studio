@@ -1,15 +1,19 @@
 /** Kinds of ontology entity that have their own page. */
 export type EntityKind = "taxonomy" | "scheme" | "class" | "individual";
 
-const ENTITY_PAGE_PREFIX: Record<EntityKind, string> = {
+/** Kinds with a page of their own: the entities, and mappings between taxonomies. */
+export type PageKind = EntityKind | "mapping";
+
+const ENTITY_PAGE_PREFIX: Record<PageKind, string> = {
   taxonomy: "/app/schema/taxonomies",
   scheme: "/app/schema/schemes",
   class: "/app/schema/classes",
   individual: "/app/data/individuals",
+  mapping: "/app/schema/mappings",
 };
 
-/** The page path for one taxonomy, concept scheme, class or individual. */
-export function entityPath(kind: EntityKind, id: string): string {
+/** The page path for one taxonomy, concept scheme, class, individual or mapping. */
+export function entityPath(kind: PageKind, id: string): string {
   return `${ENTITY_PAGE_PREFIX[kind]}/${encodeURIComponent(id)}`;
 }
 

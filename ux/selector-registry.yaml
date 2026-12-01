@@ -1975,7 +1975,6 @@ selectors:
     component: src/routes/app/pipelines/batches/$batchId.tsx
     description: Placeholder showing child runs list will be available when batch execution is implemented
 
-  # ── Auto-added by `validate-selectors --write` — review the TODO descriptions ──
   - selector: run-change-events-section
     component: src/components/pipeline/RunDetailDrawer.tsx
     description: Container displaying change events produced by applying a pipeline run
@@ -2265,7 +2264,6 @@ selectors:
     component: src/components/ontology/suggesters/SuggestField.tsx
     description: Button to dismiss all AI description proposals at once and clear the suggestion panel
 
-  # ── Auto-added by `validate-selectors --write` — review the TODO descriptions ──
   - selector: scheme-export-button
     component: src/routes/app/schema/schemes.index.tsx
     description: Export button on the Concept Schemes page header
@@ -2295,7 +2293,6 @@ selectors:
     component: src/routes/app/data/datasets.tsx
     description: Activate button in dataset inspector header; visible only when the selected dataset is not active
 
-  # ── Auto-added by `validate-selectors --write` — review the TODO descriptions ──
   - selector: create-drawer-panel
     component: src/components/crud/CreateDrawer.tsx
     description: Root element of CreateDrawer when rendered in "full" (drawer panel) variant
@@ -2306,7 +2303,6 @@ selectors:
     component: src/components/crud/CreateDrawer.tsx
     description: Custom testid accepted via data-testid prop on CreateDrawer (test fixture variant)
 
-  # ── Auto-added by `validate-selectors --write` — review the TODO descriptions ──
   - selector: class-drawer-name-field
     component: src/components/ontology/ClassDrawer.tsx
     description: EditableField for the class name in the class inspector drawer (edit mode)
@@ -4471,7 +4467,6 @@ selectors:
     component: src/components/proposals/review/SplitElement.tsx
     description: Cancel - closes the split form and resets the parts
 
-  # ── Auto-added by `validate-selectors --write` — review the TODO descriptions ──
   - selector: "operation-mapping-in-use-*"
     component: "src/components/proposals/review/RowFlags.tsx"
     description: "Chip on a review row: how many mapping rules name what the operation removes"
@@ -4497,3 +4492,52 @@ selectors:
   - selector: settings-openrouter-api-key-input
     component: src/routes/app/settings.tsx
     description: Password field for the OpenRouter API key
+
+  - selector: "mapping-uses"
+    component: "src/components/mappings/MappingUsedBy.tsx"
+    description: "List of mapping rules that name an entity"
+  - selector: "mapping-used-by"
+    component: "src/components/mappings/MappingUsedBy.tsx"
+    description: "Used by mapping rules panel on a class page"
+  - selector: "review-mapping-rule-where"
+    component: "src/components/mappings/OperationRule.tsx"
+    description: "Which mapping and rule kind a rule operation is on, in the review inspector"
+  - selector: "operation-rule-before-*"
+    component: "src/components/mappings/OperationRule.tsx"
+    description: "A mapping rule as it is now (or struck through when deleted), by operation id"
+  - selector: "operation-rule-after-*"
+    component: "src/components/mappings/OperationRule.tsx"
+    description: "A mapping rule as it becomes, by operation id"
+  - selector: "mapping-rules-*"
+    component: "src/components/mappings/MappingRules.tsx"
+    description: "Panel of a mapping's rules of one kind, by kind"
+  - selector: "mapping-rule-line-*"
+    component: "src/components/mappings/MappingRules.tsx"
+    description: "A rule's source-to-target chips on the mapping page, by rule id"
+  - selector: "mapping-rule-*"
+    component: "src/components/mappings/MappingRules.tsx"
+    description: "One rule row on the mapping page, by rule id (also its problem chip and problem list)"
+  - selector: "mapping-settings"
+    component: "src/routes/app/schema/mappings_.$id.tsx"
+    description: "Mapping settings panel (merge by name, fold depth)"
+  - selector: "taxonomy-mapping-link-*"
+    component: "src/routes/app/schema/taxonomies_.$id.tsx"
+    description: "Link to a mapping in the taxonomy page's Mappings panel, by mapping id"
+  - selector: "mapping-use-*"
+    component: "src/components/mappings/MappingUsedBy.tsx"
+    description: "One rule that names the entity, in the used-by list, by rule id"
+  - selector: "mapping-page"
+    component: "src/routes/app/schema/mappings_.$id.tsx"
+    description: "Mapping page root"
+  - selector: "mapping-read-only"
+    component: "src/routes/app/schema/mappings_.$id.tsx"
+    description: "Callout saying a mapping changes only through proposals"
+  - selector: "mapping-problems"
+    component: "src/routes/app/schema/mappings_.$id.tsx"
+    description: "Callout listing what the mapping check found"
+  - selector: "mapping-no-rules"
+    component: "src/routes/app/schema/mappings_.$id.tsx"
+    description: "Empty state of a mapping with no rules"
+  - selector: "taxonomy-mappings-panel"
+    component: "src/routes/app/schema/taxonomies_.$id.tsx"
+    description: "Mappings from or to a taxonomy, on its page"

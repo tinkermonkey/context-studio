@@ -1,0 +1,630 @@
+- type: add
+  elementId: product.feature.mapping-pages
+  layerName: product
+  after:
+    id: 2fa71a19-f80d-4add-bad5-2170d53dc46c
+    path: product.feature.mapping-pages
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Mapping Pages
+    description: A read-only page for a mapping between taxonomies (rules by kind, in order, as source-to-target chips, broken references marked from the check), mapping and mapping-rule operations on the review page, and 'Used by mapping rules' on class and relationship-type pages. Editing stays in proposals.
+    attributes:
+      priority: high
+      status: delivered
+    metadata:
+      created_at: 2026-12-01T21:35:52.067Z
+      updated_at: 2026-12-01T21:35:52.067Z
+      version: 1
+  timestamp: 2026-12-01T21:35:52.082Z
+  sequenceNumber: 0
+- type: add
+  elementId: api.operation.list-mapping-uses
+  layerName: api
+  after:
+    id: e74250ad-3afd-40cd-a43b-39a12d999c1a
+    path: api.operation.list-mapping-uses
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: List Mapping Uses
+    description: GET /api/mappings/uses — the mapping rules and settings that name any of the given entities
+    attributes:
+      operationId: mapping_uses_api_mappings_uses_get
+      summary: Mapping Uses
+      tags: mappings
+      http_method: GET
+      http_path: /api/mappings/uses
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/mapping_routes.py
+          symbol: mapping_uses
+    metadata:
+      created_at: 2026-12-01T21:35:52.068Z
+      updated_at: 2026-12-01T21:35:52.068Z
+      version: 1
+  timestamp: 2026-12-01T21:35:52.082Z
+  sequenceNumber: 1
+- type: add
+  elementId: ux.dataconfig.use-mappings
+  layerName: ux
+  after:
+    id: a44c9b3b-5f54-42c3-bbd0-315fac50736e
+    path: ux.dataconfig.use-mappings
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useMappings
+    description: GET /api/mappings (a taxonomy's mappings).
+    attributes:
+      source: api
+      target: GET /api/mappings
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/api/hooks/mappings/index.ts
+          symbol: useMappings
+    metadata:
+      created_at: 2026-12-01T21:35:52.068Z
+      updated_at: 2026-12-01T21:35:52.068Z
+      version: 1
+  timestamp: 2026-12-01T21:35:52.082Z
+  sequenceNumber: 2
+- type: add
+  elementId: ux.dataconfig.use-mapping
+  layerName: ux
+  after:
+    id: 9962b072-2c46-4a8f-a52a-cbe6b9a92859
+    path: ux.dataconfig.use-mapping
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useMapping
+    description: GET /api/mappings/{mapping_id}.
+    attributes:
+      source: api
+      target: GET /api/mappings/{mapping_id}
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/api/hooks/mappings/index.ts
+          symbol: useMapping
+    metadata:
+      created_at: 2026-12-01T21:35:52.068Z
+      updated_at: 2026-12-01T21:35:52.068Z
+      version: 1
+  timestamp: 2026-12-01T21:35:52.082Z
+  sequenceNumber: 3
+- type: add
+  elementId: ux.dataconfig.use-mapping-check
+  layerName: ux
+  after:
+    id: 92843190-e0ce-4443-97f5-712b499df31e
+    path: ux.dataconfig.use-mapping-check
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useMappingCheck
+    description: GET /api/mappings/{mapping_id}/check.
+    attributes:
+      source: api
+      target: GET /api/mappings/{mapping_id}/check
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/api/hooks/mappings/index.ts
+          symbol: useMappingCheck
+    metadata:
+      created_at: 2026-12-01T21:35:52.068Z
+      updated_at: 2026-12-01T21:35:52.068Z
+      version: 1
+  timestamp: 2026-12-01T21:35:52.082Z
+  sequenceNumber: 4
+- type: add
+  elementId: ux.dataconfig.use-mapping-uses
+  layerName: ux
+  after:
+    id: cc2cfb0c-a9ff-47cc-9412-d350bc6bfe11
+    path: ux.dataconfig.use-mapping-uses
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useMappingUses
+    description: GET /api/mappings/uses.
+    attributes:
+      source: api
+      target: api.operation.list-mapping-uses
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/api/hooks/mappings/index.ts
+          symbol: useMappingUses
+    metadata:
+      created_at: 2026-12-01T21:35:52.068Z
+      updated_at: 2026-12-01T21:35:52.068Z
+      version: 1
+  timestamp: 2026-12-01T21:35:52.082Z
+  sequenceNumber: 5
+- type: add
+  elementId: ux.subview.mapping-rules
+  layerName: ux
+  after:
+    id: 94f336f1-4222-4952-b9b3-b90d25328a88
+    path: ux.subview.mapping-rules
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Mapping Rules
+    description: A mapping's rules grouped by kind and in order, each as source-to-target chips with the problems the check found marked.
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/mappings/MappingRules.tsx
+          symbol: MappingRules
+    metadata:
+      created_at: 2026-12-01T21:35:52.068Z
+      updated_at: 2026-12-01T21:35:52.068Z
+      version: 1
+  timestamp: 2026-12-01T21:35:52.082Z
+  sequenceNumber: 6
+- type: add
+  elementId: ux.subview.mapping-rule-line
+  layerName: ux
+  after:
+    id: 76df078a-64f3-4a92-9f5b-c8f12d8b1005
+    path: ux.subview.mapping-rule-line
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Mapping Rule Line
+    description: One mapping rule as source chip, arrow, target chip and notes; shared by the mapping page and the review renderer.
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/mappings/RuleLine.tsx
+          symbol: RuleLine
+    metadata:
+      created_at: 2026-12-01T21:35:52.068Z
+      updated_at: 2026-12-01T21:35:52.068Z
+      version: 1
+  timestamp: 2026-12-01T21:35:52.082Z
+  sequenceNumber: 7
+- type: add
+  elementId: ux.subview.mapping-used-by
+  layerName: ux
+  after:
+    id: 369dbbe8-25cf-4600-a73b-202bce394dd6
+    path: ux.subview.mapping-used-by
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Mapping Used By
+    description: The mapping rules that name a class, attribute, predicate or relationship type, each linking to its mapping.
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/mappings/MappingUsedBy.tsx
+          symbol: MappingUsedBy
+    metadata:
+      created_at: 2026-12-01T21:35:52.068Z
+      updated_at: 2026-12-01T21:35:52.068Z
+      version: 1
+  timestamp: 2026-12-01T21:35:52.082Z
+  sequenceNumber: 8
+- type: add
+  elementId: ux.subview.operation-rule
+  layerName: ux
+  after:
+    id: 5e6e3ae6-9284-415a-8063-4adb338e4ba1
+    path: ux.subview.operation-rule
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Operation Rule
+    description: "A mapping_rule operation on the review page as chips: a create's rule, a delete struck through, an update as it is now and as it becomes; also a mapping operation's target taxonomy and settings."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/mappings/OperationRule.tsx
+          symbol: OperationRule
+    metadata:
+      created_at: 2026-12-01T21:35:52.069Z
+      updated_at: 2026-12-01T21:35:52.069Z
+      version: 1
+  timestamp: 2026-12-01T21:35:52.082Z
+  sequenceNumber: 9
+- type: add
+  elementId: ux.view.mapping-detail-view
+  layerName: ux
+  after:
+    id: a124b022-2b35-4a94-b294-7bd567379442
+    path: ux.view.mapping-detail-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Mapping Detail View
+    description: "One mapping between two taxonomies, read-only: settings, rules by kind and what the check found."
+    attributes:
+      type: page
+      routable: true
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/routes/app/schema/mappings_.$id.tsx
+          symbol: MappingRoute
+    metadata:
+      created_at: 2026-12-01T21:35:52.069Z
+      updated_at: 2026-12-01T21:35:52.069Z
+      version: 1
+  timestamp: 2026-12-01T21:35:52.082Z
+  sequenceNumber: 10
+- type: add
+  elementId: navigation.route.mapping-detail-route
+  layerName: navigation
+  after:
+    id: 957a32a4-1000-4bd8-bc94-3f987d3bd50f
+    path: navigation.route.mapping-detail-route
+    spec_node_id: navigation.route
+    type: route
+    layer_id: navigation
+    name: Mapping Detail Route
+    attributes:
+      type: public
+      title: /app/schema/mappings/$id
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/routes/app/schema/mappings_.$id.tsx
+          symbol: Route
+    metadata:
+      created_at: 2026-12-01T21:35:52.069Z
+      updated_at: 2026-12-01T21:35:52.069Z
+      version: 1
+  timestamp: 2026-12-01T21:35:52.082Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: navigation.route.mapping-detail-route::maps-to::ux.view.mapping-detail-view
+  layerName: navigation
+  after:
+    source: navigation.route.mapping-detail-route
+    target: ux.view.mapping-detail-view
+    predicate: maps-to
+    layer: navigation
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T21:36:00.937Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: ux.view.mapping-detail-view::realizes::product.feature.mapping-pages
+  layerName: ux
+  after:
+    source: ux.view.mapping-detail-view
+    target: product.feature.mapping-pages
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-01T21:36:00.937Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: ux.view.mapping-detail-view::composes::ux.subview.entity-navigator
+  layerName: ux
+  after:
+    source: ux.view.mapping-detail-view
+    target: ux.subview.entity-navigator
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-01T21:36:00.937Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: ux.view.mapping-detail-view::composes::ux.subview.mapping-rules
+  layerName: ux
+  after:
+    source: ux.view.mapping-detail-view
+    target: ux.subview.mapping-rules
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-01T21:36:00.937Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: ux.view.mapping-detail-view::binds-to::ux.dataconfig.use-mapping
+  layerName: ux
+  after:
+    source: ux.view.mapping-detail-view
+    target: ux.dataconfig.use-mapping
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-01T21:36:00.937Z
+  sequenceNumber: 16
+- type: relationship-add
+  elementId: ux.view.mapping-detail-view::binds-to::ux.dataconfig.use-mapping-check
+  layerName: ux
+  after:
+    source: ux.view.mapping-detail-view
+    target: ux.dataconfig.use-mapping-check
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-01T21:36:00.937Z
+  sequenceNumber: 17
+- type: relationship-add
+  elementId: ux.subview.operation-rule::binds-to::ux.dataconfig.use-mapping
+  layerName: ux
+  after:
+    source: ux.subview.operation-rule
+    target: ux.dataconfig.use-mapping
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-01T21:36:00.937Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: ux.view.class-detail-view::composes::ux.subview.mapping-used-by
+  layerName: ux
+  after:
+    source: ux.view.class-detail-view
+    target: ux.subview.mapping-used-by
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-01T21:36:00.937Z
+  sequenceNumber: 19
+- type: relationship-add
+  elementId: ux.view.class-detail-view::realizes::product.feature.mapping-pages
+  layerName: ux
+  after:
+    source: ux.view.class-detail-view
+    target: product.feature.mapping-pages
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-01T21:36:00.937Z
+  sequenceNumber: 20
+- type: relationship-add
+  elementId: ux.view.property-drawer::composes::ux.subview.mapping-used-by
+  layerName: ux
+  after:
+    source: ux.view.property-drawer
+    target: ux.subview.mapping-used-by
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-01T21:36:00.937Z
+  sequenceNumber: 21
+- type: relationship-add
+  elementId: ux.view.property-drawer::realizes::product.feature.mapping-pages
+  layerName: ux
+  after:
+    source: ux.view.property-drawer
+    target: product.feature.mapping-pages
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-01T21:36:00.937Z
+  sequenceNumber: 22
+- type: relationship-add
+  elementId: ux.subview.mapping-used-by::binds-to::ux.dataconfig.use-mapping-uses
+  layerName: ux
+  after:
+    source: ux.subview.mapping-used-by
+    target: ux.dataconfig.use-mapping-uses
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-01T21:36:00.937Z
+  sequenceNumber: 23
+- type: relationship-add
+  elementId: ux.view.taxonomy-detail-view::binds-to::ux.dataconfig.use-mappings
+  layerName: ux
+  after:
+    source: ux.view.taxonomy-detail-view
+    target: ux.dataconfig.use-mappings
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-01T21:36:00.937Z
+  sequenceNumber: 24
+- type: relationship-add
+  elementId: ux.view.taxonomy-detail-view::realizes::product.feature.mapping-pages
+  layerName: ux
+  after:
+    source: ux.view.taxonomy-detail-view
+    target: product.feature.mapping-pages
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-01T21:36:00.937Z
+  sequenceNumber: 25
+- type: relationship-add
+  elementId: api.operation.list-mapping-uses::exposes::product.feature.mapping-pages
+  layerName: api
+  after:
+    source: api.operation.list-mapping-uses
+    target: product.feature.mapping-pages
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-01T21:36:00.937Z
+  sequenceNumber: 26
+- type: relationship-add
+  elementId: product.feature.mapping-pages::realizes::product.softwarecapability.proposal-review-and-apply
+  layerName: product
+  after:
+    source: product.feature.mapping-pages
+    target: product.softwarecapability.proposal-review-and-apply
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-01T21:36:00.937Z
+  sequenceNumber: 27
+- type: relationship-add
+  elementId: product.feature.mapping-pages::serves::product.persona.ontology-curator
+  layerName: product
+  after:
+    source: product.feature.mapping-pages
+    target: product.persona.ontology-curator
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-01T21:36:00.937Z
+  sequenceNumber: 28
+- type: relationship-add
+  elementId: ux.view.mapping-detail-view::composes::ux.subview.mapping-rule-line
+  layerName: ux
+  after:
+    source: ux.view.mapping-detail-view
+    target: ux.subview.mapping-rule-line
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-01T21:36:08.403Z
+  sequenceNumber: 29
+- type: relationship-add
+  elementId: ux.view.proposal-detail-view::composes::ux.subview.operation-rule
+  layerName: ux
+  after:
+    source: ux.view.proposal-detail-view
+    target: ux.subview.operation-rule
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-01T21:36:08.403Z
+  sequenceNumber: 30
+- type: relationship-add
+  elementId: ux.view.proposal-detail-view::composes::ux.subview.mapping-rule-line
+  layerName: ux
+  after:
+    source: ux.view.proposal-detail-view
+    target: ux.subview.mapping-rule-line
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-01T21:36:08.403Z
+  sequenceNumber: 31
+- type: add
+  elementId: testing.testcoveragetarget.mapping-pages
+  layerName: testing
+  after:
+    id: 18ab6ac1-ed52-4da6-8f5b-b381eb7b6cd9
+    path: testing.testcoveragetarget.mapping-pages
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Mapping Pages
+    description: The mapping page's rules by kind and flagged rules, the taxonomy page's mappings list, 'Used by mapping rules' on classes, the review renderer for mapping and mapping-rule operations, and the E2E that reviews and accepts a rule operation.
+    attributes:
+      targetType: ui-component
+      priority: high
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/routes/app/schema/__tests__/-mappings.test.tsx
+    metadata:
+      created_at: 2026-12-01T21:36:17.108Z
+      updated_at: 2026-12-01T21:36:17.108Z
+      version: 1
+  timestamp: 2026-12-01T21:36:17.126Z
+  sequenceNumber: 32
+- type: relationship-add
+  elementId: testing.testcoveragetarget.mapping-pages::covers::ux.view.mapping-detail-view
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.mapping-pages
+    target: ux.view.mapping-detail-view
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T21:36:17.126Z
+  sequenceNumber: 33
+- type: relationship-add
+  elementId: testing.testcoveragetarget.mapping-pages::covers::ux.subview.mapping-rules
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.mapping-pages
+    target: ux.subview.mapping-rules
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T21:36:17.126Z
+  sequenceNumber: 34
+- type: relationship-add
+  elementId: testing.testcoveragetarget.mapping-pages::covers::ux.subview.mapping-rule-line
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.mapping-pages
+    target: ux.subview.mapping-rule-line
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T21:36:17.126Z
+  sequenceNumber: 35
+- type: relationship-add
+  elementId: testing.testcoveragetarget.mapping-pages::covers::ux.subview.mapping-used-by
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.mapping-pages
+    target: ux.subview.mapping-used-by
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T21:36:17.126Z
+  sequenceNumber: 36
+- type: relationship-add
+  elementId: testing.testcoveragetarget.mapping-pages::covers::ux.subview.operation-rule
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.mapping-pages
+    target: ux.subview.operation-rule
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T21:36:17.126Z
+  sequenceNumber: 37
+- type: relationship-add
+  elementId: testing.testcoveragetarget.mapping-pages::covers::navigation.route.mapping-detail-route
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.mapping-pages
+    target: navigation.route.mapping-detail-route
+    predicate: covers
+    layer: testing
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-01T21:36:17.126Z
+  sequenceNumber: 38
+- type: relationship-add
+  elementId: testing.testcoveragetarget.mapping-pages::covers::product.feature.mapping-pages
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.mapping-pages
+    target: product.feature.mapping-pages
+    predicate: covers
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-01T21:36:17.126Z
+  sequenceNumber: 39
+- type: relationship-add
+  elementId: testing.testcoveragemodel.context-studio-ux-test-coverage-model::composes::testing.testcoveragetarget.mapping-pages
+  layerName: testing
+  after:
+    source: testing.testcoveragemodel.context-studio-ux-test-coverage-model
+    target: testing.testcoveragetarget.mapping-pages
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T21:36:17.126Z
+  sequenceNumber: 40

@@ -60,6 +60,12 @@ export const QUERY_KEYS = {
   individual: (id: string, resource?: string) =>
     resource ? (["individuals", id, resource] as const) : (["individuals", id] as const),
   properties: ["properties"] as const,
+  // Mappings between taxonomies: read-only here, changed by proposals (refreshed with them).
+  mappingsRoot: ["mappings"] as const,
+  mappings: (taxonomyId?: string) => ["mappings", "list", taxonomyId ?? null] as const,
+  mapping: (id: string) => ["mappings", id] as const,
+  mappingCheck: (id: string) => ["mappings", id, "check"] as const,
+  mappingUses: (entityIds: string[]) => ["mappings", "uses", entityIds] as const,
   predicates: ["predicates"] as const,
   property: (id: string) => ["properties", id] as const,
   relationshipsRoot: ["relationships"] as const,
