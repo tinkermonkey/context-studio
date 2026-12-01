@@ -45,6 +45,7 @@ from domain.extraction.services import ExtractionService
 from domain.extraction.sources import SourceService
 from domain.graph.services import GraphAnalysisService
 from domain.interchange.ports import BatchRunRepository
+from domain.mapping.ports import MappingRepository
 from domain.mapping.services import MappingService
 from domain.ontology.ports import OntologyRepository
 from domain.ontology.services import OntologyService
@@ -433,6 +434,19 @@ async def get_source_service(request: Request) -> SourceService:
     if service is None:
         raise RuntimeError("SourceService not initialized in app.state")
     return service
+
+
+async def get_mapping_repo(request: Request) -> MappingRepository:
+    """
+    Extract the MappingRepository from app state.
+
+    Raises:
+        RuntimeError: If it is not initialized in app.state
+    """
+    repo = getattr(request.app.state, "mapping_repo", None)
+    if repo is None:
+        raise RuntimeError("MappingRepository not initialized in app.state")
+    return repo
 
 
 async def get_mapping_service(request: Request) -> MappingService:

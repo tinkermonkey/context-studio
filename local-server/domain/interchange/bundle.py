@@ -1,5 +1,5 @@
 """
-Context Studio bundle (v1; v0 still imports): plan a bundle import as proposal
+Context Studio bundle (v2; v0 and v1 still import): plan a bundle import as proposal
 operations; export one.
 
 A bundle is one JSON document describing one taxonomy: its summary and vision,
@@ -8,7 +8,7 @@ individuals and relationships. Planning and exporting both work on a dict;
 reading and writing files is left to the scripts.
 
     {
-      "format": "context-studio-bundle", "version": 1, "source": "house",
+      "format": "context-studio-bundle", "version": 2, "source": "house",
       "taxonomy": {"identifier", "title", "description", "vision"},
       "schemes": [{"identifier", "title", "description"}],
       "predicates": [{"identifier", "title", "description",
@@ -27,7 +27,10 @@ reading and writing files is left to the scripts.
       "individuals": [{"id", "classes": [...], "title", "description", "data": {},
                        "external_references": [...]}],
       "relationships": [{"source", "property", "target", "attributes": {}}],
-      "dataset": {"identifier", "title"}
+      "dataset": {"identifier", "title"},
+      "mappings": [{"identifier", "title", "description", "target", "settings": {},
+                    "rules": [{"kind", "identifier", "description", "params": {},
+                               "curation": {}}]}]
     }
 
 Datasets (#1487). A taxonomy's data can be split into named datasets over its
@@ -59,7 +62,74 @@ there is neither exported nor removed). An attribute's `default` is JSON
 typed by its datatype (a number, true or false, else text). An edge attribute
 change that admits values the bundle's new relationships use applies before
 them. A v1 property's `predicate` must be in `predicates` or the catalog.
-Exports are v1.
+Exports are v2.
+
+Version 2 (#1757) adds `mappings`, the mappings the taxonomy owns, and nothing
+else: a v2 bundle's other sections are v1's. A v1 bundle reads as a v2 one with
+no mappings. Importing a bundle plans no mapping operations yet; the section is
+for the clients that read it.
+
+Mappings. A mapping belongs to its source taxonomy, so it travels in that
+taxonomy's bundle (a schema-only export carries it; so does a dataset's). It
+reads models of the taxonomy as models of its `target` taxonomy (that
+taxonomy's identifier), by an ordered list of typed rules. `mappings` is
+always present, sorted by mapping identifier, and empty when the taxonomy owns
+none. A mapping lists `identifier`, `title`, `description`, `target`,
+`settings` and `rules`; a rule lists `kind` and `params`, and `identifier`,
+`description` and `curation` when it has them. Rules come in the order they
+apply: by kind (element, identity, containment, fold, relationship, derived),
+then by position within the kind. Element rules are first match wins;
+containment rules apply strict before shared. Context Studio stores, reviews
+and checks mappings but never runs them: running one is the client's job.
+
+Entities are named by identifier, as the rest of the bundle names them. A name
+on the source side is the entity's identifier in this bundle (`security_actor`);
+an attribute is `<owner identifier>.<attribute identifier>` (`security_actor.type`,
+the owner a class or a relationship type). A name on the target side is the same
+behind the target taxonomy's identifier (`c4:person`, `c4:container.technology`),
+so a client resolves it in that taxonomy's own bundle. A mapping that names an
+entity that no longer exists makes the export fail rather than drop the name.
+
+Rule params by kind (S = a source-side name, T = a target-side name, as above):
+
+    element       source_class: S class, target_class: T class,
+                  when?: {attribute: S attribute, in | not_in: [value, ...]}
+                         (the rule applies when the element's attribute value is in
+                         or not in the list),
+                  set?: [setter],
+                  match?: skos:exactMatch | skos:closeMatch | skos:broadMatch |
+                          skos:narrowMatch | skos:relatedMatch
+                          (how the SSSOM export relates the two classes)
+    identity      predicate: S predicate, target_class: T class
+                  (two elements joined by the predicate are one element of the class)
+    containment   relationship_type: S relationship type, parent: source | target
+                  (which end is the parent), mode: strict | shared
+    fold          predicate: S predicate, folded: source | target (which end folds
+                  onto the other), classes?: [S class] (the classes the folded end
+                  must be), set?: [setter]
+    relationship  predicate: S predicate, target_relation: T predicate,
+                  direction: keep | flip, label?: text
+    derived       via_classes: [S class], from: leg, to: leg,
+                  target_relation: T predicate, label: text
+                  (leg = {predicate: S predicate, via_end: source | target,
+                          target_classes?: [T class]})
+
+A setter gives a target attribute its value: {attribute: T attribute} and
+exactly one of `value` (a constant), `from` (an S attribute of the element, or of
+the folded node for a fold) or `from_name: true` (that node's name), with an
+optional `suffix` after a `from` or `from_name` value.
+
+Mapping `settings` (both optional): `merge_by_name: [T class]` (elements of these
+classes with the same name are one) and `fold_depth` (a positive integer: how many
+links a fold may travel).
+
+Curation (SSSOM's fields for a mapping; each only when set): `justification`
+(a SEMAPV term such as `semapv:ManualMappingCuration`), `confidence` (0 to 1),
+`author_id`, `reviewer_id`, `mapping_date` (YYYY-MM-DD) and `comment`.
+
+SSSOM. The term-level rules of one mapping (element rules without a `when`
+guard, and identity rules) also export as an SSSOM TSV file
+(`adapters.interchange.sssom`).
 
 Version 0 still imports. It has no predicate catalog: planning creates the
 predicates its properties name. It carries a relationship type's structure in
@@ -120,7 +190,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field, replace
 from types import MappingProxyType
-from typing import Any, Iterable, TypeVar
+from typing import TYPE_CHECKING, Any, Iterable, TypeVar
 
 from domain.ontology.entities import (
     AttributeDefinition,
@@ -139,11 +209,14 @@ from domain.ontology.ports import OntologyRepository
 from domain.ontology.value_objects import ExternalReference
 from domain.versioning.proposals import OperationDraft, OperationKind, OperationType
 
+if TYPE_CHECKING:
+    from domain.interchange.mapping_export import MappingBundleExporter
+
 BUNDLE_FORMAT = "context-studio-bundle"
-BUNDLE_VERSION = 1
+BUNDLE_VERSION = 2
 # Versions an import reads: v0 carries a relationship type's structure and edge
 # attributes in `constraints` (House's keys) and has no predicate catalog.
-_READABLE_VERSIONS = (0, 1)
+_READABLE_VERSIONS = (0, 1, 2)
 _RELATIONSHIP_KEYS = {"source", "property", "target", "attributes"}
 _Keyed = TypeVar("_Keyed", ConceptScheme, Class)
 
@@ -208,12 +281,12 @@ def check_bundle_header(bundle: dict[str, Any]) -> None:
     Check a bundle's format, version, source and taxonomy identifier.
 
     Raises:
-        BundleError: If the bundle is not a v0 or v1 bundle or lacks a source or taxonomy
+        BundleError: If the bundle is not a v0, v1 or v2 bundle or lacks a source or taxonomy
             identifier
     """
     if bundle.get("format") != BUNDLE_FORMAT or bundle.get("version") not in _READABLE_VERSIONS:
         raise BundleError(
-            f"Not a {BUNDLE_FORMAT} v0 or v1 bundle "
+            f"Not a {BUNDLE_FORMAT} v0, v1 or v2 bundle "
             f"(format={bundle.get('format')!r}, version={bundle.get('version')!r})"
         )
     if not bundle.get("source") or not bundle.get("taxonomy", {}).get("identifier"):
@@ -307,7 +380,7 @@ class _Planner:
         # A schema-only bundle says nothing about data, so it plans none.
         self._has_data = "individuals" in bundle or "relationships" in bundle
         self._source = bundle["source"]
-        self._v1 = bundle.get("version") == 1
+        self._v1 = bundle.get("version", 0) >= 1
         self.plan = BundlePlan(source=self._source, taxonomy=bundle["taxonomy"])
         # Updates that clear a derived flag, applied before the creates that may add
         # members to that class or relationship type.
@@ -1249,14 +1322,24 @@ def _depths(classes: list[Class]) -> dict[str, int]:
 
 class BundleExporter:
     """
-    Export one taxonomy as a v1 bundle, the inverse of `plan_bundle`.
+    Export one taxonomy as a v2 bundle, the inverse of `plan_bundle`.
 
     Planning the exported bundle against the same workspace plans nothing.
     Entries are sorted by key so that a bundle kept in a repository diffs cleanly.
     """
 
-    def __init__(self, repository: OntologyRepository) -> None:
+    def __init__(
+        self,
+        repository: OntologyRepository,
+        mappings: "MappingBundleExporter | None" = None,
+    ) -> None:
+        """
+        Args:
+            repository: The workspace's ontology
+            mappings: Builds the `mappings` section; without it the section is empty
+        """
         self._repo = repository
+        self._mappings = mappings
 
     def export(
         self,
@@ -1356,6 +1439,7 @@ class BundleExporter:
             "relationships": self._relationships(
                 individual_keys, {p.id: p.identifier for p in properties}
             ),
+            "mappings": self._mappings.section(taxonomy_id) if self._mappings else [],
         }
         if schema_only:
             del bundle["individuals"], bundle["relationships"]
@@ -1436,7 +1520,7 @@ def _edge_properties(bundle: dict[str, Any]) -> dict[str, list[str]]:
     Per bundle property identifier, the attribute names its relationships may
     carry: v1's `attributes`, v0's `constraints.edge_properties`.
     """
-    if bundle.get("version") == 1:
+    if bundle.get("version", 0) >= 1:
         return {
             prop["identifier"]: [a["identifier"] for a in prop.get("attributes") or []]
             for prop in bundle.get("properties", [])

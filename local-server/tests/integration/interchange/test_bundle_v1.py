@@ -36,7 +36,7 @@ def _house_v1(importer, repo):
 def test_v1_carries_predicates_structure_edge_attributes_and_derived(importer, repo):
     exported = _house_v1(importer, repo)
 
-    assert exported["version"] == 1
+    assert exported["version"] == 2
     identifiers = [p["identifier"] for p in exported["predicates"]]
     assert identifiers == sorted(identifiers) and "part_of" in identifiers
     assert set(exported["predicates"][0]) >= {"identifier", "title", "description"}

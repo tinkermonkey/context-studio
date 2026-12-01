@@ -19,6 +19,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
+from adapters.persistence.sqlite.mapping_repo import SQLiteMappingRepository
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.web.interchange_routes import router
@@ -63,10 +64,16 @@ def house_id(importer, repo):
 
 
 @pytest.fixture()
-def client(repo):
+def mapping_repo(session_factory):
+    return SQLiteMappingRepository(session_factory)
+
+
+@pytest.fixture()
+def client(repo, mapping_repo):
     app = FastAPI()
     app.include_router(router)
     app.state.ontology_repo = repo
+    app.state.mapping_repo = mapping_repo
     return TestClient(app)
 
 

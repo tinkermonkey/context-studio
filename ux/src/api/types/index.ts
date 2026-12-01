@@ -3539,7 +3539,7 @@ export interface paths {
     };
     /**
      * Export Bundle
-     * @description Export one taxonomy as a Context Studio bundle (v1).
+     * @description Export one taxonomy as a Context Studio bundle (v2), with the mappings it owns.
      *
      *     Loading the returned bundle back into this workspace changes nothing.
      *     See domain/interchange/bundle.py for the format.
@@ -3549,6 +3549,31 @@ export interface paths {
      *             workspace cannot be expressed as a bundle (an entity has no stored identifier)
      */
     get: operations["export_bundle_api_v1_interchange_bundles__taxonomy_id__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/v1/interchange/mappings/{mapping_id}/sssom": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Export Mapping Sssom
+     * @description Export a mapping's term-level rules (element rules without a guard, and
+     *     identity rules) as SSSOM TSV. See adapters/interchange/sssom.py.
+     *
+     *     Raises:
+     *         HTTPException: 404 if the mapping does not exist; 409 if a rule names an
+     *             entity that no longer exists
+     */
+    get: operations["export_mapping_sssom_api_v1_interchange_mappings__mapping_id__sssom_get"];
     put?: never;
     post?: never;
     delete?: never;
@@ -16891,6 +16916,52 @@ export interface operations {
         content?: never;
       };
       /** @description The taxonomy, a scheme or a class has no stored identifier */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  export_mapping_sssom_api_v1_interchange_mappings__mapping_id__sssom_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        mapping_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "text/plain": string;
+          "text/tab-separated-values": unknown;
+        };
+      };
+      /** @description Mapping not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description A rule names an entity that no longer exists */
       409: {
         headers: {
           [name: string]: unknown;

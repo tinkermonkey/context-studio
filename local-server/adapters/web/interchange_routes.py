@@ -30,13 +30,15 @@ from fastapi import (
 from fastapi import (
     status as http_status,
 )
-from fastapi.responses import StreamingResponse
+from fastapi.responses import PlainTextResponse, StreamingResponse
 
 from adapters.interchange.graphml import GraphMLDeserializer, GraphMLSerializer
 from adapters.interchange.owl import OWLDeserializer, OWLSerializer
 from adapters.interchange.skos import SKOSDeserializer, SKOSSerializer
+from adapters.interchange.sssom import SssomExporter
 from adapters.web.dependencies import (
     get_interchange_repo,
+    get_mapping_repo,
     get_ontology_repo,
 )
 from adapters.web.schemas.interchange import (
@@ -52,6 +54,7 @@ from adapters.web.schemas.interchange import (
 from adapters.web.schemas.ontology import ListResponse
 from domain.interchange.bundle import BundleError, BundleExporter
 from domain.interchange.entities import ImportRunStatus, ResolutionRecord
+from domain.interchange.mapping_export import MappingBundleExporter
 from domain.interchange.ports import BatchRunRepository
 from domain.interchange.value_objects import (
     ChangeEvent,
@@ -61,6 +64,7 @@ from domain.interchange.value_objects import (
     SerializationScope,
     SerializationScopeType,
 )
+from domain.mapping.ports import MappingRepository
 from domain.ontology.ports import OntologyRepository
 from utils.async_executor import run_sync_in_executor
 from utils.logger import get_logger
@@ -275,9 +279,10 @@ async def export_bundle(
         False, description="Export the schema alone, with no individuals or relationships"
     ),
     ontology_repo: OntologyRepository = Depends(get_ontology_repo),
+    mapping_repo: MappingRepository = Depends(get_mapping_repo),
 ) -> dict[str, Any]:
     """
-    Export one taxonomy as a Context Studio bundle (v1).
+    Export one taxonomy as a Context Studio bundle (v2), with the mappings it owns.
 
     Loading the returned bundle back into this workspace changes nothing.
     See domain/interchange/bundle.py for the format.
@@ -308,7 +313,8 @@ async def export_bundle(
                     detail=f"No dataset {dataset!r} in taxonomy {taxonomy_id}",
                 )
             dataset_id = found.id
-        return BundleExporter(ontology_repo).export(
+        exporter = BundleExporter(ontology_repo, MappingBundleExporter(ontology_repo, mapping_repo))
+        return exporter.export(
             taxonomy_id, bundle_source, dataset_id=dataset_id, schema_only=schema_only
         )
 
@@ -322,6 +328,41 @@ async def export_bundle(
             detail=f"Taxonomy not found: {taxonomy_id}",
         )
     return bundle
+
+
+@router.get(
+    "/mappings/{mapping_id}/sssom",
+    response_class=PlainTextResponse,
+    responses={
+        200: {"content": {"text/tab-separated-values": {}}},
+        404: {"description": "Mapping not found"},
+        409: {"description": "A rule names an entity that no longer exists"},
+    },
+)
+async def export_mapping_sssom(
+    mapping_id: str,
+    ontology_repo: OntologyRepository = Depends(get_ontology_repo),
+    mapping_repo: MappingRepository = Depends(get_mapping_repo),
+) -> PlainTextResponse:
+    """
+    Export a mapping's term-level rules (element rules without a guard, and
+    identity rules) as SSSOM TSV. See adapters/interchange/sssom.py.
+
+    Raises:
+        HTTPException: 404 if the mapping does not exist; 409 if a rule names an
+            entity that no longer exists
+    """
+    if await run_sync_in_executor(mapping_repo.get_mapping, mapping_id) is None:
+        raise HTTPException(
+            status_code=http_status.HTTP_404_NOT_FOUND, detail=f"Mapping not found: {mapping_id}"
+        )
+    try:
+        text = await run_sync_in_executor(
+            SssomExporter(ontology_repo, mapping_repo).export, mapping_id
+        )
+    except BundleError as e:
+        raise HTTPException(status_code=http_status.HTTP_409_CONFLICT, detail=str(e))
+    return PlainTextResponse(text, media_type="text/tab-separated-values")
 
 
 # ==================== Import Endpoints ====================

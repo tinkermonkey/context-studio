@@ -67,7 +67,7 @@ INITIALIZE = {
 
 
 @asynccontextmanager
-async def mcp_client(workspace, write_tools=()):
+async def mcp_client(workspace, write_tools=(), sssom=None):
     """
     An HTTP client for /mcp with the session manager running.
 
@@ -81,6 +81,7 @@ async def mcp_client(workspace, write_tools=()):
         EntityLinks(UI),
         BundleExporter(workspace.repository),
         write_tools,
+        sssom=sssom,
     )
     manager = build_session_manager(server, loopback_security())
     endpoint = McpEndpoint()
@@ -444,9 +445,9 @@ async def test_startup_without_a_token_serves_no_write_tools(
     monkeypatch.setattr(config_manager, "ensure_mcp_auth_token", lambda: "")
     built = {}
 
-    def recording_build(tools, ontology, links, bundles, write_tools=()):
+    def recording_build(tools, ontology, links, bundles, write_tools=(), **kwargs):
         built["write_tools"] = list(write_tools)
-        return build_mcp_server(tools, ontology, links, bundles, write_tools)
+        return build_mcp_server(tools, ontology, links, bundles, write_tools, **kwargs)
 
     monkeypatch.setattr("adapters.mcp.server.build_mcp_server", recording_build)
     endpoint = McpEndpoint()
