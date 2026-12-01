@@ -14,7 +14,9 @@ pytestmark = pytest.mark.skipif(
 )
 
 
-def run(*args: str, cwd: Path, env: dict[str, str] | None = None) -> "subprocess.CompletedProcess[str]":
+def run(
+    *args: str, cwd: Path, env: dict[str, str] | None = None
+) -> "subprocess.CompletedProcess[str]":
     """Run a command and return its result without raising."""
     return subprocess.run(args, cwd=cwd, capture_output=True, text=True, env=env)
 
@@ -60,7 +62,9 @@ def test_setup_stops_before_installing_when_disk_is_full(repos, tmp_path):
     fake_bin = tmp_path / "bin"
     fake_bin.mkdir()
     df = fake_bin / "df"
-    df.write_text("#!/bin/sh\necho 'Filesystem 1024-blocks Used Available Capacity Mounted'\necho '/dev/x 100 99 1 99% /'\n")
+    df.write_text(
+        "#!/bin/sh\necho 'Filesystem 1024-blocks Used Available Capacity Mounted'\necho '/dev/x 100 99 1 99% /'\n"
+    )
     df.chmod(0o755)
     env = {"PATH": f"{fake_bin}:/usr/bin:/bin:/usr/local/bin", "HOME": str(tmp_path)}
     result = run("./dev.sh", "--worktree", "--setup", "--backend-only", cwd=worktree, env=env)
