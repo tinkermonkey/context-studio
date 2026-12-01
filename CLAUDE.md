@@ -163,6 +163,7 @@ python scripts/run_migrations.py all upgrade head
 /local-server/
 ├── app.py                          # FastAPI app, lifespan, composition root (adapter wiring)
 ├── config.py                       # Configuration loading from config.json
+├── desktop_entry.py                # Desktop start-up from the user's app-data folders (config, databases, logs, migrations)
 ├── domain/                         # THE CORE — zero infrastructure imports
 │   ├── ontology/                   # entities.py, value_objects.py, services.py, events.py, ports.py
 │   ├── graph/                      # entities.py, services.py, ports.py

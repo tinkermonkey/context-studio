@@ -39,14 +39,19 @@ class SentenceTransformerEmbedding:
     runs in a background thread at startup so no request pays for the load.
     """
 
-    def __init__(self, model_name: str = "all-MiniLM-L12-v2") -> None:
+    def __init__(
+        self, model_name: str = "all-MiniLM-L12-v2", model_path: Optional[str] = None
+    ) -> None:
         """
         Initialize the embedding service.
 
         Args:
             model_name: Name of the SentenceTransformer model to use
+            model_path: Folder holding that model; loaded from there, with no download,
+                instead of by name from the Hugging Face hub
         """
         self.model_name = model_name
+        self.model_path = model_path
         self._model: Optional[SentenceTransformer] = None
         # Pipeline workers and the API thread pool may trigger the first load at once
         self._load_lock = threading.Lock()
@@ -72,7 +77,7 @@ class SentenceTransformerEmbedding:
                 from sentence_transformers import SentenceTransformer
 
                 logger.info(f"Loading SentenceTransformer model: {self.model_name}")
-                model = SentenceTransformer(self.model_name)
+                model = SentenceTransformer(self.model_path or self.model_name)
                 # The first encode is much slower than the rest (runtime set-up):
                 # pay it here, so the model is ready for real work once published.
                 model.encode("warm up", convert_to_tensor=False)
