@@ -21,7 +21,7 @@ from __future__ import annotations
 
 from typing import Any, Callable
 
-from domain.interchange.bundle import BundleError
+from domain.interchange.errors import BundleError
 from domain.mapping.entities import Mapping, MappingRule
 from domain.mapping.ports import MappingRepository
 from domain.mapping.rules import check_params, check_settings

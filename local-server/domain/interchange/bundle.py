@@ -66,8 +66,10 @@ Exports are v2.
 
 Version 2 (#1757) adds `mappings`, the mappings the taxonomy owns, and nothing
 else: a v2 bundle's other sections are v1's. A v1 bundle reads as a v2 one with
-no mappings. Importing a bundle plans no mapping operations yet; the section is
-for the clients that read it.
+no mappings. Planning also plans the section, as `mapping` and `mapping_rule`
+operations on the taxonomy (#1756; see `domain.interchange.mapping_import`): the
+target taxonomy must already be in the workspace, a name that resolves to
+nothing refuses the bundle, and a re-import plans only what changed.
 
 Mappings. A mapping belongs to its source taxonomy, so it travels in that
 taxonomy's bundle (a schema-only export carries it; so does a dataset's). It
@@ -192,6 +194,9 @@ from dataclasses import dataclass, field, replace
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Any, Iterable, TypeVar
 
+from domain.interchange.errors import BundleError
+from domain.interchange.mapping_import import MappingImporter, SourceNames
+from domain.mapping.ports import MappingRepository
 from domain.ontology.entities import (
     AttributeDefinition,
     Class,
@@ -221,10 +226,6 @@ _RELATIONSHIP_KEYS = {"source", "property", "target", "attributes"}
 _Keyed = TypeVar("_Keyed", ConceptScheme, Class)
 
 K, T = OperationKind, OperationType
-
-
-class BundleError(ValueError):
-    """The bundle is malformed or conflicts with what the workspace already holds."""
 
 
 @dataclass
@@ -294,7 +295,10 @@ def check_bundle_header(bundle: dict[str, Any]) -> None:
 
 
 def plan_bundle(
-    repo: OntologyRepository, bundle: dict[str, Any], dataset_id: str | None = None
+    repo: OntologyRepository,
+    bundle: dict[str, Any],
+    dataset_id: str | None = None,
+    mappings: MappingRepository | None = None,
 ) -> BundlePlan:
     """
     Plan the operations that make the workspace match a bundle; writes nothing.
@@ -302,13 +306,16 @@ def plan_bundle(
     Args:
         dataset_id: Match, update and delete only this dataset's individuals
             (all of the taxonomy's when None)
+        mappings: Reads the stored mappings, to plan the bundle's `mappings`
+            against them (a bundle that carries some can't be planned without)
 
     Raises:
         BundleError: If the bundle is malformed, an identifier already belongs
-            to another taxonomy, or a reference inside the bundle does not resolve
+            to another taxonomy, a reference inside the bundle does not resolve,
+            or a mapping's target taxonomy is not in the workspace
     """
     check_bundle_header(bundle)
-    return _Planner(repo, bundle, dataset_id).run()
+    return _Planner(repo, bundle, dataset_id, mappings).run()
 
 
 def _ref(kind: str, key: str) -> str:
@@ -372,15 +379,21 @@ def _text(value: Any) -> str:
 
 class _Planner:
     def __init__(
-        self, repo: OntologyRepository, bundle: dict[str, Any], dataset_id: str | None = None
+        self,
+        repo: OntologyRepository,
+        bundle: dict[str, Any],
+        dataset_id: str | None = None,
+        mappings: MappingRepository | None = None,
     ) -> None:
         self._repo = repo
+        self._mapping_repo = mappings
         self._bundle = bundle
         self._dataset_id = dataset_id
         # A schema-only bundle says nothing about data, so it plans none.
         self._has_data = "individuals" in bundle or "relationships" in bundle
         self._source = bundle["source"]
         self._v1 = bundle.get("version", 0) >= 1
+        self._v2 = bundle.get("version", 0) >= 2
         self.plan = BundlePlan(source=self._source, taxonomy=bundle["taxonomy"])
         # Updates that clear a derived flag, applied before the creates that may add
         # members to that class or relationship type.
@@ -388,6 +401,9 @@ class _Planner:
         # Relationship type id -> its bundle identifier, for its edge attributes.
         self._edge_owner: dict[str, str] = {}
         self._creates: list[OperationDraft] = []
+        # Predicate identifier -> its id, or its "$ref" when this plan creates it.
+        self._predicate_ids: dict[str, str] = {}
+        self._created_refs: set[str] = set()
         self._updates: list[OperationDraft] = []
         self._deletes: list[OperationDraft] = []
         self._deleted_ids: set[str] = set()
@@ -421,6 +437,7 @@ class _Planner:
             self._plan_relationships(
                 individual_ids, property_ids, self._bundle.get("relationships", [])
             )
+        self._plan_mappings(taxonomy_id, class_ids, property_ids)
         self._plan_deletes(taxonomy_id, taxonomy_classes, class_ids, property_ids, individual_ids)
         planned = [*self._early, *self._creates, *self._updates, *self._deletes]
         for seq, draft in enumerate(planned, start=1):
@@ -428,6 +445,37 @@ class _Planner:
             self.plan.operations.append(draft)
         self.plan.deletes.sort()
         return self.plan
+
+    # ------------------------------------------------------------- mappings
+
+    def _plan_mappings(
+        self, taxonomy_id: str | None, class_ids: dict[str, str], property_ids: dict[str, str]
+    ) -> None:
+        """The bundle's mappings (v2), planned after every entity they may name."""
+        specs = self._bundle.get("mappings")
+        if not specs:
+            return
+        if not self._v2:
+            raise BundleError(
+                "Mappings come in a v2 bundle; this one is v" + str(self._bundle["version"])
+            )
+        if self._mapping_repo is None:
+            raise BundleError(
+                "This workspace can't plan mappings, so the bundle's can't be imported"
+            )
+        planned = MappingImporter(
+            self._repo,
+            self._mapping_repo,
+            self._bundle["taxonomy"]["identifier"],
+            SourceNames(
+                taxonomy_id, class_ids, property_ids, self._predicate_ids, self._created_refs
+            ),
+            lambda kind, outcome: self.plan.kind(kind).record(outcome),
+            self.plan.deletes.append,
+        ).plan(specs)
+        self._early.extend(planned.early)
+        self._creates.extend(planned.creates)
+        self._updates.extend(planned.updates)
 
     # ----------------------------------------------------------- predicates
 
@@ -459,8 +507,10 @@ class _Planner:
                 if taxonomy_id
                 else None
             )
+            if existing is not None:
+                self._predicate_ids[identifier] = existing.id
             if existing is None:
-                self._create(
+                self._predicate_ids[identifier] = self._create(
                     K.PREDICATE,
                     _ref("predicate", identifier),
                     {
@@ -490,6 +540,7 @@ class _Planner:
 
     def _create(self, kind: OperationKind, ref: str, fields: dict[str, Any]) -> str:
         """Plan a create; returns the "$ref" later operations point at it with."""
+        self._created_refs.add(ref)
         self._creates.append(
             OperationDraft(
                 seq=0,

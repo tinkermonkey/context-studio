@@ -34,12 +34,14 @@ from adapters.persistence.sqlite.connection import DatabaseManager
 from adapters.persistence.sqlite.individual_vector_index import (
     SqliteIndividualVectorIndex,
 )
+from adapters.persistence.sqlite.mapping_repo import SQLiteMappingRepository
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.persistence.sqlite.proposal_repo import SQLiteChangeProposalRepository
 from adapters.persistence.sqlite.schema_vector_index import SqliteSchemaVectorIndex
 from adapters.persistence.sqlite.transaction import SharedSessionFactory, SqliteTransactionScope
 from config import get_config_manager
 from domain.interchange.bundle import BundleError, check_bundle_header
+from domain.mapping.services import MappingService
 from domain.ontology.exceptions import OntologyError
 from domain.ontology.ports import EmbeddingService, OntologyRepository
 from domain.ontology.services import OntologyService
@@ -80,14 +82,21 @@ def build_bundle_importer(
         schema_index=None,
         individual_index=None,
     )
+    mapping_repo = SQLiteMappingRepository(shared)
     proposals = ProposalService(
         SQLiteChangeProposalRepository(shared),
         ontology,
         repo,
-        RevertService(change_repo, repo, transaction_scope=SqliteTransactionScope(shared)),
+        RevertService(
+            change_repo,
+            repo,
+            transaction_scope=SqliteTransactionScope(shared),
+            mapping_repo=mapping_repo,
+        ),
         approval_policies=SQLiteApprovalPolicyRepository(shared),
+        mapping_service=MappingService(mapping_repo, repo, publisher),
     )
-    return BundleImportService(proposals, ontology, repo)
+    return BundleImportService(proposals, ontology, repo, mapping_repo)
 
 
 def print_result(result: BundleImportResult) -> None:

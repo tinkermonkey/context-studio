@@ -1,0 +1,74 @@
+- type: update
+  elementId: application.applicationservice.bundle-import-service
+  layerName: application
+  before:
+    id: d2b3f921-1b9e-45f8-89ad-64aa6f72fd81
+    path: application.applicationservice.bundle-import-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Bundle Import Service
+    description: Plans a Context Studio bundle against the workspace and proposes it as one change proposal.
+    attributes: &a1
+      serviceType: synchronous
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/bundle_import.py
+          symbol: BundleImportService
+    metadata: &a3
+      created_at: 2026-11-19T14:52:22.373Z
+      updated_at: 2026-11-19T14:52:22.373Z
+      version: 1
+  after:
+    id: d2b3f921-1b9e-45f8-89ad-64aa6f72fd81
+    path: application.applicationservice.bundle-import-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Bundle Import Service
+    description: Plans a Context Studio bundle (v2, with its mappings) against the workspace and proposes it as one change proposal; a re-import proposes only what changed.
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-01T20:37:53.434Z
+  sequenceNumber: 0
+- type: update
+  elementId: api.operation.import-bundle
+  layerName: api
+  before:
+    id: 2dc5a0e5-2dbf-4886-a6ac-2aac8c926c01
+    path: api.operation.import-bundle
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Import Bundle
+    description: Plan a Context Studio bundle and propose it.
+    attributes: &a4
+      operationId: import_bundle_api_v1_interchange_bundles_post
+      summary: Import Bundle
+      tags: interchange
+      http_method: POST
+      http_path: /api/v1/interchange/bundles
+    source_reference: &a5
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/bundle_routes.py
+          symbol: import_bundle
+    metadata: &a6
+      created_at: 2026-11-19T14:46:21.105Z
+      updated_at: 2026-11-19T14:46:21.105Z
+      version: 1
+  after:
+    id: 2dc5a0e5-2dbf-4886-a6ac-2aac8c926c01
+    path: api.operation.import-bundle
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Import Bundle
+    description: Plan a Context Studio bundle, its mappings included, and propose it.
+    attributes: *a4
+    source_reference: *a5
+    metadata: *a6
+  timestamp: 2026-12-01T20:37:54.122Z
+  sequenceNumber: 1

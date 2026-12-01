@@ -835,7 +835,10 @@ async def lifespan(app: FastAPI):
             proposal_service, cast(OntologyRepository, ontology_repo)
         )
         app.state.bundle_import_service = BundleImportService(
-            proposal_service, ontology_service, cast(OntologyRepository, ontology_repo)
+            proposal_service,
+            ontology_service,
+            cast(OntologyRepository, ontology_repo),
+            mapping_repo,
         )
         app.state.drift_import_service = DriftImportService(
             proposal_service,

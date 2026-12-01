@@ -174,7 +174,7 @@ def test_exporting_is_repeatable_and_planning_it_back_plans_nothing(world, expor
     bundle = exporter.export(world.dr.id)
 
     assert exporter.export(world.dr.id) == bundle
-    assert plan_bundle(world.repo, bundle).operations == []
+    assert plan_bundle(world.repo, bundle, mappings=world.mapping_repo).operations == []
 
 
 def test_a_v1_bundle_still_plans(world, exporter):
