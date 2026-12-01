@@ -16,11 +16,11 @@ Infrastructure, platforms, systems, and technology components.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 41    |
+| Elements                  | 42    |
 | Intra-Layer Relationships | 24    |
-| Inter-Layer Relationships | 60    |
+| Inter-Layer Relationships | 61    |
 | Inbound Relationships     | 20    |
-| Outbound Relationships    | 40    |
+| Outbound Relationships    | 41    |
 
 **Cross-Layer References**:
 
@@ -39,6 +39,7 @@ Infrastructure, platforms, systems, and technology components.
 | `technology.systemsoftware.anthropic-sdk`                           | `systemsoftware`          | 1             |
 | `technology.systemsoftware.axios`                                   | `systemsoftware`          | 0             |
 | `technology.systemsoftware.boto3`                                   | `systemsoftware`          | 1             |
+| `technology.systemsoftware.certifi`                                 | `systemsoftware`          | 0             |
 | `technology.systemsoftware.duck-db`                                 | `systemsoftware`          | 2             |
 | `technology.systemsoftware.fast-api`                                | `systemsoftware`          | 2             |
 | `technology.systemsoftware.git`                                     | `systemsoftware`          | 0             |
@@ -113,6 +114,7 @@ flowchart TB
 | `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.anthropic-sdk`                             | `application.applicationcomponent.anthropic-chat-model`                   | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.anthropic-sdk`                             | `application.applicationcomponent.llm-provider-router`                    | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.boto3`                                     | `application.applicationcomponent.s3-sync-adapter`                        | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.certifi`                                   | `application.applicationcomponent.cached-reference-source`                | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.duck-db`                                   | `application.applicationcomponent.duck-db-sync-adapter`                   | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.fast-api`                                  | `application.applicationcomponent.request-guard`                          | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.git`                                       | `application.applicationcomponent.dr-spec-reader`                         | `application` | `serves`     | many-to-many | medium   |
@@ -294,6 +296,26 @@ AWS SDK for Python. Used by the S3 sync adapter to push and pull DuckDB snapshot
 | ----------- | -------------------------------------------------- | ------------ | --------- |
 | inter-layer | `application.applicationcomponent.s3-sync-adapter` | `serves`     | outbound  |
 | intra-layer | `technology.systemsoftware.python`                 | `depends-on` | outbound  |
+
+### certifi {#certifi}
+
+**ID**: `technology.systemsoftware.certifi`
+
+**Type**: `systemsoftware`
+
+Mozilla's CA bundle as a Python package; desktop_entry.py points SSL_CERT_FILE at it so the reference proxy's urllib verifies HTTPS under a bundled interpreter (#1509).
+
+#### Attributes
+
+| Name         | Value   |
+| ------------ | ------- |
+| softwareType | library |
+
+#### Relationships
+
+| Type        | Related Element                                            | Predicate | Direction |
+| ----------- | ---------------------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationcomponent.cached-reference-source` | `serves`  | outbound  |
 
 ### DuckDB {#duckdb}
 
@@ -1048,4 +1070,4 @@ Technology interaction in which the sync adapter serializes the local knowledge 
 
 ---
 
-Generated: 2026-11-24T21:17:13.774Z | Model Version: 0.1.0
+Generated: 2026-12-01T17:56:29.507Z | Model Version: 0.1.0

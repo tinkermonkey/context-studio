@@ -4,11 +4,11 @@
 
 | Metric              | Value                    |
 | ------------------- | ------------------------ |
-| Total Elements      | 1437                     |
-| Total Relationships | 3175                     |
+| Total Elements      | 1439                     |
+| Total Relationships | 3178                     |
 | Populated Layers    | 13                       |
-| Last Updated        | 2026-12-01T14:45:32.631Z |
-| CLI Version         | 0.8.0                    |
+| Last Updated        | 2026-12-01T17:56:29.499Z |
+| CLI Version         | 0.9.0                    |
 | Spec Version        | 0.15.0                   |
 
 ## Project Summary
@@ -61,8 +61,8 @@ Each layer is independently managed but interconnected, allowing elements in hig
 | Business    | 37       | [02-business-layer-report.md](./reports/02-business-layer-report.md)       |
 | Product     | 69       | [03-product-layer-report.md](./reports/03-product-layer-report.md)         |
 | Security    | 32       | [04-security-layer-report.md](./reports/04-security-layer-report.md)       |
-| Application | 200      | [05-application-layer-report.md](./reports/05-application-layer-report.md) |
-| Technology  | 41       | [06-technology-layer-report.md](./reports/06-technology-layer-report.md)   |
+| Application | 201      | [05-application-layer-report.md](./reports/05-application-layer-report.md) |
+| Technology  | 42       | [06-technology-layer-report.md](./reports/06-technology-layer-report.md)   |
 | API         | 490      | [07-api-layer-report.md](./reports/07-api-layer-report.md)                 |
 | Data Model  | 57       | [08-data-model-layer-report.md](./reports/08-data-model-layer-report.md)   |
 | Data Store  | 63       | [09-data-store-layer-report.md](./reports/09-data-store-layer-report.md)   |
@@ -73,4 +73,4 @@ Each layer is independently managed but interconnected, allowing elements in hig
 
 ---
 
-Generated: 2026-12-01T14:45:32.634Z | Model Version: 0.1.0
+Generated: 2026-12-01T17:56:29.507Z | Model Version: 0.1.0

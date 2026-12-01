@@ -34,6 +34,25 @@ except ImportError:
 _file_handler: logging.Handler | None = None
 _otlp_handler: Optional[logging.Handler] = None
 _handler_init_attempted = False
+# Where the log file goes; None means the logs/ folder beside the source
+_log_dir: Path | None = None
+
+
+def set_log_dir(log_dir: Path) -> None:
+    """
+    Write the log file to this folder instead of the logs/ folder beside the source.
+
+    A signed app bundle can't be written to, so the desktop entry point sets the
+    user's log folder. Call it before the first logger is created: the file
+    handler is made once and is shared by every logger.
+
+    Raises:
+        RuntimeError: A logger has already made the file handler
+    """
+    global _log_dir
+    if _handler_init_attempted:
+        raise RuntimeError("set_log_dir must be called before the first logger is created")
+    _log_dir = Path(log_dir)
 
 
 def _get_handler() -> logging.Handler:
@@ -63,8 +82,8 @@ def _get_handler() -> logging.Handler:
 
         log_level = getattr(logging, logging_config.log_level.value)
 
-        log_dir = Path(__file__).parent.parent / "logs"
-        log_dir.mkdir(exist_ok=True)
+        log_dir = _log_dir or Path(__file__).parent.parent / "logs"
+        log_dir.mkdir(parents=True, exist_ok=True)
 
         log_file = log_dir / "context_studio.log"
 
