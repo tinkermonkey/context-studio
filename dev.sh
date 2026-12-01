@@ -19,8 +19,13 @@
 #       .qa-instance/config.json, start both servers in the background on
 #       8000+N and 3100+N (default N: the first free of 10, 20, ...) and print
 #       the URLs. The main checkout's databases are only ever read.
-#   ./dev.sh --worktree --setup             only link the venv, .env and node_modules
-#                                           (enough for tests and the E2E harness)
+#   ./dev.sh --worktree --setup [--backend-only]
+#                                           only link the venv, .env and node_modules
+#                                           (enough for tests and the E2E harness).
+#                                           With no venv in the main checkout, builds it
+#                                           there once and links it; checks free disk
+#                                           before each install; --backend-only skips
+#                                           node_modules and npm ci
 #   ./dev.sh --worktree --restart-backend   re-migrate the copies, restart the back end
 #   ./dev.sh --worktree --stop              stop both servers, remove the database copies,
 #                                           config and logs; keep the links, so tests
@@ -67,6 +72,7 @@ usage() { awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' 
 migrate=false
 worktree=false
 from_workspace=false
+backend_only=false
 port_offset=""
 action=start
 while [[ $# -gt 0 ]]; do
@@ -77,6 +83,7 @@ while [[ $# -gt 0 ]]; do
     --port-offset) [[ $# -ge 2 ]] || fail "--port-offset needs a number"; port_offset="$2"; shift ;;
     --port-offset=*) port_offset="${1#*=}" ;;
     --setup) action=setup; worktree=true ;;
+    --backend-only) backend_only=true ;;
     --restart-backend) action=restart-backend; worktree=true ;;
     --stop) action=stop; worktree=true ;;
     --teardown) action=teardown; worktree=true ;;
@@ -86,6 +93,9 @@ while [[ $# -gt 0 ]]; do
   shift
 done
 
+if $backend_only && [[ "$action" != setup ]]; then
+  fail "--backend-only goes with --setup"
+fi
 if ! $worktree && { $from_workspace || [[ -n "$port_offset" ]]; }; then
   fail "--from-workspace and --port-offset need --worktree"
 fi
@@ -147,16 +157,40 @@ link_from_main() {
   fi
 }
 
+# Free disk space the installs need, in GB (a venv with the ML packages is about 5).
+MIN_FREE_GB_VENV=8
+MIN_FREE_GB_NODE=2
+
+# Stop before an install when the disk holding $1 has less than $2 GB free.
+require_free_disk() {
+  local dir="$1" need_gb="$2" free_kb
+  free_kb="$(df -Pk "$dir" | awk 'NR == 2 { print $4 }')"
+  if [[ -z "$free_kb" ]] || (( free_kb < need_gb * 1024 * 1024 )); then
+    fail "less than ${need_gb} GB free on the disk holding $dir; free some space, then run --setup again"
+  fi
+}
+
+# Build the main checkout's venv once; every worktree links it. A failed
+# install removes the partial venv, so the next run starts clean.
+build_main_venv() {
+  local main_venv="$MAIN/local-server/.venv"
+  require_free_disk "$MAIN" "$MIN_FREE_GB_VENV"
+  python3 -m venv "$main_venv"
+  if ! "$main_venv/bin/pip" install -q -r "$MAIN/local-server/requirements.txt" -r "$MAIN/local-server/requirements-dev.txt"; then
+    rm -rf "$main_venv"
+    fail "pip install failed; removed the partial venv in the main checkout"
+  fi
+}
+
 setup_links() {
   echo "==> Linking dependencies from the main checkout ($MAIN)"
   mkdir -p "$STATE_DIR"
 
-  if ! link_from_main local-server/.venv; then
-    echo "    local-server/.venv: none in the main checkout, creating one"
-    python3 -m venv "$SERVER_DIR/.venv"
-    record_link local-server/.venv
-    "$SERVER_DIR/.venv/bin/pip" install -q -r "$SERVER_DIR/requirements.txt" -r "$SERVER_DIR/requirements-dev.txt"
+  if [[ ! -e "$SERVER_DIR/.venv" && ! -e "$MAIN/local-server/.venv" ]]; then
+    echo "    local-server/.venv: none in the main checkout, building it there once"
+    build_main_venv
   fi
+  link_from_main local-server/.venv
   if [[ -L "$SERVER_DIR/.venv" ]]; then
     for req in requirements.txt requirements-dev.txt; do
       if ! cmp -s "$SERVER_DIR/$req" "$MAIN/local-server/$req"; then
@@ -170,7 +204,9 @@ setup_links() {
   # node_modules: a real folder of per-package links, so Vite's cache
   # (node_modules/.vite) is written in this worktree, not the main checkout.
   local nm="$UX_DIR/node_modules" main_nm="$MAIN/ux/node_modules" entry
-  if [[ -e "$nm" || -L "$nm" ]]; then
+  if $backend_only; then
+    echo "    ux/node_modules: skipped (--backend-only)"
+  elif [[ -e "$nm" || -L "$nm" ]]; then
     echo "    ux/node_modules: already present, kept$(is_recorded ux/node_modules && echo " (linked by an earlier run)")"
   elif [[ -d "$main_nm" ]] && cmp -s "$UX_DIR/package-lock.json" "$MAIN/ux/package-lock.json"; then
     mkdir "$nm"
@@ -181,6 +217,7 @@ setup_links() {
     echo "    ux/node_modules -> main checkout (per package)"
   else
     echo "    ux/node_modules: package-lock.json differs from the main checkout (or it has none), running npm ci"
+    require_free_disk "$UX_DIR" "$MIN_FREE_GB_NODE"
     record_link ux/node_modules
     (cd "$UX_DIR" && npm ci --no-audit --no-fund --loglevel=error)
   fi
@@ -462,7 +499,7 @@ if $worktree; then
     start|setup)
       # The tools setup_links falls back on when the main checkout has nothing to link.
       [[ -e "$SERVER_DIR/.venv" || -e "$MAIN/local-server/.venv" ]] || require_tools python3
-      if [[ ! -e "$UX_DIR/node_modules" ]] \
+      if ! $backend_only && [[ ! -e "$UX_DIR/node_modules" ]] \
         && ! { [[ -d "$MAIN/ux/node_modules" ]] && cmp -s "$UX_DIR/package-lock.json" "$MAIN/ux/package-lock.json"; }; then
         require_tools npm
       fi
