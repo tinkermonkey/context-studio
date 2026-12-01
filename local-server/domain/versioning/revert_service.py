@@ -522,6 +522,10 @@ class RevertService:
         problems = []
         for event in pending:  # the order the inverses run
             entity_type = self._normalize_entity_type(event.entity_type)
+            if entity_type in ("mapping", "mapping_rule"):
+                # Their identifiers are unique within a source taxonomy, not in the
+                # ontology's namespace: a mapping "c4" may sit beside a taxonomy "c4".
+                continue
             if event.operation == ChangeOperation.CREATE:
                 release(event.entity_id, entity_type)
                 continue
