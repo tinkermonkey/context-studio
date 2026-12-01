@@ -1,0 +1,82 @@
+- type: add
+  elementId: technology.technologyinterface.local-server-loopback-port
+  layerName: technology
+  after:
+    id: 93c619b1-4910-47e7-96a1-585b875a8918
+    path: technology.technologyinterface.local-server-loopback-port
+    spec_node_id: technology.technologyinterface
+    type: technologyinterface
+    layer_id: technology
+    name: Local Server Loopback Port
+    description: "The server's listening endpoint: 127.0.0.1 and ::1 (IPV6_V6ONLY) on one port, 8765 in the desktop app and 8000 in dev, a free port the OS picks when that one is taken. The server binds its own sockets, so the port it announces is the port it holds. Never a LAN or wildcard address."
+    attributes:
+      protocol: http
+      documentation: 'Announced once listening as one stdout line, CS_READY {"port": N}, and written to runtime.json in the data folder (URL, MCP URL, pid; no token), removed on exit. If ::1 cannot be bound the server logs that and serves IPv4 only. --exit-on-stdin-eof stops the server when stdin closes.'
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/desktop_entry.py
+          symbol: bind_loopback
+    metadata:
+      created_at: 2026-12-01T18:27:44.531Z
+      updated_at: 2026-12-01T18:27:44.531Z
+      version: 1
+  timestamp: 2026-12-01T18:27:44.551Z
+  sequenceNumber: 0
+- type: update
+  elementId: application.applicationprocess.local-server-start-up
+  layerName: application
+  before:
+    id: 0b08db42-2db8-4cb4-8b57-4ca0019666a0
+    path: application.applicationprocess.local-server-start-up
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Local Server Start-Up
+    description: "Desktop start-up (desktop_entry.py, run by the shell as python -I -B desktop_entry.py --data-dir D --log-dir L --model-dir M): sets SSL_CERT_FILE to certifi's bundle unless set, makes the data and log folders (0700), writes config.json with every database in the data folder on first run (0600) and points embedding.model_path at the bundled model each run, sets the log folder, upgrades local.db and operations.db to head (backing an existing one up first), then imports the app and serves it. serve() is the seam for the loopback sockets, the ready line and runtime.json (#1719)."
+    attributes: &a1
+      documentation: "Steps: configure_tls; make_folders; chdir to the data folder and set CONFIG_PATH; prepare_config; set_log_dir; upgrade_databases; import app; serve. Result: the server listening with nothing written inside its own folder."
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/desktop_entry.py
+          symbol: main
+    metadata: &a3
+      created_at: 2026-12-01T17:50:17.566Z
+      updated_at: 2026-12-01T17:50:17.566Z
+      version: 1
+  after:
+    id: 0b08db42-2db8-4cb4-8b57-4ca0019666a0
+    path: application.applicationprocess.local-server-start-up
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Local Server Start-Up
+    description: "Desktop start-up (desktop_entry.py, run by the shell as python -I -B desktop_entry.py --data-dir D --log-dir L --model-dir M [--exit-on-stdin-eof]): sets SSL_CERT_FILE to certifi's bundle unless set, makes the data and log folders (0700), writes config.json with every database in the data folder on first run (0600) and points embedding.model_path at the bundled model each run, sets the log folder, upgrades local.db and operations.db to head (backing an existing one up first), then imports the app and serves it. serve() binds 127.0.0.1 and ::1 itself (server.port, else 8765; a free port when taken), passes the sockets to uvicorn, writes runtime.json and prints CS_READY once listening, and stops when stdin closes if asked."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-01T18:27:49.220Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: technology.systemsoftware.uvicorn::provides::technology.technologyinterface.local-server-loopback-port
+  layerName: technology
+  after:
+    source: technology.systemsoftware.uvicorn
+    target: technology.technologyinterface.local-server-loopback-port
+    predicate: provides
+    layer: technology
+    category: structural
+  timestamp: 2026-12-01T18:27:49.537Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: technology.node.local-workstation::composes::technology.technologyinterface.local-server-loopback-port
+  layerName: technology
+  after:
+    source: technology.node.local-workstation
+    target: technology.technologyinterface.local-server-loopback-port
+    predicate: composes
+    layer: technology
+    category: structural
+  timestamp: 2026-12-01T18:27:53.079Z
+  sequenceNumber: 3

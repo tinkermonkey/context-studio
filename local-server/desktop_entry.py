@@ -12,8 +12,10 @@ Before the server starts it:
 - upgrades local.db and operations.db to the current schema, copying an existing one first;
 - points the embedding model at M, a model folder in the app bundle, with the hub offline.
 
-The server's host, port and readiness are what serve() does; #1719 changes it to bind
-its own sockets, print the ready line and write runtime.json.
+Then serve() binds 127.0.0.1 and ::1 itself (port 8765 unless config.json sets server.port,
+another free port if that one is taken), prints `CS_READY {"port": N}` once the server is
+listening, writes runtime.json in the data folder, and with --exit-on-stdin-eof stops when
+stdin closes.
 
 Imports of the server's own modules are inside functions: the environment (CONFIG_PATH,
 SSL_CERT_FILE) and the log folder must be set before they load, and -I leaves this
@@ -21,9 +23,13 @@ file's folder off sys.path.
 """
 
 import argparse
+import errno
 import json
+import logging
 import os
+import socket
 import sys
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Optional, Sequence
@@ -32,19 +38,30 @@ if TYPE_CHECKING:
     from fastapi import FastAPI
 
 SERVER_DIR = Path(__file__).resolve().parent
+DESKTOP_DEFAULT_PORT = 8765
+RUNTIME_FILE_NAME = "runtime.json"
+IPV4_LOOPBACK = "127.0.0.1"
+IPV6_LOOPBACK = "::1"
+
+logger = logging.getLogger("desktop_entry")
 
 
 @dataclass(frozen=True)
 class DesktopPaths:
-    """The folders the desktop shell gives the server."""
+    """What the desktop shell gives the server: its folders, and whether to follow its stdin."""
 
     data_dir: Path
     log_dir: Path
     model_dir: Optional[Path] = None
+    exit_on_stdin_eof: bool = False
 
     @property
     def config_path(self) -> Path:
         return self.data_dir / "config.json"
+
+    @property
+    def runtime_path(self) -> Path:
+        return self.data_dir / RUNTIME_FILE_NAME
 
 
 def parse_args(argv: Optional[Sequence[str]] = None) -> DesktopPaths:
@@ -59,6 +76,11 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> DesktopPaths:
         type=Path,
         help="folder with the sentence-transformer model; loaded from disk, never downloaded",
     )
+    parser.add_argument(
+        "--exit-on-stdin-eof",
+        action="store_true",
+        help="stop the server when stdin closes, so a crashed desktop shell leaves no orphan",
+    )
     args = parser.parse_args(argv)
     if args.model_dir is not None and not args.model_dir.expanduser().is_dir():
         # A broken bundle: say so now, not as an embedding error later
@@ -67,6 +89,7 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> DesktopPaths:
         data_dir=args.data_dir.expanduser().resolve(),
         log_dir=args.log_dir.expanduser().resolve(),
         model_dir=args.model_dir.expanduser().resolve() if args.model_dir else None,
+        exit_on_stdin_eof=args.exit_on_stdin_eof,
     )
 
 
@@ -175,17 +198,130 @@ def prepare(paths: DesktopPaths) -> None:
     upgrade_databases()
 
 
-def serve(app: "FastAPI", host: str, port: int) -> None:
+def bind_loopback_socket(address: str, port: int) -> socket.socket:
     """
-    Run the server until it is stopped.
+    Bind a TCP socket on one loopback address.
 
-    This is the seam #1719 changes: it binds the server's own sockets (127.0.0.1
-    and ::1, with a port fallback) and passes them to run(sockets=...), announces
-    readiness once the server is listening, and stops the server when stdin closes.
+    A ::1 socket accepts IPv6 only (IPV6_V6ONLY), so it never shares a port with
+    the 127.0.0.1 socket. SO_REUSEADDR lets a restart bind while the old
+    connections are in TIME_WAIT, as uvicorn does for the sockets it binds.
+    """
+    family = socket.AF_INET6 if ":" in address else socket.AF_INET
+    sock = socket.socket(family, socket.SOCK_STREAM)
+    try:
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        if family == socket.AF_INET6:
+            sock.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 1)
+        sock.bind((address, port))
+        sock.set_inheritable(True)
+    except OSError:
+        sock.close()
+        raise
+    return sock
+
+
+def bind_loopback(preferred_port: int) -> tuple[list[socket.socket], int]:
+    """
+    Bind 127.0.0.1 and ::1 on one port, and return the sockets and that port.
+
+    The server binds the sockets itself, so the port it announces is the port it
+    holds: no pick-then-bind race. If preferred_port is in use, the OS picks a
+    free one. ::1 is best effort: when it cannot be bound (no IPv6 on this
+    machine, or the port is taken there) this is logged and only IPv4 is served.
+    Never a LAN or wildcard address.
+    """
+    try:
+        ipv4 = bind_loopback_socket(IPV4_LOOPBACK, preferred_port)
+    except OSError as error:
+        if error.errno != errno.EADDRINUSE:
+            raise
+        logger.warning("Port %s is in use; taking a free port instead", preferred_port)
+        ipv4 = bind_loopback_socket(IPV4_LOOPBACK, 0)
+    port = int(ipv4.getsockname()[1])
+    sockets = [ipv4]
+    try:
+        sockets.append(bind_loopback_socket(IPV6_LOOPBACK, port))
+    except OSError as error:
+        logger.warning(
+            "Could not bind %s port %s (%s); serving IPv4 only", IPV6_LOOPBACK, port, error
+        )
+    return sockets, port
+
+
+def write_runtime_file(path: Path, port: int) -> None:
+    """
+    Tell other local programs where the server is: its URL, MCP URL and pid.
+
+    For MCP clients, when the preferred port was taken. The MCP token is not in it.
+    Written whole and renamed into place, so a reader never sees half a file.
+    """
+    base_url = f"http://{IPV4_LOOPBACK}:{port}"
+    content = {"url": base_url, "mcp_url": f"{base_url}/mcp", "port": port, "pid": os.getpid()}
+    temporary = path.with_name(path.name + ".tmp")
+    descriptor = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(descriptor, "w") as runtime_file:
+        json.dump(content, runtime_file, indent=2)
+        runtime_file.write("\n")
+    os.replace(temporary, path)
+
+
+def announce_when_listening(
+    server: Any, port: int, runtime_path: Path, finished: threading.Event
+) -> None:
+    """
+    Once the server is listening, write runtime.json and print the ready line.
+
+    runtime.json comes first, so a client that reads the ready line finds it.
+    Gives up quietly when the server stops without ever listening (a failed start-up).
+    """
+    while not server.started:
+        if finished.wait(0.05):
+            return
+    write_runtime_file(runtime_path, port)
+    print(f"CS_READY {json.dumps({'port': port})}", flush=True)
+
+
+def stop_when_stdin_closes(server: Any) -> None:
+    """Ask the server to shut down gracefully once stdin reaches end of file."""
+    try:
+        while sys.stdin.buffer.read(4096):
+            pass
+    except (OSError, ValueError):
+        pass  # a closed or broken stdin is as good as end of file
+    logger.info("stdin closed; shutting down")
+    server.should_exit = True
+
+
+def serve(
+    app: "FastAPI", preferred_port: int, runtime_path: Path, exit_on_stdin_eof: bool = False
+) -> None:
+    """
+    Run the server on 127.0.0.1 and ::1 until it is stopped.
+
+    The port is preferred_port, or a free one when that is taken; the app learns it
+    as app.state.bound_port. Once the server listens, it writes runtime.json and
+    prints `CS_READY {"port": N}`. runtime.json is removed when the server stops.
+    With exit_on_stdin_eof the server also stops when stdin closes.
     """
     import uvicorn
 
-    uvicorn.Server(uvicorn.Config(app, host=host, port=port, lifespan="on")).run()
+    sockets, port = bind_loopback(preferred_port)
+    app.state.bound_port = port
+    runtime_path.unlink(missing_ok=True)  # a crashed run's file must not outlive it
+    server = uvicorn.Server(uvicorn.Config(app, lifespan="on"))
+    finished = threading.Event()
+    threading.Thread(
+        target=announce_when_listening, args=(server, port, runtime_path, finished), daemon=True
+    ).start()
+    if exit_on_stdin_eof:
+        threading.Thread(target=stop_when_stdin_closes, args=(server,), daemon=True).start()
+    try:
+        server.run(sockets=sockets)
+    finally:
+        finished.set()
+        runtime_path.unlink(missing_ok=True)
+        for sock in sockets:
+            sock.close()
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
@@ -194,11 +330,18 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     sys.path.insert(0, str(SERVER_DIR))  # -I leaves this file's folder off sys.path
     prepare(paths)
 
+    from adapters.mcp.server import is_loopback_host
     from app import app
     from config import get_settings
 
     server = get_settings().server
-    serve(app, server.host, server.port)
+    if not is_loopback_host(server.host):
+        logger.warning(
+            "server.host %r is ignored: the desktop server binds loopback only", server.host
+        )
+    # The desktop's own port unless config.json sets one (8000 is only dev's schema default)
+    port = server.port if "port" in server.model_fields_set else DESKTOP_DEFAULT_PORT
+    serve(app, port, paths.runtime_path, paths.exit_on_stdin_eof)
     return 0
 
 

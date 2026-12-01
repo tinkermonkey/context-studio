@@ -21,6 +21,7 @@ import re
 from contextlib import AsyncExitStack
 from dataclasses import dataclass
 from typing import Any, Iterable, Optional, Sequence
+from urllib.parse import urlsplit
 
 from mcp import types
 from mcp.server.lowlevel import Server
@@ -276,6 +277,28 @@ def mcp_url(host: str, port: int) -> str:
     return f"http://{host}:{port}/mcp"
 
 
+def ui_base_url_on_port(
+    ui_base_url: Optional[str], configured_port: int, bound_port: int
+) -> Optional[str]:
+    """
+    ui_base_url with the bound port in place of server.port, when it names this
+    server (a loopback host on server.port): the server was given another port
+    because server.port was taken, and serves the UI itself. Any other URL
+    (a dev UI on another port, a remote host) is returned as it is.
+    """
+    if not ui_base_url or bound_port == configured_port:
+        return ui_base_url
+    parts = urlsplit(ui_base_url)
+    try:
+        port = parts.port
+    except ValueError:
+        return ui_base_url
+    if port != configured_port or not parts.hostname or not is_loopback_host(parts.hostname):
+        return ui_base_url
+    host = f"[{parts.hostname}]" if ":" in parts.hostname else parts.hostname
+    return parts._replace(netloc=f"{host}:{bound_port}").geturl()
+
+
 def loopback_security(ui_origins: Sequence[str] = ()) -> TransportSecuritySettings:
     """
     DNS-rebinding protection: accept only loopback Host headers, and Origin
@@ -360,11 +383,13 @@ async def start_mcp_server(
     endpoint refuses every request without one in any case.
     """
     settings = config_manager.get_settings()
+    # The desktop entry binds another port when server.port is taken, and says so on state
+    port = getattr(state, "bound_port", settings.server.port)
     auth_token = config_manager.ensure_mcp_auth_token()
     server = build_mcp_server(
         tools,
         ontology,
-        EntityLinks(settings.server.ui_base_url),
+        EntityLinks(ui_base_url_on_port(settings.server.ui_base_url, settings.server.port, port)),
         bundles,
         write_tools=write_tools if auth_token else (),
         sssom=sssom,
@@ -374,7 +399,7 @@ async def start_mcp_server(
     endpoint.auth_token = auth_token
     endpoint.session_manager = session_manager
     connection = McpConnection(
-        url=mcp_url(settings.server.host, settings.server.port),
+        url=mcp_url(settings.server.host, port),
         auth_token=auth_token,
         ui_origins=settings.server.ui_origins(),
     )
