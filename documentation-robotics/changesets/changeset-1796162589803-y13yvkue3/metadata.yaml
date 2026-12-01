@@ -1,0 +1,20 @@
+id: changeset-1796162589803-y13yvkue3
+name: dev-builds-own-identity
+description: |-
+  Debug builds of the desktop shell use their own bundle identifier (`com.tinkermonkey.contextstudio.dev`), so their app-data, log and cache folders and single-instance lock are separate from the release app's.
+
+  **In scope:** `application.applicationcomponent.desktop-shell` description.
+
+  **Done when:** the description names both identifiers.
+created: 2026-12-01T22:03:09.814Z
+modified: 2026-12-01T22:06:18.375Z
+status: committed
+baseSnapshot: v2:sha256:5187af8eb4c17ebbe21cf8eb4ea11e0d6f0899b69a93fc1e631a699d596a706b
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 0
+  modifications: 1
+  deletions: 0
+lastSequence: 0

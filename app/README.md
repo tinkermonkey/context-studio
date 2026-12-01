@@ -35,7 +35,16 @@ cd app && npm ci               # the Tauri CLI
 cd src-tauri && cargo run      # or: npm run tauri dev
 ```
 
-Data and logs go to the usual app folders (`~/Library/Application Support/com.tinkermonkey.contextstudio`, `~/Library/Logs/com.tinkermonkey.contextstudio`), not to the dev server's folders.
+## Which folders each build uses
+
+A debug build is a different app from the release build, so a dev run never reads or writes the installed app's workspace.
+
+| Build | Bundle identifier | Data | Logs |
+|---|---|---|---|
+| Release (`tauri build`) | `com.tinkermonkey.contextstudio` | `~/Library/Application Support/com.tinkermonkey.contextstudio` | `~/Library/Logs/com.tinkermonkey.contextstudio` |
+| Debug (`cargo run`, `tauri dev`, `tauri build --debug`) | `com.tinkermonkey.contextstudio.dev` | `~/Library/Application Support/com.tinkermonkey.contextstudio.dev` | `~/Library/Logs/com.tinkermonkey.contextstudio.dev` |
+
+The identifier also names the caches and the single-instance lock, so the two apps run side by side. A debug build is called "Context Studio Dev". `build.rs` merges `src-tauri/dev-identity.conf.json` into the configuration of every debug build (unless `TAURI_CONFIG` is already set). `src-tauri/src/identity.rs` fails the shell's start, and `cargo test` (run in CI), if a debug build has the release identifier or its folders, or a release build does not. `./dev.sh` and the QA instances are not the shell: they use `local-server/` and their own copies.
 
 ## Check it
 
