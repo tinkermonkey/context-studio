@@ -925,7 +925,7 @@ SuggestField in the taxonomy, scheme, class, property and create drawers: run a 
 
 **Type**: `feature`
 
-A Tauri desktop build of Context Studio that starts the local server and opens the UI without ./dev.sh. Planned for the next few weeks; /app holds only the starter.
+A Tauri desktop build of Context Studio that starts the local server and opens the UI without ./dev.sh. The shell in /app/src-tauri is built (#1723); the payload build that bundles Python, the UI and the model is still to come (#1722).
 
 #### Attributes
 
@@ -2440,4 +2440,4 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 ---
 
-Generated: 2026-12-01T14:45:32.634Z | Model Version: 0.1.0
+Generated: 2026-12-01T21:26:34.407Z | Model Version: 0.1.0

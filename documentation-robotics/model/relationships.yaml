@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-01T20:54:02.931Z
+# Last updated: 2026-12-01T21:26:34.226Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -17867,4 +17867,14 @@
   predicate: serves
   layer: technology
   targetLayer: application
+  category: structural
+- source: application.applicationcomponent.desktop-shell
+  target: application.applicationprocess.local-server-lifecycle
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationprocess.local-server-lifecycle
+  target: application.applicationprocess.local-server-start-up
+  predicate: flows-to
+  layer: application
   category: structural

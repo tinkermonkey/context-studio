@@ -16,8 +16,8 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 202   |
-| Intra-Layer Relationships | 439   |
+| Elements                  | 204   |
+| Intra-Layer Relationships | 441   |
 | Inter-Layer Relationships | 474   |
 | Inbound Relationships     | 246   |
 | Outbound Relationships    | 228   |
@@ -47,6 +47,7 @@ Application components, services, and interactions.
 | `application.applicationcomponent.database-manager`                         | `applicationcomponent`     | 1             |
 | `application.applicationcomponent.dbpedia-reference-source`                 | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.decision-model-registry`                  | `applicationcomponent`     | 4             |
+| `application.applicationcomponent.desktop-shell`                            | `applicationcomponent`     | 1             |
 | `application.applicationcomponent.dr-claims-importer`                       | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.dr-decisions-exporter`                    | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.dr-predicate-rules`                       | `applicationcomponent`     | 3             |
@@ -151,7 +152,8 @@ Application components, services, and interactions.
 | `application.applicationprocess.claim-triage-pipeline`                      | `applicationprocess`       | 8             |
 | `application.applicationprocess.find-then-type-individual-extraction`       | `applicationprocess`       | 3             |
 | `application.applicationprocess.individual-extraction-pipeline`             | `applicationprocess`       | 6             |
-| `application.applicationprocess.local-server-start-up`                      | `applicationprocess`       | 2             |
+| `application.applicationprocess.local-server-lifecycle`                     | `applicationprocess`       | 2             |
+| `application.applicationprocess.local-server-start-up`                      | `applicationprocess`       | 3             |
 | `application.applicationprocess.no-op-pipeline`                             | `applicationprocess`       | 3             |
 | `application.applicationprocess.notes-to-claims-pipeline`                   | `applicationprocess`       | 7             |
 | `application.applicationprocess.open-individual-extraction`                 | `applicationprocess`       | 8             |
@@ -1085,6 +1087,27 @@ The configured decision-model instances by name (implements the DecisionModels p
 | intra-layer | `application.applicationcomponent.llm-decision-model`            | `uses`     | outbound  |
 | intra-layer | `application.applicationcomponent.workers-ai-decision-model`     | `uses`     | outbound  |
 | intra-layer | `application.applicationcomponent.pipeline-orchestrator-factory` | `uses`     | inbound   |
+
+### Desktop Shell {#desktop-shell}
+
+**ID**: `application.applicationcomponent.desktop-shell`
+
+**Type**: `applicationcomponent`
+
+The Tauri v2 desktop shell (app/src-tauri, bundle id com.tinkermonkey.contextstudio). It finds its payload (the bundle's payload/ folder; in a debug build the checkout), starts the local server with stdin piped, shows a bundled splash page, and navigates its window to http://127.0.0.1:&lt;port&gt;/ once the server is healthy, so the UI and API are the same origin. When the server will not start or stops, it shows the splash page again with the reason, the log folder and a Restart button; it never restarts the server by itself. Quitting closes the server's stdin and kills it after 10 s. tauri-plugin-single-instance focuses the running window on a second launch.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                  |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| documentation | Modules: payload (where the interpreter, server, UI and model are), ready (the CS_READY line), health (poll /api/v1/admin/health, 120 s), server (spawn, stop, leftover server.pid), lib (Tauri wiring, timings in startup-timings.log). Seam for the payload build (#1722): app/payload/\{python/bin/python3, server/desktop_entry.py, ui/, model/\}. |
+| type          | internal                                                                                                                                                                                                                                                                                                                                               |
+
+#### Relationships
+
+| Type        | Related Element                                         | Predicate     | Direction |
+| ----------- | ------------------------------------------------------- | ------------- | --------- |
+| intra-layer | `application.applicationprocess.local-server-lifecycle` | `assigned-to` | outbound  |
 
 ### DR Claims Importer {#dr-claims-importer}
 
@@ -2799,7 +2822,7 @@ Enriches schema-node definitions in the background and proposes them.
 
 **Type**: `applicationfunction`
 
-scripts/check_domain_imports.py: fails when domain/ imports infrastructure, imports another context's private names or modules, or constructs another context's application service.
+scripts/check_domain_imports.py: fails when domain/ imports infrastructure, imports another context's private names or modules, or constructs another context's application service; and when any import sits below the top of a module in domain/, adapters/, utils/, app.py or config.py without being a named deferral in DEFERRED_IMPORTS (heavy packages kept off the start-up path, #1721).
 
 #### Relationships
 
@@ -3389,6 +3412,27 @@ Default individual-extraction orchestration: mentions, typing against the taxono
 | intra-layer | `application.applicationservice.llmprovider`                | `serves`      | inbound   |
 | intra-layer | `application.applicationservice.pipeline-run-status-writer` | `serves`      | inbound   |
 
+### Local Server Lifecycle {#local-server-lifecycle}
+
+**ID**: `application.applicationprocess.local-server-lifecycle`
+
+**Type**: `applicationprocess`
+
+What the desktop shell does with the server process, in order: stop a leftover server named in server.pid (only if its command line has desktop_entry.py); spawn python -I -B desktop_entry.py with --data-dir, --log-dir, --ui-dir, optional --model-dir and --exit-on-stdin-eof, stdin and stdout piped, stderr to server-stderr.log; read the CS_READY line; poll /api/v1/admin/health for up to 120 s; navigate the window to http://127.0.0.1:&lt;port&gt;/. A server that exits or never gets healthy leads to the error page; Restart repeats the sequence. On quit the shell closes stdin, waits up to 10 s, then kills. kill -9 of the shell closes stdin, so the server stops by itself.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                 |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | Trigger: the app launches or the user presses Restart. Result: the window shows the UI, or the error page with the log folder. Timings per phase are appended to startup-timings.log. |
+
+#### Relationships
+
+| Type        | Related Element                                        | Predicate     | Direction |
+| ----------- | ------------------------------------------------------ | ------------- | --------- |
+| intra-layer | `application.applicationcomponent.desktop-shell`       | `assigned-to` | inbound   |
+| intra-layer | `application.applicationprocess.local-server-start-up` | `flows-to`    | outbound  |
+
 ### Local Server Start-Up {#local-server-start-up}
 
 **ID**: `application.applicationprocess.local-server-start-up`
@@ -3408,6 +3452,7 @@ Desktop start-up (desktop_entry.py, run by the shell as python -I -B desktop_ent
 | Type        | Related Element                                                      | Predicate     | Direction |
 | ----------- | -------------------------------------------------------------------- | ------------- | --------- |
 | intra-layer | `application.applicationcollaboration.hexagonal-port-adapter-wiring` | `assigned-to` | inbound   |
+| intra-layer | `application.applicationprocess.local-server-lifecycle`              | `flows-to`    | inbound   |
 | intra-layer | `application.applicationprocess.alembic-migration-runner`            | `flows-to`    | outbound  |
 
 ### No-Op Pipeline {#no-op-pipeline}
@@ -5713,4 +5758,4 @@ Hexagonal port: describes the workspace and the viewed page to the chat model.
 
 ---
 
-Generated: 2026-12-01T20:54:02.990Z | Model Version: 0.1.0
+Generated: 2026-12-01T21:26:34.407Z | Model Version: 0.1.0

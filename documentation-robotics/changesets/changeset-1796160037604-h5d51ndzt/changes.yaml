@@ -1,0 +1,106 @@
+- type: add
+  elementId: application.applicationcomponent.desktop-shell
+  layerName: application
+  after:
+    id: 189930e9-e596-4b9a-bc73-8aa02c740595
+    path: application.applicationcomponent.desktop-shell
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Desktop Shell
+    description: The Tauri v2 desktop shell (app/src-tauri, bundle id com.tinkermonkey.contextstudio). It finds its payload (the bundle's payload/ folder; in a debug build the checkout), starts the local server with stdin piped, shows a bundled splash page, and navigates its window to http://127.0.0.1:<port>/ once the server is healthy, so the UI and API are the same origin. When the server will not start or stops, it shows the splash page again with the reason, the log folder and a Restart button; it never restarts the server by itself. Quitting closes the server's stdin and kills it after 10 s. tauri-plugin-single-instance focuses the running window on a second launch.
+    attributes:
+      type: internal
+      documentation: "Modules: payload (where the interpreter, server, UI and model are), ready (the CS_READY line), health (poll /api/v1/admin/health, 120 s), server (spawn, stop, leftover server.pid), lib (Tauri wiring, timings in startup-timings.log). Seam for the payload build (#1722): app/payload/{python/bin/python3, server/desktop_entry.py, ui/, model/}."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: app/src-tauri/src/lib.rs
+          symbol: run
+    metadata:
+      created_at: 2026-12-01T21:20:45.229Z
+      updated_at: 2026-12-01T21:20:45.229Z
+      version: 1
+  timestamp: 2026-12-01T21:20:45.255Z
+  sequenceNumber: 0
+- type: add
+  elementId: application.applicationprocess.local-server-lifecycle
+  layerName: application
+  after:
+    id: eb7d15e0-f3df-473c-b986-7b6bff37ac1f
+    path: application.applicationprocess.local-server-lifecycle
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Local Server Lifecycle
+    description: "What the desktop shell does with the server process, in order: stop a leftover server named in server.pid (only if its command line has desktop_entry.py); spawn python -I -B desktop_entry.py with --data-dir, --log-dir, --ui-dir, optional --model-dir and --exit-on-stdin-eof, stdin and stdout piped, stderr to server-stderr.log; read the CS_READY line; poll /api/v1/admin/health for up to 120 s; navigate the window to http://127.0.0.1:<port>/. A server that exits or never gets healthy leads to the error page; Restart repeats the sequence. On quit the shell closes stdin, waits up to 10 s, then kills. kill -9 of the shell closes stdin, so the server stops by itself."
+    attributes:
+      documentation: "Trigger: the app launches or the user presses Restart. Result: the window shows the UI, or the error page with the log folder. Timings per phase are appended to startup-timings.log."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: app/src-tauri/src/lib.rs
+          symbol: start_server
+    metadata:
+      created_at: 2026-12-01T21:20:45.229Z
+      updated_at: 2026-12-01T21:20:45.229Z
+      version: 1
+  timestamp: 2026-12-01T21:20:45.255Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: application.applicationcomponent.desktop-shell::assigned-to::application.applicationprocess.local-server-lifecycle
+  layerName: application
+  after:
+    source: application.applicationcomponent.desktop-shell
+    target: application.applicationprocess.local-server-lifecycle
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T21:20:45.255Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: application.applicationprocess.local-server-lifecycle::flows-to::application.applicationprocess.local-server-start-up
+  layerName: application
+  after:
+    source: application.applicationprocess.local-server-lifecycle
+    target: application.applicationprocess.local-server-start-up
+    predicate: flows-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T21:20:45.255Z
+  sequenceNumber: 3
+- type: update
+  elementId: product.feature.installable-desktop-app
+  layerName: product
+  before:
+    id: 9826ccdf-3109-4bb2-8968-338a63540270
+    path: product.feature.installable-desktop-app
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Installable Desktop App
+    description: A Tauri desktop build of Context Studio that starts the local server and opens the UI without ./dev.sh. Planned for the next few weeks; /app holds only the starter.
+    attributes: &a1
+      priority: high
+      status: planned
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: app/README.md
+    metadata: &a3
+      created_at: 2026-11-19T16:21:41.308Z
+      updated_at: 2026-11-19T16:21:41.308Z
+      version: 1
+  after:
+    id: 9826ccdf-3109-4bb2-8968-338a63540270
+    path: product.feature.installable-desktop-app
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Installable Desktop App
+    description: A Tauri desktop build of Context Studio that starts the local server and opens the UI without ./dev.sh. The shell in /app/src-tauri is built (#1723); the payload build that bundles Python, the UI and the model is still to come (#1722).
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-01T21:20:45.818Z
+  sequenceNumber: 4

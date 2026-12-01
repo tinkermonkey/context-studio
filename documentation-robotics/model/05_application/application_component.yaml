@@ -1499,3 +1499,23 @@ application.applicationcomponent.ui-static-route:
     created_at: 2026-12-01T18:42:29.523Z
     updated_at: 2026-12-01T18:42:29.523Z
     version: 1
+application.applicationcomponent.desktop-shell:
+  id: 189930e9-e596-4b9a-bc73-8aa02c740595
+  path: application.applicationcomponent.desktop-shell
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Desktop Shell
+  description: The Tauri v2 desktop shell (app/src-tauri, bundle id com.tinkermonkey.contextstudio). It finds its payload (the bundle's payload/ folder; in a debug build the checkout), starts the local server with stdin piped, shows a bundled splash page, and navigates its window to http://127.0.0.1:<port>/ once the server is healthy, so the UI and API are the same origin. When the server will not start or stops, it shows the splash page again with the reason, the log folder and a Restart button; it never restarts the server by itself. Quitting closes the server's stdin and kills it after 10 s. tauri-plugin-single-instance focuses the running window on a second launch.
+  attributes:
+    type: internal
+    documentation: "Modules: payload (where the interpreter, server, UI and model are), ready (the CS_READY line), health (poll /api/v1/admin/health, 120 s), server (spawn, stop, leftover server.pid), lib (Tauri wiring, timings in startup-timings.log). Seam for the payload build (#1722): app/payload/{python/bin/python3, server/desktop_entry.py, ui/, model/}."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: app/src-tauri/src/lib.rs
+        symbol: run
+  metadata:
+    created_at: 2026-12-01T21:20:45.229Z
+    updated_at: 2026-12-01T21:20:45.229Z
+    version: 1
