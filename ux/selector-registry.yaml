@@ -4470,3 +4470,11 @@ selectors:
   - selector: review-split-cancel
     component: src/components/proposals/review/SplitElement.tsx
     description: Cancel - closes the split form and resets the parts
+
+  # ── Auto-added by `validate-selectors --write` — review the TODO descriptions ──
+  - selector: "operation-mapping-in-use-*"
+    component: "src/components/proposals/review/RowFlags.tsx"
+    description: "Chip on a review row: how many mapping rules name what the operation removes"
+  - selector: "review-mapping-in-use-callout"
+    component: "src/components/proposals/review/ReviewInspector.tsx"
+    description: "Callout on an operation that mapping rules name: the rules and the order to fix them in"

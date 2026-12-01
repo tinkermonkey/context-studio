@@ -3,7 +3,8 @@ FastAPI routes for reading mappings between taxonomies (#1754).
 
 GET /api/mappings lists them (from or to one taxonomy with ?taxonomy_id=), and
 GET /api/mappings/{id} shows one with its rules; see
-`adapters.serialization.mapping_views`. Mappings change only through change
+`adapters.serialization.mapping_views`. GET /api/mappings/{id}/check reports what is
+wrong with one (#1753). Mappings change only through change
 proposals (kinds mapping and mapping_rule, POST /api/proposals).
 """
 
@@ -14,10 +15,12 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from adapters.serialization.mapping_views import mapping_summary, mapping_view
 from adapters.web.dependencies import get_mapping_service
 from adapters.web.schemas.mappings import (
+    MappingCheckResponse,
     MappingListResponse,
     MappingResponse,
     MappingSummaryResponse,
 )
+from domain.mapping.exceptions import MappingNotFoundError
 from domain.mapping.services import MappingService
 from domain.mapping.value_objects import RuleKind
 from utils.async_executor import run_sync_in_executor
@@ -63,3 +66,29 @@ async def get_mapping(
 ) -> MappingResponse:
     """A mapping with its settings and rules, each entity named by id and title."""
     return await run_sync_in_executor(_get, service, mapping_id, kind)
+
+
+def _check(service: MappingService, mapping_id: str) -> MappingCheckResponse:
+    try:
+        return MappingCheckResponse.from_domain(service.check_mapping(mapping_id))
+    except MappingNotFoundError:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Mapping not found")
+
+
+@router.get(
+    "/{mapping_id}/check",
+    response_model=MappingCheckResponse,
+    responses={404: {"description": "No mapping with this id"}},
+)
+async def check_mapping(
+    mapping_id: str,
+    service: MappingService = Depends(get_mapping_service),
+) -> MappingCheckResponse:
+    """
+    What is wrong with a mapping that proposals didn't catch (a first import, a direct
+    write): rules naming something that is gone or in the wrong taxonomy, guard values the
+    attribute no longer allows, and element rules an earlier unguarded rule for the same
+    class makes unreachable (first match wins). Whether a rule ever fires on real models
+    is not checked here: only an engine that runs the mapping can say.
+    """
+    return await run_sync_in_executor(_check, service, mapping_id)

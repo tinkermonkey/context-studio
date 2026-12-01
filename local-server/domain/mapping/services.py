@@ -10,9 +10,10 @@ undoes them like any other change.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, Iterable
+from typing import TYPE_CHECKING, Any, Collection, Iterable
 from uuid import uuid4
 
+from domain.mapping.check import MappingCheck, MappingProblem, ProblemKind
 from domain.mapping.entities import Mapping, MappingRule
 from domain.mapping.events import (
     MappingCreated,
@@ -23,6 +24,7 @@ from domain.mapping.events import (
     MappingUpdated,
 )
 from domain.mapping.exceptions import InvalidMappingRuleError, MappingNotFoundError
+from domain.mapping.in_use import MappingUse
 from domain.mapping.rules import check_params, check_settings
 from domain.mapping.value_objects import Curation, EntityKind, RuleKind, RuleReference, Side
 from domain.ontology.snapshots import entity_snapshot
@@ -94,7 +96,18 @@ class MappingService:
         taxonomy, and per guard value its attribute doesn't allow. A "$name"
         reference (an entity the same proposal creates) is skipped.
         """
-        problems: list[str] = []
+        return [
+            message
+            for _, _, message in self._reference_issues(
+                source_taxonomy_id, target_taxonomy_id, refs
+            )
+        ]
+
+    def _reference_issues(
+        self, source_taxonomy_id: str, target_taxonomy_id: str, refs: Iterable[RuleReference]
+    ) -> list[tuple[ProblemKind, RuleReference, str]]:
+        """`reference_problems` with what kind of problem each is and the reference it is in."""
+        problems: list[tuple[ProblemKind, RuleReference, str]] = []
         for ref in refs:
             if ref.entity_id.startswith(_REF_PREFIX):
                 continue
@@ -102,20 +115,111 @@ class MappingService:
             found, taxonomies = self._entity(ref.kind, ref.entity_id)
             label = f"{ref.role} {ref.entity_id}"
             if found is None:
-                problems.append(f"{label} is not an existing {ref.kind.value}")
+                message = f"{label} is not an existing {ref.kind.value}"
+                problems.append((ProblemKind.BROKEN_REFERENCE, ref, message))
                 continue
             if taxonomy_id not in taxonomies:
-                problems.append(f"{label} is not in the {ref.side.value} taxonomy {taxonomy_id}")
+                message = f"{label} is not in the {ref.side.value} taxonomy {taxonomy_id}"
+                problems.append((ProblemKind.BROKEN_REFERENCE, ref, message))
                 continue
             allowed = getattr(found, "allowed_values", None) if ref.values else None
             if allowed:
                 unknown = [value for value in ref.values if value not in allowed]
                 if unknown:
-                    problems.append(
+                    message = (
                         f"{label} doesn't allow {', '.join(unknown)}"
                         f" (it allows {', '.join(allowed)})"
                     )
+                    problems.append((ProblemKind.GUARD_VALUE_NOT_ALLOWED, ref, message))
         return problems
+
+    # -------------------------------------------------------- what names what
+
+    def uses_of(
+        self, entity_id: str, removed_values: Collection[str] | None = None
+    ) -> list[MappingUse]:
+        """
+        Where mappings name an entity, on either side and in any mapping: rules
+        by mapping and position, then mapping settings.
+
+        Args:
+            entity_id: The entity (a class, predicate, relationship type or attribute)
+            removed_values: Given, only the guards that test one of these values of
+                the attribute, for a change that stops it allowing them
+        """
+        uses: list[MappingUse] = []
+        owners: dict[str, tuple[Mapping, str | None]] = {}
+
+        def owner(mapping_id: str) -> tuple[Mapping, str | None] | None:
+            if mapping_id not in owners:
+                mapping = self._mappings.get_mapping(mapping_id)
+                if mapping is None:
+                    return None
+                taxonomy = self._ontology.get_taxonomy(mapping.source_taxonomy_id)
+                owners[mapping_id] = (mapping, getattr(taxonomy, "title", None))
+            return owners[mapping_id]
+
+        kinds = list(RuleKind)
+        rules = sorted(
+            self._mappings.rules_referencing(entity_id),
+            key=lambda r: (r.mapping_id, kinds.index(r.kind), r.position),
+        )
+        for rule in rules:
+            found = owner(rule.mapping_id)
+            if found is None:
+                continue
+            mapping, title = found
+            for ref in rule.references:
+                if ref.entity_id != entity_id:
+                    continue
+                detail = None
+                if removed_values is not None:
+                    gone = [v for v in ref.values if v in removed_values]
+                    if not gone:
+                        continue
+                    detail = f"its guard tests {', '.join(gone)}"
+                uses.append(_use(mapping, title, rule, ref, detail))
+        if removed_values is None:
+            for mapping in self._mappings.mappings_referencing(entity_id):
+                found = owner(mapping.id)
+                title = found[1] if found else None
+                for ref in mapping.references:
+                    if ref.entity_id == entity_id:
+                        uses.append(_use(mapping, title, None, ref, None))
+        return uses
+
+    def check_mapping(self, mapping_id: str) -> MappingCheck:
+        """
+        What is wrong with a mapping that proposals didn't catch: broken
+        references, guard values the attribute no longer allows, and element
+        rules an earlier unguarded rule for the same class makes unreachable.
+
+        Raises:
+            MappingNotFoundError: if there is no such mapping
+        """
+        mapping = self._mapping(mapping_id)
+        rules = self._mappings.list_rules(mapping_id)
+        source, target = mapping.source_taxonomy_id, mapping.target_taxonomy_id
+        problems = [
+            MappingProblem(kind=kind, message=message, role=ref.role, entity_id=ref.entity_id)
+            for kind, ref, message in self._reference_issues(source, target, mapping.references)
+        ]
+        for rule in rules:
+            problems.extend(
+                MappingProblem(
+                    kind=kind,
+                    message=message,
+                    rule_id=rule.id,
+                    rule_kind=rule.kind,
+                    rule_identifier=rule.identifier,
+                    rule_position=rule.position,
+                    role=ref.role,
+                    entity_id=ref.entity_id,
+                )
+                for kind, ref, message in self._reference_issues(source, target, rule.references)
+            )
+        problems.extend(_unreachable_rules(rules))
+        return MappingCheck(mapping_id=mapping_id, rules_checked=len(rules), problems=problems)
 
     def _entity(self, kind: EntityKind, entity_id: str) -> tuple[Any, set[str]]:
         """The entity an id names as `kind`, and the taxonomies it is in."""
@@ -359,6 +463,67 @@ class MappingService:
                 new_values={name: after.get(name) for name in names},
             )
         )
+
+
+def _use(
+    mapping: Mapping,
+    owner_title: str | None,
+    rule: MappingRule | None,
+    ref: RuleReference,
+    detail: str | None,
+) -> MappingUse:
+    return MappingUse(
+        mapping_id=mapping.id,
+        mapping_identifier=mapping.identifier,
+        mapping_title=mapping.title,
+        owner_taxonomy_id=mapping.source_taxonomy_id,
+        owner_taxonomy_title=owner_title,
+        rule_id=rule.id if rule else None,
+        rule_kind=rule.kind if rule else None,
+        rule_identifier=rule.identifier if rule else None,
+        rule_position=rule.position if rule else None,
+        role=ref.role,
+        side=ref.side,
+        entity_kind=ref.kind,
+        entity_id=ref.entity_id,
+        detail=detail,
+    )
+
+
+def _unreachable_rules(rules: list[MappingRule]) -> list[MappingProblem]:
+    """
+    The element rules that never apply: element rules are first match wins, so
+    one after an unguarded rule for the same source class is shadowed by it.
+    """
+    unguarded: dict[str, MappingRule] = {}
+    problems: list[MappingProblem] = []
+    for rule in (r for r in rules if r.kind is RuleKind.ELEMENT):
+        source_class = rule.params.get("source_class")
+        if not isinstance(source_class, str):
+            continue
+        earlier = unguarded.get(source_class)
+        if earlier is not None:
+            message = (
+                f"element rule #{rule.position + 1} for class {source_class} never applies:"
+                f" element rule #{earlier.position + 1} ({earlier.id}) matches every element"
+                " of that class first"
+            )
+            problems.append(
+                MappingProblem(
+                    kind=ProblemKind.UNREACHABLE_RULE,
+                    message=message,
+                    rule_id=rule.id,
+                    rule_kind=rule.kind,
+                    rule_identifier=rule.identifier,
+                    rule_position=rule.position,
+                    role="source_class",
+                    entity_id=source_class,
+                    shadowed_by_rule_id=earlier.id,
+                )
+            )
+        elif rule.params.get("when") is None:
+            unguarded[source_class] = rule
+    return problems
 
 
 def _kind(kind: RuleKind | str) -> RuleKind:

@@ -4641,6 +4641,30 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/mappings/{mapping_id}/check": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Check Mapping
+     * @description What is wrong with a mapping that proposals didn't catch (a first import, a direct
+     *     write): rules naming something that is gone or in the wrong taxonomy, guard values the
+     *     attribute no longer allows, and element rules an earlier unguarded rule for the same
+     *     class makes unreachable (first match wins). Whether a rule ever fires on real models
+     *     is not checked here: only an engine that runs the mapping can say.
+     */
+    get: operations["check_mapping_api_mappings__mapping_id__check_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -8976,6 +9000,42 @@ export interface components {
       offset: number;
     };
     /**
+     * MappingCheckResponse
+     * @description What is wrong with a mapping that proposals didn't catch.
+     */
+    MappingCheckResponse: {
+      /** Mapping Id */
+      mapping_id: string;
+      /** Rules Checked */
+      rules_checked: number;
+      /**
+       * Ok
+       * @description Nothing is wrong
+       */
+      ok: boolean;
+      /**
+       * Problems
+       * @description Settings first, then by rule in the order they apply
+       */
+      problems: components["schemas"]["MappingProblemResponse"][];
+    };
+    /**
+     * MappingInUseResponse
+     * @description What stops an operation from applying because mapping rules name what it removes.
+     */
+    MappingInUseResponse: {
+      /**
+       * Uses
+       * @description The rules, by mapping and position
+       */
+      uses: components["schemas"]["MappingUseResponse"][];
+      /**
+       * Order
+       * @description The steps that let it through, in order: a fix on the taxonomy that owns rules of another taxonomy comes first (a proposal covers one taxonomy), then rules of this one in this proposal ahead of the operation, then applying the operation again
+       */
+      order: string[];
+    };
+    /**
      * MappingListResponse
      * @description Mappings, by identifier.
      */
@@ -8984,6 +9044,51 @@ export interface components {
       items: components["schemas"]["MappingSummaryResponse"][];
       /** Total */
       total: number;
+    };
+    /**
+     * MappingProblemResponse
+     * @description One thing wrong with a mapping.
+     */
+    MappingProblemResponse: {
+      /**
+       * Kind
+       * @description broken_reference (a rule names something that is gone, of another kind or in the wrong taxonomy), guard_value_not_allowed (its attribute no longer allows a value the guard tests) or unreachable_rule (an earlier unguarded element rule for the same class matches first)
+       */
+      kind: string;
+      /**
+       * Message
+       * @description It in a line
+       */
+      message: string;
+      /**
+       * Rule Id
+       * @description The rule (None: the settings)
+       */
+      rule_id?: string | null;
+      /** Rule Kind */
+      rule_kind?: string | null;
+      /** Rule Identifier */
+      rule_identifier?: string | null;
+      /**
+       * Rule Position
+       * @description Among the rules of its kind
+       */
+      rule_position?: number | null;
+      /**
+       * Role
+       * @description Where it names the entity
+       */
+      role?: string | null;
+      /**
+       * Entity Id
+       * @description The entity it names
+       */
+      entity_id?: string | null;
+      /**
+       * Shadowed By Rule Id
+       * @description For an unreachable rule, the earlier rule that matches first
+       */
+      shadowed_by_rule_id?: string | null;
     };
     /**
      * MappingResponse
@@ -9129,6 +9234,63 @@ export interface components {
        * @description Its title (None if it is gone)
        */
       title?: string | null;
+    };
+    /**
+     * MappingUseResponse
+     * @description A rule, or a mapping's settings, that names an entity a change would remove.
+     */
+    MappingUseResponse: {
+      /** Mapping Id */
+      mapping_id: string;
+      /** Mapping Identifier */
+      mapping_identifier: string;
+      /** Mapping Title */
+      mapping_title: string;
+      /**
+       * Owner Taxonomy Id
+       * @description The taxonomy that owns the mapping (its source): its rules change only in a proposal on it
+       */
+      owner_taxonomy_id: string;
+      /** Owner Taxonomy Title */
+      owner_taxonomy_title?: string | null;
+      /**
+       * Rule Id
+       * @description The rule (None: the settings)
+       */
+      rule_id?: string | null;
+      /** Rule Kind */
+      rule_kind?: string | null;
+      /** Rule Identifier */
+      rule_identifier?: string | null;
+      /** Rule Position */
+      rule_position?: number | null;
+      /**
+       * Role
+       * @description Where it names the entity (e.g. source_class)
+       */
+      role: string;
+      /**
+       * Side
+       * @description source or target: the mapping's taxonomy it is in
+       */
+      side: string;
+      /**
+       * Entity Kind
+       * @description class, predicate, property or attribute
+       */
+      entity_kind: string;
+      /** Entity Id */
+      entity_id: string;
+      /**
+       * Detail
+       * @description E.g. the removed allowed values its guard tests
+       */
+      detail?: string | null;
+      /**
+       * Fixed By Seq
+       * @description The seq of the operation of this proposal that deletes or updates the rule so it no longer names the entity; that one applies first. Null when none does or the rule is on another taxonomy
+       */
+      fixed_by_seq?: number | null;
     };
     /**
      * McpConnectionResponse
@@ -10471,6 +10633,8 @@ export interface components {
        * @description A pending or failed relationship create whose source or target doesn't fit its type's domain or range (inheritance-aware: an individual of a subclass fits): why, e.g. 'target is Place, not Room'. Applying it fails (domain_range_mismatch) and the approval policy never auto-applies it. Null otherwise, and in proposal lists (read the proposal for it)
        */
       domain_range_mismatch?: string | null;
+      /** @description A pending or failed delete of a class (or its attributes), predicate, relationship type or attribute that a mapping rule (or a mapping's settings) names, or an attribute update that stops allowing a value a rule's guard tests: the rules involved, on either taxonomy, and the order to fix them in. Applying it fails (mapping_in_use) until no rule names it; the approval policy never auto-applies it. Rules of another taxonomy are fixed by a proposal on that taxonomy first. Null otherwise, and in proposal lists (read the proposal for it) */
+      mapping_in_use?: components["schemas"]["MappingInUseResponse"] | null;
       /**
        * Proposed Replacement Id
        * @description A relationship-type or class delete only: the type the proposer names as its replacement (an id, or "$<ref>" of a create of the same kind in this proposal). A class's replacement is informational: it tells a client that mirrors the taxonomy what to migrate the deleted class's elements to
@@ -19008,6 +19172,44 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["MappingResponse"];
+        };
+      };
+      /** @description No mapping with this id */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  check_mapping_api_mappings__mapping_id__check_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        mapping_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["MappingCheckResponse"];
         };
       };
       /** @description No mapping with this id */

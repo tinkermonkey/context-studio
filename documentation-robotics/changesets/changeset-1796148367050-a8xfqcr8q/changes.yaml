@@ -1,0 +1,117 @@
+- type: add
+  elementId: application.applicationfunction.mapping-in-use-check
+  layerName: application
+  after:
+    id: 7ef06d90-9785-47ac-898e-dc22eb16a48c
+    path: application.applicationfunction.mapping-in-use-check
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Mapping In-Use Check
+    description: "Finds the mapping rules (and mapping settings) that name an entity a proposal operation would remove: a class, predicate, relationship type or attribute delete, or an allowed value a guard tests. Flags them on review as mapping_in_use with the order to fix them (rules on another taxonomy are fixed on the owning taxonomy first); apply refuses the operation until none names the entity."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/mapping/in_use.py
+          symbol: MappingUse
+    metadata:
+      created_at: 2026-12-01T18:06:18.281Z
+      updated_at: 2026-12-01T18:06:18.281Z
+      version: 1
+  timestamp: 2026-12-01T18:06:18.305Z
+  sequenceNumber: 0
+- type: add
+  elementId: application.applicationfunction.mapping-check
+  layerName: application
+  after:
+    id: 0f79e36f-56cb-4e00-b361-13eda52f65ab
+    path: application.applicationfunction.mapping-check
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Mapping Check
+    description: "Reports what is wrong with a stored mapping that proposals did not catch: broken references, guard values no longer allowed, and element rules an earlier unguarded rule makes unreachable."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/mapping/services.py
+          symbol: MappingService.check_mapping
+    metadata:
+      created_at: 2026-12-01T18:06:18.282Z
+      updated_at: 2026-12-01T18:06:18.282Z
+      version: 1
+  timestamp: 2026-12-01T18:06:18.305Z
+  sequenceNumber: 1
+- type: add
+  elementId: api.operation.check-mapping
+  layerName: api
+  after:
+    id: 03174d91-bc4f-45d8-9fcb-2a5f0f5a1e43
+    path: api.operation.check-mapping
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Check Mapping
+    description: GET /api/mappings/{mapping_id}/check — report broken references, disallowed guard values and unreachable element rules of a mapping
+    attributes:
+      operationId: check_mapping_api_mappings__mapping_id__check_get
+      summary: Check Mapping
+      tags: mappings
+      http_method: GET
+      http_path: /api/mappings/{mapping_id}/check
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/mapping_routes.py
+          symbol: check_mapping
+    metadata:
+      created_at: 2026-12-01T18:06:18.282Z
+      updated_at: 2026-12-01T18:06:18.282Z
+      version: 1
+  timestamp: 2026-12-01T18:06:18.305Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: api.operation.check-mapping::realizes::application.applicationfunction.mapping-check
+  layerName: api
+  after:
+    source: api.operation.check-mapping
+    target: application.applicationfunction.mapping-check
+    predicate: realizes
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T18:06:18.305Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: application.applicationcomponent.proposal-chat-tools::assigned-to::application.applicationfunction.mapping-in-use-check
+  layerName: application
+  after:
+    source: application.applicationcomponent.proposal-chat-tools
+    target: application.applicationfunction.mapping-in-use-check
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T18:06:22.769Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: application.applicationcomponent.proposal-chat-tools::assigned-to::application.applicationfunction.mapping-check
+  layerName: application
+  after:
+    source: application.applicationcomponent.proposal-chat-tools
+    target: application.applicationfunction.mapping-check
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T18:06:22.769Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: application.applicationfunction.mapping-in-use-check::depends-on::application.applicationfunction.in-use-inspection
+  layerName: application
+  after:
+    source: application.applicationfunction.mapping-in-use-check
+    target: application.applicationfunction.in-use-inspection
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T18:06:22.769Z
+  sequenceNumber: 6
