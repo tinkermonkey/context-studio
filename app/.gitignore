@@ -4,3 +4,6 @@ node_modules
 # The payload #1722 builds: python/, server/, ui/ and model/ (see src-tauri/src/payload.rs)
 /payload/*
 !/payload/.gitkeep
+
+# Downloads cached by build_payload.sh
+/.build-cache

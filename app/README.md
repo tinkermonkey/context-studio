@@ -15,14 +15,23 @@ Start-up timings (`setup`, `server-spawned`, `ready-line`, `healthy`, `ui-loaded
 
 ## The payload
 
-The shell runs what it finds in `payload/` (copied into the app bundle as `Contents/Resources/payload/`). The build script (#1722) fills `app/payload/`:
+The shell runs what it finds in `payload/` (copied into the app bundle as `Contents/Resources/payload/`). `app/build_payload.sh` builds `app/payload/` (git-ignored except `.gitkeep`; Apple silicon macOS, needs network and `ux/node_modules`):
 
 ```text
-payload/python/bin/python3        the bundled interpreter, with the server's packages
-payload/server/desktop_entry.py   the server (the contents of local-server/)
-payload/ui/                       the built UI (ux/dist)
-payload/model/                    the sentence-transformer model (optional)
+payload/python/bin/python3        relocatable CPython (python-build-standalone, pinned and checked by digest) with the packages of local-server/requirements-runtime.txt
+payload/server/desktop_entry.py   the server: local-server's code, migrations, pipeline configs and data files
+payload/ui/                       the same-origin UI build (npm run build:desktop in ux/)
+payload/model/                    the sentence-transformer model, loaded from disk and never downloaded
 ```
+
+The shell starts the server with
+
+```bash
+payload/python/bin/python3 -I -B payload/server/desktop_entry.py \
+  --data-dir D --log-dir L --ui-dir payload/ui --model-dir payload/model --exit-on-stdin-eof
+```
+
+`python3 app/check_payload.py` runs a built payload the way the shell does and checks the ready line, `runtime.json`, the served UI, health, the offline embedding model and a clean stop.
 
 A debug build that finds no `python/bin/python3` runs against the checkout: `local-server/.venv`, `local-server/desktop_entry.py` and `ux/dist`. A release build never does. The logic and its tests are in `src-tauri/src/payload.rs`.
 

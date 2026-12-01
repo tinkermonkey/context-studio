@@ -1,0 +1,41 @@
+# What the desktop app's bundled interpreter installs (app/build_payload.sh).
+# requirements.txt without what only scripts/ and the benchmark tooling import
+# (arxiv, datasets, langgraph) and without the mypy extra; dev/test tools are in
+# requirements-dev.txt and never come here.
+# tests/unit/test_requirements_runtime.py keeps it in step with requirements.txt:
+# change a pin in both.
+fastapi
+uvicorn[standard]
+mcp>=1.30,<2
+sqlalchemy>=2.0
+alembic
+pydantic
+sentence-transformers
+scikit-learn
+spacy
+cymem==2.0.13
+murmurhash==1.0.15
+preshed==3.0.13
+srsly==2.5.4
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+networkx>=3.1
+rdflib
+duckdb
+pyarrow
+openai
+anthropic==1.5.0
+httpx
+certifi
+reference-api-buddy==0.5.2
+python-dotenv
+boto3
+python-multipart
+pypdf==7.0.1
+trafilatura==2.3.1
+opentelemetry-api==1.41.1
+opentelemetry-sdk==1.41.1
+opentelemetry-exporter-otlp-proto-grpc==1.41.1
+opentelemetry-exporter-otlp-proto-http==1.41.1
+opentelemetry-instrumentation-fastapi==0.62b1
+opentelemetry-instrumentation-sqlalchemy==0.62b1
+opentelemetry-instrumentation-httpx==0.62b1
