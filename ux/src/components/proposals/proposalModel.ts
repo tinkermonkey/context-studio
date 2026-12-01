@@ -5,6 +5,7 @@
  * and an operation's field / before / after change rows.
  */
 import type { ChangeProposal, OperationCount, ProposedOperation } from "@/api/services/proposals";
+import { mappingEntityIds } from "@/components/mappings/ruleOperation";
 
 export type ChipVariant = "emerald" | "amber" | "rose" | "cyan" | "violet" | "neutral";
 export type OperationStatus = ProposedOperation["status"];
@@ -511,6 +512,19 @@ export function namedEntityIds(
     if (schemeId && !schemeId.startsWith("$")) ids.schemes.push(schemeId);
     const taxonomyId = text(values.taxonomy_id);
     if (taxonomyId && !taxonomyId.startsWith("$")) ids.taxonomies.push(taxonomyId);
+    // What a mapping or a mapping rule names, to read it by name.
+    for (const named of mappingEntityIds(operation)) {
+      const id = resolveRef(named.id, refsOf(operation));
+      if (id.startsWith("$")) continue;
+      const list = {
+        class: ids.classes,
+        predicate: ids.predicates,
+        property: ids.properties,
+        attribute: ids.attributes,
+        taxonomy: ids.taxonomies,
+      }[named.entity];
+      list.push(id);
+    }
     const owner = operation.kind === "attribute" ? text(values.class_id) : undefined;
     const ownerId = owner && resolveRef(owner, refsOf(operation));
     if (ownerId && !ownerId.startsWith("$")) ids.classes.push(ownerId);

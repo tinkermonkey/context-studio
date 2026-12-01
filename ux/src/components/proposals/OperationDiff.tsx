@@ -1,4 +1,6 @@
 import type { ProposedOperation } from "@/api/services/proposals";
+import { OperationRule } from "@/components/mappings/OperationRule";
+import { operationRule } from "@/components/mappings/ruleOperation";
 import {
   CLASS_ID_FIELDS,
   asApplied,
@@ -124,6 +126,11 @@ export function subjectOf(operation: ProposedOperation, context: OperationContex
         ? `${end("source_id")} ${predicate ?? "?"} ${end("target_id")}`
         : subject;
     }
+    case "mapping_rule": {
+      const name = text({ ...operation.base, ...operation.fields }.identifier);
+      const { kind } = operationRule(operation);
+      return `${kind ?? "mapping"} rule${name ? ` ${name}` : ""}`;
+    }
     default:
       return target && subject === target
         ? (context.nameOf(target, operation) ?? subject)
@@ -200,6 +207,22 @@ export function OperationDiff({ operation: proposed, context }: OperationDiffPro
   }
 
   const subject = subjectOf(operation, context);
+  // A rule reads as chips, from what it matches to what it becomes.
+  // An update of only a rule's identifier or description has no params: it reads as fields.
+  const rule = operation.kind === "mapping_rule" ? operationRule(operation) : undefined;
+  if (
+    rule &&
+    (rule.after !== undefined || (operation.op === "delete" && rule.before !== undefined))
+  ) {
+    return (
+      <div className="op-diff" data-testid={testId} data-op={operation.op}>
+        <span className={operation.op === "delete" ? "op-diff__removed" : undefined}>
+          <span className="op-diff__kind">{operation.kind}</span> {subject}
+        </span>
+        <OperationRule operation={proposed} context={context} compact />
+      </div>
+    );
+  }
   if (operation.op === "create" || operation.op === "delete") {
     const values = createdValues(operation);
     // A predicate delete retires it into its replacement, which its types move to.

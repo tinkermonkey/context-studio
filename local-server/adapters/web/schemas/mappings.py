@@ -215,3 +215,10 @@ class MappingInUseResponse(BaseModel):
             uses=[MappingUseResponse.from_domain(u) for u in uses],
             order=order_to_fix(uses, proposal_taxonomy_id),
         )
+
+
+class MappingUsesResponse(BaseModel):
+    """Where mappings name some entities: the rules, by mapping and position."""
+
+    uses: list[MappingUseResponse]
+    total: int

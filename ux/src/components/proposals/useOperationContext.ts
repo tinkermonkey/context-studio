@@ -121,6 +121,9 @@ export function useOperationContext(
       ...schemes.map((s) => [s.id, s.title || s.identifier] as const),
       ...(classes?.items ?? []).map((c) => [c.id, c.title || c.identifier] as const),
       ...(catalogPredicates ?? []).map((p) => [p.id, p.identifier] as const),
+      // Relationship types and attributes a mapping rule names.
+      ...(predicates?.items ?? []).map((p) => [p.id, p.title || p.identifier] as const),
+      ...attributes.map((a) => [a.id, a.title || a.identifier] as const),
     ]);
     const unknownLabel = (operation: ProposedOperation) => {
       if (!operation.target_id || propertiesFailed) return "?";

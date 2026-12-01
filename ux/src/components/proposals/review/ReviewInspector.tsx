@@ -10,6 +10,11 @@ import {
   staleCauseText,
   type StaleCause,
 } from "../decisionModel";
+import {
+  OperationMappingSettings,
+  OperationRule,
+  OperationRuleWhere,
+} from "@/components/mappings/OperationRule";
 import { operationTitle } from "../OperationDiff";
 import {
   formatProbability,
@@ -76,6 +81,12 @@ import {
 } from "./reviewModel";
 
 type ClassResponse = components["schemas"]["ClassResponse"];
+
+/** The fields of a mapping operation that read as chips above the change's other rows. */
+const MAPPING_FIELDS_SHOWN_AS_CHIPS: Record<string, string[] | undefined> = {
+  mapping: ["settings", "target_taxonomy_id"],
+  mapping_rule: ["params", "kind", "mapping_id"],
+};
 
 /** A definition longer than this is clamped to a few lines, with Show more. */
 export const LONG_DEFINITION = 240;
@@ -1150,12 +1161,22 @@ export function ReviewInspector({
         {change && (
           <Block label="The change" data-testid="review-the-change">
             <Eyebrow>THE CHANGE</Eyebrow>
+            {operation.kind === "mapping_rule" && (
+              <>
+                <OperationRuleWhere operation={operation} />
+                <OperationRule operation={operation} context={context} />
+              </>
+            )}
+            {operation.kind === "mapping" && (
+              <OperationMappingSettings operation={operation} context={context} />
+            )}
             <ChangeBlock
               operation={operation}
               operations={operations}
               context={context}
               schema={schema}
               onWide={onWide}
+              omit={MAPPING_FIELDS_SHOWN_AS_CHIPS[operation.kind]}
             />
           </Block>
         )}

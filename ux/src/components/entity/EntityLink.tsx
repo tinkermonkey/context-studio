@@ -1,9 +1,9 @@
 import type { MouseEvent, ReactNode } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { entityPath, type EntityKind } from "@/lib/entityPaths";
+import { entityPath, type PageKind } from "@/lib/entityPaths";
 
 interface EntityLinkProps {
-  kind: EntityKind;
+  kind: PageKind;
   id: string;
   children: ReactNode;
   className?: string;

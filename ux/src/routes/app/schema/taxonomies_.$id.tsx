@@ -14,6 +14,8 @@ import { useSchemes } from "@/api/hooks/ontology/useSchemes";
 import { useSchemeCounts } from "@/api/hooks/ontology/useContentCounts";
 import { useExportBundle } from "@/api/hooks/interchange";
 import { SMALL_SET_LIMIT } from "@/api/config";
+import { useMappings } from "@/api/hooks/mappings";
+import type { MappingSummary } from "@/api/services/mappings";
 import { EntityNavigator } from "@/components/entity/EntityNavigator";
 import { EntityLink } from "@/components/entity/EntityLink";
 import { IntentPanel } from "@/components/entity/IntentPanel";
@@ -80,6 +82,62 @@ const schemeColumns: Column<SchemeRow>[] = [
     render: (value) => <span className="entity-count-cell">{formatCount(value as number)}</span>,
   },
 ];
+
+const mappingColumns: Column<MappingSummary>[] = [
+  {
+    key: "title",
+    label: "Mapping",
+    width: "220px",
+    render: (_, row) => (
+      <EntityLink kind="mapping" id={row.id} data-testid={`taxonomy-mapping-link-${row.id}`}>
+        {row.title}
+      </EntityLink>
+    ),
+  },
+  {
+    key: "identifier",
+    label: "Identifier",
+    render: (value) => <span className="entity-muted-cell mono">{value as string}</span>,
+  },
+  {
+    key: "source_taxonomy",
+    label: "Reads",
+    render: (_, row) => (
+      <span>
+        {row.source_taxonomy.title ?? row.source_taxonomy.id} as{" "}
+        {row.target_taxonomy.title ?? row.target_taxonomy.id}
+      </span>
+    ),
+  },
+  {
+    key: "rule_count",
+    label: "Rules",
+    width: "80px",
+    render: (value) => <span className="entity-count-cell">{formatCount(value as number)}</span>,
+  },
+];
+
+/** The mappings from or to this taxonomy; nothing when there are none. */
+function MappingsPanel({ taxonomyId }: { taxonomyId: string }) {
+  const navigate = useNavigate();
+  const { data: mappings } = useMappings(taxonomyId);
+  if (!mappings || mappings.length === 0) return null;
+  return (
+    <Panel
+      title={`Mappings · ${formatCount(mappings.length)}`}
+      subtitle="Open a mapping to see its rules. Rules change through proposals."
+      noPadding
+      data-testid="taxonomy-mappings-panel"
+    >
+      <Table
+        rowKey="id"
+        columns={mappingColumns}
+        data={mappings}
+        onRowClick={(row) => navigate({ to: entityPath("mapping", row.id) })}
+      />
+    </Panel>
+  );
+}
 
 export function TaxonomyPage({ id }: { id: string }) {
   const navigate = useNavigate();
@@ -255,6 +313,7 @@ export function TaxonomyPage({ id }: { id: string }) {
             emptyState={<TableEmpty loaded={!!schemesResponse}>No concept schemes yet.</TableEmpty>}
           />
         </Panel>
+        <MappingsPanel taxonomyId={id} />
       </EntityBody>
       <DrSpecDriftDialog open={driftOpen} onClose={() => setDriftOpen(false)} />
     </EntityPageLayout>
