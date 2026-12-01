@@ -7,6 +7,7 @@
     "prepare": "cd .. && husky ux/.husky",
     "dev": "vite --port=3100",
     "build": "vite build",
+    "build:desktop": "VITE_API_BASE_URL= vite build",
     "serve": "vite preview",
     "format": "prettier . --write",
     "format:check": "prettier . --check",

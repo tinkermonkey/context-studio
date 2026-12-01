@@ -3,14 +3,15 @@ Entry point for the desktop app: start the local server from the user's app-data
 
 The desktop shell runs it as
 
-    python -I -B desktop_entry.py --data-dir D --log-dir L [--model-dir M]
+    python -I -B desktop_entry.py --data-dir D --log-dir L [--model-dir M] [--ui-dir U] [--exit-on-stdin-eof]
 
 Before the server starts it:
 - sets SSL_CERT_FILE to certifi's CA bundle, so HTTPS calls verify under a bundled interpreter;
 - keeps config.json, the databases and everything else the server writes in D (mode 0700;
   config.json is written with defaults on first run, mode 0600) and the log file in L;
 - upgrades local.db and operations.db to the current schema, copying an existing one first;
-- points the embedding model at M, a model folder in the app bundle, with the hub offline.
+- points the embedding model at M, a model folder in the app bundle, with the hub offline;
+- serves the built UI in U, the front end's build folder in the app bundle, at the server's own address.
 
 Then serve() binds 127.0.0.1 and ::1 itself (port 8765 unless config.json sets server.port,
 another free port if that one is taken), prints `CS_READY {"port": N}` once the server is
@@ -47,6 +48,7 @@ class DesktopPaths:
     log_dir: Path
     model_dir: Optional[Path] = None
     exit_on_stdin_eof: bool = False
+    ui_dir: Optional[Path] = None
 
     @property
     def config_path(self) -> Path:
@@ -74,15 +76,23 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> DesktopPaths:
         action="store_true",
         help="stop the server when stdin closes, so a crashed desktop shell leaves no orphan",
     )
+    parser.add_argument(
+        "--ui-dir",
+        type=Path,
+        help="the built UI (ux/dist, with index.html); the server serves it at its own address",
+    )
     args = parser.parse_args(argv)
     if args.model_dir is not None and not args.model_dir.expanduser().is_dir():
         # A broken bundle: say so now, not as an embedding error later
         parser.error(f"--model-dir {args.model_dir} is not a folder")
+    if args.ui_dir is not None and not (args.ui_dir.expanduser() / "index.html").is_file():
+        parser.error(f"--ui-dir {args.ui_dir} has no index.html")
     return DesktopPaths(
         data_dir=args.data_dir.expanduser().resolve(),
         log_dir=args.log_dir.expanduser().resolve(),
         model_dir=args.model_dir.expanduser().resolve() if args.model_dir else None,
         exit_on_stdin_eof=args.exit_on_stdin_eof,
+        ui_dir=args.ui_dir.expanduser().resolve() if args.ui_dir else None,
     )
 
 
@@ -134,7 +144,8 @@ def prepare_config(paths: DesktopPaths) -> None:
     Make config.json ready to load.
 
     A first run writes the defaults above. Every run sets embedding.model_path to
-    the model folder in the bundle, which moves when the app is updated.
+    the model folder in the bundle, and server.ui_dir to the UI folder in the bundle:
+    the bundle moves when the app is updated.
     A config.json that is not a JSON object is left for the server to report.
     """
     config_path = paths.config_path
@@ -155,6 +166,12 @@ def prepare_config(paths: DesktopPaths) -> None:
         if not isinstance(embedding, dict):
             embedding = config["embedding"] = {}
         embedding["model_path"] = str(paths.model_dir)
+
+    if paths.ui_dir is not None:
+        server = config.get("server")
+        if not isinstance(server, dict):
+            server = config["server"] = {}
+        server["ui_dir"] = str(paths.ui_dir)
 
     if config != original:
         write_config(config_path, config)

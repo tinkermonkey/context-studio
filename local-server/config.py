@@ -125,6 +125,13 @@ class ServerConfig(BaseModel):
             " null leaves links out"
         ),
     )
+    ui_dir: Optional[str] = Field(
+        default=None,
+        description=(
+            "Folder with the built UI (ux/dist); when set, the server serves it at its own"
+            " address, with index.html for client-side routes. null serves no UI"
+        ),
+    )
     # Declared after ui_base_url: its default is built from that validated value.
     # Left out of config.json while defaulted, so it keeps following ui_base_url.
     cors_origins: List[str] = Field(

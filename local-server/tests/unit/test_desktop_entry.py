@@ -40,6 +40,21 @@ class TestParseArgs:
                 ["--data-dir", "d", "--log-dir", "l", "--model-dir", str(tmp_path / "missing")]
             )
 
+    def test_ui_dir_is_absolute_and_needs_an_index_html(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        monkeypatch.chdir(tmp_path)
+        (tmp_path / "ui").mkdir()
+        with pytest.raises(SystemExit):
+            desktop_entry.parse_args(["--data-dir", "d", "--log-dir", "l", "--ui-dir", "ui"])
+        (tmp_path / "ui" / "index.html").write_text("<html></html>")
+        parsed = desktop_entry.parse_args(["--data-dir", "d", "--log-dir", "l", "--ui-dir", "ui"])
+        assert parsed.ui_dir == Path("ui").resolve()
+
+    def test_ui_dir_is_optional(self) -> None:
+        parsed = desktop_entry.parse_args(["--data-dir", "d", "--log-dir", "l"])
+        assert parsed.ui_dir is None
+
     def test_model_dir_is_optional(self) -> None:
         parsed = desktop_entry.parse_args(["--data-dir", "d", "--log-dir", "l"])
         assert parsed.model_dir is None
@@ -95,6 +110,24 @@ class TestPrepareConfig:
 
         config = json.loads(paths.config_path.read_text())
         assert config["embedding"]["model_path"] == str(paths.data_dir / "model")
+
+    def test_ui_dir_becomes_server_ui_dir(self, paths: DesktopPaths) -> None:
+        desktop_entry.make_folders(paths)
+        paths.config_path.write_text(
+            json.dumps({"server": {"port": 8123, "ui_dir": "/old/bundle/ui"}})
+        )
+        bundled = DesktopPaths(paths.data_dir, paths.log_dir, ui_dir=Path("/new/bundle/ui"))
+        desktop_entry.prepare_config(bundled)
+
+        config = json.loads(paths.config_path.read_text())
+        assert config["server"] == {"port": 8123, "ui_dir": "/new/bundle/ui"}
+
+    def test_first_run_without_a_ui_dir_writes_no_server_section(
+        self, paths: DesktopPaths
+    ) -> None:
+        desktop_entry.make_folders(paths)
+        desktop_entry.prepare_config(paths)
+        assert "server" not in json.loads(paths.config_path.read_text())
 
     def test_existing_config_is_kept_and_follows_the_bundle(self, paths: DesktopPaths) -> None:
         desktop_entry.make_folders(paths)
