@@ -30,6 +30,8 @@ openai
 # extra_body); re-check the provider's request kwargs before bumping.
 anthropic==1.5.0
 httpx
+# CA bundle the desktop entry point (desktop_entry.py) gives the reference proxy's urllib
+certifi
 # Caching, rate-limiting proxy for reference API calls (adapters/reference/proxy.py)
 reference-api-buddy==0.5.2
 python-dotenv

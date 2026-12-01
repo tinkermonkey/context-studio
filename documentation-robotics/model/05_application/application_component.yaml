@@ -5,7 +5,7 @@ application.applicationcomponent.sentence-transformer-embedding-adapter:
   type: applicationcomponent
   layer_id: application
   name: Sentence Transformer Embedding Adapter
-  description: Infrastructure adapter wrapping the sentence-transformers library — provides lazy-loaded semantic embedding generation (all-MiniLM-L12-v2) with sync and async interfaces for single and batch text encoding
+  description: Infrastructure adapter wrapping the sentence-transformers library — provides lazy-loaded semantic embedding generation (all-MiniLM-L12-v2) with sync and async interfaces for single and batch text encoding. With embedding.model_path set (the desktop app's bundled model) it loads the model from that folder instead of downloading it.
   attributes:
     type: service-component
   source_reference:

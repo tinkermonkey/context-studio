@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-01T14:45:32.585Z
+# Last updated: 2026-12-01T17:56:29.442Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -17830,4 +17830,20 @@
   target: data-model.objectschema.proposal-entity
   predicate: references
   layer: data-model
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationprocess.local-server-start-up
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: application.applicationprocess.local-server-start-up
+  target: application.applicationprocess.alembic-migration-runner
+  predicate: flows-to
+  layer: application
+  category: structural
+- source: technology.systemsoftware.certifi
+  target: application.applicationcomponent.cached-reference-source
+  predicate: serves
+  layer: technology
+  targetLayer: application
   category: structural

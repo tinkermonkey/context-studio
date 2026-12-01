@@ -320,7 +320,9 @@ async def lifespan(app: FastAPI):
             embedding_service = FakeEmbeddingService()
             logger.warning("Embedding provider is 'fake': no semantic similarity")
         else:
-            embedding_service = SentenceTransformerEmbedding(model_name="all-MiniLM-L12-v2")
+            embedding_service = SentenceTransformerEmbedding(
+                model_name="all-MiniLM-L12-v2", model_path=settings.embedding.model_path
+            )
         logger.info("EmbeddingService created")
         # Load the model off the startup path so the first request that needs it
         # (e.g. a first apply) doesn't pay for it; health reports it warming up

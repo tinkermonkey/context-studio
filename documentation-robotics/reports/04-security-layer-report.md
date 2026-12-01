@@ -602,7 +602,7 @@ Read, propose, extract, run, triage and landing tools over MCP; there is no appl
 
 **Type**: `secureresource`
 
-config.json: holds LLM provider keys, the MCP token, S3 and Workers AI credentials; untracked since #1378 (config.example.json is the template).
+config.json: holds LLM provider keys, the MCP token, S3 and Workers AI credentials; untracked since #1378 (config.example.json is the template). In the desktop app it is in the per-user app-data folder (mode 0700), written with mode 0600 on first run.
 
 #### Attributes
 
@@ -1035,4 +1035,4 @@ Source text, ontology content and chat go to Anthropic, OpenAI, OpenRouter or Cl
 
 ---
 
-Generated: 2026-11-24T16:00:09.816Z | Model Version: 0.1.0
+Generated: 2026-12-01T17:56:29.507Z | Model Version: 0.1.0

@@ -193,7 +193,7 @@ Auto-instrumentation of FastAPI requests, SQLAlchemy queries and httpx client ca
 
 **Type**: `logconfiguration`
 
-Rotating file logger for the local-server. Configured via config.json logging settings (log_level, max_bytes, backup_count). Falls back to stderr StreamHandler if file logging fails.
+Rotating file logger for the local-server. Configured via config.json logging settings (log_level, max_bytes, backup_count). The file is in local-server/logs/ unless set_log_dir names another folder: the desktop entry point sets the user's log folder, since a signed bundle can't be written to. Falls back to stderr StreamHandler if file logging fails.
 
 #### Attributes
 
@@ -516,4 +516,4 @@ OpenTelemetry TracerProvider for local-server: resource, batch span processor an
 
 ---
 
-Generated: 2026-11-19T16:49:39.982Z | Model Version: 0.1.0
+Generated: 2026-12-01T17:56:29.507Z | Model Version: 0.1.0
