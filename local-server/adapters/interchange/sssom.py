@@ -129,9 +129,9 @@ def _row(names: MappingNames, rule: MappingRule) -> dict[str, Any]:
         "object_id": obj,
         "object_label": object_label,
         "mapping_justification": (curation and curation.justification) or DEFAULT_JUSTIFICATION,
-        "confidence": ""
-        if curation is None or curation.confidence is None
-        else curation.confidence,
+        "confidence": (
+            "" if curation is None or curation.confidence is None else curation.confidence
+        ),
         "author_id": author_id,
         "author_label": author_label,
         "reviewer_id": reviewer_id,
