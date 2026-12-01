@@ -277,7 +277,7 @@ application.applicationprocess.local-server-start-up:
   type: applicationprocess
   layer_id: application
   name: Local Server Start-Up
-  description: "Desktop start-up (desktop_entry.py, run by the shell as python -I -B desktop_entry.py --data-dir D --log-dir L --model-dir M): sets SSL_CERT_FILE to certifi's bundle unless set, makes the data and log folders (0700), writes config.json with every database in the data folder on first run (0600) and points embedding.model_path at the bundled model each run, sets the log folder, upgrades local.db and operations.db to head (backing an existing one up first), then imports the app and serves it. serve() is the seam for the loopback sockets, the ready line and runtime.json (#1719)."
+  description: "Desktop start-up (desktop_entry.py, run by the shell as python -I -B desktop_entry.py --data-dir D --log-dir L --model-dir M [--exit-on-stdin-eof]): sets SSL_CERT_FILE to certifi's bundle unless set, makes the data and log folders (0700), writes config.json with every database in the data folder on first run (0600) and points embedding.model_path at the bundled model each run, sets the log folder, upgrades local.db and operations.db to head (backing an existing one up first), then imports the app and serves it. serve() binds 127.0.0.1 and ::1 itself (server.port, else 8765; a free port when taken), passes the sockets to uvicorn, writes runtime.json and prints CS_READY once listening, and stops when stdin closes if asked."
   attributes:
     documentation: "Steps: configure_tls; make_folders; chdir to the data folder and set CONFIG_PATH; prepare_config; set_log_dir; upgrade_databases; import app; serve. Result: the server listening with nothing written inside its own folder."
   source_reference:

@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-01T17:56:29.442Z
+# Last updated: 2026-12-01T20:24:18.164Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -17846,4 +17846,14 @@
   predicate: serves
   layer: technology
   targetLayer: application
+  category: structural
+- source: technology.systemsoftware.uvicorn
+  target: technology.technologyinterface.local-server-loopback-port
+  predicate: provides
+  layer: technology
+  category: structural
+- source: technology.node.local-workstation
+  target: technology.technologyinterface.local-server-loopback-port
+  predicate: composes
+  layer: technology
   category: structural

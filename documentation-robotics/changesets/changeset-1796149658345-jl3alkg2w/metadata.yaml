@@ -2,8 +2,8 @@ id: changeset-1796149658345-jl3alkg2w
 name: loopback-sockets-with-port-fallback
 description: "The desktop server binds 127.0.0.1 and ::1 itself with a port fallback, prints the ready line, writes runtime.json and stops when stdin closes (#1719, #1692)"
 created: 2026-12-01T18:27:38.356Z
-modified: 2026-12-01T18:32:55.315Z
-status: staged
+modified: 2026-12-01T20:24:18.209Z
+status: committed
 baseSnapshot: v2:sha256:6b1fdf065c26c94b96507cf57af76896d621f664679ccfc39a372fc2fb56ec46
 origin:
   kind: plan
