@@ -1,9 +1,9 @@
 version: 0.1.0
 schema: documentation-robotics-v1
-cli_version: 0.8.0
+cli_version: 0.9.0
 spec_version: 0.15.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-11-25T10:04:41.930Z
+updated: 2026-12-01T14:45:32.631Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -23,7 +23,7 @@ layers:
       meaning: 1
       outcome: 4
       principle: 8
-      requirement: 36
+      requirement: 37
       stakeholder: 6
       value: 4
   business:
@@ -113,7 +113,7 @@ layers:
     enabled: true
     elements:
       arrayschema: 1
-      objectschema: 53
+      objectschema: 54
       stringschema: 2
   data-store:
     order: 9
@@ -134,13 +134,13 @@ layers:
     path: documentation-robotics/model/10_ux/
     enabled: true
     elements:
-      actioncomponent: 6
+      actioncomponent: 7
       componentinstance: 3
       dataconfig: 145
       experiencestate: 1
       librarycomponent: 10
       statepattern: 1
-      subview: 28
+      subview: 29
       uxapplication: 1
       uxlibrary: 1
       uxspec: 1
@@ -176,9 +176,9 @@ layers:
       coveragerequirement: 3
       inputspacepartition: 1
       outcomecategory: 2
-      testcasesketch: 18
+      testcasesketch: 20
       testcoveragemodel: 2
-      testcoveragetarget: 30
+      testcoveragetarget: 31
 changeset_history:
   - name: restore-upgrade-drops
     committed_at: 2026-11-17T18:49:10.641Z
@@ -251,6 +251,9 @@ changeset_history:
     action: committed
   - name: anchored-text-edits
     committed_at: 2026-11-25T10:04:41.930Z
+    action: committed
+  - name: proposal-short-id
+    committed_at: 2026-12-01T14:45:32.628Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

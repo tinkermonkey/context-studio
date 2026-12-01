@@ -16,10 +16,10 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 81    |
-| Intra-Layer Relationships | 109   |
-| Inter-Layer Relationships | 241   |
-| Inbound Relationships     | 241   |
+| Elements                  | 82    |
+| Intra-Layer Relationships | 110   |
+| Inter-Layer Relationships | 250   |
+| Inbound Relationships     | 250   |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -49,7 +49,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.driver.unauthenticated-local-workspace-api`                                      | `driver`      | 2             |
 | `motivation.goal.agents-ground-on-the-curated-model`                                         | `goal`        | 5             |
 | `motivation.goal.every-decision-becomes-data`                                                | `goal`        | 4             |
-| `motivation.goal.one-review-surface`                                                         | `goal`        | 15            |
+| `motivation.goal.one-review-surface`                                                         | `goal`        | 16            |
 | `motivation.goal.ontology-workbench-for-client-projects`                                     | `goal`        | 12            |
 | `motivation.goal.packaged-desktop-application`                                               | `goal`        | 3             |
 | `motivation.goal.safe-local-first-workspace`                                                 | `goal`        | 7             |
@@ -68,6 +68,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.principle.reliability-and-simplicity-first-in-review`                            | `principle`   | 3             |
 | `motivation.principle.the-repo-releases-and-context-studio-refines`                          | `principle`   | 1             |
 | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                     | `requirement` | 2             |
+| `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                      | `requirement` | 1             |
 | `motivation.requirement.a-proposer-amends-its-open-proposal-in-place`                        | `requirement` | 2             |
 | `motivation.requirement.a-proposer-withdraws-its-open-proposal`                              | `requirement` | 2             |
 | `motivation.requirement.a-review-only-proposal-is-never-auto-applied`                        | `requirement` | 1             |
@@ -156,6 +157,7 @@ flowchart TB
 | `api.operation.satisfies.motivation.requirement`                   | `api.operation.apply-proposal`                                                                     | `motivation.requirement.reversal-is-decided-like-any-proposal`                               | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                   | `api.operation.create-proposal`                                                                    | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                   | `api.operation.get-individual-sources`                                                             | `motivation.requirement.extracted-facts-cite-their-source`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
+| `api.operation.satisfies.motivation.requirement`                   | `api.operation.list-proposals`                                                                     | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                   | `api.operation.list-proposals`                                                                     | `motivation.requirement.reversed-proposal-status`                                            | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                   | `api.operation.list-proposals`                                                                     | `motivation.requirement.the-proposals-list-filters-in-the-query-and-has-a-summary-form`      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                   | `api.operation.list-proposals`                                                                     | `motivation.requirement.unlanded-lists-only-proposals-with-something-to-land`                | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -182,6 +184,7 @@ flowchart TB
 | `application.applicationfunction.satisfies.motivation.requirement` | `application.applicationfunction.spec-changes-for-a-proposal`                                      | `motivation.requirement.one-unexportable-operation-never-blocks-a-dr-spec-export`            | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`  | `application.applicationservice.approval-policy-service`                                           | `motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule` | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`  | `application.applicationservice.approval-policy-service`                                           | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`  | `application.applicationservice.change-proposal-repository`                                        | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`  | `application.applicationservice.change-proposal-repository`                                        | `motivation.requirement.the-proposals-list-filters-in-the-query-and-has-a-summary-form`      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`  | `application.applicationservice.change-proposal-repository`                                        | `motivation.requirement.unlanded-lists-only-proposals-with-something-to-land`                | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`  | `application.applicationservice.change-record-port`                                                | `motivation.requirement.every-applied-proposal-is-revertible`                                | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -243,6 +246,7 @@ flowchart TB
 | `data-model.objectschema.satisfies.motivation.requirement`         | `data-model.objectschema.predicate-entity`                                                         | `motivation.requirement.relationships-limited-to-allowed-types`                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-model.objectschema.satisfies.motivation.requirement`         | `data-model.objectschema.proposal-decision-entity`                                                 | `motivation.requirement.reason-codes-for-every-reject`                                       | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-model.objectschema.satisfies.motivation.requirement`         | `data-model.objectschema.proposal-entity`                                                          | `motivation.requirement.reversed-proposal-status`                                            | `motivation` | `satisfies`  | many-to-many | medium   |
+| `data-model.objectschema.satisfies.motivation.requirement`         | `data-model.objectschema.proposal-filter`                                                          | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-model.objectschema.satisfies.motivation.requirement`         | `data-model.objectschema.proposal-link`                                                            | `motivation.requirement.proposals-link-to-each-other-through-one-link-model`                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-model.objectschema.satisfies.motivation.requirement`         | `data-model.objectschema.text-edit`                                                                | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`           | `data-store.collection.approval-policies`                                                          | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -264,6 +268,7 @@ flowchart TB
 | `data-store.retentionpolicy.satisfies.motivation.constraint`       | `data-store.retentionpolicy.reference-api-cache-cleanup`                                           | `motivation.constraint.external-reference-source-rate-limits`                                | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-store.validationrule.satisfies.motivation.requirement`       | `data-store.validationrule.uk-dataset-taxonomy-identifier`                                         | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-store.validationrule.satisfies.motivation.requirement`       | `data-store.validationrule.uk-relationship-triple`                                                 | `motivation.requirement.relationships-limited-to-allowed-types`                              | `motivation` | `satisfies`  | many-to-many | medium   |
+| `navigation.route.satisfies.motivation.requirement`                | `navigation.route.proposal-detail-route`                                                           | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `navigation.route.satisfies.motivation.requirement`                | `navigation.route.proposal-detail-route`                                                           | `motivation.requirement.wide-side-by-side-diff`                                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                 | `product.feature.approval-policy`                                                                  | `motivation.requirement.a-review-only-proposal-is-never-auto-applied`                        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                 | `product.feature.approval-policy`                                                                  | `motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule` | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -279,6 +284,7 @@ flowchart TB
 | `product.feature.delivers.motivation.value`                        | `product.feature.owl-skos-and-graph-ml-import-and-export`                                          | `motivation.value.knowledge-reusability`                                                     | `motivation` | `delivers`   | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                 | `product.feature.pipeline-run-wizard`                                                              | `motivation.requirement.one-way-to-select-a-pipeline`                                        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                 | `product.feature.proposal-queue-and-detail`                                                        | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                     | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                 | `product.feature.proposal-queue-and-detail`                                                        | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                 | `product.feature.proposal-queue-and-detail`                                                        | `motivation.requirement.a-proposer-amends-its-open-proposal-in-place`                        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                 | `product.feature.proposal-queue-and-detail`                                                        | `motivation.requirement.a-proposer-withdraws-its-open-proposal`                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                 | `product.feature.proposal-queue-and-detail`                                                        | `motivation.requirement.every-applied-proposal-is-revertible`                                | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -370,12 +376,15 @@ flowchart TB
 | `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.landed-proposal-offers-the-reversal`                                       | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.partial-reversal-marks-the-original-reversed`                              | `motivation.requirement.reversal-is-decided-like-any-proposal`                               | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.partial-reversal-marks-the-original-reversed`                              | `motivation.requirement.reversed-proposal-status`                                            | `motivation` | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                               | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                      | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.reversal-restores-a-deleted-entity-with-its-id`                            | `motivation.requirement.reversal-restores-deleted-entities-with-their-ids`                   | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.revert-preview-lists-a-later-edit`                                         | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`                          | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.seeded-errors-are-built-and-scored-offline`                                | `motivation.requirement.pre-review-is-adopted-only-by-a-rule-set-in-advance`                 | `motivation` | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                      | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.url-sources-refuse-private-addresses`                                      | `motivation.requirement.url-sources-refuse-private-network-addresses`                        | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-the-network-mode-s` | `motivation.requirement.dev-server-not-reachable-from-the-lan`                               | `motivation` | `satisfies`  | many-to-many | high     |
 | `ux.actioncomponent.satisfies.motivation.requirement`              | `ux.actioncomponent.bulk-select`                                                                   | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks`                 | `motivation` | `satisfies`  | many-to-many | medium   |
+| `ux.actioncomponent.satisfies.motivation.requirement`              | `ux.actioncomponent.proposal-short-id`                                                             | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.actioncomponent.satisfies.motivation.requirement`              | `ux.actioncomponent.reject-reason-picker`                                                          | `motivation.requirement.reason-codes-for-every-reject`                                       | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.actioncomponent.satisfies.motivation.requirement`              | `ux.actioncomponent.revert-control`                                                                | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.actioncomponent.satisfies.motivation.requirement`              | `ux.actioncomponent.wide-diff-button`                                                              | `motivation.requirement.wide-side-by-side-diff`                                              | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -387,6 +396,7 @@ flowchart TB
 | `ux.view.satisfies.motivation.requirement`                         | `ux.view.proposal-detail-view`                                                                     | `motivation.requirement.reversal-is-decided-like-any-proposal`                               | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`                         | `ux.view.proposal-detail-view`                                                                     | `motivation.requirement.reversed-proposal-status`                                            | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.supports.motivation.goal`                                 | `ux.view.proposal-detail-view`                                                                     | `motivation.goal.one-review-surface`                                                         | `motivation` | `supports`   | many-to-many | medium   |
+| `ux.view.satisfies.motivation.requirement`                         | `ux.view.proposals-view`                                                                           | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`                         | `ux.view.proposals-view`                                                                           | `motivation.requirement.reversed-proposal-status`                                            | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`                         | `ux.view.propose-reversal-dialog`                                                                  | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`                         | `ux.view.revert-proposal-dialog`                                                                   | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`                          | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -808,6 +818,7 @@ Accepts, rejects, edits and claim verdicts are stored as gold and used to benchm
 | intra-layer | `motivation.principle.reliability-and-simplicity-first-in-review`            | `influence`       | outbound  |
 | intra-layer | `motivation.goal.ontology-workbench-for-client-projects`                     | `aggregates`      | inbound   |
 | intra-layer | `motivation.principle.agents-propose-and-people-decide`                      | `influence`       | inbound   |
+| intra-layer | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`      | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks` | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.focus-by-folding-panes-to-rails`                     | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`          | `realizes`        | inbound   |
@@ -1268,6 +1279,36 @@ Client specs ship from their own repos, gated by their own evals; CS keeps claim
 | inter-layer | `product.feature.proposal-queue-and-detail`                                         | `satisfies`  | inbound   |
 | intra-layer | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale` | `aggregates` | outbound  |
 | intra-layer | `motivation.principle.agents-propose-and-people-decide`                             | `realizes`   | outbound  |
+
+### A proposal is found and opened by its short id {#a-proposal-is-found-and-opened-by-its-short-id}
+
+**ID**: `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`
+
+**Type**: `requirement`
+
+#1800: a proposal is quoted by the first 8 characters of its id (its short id). The proposal list and the proposal header show it as a control that copies it; GET /api/proposals?q= finds a proposal by words in its title or rationale or by the start of its id (4 or more hex characters); /app/proposals/&lt;short id&gt; opens the one proposal whose id starts with it, lists them when several do, and says so when none does.
+
+#### Attributes
+
+| Name            | Value      |
+| --------------- | ---------- |
+| priority        | medium     |
+| requirementType | functional |
+
+#### Relationships
+
+| Type        | Related Element                                                         | Predicate   | Direction |
+| ----------- | ----------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `api.operation.list-proposals`                                          | `satisfies` | inbound   |
+| inter-layer | `application.applicationservice.change-proposal-repository`             | `satisfies` | inbound   |
+| inter-layer | `data-model.objectschema.proposal-filter`                               | `satisfies` | inbound   |
+| inter-layer | `navigation.route.proposal-detail-route`                                | `satisfies` | inbound   |
+| inter-layer | `product.feature.proposal-queue-and-detail`                             | `satisfies` | inbound   |
+| inter-layer | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`    | `satisfies` | inbound   |
+| inter-layer | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal` | `satisfies` | inbound   |
+| inter-layer | `ux.actioncomponent.proposal-short-id`                                  | `satisfies` | inbound   |
+| inter-layer | `ux.view.proposals-view`                                                | `satisfies` | inbound   |
+| intra-layer | `motivation.goal.one-review-surface`                                    | `realizes`  | outbound  |
 
 ### A proposer amends its open proposal in place {#a-proposer-amends-its-open-proposal-in-place}
 
@@ -2438,4 +2479,4 @@ Mechanical changes clear in bulk by threshold, so the reviewer's time goes to th
 
 ---
 
-Generated: 2026-11-25T10:04:41.933Z | Model Version: 0.1.0
+Generated: 2026-12-01T14:45:32.634Z | Model Version: 0.1.0

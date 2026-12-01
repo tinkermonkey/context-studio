@@ -575,3 +575,21 @@ testing.testcoveragetarget.anchored-text-edits:
     created_at: 2026-11-25T02:12:36.073Z
     updated_at: 2026-11-25T02:12:36.073Z
     version: 1
+testing.testcoveragetarget.proposal-search-and-short-id:
+  id: 391c39d8-26c9-4030-9a28-b1f5621617a7
+  path: testing.testcoveragetarget.proposal-search-and-short-id
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Proposal search and short id
+  description: ProposalFilter.query (words in title or rationale, id prefixes of 4+ hex characters, dashes, case) in test_proposal_filter_query.py, and GET /api/proposals?q= with its total in test_proposals_routes.py.
+  attributes:
+    targetType: api-endpoint
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/domain/test_proposal_filter_query.py
+  metadata:
+    created_at: 2026-12-01T14:41:08.714Z
+    updated_at: 2026-12-01T14:41:08.714Z
+    version: 1

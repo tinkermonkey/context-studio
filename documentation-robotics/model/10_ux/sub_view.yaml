@@ -522,3 +522,20 @@ ux.subview.review-elements-pane:
     created_at: 2026-11-19T17:00:51.603Z
     updated_at: 2026-11-19T17:00:51.603Z
     version: 1
+ux.subview.proposal-id-resolver:
+  id: 80f0aec9-fa19-47d7-b057-4d0c21ca3d70
+  path: ux.subview.proposal-id-resolver
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Proposal Id Resolver
+  description: "ProposalIdResolver: what /app/proposals/<id> renders when the id is not a whole proposal id. Looks the start up through the list's q (summary form), keeps the proposals whose id starts with it, and redirects to the one match (keeping ?selected and ?diff); with several it lists them with their short ids and titles, with none it says no proposal has an id starting with it."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/ProposalIdResolver.tsx
+        symbol: ProposalIdResolver
+  metadata:
+    created_at: 2026-12-01T14:41:08.714Z
+    updated_at: 2026-12-01T14:41:08.714Z
+    version: 1

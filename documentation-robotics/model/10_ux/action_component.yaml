@@ -5,11 +5,7 @@ ux.actioncomponent.not-an-element-button:
   type: actioncomponent
   layer_id: ux
   name: Not An Element Button
-  description: "The inspector's \"Not an element\" / \"Not a relationship\" button
-    (key X). It opens the reason step: scrolls the reasons into view, highlights
-    them with \"Pick a reason to reject it\" and focuses the first reason, or in
-    gold mode with no note yet, the note field. The rejection is recorded when a
-    reason is picked."
+  description: 'The inspector''s "Not an element" / "Not a relationship" button (key X). It opens the reason step: scrolls the reasons into view, highlights them with "Pick a reason to reject it" and focuses the first reason, or in gold mode with no note yet, the note field. The rejection is recorded when a reason is picked.'
   attributes:
     type: button
     label: Not an element
@@ -31,9 +27,7 @@ ux.actioncomponent.reverse-relationship-button:
   type: actioncomponent
   layer_id: ux
   name: Reverse Relationship Button
-  description: "Or correct it · Reverse: swaps a relationship's source and target
-    in the draft; when its predicate doesn't allow the reversed direction, opens
-    the predicate row on the ones that do or says none does."
+  description: "Or correct it · Reverse: swaps a relationship's source and target in the draft; when its predicate doesn't allow the reversed direction, opens the predicate row on the ones that do or says none does."
   attributes:
     type: button
     label: Reverse
@@ -55,10 +49,7 @@ ux.actioncomponent.revert-control:
   type: actioncomponent
   layer_id: ux
   name: Revert Control
-  description: "Header control: 'Revert proposal' while unlanded (its dialog's
-    confirm calls the in-place revert), 'Propose the reversal…' once landed (its
-    dialog's confirm creates the reversal proposal); hidden while a reversal is
-    open. Reads the landing state from the proposal."
+  description: "Header control: 'Revert proposal' while unlanded (its dialog's confirm calls the in-place revert), 'Propose the reversal…' once landed (its dialog's confirm creates the reversal proposal); hidden while a reversal is open. Reads the landing state from the proposal."
   attributes:
     type: button
     label: Revert proposal / Propose the reversal…
@@ -79,9 +70,7 @@ ux.actioncomponent.reject-reason-picker:
   type: actioncomponent
   layer_id: ux
   name: Reject Reason Picker
-  description: "'Or reject it, because': the reason-code buttons filtered by
-    operation kind (outdated leads when stale) plus an optional note, in the
-    inspector; the same picker in the bulk reject dialog."
+  description: "'Or reject it, because': the reason-code buttons filtered by operation kind (outdated leads when stale) plus an optional note, in the inspector; the same picker in the bulk reject dialog."
   attributes:
     type: button
     label: Reject reason
@@ -101,9 +90,7 @@ ux.actioncomponent.bulk-select:
   type: actioncomponent
   layer_id: ux
   name: Bulk Select
-  description: "Select ▾ (all ready · at threshold · all awaiting) and the bulk
-    bar: Accept N ready, Reject all (with one reason code). On every proposal
-    except gold checks."
+  description: "Select ▾ (all ready · at threshold · all awaiting) and the bulk bar: Accept N ready, Reject all (with one reason code). On every proposal except gold checks."
   attributes:
     type: menu
     label: Select
@@ -123,8 +110,7 @@ ux.actioncomponent.wide-diff-button:
   type: actioncomponent
   layer_id: ux
   name: Wide Diff Button
-  description: "⤤ Wide on a long-text diff row, or W in the inspector: opens the
-    wide diff overlay on that field."
+  description: "⤤ Wide on a long-text diff row, or W in the inspector: opens the wide diff overlay on that field."
   attributes:
     type: icon-button
     label: Wide
@@ -137,4 +123,38 @@ ux.actioncomponent.wide-diff-button:
   metadata:
     created_at: 2026-11-19T17:00:51.603Z
     updated_at: 2026-11-19T17:00:51.603Z
+    version: 1
+ux.actioncomponent.proposal-short-id:
+  id: 6b080030-7b7d-48e6-b563-ea63b8cf0dbb
+  path: ux.actioncomponent.proposal-short-id
+  spec_node_id: ux.actioncomponent
+  type: actioncomponent
+  layer_id: ux
+  name: Proposal Short Id
+  description: "ProposalShortId: a proposal's short id (the first 8 characters of its id) as a button that copies it to the clipboard, with a toast that says whether it was copied. On each row of the proposal list and in the proposal header's status row."
+  attributes:
+    type: button
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/ProposalShortId.tsx
+        symbol: ProposalShortId
+  accepted_gaps:
+    - direction: outgoing
+      predicate: binds-to
+      other_spec_node_id: ux.dataconfig
+      reason: Takes the proposal id as a prop from its parent; reads no data of its own.
+      decided_by: agent
+      decided_at: 2026-12-01T14:41:33.447Z
+      changeset: changeset-1796136027271-0py117cvk
+    - direction: outgoing
+      predicate: triggers
+      other_spec_node_id: api.operation
+      reason: Copies the short id to the clipboard; calls no API.
+      decided_by: agent
+      decided_at: 2026-12-01T14:41:33.830Z
+      changeset: changeset-1796136027271-0py117cvk
+  metadata:
+    created_at: 2026-12-01T14:41:08.708Z
+    updated_at: 2026-12-01T14:41:08.708Z
     version: 1

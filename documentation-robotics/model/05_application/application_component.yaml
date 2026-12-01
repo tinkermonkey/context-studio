@@ -5,9 +5,7 @@ application.applicationcomponent.sentence-transformer-embedding-adapter:
   type: applicationcomponent
   layer_id: application
   name: Sentence Transformer Embedding Adapter
-  description: Infrastructure adapter wrapping the sentence-transformers library —
-    provides lazy-loaded semantic embedding generation (all-MiniLM-L12-v2) with
-    sync and async interfaces for single and batch text encoding
+  description: Infrastructure adapter wrapping the sentence-transformers library — provides lazy-loaded semantic embedding generation (all-MiniLM-L12-v2) with sync and async interfaces for single and batch text encoding
   attributes:
     type: service-component
   source_reference:
@@ -26,10 +24,7 @@ application.applicationcomponent.network-x-graph-engine-adapter:
   type: applicationcomponent
   layer_id: application
   name: NetworkX Graph Engine Adapter
-  description: Infrastructure adapter implementing the GraphEngine port using
-    NetworkX DiGraph — supports directed graph construction, shortest/all paths,
-    centrality algorithms (betweenness, pagerank, closeness, degree), community
-    detection, and subgraph extraction
+  description: Infrastructure adapter implementing the GraphEngine port using NetworkX DiGraph — supports directed graph construction, shortest/all paths, centrality algorithms (betweenness, pagerank, closeness, degree), community detection, and subgraph extraction
   attributes:
     type: service-component
   source_reference:
@@ -48,9 +43,7 @@ application.applicationcomponent.system-metrics-collector-adapter:
   type: applicationcomponent
   layer_id: application
   name: System Metrics Collector Adapter
-  description: Infrastructure adapter implementing the MetricsCollector port —
-    aggregates health status from LLM providers, NLP pipeline, embedding model,
-    and SQLite database connectivity; tracks service uptime
+  description: Infrastructure adapter implementing the MetricsCollector port — aggregates health status from LLM providers, NLP pipeline, embedding model, and SQLite database connectivity; tracks service uptime
   attributes:
     type: service-component
   source_reference:
@@ -69,12 +62,7 @@ application.applicationcomponent.llm-provider-router:
   type: applicationcomponent
   layer_id: application
   name: LLM Provider Router
-  description: "Infrastructure adapter routing LLM completion requests to the
-    appropriate provider — selects between OpenAI, Anthropic and OpenRouter
-    providers based on the model and exposes the available provider list for
-    health checks. With no key configured it is built with no providers: the app
-    starts, and every completion or chat turn refuses with a message naming the
-    llm.* config fields."
+  description: "Infrastructure adapter routing LLM completion requests to the appropriate provider — selects between OpenAI, Anthropic and OpenRouter providers based on the model and exposes the available provider list for health checks. With no key configured it is built with no providers: the app starts, and every completion or chat turn refuses with a message naming the llm.* config fields."
   attributes:
     type: service-component
   source_reference:
@@ -93,9 +81,7 @@ application.applicationcomponent.skos-interchange-adapter:
   type: applicationcomponent
   layer_id: application
   name: SKOS Interchange Adapter
-  description: Infrastructure adapter implementing SKOS (Simple Knowledge
-    Organization System) serialization and deserialization for ontology
-    round-trip import/export in Turtle/RDF format
+  description: Infrastructure adapter implementing SKOS (Simple Knowledge Organization System) serialization and deserialization for ontology round-trip import/export in Turtle/RDF format
   attributes:
     type: service-component
   source_reference:
@@ -114,8 +100,7 @@ application.applicationcomponent.owl-interchange-adapter:
   type: applicationcomponent
   layer_id: application
   name: OWL Interchange Adapter
-  description: Infrastructure adapter implementing OWL (Web Ontology Language)
-    serialization and deserialization for ontology round-trip import/export
+  description: Infrastructure adapter implementing OWL (Web Ontology Language) serialization and deserialization for ontology round-trip import/export
   attributes:
     type: service-component
   source_reference:
@@ -134,8 +119,7 @@ application.applicationcomponent.graph-ml-interchange-adapter:
   type: applicationcomponent
   layer_id: application
   name: GraphML Interchange Adapter
-  description: Infrastructure adapter implementing GraphML serialization and
-    deserialization for graph-structured ontology import/export
+  description: Infrastructure adapter implementing GraphML serialization and deserialization for graph-structured ontology import/export
   attributes:
     type: service-component
   source_reference:
@@ -154,9 +138,7 @@ application.applicationcomponent.spa-cy-nlp-processor:
   type: applicationcomponent
   layer_id: application
   name: SpaCy NLP Processor
-  description: Infrastructure adapter implementing NLP text processing using spaCy
-    — performs named entity recognition, dependency parsing, and concept
-    extraction
+  description: Infrastructure adapter implementing NLP text processing using spaCy — performs named entity recognition, dependency parsing, and concept extraction
   attributes:
     type: service-component
   source_reference:
@@ -175,8 +157,7 @@ application.applicationcomponent.s3-sync-adapter:
   type: applicationcomponent
   layer_id: application
   name: S3 Sync Adapter
-  description: Infrastructure adapter implementing remote sync via AWS S3 — pushes
-    and pulls Parquet snapshots for cross-device ontology synchronization
+  description: Infrastructure adapter implementing remote sync via AWS S3 — pushes and pulls Parquet snapshots for cross-device ontology synchronization
   attributes:
     type: service-component
   source_reference:
@@ -195,8 +176,7 @@ application.applicationcomponent.duck-db-sync-adapter:
   type: applicationcomponent
   layer_id: application
   name: DuckDB Sync Adapter
-  description: Infrastructure adapter implementing remote sync via DuckDB and
-    Parquet files — provides efficient columnar snapshot-based synchronization
+  description: Infrastructure adapter implementing remote sync via DuckDB and Parquet files — provides efficient columnar snapshot-based synchronization
   attributes:
     type: service-component
   source_reference:
@@ -215,8 +195,7 @@ application.applicationcomponent.concept-net-reference-source:
   type: applicationcomponent
   layer_id: application
   name: ConceptNet Reference Source
-  description: Infrastructure adapter fetching semantic relation data from the
-    ConceptNet knowledge graph API for ontology enrichment
+  description: Infrastructure adapter fetching semantic relation data from the ConceptNet knowledge graph API for ontology enrichment
   attributes:
     type: service-component
   source_reference:
@@ -235,8 +214,7 @@ application.applicationcomponent.dbpedia-reference-source:
   type: applicationcomponent
   layer_id: application
   name: DBpedia Reference Source
-  description: Infrastructure adapter fetching entity data from DBpedia SPARQL
-    endpoint for ontology enrichment
+  description: Infrastructure adapter fetching entity data from DBpedia SPARQL endpoint for ontology enrichment
   attributes:
     type: service-component
   source_reference:
@@ -255,8 +233,7 @@ application.applicationcomponent.wikidata-reference-source:
   type: applicationcomponent
   layer_id: application
   name: Wikidata Reference Source
-  description: Infrastructure adapter fetching entity data from Wikidata SPARQL
-    endpoint for ontology enrichment
+  description: Infrastructure adapter fetching entity data from Wikidata SPARQL endpoint for ontology enrichment
   attributes:
     type: service-component
   source_reference:
@@ -275,8 +252,7 @@ application.applicationcomponent.schema-org-reference-source:
   type: applicationcomponent
   layer_id: application
   name: Schema Org Reference Source
-  description: Infrastructure adapter fetching type and property definitions from
-    schema.org vocabulary for ontology enrichment
+  description: Infrastructure adapter fetching type and property definitions from schema.org vocabulary for ontology enrichment
   attributes:
     type: service-component
   source_reference:
@@ -295,9 +271,7 @@ application.applicationcomponent.json-file-config-store:
   type: applicationcomponent
   layer_id: application
   name: JSON File Config Store
-  description: Wraps ConfigurationManager to implement the ConfigurationStore port
-    — converts Pydantic Settings objects to plain dicts for the domain entity,
-    maintaining separation between infrastructure and domain logic
+  description: Wraps ConfigurationManager to implement the ConfigurationStore port — converts Pydantic Settings objects to plain dicts for the domain entity, maintaining separation between infrastructure and domain logic
   attributes:
     type: service-component
   source_reference:
@@ -316,9 +290,7 @@ application.applicationcomponent.change-event-recorder:
   type: applicationcomponent
   layer_id: application
   name: Change Event Recorder
-  description: Records domain events to the change audit trail — subscribes to
-    domain events and persists them as change records using a change record
-    port, registered with the event publisher during application startup
+  description: Records domain events to the change audit trail — subscribes to domain events and persists them as change records using a change record port, registered with the event publisher during application startup
   attributes:
     type: service-component
   source_reference:
@@ -337,10 +309,7 @@ application.applicationcomponent.in-process-event-publisher:
   type: applicationcomponent
   layer_id: application
   name: In-Process Event Publisher
-  description: In-process event publisher using the observer pattern — handlers
-    execute synchronously within the same transaction boundary, implementing the
-    EventPublisher port for local single-process deployments with isolated
-    exception handling to prevent cascade failures
+  description: In-process event publisher using the observer pattern — handlers execute synchronously within the same transaction boundary, implementing the EventPublisher port for local single-process deployments with isolated exception handling to prevent cascade failures
   attributes:
     type: service-component
   source_reference:
@@ -359,9 +328,7 @@ application.applicationcomponent.rdflib-query-engine-adapter:
   type: applicationcomponent
   layer_id: application
   name: RDFLib Query Engine Adapter
-  description: Semantic query engine implementation using RDFLib for RDF/SPARQL
-    operations — provides the SemanticQueryEngine protocol interface via an
-    RDFLib in-memory graph supporting SPARQL queries with validation
+  description: Semantic query engine implementation using RDFLib for RDF/SPARQL operations — provides the SemanticQueryEngine protocol interface via an RDFLib in-memory graph supporting SPARQL queries with validation
   attributes:
     type: service-component
   source_reference:
@@ -380,9 +347,7 @@ application.applicationcomponent.anthropic-llm-provider:
   type: applicationcomponent
   layer_id: application
   name: Anthropic LLM Provider
-  description: LLM provider for Anthropic Claude models (Opus, Sonnet, Haiku) —
-    implements the LLMProvider protocol to provide access to Anthropic's API for
-    knowledge extraction and pipeline tasks
+  description: LLM provider for Anthropic Claude models (Opus, Sonnet, Haiku) — implements the LLMProvider protocol to provide access to Anthropic's API for knowledge extraction and pipeline tasks
   attributes:
     type: service-component
   source_reference:
@@ -401,9 +366,7 @@ application.applicationcomponent.open-ai-llm-provider:
   type: applicationcomponent
   layer_id: application
   name: OpenAI LLM Provider
-  description: LLM provider for OpenAI models (GPT-4o, GPT-4-turbo, GPT-3.5-turbo)
-    — implements the LLMProvider protocol to provide access to OpenAI's API for
-    knowledge extraction and pipeline tasks
+  description: LLM provider for OpenAI models (GPT-4o, GPT-4-turbo, GPT-3.5-turbo) — implements the LLMProvider protocol to provide access to OpenAI's API for knowledge extraction and pipeline tasks
   attributes:
     type: service-component
   source_reference:
@@ -422,10 +385,7 @@ application.applicationcomponent.sqlite-ontology-repository:
   type: applicationcomponent
   layer_id: application
   name: SQLite Ontology Repository
-  description: SQLAlchemy-based implementation of the OntologyRepository port —
-    manages persistence of all ontology entities using a unified single-table
-    inheritance pattern with node_type discriminator, enforcing invariants and
-    maintaining referential integrity
+  description: SQLAlchemy-based implementation of the OntologyRepository port — manages persistence of all ontology entities using a unified single-table inheritance pattern with node_type discriminator, enforcing invariants and maintaining referential integrity
   attributes:
     type: internal
   source_reference:
@@ -444,9 +404,7 @@ application.applicationcomponent.sqlite-change-repository:
   type: applicationcomponent
   layer_id: application
   name: SQLite Change Repository
-  description: SQLAlchemy-based repository for persisting versioning domain
-    entities — implements the ChangeRepository protocol handling persistence of
-    change events, entity versions, changesets, and proposals to SQLite
+  description: SQLAlchemy-based repository for persisting versioning domain entities — implements the ChangeRepository protocol handling persistence of change events, entity versions, changesets, and proposals to SQLite
   attributes:
     type: internal
   source_reference:
@@ -465,9 +423,7 @@ application.applicationcomponent.sqlite-extraction-repository:
   type: applicationcomponent
   layer_id: application
   name: SQLite Extraction Repository
-  description: SQLAlchemy-based implementation of the ExtractionRepository port —
-    manages persistence of extraction results using SQLAlchemy ORM with full
-    entity and layer execution metadata
+  description: SQLAlchemy-based implementation of the ExtractionRepository port — manages persistence of extraction results using SQLAlchemy ORM with full entity and layer execution metadata
   attributes:
     type: internal
   source_reference:
@@ -486,9 +442,7 @@ application.applicationcomponent.sqlite-interchange-repository:
   type: applicationcomponent
   layer_id: application
   name: SQLite Interchange Repository
-  description: SQLAlchemy-based repository for interchange domain persistence —
-    implements the ImportRunRepository port handling persistence of ImportRun
-    entities and their change event correlations using SQLite
+  description: SQLAlchemy-based repository for interchange domain persistence — implements the ImportRunRepository port handling persistence of ImportRun entities and their change event correlations using SQLite
   attributes:
     type: internal
   source_reference:
@@ -507,8 +461,7 @@ application.applicationcomponent.sqlite-pipeline-repository:
   type: applicationcomponent
   layer_id: application
   name: SQLite Pipeline Repository
-  description: "PipelineRunRepository over local.db: pipeline runs (one table per
-    pipeline type over batch_runs), their status, candidates and LLM metadata."
+  description: "PipelineRunRepository over local.db: pipeline runs (one table per pipeline type over batch_runs), their status, candidates and LLM metadata."
   attributes:
     type: internal
   source_reference:
@@ -527,9 +480,7 @@ application.applicationcomponent.local-reference-repository:
   type: applicationcomponent
   layer_id: application
   name: Local Reference Repository
-  description: Repository for offline reference data lookups — queries
-    pre-imported reference.db to provide fast offline access to reference data
-    from ConceptNet, DBpedia, Wikidata, and schema.org
+  description: Repository for offline reference data lookups — queries pre-imported reference.db to provide fast offline access to reference data from ConceptNet, DBpedia, Wikidata, and schema.org
   attributes:
     type: service-component
   source_reference:
@@ -548,10 +499,7 @@ application.applicationcomponent.cached-reference-source:
   type: applicationcomponent
   layer_id: application
   name: Cached Reference Source
-  description: In-process caching HTTP proxy in front of the external reference
-    sources (ConceptNet, DBpedia, Wikidata, schema.org); caches successful
-    upstream responses only (the library does not cache errors) with the cache
-    cap set in the proxy config.
+  description: In-process caching HTTP proxy in front of the external reference sources (ConceptNet, DBpedia, Wikidata, schema.org); caches successful upstream responses only (the library does not cache errors) with the cache cap set in the proxy config.
   attributes:
     type: service-component
   source_reference:
@@ -570,10 +518,7 @@ application.applicationcomponent.no-op-sync-adapter:
   type: applicationcomponent
   layer_id: application
   name: No-Op Sync Adapter
-  description: No-op implementation of the SyncTarget port — used when remote
-    synchronization is not configured, all operations succeed without side
-    effects allowing the versioning system to function normally in
-    single-workspace scenarios
+  description: No-op implementation of the SyncTarget port — used when remote synchronization is not configured, all operations succeed without side effects allowing the versioning system to function normally in single-workspace scenarios
   attributes:
     type: service-component
   source_reference:
@@ -592,8 +537,7 @@ application.applicationcomponent.anthropic-chat-model:
   type: applicationcomponent
   layer_id: application
   name: Anthropic Chat Model
-  description: "ChatModel adapter for Anthropic Claude: streams assistant turns
-    with tool use for the chat service."
+  description: "ChatModel adapter for Anthropic Claude: streams assistant turns with tool use for the chat service."
   attributes:
     type: service-component
   source_reference:
@@ -631,8 +575,7 @@ application.applicationcomponent.open-router-llm-provider:
   type: applicationcomponent
   layer_id: application
   name: OpenRouter LLM Provider
-  description: LLMProvider adapter for the OpenRouter API, used by the provider
-    router for pipeline LLM calls.
+  description: LLMProvider adapter for the OpenRouter API, used by the provider router for pipeline LLM calls.
   attributes:
     type: service-component
   source_reference:
@@ -651,8 +594,7 @@ application.applicationcomponent.decision-model-registry:
   type: applicationcomponent
   layer_id: application
   name: Decision Model Registry
-  description: The configured decision-model instances by name (implements the
-    DecisionModels port), with fallbacks.
+  description: The configured decision-model instances by name (implements the DecisionModels port), with fallbacks.
   attributes:
     type: service-component
   source_reference:
@@ -671,8 +613,7 @@ application.applicationcomponent.llm-decision-model:
   type: applicationcomponent
   layer_id: application
   name: LLM Decision Model
-  description: DecisionModel adapter over the LLM provider router, answering
-    yes/no, choice and score questions as JSON.
+  description: DecisionModel adapter over the LLM provider router, answering yes/no, choice and score questions as JSON.
   attributes:
     type: service-component
   source_reference:
@@ -691,8 +632,7 @@ application.applicationcomponent.workers-ai-decision-model:
   type: applicationcomponent
   layer_id: application
   name: Workers AI Decision Model
-  description: DecisionModel adapter for the Workers AI state-plus-questions API
-    (the Clef decision model).
+  description: DecisionModel adapter for the Workers AI state-plus-questions API (the Clef decision model).
   attributes:
     type: external
   source_reference:
@@ -711,8 +651,7 @@ application.applicationcomponent.canon-demo-dataset-loader:
   type: applicationcomponent
   layer_id: application
   name: Canon Demo Dataset Loader
-  description: Loads a canon-backed demo dataset into the ontology repository
-    (DemoDatasetLoader port).
+  description: Loads a canon-backed demo dataset into the ontology repository (DemoDatasetLoader port).
   attributes:
     type: service-component
   source_reference:
@@ -750,8 +689,7 @@ application.applicationcomponent.cascade-individual-recognizer:
   type: applicationcomponent
   layer_id: application
   name: Cascade Individual Recognizer
-  description: "IndividualRecognizer adapter: exact match, then a clear vector
-    winner, then an LLM tiebreak."
+  description: "IndividualRecognizer adapter: exact match, then a clear vector winner, then an LLM tiebreak."
   attributes:
     type: service-component
   source_reference:
@@ -770,8 +708,7 @@ application.applicationcomponent.pipeline-orchestrator-factory:
   type: applicationcomponent
   layer_id: application
   name: Pipeline Orchestrator Factory
-  description: Builds pipeline orchestrators, their state and run records from the
-    registry's selected implementation and configuration.
+  description: Builds pipeline orchestrators, their state and run records from the registry's selected implementation and configuration.
   attributes:
     type: internal
   source_reference:
@@ -790,8 +727,7 @@ application.applicationcomponent.dr-spec-reader:
   type: applicationcomponent
   layer_id: application
   name: DR Spec Reader
-  description: "Reads a Documentation Robotics spec checkout: manifest, node and
-    relationship schemas, predicate catalog and charter."
+  description: "Reads a Documentation Robotics spec checkout: manifest, node and relationship schemas, predicate catalog and charter."
   attributes:
     type: internal
   source_reference:
@@ -810,8 +746,7 @@ application.applicationcomponent.dr-spec-drift-planner:
   type: applicationcomponent
   layer_id: application
   name: DR Spec Drift Planner
-  description: Plans the drift between a DR spec checkout and the dr_spec taxonomy
-    (DriftPlanner port).
+  description: Plans the drift between a DR spec checkout and the dr_spec taxonomy (DriftPlanner port).
   attributes:
     type: service-component
   source_reference:
@@ -868,8 +803,7 @@ application.applicationcomponent.dr-claims-importer:
   type: applicationcomponent
   layer_id: application
   name: DR Claims Importer
-  description: Imports DR claims JSONL into a taxonomy's claims, resolving DR spec
-    ids to entity ids.
+  description: Imports DR claims JSONL into a taxonomy's claims, resolving DR spec ids to entity ids.
   attributes:
     type: internal
   source_reference:
@@ -907,8 +841,7 @@ application.applicationcomponent.dr-spec-changes-exporter:
   type: applicationcomponent
   layer_id: application
   name: DR Spec Changes Exporter
-  description: Exports a decided proposal's applied DR spec changes in the
-    cs-dr-spec-changes/1 format.
+  description: Exports a decided proposal's applied DR spec changes in the cs-dr-spec-changes/1 format.
   attributes:
     type: internal
   source_reference:
@@ -927,8 +860,7 @@ application.applicationcomponent.dr-decisions-exporter:
   type: applicationcomponent
   layer_id: application
   name: DR Decisions Exporter
-  description: The decisions on a reflection-plan proposal, joined to the client's
-    plan by seq.
+  description: The decisions on a reflection-plan proposal, joined to the client's plan by seq.
   attributes:
     type: internal
   source_reference:
@@ -947,8 +879,7 @@ application.applicationcomponent.mcp-server:
   type: applicationcomponent
   layer_id: application
   name: MCP Server
-  description: ASGI MCP endpoint at /mcp exposing the chat tools to agent clients
-    with a bearer token.
+  description: ASGI MCP endpoint at /mcp exposing the chat tools to agent clients with a bearer token.
   attributes:
     type: service-component
   source_reference:
@@ -967,8 +898,7 @@ application.applicationcomponent.ontology-chat-tools:
   type: applicationcomponent
   layer_id: application
   name: Ontology Chat Tools
-  description: "Read tools over the ontology for chat and MCP: taxonomies,
-    datasets, search, entities, neighbors, paths, predicates."
+  description: "Read tools over the ontology for chat and MCP: taxonomies, datasets, search, entities, neighbors, paths, predicates."
   attributes:
     type: internal
   source_reference:
@@ -987,8 +917,7 @@ application.applicationcomponent.proposal-chat-tools:
   type: applicationcomponent
   layer_id: application
   name: Proposal Chat Tools
-  description: Chat/MCP tools to list, read, propose, land proposals and report DR
-    spec drift.
+  description: Chat/MCP tools to list, read, propose, land proposals and report DR spec drift.
   attributes:
     type: internal
   source_reference:
@@ -1064,8 +993,7 @@ application.applicationcomponent.interchange-chat-tools:
   type: applicationcomponent
   layer_id: application
   name: Interchange Chat Tools
-  description: "Chat/MCP tools for DR clients: submit a reflection plan, read spec
-    changes and decisions."
+  description: "Chat/MCP tools for DR clients: submit a reflection plan, read spec changes and decisions."
   attributes:
     type: internal
   source_reference:
@@ -1084,8 +1012,7 @@ application.applicationcomponent.ontology-workspace-context:
   type: applicationcomponent
   layer_id: application
   name: Ontology Workspace Context
-  description: "WorkspaceContext port over the ontology service: renders the page
-    context a chat turn starts from."
+  description: "WorkspaceContext port over the ontology service: renders the page context a chat turn starts from."
   attributes:
     type: internal
   source_reference:
@@ -1180,8 +1107,7 @@ application.applicationcomponent.sqlite-entity-source-repository:
   type: applicationcomponent
   layer_id: application
   name: SQLite Entity Source Repository
-  description: "EntitySourceRepository over local.db: the source passages entities
-    were extracted from."
+  description: "EntitySourceRepository over local.db: the source passages entities were extracted from."
   attributes:
     type: service-component
   source_reference:
@@ -1219,8 +1145,7 @@ application.applicationcomponent.sqlite-individual-vector-index:
   type: applicationcomponent
   layer_id: application
   name: SQLite Individual Vector Index
-  description: IndividualVectorIndex port over SQLite vector storage, for
-    recognizing existing individuals.
+  description: IndividualVectorIndex port over SQLite vector storage, for recognizing existing individuals.
   attributes:
     type: service-component
   source_reference:
@@ -1258,8 +1183,7 @@ application.applicationcomponent.sqlite-change-proposal-repository:
   type: applicationcomponent
   layer_id: application
   name: SQLite Change Proposal Repository
-  description: "ChangeProposalRepository over local.db: proposals, their
-    operations and decisions."
+  description: "ChangeProposalRepository over local.db: proposals, their operations and decisions. Its list and count queries apply ProposalFilter in SQL, the search text as case-insensitive LIKE on title and rationale per word (wildcards escaped) or a prefix match on the lower-cased id."
   attributes:
     type: service-component
   source_reference:
@@ -1278,8 +1202,7 @@ application.applicationcomponent.sqlite-schema-vector-index:
   type: applicationcomponent
   layer_id: application
   name: SQLite Schema Vector Index
-  description: "SchemaVectorIndex port: vector index over schema entities
-    (classes, predicates) by definition."
+  description: "SchemaVectorIndex port: vector index over schema entities (classes, predicates) by definition."
   attributes:
     type: service-component
   source_reference:
@@ -1317,8 +1240,7 @@ application.applicationcomponent.sqlite-transaction-scope:
   type: applicationcomponent
   layer_id: application
   name: SQLite Transaction Scope
-  description: TransactionScope over repositories sharing one session, so a use
-    case commits or rolls back as a unit.
+  description: TransactionScope over repositories sharing one session, so a use case commits or rolls back as a unit.
   attributes:
     type: internal
   source_reference:
@@ -1337,8 +1259,7 @@ application.applicationcomponent.database-manager:
   type: applicationcomponent
   layer_id: application
   name: Database Manager
-  description: Creates and manages the local.db and operations.db engines and
-    sessions (WAL, busy_timeout, QueuePool).
+  description: Creates and manages the local.db and operations.db engines and sessions (WAL, busy_timeout, QueuePool).
   attributes:
     type: internal
   source_reference:
@@ -1357,8 +1278,7 @@ application.applicationcomponent.background-run-executor:
   type: applicationcomponent
   layer_id: application
   name: Background Run Executor
-  description: Runs pending pipeline runs on background worker threads and records
-    their outcome.
+  description: Runs pending pipeline runs on background worker threads and records their outcome.
   attributes:
     type: service-component
   source_reference:
@@ -1377,8 +1297,7 @@ application.applicationcomponent.grounding-adapter:
   type: applicationcomponent
   layer_id: application
   name: Grounding Adapter
-  description: Queries external reference sources for grounding candidates
-    (GroundingAdapterPort).
+  description: Queries external reference sources for grounding candidates (GroundingAdapterPort).
   attributes:
     type: service-component
   source_reference:
@@ -1397,10 +1316,7 @@ application.applicationcomponent.http-page-fetcher:
   type: applicationcomponent
   layer_id: application
   name: HTTP Page Fetcher
-  description: "PageFetcher port: fetches one web page for a URL source, following
-    redirects hop by hop, with a size limit. Every hop connects only to a public
-    address (the reference proxy's loopback origin excepted), ignores proxy
-    environment variables, and reports failures without the target's details."
+  description: "PageFetcher port: fetches one web page for a URL source, following redirects hop by hop, with a size limit. Every hop connects only to a public address (the reference proxy's loopback origin excepted), ignores proxy environment variables, and reports failures without the target's details."
   attributes:
     type: service-component
   source_reference:
@@ -1419,8 +1335,7 @@ application.applicationcomponent.local-source-file-store:
   type: applicationcomponent
   layer_id: application
   name: Local Source File Store
-  description: "SourceFileStore port: keeps each source's original file beside the
-    workspace database."
+  description: "SourceFileStore port: keeps each source's original file beside the workspace database."
   attributes:
     type: service-component
   source_reference:
@@ -1458,8 +1373,7 @@ application.applicationcomponent.html-reader:
   type: applicationcomponent
   layer_id: application
   name: HTML Reader
-  description: "SourceReader for HTML: the page's main text without navigation,
-    footers and comments."
+  description: "SourceReader for HTML: the page's main text without navigation, footers and comments."
   attributes:
     type: internal
   source_reference:
@@ -1516,8 +1430,7 @@ application.applicationcomponent.sklearn-clusterer:
   type: applicationcomponent
   layer_id: application
   name: Sklearn Clusterer
-  description: ClusteringPort adapter backed by scikit-learn, used to group
-    candidate concepts.
+  description: ClusteringPort adapter backed by scikit-learn, used to group candidate concepts.
   attributes:
     type: service-component
   source_reference:
@@ -1536,8 +1449,7 @@ application.applicationcomponent.request-guard:
   type: applicationcomponent
   layer_id: application
   name: Request Guard
-  description: ASGI middleware refusing disallowed Origin and, when loopback-only,
-    Host headers.
+  description: ASGI middleware refusing disallowed Origin and, when loopback-only, Host headers.
   attributes:
     type: internal
   source_reference:
@@ -1556,8 +1468,7 @@ application.applicationcomponent.telemetry-lifecycle:
   type: applicationcomponent
   layer_id: application
   name: Telemetry Lifecycle
-  description: Initializes and shuts down OpenTelemetry tracing and log export for
-    the server.
+  description: Initializes and shuts down OpenTelemetry tracing and log export for the server.
   attributes:
     type: internal
   source_reference:

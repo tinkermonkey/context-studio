@@ -18,9 +18,9 @@ REST APIs, operations, endpoints, and API integrations.
 | ------------------------- | ----- |
 | Elements                  | 490   |
 | Intra-Layer Relationships | 382   |
-| Inter-Layer Relationships | 582   |
-| Inbound Relationships     | 230   |
-| Outbound Relationships    | 352   |
+| Inter-Layer Relationships | 584   |
+| Inbound Relationships     | 231   |
+| Outbound Relationships    | 353   |
 
 **Cross-Layer References**:
 
@@ -819,6 +819,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice` | `api.operation.list-property-definitions`                          | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-proposals`                                     | `product.feature.proposal-queue-and-detail`                                             | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.list-proposals`                                     | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
+| `api.operation.satisfies.motivation.requirement`          | `api.operation.list-proposals`                                     | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                 | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.list-proposals`                                     | `motivation.requirement.reversed-proposal-status`                                       | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.list-proposals`                                     | `motivation.requirement.the-proposals-list-filters-in-the-query-and-has-a-summary-form` | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.list-proposals`                                     | `motivation.requirement.unlanded-lists-only-proposals-with-something-to-land`           | `motivation`  | `satisfies`  | many-to-many | medium   |
@@ -947,6 +948,7 @@ flowchart TB
 | `testing.testcoveragetarget.covers.api.operation`         | `testing.testcoveragetarget.proposal-amend-withdraw-and-links`     | `api.operation.amend-proposal`                                                          | `api`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.api.operation`         | `testing.testcoveragetarget.proposal-amend-withdraw-and-links`     | `api.operation.withdraw-proposal`                                                       | `api`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.api.operation`         | `testing.testcoveragetarget.proposal-reversal`                     | `api.operation.propose-reversal`                                                        | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`         | `testing.testcoveragetarget.proposal-search-and-short-id`          | `api.operation.list-proposals`                                                          | `api`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.api.operation`         | `testing.testcoveragetarget.reject-reason-codes`                   | `api.operation.reject-proposal`                                                         | `api`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.api.operation`         | `testing.testcoveragetarget.revert-preview`                        | `api.operation.preview-revert`                                                          | `api`         | `covers`     | many-to-many | medium   |
 | `ux.actioncomponent.triggers.api.operation`               | `ux.actioncomponent.bulk-select`                                   | `api.operation.apply-proposal`                                                          | `api`         | `triggers`   | many-to-many | medium   |
@@ -4684,7 +4686,7 @@ GET /api/properties — list all property definitions (relationship types)
 
 **Type**: `operation`
 
-List proposals, newest first, each operation with its stale flag. Filters (in the query, so total is right): taxonomy_id, status (reversed included), source, landed, implementation_id, dataset_id, source_id, pipeline_type. landed=false lists only proposals with applied operations a client can land (no re-imports, no dataset proposals). fields=summary returns counts (by op, kind, status, scope) and no operations, and carries each proposal's links, so the Proposals list can show a reversal under way (#1668).
+List proposals, newest first, each operation with its stale flag. Filters (in the query, so total is right): taxonomy_id, status (reversed included), source, landed, implementation_id, dataset_id, source_id, pipeline_type, and q (#1800): search text whose every word is in the title or rationale (case-insensitive), or, when it looks like an id (4 or more hex characters), the start of the proposal's id, e.g. the 8-character short id. landed=false lists only proposals with applied operations a client can land (no re-imports, no dataset proposals). fields=summary returns counts (by op, kind, status, scope) and no operations, and carries each proposal's links, so the Proposals list can show a reversal under way (#1668).
 
 #### Attributes
 
@@ -4702,9 +4704,11 @@ List proposals, newest first, each operation with its stale flag. Filters (in th
 | ----------- | --------------------------------------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `product.feature.proposal-queue-and-detail`                                             | `exposes`    | outbound  |
 | inter-layer | `application.applicationservice.proposal-service`                                       | `references` | outbound  |
+| inter-layer | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                 | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.reversed-proposal-status`                                       | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.the-proposals-list-filters-in-the-query-and-has-a-summary-form` | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.unlanded-lists-only-proposals-with-something-to-land`           | `satisfies`  | outbound  |
+| inter-layer | `testing.testcoveragetarget.proposal-search-and-short-id`                               | `covers`     | inbound   |
 | intra-layer | `api.responses.list-proposals-responses`                                                | `composes`   | outbound  |
 
 ### List Relationships {#list-relationships}
@@ -10922,4 +10926,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-11-25T10:04:41.933Z | Model Version: 0.1.0
+Generated: 2026-12-01T14:45:32.634Z | Model Version: 0.1.0

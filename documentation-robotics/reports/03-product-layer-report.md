@@ -18,9 +18,9 @@ Product features, capabilities, personas, and milestones.
 | ------------------------- | ----- |
 | Elements                  | 69    |
 | Intra-Layer Relationships | 123   |
-| Inter-Layer Relationships | 353   |
+| Inter-Layer Relationships | 354   |
 | Inbound Relationships     | 270   |
-| Outbound Relationships    | 83    |
+| Outbound Relationships    | 84    |
 
 **Cross-Layer References**:
 
@@ -341,6 +341,7 @@ flowchart TB
 | `product.feature.delivers.motivation.value`                          | `product.feature.owl-skos-and-graph-ml-import-and-export`           | `motivation.value.knowledge-reusability`                                                     | `motivation` | `delivers`   | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.pipeline-run-wizard`                               | `motivation.requirement.one-way-to-select-a-pipeline`                                        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.proposal-queue-and-detail`                         | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                     | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                   | `product.feature.proposal-queue-and-detail`                         | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.proposal-queue-and-detail`                         | `motivation.requirement.a-proposer-amends-its-open-proposal-in-place`                        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.proposal-queue-and-detail`                         | `motivation.requirement.a-proposer-withdraws-its-open-proposal`                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.proposal-queue-and-detail`                         | `motivation.requirement.every-applied-proposal-is-revertible`                                | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -1054,7 +1055,7 @@ Pending proposal operations shown on taxonomy and class pages and the property d
 
 **Type**: `feature`
 
-Proposal list with the needs-decision banner and status filters (reversed included), and each proposal's header and status strip: apply, revert in place while unlanded (with a preview of overwritten edits) or propose the reversal once landed, landed and reversal chips, apply results, revert conflicts, export and compare.
+Proposal list with the needs-decision banner, status filters (reversed included) and a search box (words or the start of an id), and each proposal's header and status strip: the copyable short id, apply, revert in place while unlanded (with a preview of overwritten edits) or propose the reversal once landed, landed and reversal chips, apply results, revert conflicts, export and compare. /app/proposals/&lt;short id&gt; opens a proposal by its short id.
 
 #### Attributes
 
@@ -1082,6 +1083,7 @@ Proposal list with the needs-decision banner and status filters (reversed includ
 | inter-layer | `api.operation.revert-proposal`                                              | `exposes`   | inbound   |
 | inter-layer | `api.operation.withdraw-proposal`                                            | `exposes`   | inbound   |
 | inter-layer | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`     | `satisfies` | outbound  |
+| inter-layer | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`      | `satisfies` | outbound  |
 | inter-layer | `motivation.requirement.a-proposer-amends-its-open-proposal-in-place`        | `satisfies` | outbound  |
 | inter-layer | `motivation.requirement.a-proposer-withdraws-its-open-proposal`              | `satisfies` | outbound  |
 | inter-layer | `motivation.requirement.every-applied-proposal-is-revertible`                | `satisfies` | outbound  |
@@ -2438,4 +2440,4 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 ---
 
-Generated: 2026-11-25T10:04:41.933Z | Model Version: 0.1.0
+Generated: 2026-12-01T14:45:32.634Z | Model Version: 0.1.0

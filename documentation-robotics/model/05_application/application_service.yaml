@@ -5,10 +5,7 @@ application.applicationservice.ontology-service:
   type: applicationservice
   layer_id: application
   name: Ontology Service
-  description: Core domain service managing the full ontology lifecycle —
-    create/read/update/delete for taxonomies, concept schemes, classes,
-    individuals, and property definitions; generates embeddings and publishes
-    domain events
+  description: Core domain service managing the full ontology lifecycle — create/read/update/delete for taxonomies, concept schemes, classes, individuals, and property definitions; generates embeddings and publishes domain events
   attributes:
     serviceType: synchronous
   source_reference:
@@ -27,10 +24,7 @@ application.applicationservice.graph-analysis-service:
   type: applicationservice
   layer_id: application
   name: Graph Analysis Service
-  description: Read-only domain service for knowledge graph analytics — builds
-    in-memory NetworkX and RDFLib graphs with lazy stale-flag invalidation;
-    supports shortest path, centrality, community detection, subgraph
-    extraction, and SPARQL queries
+  description: Read-only domain service for knowledge graph analytics — builds in-memory NetworkX and RDFLib graphs with lazy stale-flag invalidation; supports shortest path, centrality, community detection, subgraph extraction, and SPARQL queries
   attributes:
     serviceType: synchronous
   source_reference:
@@ -49,10 +43,7 @@ application.applicationservice.extraction-service:
   type: applicationservice
   layer_id: application
   name: Extraction Service
-  description: Domain service orchestrating four-layer knowledge extraction
-    pipeline (KG context, LLM, NLP, reference enrichment) — coordinates layer
-    execution, recovers from failures, deduplicates entities by label
-    similarity, and persists results
+  description: Domain service orchestrating four-layer knowledge extraction pipeline (KG context, LLM, NLP, reference enrichment) — coordinates layer execution, recovers from failures, deduplicates entities by label similarity, and persists results
   attributes:
     serviceType: synchronous
   source_reference:
@@ -71,9 +62,7 @@ application.applicationservice.versioning-service:
   type: applicationservice
   layer_id: application
   name: Versioning Service
-  description: Unified domain service for change history, changeset lifecycle
-    (WORKING→STAGED→PROPOSED→APPROVED→MERGED), conflict detection and
-    resolution, proposal workflow, and remote sync push/pull
+  description: Unified domain service for change history, changeset lifecycle (WORKING→STAGED→PROPOSED→APPROVED→MERGED), conflict detection and resolution, proposal workflow, and remote sync push/pull
   attributes:
     serviceType: synchronous
   source_reference:
@@ -92,9 +81,7 @@ application.applicationservice.admin-service:
   type: applicationservice
   layer_id: application
   name: Admin Service
-  description: Domain service for system administration — aggregates health checks
-    from metrics, embedding, NLP, and LLM components; manages application
-    configuration sections; tracks background task lifecycle
+  description: Domain service for system administration — aggregates health checks from metrics, embedding, NLP, and LLM components; manages application configuration sections; tracks background task lifecycle
   attributes:
     serviceType: synchronous
   source_reference:
@@ -113,11 +100,7 @@ application.applicationservice.import-run-service:
   type: applicationservice
   layer_id: application
   name: Import Run Service
-  description: Domain service managing import run lifecycle for SKOS/OWL/GraphML
-    interchange — creates runs in PENDING state and transitions them to
-    COMMITTED/FAILED/ROLLED_BACK. The batch-run correlation context it owns is
-    set with set_batch_run_context (the backward-compatible
-    set_import_run_context is gone).
+  description: Domain service managing import run lifecycle for SKOS/OWL/GraphML interchange — creates runs in PENDING state and transitions them to COMMITTED/FAILED/ROLLED_BACK. The batch-run correlation context it owns is set with set_batch_run_context (the backward-compatible set_import_run_context is gone).
   attributes:
     serviceType: synchronous
   source_reference:
@@ -136,8 +119,7 @@ application.applicationservice.chat-service:
   type: applicationservice
   layer_id: application
   name: Chat Service
-  description: "Runs chat conversations: streams model turns, executes tool calls
-    against the workspace, persists messages."
+  description: "Runs chat conversations: streams model turns, executes tool calls against the workspace, persists messages."
   attributes:
     serviceType: asynchronous
   source_reference:
@@ -156,8 +138,7 @@ application.applicationservice.source-service:
   type: applicationservice
   layer_id: application
   name: Source Service
-  description: Adds, reads, lists and removes sources (files, web pages, text) of
-    a taxonomy's dataset, with their text and headings.
+  description: Adds, reads, lists and removes sources (files, web pages, text) of a taxonomy's dataset, with their text and headings.
   attributes:
     serviceType: synchronous
   source_reference:
@@ -176,12 +157,7 @@ application.applicationservice.proposal-service:
   type: applicationservice
   layer_id: application
   name: Proposal Service
-  description: "Change proposals: create, decide, apply, reject (always with a
-    reason code), reopen, land and read operations; applies them under a run
-    with approval rules. Proposes the reversal of a landed proposal (one open
-    reversal at a time), applies its restore creates with the snapshot's ids,
-    and marks the original reversed when the reversal lands, recording how many
-    of its changes were reversed."
+  description: "Change proposals: create, decide, apply, reject (always with a reason code), reopen, land and read operations; applies them under a run with approval rules. Proposes the reversal of a landed proposal (one open reversal at a time), applies its restore creates with the snapshot's ids, and marks the original reversed when the reversal lands, recording how many of its changes were reversed."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -200,9 +176,7 @@ application.applicationservice.revert-service:
   type: applicationservice
   layer_id: application
   name: Revert Service
-  description: Reverts everything a run or proposal applied, from its change
-    events; previews the later edits an in-place revert would overwrite (fields
-    whose current value differs from the event's new_state).
+  description: Reverts everything a run or proposal applied, from its change events; previews the later edits an in-place revert would overwrite (fields whose current value differs from the event's new_state).
   attributes:
     serviceType: synchronous
   source_reference:
@@ -240,8 +214,7 @@ application.applicationservice.approval-policy-service:
   type: applicationservice
   layer_id: application
   name: Approval Policy Service
-  description: "Reads and sets a taxonomy's approval policy: which proposal
-    operations auto-apply."
+  description: "Reads and sets a taxonomy's approval policy: which proposal operations auto-apply."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -260,8 +233,7 @@ application.applicationservice.bundle-import-service:
   type: applicationservice
   layer_id: application
   name: Bundle Import Service
-  description: Plans a Context Studio bundle against the workspace and proposes it
-    as one change proposal.
+  description: Plans a Context Studio bundle against the workspace and proposes it as one change proposal.
   attributes:
     serviceType: synchronous
   source_reference:
@@ -318,8 +290,7 @@ application.applicationservice.proposal-comparison-service:
   type: applicationservice
   layer_id: application
   name: Proposal Comparison Service
-  description: "Compares two pipelines' proposals for one source: pairs their
-    individual creates and decides each pair once for both."
+  description: "Compares two pipelines' proposals for one source: pairs their individual creates and decides each pair once for both."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -338,8 +309,7 @@ application.applicationservice.source-extraction-service:
   type: applicationservice
   layer_id: application
   name: Source Extraction Service
-  description: Extracts a ready source into proposals in the background, and
-    reports each source's last extraction.
+  description: Extracts a ready source into proposals in the background, and reports each source's last extraction.
   attributes:
     serviceType: asynchronous
   source_reference:
@@ -358,8 +328,7 @@ application.applicationservice.schema-recognition-preview-service:
   type: applicationservice
   layer_id: application
   name: Schema Recognition Preview Service
-  description: Previews which extracted schema candidates would match existing
-    ontology entities.
+  description: Previews which extracted schema candidates would match existing ontology entities.
   attributes:
     serviceType: synchronous
   source_reference:
@@ -378,8 +347,7 @@ application.applicationservice.pipeline-registry:
   type: applicationservice
   layer_id: application
   name: Pipeline Registry
-  description: Registered pipeline types, their implementations and configuration
-    versions; owns the defaults.
+  description: Registered pipeline types, their implementations and configuration versions; owns the defaults.
   attributes:
     serviceType: synchronous
   source_reference:
@@ -398,8 +366,7 @@ application.applicationservice.pipeline-selection-service:
   type: applicationservice
   layer_id: application
   name: Pipeline Selection Service
-  description: Resolves a requested pipeline (type, implementation, configuration)
-    to what runs, the one way to select a pipeline.
+  description: Resolves a requested pipeline (type, implementation, configuration) to what runs, the one way to select a pipeline.
   attributes:
     serviceType: synchronous
   source_reference:
@@ -456,8 +423,7 @@ application.applicationservice.transaction-scope:
   type: applicationservice
   layer_id: application
   name: TransactionScope
-  description: "Hexagonal port: runs several repository writes as one unit, all
-    kept or none."
+  description: "Hexagonal port: runs several repository writes as one unit, all kept or none."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -495,9 +461,7 @@ application.applicationservice.chat-tool:
   type: applicationservice
   layer_id: application
   name: ChatTool
-  description: "Hexagonal port: a tool the assistant or an MCP agent can call; it
-    reads the workspace or proposes changes a person reviews. The one tool
-    registry behind chat and MCP."
+  description: "Hexagonal port: a tool the assistant or an MCP agent can call; it reads the workspace or proposes changes a person reviews. The one tool registry behind chat and MCP."
   attributes:
     serviceType: asynchronous
   source_reference:
@@ -535,8 +499,7 @@ application.applicationservice.chat-settings:
   type: applicationservice
   layer_id: application
   name: ChatSettings
-  description: "Hexagonal port: chat configuration, read on every turn so changes
-    apply at once."
+  description: "Hexagonal port: chat configuration, read on every turn so changes apply at once."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -555,8 +518,7 @@ application.applicationservice.workspace-context:
   type: applicationservice
   layer_id: application
   name: WorkspaceContext
-  description: "Hexagonal port: describes the workspace and the viewed page to the
-    chat model."
+  description: "Hexagonal port: describes the workspace and the viewed page to the chat model."
   attributes:
     serviceType: asynchronous
   source_reference:
@@ -575,8 +537,7 @@ application.applicationservice.graph-engine:
   type: applicationservice
   layer_id: application
   name: GraphEngine
-  description: "Hexagonal port: in-memory graph operations (shortest path,
-    centrality, community detection)."
+  description: "Hexagonal port: in-memory graph operations (shortest path, centrality, community detection)."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -804,9 +765,7 @@ application.applicationservice.extraction-port:
   type: applicationservice
   layer_id: application
   name: ExtractionPort
-  description: "Hexagonal port: what the pipelines context needs from the
-    extraction context (extract_triples); decouples the individual-extraction
-    orchestrator from ExtractionService, which satisfies it structurally."
+  description: "Hexagonal port: what the pipelines context needs from the extraction context (extract_triples); decouples the individual-extraction orchestrator from ExtractionService, which satisfies it structurally."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -863,8 +822,7 @@ application.applicationservice.pipeline-run-status-writer:
   type: applicationservice
   layer_id: application
   name: PipelineRunStatusWriter
-  description: "Hexagonal port: writes pipeline run status; the narrow interface
-    orchestrators use."
+  description: "Hexagonal port: writes pipeline run status; the narrow interface orchestrators use."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -921,8 +879,7 @@ application.applicationservice.grounding-adapter-port:
   type: applicationservice
   layer_id: application
   name: GroundingAdapterPort
-  description: "Hexagonal port: external knowledge-source adapter used by the
-    grounding orchestrator."
+  description: "Hexagonal port: external knowledge-source adapter used by the grounding orchestrator."
   attributes:
     serviceType: asynchronous
   source_reference:
@@ -941,8 +898,7 @@ application.applicationservice.ontology-repository:
   type: applicationservice
   layer_id: application
   name: OntologyRepository
-  description: "Hexagonal port: persists and retrieves ontology entities
-    (taxonomies, schemes, classes, relationship types, datasets, individuals)."
+  description: "Hexagonal port: persists and retrieves ontology entities (taxonomies, schemes, classes, relationship types, datasets, individuals)."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -1018,8 +974,7 @@ application.applicationservice.decision-model:
   type: applicationservice
   layer_id: application
   name: DecisionModel
-  description: "Hexagonal port: one configured decision-model instance (choice,
-    score, yes/no probabilities)."
+  description: "Hexagonal port: one configured decision-model instance (choice, score, yes/no probabilities)."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -1095,11 +1050,7 @@ application.applicationservice.change-proposal-repository:
   type: applicationservice
   layer_id: application
   name: ChangeProposalRepository
-  description: Port for storing and querying change proposals. The list and count
-    queries share one filter (taxonomy, status, source, landed with
-    nothing-to-land left out, implementation, dataset, source, pipeline type);
-    operation_tallies counts operations by op, kind, status and scope without
-    loading them.
+  description: "Port for storing and querying change proposals. The list and count queries share one filter, ProposalFilter (taxonomy, status, source, landed with nothing-to-land left out, implementation, dataset, source, pipeline type, and the search text: words in the title or rationale or the start of the id); operation_tallies counts operations by op, kind, status and scope without loading them."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -1175,9 +1126,7 @@ application.applicationservice.proposal-apply-rules:
   type: applicationservice
   layer_id: application
   name: ProposalApplyRules
-  description: "Hexagonal port: rules some property definitions or predicates are
-    under (e.g. the DR spec's relationship types and predicates), checked when a
-    proposal applies."
+  description: "Hexagonal port: rules some property definitions or predicates are under (e.g. the DR spec's relationship types and predicates), checked when a proposal applies."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -1196,8 +1145,7 @@ application.applicationservice.nlpprocessor:
   type: applicationservice
   layer_id: application
   name: NLPProcessor
-  description: "Hexagonal port: natural language processing (entities, tokens,
-    noun chunks)."
+  description: "Hexagonal port: natural language processing (entities, tokens, noun chunks)."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -1235,8 +1183,7 @@ application.applicationservice.reference-source:
   type: applicationservice
   layer_id: application
   name: ReferenceSource
-  description: "Hexagonal port: an external reference knowledge source (search,
-    relations, availability)."
+  description: "Hexagonal port: an external reference knowledge source (search, relations, availability)."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -1255,8 +1202,7 @@ application.applicationservice.individual-recognizer:
   type: applicationservice
   layer_id: application
   name: IndividualRecognizer
-  description: "Hexagonal port: resolves an extracted individual mention to an
-    existing graph node."
+  description: "Hexagonal port: resolves an extracted individual mention to an existing graph node."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -1313,8 +1259,7 @@ application.applicationservice.source-repository:
   type: applicationservice
   layer_id: application
   name: SourceRepository
-  description: "Hexagonal port: stores sources (files, web pages and text) that
-    extraction reads."
+  description: "Hexagonal port: stores sources (files, web pages and text) that extraction reads."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -1371,8 +1316,7 @@ application.applicationservice.source-file-store:
   type: applicationservice
   layer_id: application
   name: SourceFileStore
-  description: "Hexagonal port: keeps a source's original file beside the
-    workspace databases."
+  description: "Hexagonal port: keeps a source's original file beside the workspace databases."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -1391,8 +1335,7 @@ application.applicationservice.drift-planner:
   type: applicationservice
   layer_id: application
   name: DriftPlanner
-  description: "Hexagonal port: compares one kind of client source (the DR spec)
-    with the taxonomy that mirrors it."
+  description: "Hexagonal port: compares one kind of client source (the DR spec) with the taxonomy that mirrors it."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -1411,8 +1354,7 @@ application.applicationservice.extraction-usage-repository:
   type: applicationservice
   layer_id: application
   name: ExtractionUsageRepository
-  description: "Hexagonal port: extraction usage examples for an entity. No
-    adapter implements it today; the traversal treats it as optional."
+  description: "Hexagonal port: extraction usage examples for an entity. No adapter implements it today; the traversal treats it as optional."
   attributes:
     serviceType: synchronous
   source_reference:

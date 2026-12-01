@@ -16,11 +16,11 @@ Data entities, relationships, and data structure definitions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 56    |
-| Intra-Layer Relationships | 10    |
-| Inter-Layer Relationships | 132   |
-| Inbound Relationships     | 60    |
-| Outbound Relationships    | 72    |
+| Elements                  | 57    |
+| Intra-Layer Relationships | 11    |
+| Inter-Layer Relationships | 136   |
+| Inbound Relationships     | 63    |
+| Outbound Relationships    | 73    |
 
 **Cross-Layer References**:
 
@@ -73,7 +73,8 @@ Data entities, relationships, and data structure definitions.
 | `data-model.objectschema.property-definition-entity`    | `objectschema` | 0             |
 | `data-model.objectschema.proposal`                      | `objectschema` | 1             |
 | `data-model.objectschema.proposal-decision-entity`      | `objectschema` | 0             |
-| `data-model.objectschema.proposal-entity`               | `objectschema` | 1             |
+| `data-model.objectschema.proposal-entity`               | `objectschema` | 2             |
+| `data-model.objectschema.proposal-filter`               | `objectschema` | 1             |
 | `data-model.objectschema.proposal-link`                 | `objectschema` | 0             |
 | `data-model.objectschema.proposed-operation`            | `objectschema` | 0             |
 | `data-model.objectschema.relationship`                  | `objectschema` | 1             |
@@ -139,6 +140,7 @@ flowchart TB
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-change-proposal-repository`        | `data-model.objectschema.proposal`                                                   | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-change-proposal-repository`        | `data-model.objectschema.proposal-decision-entity`                                   | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-change-proposal-repository`        | `data-model.objectschema.proposal-entity`                                            | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-change-proposal-repository`        | `data-model.objectschema.proposal-filter`                                            | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-change-proposal-repository`        | `data-model.objectschema.proposed-operation`                                         | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-change-repository`                 | `data-model.objectschema.change-event`                                               | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-change-repository`                 | `data-model.objectschema.change-event-entity`                                        | `data-model` | `accesses`  | many-to-many | medium   |
@@ -179,7 +181,9 @@ flowchart TB
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.revert-preview`                            | `data-model.objectschema.change-event-entity`                                        | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.revert-preview`                            | `data-model.objectschema.revert-preview-result`                                      | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.change-proposal-repository`                 | `data-model.objectschema.operation-count`                                            | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.change-proposal-repository`                 | `data-model.objectschema.proposal-filter`                                            | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.proposal-service`                           | `data-model.objectschema.operation-draft`                                            | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.proposal-service`                           | `data-model.objectschema.proposal-filter`                                            | `data-model` | `accesses`  | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.app-configuration`                                 | `api.response.app-configuration-response`                                            | `api`        | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.approval-policy-entity`                            | `data-store.collection.approval-policies`                                            | `data-store` | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.attribute-definition-entity`                       | `data-store.collection.attribute-definitions`                                        | `data-store` | `maps-to`   | many-to-many | medium   |
@@ -233,6 +237,7 @@ flowchart TB
 | `data-model.objectschema.satisfies.motivation.requirement`          | `data-model.objectschema.proposal-decision-entity`                          | `motivation.requirement.reason-codes-for-every-reject`                               | `motivation` | `satisfies` | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.proposal-entity`                                   | `data-store.collection.proposals-table`                                              | `data-store` | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.satisfies.motivation.requirement`          | `data-model.objectschema.proposal-entity`                                   | `motivation.requirement.reversed-proposal-status`                                    | `motivation` | `satisfies` | many-to-many | medium   |
+| `data-model.objectschema.satisfies.motivation.requirement`          | `data-model.objectschema.proposal-filter`                                   | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`              | `motivation` | `satisfies` | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.proposal-link`                                     | `api.response.proposal-link-response`                                                | `api`        | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.proposal-link`                                     | `data-store.collection.proposal-links`                                               | `data-store` | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.satisfies.motivation.requirement`          | `data-model.objectschema.proposal-link`                                     | `motivation.requirement.proposals-link-to-each-other-through-one-link-model`         | `motivation` | `satisfies` | many-to-many | medium   |
@@ -1159,6 +1164,31 @@ ChangeProposal: a set of proposed ontology changes on one taxonomy, decided per 
 | inter-layer | `data-store.collection.proposals-table`                              | `maps-to`     | outbound  |
 | inter-layer | `motivation.requirement.reversed-proposal-status`                    | `satisfies`   | outbound  |
 | intra-layer | `data-model.objectschema.proposal`                                   | `specializes` | outbound  |
+| intra-layer | `data-model.objectschema.proposal-filter`                            | `references`  | inbound   |
+
+### Proposal Filter {#proposal-filter}
+
+**ID**: `data-model.objectschema.proposal-filter`
+
+**Type**: `objectschema`
+
+ProposalFilter (domain/versioning/proposals.py): the one filter the proposal list and count share, in memory (matches) and in the repository's query: taxonomy_id, status, source, landed, implementation_id, dataset_id, source_id, pipeline_type, and query (#1800). query matches when every word is in the title or rationale (case-insensitive), or, when the text looks like an id (4 or more hex characters, dashes allowed), when the id starts with it (query_words, id_prefix_of).
+
+#### Attributes
+
+| Name | Value  |
+| ---- | ------ |
+| type | object |
+
+#### Relationships
+
+| Type        | Related Element                                                         | Predicate    | Direction |
+| ----------- | ----------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `application.applicationcomponent.sqlite-change-proposal-repository`    | `accesses`   | inbound   |
+| inter-layer | `application.applicationservice.change-proposal-repository`             | `accesses`   | inbound   |
+| inter-layer | `application.applicationservice.proposal-service`                       | `accesses`   | inbound   |
+| inter-layer | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id` | `satisfies`  | outbound  |
+| intra-layer | `data-model.objectschema.proposal-entity`                               | `references` | outbound  |
 
 ### Proposal Link {#proposal-link}
 
@@ -1484,4 +1514,4 @@ String schema for entity identifiers — UUID v4 format, used as primary keys ac
 
 ---
 
-Generated: 2026-11-25T10:04:41.933Z | Model Version: 0.1.0
+Generated: 2026-12-01T14:45:32.634Z | Model Version: 0.1.0

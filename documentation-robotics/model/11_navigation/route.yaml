@@ -5,8 +5,7 @@ navigation.route.app-root-route:
   type: route
   layer_id: navigation
   name: App Root Route
-  description: Root application layout route — renders the navigation shell,
-    sidebar, and main content area
+  description: Root application layout route — renders the navigation shell, sidebar, and main content area
   attributes:
     type: public
     title: Context Studio
@@ -432,6 +431,7 @@ navigation.route.proposals-route:
   type: route
   layer_id: navigation
   name: Proposals Route
+  description: "/app/proposals: the review queue. Search params: ?status= (open when absent), ?taxonomy= and ?q= (the search text, trimmed; #1800)."
   attributes:
     type: public
     title: /app/proposals
@@ -451,9 +451,7 @@ navigation.route.proposal-detail-route:
   type: route
   layer_id: navigation
   name: Proposal Detail Route
-  description: "The one review surface. Search params: ?selected=<operation> (?op=
-    redirects to it) and &diff=<field> while the wide diff is open, so Back and
-    links work."
+  description: "The one review surface. Search params: ?selected=<operation> (?op= redirects to it) and &diff=<field> while the wide diff is open, so Back and links work. $proposalId may be a whole id or its start (usually the 8-character short id): a start is resolved to the one proposal it names (#1800)."
   attributes:
     type: public
     title: /app/proposals/$proposalId
@@ -492,8 +490,7 @@ navigation.route.proposal-review-route:
   type: route
   layer_id: navigation
   name: Proposal Review Route
-  description: Redirects /app/proposals/$proposalId/review to
-    /app/proposals/$proposalId, keeping ?selected=.
+  description: Redirects /app/proposals/$proposalId/review to /app/proposals/$proposalId, keeping ?selected=.
   attributes:
     type: redirect
     title: /app/proposals/$proposalId/review
