@@ -17,6 +17,9 @@
     "openai_api_key": "",
     "anthropic_api_key": "sk-dummy-key"
   },
+  "embedding": {
+    "provider": "fake"
+  },
   "reference": {
     "reference_db_path": "./datafiles/e2e-test/reference.db",
     "proxy": {

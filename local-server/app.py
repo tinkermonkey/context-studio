@@ -44,6 +44,7 @@ from adapters.clustering.sklearn_clusterer import SklearnClusterer
 from adapters.config.json_store import JSONFileConfigStore
 from adapters.decision.registry import build_decision_models
 from adapters.demo import CanonDemoDatasetLoader
+from adapters.embedding.fake_embedding_service import FakeEmbeddingService
 from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
 from adapters.events.change_recorder import ChangeEventRecorder
 from adapters.events.in_process import InProcessEventPublisher
@@ -128,7 +129,7 @@ from adapters.web.reference_routes import router as reference_router
 from adapters.web.request_guard import add_browser_guards
 from adapters.web.sources_routes import router as sources_router
 from adapters.web.versioning_routes import router as versioning_router
-from config import SyncAdapterType, get_config_manager, get_settings
+from config import EmbeddingProvider, SyncAdapterType, get_config_manager, get_settings
 from domain.admin.demo_dataset_service import LoadDemoDataset
 from domain.admin.exceptions import ConfigurationError
 from domain.admin.services import AdminService
@@ -314,7 +315,12 @@ async def lifespan(app: FastAPI):
         logger.info("Pipeline registries initialized")
 
         # Embedding service
-        embedding_service = SentenceTransformerEmbedding(model_name="all-MiniLM-L12-v2")
+        embedding_service: SentenceTransformerEmbedding | FakeEmbeddingService
+        if settings.embedding.provider == EmbeddingProvider.FAKE:
+            embedding_service = FakeEmbeddingService()
+            logger.warning("Embedding provider is 'fake': no semantic similarity")
+        else:
+            embedding_service = SentenceTransformerEmbedding(model_name="all-MiniLM-L12-v2")
         logger.info("EmbeddingService created")
         # Load the model off the startup path so the first request that needs it
         # (e.g. a first apply) doesn't pay for it; health reports it warming up
