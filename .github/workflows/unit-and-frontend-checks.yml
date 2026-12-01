@@ -99,6 +99,13 @@ jobs:
           app/src-tauri/target
         key: desktop-shell-${{ runner.os }}-${{ hashFiles('app/src-tauri/Cargo.lock') }}
 
+    # Rust 1.88: the version Cargo.lock's Tauri 2.11 is locked for (newer Tauri needs newer Rust)
+    - name: Install Rust 1.88
+      run: |
+        rustup toolchain install 1.88 --profile minimal --component clippy --component rustfmt
+        rustup default 1.88
+        rustc --version
+
     - name: Check formatting
       run: cargo fmt --check
 
