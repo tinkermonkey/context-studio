@@ -1,0 +1,15 @@
+id: changeset-1796160037604-h5d51ndzt
+name: desktop-shell
+description: "The Tauri desktop shell in app/src-tauri: it supervises the local server (spawn, ready line, health, error page, quit, single instance) and shows the UI the server serves (#1723)."
+created: 2026-12-01T21:20:37.623Z
+modified: 2026-12-01T21:26:34.392Z
+status: committed
+baseSnapshot: v2:sha256:1dd2973f2a6be560121ed1669997d60ea12aa27d1d496bea483820d3a107d7e3
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 4
+  modifications: 1
+  deletions: 0
+lastSequence: 4

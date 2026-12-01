@@ -76,7 +76,7 @@ The token is generated on first start and saved as `mcp.auth_token` in `config.j
 /ux               React front end (Vite, TanStack, Heimdall design system)
 /documentation    Product documentation, including the field guide's source
 /rearchitecture   Design documents for the back end
-/app              Tauri desktop shell, not yet wired up
+/app              Tauri desktop shell (starts the server, shows its UI)
 /legacy           The previous implementation, frozen, for reference only
 ```
 

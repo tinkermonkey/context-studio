@@ -1,7 +1,47 @@
-# Tauri + React + Typescript
+# Context Studio desktop shell
 
-This template should help get you started developing with Tauri, React and Typescript in Vite.
+A Tauri v2 shell that runs the local server and shows the UI it serves.
 
-## Recommended IDE Setup
+1. It stops a server a crashed run left behind (`server.pid` in the data folder).
+2. It starts `desktop_entry.py` from the payload, with the app-data and log folders, and keeps the server's stdin open.
+3. The server prints `CS_READY {"port": N}`; the shell then polls `/api/v1/admin/health` (120 s).
+4. It navigates its window to `http://127.0.0.1:N/`. The server serves the UI there, so the UI and API share an origin.
 
-- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+Until then the window shows `splash/index.html`. If the server does not start, stops later, or never gets healthy, the window shows the same page with the reason, the log folder and a Restart button. Nothing restarts the server by itself.
+
+Quitting closes the server's stdin (the server exits gracefully) and kills it after 10 s. A second launch focuses the running window. If the shell dies (`kill -9`), the server sees its stdin close and exits.
+
+Start-up timings (`setup`, `server-spawned`, `ready-line`, `healthy`, `ui-loaded`, ...) go to `startup-timings.log` in the log folder; the server's stderr to `server-stderr.log`.
+
+## The payload
+
+The shell runs what it finds in `payload/` (copied into the app bundle as `Contents/Resources/payload/`). The build script (#1722) fills `app/payload/`:
+
+```text
+payload/python/bin/python3        the bundled interpreter, with the server's packages
+payload/server/desktop_entry.py   the server (the contents of local-server/)
+payload/ui/                       the built UI (ux/dist)
+payload/model/                    the sentence-transformer model (optional)
+```
+
+A debug build that finds no `python/bin/python3` runs against the checkout: `local-server/.venv`, `local-server/desktop_entry.py` and `ux/dist`. A release build never does. The logic and its tests are in `src-tauri/src/payload.rs`.
+
+## Run it from the checkout
+
+```bash
+./dev.sh --setup               # once: the venv for local-server/
+(cd ux && npm ci && npm run build)   # the UI the server serves
+cd app && npm ci               # the Tauri CLI
+cd src-tauri && cargo run      # or: npm run tauri dev
+```
+
+Data and logs go to the usual app folders (`~/Library/Application Support/com.tinkermonkey.contextstudio`, `~/Library/Logs/com.tinkermonkey.contextstudio`), not to the dev server's folders.
+
+## Check it
+
+```bash
+cd app/src-tauri
+cargo fmt --check && cargo clippy --all-targets && cargo test
+```
+
+`Cargo.lock` is committed. Rust 1.88 builds the locked versions; newer Tauri releases need a newer Rust.
