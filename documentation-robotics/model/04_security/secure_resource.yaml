@@ -5,8 +5,7 @@ security.secureresource.local-rest-api:
   type: secureresource
   layer_id: security
   name: Local REST API
-  description: The unauthenticated REST API on 127.0.0.1:8000, guarded by
-    Origin/Host checks and loopback binding.
+  description: The unauthenticated REST API on 127.0.0.1:8000, guarded by Origin/Host checks and loopback binding.
   attributes:
     resource: http://127.0.0.1:8000/api
     type: api
@@ -25,8 +24,7 @@ security.secureresource.mcp-endpoint:
   type: secureresource
   layer_id: security
   name: MCP Endpoint
-  description: "The /mcp endpoint on the running app: bearer token, loopback only,
-    DNS-rebinding protection."
+  description: "The /mcp endpoint on the running app: bearer token, loopback only, DNS-rebinding protection."
   attributes:
     resource: http://127.0.0.1:8000/mcp
     type: api
@@ -45,9 +43,7 @@ security.secureresource.configuration-file:
   type: secureresource
   layer_id: security
   name: Configuration File
-  description: "config.json: holds LLM provider keys, the MCP token, S3 and
-    Workers AI credentials; untracked since #1378 (config.example.json is the
-    template)."
+  description: "config.json: holds LLM provider keys, the MCP token, S3 and Workers AI credentials; untracked since #1378 (config.example.json is the template). In the desktop app it is in the per-user app-data folder (mode 0700), written with mode 0600 on first run."
   attributes:
     resource: local-server/config.json
     type: file
@@ -66,8 +62,7 @@ security.secureresource.workspace-databases:
   type: secureresource
   layer_id: security
   name: Workspace Databases
-  description: local.db (ontology, datasets, sources, proposals, decisions,
-    claims) and operations.db (pipeline runs, LLM traces, chat).
+  description: local.db (ontology, datasets, sources, proposals, decisions, claims) and operations.db (pipeline runs, LLM traces, chat).
   attributes:
     resource: local.db, operations.db
     type: database
@@ -86,8 +81,7 @@ security.secureresource.vite-dev-server:
   type: secureresource
   layer_id: security
   name: Vite Dev Server
-  description: npm run dev serves the UI and proxies /api to the back end; it
-    listens on loopback only (Vite's default).
+  description: npm run dev serves the UI and proxies /api to the back end; it listens on loopback only (Vite's default).
   attributes:
     resource: ux dev server (port 3100) proxying /api
     type: ui

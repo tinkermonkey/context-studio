@@ -120,8 +120,8 @@ class AdminService:
         elif not service_metrics.llm_providers_available:
             issues.append(
                 "No LLM provider key is configured; features that call a model are disabled."
-                " Set llm.openai_api_key, llm.anthropic_api_key or llm.openrouter_api_key in"
-                " config.json."
+                " Add a key in Settings (or set llm.openai_api_key, llm.anthropic_api_key or"
+                " llm.openrouter_api_key in config.json) and restart."
             )
 
         # Check for background task errors or failures

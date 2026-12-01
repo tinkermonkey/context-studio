@@ -199,6 +199,47 @@ describe("Settings Page", () => {
   });
 
   // ========================================================================
+  // LLM provider keys
+  // ========================================================================
+  describe("llm provider keys", () => {
+    it("saves a pasted key to the llm section, and ignores a masked or empty one", async () => {
+      const user = userEvent.setup();
+      const patches: unknown[] = [];
+      server.use(
+        http.get("*/api/v1/admin/configuration", () =>
+          HttpResponse.json(
+            createAppConfiguration({ sections: { llm: { openai_api_key: "***abcd" } } }),
+          ),
+        ),
+        http.patch("*/api/v1/admin/configuration/llm", async ({ request }) => {
+          patches.push(await request.json());
+          return HttpResponse.json(createAppConfiguration());
+        }),
+      );
+
+      render(<SettingsPage />);
+
+      const group = await screen.findByTestId("settings-llm-keys");
+      expect(group).toHaveClass("settings-llm-keys");
+      const openai = screen.getByTestId("settings-openai-api-key-input");
+      expect(openai).toHaveAttribute("type", "password");
+
+      // Leaving the masked value untouched sends nothing.
+      await user.click(openai);
+      await user.tab();
+      expect(patches).toHaveLength(0);
+
+      const anthropic = screen.getByTestId("settings-anthropic-api-key-input");
+      await user.type(anthropic, "sk-ant-test");
+      await user.tab();
+
+      await waitFor(() => {
+        expect(patches).toEqual([{ updates: { anthropic_api_key: "sk-ant-test" } }]);
+      });
+    });
+  });
+
+  // ========================================================================
   // Integrations tab
   // ========================================================================
   describe("integrations tab", () => {

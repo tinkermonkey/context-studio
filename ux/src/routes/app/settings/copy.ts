@@ -18,6 +18,15 @@ export const COPY = {
     "Model the chat assistant uses. Pick a listed model or enter an OpenRouter id (vendor/model).",
   chatModelRequired: "Enter a model id",
 
+  // LLM provider keys
+  llmKeysHeading: "LLM provider keys",
+  llmKeysHint:
+    "Needed for extraction and chat. Add one, then restart the app for it to take effect.",
+  openaiKeyLabel: "OpenAI API key",
+  anthropicKeyLabel: "Anthropic API key",
+  openrouterKeyLabel: "OpenRouter API key",
+  llmKeyPlaceholder: "Paste a key",
+
   // Embedding Model section
   embeddingModelTileTitle: "Embedding Model",
   embeddingModelTileDescription: "Vector embedding configuration",

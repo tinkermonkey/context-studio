@@ -5,8 +5,7 @@ technology.systemsoftware.python:
   type: systemsoftware
   layer_id: technology
   name: Python
-  description: Primary backend runtime for local-server — all domain services,
-    adapters, and API routes are implemented in Python 3.14.
+  description: Primary backend runtime for local-server — all domain services, adapters, and API routes are implemented in Python 3.14.
   attributes:
     softwareType: middleware
   source_reference:
@@ -24,8 +23,7 @@ technology.systemsoftware.fast-api:
   type: systemsoftware
   layer_id: technology
   name: FastAPI
-  description: Python HTTP API framework — provides route declarations, dependency
-    injection, and automatic OpenAPI spec generation for the backend
+  description: Python HTTP API framework — provides route declarations, dependency injection, and automatic OpenAPI spec generation for the backend
   attributes:
     softwareType: middleware
   source_reference:
@@ -43,8 +41,7 @@ technology.systemsoftware.sqlalchemy:
   type: systemsoftware
   layer_id: technology
   name: SQLAlchemy
-  description: Python ORM and SQL toolkit (v2.0+) used for all SQLite persistence
-    — models, repositories, and connection management in local-server
+  description: Python ORM and SQL toolkit (v2.0+) used for all SQLite persistence — models, repositories, and connection management in local-server
   attributes:
     softwareType: middleware
   source_reference:
@@ -62,8 +59,7 @@ technology.systemsoftware.alembic:
   type: systemsoftware
   layer_id: technology
   name: Alembic
-  description: Database schema migration tool for SQLite — autogenerates migration
-    scripts from SQLAlchemy ORM models for local.db and operations.db
+  description: Database schema migration tool for SQLite — autogenerates migration scripts from SQLAlchemy ORM models for local.db and operations.db
   attributes:
     softwareType: middleware
   source_reference:
@@ -81,8 +77,7 @@ technology.systemsoftware.pydantic:
   type: systemsoftware
   layer_id: technology
   name: Pydantic
-  description: Data validation library used exclusively in the adapter/web layer —
-    Pydantic schemas define request and response shapes for all FastAPI routes
+  description: Data validation library used exclusively in the adapter/web layer — Pydantic schemas define request and response shapes for all FastAPI routes
   attributes:
     softwareType: middleware
   source_reference:
@@ -100,9 +95,7 @@ technology.systemsoftware.sentence-transformers:
   type: systemsoftware
   layer_id: technology
   name: sentence-transformers
-  description: "Python library providing pre-trained SentenceTransformer models —
-    used by SentenceTransformerEmbedding adapter to generate semantic vector
-    embeddings (default: all-MiniLM-L12-v2)"
+  description: "Python library providing pre-trained SentenceTransformer models — used by SentenceTransformerEmbedding adapter to generate semantic vector embeddings (default: all-MiniLM-L12-v2)"
   attributes:
     softwareType: middleware
   source_reference:
@@ -120,8 +113,7 @@ technology.systemsoftware.spa-cy:
   type: systemsoftware
   layer_id: technology
   name: spaCy
-  description: Industrial-strength NLP library used by SpacyProcessor adapter for
-    tokenization, named entity recognition, and linguistic feature extraction
+  description: Industrial-strength NLP library used by SpacyProcessor adapter for tokenization, named entity recognition, and linguistic feature extraction
   attributes:
     softwareType: middleware
   source_reference:
@@ -139,9 +131,7 @@ technology.systemsoftware.network-x:
   type: systemsoftware
   layer_id: technology
   name: NetworkX
-  description: Python graph library (v3.1+) used by NetworkXGraphEngine adapter —
-    provides directed graph construction, shortest path, centrality, and
-    community detection algorithms
+  description: Python graph library (v3.1+) used by NetworkXGraphEngine adapter — provides directed graph construction, shortest path, centrality, and community detection algorithms
   attributes:
     softwareType: middleware
   source_reference:
@@ -159,8 +149,7 @@ technology.systemsoftware.rdflib:
   type: systemsoftware
   layer_id: technology
   name: RDFLib
-  description: Python RDF library used by the graph adapter for RDF graph
-    construction, SPARQL query execution, and ontology triple management
+  description: Python RDF library used by the graph adapter for RDF graph construction, SPARQL query execution, and ontology triple management
   attributes:
     softwareType: middleware
   source_reference:
@@ -178,8 +167,7 @@ technology.systemsoftware.duck-db:
   type: systemsoftware
   layer_id: technology
   name: DuckDB
-  description: In-process analytical SQL engine used by DuckDBSyncAdapter for
-    serializing the local knowledge graph to Parquet format for remote sync
+  description: In-process analytical SQL engine used by DuckDBSyncAdapter for serializing the local knowledge graph to Parquet format for remote sync
   attributes:
     softwareType: dbms
   source_reference:
@@ -197,8 +185,7 @@ technology.systemsoftware.react:
   type: systemsoftware
   layer_id: technology
   name: React
-  description: JavaScript UI library (v19.1) powering the Context Studio front-end
-    — all UX components are React functional components with hooks
+  description: JavaScript UI library (v19.1) powering the Context Studio front-end — all UX components are React functional components with hooks
   attributes:
     softwareType: middleware
   source_reference:
@@ -216,8 +203,7 @@ technology.systemsoftware.vite:
   type: systemsoftware
   layer_id: technology
   name: Vite
-  description: Frontend build tool (v6.2) for the React UX — handles TypeScript
-    compilation, hot module replacement, and production bundling
+  description: Frontend build tool (v6.2) for the React UX — handles TypeScript compilation, hot module replacement, and production bundling
   attributes:
     softwareType: middleware
   source_reference:
@@ -235,8 +221,7 @@ technology.systemsoftware.tan-stack-router:
   type: systemsoftware
   layer_id: technology
   name: TanStack Router
-  description: Type-safe file-based router (v1.116) for the React UX — manages all
-    client-side navigation routes
+  description: Type-safe file-based router (v1.116) for the React UX — manages all client-side navigation routes
   attributes:
     softwareType: middleware
   source_reference:
@@ -254,8 +239,7 @@ technology.systemsoftware.tan-stack-query:
   type: systemsoftware
   layer_id: technology
   name: TanStack Query
-  description: Server-state management library (v5.83) for the React UX — handles
-    API data fetching, caching, and synchronization
+  description: Server-state management library (v5.83) for the React UX — handles API data fetching, caching, and synchronization
   attributes:
     softwareType: middleware
   source_reference:
@@ -273,8 +257,7 @@ technology.systemsoftware.tailwind-css:
   type: systemsoftware
   layer_id: technology
   name: Tailwind CSS
-  description: Utility-first CSS framework (v4.1) used for all frontend styling in
-    the React UX
+  description: Utility-first CSS framework (v4.1) used for all frontend styling in the React UX
   attributes:
     softwareType: middleware
   source_reference:
@@ -292,8 +275,7 @@ technology.systemsoftware.uvicorn:
   type: systemsoftware
   layer_id: technology
   name: uvicorn
-  description: ASGI server that serves the FastAPI application. Configured with
-    standard extras for websocket and HTTP/2 support.
+  description: ASGI server that serves the FastAPI application. Configured with standard extras for websocket and HTTP/2 support.
   attributes:
     softwareType: middleware
   source_reference:
@@ -312,8 +294,7 @@ technology.systemsoftware.boto3:
   type: systemsoftware
   layer_id: technology
   name: boto3
-  description: AWS SDK for Python. Used by the S3 sync adapter to push and pull
-    DuckDB snapshot files to remote storage.
+  description: AWS SDK for Python. Used by the S3 sync adapter to push and pull DuckDB snapshot files to remote storage.
   attributes:
     softwareType: middleware
   source_reference:
@@ -332,8 +313,7 @@ technology.systemsoftware.anthropic-sdk:
   type: systemsoftware
   layer_id: technology
   name: anthropic-sdk
-  description: Official Anthropic Python client library used by the Anthropic LLM
-    provider adapter to call Claude models.
+  description: Official Anthropic Python client library used by the Anthropic LLM provider adapter to call Claude models.
   attributes:
     softwareType: middleware
   source_reference:
@@ -352,8 +332,7 @@ technology.systemsoftware.openai-sdk:
   type: systemsoftware
   layer_id: technology
   name: openai-sdk
-  description: Official OpenAI Python client library used by the OpenAI LLM
-    provider adapter to call GPT models.
+  description: Official OpenAI Python client library used by the OpenAI LLM provider adapter to call GPT models.
   attributes:
     softwareType: middleware
   source_reference:
@@ -372,9 +351,7 @@ technology.systemsoftware.httpx:
   type: systemsoftware
   layer_id: technology
   name: httpx
-  description: Async-capable HTTP client for Python. Used by the reference adapter
-    and test infrastructure for making HTTP requests to external APIs and the
-    FastAPI test client.
+  description: Async-capable HTTP client for Python. Used by the reference adapter and test infrastructure for making HTTP requests to external APIs and the FastAPI test client.
   attributes:
     softwareType: middleware
   source_reference:
@@ -393,8 +370,7 @@ technology.systemsoftware.pyarrow:
   type: systemsoftware
   layer_id: technology
   name: pyarrow
-  description: Apache Arrow columnar data format library used for Parquet file
-    serialization in DuckDB-based remote sync operations
+  description: Apache Arrow columnar data format library used for Parquet file serialization in DuckDB-based remote sync operations
   attributes:
     softwareType: middleware
   source_reference:
@@ -413,8 +389,7 @@ technology.systemsoftware.python-multipart:
   type: systemsoftware
   layer_id: technology
   name: python-multipart
-  description: Python library providing multipart form data parsing, enabling
-    FastAPI file upload endpoints for ontology import operations
+  description: Python library providing multipart form data parsing, enabling FastAPI file upload endpoints for ontology import operations
   attributes:
     softwareType: middleware
   source_reference:
@@ -433,9 +408,7 @@ technology.systemsoftware.tan-stack-table:
   type: systemsoftware
   layer_id: technology
   name: TanStack Table
-  description: TanStack Table (formerly React Table) used for building
-    data-intensive tables with sorting, filtering, and pagination in the Context
-    Studio UX
+  description: TanStack Table (formerly React Table) used for building data-intensive tables with sorting, filtering, and pagination in the Context Studio UX
   attributes:
     softwareType: middleware
   source_reference:
@@ -454,8 +427,7 @@ technology.systemsoftware.tan-stack-form:
   type: systemsoftware
   layer_id: technology
   name: TanStack Form
-  description: TanStack Form library used for type-safe form state management in
-    Context Studio UX components
+  description: TanStack Form library used for type-safe form state management in Context Studio UX components
   attributes:
     softwareType: middleware
   source_reference:
@@ -474,8 +446,7 @@ technology.systemsoftware.zustand:
   type: systemsoftware
   layer_id: technology
   name: Zustand
-  description: Zustand lightweight state management library used for complex UI
-    state in Context Studio React components
+  description: Zustand lightweight state management library used for complex UI state in Context Studio React components
   attributes:
     softwareType: middleware
   source_reference:
@@ -494,8 +465,7 @@ technology.systemsoftware.axios:
   type: systemsoftware
   layer_id: technology
   name: Axios
-  description: Promise-based HTTP client used by the type-safe API layer for
-    communicating with the FastAPI backend
+  description: Promise-based HTTP client used by the type-safe API layer for communicating with the FastAPI backend
   attributes:
     softwareType: middleware
   source_reference:
@@ -514,8 +484,7 @@ technology.systemsoftware.git:
   type: systemsoftware
   layer_id: technology
   name: git
-  description: Git CLI, launched by the DR spec reader to read the spec checkout's
-    source revision.
+  description: Git CLI, launched by the DR spec reader to read the spec checkout's source revision.
   attributes:
     softwareType: middleware
   source_reference:
@@ -572,11 +541,7 @@ technology.systemsoftware.reference-api-buddy:
   type: systemsoftware
   layer_id: technology
   name: reference-api-buddy
-  description: Caching HTTP proxy library behind the in-process reference proxy,
-    pinned at 0.5.2. Does not cache upstream errors, passes upstream statuses
-    through, completes a throttled request's in-flight entry, and takes its
-    cache-entry cap from cache.max_cache_entries; the proxy adapter carries no
-    workarounds for these.
+  description: Caching HTTP proxy library behind the in-process reference proxy, pinned at 0.5.2. Does not cache upstream errors, passes upstream statuses through, completes a throttled request's in-flight entry, and takes its cache-entry cap from cache.max_cache_entries; the proxy adapter carries no workarounds for these.
   attributes:
     softwareType: cache
   source_reference:
@@ -633,8 +598,7 @@ technology.systemsoftware.open-telemetry-python-sdk:
   type: systemsoftware
   layer_id: technology
   name: OpenTelemetry Python SDK
-  description: OpenTelemetry API/SDK, OTLP exporters and FastAPI/SQLAlchemy/httpx
-    instrumentation for server traces and logs.
+  description: OpenTelemetry API/SDK, OTLP exporters and FastAPI/SQLAlchemy/httpx instrumentation for server traces and logs.
   attributes:
     softwareType: middleware
   source_reference:
@@ -672,14 +636,10 @@ technology.systemsoftware.heimdall-ui:
   type: systemsoftware
   layer_id: technology
   name: Heimdall UI
-  description: "@tinkermonkey/heimdall-ui design system: shell, navigation,
-    inputs, overlays, data display, graph and chat components for the UX."
+  description: "@tinkermonkey/heimdall-ui design system: shell, navigation, inputs, overlays, data display, graph and chat components for the UX."
   attributes:
     softwareType: middleware
-    documentation: "@tinkermonkey/heimdall-ui 0.14.0 (Heimdall main), installed from
-      github:tinkermonkey/heimdall and pinned by commit in ux/package-lock.json.
-      ESM only, one module per source file; dropdown panels (RowMenu, Select,
-      FilterDropdown, EntityPicker) render in a portal on document.body."
+    documentation: "@tinkermonkey/heimdall-ui 0.14.0 (Heimdall main), installed from github:tinkermonkey/heimdall and pinned by commit in ux/package-lock.json. ESM only, one module per source file; dropdown panels (RowMenu, Select, FilterDropdown, EntityPicker) render in a portal on document.body."
   source_reference:
     provenance: extracted
     locations:
@@ -696,8 +656,7 @@ technology.systemsoftware.sqlite:
   type: systemsoftware
   layer_id: technology
   name: SQLite
-  description: Embedded database engine for local.db, operations.db, reference.db
-    and the reference cache, with sqlite-vec for vectors.
+  description: Embedded database engine for local.db, operations.db, reference.db and the reference cache, with sqlite-vec for vectors.
   attributes:
     softwareType: dbms
   source_reference:
@@ -708,4 +667,22 @@ technology.systemsoftware.sqlite:
   metadata:
     created_at: 2026-11-19T14:57:00.157Z
     updated_at: 2026-11-19T14:57:00.157Z
+    version: 1
+technology.systemsoftware.certifi:
+  id: 9e9bc00d-755f-498f-9deb-2ef62ef6685d
+  path: technology.systemsoftware.certifi
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: certifi
+  description: Mozilla's CA bundle as a Python package; desktop_entry.py points SSL_CERT_FILE at it so the reference proxy's urllib verifies HTTPS under a bundled interpreter (#1509).
+  attributes:
+    softwareType: library
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/requirements.txt
+  metadata:
+    created_at: 2026-12-01T17:50:22.434Z
+    updated_at: 2026-12-01T17:50:22.434Z
     version: 1

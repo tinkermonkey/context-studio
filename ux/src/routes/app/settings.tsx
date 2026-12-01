@@ -10,6 +10,12 @@ import { ErrorBanner } from "@/components/ui/ErrorBanner";
 import { McpConnectionPanel } from "@/components/settings/McpConnectionPanel";
 import { COPY } from "./settings/copy";
 
+const LLM_KEY_FIELDS = [
+  { key: "openai_api_key", label: COPY.openaiKeyLabel },
+  { key: "anthropic_api_key", label: COPY.anthropicKeyLabel },
+  { key: "openrouter_api_key", label: COPY.openrouterKeyLabel },
+] as const;
+
 export const Route = createFileRoute("/app/settings")({
   component: SettingsPage,
 });
@@ -35,6 +41,13 @@ export function SettingsPage() {
       toast("error", errorMsg);
       return false;
     }
+  };
+
+  const handleLlmKeyBlur = async (key: string, value: string) => {
+    const trimmed = value.trim();
+    // Empty means untouched; the saved key shows masked and is not sent back.
+    if (!trimmed || trimmed.startsWith("***")) return;
+    await handleFieldBlur("llm", key, trimmed);
   };
 
   const handleChatModelBlur = async (value: string) => {
@@ -85,6 +98,7 @@ export function SettingsPage() {
   const workspaceConfig = sections.workspace || {};
   const chatConfig = sections.chat || {};
   const embeddingConfig = sections.embedding || {};
+  const llmConfig = sections.llm || {};
 
   return (
     <div data-testid="settings-page">
@@ -169,6 +183,25 @@ export function SettingsPage() {
                 ))}
               </datalist>
             </Field>
+
+            <fieldset className="settings-llm-keys" data-testid="settings-llm-keys">
+              <legend>{COPY.llmKeysHeading}</legend>
+              <p className="settings-llm-keys__hint">{COPY.llmKeysHint}</p>
+              {LLM_KEY_FIELDS.map(({ key, label }) => (
+                <Field key={key} label={label} htmlFor={`settings-${key}`}>
+                  <TextInput
+                    id={`settings-${key}`}
+                    data-testid={`settings-${key.replace(/_/g, "-")}-input`}
+                    type="password"
+                    mono
+                    autoComplete="off"
+                    defaultValue={String(llmConfig[key] || "")}
+                    placeholder={COPY.llmKeyPlaceholder}
+                    onBlur={(e) => handleLlmKeyBlur(key, e.target.value)}
+                  />
+                </Field>
+              ))}
+            </fieldset>
 
             <Field label={COPY.embeddingModelNameLabel}>
               <TextInput

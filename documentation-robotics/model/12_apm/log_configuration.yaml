@@ -5,9 +5,7 @@ apm.logconfiguration.context-studio-server-log-configuration:
   type: logconfiguration
   layer_id: apm
   name: Context Studio Server Log Configuration
-  description: Rotating file logger for the local-server. Configured via
-    config.json logging settings (log_level, max_bytes, backup_count). Falls
-    back to stderr StreamHandler if file logging fails.
+  description: "Rotating file logger for the local-server. Configured via config.json logging settings (log_level, max_bytes, backup_count). The file is in local-server/logs/ unless set_log_dir names another folder: the desktop entry point sets the user's log folder, since a signed bundle can't be written to. Falls back to stderr StreamHandler if file logging fails."
   attributes:
     serviceName: context-studio-local-server
     minimumSeverity: INFO

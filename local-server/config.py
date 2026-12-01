@@ -525,6 +525,14 @@ class EmbeddingConfig(BaseModel):
             "similarity, for tests and the E2E back end"
         ),
     )
+    model_path: Optional[str] = Field(
+        default=None,
+        description=(
+            "Folder holding the sentence-transformer model, loaded from disk instead of "
+            "downloaded from huggingface.co; null downloads it on first use. The desktop "
+            "app sets it to the model in its bundle"
+        ),
+    )
 
 
 class Settings(BaseModel):
