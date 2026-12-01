@@ -2,14 +2,6 @@
 
 from typing import Any, Optional
 
-try:
-    import spacy
-
-    HAS_SPACY = True
-except ImportError:
-    HAS_SPACY = False
-    spacy = None  # type: ignore[assignment]
-
 from opentelemetry import trace
 from opentelemetry.trace import Status, StatusCode
 
@@ -55,7 +47,10 @@ class SpacyNLPProcessor:
         """
         self._model_name = model_name or self.MODEL_NAME
         self._nlp: Optional[Any] = None
-        if not HAS_SPACY:
+        try:
+            # Deferred: spaCy is heavy and only the open-extraction pipeline needs it
+            import spacy
+        except ImportError:
             logger.warning("spaCy not installed. NLP processing will be unavailable.")
             return
         try:

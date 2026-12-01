@@ -10,7 +10,6 @@ yields native noise labels), selectable as a closed-loop optimization knob.
 from collections import Counter
 
 import numpy as np
-from sklearn.cluster import DBSCAN, AgglomerativeClustering
 
 from domain.extraction.ports import ClusterAssignment
 from utils.logger import get_logger
@@ -76,6 +75,9 @@ class SklearnClusterer:
         self, data: np.ndarray, distance_threshold: float, min_cluster_size: int
     ) -> list[int]:
         """Agglomerative clustering with small clusters collapsed to noise."""
+        # Deferred: scikit-learn is heavy and only the open-extraction schema flow needs it
+        from sklearn.cluster import AgglomerativeClustering
+
         model = AgglomerativeClustering(
             n_clusters=None,
             distance_threshold=distance_threshold,
@@ -92,6 +94,9 @@ class SklearnClusterer:
         self, data: np.ndarray, distance_threshold: float, min_cluster_size: int
     ) -> list[int]:
         """DBSCAN clustering; noise points are labelled -1 natively."""
+        # Deferred: scikit-learn is heavy and only the open-extraction schema flow needs it
+        from sklearn.cluster import DBSCAN
+
         model = DBSCAN(
             eps=distance_threshold,
             min_samples=max(1, min_cluster_size),

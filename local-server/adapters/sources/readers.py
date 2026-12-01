@@ -15,15 +15,14 @@ from __future__ import annotations
 
 import io
 import re
-from typing import Any, Optional
-
-import trafilatura
-from pypdf import PdfReader
-from pypdf.errors import PdfReadError
+from typing import TYPE_CHECKING, Any, Optional
 
 from domain.extraction.exceptions import SourceFailedError
 from domain.extraction.sources import SourceFailure, SourceHeading, SourceKind, SourceText
 from utils.logger import get_logger
+
+if TYPE_CHECKING:
+    from pypdf import PdfReader
 
 logger = get_logger(__name__)
 
@@ -83,6 +82,9 @@ class HtmlReader:
     """An HTML page's main text, without navigation, footers and comments."""
 
     def read(self, data: bytes) -> SourceText:
+        # Deferred: trafilatura is heavy and only reading an HTML page needs it
+        import trafilatura
+
         # A trafilatura Document (body: an lxml element; title) or None
         document: Any = trafilatura.bare_extraction(
             data,
@@ -140,6 +142,10 @@ class PdfTextReader:
     """A PDF's text layer, page by page, with headings from its outline."""
 
     def read(self, data: bytes) -> SourceText:
+        # Deferred: pypdf is heavy and only reading a PDF needs it
+        from pypdf import PdfReader
+        from pypdf.errors import PdfReadError
+
         try:
             reader = PdfReader(io.BytesIO(data))
             if reader.is_encrypted and not reader.decrypt(""):

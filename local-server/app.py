@@ -212,6 +212,7 @@ from domain.versioning.events import SyncCompleted
 from domain.versioning.ports import SyncTarget
 from domain.versioning.proposal_service import ProposalService
 from domain.versioning.proposals import ProposalSource
+from domain.versioning.revert_service import RevertService
 from domain.versioning.services import VersioningService
 from utils.logger import get_logger, register_otlp_handler
 from utils.loopback import bind_loopback
@@ -570,8 +571,6 @@ async def lifespan(app: FastAPI):
             "VersioningService created and wired with repository, sync adapter, and"
             " event publisher"
         )
-
-        from domain.versioning.revert_service import RevertService
 
         # Mappings share the ontology's sessions, so a proposal apply or a revert
         # changes rules in the same transaction as the classes they name.

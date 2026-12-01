@@ -275,7 +275,7 @@ application.applicationfunction.domain-import-check:
   type: applicationfunction
   layer_id: application
   name: Domain import check
-  description: "scripts/check_domain_imports.py: fails when domain/ imports infrastructure, imports another context's private names or modules, or constructs another context's application service."
+  description: "scripts/check_domain_imports.py: fails when domain/ imports infrastructure, imports another context's private names or modules, or constructs another context's application service; and when any import sits below the top of a module in domain/, adapters/, utils/, app.py or config.py without being a named deferral in DEFERRED_IMPORTS (heavy packages kept off the start-up path, #1721)."
   source_reference:
     provenance: manual
     locations:

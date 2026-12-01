@@ -21,9 +21,7 @@ and LLM Pipeline services.
 import re
 from typing import AsyncIterator, Literal, Protocol, Sequence
 
-import anthropic
 import httpx
-import openai
 
 from adapters.llm.anthropic_chat import AnthropicChatModel
 from adapters.llm.anthropic_provider import AnthropicProvider
@@ -56,9 +54,16 @@ def _is_auth_failure(error: Exception) -> bool:
     return getattr(error, "status_code", None) in _AUTH_FAILURE_STATUSES
 
 
-# The SDKs' errors for a request that got no answer in time; they subclass the
-# SDKs' connection errors
-_TIMEOUT_ERRORS = (anthropic.APITimeoutError, openai.APITimeoutError)
+def _timeout_errors() -> tuple[type[Exception], ...]:
+    """
+    The SDKs' errors for a request that got no answer in time; they subclass the
+    SDKs' connection errors.
+    """
+    # Deferred: the SDKs are heavy and only a failed request needs their error classes
+    import anthropic
+    import openai
+
+    return (anthropic.APITimeoutError, openai.APITimeoutError)
 
 
 def _completion_error(name: str, model: str, error: Exception) -> Exception:
@@ -96,9 +101,9 @@ def _completion_error(name: str, model: str, error: Exception) -> Exception:
         return LLMProviderError(
             f"The {name} provider failed part-way through its answer: {streamed}"
         )
-    if isinstance(error, _TIMEOUT_ERRORS):
+    if isinstance(error, _timeout_errors()):
         return LLMProviderError(f"The {name} provider did not answer in time")
-    if isinstance(error, _CONNECTION_ERRORS):
+    if isinstance(error, _connection_errors()):
         return LLMProviderError(f"The {name} provider could not be reached")
     return error
 
@@ -119,6 +124,9 @@ def _streamed_error_type(error: Exception) -> str | None:
     error. Only the type is returned, a word from the API's fixed list, never
     the error's text.
     """
+    # Deferred: the SDK is heavy and only a failed request needs its error classes
+    import anthropic
+
     if not isinstance(error, anthropic.APIStatusError):
         return None
     body = getattr(error, "body", None)
@@ -134,13 +142,19 @@ def _streamed_error_type(error: Exception) -> str | None:
 # the SDKs' connection errors (their timeout errors subclass them) and httpx's
 # transport errors (connect errors and timeouts), which the OpenRouter chat
 # adapter wraps in a ChatModelError raised from the original.
-_CONNECTION_ERRORS = (anthropic.APIConnectionError, openai.APIConnectionError, httpx.TransportError)
+def _connection_errors() -> tuple[type[BaseException], ...]:
+    """The error classes meaning "the provider could not be reached or did not answer"."""
+    # Deferred: the SDKs are heavy and only a failed request needs their error classes
+    import anthropic
+    import openai
+
+    return (anthropic.APIConnectionError, openai.APIConnectionError, httpx.TransportError)
 
 
 def _is_connection_failure(error: BaseException | None) -> bool:
     """Return True if the error, or an error it was raised from, is a connection failure."""
     while error is not None:
-        if isinstance(error, _CONNECTION_ERRORS):
+        if isinstance(error, _connection_errors()):
             return True
         error = error.__cause__
     return False

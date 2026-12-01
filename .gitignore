@@ -3,7 +3,7 @@
 .vscode/
 .mcp.json
 PRPs/
-**/.venv/
+**/.venv
 **/test_env/
 **/test_venv/
 build_test_env/

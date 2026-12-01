@@ -13,6 +13,10 @@ Check the domain layer's dependency rules.
      functions come from their own modules,
    - constructs that context's application service (``*Service(...)``): the
      service is injected at the composition root.
+3. Imports go at the top of the file. The only exceptions are the named
+   deferred imports in DEFERRED_IMPORTS (adapters only, never domain/), which
+   keep heavy third-party packages off the start-up path (#1721). A new
+   deferral fails the check until it is added to the list.
 """
 
 import ast
@@ -75,6 +79,87 @@ KNOWN_EXCEPTIONS: dict[tuple[str, str], frozenset[str]] = {
         {"get_current_batch_run_id", "set_batch_run_context"}
     ),
 }
+
+
+# Imports allowed below the top of a module, as {path under local-server/: modules}.
+# CLAUDE.md (Code Style) explains the exception: a heavy package that only one
+# adapter needs is imported in the method that first uses it, with a one-line
+# comment, so it is not paid for on every start. Keep this list short.
+DEFERRED_IMPORTS: dict[str, frozenset[str]] = {
+    # Heavy packages kept off the start-up path
+    "adapters/clustering/sklearn_clusterer.py": frozenset({"sklearn.cluster"}),
+    "adapters/embedding/sentence_transformer.py": frozenset(
+        {"sentence_transformers", "numpy", "sklearn.metrics.pairwise"}
+    ),
+    "adapters/llm/anthropic_chat.py": frozenset({"anthropic"}),
+    "adapters/llm/anthropic_provider.py": frozenset({"anthropic"}),
+    "adapters/llm/openai_provider.py": frozenset({"openai"}),
+    "adapters/llm/provider_router.py": frozenset({"anthropic", "openai"}),
+    "adapters/nlp/spacy_processor.py": frozenset({"spacy"}),
+    "adapters/sources/readers.py": frozenset({"trafilatura", "pypdf", "pypdf.errors"}),
+    "adapters/sync/duckdb_sync.py": frozenset({"pyarrow", "pyarrow.parquet", "duckdb"}),
+    "adapters/sync/s3_sync.py": frozenset({"boto3", "botocore.exceptions"}),
+    # Lazy loading that keeps a module's own side effects out of an import
+    "adapters/events/__init__.py": frozenset({"adapters.events.in_process"}),
+    "adapters/persistence/sqlite/connection.py": frozenset(
+        {"adapters.persistence.sqlite.models", "adapters.persistence.sqlite.operations.models"}
+    ),
+}
+
+# Where the deferred-import rule applies: the app's own code, not scripts or tests
+DEFERRED_IMPORT_SCOPE = ("domain", "adapters", "utils", "app.py", "config.py")
+
+
+def _imported_modules(node: ast.Import | ast.ImportFrom) -> list[str]:
+    """The modules an import statement names (a relative import keeps its dots)."""
+    if isinstance(node, ast.Import):
+        return [alias.name for alias in node.names]
+    if node.level:
+        return ["." * node.level + (node.module or "")]
+    return [node.module or ""]
+
+
+def find_deferred_import_violations(
+    tree: ast.AST, relative_path: str, allowed: dict[str, frozenset[str]] | None = None
+) -> list[tuple[int, str]]:
+    """Imports inside a function body that the allowed list does not name."""
+    allowed_modules = (DEFERRED_IMPORTS if allowed is None else allowed).get(
+        relative_path, frozenset()
+    )
+    violations: list[tuple[int, str]] = []
+    seen: set[int] = set()
+    for function in ast.walk(tree):
+        if not isinstance(function, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        for node in ast.walk(function):
+            if not isinstance(node, (ast.Import, ast.ImportFrom)) or node.lineno in seen:
+                continue
+            seen.add(node.lineno)
+            for module in _imported_modules(node):
+                if module not in allowed_modules:
+                    violations.append((node.lineno, module))
+    return violations
+
+
+def check_deferred_imports(server_root: Path) -> bool:
+    """Print every unlisted deferred import; True if there is one."""
+    violations_found = False
+    files: list[Path] = []
+    for scope in DEFERRED_IMPORT_SCOPE:
+        target = server_root / scope
+        files.extend([target] if scope.endswith(".py") else target.rglob("*.py"))
+    for py_file in sorted(files):
+        relative_path = py_file.relative_to(server_root).as_posix()
+        for line_no, module in find_deferred_import_violations(
+            ast.parse(py_file.read_text()), relative_path
+        ):
+            violations_found = True
+            print(
+                f"{relative_path}:{line_no}: import of {module} below the top of the module "
+                "(imports go at the top; to defer a heavy package, add it to "
+                "DEFERRED_IMPORTS in scripts/check_domain_imports.py and CLAUDE.md)"
+            )
+    return violations_found
 
 
 def _is_service_module(module_parts: list[str]) -> bool:
@@ -222,7 +307,7 @@ def check_domain_imports() -> int:
 
             for line_no, import_stmt, banned_module in checker.violations:
                 violations_found = True
-                print(f"{relative_path}:{line_no}: {import_stmt} " f"(banned: {banned_module})")
+                print(f"{relative_path}:{line_no}: {import_stmt} (banned: {banned_module})")
 
             own_context = _context_of(py_file, domain_path)
             if own_context:
@@ -242,7 +327,14 @@ def check_domain_imports() -> int:
         print("\nDomain layer breaks its dependency rules!")
         return 1
 
-    print("✓ Domain layer imports are clean, and contexts depend on each other by the rule")
+    if check_deferred_imports(domain_path.parent):
+        print("\nImports below the top of a module need an entry in DEFERRED_IMPORTS!")
+        return 1
+
+    print(
+        "✓ Domain layer imports are clean, contexts depend on each other by the rule, "
+        "and the deferred imports are the listed ones"
+    )
     return 0
 
 

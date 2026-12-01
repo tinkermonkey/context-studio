@@ -7,14 +7,6 @@ Provides integration with Anthropic's Claude API for language model completions.
 import time
 from typing import Any, Literal
 
-try:
-    import anthropic
-
-    HAS_ANTHROPIC = True
-except ImportError:
-    HAS_ANTHROPIC = False
-    anthropic = None  # type: ignore[assignment]
-
 from opentelemetry import trace
 from opentelemetry.trace import Status, StatusCode
 
@@ -115,10 +107,13 @@ class AnthropicProvider:
         """
         self._api_key = api_key
         self._client: Any = None
-        if HAS_ANTHROPIC:
-            self._client = anthropic.Anthropic(api_key=api_key)
-        else:
+        try:
+            # Deferred: the SDK is heavy and only a configured provider needs it
+            import anthropic
+        except ImportError:
             logger.warning("anthropic package not installed — completions will fail")
+        else:
+            self._client = anthropic.Anthropic(api_key=api_key)
 
     def complete(
         self,
