@@ -289,3 +289,22 @@ application.applicationprocess.local-server-start-up:
     created_at: 2026-12-01T17:50:17.566Z
     updated_at: 2026-12-01T17:50:17.566Z
     version: 1
+application.applicationprocess.local-server-lifecycle:
+  id: eb7d15e0-f3df-473c-b986-7b6bff37ac1f
+  path: application.applicationprocess.local-server-lifecycle
+  spec_node_id: application.applicationprocess
+  type: applicationprocess
+  layer_id: application
+  name: Local Server Lifecycle
+  description: "What the desktop shell does with the server process, in order: stop a leftover server named in server.pid (only if its command line has desktop_entry.py); spawn python -I -B desktop_entry.py with --data-dir, --log-dir, --ui-dir, optional --model-dir and --exit-on-stdin-eof, stdin and stdout piped, stderr to server-stderr.log; read the CS_READY line; poll /api/v1/admin/health for up to 120 s; navigate the window to http://127.0.0.1:<port>/. A server that exits or never gets healthy leads to the error page; Restart repeats the sequence. On quit the shell closes stdin, waits up to 10 s, then kills. kill -9 of the shell closes stdin, so the server stops by itself."
+  attributes:
+    documentation: "Trigger: the app launches or the user presses Restart. Result: the window shows the UI, or the error page with the log folder. Timings per phase are appended to startup-timings.log."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: app/src-tauri/src/lib.rs
+        symbol: start_server
+  metadata:
+    created_at: 2026-12-01T21:20:45.229Z
+    updated_at: 2026-12-01T21:20:45.229Z
+    version: 1
