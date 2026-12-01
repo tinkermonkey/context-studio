@@ -63,7 +63,7 @@ function RuleItem({ rule, problems }: { rule: MappingRule; problems: MappingProb
   const line = useMemo(() => ruleLine(kind, rule.params), [kind, rule.params]);
   return (
     <li
-      className={`mapping-rule${problems.length > 0 ? "mapping-rule--problem" : ""}`}
+      className={`mapping-rule${problems.length > 0 ? " mapping-rule--problem" : ""}`}
       data-testid={`mapping-rule-${rule.id}`}
       data-problem={problems.length > 0 || undefined}
     >

@@ -115,9 +115,9 @@ One `test(...)` with `test.step` blocks, since the steps share the proposal and 
 
 1. Navigate to `/app/schema/classes/${sourceClass.id}`. Wait for `class-page`.
 2. Assert `mapping-used-by` is visible (it renders only once the lookup finds a use).
-3. Inside it, `mapping-uses` contains `mapping-use-${ruleId}`, which holds a link to the mapping and a side chip reading `source`.
-4. Click the mapping link inside `mapping-use-${ruleId}` and wait for `mapping-page`.
-5. Repeat 1 to 3 for `/app/schema/classes/${targetClass.id}`: `mapping-use-${ruleId}` is present with a side chip reading `target`.
+3. Inside it, `mapping-uses` contains `mapping-use-${ruleId}-${entityId}`, which holds a link to the mapping and a side chip reading `source`.
+4. Click the mapping link inside `mapping-use-${ruleId}-${entityId}` and wait for `mapping-page`.
+5. Repeat 1 to 3 for `/app/schema/classes/${targetClass.id}`: `mapping-use-${ruleId}-${entityId}` is present with a side chip reading `target`.
 
 - **Expected Result**: both classes name the rule as a use and the link goes to the mapping page.
 

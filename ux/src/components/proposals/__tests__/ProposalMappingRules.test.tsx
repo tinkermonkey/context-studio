@@ -147,6 +147,30 @@ describe("mapping rule operations in the list", () => {
     );
   });
 
+  it("read as fields when an update changes only the rule's name", async () => {
+    proposal = createChangeProposal({
+      id: "proposal-1",
+      taxonomy_id: "tax-1",
+      title: "Rename a rule",
+      operations: [
+        ruleOperation({
+          id: "op-rename",
+          seq: 1,
+          op: "update",
+          target_id: "rule-3",
+          base: { identifier: "old-name" },
+          fields: { identifier: "new-name" },
+        }),
+      ],
+    });
+    renderPage();
+
+    const diff = await screen.findByTestId("operation-diff-op-rename");
+    expect(diff).toHaveTextContent("old-name");
+    expect(diff).toHaveTextContent("new-name");
+    expect(screen.queryByTestId("operation-rule-op-rename")).not.toBeInTheDocument();
+  });
+
   it("strike a deleted rule through and name its predicates", async () => {
     renderPage();
 

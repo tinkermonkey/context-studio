@@ -170,6 +170,7 @@ describe("MappingPage", () => {
 
     const flagged = await screen.findByTestId("mapping-rule-r-2");
     expect(flagged).toHaveAttribute("data-problem", "true");
+    expect(flagged).toHaveClass("mapping-rule", "mapping-rule--problem");
     expect(await within(flagged).findByTestId("mapping-rule-problem-r-2")).toHaveTextContent(
       "1 problem",
     );
@@ -274,7 +275,7 @@ describe("Used by mapping rules on a class page", () => {
     const panel = await screen.findByTestId("mapping-used-by");
     expect(asked).toContain("class-1");
     expect(panel).toHaveTextContent("Used by mapping rules · 1");
-    const row = within(panel).getByTestId("mapping-use-r-1");
+    const row = within(panel).getByTestId("mapping-use-r-1-class-1");
     expect(row).toHaveTextContent("element rule #1 'human-actor'");
     expect(within(row).getByRole("link", { name: "c4" })).toHaveAttribute(
       "href",

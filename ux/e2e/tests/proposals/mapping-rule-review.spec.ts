@@ -240,7 +240,9 @@ test.describe("Mapping rule review", () => {
         await expect(page.getByTestId("class-page")).toBeVisible();
         const usedBy = page.getByTestId("mapping-used-by");
         await expect(usedBy).toBeVisible();
-        const use = usedBy.getByTestId("mapping-uses").getByTestId(`mapping-use-${ruleId}`);
+        const use = usedBy
+          .getByTestId("mapping-uses")
+          .getByTestId(`mapping-use-${ruleId}-${cls.id}`);
         await expect(use).toBeVisible();
         await expect(use).toContainText(side);
         if (side === "source") {

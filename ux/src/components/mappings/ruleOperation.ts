@@ -12,6 +12,8 @@ import {
 /** What a mapping_rule operation changes: the rule's params before and after, and its kind. */
 export interface OperationRule {
   kind: RuleKind | undefined;
+  /** The kind of the params it has now; differs from kind when an update changes the kind. */
+  beforeKind: RuleKind | undefined;
   /** The params the rule has now (an update's or a delete's base). */
   before: unknown;
   /** The params it will have (a create's or an update's). */
@@ -27,7 +29,9 @@ export function operationRule(operation: ProposedOperation): OperationRule {
   const after = operation.op === "delete" ? undefined : operation.fields?.params;
   const named = operation.fields?.kind ?? operation.base?.kind;
   const kind = isRuleKind(named) ? named : inferRuleKind(after ?? before);
-  return { kind, before, after };
+  const baseKind = operation.base?.kind;
+  const beforeKind = isRuleKind(baseKind) ? baseKind : inferRuleKind(before);
+  return { kind, beforeKind, before, after };
 }
 
 /** The ids of the entities a mapping or mapping_rule operation names, by what they are. */

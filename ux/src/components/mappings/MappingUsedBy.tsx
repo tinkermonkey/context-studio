@@ -24,7 +24,10 @@ function placeOf(use: MappingUse): string {
 
 function UseRow({ use }: { use: MappingUse }) {
   return (
-    <li className="mapping-uses__item" data-testid={`mapping-use-${use.rule_id ?? use.mapping_id}`}>
+    <li
+      className="mapping-uses__item"
+      data-testid={`mapping-use-${use.rule_id ?? use.mapping_id}-${use.entity_id}`}
+    >
       <EntityLink kind="mapping" id={use.mapping_id}>
         {use.mapping_identifier}
       </EntityLink>

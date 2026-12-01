@@ -415,7 +415,9 @@ export function ClassPage({ id }: { id: string }) {
         }
       >
         <PendingProposalOperations kind="class" entityId={id} />
-        <MappingUsedBy entityIds={[id, ...(attributesResponse?.items ?? []).map((a) => a.id)]} />
+        {attributesResponse && (
+          <MappingUsedBy entityIds={[id, ...attributesResponse.items.map((a) => a.id)]} />
+        )}
         <Panel
           title={`Individuals · ${formatCount(individualsResponse?.total)}`}
           noPadding

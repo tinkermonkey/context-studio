@@ -208,7 +208,12 @@ export function OperationDiff({ operation: proposed, context }: OperationDiffPro
 
   const subject = subjectOf(operation, context);
   // A rule reads as chips, from what it matches to what it becomes.
-  if (operation.kind === "mapping_rule" && operation.op !== "move") {
+  // An update of only a rule's identifier or description has no params: it reads as fields.
+  const rule = operation.kind === "mapping_rule" ? operationRule(operation) : undefined;
+  if (
+    rule &&
+    (rule.after !== undefined || (operation.op === "delete" && rule.before !== undefined))
+  ) {
     return (
       <div className="op-diff" data-testid={testId} data-op={operation.op}>
         <span className={operation.op === "delete" ? "op-diff__removed" : undefined}>

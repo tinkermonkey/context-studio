@@ -32,7 +32,7 @@ export function OperationRule({
   compact?: boolean;
 }) {
   const operation = asApplied(proposed);
-  const { kind, before, after } = operationRule(operation);
+  const { kind, beforeKind, before, after } = operationRule(operation);
   const label = labeler(proposed, context);
   const shape = compact ? summary : (line: RuleLineModel) => line;
   const id = proposed.id;
@@ -45,7 +45,7 @@ export function OperationRule({
         <>
           {!compact && hasAfter && <span className="rule-line__text">Now</span>}
           <RuleLine
-            line={shape(ruleLine(kind, before))}
+            line={shape(ruleLine(beforeKind, before))}
             label={label}
             tone={operation.op === "delete" ? "removed" : "before"}
             data-testid={`operation-rule-before-${id}`}
