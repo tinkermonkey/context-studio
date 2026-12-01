@@ -685,7 +685,7 @@ test.describe("Proposal review against the source", () => {
 
     // 2. Its relationship (Mail Gateway serves Customers) goes to the first part only.
     await form.getByRole("button", { name: /^Parts for / }).click();
-    await page.getByRole("option", { name: "Mail Gateway" }).click();
+    await page.locator(".dropdown-item").filter({ hasText: "Mail Gateway" }).click();
     await form.getByRole("button", { name: "Split into 2" }).click();
 
     // 3. Split: the element is recorded as split, the parts applied as added.

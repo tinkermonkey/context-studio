@@ -507,6 +507,26 @@ class SyncConfig(BaseModel):
         return self
 
 
+class EmbeddingProvider(str, Enum):
+    """Which embedding service the back end runs."""
+
+    SENTENCE_TRANSFORMER = "sentence_transformer"
+    FAKE = "fake"
+
+
+class EmbeddingConfig(BaseModel):
+    """Embedding service configuration."""
+
+    provider: EmbeddingProvider = Field(
+        default=EmbeddingProvider.SENTENCE_TRANSFORMER,
+        description=(
+            "'sentence_transformer' loads the real model (downloaded from huggingface.co "
+            "on first use); 'fake' uses a deterministic hash embedding with no semantic "
+            "similarity, for tests and the E2E back end"
+        ),
+    )
+
+
 class Settings(BaseModel):
     """Centralized configuration settings"""
 
@@ -518,7 +538,7 @@ class Settings(BaseModel):
     logging: LoggingConfig = Field(default_factory=LoggingConfig)
     llm: LLMConfig = Field(default_factory=LLMConfig)
     nlp: dict = Field(default_factory=dict, description="NLP pipeline configuration")
-    embedding: dict = Field(default_factory=dict, description="Embedding model configuration")
+    embedding: EmbeddingConfig = Field(default_factory=EmbeddingConfig)
     reference: ReferenceConfig = Field(default_factory=ReferenceConfig)
     recognition: RecognitionConfig = Field(default_factory=RecognitionConfig)
     chat: ChatConfig = Field(default_factory=ChatConfig)

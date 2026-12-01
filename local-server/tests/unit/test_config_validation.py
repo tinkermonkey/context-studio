@@ -18,6 +18,7 @@ from pydantic import ValidationError
 from config import (
     ChatConfig,
     DuckDBConfig,
+    EmbeddingProvider,
     McpConfig,
     RecognitionConfig,
     S3Config,
@@ -390,3 +391,23 @@ class TestUiOrigins:
 
     def test_no_ui_and_wildcard_allows_nothing(self) -> None:
         assert ServerConfig(ui_base_url=None, cors_origins=["*"]).ui_origins() == frozenset()
+
+
+class TestEmbeddingConfig:
+    """The embedding.provider setting."""
+
+    def test_defaults_to_the_real_model(self) -> None:
+        assert Settings().embedding.provider == EmbeddingProvider.SENTENCE_TRANSFORMER
+
+    def test_accepts_fake(self) -> None:
+        settings = Settings.model_validate({"embedding": {"provider": "fake"}})
+        assert settings.embedding.provider == EmbeddingProvider.FAKE
+
+    def test_rejects_unknown_provider(self) -> None:
+        with pytest.raises(ValidationError):
+            Settings.model_validate({"embedding": {"provider": "word2vec"}})
+
+    def test_e2e_config_uses_fake(self) -> None:
+        e2e_path = Path(__file__).resolve().parents[2] / "config.e2e.json"
+        settings = Settings.model_validate(json.loads(e2e_path.read_text()))
+        assert settings.embedding.provider == EmbeddingProvider.FAKE

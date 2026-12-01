@@ -1,5 +1,5 @@
 import { spawn, execSync } from "node:child_process";
-import { openSync, mkdirSync, rmSync } from "node:fs";
+import { openSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { resolve } from "node:path";
 import { TEST_DB_URLS } from "./fixtures/test-db";
 
@@ -38,8 +38,35 @@ async function waitForUrl(url: string, timeoutMs: number, label: string): Promis
   throw new Error(`Timed out waiting for ${label} at ${url} (last: ${lastErr})`);
 }
 
+/**
+ * config.e2e.json sets embedding.provider to "fake" so the suite never needs
+ * huggingface.co. If someone switches it to the real model, say plainly when
+ * the model can't be loaded instead of letting every test fail with a 500.
+ */
+function checkEmbeddingModelAvailable(): void {
+  const config = JSON.parse(readFileSync(resolve(BACKEND_DIR, "config.e2e.json"), "utf-8"));
+  const provider = config.embedding?.provider ?? "sentence_transformer";
+  if (provider !== "sentence_transformer") {
+    console.log(`[e2e] embedding provider: ${provider} (no model download needed)`);
+    return;
+  }
+  try {
+    execSync(
+      `${VENV_PYTHON} -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L12-v2')"`,
+      { cwd: BACKEND_DIR, stdio: "pipe" },
+    );
+  } catch {
+    throw new Error(
+      "[e2e] config.e2e.json sets embedding.provider to 'sentence_transformer', but the model " +
+        "all-MiniLM-L12-v2 can't be loaded here (huggingface.co unreachable and no local cache?). " +
+        'Set "embedding": {"provider": "fake"} in local-server/config.e2e.json, or make the model available.',
+    );
+  }
+}
+
 export default async function globalSetup() {
   mkdirSync(LOG_DIR, { recursive: true });
+  checkEmbeddingModelAvailable();
 
   // 0. Reset the isolated test DBs so each run starts from a clean, current
   // schema (avoids drift from a previously-stamped revision).
