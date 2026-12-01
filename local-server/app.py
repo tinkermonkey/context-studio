@@ -129,6 +129,7 @@ from adapters.web.proposals_routes import router as proposals_router
 from adapters.web.reference_routes import router as reference_router
 from adapters.web.request_guard import add_browser_guards
 from adapters.web.sources_routes import router as sources_router
+from adapters.web.ui_static import add_ui_fallback
 from adapters.web.versioning_routes import router as versioning_router
 from config import EmbeddingProvider, SyncAdapterType, get_config_manager, get_settings
 from domain.admin.demo_dataset_service import LoadDemoDataset
@@ -1065,6 +1066,10 @@ app.include_router(mappings_router)
 # A route rather than a mount, so POST /mcp is served without a redirect to /mcp/
 # mcp_endpoint is an ASGI app, which Route serves as one; the stubs only list request handlers
 app.add_route("/mcp", mcp_endpoint, include_in_schema=False)  # type: ignore[arg-type]
+
+# The built UI, when one is configured: answers only what no route above did
+if settings.server.ui_dir:
+    add_ui_fallback(app, Path(settings.server.ui_dir).expanduser())
 
 
 # ==================== Exception Handlers ====================

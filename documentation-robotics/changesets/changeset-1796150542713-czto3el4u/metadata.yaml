@@ -1,0 +1,15 @@
+id: changeset-1796150542713-czto3el4u
+name: server-serves-the-built-ui
+description: "The server serves a configured UI build at its own address (#1720): a 404 fallback to the build folder, with /api and /mcp excluded."
+created: 2026-12-01T18:42:22.736Z
+modified: 2026-12-01T20:54:02.983Z
+status: committed
+baseSnapshot: v2:sha256:6b1fdf065c26c94b96507cf57af76896d621f664679ccfc39a372fc2fb56ec46
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 3
+  modifications: 2
+  deletions: 0
+lastSequence: 4

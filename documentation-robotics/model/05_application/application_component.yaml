@@ -1480,3 +1480,22 @@ application.applicationcomponent.telemetry-lifecycle:
     created_at: 2026-11-19T14:51:53.023Z
     updated_at: 2026-11-19T14:51:53.023Z
     version: 1
+application.applicationcomponent.ui-static-route:
+  id: d7ee2e5c-a1fb-476d-befb-e7b604ca262b
+  path: application.applicationcomponent.ui-static-route
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: UI Static Route
+  description: "Serves the built UI (server.ui_dir, ux/dist) at the server's own address: a 404 for a GET or HEAD outside /api and /mcp becomes the build file it names, or index.html for a client-side route; a missing /assets file stays a 404. Real routes, /docs and /openapi.json keep precedence."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/ui_static.py
+        symbol: add_ui_fallback
+  metadata:
+    created_at: 2026-12-01T18:42:29.523Z
+    updated_at: 2026-12-01T18:42:29.523Z
+    version: 1

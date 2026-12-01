@@ -16,10 +16,10 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 201   |
-| Intra-Layer Relationships | 438   |
-| Inter-Layer Relationships | 473   |
-| Inbound Relationships     | 245   |
+| Elements                  | 202   |
+| Intra-Layer Relationships | 439   |
+| Inter-Layer Relationships | 474   |
+| Inbound Relationships     | 246   |
 | Outbound Relationships    | 228   |
 
 **Cross-Layer References**:
@@ -33,7 +33,7 @@ Application components, services, and interactions.
 
 | Element                                                                     | Type                       | Relationships |
 | --------------------------------------------------------------------------- | -------------------------- | ------------- |
-| `application.applicationcollaboration.hexagonal-port-adapter-wiring`        | `applicationcollaboration` | 13            |
+| `application.applicationcollaboration.hexagonal-port-adapter-wiring`        | `applicationcollaboration` | 14            |
 | `application.applicationcomponent.anthropic-chat-model`                     | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.anthropic-llm-provider`                   | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.background-run-executor`                  | `applicationcomponent`     | 10            |
@@ -110,6 +110,7 @@ Application components, services, and interactions.
 | `application.applicationcomponent.sqlite-transaction-scope`                 | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.system-metrics-collector-adapter`         | `applicationcomponent`     | 5             |
 | `application.applicationcomponent.telemetry-lifecycle`                      | `applicationcomponent`     | 1             |
+| `application.applicationcomponent.ui-static-route`                          | `applicationcomponent`     | 1             |
 | `application.applicationcomponent.wikidata-reference-source`                | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.workers-ai-decision-model`                | `applicationcomponent`     | 2             |
 | `application.applicationevent.extraction-completed-event`                   | `applicationevent`         | 1             |
@@ -691,6 +692,7 @@ flowchart TB
 | `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.certifi`                                         | `application.applicationcomponent.cached-reference-source`                                   | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.duck-db`                                         | `application.applicationcomponent.duck-db-sync-adapter`                                      | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.fast-api`                                        | `application.applicationcomponent.request-guard`                                             | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.fast-api`                                        | `application.applicationcomponent.ui-static-route`                                           | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.git`                                             | `application.applicationcomponent.dr-spec-reader`                                            | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.httpx`                                           | `application.applicationcomponent.concept-net-reference-source`                              | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`  | `technology.systemsoftware.httpx`                                           | `application.applicationcomponent.dbpedia-reference-source`                                  | `application` | `serves`     | many-to-many | medium   |
@@ -765,6 +767,7 @@ Composition root collaboration: app.py wires domain services to infrastructure a
 | intra-layer | `application.applicationcomponent.request-guard`                   | `aggregates`  | outbound  |
 | intra-layer | `application.applicationcomponent.sqlite-transaction-scope`        | `aggregates`  | outbound  |
 | intra-layer | `application.applicationcomponent.telemetry-lifecycle`             | `aggregates`  | outbound  |
+| intra-layer | `application.applicationcomponent.ui-static-route`                 | `aggregates`  | outbound  |
 | intra-layer | `application.applicationinteraction.domain-event-publication`      | `assigned-to` | outbound  |
 | intra-layer | `application.applicationinteraction.external-reference-enrichment` | `assigned-to` | outbound  |
 | intra-layer | `application.applicationinteraction.llm-provider-request`          | `assigned-to` | outbound  |
@@ -2609,6 +2612,27 @@ Initializes and shuts down OpenTelemetry tracing and log export for the server.
 | inter-layer | `technology.systemsoftware.open-telemetry-python-sdk`                | `serves`     | inbound   |
 | intra-layer | `application.applicationcollaboration.hexagonal-port-adapter-wiring` | `aggregates` | inbound   |
 
+### UI Static Route {#ui-static-route}
+
+**ID**: `application.applicationcomponent.ui-static-route`
+
+**Type**: `applicationcomponent`
+
+Serves the built UI (server.ui_dir, ux/dist) at the server's own address: a 404 for a GET or HEAD outside /api and /mcp becomes the build file it names, or index.html for a client-side route; a missing /assets file stays a 404. Real routes, /docs and /openapi.json keep precedence.
+
+#### Attributes
+
+| Name | Value    |
+| ---- | -------- |
+| type | internal |
+
+#### Relationships
+
+| Type        | Related Element                                                      | Predicate    | Direction |
+| ----------- | -------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `technology.systemsoftware.fast-api`                                 | `serves`     | inbound   |
+| intra-layer | `application.applicationcollaboration.hexagonal-port-adapter-wiring` | `aggregates` | inbound   |
+
 ### Wikidata Reference Source {#wikidata-reference-source}
 
 **ID**: `application.applicationcomponent.wikidata-reference-source`
@@ -3371,7 +3395,7 @@ Default individual-extraction orchestration: mentions, typing against the taxono
 
 **Type**: `applicationprocess`
 
-Desktop start-up (desktop_entry.py, run by the shell as python -I -B desktop_entry.py --data-dir D --log-dir L --model-dir M \[--exit-on-stdin-eof\]): sets SSL_CERT_FILE to certifi's bundle unless set, makes the data and log folders (0700), writes config.json with every database in the data folder on first run (0600) and points embedding.model_path at the bundled model each run, sets the log folder, upgrades local.db and operations.db to head (backing an existing one up first), then imports the app and serves it. serve() binds 127.0.0.1 and ::1 itself (server.port, else 8765; a free port when taken), passes the sockets to uvicorn, writes runtime.json and prints CS_READY once listening, and stops when stdin closes if asked.
+Desktop start-up (desktop_entry.py, run by the shell as python -I -B desktop_entry.py --data-dir D --log-dir L --model-dir M --ui-dir U \[--exit-on-stdin-eof\]): sets SSL_CERT_FILE to certifi's bundle unless set, makes the data and log folders (0700), writes config.json with every database in the data folder on first run (0600) and points embedding.model_path at the bundled model and server.ui_dir at the bundled UI each run, sets the log folder, upgrades local.db and operations.db to head (backing an existing one up first), then imports the app and serves it. serve() binds 127.0.0.1 and ::1 itself (server.port, else 8765; a free port when taken), passes the sockets to uvicorn, writes runtime.json and prints CS_READY once listening, and stops when stdin closes if asked.
 
 #### Attributes
 
@@ -5689,4 +5713,4 @@ Hexagonal port: describes the workspace and the viewed page to the chat model.
 
 ---
 
-Generated: 2026-12-01T20:24:18.213Z | Model Version: 0.1.0
+Generated: 2026-12-01T20:54:02.990Z | Model Version: 0.1.0

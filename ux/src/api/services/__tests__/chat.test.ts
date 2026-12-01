@@ -1,6 +1,7 @@
-import { describe, it, expect, beforeAll, afterEach, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, afterEach, afterAll, vi } from "vitest";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
+import axiosInstance from "@/api/client/axios";
 import { chatService, parseSseStream, type ChatStreamEvent } from "../chat";
 
 const server = setupServer();
@@ -69,6 +70,25 @@ describe("chatService.streamMessage", () => {
 
     expect(body).toEqual({ text: "hi", page_context: { route: "/app" } });
     expect(events.map((e) => e.type)).toEqual(["message_start", "message_end"]);
+  });
+
+  it("streams from a relative URL when the API base is empty (the desktop build)", async () => {
+    const previousBase = axiosInstance.defaults.baseURL;
+    axiosInstance.defaults.baseURL = "";
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(
+        new Response(sse([{ type: "message_start", conversation_id: "c1" }]), {
+          headers: { "Content-Type": "text/event-stream" },
+        }),
+      );
+    try {
+      await collect(chatService.streamMessage("c 1", { text: "hi" }));
+      expect(fetchSpy.mock.calls[0][0]).toBe("/api/chat/conversations/c%201/messages");
+    } finally {
+      fetchSpy.mockRestore();
+      axiosInstance.defaults.baseURL = previousBase;
+    }
   });
 
   it("throws the server's detail when the request fails", async () => {

@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-01T20:24:18.164Z
+# Last updated: 2026-12-01T20:54:02.931Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -17856,4 +17856,15 @@
   target: technology.technologyinterface.local-server-loopback-port
   predicate: composes
   layer: technology
+  category: structural
+- source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+  target: application.applicationcomponent.ui-static-route
+  predicate: aggregates
+  layer: application
+  category: structural
+- source: technology.systemsoftware.fast-api
+  target: application.applicationcomponent.ui-static-route
+  predicate: serves
+  layer: technology
+  targetLayer: application
   category: structural

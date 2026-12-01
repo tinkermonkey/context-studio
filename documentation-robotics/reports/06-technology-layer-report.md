@@ -18,9 +18,9 @@ Infrastructure, platforms, systems, and technology components.
 | ------------------------- | ----- |
 | Elements                  | 43    |
 | Intra-Layer Relationships | 26    |
-| Inter-Layer Relationships | 61    |
+| Inter-Layer Relationships | 62    |
 | Inbound Relationships     | 20    |
-| Outbound Relationships    | 41    |
+| Outbound Relationships    | 42    |
 
 **Cross-Layer References**:
 
@@ -118,6 +118,7 @@ flowchart TB
 | `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.certifi`                                   | `application.applicationcomponent.cached-reference-source`                | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.duck-db`                                   | `application.applicationcomponent.duck-db-sync-adapter`                   | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.fast-api`                                  | `application.applicationcomponent.request-guard`                          | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.fast-api`                                  | `application.applicationcomponent.ui-static-route`                        | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.git`                                       | `application.applicationcomponent.dr-spec-reader`                         | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.httpx`                                     | `application.applicationcomponent.concept-net-reference-source`           | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.httpx`                                     | `application.applicationcomponent.dbpedia-reference-source`               | `application` | `serves`     | many-to-many | medium   |
@@ -361,6 +362,7 @@ Python HTTP API framework — provides route declarations, dependency injection,
 | ----------- | --------------------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `apm.instrumentationconfig.fast-api-sqlalchemy-httpx-instrumentation` | `monitors`   | inbound   |
 | inter-layer | `application.applicationcomponent.request-guard`                      | `serves`     | outbound  |
+| inter-layer | `application.applicationcomponent.ui-static-route`                    | `serves`     | outbound  |
 | intra-layer | `technology.systemsoftware.python`                                    | `depends-on` | outbound  |
 | intra-layer | `technology.systemsoftware.uvicorn`                                   | `depends-on` | inbound   |
 
@@ -1095,4 +1097,4 @@ The server's listening endpoint: 127.0.0.1 and ::1 (IPV6_V6ONLY) on one port, bo
 
 ---
 
-Generated: 2026-12-01T20:24:18.213Z | Model Version: 0.1.0
+Generated: 2026-12-01T20:54:02.990Z | Model Version: 0.1.0

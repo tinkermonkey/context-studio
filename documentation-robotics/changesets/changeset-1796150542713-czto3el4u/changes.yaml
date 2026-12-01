@@ -1,0 +1,117 @@
+- type: add
+  elementId: application.applicationcomponent.ui-static-route
+  layerName: application
+  after:
+    id: d7ee2e5c-a1fb-476d-befb-e7b604ca262b
+    path: application.applicationcomponent.ui-static-route
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: UI Static Route
+    description: "Serves the built UI (server.ui_dir, ux/dist) at the server's own address: a 404 for a GET or HEAD outside /api and /mcp becomes the build file it names, or index.html for a client-side route; a missing /assets file stays a 404. Real routes, /docs and /openapi.json keep precedence."
+    attributes:
+      type: internal
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/ui_static.py
+          symbol: add_ui_fallback
+    metadata:
+      created_at: 2026-12-01T18:42:29.523Z
+      updated_at: 2026-12-01T18:42:29.523Z
+      version: 1
+  timestamp: 2026-12-01T18:42:29.537Z
+  sequenceNumber: 0
+- type: relationship-add
+  elementId: application.applicationcollaboration.hexagonal-port-adapter-wiring::aggregates::application.applicationcomponent.ui-static-route
+  layerName: application
+  after:
+    source: application.applicationcollaboration.hexagonal-port-adapter-wiring
+    target: application.applicationcomponent.ui-static-route
+    predicate: aggregates
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T18:42:29.537Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: technology.systemsoftware.fast-api::serves::application.applicationcomponent.ui-static-route
+  layerName: technology
+  after:
+    source: technology.systemsoftware.fast-api
+    target: application.applicationcomponent.ui-static-route
+    predicate: serves
+    layer: technology
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T18:42:29.537Z
+  sequenceNumber: 2
+- type: update
+  elementId: application.applicationprocess.local-server-start-up
+  layerName: application
+  before:
+    id: 0b08db42-2db8-4cb4-8b57-4ca0019666a0
+    path: application.applicationprocess.local-server-start-up
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Local Server Start-Up
+    description: "Desktop start-up (desktop_entry.py, run by the shell as python -I -B desktop_entry.py --data-dir D --log-dir L --model-dir M): sets SSL_CERT_FILE to certifi's bundle unless set, makes the data and log folders (0700), writes config.json with every database in the data folder on first run (0600) and points embedding.model_path at the bundled model each run, sets the log folder, upgrades local.db and operations.db to head (backing an existing one up first), then imports the app and serves it. serve() is the seam for the loopback sockets, the ready line and runtime.json (#1719)."
+    attributes: &a1
+      documentation: "Steps: configure_tls; make_folders; chdir to the data folder and set CONFIG_PATH; prepare_config; set_log_dir; upgrade_databases; import app; serve. Result: the server listening with nothing written inside its own folder."
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/desktop_entry.py
+          symbol: main
+    metadata: &a3
+      created_at: 2026-12-01T17:50:17.566Z
+      updated_at: 2026-12-01T17:50:17.566Z
+      version: 1
+  after:
+    id: 0b08db42-2db8-4cb4-8b57-4ca0019666a0
+    path: application.applicationprocess.local-server-start-up
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Local Server Start-Up
+    description: "Desktop start-up (desktop_entry.py, run by the shell as python -I -B desktop_entry.py --data-dir D --log-dir L --model-dir M --ui-dir U): sets SSL_CERT_FILE to certifi's bundle unless set, makes the data and log folders (0700), writes config.json with every database in the data folder on first run (0600) and points embedding.model_path at the bundled model and server.ui_dir at the bundled UI each run, sets the log folder, upgrades local.db and operations.db to head (backing an existing one up first), then imports the app and serves it. serve() is the seam for the loopback sockets, the ready line and runtime.json (#1719)."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-01T18:42:34.413Z
+  sequenceNumber: 3
+- type: update
+  elementId: application.applicationprocess.local-server-start-up
+  layerName: application
+  before:
+    id: 0b08db42-2db8-4cb4-8b57-4ca0019666a0
+    path: application.applicationprocess.local-server-start-up
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Local Server Start-Up
+    description: "Desktop start-up (desktop_entry.py, run by the shell as python -I -B desktop_entry.py --data-dir D --log-dir L --model-dir M --ui-dir U): sets SSL_CERT_FILE to certifi's bundle unless set, makes the data and log folders (0700), writes config.json with every database in the data folder on first run (0600) and points embedding.model_path at the bundled model and server.ui_dir at the bundled UI each run, sets the log folder, upgrades local.db and operations.db to head (backing an existing one up first), then imports the app and serves it. serve() is the seam for the loopback sockets, the ready line and runtime.json (#1719)."
+    attributes: &a4
+      documentation: "Steps: configure_tls; make_folders; chdir to the data folder and set CONFIG_PATH; prepare_config; set_log_dir; upgrade_databases; import app; serve. Result: the server listening with nothing written inside its own folder."
+    source_reference: &a5
+      provenance: extracted
+      locations:
+        - file: local-server/desktop_entry.py
+          symbol: main
+    metadata: &a6
+      created_at: 2026-12-01T17:50:17.566Z
+      updated_at: 2026-12-01T17:50:17.566Z
+      version: 1
+  after:
+    id: 0b08db42-2db8-4cb4-8b57-4ca0019666a0
+    path: application.applicationprocess.local-server-start-up
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Local Server Start-Up
+    description: "Desktop start-up (desktop_entry.py, run by the shell as python -I -B desktop_entry.py --data-dir D --log-dir L --model-dir M --ui-dir U [--exit-on-stdin-eof]): sets SSL_CERT_FILE to certifi's bundle unless set, makes the data and log folders (0700), writes config.json with every database in the data folder on first run (0600) and points embedding.model_path at the bundled model and server.ui_dir at the bundled UI each run, sets the log folder, upgrades local.db and operations.db to head (backing an existing one up first), then imports the app and serves it. serve() binds 127.0.0.1 and ::1 itself (server.port, else 8765; a free port when taken), passes the sockets to uvicorn, writes runtime.json and prints CS_READY once listening, and stops when stdin closes if asked."
+    attributes: *a4
+    source_reference: *a5
+    metadata: *a6
+  timestamp: 2026-12-01T20:44:43.675Z
+  sequenceNumber: 4
