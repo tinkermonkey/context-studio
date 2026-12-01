@@ -94,7 +94,9 @@ class TestDeletingAMappedClassOnTheMappingsOwnTaxonomy:
         _, rules = world.a_mapping()
         same_class = {**rules[0].params, "target_class": world.external.id}
         proposal = world.propose(
-            OperationDraft(1, T.UPDATE, K.MAPPING_RULE, target_id=rules[0].id, fields={"params": same_class}),
+            OperationDraft(
+                1, T.UPDATE, K.MAPPING_RULE, target_id=rules[0].id, fields={"params": same_class}
+            ),
             delete(2, K.CLASS, world.persona.id),
         )
         (uses,) = world.service.mapping_uses(proposal).values()
@@ -105,7 +107,9 @@ class TestDeletingAMappedClassOnTheMappingsOwnTaxonomy:
         _, rules = world.a_mapping()
         other = {**rules[0].params, "source_class": world.actor.id}
         proposal = world.propose(
-            OperationDraft(1, T.UPDATE, K.MAPPING_RULE, target_id=rules[0].id, fields={"params": other}),
+            OperationDraft(
+                1, T.UPDATE, K.MAPPING_RULE, target_id=rules[0].id, fields={"params": other}
+            ),
             delete(2, K.CLASS, world.persona.id),
         )
         (uses,) = world.service.mapping_uses(proposal).values()
@@ -162,13 +166,18 @@ class TestDeletingAMappedClassOnTheOtherTaxonomy:
         assert reason.startswith(f"{MAPPING_IN_USE}: ")
         assert f"Propose the fix on taxonomy DR spec ({world.dr.id})" in reason
         assert mapping.identifier in reason and rules[0].id in reason and rules[1].id in reason
-        assert reason.index("(1) Propose the fix") < reason.index("(2) Then apply this operation again")
+        assert reason.index("(1) Propose the fix") < reason.index(
+            "(2) Then apply this operation again"
+        )
         assert "In this proposal" not in reason
         assert world.repo.get_class(world.person.id) is not None
 
         # Step 1: the fix is proposed on the owning taxonomy and lands.
         fix = world.propose(
-            *[OperationDraft(n, T.DELETE, K.MAPPING_RULE, target_id=r.id) for n, r in enumerate(rules, 1)]
+            *[
+                OperationDraft(n, T.DELETE, K.MAPPING_RULE, target_id=r.id)
+                for n, r in enumerate(rules, 1)
+            ]
         )
         assert {o.status for o in apply_ops(world, fix, 1, 2).values()} == {OperationStatus.APPLIED}
 
@@ -239,7 +248,9 @@ class TestOtherEntitiesAMappingNames:
 class TestRemovingAnAllowedValueAGuardUses:
     def test_removing_a_guarded_value_is_flagged_and_refused(self, world):
         _, rules = world.a_mapping()
-        proposal = world.propose(update(1, K.ATTRIBUTE, world.actor_type.id, allowed_values=["system"]))
+        proposal = world.propose(
+            update(1, K.ATTRIBUTE, world.actor_type.id, allowed_values=["system"])
+        )
         (uses,) = world.service.mapping_uses(proposal).values()
         (use,) = uses
         assert (use.rule_id, use.role, use.detail) == (
@@ -258,7 +269,9 @@ class TestRemovingAnAllowedValueAGuardUses:
 
     def test_removing_a_value_no_guard_tests_is_not_flagged(self, world):
         world.a_mapping()
-        proposal = world.propose(update(1, K.ATTRIBUTE, world.actor_type.id, allowed_values=["human"]))
+        proposal = world.propose(
+            update(1, K.ATTRIBUTE, world.actor_type.id, allowed_values=["human"])
+        )
         assert world.service.mapping_uses(proposal) == {}
         assert apply_ops(world, proposal, 1)[1].status is OperationStatus.APPLIED
 
@@ -274,7 +287,9 @@ class TestRemovingAnAllowedValueAGuardUses:
         _, rules = world.a_mapping()
         guard = {**rules[1].params, "when": {"attribute": world.actor_type.id, "in": ["system"]}}
         proposal = world.propose(
-            OperationDraft(1, T.UPDATE, K.MAPPING_RULE, target_id=rules[1].id, fields={"params": guard}),
+            OperationDraft(
+                1, T.UPDATE, K.MAPPING_RULE, target_id=rules[1].id, fields={"params": guard}
+            ),
             update(2, K.ATTRIBUTE, world.actor_type.id, allowed_values=["system"]),
         )
         (uses,) = world.service.mapping_uses(proposal).values()

@@ -531,8 +531,7 @@ def _names_no_more(
     except (InvalidMappingRuleError, KeyError, TypeError):
         return False
     return not any(
-        r.entity_id == use.entity_id and (not removed or set(r.values) & set(removed))
-        for r in refs
+        r.entity_id == use.entity_id and (not removed or set(r.values) & set(removed)) for r in refs
     )
 
 

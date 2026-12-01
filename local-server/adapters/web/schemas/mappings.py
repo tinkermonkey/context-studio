@@ -207,7 +207,9 @@ class MappingInUseResponse(BaseModel):
     )
 
     @classmethod
-    def from_domain(cls, uses: list[MappingUse], proposal_taxonomy_id: str) -> "MappingInUseResponse":
+    def from_domain(
+        cls, uses: list[MappingUse], proposal_taxonomy_id: str
+    ) -> "MappingInUseResponse":
         """The response for the uses an operation of a proposal on the taxonomy runs into."""
         return cls(
             uses=[MappingUseResponse.from_domain(u) for u in uses],

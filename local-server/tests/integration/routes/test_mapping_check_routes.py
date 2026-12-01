@@ -109,7 +109,9 @@ def test_a_delete_a_rule_names_shows_mapping_in_use_over_rest(world, client):
         json={
             "taxonomy_id": world.c4.id,
             "title": "Drop Person",
-            "operations": [{"seq": 1, "op": "delete", "kind": "class", "target_id": world.person.id}],
+            "operations": [
+                {"seq": 1, "op": "delete", "kind": "class", "target_id": world.person.id}
+            ],
         },
     )
     assert created.status_code == 201, created.text
@@ -138,7 +140,9 @@ def test_propose_changes_dry_run_says_what_it_would_refuse(world):
             "taxonomy_id": world.c4.id,
             "title": "Drop Person",
             "dry_run": True,
-            "operations": [{"seq": 1, "op": "delete", "kind": "class", "target_id": world.person.id}],
+            "operations": [
+                {"seq": 1, "op": "delete", "kind": "class", "target_id": world.person.id}
+            ],
         }
     )
     payload = json.loads(outcome.content)
