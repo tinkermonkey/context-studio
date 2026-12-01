@@ -1025,3 +1025,30 @@ data-model.objectschema.text-edit:
     created_at: 2026-11-25T02:12:36.073Z
     updated_at: 2026-11-25T02:12:36.073Z
     version: 1
+data-model.objectschema.proposal-filter:
+  id: 94eea761-c2e9-44da-b9e0-2a73cbcf6e9a
+  path: data-model.objectschema.proposal-filter
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Proposal Filter
+  description: "ProposalFilter (domain/versioning/proposals.py): the one filter the proposal list and count share, in memory (matches) and in the repository's query: taxonomy_id, status, source, landed, implementation_id, dataset_id, source_id, pipeline_type, and query (#1800). query matches when every word is in the title or rationale (case-insensitive), or, when the text looks like an id (4 or more hex characters, dashes allowed), when the id starts with it (query_words, id_prefix_of)."
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/versioning/proposals.py
+        symbol: ProposalFilter
+  accepted_gaps:
+    - direction: outgoing
+      predicate: maps-to
+      other_spec_node_id: data-store.collection
+      reason: "A query filter, never stored: the repository turns it into a WHERE clause on change_proposals."
+      decided_by: agent
+      decided_at: 2026-12-01T14:41:33.019Z
+      changeset: changeset-1796136027271-0py117cvk
+  metadata:
+    created_at: 2026-12-01T14:41:08.707Z
+    updated_at: 2026-12-01T14:41:08.707Z
+    version: 1

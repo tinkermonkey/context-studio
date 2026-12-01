@@ -180,6 +180,14 @@ async def list_proposals(
         description="Only proposals a run of this pipeline type made (their origin's "
         'pipeline_type), e.g. "individual_extraction"',
     ),
+    q: Optional[str] = Query(
+        None,
+        description=(
+            "Search text: every word is in the title or rationale (case-insensitive), or, when"
+            " the text looks like an id (4 or more hex characters), the proposal's id starts"
+            " with it, e.g. the 8-character short id"
+        ),
+    ),
     fields: Literal["full", "summary"] = Query(
         "full",
         description="summary: each proposal without its operations, with their counts only",
@@ -201,6 +209,7 @@ async def list_proposals(
         dataset_id=dataset_id,
         source_id=source_id,
         pipeline_type=pipeline_type,
+        query=q,
     )
 
     def run() -> ListResponse[ChangeProposalResponse]:

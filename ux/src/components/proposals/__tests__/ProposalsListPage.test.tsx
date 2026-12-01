@@ -247,4 +247,46 @@ describe("ProposalsListPage", () => {
     render(<ProposalsListPage status="open" onFiltersChange={vi.fn()} />);
     expect(await screen.findByText("Failed to load proposals")).toBeInTheDocument();
   });
+
+  it("shows each row's short id, which copies on click (#1800)", async () => {
+    const user = userEvent.setup();
+    render(<ProposalsListPage status="open" onFiltersChange={vi.fn()} />);
+
+    const button = await screen.findByTestId("proposal-short-id-proposal-1");
+    expect(button).toHaveTextContent("proposal");
+    expect(button).toHaveAttribute("aria-label", "Copy proposal id proposal");
+    await user.click(button);
+    expect(await navigator.clipboard.readText()).toBe("proposal");
+  });
+
+  it("sends the search text as q once typing pauses, and shows what it was given", async () => {
+    const user = userEvent.setup();
+    const onFiltersChange = vi.fn();
+    const requested: Array<string | null> = [];
+    server.use(
+      http.get("*/api/proposals", ({ request }) => {
+        requested.push(new URL(request.url).searchParams.get("q"));
+        return HttpResponse.json({ items: [], total: 0, limit: 500, offset: 0 });
+      }),
+    );
+    const { rerender } = render(
+      <ProposalsListPage status="open" onFiltersChange={onFiltersChange} />,
+    );
+
+    const box = screen.getByTestId("proposals-search");
+    expect(box).toHaveAttribute("aria-label", "Search proposals");
+    await user.type(box, "e03c9c04");
+    await vi.waitFor(() =>
+      expect(onFiltersChange).toHaveBeenCalledWith({
+        status: "open",
+        taxonomyId: undefined,
+        query: "e03c9c04",
+      }),
+    );
+
+    rerender(
+      <ProposalsListPage status="open" query="e03c9c04" onFiltersChange={onFiltersChange} />,
+    );
+    await vi.waitFor(() => expect(requested).toContain("e03c9c04"));
+  });
 });

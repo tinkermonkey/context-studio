@@ -5,8 +5,7 @@ ux.view.datasets-view:
   type: view
   layer_id: ux
   name: Datasets View
-  description: Page view for dataset workspace management — list, create,
-    activate, and switch between SQLite dataset files
+  description: Page view for dataset workspace management — list, create, activate, and switch between SQLite dataset files
   attributes:
     type: page
     title: Datasets
@@ -141,9 +140,7 @@ ux.view.app-shell-view:
   type: view
   layer_id: ux
   name: App Shell View
-  description: "Application shell: titlebar, sidebar navigation, command palette,
-    chat panel, status bar (daemon health and counts, sync state) and the outlet
-    for /app pages."
+  description: "Application shell: titlebar, sidebar navigation, command palette, chat panel, status bar (daemon health and counts, sync state) and the outlet for /app pages."
   attributes:
     type: full-screen
     routable: true
@@ -323,9 +320,7 @@ ux.view.benchmark-gold-view:
   type: view
   layer_id: ux
   name: Benchmark Gold View
-  description: The benchmark gold checks, each with its document, split, size and
-    check progress, from the gold-check proposals' summary counts (no operations
-    downloaded).
+  description: The benchmark gold checks, each with its document, split, size and check progress, from the gold-check proposals' summary counts (no operations downloaded).
   attributes:
     type: page
     routable: true
@@ -425,9 +420,7 @@ ux.view.proposals-view:
   type: view
   layer_id: ux
   name: Proposals View
-  description: "The review queue: proposals filtered by status and taxonomy, with
-    each one's pending count and strictest scope worked out from the list's
-    summary counts (no operations downloaded)."
+  description: "The review queue: proposals filtered by status and taxonomy and searched by a search box (words in the title or rationale, or the start of an id; searched once typing pauses, the text kept in the URL as ?q=), with each one's pending count and strictest scope worked out from the list's summary counts (no operations downloaded). Each row shows the proposal's short id, which copies."
   attributes:
     type: page
     routable: true
@@ -447,13 +440,7 @@ ux.view.proposal-detail-view:
   type: view
   layer_id: ux
   name: Proposal Detail View
-  description: "The one review surface for a proposal (ProposalDetailPage): header
-    and status strip (apply, revert in place or propose the reversal, landed and
-    reversal chips, review timer, export, compare, apply results and revert
-    conflicts), a source pane only when an operation cites a passage
-    (highlights, pills, add from text), the operation list and the review
-    inspector. Either left pane folds to a rail; long changes open in the wide
-    diff overlay; gold checks open here in gold mode without bulk."
+  description: "The one review surface for a proposal (ProposalDetailPage): header (its id chip the short id) and status strip (the copyable short id, apply, revert in place or propose the reversal, landed and reversal chips, review timer, export, compare, apply results and revert conflicts), a source pane only when an operation cites a passage (highlights, pills, add from text), the operation list and the review inspector. Either left pane folds to a rail; long changes open in the wide diff overlay; gold checks open here in gold mode without bulk. Reached by a short id, the route resolves it first (Proposal Id Resolver)."
   attributes:
     type: page
     routable: true
@@ -825,8 +812,7 @@ ux.view.dr-spec-drift-dialog:
   type: view
   layer_id: ux
   name: DR Spec Drift Dialog
-  description: Report or propose drift between the DR spec and its taxonomy
-    (taxonomy detail).
+  description: Report or propose drift between the DR spec and its taxonomy (taxonomy detail).
   attributes:
     type: dialog
     routable: false
@@ -846,8 +832,7 @@ ux.view.run-detail-drawer:
   type: view
   layer_id: ux
   name: Run Detail Drawer
-  description: "One pipeline run: status, stages, candidates review, apply and
-    revert (runs page)."
+  description: "One pipeline run: status, stages, candidates review, apply and revert (runs page)."
   attributes:
     type: drawer
     routable: false
@@ -867,8 +852,7 @@ ux.view.reference-source-drawer:
   type: view
   layer_id: ux
   name: Reference Source Drawer
-  description: One external reference source with status and search (reference
-    sources page).
+  description: One external reference source with status and search (reference sources page).
   attributes:
     type: drawer
     routable: false
@@ -1022,10 +1006,7 @@ ux.view.wide-diff-overlay:
   type: view
   layer_id: ux
   name: Wide Diff Overlay
-  description: "Wide side-by-side diff over the source and list panes (the
-    inspector stays beside it): changed fields as tabs, ↑↓/‹› between fields,
-    J/K to the next operation with a long change, Esc/✕/Back close and return
-    focus to the row; &diff=<field> in the URL."
+  description: "Wide side-by-side diff over the source and list panes (the inspector stays beside it): changed fields as tabs, ↑↓/‹› between fields, J/K to the next operation with a long change, Esc/✕/Back close and return focus to the row; &diff=<field> in the URL."
   attributes:
     type: overlay
     routable: false
@@ -1039,16 +1020,14 @@ ux.view.wide-diff-overlay:
     - direction: incoming
       predicate: maps-to
       other_spec_node_id: navigation.route
-      reason: "The overlay has no route of its own: it opens on the proposal detail
-        route via the &diff=<field> search param."
+      reason: "The overlay has no route of its own: it opens on the proposal detail route via the &diff=<field> search param."
       decided_by: agent
       decided_at: 2026-11-19T17:02:34.275Z
       changeset: changeset-1795107225483-xwgktrnaj
     - direction: outgoing
       predicate: composes
       other_spec_node_id: ux.subview
-      reason: The overlay is one Heimdall SideBySideDiff instance with field tabs; it
-        has no sub-regions worth a subview.
+      reason: The overlay is one Heimdall SideBySideDiff instance with field tabs; it has no sub-regions worth a subview.
       decided_by: agent
       decided_at: 2026-11-19T17:02:34.914Z
       changeset: changeset-1795107225483-xwgktrnaj
@@ -1063,9 +1042,7 @@ ux.view.revert-proposal-dialog:
   type: view
   layer_id: ux
   name: Revert Proposal Dialog
-  description: "Confirm an in-place revert of an unlanded proposal: names the
-    fields edited since the apply that the revert will overwrite, and the revert
-    conflicts."
+  description: "Confirm an in-place revert of an unlanded proposal: names the fields edited since the apply that the revert will overwrite, and the revert conflicts."
   attributes:
     type: dialog
     routable: false
@@ -1094,8 +1071,7 @@ ux.view.propose-reversal-dialog:
   type: view
   layer_id: ux
   name: Propose Reversal Dialog
-  description: "For a landed proposal: explains why it cannot be undone in place
-    and what the reversal proposal will contain, then creates it and opens it."
+  description: "For a landed proposal: explains why it cannot be undone in place and what the reversal proposal will contain, then creates it and opens it."
   attributes:
     type: dialog
     routable: false
@@ -1109,8 +1085,7 @@ ux.view.propose-reversal-dialog:
     - direction: incoming
       predicate: maps-to
       other_spec_node_id: navigation.route
-      reason: A dialog opened from the Revert control on a landed proposal; not
-        routable.
+      reason: A dialog opened from the Revert control on a landed proposal; not routable.
       decided_by: agent
       decided_at: 2026-11-19T17:02:52.566Z
       changeset: changeset-1795107225483-xwgktrnaj

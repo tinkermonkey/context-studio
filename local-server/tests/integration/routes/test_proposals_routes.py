@@ -1810,3 +1810,55 @@ class TestSplitIndividual(_ExtractedFromSource):
         )
 
         assert response.status_code == 409
+
+
+class TestListSearch:
+    """#1800: q matches words in the title and rationale, and the start of an id."""
+
+    def _made(self, client, graph, title, rationale=None):
+        return _propose(
+            client,
+            graph,
+            _describe_room(graph, seq=1),
+            **{"title": title, "rationale": rationale},
+        )
+
+    def _ids(self, client, q):
+        listed = client.get("/api/proposals", params={"q": q, "fields": "summary"}).json()
+        return [p["id"] for p in listed["items"]], listed["total"]
+
+    def test_words_match_the_title_or_rationale_in_any_case(self, client, graph):
+        glossary = self._made(client, graph, "Add Glossary terms")
+        reasoned = self._made(client, graph, "Rename", "so the glossary reads better")
+        self._made(client, graph, "Unrelated")
+
+        ids, total = self._ids(client, "GLOSSARY")
+        assert (sorted(ids), total) == (sorted([glossary["id"], reasoned["id"]]), 2)
+        assert self._ids(client, "glossary terms") == ([glossary["id"]], 1)
+        assert self._ids(client, "glossary nothing") == ([], 0)
+
+    def test_the_start_of_an_id_matches_when_the_text_looks_like_one(self, client, graph):
+        made = self._made(client, graph, "Add terms")
+        self._made(client, graph, "Other")
+        short = made["id"][:8]
+
+        assert self._ids(client, short) == ([made["id"]], 1)
+        assert self._ids(client, short.upper()) == ([made["id"]], 1)
+        assert self._ids(client, made["id"]) == ([made["id"]], 1)
+
+    def test_text_that_isnt_hex_never_matches_an_id(self, client, graph):
+        made = self._made(client, graph, "Add terms")
+
+        assert self._ids(client, made["id"][:3]) == ([], 0)
+        assert self._ids(client, "zz" + made["id"][:8]) == ([], 0)
+
+    def test_wildcards_in_the_text_are_literal(self, client, graph):
+        self._made(client, graph, "Add terms")
+
+        assert self._ids(client, "%")[1] == 0
+        assert self._ids(client, "_dd")[1] == 0
+
+    def test_blank_text_lists_everything(self, client, graph):
+        self._made(client, graph, "Add terms")
+
+        assert self._ids(client, "  ")[1] == 1

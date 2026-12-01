@@ -7,6 +7,7 @@ import {
 interface ProposalsSearch {
   status?: ProposalStatusFilter;
   taxonomy?: string;
+  q?: string;
 }
 
 const STATUSES: ProposalStatusFilter[] = [
@@ -20,17 +21,19 @@ const STATUSES: ProposalStatusFilter[] = [
 
 function ProposalsRoute() {
   const navigate = useNavigate();
-  const { status, taxonomy } = Route.useSearch();
+  const { status, taxonomy, q } = Route.useSearch();
   return (
     <ProposalsListPage
       status={status ?? "open"}
       taxonomyId={taxonomy}
+      query={q}
       onFiltersChange={(filters) =>
         navigate({
           to: "/app/proposals",
           search: {
             status: filters.status === "open" ? undefined : filters.status,
             taxonomy: filters.taxonomyId,
+            q: filters.query,
           },
           replace: true,
         })
@@ -46,5 +49,6 @@ export const Route = createFileRoute("/app/proposals")({
       ? (search.status as ProposalStatusFilter)
       : undefined,
     taxonomy: typeof search.taxonomy === "string" ? search.taxonomy : undefined,
+    q: typeof search.q === "string" && search.q.trim() ? search.q.trim() : undefined,
   }),
 });

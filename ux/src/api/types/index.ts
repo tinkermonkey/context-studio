@@ -17242,6 +17242,8 @@ export interface operations {
         source_id?: string | null;
         /** @description Only proposals a run of this pipeline type made (their origin's pipeline_type), e.g. "individual_extraction" */
         pipeline_type?: string | null;
+        /** @description Search text: every word is in the title or rationale (case-insensitive), or, when the text looks like an id (4 or more hex characters), the proposal's id starts with it, e.g. the 8-character short id */
+        q?: string | null;
         /** @description summary: each proposal without its operations, with their counts only */
         fields?: "full" | "summary";
         /** @description Maximum number of results */

@@ -63,6 +63,11 @@ export interface ChangeProposalListParams {
   source_id?: string;
   /** Only proposals a run of this pipeline type made (their origin's), e.g. "individual_extraction". */
   pipeline_type?: string;
+  /**
+   * Search text: every word is in the title or rationale, or, for text that
+   * looks like an id (4+ hex characters), the id starts with it.
+   */
+  q?: string;
   /** "summary": no operations, only each proposal's `counts`. */
   fields?: "full" | "summary";
   limit?: number;

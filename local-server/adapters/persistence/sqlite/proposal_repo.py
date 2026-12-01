@@ -52,6 +52,8 @@ from domain.versioning.proposals import (
     ProposedOperation,
     RejectionReason,
     TypeChange,
+    id_prefix_of,
+    query_words,
 )
 from domain.versioning.provenance import SOURCE_ID
 
@@ -645,6 +647,8 @@ def _filtered(session: Session, filters: ProposalFilter):
     ):
         if value is not None:
             query = query.filter(column == value)
+    if filters.query and filters.query.strip():
+        query = query.filter(_matches_query(run, filters.query))
     if filters.landed is True:
         query = query.filter(run.landed.isnot(None))
     elif filters.landed is False:
@@ -664,6 +668,29 @@ def _filtered(session: Session, filters: ProposalFilter):
             applied,
         )
     return query
+
+
+def _like(word: str) -> str:
+    """A LIKE pattern for text anywhere in a column, with its wildcards escaped."""
+    escaped = word.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return f"%{escaped}%"
+
+
+def _matches_query(run, query: str):
+    """ProposalFilter.query as a clause: every word in the title or rationale, or the id's start."""
+    words = and_(
+        *(
+            or_(
+                run.title.ilike(_like(word), escape="\\"),
+                run.rationale.ilike(_like(word), escape="\\"),
+            )
+            for word in query_words(query)
+        )
+    )
+    prefix = id_prefix_of(query)
+    if prefix is None:
+        return words
+    return or_(words, func.lower(run.id).like(prefix + "%"))
 
 
 def _operations(session: Session, proposal_ids: list[str]) -> dict[str, list[ProposedOperation]]:

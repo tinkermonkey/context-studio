@@ -18,9 +18,9 @@ Application routing, navigation flows, and page structures.
 | ------------------------- | ----- |
 | Elements                  | 37    |
 | Intra-Layer Relationships | 5     |
-| Inter-Layer Relationships | 37    |
-| Inbound Relationships     | 3     |
-| Outbound Relationships    | 34    |
+| Inter-Layer Relationships | 39    |
+| Inbound Relationships     | 4     |
+| Outbound Relationships    | 35    |
 
 **Cross-Layer References**:
 
@@ -98,45 +98,47 @@ flowchart TB
 
 ## Inter-Layer Relationships Table
 
-| Relationship ID                                      | Source Node                                                        | Dest Node                                           | Dest Layer   | Predicate   | Cardinality  | Strength |
-| ---------------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------- | ------------ | ----------- | ------------ | -------- |
-| `apm.span.monitors.navigation.navigationflow`        | `apm.span.api-request-span`                                        | `navigation.navigationflow.ontology-hierarchy-flow` | `navigation` | `monitors`  | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.app-shell-route`                                 | `ux.view.app-shell-view`                            | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.batch-detail-route`                              | `ux.view.batch-detail-view`                         | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.benchmark-gold-route`                            | `ux.view.benchmark-gold-view`                       | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.claims-route`                                    | `ux.view.claims-view`                               | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.class-detail-route`                              | `ux.view.class-detail-view`                         | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.classes-route`                                   | `ux.view.classes-view`                              | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.concept-scheme-detail-route`                     | `ux.view.concept-scheme-detail-view`                | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.concept-schemes-index-route`                     | `ux.view.concept-schemes-index-view`                | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.concept-schemes-route`                           | `ux.view.concept-schemes-view`                      | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.contact-sheet-route`                             | `ux.view.contact-sheet-view`                        | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.dashboard-route`                                 | `ux.view.dashboard-view`                            | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.datasets-route`                                  | `ux.view.datasets-view`                             | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.extract-source-route`                            | `ux.view.extract-source-view`                       | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.extraction-review-route`                         | `ux.view.extraction-review-view`                    | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.graph-route`                                     | `ux.view.graph-view`                                | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.grounding-workflows-route`                       | `ux.view.grounding-workflows-view`                  | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.individual-detail-route`                         | `ux.view.individual-detail-view`                    | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.individuals-route`                               | `ux.view.individuals-view`                          | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.pipeline-runs-route`                             | `ux.view.pipeline-runs-view`                        | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.pipelines-route`                                 | `ux.view.pipelines-view`                            | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.properties-route`                                | `ux.view.properties-view`                           | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.proposal-compare-route`                          | `ux.view.proposal-compare-view`                     | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.proposal-detail-route`                           | `ux.view.proposal-detail-view`                      | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.satisfies.motivation.requirement`  | `navigation.route.proposal-detail-route`                           | `motivation.requirement.wide-side-by-side-diff`     | `motivation` | `satisfies` | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.proposals-route`                                 | `ux.view.proposals-view`                            | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.reference-sources-route`                         | `ux.view.reference-sources-view`                    | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.relationships-route`                             | `ux.view.relationships-view`                        | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.run-wizard-route`                                | `ux.view.run-wizard-view`                           | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.settings-route`                                  | `ux.view.settings-view`                             | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.sources-route`                                   | `ux.view.sources-view`                              | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.taxonomies-route`                                | `ux.view.taxonomies-view`                           | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.taxonomy-detail-route`                           | `ux.view.taxonomy-detail-view`                      | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.versioning-route`                                | `ux.view.versioning-view`                           | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.welcome-route`                                   | `ux.view.welcome-view`                              | `ux`         | `maps-to`   | many-to-many | medium   |
-| `testing.testcasesketch.tests.navigation.route`      | `testing.testcasesketch.review-route-redirects-to-proposal-detail` | `navigation.route.proposal-review-route`            | `navigation` | `tests`     | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.navigation.route` | `testing.testcoveragetarget.one-review-page`                       | `navigation.route.proposal-review-route`            | `navigation` | `covers`    | many-to-many | medium   |
+| Relationship ID                                      | Source Node                                                             | Dest Node                                                               | Dest Layer   | Predicate   | Cardinality  | Strength |
+| ---------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------ | ----------- | ------------ | -------- |
+| `apm.span.monitors.navigation.navigationflow`        | `apm.span.api-request-span`                                             | `navigation.navigationflow.ontology-hierarchy-flow`                     | `navigation` | `monitors`  | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.app-shell-route`                                      | `ux.view.app-shell-view`                                                | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.batch-detail-route`                                   | `ux.view.batch-detail-view`                                             | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.benchmark-gold-route`                                 | `ux.view.benchmark-gold-view`                                           | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.claims-route`                                         | `ux.view.claims-view`                                                   | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.class-detail-route`                                   | `ux.view.class-detail-view`                                             | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.classes-route`                                        | `ux.view.classes-view`                                                  | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.concept-scheme-detail-route`                          | `ux.view.concept-scheme-detail-view`                                    | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.concept-schemes-index-route`                          | `ux.view.concept-schemes-index-view`                                    | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.concept-schemes-route`                                | `ux.view.concept-schemes-view`                                          | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.contact-sheet-route`                                  | `ux.view.contact-sheet-view`                                            | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.dashboard-route`                                      | `ux.view.dashboard-view`                                                | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.datasets-route`                                       | `ux.view.datasets-view`                                                 | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.extract-source-route`                                 | `ux.view.extract-source-view`                                           | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.extraction-review-route`                              | `ux.view.extraction-review-view`                                        | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.graph-route`                                          | `ux.view.graph-view`                                                    | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.grounding-workflows-route`                            | `ux.view.grounding-workflows-view`                                      | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.individual-detail-route`                              | `ux.view.individual-detail-view`                                        | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.individuals-route`                                    | `ux.view.individuals-view`                                              | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.pipeline-runs-route`                                  | `ux.view.pipeline-runs-view`                                            | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.pipelines-route`                                      | `ux.view.pipelines-view`                                                | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.properties-route`                                     | `ux.view.properties-view`                                               | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.proposal-compare-route`                               | `ux.view.proposal-compare-view`                                         | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.proposal-detail-route`                                | `ux.view.proposal-detail-view`                                          | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.satisfies.motivation.requirement`  | `navigation.route.proposal-detail-route`                                | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id` | `motivation` | `satisfies` | many-to-many | medium   |
+| `navigation.route.satisfies.motivation.requirement`  | `navigation.route.proposal-detail-route`                                | `motivation.requirement.wide-side-by-side-diff`                         | `motivation` | `satisfies` | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.proposals-route`                                      | `ux.view.proposals-view`                                                | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.reference-sources-route`                              | `ux.view.reference-sources-view`                                        | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.relationships-route`                                  | `ux.view.relationships-view`                                            | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.run-wizard-route`                                     | `ux.view.run-wizard-view`                                               | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.settings-route`                                       | `ux.view.settings-view`                                                 | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.sources-route`                                        | `ux.view.sources-view`                                                  | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.taxonomies-route`                                     | `ux.view.taxonomies-view`                                               | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.taxonomy-detail-route`                                | `ux.view.taxonomy-detail-view`                                          | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.versioning-route`                                     | `ux.view.versioning-view`                                               | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.welcome-route`                                        | `ux.view.welcome-view`                                                  | `ux`         | `maps-to`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.navigation.route`      | `testing.testcasesketch.review-route-redirects-to-proposal-detail`      | `navigation.route.proposal-review-route`                                | `navigation` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.navigation.route`      | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal` | `navigation.route.proposal-detail-route`                                | `navigation` | `tests`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.navigation.route` | `testing.testcoveragetarget.one-review-page`                            | `navigation.route.proposal-review-route`                                | `navigation` | `covers`    | many-to-many | medium   |
 
 ## Element Reference
 
@@ -639,7 +641,7 @@ Route for /app/properties — renders Properties View
 
 **Type**: `route`
 
-The one review surface. Search params: ?selected=&lt;operation&gt; (?op= redirects to it) and &diff=&lt;field&gt; while the wide diff is open, so Back and links work.
+The one review surface. Search params: ?selected=&lt;operation&gt; (?op= redirects to it) and &diff=&lt;field&gt; while the wide diff is open, so Back and links work. $proposalId may be a whole id or its start (usually the 8-character short id): a start is resolved to the one proposal it names (#1800).
 
 #### Attributes
 
@@ -650,11 +652,13 @@ The one review surface. Search params: ?selected=&lt;operation&gt; (?op= redirec
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate      | Direction |
-| ----------- | ----------------------------------------------- | -------------- | --------- |
-| inter-layer | `ux.view.proposal-detail-view`                  | `maps-to`      | outbound  |
-| inter-layer | `motivation.requirement.wide-side-by-side-diff` | `satisfies`    | outbound  |
-| intra-layer | `navigation.route.proposal-review-route`        | `navigates-to` | inbound   |
+| Type        | Related Element                                                         | Predicate      | Direction |
+| ----------- | ----------------------------------------------------------------------- | -------------- | --------- |
+| inter-layer | `ux.view.proposal-detail-view`                                          | `maps-to`      | outbound  |
+| inter-layer | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id` | `satisfies`    | outbound  |
+| inter-layer | `motivation.requirement.wide-side-by-side-diff`                         | `satisfies`    | outbound  |
+| inter-layer | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal` | `tests`        | inbound   |
+| intra-layer | `navigation.route.proposal-review-route`                                | `navigates-to` | inbound   |
 
 ### Proposal Review Route {#proposal-review-route}
 
@@ -684,6 +688,8 @@ Redirects /app/proposals/$proposalId/review to /app/proposals/$proposalId, keepi
 **ID**: `navigation.route.proposals-route`
 
 **Type**: `route`
+
+/app/proposals: the review queue. Search params: ?status= (open when absent), ?taxonomy= and ?q= (the search text, trimmed; #1800).
 
 #### Attributes
 
@@ -876,4 +882,4 @@ Route for /app/taxonomies — renders Taxonomies View
 
 ---
 
-Generated: 2026-11-24T21:17:13.774Z | Model Version: 0.1.0
+Generated: 2026-12-01T14:45:32.634Z | Model Version: 0.1.0

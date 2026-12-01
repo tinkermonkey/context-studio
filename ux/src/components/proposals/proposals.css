@@ -15,6 +15,48 @@
     align-items: center;
   }
 
+  .proposals-search {
+    width: 280px;
+    max-width: 100%;
+  }
+
+  .proposal-short-id {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgb(var(--canvas-fg-3));
+    cursor: pointer;
+  }
+
+  .proposal-short-id:hover {
+    background: rgb(var(--canvas-surface));
+    color: rgb(var(--canvas-fg-1));
+  }
+
+  .proposal-cell .proposal-short-id {
+    align-self: flex-start;
+  }
+
+  .proposal-id-matches {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .proposal-id-matches__id {
+    font-family: var(--font-mono);
+    color: rgb(var(--canvas-fg-3));
+  }
+
   .proposals-count,
   .proposal-age {
     font-family: var(--font-mono);

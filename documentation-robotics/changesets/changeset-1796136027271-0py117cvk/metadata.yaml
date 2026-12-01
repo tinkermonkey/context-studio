@@ -1,0 +1,267 @@
+id: changeset-1796136027271-0py117cvk
+name: proposal-short-id
+description: |-
+  Proposals show their short id, and the list searches by it (#1800, PR #1820). `GET /api/proposals` takes `q`: every word in the title or rationale, or an id prefix of 4+ hex characters, through `ProposalFilter` in the domain and the SQLite repository. The proposal list gets a search box, list rows and the proposal header show a copyable short id, and `/app/proposals/<short id>` resolves to the one proposal that id starts.
+
+  **In scope:**
+  - `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id` (new)
+  - `api.operation.list-proposals` (the `q` parameter)
+  - `application.applicationservice.change-proposal-repository`, `application.applicationcomponent.sqlite-change-proposal-repository`, `data-model.objectschema.proposal-filter` (new)
+  - `ux.view.proposals-view` (search box), `ux.view.proposal-detail-view` (header short id), `ux.actioncomponent.proposal-short-id` (new), `ux.subview.proposal-id-resolver` (new)
+  - `navigation.route.proposal-detail-route`, `navigation.route.proposals-route`
+  - test coverage for the filter, the route and the resolver
+
+  **Done when:** the model describes the search parameter, the filter, the short-id control and the short-id route resolution as built on `1800-proposal-short-id`, with source references adopted from the as-built extraction.
+created: 2026-12-01T14:40:27.281Z
+modified: 2026-12-01T14:45:32.628Z
+status: committed
+baseSnapshot: v2:sha256:5ca27d72da67b6b80a2a2f8aeaf6b38392027360f732260ff495456187d18c28
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 34
+  modifications: 8
+  deletions: 0
+lastSequence: 52
+unstaged:
+  - sequence: 1
+    removedAt: 40
+    change:
+      type: add
+      elementId: data-model.objectschema.proposal-filter
+      layerName: data-model
+      after:
+        id: 94eea761-c2e9-44da-b9e0-2a73cbcf6e9a
+        path: data-model.objectschema.proposal-filter
+        spec_node_id: data-model.objectschema
+        type: objectschema
+        layer_id: data-model
+        name: Proposal Filter
+        description: "ProposalFilter (domain/versioning/proposals.py): the one filter the proposal list and count share, in memory (matches) and in the repository's query: taxonomy_id, status, source, landed, implementation_id, dataset_id, source_id, pipeline_type, and query (#1800). query matches when every word is in the title or rationale (case-insensitive), or, when the text looks like an id (4 or more hex characters, dashes allowed), when the id starts with it (query_words, id_prefix_of)."
+        attributes:
+          type: object
+        metadata:
+          created_at: 2026-12-01T14:41:08.707Z
+          updated_at: 2026-12-01T14:41:08.707Z
+          version: 1
+      timestamp: 2026-12-01T14:41:08.729Z
+    rewritten: true
+  - sequence: 2
+    removedAt: 41
+    change:
+      type: add
+      elementId: ux.actioncomponent.proposal-short-id
+      layerName: ux
+      after:
+        id: 6b080030-7b7d-48e6-b563-ea63b8cf0dbb
+        path: ux.actioncomponent.proposal-short-id
+        spec_node_id: ux.actioncomponent
+        type: actioncomponent
+        layer_id: ux
+        name: Proposal Short Id
+        description: "ProposalShortId: a proposal's short id (the first 8 characters of its id) as a button that copies it to the clipboard, with a toast that says whether it was copied. On each row of the proposal list and in the proposal header's status row."
+        attributes:
+          type: button
+        metadata:
+          created_at: 2026-12-01T14:41:08.708Z
+          updated_at: 2026-12-01T14:41:08.708Z
+          version: 1
+      timestamp: 2026-12-01T14:41:08.729Z
+    rewritten: true
+  - sequence: 2
+    removedAt: 42
+    change:
+      type: add
+      elementId: ux.actioncomponent.proposal-short-id
+      layerName: ux
+      after:
+        id: 6b080030-7b7d-48e6-b563-ea63b8cf0dbb
+        path: ux.actioncomponent.proposal-short-id
+        spec_node_id: ux.actioncomponent
+        type: actioncomponent
+        layer_id: ux
+        name: Proposal Short Id
+        description: "ProposalShortId: a proposal's short id (the first 8 characters of its id) as a button that copies it to the clipboard, with a toast that says whether it was copied. On each row of the proposal list and in the proposal header's status row."
+        attributes:
+          type: button
+        metadata:
+          created_at: 2026-12-01T14:41:08.708Z
+          updated_at: 2026-12-01T14:41:08.708Z
+          version: 1
+        accepted_gaps:
+          - direction: outgoing
+            predicate: binds-to
+            other_spec_node_id: ux.dataconfig
+            reason: Takes the proposal id as a prop from its parent; reads no data of its own.
+            decided_by: agent
+            decided_at: 2026-12-01T14:41:33.447Z
+            changeset: changeset-1796136027271-0py117cvk
+      timestamp: 2026-12-01T14:41:33.462Z
+    rewritten: true
+  - sequence: 1
+    removedAt: 45
+    change:
+      type: add
+      elementId: data-model.objectschema.proposal-filter
+      layerName: data-model
+      after:
+        id: 94eea761-c2e9-44da-b9e0-2a73cbcf6e9a
+        path: data-model.objectschema.proposal-filter
+        spec_node_id: data-model.objectschema
+        type: objectschema
+        layer_id: data-model
+        name: Proposal Filter
+        description: "ProposalFilter (domain/versioning/proposals.py): the one filter the proposal list and count share, in memory (matches) and in the repository's query: taxonomy_id, status, source, landed, implementation_id, dataset_id, source_id, pipeline_type, and query (#1800). query matches when every word is in the title or rationale (case-insensitive), or, when the text looks like an id (4 or more hex characters, dashes allowed), when the id starts with it (query_words, id_prefix_of)."
+        attributes:
+          type: object
+        metadata:
+          created_at: 2026-12-01T14:41:08.707Z
+          updated_at: 2026-12-01T14:41:08.707Z
+          version: 1
+        accepted_gaps:
+          - direction: outgoing
+            predicate: maps-to
+            other_spec_node_id: data-store.collection
+            reason: "A query filter, never stored: the repository turns it into a WHERE clause on change_proposals."
+            decided_by: agent
+            decided_at: 2026-12-01T14:41:33.019Z
+            changeset: changeset-1796136027271-0py117cvk
+      timestamp: 2026-12-01T14:41:33.029Z
+    rewritten: true
+  - sequence: 2
+    removedAt: 46
+    change:
+      type: add
+      elementId: ux.actioncomponent.proposal-short-id
+      layerName: ux
+      after:
+        id: 6b080030-7b7d-48e6-b563-ea63b8cf0dbb
+        path: ux.actioncomponent.proposal-short-id
+        spec_node_id: ux.actioncomponent
+        type: actioncomponent
+        layer_id: ux
+        name: Proposal Short Id
+        description: "ProposalShortId: a proposal's short id (the first 8 characters of its id) as a button that copies it to the clipboard, with a toast that says whether it was copied. On each row of the proposal list and in the proposal header's status row."
+        attributes:
+          type: button
+        metadata:
+          created_at: 2026-12-01T14:41:08.708Z
+          updated_at: 2026-12-01T14:41:08.708Z
+          version: 1
+        accepted_gaps:
+          - direction: outgoing
+            predicate: binds-to
+            other_spec_node_id: ux.dataconfig
+            reason: Takes the proposal id as a prop from its parent; reads no data of its own.
+            decided_by: agent
+            decided_at: 2026-12-01T14:41:33.447Z
+            changeset: changeset-1796136027271-0py117cvk
+          - direction: outgoing
+            predicate: triggers
+            other_spec_node_id: api.operation
+            reason: Copies the short id to the clipboard; calls no API.
+            decided_by: agent
+            decided_at: 2026-12-01T14:41:33.830Z
+            changeset: changeset-1796136027271-0py117cvk
+      timestamp: 2026-12-01T14:41:33.836Z
+    rewritten: true
+  - sequence: 3
+    removedAt: 47
+    change:
+      type: add
+      elementId: ux.subview.proposal-id-resolver
+      layerName: ux
+      after:
+        id: 80f0aec9-fa19-47d7-b057-4d0c21ca3d70
+        path: ux.subview.proposal-id-resolver
+        spec_node_id: ux.subview
+        type: subview
+        layer_id: ux
+        name: Proposal Id Resolver
+        description: "ProposalIdResolver: what /app/proposals/<id> renders when the id is not a whole proposal id. Looks the start up through the list's q (summary form), keeps the proposals whose id starts with it, and redirects to the one match (keeping ?selected and ?diff); with several it lists them with their short ids and titles, with none it says no proposal has an id starting with it."
+        metadata:
+          created_at: 2026-12-01T14:41:08.714Z
+          updated_at: 2026-12-01T14:41:08.714Z
+          version: 1
+      timestamp: 2026-12-01T14:41:08.729Z
+    rewritten: true
+  - sequence: 4
+    removedAt: 48
+    change:
+      type: add
+      elementId: testing.testcoveragetarget.proposal-search-and-short-id
+      layerName: testing
+      after:
+        id: 391c39d8-26c9-4030-9a28-b1f5621617a7
+        path: testing.testcoveragetarget.proposal-search-and-short-id
+        spec_node_id: testing.testcoveragetarget
+        type: testcoveragetarget
+        layer_id: testing
+        name: Proposal search and short id
+        description: ProposalFilter.query (words in title or rationale, id prefixes of 4+ hex characters, dashes, case) in test_proposal_filter_query.py, and GET /api/proposals?q= with its total in test_proposals_routes.py.
+        attributes:
+          targetType: api-endpoint
+        metadata:
+          created_at: 2026-12-01T14:41:08.714Z
+          updated_at: 2026-12-01T14:41:08.714Z
+          version: 1
+      timestamp: 2026-12-01T14:41:08.729Z
+    rewritten: true
+  - sequence: 5
+    removedAt: 49
+    change:
+      type: add
+      elementId: testing.testcasesketch.short-id-route-opens-the-one-matching-proposal
+      layerName: testing
+      after:
+        id: 8103bc0d-f189-4894-9338-63437dca8eb3
+        path: testing.testcasesketch.short-id-route-opens-the-one-matching-proposal
+        spec_node_id: testing.testcasesketch
+        type: testcasesketch
+        layer_id: testing
+        name: Short id route opens the one matching proposal
+        description: "ProposalIdResolver.test.tsx: /app/proposals/<short id> redirects to the one proposal whose id starts with it, keeping the selection; several matches are listed; none says the proposal was not found."
+        attributes:
+          status: automated
+        metadata:
+          created_at: 2026-12-01T14:41:08.714Z
+          updated_at: 2026-12-01T14:41:08.714Z
+          version: 1
+      timestamp: 2026-12-01T14:41:08.729Z
+    rewritten: true
+  - sequence: 6
+    removedAt: 50
+    change:
+      type: add
+      elementId: testing.testcasesketch.proposal-list-searches-and-copies-short-ids
+      layerName: testing
+      after:
+        id: 1a7c2a39-6e7c-4d54-96df-3ae6b367ec18
+        path: testing.testcasesketch.proposal-list-searches-and-copies-short-ids
+        spec_node_id: testing.testcasesketch
+        type: testcasesketch
+        layer_id: testing
+        name: Proposal list searches and copies short ids
+        description: "ProposalsListPage.test.tsx: typing in the search box searches the list with q once typing pauses, and each row shows a short id that copies."
+        attributes:
+          status: automated
+        metadata:
+          created_at: 2026-12-01T14:41:08.714Z
+          updated_at: 2026-12-01T14:41:08.714Z
+          version: 1
+      timestamp: 2026-12-01T14:41:08.729Z
+    rewritten: true
+  - sequence: 17
+    removedAt: 51
+    change:
+      type: relationship-add
+      elementId: ux.view.proposal-detail-view::composes::ux.actioncomponent.proposal-short-id
+      layerName: ux
+      after:
+        source: ux.view.proposal-detail-view
+        target: ux.actioncomponent.proposal-short-id
+        predicate: composes
+        layer: ux
+        category: structural
+      timestamp: 2026-12-01T14:41:08.729Z

@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { createFileRoute, redirect, useNavigate, useRouter } from "@tanstack/react-router";
 import { ProposalDetailPage } from "@/components/proposals/ProposalDetailPage";
+import { ProposalIdResolver, isFullProposalId } from "@/components/proposals/ProposalIdResolver";
 
 interface ProposalSearch {
   /** The operation shown in the inspector. */
@@ -93,6 +94,10 @@ export function ProposalPage({
 function ProposalRoute() {
   const { proposalId } = Route.useParams();
   const { selected, diff } = Route.useSearch();
+  // A short id (or any start of one) is looked up in the list: one match opens it.
+  if (!isFullProposalId(proposalId)) {
+    return <ProposalIdResolver idStart={proposalId} search={{ selected, diff }} />;
+  }
   return <ProposalPage proposalId={proposalId} selected={selected} diff={diff} />;
 }
 

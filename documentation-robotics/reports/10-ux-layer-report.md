@@ -16,11 +16,11 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 249   |
-| Intra-Layer Relationships | 482   |
-| Inter-Layer Relationships | 374   |
-| Inbound Relationships     | 71    |
-| Outbound Relationships    | 303   |
+| Elements                  | 251   |
+| Intra-Layer Relationships | 485   |
+| Inter-Layer Relationships | 380   |
+| Inbound Relationships     | 75    |
+| Outbound Relationships    | 305   |
 
 **Cross-Layer References**:
 
@@ -35,6 +35,7 @@ User interface components, screens, and user experience elements.
 | ---------------------------------------------------- | ------------------- | ------------- |
 | `ux.actioncomponent.bulk-select`                     | `actioncomponent`   | 3             |
 | `ux.actioncomponent.not-an-element-button`           | `actioncomponent`   | 1             |
+| `ux.actioncomponent.proposal-short-id`               | `actioncomponent`   | 1             |
 | `ux.actioncomponent.reject-reason-picker`            | `actioncomponent`   | 2             |
 | `ux.actioncomponent.reverse-relationship-button`     | `actioncomponent`   | 1             |
 | `ux.actioncomponent.revert-control`                  | `actioncomponent`   | 4             |
@@ -55,7 +56,7 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-build-graph`                      | `dataconfig`        | 1             |
 | `ux.dataconfig.use-cancel-extraction-run`            | `dataconfig`        | 1             |
 | `ux.dataconfig.use-change-proposal`                  | `dataconfig`        | 6             |
-| `ux.dataconfig.use-change-proposals`                 | `dataconfig`        | 6             |
+| `ux.dataconfig.use-change-proposals`                 | `dataconfig`        | 7             |
 | `ux.dataconfig.use-changes`                          | `dataconfig`        | 2             |
 | `ux.dataconfig.use-chat-session`                     | `dataconfig`        | 1             |
 | `ux.dataconfig.use-chat-status`                      | `dataconfig`        | 2             |
@@ -219,6 +220,7 @@ User interface components, screens, and user experience elements.
 | `ux.subview.mcp-connection-panel`                    | `subview`           | 2             |
 | `ux.subview.metrics-panel`                           | `subview`           | 2             |
 | `ux.subview.path-finder`                             | `subview`           | 3             |
+| `ux.subview.proposal-id-resolver`                    | `subview`           | 2             |
 | `ux.subview.review-elements-pane`                    | `subview`           | 3             |
 | `ux.subview.review-inspector`                        | `subview`           | 13            |
 | `ux.subview.schema-candidate-review`                 | `subview`           | 16            |
@@ -262,8 +264,8 @@ User interface components, screens, and user experience elements.
 | `ux.view.properties-view`                            | `view`              | 4             |
 | `ux.view.property-drawer`                            | `view`              | 18            |
 | `ux.view.proposal-compare-view`                      | `view`              | 9             |
-| `ux.view.proposal-detail-view`                       | `view`              | 39            |
-| `ux.view.proposals-view`                             | `view`              | 2             |
+| `ux.view.proposal-detail-view`                       | `view`              | 40            |
+| `ux.view.proposals-view`                             | `view`              | 3             |
 | `ux.view.propose-reversal-dialog`                    | `view`              | 2             |
 | `ux.view.reference-source-drawer`                    | `view`              | 1             |
 | `ux.view.reference-sources-view`                     | `view`              | 1             |
@@ -363,6 +365,9 @@ flowchart TB
 | `testing.testcasesketch.tests.ux.actioncomponent`       | `testing.testcasesketch.landed-proposal-offers-the-reversal`                           | `ux.actioncomponent.revert-control`                                          | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.actioncomponent`       | `testing.testcasesketch.not-an-element-opens-the-reason-step`                          | `ux.actioncomponent.not-an-element-button`                                   | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.not-an-element-opens-the-reason-step`                          | `ux.subview.review-inspector`                                                | `ux`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.actioncomponent`       | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                   | `ux.actioncomponent.proposal-short-id`                                       | `ux`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                  | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                   | `ux.view.proposals-view`                                                     | `ux`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                | `ux.subview.proposal-id-resolver`                                            | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcoveragemodel.covers.ux.uxapplication`     | `testing.testcoveragemodel.context-studio-ux-test-coverage-model`                      | `ux.uxapplication.context-studio-spa`                                        | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.admin-health`                                              | `ux.view.settings-view`                                                      | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.subview`          | `testing.testcoveragetarget.anchored-text-edits`                                       | `ux.subview.review-inspector`                                                | `ux`         | `covers`     | many-to-many | medium   |
@@ -381,6 +386,7 @@ flowchart TB
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.revert-and-reversal-ui`                                    | `ux.view.propose-reversal-dialog`                                            | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.revert-and-reversal-ui`                                    | `ux.view.revert-proposal-dialog`                                             | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent` | `testing.testcoveragetarget.ux-component-tests`                                        | `ux.librarycomponent.app-ui-primitives`                                      | `ux`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`          | `testing.testcoveragetarget.ux-component-tests`                                        | `ux.subview.proposal-id-resolver`                                            | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.ux-component-tests`                                        | `ux.view.proposal-detail-view`                                               | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.ux-component-tests`                                        | `ux.view.run-detail-drawer`                                                  | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.ux-route-tests`                                            | `ux.view.dashboard-view`                                                     | `ux`         | `covers`     | many-to-many | medium   |
@@ -391,6 +397,7 @@ flowchart TB
 | `ux.actioncomponent.satisfies.motivation.requirement`   | `ux.actioncomponent.bulk-select`                                                       | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks` | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.actioncomponent.triggers.api.operation`             | `ux.actioncomponent.bulk-select`                                                       | `api.operation.apply-proposal`                                               | `api`        | `triggers`   | many-to-many | medium   |
 | `ux.actioncomponent.triggers.api.operation`             | `ux.actioncomponent.bulk-select`                                                       | `api.operation.reject-proposal`                                              | `api`        | `triggers`   | many-to-many | medium   |
+| `ux.actioncomponent.satisfies.motivation.requirement`   | `ux.actioncomponent.proposal-short-id`                                                 | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.actioncomponent.satisfies.motivation.requirement`   | `ux.actioncomponent.reject-reason-picker`                                              | `motivation.requirement.reason-codes-for-every-reject`                       | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.actioncomponent.triggers.api.operation`             | `ux.actioncomponent.reject-reason-picker`                                              | `api.operation.reject-proposal`                                              | `api`        | `triggers`   | many-to-many | medium   |
 | `ux.actioncomponent.satisfies.motivation.requirement`   | `ux.actioncomponent.revert-control`                                                    | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`  | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -652,6 +659,7 @@ flowchart TB
 | `ux.view.serves.business.businessrole`                  | `ux.view.proposal-detail-view`                                                         | `business.businessrole.reviewer`                                             | `business`   | `serves`     | many-to-many | medium   |
 | `ux.view.supports.motivation.goal`                      | `ux.view.proposal-detail-view`                                                         | `motivation.goal.one-review-surface`                                         | `motivation` | `supports`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.proposals-view`                                                               | `product.feature.proposal-queue-and-detail`                                  | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.satisfies.motivation.requirement`              | `ux.view.proposals-view`                                                               | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`              | `ux.view.proposals-view`                                                               | `motivation.requirement.reversed-proposal-status`                            | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.serves.business.businessrole`                  | `ux.view.proposals-view`                                                               | `business.businessrole.reviewer`                                             | `business`   | `serves`     | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.propose-reversal-dialog`                                                      | `product.feature.reversal-proposals`                                         | `product`    | `realizes`   | many-to-many | medium   |
@@ -744,6 +752,28 @@ The inspector's "Not an element" / "Not a relationship" button (key X). It opens
 | ----------- | ------------------------------------------------------------- | ---------- | --------- |
 | inter-layer | `testing.testcasesketch.not-an-element-opens-the-reason-step` | `tests`    | inbound   |
 | intra-layer | `ux.view.proposal-detail-view`                                | `composes` | inbound   |
+
+### Proposal Short Id {#proposal-short-id}
+
+**ID**: `ux.actioncomponent.proposal-short-id`
+
+**Type**: `actioncomponent`
+
+ProposalShortId: a proposal's short id (the first 8 characters of its id) as a button that copies it to the clipboard, with a toast that says whether it was copied. On each row of the proposal list and in the proposal header's status row.
+
+#### Attributes
+
+| Name | Value  |
+| ---- | ------ |
+| type | button |
+
+#### Relationships
+
+| Type        | Related Element                                                         | Predicate   | Direction |
+| ----------- | ----------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`    | `tests`     | inbound   |
+| inter-layer | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id` | `satisfies` | outbound  |
+| intra-layer | `ux.view.proposals-view`                                                | `composes`  | inbound   |
 
 ### Reject Reason Picker {#reject-reason-picker}
 
@@ -1241,6 +1271,7 @@ GET /api/proposals.
 | Type        | Related Element                         | Predicate  | Direction |
 | ----------- | --------------------------------------- | ---------- | --------- |
 | inter-layer | `api.response.change-proposal-response` | `maps-to`  | outbound  |
+| intra-layer | `ux.subview.proposal-id-resolver`       | `binds-to` | inbound   |
 | intra-layer | `ux.view.app-shell-view`                | `binds-to` | inbound   |
 | intra-layer | `ux.view.class-detail-view`             | `binds-to` | inbound   |
 | intra-layer | `ux.view.property-drawer`               | `binds-to` | inbound   |
@@ -5031,6 +5062,23 @@ Shortest/all paths between two entities.
 | intra-layer | `ux.dataconfig.use-shortest-path` | `binds-to` | outbound  |
 | intra-layer | `ux.view.graph-view`              | `composes` | inbound   |
 
+### Proposal Id Resolver {#proposal-id-resolver}
+
+**ID**: `ux.subview.proposal-id-resolver`
+
+**Type**: `subview`
+
+ProposalIdResolver: what /app/proposals/&lt;id&gt; renders when the id is not a whole proposal id. Looks the start up through the list's q (summary form), keeps the proposals whose id starts with it, and redirects to the one match (keeping ?selected and ?diff); with several it lists them with their short ids and titles, with none it says no proposal has an id starting with it.
+
+#### Relationships
+
+| Type        | Related Element                                                         | Predicate  | Direction |
+| ----------- | ----------------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal` | `tests`    | inbound   |
+| inter-layer | `testing.testcoveragetarget.ux-component-tests`                         | `covers`   | inbound   |
+| intra-layer | `ux.dataconfig.use-change-proposals`                                    | `binds-to` | outbound  |
+| intra-layer | `ux.view.proposal-detail-view`                                          | `composes` | inbound   |
+
 ### Review Elements Pane {#review-elements-pane}
 
 **ID**: `ux.subview.review-elements-pane`
@@ -6228,7 +6276,7 @@ Two pipelines' proposals for one source, decided once for both.
 
 **Type**: `view`
 
-The one review surface for a proposal (ProposalDetailPage): header and status strip (apply, revert in place or propose the reversal, landed and reversal chips, review timer, export, compare, apply results and revert conflicts), a source pane only when an operation cites a passage (highlights, pills, add from text), the operation list and the review inspector. Either left pane folds to a rail; long changes open in the wide diff overlay; gold checks open here in gold mode without bulk.
+The one review surface for a proposal (ProposalDetailPage): header (its id chip the short id) and status strip (the copyable short id, apply, revert in place or propose the reversal, landed and reversal chips, review timer, export, compare, apply results and revert conflicts), a source pane only when an operation cites a passage (highlights, pills, add from text), the operation list and the review inspector. Either left pane folds to a rail; long changes open in the wide diff overlay; gold checks open here in gold mode without bulk. Reached by a short id, the route resolves it first (Proposal Id Resolver).
 
 #### Attributes
 
@@ -6293,6 +6341,7 @@ The one review surface for a proposal (ProposalDetailPage): header and status st
 | intra-layer | `ux.componentinstance.list-rail`                                             | `composes`  | outbound  |
 | intra-layer | `ux.componentinstance.source-rail`                                           | `composes`  | outbound  |
 | intra-layer | `ux.subview.in-use-resolver`                                                 | `composes`  | outbound  |
+| intra-layer | `ux.subview.proposal-id-resolver`                                            | `composes`  | outbound  |
 | intra-layer | `ux.subview.review-elements-pane`                                            | `composes`  | outbound  |
 | intra-layer | `ux.subview.review-inspector`                                                | `composes`  | outbound  |
 
@@ -6302,7 +6351,7 @@ The one review surface for a proposal (ProposalDetailPage): header and status st
 
 **Type**: `view`
 
-The review queue: proposals filtered by status and taxonomy, with each one's pending count and strictest scope worked out from the list's summary counts (no operations downloaded).
+The review queue: proposals filtered by status and taxonomy and searched by a search box (words in the title or rationale, or the start of an id; searched once typing pauses, the text kept in the URL as ?q=), with each one's pending count and strictest scope worked out from the list's summary counts (no operations downloaded). Each row shows the proposal's short id, which copies.
 
 #### Attributes
 
@@ -6313,15 +6362,18 @@ The review queue: proposals filtered by status and taxonomy, with each one's pen
 
 #### Relationships
 
-| Type        | Related Element                                   | Predicate   | Direction |
-| ----------- | ------------------------------------------------- | ----------- | --------- |
-| inter-layer | `navigation.route.proposals-route`                | `maps-to`   | inbound   |
-| inter-layer | `testing.testcoveragetarget.playwright-e2e-tests` | `covers`    | inbound   |
-| inter-layer | `product.feature.proposal-queue-and-detail`       | `realizes`  | outbound  |
-| inter-layer | `motivation.requirement.reversed-proposal-status` | `satisfies` | outbound  |
-| inter-layer | `business.businessrole.reviewer`                  | `serves`    | outbound  |
-| intra-layer | `ux.dataconfig.use-change-proposals`              | `binds-to`  | outbound  |
-| intra-layer | `ux.dataconfig.use-taxonomies`                    | `binds-to`  | outbound  |
+| Type        | Related Element                                                         | Predicate   | Direction |
+| ----------- | ----------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `navigation.route.proposals-route`                                      | `maps-to`   | inbound   |
+| inter-layer | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`    | `tests`     | inbound   |
+| inter-layer | `testing.testcoveragetarget.playwright-e2e-tests`                       | `covers`    | inbound   |
+| inter-layer | `product.feature.proposal-queue-and-detail`                             | `realizes`  | outbound  |
+| inter-layer | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id` | `satisfies` | outbound  |
+| inter-layer | `motivation.requirement.reversed-proposal-status`                       | `satisfies` | outbound  |
+| inter-layer | `business.businessrole.reviewer`                                        | `serves`    | outbound  |
+| intra-layer | `ux.dataconfig.use-change-proposals`                                    | `binds-to`  | outbound  |
+| intra-layer | `ux.dataconfig.use-taxonomies`                                          | `binds-to`  | outbound  |
+| intra-layer | `ux.actioncomponent.proposal-short-id`                                  | `composes`  | outbound  |
 
 ### Propose Reversal Dialog {#propose-reversal-dialog}
 
@@ -6826,4 +6878,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-11-25T10:04:41.933Z | Model Version: 0.1.0
+Generated: 2026-12-01T14:45:32.634Z | Model Version: 0.1.0

@@ -1,0 +1,780 @@
+- type: add
+  elementId: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+  layerName: motivation
+  after:
+    id: 67fd3713-6471-4200-bc0e-b823ebaf7a0f
+    path: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: A proposal is found and opened by its short id
+    description: "#1800: a proposal is quoted by the first 8 characters of its id (its short id). The proposal list and the proposal header show it as a control that copies it; GET /api/proposals?q= finds a proposal by words in its title or rationale or by the start of its id (4 or more hex characters); /app/proposals/<short id> opens the one proposal whose id starts with it, lists them when several do, and says so when none does."
+    attributes:
+      requirementType: functional
+      priority: medium
+    metadata:
+      created_at: 2026-12-01T14:41:08.706Z
+      updated_at: 2026-12-01T14:41:08.706Z
+      version: 1
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 0
+- type: add
+  elementId: data-model.objectschema.proposal-filter
+  layerName: data-model
+  after:
+    id: 94eea761-c2e9-44da-b9e0-2a73cbcf6e9a
+    path: data-model.objectschema.proposal-filter
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Proposal Filter
+    description: "ProposalFilter (domain/versioning/proposals.py): the one filter the proposal list and count share, in memory (matches) and in the repository's query: taxonomy_id, status, source, landed, implementation_id, dataset_id, source_id, pipeline_type, and query (#1800). query matches when every word is in the title or rationale (case-insensitive), or, when the text looks like an id (4 or more hex characters, dashes allowed), when the id starts with it (query_words, id_prefix_of)."
+    attributes:
+      type: object
+    metadata:
+      created_at: 2026-12-01T14:41:08.707Z
+      updated_at: 2026-12-01T14:41:08.707Z
+      version: 1
+    accepted_gaps:
+      - direction: outgoing
+        predicate: maps-to
+        other_spec_node_id: data-store.collection
+        reason: "A query filter, never stored: the repository turns it into a WHERE clause on change_proposals."
+        decided_by: agent
+        decided_at: 2026-12-01T14:41:33.019Z
+        changeset: changeset-1796136027271-0py117cvk
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/proposals.py
+          symbol: ProposalFilter
+  timestamp: 2026-12-01T14:43:15.131Z
+  sequenceNumber: 1
+- type: add
+  elementId: ux.actioncomponent.proposal-short-id
+  layerName: ux
+  after:
+    id: 6b080030-7b7d-48e6-b563-ea63b8cf0dbb
+    path: ux.actioncomponent.proposal-short-id
+    spec_node_id: ux.actioncomponent
+    type: actioncomponent
+    layer_id: ux
+    name: Proposal Short Id
+    description: "ProposalShortId: a proposal's short id (the first 8 characters of its id) as a button that copies it to the clipboard, with a toast that says whether it was copied. On each row of the proposal list and in the proposal header's status row."
+    attributes:
+      type: button
+    metadata:
+      created_at: 2026-12-01T14:41:08.708Z
+      updated_at: 2026-12-01T14:41:08.708Z
+      version: 1
+    accepted_gaps:
+      - direction: outgoing
+        predicate: binds-to
+        other_spec_node_id: ux.dataconfig
+        reason: Takes the proposal id as a prop from its parent; reads no data of its own.
+        decided_by: agent
+        decided_at: 2026-12-01T14:41:33.447Z
+        changeset: changeset-1796136027271-0py117cvk
+      - direction: outgoing
+        predicate: triggers
+        other_spec_node_id: api.operation
+        reason: Copies the short id to the clipboard; calls no API.
+        decided_by: agent
+        decided_at: 2026-12-01T14:41:33.830Z
+        changeset: changeset-1796136027271-0py117cvk
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/ProposalShortId.tsx
+          symbol: ProposalShortId
+  timestamp: 2026-12-01T14:43:15.152Z
+  sequenceNumber: 2
+- type: add
+  elementId: ux.subview.proposal-id-resolver
+  layerName: ux
+  after:
+    id: 80f0aec9-fa19-47d7-b057-4d0c21ca3d70
+    path: ux.subview.proposal-id-resolver
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Proposal Id Resolver
+    description: "ProposalIdResolver: what /app/proposals/<id> renders when the id is not a whole proposal id. Looks the start up through the list's q (summary form), keeps the proposals whose id starts with it, and redirects to the one match (keeping ?selected and ?diff); with several it lists them with their short ids and titles, with none it says no proposal has an id starting with it."
+    metadata:
+      created_at: 2026-12-01T14:41:08.714Z
+      updated_at: 2026-12-01T14:41:08.714Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/ProposalIdResolver.tsx
+          symbol: ProposalIdResolver
+  timestamp: 2026-12-01T14:43:15.152Z
+  sequenceNumber: 3
+- type: add
+  elementId: testing.testcoveragetarget.proposal-search-and-short-id
+  layerName: testing
+  after:
+    id: 391c39d8-26c9-4030-9a28-b1f5621617a7
+    path: testing.testcoveragetarget.proposal-search-and-short-id
+    spec_node_id: testing.testcoveragetarget
+    type: testcoveragetarget
+    layer_id: testing
+    name: Proposal search and short id
+    description: ProposalFilter.query (words in title or rationale, id prefixes of 4+ hex characters, dashes, case) in test_proposal_filter_query.py, and GET /api/proposals?q= with its total in test_proposals_routes.py.
+    attributes:
+      targetType: api-endpoint
+    metadata:
+      created_at: 2026-12-01T14:41:08.714Z
+      updated_at: 2026-12-01T14:41:08.714Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/tests/unit/domain/test_proposal_filter_query.py
+  timestamp: 2026-12-01T14:43:15.152Z
+  sequenceNumber: 4
+- type: add
+  elementId: testing.testcasesketch.short-id-route-opens-the-one-matching-proposal
+  layerName: testing
+  after:
+    id: 8103bc0d-f189-4894-9338-63437dca8eb3
+    path: testing.testcasesketch.short-id-route-opens-the-one-matching-proposal
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Short id route opens the one matching proposal
+    description: "ProposalIdResolver.test.tsx: /app/proposals/<short id> redirects to the one proposal whose id starts with it, keeping the selection; several matches are listed; none says the proposal was not found."
+    attributes:
+      status: automated
+    metadata:
+      created_at: 2026-12-01T14:41:08.714Z
+      updated_at: 2026-12-01T14:41:08.714Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/__tests__/ProposalIdResolver.test.tsx
+  timestamp: 2026-12-01T14:43:15.152Z
+  sequenceNumber: 5
+- type: add
+  elementId: testing.testcasesketch.proposal-list-searches-and-copies-short-ids
+  layerName: testing
+  after:
+    id: 1a7c2a39-6e7c-4d54-96df-3ae6b367ec18
+    path: testing.testcasesketch.proposal-list-searches-and-copies-short-ids
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Proposal list searches and copies short ids
+    description: "ProposalsListPage.test.tsx: typing in the search box searches the list with q once typing pauses, and each row shows a short id that copies."
+    attributes:
+      status: automated
+    metadata:
+      created_at: 2026-12-01T14:41:08.714Z
+      updated_at: 2026-12-01T14:41:08.714Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/__tests__/ProposalsListPage.test.tsx
+  timestamp: 2026-12-01T14:43:15.152Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id::realizes::motivation.goal.one-review-surface
+  layerName: motivation
+  after:
+    source: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+    target: motivation.goal.one-review-surface
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: api.operation.list-proposals::satisfies::motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+  layerName: api
+  after:
+    source: api.operation.list-proposals
+    target: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+    predicate: satisfies
+    layer: api
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: application.applicationservice.change-proposal-repository::accesses::data-model.objectschema.proposal-filter
+  layerName: application
+  after:
+    source: application.applicationservice.change-proposal-repository
+    target: data-model.objectschema.proposal-filter
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: application.applicationservice.change-proposal-repository::satisfies::motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+  layerName: application
+  after:
+    source: application.applicationservice.change-proposal-repository
+    target: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::accesses::data-model.objectschema.proposal-filter
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: data-model.objectschema.proposal-filter
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: application.applicationcomponent.sqlite-change-proposal-repository::accesses::data-model.objectschema.proposal-filter
+  layerName: application
+  after:
+    source: application.applicationcomponent.sqlite-change-proposal-repository
+    target: data-model.objectschema.proposal-filter
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: data-model.objectschema.proposal-filter::satisfies::motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+  layerName: data-model
+  after:
+    source: data-model.objectschema.proposal-filter
+    target: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+    predicate: satisfies
+    layer: data-model
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: product.feature.proposal-queue-and-detail::satisfies::motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+  layerName: product
+  after:
+    source: product.feature.proposal-queue-and-detail
+    target: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: ux.view.proposals-view::composes::ux.actioncomponent.proposal-short-id
+  layerName: ux
+  after:
+    source: ux.view.proposals-view
+    target: ux.actioncomponent.proposal-short-id
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: ux.view.proposals-view::satisfies::motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+  layerName: ux
+  after:
+    source: ux.view.proposals-view
+    target: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+    predicate: satisfies
+    layer: ux
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 16
+- type: relationship-add
+  elementId: ux.view.proposal-detail-view::composes::ux.subview.proposal-id-resolver
+  layerName: ux
+  after:
+    source: ux.view.proposal-detail-view
+    target: ux.subview.proposal-id-resolver
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: ux.actioncomponent.proposal-short-id::satisfies::motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+  layerName: ux
+  after:
+    source: ux.actioncomponent.proposal-short-id
+    target: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+    predicate: satisfies
+    layer: ux
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 19
+- type: relationship-add
+  elementId: ux.subview.proposal-id-resolver::binds-to::ux.dataconfig.use-change-proposals
+  layerName: ux
+  after:
+    source: ux.subview.proposal-id-resolver
+    target: ux.dataconfig.use-change-proposals
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 20
+- type: relationship-add
+  elementId: navigation.route.proposal-detail-route::satisfies::motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+  layerName: navigation
+  after:
+    source: navigation.route.proposal-detail-route
+    target: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+    predicate: satisfies
+    layer: navigation
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 21
+- type: relationship-add
+  elementId: testing.testcoveragemodel.context-studio-backend-test-coverage-model::composes::testing.testcoveragetarget.proposal-search-and-short-id
+  layerName: testing
+  after:
+    source: testing.testcoveragemodel.context-studio-backend-test-coverage-model
+    target: testing.testcoveragetarget.proposal-search-and-short-id
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 22
+- type: relationship-add
+  elementId: testing.testcoveragetarget.proposal-search-and-short-id::covers::api.operation.list-proposals
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.proposal-search-and-short-id
+    target: api.operation.list-proposals
+    predicate: covers
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 23
+- type: relationship-add
+  elementId: testing.testcoveragetarget.proposal-search-and-short-id::covers::application.applicationcomponent.sqlite-change-proposal-repository
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.proposal-search-and-short-id
+    target: application.applicationcomponent.sqlite-change-proposal-repository
+    predicate: covers
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 24
+- type: relationship-add
+  elementId: testing.testcasesketch.short-id-route-opens-the-one-matching-proposal::tests::ux.subview.proposal-id-resolver
+  layerName: testing
+  after:
+    source: testing.testcasesketch.short-id-route-opens-the-one-matching-proposal
+    target: ux.subview.proposal-id-resolver
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 25
+- type: relationship-add
+  elementId: testing.testcasesketch.short-id-route-opens-the-one-matching-proposal::tests::navigation.route.proposal-detail-route
+  layerName: testing
+  after:
+    source: testing.testcasesketch.short-id-route-opens-the-one-matching-proposal
+    target: navigation.route.proposal-detail-route
+    predicate: tests
+    layer: testing
+    targetLayer: navigation
+    category: structural
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 26
+- type: relationship-add
+  elementId: testing.testcasesketch.short-id-route-opens-the-one-matching-proposal::satisfies::motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+  layerName: testing
+  after:
+    source: testing.testcasesketch.short-id-route-opens-the-one-matching-proposal
+    target: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+    predicate: satisfies
+    layer: testing
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 27
+- type: relationship-add
+  elementId: testing.testcasesketch.proposal-list-searches-and-copies-short-ids::tests::ux.view.proposals-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.proposal-list-searches-and-copies-short-ids
+    target: ux.view.proposals-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 28
+- type: relationship-add
+  elementId: testing.testcasesketch.proposal-list-searches-and-copies-short-ids::tests::ux.actioncomponent.proposal-short-id
+  layerName: testing
+  after:
+    source: testing.testcasesketch.proposal-list-searches-and-copies-short-ids
+    target: ux.actioncomponent.proposal-short-id
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 29
+- type: relationship-add
+  elementId: testing.testcasesketch.proposal-list-searches-and-copies-short-ids::satisfies::motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+  layerName: testing
+  after:
+    source: testing.testcasesketch.proposal-list-searches-and-copies-short-ids
+    target: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+    predicate: satisfies
+    layer: testing
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-01T14:41:08.729Z
+  sequenceNumber: 30
+- type: relationship-add
+  elementId: testing.testcoveragetarget.ux-component-tests::composes::testing.testcasesketch.short-id-route-opens-the-one-matching-proposal
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.ux-component-tests
+    target: testing.testcasesketch.short-id-route-opens-the-one-matching-proposal
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T14:41:21.614Z
+  sequenceNumber: 31
+- type: relationship-add
+  elementId: testing.testcoveragetarget.ux-component-tests::composes::testing.testcasesketch.proposal-list-searches-and-copies-short-ids
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.ux-component-tests
+    target: testing.testcasesketch.proposal-list-searches-and-copies-short-ids
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-01T14:41:21.614Z
+  sequenceNumber: 32
+- type: update
+  elementId: api.operation.list-proposals
+  layerName: api
+  before:
+    id: b744441c-2bc3-4858-9a50-1355d63027e5
+    path: api.operation.list-proposals
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: List Proposals
+    description: "List proposals, newest first, each operation with its stale flag. Filters (in the query, so total is right): taxonomy_id, status (reversed included), source, landed, implementation_id, dataset_id, source_id, pipeline_type. landed=false lists only proposals with applied operations a client can land (no re-imports, no dataset proposals). fields=summary returns counts (by op, kind, status, scope) and no operations, and carries each proposal's links, so the Proposals list can show a reversal under way (#1668)."
+    attributes: &a1
+      operationId: list_proposals_api_proposals_get
+      summary: List Proposals
+      tags: proposals
+      http_method: GET
+      http_path: /api/proposals
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/proposals_routes.py
+          symbol: list_proposals
+    metadata: &a3
+      created_at: 2026-11-19T14:46:21.105Z
+      updated_at: 2026-11-19T14:46:21.105Z
+      version: 1
+  after:
+    id: b744441c-2bc3-4858-9a50-1355d63027e5
+    path: api.operation.list-proposals
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: List Proposals
+    description: "List proposals, newest first, each operation with its stale flag. Filters (in the query, so total is right): taxonomy_id, status (reversed included), source, landed, implementation_id, dataset_id, source_id, pipeline_type, and q (#1800): search text whose every word is in the title or rationale (case-insensitive), or, when it looks like an id (4 or more hex characters), the start of the proposal's id, e.g. the 8-character short id. landed=false lists only proposals with applied operations a client can land (no re-imports, no dataset proposals). fields=summary returns counts (by op, kind, status, scope) and no operations, and carries each proposal's links, so the Proposals list can show a reversal under way (#1668)."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-01T14:41:22.050Z
+  sequenceNumber: 33
+- type: update
+  elementId: application.applicationservice.change-proposal-repository
+  layerName: application
+  before:
+    id: 10bf0185-955e-44b4-9c51-9d9b4e2c336a
+    path: application.applicationservice.change-proposal-repository
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: ChangeProposalRepository
+    description: Port for storing and querying change proposals. The list and count queries share one filter (taxonomy, status, source, landed with nothing-to-land left out, implementation, dataset, source, pipeline type); operation_tallies counts operations by op, kind, status and scope without loading them.
+    attributes: &a4
+      serviceType: synchronous
+    source_reference: &a5
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/ports.py
+          symbol: ChangeProposalRepository
+    metadata: &a6
+      created_at: 2026-11-19T16:26:38.991Z
+      updated_at: 2026-11-19T16:26:38.991Z
+      version: 1
+  after:
+    id: 10bf0185-955e-44b4-9c51-9d9b4e2c336a
+    path: application.applicationservice.change-proposal-repository
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: ChangeProposalRepository
+    description: "Port for storing and querying change proposals. The list and count queries share one filter, ProposalFilter (taxonomy, status, source, landed with nothing-to-land left out, implementation, dataset, source, pipeline type, and the search text: words in the title or rationale or the start of the id); operation_tallies counts operations by op, kind, status and scope without loading them."
+    attributes: *a4
+    source_reference: *a5
+    metadata: *a6
+  timestamp: 2026-12-01T14:41:22.065Z
+  sequenceNumber: 34
+- type: update
+  elementId: application.applicationcomponent.sqlite-change-proposal-repository
+  layerName: application
+  before:
+    id: 3780caa2-7388-4370-b459-4b292d7a29fd
+    path: application.applicationcomponent.sqlite-change-proposal-repository
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: SQLite Change Proposal Repository
+    description: "ChangeProposalRepository over local.db: proposals, their operations and decisions."
+    attributes: &a7
+      type: service-component
+    source_reference: &a8
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/persistence/sqlite/proposal_repo.py
+          symbol: SQLiteChangeProposalRepository
+    metadata: &a9
+      created_at: 2026-11-19T14:51:53.022Z
+      updated_at: 2026-11-19T14:51:53.022Z
+      version: 1
+  after:
+    id: 3780caa2-7388-4370-b459-4b292d7a29fd
+    path: application.applicationcomponent.sqlite-change-proposal-repository
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: SQLite Change Proposal Repository
+    description: "ChangeProposalRepository over local.db: proposals, their operations and decisions. Its list and count queries apply ProposalFilter in SQL, the search text as case-insensitive LIKE on title and rationale per word (wildcards escaped) or a prefix match on the lower-cased id."
+    attributes: *a7
+    source_reference: *a8
+    metadata: *a9
+  timestamp: 2026-12-01T14:41:22.084Z
+  sequenceNumber: 35
+- type: update
+  elementId: ux.view.proposals-view
+  layerName: ux
+  before:
+    id: 1b0c9187-8eaa-43fd-a227-c26de47376e1
+    path: ux.view.proposals-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Proposals View
+    description: "The review queue: proposals filtered by status and taxonomy, with each one's pending count and strictest scope worked out from the list's summary counts (no operations downloaded)."
+    attributes: &a10
+      type: page
+      routable: true
+    source_reference: &a11
+      provenance: extracted
+      locations:
+        - file: ux/src/routes/app/proposals.tsx
+          symbol: ProposalsRoute
+    metadata: &a12
+      created_at: 2026-11-19T14:59:11.248Z
+      updated_at: 2026-11-19T14:59:11.248Z
+      version: 1
+  after:
+    id: 1b0c9187-8eaa-43fd-a227-c26de47376e1
+    path: ux.view.proposals-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Proposals View
+    description: "The review queue: proposals filtered by status and taxonomy and searched by a search box (words in the title or rationale, or the start of an id; searched once typing pauses, the text kept in the URL as ?q=), with each one's pending count and strictest scope worked out from the list's summary counts (no operations downloaded). Each row shows the proposal's short id, which copies."
+    attributes: *a10
+    source_reference: *a11
+    metadata: *a12
+  timestamp: 2026-12-01T14:41:22.118Z
+  sequenceNumber: 36
+- type: update
+  elementId: ux.view.proposal-detail-view
+  layerName: ux
+  before:
+    id: 9a118408-168a-47e0-8dd8-7035f15fe854
+    path: ux.view.proposal-detail-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Proposal Detail View
+    description: "The one review surface for a proposal (ProposalDetailPage): header and status strip (apply, revert in place or propose the reversal, landed and reversal chips, review timer, export, compare, apply results and revert conflicts), a source pane only when an operation cites a passage (highlights, pills, add from text), the operation list and the review inspector. Either left pane folds to a rail; long changes open in the wide diff overlay; gold checks open here in gold mode without bulk."
+    attributes: &a13
+      type: page
+      routable: true
+    source_reference: &a14
+      provenance: extracted
+      locations:
+        - file: ux/src/routes/app/proposals_.$proposalId.tsx
+          symbol: ProposalRoute
+    metadata: &a15
+      created_at: 2026-11-19T14:59:11.248Z
+      updated_at: 2026-11-19T14:59:11.248Z
+      version: 1
+  after:
+    id: 9a118408-168a-47e0-8dd8-7035f15fe854
+    path: ux.view.proposal-detail-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Proposal Detail View
+    description: "The one review surface for a proposal (ProposalDetailPage): header (its id chip the short id) and status strip (the copyable short id, apply, revert in place or propose the reversal, landed and reversal chips, review timer, export, compare, apply results and revert conflicts), a source pane only when an operation cites a passage (highlights, pills, add from text), the operation list and the review inspector. Either left pane folds to a rail; long changes open in the wide diff overlay; gold checks open here in gold mode without bulk. Reached by a short id, the route resolves it first (Proposal Id Resolver)."
+    attributes: *a13
+    source_reference: *a14
+    metadata: *a15
+  timestamp: 2026-12-01T14:41:22.140Z
+  sequenceNumber: 37
+- type: update
+  elementId: navigation.route.proposal-detail-route
+  layerName: navigation
+  before:
+    id: 4014c0c8-1e4f-4b47-ab45-b94c5789e0d7
+    path: navigation.route.proposal-detail-route
+    spec_node_id: navigation.route
+    type: route
+    layer_id: navigation
+    name: Proposal Detail Route
+    description: "The one review surface. Search params: ?selected=<operation> (?op= redirects to it) and &diff=<field> while the wide diff is open, so Back and links work."
+    attributes: &a16
+      type: public
+      title: /app/proposals/$proposalId
+    source_reference: &a17
+      provenance: extracted
+      locations:
+        - file: ux/src/routes/app/proposals_.$proposalId.tsx
+          symbol: Route
+    metadata: &a18
+      created_at: 2026-11-19T14:59:11.248Z
+      updated_at: 2026-11-19T14:59:11.248Z
+      version: 1
+  after:
+    id: 4014c0c8-1e4f-4b47-ab45-b94c5789e0d7
+    path: navigation.route.proposal-detail-route
+    spec_node_id: navigation.route
+    type: route
+    layer_id: navigation
+    name: Proposal Detail Route
+    description: "The one review surface. Search params: ?selected=<operation> (?op= redirects to it) and &diff=<field> while the wide diff is open, so Back and links work. $proposalId may be a whole id or its start (usually the 8-character short id): a start is resolved to the one proposal it names (#1800)."
+    attributes: *a16
+    source_reference: *a17
+    metadata: *a18
+  timestamp: 2026-12-01T14:41:22.166Z
+  sequenceNumber: 38
+- type: update
+  elementId: product.feature.proposal-queue-and-detail
+  layerName: product
+  before:
+    id: a8577e48-5a9d-4764-97e4-e7bcfed3f854
+    path: product.feature.proposal-queue-and-detail
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Proposal Queue and Detail
+    description: "Proposal list with the needs-decision banner and status filters (reversed included), and each proposal's header and status strip: apply, revert in place while unlanded (with a preview of overwritten edits) or propose the reversal once landed, landed and reversal chips, apply results, revert conflicts, export and compare."
+    attributes: &a19
+      priority: high
+      status: delivered
+    metadata: &a20
+      created_at: 2026-11-19T16:21:41.307Z
+      updated_at: 2026-11-19T16:21:41.307Z
+      version: 1
+  after:
+    id: a8577e48-5a9d-4764-97e4-e7bcfed3f854
+    path: product.feature.proposal-queue-and-detail
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Proposal Queue and Detail
+    description: "Proposal list with the needs-decision banner, status filters (reversed included) and a search box (words or the start of an id), and each proposal's header and status strip: the copyable short id, apply, revert in place while unlanded (with a preview of overwritten edits) or propose the reversal once landed, landed and reversal chips, apply results, revert conflicts, export and compare. /app/proposals/<short id> opens a proposal by its short id."
+    attributes: *a19
+    metadata: *a20
+  timestamp: 2026-12-01T14:41:22.184Z
+  sequenceNumber: 39
+- type: relationship-add
+  elementId: testing.testcoveragetarget.ux-component-tests::covers::ux.subview.proposal-id-resolver
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.ux-component-tests
+    target: ux.subview.proposal-id-resolver
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-01T14:41:34.171Z
+  sequenceNumber: 43
+- type: relationship-add
+  elementId: data-model.objectschema.proposal-filter::references::data-model.objectschema.proposal-entity
+  layerName: data-model
+  after:
+    source: data-model.objectschema.proposal-filter
+    target: data-model.objectschema.proposal-entity
+    predicate: references
+    layer: data-model
+    category: structural
+  timestamp: 2026-12-01T14:43:07.298Z
+  sequenceNumber: 44
+- type: update
+  elementId: navigation.route.proposals-route
+  layerName: navigation
+  before:
+    id: f81ad5ce-cc16-4d33-af7e-4a2f56141e4d
+    path: navigation.route.proposals-route
+    spec_node_id: navigation.route
+    type: route
+    layer_id: navigation
+    name: Proposals Route
+    attributes: &a21
+      type: public
+      title: /app/proposals
+    source_reference: &a22
+      provenance: extracted
+      locations:
+        - file: ux/src/routes/app/proposals.tsx
+          symbol: Route
+    metadata: &a23
+      created_at: 2026-11-19T14:59:11.248Z
+      updated_at: 2026-11-19T14:59:11.248Z
+      version: 1
+  after:
+    id: f81ad5ce-cc16-4d33-af7e-4a2f56141e4d
+    path: navigation.route.proposals-route
+    spec_node_id: navigation.route
+    type: route
+    layer_id: navigation
+    name: Proposals Route
+    attributes: *a21
+    source_reference: *a22
+    metadata: *a23
+    description: "/app/proposals: the review queue. Search params: ?status= (open when absent), ?taxonomy= and ?q= (the search text, trimmed; #1800)."
+  timestamp: 2026-12-01T14:43:37.002Z
+  sequenceNumber: 52

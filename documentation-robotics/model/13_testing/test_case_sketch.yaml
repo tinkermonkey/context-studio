@@ -5,10 +5,7 @@ testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits:
   type: testcasesketch
   layer_id: testing
   name: Split witness fires on Gate D's four splits
-  description: "Unit: the split witness marks 'Torx T20, T25', 'Copper water
-    supply kits WX8X2, WX8X3, WX8X4', 'Straight and Phillips blade screwdriver'
-    and 'Compression nut and ferrule', and its fire rate on single_call's
-    recorded benchmark titles is reported."
+  description: "Unit: the split witness marks 'Torx T20, T25', 'Copper water supply kits WX8X2, WX8X3, WX8X4', 'Straight and Phillips blade screwdriver' and 'Compression nut and ferrule', and its fire rate on single_call's recorded benchmark titles is reported."
   attributes:
     status: draft
   source_reference:
@@ -27,12 +24,7 @@ testing.testcasesketch.pre-review-verdicts-reach-the-proposal-visibly:
   type: testcasesketch
   layer_id: testing
   name: Pre-review verdicts reach the proposal visibly
-  description: "Unit, fake extraction service (TestPreReview in
-    test_single_call_orchestrator.py): with no or a disabled pre_review setting
-    nothing is reviewed; with one, a retype changes the individual's class and a
-    split replaces it by its parts before relating, unsure changes nothing, the
-    counts and tokens reach the run's metadata; a failed review keeps the
-    individuals and the run."
+  description: "Unit, fake extraction service (TestPreReview in test_single_call_orchestrator.py): with no or a disabled pre_review setting nothing is reviewed; with one, a retype changes the individual's class and a split replaces it by its parts before relating, unsure changes nothing, the counts and tokens reach the run's metadata; a failed review keeps the individuals and the run."
   attributes:
     status: draft
   source_reference:
@@ -51,10 +43,7 @@ testing.testcasesketch.seeded-errors-are-built-and-scored-offline:
   type: testcasesketch
   layer_id: testing
   name: Seeded errors are built and scored offline
-  description: "Unit, fake stage: the seeded-error builder merges gold pairs and
-    retypes gold elements by stratum, and the scorer counts recovered, changed
-    wrongly and missed seeds and false changes on the untouched controls, with
-    Wilson intervals. No model call."
+  description: "Unit, fake stage: the seeded-error builder merges gold pairs and retypes gold elements by stratum, and the scorer counts recovered, changed wrongly and missed seeds and false changes on the untouched controls, with Wilson intervals. No model call."
   attributes:
     status: draft
   source_reference:
@@ -71,11 +60,8 @@ testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-th
   spec_node_id: testing.testcasesketch
   type: testcasesketch
   layer_id: testing
-  name: vite.config > does not open the dev server or preview to the network (mode
-    %s)
-  description: vite.config.ts resolves with no server.host or preview.host (so
-    Vite's localhost default applies) in the development, e2e and production
-    modes.
+  name: vite.config > does not open the dev server or preview to the network (mode %s)
+  description: vite.config.ts resolves with no server.host or preview.host (so Vite's localhost default applies) in the development, e2e and production modes.
   attributes:
     status: automated
     implementationFormat: automated
@@ -94,10 +80,7 @@ testing.testcasesketch.not-an-element-opens-the-reason-step:
   type: testcasesketch
   layer_id: testing
   name: Not An Element Opens The Reason Step
-  description: Pressing Not an element (or X) on an awaiting element highlights
-    the reasons with a prompt and focuses the first reason; in gold mode with an
-    empty note it focuses the note and shows the Write why message. Nothing is
-    sent until a reason is picked.
+  description: Pressing Not an element (or X) on an awaiting element highlights the reasons with a prompt and focuses the first reason; in gold mode with an empty note it focuses the note and shows the Write why message. Nothing is sent until a reason is picked.
   attributes:
     status: automated
     implementationFormat: automated
@@ -105,8 +88,7 @@ testing.testcasesketch.not-an-element-opens-the-reason-step:
     provenance: manual
     locations:
       - file: ux/src/components/proposals/review/__tests__/ReviewPage.test.tsx
-        symbol: "opens the reason step on Not an element: prompt, highlight, focus,
-          nothing sent"
+        symbol: "opens the reason step on Not an element: prompt, highlight, focus, nothing sent"
   metadata:
     created_at: 2026-11-24T12:33:48.269Z
     updated_at: 2026-11-24T12:33:48.269Z
@@ -118,10 +100,7 @@ testing.testcasesketch.url-sources-refuse-private-addresses:
   type: testcasesketch
   layer_id: testing
   name: URL sources refuse private addresses
-  description: A direct private URL, a hostname resolving to 127.0.0.1, a redirect
-    to a private address and a rebinding name are all refused without a
-    connection; the reference proxy's origin and allow_private_urls are the only
-    exceptions.
+  description: A direct private URL, a hostname resolving to 127.0.0.1, a redirect to a private address and a rebinding name are all refused without a connection; the reference proxy's origin and allow_private_urls are the only exceptions.
   attributes:
     status: automated
     implementationFormat: automated
@@ -140,10 +119,7 @@ testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-
   type: testcasesketch
   layer_id: testing
   name: End Search Finds A Pending Element And Reverse Swaps The Ends
-  description: On a fresh extraction (nothing applied, an empty dataset), a
-    relationship's source search lists this proposal's awaiting elements, the
-    pick waits for that element to apply, and Reverse swaps the ends, offering
-    the predicates the reversed direction allows.
+  description: On a fresh extraction (nothing applied, an empty dataset), a relationship's source search lists this proposal's awaiting elements, the pick waits for that element to apply, and Reverse swaps the ends, offering the predicates the reversed direction allows.
   attributes:
     status: automated
     implementationFormat: automated
@@ -163,10 +139,7 @@ testing.testcasesketch.an-edited-end-names-an-element-by-its-ref:
   type: testcasesketch
   layer_id: testing
   name: An Edited End Names An Element By Its Ref
-  description: "A relationship create accepted with an end changed to another
-    element of the proposal, named by its $ref: it fails unresolved_ref until
-    that element applies, then applies with the end resolved and records the ref
-    in applied_fields."
+  description: "A relationship create accepted with an end changed to another element of the proposal, named by its $ref: it fails unresolved_ref until that element applies, then applies with the end resolved and records the ref in applied_fields."
   attributes:
     status: automated
     implementationFormat: automated
@@ -186,8 +159,7 @@ testing.testcasesketch.reversal-restores-a-deleted-entity-with-its-id:
   type: testcasesketch
   layer_id: testing
   name: Reversal Restores a Deleted Entity with Its Id
-  description: Land a proposal that deletes a class; propose and apply its
-    reversal; the class exists again with its old id and its snapshot's fields.
+  description: Land a proposal that deletes a class; propose and apply its reversal; the class exists again with its old id and its snapshot's fields.
   attributes:
     status: draft
     implementationFormat: automated
@@ -207,8 +179,7 @@ testing.testcasesketch.a-second-open-reversal-is-refused:
   type: testcasesketch
   layer_id: testing
   name: A Second Open Reversal Is Refused
-  description: With a reversal of a landed proposal still open, POST /reversal
-    again returns 409 and creates nothing.
+  description: With a reversal of a landed proposal still open, POST /reversal again returns 409 and creates nothing.
   attributes:
     status: draft
     implementationFormat: automated
@@ -228,8 +199,7 @@ testing.testcasesketch.partial-reversal-marks-the-original-reversed:
   type: testcasesketch
   layer_id: testing
   name: Partial Reversal Marks the Original Reversed
-  description: Accept 38 of a 41-operation reversal and land it; the original's
-    status is reversed and its response reports 38 of 41 changes reversed.
+  description: Accept 38 of a 41-operation reversal and land it; the original's status is reversed and its response reports 38 of 41 changes reversed.
   attributes:
     status: draft
     implementationFormat: automated
@@ -249,8 +219,7 @@ testing.testcasesketch.revert-preview-lists-a-later-edit:
   type: testcasesketch
   layer_id: testing
   name: Revert Preview Lists a Later Edit
-  description: "Apply an update, edit the same field afterwards, then GET the
-    revert preview: the field is listed with the applied and the current value."
+  description: "Apply an update, edit the same field afterwards, then GET the revert preview: the field is listed with the applied and the current value."
   attributes:
     status: draft
     implementationFormat: automated
@@ -270,9 +239,7 @@ testing.testcasesketch.keep-current-rejects-an-update:
   type: testcasesketch
   layer_id: testing
   name: Keep Current Rejects an Update
-  description: Reject an update operation with reason keep_current; the operation
-    and its decision record the code; the request is refused for an unknown
-    code.
+  description: Reject an update operation with reason keep_current; the operation and its decision record the code; the request is refused for an unknown code.
   attributes:
     status: draft
     implementationFormat: automated
@@ -292,8 +259,7 @@ testing.testcasesketch.bulk-is-hidden-on-gold-checks:
   type: testcasesketch
   layer_id: testing
   name: Bulk Is Hidden on Gold Checks
-  description: Select and the bulk bar render on an extraction proposal and are
-    absent on a gold-check proposal.
+  description: Select and the bulk bar render on an extraction proposal and are absent on a gold-check proposal.
   attributes:
     status: draft
     implementationFormat: automated
@@ -313,8 +279,7 @@ testing.testcasesketch.review-route-redirects-to-proposal-detail:
   type: testcasesketch
   layer_id: testing
   name: Review Route Redirects to Proposal Detail
-  description: /app/proposals/$id/review?selected=x and /app/proposals/$id?op=x
-    land on /app/proposals/$id?selected=x.
+  description: /app/proposals/$id/review?selected=x and /app/proposals/$id?op=x land on /app/proposals/$id?selected=x.
   attributes:
     status: draft
     implementationFormat: automated
@@ -334,8 +299,7 @@ testing.testcasesketch.folded-list-keeps-jk-and-ax-working:
   type: testcasesketch
   layer_id: testing
   name: Folded List Keeps J/K and A/X Working
-  description: With the list folded to a rail, J/K move the selection (the notch
-    follows) and A/X decide the selected operation.
+  description: With the list folded to a rail, J/K move the selection (the notch follows) and A/X decide the selected operation.
   attributes:
     status: draft
     implementationFormat: automated
@@ -355,9 +319,7 @@ testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus:
   type: testcasesketch
   layer_id: testing
   name: Esc Closes the Wide Diff and Returns Focus
-  description: "Open the wide diff with W, step fields with the arrows, press Esc:
-    the overlay closes, &diff= leaves the URL and focus returns to the row it
-    was opened from."
+  description: "Open the wide diff with W, step fields with the arrows, press Esc: the overlay closes, &diff= leaves the URL and focus returns to the row it was opened from."
   attributes:
     status: draft
     implementationFormat: automated
@@ -365,8 +327,7 @@ testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus:
     provenance: manual
     locations:
       - file: ux/src/components/proposals/__tests__/ProposalWideDiff.test.tsx
-        symbol: opens on W at the first long change, and Esc closes it, focus back on
-          the row
+        symbol: opens on W at the first long change, and Esc closes it, focus back on the row
   metadata:
     created_at: 2026-11-19T17:01:49.996Z
     updated_at: 2026-11-19T17:01:49.996Z
@@ -378,9 +339,7 @@ testing.testcasesketch.landed-proposal-offers-the-reversal:
   type: testcasesketch
   layer_id: testing
   name: Landed Proposal Offers the Reversal
-  description: On a landed proposal the Revert control reads 'Propose the
-    reversal…'; confirming creates the reversal and both headers link each
-    other.
+  description: On a landed proposal the Revert control reads 'Propose the reversal…'; confirming creates the reversal and both headers link each other.
   attributes:
     status: draft
     implementationFormat: automated
@@ -392,4 +351,40 @@ testing.testcasesketch.landed-proposal-offers-the-reversal:
   metadata:
     created_at: 2026-11-19T17:01:49.996Z
     updated_at: 2026-11-19T17:01:49.996Z
+    version: 1
+testing.testcasesketch.short-id-route-opens-the-one-matching-proposal:
+  id: 8103bc0d-f189-4894-9338-63437dca8eb3
+  path: testing.testcasesketch.short-id-route-opens-the-one-matching-proposal
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Short id route opens the one matching proposal
+  description: "ProposalIdResolver.test.tsx: /app/proposals/<short id> redirects to the one proposal whose id starts with it, keeping the selection; several matches are listed; none says the proposal was not found."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalIdResolver.test.tsx
+  metadata:
+    created_at: 2026-12-01T14:41:08.714Z
+    updated_at: 2026-12-01T14:41:08.714Z
+    version: 1
+testing.testcasesketch.proposal-list-searches-and-copies-short-ids:
+  id: 1a7c2a39-6e7c-4d54-96df-3ae6b367ec18
+  path: testing.testcasesketch.proposal-list-searches-and-copies-short-ids
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Proposal list searches and copies short ids
+  description: "ProposalsListPage.test.tsx: typing in the search box searches the list with q once typing pauses, and each row shows a short id that copies."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalsListPage.test.tsx
+  metadata:
+    created_at: 2026-12-01T14:41:08.714Z
+    updated_at: 2026-12-01T14:41:08.714Z
     version: 1

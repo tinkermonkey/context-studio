@@ -5,8 +5,7 @@ api.operation.create-taxonomy:
   type: operation
   layer_id: api
   name: Create Taxonomy
-  description: POST /api/taxonomies — create a new taxonomy in the ontology
-    management context
+  description: POST /api/taxonomies — create a new taxonomy in the ontology management context
   attributes:
     operationId: create_taxonomy_api_taxonomies_post
     summary: Create Taxonomy
@@ -98,8 +97,7 @@ api.operation.delete-taxonomy:
   type: operation
   layer_id: api
   name: Delete Taxonomy
-  description: DELETE /api/taxonomies/{taxonomy_id} — delete a taxonomy and
-    cascade to child entities
+  description: DELETE /api/taxonomies/{taxonomy_id} — delete a taxonomy and cascade to child entities
   attributes:
     operationId: delete_taxonomy_api_taxonomies__taxonomy_id__delete
     summary: Delete Taxonomy
@@ -122,8 +120,7 @@ api.operation.create-concept-scheme:
   type: operation
   layer_id: api
   name: Create Concept Scheme
-  description: POST /api/taxonomies/{taxonomy_id}/schemes — create a concept
-    scheme within a taxonomy
+  description: POST /api/taxonomies/{taxonomy_id}/schemes — create a concept scheme within a taxonomy
   attributes:
     operationId: create_concept_scheme_api_taxonomies__taxonomy_id__schemes_post
     summary: Create Concept Scheme
@@ -238,8 +235,7 @@ api.operation.create-class:
   type: operation
   layer_id: api
   name: Create Class
-  description: POST /api/schemes/{scheme_id}/classes — create a class within a
-    concept scheme
+  description: POST /api/schemes/{scheme_id}/classes — create a class within a concept scheme
   attributes:
     operationId: create_class_api_schemes__scheme_id__classes_post
     summary: Create Class
@@ -262,8 +258,7 @@ api.operation.list-classes:
   type: operation
   layer_id: api
   name: List Classes
-  description: GET /api/classes — list all classes with optional filtering by
-    scheme, parent, search
+  description: GET /api/classes — list all classes with optional filtering by scheme, parent, search
   attributes:
     operationId: list_classes_api_classes_get
     summary: List Classes
@@ -332,8 +327,7 @@ api.operation.move-class:
   type: operation
   layer_id: api
   name: Move Class
-  description: POST /api/classes/{class_id}/move — move a class to a different
-    parent within the hierarchy
+  description: POST /api/classes/{class_id}/move — move a class to a different parent within the hierarchy
   attributes:
     operationId: move_class_api_classes__class_id__move_post
     summary: Move Class
@@ -379,8 +373,7 @@ api.operation.create-relationship:
   type: operation
   layer_id: api
   name: Create Relationship
-  description: POST /api/relationships — create a typed directed relationship
-    between two ontology entities
+  description: POST /api/relationships — create a typed directed relationship between two ontology entities
   attributes:
     operationId: create_relationship_api_relationships_post
     summary: Create Relationship
@@ -403,8 +396,7 @@ api.operation.list-relationships:
   type: operation
   layer_id: api
   name: List Relationships
-  description: GET /api/relationships — list relationships with optional
-    source/target/type filtering
+  description: GET /api/relationships — list relationships with optional source/target/type filtering
   attributes:
     operationId: list_relationships_api_relationships_get
     summary: List Relationships
@@ -427,8 +419,7 @@ api.operation.get-relationship:
   type: operation
   layer_id: api
   name: Get Relationship
-  description: GET /api/relationships/{relationship_id} — retrieve a single
-    relationship by ID
+  description: GET /api/relationships/{relationship_id} — retrieve a single relationship by ID
   attributes:
     operationId: get_relationship_api_relationships__relationship_id__get
     summary: Get Relationship
@@ -451,8 +442,7 @@ api.operation.delete-relationship:
   type: operation
   layer_id: api
   name: Delete Relationship
-  description: DELETE /api/relationships/{relationship_id} — remove a typed
-    relationship between ontology entities
+  description: DELETE /api/relationships/{relationship_id} — remove a typed relationship between ontology entities
   attributes:
     operationId: delete_relationship_api_relationships__relationship_id__delete
     summary: Delete Relationship
@@ -475,8 +465,7 @@ api.operation.create-property-definition:
   type: operation
   layer_id: api
   name: Create Property Definition
-  description: POST /api/properties — define a new relationship type (object
-    property) in the ontology
+  description: POST /api/properties — define a new relationship type (object property) in the ontology
   attributes:
     operationId: create_property_definition_api_properties_post
     summary: Create Property Definition
@@ -522,8 +511,7 @@ api.operation.get-property-definition:
   type: operation
   layer_id: api
   name: Get Property Definition
-  description: GET /api/properties/{property_id} — retrieve a single property
-    definition by ID
+  description: GET /api/properties/{property_id} — retrieve a single property definition by ID
   attributes:
     operationId: get_property_definition_api_properties__property_id__get
     summary: Get Property Definition
@@ -592,8 +580,7 @@ api.operation.create-individual:
   type: operation
   layer_id: api
   name: Create Individual
-  description: POST /api/individuals — create an individual (named instance) of
-    one or more classes
+  description: POST /api/individuals — create an individual (named instance) of one or more classes
   attributes:
     operationId: create_individual_api_individuals_post
     summary: Create Individual
@@ -616,8 +603,7 @@ api.operation.list-individuals:
   type: operation
   layer_id: api
   name: List Individuals
-  description: GET /api/individuals — list all individuals with optional
-    class/scheme filtering
+  description: GET /api/individuals — list all individuals with optional class/scheme filtering
   attributes:
     operationId: list_individuals_api_individuals_get
     summary: List Individuals
@@ -709,8 +695,7 @@ api.operation.add-parent-class-to-individual:
   type: operation
   layer_id: api
   name: Add Parent Class To Individual
-  description: POST /api/individuals/{individual_id}/classes — add a parent class
-    assignment to an individual
+  description: POST /api/individuals/{individual_id}/classes — add a parent class assignment to an individual
   attributes:
     operationId: add_parent_class_to_individual_api_individuals__individual_id__classes_post
     summary: Add Parent Class To Individual
@@ -733,8 +718,7 @@ api.operation.remove-parent-class-from-individual:
   type: operation
   layer_id: api
   name: Remove Parent Class From Individual
-  description: DELETE /api/individuals/{individual_id}/classes/{class_id} — remove
-    a class assignment from an individual
+  description: DELETE /api/individuals/{individual_id}/classes/{class_id} — remove a class assignment from an individual
   attributes:
     operationId: remove_parent_class_from_individual_api_individuals__individual_id__classes__class_id__delete
     summary: Remove Parent Class From Individual
@@ -757,8 +741,7 @@ api.operation.reorder-individual-classes:
   type: operation
   layer_id: api
   name: Reorder Individual Classes
-  description: PUT /api/individuals/{individual_id}/classes — reorder the class
-    assignments on an individual
+  description: PUT /api/individuals/{individual_id}/classes — reorder the class assignments on an individual
   attributes:
     operationId: reorder_individual_classes_api_individuals__individual_id__classes_put
     summary: Reorder Individual Classes
@@ -781,8 +764,7 @@ api.operation.get-individual-inherited-properties:
   type: operation
   layer_id: api
   name: Get Individual Inherited Properties
-  description: GET /api/individuals/{individual_id}/inherited-properties —
-    retrieve data properties inherited from parent classes
+  description: GET /api/individuals/{individual_id}/inherited-properties — retrieve data properties inherited from parent classes
   attributes:
     operationId: get_individual_inherited_properties_api_individuals__individual_id__inherited_properties_get
     summary: Get Individual Inherited Properties
@@ -805,8 +787,7 @@ api.operation.get-graph-metrics:
   type: operation
   layer_id: api
   name: Get Graph Metrics
-  description: GET /api/graph/metrics — retrieve global graph statistics (node
-    count, edge count, density, diameter)
+  description: GET /api/graph/metrics — retrieve global graph statistics (node count, edge count, density, diameter)
   attributes:
     operationId: get_metrics_api_graph_metrics_get
     summary: Get Graph Metrics
@@ -829,8 +810,7 @@ api.operation.get-degree-distribution:
   type: operation
   layer_id: api
   name: Get Degree Distribution
-  description: GET /api/graph/degree-distribution — retrieve node degree
-    distribution histogram
+  description: GET /api/graph/degree-distribution — retrieve node degree distribution histogram
   attributes:
     operationId: get_degree_distribution_api_graph_degree_distribution_get
     summary: Get Degree Distribution
@@ -876,8 +856,7 @@ api.operation.get-all-paths:
   type: operation
   layer_id: api
   name: Get All Paths
-  description: GET /api/graph/paths/all — find all paths between two graph nodes
-    up to a maximum depth
+  description: GET /api/graph/paths/all — find all paths between two graph nodes up to a maximum depth
   attributes:
     operationId: get_all_paths_api_graph_paths_all_get
     summary: Get All Paths
@@ -900,8 +879,7 @@ api.operation.get-centrality:
   type: operation
   layer_id: api
   name: Get Centrality
-  description: GET /api/graph/centrality — compute node centrality scores
-    (betweenness, pagerank, closeness, degree)
+  description: GET /api/graph/centrality — compute node centrality scores (betweenness, pagerank, closeness, degree)
   attributes:
     operationId: get_centrality_api_graph_centrality_get
     summary: Get Centrality
@@ -924,8 +902,7 @@ api.operation.get-communities:
   type: operation
   layer_id: api
   name: Get Communities
-  description: GET /api/graph/communities — detect communities/clusters in the
-    knowledge graph
+  description: GET /api/graph/communities — detect communities/clusters in the knowledge graph
   attributes:
     operationId: get_communities_api_graph_communities_get
     summary: Get Communities
@@ -948,8 +925,7 @@ api.operation.get-neighbors:
   type: operation
   layer_id: api
   name: Get Neighbors
-  description: GET /api/graph/nodes/{node_id}/neighbors — retrieve immediate
-    neighbors of a graph node
+  description: GET /api/graph/nodes/{node_id}/neighbors — retrieve immediate neighbors of a graph node
   attributes:
     operationId: get_neighbors_api_graph_nodes__node_id__neighbors_get
     summary: Get Neighbors
@@ -995,8 +971,7 @@ api.operation.get-subgraph-by-depth:
   type: operation
   layer_id: api
   name: Get Subgraph By Depth
-  description: GET /api/graph/nodes/{node_id}/subgraph — extract a depth-bounded
-    subgraph rooted at a node
+  description: GET /api/graph/nodes/{node_id}/subgraph — extract a depth-bounded subgraph rooted at a node
   attributes:
     operationId: get_subgraph_by_depth_api_graph_nodes__node_id__subgraph_get
     summary: Get Subgraph By Depth
@@ -1019,8 +994,7 @@ api.operation.check-cycle:
   type: operation
   layer_id: api
   name: Check Cycle
-  description: POST /api/graph/cycle-check — detect if adding a directed edge
-    would create a cycle
+  description: POST /api/graph/cycle-check — detect if adding a directed edge would create a cycle
   attributes:
     operationId: check_cycle_api_graph_cycle_check_post
     summary: Check Cycle
@@ -1043,8 +1017,7 @@ api.operation.execute-sparql:
   type: operation
   layer_id: api
   name: Execute SPARQL
-  description: POST /api/graph/sparql — execute a SPARQL SELECT query over the
-    in-memory RDF graph
+  description: POST /api/graph/sparql — execute a SPARQL SELECT query over the in-memory RDF graph
   attributes:
     operationId: execute_sparql_api_graph_sparql_post
     summary: Execute SPARQL
@@ -1067,8 +1040,7 @@ api.operation.get-rdf-triples:
   type: operation
   layer_id: api
   name: Get RDF Triples
-  description: GET /api/graph/rdf/triples — retrieve all RDF triples from the
-    knowledge graph
+  description: GET /api/graph/rdf/triples — retrieve all RDF triples from the knowledge graph
   attributes:
     operationId: get_rdf_triples_api_graph_rdf_triples_get
     summary: Get Rdf Triples
@@ -1091,8 +1063,7 @@ api.operation.get-rdf-triple-count:
   type: operation
   layer_id: api
   name: Get RDF Triple Count
-  description: GET /api/graph/rdf/count — get the count of RDF triples in the
-    knowledge graph
+  description: GET /api/graph/rdf/count — get the count of RDF triples in the knowledge graph
   attributes:
     operationId: get_rdf_triple_count_api_graph_rdf_count_get
     summary: Get Rdf Triple Count
@@ -1115,8 +1086,7 @@ api.operation.extract-entities:
   type: operation
   layer_id: api
   name: Extract Entities
-  description: POST /api/extract — extract ontology entities from a text corpus
-    using NLP and LLM pipelines
+  description: POST /api/extract — extract ontology entities from a text corpus using NLP and LLM pipelines
   attributes:
     operationId: extract_entities_api_extract_post
     summary: Extract Entities
@@ -1139,8 +1109,7 @@ api.operation.analyze-text:
   type: operation
   layer_id: api
   name: Analyze Text
-  description: POST /api/analyze_text — analyze text for entities, concepts, and
-    relationships without persisting
+  description: POST /api/analyze_text — analyze text for entities, concepts, and relationships without persisting
   attributes:
     operationId: analyze_text_api_analyze_text_post
     summary: Analyze Text
@@ -1163,8 +1132,7 @@ api.operation.enrich-from-references:
   type: operation
   layer_id: api
   name: Enrich From References
-  description: POST /api/enrich_from_references — enrich existing ontology
-    entities with data from external reference sources
+  description: POST /api/enrich_from_references — enrich existing ontology entities with data from external reference sources
   attributes:
     operationId: enrich_from_references_api_enrich_from_references_post
     summary: Enrich From References
@@ -1187,8 +1155,7 @@ api.operation.get-system-health:
   type: operation
   layer_id: api
   name: Get System Health
-  description: GET /api/v1/admin/health — retrieve overall system health status
-    across all services
+  description: GET /api/v1/admin/health — retrieve overall system health status across all services
   attributes:
     operationId: check_health_api_v1_admin_health_get
     summary: Check Health
@@ -1211,8 +1178,7 @@ api.operation.get-database-health:
   type: operation
   layer_id: api
   name: Get Database Health
-  description: GET /api/v1/admin/health/database — check database connectivity and
-    integrity for local.db and operations.db
+  description: GET /api/v1/admin/health/database — check database connectivity and integrity for local.db and operations.db
   attributes:
     operationId: get_database_health_api_v1_admin_health_database_get
     summary: Get Database Health
@@ -1235,8 +1201,7 @@ api.operation.get-service-metrics:
   type: operation
   layer_id: api
   name: Get Service Metrics
-  description: GET /api/v1/admin/health/services — retrieve per-service metrics
-    and uptime statistics
+  description: GET /api/v1/admin/health/services — retrieve per-service metrics and uptime statistics
   attributes:
     operationId: get_service_metrics_api_v1_admin_health_services_get
     summary: Get Service Metrics
@@ -1259,8 +1224,7 @@ api.operation.get-embedding-health:
   type: operation
   layer_id: api
   name: Get Embedding Health
-  description: GET /api/v1/admin/health/embedding — check embedding model
-    availability and readiness
+  description: GET /api/v1/admin/health/embedding — check embedding model availability and readiness
   attributes:
     operationId: get_embedding_status_api_v1_admin_health_embedding_get
     summary: Get Embedding Status
@@ -1283,8 +1247,7 @@ api.operation.get-nlp-health:
   type: operation
   layer_id: api
   name: Get NLP Health
-  description: GET /api/v1/admin/health/nlp — check spaCy NLP processor
-    availability and readiness
+  description: GET /api/v1/admin/health/nlp — check spaCy NLP processor availability and readiness
   attributes:
     operationId: get_nlp_status_api_v1_admin_health_nlp_get
     summary: Get Nlp Status
@@ -1330,8 +1293,7 @@ api.operation.update-configuration-section:
   type: operation
   layer_id: api
   name: Update Configuration Section
-  description: PATCH /api/v1/admin/configuration — update a section of the
-    application configuration
+  description: PATCH /api/v1/admin/configuration — update a section of the application configuration
   attributes:
     operationId: update_configuration_api_v1_admin_configuration__section__patch
     summary: Update Configuration
@@ -1354,8 +1316,7 @@ api.operation.reset-configuration:
   type: operation
   layer_id: api
   name: Reset Configuration
-  description: POST /api/v1/admin/configuration/reset — reset configuration to
-    defaults from config.json
+  description: POST /api/v1/admin/configuration/reset — reset configuration to defaults from config.json
   attributes:
     operationId: reset_configuration_api_v1_admin_configuration_reset_post
     summary: Reset Configuration
@@ -1424,8 +1385,7 @@ api.operation.get-reference-status:
   type: operation
   layer_id: api
   name: Get Reference Status
-  description: GET /api/reference/status — check availability and status of
-    external reference sources (ConceptNet, DBpedia, Wikidata, schema.org)
+  description: GET /api/reference/status — check availability and status of external reference sources (ConceptNet, DBpedia, Wikidata, schema.org)
   attributes:
     operationId: reference_status_api_reference_status_get
     summary: Reference Status
@@ -1448,8 +1408,7 @@ api.operation.search-references:
   type: operation
   layer_id: api
   name: Search References
-  description: POST /api/reference/search — search external reference sources for
-    concepts matching a query
+  description: POST /api/reference/search — search external reference sources for concepts matching a query
   attributes:
     operationId: search_references_api_reference_search_post
     summary: Search References
@@ -1472,8 +1431,7 @@ api.operation.get-reference-relations:
   type: operation
   layer_id: api
   name: Get Reference Relations
-  description: POST /api/reference/relations — retrieve semantic relations for a
-    concept from external reference sources
+  description: POST /api/reference/relations — retrieve semantic relations for a concept from external reference sources
   attributes:
     operationId: get_reference_relations_api_reference_relations_post
     summary: Get Reference Relations
@@ -1496,8 +1454,7 @@ api.operation.export-ontology:
   type: operation
   layer_id: api
   name: Export Ontology
-  description: POST /api/v1/interchange/export — export ontology in SKOS, OWL, or
-    GraphML format as streaming response
+  description: POST /api/v1/interchange/export — export ontology in SKOS, OWL, or GraphML format as streaming response
   attributes:
     operationId: export_ontology_api_v1_interchange_export_post
     summary: Export Ontology
@@ -1520,8 +1477,7 @@ api.operation.import-ontology:
   type: operation
   layer_id: api
   name: Import Ontology
-  description: POST /api/v1/interchange/import — import ontology from SKOS, OWL,
-    or GraphML file; creates ImportRun record
+  description: POST /api/v1/interchange/import — import ontology from SKOS, OWL, or GraphML file; creates ImportRun record
   attributes:
     operationId: import_ontology_api_v1_interchange_import_post
     summary: Import Ontology
@@ -1544,8 +1500,7 @@ api.operation.list-import-runs:
   type: operation
   layer_id: api
   name: List Import Runs
-  description: GET /api/v1/interchange/runs — list all import run records with
-    status and metadata
+  description: GET /api/v1/interchange/runs — list all import run records with status and metadata
   attributes:
     operationId: list_import_runs_api_v1_interchange_runs_get
     summary: List Import Runs
@@ -1568,8 +1523,7 @@ api.operation.get-import-run:
   type: operation
   layer_id: api
   name: Get Import Run
-  description: GET /api/v1/interchange/runs/{run_id} — retrieve a single import
-    run record by ID
+  description: GET /api/v1/interchange/runs/{run_id} — retrieve a single import run record by ID
   attributes:
     operationId: get_import_run_api_v1_interchange_runs__run_id__get
     summary: Get Import Run
@@ -1592,8 +1546,7 @@ api.operation.get-run-change-events:
   type: operation
   layer_id: api
   name: Get Run Change Events
-  description: GET /api/v1/interchange/runs/{run_id}/change-events — retrieve all
-    change events generated by an import run
+  description: GET /api/v1/interchange/runs/{run_id}/change-events — retrieve all change events generated by an import run
   attributes:
     operationId: get_run_change_events_api_v1_interchange_runs__run_id__change_events_get
     summary: Get Run Change Events
@@ -1616,8 +1569,7 @@ api.operation.get-change-history-all:
   type: operation
   layer_id: api
   name: Get Change History All
-  description: GET /api/v1/versioning/changes — retrieve full change history for
-    all entities
+  description: GET /api/v1/versioning/changes — retrieve full change history for all entities
   attributes:
     operationId: get_change_history_all_api_v1_versioning_changes_get
     summary: Get Change History All
@@ -1640,8 +1592,7 @@ api.operation.get-change-history-by-entity:
   type: operation
   layer_id: api
   name: Get Change History By Entity
-  description: GET /api/v1/versioning/changes/{entity_id} — retrieve change
-    history for a specific entity
+  description: GET /api/v1/versioning/changes/{entity_id} — retrieve change history for a specific entity
   attributes:
     operationId: get_change_history_by_entity_api_v1_versioning_changes__entity_id__get
     summary: Get Change History By Entity
@@ -1664,8 +1615,7 @@ api.operation.reject-proposal:
   type: operation
   layer_id: api
   name: Reject Proposal
-  description: Reject a proposal's operations (all pending ones when none are
-    named), each decided rejected with one reason code and an optional note.
+  description: Reject a proposal's operations (all pending ones when none are named), each decided rejected with one reason code and an optional note.
   attributes:
     operationId: reject_proposal_api_proposals__proposal_id__reject_post
     summary: Reject Proposal
@@ -1688,8 +1638,7 @@ api.operation.get-sync-status:
   type: operation
   layer_id: api
   name: Get Sync Status
-  description: GET /api/v1/versioning/sync/status — retrieve current remote sync
-    status and last sync timestamps
+  description: GET /api/v1/versioning/sync/status — retrieve current remote sync status and last sync timestamps
   attributes:
     operationId: get_sync_status_api_v1_versioning_sync_status_get
     summary: Get Sync Status
@@ -1712,8 +1661,7 @@ api.operation.push-changes:
   type: operation
   layer_id: api
   name: Push Changes
-  description: POST /api/v1/versioning/sync/push — push local changes to remote
-    sync target (S3/DuckDB)
+  description: POST /api/v1/versioning/sync/push — push local changes to remote sync target (S3/DuckDB)
   attributes:
     operationId: push_changes_api_v1_versioning_sync_push_post
     summary: Push Changes
@@ -1736,8 +1684,7 @@ api.operation.pull-changes:
   type: operation
   layer_id: api
   name: Pull Changes
-  description: POST /api/v1/versioning/sync/pull — pull remote changes from sync
-    target into local ontology
+  description: POST /api/v1/versioning/sync/pull — pull remote changes from sync target into local ontology
   attributes:
     operationId: pull_changes_api_v1_versioning_sync_pull_post
     summary: Pull Changes
@@ -1783,8 +1730,7 @@ api.operation.list-pipeline-configurations:
   type: operation
   layer_id: api
   name: List Pipeline Configurations
-  description: List the built-in and user configurations of a pipeline type's
-    implementation.
+  description: List the built-in and user configurations of a pipeline type's implementation.
   attributes:
     operationId: list_configurations_api_pipelines_types__pipeline_type__implementations__impl_id__configurations_get
     summary: List Configurations
@@ -1876,8 +1822,7 @@ api.operation.execute-pipeline:
   type: operation
   layer_id: api
   name: Execute Pipeline
-  description: Start a pipeline run of the given type (implementation and
-    configuration resolved by the registry); runs in the background.
+  description: Start a pipeline run of the given type (implementation and configuration resolved by the registry); runs in the background.
   attributes:
     operationId: run_pipeline_api_pipelines__pipeline_type__run_post
     summary: Run Pipeline
@@ -1923,9 +1868,7 @@ api.operation.build-graph:
   type: operation
   layer_id: api
   name: Build Graph
-  description: Explicitly build the in-memory graph from current ontology data;
-    allows on-demand graph refresh and validates that construction succeeds
-    without errors
+  description: Explicitly build the in-memory graph from current ontology data; allows on-demand graph refresh and validates that construction succeeds without errors
   attributes:
     operationId: build_graph_api_graph_build_post
     summary: Build Graph
@@ -1948,8 +1891,7 @@ api.operation.get-tasks-health:
   type: operation
   layer_id: api
   name: Get Tasks Health
-  description: Get summary of background task execution status with counts grouped
-    by status (pending, running, completed, failed)
+  description: Get summary of background task execution status with counts grouped by status (pending, running, completed, failed)
   attributes:
     operationId: get_task_summary_api_v1_admin_health_tasks_get
     summary: Get Task Summary
@@ -2018,8 +1960,7 @@ api.operation.list-taxonomy-predicates:
   type: operation
   layer_id: api
   name: List Taxonomy Predicates
-  description: "The taxonomy's predicate catalog: the relation verbs its
-    relationship types use."
+  description: "The taxonomy's predicate catalog: the relation verbs its relationship types use."
   attributes:
     operationId: list_taxonomy_predicates_api_taxonomies__taxonomy_id__predicates_get
     summary: List Taxonomy Predicates
@@ -2042,8 +1983,7 @@ api.operation.list-taxonomy-classes:
   type: operation
   layer_id: api
   name: List Taxonomy Classes
-  description: Every class of the taxonomy, across its concept schemes, by title,
-    in one request.
+  description: Every class of the taxonomy, across its concept schemes, by title, in one request.
   attributes:
     operationId: list_taxonomy_classes_api_taxonomies__taxonomy_id__classes_get
     summary: List Taxonomy Classes
@@ -2089,8 +2029,7 @@ api.operation.get-taxonomy-scheme-counts:
   type: operation
   layer_id: api
   name: Get Taxonomy Scheme Counts
-  description: Count the classes, individuals and property definitions of each
-    scheme in a taxonomy.
+  description: Count the classes, individuals and property definitions of each scheme in a taxonomy.
   attributes:
     operationId: get_taxonomy_scheme_counts_api_taxonomies__taxonomy_id__scheme_counts_get
     summary: Get Taxonomy Scheme Counts
@@ -2113,8 +2052,7 @@ api.operation.get-scheme-class-counts:
   type: operation
   layer_id: api
   name: Get Scheme Class Counts
-  description: Count the individuals, domain property definitions and outgoing
-    relationships per class.
+  description: Count the individuals, domain property definitions and outgoing relationships per class.
   attributes:
     operationId: get_scheme_class_counts_api_schemes__scheme_id__class_counts_get
     summary: Get Scheme Class Counts
@@ -2160,8 +2098,7 @@ api.operation.list-edge-attributes:
   type: operation
   layer_id: api
   name: List Edge Attributes
-  description: "The relationship type's edge attributes: the values its
-    relationships may carry."
+  description: "The relationship type's edge attributes: the values its relationships may carry."
   attributes:
     operationId: list_edge_attributes_api_properties__property_id__attributes_get
     summary: List Edge Attributes
@@ -2320,8 +2257,7 @@ api.operation.list-datasets:
   type: operation
   layer_id: api
   name: List Datasets
-  description: List datasets (named bodies of data over a taxonomy's schema), by
-    title, with their size.
+  description: List datasets (named bodies of data over a taxonomy's schema), by title, with their size.
   attributes:
     operationId: list_datasets_api_datasets_get
     summary: List Datasets
@@ -2367,8 +2303,7 @@ api.operation.delete-dataset:
   type: operation
   layer_id: api
   name: Delete Dataset
-  description: Delete a dataset with its individuals and their relationships. A
-    direct action, not a proposal.
+  description: Delete a dataset with its individuals and their relationships. A direct action, not a proposal.
   attributes:
     operationId: delete_dataset_api_datasets__dataset_id__delete
     summary: Delete Dataset
@@ -2826,8 +2761,7 @@ api.operation.resume-batch-runs:
   type: operation
   layer_id: api
   name: Resume Batch Runs
-  description: Re-queue a batch's cancelled, failed or interrupted runs that carry
-    a stored input.
+  description: Re-queue a batch's cancelled, failed or interrupted runs that carry a stored input.
   attributes:
     operationId: resume_batch_runs_api_pipelines_batches__batch_id__resume_post
     summary: Resume Batch Runs
@@ -3260,14 +3194,7 @@ api.operation.list-proposals:
   type: operation
   layer_id: api
   name: List Proposals
-  description: "List proposals, newest first, each operation with its stale flag.
-    Filters (in the query, so total is right): taxonomy_id, status (reversed
-    included), source, landed, implementation_id, dataset_id, source_id,
-    pipeline_type. landed=false lists only proposals with applied operations a
-    client can land (no re-imports, no dataset proposals). fields=summary
-    returns counts (by op, kind, status, scope) and no operations, and carries
-    each proposal's links, so the Proposals list can show a reversal under way
-    (#1668)."
+  description: "List proposals, newest first, each operation with its stale flag. Filters (in the query, so total is right): taxonomy_id, status (reversed included), source, landed, implementation_id, dataset_id, source_id, pipeline_type, and q (#1800): search text whose every word is in the title or rationale (case-insensitive), or, when it looks like an id (4 or more hex characters), the start of the proposal's id, e.g. the 8-character short id. landed=false lists only proposals with applied operations a client can land (no re-imports, no dataset proposals). fields=summary returns counts (by op, kind, status, scope) and no operations, and carries each proposal's links, so the Proposals list can show a reversal under way (#1668)."
   attributes:
     operationId: list_proposals_api_proposals_get
     summary: List Proposals
@@ -3359,8 +3286,7 @@ api.operation.add-proposal-operations:
   type: operation
   layer_id: api
   name: Add Proposal Operations
-  description: Add an individual the extraction missed, as the reviewer found it
-    in the source.
+  description: Add an individual the extraction missed, as the reviewer found it in the source.
   attributes:
     operationId: add_individual_api_proposals__proposal_id__operations_post
     summary: Add Individual
@@ -3636,8 +3562,7 @@ api.operation.accept-rest-of-comparison:
   type: operation
   layer_id: api
   name: Accept Rest Of Comparison
-  description: Accept every same-class pair outside the sample whose copies are
-    both pending.
+  description: Accept every same-class pair outside the sample whose copies are both pending.
   attributes:
     operationId: accept_rest_api_proposals__a_id__compare__b_id__accept_rest_post
     summary: Accept Rest
@@ -3797,8 +3722,7 @@ api.operation.add-source:
   type: operation
   layer_id: api
   name: Add Source
-  description: "Add a source: a multipart file (PDF, Markdown, HTML or plain
-    text), or JSON URL/text."
+  description: "Add a source: a multipart file (PDF, Markdown, HTML or plain text), or JSON URL/text."
   attributes:
     operationId: add_source_api_sources_post
     summary: Add Source
@@ -3982,8 +3906,7 @@ api.operation.list-decision-models:
   type: operation
   layer_id: api
   name: List Decision Models
-  description: "List the configured decision-model instances: name, adapter,
-    model, configured."
+  description: "List the configured decision-model instances: name, adapter, model, configured."
   attributes:
     operationId: list_decision_models_api_decision_models_get
     summary: List Decision Models
@@ -4006,9 +3929,7 @@ api.operation.mcp-endpoint:
   type: operation
   layer_id: api
   name: MCP Endpoint
-  description: Streamable-HTTP MCP endpoint mounted on the FastAPI app; agent
-    clients (DR, House) call the chat and proposal tools through it with a
-    bearer token.
+  description: Streamable-HTTP MCP endpoint mounted on the FastAPI app; agent clients (DR, House) call the chat and proposal tools through it with a bearer token.
   attributes:
     operationId: mcp_endpoint
     summary: MCP server endpoint (streamable HTTP)
@@ -4031,9 +3952,7 @@ api.operation.amend-proposal:
   type: operation
   layer_id: api
   name: Amend Proposal
-  description: Replace, add or remove pending operations of an open proposal
-    (dry_run validates only). 409 when the proposal is not open or a named
-    operation is decided.
+  description: Replace, add or remove pending operations of an open proposal (dry_run validates only). 409 when the proposal is not open or a named operation is decided.
   attributes:
     operationId: amend_proposal_api_proposals__proposal_id__amend_post
     summary: Amend Proposal
@@ -4056,10 +3975,7 @@ api.operation.withdraw-proposal:
   type: operation
   layer_id: api
   name: Withdraw Proposal
-  description: "Withdraw an open proposal: roll back what it applied, mark the
-    rest withdrawn, optionally naming the proposal that supersedes it. 409 when
-    it is not open, or when the rollback conflicts with later changes (the
-    blockers, as revert gives them)."
+  description: "Withdraw an open proposal: roll back what it applied, mark the rest withdrawn, optionally naming the proposal that supersedes it. 409 when it is not open, or when the rollback conflicts with later changes (the blockers, as revert gives them)."
   attributes:
     operationId: withdraw_proposal_api_proposals__proposal_id__withdraw_post
     summary: Withdraw Proposal
@@ -4082,9 +3998,7 @@ api.operation.propose-reversal:
   type: operation
   layer_id: api
   name: Propose Reversal
-  description: "Propose the reversal of a landed proposal: a new proposal built
-    from its run's change events that restores deleted entities with their ids.
-    409 while an open reversal of it exists or when it is not landed."
+  description: "Propose the reversal of a landed proposal: a new proposal built from its run's change events that restores deleted entities with their ids. 409 while an open reversal of it exists or when it is not landed."
   attributes:
     operationId: propose_reversal_api_proposals__proposal_id__reversal_post
     summary: Propose Reversal
@@ -4100,17 +4014,14 @@ api.operation.propose-reversal:
     - direction: outgoing
       predicate: composes
       other_spec_node_id: api.requestbody
-      reason: "POST /reversal takes no body: the proposal id in the path is the only
-        input."
+      reason: "POST /reversal takes no body: the proposal id in the path is the only input."
       decided_by: agent
       decided_at: 2026-11-19T17:02:33.068Z
       changeset: changeset-1795107225483-xwgktrnaj
     - direction: incoming
       predicate: monitors
       other_spec_node_id: apm.span
-      reason: Every API request is traced by the generic FastAPI request span
-        (apm.span.api-request-span); the model wires no span per operation and
-        this one needs no custom span.
+      reason: Every API request is traced by the generic FastAPI request span (apm.span.api-request-span); the model wires no span per operation and this one needs no custom span.
       decided_by: agent
       decided_at: 2026-11-19T17:03:14.500Z
       changeset: changeset-1795107225483-xwgktrnaj
@@ -4125,8 +4036,7 @@ api.operation.preview-revert:
   type: operation
   layer_id: api
   name: Preview Revert
-  description: List the fields an in-place revert of this proposal would overwrite
-    (edited since the apply), for the revert confirm dialog.
+  description: List the fields an in-place revert of this proposal would overwrite (edited since the apply), for the revert confirm dialog.
   attributes:
     operationId: preview_revert_api_proposals__proposal_id__revert_preview_get
     summary: Preview Revert
@@ -4149,9 +4059,7 @@ api.operation.preview-revert:
     - direction: incoming
       predicate: monitors
       other_spec_node_id: apm.span
-      reason: Every API request is traced by the generic FastAPI request span
-        (apm.span.api-request-span); the model wires no span per operation and
-        this read needs no custom span.
+      reason: Every API request is traced by the generic FastAPI request span (apm.span.api-request-span); the model wires no span per operation and this read needs no custom span.
       decided_by: agent
       decided_at: 2026-11-19T17:03:15.102Z
       changeset: changeset-1795107225483-xwgktrnaj

@@ -651,3 +651,18 @@ motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stal
     created_at: 2026-11-25T02:12:36.073Z
     updated_at: 2026-11-25T02:12:36.073Z
     version: 1
+motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id:
+  id: 67fd3713-6471-4200-bc0e-b823ebaf7a0f
+  path: motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A proposal is found and opened by its short id
+  description: "#1800: a proposal is quoted by the first 8 characters of its id (its short id). The proposal list and the proposal header show it as a control that copies it; GET /api/proposals?q= finds a proposal by words in its title or rationale or by the start of its id (4 or more hex characters); /app/proposals/<short id> opens the one proposal whose id starts with it, lists them when several do, and says so when none does."
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-01T14:41:08.706Z
+    updated_at: 2026-12-01T14:41:08.706Z
+    version: 1

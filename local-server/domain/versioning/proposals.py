@@ -22,6 +22,7 @@ Scope follows the DR design charter's vocabulary. The system classifies it
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -893,6 +894,10 @@ class ProposalFilter:
             client_metadata's source_id)
         pipeline_type: Only proposals a run of this pipeline type made (their
             origin's pipeline_type)
+        query: Search text (#1800): a proposal matches when every word is in its
+            title or rationale (case-insensitive), or, when the text looks like
+            an id (4 or more hex characters, dashes allowed), when its id
+            starts with it, so "glossary terms" and "e03c9c04" both work
     """
 
     taxonomy_id: str | None = None
@@ -903,6 +908,7 @@ class ProposalFilter:
     dataset_id: str | None = None
     source_id: str | None = None
     pipeline_type: str | None = None
+    query: str | None = None
 
     def matches(self, proposal: ChangeProposal) -> bool:
         """Whether the proposal passes the filter (the rule the repository's query applies)."""
@@ -923,7 +929,34 @@ class ProposalFilter:
                 or (proposal.client_metadata or {}).get(SOURCE_ID) == self.source_id
             )
             and (self.pipeline_type is None or origin.get("pipeline_type") == self.pipeline_type)
+            and (not self.query or self._matches_query(proposal))
         )
+
+    def _matches_query(self, proposal: ChangeProposal) -> bool:
+        prefix = id_prefix_of(self.query or "")
+        if prefix is not None and proposal.id.lower().startswith(prefix):
+            return True
+        text = f"{proposal.title}\n{proposal.rationale or ''}".lower()
+        return all(word.lower() in text for word in query_words(self.query or ""))
+
+
+_ID_TEXT = re.compile(r"[0-9a-f][0-9a-f-]{3,35}")
+
+
+def query_words(query: str) -> list[str]:
+    """The words of a proposal search text."""
+    return query.split()
+
+
+def id_prefix_of(query: str) -> str | None:
+    """
+    The text as the start of a proposal id (lower case), or None when it doesn't
+    look like one: 4 or more hex characters, dashes allowed, nothing else.
+    """
+    text = query.strip().lower()
+    if _ID_TEXT.fullmatch(text) and sum(c != "-" for c in text) >= 4:
+        return text
+    return None
 
 
 @dataclass(frozen=True)

@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 58    |
-| Intra-Layer Relationships | 49    |
-| Inter-Layer Relationships | 102   |
+| Elements                  | 61    |
+| Intra-Layer Relationships | 52    |
+| Inter-Layer Relationships | 111   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 102   |
+| Outbound Relationships    | 111   |
 
 **Cross-Layer References**:
 
@@ -51,14 +51,16 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.not-an-element-opens-the-reason-step`                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.partial-reversal-marks-the-original-reversed`                              | `testcasesketch`      | 1             |
 | `testing.testcasesketch.pre-review-verdicts-reach-the-proposal-visibly`                            | `testcasesketch`      | 1             |
+| `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                               | `testcasesketch`      | 1             |
 | `testing.testcasesketch.reversal-restores-a-deleted-entity-with-its-id`                            | `testcasesketch`      | 1             |
 | `testing.testcasesketch.revert-preview-lists-a-later-edit`                                         | `testcasesketch`      | 1             |
 | `testing.testcasesketch.review-route-redirects-to-proposal-detail`                                 | `testcasesketch`      | 1             |
 | `testing.testcasesketch.seeded-errors-are-built-and-scored-offline`                                | `testcasesketch`      | 1             |
+| `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `testcasesketch`      | 1             |
 | `testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits`                                | `testcasesketch`      | 1             |
 | `testing.testcasesketch.url-sources-refuse-private-addresses`                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-the-network-mode-s` | `testcasesketch`      | 0             |
-| `testing.testcoveragemodel.context-studio-backend-test-coverage-model`                             | `testcoveragemodel`   | 21            |
+| `testing.testcoveragemodel.context-studio-backend-test-coverage-model`                             | `testcoveragemodel`   | 22            |
 | `testing.testcoveragemodel.context-studio-ux-test-coverage-model`                                  | `testcoveragemodel`   | 8             |
 | `testing.testcoveragetarget.adapter-integration-tests`                                             | `testcoveragetarget`  | 1             |
 | `testing.testcoveragetarget.adapter-unit-tests`                                                    | `testcoveragetarget`  | 1             |
@@ -79,13 +81,14 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcoveragetarget.playwright-e2e-tests`                                                  | `testcoveragetarget`  | 1             |
 | `testing.testcoveragetarget.proposal-amend-withdraw-and-links`                                     | `testcoveragetarget`  | 0             |
 | `testing.testcoveragetarget.proposal-reversal`                                                     | `testcoveragetarget`  | 4             |
+| `testing.testcoveragetarget.proposal-search-and-short-id`                                          | `testcoveragetarget`  | 1             |
 | `testing.testcoveragetarget.reject-reason-codes`                                                   | `testcoveragetarget`  | 2             |
 | `testing.testcoveragetarget.revert-and-reversal-ui`                                                | `testcoveragetarget`  | 2             |
 | `testing.testcoveragetarget.revert-preview`                                                        | `testcoveragetarget`  | 2             |
 | `testing.testcoveragetarget.route-integration-tests`                                               | `testcoveragetarget`  | 2             |
 | `testing.testcoveragetarget.source-integration-tests`                                              | `testcoveragetarget`  | 1             |
 | `testing.testcoveragetarget.ux-api-client-tests`                                                   | `testcoveragetarget`  | 1             |
-| `testing.testcoveragetarget.ux-component-tests`                                                    | `testcoveragetarget`  | 1             |
+| `testing.testcoveragetarget.ux-component-tests`                                                    | `testcoveragetarget`  | 3             |
 | `testing.testcoveragetarget.ux-route-tests`                                                        | `testcoveragetarget`  | 1             |
 | `testing.testcoveragetarget.versioning-integration-tests`                                          | `testcoveragetarget`  | 1             |
 | `testing.testcoveragetarget.versioning-workflow`                                                   | `testcoveragetarget`  | 2             |
@@ -148,6 +151,9 @@ flowchart TB
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.partial-reversal-marks-the-original-reversed`                              | `motivation.requirement.reversed-proposal-status`                            | `motivation`  | `satisfies` | many-to-many | high     |
 | `testing.testcasesketch.tests.application.applicationservice`        | `testing.testcasesketch.partial-reversal-marks-the-original-reversed`                              | `application.applicationservice.proposal-service`                            | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.pre-review-verdicts-reach-the-proposal-visibly`                            | `application.applicationfunction.individual-pre-review`                      | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                               | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`      | `motivation`  | `satisfies` | many-to-many | high     |
+| `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                               | `ux.actioncomponent.proposal-short-id`                                       | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                               | `ux.view.proposals-view`                                                     | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.reversal-restores-a-deleted-entity-with-its-id`                            | `motivation.requirement.reversal-restores-deleted-entities-with-their-ids`   | `motivation`  | `satisfies` | many-to-many | high     |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.reversal-restores-a-deleted-entity-with-its-id`                            | `application.applicationfunction.reversal-planning`                          | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.revert-preview-lists-a-later-edit`                                         | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`          | `motivation`  | `satisfies` | many-to-many | high     |
@@ -156,6 +162,9 @@ flowchart TB
 | `testing.testcasesketch.tests.navigation.route`                      | `testing.testcasesketch.review-route-redirects-to-proposal-detail`                                 | `navigation.route.proposal-review-route`                                     | `navigation`  | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.seeded-errors-are-built-and-scored-offline`                                | `motivation.requirement.pre-review-is-adopted-only-by-a-rule-set-in-advance` | `motivation`  | `satisfies` | many-to-many | high     |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.seeded-errors-are-built-and-scored-offline`                                | `application.applicationfunction.individual-pre-review`                      | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`      | `motivation`  | `satisfies` | many-to-many | high     |
+| `testing.testcasesketch.tests.navigation.route`                      | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `navigation.route.proposal-detail-route`                                     | `navigation`  | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `ux.subview.proposal-id-resolver`                                            | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits`                                | `application.applicationfunction.split-witness`                              | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.url-sources-refuse-private-addresses`                                      | `motivation.requirement.url-sources-refuse-private-network-addresses`        | `motivation`  | `satisfies` | many-to-many | high     |
 | `testing.testcasesketch.tests.security.countermeasure`               | `testing.testcasesketch.url-sources-refuse-private-addresses`                                      | `security.countermeasure.connect-time-address-check-for-url-sources`         | `security`    | `tests`     | many-to-many | medium   |
@@ -206,6 +215,8 @@ flowchart TB
 | `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.proposal-reversal`                                                     | `application.applicationservice.proposal-service`                            | `application` | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.data-store.collection`            | `testing.testcoveragetarget.proposal-reversal`                                                     | `data-store.collection.proposals-table`                                      | `data-store`  | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.proposal-reversal`                                                     | `product.feature.reversal-proposals`                                         | `product`     | `covers`    | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.proposal-search-and-short-id`                                          | `api.operation.list-proposals`                                               | `api`         | `covers`    | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.proposal-search-and-short-id`                                          | `application.applicationcomponent.sqlite-change-proposal-repository`         | `application` | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.reject-reason-codes`                                                   | `api.operation.reject-proposal`                                              | `api`         | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.data-model.objectschema`          | `testing.testcoveragetarget.reject-reason-codes`                                                   | `data-model.objectschema.proposal-decision-entity`                           | `data-model`  | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.revert-and-reversal-ui`                                                | `ux.view.propose-reversal-dialog`                                            | `ux`          | `covers`    | many-to-many | medium   |
@@ -217,6 +228,7 @@ flowchart TB
 | `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.source-integration-tests`                                              | `application.applicationservice.source-service`                              | `application` | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.business.businessprocess`         | `testing.testcoveragetarget.source-integration-tests`                                              | `business.businessprocess.extract-a-source-into-a-dataset`                   | `business`    | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.ux-component-tests`                                                    | `ux.librarycomponent.app-ui-primitives`                                      | `ux`          | `covers`    | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.ux-component-tests`                                                    | `ux.subview.proposal-id-resolver`                                            | `ux`          | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.ux-component-tests`                                                    | `ux.view.proposal-detail-view`                                               | `ux`          | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.ux-component-tests`                                                    | `ux.view.run-detail-drawer`                                                  | `ux`          | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.ux-route-tests`                                                        | `ux.view.dashboard-view`                                                     | `ux`          | `covers`    | many-to-many | medium   |
@@ -652,6 +664,29 @@ Unit, fake extraction service (TestPreReview in test_single_call_orchestrator.py
 | inter-layer | `application.applicationfunction.individual-pre-review` | `tests`    | outbound  |
 | intra-layer | `testing.testcoveragetarget.extraction-pipeline`        | `composes` | inbound   |
 
+### Proposal list searches and copies short ids {#proposal-list-searches-and-copies-short-ids}
+
+**ID**: `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`
+
+**Type**: `testcasesketch`
+
+ProposalsListPage.test.tsx: typing in the search box searches the list with q once typing pauses, and each row shows a short id that copies.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                                         | Predicate   | Direction |
+| ----------- | ----------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id` | `satisfies` | outbound  |
+| inter-layer | `ux.actioncomponent.proposal-short-id`                                  | `tests`     | outbound  |
+| inter-layer | `ux.view.proposals-view`                                                | `tests`     | outbound  |
+| intra-layer | `testing.testcoveragetarget.ux-component-tests`                         | `composes`  | inbound   |
+
 ### Reversal Restores a Deleted Entity with Its Id {#reversal-restores-a-deleted-entity-with-its-id}
 
 **ID**: `testing.testcasesketch.reversal-restores-a-deleted-entity-with-its-id`
@@ -742,6 +777,29 @@ Unit, fake stage: the seeded-error builder merges gold pairs and retypes gold el
 | inter-layer | `motivation.requirement.pre-review-is-adopted-only-by-a-rule-set-in-advance` | `satisfies` | outbound  |
 | inter-layer | `application.applicationfunction.individual-pre-review`                      | `tests`     | outbound  |
 | intra-layer | `testing.testcoveragetarget.extraction-pipeline`                             | `composes`  | inbound   |
+
+### Short id route opens the one matching proposal {#short-id-route-opens-the-one-matching-proposal}
+
+**ID**: `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`
+
+**Type**: `testcasesketch`
+
+ProposalIdResolver.test.tsx: /app/proposals/&lt;short id&gt; redirects to the one proposal whose id starts with it, keeping the selection; several matches are listed; none says the proposal was not found.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                                         | Predicate   | Direction |
+| ----------- | ----------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id` | `satisfies` | outbound  |
+| inter-layer | `navigation.route.proposal-detail-route`                                | `tests`     | outbound  |
+| inter-layer | `ux.subview.proposal-id-resolver`                                       | `tests`     | outbound  |
+| intra-layer | `testing.testcoveragetarget.ux-component-tests`                         | `composes`  | inbound   |
 
 ### Split witness fires on Gate D's four splits {#split-witness-fires-on-gate-d-s-four-splits}
 
@@ -842,6 +900,7 @@ ISP-based test coverage model for the Context Studio local-server backend, cover
 | intra-layer | `testing.testcoveragetarget.performance-test-suite`          | `composes` | outbound  |
 | intra-layer | `testing.testcoveragetarget.pipeline-integration-tests`      | `composes` | outbound  |
 | intra-layer | `testing.testcoveragetarget.proposal-reversal`               | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.proposal-search-and-short-id`    | `composes` | outbound  |
 | intra-layer | `testing.testcoveragetarget.reject-reason-codes`             | `composes` | outbound  |
 | intra-layer | `testing.testcoveragetarget.revert-preview`                  | `composes` | outbound  |
 | intra-layer | `testing.testcoveragetarget.route-integration-tests`         | `composes` | outbound  |
@@ -1336,6 +1395,28 @@ Reversal planning and the reversal endpoint: event-to-operation mapping (create,
 | intra-layer | `testing.testcasesketch.partial-reversal-marks-the-original-reversed`   | `composes` | outbound  |
 | intra-layer | `testing.testcasesketch.reversal-restores-a-deleted-entity-with-its-id` | `composes` | outbound  |
 
+### Proposal search and short id {#proposal-search-and-short-id}
+
+**ID**: `testing.testcoveragetarget.proposal-search-and-short-id`
+
+**Type**: `testcoveragetarget`
+
+ProposalFilter.query (words in title or rationale, id prefixes of 4+ hex characters, dashes, case) in test_proposal_filter_query.py, and GET /api/proposals?q= with its total in test_proposals_routes.py.
+
+#### Attributes
+
+| Name       | Value        |
+| ---------- | ------------ |
+| targetType | api-endpoint |
+
+#### Relationships
+
+| Type        | Related Element                                                        | Predicate  | Direction |
+| ----------- | ---------------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `api.operation.list-proposals`                                         | `covers`   | outbound  |
+| inter-layer | `application.applicationcomponent.sqlite-change-proposal-repository`   | `covers`   | outbound  |
+| intra-layer | `testing.testcoveragemodel.context-studio-backend-test-coverage-model` | `composes` | inbound   |
+
 ### Reject Reason Codes {#reject-reason-codes}
 
 **ID**: `testing.testcoveragetarget.reject-reason-codes`
@@ -1493,12 +1574,15 @@ Vitest + React Testing Library suites for components (proposals, pipeline, ontol
 
 #### Relationships
 
-| Type        | Related Element                                                   | Predicate  | Direction |
-| ----------- | ----------------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `ux.librarycomponent.app-ui-primitives`                           | `covers`   | outbound  |
-| inter-layer | `ux.view.proposal-detail-view`                                    | `covers`   | outbound  |
-| inter-layer | `ux.view.run-detail-drawer`                                       | `covers`   | outbound  |
-| intra-layer | `testing.testcoveragemodel.context-studio-ux-test-coverage-model` | `composes` | inbound   |
+| Type        | Related Element                                                         | Predicate  | Direction |
+| ----------- | ----------------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `ux.librarycomponent.app-ui-primitives`                                 | `covers`   | outbound  |
+| inter-layer | `ux.subview.proposal-id-resolver`                                       | `covers`   | outbound  |
+| inter-layer | `ux.view.proposal-detail-view`                                          | `covers`   | outbound  |
+| inter-layer | `ux.view.run-detail-drawer`                                             | `covers`   | outbound  |
+| intra-layer | `testing.testcoveragemodel.context-studio-ux-test-coverage-model`       | `composes` | inbound   |
+| intra-layer | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`    | `composes` | outbound  |
+| intra-layer | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal` | `composes` | outbound  |
 
 ### UX Route Tests {#ux-route-tests}
 
@@ -1598,4 +1682,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-11-25T10:04:41.933Z | Model Version: 0.1.0
+Generated: 2026-12-01T14:45:32.634Z | Model Version: 0.1.0
