@@ -1,37 +1,16 @@
 """Unit tests for what desktop_entry.serve() is made of: loopback binding, runtime.json, readiness."""
 
-import errno
 import io
 import json
 import os
-import socket
 import stat
 import sys
 import threading
-from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
 
 import desktop_entry
-
-
-@pytest.fixture
-def opened() -> Iterator[list[socket.socket]]:
-    """Sockets a test binds; closed afterwards."""
-    sockets: list[socket.socket] = []
-    yield sockets
-    for sock in sockets:
-        sock.close()
-
-
-def ipv6_available() -> bool:
-    try:
-        with socket.socket(socket.AF_INET6) as sock:
-            sock.bind(("::1", 0))
-    except OSError:
-        return False
-    return True
 
 
 class TestExitOnStdinEofFlag:
@@ -43,73 +22,6 @@ class TestExitOnStdinEofFlag:
             ["--data-dir", "d", "--log-dir", "l", "--exit-on-stdin-eof"]
         )
         assert parsed.exit_on_stdin_eof
-
-
-class TestBindLoopback:
-    def test_binds_both_loopback_addresses_on_one_port(self, opened: list[socket.socket]) -> None:
-        if not ipv6_available():
-            pytest.skip("no IPv6 loopback on this machine")
-        sockets, port = desktop_entry.bind_loopback(0)
-        opened.extend(sockets)
-        assert [sock.getsockname()[:2] for sock in sockets] == [("127.0.0.1", port), ("::1", port)]
-
-    def test_a_free_port_is_kept(self, opened: list[socket.socket]) -> None:
-        probe = desktop_entry.bind_loopback_socket("127.0.0.1", 0)
-        free = probe.getsockname()[1]
-        probe.close()
-        sockets, port = desktop_entry.bind_loopback(free)
-        opened.extend(sockets)
-        assert port == free
-
-    def test_a_taken_port_falls_back_to_another(self, opened: list[socket.socket]) -> None:
-        holder = desktop_entry.bind_loopback_socket("127.0.0.1", 0)
-        opened.append(holder)
-        holder.listen()
-        taken = holder.getsockname()[1]
-        sockets, port = desktop_entry.bind_loopback(taken)
-        opened.extend(sockets)
-        assert port != taken
-        assert sockets[0].getsockname() == ("127.0.0.1", port)
-
-    def test_serves_ipv4_only_when_ipv6_cannot_be_bound(
-        self, opened: list[socket.socket], monkeypatch: pytest.MonkeyPatch
-    ) -> None:
-        real_bind = desktop_entry.bind_loopback_socket
-
-        def bind(address: str, port: int) -> socket.socket:
-            if address == "::1":
-                raise OSError(errno.EADDRNOTAVAIL, "no ipv6")
-            return real_bind(address, port)
-
-        monkeypatch.setattr(desktop_entry, "bind_loopback_socket", bind)
-        sockets, port = desktop_entry.bind_loopback(0)
-        opened.extend(sockets)
-        assert [sock.getsockname()[:2] for sock in sockets] == [("127.0.0.1", port)]
-
-    def test_an_error_other_than_a_taken_port_is_raised(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
-        def bind(address: str, port: int) -> socket.socket:
-            raise OSError(errno.EACCES, "denied")
-
-        monkeypatch.setattr(desktop_entry, "bind_loopback_socket", bind)
-        with pytest.raises(OSError):
-            desktop_entry.bind_loopback(8765)
-
-    def test_never_binds_a_lan_or_wildcard_address(
-        self, opened: list[socket.socket], monkeypatch: pytest.MonkeyPatch
-    ) -> None:
-        addresses: list[str] = []
-        real_bind = desktop_entry.bind_loopback_socket
-
-        def bind(address: str, port: int) -> socket.socket:
-            addresses.append(address)
-            return real_bind(address, port)
-
-        monkeypatch.setattr(desktop_entry, "bind_loopback_socket", bind)
-        sockets, _ = desktop_entry.bind_loopback(0)
-        opened.extend(sockets)
-        assert set(addresses) == {"127.0.0.1", "::1"}
 
 
 class TestRuntimeFile:

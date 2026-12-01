@@ -2,7 +2,7 @@ id: changeset-1796149658345-jl3alkg2w
 name: loopback-sockets-with-port-fallback
 description: "The desktop server binds 127.0.0.1 and ::1 itself with a port fallback, prints the ready line, writes runtime.json and stops when stdin closes (#1719, #1692)"
 created: 2026-12-01T18:27:38.356Z
-modified: 2026-12-01T18:27:53.080Z
+modified: 2026-12-01T18:32:55.315Z
 status: staged
 baseSnapshot: v2:sha256:6b1fdf065c26c94b96507cf57af76896d621f664679ccfc39a372fc2fb56ec46
 origin:
@@ -12,4 +12,33 @@ stats:
   additions: 3
   modifications: 1
   deletions: 0
-lastSequence: 3
+lastSequence: 4
+unstaged:
+  - sequence: 0
+    removedAt: 4
+    change:
+      type: add
+      elementId: technology.technologyinterface.local-server-loopback-port
+      layerName: technology
+      after:
+        id: 93c619b1-4910-47e7-96a1-585b875a8918
+        path: technology.technologyinterface.local-server-loopback-port
+        spec_node_id: technology.technologyinterface
+        type: technologyinterface
+        layer_id: technology
+        name: Local Server Loopback Port
+        description: "The server's listening endpoint: 127.0.0.1 and ::1 (IPV6_V6ONLY) on one port, 8765 in the desktop app and 8000 in dev, a free port the OS picks when that one is taken. The server binds its own sockets, so the port it announces is the port it holds. Never a LAN or wildcard address."
+        attributes:
+          protocol: http
+          documentation: 'Announced once listening as one stdout line, CS_READY {"port": N}, and written to runtime.json in the data folder (URL, MCP URL, pid; no token), removed on exit. If ::1 cannot be bound the server logs that and serves IPv4 only. --exit-on-stdin-eof stops the server when stdin closes.'
+        source_reference:
+          provenance: extracted
+          locations:
+            - file: local-server/desktop_entry.py
+              symbol: bind_loopback
+        metadata:
+          created_at: 2026-12-01T18:27:44.531Z
+          updated_at: 2026-12-01T18:27:44.531Z
+          version: 1
+      timestamp: 2026-12-01T18:27:44.551Z
+    rewritten: true

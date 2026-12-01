@@ -23,11 +23,8 @@ file's folder off sys.path.
 """
 
 import argparse
-import errno
 import json
-import logging
 import os
-import socket
 import sys
 import threading
 from dataclasses import dataclass
@@ -40,10 +37,6 @@ if TYPE_CHECKING:
 SERVER_DIR = Path(__file__).resolve().parent
 DESKTOP_DEFAULT_PORT = 8765
 RUNTIME_FILE_NAME = "runtime.json"
-IPV4_LOOPBACK = "127.0.0.1"
-IPV6_LOOPBACK = "::1"
-
-logger = logging.getLogger("desktop_entry")
 
 
 @dataclass(frozen=True)
@@ -198,56 +191,6 @@ def prepare(paths: DesktopPaths) -> None:
     upgrade_databases()
 
 
-def bind_loopback_socket(address: str, port: int) -> socket.socket:
-    """
-    Bind a TCP socket on one loopback address.
-
-    A ::1 socket accepts IPv6 only (IPV6_V6ONLY), so it never shares a port with
-    the 127.0.0.1 socket. SO_REUSEADDR lets a restart bind while the old
-    connections are in TIME_WAIT, as uvicorn does for the sockets it binds.
-    """
-    family = socket.AF_INET6 if ":" in address else socket.AF_INET
-    sock = socket.socket(family, socket.SOCK_STREAM)
-    try:
-        sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-        if family == socket.AF_INET6:
-            sock.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 1)
-        sock.bind((address, port))
-        sock.set_inheritable(True)
-    except OSError:
-        sock.close()
-        raise
-    return sock
-
-
-def bind_loopback(preferred_port: int) -> tuple[list[socket.socket], int]:
-    """
-    Bind 127.0.0.1 and ::1 on one port, and return the sockets and that port.
-
-    The server binds the sockets itself, so the port it announces is the port it
-    holds: no pick-then-bind race. If preferred_port is in use, the OS picks a
-    free one. ::1 is best effort: when it cannot be bound (no IPv6 on this
-    machine, or the port is taken there) this is logged and only IPv4 is served.
-    Never a LAN or wildcard address.
-    """
-    try:
-        ipv4 = bind_loopback_socket(IPV4_LOOPBACK, preferred_port)
-    except OSError as error:
-        if error.errno != errno.EADDRINUSE:
-            raise
-        logger.warning("Port %s is in use; taking a free port instead", preferred_port)
-        ipv4 = bind_loopback_socket(IPV4_LOOPBACK, 0)
-    port = int(ipv4.getsockname()[1])
-    sockets = [ipv4]
-    try:
-        sockets.append(bind_loopback_socket(IPV6_LOOPBACK, port))
-    except OSError as error:
-        logger.warning(
-            "Could not bind %s port %s (%s); serving IPv4 only", IPV6_LOOPBACK, port, error
-        )
-    return sockets, port
-
-
 def write_runtime_file(path: Path, port: int) -> None:
     """
     Tell other local programs where the server is: its URL, MCP URL and pid.
@@ -255,6 +198,8 @@ def write_runtime_file(path: Path, port: int) -> None:
     For MCP clients, when the preferred port was taken. The MCP token is not in it.
     Written whole and renamed into place, so a reader never sees half a file.
     """
+    from utils.loopback import IPV4_LOOPBACK
+
     base_url = f"http://{IPV4_LOOPBACK}:{port}"
     content = {"url": base_url, "mcp_url": f"{base_url}/mcp", "port": port, "pid": os.getpid()}
     temporary = path.with_name(path.name + ".tmp")
@@ -283,12 +228,14 @@ def announce_when_listening(
 
 def stop_when_stdin_closes(server: Any) -> None:
     """Ask the server to shut down gracefully once stdin reaches end of file."""
+    from utils.logger import get_logger
+
     try:
         while sys.stdin.buffer.read(4096):
             pass
     except (OSError, ValueError):
         pass  # a closed or broken stdin is as good as end of file
-    logger.info("stdin closed; shutting down")
+    get_logger("desktop_entry").info("stdin closed; shutting down")
     server.should_exit = True
 
 
@@ -305,7 +252,9 @@ def serve(
     """
     import uvicorn
 
-    sockets, port = bind_loopback(preferred_port)
+    from utils.loopback import bind_loopback
+
+    sockets, port = bind_loopback(preferred_port, fall_back_when_taken=True)
     app.state.bound_port = port
     runtime_path.unlink(missing_ok=True)  # a crashed run's file must not outlive it
     server = uvicorn.Server(uvicorn.Config(app, lifespan="on"))
@@ -333,10 +282,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     from adapters.mcp.server import is_loopback_host
     from app import app
     from config import get_settings
+    from utils.logger import get_logger
 
     server = get_settings().server
     if not is_loopback_host(server.host):
-        logger.warning(
+        get_logger("desktop_entry").warning(
             "server.host %r is ignored: the desktop server binds loopback only", server.host
         )
     # The desktop's own port unless config.json sets one (8000 is only dev's schema default)

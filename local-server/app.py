@@ -214,6 +214,7 @@ from domain.versioning.proposal_service import ProposalService
 from domain.versioning.proposals import ProposalSource
 from domain.versioning.services import VersioningService
 from utils.logger import get_logger, register_otlp_handler
+from utils.loopback import bind_loopback
 
 logger = get_logger(__name__)
 # Domain code logs through std logging (it can't import utils.logger); attach the
@@ -1071,9 +1072,11 @@ app.add_route("/mcp", mcp_endpoint, include_in_schema=False)  # type: ignore[arg
 
 
 if __name__ == "__main__":
-    uvicorn.run(
-        "app:app",
-        host=settings.server.host,
-        port=settings.server.port,
-        reload=False,
-    )
+    if is_loopback_host(settings.server.host):
+        # Both loopback names (127.0.0.1 and ::1) on server.port, which must be free:
+        # the UI's dev proxy expects this one port (#1692)
+        sockets, _ = bind_loopback(settings.server.port, fall_back_when_taken=False)
+        uvicorn.Server(uvicorn.Config("app:app")).run(sockets=sockets)
+    else:
+        # A host the user chose on purpose; MCP does not start on it
+        uvicorn.run("app:app", host=settings.server.host, port=settings.server.port, reload=False)

@@ -8,20 +8,20 @@
     type: technologyinterface
     layer_id: technology
     name: Local Server Loopback Port
-    description: "The server's listening endpoint: 127.0.0.1 and ::1 (IPV6_V6ONLY) on one port, 8765 in the desktop app and 8000 in dev, a free port the OS picks when that one is taken. The server binds its own sockets, so the port it announces is the port it holds. Never a LAN or wildcard address."
+    description: "The server's listening endpoint: 127.0.0.1 and ::1 (IPV6_V6ONLY) on one port, bound by the server itself (utils/loopback.py) and passed to uvicorn. 8765 in the desktop app, with a free port the OS picks when it is taken; 8000 in dev (python app.py), where a taken port is an error. Never a LAN or wildcard address."
     attributes:
       protocol: http
       documentation: 'Announced once listening as one stdout line, CS_READY {"port": N}, and written to runtime.json in the data folder (URL, MCP URL, pid; no token), removed on exit. If ::1 cannot be bound the server logs that and serves IPv4 only. --exit-on-stdin-eof stops the server when stdin closes.'
     source_reference:
       provenance: extracted
       locations:
-        - file: local-server/desktop_entry.py
+        - file: local-server/utils/loopback.py
           symbol: bind_loopback
     metadata:
       created_at: 2026-12-01T18:27:44.531Z
       updated_at: 2026-12-01T18:27:44.531Z
       version: 1
-  timestamp: 2026-12-01T18:27:44.551Z
+  timestamp: 2026-12-01T18:32:55.312Z
   sequenceNumber: 0
 - type: update
   elementId: application.applicationprocess.local-server-start-up
