@@ -2224,3 +2224,38 @@ body.dark-canvas .hierarchy-row--has-individuals .hierarchy-row__meta {
 .change-history-align-end {
   text-align: right;
 }
+
+/* Shown above every page while no LLM provider key is configured. */
+.llm-key-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-size: 13px;
+  background: rgb(var(--status-amber) / 0.12);
+  border-bottom: 1px solid rgb(var(--status-amber) / 0.4);
+  color: rgb(var(--canvas-fg-1));
+}
+
+.llm-key-banner__link {
+  margin-left: auto;
+  font-weight: 600;
+  color: rgb(var(--status-amber));
+  white-space: nowrap;
+}
+
+.settings-llm-keys {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid rgb(var(--canvas-border));
+  border-radius: 6px;
+}
+
+.settings-llm-keys__hint {
+  margin: 0;
+  font-size: 13px;
+  color: rgb(var(--canvas-fg-2));
+}

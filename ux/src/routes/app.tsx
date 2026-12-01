@@ -16,6 +16,7 @@ import { useCommandPaletteStore } from "@/stores/commandPalette";
 import { handTopbarSearchToPalette } from "@/components/shell/topbarSearch";
 import { TopbarActions } from "@/components/shell/TopbarActions";
 import { StatusBarSync } from "@/components/shell/StatusBarSync";
+import { LlmKeyBanner } from "@/components/shell/LlmKeyBanner";
 import { useCanvasStore } from "@/stores/canvas";
 import { useBreadcrumbStore } from "@/stores/breadcrumbs";
 import { useNavigatorStore } from "@/stores/navigator";
@@ -297,6 +298,7 @@ function AppShell() {
         data-testid="app-chat-layout"
       >
         <div className="app-chat-layout__page">
+          <LlmKeyBanner />
           <ErrorBoundary>
             <Outlet />
           </ErrorBoundary>

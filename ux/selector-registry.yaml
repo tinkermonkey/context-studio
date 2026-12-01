@@ -4470,3 +4470,22 @@ selectors:
   - selector: review-split-cancel
     component: src/components/proposals/review/SplitElement.tsx
     description: Cancel - closes the split form and resets the parts
+
+  - selector: llm-key-banner
+    component: src/components/shell/LlmKeyBanner.tsx
+    description: Banner above every app page while no LLM provider key is configured
+  - selector: llm-key-banner-link
+    component: src/components/shell/LlmKeyBanner.tsx
+    description: Link in the banner that opens Settings to add a key
+  - selector: settings-llm-keys
+    component: src/routes/app/settings.tsx
+    description: Group of LLM provider key fields on the Settings General tab
+  - selector: settings-openai-api-key-input
+    component: src/routes/app/settings.tsx
+    description: Password field for the OpenAI API key
+  - selector: settings-anthropic-api-key-input
+    component: src/routes/app/settings.tsx
+    description: Password field for the Anthropic API key
+  - selector: settings-openrouter-api-key-input
+    component: src/routes/app/settings.tsx
+    description: Password field for the OpenRouter API key
