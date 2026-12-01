@@ -283,7 +283,7 @@ def spec_changes_for(
             skipped.append(entry)
         else:
             change.update(decided_fields((decisions or {}).get(operation.id)))
-            found_in.append(change)  # type: ignore[union-attr]
+            found_in.append(change)
     _check_distinguish(node_changes, repo)
     retirements, unretired = _retirements(proposal, repo, decisions)
     return {

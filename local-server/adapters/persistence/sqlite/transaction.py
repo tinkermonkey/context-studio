@@ -131,5 +131,5 @@ class SqliteTransactionScope:
     def __init__(self, factory: SharedSessionFactory) -> None:
         self._factory = factory
 
-    def atomic(self):  # type: ignore[no-untyped-def]
+    def atomic(self):
         return self._factory.scope()

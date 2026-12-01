@@ -2562,7 +2562,7 @@ class TestIndividualIndexSync:
         def _boom(*_args, **_kwargs):
             raise RuntimeError("index unavailable")
 
-        index.index_individual = _boom  # type: ignore[method-assign]
+        index.index_individual = _boom
 
         # Must not raise; the individual is still created and retrievable.
         individual = service.create_individual(cls.id, title="Fido")
@@ -2623,7 +2623,7 @@ class TestIndividualSchemaVectorIndexSync:
         def _boom(*_args, **_kwargs):
             raise RuntimeError("index unavailable")
 
-        index.index_entity = _boom  # type: ignore[method-assign]
+        index.index_entity = _boom
 
         individual = service.create_individual(cls.id, title="Fido")
         assert service.get_individual(individual.id).title == "Fido"

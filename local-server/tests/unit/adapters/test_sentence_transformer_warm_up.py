@@ -131,7 +131,7 @@ def test_the_load_runs_the_first_encode_before_the_model_counts_as_loaded(embedd
             return super().encode(text, convert_to_tensor)
 
     fake_module = types.ModuleType("sentence_transformers")
-    fake_module.SentenceTransformer = _FakeSentenceTransformer  # type: ignore[attr-defined]
+    fake_module.SentenceTransformer = _FakeSentenceTransformer
     monkeypatch.setitem(sys.modules, "sentence_transformers", fake_module)
 
     embedding.warm_up()

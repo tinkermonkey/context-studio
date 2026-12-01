@@ -72,12 +72,12 @@ class BatchRepository:
             Domain entity
         """
         return Batch(
-            id=orm_obj.id,  # type: ignore[arg-type]
-            status=BatchStatus(orm_obj.status),  # type: ignore[arg-type]
-            created_at=orm_obj.created_at,  # type: ignore[arg-type]
-            started_at=orm_obj.started_at,  # type: ignore[arg-type]
-            completed_at=orm_obj.completed_at,  # type: ignore[arg-type]
-            last_updated=orm_obj.last_updated,  # type: ignore[arg-type]
+            id=orm_obj.id,
+            status=BatchStatus(orm_obj.status),
+            created_at=orm_obj.created_at,
+            started_at=orm_obj.started_at,
+            completed_at=orm_obj.completed_at,
+            last_updated=orm_obj.last_updated,
         )
 
     def create(self) -> Batch:
@@ -139,7 +139,7 @@ class BatchRepository:
             if self._should_close_session():
                 session.close()
 
-    def list(self) -> "list[Batch]":  # type: ignore[valid-type]
+    def list(self) -> "list[Batch]":
         """
         List all batches.
 
@@ -204,8 +204,8 @@ class BatchRepository:
             if not orm_obj:
                 return False
 
-            orm_obj.status = status.value  # type: ignore[assignment]
-            orm_obj.last_updated = datetime.now(timezone.utc)  # type: ignore[assignment]
+            orm_obj.status = status.value
+            orm_obj.last_updated = datetime.now(timezone.utc)
             session.commit()
             return True
         except SQLAlchemyError as e:
@@ -235,10 +235,10 @@ class BatchRepository:
             if not orm_obj:
                 return False
 
-            if orm_obj.started_at is None:  # type: ignore[unreachable]
-                now = datetime.now(timezone.utc)  # type: ignore[unreachable]
-                orm_obj.started_at = now  # type: ignore[assignment,unreachable]
-                orm_obj.last_updated = now  # type: ignore[assignment,unreachable]
+            if orm_obj.started_at is None:
+                now = datetime.now(timezone.utc)
+                orm_obj.started_at = now
+                orm_obj.last_updated = now
                 session.commit()
             return True
         except SQLAlchemyError as e:
@@ -268,10 +268,10 @@ class BatchRepository:
             if not orm_obj:
                 return False
 
-            if orm_obj.completed_at is None:  # type: ignore[unreachable]
-                now = datetime.now(timezone.utc)  # type: ignore[unreachable]
-                orm_obj.completed_at = now  # type: ignore[assignment,unreachable]
-                orm_obj.last_updated = now  # type: ignore[assignment,unreachable]
+            if orm_obj.completed_at is None:
+                now = datetime.now(timezone.utc)
+                orm_obj.completed_at = now
+                orm_obj.last_updated = now
                 session.commit()
             return True
         except SQLAlchemyError as e:

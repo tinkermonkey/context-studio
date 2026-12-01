@@ -842,7 +842,7 @@ class RevertService:
                 batch_run_id, [(r.dependent_kind, r.dependent_id, r.referenced_id) for r in refs]
             )
 
-    def _with_scheme_taxonomy(self, cls):  # type: ignore[no-untyped-def]
+    def _with_scheme_taxonomy(self, cls):
         """A class's taxonomy_id follows its scheme as it stands now, not as recorded."""
         scheme = self._ontology_repo.get_concept_scheme(cls.concept_scheme_id)
         if scheme is not None:

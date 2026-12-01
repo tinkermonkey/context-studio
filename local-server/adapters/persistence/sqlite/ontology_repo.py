@@ -371,18 +371,18 @@ class SQLiteOntologyRepository:
                 session.add(orm_entity)
             else:
                 # Update existing — identifier is immutable post-create
-                orm_entity.title = taxonomy.title  # type: ignore[assignment]
-                orm_entity.description = taxonomy.description  # type: ignore[assignment]
-                orm_entity.vision = taxonomy.vision  # type: ignore[assignment]
-                orm_entity.color = taxonomy.color  # type: ignore[assignment]
+                orm_entity.title = taxonomy.title
+                orm_entity.description = taxonomy.description
+                orm_entity.vision = taxonomy.vision
+                orm_entity.color = taxonomy.color
                 refs = serialize_external_references(taxonomy.external_references)
-                orm_entity.external_references = refs  # type: ignore[assignment]
-                orm_entity.status = taxonomy.status.value  # type: ignore[assignment]
-                orm_entity.mirrored = taxonomy.mirrored  # type: ignore[assignment]
+                orm_entity.external_references = refs
+                orm_entity.status = taxonomy.status.value
+                orm_entity.mirrored = taxonomy.mirrored
                 revision = _revision_json(taxonomy.source_revision)
-                orm_entity.source_revision = revision  # type: ignore[assignment]
-                orm_entity.last_modified = datetime.now(timezone.utc)  # type: ignore[assignment]
-                orm_entity.version = orm_entity.version + 1  # type: ignore[assignment]
+                orm_entity.source_revision = revision
+                orm_entity.last_modified = datetime.now(timezone.utc)
+                orm_entity.version = orm_entity.version + 1
 
             session.commit()
             return cast(Taxonomy, map_orm_to_domain(orm_entity))
@@ -607,13 +607,13 @@ class SQLiteOntologyRepository:
                         OntologyEntity.node_type == NodeType.CLASS,
                         OntologyEntity.concept_scheme_id == scheme.id,
                     ).update({OntologyEntity.taxonomy_id: scheme.taxonomy_id})
-                    orm_entity.taxonomy_id = scheme.taxonomy_id  # type: ignore[assignment]
-                orm_entity.title = scheme.title  # type: ignore[assignment]
-                orm_entity.description = scheme.description  # type: ignore[assignment]
-                orm_entity.color = scheme.color  # type: ignore[assignment]
-                orm_entity.status = scheme.status.value  # type: ignore[assignment]
-                orm_entity.last_modified = datetime.now(timezone.utc)  # type: ignore[assignment]
-                orm_entity.version = orm_entity.version + 1  # type: ignore[assignment]
+                    orm_entity.taxonomy_id = scheme.taxonomy_id
+                orm_entity.title = scheme.title
+                orm_entity.description = scheme.description
+                orm_entity.color = scheme.color
+                orm_entity.status = scheme.status.value
+                orm_entity.last_modified = datetime.now(timezone.utc)
+                orm_entity.version = orm_entity.version + 1
 
             session.commit()
             return cast(ConceptScheme, map_orm_to_domain(orm_entity))
@@ -842,33 +842,31 @@ class SQLiteOntologyRepository:
             if orm_entity is None:
                 # Create new
                 orm_entity = map_domain_to_orm(cls)
-                orm_entity.created_at = cls.created_at or datetime.now(timezone.utc)  # type: ignore[assignment]
-                orm_entity.last_modified = datetime.now(timezone.utc)  # type: ignore[assignment]
-                orm_entity.version = 1  # type: ignore[assignment]
+                orm_entity.created_at = cls.created_at or datetime.now(timezone.utc)
+                orm_entity.last_modified = datetime.now(timezone.utc)
+                orm_entity.version = 1
                 session.add(orm_entity)
             else:
                 # Update existing — identifier is immutable post-create
                 mapped_orm = map_domain_to_orm(cls)
-                orm_entity.title = cls.title  # type: ignore[assignment]
-                orm_entity.description = cls.description  # type: ignore[assignment]
-                orm_entity.color = cls.color  # type: ignore[assignment]
-                orm_entity.parent_class_id = cls.parent_class_id  # type: ignore[assignment]
-                orm_entity.concept_scheme_id = cls.concept_scheme_id  # type: ignore[assignment]
+                orm_entity.title = cls.title
+                orm_entity.description = cls.description
+                orm_entity.color = cls.color
+                orm_entity.parent_class_id = cls.parent_class_id
+                orm_entity.concept_scheme_id = cls.concept_scheme_id
                 structural_property_id = cls.structural_property_id
-                orm_entity.structural_property_id = (
-                    structural_property_id  # type: ignore[assignment]
-                )
-                orm_entity.derived = cls.derived  # type: ignore[assignment]
+                orm_entity.structural_property_id = structural_property_id
+                orm_entity.derived = cls.derived
                 orm_entity.distinguish_from = mapped_orm.distinguish_from
                 orm_entity.evidence_signals = mapped_orm.evidence_signals
                 orm_entity.standard_reference = mapped_orm.standard_reference
                 orm_entity.external_references = mapped_orm.external_references
-                orm_entity.lexical_senses = mapped_orm.lexical_senses  # type: ignore[assignment]
-                orm_entity.data_properties = mapped_orm.data_properties  # type: ignore[assignment]
-                orm_entity.embedding = mapped_orm.embedding  # type: ignore[assignment]
-                orm_entity.status = cls.status.value  # type: ignore[assignment]
-                orm_entity.last_modified = datetime.now(timezone.utc)  # type: ignore[assignment]
-                orm_entity.version = orm_entity.version + 1  # type: ignore[assignment]
+                orm_entity.lexical_senses = mapped_orm.lexical_senses
+                orm_entity.data_properties = mapped_orm.data_properties
+                orm_entity.embedding = mapped_orm.embedding
+                orm_entity.status = cls.status.value
+                orm_entity.last_modified = datetime.now(timezone.utc)
+                orm_entity.version = orm_entity.version + 1
 
             session.commit()
             return cast(Class, map_orm_to_domain(orm_entity))
@@ -1131,9 +1129,9 @@ class SQLiteOntologyRepository:
             if orm_entity is None:
                 # Create new
                 orm_entity = map_domain_to_orm(individual)
-                orm_entity.created_at = individual.created_at or datetime.now(timezone.utc)  # type: ignore[assignment]
-                orm_entity.last_modified = datetime.now(timezone.utc)  # type: ignore[assignment]
-                orm_entity.version = 1  # type: ignore[assignment]
+                orm_entity.created_at = individual.created_at or datetime.now(timezone.utc)
+                orm_entity.last_modified = datetime.now(timezone.utc)
+                orm_entity.version = 1
                 session.add(orm_entity)
                 session.flush()  # Ensure ORM entity exists before adding join table records
 
@@ -1148,16 +1146,14 @@ class SQLiteOntologyRepository:
             else:
                 # Update existing
                 mapped_orm = map_domain_to_orm(individual)
-                orm_entity.title = individual.title  # type: ignore[assignment]
-                orm_entity.description = individual.description  # type: ignore[assignment]
-                orm_entity.data_properties = mapped_orm.data_properties  # type: ignore[assignment]
-                orm_entity.external_references = (
-                    mapped_orm.external_references
-                )  # type: ignore[assignment]
-                orm_entity.status = individual.status.value  # type: ignore[assignment]
-                orm_entity.source_run_id = individual.source_run_id  # type: ignore[assignment]
-                orm_entity.last_modified = datetime.now(timezone.utc)  # type: ignore[assignment]
-                orm_entity.version = orm_entity.version + 1  # type: ignore[assignment]
+                orm_entity.title = individual.title
+                orm_entity.description = individual.description
+                orm_entity.data_properties = mapped_orm.data_properties
+                orm_entity.external_references = mapped_orm.external_references
+                orm_entity.status = individual.status.value
+                orm_entity.source_run_id = individual.source_run_id
+                orm_entity.last_modified = datetime.now(timezone.utc)
+                orm_entity.version = orm_entity.version + 1
 
                 # Update class memberships in join table
                 # Delete existing memberships
@@ -1308,20 +1304,20 @@ class SQLiteOntologyRepository:
             now = datetime.now(timezone.utc)
             if orm_predicate is None:
                 orm_predicate = map_predicate_to_orm(predicate)
-                orm_predicate.created_at = predicate.created_at or now  # type: ignore[assignment]
-                orm_predicate.last_modified = now  # type: ignore[assignment]
-                orm_predicate.version = 1  # type: ignore[assignment]
+                orm_predicate.created_at = predicate.created_at or now
+                orm_predicate.last_modified = now
+                orm_predicate.version = 1
                 session.add(orm_predicate)
             else:
-                orm_predicate.identifier = predicate.identifier  # type: ignore[assignment]
-                orm_predicate.title = predicate.title  # type: ignore[assignment]
-                orm_predicate.description = predicate.description  # type: ignore[assignment]
-                orm_predicate.external_references = (  # type: ignore[assignment]
-                    serialize_external_references(predicate.external_references)
+                orm_predicate.identifier = predicate.identifier
+                orm_predicate.title = predicate.title
+                orm_predicate.description = predicate.description
+                orm_predicate.external_references = serialize_external_references(
+                    predicate.external_references
                 )
-                orm_predicate.status = predicate.status.value  # type: ignore[assignment]
-                orm_predicate.last_modified = now  # type: ignore[assignment]
-                orm_predicate.version = orm_predicate.version + 1  # type: ignore[assignment]
+                orm_predicate.status = predicate.status.value
+                orm_predicate.last_modified = now
+                orm_predicate.version = orm_predicate.version + 1
 
             try:
                 session.commit()
@@ -1789,7 +1785,7 @@ class SQLiteOntologyRepository:
         # No autoflush: flush only at the commit below, where an IntegrityError is
         # mapped (an autoflush on the update path's lookup would raise it raw).
         # the 1.4 stubs type no_autoflush as optional
-        with self.session_factory() as session, session.no_autoflush:  # type: ignore[union-attr]
+        with self.session_factory() as session, session.no_autoflush:
             # Check identifier uniqueness (same session)
             existing = (
                 session.query(OntologyEntity)
@@ -1815,9 +1811,9 @@ class SQLiteOntologyRepository:
             if orm_entity is None:
                 # Create new
                 orm_entity = map_domain_to_orm(prop)
-                orm_entity.created_at = prop.created_at or datetime.now(timezone.utc)  # type: ignore[assignment]
-                orm_entity.last_modified = datetime.now(timezone.utc)  # type: ignore[assignment]
-                orm_entity.version = 1  # type: ignore[assignment]
+                orm_entity.created_at = prop.created_at or datetime.now(timezone.utc)
+                orm_entity.last_modified = datetime.now(timezone.utc)
+                orm_entity.version = 1
                 session.add(orm_entity)
 
                 # Also create in property_definitions table for optimized queries
@@ -1838,29 +1834,25 @@ class SQLiteOntologyRepository:
             else:
                 # Update existing in both tables
                 mapped_orm = map_domain_to_orm(prop)
-                orm_entity.title = prop.title  # type: ignore[assignment]
-                orm_entity.description = prop.description  # type: ignore[assignment]
-                orm_entity.predicate_id = prop.predicate_id  # type: ignore[assignment]
-                orm_entity.identifier = prop.identifier  # type: ignore[assignment]
-                orm_entity.ontology_mapping = (
-                    mapped_orm.ontology_mapping
-                )  # type: ignore[assignment]
-                orm_entity.domain_class_id = prop.domain_class_id  # type: ignore[assignment]
-                orm_entity.range_class_id = prop.range_class_id  # type: ignore[assignment]
-                orm_entity.derived = prop.derived  # type: ignore[assignment]
-                orm_entity.min_per_source = prop.min_per_source  # type: ignore[assignment]
-                orm_entity.max_per_source = prop.max_per_source  # type: ignore[assignment]
-                orm_entity.max_per_target = prop.max_per_target  # type: ignore[assignment]
-                orm_entity.hierarchy = prop.hierarchy  # type: ignore[assignment]
-                orm_entity.symmetric = prop.symmetric  # type: ignore[assignment]
-                orm_entity.external_references = (
-                    mapped_orm.external_references
-                )  # type: ignore[assignment]
-                orm_entity.is_relevant = prop.is_relevant  # type: ignore[assignment]
-                orm_entity.lexical_senses = mapped_orm.lexical_senses  # type: ignore[assignment]
-                orm_entity.status = prop.status.value  # type: ignore[assignment]
-                orm_entity.last_modified = datetime.now(timezone.utc)  # type: ignore[assignment]
-                orm_entity.version = orm_entity.version + 1  # type: ignore[assignment]
+                orm_entity.title = prop.title
+                orm_entity.description = prop.description
+                orm_entity.predicate_id = prop.predicate_id
+                orm_entity.identifier = prop.identifier
+                orm_entity.ontology_mapping = mapped_orm.ontology_mapping
+                orm_entity.domain_class_id = prop.domain_class_id
+                orm_entity.range_class_id = prop.range_class_id
+                orm_entity.derived = prop.derived
+                orm_entity.min_per_source = prop.min_per_source
+                orm_entity.max_per_source = prop.max_per_source
+                orm_entity.max_per_target = prop.max_per_target
+                orm_entity.hierarchy = prop.hierarchy
+                orm_entity.symmetric = prop.symmetric
+                orm_entity.external_references = mapped_orm.external_references
+                orm_entity.is_relevant = prop.is_relevant
+                orm_entity.lexical_senses = mapped_orm.lexical_senses
+                orm_entity.status = prop.status.value
+                orm_entity.last_modified = datetime.now(timezone.utc)
+                orm_entity.version = orm_entity.version + 1
 
                 # Also update in property_definitions table
                 prop_def_orm_maybe = (
@@ -1869,25 +1861,15 @@ class SQLiteOntologyRepository:
                     .first()
                 )
                 if prop_def_orm_maybe:
-                    prop_def_orm_maybe.title = prop.title  # type: ignore[assignment]
-                    prop_def_orm_maybe.description = prop.description  # type: ignore[assignment]
-                    prop_def_orm_maybe.identifier = prop.identifier  # type: ignore[assignment]
-                    prop_def_orm_maybe.ontology_mapping = (  # type: ignore[assignment]
-                        mapped_orm.ontology_mapping
-                    )
-                    prop_def_orm_maybe.domain_class_id = (
-                        prop.domain_class_id  # type: ignore[assignment]
-                    )
-                    prop_def_orm_maybe.range_class_id = (
-                        prop.range_class_id  # type: ignore[assignment]
-                    )
-                    prop_def_orm_maybe.is_relevant = prop.is_relevant  # type: ignore[assignment]
-                    prop_def_orm_maybe.last_modified = datetime.now(
-                        timezone.utc
-                    )  # type: ignore[assignment]
-                    prop_def_orm_maybe.version = (
-                        prop_def_orm_maybe.version + 1  # type: ignore[assignment]
-                    )
+                    prop_def_orm_maybe.title = prop.title
+                    prop_def_orm_maybe.description = prop.description
+                    prop_def_orm_maybe.identifier = prop.identifier
+                    prop_def_orm_maybe.ontology_mapping = mapped_orm.ontology_mapping
+                    prop_def_orm_maybe.domain_class_id = prop.domain_class_id
+                    prop_def_orm_maybe.range_class_id = prop.range_class_id
+                    prop_def_orm_maybe.is_relevant = prop.is_relevant
+                    prop_def_orm_maybe.last_modified = datetime.now(timezone.utc)
+                    prop_def_orm_maybe.version = prop_def_orm_maybe.version + 1
 
             try:
                 session.commit()
@@ -2141,12 +2123,10 @@ class SQLiteOntologyRepository:
             else:
                 # Update (created_at is immutable). Flagged, because the JSON column
                 # compares with ==, which takes True for 1.
-                orm_rel.source_id = rel.source_id  # type: ignore[assignment]
-                orm_rel.target_id = rel.target_id  # type: ignore[assignment]
-                orm_rel.property_definition_id = (
-                    rel.property_definition_id  # type: ignore[assignment]
-                )
-                orm_rel.attributes = dict(rel.attributes)  # type: ignore[assignment]
+                orm_rel.source_id = rel.source_id
+                orm_rel.target_id = rel.target_id
+                orm_rel.property_definition_id = rel.property_definition_id
+                orm_rel.attributes = dict(rel.attributes)
                 flag_modified(orm_rel, "attributes")
 
             try:
@@ -2242,10 +2222,10 @@ class SQLiteOntologyRepository:
                     created_at=dataset.created_at or now,
                 )
                 session.add(orm_dataset)
-            orm_dataset.identifier = dataset.identifier  # type: ignore[assignment]
-            orm_dataset.title = dataset.title  # type: ignore[assignment]
-            orm_dataset.yields_to_schema = dataset.yields_to_schema  # type: ignore[assignment]
-            orm_dataset.last_modified = now  # type: ignore[assignment]
+            orm_dataset.identifier = dataset.identifier
+            orm_dataset.title = dataset.title
+            orm_dataset.yields_to_schema = dataset.yields_to_schema
+            orm_dataset.last_modified = now
             try:
                 session.commit()
             except IntegrityError as e:
@@ -2403,29 +2383,29 @@ class SQLiteOntologyRepository:
             if orm_attr is None:
                 # Create new
                 orm_attr = self._map_attribute_definition_domain_to_orm(attr_def)
-                orm_attr.created_at = attr_def.created_at or datetime.now(timezone.utc)  # type: ignore[assignment]
-                orm_attr.last_modified = datetime.now(timezone.utc)  # type: ignore[assignment]
-                orm_attr.version = 1  # type: ignore[assignment]
+                orm_attr.created_at = attr_def.created_at or datetime.now(timezone.utc)
+                orm_attr.last_modified = datetime.now(timezone.utc)
+                orm_attr.version = 1
                 session.add(orm_attr)
             else:
                 # Update existing
-                orm_attr.class_id = attr_def.class_id  # type: ignore[assignment]
-                orm_attr.property_definition_id = attr_def.property_definition_id  # type: ignore
-                orm_attr.identifier = attr_def.identifier  # type: ignore[assignment]
-                orm_attr.title = attr_def.title  # type: ignore[assignment]
-                orm_attr.datatype = attr_def.datatype  # type: ignore[assignment]
-                orm_attr.description = attr_def.description  # type: ignore[assignment]
-                orm_attr.is_required = attr_def.is_required  # type: ignore[assignment]
-                orm_attr.allowed_values = attr_def.allowed_values  # type: ignore[assignment]
-                orm_attr.default_value = attr_def.default_value  # type: ignore[assignment]
-                orm_attr.sort_order = attr_def.sort_order  # type: ignore[assignment]
+                orm_attr.class_id = attr_def.class_id
+                orm_attr.property_definition_id = attr_def.property_definition_id
+                orm_attr.identifier = attr_def.identifier
+                orm_attr.title = attr_def.title
+                orm_attr.datatype = attr_def.datatype
+                orm_attr.description = attr_def.description
+                orm_attr.is_required = attr_def.is_required
+                orm_attr.allowed_values = attr_def.allowed_values
+                orm_attr.default_value = attr_def.default_value
+                orm_attr.sort_order = attr_def.sort_order
                 orm_attr.external_references = serialize_external_references(
                     attr_def.external_references
-                )  # type: ignore[assignment]
-                orm_attr.status = attr_def.status.value  # type: ignore[assignment]
-                orm_attr.source_run_id = attr_def.source_run_id  # type: ignore[assignment]
-                orm_attr.last_modified = datetime.now(timezone.utc)  # type: ignore[assignment]
-                orm_attr.version = orm_attr.version + 1  # type: ignore[assignment]
+                )
+                orm_attr.status = attr_def.status.value
+                orm_attr.source_run_id = attr_def.source_run_id
+                orm_attr.last_modified = datetime.now(timezone.utc)
+                orm_attr.version = orm_attr.version + 1
 
             try:
                 session.commit()

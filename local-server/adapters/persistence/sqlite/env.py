@@ -102,7 +102,7 @@ def run_migrations_online() -> None:
         # transaction (the pragma is a no-op inside one).
         connection.exec_driver_sql("PRAGMA foreign_keys=OFF")
         # end SQLAlchemy's autobegun transaction before Alembic's (the 1.4 stubs lack commit)
-        connection.commit()  # type: ignore[attr-defined]
+        connection.commit()
         context.configure(connection=connection, target_metadata=target_metadata)
 
         with context.begin_transaction():

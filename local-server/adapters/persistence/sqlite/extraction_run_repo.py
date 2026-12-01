@@ -140,7 +140,7 @@ class SQLiteExtractionRunRepository:
         try:
             orm_runs = (
                 session.query(ExtractionRunORM)
-                .order_by(desc(ExtractionRunORM.created_at))
+                .order_by(ExtractionRunORM.created_at.desc())
                 .offset(offset)
                 .limit(limit)
                 .all()
@@ -174,11 +174,11 @@ class SQLiteExtractionRunRepository:
             if not orm_run:
                 raise ValueError(f"ExtractionRun with id {run.id} not found")
 
-            orm_run.status = run.status.value  # type: ignore[assignment]
-            orm_run.tokens_used = run.tokens_used  # type: ignore[assignment]
-            orm_run.duration_ms = run.duration_ms  # type: ignore[assignment]
-            orm_run.triples_extracted = run.triples_extracted  # type: ignore[assignment]
-            orm_run.triples_committed = run.triples_committed  # type: ignore[assignment]
+            orm_run.status = run.status.value
+            orm_run.tokens_used = run.tokens_used
+            orm_run.duration_ms = run.duration_ms
+            orm_run.triples_extracted = run.triples_extracted
+            orm_run.triples_committed = run.triples_committed
 
             session.commit()
 

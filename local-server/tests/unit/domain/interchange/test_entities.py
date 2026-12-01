@@ -346,7 +346,7 @@ class TestImportRunAffectedEntities:
 
         # Cannot modify the returned tuple
         with pytest.raises(AttributeError):
-            run.resolutions.append(type("obj", (), {})())  # type: ignore
+            run.resolutions.append(type("obj", (), {})())
 
     def test_affected_entity_ids_immutable(self):
         """Affected entity IDs field returns immutable tuple, preventing direct modification."""
@@ -369,4 +369,4 @@ class TestImportRunAffectedEntities:
 
         # Cannot modify the returned tuple
         with pytest.raises(AttributeError):
-            run.affected_entity_ids.append("entity-2")  # type: ignore
+            run.affected_entity_ids.append("entity-2")

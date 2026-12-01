@@ -73,7 +73,7 @@ class TestSyncCompleted:
         now = datetime.now(timezone.utc)
         with pytest.raises(ValueError, match="SyncCompleted event requires direction"):
             SyncCompleted(
-                direction=None,  # type: ignore
+                direction=None,
                 events_count=5,
                 completed_at=now,
             )
@@ -83,7 +83,7 @@ class TestSyncCompleted:
         now = datetime.now(timezone.utc)
         with pytest.raises(ValueError):
             SyncCompleted(
-                direction="",  # type: ignore
+                direction="",
                 events_count=5,
                 completed_at=now,
             )
@@ -93,7 +93,7 @@ class TestSyncCompleted:
         now = datetime.now(timezone.utc)
         with pytest.raises(ValueError, match="requires direction to be a valid SyncDirection"):
             SyncCompleted(
-                direction="invalid",  # type: ignore
+                direction="invalid",
                 events_count=5,
                 completed_at=now,
             )
@@ -104,7 +104,7 @@ class TestSyncCompleted:
             SyncCompleted(
                 direction=SyncDirection.PUSH,
                 events_count=5,
-                completed_at=None,  # type: ignore
+                completed_at=None,
             )
 
     def test_sync_completed_accepts_zero_events_count(self):

@@ -30,7 +30,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
 # Type alias for SQLAlchemy Engine (mypy compatibility)
-Engine = Any  # type: ignore[misc]
+Engine = Any
 
 # How long a write waits for the lock: an atomic revert holds it for its whole run (seconds
 # on large runs), and a write that gives up would leave its change event unrecorded.

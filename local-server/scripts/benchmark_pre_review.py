@@ -141,7 +141,7 @@ class _AnyClass(Mapping[str, str]):
     def __len__(self) -> int:  # pragma: no cover
         return 0
 
-    def get(self, key: str, default: Any = None) -> str:  # type: ignore[override]
+    def get(self, key: str, default: Any = None) -> str:
         return key
 
 

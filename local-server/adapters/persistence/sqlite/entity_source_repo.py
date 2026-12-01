@@ -82,15 +82,15 @@ def _to_domain(row: EntitySourceRecord) -> EntitySource:
     if created_at is not None and created_at.tzinfo is None:  # stored as UTC, zone dropped
         created_at = created_at.replace(tzinfo=timezone.utc)
     return EntitySource(
-        id=row.id,  # type: ignore[arg-type]
-        entity_id=row.entity_id,  # type: ignore[arg-type]
-        entity_kind=row.entity_kind,  # type: ignore[arg-type]
-        source_id=row.source_id,  # type: ignore[arg-type]
-        proposal_id=row.proposal_id,  # type: ignore[arg-type]
-        op_seq=row.op_seq,  # type: ignore[arg-type]
-        page=row.page,  # type: ignore[arg-type]
-        start=row.start,  # type: ignore[arg-type]
-        end=row.end,  # type: ignore[arg-type]
-        quote=row.quote,  # type: ignore[arg-type]
-        created_at=created_at,  # type: ignore[arg-type]
+        id=row.id,
+        entity_id=row.entity_id,
+        entity_kind=row.entity_kind,
+        source_id=row.source_id,
+        proposal_id=row.proposal_id,
+        op_seq=row.op_seq,
+        page=row.page,
+        start=row.start,
+        end=row.end,
+        quote=row.quote,
+        created_at=created_at,
     )

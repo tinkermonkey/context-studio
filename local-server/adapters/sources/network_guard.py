@@ -144,4 +144,4 @@ class GuardedTransport(httpx.HTTPTransport):
         super().__init__()
         # httpx offers no parameter for a network backend; this is its connection pool's
         # seam. test_fetcher_private_addresses fails if an httpx upgrade moves it.
-        self._pool._network_backend = backend  # type: ignore[attr-defined]
+        self._pool._network_backend = backend

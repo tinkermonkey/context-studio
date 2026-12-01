@@ -157,10 +157,10 @@ class PipelineConfigurationRepository:
             with self._session() as session:
                 return (
                     session.query(PipelineConfiguration)
-                    .filter(  # type: ignore[arg-type]
-                        and_(  # type: ignore[arg-type]
-                            PipelineConfiguration.id == config_id,  # type: ignore[arg-type]
-                            PipelineConfiguration.deleted_at.is_(None),  # type: ignore[union-attr]
+                    .filter(
+                        and_(
+                            PipelineConfiguration.id == config_id,
+                            PipelineConfiguration.deleted_at.is_(None),
                         )
                     )
                     .first()
@@ -176,19 +176,11 @@ class PipelineConfigurationRepository:
             with self._session() as session:
                 return (
                     session.query(PipelineConfiguration)
-                    .filter(  # type: ignore[arg-type]
-                        and_(  # type: ignore[arg-type]
-                            (
-                                PipelineConfiguration.pipeline_type
-                                == pipeline_type  # type: ignore[arg-type]
-                            ),
-                            (
-                                PipelineConfiguration.implementation_id
-                                == implementation_id  # type: ignore[arg-type]
-                            ),
-                            (
-                                PipelineConfiguration.deleted_at.is_(None)  # type: ignore[union-attr]
-                            ),
+                    .filter(
+                        and_(
+                            (PipelineConfiguration.pipeline_type == pipeline_type),
+                            (PipelineConfiguration.implementation_id == implementation_id),
+                            (PipelineConfiguration.deleted_at.is_(None)),
                         )
                     )
                     .order_by(PipelineConfiguration.created_at)
@@ -203,7 +195,7 @@ class PipelineConfigurationRepository:
             with self._session() as session:
                 return (
                     session.query(PipelineConfiguration)
-                    .filter(PipelineConfiguration.deleted_at.is_(None))  # type: ignore[union-attr]
+                    .filter(PipelineConfiguration.deleted_at.is_(None))
                     .all()
                 )
         except SQLAlchemyError as exc:
@@ -229,10 +221,10 @@ class PipelineConfigurationRepository:
             with self._session() as session:
                 record = (
                     session.query(PipelineConfiguration)
-                    .filter(  # type: ignore[arg-type]
-                        and_(  # type: ignore[arg-type]
-                            PipelineConfiguration.id == config_id,  # type: ignore[arg-type]
-                            PipelineConfiguration.deleted_at.is_(None),  # type: ignore[union-attr]
+                    .filter(
+                        and_(
+                            PipelineConfiguration.id == config_id,
+                            PipelineConfiguration.deleted_at.is_(None),
                         )
                     )
                     .first()
@@ -263,7 +255,7 @@ class PipelineConfigurationRepository:
         try:
             with self._session() as session:
                 rows = (
-                    session.query(PipelineConfiguration.config_ref)  # type: ignore[call-overload]
+                    session.query(PipelineConfiguration.config_ref)
                     .filter(
                         PipelineConfiguration.pipeline_type == pipeline_type,
                         PipelineConfiguration.implementation_id == implementation_id,
@@ -280,10 +272,10 @@ class PipelineConfigurationRepository:
             with self._session() as session:
                 record = (
                     session.query(PipelineConfiguration)
-                    .filter(  # type: ignore[arg-type]
-                        and_(  # type: ignore[arg-type]
-                            PipelineConfiguration.id == config_id,  # type: ignore[arg-type]
-                            PipelineConfiguration.deleted_at.is_(None),  # type: ignore[union-attr]
+                    .filter(
+                        and_(
+                            PipelineConfiguration.id == config_id,
+                            PipelineConfiguration.deleted_at.is_(None),
                         )
                     )
                     .first()

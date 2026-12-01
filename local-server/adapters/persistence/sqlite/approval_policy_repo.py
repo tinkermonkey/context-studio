@@ -20,7 +20,7 @@ class SQLiteApprovalPolicyRepository:
             row = session.get(ApprovalPolicyRecord, str(taxonomy_id))
             if row is None:
                 return None
-            return ApprovalPolicy.from_rules(row.taxonomy_id, dict(row.rules or {}))  # type: ignore[arg-type]
+            return ApprovalPolicy.from_rules(row.taxonomy_id, dict(row.rules or {}))
 
     def save(self, policy: ApprovalPolicy) -> ApprovalPolicy:
         with self._session_factory() as session:
@@ -30,6 +30,6 @@ class SQLiteApprovalPolicyRepository:
                     ApprovalPolicyRecord(taxonomy_id=policy.taxonomy_id, rules=policy.to_rules())
                 )
             else:
-                row.rules = policy.to_rules()  # type: ignore[assignment]
+                row.rules = policy.to_rules()
             session.commit()
         return self.get(policy.taxonomy_id)  # type: ignore[return-value]

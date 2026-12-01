@@ -1446,7 +1446,7 @@ class ProposalService:
 
         target = None
         if op is not OperationType.CREATE:
-            target = self._load(kind, operation.target_id)  # type: ignore[arg-type]
+            target = self._load(kind, operation.target_id)
             if target is None:
                 raise _Invalid("target_not_found", f"No {kind.value} {operation.target_id}")
         if op is OperationType.MOVE and kind is K.CLASS:
@@ -1496,7 +1496,7 @@ class ProposalService:
         }
         if not edited:
             return
-        target = self._load(operation.kind, operation.target_id)  # type: ignore[arg-type]
+        target = self._load(operation.kind, operation.target_id)
         if target is None:
             raise _Invalid("target_not_found", f"No {operation.kind.value} {operation.target_id}")
         snapshot = entity_snapshot(target)
@@ -1894,7 +1894,7 @@ class ProposalService:
             if operation.op is OperationType.CREATE:
                 self._check_mapping_create(operation, taxonomy_id, refs, plan)
                 return
-            mapping = self._load(K.MAPPING, operation.target_id)  # type: ignore[arg-type]
+            mapping = self._load(K.MAPPING, operation.target_id)
             self._check_mapping_owner(mapping, taxonomy_id)
             if "settings" in fields and isinstance(fields["settings"], dict):
                 try:
@@ -1910,7 +1910,7 @@ class ProposalService:
         if operation.op is OperationType.CREATE:
             mapping_id: str = fields.get("mapping_id") or ""
         else:
-            rule = self._load(K.MAPPING_RULE, operation.target_id)  # type: ignore[arg-type]
+            rule = self._load(K.MAPPING_RULE, operation.target_id)
             mapping_id = rule.mapping_id
         existing: Any = None
         target: str | None
@@ -3836,14 +3836,14 @@ class ProposalService:
         if operation.kind is K.MAPPING_RULE and isinstance(fields.get("params"), dict):
             kind = fields.get("kind")
             if kind is None:
-                rule = self._load(K.MAPPING_RULE, operation.target_id)  # type: ignore[arg-type]
+                rule = self._load(K.MAPPING_RULE, operation.target_id)
                 kind = rule.kind if rule is not None else None
             if kind is not None:
                 fields["params"] = check_params(kind, fields["params"], resolve)[0]
 
     def _check_fresh(self, operation: ProposedOperation, forced: bool) -> None:
         """Fail if the target is gone, or (unless forced) its touched fields changed."""
-        current = self._load(operation.kind, operation.target_id)  # type: ignore[arg-type]
+        current = self._load(operation.kind, operation.target_id)
         if current is None:
             raise _ApplyFailed(TARGET_MISSING, f"{operation.kind.value} {operation.target_id}")
         if forced:
@@ -3886,7 +3886,7 @@ class ProposalService:
         says what applying it did. An edit whose anchor is gone (only when
         forced past staleness) leaves the proposed text to overwrite the field.
         """
-        current = self._load(operation.kind, operation.target_id)  # type: ignore[arg-type]
+        current = self._load(operation.kind, operation.target_id)
         snapshot = entity_snapshot(current) if current is not None else {}
         for name, edits in operation.text_edits.items():
             text = _text(snapshot.get(name))
@@ -5269,7 +5269,7 @@ class ProposalService:
 
     def _retargets(self, operation: ProposedOperation) -> bool:
         """Whether a property update, as proposed, gives its type another pair of classes."""
-        target = self._load(K.PROPERTY, operation.target_id)  # type: ignore[arg-type]
+        target = self._load(K.PROPERTY, operation.target_id)
         if target is None:
             return False
         current = (target.domain_class_id, target.range_class_id)

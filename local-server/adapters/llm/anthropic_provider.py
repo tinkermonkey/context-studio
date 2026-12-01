@@ -116,7 +116,7 @@ class AnthropicProvider:
         self._api_key = api_key
         self._client: Any = None
         if HAS_ANTHROPIC:
-            self._client = anthropic.Anthropic(api_key=api_key)  # type: ignore[attr-defined]
+            self._client = anthropic.Anthropic(api_key=api_key)
         else:
             logger.warning("anthropic package not installed — completions will fail")
 
@@ -194,10 +194,10 @@ class AnthropicProvider:
                     # API, say) raises an APIStatusError with status 200, not
                     # the 5xx the same failure would bring unstreamed; the
                     # router maps both to LLMProviderError (_completion_error)
-                    with self._client.messages.stream(**kwargs) as stream:  # type: ignore[union-attr]
+                    with self._client.messages.stream(**kwargs) as stream:
                         response = stream.get_final_message()
                 else:
-                    response = self._client.messages.create(**kwargs)  # type: ignore[union-attr]
+                    response = self._client.messages.create(**kwargs)
                 elapsed_time = time.perf_counter() - start_time
                 duration_ms = elapsed_time * 1000
 

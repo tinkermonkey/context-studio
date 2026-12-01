@@ -41,7 +41,7 @@ def _clear_batch_run_context():
 
 
 @event.listens_for(Engine, "connect")
-def _enforce_sqlite_foreign_keys(dbapi_connection, connection_record):  # type: ignore[no-untyped-def]
+def _enforce_sqlite_foreign_keys(dbapi_connection, connection_record):
     """Enforce foreign keys on every SQLite engine a test creates.
 
     Production engines get this from connection.py. Many tests build their own

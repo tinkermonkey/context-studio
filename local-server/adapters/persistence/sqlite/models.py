@@ -19,13 +19,12 @@ property_definitions (optimized queries)
 """
 
 from datetime import datetime, timezone
-from typing import Any, Dict, Tuple
+from typing import TYPE_CHECKING, Any, Dict, Tuple
 
 from sqlalchemy import (
     JSON,
     Boolean,
     CheckConstraint,
-    Column,
     DateTime,
     Float,
     ForeignKey,
@@ -39,13 +38,15 @@ from sqlalchemy import (
     select,
     text,
 )
-from sqlalchemy.orm import column_property, declarative_base
+from sqlalchemy.orm import DeclarativeBase, Mapped, column_property, mapped_column
 from sqlalchemy.types import TypeDecorator
 
-Base = declarative_base()  # type: ignore[valid-type]
+
+class Base(DeclarativeBase):
+    """Declarative base of the local.db models."""
 
 
-class UtcDateTime(TypeDecorator):  # type: ignore[type-arg]
+class UtcDateTime(TypeDecorator[datetime]):
     """
     A timestamp stored in UTC and read back as an aware UTC datetime.
 
@@ -56,23 +57,18 @@ class UtcDateTime(TypeDecorator):  # type: ignore[type-arg]
     impl = DateTime(timezone=True)
     cache_ok = True
 
-    # The override ignores below: the types-SQLAlchemy stubs declare both hooks as returning None.
-    def process_bind_param(  # type: ignore[override]
-        self, value: datetime | None, dialect: Any
-    ) -> datetime | None:
+    def process_bind_param(self, value: datetime | None, dialect: Any) -> datetime | None:
         if value is not None and value.tzinfo is not None:
             return value.astimezone(timezone.utc)
         return value
 
-    def process_result_value(  # type: ignore[override]
-        self, value: datetime | None, dialect: Any
-    ) -> datetime | None:
+    def process_result_value(self, value: datetime | None, dialect: Any) -> datetime | None:
         if value is not None and value.tzinfo is None:
             return value.replace(tzinfo=timezone.utc)
         return value
 
 
-class OntologyEntity(Base):  # type: ignore[valid-type,misc]
+class OntologyEntity(Base):
     """
     Unified table for all ontology entity types using single-table inheritance.
 
@@ -120,36 +116,42 @@ class OntologyEntity(Base):  # type: ignore[valid-type,misc]
 
     __tablename__ = "ontology_entities"
 
+    if TYPE_CHECKING:
+        # Attached after Predicate is defined (column_property below the Predicate model)
+        canonical_predicate: Mapped[str | None]
+
     # Core identity and versioning
-    id = Column(String(36), primary_key=True, nullable=False)
-    node_type = Column(
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    node_type: Mapped[str] = mapped_column(
         String(20),
         nullable=False,
         index=True,
         doc=("Discriminator: taxonomy, concept_scheme, class, individual," " property_definition"),
     )
-    title = Column(String(255), nullable=False, index=True)
-    description = Column(Text, nullable=True)
-    vision = Column(
+    title: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    vision: Mapped[str | None] = mapped_column(
         Text,
         nullable=True,
         doc="Full vision statement in markdown (for taxonomy); description holds its summary",
     )
-    created_at = Column(
+    created_at: Mapped[datetime] = mapped_column(
         UtcDateTime(),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
         doc="UTC timestamp of creation",
     )
-    last_modified = Column(
+    last_modified: Mapped[datetime] = mapped_column(
         UtcDateTime(),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
         onupdate=lambda: datetime.now(timezone.utc),
         doc="UTC timestamp of last modification",
     )
-    version = Column(Integer, nullable=False, default=1, doc="For optimistic locking")
-    status = Column(
+    version: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=1, doc="For optimistic locking"
+    )
+    status: Mapped[str] = mapped_column(
         String(20),
         nullable=False,
         default="draft",
@@ -158,49 +160,49 @@ class OntologyEntity(Base):  # type: ignore[valid-type,misc]
     )
 
     # Hierarchy and containment relationships
-    taxonomy_id = Column(
+    taxonomy_id: Mapped[str | None] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="CASCADE"),
         nullable=True,
         index=True,
         doc="Parent taxonomy (for concept_scheme, class, individual)",
     )
-    concept_scheme_id = Column(
+    concept_scheme_id: Mapped[str | None] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="CASCADE"),
         nullable=True,
         index=True,
         doc="Parent concept scheme (for class, individual)",
     )
-    class_id = Column(
+    class_id: Mapped[str | None] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="CASCADE"),
         nullable=True,
         index=True,
         doc="Class being instantiated (for individual, rdf:type)",
     )
-    parent_class_id = Column(
+    parent_class_id: Mapped[str | None] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="SET NULL"),
         nullable=True,
         index=True,
         doc="Parent class for hierarchy (for class, rdfs:subClassOf)",
     )
-    structural_property_id = Column(
+    structural_property_id: Mapped[str | None] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="SET NULL"),
         nullable=True,
         index=True,
         doc="Primary structural property definition (for class)",
     )
-    domain_class_id = Column(
+    domain_class_id: Mapped[str | None] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="SET NULL"),
         nullable=True,
         index=True,
         doc="Source/domain Class for this relationship type (for property_definition, rdfs:domain)",
     )
-    range_class_id = Column(
+    range_class_id: Mapped[str | None] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="SET NULL"),
         nullable=True,
@@ -211,7 +213,7 @@ class OntologyEntity(Base):  # type: ignore[valid-type,misc]
     # metadata DROP can sort the tables (SQLite still renders the FK inline). It
     # also means one flush inserts ontology_entities rows before predicates, so a
     # predicate must be flushed before the relationship type that uses it.
-    predicate_id = Column(
+    predicate_id: Mapped[str | None] = mapped_column(
         String(36),
         ForeignKey("predicates.id", ondelete="RESTRICT", use_alter=True),
         nullable=True,
@@ -222,7 +224,7 @@ class OntologyEntity(Base):  # type: ignore[valid-type,misc]
             " without one. A predicate still in use can't be deleted."
         ),
     )
-    derived = Column(
+    derived: Mapped[bool] = mapped_column(
         Boolean,
         nullable=False,
         default=False,
@@ -235,31 +237,31 @@ class OntologyEntity(Base):  # type: ignore[valid-type,misc]
     )
     # Relationship-type structure (for property_definition); not enforced on
     # stored relationships. Other node types keep the defaults.
-    min_per_source = Column(
+    min_per_source: Mapped[int] = mapped_column(
         Integer,
         nullable=False,
         default=0,
         server_default=text("0"),
         doc="Fewest relationships of this type per source (for property_definition; 0: optional)",
     )
-    max_per_source = Column(
+    max_per_source: Mapped[int | None] = mapped_column(
         Integer,
         nullable=True,
         doc="Most relationships of this type per source (for property_definition; NULL: no limit)",
     )
-    max_per_target = Column(
+    max_per_target: Mapped[int | None] = mapped_column(
         Integer,
         nullable=True,
         doc="Most relationships of this type per target (for property_definition; NULL: no limit)",
     )
-    hierarchy = Column(
+    hierarchy: Mapped[bool] = mapped_column(
         Boolean,
         nullable=False,
         default=False,
         server_default=text("0"),
         doc="Its relationships form no cycles (for property_definition)",
     )
-    symmetric = Column(
+    symmetric: Mapped[bool] = mapped_column(
         Boolean,
         nullable=False,
         default=False,
@@ -268,28 +270,30 @@ class OntologyEntity(Base):  # type: ignore[valid-type,misc]
     )
     # A class's operational definition (DR's x-dr-distinguish, x-dr-evidence and
     # x-dr-standard); null for other node types and for classes without one.
-    distinguish_from = Column(
+    distinguish_from: Mapped[Any | None] = mapped_column(
         JSON, nullable=True, doc='When to use a sibling class instead: [{"class_id", "when"}]'
     )
-    evidence_signals = Column(
+    evidence_signals: Mapped[Any | None] = mapped_column(
         JSON, nullable=True, doc="Observable signals of an instance: a list of text"
     )
-    standard_reference = Column(Text, nullable=True, doc="The standard the class follows")
+    standard_reference: Mapped[str | None] = mapped_column(
+        Text, nullable=True, doc="The standard the class follows"
+    )
 
     # Nested value objects (stored as JSON)
-    external_references = Column(
+    external_references: Mapped[Any] = mapped_column(
         JSON,
         nullable=False,
         default=list,
         doc="JSON list of {source, identifier, uri, metadata}",
     )
-    lexical_senses = Column(
+    lexical_senses: Mapped[Any] = mapped_column(
         JSON,
         nullable=False,
         default=list,
         doc="JSON list of {label, language_code, sense_type}",
     )
-    data_properties = Column(
+    data_properties: Mapped[Any] = mapped_column(
         JSON,
         nullable=False,
         default=list,
@@ -297,20 +301,20 @@ class OntologyEntity(Base):  # type: ignore[valid-type,misc]
     )
 
     # Embeddings and indexing
-    embedding = Column(
+    embedding: Mapped[bytes | None] = mapped_column(
         LargeBinary, nullable=True, doc="Binary embedding vector (for class, optional)"
     )
-    title_embedding = Column(
+    title_embedding: Mapped[bytes | None] = mapped_column(
         LargeBinary,
         nullable=True,
         doc="float32 blob: embedding of title alone, for schema vector search",
     )
-    definition_embedding = Column(
+    definition_embedding: Mapped[bytes | None] = mapped_column(
         LargeBinary,
         nullable=True,
         doc="float32 blob: embedding of description alone, for schema vector search",
     )
-    is_indexed = Column(
+    is_indexed: Mapped[bool] = mapped_column(
         Boolean,
         nullable=False,
         default=True,
@@ -318,14 +322,14 @@ class OntologyEntity(Base):  # type: ignore[valid-type,misc]
     )
 
     # Pipeline traceability
-    source_run_id = Column(
+    source_run_id: Mapped[str | None] = mapped_column(
         String(36),
         nullable=True,
         index=True,
         doc="ID of the pipeline run that created or last modified this entity",
     )
 
-    dataset_id = Column(
+    dataset_id: Mapped[str | None] = mapped_column(
         String(36),
         ForeignKey("datasets.id", ondelete="CASCADE"),
         nullable=True,
@@ -336,7 +340,7 @@ class OntologyEntity(Base):  # type: ignore[valid-type,misc]
     # Slug identifier — used by property_definition, taxonomy, concept_scheme, class.
     # Unique across all entities in the workspace; populated for the four kinds above
     # and NULL for individuals.
-    identifier = Column(
+    identifier: Mapped[str | None] = mapped_column(
         String(255),
         nullable=True,
         unique=True,
@@ -345,7 +349,7 @@ class OntologyEntity(Base):  # type: ignore[valid-type,misc]
             " taxonomy, concept_scheme, and class entities."
         ),
     )
-    color = Column(
+    color: Mapped[str | None] = mapped_column(
         String(7),
         nullable=True,
         doc=(
@@ -353,24 +357,24 @@ class OntologyEntity(Base):  # type: ignore[valid-type,misc]
             " entities. Used by the UI for swatches."
         ),
     )
-    ontology_mapping = Column(
+    ontology_mapping: Mapped[Any | None] = mapped_column(
         JSON,
         nullable=True,
         doc="Mapping to external ontologies (for property_definition)",
     )
-    is_relevant = Column(
+    is_relevant: Mapped[int | None] = mapped_column(
         Integer,
         nullable=True,
         doc="Tri-state relevance: NULL=not evaluated, 0=not relevant, 1=relevant",
     )
-    mirrored = Column(
+    mirrored: Mapped[bool] = mapped_column(
         Boolean,
         nullable=False,
         default=False,
         server_default=text("0"),
         doc="The taxonomy mirrors an external source of truth (for taxonomy)",
     )
-    source_revision = Column(
+    source_revision: Mapped[Any | None] = mapped_column(
         JSON(none_as_null=True),
         nullable=True,
         doc="{repo, commit, spec_version} the taxonomy was last imported at (for taxonomy)",
@@ -394,7 +398,7 @@ class OntologyEntity(Base):  # type: ignore[valid-type,misc]
         return f"<OntologyEntity(id={self.id}, type={self.node_type}, title={self.title})>"
 
 
-class Predicate(Base):  # type: ignore[valid-type,misc]
+class Predicate(Base):
     """
     A relation verb in a taxonomy's predicate catalog (e.g. "part_of", "navigates-to").
 
@@ -419,41 +423,43 @@ class Predicate(Base):  # type: ignore[valid-type,misc]
 
     __tablename__ = "predicates"
 
-    id = Column(String(36), primary_key=True, nullable=False)
-    taxonomy_id = Column(
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    taxonomy_id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
         doc="Taxonomy whose catalog holds the predicate (required, with cascade delete)",
     )
-    identifier = Column(
+    identifier: Mapped[str] = mapped_column(
         String(255),
         nullable=False,
         doc="The relation verb, unique within its taxonomy",
     )
-    title = Column(String(255), nullable=False)
-    description = Column(Text, nullable=True)
-    external_references = Column(
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    external_references: Mapped[Any] = mapped_column(
         JSON,
         nullable=False,
         default=list,
         doc="JSON list of {source, identifier, uri, metadata}",
     )
-    status = Column(
+    status: Mapped[str] = mapped_column(
         String(20),
         nullable=False,
         default="draft",
         doc="Publication status: draft or published",
     )
-    version = Column(Integer, nullable=False, default=1, doc="For optimistic locking")
-    created_at = Column(
+    version: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=1, doc="For optimistic locking"
+    )
+    created_at: Mapped[datetime] = mapped_column(
         UtcDateTime(),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
         doc="UTC timestamp of creation",
     )
-    last_modified = Column(
+    last_modified: Mapped[datetime] = mapped_column(
         UtcDateTime(),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
@@ -486,7 +492,7 @@ OntologyEntity.canonical_predicate = column_property(
 )
 
 
-class IndividualClass(Base):  # type: ignore[valid-type,misc]
+class IndividualClass(Base):
     """
     Join table for ordered parent class membership of Individual entities.
 
@@ -502,21 +508,21 @@ class IndividualClass(Base):  # type: ignore[valid-type,misc]
 
     __tablename__ = "individual_classes"
 
-    individual_id = Column(
+    individual_id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
         doc="ID of the Individual",
     )
-    class_id = Column(
+    class_id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
         doc="ID of the parent Class",
     )
-    position = Column(
+    position: Mapped[int] = mapped_column(
         Integer,
         nullable=False,
         doc=("Zero-based position in the ordered list (determines inheritance" " precedence)"),
@@ -534,7 +540,7 @@ class IndividualClass(Base):  # type: ignore[valid-type,misc]
         )
 
 
-class Relationship(Base):  # type: ignore[valid-type,misc]
+class Relationship(Base):
     """
     A typed, directed edge between two ontology entities.
 
@@ -553,41 +559,41 @@ class Relationship(Base):  # type: ignore[valid-type,misc]
 
     __tablename__ = "relationships"
 
-    id = Column(String(36), primary_key=True, nullable=False)
-    source_id = Column(
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    source_id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
         doc="Source entity",
     )
-    target_id = Column(
+    target_id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
         doc="Target entity",
     )
-    property_definition_id = Column(
+    property_definition_id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="RESTRICT"),
         nullable=False,
         index=True,
         doc="PropertyDefinition that types this relationship",
     )
-    created_at = Column(
+    created_at: Mapped[datetime] = mapped_column(
         UtcDateTime(),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
         doc="UTC timestamp of creation (immutable)",
     )
-    source_run_id = Column(
+    source_run_id: Mapped[str | None] = mapped_column(
         String(36),
         nullable=True,
         index=True,
         doc="ID of the pipeline run that created this relationship",
     )
-    attributes = Column(
+    attributes: Mapped[Any] = mapped_column(
         JSON,
         nullable=False,
         default=dict,
@@ -609,7 +615,7 @@ class Relationship(Base):  # type: ignore[valid-type,misc]
         return f"<Relationship(id={self.id}, source={self.source_id}," f" target={self.target_id})>"
 
 
-class PropertyDefinition(Base):  # type: ignore[valid-type,misc]
+class PropertyDefinition(Base):
     """
     Registry of defined object property types (OWL:ObjectProperty).
 
@@ -633,54 +639,56 @@ class PropertyDefinition(Base):  # type: ignore[valid-type,misc]
 
     __tablename__ = "property_definitions"
 
-    id = Column(
+    id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="CASCADE"),
         primary_key=True,
         nullable=False,
         doc="Must match OntologyEntity.id with node_type='property_definition'",
     )
-    identifier = Column(
+    identifier: Mapped[str] = mapped_column(
         String(255),
         nullable=False,
         unique=True,
         index=True,
         doc="Machine-readable identifier, unique constraint",
     )
-    title = Column(String(255), nullable=False)
-    description = Column(Text, nullable=True)
-    ontology_mapping = Column(JSON, nullable=True, doc="JSON mapping to external ontologies")
-    domain_class_id = Column(
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    ontology_mapping: Mapped[Any | None] = mapped_column(
+        JSON, nullable=True, doc="JSON mapping to external ontologies"
+    )
+    domain_class_id: Mapped[str | None] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="SET NULL"),
         nullable=True,
         index=True,
         doc="Source/domain Class for this relationship type (rdfs:domain)",
     )
-    range_class_id = Column(
+    range_class_id: Mapped[str | None] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="SET NULL"),
         nullable=True,
         index=True,
         doc="Target/range Class for this relationship type (rdfs:range)",
     )
-    is_relevant = Column(
+    is_relevant: Mapped[int | None] = mapped_column(
         Integer,
         nullable=True,
         doc="Tri-state: NULL=not evaluated, 0=not relevant, 1=relevant",
     )
-    created_at = Column(
+    created_at: Mapped[datetime] = mapped_column(
         UtcDateTime(),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
     )
-    last_modified = Column(
+    last_modified: Mapped[datetime] = mapped_column(
         UtcDateTime(),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
         onupdate=lambda: datetime.now(timezone.utc),
     )
-    version = Column(Integer, nullable=False, default=1)
+    version: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
 
     __table_args__ = ()
 
@@ -688,7 +696,7 @@ class PropertyDefinition(Base):  # type: ignore[valid-type,misc]
         return f"<PropertyDefinition(id={self.id}, identifier={self.identifier})>"
 
 
-class AttributeDefinition(Base):  # type: ignore[valid-type,misc]
+class AttributeDefinition(Base):
     """
     Defines the type-level (TBox) declaration of an attribute (OWL DatatypeProperty) on a
     Class, or on a relationship type (an edge attribute, such as a kit's quantity).
@@ -726,79 +734,83 @@ class AttributeDefinition(Base):  # type: ignore[valid-type,misc]
 
     __tablename__ = "attribute_definitions"
 
-    id = Column(String(36), primary_key=True, nullable=False)
-    class_id = Column(
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    class_id: Mapped[str | None] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="CASCADE"),
         nullable=True,
         index=True,
         doc="Class this attribute is scoped to (NULL for an edge attribute; cascade delete)",
     )
-    property_definition_id = Column(
+    property_definition_id: Mapped[str | None] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="CASCADE"),
         nullable=True,
         index=True,
         doc="Relationship type an edge attribute is on (NULL for a class attribute; cascade)",
     )
-    identifier = Column(
+    identifier: Mapped[str] = mapped_column(
         String(255),
         nullable=False,
         doc="Machine-readable identifier for the attribute, unique within its owner",
     )
-    title = Column(String(255), nullable=False, index=True)
-    datatype = Column(
+    title: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
+    datatype: Mapped[str] = mapped_column(
         String(50),
         nullable=False,
         doc="Data type: string, integer, number, date, boolean, array or object",
     )
-    description = Column(Text, nullable=True)
-    is_required = Column(
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    is_required: Mapped[bool] = mapped_column(
         Boolean,
         nullable=False,
         default=False,
         doc="Whether this attribute must be present on instances",
     )
-    allowed_values = Column(
+    allowed_values: Mapped[Any | None] = mapped_column(
         JSON,
         nullable=True,
         doc="Enum constraint: list of allowed string values, or None if unconstrained",
     )
-    default_value = Column(String(255), nullable=True, doc="Optional default value")
-    sort_order = Column(
+    default_value: Mapped[str | None] = mapped_column(
+        String(255), nullable=True, doc="Optional default value"
+    )
+    sort_order: Mapped[int] = mapped_column(
         Integer,
         nullable=False,
         default=0,
         doc="Display order within the owner's attribute list",
     )
-    external_references = Column(
+    external_references: Mapped[Any] = mapped_column(
         JSON,
         nullable=False,
         default=list,
         doc="JSON list of {source, identifier, uri, metadata}",
     )
-    created_at = Column(
+    created_at: Mapped[datetime] = mapped_column(
         UtcDateTime(),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
         doc="UTC timestamp of creation",
     )
-    last_modified = Column(
+    last_modified: Mapped[datetime] = mapped_column(
         UtcDateTime(),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
         onupdate=lambda: datetime.now(timezone.utc),
         doc="UTC timestamp of last modification",
     )
-    version = Column(Integer, nullable=False, default=1, doc="For optimistic locking")
-    status = Column(
+    version: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=1, doc="For optimistic locking"
+    )
+    status: Mapped[str] = mapped_column(
         String(20),
         nullable=False,
         default="draft",
         index=True,
         doc="Publication status: draft or published",
     )
-    source_run_id = Column(
+    source_run_id: Mapped[str | None] = mapped_column(
         String(36),
         nullable=True,
         index=True,
@@ -825,7 +837,7 @@ class AttributeDefinition(Base):  # type: ignore[valid-type,misc]
         )
 
 
-class ChangeEvent(Base):  # type: ignore[valid-type,misc]
+class ChangeEvent(Base):
     """
     Audit trail of all changes to ontology entities.
 
@@ -847,40 +859,48 @@ class ChangeEvent(Base):  # type: ignore[valid-type,misc]
 
     __tablename__ = "change_events"
 
-    id = Column(String(36), primary_key=True, nullable=False)
-    entity_id = Column(String(36), nullable=False, index=True, doc="Entity that changed")
-    entity_type = Column(
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    entity_id: Mapped[str] = mapped_column(
+        String(36), nullable=False, index=True, doc="Entity that changed"
+    )
+    entity_type: Mapped[str] = mapped_column(
         String(20),
         nullable=False,
         doc="Type of entity (taxonomy, concept_scheme, class, etc.)",
     )
-    operation = Column(
+    operation: Mapped[str] = mapped_column(
         String(10),
         nullable=False,
         index=True,
         doc="Operation type: create, update, delete",
     )
-    previous_state = Column(
+    previous_state: Mapped[Any | None] = mapped_column(
         JSON, nullable=True, doc="JSON snapshot before change (null for create)"
     )
-    new_state = Column(JSON, nullable=False, doc="JSON snapshot after change (null for delete)")
-    timestamp = Column(
+    new_state: Mapped[Any] = mapped_column(
+        JSON, nullable=False, doc="JSON snapshot after change (null for delete)"
+    )
+    timestamp: Mapped[datetime] = mapped_column(
         UtcDateTime(),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
         index=True,
         doc="UTC timestamp of the change",
     )
-    user_id = Column(String(36), nullable=True, doc="Optional ID of user who made the change")
-    change_reason = Column(Text, nullable=True, doc="Optional explanation of the change")
-    batch_run_id = Column(
+    user_id: Mapped[str | None] = mapped_column(
+        String(36), nullable=True, doc="Optional ID of user who made the change"
+    )
+    change_reason: Mapped[str | None] = mapped_column(
+        Text, nullable=True, doc="Optional explanation of the change"
+    )
+    batch_run_id: Mapped[str | None] = mapped_column(
         String(36),
         ForeignKey("batch_runs.id", ondelete="SET NULL"),
         nullable=True,
         index=True,
         doc="Optional batch run (import or extraction) that produced this change",
     )
-    processed = Column(
+    processed: Mapped[bool] = mapped_column(
         Boolean,
         nullable=False,
         default=False,
@@ -900,7 +920,7 @@ class ChangeEvent(Base):  # type: ignore[valid-type,misc]
         )
 
 
-class ExtractionResult(Base):  # type: ignore[valid-type,misc]
+class ExtractionResult(Base):
     """
     Persistence model for an extraction operation result.
 
@@ -918,9 +938,9 @@ class ExtractionResult(Base):  # type: ignore[valid-type,misc]
 
     __tablename__ = "extraction_results"
 
-    id = Column(String(36), primary_key=True, nullable=False)
-    text = Column(Text, nullable=False)
-    extracted_entities = Column(
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    text: Mapped[str] = mapped_column(Text, nullable=False)
+    extracted_entities: Mapped[Any] = mapped_column(
         JSON,
         nullable=False,
         default=list,
@@ -929,7 +949,7 @@ class ExtractionResult(Base):  # type: ignore[valid-type,misc]
             " description, properties}"
         ),
     )
-    layers_executed = Column(
+    layers_executed: Mapped[Any] = mapped_column(
         JSON,
         nullable=False,
         default=list,
@@ -938,13 +958,13 @@ class ExtractionResult(Base):  # type: ignore[valid-type,misc]
             " success, error_message}"
         ),
     )
-    total_duration_ms = Column(
+    total_duration_ms: Mapped[int] = mapped_column(
         Integer,
         nullable=False,
         default=0,
         doc="Total time spent on extraction (milliseconds)",
     )
-    created_at = Column(
+    created_at: Mapped[datetime] = mapped_column(
         UtcDateTime(),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
@@ -961,7 +981,7 @@ class ExtractionResult(Base):  # type: ignore[valid-type,misc]
         )
 
 
-class Batch(Base):  # type: ignore[valid-type,misc]
+class Batch(Base):
     """
     Aggregate root for a batch of pipeline runs.
 
@@ -980,34 +1000,34 @@ class Batch(Base):  # type: ignore[valid-type,misc]
 
     __tablename__ = "batches"
 
-    id = Column(String(36), primary_key=True, nullable=False)
-    status = Column(
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    status: Mapped[str] = mapped_column(
         String(20),
         nullable=False,
         default="pending",
         index=True,
         doc="Current status (pending, running, completed, failed, cancelled)",
     )
-    created_at = Column(
+    created_at: Mapped[datetime] = mapped_column(
         UtcDateTime(),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
         index=True,
         doc="UTC timestamp of batch creation",
     )
-    started_at = Column(
+    started_at: Mapped[datetime | None] = mapped_column(
         UtcDateTime(),
         nullable=True,
         index=True,
         doc="UTC timestamp when batch transitioned to RUNNING",
     )
-    completed_at = Column(
+    completed_at: Mapped[datetime | None] = mapped_column(
         UtcDateTime(),
         nullable=True,
         index=True,
         doc="UTC timestamp when batch transitioned to terminal state",
     )
-    last_updated = Column(
+    last_updated: Mapped[datetime] = mapped_column(
         UtcDateTime(),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
@@ -1027,7 +1047,7 @@ class Batch(Base):  # type: ignore[valid-type,misc]
         return f"<Batch(id={self.id}, status={self.status})>"
 
 
-class BatchRun(Base):  # type: ignore[valid-type,misc]
+class BatchRun(Base):
     """
     Abstract base class for all batch run types using joined-table inheritance.
 
@@ -1050,36 +1070,38 @@ class BatchRun(Base):  # type: ignore[valid-type,misc]
 
     __tablename__ = "batch_runs"
 
-    id = Column(String(36), primary_key=True, nullable=False)
-    batch_id = Column(
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    batch_id: Mapped[str | None] = mapped_column(
         String(36),
         ForeignKey("batches.id", ondelete="CASCADE"),
         nullable=True,
         index=True,
         doc="FK to batches.id for batch aggregation",
     )
-    created_at = Column(
+    created_at: Mapped[datetime] = mapped_column(
         UtcDateTime(),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
         index=True,
         doc="UTC timestamp of run initiation",
     )
-    created_by = Column(String(36), nullable=True, doc="Optional ID of user who initiated the run")
-    status = Column(
+    created_by: Mapped[str | None] = mapped_column(
+        String(36), nullable=True, doc="Optional ID of user who initiated the run"
+    )
+    status: Mapped[str] = mapped_column(
         String(20),
         nullable=False,
         default="pending",
         index=True,
         doc="Current status (semantics depend on run_type)",
     )
-    affected_entity_ids = Column(
+    affected_entity_ids: Mapped[Any] = mapped_column(
         JSON,
         nullable=False,
         default=list,
         doc="JSON list of entity IDs affected by this run",
     )
-    run_type = Column(
+    run_type: Mapped[str] = mapped_column(
         String(50),
         nullable=False,
         index=True,
@@ -1120,39 +1142,49 @@ class ImportRun(BatchRun):
 
     __tablename__ = "import_runs"
 
-    id = Column(
+    id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("batch_runs.id", ondelete="CASCADE"),
         primary_key=True,
         nullable=False,
     )
-    format = Column(
+    format: Mapped[str] = mapped_column(
         String(20),
         nullable=False,
         doc="Format of imported file (skos, owl, graphml, etc.)",
     )
-    source_uri = Column(Text, nullable=True, doc="Optional URI or filename of the import source")
-    source_hash = Column(String(64), nullable=False, doc="SHA256 hash of the imported bytes")
-    scope_type = Column(
+    source_uri: Mapped[str | None] = mapped_column(
+        Text, nullable=True, doc="Optional URI or filename of the import source"
+    )
+    source_hash: Mapped[str] = mapped_column(
+        String(64), nullable=False, doc="SHA256 hash of the imported bytes"
+    )
+    scope_type: Mapped[str] = mapped_column(
         String(20),
         nullable=False,
         doc="Type of scope (whole_graph, taxonomy, scheme, entity_set)",
     )
-    scope_taxonomy_id = Column(String(36), nullable=True, doc="For taxonomy scope, the taxonomy ID")
-    scope_scheme_id = Column(String(36), nullable=True, doc="For scheme scope, the scheme ID")
-    scope_include_descendants = Column(
+    scope_taxonomy_id: Mapped[str | None] = mapped_column(
+        String(36), nullable=True, doc="For taxonomy scope, the taxonomy ID"
+    )
+    scope_scheme_id: Mapped[str | None] = mapped_column(
+        String(36), nullable=True, doc="For scheme scope, the scheme ID"
+    )
+    scope_include_descendants: Mapped[bool] = mapped_column(
         Boolean,
         nullable=False,
         default=False,
         doc="For scheme scope, whether to include descendants",
     )
-    scope_entity_ids = Column(
+    scope_entity_ids: Mapped[Any | None] = mapped_column(
         JSON,
         nullable=True,
         default=list,
         doc="For entity_set scope, JSON list of entity IDs",
     )
-    resolutions = Column(JSON, nullable=False, default=list, doc="JSON list of applied resolutions")
+    resolutions: Mapped[Any] = mapped_column(
+        JSON, nullable=False, default=list, doc="JSON list of applied resolutions"
+    )
 
     __mapper_args__: Dict[str, Any] = {
         "polymorphic_identity": "import",
@@ -1185,29 +1217,35 @@ class ExtractionRun(BatchRun):
 
     __tablename__ = "extraction_runs"
 
-    id = Column(
+    id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("batch_runs.id", ondelete="CASCADE"),
         primary_key=True,
         nullable=False,
     )
-    source_document_uri = Column(
+    source_document_uri: Mapped[str | None] = mapped_column(
         Text, nullable=True, doc="Optional URI or filename of the source document"
     )
-    source_text_hash = Column(
+    source_text_hash: Mapped[str] = mapped_column(
         String(64), nullable=False, doc="SHA256 hash of source text (audit only)"
     )
-    pipeline_config_ref = Column(
+    pipeline_config_ref: Mapped[str] = mapped_column(
         String(100),
         nullable=False,
         doc="Pipeline configuration slug (e.g., 'extraction-default')",
     )
-    model = Column(String(100), nullable=False, doc="LLM model name")
-    temperature = Column(Float, nullable=False, doc="Sampling temperature (0.0–2.0)")
-    tokens_used = Column(Integer, nullable=False, doc="Total tokens consumed")
-    duration_ms = Column(Integer, nullable=False, doc="Total execution time (ms)")
-    triples_extracted = Column(Integer, nullable=False, doc="Count of triples returned by API")
-    triples_committed = Column(
+    model: Mapped[str] = mapped_column(String(100), nullable=False, doc="LLM model name")
+    temperature: Mapped[float] = mapped_column(
+        Float, nullable=False, doc="Sampling temperature (0.0–2.0)"
+    )
+    tokens_used: Mapped[int] = mapped_column(Integer, nullable=False, doc="Total tokens consumed")
+    duration_ms: Mapped[int] = mapped_column(
+        Integer, nullable=False, doc="Total execution time (ms)"
+    )
+    triples_extracted: Mapped[int] = mapped_column(
+        Integer, nullable=False, doc="Count of triples returned by API"
+    )
+    triples_committed: Mapped[int] = mapped_column(
         Integer, nullable=False, doc="Count of triples persisted after review"
     )
 
@@ -1262,82 +1300,94 @@ class PipelineRun(BatchRun):
 
     __tablename__ = "pipeline_runs"
 
-    id = Column(
+    id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("batch_runs.id", ondelete="CASCADE"),
         primary_key=True,
         nullable=False,
     )
-    pipeline_type = Column(
+    pipeline_type: Mapped[str] = mapped_column(
         String(50),
         nullable=False,
         doc="Pipeline type discriminator (individual_extraction | schema_extraction | ...)",
     )
-    implementation_id = Column(
+    implementation_id: Mapped[str] = mapped_column(
         String(100),
         nullable=False,
         doc="Reference to registered implementation",
     )
-    configuration_ref = Column(
+    configuration_ref: Mapped[str] = mapped_column(
         String(255),
         nullable=False,
         doc="Versioned configuration reference (immutable once set)",
     )
-    configuration_slug = Column(
+    configuration_slug: Mapped[str] = mapped_column(
         String(255),
         nullable=False,
         doc="Configuration slug part (immutable once set)",
     )
-    configuration_version = Column(
+    configuration_version: Mapped[int] = mapped_column(
         Integer,
         nullable=False,
         default=1,
         doc="Configuration version part (immutable once set)",
     )
-    input_summary = Column(
+    input_summary: Mapped[Any] = mapped_column(
         JSON,
         nullable=False,
         default=dict,
         doc="Input metadata (small JSON dict)",
     )
-    output_summary = Column(
+    output_summary: Mapped[Any] = mapped_column(
         JSON,
         nullable=False,
         default=dict,
         doc="Output counts and metrics (JSON dict)",
     )
-    llm_metadata = Column(
+    llm_metadata: Mapped[Any] = mapped_column(
         JSON,
         nullable=False,
         default=dict,
         doc="LLM metadata: model, tokens_used, duration_ms (JSON dict)",
     )
-    started_at = Column(
+    started_at: Mapped[datetime | None] = mapped_column(
         UtcDateTime(),
         nullable=True,
         doc="UTC timestamp when run transitioned to RUNNING status",
     )
-    failure_reason = Column(
+    failure_reason: Mapped[str | None] = mapped_column(
         Text,
         nullable=True,
         doc="String description of failure reason if status=FAILED",
     )
-    source_text = Column(
+    source_text: Mapped[str | None] = mapped_column(
         Text,
         nullable=True,
         doc="Input text the run extracted from; provenance span offsets index into it",
     )
-    input_data = Column(
+    input_data: Mapped[Any | None] = mapped_column(
         JSON(none_as_null=True),
         nullable=True,
         doc="Full run input, kept so a background worker can execute the run",
     )
-    items_done = Column(Integer, nullable=True, doc="Work items finished so far")
-    items_total = Column(Integer, nullable=True, doc="Work items the run will process")
-    stage = Column(String(100), nullable=True, doc="The stage the run last reported being in")
-    stage_done = Column(Integer, nullable=True, doc="How far through that stage the run is")
-    stage_total = Column(Integer, nullable=True, doc="What the stage counts, in all")
-    proposal_id = Column(String(36), nullable=True, doc="The change proposal the run produced")
+    items_done: Mapped[int | None] = mapped_column(
+        Integer, nullable=True, doc="Work items finished so far"
+    )
+    items_total: Mapped[int | None] = mapped_column(
+        Integer, nullable=True, doc="Work items the run will process"
+    )
+    stage: Mapped[str | None] = mapped_column(
+        String(100), nullable=True, doc="The stage the run last reported being in"
+    )
+    stage_done: Mapped[int | None] = mapped_column(
+        Integer, nullable=True, doc="How far through that stage the run is"
+    )
+    stage_total: Mapped[int | None] = mapped_column(
+        Integer, nullable=True, doc="What the stage counts, in all"
+    )
+    proposal_id: Mapped[str | None] = mapped_column(
+        String(36), nullable=True, doc="The change proposal the run produced"
+    )
 
     __mapper_args__: Dict[str, Any] = {
         "polymorphic_abstract": True,
@@ -1367,7 +1417,7 @@ class NoOpPipelineRun(PipelineRun):
 
     __tablename__ = "no_op_runs"
 
-    id = Column(
+    id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("pipeline_runs.id", ondelete="CASCADE"),
         primary_key=True,
@@ -1400,18 +1450,18 @@ class IndividualExtractionRun(PipelineRun):
 
     __tablename__ = "individual_extraction_runs"
 
-    id = Column(
+    id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("pipeline_runs.id", ondelete="CASCADE"),
         primary_key=True,
         nullable=False,
     )
-    source_text_hash = Column(
+    source_text_hash: Mapped[str] = mapped_column(
         String(64),
         nullable=False,
         doc="SHA256 hash of source text (audit only)",
     )
-    source_document_uri = Column(
+    source_document_uri: Mapped[str | None] = mapped_column(
         Text,
         nullable=True,
         doc="Optional URI or filename of the source document",
@@ -1424,7 +1474,7 @@ class IndividualExtractionRun(PipelineRun):
     def __repr__(self) -> str:
         return (
             f"<IndividualExtractionRun(id={self.id},"
-            f" hash={self.source_text_hash[:8]}, status={self.status})>"  # type: ignore[index]
+            f" hash={self.source_text_hash[:8]}, status={self.status})>"
         )
 
 
@@ -1440,7 +1490,7 @@ class SchemaExtractionRun(PipelineRun):
 
     __tablename__ = "schema_extraction_runs"
 
-    id = Column(
+    id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("pipeline_runs.id", ondelete="CASCADE"),
         primary_key=True,
@@ -1467,7 +1517,7 @@ class SchemaGroundingRun(PipelineRun):
 
     __tablename__ = "schema_node_grounding_runs"
 
-    id = Column(
+    id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("pipeline_runs.id", ondelete="CASCADE"),
         primary_key=True,
@@ -1494,7 +1544,7 @@ class SchemaDefinitionRefinementRun(PipelineRun):
 
     __tablename__ = "schema_node_definition_refinement_runs"
 
-    id = Column(
+    id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("pipeline_runs.id", ondelete="CASCADE"),
         primary_key=True,
@@ -1521,7 +1571,7 @@ class SchemaConnectionRefinementRun(PipelineRun):
 
     __tablename__ = "schema_node_connection_refinement_runs"
 
-    id = Column(
+    id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("pipeline_runs.id", ondelete="CASCADE"),
         primary_key=True,
@@ -1549,7 +1599,7 @@ class SchemaRelationshipReflectionRun(PipelineRun):
 
     __tablename__ = "schema_relationship_reflection_runs"
 
-    id = Column(
+    id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("pipeline_runs.id", ondelete="CASCADE"),
         primary_key=True,
@@ -1576,7 +1626,7 @@ class ClaimTriageRun(PipelineRun):
 
     __tablename__ = "claim_triage_runs"
 
-    id = Column(
+    id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("pipeline_runs.id", ondelete="CASCADE"),
         primary_key=True,
@@ -1603,7 +1653,7 @@ class NotesToClaimsRun(PipelineRun):
 
     __tablename__ = "notes_to_claims_runs"
 
-    id = Column(
+    id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("pipeline_runs.id", ondelete="CASCADE"),
         primary_key=True,
@@ -1645,26 +1695,28 @@ class ChangeProposalRun(BatchRun):
 
     __tablename__ = "change_proposals"
 
-    id = Column(
+    id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("batch_runs.id", ondelete="CASCADE"),
         primary_key=True,
         nullable=False,
     )
-    taxonomy_id = Column(String(36), nullable=False, index=True)
-    title = Column(String(255), nullable=False)
-    rationale = Column(Text, nullable=True)
-    source = Column(String(20), nullable=False, index=True)
-    source_detail = Column(String(255), nullable=True)
-    source_revision = Column(JSON(none_as_null=True), nullable=True)
-    landed = Column(JSON(none_as_null=True), nullable=True)
-    client_metadata = Column(JSON, nullable=False, default=dict, server_default="{}")
-    dataset_id = Column(
+    taxonomy_id: Mapped[str] = mapped_column(String(36), nullable=False, index=True)
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    rationale: Mapped[str | None] = mapped_column(Text, nullable=True)
+    source: Mapped[str] = mapped_column(String(20), nullable=False, index=True)
+    source_detail: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    source_revision: Mapped[Any | None] = mapped_column(JSON(none_as_null=True), nullable=True)
+    landed: Mapped[Any | None] = mapped_column(JSON(none_as_null=True), nullable=True)
+    client_metadata: Mapped[Any] = mapped_column(
+        JSON, nullable=False, default=dict, server_default="{}"
+    )
+    dataset_id: Mapped[str | None] = mapped_column(
         String(36),
         nullable=True,
         doc="The dataset its individual and relationship operations are in (None: no data ops)",
     )
-    review_only = Column(
+    review_only: Mapped[bool] = mapped_column(
         Boolean,
         nullable=False,
         default=False,
@@ -1680,7 +1732,7 @@ class ChangeProposalRun(BatchRun):
         return f"<ChangeProposalRun(id={self.id}, source={self.source}, status={self.status})>"
 
 
-class ProposalOperation(Base):  # type: ignore[valid-type,misc]
+class ProposalOperation(Base):
     """
     One proposed create, update, move or delete of one ontology entity, with its outcome.
 
@@ -1728,41 +1780,45 @@ class ProposalOperation(Base):  # type: ignore[valid-type,misc]
 
     __tablename__ = "proposal_operations"
 
-    id = Column(String(36), primary_key=True, nullable=False)
-    proposal_id = Column(
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    proposal_id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("change_proposals.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
-    seq = Column(Integer, nullable=False)
-    op = Column(String(10), nullable=False)
-    kind = Column(String(20), nullable=False)
-    target_id = Column(String(36), nullable=True, index=True)
-    ref = Column(String(100), nullable=True)
-    fields = Column(JSON, nullable=False, default=dict)
-    base = Column(JSON, nullable=False, default=dict)
-    rationale = Column(Text, nullable=True)
-    notes = Column(Text, nullable=True)
-    evidence = Column(JSON, nullable=False, default=list)
-    probability = Column(Float, nullable=True)
-    scope = Column(String(10), nullable=False)
-    status = Column(String(10), nullable=False, default="pending", index=True)
-    result_entity_id = Column(String(36), nullable=True)
-    reason = Column(Text, nullable=True)
-    reason_code = Column(String(20), nullable=True)
-    applied_fields = Column(JSON, nullable=True)
-    resolution = Column(JSON, nullable=True)
-    proposed_replacement_id = Column(String(101), nullable=True)
-    type_change = Column(JSON, nullable=True)
-    alternatives = Column(JSON, nullable=False, default=list, server_default="[]")
-    added_by_reviewer = Column(Boolean, nullable=False, default=False, server_default=text("0"))
-    amended_at = Column(
+    seq: Mapped[int] = mapped_column(Integer, nullable=False)
+    op: Mapped[str] = mapped_column(String(10), nullable=False)
+    kind: Mapped[str] = mapped_column(String(20), nullable=False)
+    target_id: Mapped[str | None] = mapped_column(String(36), nullable=True, index=True)
+    ref: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    fields: Mapped[Any] = mapped_column(JSON, nullable=False, default=dict)
+    base: Mapped[Any] = mapped_column(JSON, nullable=False, default=dict)
+    rationale: Mapped[str | None] = mapped_column(Text, nullable=True)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    evidence: Mapped[Any] = mapped_column(JSON, nullable=False, default=list)
+    probability: Mapped[float | None] = mapped_column(Float, nullable=True)
+    scope: Mapped[str] = mapped_column(String(10), nullable=False)
+    status: Mapped[str] = mapped_column(String(10), nullable=False, default="pending", index=True)
+    result_entity_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    reason: Mapped[str | None] = mapped_column(Text, nullable=True)
+    reason_code: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    applied_fields: Mapped[Any | None] = mapped_column(JSON, nullable=True)
+    resolution: Mapped[Any | None] = mapped_column(JSON, nullable=True)
+    proposed_replacement_id: Mapped[str | None] = mapped_column(String(101), nullable=True)
+    type_change: Mapped[Any | None] = mapped_column(JSON, nullable=True)
+    alternatives: Mapped[Any] = mapped_column(
+        JSON, nullable=False, default=list, server_default="[]"
+    )
+    added_by_reviewer: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=text("0")
+    )
+    amended_at: Mapped[datetime | None] = mapped_column(
         UtcDateTime,
         nullable=True,
         doc="When its proposer last amended it, or added it to the stored proposal (#1624)",
     )
-    amendments = Column(
+    amendments: Mapped[Any] = mapped_column(
         JSON,
         nullable=False,
         default=list,
@@ -1770,7 +1826,7 @@ class ProposalOperation(Base):  # type: ignore[valid-type,misc]
         doc="Its earlier versions, oldest first: {fields, base, rationale, probability,"
         " evidence, amended_at} (#1624)",
     )
-    text_edits = Column(
+    text_edits: Mapped[Any] = mapped_column(
         JSON,
         nullable=False,
         default=dict,
@@ -1778,7 +1834,7 @@ class ProposalOperation(Base):  # type: ignore[valid-type,misc]
         doc="An update's anchored edits by field ({field: [edit, ...]}); fields holds the"
         " text they resolved to (#1630)",
     )
-    split_from = Column(String(36), nullable=True)
+    split_from: Mapped[str | None] = mapped_column(String(36), nullable=True)
 
     __table_args__ = (UniqueConstraint("proposal_id", "seq", name="uq_proposal_operation_seq"),)
 
@@ -1786,7 +1842,7 @@ class ProposalOperation(Base):  # type: ignore[valid-type,misc]
         return f"<ProposalOperation(proposal={self.proposal_id}, seq={self.seq}, op={self.op})>"
 
 
-class ProposalLinkRecord(Base):  # type: ignore[valid-type,misc]
+class ProposalLinkRecord(Base):
     """
     A link between two change proposals (#1624): the one model for a
     withdrawn proposal and the one that supersedes it, and for a reversal
@@ -1803,19 +1859,19 @@ class ProposalLinkRecord(Base):  # type: ignore[valid-type,misc]
 
     __tablename__ = "proposal_links"
 
-    id = Column(String(36), primary_key=True, nullable=False)
-    source_proposal_id = Column(
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    source_proposal_id: Mapped[str] = mapped_column(
         String(36), ForeignKey("change_proposals.id", ondelete="CASCADE"), nullable=False
     )
-    kind = Column(String(20), nullable=False)
-    target_proposal_id = Column(
+    kind: Mapped[str] = mapped_column(String(20), nullable=False)
+    target_proposal_id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("change_proposals.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
-    created_at = Column(UtcDateTime, nullable=False)
-    note = Column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime, nullable=False)
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     __table_args__ = (
         UniqueConstraint(
@@ -1827,7 +1883,7 @@ class ProposalLinkRecord(Base):  # type: ignore[valid-type,misc]
     )
 
 
-class ProposalDecisionRecord(Base):  # type: ignore[valid-type,misc]
+class ProposalDecisionRecord(Base):
     """
     Gold: one reviewer or policy decision on a proposal operation.
 
@@ -1859,47 +1915,49 @@ class ProposalDecisionRecord(Base):  # type: ignore[valid-type,misc]
 
     __tablename__ = "proposal_decisions"
 
-    id = Column(String(36), primary_key=True, nullable=False)
-    operation_id = Column(
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    operation_id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("proposal_operations.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
-    proposal_id = Column(
+    proposal_id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("change_proposals.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
-    taxonomy_id = Column(String(36), nullable=False, index=True)
-    seq = Column(Integer, nullable=False)
-    kind = Column(String(20), nullable=False)
-    op = Column(String(10), nullable=False)
-    decision = Column(String(20), nullable=False, index=True)
-    decided_at = Column(UtcDateTime(), nullable=False, index=True)
-    decided_by = Column(String(50), nullable=False, index=True)
-    proposed = Column(JSON, nullable=False, default=dict)
-    applied_fields = Column(JSON, nullable=True)
-    result_entity_id = Column(String(36), nullable=True)
-    reason = Column(Text, nullable=True)
-    reason_code = Column(String(20), nullable=True)
-    review_ms = Column(Integer, nullable=True)
-    resolution = Column(JSON, nullable=True)
-    chosen_alternative = Column(JSON, nullable=True)
-    probability = Column(Float, nullable=True)
-    model = Column(String(100), nullable=True)
-    superseded_at = Column(UtcDateTime(), nullable=True)
-    superseded_by = Column(String(50), nullable=True)
-    added = Column(Boolean, nullable=False, default=False, server_default=text("0"))
-    annotations = Column(JSON, nullable=True)
-    comparison = Column(JSON, nullable=True)
+    taxonomy_id: Mapped[str] = mapped_column(String(36), nullable=False, index=True)
+    seq: Mapped[int] = mapped_column(Integer, nullable=False)
+    kind: Mapped[str] = mapped_column(String(20), nullable=False)
+    op: Mapped[str] = mapped_column(String(10), nullable=False)
+    decision: Mapped[str] = mapped_column(String(20), nullable=False, index=True)
+    decided_at: Mapped[datetime] = mapped_column(UtcDateTime(), nullable=False, index=True)
+    decided_by: Mapped[str] = mapped_column(String(50), nullable=False, index=True)
+    proposed: Mapped[Any] = mapped_column(JSON, nullable=False, default=dict)
+    applied_fields: Mapped[Any | None] = mapped_column(JSON, nullable=True)
+    result_entity_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    reason: Mapped[str | None] = mapped_column(Text, nullable=True)
+    reason_code: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    review_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    resolution: Mapped[Any | None] = mapped_column(JSON, nullable=True)
+    chosen_alternative: Mapped[Any | None] = mapped_column(JSON, nullable=True)
+    probability: Mapped[float | None] = mapped_column(Float, nullable=True)
+    model: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    superseded_at: Mapped[datetime | None] = mapped_column(UtcDateTime(), nullable=True)
+    superseded_by: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    added: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=text("0")
+    )
+    annotations: Mapped[Any | None] = mapped_column(JSON, nullable=True)
+    comparison: Mapped[Any | None] = mapped_column(JSON, nullable=True)
 
     def __repr__(self) -> str:
         return f"<ProposalDecisionRecord(operation={self.operation_id}, decision={self.decision})>"
 
 
-class EntitySourceRecord(Base):  # type: ignore[valid-type,misc]
+class EntitySourceRecord(Base):
     """
     Provenance: one source passage behind one entity, written when a proposal
     operation whose evidence locates it applied.
@@ -1921,28 +1979,30 @@ class EntitySourceRecord(Base):  # type: ignore[valid-type,misc]
 
     __tablename__ = "entity_sources"
 
-    id = Column(String(36), primary_key=True, nullable=False)
-    entity_id = Column(String(36), nullable=False, index=True)
-    entity_kind = Column(String(20), nullable=False)
-    source_id = Column(String(36), nullable=False, index=True)
-    proposal_id = Column(
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    entity_id: Mapped[str] = mapped_column(String(36), nullable=False, index=True)
+    entity_kind: Mapped[str] = mapped_column(String(20), nullable=False)
+    source_id: Mapped[str] = mapped_column(String(36), nullable=False, index=True)
+    proposal_id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("change_proposals.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
-    op_seq = Column(Integer, nullable=False)
-    page = Column(Integer, nullable=True)
-    start = Column(Integer, nullable=False)
-    end = Column(Integer, nullable=False)
-    quote = Column(Text, nullable=True)
-    created_at = Column(UtcDateTime(), nullable=False, default=lambda: datetime.now(timezone.utc))
+    op_seq: Mapped[int] = mapped_column(Integer, nullable=False)
+    page: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    start: Mapped[int] = mapped_column(Integer, nullable=False)
+    end: Mapped[int] = mapped_column(Integer, nullable=False)
+    quote: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        UtcDateTime(), nullable=False, default=lambda: datetime.now(timezone.utc)
+    )
 
     def __repr__(self) -> str:
         return f"<EntitySourceRecord(entity={self.entity_id}, source={self.source_id})>"
 
 
-class ClaimRecord(Base):  # type: ignore[valid-type,misc]
+class ClaimRecord(Base):
     """
     One atomic claim about a taxonomy, split from a reviewer's or maintainer's note.
 
@@ -1965,29 +2025,29 @@ class ClaimRecord(Base):  # type: ignore[valid-type,misc]
 
     __tablename__ = "claims"
 
-    id = Column(String(36), primary_key=True, nullable=False)
-    taxonomy_id = Column(
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    taxonomy_id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
-    key = Column(String(255), nullable=False)
-    note_ref = Column(String(255), nullable=False, index=True)
-    note_source = Column(String(20), nullable=False)
-    note_text = Column(Text, nullable=True)
-    subject_id = Column(String(36), nullable=True, index=True)
-    text = Column(Text, nullable=False)
-    category_hint = Column(String(100), nullable=True)
-    affected_ids = Column(JSON, nullable=False, default=list)
-    unresolved_refs = Column(JSON, nullable=False, default=list)
-    proposed_change = Column(Text, nullable=True)
-    source_run_id = Column(String(36), nullable=True)
+    key: Mapped[str] = mapped_column(String(255), nullable=False)
+    note_ref: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
+    note_source: Mapped[str] = mapped_column(String(20), nullable=False)
+    note_text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    subject_id: Mapped[str | None] = mapped_column(String(36), nullable=True, index=True)
+    text: Mapped[str] = mapped_column(Text, nullable=False)
+    category_hint: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    affected_ids: Mapped[Any] = mapped_column(JSON, nullable=False, default=list)
+    unresolved_refs: Mapped[Any] = mapped_column(JSON, nullable=False, default=list)
+    proposed_change: Mapped[str | None] = mapped_column(Text, nullable=True)
+    source_run_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
     # none_as_null: an untriaged claim stores SQL NULL, not JSON 'null', so it filters
-    triage = Column(JSON(none_as_null=True), nullable=True)
-    verdict = Column(JSON(none_as_null=True), nullable=True)
-    created_at = Column(UtcDateTime(), nullable=False)
-    updated_at = Column(UtcDateTime(), nullable=False)
+    triage: Mapped[Any | None] = mapped_column(JSON(none_as_null=True), nullable=True)
+    verdict: Mapped[Any | None] = mapped_column(JSON(none_as_null=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime(), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(UtcDateTime(), nullable=False)
 
     __table_args__ = (UniqueConstraint("taxonomy_id", "key", name="uq_claim_taxonomy_key"),)
 
@@ -1995,7 +2055,7 @@ class ClaimRecord(Base):  # type: ignore[valid-type,misc]
         return f"<ClaimRecord(taxonomy={self.taxonomy_id}, key={self.key})>"
 
 
-class SourceRecord(Base):  # type: ignore[valid-type,misc]
+class SourceRecord(Base):
     """
     A file, web page or text that extraction reads (#1551).
 
@@ -2019,35 +2079,35 @@ class SourceRecord(Base):  # type: ignore[valid-type,misc]
 
     __tablename__ = "sources"
 
-    id = Column(String(36), primary_key=True, nullable=False)
-    taxonomy_id = Column(
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    taxonomy_id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
-    dataset_id = Column(
+    dataset_id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("datasets.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
-    kind = Column(String(20), nullable=False)
-    title = Column(String(500), nullable=False)
-    origin = Column(Text, nullable=True)
-    content_type = Column(String(255), nullable=True)
-    bytes = Column(Integer, nullable=False, default=0)
-    pages = Column(Integer, nullable=False, default=0)
-    chars = Column(Integer, nullable=False, default=0)
-    text = Column(Text, nullable=False, default="")
-    page_starts = Column(JSON, nullable=False, default=list)
-    headings = Column(JSON, nullable=False, default=list)
-    status = Column(String(20), nullable=False)
-    failure = Column(String(30), nullable=True)
-    failure_detail = Column(Text, nullable=True)
-    created_at = Column(UtcDateTime(), nullable=False)
-    updated_at = Column(UtcDateTime(), nullable=False)
-    removed_at = Column(UtcDateTime(), nullable=True)
+    kind: Mapped[str] = mapped_column(String(20), nullable=False)
+    title: Mapped[str] = mapped_column(String(500), nullable=False)
+    origin: Mapped[str | None] = mapped_column(Text, nullable=True)
+    content_type: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    bytes: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    pages: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    chars: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    text: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    page_starts: Mapped[Any] = mapped_column(JSON, nullable=False, default=list)
+    headings: Mapped[Any] = mapped_column(JSON, nullable=False, default=list)
+    status: Mapped[str] = mapped_column(String(20), nullable=False)
+    failure: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    failure_detail: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime(), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(UtcDateTime(), nullable=False)
+    removed_at: Mapped[datetime | None] = mapped_column(UtcDateTime(), nullable=True)
 
     __table_args__ = (
         CheckConstraint(
@@ -2060,7 +2120,7 @@ class SourceRecord(Base):  # type: ignore[valid-type,misc]
         return f"<SourceRecord(id={self.id}, kind={self.kind}, status={self.status})>"
 
 
-class ApprovalPolicyRecord(Base):  # type: ignore[valid-type,misc]
+class ApprovalPolicyRecord(Base):
     """
     A taxonomy's approval policy: which proposed operations may apply on their own.
 
@@ -2072,14 +2132,14 @@ class ApprovalPolicyRecord(Base):  # type: ignore[valid-type,misc]
 
     __tablename__ = "approval_policies"
 
-    taxonomy_id = Column(
+    taxonomy_id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="CASCADE"),
         primary_key=True,
         nullable=False,
     )
-    rules = Column(JSON, nullable=False, default=dict)
-    updated_at = Column(
+    rules: Mapped[Any] = mapped_column(JSON, nullable=False, default=dict)
+    updated_at: Mapped[datetime] = mapped_column(
         UtcDateTime(),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
@@ -2090,7 +2150,7 @@ class ApprovalPolicyRecord(Base):  # type: ignore[valid-type,misc]
         return f"<ApprovalPolicyRecord(taxonomy={self.taxonomy_id})>"
 
 
-class GroundingWorkflow(Base):  # type: ignore[valid-type,misc]
+class GroundingWorkflow(Base):
     """
     Configuration record for a grounding workflow.
 
@@ -2112,39 +2172,39 @@ class GroundingWorkflow(Base):  # type: ignore[valid-type,misc]
 
     __tablename__ = "grounding_workflows"
 
-    id = Column(String(36), primary_key=True, nullable=False)
-    title = Column(String(255), nullable=False, index=True)
-    description = Column(Text, nullable=True)
-    source = Column(String(255), nullable=False)
-    class_scope = Column(
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    title: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    source: Mapped[str] = mapped_column(String(255), nullable=False)
+    class_scope: Mapped[Any] = mapped_column(
         JSON,
         nullable=False,
         default=list,
         doc="JSON list of class IDs or names to scope enrichment",
     )
-    status = Column(
+    status: Mapped[str] = mapped_column(
         String(20),
         nullable=False,
         default="inactive",
         index=True,
         doc="Workflow status: active, inactive, error",
     )
-    last_run = Column(
+    last_run: Mapped[datetime | None] = mapped_column(
         UtcDateTime(),
         nullable=True,
         doc="UTC timestamp of most recent run",
     )
-    last_run_record_count = Column(
+    last_run_record_count: Mapped[int | None] = mapped_column(
         Integer,
         nullable=True,
         doc="Record count from most recent run",
     )
-    created_at = Column(
+    created_at: Mapped[datetime] = mapped_column(
         UtcDateTime(),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
     )
-    updated_at = Column(
+    updated_at: Mapped[datetime] = mapped_column(
         UtcDateTime(),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
@@ -2162,7 +2222,7 @@ class GroundingWorkflow(Base):  # type: ignore[valid-type,misc]
         return f"<GroundingWorkflow(id={self.id}, title={self.title}," f" status={self.status})>"
 
 
-class WorkflowRun(Base):  # type: ignore[valid-type,misc]
+class WorkflowRun(Base):
     """
     Record of a single execution of a grounding workflow.
 
@@ -2177,35 +2237,35 @@ class WorkflowRun(Base):  # type: ignore[valid-type,misc]
 
     __tablename__ = "workflow_runs"
 
-    id = Column(String(36), primary_key=True, nullable=False)
-    workflow_id = Column(
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    workflow_id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("grounding_workflows.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
         doc="Parent grounding workflow",
     )
-    status = Column(
+    status: Mapped[str] = mapped_column(
         String(20),
         nullable=False,
         default="running",
         index=True,
         doc="Run status: running, success, failed",
     )
-    record_count = Column(
+    record_count: Mapped[int] = mapped_column(
         Integer,
         nullable=False,
         default=0,
         doc="Number of records processed",
     )
-    timestamp = Column(
+    timestamp: Mapped[datetime] = mapped_column(
         UtcDateTime(),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
         index=True,
         doc="UTC timestamp when the run was initiated",
     )
-    error_message = Column(Text, nullable=True)
+    error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     __table_args__ = (
         CheckConstraint(
@@ -2220,7 +2280,7 @@ class WorkflowRun(Base):  # type: ignore[valid-type,misc]
         )
 
 
-class Dataset(Base):  # type: ignore[valid-type,misc]
+class Dataset(Base):
     """
     A named body of data (individuals and their relationships) over one taxonomy's schema.
 
@@ -2241,29 +2301,31 @@ class Dataset(Base):  # type: ignore[valid-type,misc]
 
     __tablename__ = "datasets"
 
-    id = Column(String(36), primary_key=True, nullable=False)
-    taxonomy_id = Column(
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    taxonomy_id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
         doc="Taxonomy whose schema the dataset's data uses",
     )
-    identifier = Column(String(255), nullable=False, doc="Slug, unique within the taxonomy")
-    title = Column(String(255), nullable=False)
-    yields_to_schema = Column(
+    identifier: Mapped[str] = mapped_column(
+        String(255), nullable=False, doc="Slug, unique within the taxonomy"
+    )
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    yields_to_schema: Mapped[bool] = mapped_column(
         Boolean,
         nullable=False,
         default=False,
         server_default=text("0"),
         doc="Schema operations never block on this dataset's data",
     )
-    created_at = Column(
+    created_at: Mapped[datetime] = mapped_column(
         UtcDateTime(),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
     )
-    last_modified = Column(
+    last_modified: Mapped[datetime] = mapped_column(
         UtcDateTime(),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
@@ -2278,7 +2340,7 @@ class Dataset(Base):  # type: ignore[valid-type,misc]
         return f"<Dataset(id={self.id}, identifier={self.identifier})>"
 
 
-class MappingRecord(Base):  # type: ignore[valid-type,misc]
+class MappingRecord(Base):
     """
     A mapping from one taxonomy to another (domain.mapping.entities.Mapping).
 
@@ -2287,25 +2349,29 @@ class MappingRecord(Base):  # type: ignore[valid-type,misc]
 
     __tablename__ = "mappings"
 
-    id = Column(String(36), primary_key=True, nullable=False)
-    source_taxonomy_id = Column(
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    source_taxonomy_id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
-    target_taxonomy_id = Column(
+    target_taxonomy_id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("ontology_entities.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
-    identifier = Column(String(255), nullable=False, doc="Slug, unique on the source taxonomy")
-    title = Column(String(255), nullable=False)
-    description = Column(Text, nullable=True)
-    settings = Column(JSON, nullable=False, default=dict)
-    created_at = Column(UtcDateTime(), nullable=False, default=lambda: datetime.now(timezone.utc))
-    last_modified = Column(
+    identifier: Mapped[str] = mapped_column(
+        String(255), nullable=False, doc="Slug, unique on the source taxonomy"
+    )
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    settings: Mapped[Any] = mapped_column(JSON, nullable=False, default=dict)
+    created_at: Mapped[datetime] = mapped_column(
+        UtcDateTime(), nullable=False, default=lambda: datetime.now(timezone.utc)
+    )
+    last_modified: Mapped[datetime] = mapped_column(
         UtcDateTime(),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
@@ -2323,26 +2389,34 @@ class MappingRecord(Base):  # type: ignore[valid-type,misc]
         return f"<MappingRecord(id={self.id}, identifier={self.identifier})>"
 
 
-class MappingRuleRecord(Base):  # type: ignore[valid-type,misc]
+class MappingRuleRecord(Base):
     """One rule of a mapping (domain.mapping.entities.MappingRule)."""
 
     __tablename__ = "mapping_rules"
 
-    id = Column(String(36), primary_key=True, nullable=False)
-    mapping_id = Column(
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    mapping_id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("mappings.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
-    kind = Column(String(20), nullable=False)
-    position = Column(Integer, nullable=False, doc="Order among the mapping's rules of its kind")
-    identifier = Column(String(255), nullable=True, doc="Optional name, unique in the mapping")
-    params = Column(JSON, nullable=False, default=dict)
-    description = Column(Text, nullable=True)
-    curation = Column(JSON(none_as_null=True), nullable=True, doc="SSSOM-style curation fields")
-    created_at = Column(UtcDateTime(), nullable=False, default=lambda: datetime.now(timezone.utc))
-    last_modified = Column(
+    kind: Mapped[str] = mapped_column(String(20), nullable=False)
+    position: Mapped[int] = mapped_column(
+        Integer, nullable=False, doc="Order among the mapping's rules of its kind"
+    )
+    identifier: Mapped[str | None] = mapped_column(
+        String(255), nullable=True, doc="Optional name, unique in the mapping"
+    )
+    params: Mapped[Any] = mapped_column(JSON, nullable=False, default=dict)
+    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    curation: Mapped[Any | None] = mapped_column(
+        JSON(none_as_null=True), nullable=True, doc="SSSOM-style curation fields"
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        UtcDateTime(), nullable=False, default=lambda: datetime.now(timezone.utc)
+    )
+    last_modified: Mapped[datetime] = mapped_column(
         UtcDateTime(),
         nullable=False,
         default=lambda: datetime.now(timezone.utc),
@@ -2362,7 +2436,7 @@ class MappingRuleRecord(Base):  # type: ignore[valid-type,misc]
         return f"<MappingRuleRecord(id={self.id}, kind={self.kind}, position={self.position})>"
 
 
-class MappingRuleRefRecord(Base):  # type: ignore[valid-type,misc]
+class MappingRuleRefRecord(Base):
     """
     One entity a mapping rule (or a mapping's settings, rule_id NULL) names,
     kept so the rules using an entity are a lookup. Rewritten whenever its rule
@@ -2372,24 +2446,26 @@ class MappingRuleRefRecord(Base):  # type: ignore[valid-type,misc]
 
     __tablename__ = "mapping_rule_refs"
 
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    mapping_id = Column(
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    mapping_id: Mapped[str] = mapped_column(
         String(36),
         ForeignKey("mappings.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
-    rule_id = Column(
+    rule_id: Mapped[str | None] = mapped_column(
         String(36),
         ForeignKey("mapping_rules.id", ondelete="CASCADE"),
         nullable=True,
         index=True,
     )
-    side = Column(String(10), nullable=False)
-    entity_kind = Column(String(20), nullable=False)
-    entity_id = Column(String(36), nullable=False, index=True)
-    role = Column(String(100), nullable=False, doc="Where in the rule it appears")
-    guard_values = Column(
+    side: Mapped[str] = mapped_column(String(10), nullable=False)
+    entity_kind: Mapped[str] = mapped_column(String(20), nullable=False)
+    entity_id: Mapped[str] = mapped_column(String(36), nullable=False, index=True)
+    role: Mapped[str] = mapped_column(
+        String(100), nullable=False, doc="Where in the rule it appears"
+    )
+    guard_values: Mapped[Any | None] = mapped_column(
         JSON(none_as_null=True), nullable=True, doc="A guard's values on this attribute"
     )
 
