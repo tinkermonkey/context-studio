@@ -1,0 +1,171 @@
+- type: add
+  elementId: technology.technologyprocess.build-desktop-payload
+  layerName: technology
+  after:
+    id: d7ffd1c8-9143-4c87-b19f-9e07fac63dd0
+    path: technology.technologyprocess.build-desktop-payload
+    spec_node_id: technology.technologyprocess
+    type: technologyprocess
+    layer_id: technology
+    name: Build Desktop Payload
+    description: "app/build_payload.sh: unpacks the pinned python-build-standalone interpreter (digest checked), installs requirements-runtime.txt into it, copies the server's runtime code, builds the same-origin UI (npm run build:desktop), downloads the embedding model to a plain folder, strips what the app never runs and compiles bytecode. Apple silicon macOS only."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: app/build_payload.sh
+    metadata:
+      created_at: 2026-12-01T21:45:29.056Z
+      updated_at: 2026-12-01T21:45:29.056Z
+      version: 1
+  timestamp: 2026-12-01T21:45:29.069Z
+  sequenceNumber: 0
+- type: add
+  elementId: technology.artifact.desktop-runtime-payload
+  layerName: technology
+  after:
+    id: 7e4c3d40-5db6-4409-8400-f2d7e1a458ea
+    path: technology.artifact.desktop-runtime-payload
+    spec_node_id: technology.artifact
+    type: artifact
+    layer_id: technology
+    name: Desktop Runtime Payload
+    description: "app/payload/ (git-ignored): python/, server/, ui/ and model/, about 1.6 GB, which the desktop shell bundles as a Tauri resource and starts with python -I -B server/desktop_entry.py --ui-dir ui --model-dir model. Built by app/build_payload.sh; app/check_payload.py runs it as the shell does."
+    attributes:
+      artifactType: archive
+    source_reference:
+      provenance: manual
+      locations:
+        - file: app/check_payload.py
+    metadata:
+      created_at: 2026-12-01T21:45:29.056Z
+      updated_at: 2026-12-01T21:45:29.056Z
+      version: 1
+  timestamp: 2026-12-01T21:45:29.069Z
+  sequenceNumber: 1
+- type: add
+  elementId: technology.artifact.runtime-requirements
+  layerName: technology
+  after:
+    id: f769f4ab-41e3-4b11-9b85-d090cefa5d1f
+    path: technology.artifact.runtime-requirements
+    spec_node_id: technology.artifact
+    type: artifact
+    layer_id: technology
+    name: Runtime Requirements
+    description: "local-server/requirements-runtime.txt: requirements.txt without the benchmark-only packages (arxiv, datasets, langgraph) and the mypy extra; tests/unit/test_requirements_runtime.py keeps it in step."
+    attributes:
+      artifactType: configuration
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/requirements-runtime.txt
+    metadata:
+      created_at: 2026-12-01T21:45:29.056Z
+      updated_at: 2026-12-01T21:45:29.056Z
+      version: 1
+  timestamp: 2026-12-01T21:45:29.069Z
+  sequenceNumber: 2
+- type: add
+  elementId: motivation.requirement.desktop-app-bundles-its-own-runtime
+  layerName: motivation
+  after:
+    id: bf089010-8126-47a5-a2aa-a3ecf60ef90c
+    path: motivation.requirement.desktop-app-bundles-its-own-runtime
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Desktop App Bundles Its Own Runtime
+    description: The desktop app carries its own Python, server, UI and embedding model, so a user installs no Python, packages or model; the bundled server starts offline from them and a build of the payload is checked by running it (#1722).
+    attributes:
+      requirementType: non-functional
+      priority: high
+    source_reference:
+      provenance: manual
+      locations:
+        - file: app/README.md
+    metadata:
+      created_at: 2026-12-01T21:45:29.056Z
+      updated_at: 2026-12-01T21:45:29.056Z
+      version: 1
+  timestamp: 2026-12-01T21:45:29.069Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: technology.technologyprocess.build-desktop-payload::accesses::technology.artifact.desktop-runtime-payload
+  layerName: technology
+  after:
+    source: technology.technologyprocess.build-desktop-payload
+    target: technology.artifact.desktop-runtime-payload
+    predicate: accesses
+    layer: technology
+    category: structural
+  timestamp: 2026-12-01T21:45:29.069Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: technology.technologyprocess.build-desktop-payload::accesses::technology.artifact.runtime-requirements
+  layerName: technology
+  after:
+    source: technology.technologyprocess.build-desktop-payload
+    target: technology.artifact.runtime-requirements
+    predicate: accesses
+    layer: technology
+    category: structural
+  timestamp: 2026-12-01T21:45:29.069Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: technology.artifact.desktop-runtime-payload::depends-on::technology.artifact.runtime-requirements
+  layerName: technology
+  after:
+    source: technology.artifact.desktop-runtime-payload
+    target: technology.artifact.runtime-requirements
+    predicate: depends-on
+    layer: technology
+    category: structural
+  timestamp: 2026-12-01T21:45:29.069Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: motivation.requirement.desktop-app-bundles-its-own-runtime::realizes::motivation.goal.packaged-desktop-application
+  layerName: motivation
+  after:
+    source: motivation.requirement.desktop-app-bundles-its-own-runtime
+    target: motivation.goal.packaged-desktop-application
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-01T21:45:29.069Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: technology.technologyprocess.build-desktop-payload::satisfies::motivation.requirement.desktop-app-bundles-its-own-runtime
+  layerName: technology
+  after:
+    source: technology.technologyprocess.build-desktop-payload
+    target: motivation.requirement.desktop-app-bundles-its-own-runtime
+    predicate: satisfies
+    layer: technology
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-01T21:45:29.069Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: technology.artifact.desktop-runtime-payload::satisfies::motivation.requirement.desktop-app-bundles-its-own-runtime
+  layerName: technology
+  after:
+    source: technology.artifact.desktop-runtime-payload
+    target: motivation.requirement.desktop-app-bundles-its-own-runtime
+    predicate: satisfies
+    layer: technology
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-01T21:45:29.069Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: product.feature.installable-desktop-app::satisfies::motivation.requirement.desktop-app-bundles-its-own-runtime
+  layerName: product
+  after:
+    source: product.feature.installable-desktop-app
+    target: motivation.requirement.desktop-app-bundles-its-own-runtime
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-01T21:45:29.069Z
+  sequenceNumber: 10

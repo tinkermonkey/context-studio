@@ -666,3 +666,22 @@ motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id:
     created_at: 2026-12-01T14:41:08.706Z
     updated_at: 2026-12-01T14:41:08.706Z
     version: 1
+motivation.requirement.desktop-app-bundles-its-own-runtime:
+  id: bf089010-8126-47a5-a2aa-a3ecf60ef90c
+  path: motivation.requirement.desktop-app-bundles-its-own-runtime
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Desktop App Bundles Its Own Runtime
+  description: The desktop app carries its own Python, server, UI and embedding model, so a user installs no Python, packages or model; the bundled server starts offline from them and a build of the payload is checked by running it (#1722).
+  attributes:
+    requirementType: non-functional
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: app/README.md
+  metadata:
+    created_at: 2026-12-01T21:45:29.056Z
+    updated_at: 2026-12-01T21:45:29.056Z
+    version: 1

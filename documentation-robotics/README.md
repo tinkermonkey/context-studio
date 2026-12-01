@@ -4,10 +4,10 @@
 
 | Metric              | Value                    |
 | ------------------- | ------------------------ |
-| Total Elements      | 1443                     |
-| Total Relationships | 3184                     |
+| Total Elements      | 1447                     |
+| Total Relationships | 3191                     |
 | Populated Layers    | 13                       |
-| Last Updated        | 2026-12-01T21:26:34.394Z |
+| Last Updated        | 2026-12-01T21:57:21.965Z |
 | CLI Version         | 0.9.0                    |
 | Spec Version        | 0.15.0                   |
 
@@ -57,12 +57,12 @@ Each layer is independently managed but interconnected, allowing elements in hig
 
 | Layer       | Elements | Report                                                                     |
 | ----------- | -------- | -------------------------------------------------------------------------- |
-| Motivation  | 82       | [01-motivation-layer-report.md](./reports/01-motivation-layer-report.md)   |
+| Motivation  | 83       | [01-motivation-layer-report.md](./reports/01-motivation-layer-report.md)   |
 | Business    | 37       | [02-business-layer-report.md](./reports/02-business-layer-report.md)       |
 | Product     | 69       | [03-product-layer-report.md](./reports/03-product-layer-report.md)         |
 | Security    | 32       | [04-security-layer-report.md](./reports/04-security-layer-report.md)       |
 | Application | 204      | [05-application-layer-report.md](./reports/05-application-layer-report.md) |
-| Technology  | 43       | [06-technology-layer-report.md](./reports/06-technology-layer-report.md)   |
+| Technology  | 46       | [06-technology-layer-report.md](./reports/06-technology-layer-report.md)   |
 | API         | 490      | [07-api-layer-report.md](./reports/07-api-layer-report.md)                 |
 | Data Model  | 57       | [08-data-model-layer-report.md](./reports/08-data-model-layer-report.md)   |
 | Data Store  | 63       | [09-data-store-layer-report.md](./reports/09-data-store-layer-report.md)   |
@@ -73,4 +73,4 @@ Each layer is independently managed but interconnected, allowing elements in hig
 
 ---
 
-Generated: 2026-12-01T21:26:34.407Z | Model Version: 0.1.0
+Generated: 2026-12-01T21:57:21.976Z | Model Version: 0.1.0

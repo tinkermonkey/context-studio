@@ -18,9 +18,9 @@ Product features, capabilities, personas, and milestones.
 | ------------------------- | ----- |
 | Elements                  | 69    |
 | Intra-Layer Relationships | 123   |
-| Inter-Layer Relationships | 354   |
+| Inter-Layer Relationships | 355   |
 | Inbound Relationships     | 270   |
-| Outbound Relationships    | 84    |
+| Outbound Relationships    | 85    |
 
 **Cross-Layer References**:
 
@@ -337,6 +337,7 @@ flowchart TB
 | `product.feature.delivers.motivation.value`                          | `product.feature.extraction-pre-review`                             | `motivation.value.reviewer-time-goes-to-judgment-calls`                                      | `motivation` | `delivers`   | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.extraction-pre-review`                             | `motivation.requirement.pre-review-is-adopted-only-by-a-rule-set-in-advance`                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.gold-mode`                                         | `motivation.requirement.proposals-record-their-pipeline-and-version`                         | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                   | `product.feature.installable-desktop-app`                           | `motivation.requirement.desktop-app-bundles-its-own-runtime`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.mcp-integration-settings`                          | `motivation.requirement.mcp-requires-a-bearer-token-on-loopback`                             | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.delivers.motivation.value`                          | `product.feature.owl-skos-and-graph-ml-import-and-export`           | `motivation.value.knowledge-reusability`                                                     | `motivation` | `delivers`   | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.pipeline-run-wizard`                               | `motivation.requirement.one-way-to-select-a-pipeline`                                        | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -936,10 +937,11 @@ A Tauri desktop build of Context Studio that starts the local server and opens t
 
 #### Relationships
 
-| Type        | Related Element                                            | Predicate  | Direction |
-| ----------- | ---------------------------------------------------------- | ---------- | --------- |
-| intra-layer | `product.softwarecapability.desktop-application-packaging` | `realizes` | outbound  |
-| intra-layer | `product.persona.ontology-curator`                         | `serves`   | outbound  |
+| Type        | Related Element                                              | Predicate   | Direction |
+| ----------- | ------------------------------------------------------------ | ----------- | --------- |
+| inter-layer | `motivation.requirement.desktop-app-bundles-its-own-runtime` | `satisfies` | outbound  |
+| intra-layer | `product.softwarecapability.desktop-application-packaging`   | `realizes`  | outbound  |
+| intra-layer | `product.persona.ontology-curator`                           | `serves`    | outbound  |
 
 ### MCP Integration Settings {#mcp-integration-settings}
 
@@ -2440,4 +2442,4 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 ---
 
-Generated: 2026-12-01T21:26:34.407Z | Model Version: 0.1.0
+Generated: 2026-12-01T21:57:21.976Z | Model Version: 0.1.0
