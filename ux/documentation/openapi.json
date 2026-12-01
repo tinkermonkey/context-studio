@@ -6662,7 +6662,7 @@
           "interchange"
         ],
         "summary": "Export Bundle",
-        "description": "Export one taxonomy as a Context Studio bundle (v1).\n\nLoading the returned bundle back into this workspace changes nothing.\nSee domain/interchange/bundle.py for the format.\n\nRaises:\n    HTTPException: 404 if the taxonomy or dataset does not exist; 409 if the\n        workspace cannot be expressed as a bundle (an entity has no stored identifier)",
+        "description": "Export one taxonomy as a Context Studio bundle (v2), with the mappings it owns.\n\nLoading the returned bundle back into this workspace changes nothing.\nSee domain/interchange/bundle.py for the format.\n\nRaises:\n    HTTPException: 404 if the taxonomy or dataset does not exist; 409 if the\n        workspace cannot be expressed as a bundle (an entity has no stored identifier)",
         "operationId": "export_bundle_api_v1_interchange_bundles__taxonomy_id__get",
         "parameters": [
           {
@@ -6741,6 +6741,56 @@
           },
           "409": {
             "description": "The taxonomy, a scheme or a class has no stored identifier"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/interchange/mappings/{mapping_id}/sssom": {
+      "get": {
+        "tags": [
+          "interchange"
+        ],
+        "summary": "Export Mapping Sssom",
+        "description": "Export a mapping's term-level rules (element rules without a guard, and\nidentity rules) as SSSOM TSV. See adapters/interchange/sssom.py.\n\nRaises:\n    HTTPException: 404 if the mapping does not exist; 409 if a rule names an\n        entity that no longer exists",
+        "operationId": "export_mapping_sssom_api_v1_interchange_mappings__mapping_id__sssom_get",
+        "parameters": [
+          {
+            "name": "mapping_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Mapping Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/tab-separated-values": {}
+            }
+          },
+          "404": {
+            "description": "Mapping not found"
+          },
+          "409": {
+            "description": "A rule names an entity that no longer exists"
           },
           "422": {
             "description": "Validation Error",

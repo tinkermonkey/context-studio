@@ -74,18 +74,20 @@ class World:
             mapping_service=self.mappings,
         )
         o = self.ontology
-        self.dr = o.create_taxonomy(title="DR spec")
-        dr_scheme = o.create_scheme(taxonomy_id=self.dr.id, title="Security")
-        self.actor = o.create_class(dr_scheme.id, "Actor")
-        self.persona = o.create_class(dr_scheme.id, "Persona")
+        self.dr = o.create_taxonomy(title="DR spec", identifier="dr_spec")
+        dr_scheme = o.create_scheme(taxonomy_id=self.dr.id, title="Security", identifier="security")
+        self.actor = o.create_class(dr_scheme.id, "Actor", identifier="actor")
+        self.persona = o.create_class(dr_scheme.id, "Persona", identifier="persona")
         self.actor_type = o.create_attribute_definition(
             self.actor.id, "type", "Type", "string", allowed_values=["human", "system"]
         )
         self.serves = o.create_predicate(self.dr.id, "serves")
-        self.c4 = o.create_taxonomy(title="C4")
-        c4_scheme = o.create_scheme(taxonomy_id=self.c4.id, title="C4")
-        self.person = o.create_class(c4_scheme.id, "Person")
-        self.external = o.create_class(c4_scheme.id, "External system")
+        self.c4 = o.create_taxonomy(title="C4", identifier="c4")
+        c4_scheme = o.create_scheme(taxonomy_id=self.c4.id, title="C4", identifier="c4_scheme")
+        self.person = o.create_class(c4_scheme.id, "Person", identifier="person")
+        self.external = o.create_class(
+            c4_scheme.id, "External system", identifier="external_system"
+        )
         self.uses = o.create_predicate(self.c4.id, "uses")
 
     def element(self, source, target, **extra):

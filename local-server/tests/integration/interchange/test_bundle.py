@@ -613,13 +613,14 @@ def _taxonomy_id(repo, identifier):
 
 def _as_v0(bundle):
     """
-    A v1 export in v0's shape (#1483), to compare with House's cached v0 file:
+    A v2 export in v0's shape (#1483), to compare with House's cached v0 file:
     structure and edge attributes back into `constraints` under House's keys,
     derived back as its legacy metadata copy, and no predicate catalog.
     """
     result = copy.deepcopy(bundle)
-    assert result.pop("version") == 1
+    assert result.pop("version") == 2
     result["version"] = 0
+    assert result.pop("mappings") == []
     result.pop("predicates")
     for prop in result["properties"]:
         cardinality = prop.pop("cardinality")

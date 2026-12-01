@@ -32,10 +32,12 @@ from starlette.datastructures import Headers
 from starlette.responses import JSONResponse
 from starlette.types import Receive, Scope, Send
 
+from adapters.interchange.sssom import SssomExporter
 from adapters.mcp.links import EntityLinks
 from config import ConfigurationManager
 from domain.chat.ports import ChatTool
 from domain.interchange.bundle import BundleError, BundleExporter
+from domain.mapping.entities import Mapping
 from domain.ontology.entities import Taxonomy
 from domain.ontology.exceptions import EntityNotFoundError
 from domain.ontology.services import OntologyService
@@ -48,6 +50,10 @@ VISION_URI = "contextstudio://taxonomies/{id}/vision"
 BUNDLE_URI = "contextstudio://taxonomies/{id}/bundle"
 # The same bundle over REST, on this server's host and port, for scripts.
 BUNDLE_PATH = "/api/v1/interchange/bundles/{id}"
+SSSOM_URI = "contextstudio://mappings/{id}/sssom"
+# The same SSSOM file over REST.
+SSSOM_PATH = "/api/v1/interchange/mappings/{id}/sssom"
+_SSSOM_URI_PATTERN = re.compile(r"^contextstudio://mappings/(?P<id>[^/]+)/sssom$")
 _TAXONOMY_URI_PATTERN = re.compile(
     r"^contextstudio://taxonomies/(?P<id>[^/]+)/(?P<kind>vision|bundle)$"
 )
@@ -60,9 +66,12 @@ INSTRUCTIONS = (
     " details. A taxonomy's description is its one-paragraph summary; its full"
     " vision statement (what it is for, what its classes and relationships model,"
     " how changes are judged) is in get_entity and in the taxonomy's vision"
-    " resource. A taxonomy's full contents are its bundle resource (JSON); scripts"
+    " resource. A taxonomy's full contents are its bundle resource (JSON), with the"
+    " mappings it owns; scripts"
     f" can GET the same bundle over REST at {BUNDLE_PATH.format(id='{taxonomy_id}')}"
-    " on this server's host and port. Results include links to the pages in the app."
+    " on this server's host and port. A mapping's term-level rules are its SSSOM"
+    f" resource (TSV), at {SSSOM_PATH.format(id='{mapping_id}')} over REST."
+    " Results include links to the pages in the app."
 )
 READ_ONLY_INSTRUCTIONS = " All tools are read-only."
 PROPOSE_INSTRUCTIONS = (
@@ -82,6 +91,7 @@ def build_mcp_server(
     links: EntityLinks,
     bundles: BundleExporter,
     write_tools: Sequence[ChatTool] = (),
+    sssom: SssomExporter | None = None,
 ) -> Server:
     """
     Build the MCP server over the given tools.
@@ -93,6 +103,7 @@ def build_mcp_server(
         bundles: Exports the taxonomy bundle resources
         write_tools: Tools that propose changes, listed after the read-only
             ones; the instructions say the server is read-only without them
+        sssom: Exports the mappings' SSSOM resources; without it there are none
     """
     tools = [*tools, *write_tools]
     instructions = INSTRUCTIONS + (PROPOSE_INSTRUCTIONS if write_tools else READ_ONLY_INSTRUCTIONS)
@@ -132,12 +143,24 @@ def build_mcp_server(
         taxonomies = await run_sync_in_executor(
             lambda: ontology.list_taxonomies(limit=None, sort_by="title")
         )
-        return [_vision_resource(t) for t in taxonomies if t.vision] + [
-            _bundle_resource(t) for t in taxonomies
-        ]
+        mappings = await run_sync_in_executor(sssom.list_mappings) if sssom else []
+        return (
+            [_vision_resource(t) for t in taxonomies if t.vision]
+            + [_bundle_resource(t) for t in taxonomies]
+            + [_sssom_resource(m) for m in mappings]
+        )
 
     @server.read_resource()
     async def read_resource(uri: AnyUrl) -> Iterable[ReadResourceContents]:
+        sssom_match = _SSSOM_URI_PATTERN.match(str(uri))
+        if sssom_match is not None:
+            if sssom is None:
+                raise ValueError(f"Unknown resource: {uri}")
+            try:
+                text = await run_sync_in_executor(sssom.export, sssom_match.group("id"))
+            except BundleError as exc:
+                raise ValueError(str(exc)) from None
+            return [ReadResourceContents(content=text, mime_type="text/tab-separated-values")]
         taxonomy_id, kind = _parse_taxonomy_uri(str(uri))
         try:
             taxonomy = await run_sync_in_executor(ontology.get_taxonomy, taxonomy_id)
@@ -199,6 +222,18 @@ def _bundle_resource(taxonomy: Taxonomy) -> types.Resource:
             f" at {BUNDLE_PATH.format(id=taxonomy.id)}"
         ),
         mimeType="application/json",
+    )
+
+
+def _sssom_resource(mapping: Mapping) -> types.Resource:
+    return types.Resource(
+        uri=AnyUrl(SSSOM_URI.format(id=mapping.id)),
+        name=f"{mapping.title} SSSOM",
+        description=(
+            f"The term-level rules of the {mapping.title} mapping as SSSOM TSV; scripts can GET"
+            f" it at {SSSOM_PATH.format(id=mapping.id)}"
+        ),
+        mimeType="text/tab-separated-values",
     )
 
 
@@ -311,6 +346,7 @@ async def start_mcp_server(
     ontology: OntologyService,
     bundles: BundleExporter,
     write_tools: Sequence[ChatTool] = (),
+    sssom: SssomExporter | None = None,
 ) -> McpConnection:
     """
     Start the MCP server for the app lifespan and attach it to /mcp.
@@ -331,6 +367,7 @@ async def start_mcp_server(
         EntityLinks(settings.server.ui_base_url),
         bundles,
         write_tools=write_tools if auth_token else (),
+        sssom=sssom,
     )
     session_manager = build_session_manager(server, loopback_security())
     await stack.enter_async_context(session_manager.run())

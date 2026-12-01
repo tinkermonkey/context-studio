@@ -53,6 +53,7 @@ from adapters.graph.rdflib_engine import RDFLibQueryEngine
 from adapters.interchange.dr_drift import DrDriftPlanner
 from adapters.interchange.dr_predicates import DrPredicateRules
 from adapters.interchange.dr_relationships import DrRelationshipRules
+from adapters.interchange.sssom import SssomExporter
 from adapters.llm.provider_router import LLMProviderRouter
 from adapters.mcp.server import McpEndpoint, is_loopback_host, start_mcp_server
 from adapters.metrics.system_collector import SystemMetricsCollector
@@ -140,6 +141,7 @@ from domain.extraction.services import ExtractionService
 from domain.extraction.sources import SourceService
 from domain.graph.services import GraphAnalysisService
 from domain.interchange.bundle import BundleExporter
+from domain.interchange.mapping_export import MappingBundleExporter
 from domain.interchange.services import ImportRunService
 from domain.mapping.services import MappingService
 from domain.ontology.events import (
@@ -826,6 +828,7 @@ async def lifespan(app: FastAPI):
         app.state.revert_service = revert_service
         app.state.proposal_service = proposal_service
         app.state.mapping_service = mapping_service
+        app.state.mapping_repo = mapping_repo
         app.state.proposal_comparison_service = ProposalComparisonService(
             proposal_service, cast(OntologyRepository, ontology_repo)
         )
@@ -958,7 +961,10 @@ async def lifespan(app: FastAPI):
                     config_manager,
                     read_tools,
                     ontology_service,
-                    BundleExporter(ontology_repo),
+                    BundleExporter(
+                        ontology_repo, MappingBundleExporter(ontology_repo, mapping_repo)
+                    ),
+                    sssom=SssomExporter(ontology_repo, mapping_repo),
                     write_tools=[
                         *build_proposal_tools(proposal_service, ProposalSource.MCP),
                         MarkProposalLandedTool(proposal_service, ProposalSource.MCP),

@@ -1,0 +1,20 @@
+id: changeset-1796147542706-rbpi4ol8q
+name: mappings-bundle-and-sssom-export
+description: |-
+  Bundle v2 carries the mappings a taxonomy owns, and a mapping's term rules export as SSSOM TSV over REST and MCP (#1757, part of #1828).
+
+  **In scope:** `application.applicationservice.bundle-export-service` (v2, `mappings` section), a new SSSOM export service, `api.operation.export-bundle`, and a new `GET /api/v1/interchange/mappings/{mapping_id}/sssom` operation.
+
+  **Done when:** the bundle export is v2 with `mappings`, the SSSOM export validates with sssom-py, and both are served over REST and MCP.
+created: 2026-12-01T17:52:22.812Z
+modified: 2026-12-01T17:52:41.499Z
+status: staged
+baseSnapshot: v2:sha256:97a77024d1dab18bc9170492467983f5fc81ef93ac7837f429317de39e300432
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 7
+  modifications: 2
+  deletions: 0
+lastSequence: 8

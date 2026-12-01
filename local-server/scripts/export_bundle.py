@@ -1,5 +1,5 @@
 """
-Export a workspace taxonomy as a Context Studio bundle (v1).
+Export a workspace taxonomy as a Context Studio bundle (v2).
 
 The inverse of scripts/import_bundle.py (see domain/interchange/bundle.py for
 the format): loading the exported bundle back into the same workspace changes
@@ -22,9 +22,11 @@ from typing import cast
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adapters.persistence.sqlite.connection import DatabaseManager
+from adapters.persistence.sqlite.mapping_repo import SQLiteMappingRepository
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from config import get_config_manager
 from domain.interchange.bundle import BundleError, BundleExporter
+from domain.interchange.mapping_export import MappingBundleExporter
 from domain.ontology.entities import Taxonomy
 from domain.ontology.ports import OntologyRepository
 
@@ -52,7 +54,12 @@ def main() -> int:
         OntologyRepository, SQLiteOntologyRepository(db_manager.get_local_session_factory())
     )
     try:
-        bundle = BundleExporter(repo).export(taxonomy_id_for(repo, args.taxonomy), args.source)
+        mappings = MappingBundleExporter(
+            repo, SQLiteMappingRepository(db_manager.get_local_session_factory())
+        )
+        bundle = BundleExporter(repo, mappings).export(
+            taxonomy_id_for(repo, args.taxonomy), args.source
+        )
     except BundleError as exc:
         print(f"Export failed: {exc}", file=sys.stderr)
         return 1

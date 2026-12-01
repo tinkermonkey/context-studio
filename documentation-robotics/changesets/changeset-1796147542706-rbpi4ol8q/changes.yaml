@@ -1,0 +1,185 @@
+- type: update
+  elementId: application.applicationservice.bundle-export-service
+  layerName: application
+  before:
+    id: c63cd2f9-a502-4fb5-9624-cf05ba254dca
+    path: application.applicationservice.bundle-export-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Bundle Export Service
+    description: Exports one taxonomy as a Context Studio bundle (v1).
+    attributes: &a1
+      serviceType: synchronous
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/domain/interchange/bundle.py
+          symbol: BundleExporter
+    metadata: &a3
+      created_at: 2026-11-19T14:52:22.373Z
+      updated_at: 2026-11-19T14:52:22.373Z
+      version: 1
+  after:
+    id: c63cd2f9-a502-4fb5-9624-cf05ba254dca
+    path: application.applicationservice.bundle-export-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Bundle Export Service
+    description: Exports one taxonomy as a Context Studio bundle (v2), with the mappings it owns.
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-01T17:52:30.113Z
+  sequenceNumber: 0
+- type: update
+  elementId: api.operation.export-bundle
+  layerName: api
+  before:
+    id: 4589ecf5-8333-4350-acfd-ea32a33423d3
+    path: api.operation.export-bundle
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Export Bundle
+    description: Export one taxonomy as a Context Studio bundle (v1).
+    attributes: &a4
+      operationId: export_bundle_api_v1_interchange_bundles__taxonomy_id__get
+      summary: Export Bundle
+      tags: interchange
+      http_method: GET
+      http_path: /api/v1/interchange/bundles/{taxonomy_id}
+    source_reference: &a5
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/interchange_routes.py
+          symbol: export_bundle
+    metadata: &a6
+      created_at: 2026-11-19T14:46:21.105Z
+      updated_at: 2026-11-19T14:46:21.105Z
+      version: 1
+  after:
+    id: 4589ecf5-8333-4350-acfd-ea32a33423d3
+    path: api.operation.export-bundle
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Export Bundle
+    description: Export one taxonomy as a Context Studio bundle (v2), with the mappings it owns.
+    attributes: *a4
+    source_reference: *a5
+    metadata: *a6
+  timestamp: 2026-12-01T17:52:31.163Z
+  sequenceNumber: 1
+- type: add
+  elementId: application.applicationservice.sssom-export-service
+  layerName: application
+  after:
+    id: f5a64b7d-067f-4202-972e-b3603aa548da
+    path: application.applicationservice.sssom-export-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: SSSOM Export Service
+    description: Exports a mapping's term-level rules (element rules without a guard, and identity rules) as SSSOM TSV.
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/interchange/sssom.py
+          symbol: SssomExporter
+    metadata:
+      created_at: 2026-12-01T17:52:31.679Z
+      updated_at: 2026-12-01T17:52:31.679Z
+      version: 1
+  timestamp: 2026-12-01T17:52:31.757Z
+  sequenceNumber: 2
+- type: add
+  elementId: api.operation.export-mapping-sssom
+  layerName: api
+  after:
+    id: d3506ba8-a41a-48bf-b404-777608f6cdf7
+    path: api.operation.export-mapping-sssom
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Export Mapping SSSOM
+    description: Export a mapping's term-level rules as SSSOM TSV.
+    attributes:
+      operationId: export_mapping_sssom_api_v1_interchange_mappings__mapping_id__sssom_get
+      summary: Export Mapping Sssom
+      tags: interchange
+      http_method: GET
+      http_path: /api/v1/interchange/mappings/{mapping_id}/sssom
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/interchange_routes.py
+          symbol: export_mapping_sssom
+    metadata:
+      created_at: 2026-12-01T17:52:31.679Z
+      updated_at: 2026-12-01T17:52:31.679Z
+      version: 1
+  timestamp: 2026-12-01T17:52:31.757Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: application.applicationservice.sssom-export-service::realizes::business.businessservice.client-interchange-service
+  layerName: application
+  after:
+    source: application.applicationservice.sssom-export-service
+    target: business.businessservice.client-interchange-service
+    predicate: realizes
+    layer: application
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-01T17:52:35.640Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: application.applicationservice.sssom-export-service::depends-on::application.applicationservice.ontology-repository
+  layerName: application
+  after:
+    source: application.applicationservice.sssom-export-service
+    target: application.applicationservice.ontology-repository
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-01T17:52:35.640Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: api.operation.export-mapping-sssom::references::application.applicationservice.sssom-export-service
+  layerName: api
+  after:
+    source: api.operation.export-mapping-sssom
+    target: application.applicationservice.sssom-export-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-01T17:52:35.640Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: api.operation.export-mapping-sssom::exposes::product.feature.export-bundle
+  layerName: api
+  after:
+    source: api.operation.export-mapping-sssom
+    target: product.feature.export-bundle
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-01T17:52:41.495Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: application.applicationservice.sssom-export-service::realizes::product.softwarecapability.client-interchange
+  layerName: application
+  after:
+    source: application.applicationservice.sssom-export-service
+    target: product.softwarecapability.client-interchange
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-01T17:52:41.495Z
+  sequenceNumber: 8
