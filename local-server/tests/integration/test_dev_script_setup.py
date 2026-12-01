@@ -14,7 +14,7 @@ pytestmark = pytest.mark.skipif(
 )
 
 
-def run(*args: str, cwd: Path, env: dict | None = None) -> subprocess.CompletedProcess:
+def run(*args: str, cwd: Path, env: dict[str, str] | None = None) -> "subprocess.CompletedProcess[str]":
     """Run a command and return its result without raising."""
     return subprocess.run(args, cwd=cwd, capture_output=True, text=True, env=env)
 
