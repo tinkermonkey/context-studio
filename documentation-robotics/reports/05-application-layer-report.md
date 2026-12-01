@@ -3371,7 +3371,7 @@ Default individual-extraction orchestration: mentions, typing against the taxono
 
 **Type**: `applicationprocess`
 
-Desktop start-up (desktop_entry.py, run by the shell as python -I -B desktop_entry.py --data-dir D --log-dir L --model-dir M): sets SSL_CERT_FILE to certifi's bundle unless set, makes the data and log folders (0700), writes config.json with every database in the data folder on first run (0600) and points embedding.model_path at the bundled model each run, sets the log folder, upgrades local.db and operations.db to head (backing an existing one up first), then imports the app and serves it. serve() is the seam for the loopback sockets, the ready line and runtime.json (#1719).
+Desktop start-up (desktop_entry.py, run by the shell as python -I -B desktop_entry.py --data-dir D --log-dir L --model-dir M \[--exit-on-stdin-eof\]): sets SSL_CERT_FILE to certifi's bundle unless set, makes the data and log folders (0700), writes config.json with every database in the data folder on first run (0600) and points embedding.model_path at the bundled model each run, sets the log folder, upgrades local.db and operations.db to head (backing an existing one up first), then imports the app and serves it. serve() binds 127.0.0.1 and ::1 itself (server.port, else 8765; a free port when taken), passes the sockets to uvicorn, writes runtime.json and prints CS_READY once listening, and stops when stdin closes if asked.
 
 #### Attributes
 
@@ -5689,4 +5689,4 @@ Hexagonal port: describes the workspace and the viewed page to the chat model.
 
 ---
 
-Generated: 2026-12-01T17:56:29.507Z | Model Version: 0.1.0
+Generated: 2026-12-01T20:24:18.213Z | Model Version: 0.1.0

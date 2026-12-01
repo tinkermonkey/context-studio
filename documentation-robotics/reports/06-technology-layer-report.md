@@ -16,8 +16,8 @@ Infrastructure, platforms, systems, and technology components.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 42    |
-| Intra-Layer Relationships | 24    |
+| Elements                  | 43    |
+| Intra-Layer Relationships | 26    |
 | Inter-Layer Relationships | 61    |
 | Inbound Relationships     | 20    |
 | Outbound Relationships    | 41    |
@@ -34,7 +34,7 @@ Infrastructure, platforms, systems, and technology components.
 | Element                                                             | Type                      | Relationships |
 | ------------------------------------------------------------------- | ------------------------- | ------------- |
 | `technology.communicationnetwork.localhost-lan`                     | `communicationnetwork`    | 1             |
-| `technology.node.local-workstation`                                 | `node`                    | 1             |
+| `technology.node.local-workstation`                                 | `node`                    | 2             |
 | `technology.systemsoftware.alembic`                                 | `systemsoftware`          | 2             |
 | `technology.systemsoftware.anthropic-sdk`                           | `systemsoftware`          | 1             |
 | `technology.systemsoftware.axios`                                   | `systemsoftware`          | 0             |
@@ -69,12 +69,13 @@ Infrastructure, platforms, systems, and technology components.
 | `technology.systemsoftware.tan-stack-router`                        | `systemsoftware`          | 1             |
 | `technology.systemsoftware.tan-stack-table`                         | `systemsoftware`          | 0             |
 | `technology.systemsoftware.trafilatura`                             | `systemsoftware`          | 0             |
-| `technology.systemsoftware.uvicorn`                                 | `systemsoftware`          | 1             |
+| `technology.systemsoftware.uvicorn`                                 | `systemsoftware`          | 2             |
 | `technology.systemsoftware.vite`                                    | `systemsoftware`          | 2             |
 | `technology.systemsoftware.zustand`                                 | `systemsoftware`          | 0             |
 | `technology.technologycollaboration.external-knowledge-integration` | `technologycollaboration` | 1             |
 | `technology.technologyevent.rate-limit-threshold-event`             | `technologyevent`         | 2             |
 | `technology.technologyinteraction.s3-sync-via-boto3`                | `technologyinteraction`   | 3             |
+| `technology.technologyinterface.local-server-loopback-port`         | `technologyinterface`     | 2             |
 
 ## Inter-Layer Dependencies
 
@@ -207,9 +208,10 @@ The user's own machine as the deployment target: it runs the FastAPI back end, t
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate  | Direction |
-| ----------- | ----------------------------------------------- | ---------- | --------- |
-| intra-layer | `technology.communicationnetwork.localhost-lan` | `connects` | inbound   |
+| Type        | Related Element                                             | Predicate  | Direction |
+| ----------- | ----------------------------------------------------------- | ---------- | --------- |
+| intra-layer | `technology.communicationnetwork.localhost-lan`             | `connects` | inbound   |
+| intra-layer | `technology.technologyinterface.local-server-loopback-port` | `composes` | outbound  |
 
 ### Alembic {#alembic}
 
@@ -968,10 +970,11 @@ ASGI server that serves the FastAPI application. Configured with standard extras
 
 #### Relationships
 
-| Type        | Related Element                                  | Predicate    | Direction |
-| ----------- | ------------------------------------------------ | ------------ | --------- |
-| inter-layer | `motivation.constraint.loopback-only-deployment` | `satisfies`  | outbound  |
-| intra-layer | `technology.systemsoftware.fast-api`             | `depends-on` | outbound  |
+| Type        | Related Element                                             | Predicate    | Direction |
+| ----------- | ----------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `motivation.constraint.loopback-only-deployment`            | `satisfies`  | outbound  |
+| intra-layer | `technology.systemsoftware.fast-api`                        | `depends-on` | outbound  |
+| intra-layer | `technology.technologyinterface.local-server-loopback-port` | `provides`   | outbound  |
 
 ### Vite {#vite}
 
@@ -1068,6 +1071,28 @@ Technology interaction in which the sync adapter serializes the local knowledge 
 | intra-layer | `technology.technologyevent.rate-limit-threshold-event`             | `triggers`    | inbound   |
 | intra-layer | `technology.technologyevent.rate-limit-threshold-event`             | `triggers`    | outbound  |
 
+### Local Server Loopback Port {#local-server-loopback-port}
+
+**ID**: `technology.technologyinterface.local-server-loopback-port`
+
+**Type**: `technologyinterface`
+
+The server's listening endpoint: 127.0.0.1 and ::1 (IPV6_V6ONLY) on one port, bound by the server itself (utils/loopback.py) and passed to uvicorn. 8765 in the desktop app, with a free port the OS picks when it is taken; 8000 in dev (python app.py), where a taken port is an error. Never a LAN or wildcard address.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                         |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | Announced once listening as one stdout line, CS_READY \{"port": N\}, and written to runtime.json in the data folder (URL, MCP URL, pid; no token), removed on exit. If ::1 cannot be bound the server logs that and serves IPv4 only. --exit-on-stdin-eof stops the server when stdin closes. |
+| protocol      | http                                                                                                                                                                                                                                                                                          |
+
+#### Relationships
+
+| Type        | Related Element                     | Predicate  | Direction |
+| ----------- | ----------------------------------- | ---------- | --------- |
+| intra-layer | `technology.node.local-workstation` | `composes` | inbound   |
+| intra-layer | `technology.systemsoftware.uvicorn` | `provides` | inbound   |
+
 ---
 
-Generated: 2026-12-01T17:56:29.507Z | Model Version: 0.1.0
+Generated: 2026-12-01T20:24:18.213Z | Model Version: 0.1.0
