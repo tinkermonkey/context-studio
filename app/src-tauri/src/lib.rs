@@ -168,16 +168,17 @@ fn watch_server(app: AppHandle, stdout: ChildStdout, generation: u64) {
 
 /// Stop the server (stdin closed, killed after the grace period) and silence its watcher.
 fn stop_server(app: &AppHandle) {
-    let supervisor = app.state::<Supervisor>();
+    // Nothing is managed when set-up failed before it got this far
+    let (Some(supervisor), Some(launch)) =
+        (app.try_state::<Supervisor>(), app.try_state::<Launch>())
+    else {
+        return;
+    };
     supervisor.generation.fetch_add(1, Ordering::SeqCst);
     let Some(mut child) = supervisor.child().take() else {
         return;
     };
-    let outcome = server::stop(
-        &mut child,
-        &app.state::<Launch>().folders.data_dir,
-        STOP_GRACE,
-    );
+    let outcome = server::stop(&mut child, &launch.folders.data_dir, STOP_GRACE);
     record(
         app,
         if outcome == StopOutcome::Killed {
