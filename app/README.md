@@ -35,6 +35,19 @@ payload/python/bin/python3 -I -B payload/server/desktop_entry.py \
 
 A debug build that finds no `python/bin/python3` runs against the checkout: `local-server/.venv`, `local-server/desktop_entry.py` and `ux/dist`. A release build never does. The logic and its tests are in `src-tauri/src/payload.rs`.
 
+## Build the release app and DMG
+
+```bash
+cd app && npm ci          # once: the Tauri CLI
+./build_release.sh        # or --skip-payload to reuse the payload in app/payload
+```
+
+It builds the payload, ad-hoc signs every Mach-O file in it (`.so`, `.dylib`, executables; Tauri leaves the files in Resources alone), runs `tauri build --bundles app,dmg` (which signs the app over them: `bundle.macOS.signingIdentity` is `-`), then runs `codesign --verify --deep --strict` and checks the size budget (DMG 600 MiB, app 1.6 GiB; override with `DMG_BUDGET_MIB` and `APP_BUDGET_MIB`). It prints the sizes and the file count and exits non-zero when a budget is exceeded. The output is `src-tauri/target/release/bundle/macos/Context Studio.app` and `.../dmg/Context Studio_0.1.0_aarch64.dmg`.
+
+A Developer ID later means setting `APPLE_SIGNING_IDENTITY` (and the notarization variables) and signing the payload with that identity in the script's signing step; nothing else changes.
+
+The release profile builds the proc-macro libraries without `strip` (`Cargo.toml`): with Xcode 27's `strip`, rustc 1.88 could not load them.
+
 ## Run it from the checkout
 
 ```bash
@@ -53,7 +66,7 @@ A debug build is a different app from the release build, so a dev run never read
 | Release (`tauri build`) | `com.tinkermonkey.contextstudio` | `~/Library/Application Support/com.tinkermonkey.contextstudio` | `~/Library/Logs/com.tinkermonkey.contextstudio` |
 | Debug (`cargo run`, `tauri dev`, `tauri build --debug`) | `com.tinkermonkey.contextstudio.dev` | `~/Library/Application Support/com.tinkermonkey.contextstudio.dev` | `~/Library/Logs/com.tinkermonkey.contextstudio.dev` |
 
-The identifier also names the caches and the single-instance lock, so the two apps run side by side. A debug build is called "Context Studio Dev". `build.rs` merges `src-tauri/dev-identity.conf.json` into the configuration of every debug build (unless `TAURI_CONFIG` is already set). `src-tauri/src/identity.rs` fails the shell's start, and `cargo test` (run in CI), if a debug build has the release identifier or its folders, or a release build does not. `./dev.sh` and the QA instances are not the shell: they use `local-server/` and their own copies.
+The identifier also names the caches and the single-instance lock, so the two apps run side by side. A debug build is called "Context Studio Dev". `build.rs` merges `src-tauri/dev-identity.conf.json` into the configuration of every debug build (unless `TAURI_CONFIG` is already set). `src-tauri/src/identity.rs` fails the shell's start, and `cargo test` (run in CI), if a debug build has the release identifier or its folders, or a release build does not. macOS names the WebKit data and cache folders after the identifier in the bundle's `Info.plist`, which the Tauri CLI takes from the configuration it is given, not from what `build.rs` merges. Bundle a debug build with `npm run tauri -- build --debug --bundles app --config src-tauri/dev-identity.conf.json` (the app is then "Context Studio Dev.app"); the shell refuses to start from a bundle whose `Info.plist` identifier differs from the build's. `./dev.sh` and the QA instances are not the shell: they use `local-server/` and their own copies.
 
 ## Check it
 

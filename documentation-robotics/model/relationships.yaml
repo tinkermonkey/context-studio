@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-02T10:55:28.689Z
+# Last updated: 2026-12-02T11:08:45.975Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -18128,4 +18128,25 @@
   target: testing.testcoveragetarget.mapping-pages
   predicate: composes
   layer: testing
+  category: structural
+- source: technology.technologyprocess.build-desktop-release
+  target: technology.artifact.desktop-runtime-payload
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.technologyprocess.build-desktop-release
+  target: technology.artifact.desktop-app-bundle
+  predicate: accesses
+  layer: technology
+  category: structural
+- source: technology.technologyprocess.build-desktop-release
+  target: motivation.requirement.desktop-app-bundles-its-own-runtime
+  predicate: satisfies
+  layer: technology
+  targetLayer: motivation
+  category: structural
+- source: technology.artifact.desktop-app-bundle
+  target: technology.artifact.desktop-runtime-payload
+  predicate: depends-on
+  layer: technology
   category: structural

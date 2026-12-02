@@ -265,6 +265,9 @@ pub fn run() {
                 cfg!(debug_assertions),
                 &[&folders.data_dir, &folders.log_dir],
             )?;
+            if let Ok(executable) = std::env::current_exe() {
+                identity::check_bundle(&executable, &app.config().identifier)?;
+            }
             fs::create_dir_all(&folders.data_dir)?;
             fs::create_dir_all(&folders.log_dir)?;
             let timings_file = OpenOptions::new()

@@ -16,11 +16,11 @@ Infrastructure, platforms, systems, and technology components.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 46    |
-| Intra-Layer Relationships | 29    |
-| Inter-Layer Relationships | 64    |
+| Elements                  | 48    |
+| Intra-Layer Relationships | 32    |
+| Inter-Layer Relationships | 65    |
 | Inbound Relationships     | 20    |
-| Outbound Relationships    | 44    |
+| Outbound Relationships    | 45    |
 
 **Cross-Layer References**:
 
@@ -33,7 +33,8 @@ Infrastructure, platforms, systems, and technology components.
 
 | Element                                                             | Type                      | Relationships |
 | ------------------------------------------------------------------- | ------------------------- | ------------- |
-| `technology.artifact.desktop-runtime-payload`                       | `artifact`                | 2             |
+| `technology.artifact.desktop-app-bundle`                            | `artifact`                | 2             |
+| `technology.artifact.desktop-runtime-payload`                       | `artifact`                | 4             |
 | `technology.artifact.runtime-requirements`                          | `artifact`                | 2             |
 | `technology.communicationnetwork.localhost-lan`                     | `communicationnetwork`    | 1             |
 | `technology.node.local-workstation`                                 | `node`                    | 2             |
@@ -79,6 +80,7 @@ Infrastructure, platforms, systems, and technology components.
 | `technology.technologyinteraction.s3-sync-via-boto3`                | `technologyinteraction`   | 3             |
 | `technology.technologyinterface.local-server-loopback-port`         | `technologyinterface`     | 2             |
 | `technology.technologyprocess.build-desktop-payload`                | `technologyprocess`       | 2             |
+| `technology.technologyprocess.build-desktop-release`                | `technologyprocess`       | 2             |
 
 ## Inter-Layer Dependencies
 
@@ -157,6 +159,7 @@ flowchart TB
 | `technology.systemsoftware.realizes.security.countermeasure`        | `technology.systemsoftware.vite`                                      | `security.countermeasure.vite-dev-server-loopback-binding`                | `security`    | `realizes`   | many-to-many | medium   |
 | `technology.systemsoftware.satisfies.motivation.constraint`         | `technology.systemsoftware.vite`                                      | `motivation.constraint.python-and-nodejs-runtime-versions`                | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `technology.technologyprocess.satisfies.motivation.requirement`     | `technology.technologyprocess.build-desktop-payload`                  | `motivation.requirement.desktop-app-bundles-its-own-runtime`              | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `technology.technologyprocess.satisfies.motivation.requirement`     | `technology.technologyprocess.build-desktop-release`                  | `motivation.requirement.desktop-app-bundles-its-own-runtime`              | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.app-shell-view`                                              | `technology.systemsoftware.axios`                                         | `technology`  | `depends-on` | many-to-many | medium   |
 | `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.app-shell-view`                                              | `technology.systemsoftware.heimdall-ui`                                   | `technology`  | `depends-on` | many-to-many | medium   |
 | `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.app-shell-view`                                              | `technology.systemsoftware.open-telemetry-web-sdk`                        | `technology`  | `depends-on` | many-to-many | medium   |
@@ -177,6 +180,27 @@ flowchart TB
 
 ## Element Reference
 
+### Desktop App Bundle {#desktop-app-bundle}
+
+**ID**: `technology.artifact.desktop-app-bundle`
+
+**Type**: `artifact`
+
+The release Context Studio.app and its DMG under app/src-tauri/target/release/bundle/, ad-hoc signed.
+
+#### Attributes
+
+| Name         | Value   |
+| ------------ | ------- |
+| artifactType | archive |
+
+#### Relationships
+
+| Type        | Related Element                                      | Predicate    | Direction |
+| ----------- | ---------------------------------------------------- | ------------ | --------- |
+| intra-layer | `technology.artifact.desktop-runtime-payload`        | `depends-on` | outbound  |
+| intra-layer | `technology.technologyprocess.build-desktop-release` | `accesses`   | inbound   |
+
 ### Desktop Runtime Payload {#desktop-runtime-payload}
 
 **ID**: `technology.artifact.desktop-runtime-payload`
@@ -196,8 +220,10 @@ app/payload/ (git-ignored): python/, server/, ui/ and model/, about 1.6 GB, whic
 | Type        | Related Element                                              | Predicate    | Direction |
 | ----------- | ------------------------------------------------------------ | ------------ | --------- |
 | inter-layer | `motivation.requirement.desktop-app-bundles-its-own-runtime` | `satisfies`  | outbound  |
+| intra-layer | `technology.artifact.desktop-app-bundle`                     | `depends-on` | inbound   |
 | intra-layer | `technology.artifact.runtime-requirements`                   | `depends-on` | outbound  |
 | intra-layer | `technology.technologyprocess.build-desktop-payload`         | `accesses`   | inbound   |
+| intra-layer | `technology.technologyprocess.build-desktop-release`         | `accesses`   | inbound   |
 
 ### Runtime Requirements {#runtime-requirements}
 
@@ -1159,6 +1185,22 @@ app/build_payload.sh: unpacks the pinned python-build-standalone interpreter (di
 | intra-layer | `technology.artifact.desktop-runtime-payload`                | `accesses`  | outbound  |
 | intra-layer | `technology.artifact.runtime-requirements`                   | `accesses`  | outbound  |
 
+### Build Desktop Release {#build-desktop-release}
+
+**ID**: `technology.technologyprocess.build-desktop-release`
+
+**Type**: `technologyprocess`
+
+app/build_release.sh: builds the payload, ad-hoc signs every Mach-O file in it, runs tauri build --bundles app,dmg (which signs the app over them), verifies codesign --deep --strict and checks the size budget (DMG 600 MiB, app 1.6 GiB).
+
+#### Relationships
+
+| Type        | Related Element                                              | Predicate   | Direction |
+| ----------- | ------------------------------------------------------------ | ----------- | --------- |
+| inter-layer | `motivation.requirement.desktop-app-bundles-its-own-runtime` | `satisfies` | outbound  |
+| intra-layer | `technology.artifact.desktop-app-bundle`                     | `accesses`  | outbound  |
+| intra-layer | `technology.artifact.desktop-runtime-payload`                | `accesses`  | outbound  |
+
 ---
 
-Generated: 2026-12-01T21:57:21.976Z | Model Version: 0.1.0
+Generated: 2026-12-02T11:08:46.032Z | Model Version: 0.1.0

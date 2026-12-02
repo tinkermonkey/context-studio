@@ -22,3 +22,9 @@ serde_json = "1"
 
 [dev-dependencies]
 tempfile = "3"
+
+# Release builds failed on macOS with Xcode 27: rustc strips debug info from the proc-macro
+# libraries, and the new `strip` leaves them with a mis-aligned LINKEDIT, so the compiler
+# cannot load them (`dlopen ... mis-aligned LINKEDIT string pool`). Build tools are never shipped.
+[profile.release.build-override]
+strip = "none"
