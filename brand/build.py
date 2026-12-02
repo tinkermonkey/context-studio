@@ -12,6 +12,7 @@ Then make the PNGs and the app icon set:  see brand/README.md.
 """
 
 import io
+import re
 import shutil
 from pathlib import Path
 
@@ -148,6 +149,20 @@ def social_card_svg(semibold: Font, regular: Font, mono_font: Font) -> str:
     return svg("0 0 1200 630", "".join(body), 1200, 630, label="Context Studio: a local-first workbench for curating an ontology")
 
 
+def write_splash_mark() -> None:
+    """Inline the mark above the desktop app's start-up message (app/splash/index.html)."""
+    splash = ROOT / "app" / "splash" / "index.html"
+    view_box = f"{TILE[0]} {TILE[0]} {TILE[1]} {TILE[1]}"
+    mark = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view_box}" width="72" height="72" '
+        f'aria-hidden="true">{mark_shapes(**COLOUR)}</svg>'
+    )
+    html, count = re.subn(r'<svg [^\n]*aria-hidden="true">.*?</svg>', lambda _: mark, splash.read_text())
+    if count != 1:
+        raise SystemExit(f"expected one inline mark in {splash.relative_to(ROOT)}, found {count}")
+    splash.write_text(html)
+
+
 def main() -> None:
     semibold = Font("inter/Inter-SemiBold.woff2")
     regular = Font("inter/Inter-Regular.woff2")
@@ -170,6 +185,7 @@ def main() -> None:
     # Copies the app and the docs serve as they are
     shutil.copy(out / "mark.svg", ROOT / "ux" / "public" / "favicon.svg")
     shutil.copy(out / "mark.svg", ROOT / "documentation" / "field-guide" / "favicon.svg")
+    write_splash_mark()
     print(f"wrote {len(files)} files to {out.relative_to(ROOT)}")
 
 

@@ -23,7 +23,7 @@ Copies in use elsewhere in the repo:
 | Where | What | Made by |
 | --- | --- | --- |
 | `app/src-tauri/icons/` | The desktop app's icon set: `icon.icns`, `icon.ico`, `icon.png` and the PNG sizes `tauri.conf.json` lists | `tauri icon` |
-| `app/splash/index.html` | The mark, inlined above the start-up message | by hand, from `svg/mark.svg` |
+| `app/splash/index.html` | The mark, inlined above the start-up message | `build.py` |
 | `ux/public/` | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`. The sidebar's title shows `favicon.svg` through `src/design-system/app-overrides.css` | `build.py`, `render.mjs` |
 | `documentation/field-guide/` | `favicon.svg`, `apple-touch-icon.png`, `social-card.png` (its `og:image`) | `build.py`, `render.mjs` |
 | `README.md` | The lockup, light or dark to match the reader's theme | links `svg/` |
@@ -44,4 +44,4 @@ cd app && npx tauri icon ../brand/svg/icon.svg -o /tmp/cs-icons
 cp /tmp/cs-icons/{32x32.png,128x128.png,128x128@2x.png,icon.icns,icon.ico,icon.png} src-tauri/icons/
 ```
 
-`tauri icon` also writes Windows Store, iOS and Android sizes; only the files above are kept. If the mark changes, paste the new `svg/mark.svg` into `app/splash/index.html` as well.
+`tauri icon` also writes Windows Store, iOS and Android sizes; only the files above are kept.
