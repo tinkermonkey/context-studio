@@ -9,7 +9,7 @@
 | Populated Layers    | 13                       |
 | Last Updated        | 2026-12-02T11:35:46.079Z |
 | CLI Version         | 0.9.0                    |
-| Spec Version        | 0.15.0                   |
+| Spec Version        | 0.16.0                   |
 
 ## Project Summary
 

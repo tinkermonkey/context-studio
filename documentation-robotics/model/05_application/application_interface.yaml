@@ -5,11 +5,10 @@ application.applicationinterface.rest-api-interface:
   type: applicationinterface
   layer_id: application
   name: REST API Interface
-  description: HTTP REST interface exposed by FastAPI, providing all routes for
-    ontology management, graph analysis, extraction, versioning, pipeline, and
-    admin operations
+  description: HTTP REST interface exposed by FastAPI, providing all routes for ontology management, graph analysis, extraction, versioning, pipeline, and admin operations
   attributes:
-    protocol: REST
+    protocol: HTTP
+    interfaceType: api
   source_reference:
     provenance: extracted
     locations:
@@ -26,8 +25,7 @@ application.applicationinterface.mcp-interface:
   type: applicationinterface
   layer_id: application
   name: MCP Interface
-  description: The /mcp streamable-HTTP endpoint through which agent clients reach
-    the chat, proposal, source, run, claim and interchange tools.
+  description: The /mcp streamable-HTTP endpoint through which agent clients reach the chat, proposal, source, run, claim and interchange tools.
   attributes:
     protocol: HTTP
   source_reference:
