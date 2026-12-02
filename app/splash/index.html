@@ -12,6 +12,7 @@
         background: #0b1220; color: #cbd5e1;
       }
       main { max-width: 40em; padding: 0 24px; text-align: center; }
+      main > svg { display: block; margin: 0 auto 20px; }
       #detail { color: #fca5a5; white-space: pre-wrap; }
       #log { color: #94a3b8; font-size: 13px; }
       button {
@@ -24,6 +25,7 @@
   </head>
   <body>
     <main data-testid="splash">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="9.77 9.77 80.46 80.46" width="72" height="72" aria-hidden="true"><path fill="#13203A" d="M27.77 9.77H72.23A18 18 0 0 1 90.23 27.77V72.23A18 18 0 0 1 72.23 90.23H27.77A18 18 0 0 1 9.77 72.23V27.77A18 18 0 0 1 27.77 9.77Z"/><path fill="none" stroke="#2A3A5C" stroke-width="1.5" d="M27.77 10.52H72.23A17.25 17.25 0 0 1 89.48 27.77V72.23A17.25 17.25 0 0 1 72.23 89.48H27.77A17.25 17.25 0 0 1 10.52 72.23V27.77A17.25 17.25 0 0 1 27.77 10.52Z"/><path d="M34 38V70.5M34 48.5H43M34 59.5H43M34 70.5H43" stroke="#64748B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="27.5" y="25.5" width="13" height="13" rx="3" fill="#FBBF24"/><rect x="46" y="44.5" width="26" height="8" rx="2.5" fill="#10B981"/><rect x="46" y="55.5" width="18" height="8" rx="2.5" fill="#818CF8"/><rect x="46" y="66.5" width="30" height="8" rx="2.5" fill="#22D3EE"/></svg>
       <p id="status" role="status">Starting Context Studio…</p>
       <p id="detail" data-testid="splash-error"></p>
       <p id="log"></p>

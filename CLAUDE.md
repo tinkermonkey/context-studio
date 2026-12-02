@@ -14,6 +14,7 @@ Context Studio is local-first, designed to be packaged as a desktop app and run 
 
 ```
 /app                # Tauri desktop shell: starts local-server, shows the UI it serves (payload build: #1722)
+/brand              # The logo and app icon: SVG sources, the scripts that make every other size (see brand/README.md)
 /documentation      # Product documentation
 /legacy-server      # REFERENCE ONLY — the previous back-end implementation (frozen)
 /local-server       # Python back-end for the desktop app (active greenfield build)
