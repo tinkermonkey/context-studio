@@ -1,0 +1,90 @@
+- type: add
+  elementId: technology.technologyprocess.build-desktop-release
+  layerName: technology
+  after:
+    id: 97f07eb9-327c-4f57-bc5f-a33d6878d952
+    path: technology.technologyprocess.build-desktop-release
+    spec_node_id: technology.technologyprocess
+    type: technologyprocess
+    layer_id: technology
+    name: Build Desktop Release
+    description: "app/build_release.sh: builds the payload, ad-hoc signs every Mach-O file in it, runs tauri build --bundles app,dmg (which signs the app over them), verifies codesign --deep --strict and checks the size budget (DMG 600 MiB, app 1.6 GiB)."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: app/build_release.sh
+    metadata:
+      created_at: 2026-12-02T10:58:42.796Z
+      updated_at: 2026-12-02T10:58:42.796Z
+      version: 1
+  timestamp: 2026-12-02T10:58:42.811Z
+  sequenceNumber: 0
+- type: relationship-add
+  elementId: technology.technologyprocess.build-desktop-release::accesses::technology.artifact.desktop-runtime-payload
+  layerName: technology
+  after:
+    source: technology.technologyprocess.build-desktop-release
+    target: technology.artifact.desktop-runtime-payload
+    predicate: accesses
+    layer: technology
+    category: structural
+  timestamp: 2026-12-02T10:58:42.811Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: technology.technologyprocess.build-desktop-release::satisfies::motivation.requirement.desktop-app-bundles-its-own-runtime
+  layerName: technology
+  after:
+    source: technology.technologyprocess.build-desktop-release
+    target: motivation.requirement.desktop-app-bundles-its-own-runtime
+    predicate: satisfies
+    layer: technology
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-02T10:58:42.811Z
+  sequenceNumber: 2
+- type: add
+  elementId: technology.artifact.desktop-app-bundle
+  layerName: technology
+  after:
+    id: dcb596a9-e93f-4251-a01d-3da71cbdf66c
+    path: technology.artifact.desktop-app-bundle
+    spec_node_id: technology.artifact
+    type: artifact
+    layer_id: technology
+    name: Desktop App Bundle
+    description: The release Context Studio.app and its DMG under app/src-tauri/target/release/bundle/, ad-hoc signed.
+    attributes:
+      artifactType: archive
+    metadata:
+      created_at: 2026-12-02T10:58:47.104Z
+      updated_at: 2026-12-02T10:58:47.104Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: app/src-tauri/tauri.conf.json
+          symbol: bundle
+  timestamp: 2026-12-02T10:59:58.299Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: technology.technologyprocess.build-desktop-release::accesses::technology.artifact.desktop-app-bundle
+  layerName: technology
+  after:
+    source: technology.technologyprocess.build-desktop-release
+    target: technology.artifact.desktop-app-bundle
+    predicate: accesses
+    layer: technology
+    category: structural
+  timestamp: 2026-12-02T10:58:47.155Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: technology.artifact.desktop-app-bundle::depends-on::technology.artifact.desktop-runtime-payload
+  layerName: technology
+  after:
+    source: technology.artifact.desktop-app-bundle
+    target: technology.artifact.desktop-runtime-payload
+    predicate: depends-on
+    layer: technology
+    category: structural
+  timestamp: 2026-12-02T10:58:47.155Z
+  sequenceNumber: 5

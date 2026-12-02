@@ -18,8 +18,8 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | ------------------------- | ----- |
 | Elements                  | 83    |
 | Intra-Layer Relationships | 111   |
-| Inter-Layer Relationships | 253   |
-| Inbound Relationships     | 253   |
+| Inter-Layer Relationships | 254   |
+| Inbound Relationships     | 254   |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -372,6 +372,7 @@ flowchart TB
 | `technology.systemsoftware.satisfies.motivation.constraint`        | `technology.systemsoftware.uvicorn`                                                                | `motivation.constraint.loopback-only-deployment`                                             | `motivation` | `satisfies`  | many-to-many | medium   |
 | `technology.systemsoftware.satisfies.motivation.constraint`        | `technology.systemsoftware.vite`                                                                   | `motivation.constraint.python-and-nodejs-runtime-versions`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `technology.technologyprocess.satisfies.motivation.requirement`    | `technology.technologyprocess.build-desktop-payload`                                               | `motivation.requirement.desktop-app-bundles-its-own-runtime`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
+| `technology.technologyprocess.satisfies.motivation.requirement`    | `technology.technologyprocess.build-desktop-release`                                               | `motivation.requirement.desktop-app-bundles-its-own-runtime`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.a-second-open-reversal-is-refused`                                         | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks`                 | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `motivation.requirement.wide-side-by-side-diff`                                              | `motivation` | `satisfies`  | many-to-many | high     |
@@ -1585,6 +1586,7 @@ The desktop app carries its own Python, server, UI and embedding model, so a use
 | inter-layer | `product.feature.installable-desktop-app`            | `satisfies` | inbound   |
 | inter-layer | `technology.artifact.desktop-runtime-payload`        | `satisfies` | inbound   |
 | inter-layer | `technology.technologyprocess.build-desktop-payload` | `satisfies` | inbound   |
+| inter-layer | `technology.technologyprocess.build-desktop-release` | `satisfies` | inbound   |
 | intra-layer | `motivation.goal.packaged-desktop-application`       | `realizes`  | outbound  |
 
 ### Dev Server Not Reachable from the LAN {#dev-server-not-reachable-from-the-lan}
@@ -2508,4 +2510,4 @@ Mechanical changes clear in bulk by threshold, so the reviewer's time goes to th
 
 ---
 
-Generated: 2026-12-01T21:57:21.976Z | Model Version: 0.1.0
+Generated: 2026-12-02T11:02:02.549Z | Model Version: 0.1.0
