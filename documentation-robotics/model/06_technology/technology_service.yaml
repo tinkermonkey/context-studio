@@ -1,0 +1,14 @@
+technology.technologyservice.desktop-application-runtime:
+  id: 75a645e2-7247-4e92-8cd9-17b0a333660b
+  path: technology.technologyservice.desktop-application-runtime
+  spec_node_id: technology.technologyservice
+  type: technologyservice
+  layer_id: technology
+  name: Desktop Application Runtime
+  description: "What the installed app offers the workstation: one process tree (the Tauri shell and the local server it supervises) that runs Context Studio with no ./dev.sh, no Vite dev server and no system Python."
+  attributes:
+    serviceType: compute
+  metadata:
+    created_at: 2026-11-24T13:56:14.948Z
+    updated_at: 2026-11-24T13:56:14.948Z
+    version: 1

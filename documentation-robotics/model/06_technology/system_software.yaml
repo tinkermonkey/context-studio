@@ -5,7 +5,7 @@ technology.systemsoftware.python:
   type: systemsoftware
   layer_id: technology
   name: Python
-  description: Primary backend runtime for local-server — all domain services, adapters, and API routes are implemented in Python 3.14.
+  description: "Backend runtime for local-server: Python 3.14 (#1648). In development a Homebrew interpreter with local-server/.venv; in the desktop app a standalone CPython 3.14 bundled in the app, run isolated (python -I)."
   attributes:
     softwareType: middleware
   source_reference:
@@ -656,7 +656,7 @@ technology.systemsoftware.sqlite:
   type: systemsoftware
   layer_id: technology
   name: SQLite
-  description: Embedded database engine for local.db, operations.db, reference.db and the reference cache, with sqlite-vec for vectors.
+  description: "Embedded database engine for local.db, operations.db and the reference proxy's cache (reference.db is configured but nothing opens it). No vector extension: embeddings are BLOB columns searched by brute-force cosine in numpy. In the desktop app, the SQLite built into the bundled CPython."
   attributes:
     softwareType: dbms
   source_reference:
@@ -685,4 +685,32 @@ technology.systemsoftware.certifi:
   metadata:
     created_at: 2026-12-01T17:50:22.434Z
     updated_at: 2026-12-01T17:50:22.434Z
+    version: 1
+technology.systemsoftware.tauri:
+  id: 22237bf0-adad-480e-a910-ded1b197c28d
+  path: technology.systemsoftware.tauri
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: Tauri
+  description: "Tauri v2 desktop framework (Rust): owns the app window and its system webview, the bundle, and code signing of the shell. The shell built on it starts and supervises the local server."
+  attributes:
+    softwareType: middleware
+  metadata:
+    created_at: 2026-11-24T13:56:14.944Z
+    updated_at: 2026-11-24T13:56:14.944Z
+    version: 1
+technology.systemsoftware.system-web-view:
+  id: cdffbad5-ecf7-42b2-a37e-55a266304f59
+  path: technology.systemsoftware.system-web-view
+  spec_node_id: technology.systemsoftware
+  type: systemsoftware
+  layer_id: technology
+  name: System WebView
+  description: "The platform webview Tauri renders into: WKWebView on macOS. It loads a bundled splash page, then the UI the local server serves at http://127.0.0.1:<port>/."
+  attributes:
+    softwareType: middleware
+  metadata:
+    created_at: 2026-11-24T13:56:14.948Z
+    updated_at: 2026-11-24T13:56:14.948Z
     version: 1

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Context Studio is designed as a local-first knowledge graph management platform with a Python FastAPI backend, React TypeScript frontend, and SQLite database with vector extensions. The architecture supports multi-dataset management, advanced collaboration workflows, and integration with external AI services.
+Context Studio is designed as a local-first knowledge graph management platform with a Python FastAPI backend, React TypeScript frontend, and SQLite database (embeddings are BLOB columns searched in numpy). The architecture supports multi-dataset management, advanced collaboration workflows, and integration with external AI services.
 
 ## High-Level Architecture
 
@@ -27,7 +27,7 @@ graph TB
 
     subgraph "Data Layer"
         D[SQLite Database]
-        V[sqlite-vec Extension]
+        V[Embedding BLOBs, numpy cosine]
         P[Dataset Files]
     end
 
@@ -218,7 +218,7 @@ sequenceDiagram
 |-----------|------------|---------|
 | Web Framework | FastAPI | REST API server with automatic OpenAPI |
 | Database | SQLite | Local-first data storage |
-| Vector Database | sqlite-vec | Vector embeddings and similarity search |
+| Vector search | numpy | Embeddings are BLOB columns; brute-force cosine similarity |
 | ORM | SQLAlchemy | Database abstraction and migrations |
 | Async Support | asyncio | Asynchronous request handling |
 | Validation | Pydantic | Data validation and serialization |
@@ -424,7 +424,7 @@ graph TD
 - **Indexing strategy**: Comprehensive indexes for query patterns
 - **Query optimization**: Analyzed and optimized query plans
 - **Connection pooling**: Efficient database connection management
-- **Vector indexing**: Optimized similarity search with sqlite-vec
+- **Vector search**: Brute-force cosine in numpy over BLOB columns
 
 ### Async Architecture
 

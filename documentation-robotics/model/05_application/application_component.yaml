@@ -480,7 +480,7 @@ application.applicationcomponent.local-reference-repository:
   type: applicationcomponent
   layer_id: application
   name: Local Reference Repository
-  description: Repository for offline reference data lookups — queries pre-imported reference.db to provide fast offline access to reference data from ConceptNet, DBpedia, Wikidata, and schema.org
+  description: Repository for offline reference data lookups — reads the reference.db that scripts/import_reference_data.py fills with ConceptNet, DBpedia and schema.org data; no server code uses it, so the server never opens reference.db
   attributes:
     type: service-component
   source_reference:
@@ -1518,4 +1518,22 @@ application.applicationcomponent.desktop-shell:
   metadata:
     created_at: 2026-12-01T21:20:45.229Z
     updated_at: 2026-12-01T21:20:45.229Z
+    version: 1
+application.applicationcomponent.local-server:
+  id: 00c57654-ed0c-49e8-9904-3dc86ce862c5
+  path: application.applicationcomponent.local-server
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Local Server
+  description: "The FastAPI application as a whole (app.py, the composition root): REST API, MCP endpoint and, in the desktop app, the built UI, all at one origin."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/app.py
+  metadata:
+    created_at: 2026-11-24T13:56:24.128Z
+    updated_at: 2026-11-24T13:56:24.128Z
     version: 1

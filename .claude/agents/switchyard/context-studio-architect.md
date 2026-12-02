@@ -35,7 +35,7 @@ local-server/
 - **`local.db`** — Ontology entities, relationships, change events. Alembic-managed via `adapters/persistence/sqlite/alembic.ini`
 - **`operations.db`** — Pipeline configs, execution records. Separate Alembic environment via `-x db=operations`
 - **`reference_api_cache.db`** — External API cache. No migrations, drop and rebuild.
-- **`reference.db`** — Imported ConceptNet/DBpedia data. No migrations, drop and rebuild.
+- **`reference.db`** — A configured path the server never opens; only `scripts/import_reference_data.py` creates it. No migrations, drop and rebuild.
 
 The `ontology_entities` table uses single-table inheritance discriminated by `node_type` column. All entity types (Taxonomy, ConceptScheme, Class, Individual) live in one table.
 

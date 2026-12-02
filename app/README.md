@@ -42,7 +42,18 @@ cd app && npm ci          # once: the Tauri CLI
 ./build_release.sh        # or --skip-payload to reuse the payload in app/payload
 ```
 
-It builds the payload, ad-hoc signs every Mach-O file in it (`.so`, `.dylib`, executables; Tauri leaves the files in Resources alone), runs `tauri build --bundles app,dmg` (which signs the app over them: `bundle.macOS.signingIdentity` is `-`), then runs `codesign --verify --deep --strict` and checks the size budget (DMG 600 MiB, app 1.6 GiB; override with `DMG_BUDGET_MIB` and `APP_BUDGET_MIB`). It prints the sizes and the file count and exits non-zero when a budget is exceeded. The output is `src-tauri/target/release/bundle/macos/Context Studio.app` and `.../dmg/Context Studio_0.1.0_aarch64.dmg`.
+It builds the payload, ad-hoc signs every Mach-O file in it (`.so`, `.dylib`, executables; Tauri leaves the files in Resources alone), runs `tauri build --bundles app,dmg` (which signs the app over them: `bundle.macOS.signingIdentity` is `-`), then runs `codesign --verify --deep --strict` and checks the size budget (DMG 600 MiB, app 1638 MiB; override with `DMG_BUDGET_MIB` and `APP_BUDGET_MIB`). It prints the sizes and the file count and exits non-zero when a budget is exceeded.
+
+Measured on 2026-12-02 (PR #1876, release build, Apple silicon, one MacBook; the numbers move with the payload and the machine):
+
+| What | Measured | Target |
+|---|---|---|
+| App | 1596 MiB apparent size (`du -sA`), 40,473 files; 1675 MiB allocated | budget 1638 MiB |
+| DMG | 556 MiB | budget 600 MiB |
+| First launch, no data folder: window shows the UI | 5.0 s | 10 s ([#1721](https://github.com/tinkermonkey/context-studio/issues/1721)) |
+| Warm launches | 3.6 s and 4.2 s | 10 s |
+
+The start-up times are `ui-loaded` in `startup-timings.log`. The output is `src-tauri/target/release/bundle/macos/Context Studio.app` and `.../dmg/Context Studio_0.1.0_aarch64.dmg`.
 
 A Developer ID later means setting `APPLE_SIGNING_IDENTITY` (and the notarization variables) and signing the payload with that identity in the script's signing step; nothing else changes.
 
@@ -66,7 +77,7 @@ A debug build is a different app from the release build, so a dev run never read
 | Release (`tauri build`) | `com.tinkermonkey.contextstudio` | `~/Library/Application Support/com.tinkermonkey.contextstudio` | `~/Library/Logs/com.tinkermonkey.contextstudio` |
 | Debug (`cargo run`, `tauri dev`, `tauri build --debug`) | `com.tinkermonkey.contextstudio.dev` | `~/Library/Application Support/com.tinkermonkey.contextstudio.dev` | `~/Library/Logs/com.tinkermonkey.contextstudio.dev` |
 
-The identifier also names the caches and the single-instance lock, so the two apps run side by side. A debug build is called "Context Studio Dev". `build.rs` merges `src-tauri/dev-identity.conf.json` into the configuration of every debug build (unless `TAURI_CONFIG` is already set). `src-tauri/src/identity.rs` fails the shell's start, and `cargo test` (run in CI), if a debug build has the release identifier or its folders, or a release build does not. macOS names the WebKit data and cache folders after the identifier in the bundle's `Info.plist`, which the Tauri CLI takes from the configuration it is given, not from what `build.rs` merges. Bundle a debug build with `npm run tauri -- build --debug --bundles app --config src-tauri/dev-identity.conf.json` (the app is then "Context Studio Dev.app"); the shell refuses to start from a bundle whose `Info.plist` identifier differs from the build's. `./dev.sh` and the QA instances are not the shell: they use `local-server/` and their own copies.
+The identifier also names the single-instance lock and, for the web view, `~/Library/Caches/<identifier>` and `~/Library/WebKit/<identifier>`, so the two apps run side by side. Each build's data folder holds `config.json` (API keys, mode 0600), the databases, and `runtime.json` with the server's URL and MCP URL for MCP clients, since the port moves when 8765 is taken. The server copies a database before it migrates it to a newer schema. A debug build is called "Context Studio Dev". `build.rs` merges `src-tauri/dev-identity.conf.json` into the configuration of every debug build (unless `TAURI_CONFIG` is already set). `src-tauri/src/identity.rs` fails the shell's start, and `cargo test` (run in CI), if a debug build has the release identifier or its folders, or a release build does not. macOS names the WebKit data and cache folders after the identifier in the bundle's `Info.plist`, which the Tauri CLI takes from the configuration it is given, not from what `build.rs` merges. Bundle a debug build with `npm run tauri -- build --debug --bundles app --config src-tauri/dev-identity.conf.json` (the app is then "Context Studio Dev.app"); the shell refuses to start from a bundle whose `Info.plist` identifier differs from the build's. `./dev.sh` and the QA instances are not the shell: they use `local-server/` and their own copies.
 
 ## Check it
 

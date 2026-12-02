@@ -2,7 +2,7 @@
 
 ## Overview
 
-Context Studio uses SQLite as its primary database with the sqlite-vec extension for vector operations. The schema supports hierarchical knowledge graphs, version control, collaboration workflows, and advanced analytics. Each dataset maintains its own independent database file with a complete schema instance.
+Context Studio uses SQLite as its primary database with embeddings stored as BLOB columns (no SQLite extension; similarity is computed in numpy). The schema supports hierarchical knowledge graphs, version control, collaboration workflows, and advanced analytics. Each dataset maintains its own independent database file with a complete schema instance.
 
 ## Core Tables
 
@@ -19,7 +19,7 @@ CREATE TABLE structure_nodes (
     parent_id TEXT REFERENCES structure_nodes(id) ON DELETE CASCADE,
     position INTEGER NOT NULL DEFAULT 0,
 
-    -- Vector embeddings (using sqlite-vec)
+    -- Vector embeddings (float32 BLOBs)
     title_embedding BLOB,
     description_embedding BLOB,
 
@@ -112,29 +112,7 @@ CREATE INDEX idx_predicates_name ON predicates(name);
 
 ## Vector Database Integration
 
-### Vector Tables (using sqlite-vec)
-
-```sql
--- Title embeddings for semantic search
-CREATE VIRTUAL TABLE vec_structure_nodes_title USING vec0(
-    id TEXT PRIMARY KEY,
-    embedding FLOAT[384]  -- Sentence transformer embedding size
-);
-
--- Description embeddings
-CREATE VIRTUAL TABLE vec_structure_nodes_description USING vec0(
-    id TEXT PRIMARY KEY,
-    embedding FLOAT[384]
-);
-
--- Concept embeddings from NLP analysis
-CREATE VIRTUAL TABLE vec_concepts USING vec0(
-    concept_id TEXT PRIMARY KEY,
-    concept_text TEXT,
-    embedding FLOAT[384],
-    source TEXT  -- 'extracted', 'dbpedia', 'conceptnet', etc.
-);
-```
+Embeddings are the BLOB columns shown above. There are no virtual tables and no SQLite extension; `schema_vector_index.py` and `individual_vector_index.py` read the columns and rank by brute-force cosine in numpy.
 
 ## Change Management Schema
 
