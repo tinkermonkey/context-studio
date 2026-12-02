@@ -27,7 +27,8 @@
       "../payload/": "payload/"
     },
     "macOS": {
-      "minimumSystemVersion": "13.0"
+      "minimumSystemVersion": "13.0",
+      "signingIdentity": "-"
     },
     "icon": [
       "icons/32x32.png",

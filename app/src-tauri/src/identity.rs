@@ -43,6 +43,28 @@ pub fn check(identifier: &str, debug_build: bool, folders: &[&Path]) -> Result<(
     Ok(())
 }
 
+/// The identifier in the `Info.plist` of the app bundle the executable runs from, if it does.
+/// macOS names the WebKit data and cache folders after it, not after the embedded configuration.
+pub fn bundle_identifier(executable: &Path) -> Option<String> {
+    let plist = executable.parent()?.parent()?.join("Info.plist");
+    let text = std::fs::read_to_string(plist).ok()?;
+    let after_key = text.split("<key>CFBundleIdentifier</key>").nth(1)?;
+    let value = after_key.split("<string>").nth(1)?;
+    Some(value.split("</string>").next()?.trim().to_string())
+}
+
+/// Fails when the bundle the shell runs from has another identifier than the build embeds,
+/// which happens when `tauri build --debug` runs without `--config src-tauri/dev-identity.conf.json`.
+pub fn check_bundle(executable: &Path, identifier: &str) -> Result<(), String> {
+    match bundle_identifier(executable) {
+        Some(bundle) if bundle != identifier => Err(format!(
+            "the app bundle's Info.plist has the identifier {bundle}, but this build is {identifier} \
+             (bundle a debug build with --config src-tauri/dev-identity.conf.json)"
+        )),
+        _ => Ok(()),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -99,5 +121,43 @@ mod tests {
         assert!(check(DEV_IDENTIFIER, false, &[&data]).is_err());
         let dev_data = support_folder(DEV_IDENTIFIER);
         assert!(check(RELEASE_IDENTIFIER, false, &[&dev_data]).is_err());
+    }
+
+    fn bundle_with_identifier(id: &str) -> tempfile::TempDir {
+        let bundle = tempfile::tempdir().unwrap();
+        std::fs::create_dir_all(bundle.path().join("MacOS")).unwrap();
+        std::fs::write(
+            bundle.path().join("Info.plist"),
+            format!(
+                "<dict>\n  <key>CFBundleName</key>\n  <string>Context Studio</string>\n  \
+                 <key>CFBundleIdentifier</key>\n  <string>{id}</string>\n</dict>"
+            ),
+        )
+        .unwrap();
+        bundle
+    }
+
+    #[test]
+    fn the_bundle_identifier_is_read_from_the_info_plist() {
+        let bundle = bundle_with_identifier(DEV_IDENTIFIER);
+        let executable = bundle.path().join("MacOS/context-studio-app");
+        assert_eq!(
+            bundle_identifier(&executable).as_deref(),
+            Some(DEV_IDENTIFIER)
+        );
+    }
+
+    #[test]
+    fn a_bundle_with_the_other_identifier_fails() {
+        let bundle = bundle_with_identifier(RELEASE_IDENTIFIER);
+        let executable = bundle.path().join("MacOS/context-studio-app");
+        assert!(check_bundle(&executable, DEV_IDENTIFIER).is_err());
+        assert!(check_bundle(&executable, RELEASE_IDENTIFIER).is_ok());
+    }
+
+    #[test]
+    fn a_run_outside_a_bundle_passes() {
+        let nowhere = tempfile::tempdir().unwrap();
+        assert!(check_bundle(&nowhere.path().join("target/debug/app"), DEV_IDENTIFIER).is_ok());
     }
 }
