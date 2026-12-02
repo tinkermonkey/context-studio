@@ -539,3 +539,88 @@ ux.subview.proposal-id-resolver:
     created_at: 2026-12-01T14:41:08.714Z
     updated_at: 2026-12-01T14:41:08.714Z
     version: 1
+ux.subview.llm-key-banner:
+  id: e142016a-f234-4fc3-a5d7-50ab46273a4d
+  path: ux.subview.llm-key-banner
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: LLM Key Banner
+  description: Banner above every /app page while health reports no LLM provider; points to Settings to add a key. Absent while loading, on error, or when a provider is available.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/shell/LlmKeyBanner.tsx
+        symbol: LlmKeyBanner
+  metadata:
+    created_at: 2026-12-01T17:46:34.527Z
+    updated_at: 2026-12-01T17:46:34.527Z
+    version: 1
+ux.subview.mapping-rules:
+  id: 94f336f1-4222-4952-b9b3-b90d25328a88
+  path: ux.subview.mapping-rules
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Mapping Rules
+  description: A mapping's rules grouped by kind and in order, each as source-to-target chips with the problems the check found marked.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/mappings/MappingRules.tsx
+        symbol: MappingRules
+  metadata:
+    created_at: 2026-12-01T21:35:52.068Z
+    updated_at: 2026-12-01T21:35:52.068Z
+    version: 1
+ux.subview.mapping-rule-line:
+  id: 76df078a-64f3-4a92-9f5b-c8f12d8b1005
+  path: ux.subview.mapping-rule-line
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Mapping Rule Line
+  description: One mapping rule as source chip, arrow, target chip and notes; shared by the mapping page and the review renderer.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/mappings/RuleLine.tsx
+        symbol: RuleLine
+  metadata:
+    created_at: 2026-12-01T21:35:52.068Z
+    updated_at: 2026-12-01T21:35:52.068Z
+    version: 1
+ux.subview.mapping-used-by:
+  id: 369dbbe8-25cf-4600-a73b-202bce394dd6
+  path: ux.subview.mapping-used-by
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Mapping Used By
+  description: The mapping rules that name a class, attribute, predicate or relationship type, each linking to its mapping.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/mappings/MappingUsedBy.tsx
+        symbol: MappingUsedBy
+  metadata:
+    created_at: 2026-12-01T21:35:52.068Z
+    updated_at: 2026-12-01T21:35:52.068Z
+    version: 1
+ux.subview.operation-rule:
+  id: 5e6e3ae6-9284-415a-8063-4adb338e4ba1
+  path: ux.subview.operation-rule
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Operation Rule
+  description: "A mapping_rule operation on the review page as chips: a create's rule, a delete struck through, an update as it is now and as it becomes; also a mapping operation's target taxonomy and settings."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/mappings/OperationRule.tsx
+        symbol: OperationRule
+  metadata:
+    created_at: 2026-12-01T21:35:52.069Z
+    updated_at: 2026-12-01T21:35:52.069Z
+    version: 1

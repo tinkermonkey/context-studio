@@ -16,11 +16,11 @@ Application routing, navigation flows, and page structures.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 37    |
+| Elements                  | 38    |
 | Intra-Layer Relationships | 5     |
-| Inter-Layer Relationships | 39    |
-| Inbound Relationships     | 4     |
-| Outbound Relationships    | 35    |
+| Inter-Layer Relationships | 41    |
+| Inbound Relationships     | 5     |
+| Outbound Relationships    | 36    |
 
 **Cross-Layer References**:
 
@@ -54,6 +54,7 @@ Application routing, navigation flows, and page structures.
 | `navigation.route.index-redirect-route`             | `route`          | 2             |
 | `navigation.route.individual-detail-route`          | `route`          | 0             |
 | `navigation.route.individuals-route`                | `route`          | 0             |
+| `navigation.route.mapping-detail-route`             | `route`          | 0             |
 | `navigation.route.pipeline-runs-route`              | `route`          | 0             |
 | `navigation.route.pipelines-route`                  | `route`          | 0             |
 | `navigation.route.properties-route`                 | `route`          | 0             |
@@ -119,6 +120,7 @@ flowchart TB
 | `navigation.route.maps-to.ux.view`                   | `navigation.route.grounding-workflows-route`                            | `ux.view.grounding-workflows-view`                                      | `ux`         | `maps-to`   | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                   | `navigation.route.individual-detail-route`                              | `ux.view.individual-detail-view`                                        | `ux`         | `maps-to`   | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                   | `navigation.route.individuals-route`                                    | `ux.view.individuals-view`                                              | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.mapping-detail-route`                                 | `ux.view.mapping-detail-view`                                           | `ux`         | `maps-to`   | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                   | `navigation.route.pipeline-runs-route`                                  | `ux.view.pipeline-runs-view`                                            | `ux`         | `maps-to`   | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                   | `navigation.route.pipelines-route`                                      | `ux.view.pipelines-view`                                                | `ux`         | `maps-to`   | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                   | `navigation.route.properties-route`                                     | `ux.view.properties-view`                                               | `ux`         | `maps-to`   | many-to-many | medium   |
@@ -138,6 +140,7 @@ flowchart TB
 | `navigation.route.maps-to.ux.view`                   | `navigation.route.welcome-route`                                        | `ux.view.welcome-view`                                                  | `ux`         | `maps-to`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.navigation.route`      | `testing.testcasesketch.review-route-redirects-to-proposal-detail`      | `navigation.route.proposal-review-route`                                | `navigation` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.navigation.route`      | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal` | `navigation.route.proposal-detail-route`                                | `navigation` | `tests`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.navigation.route` | `testing.testcoveragetarget.mapping-pages`                              | `navigation.route.mapping-detail-route`                                 | `navigation` | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.navigation.route` | `testing.testcoveragetarget.one-review-page`                            | `navigation.route.proposal-review-route`                                | `navigation` | `covers`    | many-to-many | medium   |
 
 ## Element Reference
@@ -557,6 +560,26 @@ Route for /app/individuals — renders Individuals View
 | ----------- | -------------------------- | --------- | --------- |
 | inter-layer | `ux.view.individuals-view` | `maps-to` | outbound  |
 
+### Mapping Detail Route {#mapping-detail-route}
+
+**ID**: `navigation.route.mapping-detail-route`
+
+**Type**: `route`
+
+#### Attributes
+
+| Name  | Value                    |
+| ----- | ------------------------ |
+| title | /app/schema/mappings/$id |
+| type  | public                   |
+
+#### Relationships
+
+| Type        | Related Element                            | Predicate | Direction |
+| ----------- | ------------------------------------------ | --------- | --------- |
+| inter-layer | `ux.view.mapping-detail-view`              | `maps-to` | outbound  |
+| inter-layer | `testing.testcoveragetarget.mapping-pages` | `covers`  | inbound   |
+
 ### Pipeline Runs Route {#pipeline-runs-route}
 
 **ID**: `navigation.route.pipeline-runs-route`
@@ -882,4 +905,4 @@ Route for /app/taxonomies — renders Taxonomies View
 
 ---
 
-Generated: 2026-12-01T14:45:32.634Z | Model Version: 0.1.0
+Generated: 2026-12-02T10:55:28.783Z | Model Version: 0.1.0

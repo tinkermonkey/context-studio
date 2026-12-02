@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 61    |
-| Intra-Layer Relationships | 52    |
-| Inter-Layer Relationships | 111   |
+| Elements                  | 62    |
+| Intra-Layer Relationships | 53    |
+| Inter-Layer Relationships | 118   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 111   |
+| Outbound Relationships    | 118   |
 
 **Cross-Layer References**:
 
@@ -61,7 +61,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.url-sources-refuse-private-addresses`                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-the-network-mode-s` | `testcasesketch`      | 0             |
 | `testing.testcoveragemodel.context-studio-backend-test-coverage-model`                             | `testcoveragemodel`   | 22            |
-| `testing.testcoveragemodel.context-studio-ux-test-coverage-model`                                  | `testcoveragemodel`   | 8             |
+| `testing.testcoveragemodel.context-studio-ux-test-coverage-model`                                  | `testcoveragemodel`   | 9             |
 | `testing.testcoveragetarget.adapter-integration-tests`                                             | `testcoveragetarget`  | 1             |
 | `testing.testcoveragetarget.adapter-unit-tests`                                                    | `testcoveragetarget`  | 1             |
 | `testing.testcoveragetarget.admin-health`                                                          | `testcoveragetarget`  | 1             |
@@ -73,6 +73,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcoveragetarget.graph-analysis`                                                        | `testcoveragetarget`  | 1             |
 | `testing.testcoveragetarget.interchange-integration-tests`                                         | `testcoveragetarget`  | 1             |
 | `testing.testcoveragetarget.llm-pipeline-execution`                                                | `testcoveragetarget`  | 2             |
+| `testing.testcoveragetarget.mapping-pages`                                                         | `testcoveragetarget`  | 1             |
 | `testing.testcoveragetarget.one-review-page`                                                       | `testcoveragetarget`  | 3             |
 | `testing.testcoveragetarget.ontology-crud`                                                         | `testcoveragetarget`  | 3             |
 | `testing.testcoveragetarget.pane-rails`                                                            | `testcoveragetarget`  | 2             |
@@ -194,6 +195,13 @@ flowchart TB
 | `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.interchange-integration-tests`                                         | `application.applicationservice.bundle-import-service`                       | `application` | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.business.businessprocess`         | `testing.testcoveragetarget.interchange-integration-tests`                                         | `business.businessprocess.client-round-trip`                                 | `business`    | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.llm-pipeline-execution`                                                | `ux.view.pipeline-runs-view`                                                 | `ux`          | `covers`    | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.navigation.route`                 | `testing.testcoveragetarget.mapping-pages`                                                         | `navigation.route.mapping-detail-route`                                      | `navigation`  | `covers`    | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.mapping-pages`                                                         | `product.feature.mapping-pages`                                              | `product`     | `covers`    | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.mapping-rule-line`                                               | `ux`          | `covers`    | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.mapping-rules`                                                   | `ux`          | `covers`    | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.mapping-used-by`                                                 | `ux`          | `covers`    | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.operation-rule`                                                  | `ux`          | `covers`    | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.view.mapping-detail-view`                                                | `ux`          | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.navigation.route`                 | `testing.testcoveragetarget.one-review-page`                                                       | `navigation.route.proposal-review-route`                                     | `navigation`  | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.one-review-page`                                                       | `product.feature.proposal-review-page`                                       | `product`     | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.one-review-page`                                                       | `ux.subview.review-elements-pane`                                            | `ux`          | `covers`    | many-to-many | medium   |
@@ -928,6 +936,7 @@ Suite-level coverage model for the React UX: vitest component/route/API-client s
 | Type        | Related Element                                     | Predicate  | Direction |
 | ----------- | --------------------------------------------------- | ---------- | --------- |
 | inter-layer | `ux.uxapplication.context-studio-spa`               | `covers`   | outbound  |
+| intra-layer | `testing.testcoveragetarget.mapping-pages`          | `composes` | outbound  |
 | intra-layer | `testing.testcoveragetarget.one-review-page`        | `composes` | outbound  |
 | intra-layer | `testing.testcoveragetarget.pane-rails`             | `composes` | outbound  |
 | intra-layer | `testing.testcoveragetarget.playwright-e2e-tests`   | `composes` | outbound  |
@@ -1198,6 +1207,34 @@ Coverage target for pipeline execution: registry and selection, background run e
 | inter-layer | `ux.view.pipeline-runs-view`                                           | `covers`     | outbound  |
 | intra-layer | `testing.coverageexclusion.llm-api-live-call-tests`                    | `references` | inbound   |
 | intra-layer | `testing.testcoveragemodel.context-studio-backend-test-coverage-model` | `composes`   | inbound   |
+
+### Mapping Pages {#mapping-pages}
+
+**ID**: `testing.testcoveragetarget.mapping-pages`
+
+**Type**: `testcoveragetarget`
+
+The mapping page's rules by kind and flagged rules, the taxonomy page's mappings list, 'Used by mapping rules' on classes, the review renderer for mapping and mapping-rule operations, and the E2E that reviews and accepts a rule operation.
+
+#### Attributes
+
+| Name       | Value        |
+| ---------- | ------------ |
+| priority   | high         |
+| targetType | ui-component |
+
+#### Relationships
+
+| Type        | Related Element                                                   | Predicate  | Direction |
+| ----------- | ----------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `navigation.route.mapping-detail-route`                           | `covers`   | outbound  |
+| inter-layer | `product.feature.mapping-pages`                                   | `covers`   | outbound  |
+| inter-layer | `ux.subview.mapping-rule-line`                                    | `covers`   | outbound  |
+| inter-layer | `ux.subview.mapping-rules`                                        | `covers`   | outbound  |
+| inter-layer | `ux.subview.mapping-used-by`                                      | `covers`   | outbound  |
+| inter-layer | `ux.subview.operation-rule`                                       | `covers`   | outbound  |
+| inter-layer | `ux.view.mapping-detail-view`                                     | `covers`   | outbound  |
+| intra-layer | `testing.testcoveragemodel.context-studio-ux-test-coverage-model` | `composes` | inbound   |
 
 ### One Review Page {#one-review-page}
 
@@ -1682,4 +1719,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-01T14:45:32.634Z | Model Version: 0.1.0
+Generated: 2026-12-02T10:55:28.783Z | Model Version: 0.1.0

@@ -285,9 +285,7 @@ ux.dataconfig.use-chat-session:
   type: dataconfig
   layer_id: ux
   name: useChatSession
-  description: GET /api/chat/status, GET /api/chat/conversations, GET
-    /api/chat/conversations/{conversation_id}, POST /api/chat/conversations,
-    POST /api/chat/conversations/{conversation_id}/messages.
+  description: GET /api/chat/status, GET /api/chat/conversations, GET /api/chat/conversations/{conversation_id}, POST /api/chat/conversations, POST /api/chat/conversations/{conversation_id}/messages.
   attributes:
     source: api
     target: api.operation.get-chat-status
@@ -567,8 +565,7 @@ ux.dataconfig.use-create-configuration:
   type: dataconfig
   layer_id: ux
   name: useCreateConfiguration
-  description: POST
-    /api/pipelines/types/{pipeline_type}/implementations/{impl_id}/configurations.
+  description: POST /api/pipelines/types/{pipeline_type}/implementations/{impl_id}/configurations.
   attributes:
     source: api
     target: api.operation.create-pipeline-configuration
@@ -1008,8 +1005,7 @@ ux.dataconfig.use-entities-by-id:
   type: dataconfig
   layer_id: ux
   name: useEntitiesById
-  description: GET /api/classes, GET /api/individuals, GET /api/properties, GET
-    /api/taxonomies, GET /api/schemes.
+  description: GET /api/classes, GET /api/individuals, GET /api/properties, GET /api/taxonomies, GET /api/schemes.
   attributes:
     source: api
     target: api.operation.list-classes
@@ -1029,8 +1025,7 @@ ux.dataconfig.use-entity-counts:
   type: dataconfig
   layer_id: ux
   name: useEntityCounts
-  description: GET /api/taxonomies, GET /api/schemes, GET /api/classes, GET
-    /api/individuals, GET /api/properties, GET /api/relationships.
+  description: GET /api/taxonomies, GET /api/schemes, GET /api/classes, GET /api/individuals, GET /api/properties, GET /api/relationships.
   attributes:
     source: api
     target: api.operation.list-taxonomies
@@ -1050,8 +1045,7 @@ ux.dataconfig.use-entity-sources:
   type: dataconfig
   layer_id: ux
   name: useEntitySources
-  description: GET /api/individuals/{individual_id}/sources, GET
-    /api/relationships/{relationship_id}/sources.
+  description: GET /api/individuals/{individual_id}/sources, GET /api/relationships/{relationship_id}/sources.
   attributes:
     source: api
     target: api.operation.get-individual-sources
@@ -1071,8 +1065,7 @@ ux.dataconfig.use-entity-type-query:
   type: dataconfig
   layer_id: ux
   name: useEntityTypeQuery
-  description: GET /api/classes, GET /api/individuals, GET /api/properties, GET
-    /api/taxonomies, GET /api/schemes.
+  description: GET /api/classes, GET /api/individuals, GET /api/properties, GET /api/taxonomies, GET /api/schemes.
   attributes:
     source: api
     target: api.operation.list-classes
@@ -1612,8 +1605,7 @@ ux.dataconfig.use-pipeline-configurations:
   type: dataconfig
   layer_id: ux
   name: usePipelineConfigurations
-  description: GET
-    /api/pipelines/types/{pipeline_type}/implementations/{impl_id}/configurations.
+  description: GET /api/pipelines/types/{pipeline_type}/implementations/{impl_id}/configurations.
   attributes:
     source: api
     target: api.operation.list-pipeline-configurations
@@ -1953,8 +1945,7 @@ ux.dataconfig.use-registered-models:
   type: dataconfig
   layer_id: ux
   name: useRegisteredModels
-  description: GET
-    /api/pipelines/types/{pipeline_type}/implementations/{impl_id}/configurations.
+  description: GET /api/pipelines/types/{pipeline_type}/implementations/{impl_id}/configurations.
   attributes:
     source: api
     target: api.operation.list-pipeline-configurations
@@ -2814,8 +2805,7 @@ ux.dataconfig.use-enqueue-batch-runs:
   type: dataconfig
   layer_id: ux
   name: useEnqueueBatchRuns
-  description: "POST /api/pipelines/batches, then POST
-    /api/pipelines/batches/{id}/runs: one run per spec in one batch."
+  description: "POST /api/pipelines/batches, then POST /api/pipelines/batches/{id}/runs: one run per spec in one batch."
   attributes:
     source: api
     target: api.operation.enqueue-batch-runs
@@ -2835,9 +2825,7 @@ ux.dataconfig.use-inspector-model:
   type: dataconfig
   layer_id: ux
   name: useInspectorModel
-  description: Derives the inspector's data for any operation of a proposal
-    (pills, evidence, the change, why, decided record, verbs, applicable reason
-    codes) from the proposal and the entities it names.
+  description: Derives the inspector's data for any operation of a proposal (pills, evidence, the change, why, decided record, verbs, applicable reason codes) from the proposal and the entities it names.
   attributes:
     source: state
     target: api.response.change-proposal-response
@@ -2925,12 +2913,91 @@ ux.dataconfig.pane-rail-preference:
     - direction: incoming
       predicate: binds-to
       other_spec_node_id: ux.subview
-      reason: Bound by the proposal detail view and its two rail instances, which own
-        the fold state; no subview reads it.
+      reason: Bound by the proposal detail view and its two rail instances, which own the fold state; no subview reads it.
       decided_by: agent
       decided_at: 2026-11-19T17:02:37.569Z
       changeset: changeset-1795107225483-xwgktrnaj
   metadata:
     created_at: 2026-11-19T17:00:51.604Z
     updated_at: 2026-11-19T17:00:51.604Z
+    version: 1
+ux.dataconfig.use-mappings:
+  id: a44c9b3b-5f54-42c3-bbd0-315fac50736e
+  path: ux.dataconfig.use-mappings
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useMappings
+  description: GET /api/mappings (a taxonomy's mappings).
+  attributes:
+    source: api
+    target: GET /api/mappings
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/api/hooks/mappings/index.ts
+        symbol: useMappings
+  metadata:
+    created_at: 2026-12-01T21:35:52.068Z
+    updated_at: 2026-12-01T21:35:52.068Z
+    version: 1
+ux.dataconfig.use-mapping:
+  id: 9962b072-2c46-4a8f-a52a-cbe6b9a92859
+  path: ux.dataconfig.use-mapping
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useMapping
+  description: GET /api/mappings/{mapping_id}.
+  attributes:
+    source: api
+    target: GET /api/mappings/{mapping_id}
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/api/hooks/mappings/index.ts
+        symbol: useMapping
+  metadata:
+    created_at: 2026-12-01T21:35:52.068Z
+    updated_at: 2026-12-01T21:35:52.068Z
+    version: 1
+ux.dataconfig.use-mapping-check:
+  id: 92843190-e0ce-4443-97f5-712b499df31e
+  path: ux.dataconfig.use-mapping-check
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useMappingCheck
+  description: GET /api/mappings/{mapping_id}/check.
+  attributes:
+    source: api
+    target: GET /api/mappings/{mapping_id}/check
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/api/hooks/mappings/index.ts
+        symbol: useMappingCheck
+  metadata:
+    created_at: 2026-12-01T21:35:52.068Z
+    updated_at: 2026-12-01T21:35:52.068Z
+    version: 1
+ux.dataconfig.use-mapping-uses:
+  id: cc2cfb0c-a9ff-47cc-9412-d350bc6bfe11
+  path: ux.dataconfig.use-mapping-uses
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useMappingUses
+  description: GET /api/mappings/uses.
+  attributes:
+    source: api
+    target: api.operation.list-mapping-uses
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/api/hooks/mappings/index.ts
+        symbol: useMappingUses
+  metadata:
+    created_at: 2026-12-01T21:35:52.068Z
+    updated_at: 2026-12-01T21:35:52.068Z
     version: 1
