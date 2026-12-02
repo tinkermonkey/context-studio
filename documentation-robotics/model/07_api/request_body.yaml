@@ -39,8 +39,7 @@ api.requestbody.concept-scheme-create-request:
   type: requestbody
   layer_id: api
   name: ConceptSchemeCreateRequest
-  description: Request body to create a new SKOS concept scheme with title and
-    optional description
+  description: Request body to create a new SKOS concept scheme with title and optional description
   source_reference:
     provenance: extracted
     locations:
@@ -74,8 +73,7 @@ api.requestbody.class-create-request:
   type: requestbody
   layer_id: api
   name: ClassCreateRequest
-  description: Request body to create a new ontology class with label, definition,
-    and optional parent class
+  description: Request body to create a new ontology class with label, definition, and optional parent class
   source_reference:
     provenance: extracted
     locations:
@@ -126,8 +124,7 @@ api.requestbody.relationship-create-request:
   type: requestbody
   layer_id: api
   name: RelationshipCreateRequest
-  description: Request body to create a directed typed relationship between two
-    ontology entities
+  description: Request body to create a directed typed relationship between two ontology entities
   source_reference:
     provenance: extracted
     locations:
@@ -144,8 +141,7 @@ api.requestbody.property-definition-create-request:
   type: requestbody
   layer_id: api
   name: PropertyDefinitionCreateRequest
-  description: Request body to create a new property definition (object property)
-    for ontology relationships
+  description: Request body to create a new property definition (object property) for ontology relationships
   source_reference:
     provenance: extracted
     locations:
@@ -179,8 +175,7 @@ api.requestbody.individual-create-request:
   type: requestbody
   layer_id: api
   name: IndividualCreateRequest
-  description: Request body to create a new ontology individual (named instance)
-    with class membership and properties
+  description: Request body to create a new ontology individual (named instance) with class membership and properties
   source_reference:
     provenance: extracted
     locations:
@@ -214,8 +209,7 @@ api.requestbody.individual-class-request:
   type: requestbody
   layer_id: api
   name: IndividualClassRequest
-  description: Request body specifying a single class ID for managing individual
-    class membership
+  description: Request body specifying a single class ID for managing individual class membership
   source_reference:
     provenance: extracted
     locations:
@@ -232,8 +226,7 @@ api.requestbody.individual-class-list-request:
   type: requestbody
   layer_id: api
   name: IndividualClassListRequest
-  description: Request body providing an ordered list of class IDs to reorder
-    individual class membership
+  description: Request body providing an ordered list of class IDs to reorder individual class membership
   source_reference:
     provenance: extracted
     locations:
@@ -250,8 +243,7 @@ api.requestbody.cycle-check-request:
   type: requestbody
   layer_id: api
   name: CycleCheckRequest
-  description: Request body specifying a starting node ID for directed cycle
-    detection in the knowledge graph
+  description: Request body specifying a starting node ID for directed cycle detection in the knowledge graph
   source_reference:
     provenance: extracted
     locations:
@@ -268,8 +260,7 @@ api.requestbody.sparqlrequest:
   type: requestbody
   layer_id: api
   name: SPARQLRequest
-  description: Request body containing a SPARQL query string with optional result
-    limit for knowledge graph querying
+  description: Request body containing a SPARQL query string with optional result limit for knowledge graph querying
   source_reference:
     provenance: extracted
     locations:
@@ -286,8 +277,7 @@ api.requestbody.export-request:
   type: requestbody
   layer_id: api
   name: ExportRequest
-  description: Request body specifying export format (SKOS/OWL/GraphML) and scope
-    for data interchange export
+  description: Request body specifying export format (SKOS/OWL/GraphML) and scope for data interchange export
   source_reference:
     provenance: extracted
     locations:
@@ -304,8 +294,7 @@ api.requestbody.reference-search-request:
   type: requestbody
   layer_id: api
   name: ReferenceSearchRequest
-  description: Request body with a search query and optional source filters for
-    searching external knowledge references
+  description: Request body with a search query and optional source filters for searching external knowledge references
   source_reference:
     provenance: extracted
     locations:
@@ -322,8 +311,7 @@ api.requestbody.reference-relations-request:
   type: requestbody
   layer_id: api
   name: ReferenceRelationsRequest
-  description: Request body specifying a concept URI and relation types to fetch
-    from external reference sources
+  description: Request body specifying a concept URI and relation types to fetch from external reference sources
   source_reference:
     provenance: extracted
     locations:
@@ -340,8 +328,7 @@ api.requestbody.extract-request:
   type: requestbody
   layer_id: api
   name: ExtractRequest
-  description: Request body specifying text and optional configuration for entity
-    extraction from unstructured text
+  description: Request body specifying text and optional configuration for entity extraction from unstructured text
   source_reference:
     provenance: extracted
     locations:
@@ -358,8 +345,7 @@ api.requestbody.analyze-text-request:
   type: requestbody
   layer_id: api
   name: AnalyzeTextRequest
-  description: Request body containing text for NLP analysis including entity
-    recognition and relationship detection
+  description: Request body containing text for NLP analysis including entity recognition and relationship detection
   source_reference:
     provenance: extracted
     locations:
@@ -376,8 +362,7 @@ api.requestbody.enrich-from-references-request:
   type: requestbody
   layer_id: api
   name: EnrichFromReferencesRequest
-  description: Request body specifying entity IDs and reference sources for
-    enriching ontology entities from external knowledge
+  description: Request body specifying entity IDs and reference sources for enriching ontology entities from external knowledge
   source_reference:
     provenance: extracted
     locations:
@@ -394,8 +379,7 @@ api.requestbody.config-section-update-request:
   type: requestbody
   layer_id: api
   name: ConfigSectionUpdateRequest
-  description: Request body containing key-value pairs to update a specific
-    section of the application configuration
+  description: Request body containing key-value pairs to update a specific section of the application configuration
   source_reference:
     provenance: extracted
     locations:
@@ -525,10 +509,7 @@ api.requestbody.change-proposal-apply-request:
   type: requestbody
   layer_id: api
   name: ChangeProposalApplyRequest
-  description: Which operations to apply, with optional edits, chosen
-    alternatives, resolutions, review times and annotations. A relationship
-    create's edit may name one of its ends as another element of the proposal by
-    its "$ref", resolved when that element has applied.
+  description: Which operations to apply, with optional edits, chosen alternatives, resolutions, review times and annotations. A relationship create's edit may name one of its ends as another element of the proposal by its "$ref", resolved when that element has applied.
   source_reference:
     provenance: extracted
     locations:
@@ -545,9 +526,7 @@ api.requestbody.change-proposal-create-request:
   type: requestbody
   layer_id: api
   name: ChangeProposalCreateRequest
-  description: "Create a change proposal: taxonomy, title, rationale, source,
-    operations, client_metadata, dataset; review_only true keeps the approval
-    policy off it (a person decides every operation; gold checks set it)."
+  description: "Create a change proposal: taxonomy, title, rationale, source, operations, client_metadata, dataset; review_only true keeps the approval policy off it (a person decides every operation; gold checks set it)."
   source_reference:
     provenance: extracted
     locations:
@@ -772,9 +751,7 @@ api.requestbody.change-proposal-reject-request:
   type: requestbody
   layer_id: api
   name: ChangeProposalRejectRequest
-  description: Operations to reject (all pending or failed ones when omitted), one
-    reason code for every rejected operation (RejectionReason, now including
-    incorrect, keep_current and outdated) and an optional note.
+  description: Operations to reject (all pending or failed ones when omitted), one reason code for every rejected operation (RejectionReason, now including incorrect, keep_current and outdated) and an optional note.
   attributes:
     required: true
   source_reference:
@@ -831,8 +808,7 @@ api.requestbody.pipeline-run-request:
   type: requestbody
   layer_id: api
   name: PipelineRunRequest
-  description: "Polymorphic request to run a pipeline of a type: the source, the
-    selected implementation and configuration, and run parameters."
+  description: "Polymorphic request to run a pipeline of a type: the source, the selected implementation and configuration, and run parameters."
   attributes:
     required: true
   source_reference:
@@ -851,9 +827,7 @@ api.requestbody.import-ontology-upload:
   type: requestbody
   layer_id: api
   name: Import Ontology Upload
-  description: "multipart/form-data upload for an ontology import: format, the
-    file, dry_run and conflict resolutions (FastAPI form parameters, no Pydantic
-    model)."
+  description: "multipart/form-data upload for an ontology import: format, the file, dry_run and conflict resolutions (FastAPI form parameters, no Pydantic model)."
   attributes:
     required: true
   metadata:
@@ -867,9 +841,7 @@ api.requestbody.add-source-request:
   type: requestbody
   layer_id: api
   name: Add Source Request
-  description: Either a multipart/form-data file upload (PDF, Markdown, HTML or
-    plain text) or a JSON body with a url to fetch or a title and pasted text
-    (read from the request in the handler, no Pydantic model).
+  description: Either a multipart/form-data file upload (PDF, Markdown, HTML or plain text) or a JSON body with a url to fetch or a title and pasted text (read from the request in the handler, no Pydantic model).
   attributes:
     required: true
   metadata:
@@ -883,8 +855,7 @@ api.requestbody.bundle-document:
   type: requestbody
   layer_id: api
   name: Bundle Document
-  description: A context-studio-bundle JSON document (v1; v0 still imports), taken
-    as a free-form object.
+  description: A context-studio-bundle JSON document (v2; v0 and v1 still import), taken as a free-form object.
   attributes:
     required: true
   metadata:
@@ -898,9 +869,7 @@ api.requestbody.proposal-amend-request:
   type: requestbody
   layer_id: api
   name: Proposal Amend Request
-  description: "{replace: [{seq, fields, rationale?, probability?, evidence?}],
-    add: [operation drafts as in propose], remove: [seq], rationale?}: at least
-    one of replace, add, remove."
+  description: "{replace: [{seq, fields, rationale?, probability?, evidence?}], add: [operation drafts as in propose], remove: [seq], rationale?}: at least one of replace, add, remove."
   source_reference:
     provenance: manual
     locations:

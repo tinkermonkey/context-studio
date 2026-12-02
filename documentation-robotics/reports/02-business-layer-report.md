@@ -18,8 +18,8 @@ Business processes, functions, roles, and services.
 | ------------------------- | ----- |
 | Elements                  | 37    |
 | Intra-Layer Relationships | 58    |
-| Inter-Layer Relationships | 95    |
-| Inbound Relationships     | 66    |
+| Inter-Layer Relationships | 96    |
+| Inbound Relationships     | 67    |
 | Outbound Relationships    | 29    |
 
 **Cross-Layer References**:
@@ -136,6 +136,7 @@ flowchart TB
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.revert-service`                       | `business.businessservice.proposal-adjudication-service`                                  | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.source-extraction-service`            | `business.businessservice.source-extraction-service`                                      | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.source-service`                       | `business.businessservice.source-extraction-service`                                      | `business`   | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.sssom-export-service`                 | `business.businessservice.client-interchange-service`                                     | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.serves.business.businessprocess`     | `application.applicationservice.versioning-service`                   | `business.businessprocess.sync-workspace-changes`                                         | `business`   | `serves`     | many-to-many | medium   |
 | `business.businessactor.references.motivation.stakeholder`           | `business.businessactor.documentation-robotics-project`               | `motivation.stakeholder.documentation-robotics-project`                                   | `motivation` | `references` | many-to-many | medium   |
 | `business.businessactor.references.motivation.stakeholder`           | `business.businessactor.house-project`                                | `motivation.stakeholder.house-project`                                                    | `motivation` | `references` | many-to-many | medium   |
@@ -838,6 +839,7 @@ Import client plans and bundles as proposals, run drift checks against a client 
 | inter-layer | `application.applicationservice.bundle-import-service`                                    | `realizes`  | inbound   |
 | inter-layer | `application.applicationservice.drift-import-service`                                     | `realizes`  | inbound   |
 | inter-layer | `application.applicationservice.import-run-service`                                       | `realizes`  | inbound   |
+| inter-layer | `application.applicationservice.sssom-export-service`                                     | `realizes`  | inbound   |
 | inter-layer | `motivation.outcome.client-changes-land-without-hand-edited-specs`                        | `realizes`  | outbound  |
 | inter-layer | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client` | `satisfies` | outbound  |
 | intra-layer | `business.businessprocess.client-round-trip`                                              | `realizes`  | inbound   |
@@ -950,4 +952,4 @@ dr-reflection-plan/1 in; cs-dr-spec-changes/1 and decisions out. Agreed with DR 
 
 ---
 
-Generated: 2026-11-24T21:17:13.774Z | Model Version: 0.1.0
+Generated: 2026-12-02T10:47:38.728Z | Model Version: 0.1.0
