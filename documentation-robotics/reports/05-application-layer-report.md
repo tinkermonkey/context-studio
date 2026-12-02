@@ -1564,7 +1564,7 @@ Infrastructure adapter routing LLM completion requests to the appropriate provid
 
 **Type**: `applicationcomponent`
 
-Repository for offline reference data lookups — queries pre-imported reference.db to provide fast offline access to reference data from ConceptNet, DBpedia, Wikidata, and schema.org
+Repository for offline reference data lookups — reads the reference.db that scripts/import_reference_data.py fills with ConceptNet, DBpedia and schema.org data; no server code uses it, so the server never opens reference.db
 
 #### Attributes
 
