@@ -3,7 +3,8 @@ FastAPI routes for reading mappings between taxonomies (#1754).
 
 GET /api/mappings lists them (from or to one taxonomy with ?taxonomy_id=), and
 GET /api/mappings/{id} shows one with its rules; see
-`adapters.serialization.mapping_views`. GET /api/mappings/{id}/check reports what is
+`adapters.serialization.mapping_views`. GET /api/mappings/uses?entity_id= lists the rules that name entities, and
+GET /api/mappings/{id}/check reports what is
 wrong with one (#1753). Mappings change only through change
 proposals (kinds mapping and mapping_rule, POST /api/proposals).
 """
@@ -19,6 +20,8 @@ from adapters.web.schemas.mappings import (
     MappingListResponse,
     MappingResponse,
     MappingSummaryResponse,
+    MappingUseResponse,
+    MappingUsesResponse,
 )
 from domain.mapping.exceptions import MappingNotFoundError
 from domain.mapping.services import MappingService
@@ -52,6 +55,26 @@ async def list_mappings(
 ) -> MappingListResponse:
     """Every mapping, or those from or to one taxonomy."""
     return await run_sync_in_executor(_list, service, taxonomy_id)
+
+
+def _uses(service: MappingService, entity_ids: list[str]) -> MappingUsesResponse:
+    uses = [
+        MappingUseResponse.from_domain(use)
+        for entity_id in dict.fromkeys(entity_ids)
+        for use in service.uses_of(entity_id)
+    ]
+    return MappingUsesResponse(uses=uses, total=len(uses))
+
+
+@router.get("/uses", response_model=MappingUsesResponse)
+async def mapping_uses(
+    entity_id: list[str] = Query(
+        ..., description="A class, predicate, relationship type or attribute (repeat for several)"
+    ),
+    service: MappingService = Depends(get_mapping_service),
+) -> MappingUsesResponse:
+    """The mapping rules, and mapping settings, that name any of these entities."""
+    return await run_sync_in_executor(_uses, service, entity_id)
 
 
 @router.get(

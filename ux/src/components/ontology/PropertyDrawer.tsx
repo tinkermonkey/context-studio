@@ -8,6 +8,7 @@ import {
 } from "@tinkermonkey/heimdall-ui";
 import { InlineInspector } from "@/components/ui/InlineInspector";
 import { PendingProposalOperations } from "@/components/entity/PendingProposalOperations";
+import { MappingUsedBy } from "@/components/mappings/MappingUsedBy";
 import { EditableField } from "@/components/ui/EditableField";
 import { SuggestField } from "@/components/ontology/suggesters/SuggestField";
 import {
@@ -192,6 +193,8 @@ export function PropertyDrawer({ property }: PropertyDrawerProps) {
             )}
 
             <PendingProposalOperations kind="property" entityId={property.id} inInspector />
+
+            <MappingUsedBy entityIds={[property.id, property.predicate_id]} inInspector />
 
             <InspectorPanel.Section title="Used By Relationships">
               {propertyRelationships.length === 0 ? (

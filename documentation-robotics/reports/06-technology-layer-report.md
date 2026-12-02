@@ -16,11 +16,11 @@ Infrastructure, platforms, systems, and technology components.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 43    |
-| Intra-Layer Relationships | 26    |
-| Inter-Layer Relationships | 62    |
+| Elements                  | 46    |
+| Intra-Layer Relationships | 29    |
+| Inter-Layer Relationships | 64    |
 | Inbound Relationships     | 20    |
-| Outbound Relationships    | 42    |
+| Outbound Relationships    | 44    |
 
 **Cross-Layer References**:
 
@@ -33,6 +33,8 @@ Infrastructure, platforms, systems, and technology components.
 
 | Element                                                             | Type                      | Relationships |
 | ------------------------------------------------------------------- | ------------------------- | ------------- |
+| `technology.artifact.desktop-runtime-payload`                       | `artifact`                | 2             |
+| `technology.artifact.runtime-requirements`                          | `artifact`                | 2             |
 | `technology.communicationnetwork.localhost-lan`                     | `communicationnetwork`    | 1             |
 | `technology.node.local-workstation`                                 | `node`                    | 2             |
 | `technology.systemsoftware.alembic`                                 | `systemsoftware`          | 2             |
@@ -76,6 +78,7 @@ Infrastructure, platforms, systems, and technology components.
 | `technology.technologyevent.rate-limit-threshold-event`             | `technologyevent`         | 2             |
 | `technology.technologyinteraction.s3-sync-via-boto3`                | `technologyinteraction`   | 3             |
 | `technology.technologyinterface.local-server-loopback-port`         | `technologyinterface`     | 2             |
+| `technology.technologyprocess.build-desktop-payload`                | `technologyprocess`       | 2             |
 
 ## Inter-Layer Dependencies
 
@@ -110,6 +113,7 @@ flowchart TB
 | `apm.instrumentationconfig.monitors.technology.systemsoftware`      | `apm.instrumentationconfig.fast-api-sqlalchemy-httpx-instrumentation` | `technology.systemsoftware.fast-api`                                      | `technology`  | `monitors`   | many-to-many | medium   |
 | `apm.instrumentationconfig.monitors.technology.systemsoftware`      | `apm.instrumentationconfig.fast-api-sqlalchemy-httpx-instrumentation` | `technology.systemsoftware.httpx`                                         | `technology`  | `monitors`   | many-to-many | medium   |
 | `apm.instrumentationconfig.monitors.technology.systemsoftware`      | `apm.instrumentationconfig.fast-api-sqlalchemy-httpx-instrumentation` | `technology.systemsoftware.sqlalchemy`                                    | `technology`  | `monitors`   | many-to-many | medium   |
+| `technology.artifact.satisfies.motivation.requirement`              | `technology.artifact.desktop-runtime-payload`                         | `motivation.requirement.desktop-app-bundles-its-own-runtime`              | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.alembic`                                   | `application.applicationcomponent.database-manager`                       | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.satisfies.motivation.constraint`         | `technology.systemsoftware.anthropic-sdk`                             | `motivation.constraint.external-llm-provider-required`                    | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.anthropic-sdk`                             | `application.applicationcomponent.anthropic-chat-model`                   | `application` | `serves`     | many-to-many | medium   |
@@ -152,6 +156,7 @@ flowchart TB
 | `technology.systemsoftware.satisfies.motivation.constraint`         | `technology.systemsoftware.uvicorn`                                   | `motivation.constraint.loopback-only-deployment`                          | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `technology.systemsoftware.realizes.security.countermeasure`        | `technology.systemsoftware.vite`                                      | `security.countermeasure.vite-dev-server-loopback-binding`                | `security`    | `realizes`   | many-to-many | medium   |
 | `technology.systemsoftware.satisfies.motivation.constraint`         | `technology.systemsoftware.vite`                                      | `motivation.constraint.python-and-nodejs-runtime-versions`                | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `technology.technologyprocess.satisfies.motivation.requirement`     | `technology.technologyprocess.build-desktop-payload`                  | `motivation.requirement.desktop-app-bundles-its-own-runtime`              | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.app-shell-view`                                              | `technology.systemsoftware.axios`                                         | `technology`  | `depends-on` | many-to-many | medium   |
 | `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.app-shell-view`                                              | `technology.systemsoftware.heimdall-ui`                                   | `technology`  | `depends-on` | many-to-many | medium   |
 | `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.app-shell-view`                                              | `technology.systemsoftware.open-telemetry-web-sdk`                        | `technology`  | `depends-on` | many-to-many | medium   |
@@ -171,6 +176,49 @@ flowchart TB
 | `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.wide-diff-overlay`                                           | `technology.systemsoftware.heimdall-ui`                                   | `technology`  | `depends-on` | many-to-many | medium   |
 
 ## Element Reference
+
+### Desktop Runtime Payload {#desktop-runtime-payload}
+
+**ID**: `technology.artifact.desktop-runtime-payload`
+
+**Type**: `artifact`
+
+app/payload/ (git-ignored): python/, server/, ui/ and model/, about 1.6 GB, which the desktop shell bundles as a Tauri resource and starts with python -I -B server/desktop_entry.py --ui-dir ui --model-dir model. Built by app/build_payload.sh; app/check_payload.py runs it as the shell does.
+
+#### Attributes
+
+| Name         | Value   |
+| ------------ | ------- |
+| artifactType | archive |
+
+#### Relationships
+
+| Type        | Related Element                                              | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------ | ------------ | --------- |
+| inter-layer | `motivation.requirement.desktop-app-bundles-its-own-runtime` | `satisfies`  | outbound  |
+| intra-layer | `technology.artifact.runtime-requirements`                   | `depends-on` | outbound  |
+| intra-layer | `technology.technologyprocess.build-desktop-payload`         | `accesses`   | inbound   |
+
+### Runtime Requirements {#runtime-requirements}
+
+**ID**: `technology.artifact.runtime-requirements`
+
+**Type**: `artifact`
+
+local-server/requirements-runtime.txt: requirements.txt without the benchmark-only packages (arxiv, datasets, langgraph) and the mypy extra; tests/unit/test_requirements_runtime.py keeps it in step.
+
+#### Attributes
+
+| Name         | Value         |
+| ------------ | ------------- |
+| artifactType | configuration |
+
+#### Relationships
+
+| Type        | Related Element                                      | Predicate    | Direction |
+| ----------- | ---------------------------------------------------- | ------------ | --------- |
+| intra-layer | `technology.artifact.desktop-runtime-payload`        | `depends-on` | inbound   |
+| intra-layer | `technology.technologyprocess.build-desktop-payload` | `accesses`   | inbound   |
 
 ### Localhost LAN {#localhost-lan}
 
@@ -1095,6 +1143,22 @@ The server's listening endpoint: 127.0.0.1 and ::1 (IPV6_V6ONLY) on one port, bo
 | intra-layer | `technology.node.local-workstation` | `composes` | inbound   |
 | intra-layer | `technology.systemsoftware.uvicorn` | `provides` | inbound   |
 
+### Build Desktop Payload {#build-desktop-payload}
+
+**ID**: `technology.technologyprocess.build-desktop-payload`
+
+**Type**: `technologyprocess`
+
+app/build_payload.sh: unpacks the pinned python-build-standalone interpreter (digest checked), installs requirements-runtime.txt into it, copies the server's runtime code, builds the same-origin UI (npm run build:desktop), downloads the embedding model to a plain folder, strips what the app never runs and compiles bytecode. Apple silicon macOS only.
+
+#### Relationships
+
+| Type        | Related Element                                              | Predicate   | Direction |
+| ----------- | ------------------------------------------------------------ | ----------- | --------- |
+| inter-layer | `motivation.requirement.desktop-app-bundles-its-own-runtime` | `satisfies` | outbound  |
+| intra-layer | `technology.artifact.desktop-runtime-payload`                | `accesses`  | outbound  |
+| intra-layer | `technology.artifact.runtime-requirements`                   | `accesses`  | outbound  |
+
 ---
 
-Generated: 2026-12-01T20:54:02.990Z | Model Version: 0.1.0
+Generated: 2026-12-01T21:57:21.976Z | Model Version: 0.1.0

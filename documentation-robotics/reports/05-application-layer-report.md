@@ -1094,7 +1094,7 @@ The configured decision-model instances by name (implements the DecisionModels p
 
 **Type**: `applicationcomponent`
 
-The Tauri v2 desktop shell (app/src-tauri, bundle id com.tinkermonkey.contextstudio; a debug build has its own, com.tinkermonkey.contextstudio.dev, so its app-data, log and cache folders and single-instance lock are separate, checked by identity.rs). It finds its payload (the bundle's payload/ folder; in a debug build the checkout), starts the local server with stdin piped, shows a bundled splash page, and navigates its window to http://127.0.0.1:&lt;port&gt;/ once the server is healthy, so the UI and API are the same origin. When the server will not start or stops, it shows the splash page again with the reason, the log folder and a Restart button; it never restarts the server by itself. Quitting closes the server's stdin and kills it after 10 s. tauri-plugin-single-instance focuses the running window on a second launch.
+The Tauri v2 desktop shell (app/src-tauri, bundle id com.tinkermonkey.contextstudio). It finds its payload (the bundle's payload/ folder; in a debug build the checkout), starts the local server with stdin piped, shows a bundled splash page, and navigates its window to http://127.0.0.1:&lt;port&gt;/ once the server is healthy, so the UI and API are the same origin. When the server will not start or stops, it shows the splash page again with the reason, the log folder and a Restart button; it never restarts the server by itself. Quitting closes the server's stdin and kills it after 10 s. tauri-plugin-single-instance focuses the running window on a second launch.
 
 #### Attributes
 
@@ -5758,4 +5758,4 @@ Hexagonal port: describes the workspace and the viewed page to the chat model.
 
 ---
 
-Generated: 2026-12-01T22:06:18.379Z | Model Version: 0.1.0
+Generated: 2026-12-01T21:26:34.407Z | Model Version: 0.1.0

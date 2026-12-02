@@ -37,6 +37,7 @@ import { Route as AppDataDatasetsRouteImport } from './routes/app/data/datasets'
 import { Route as AppSchemaSchemesIndexRouteImport } from './routes/app/schema/schemes.index'
 import { Route as AppSchemaTaxonomiesIdRouteImport } from './routes/app/schema/taxonomies_.$id'
 import { Route as AppSchemaSchemesIdRouteImport } from './routes/app/schema/schemes_.$id'
+import { Route as AppSchemaMappingsIdRouteImport } from './routes/app/schema/mappings_.$id'
 import { Route as AppSchemaClassesIdRouteImport } from './routes/app/schema/classes_.$id'
 import { Route as AppProposalsProposalIdReviewRouteImport } from './routes/app/proposals_.$proposalId_.review'
 import { Route as AppPipelinesBatchesBatchIdRouteImport } from './routes/app/pipelines/batches/$batchId'
@@ -185,6 +186,11 @@ const AppSchemaSchemesIdRoute = AppSchemaSchemesIdRouteImport.update({
   path: '/schema/schemes/$id',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSchemaMappingsIdRoute = AppSchemaMappingsIdRouteImport.update({
+  id: '/schema/mappings_/$id',
+  path: '/schema/mappings/$id',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSchemaClassesIdRoute = AppSchemaClassesIdRouteImport.update({
   id: '/schema/classes_/$id',
   path: '/schema/classes/$id',
@@ -256,6 +262,7 @@ export interface FileRoutesByFullPath {
   '/app/pipelines/batches/$batchId': typeof AppPipelinesBatchesBatchIdRoute
   '/app/proposals/$proposalId/review': typeof AppProposalsProposalIdReviewRoute
   '/app/schema/classes/$id': typeof AppSchemaClassesIdRoute
+  '/app/schema/mappings/$id': typeof AppSchemaMappingsIdRoute
   '/app/schema/schemes/$id': typeof AppSchemaSchemesIdRoute
   '/app/schema/taxonomies/$id': typeof AppSchemaTaxonomiesIdRoute
   '/app/schema/schemes/': typeof AppSchemaSchemesIndexRoute
@@ -291,6 +298,7 @@ export interface FileRoutesByTo {
   '/app/pipelines/batches/$batchId': typeof AppPipelinesBatchesBatchIdRoute
   '/app/proposals/$proposalId/review': typeof AppProposalsProposalIdReviewRoute
   '/app/schema/classes/$id': typeof AppSchemaClassesIdRoute
+  '/app/schema/mappings/$id': typeof AppSchemaMappingsIdRoute
   '/app/schema/schemes/$id': typeof AppSchemaSchemesIdRoute
   '/app/schema/taxonomies/$id': typeof AppSchemaTaxonomiesIdRoute
   '/app/schema/schemes': typeof AppSchemaSchemesIndexRoute
@@ -329,6 +337,7 @@ export interface FileRoutesById {
   '/app/pipelines/batches/$batchId': typeof AppPipelinesBatchesBatchIdRoute
   '/app/proposals_/$proposalId_/review': typeof AppProposalsProposalIdReviewRoute
   '/app/schema/classes_/$id': typeof AppSchemaClassesIdRoute
+  '/app/schema/mappings_/$id': typeof AppSchemaMappingsIdRoute
   '/app/schema/schemes_/$id': typeof AppSchemaSchemesIdRoute
   '/app/schema/taxonomies_/$id': typeof AppSchemaTaxonomiesIdRoute
   '/app/schema/schemes/': typeof AppSchemaSchemesIndexRoute
@@ -368,6 +377,7 @@ export interface FileRouteTypes {
     | '/app/pipelines/batches/$batchId'
     | '/app/proposals/$proposalId/review'
     | '/app/schema/classes/$id'
+    | '/app/schema/mappings/$id'
     | '/app/schema/schemes/$id'
     | '/app/schema/taxonomies/$id'
     | '/app/schema/schemes/'
@@ -403,6 +413,7 @@ export interface FileRouteTypes {
     | '/app/pipelines/batches/$batchId'
     | '/app/proposals/$proposalId/review'
     | '/app/schema/classes/$id'
+    | '/app/schema/mappings/$id'
     | '/app/schema/schemes/$id'
     | '/app/schema/taxonomies/$id'
     | '/app/schema/schemes'
@@ -440,6 +451,7 @@ export interface FileRouteTypes {
     | '/app/pipelines/batches/$batchId'
     | '/app/proposals_/$proposalId_/review'
     | '/app/schema/classes_/$id'
+    | '/app/schema/mappings_/$id'
     | '/app/schema/schemes_/$id'
     | '/app/schema/taxonomies_/$id'
     | '/app/schema/schemes/'
@@ -652,6 +664,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSchemaSchemesIdRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/schema/mappings_/$id': {
+      id: '/app/schema/mappings_/$id'
+      path: '/schema/mappings/$id'
+      fullPath: '/app/schema/mappings/$id'
+      preLoaderRoute: typeof AppSchemaMappingsIdRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/schema/classes_/$id': {
       id: '/app/schema/classes_/$id'
       path: '/schema/classes/$id'
@@ -742,6 +761,7 @@ interface AppRouteChildren {
   AppPipelinesBatchesBatchIdRoute: typeof AppPipelinesBatchesBatchIdRoute
   AppProposalsProposalIdReviewRoute: typeof AppProposalsProposalIdReviewRoute
   AppSchemaClassesIdRoute: typeof AppSchemaClassesIdRoute
+  AppSchemaMappingsIdRoute: typeof AppSchemaMappingsIdRoute
   AppSchemaSchemesIdRoute: typeof AppSchemaSchemesIdRoute
   AppSchemaTaxonomiesIdRoute: typeof AppSchemaTaxonomiesIdRoute
   AppDataSourcesSourceIdExtractRoute: typeof AppDataSourcesSourceIdExtractRoute
@@ -776,6 +796,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppPipelinesBatchesBatchIdRoute: AppPipelinesBatchesBatchIdRoute,
   AppProposalsProposalIdReviewRoute: AppProposalsProposalIdReviewRoute,
   AppSchemaClassesIdRoute: AppSchemaClassesIdRoute,
+  AppSchemaMappingsIdRoute: AppSchemaMappingsIdRoute,
   AppSchemaSchemesIdRoute: AppSchemaSchemesIdRoute,
   AppSchemaTaxonomiesIdRoute: AppSchemaTaxonomiesIdRoute,
   AppDataSourcesSourceIdExtractRoute: AppDataSourcesSourceIdExtractRoute,

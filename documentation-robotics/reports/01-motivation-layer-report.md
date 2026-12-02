@@ -16,10 +16,10 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 82    |
-| Intra-Layer Relationships | 110   |
-| Inter-Layer Relationships | 250   |
-| Inbound Relationships     | 250   |
+| Elements                  | 83    |
+| Intra-Layer Relationships | 111   |
+| Inter-Layer Relationships | 253   |
+| Inbound Relationships     | 253   |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -51,7 +51,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.goal.every-decision-becomes-data`                                                | `goal`        | 4             |
 | `motivation.goal.one-review-surface`                                                         | `goal`        | 16            |
 | `motivation.goal.ontology-workbench-for-client-projects`                                     | `goal`        | 12            |
-| `motivation.goal.packaged-desktop-application`                                               | `goal`        | 3             |
+| `motivation.goal.packaged-desktop-application`                                               | `goal`        | 4             |
 | `motivation.goal.safe-local-first-workspace`                                                 | `goal`        | 7             |
 | `motivation.goal.trustworthy-extraction-into-datasets`                                       | `goal`        | 8             |
 | `motivation.meaning.knowledge-as-infrastructure`                                             | `meaning`     | 3             |
@@ -79,6 +79,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `requirement` | 1             |
 | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks`                 | `requirement` | 1             |
 | `motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts`         | `requirement` | 1             |
+| `motivation.requirement.desktop-app-bundles-its-own-runtime`                                 | `requirement` | 1             |
 | `motivation.requirement.dev-server-not-reachable-from-the-lan`                               | `requirement` | 3             |
 | `motivation.requirement.every-applied-proposal-is-revertible`                                | `requirement` | 3             |
 | `motivation.requirement.extracted-facts-cite-their-source`                                   | `requirement` | 2             |
@@ -280,6 +281,7 @@ flowchart TB
 | `product.feature.delivers.motivation.value`                        | `product.feature.extraction-pre-review`                                                            | `motivation.value.reviewer-time-goes-to-judgment-calls`                                      | `motivation` | `delivers`   | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                 | `product.feature.extraction-pre-review`                                                            | `motivation.requirement.pre-review-is-adopted-only-by-a-rule-set-in-advance`                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                 | `product.feature.gold-mode`                                                                        | `motivation.requirement.proposals-record-their-pipeline-and-version`                         | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                 | `product.feature.installable-desktop-app`                                                          | `motivation.requirement.desktop-app-bundles-its-own-runtime`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                 | `product.feature.mcp-integration-settings`                                                         | `motivation.requirement.mcp-requires-a-bearer-token-on-loopback`                             | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.delivers.motivation.value`                        | `product.feature.owl-skos-and-graph-ml-import-and-export`                                          | `motivation.value.knowledge-reusability`                                                     | `motivation` | `delivers`   | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                 | `product.feature.pipeline-run-wizard`                                                              | `motivation.requirement.one-way-to-select-a-pipeline`                                        | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -361,6 +363,7 @@ flowchart TB
 | `security.threat.references.motivation.driver`                     | `security.threat.prompt-injection-via-sources-or-client-plans`                                     | `motivation.driver.review-is-the-normal-workflow`                                            | `motivation` | `references` | many-to-many | medium   |
 | `security.threat.references.motivation.driver`                     | `security.threat.server-side-request-forgery-via-url-sources`                                      | `motivation.driver.unauthenticated-local-workspace-api`                                      | `motivation` | `references` | many-to-many | medium   |
 | `security.threat.references.motivation.driver`                     | `security.threat.unauthorized-mcp-access`                                                          | `motivation.driver.unauthenticated-local-workspace-api`                                      | `motivation` | `references` | many-to-many | medium   |
+| `technology.artifact.satisfies.motivation.requirement`             | `technology.artifact.desktop-runtime-payload`                                                      | `motivation.requirement.desktop-app-bundles-its-own-runtime`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `technology.systemsoftware.satisfies.motivation.constraint`        | `technology.systemsoftware.anthropic-sdk`                                                          | `motivation.constraint.external-llm-provider-required`                                       | `motivation` | `satisfies`  | many-to-many | medium   |
 | `technology.systemsoftware.satisfies.motivation.constraint`        | `technology.systemsoftware.openai-sdk`                                                             | `motivation.constraint.external-llm-provider-required`                                       | `motivation` | `satisfies`  | many-to-many | medium   |
 | `technology.systemsoftware.satisfies.motivation.constraint`        | `technology.systemsoftware.python`                                                                 | `motivation.constraint.python-and-nodejs-runtime-versions`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -368,6 +371,7 @@ flowchart TB
 | `technology.systemsoftware.satisfies.motivation.constraint`        | `technology.systemsoftware.sqlite`                                                                 | `motivation.constraint.sqlite-only-persistence`                                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `technology.systemsoftware.satisfies.motivation.constraint`        | `technology.systemsoftware.uvicorn`                                                                | `motivation.constraint.loopback-only-deployment`                                             | `motivation` | `satisfies`  | many-to-many | medium   |
 | `technology.systemsoftware.satisfies.motivation.constraint`        | `technology.systemsoftware.vite`                                                                   | `motivation.constraint.python-and-nodejs-runtime-versions`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
+| `technology.technologyprocess.satisfies.motivation.requirement`    | `technology.technologyprocess.build-desktop-payload`                                               | `motivation.requirement.desktop-app-bundles-its-own-runtime`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.a-second-open-reversal-is-refused`                                         | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks`                 | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `motivation.requirement.wide-side-by-side-diff`                                              | `motivation` | `satisfies`  | many-to-many | high     |
@@ -887,12 +891,13 @@ Ship Context Studio as an installable Tauri desktop app (the /app scaffold packa
 
 #### Relationships
 
-| Type        | Related Element                                            | Predicate   | Direction |
-| ----------- | ---------------------------------------------------------- | ----------- | --------- |
-| inter-layer | `product.softwarecapability.desktop-application-packaging` | `supports`  | inbound   |
-| intra-layer | `motivation.constraint.python-and-nodejs-runtime-versions` | `influence` | inbound   |
-| intra-layer | `motivation.constraint.sqlite-only-persistence`            | `influence` | inbound   |
-| intra-layer | `motivation.stakeholder.desktop-application-user`          | `influence` | inbound   |
+| Type        | Related Element                                              | Predicate   | Direction |
+| ----------- | ------------------------------------------------------------ | ----------- | --------- |
+| inter-layer | `product.softwarecapability.desktop-application-packaging`   | `supports`  | inbound   |
+| intra-layer | `motivation.constraint.python-and-nodejs-runtime-versions`   | `influence` | inbound   |
+| intra-layer | `motivation.constraint.sqlite-only-persistence`              | `influence` | inbound   |
+| intra-layer | `motivation.requirement.desktop-app-bundles-its-own-runtime` | `realizes`  | inbound   |
+| intra-layer | `motivation.stakeholder.desktop-application-user`            | `influence` | inbound   |
 
 ### Safe Local-First Workspace {#safe-local-first-workspace}
 
@@ -1557,6 +1562,30 @@ A bounded context may depend on another context's ports, entities, value objects
 | inter-layer | `application.applicationservice.import-run-service`   | `satisfies` | inbound   |
 | inter-layer | `data-model.objectschema.operation-draft`             | `satisfies` | inbound   |
 | intra-layer | `motivation.principle.hexagonal-domain-purity`        | `realizes`  | outbound  |
+
+### Desktop App Bundles Its Own Runtime {#desktop-app-bundles-its-own-runtime}
+
+**ID**: `motivation.requirement.desktop-app-bundles-its-own-runtime`
+
+**Type**: `requirement`
+
+The desktop app carries its own Python, server, UI and embedding model, so a user installs no Python, packages or model; the bundled server starts offline from them and a build of the payload is checked by running it (#1722).
+
+#### Attributes
+
+| Name            | Value          |
+| --------------- | -------------- |
+| priority        | high           |
+| requirementType | non-functional |
+
+#### Relationships
+
+| Type        | Related Element                                      | Predicate   | Direction |
+| ----------- | ---------------------------------------------------- | ----------- | --------- |
+| inter-layer | `product.feature.installable-desktop-app`            | `satisfies` | inbound   |
+| inter-layer | `technology.artifact.desktop-runtime-payload`        | `satisfies` | inbound   |
+| inter-layer | `technology.technologyprocess.build-desktop-payload` | `satisfies` | inbound   |
+| intra-layer | `motivation.goal.packaged-desktop-application`       | `realizes`  | outbound  |
 
 ### Dev Server Not Reachable from the LAN {#dev-server-not-reachable-from-the-lan}
 
@@ -2479,4 +2508,4 @@ Mechanical changes clear in bulk by threshold, so the reviewer's time goes to th
 
 ---
 
-Generated: 2026-12-01T14:45:32.634Z | Model Version: 0.1.0
+Generated: 2026-12-01T21:57:21.976Z | Model Version: 0.1.0
