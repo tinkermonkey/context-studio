@@ -30,8 +30,8 @@ fi
 echo "==> Signing the payload's native files (ad-hoc)"
 signed=0
 while IFS= read -r -d '' file; do
-  if file -b "$file" | grep -q 'Mach-O'; then
-    codesign --force --sign - "$file" 2> /dev/null
+  if [[ "$(file -b "$file")" == *Mach-O* ]]; then
+    codesign --force --sign - "$file" 2> /dev/null || { echo "could not sign $file" >&2; exit 1; }
     signed=$((signed + 1))
   fi
 done < <(find "$PAYLOAD" -type f \( -name '*.so' -o -name '*.dylib' -o -perm -u+x \) -print0)
