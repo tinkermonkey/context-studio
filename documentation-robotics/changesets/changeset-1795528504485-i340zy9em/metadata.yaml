@@ -1,0 +1,675 @@
+id: changeset-1795528504485-i340zy9em
+name: desktop-packaging
+description: |-
+  The technology-layer model of the packaged macOS desktop app (#1671), reconciled with what the milestone built (#1846 to #1876).
+
+  **In scope:** the Tauri and WebView system software, `technology.technologyservice.desktop-application-runtime`, the artifacts inside the payload (`bundled-python-runtime`, `runtime-site-packages`, `local-server-package`, `ui-build`, `embedding-model-files`), the shell binary, the app-data `config.json` and `runtime.json`, the local server component, the macOS-on-Apple-silicon constraint and the size and start-up budget; descriptions corrected for SQLite (no vector extension, `reference.db` never opened), Python 3.14, the loopback network and the stale "not built" packaging elements.
+
+  **Not in scope:** the per-PR changesets already landed (`desktop-release-build`, the payload, the shell, start-up, loopback port), Developer ID signing and notarization.
+
+  **Done when:** it lands on the 0.15.0 model with nothing duplicated.
+created: 2026-11-24T13:55:04.494Z
+modified: 2026-12-02T11:35:46.073Z
+status: committed
+baseSnapshot: v2:sha256:53252d39ed1357a9afdd6132507b497bf81313353af91142ccb6b590b147594c
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 78
+  modifications: 10
+  deletions: 0
+lastSequence: 123
+unstaged:
+  - sequence: 56
+    removedAt: 88
+    change:
+      type: add
+      elementId: motivation.requirement.desktop-size-and-start-up-budget
+      layerName: motivation
+      after:
+        id: f175910c-edd8-4d31-a859-a595adbeb246
+        path: motivation.requirement.desktop-size-and-start-up-budget
+        spec_node_id: motivation.requirement
+        type: requirement
+        layer_id: motivation
+        name: Desktop Size and Start-up Budget
+        description: "Proposed on #1671, for the owner to set: the signed DMG at most 600 MB and the installed app at most 1.6 GB with torch; a window (splash) within 1 s; the UI usable within 10 s on a warm start and 30 s on the first launch after install (Gatekeeper's first scan, migrations and the first reindex included). A tighter size forces replacing torch with ONNX Runtime for embeddings."
+        attributes:
+          requirementType: non-functional
+          priority: high
+        metadata:
+          created_at: 2026-11-24T13:56:24.128Z
+          updated_at: 2026-11-24T13:56:24.128Z
+          version: 1
+      timestamp: 2026-11-24T13:56:24.148Z
+    rewritten: true
+  - sequence: 57
+    removedAt: 89
+    change:
+      type: add
+      elementId: motivation.constraint.mac-os-on-apple-silicon-first
+      layerName: motivation
+      after:
+        id: 909162a5-6482-4878-9380-88858c245e70
+        path: motivation.constraint.mac-os-on-apple-silicon-first
+        spec_node_id: motivation.constraint
+        type: constraint
+        layer_id: motivation
+        name: macOS on Apple Silicon First
+        description: "Proposed on #1671: the first packaged build targets macOS on Apple Silicon (aarch64-apple-darwin) only. Intel Macs cannot run torch 2.3 or later, which publishes no macOS x86_64 wheels; Windows and Linux are later work with their own CI runners, signing and torch builds."
+        attributes:
+          constraintType: technical
+        metadata:
+          created_at: 2026-11-24T13:56:24.128Z
+          updated_at: 2026-11-24T13:56:24.128Z
+          version: 1
+      timestamp: 2026-11-24T13:56:24.148Z
+    rewritten: true
+  - sequence: 10
+    removedAt: 90
+    change:
+      type: add
+      elementId: technology.artifact.embedding-model-files
+      layerName: technology
+      after:
+        id: 7d941efe-528f-4ad6-acf6-3db15274afd5
+        path: technology.artifact.embedding-model-files
+        spec_node_id: technology.artifact
+        type: artifact
+        layer_id: technology
+        name: Embedding Model Files
+        description: "all-MiniLM-L12-v2 (about 130 MB), loaded from a path in the bundle with the Hugging Face hub offline, so embeddings work with no network. The alternative, for the owner: download it to app-data on first run."
+        attributes:
+          artifactType: file
+        metadata:
+          created_at: 2026-11-24T13:56:14.956Z
+          updated_at: 2026-11-24T13:56:14.956Z
+          version: 1
+      timestamp: 2026-11-24T13:56:14.983Z
+    rewritten: true
+  - sequence: 4
+    removedAt: 91
+    change:
+      type: add
+      elementId: technology.artifact.context-studio-app-bundle
+      layerName: technology
+      after:
+        id: ba567042-c334-45ab-92a1-f0c51d16f8bd
+        path: technology.artifact.context-studio-app-bundle
+        spec_node_id: technology.artifact
+        type: artifact
+        layer_id: technology
+        name: Context Studio App Bundle
+        description: "Context Studio.app in a DMG: the signed, notarized and stapled desktop app. Contents/MacOS holds the shell; Contents/Resources holds the Python runtime, the local server package, the UI build and the embedding model."
+        attributes:
+          artifactType: archive
+          documentation: Built by the desktop release build. Every Mach-O inside it is signed with the Developer ID, hardened runtime and a timestamp, inside-out, before Tauri signs the app.
+        metadata:
+          created_at: 2026-11-24T13:56:14.954Z
+          updated_at: 2026-11-24T13:56:14.954Z
+          version: 1
+      timestamp: 2026-11-24T13:56:14.983Z
+    rewritten: true
+  - sequence: 11
+    removedAt: 92
+    change:
+      type: add
+      elementId: technology.artifact.desktop-config-file
+      layerName: technology
+      after:
+        id: 9e4251ac-63d0-4041-95ae-531f61d2b060
+        path: technology.artifact.desktop-config-file
+        spec_node_id: technology.artifact
+        type: artifact
+        layer_id: technology
+        name: Desktop Config File
+        description: "config.json in the app-data folder (~/Library/Application Support/<bundle id>/), written with defaults on first run: absolute paths for local.db, operations.db and reference_api_cache.db in the same folder, the preferred port, a generated MCP token. LLM keys stay here (file mode 0600) until a keychain store is built."
+        attributes:
+          artifactType: configuration
+        metadata:
+          created_at: 2026-11-24T13:56:14.956Z
+          updated_at: 2026-11-24T13:56:14.956Z
+          version: 1
+      timestamp: 2026-11-24T13:56:14.983Z
+    rewritten: true
+  - sequence: 3
+    removedAt: 93
+    change:
+      type: add
+      elementId: technology.technologyinterface.local-server-loopback-port
+      layerName: technology
+      after:
+        id: 576fae10-45fb-42d9-927e-0cc6f31a505a
+        path: technology.technologyinterface.local-server-loopback-port
+        spec_node_id: technology.technologyinterface
+        type: technologyinterface
+        layer_id: technology
+        name: Local Server Loopback Port
+        description: "The back end's HTTP port, bound by the server itself on 127.0.0.1 and ::1 (both loopback names reach it, #1692; never a LAN address). A stable preferred port from config.json (distinct from dev's 8000), else a free port the OS picks; the bound port is announced to the shell on stdout and written to the runtime discovery file. Carries the UI, /api and /mcp at one origin."
+        attributes:
+          protocol: http
+        metadata:
+          created_at: 2026-11-24T13:56:14.952Z
+          updated_at: 2026-11-24T13:56:14.952Z
+          version: 1
+      timestamp: 2026-11-24T13:56:14.983Z
+    rewritten: true
+  - sequence: 13
+    removedAt: 94
+    change:
+      type: add
+      elementId: technology.technologyprocess.desktop-release-build
+      layerName: technology
+      after:
+        id: 03920ab5-d694-4d2a-aad4-d2282842c5df
+        path: technology.technologyprocess.desktop-release-build
+        spec_node_id: technology.technologyprocess
+        type: technologyprocess
+        layer_id: technology
+        name: Desktop Release Build
+        description: "Builds the app on macOS: build /ux; install the runtime-only requirements into the standalone CPython; compile bytecode; place the server package and the embedding model; sign every .so, .dylib and executable in Resources (about 670 today) with the Developer ID, hardened runtime and timestamp; tauri build signs the shell and the app; notarytool submit, staple; sign and notarize the DMG."
+        metadata:
+          created_at: 2026-11-24T13:56:14.957Z
+          updated_at: 2026-11-24T13:56:14.957Z
+          version: 1
+      timestamp: 2026-11-24T13:56:14.983Z
+    rewritten: true
+  - sequence: 4
+    removedAt: 95
+    change:
+      type: add
+      elementId: technology.artifact.context-studio-app-bundle
+      layerName: technology
+      after:
+        id: ba567042-c334-45ab-92a1-f0c51d16f8bd
+        path: technology.artifact.context-studio-app-bundle
+        spec_node_id: technology.artifact
+        type: artifact
+        layer_id: technology
+        name: Context Studio App Bundle
+        description: "Context Studio.app (bundle id com.tinkermonkey.contextstudio) in a DMG, published on GitHub Releases; no in-app updater (decided on #1671). Contents/MacOS holds the shell; Contents/Resources holds the Python runtime, the local server package, the UI build and the embedding model."
+        attributes:
+          artifactType: archive
+          documentation: Built by the desktop release build. Every Mach-O inside it is signed with the Developer ID, hardened runtime and a timestamp, inside-out, before Tauri signs the app.
+        metadata:
+          created_at: 2026-11-24T13:56:14.954Z
+          updated_at: 2026-11-24T13:56:14.954Z
+          version: 1
+      timestamp: 2026-11-24T14:12:20.309Z
+  - sequence: 13
+    removedAt: 95
+    change:
+      type: add
+      elementId: technology.technologyprocess.desktop-release-build
+      layerName: technology
+      after:
+        id: 03920ab5-d694-4d2a-aad4-d2282842c5df
+        path: technology.technologyprocess.desktop-release-build
+        spec_node_id: technology.technologyprocess
+        type: technologyprocess
+        layer_id: technology
+        name: Desktop Release Build
+        description: "Builds the app on macOS: build /ux; install the runtime-only requirements into the standalone CPython; compile bytecode; place the server package and the embedding model; sign every .so, .dylib and executable in Resources (about 670 today), then tauri build signs the shell and the app and makes the DMG. With a Developer ID Application certificate it signs with hardened runtime and a timestamp and notarizes and staples; that certificate is still open on #1671, so until then the build is ad-hoc signed and runs on the build machine only."
+        metadata:
+          created_at: 2026-11-24T13:56:14.957Z
+          updated_at: 2026-11-24T13:56:14.957Z
+          version: 1
+      timestamp: 2026-11-24T14:12:20.463Z
+  - sequence: 26
+    removedAt: 95
+    change:
+      type: relationship-add
+      elementId: technology.node.local-workstation::composes::technology.artifact.context-studio-app-bundle
+      layerName: technology
+      after:
+        source: technology.node.local-workstation
+        target: technology.artifact.context-studio-app-bundle
+        predicate: composes
+        layer: technology
+        category: structural
+      timestamp: 2026-11-24T13:56:14.983Z
+  - sequence: 32
+    removedAt: 95
+    change:
+      type: relationship-add
+      elementId: technology.artifact.context-studio-app-bundle::composes::technology.artifact.desktop-shell-binary
+      layerName: technology
+      after:
+        source: technology.artifact.context-studio-app-bundle
+        target: technology.artifact.desktop-shell-binary
+        predicate: composes
+        layer: technology
+        category: structural
+      timestamp: 2026-11-24T13:56:14.983Z
+  - sequence: 33
+    removedAt: 95
+    change:
+      type: relationship-add
+      elementId: technology.artifact.context-studio-app-bundle::composes::technology.artifact.bundled-python-runtime
+      layerName: technology
+      after:
+        source: technology.artifact.context-studio-app-bundle
+        target: technology.artifact.bundled-python-runtime
+        predicate: composes
+        layer: technology
+        category: structural
+      timestamp: 2026-11-24T13:56:14.983Z
+  - sequence: 34
+    removedAt: 95
+    change:
+      type: relationship-add
+      elementId: technology.artifact.context-studio-app-bundle::composes::technology.artifact.runtime-site-packages
+      layerName: technology
+      after:
+        source: technology.artifact.context-studio-app-bundle
+        target: technology.artifact.runtime-site-packages
+        predicate: composes
+        layer: technology
+        category: structural
+      timestamp: 2026-11-24T13:56:14.983Z
+  - sequence: 35
+    removedAt: 95
+    change:
+      type: relationship-add
+      elementId: technology.artifact.context-studio-app-bundle::composes::technology.artifact.local-server-package
+      layerName: technology
+      after:
+        source: technology.artifact.context-studio-app-bundle
+        target: technology.artifact.local-server-package
+        predicate: composes
+        layer: technology
+        category: structural
+      timestamp: 2026-11-24T13:56:14.983Z
+  - sequence: 36
+    removedAt: 95
+    change:
+      type: relationship-add
+      elementId: technology.artifact.context-studio-app-bundle::composes::technology.artifact.ui-build
+      layerName: technology
+      after:
+        source: technology.artifact.context-studio-app-bundle
+        target: technology.artifact.ui-build
+        predicate: composes
+        layer: technology
+        category: structural
+      timestamp: 2026-11-24T13:56:14.983Z
+  - sequence: 37
+    removedAt: 95
+    change:
+      type: relationship-add
+      elementId: technology.artifact.context-studio-app-bundle::composes::technology.artifact.embedding-model-files
+      layerName: technology
+      after:
+        source: technology.artifact.context-studio-app-bundle
+        target: technology.artifact.embedding-model-files
+        predicate: composes
+        layer: technology
+        category: structural
+      timestamp: 2026-11-24T13:56:14.983Z
+  - sequence: 47
+    removedAt: 95
+    change:
+      type: relationship-add
+      elementId: technology.technologyprocess.desktop-release-build::accesses::technology.artifact.context-studio-app-bundle
+      layerName: technology
+      after:
+        source: technology.technologyprocess.desktop-release-build
+        target: technology.artifact.context-studio-app-bundle
+        predicate: accesses
+        layer: technology
+        category: structural
+      timestamp: 2026-11-24T13:56:14.983Z
+  - sequence: 48
+    removedAt: 95
+    change:
+      type: relationship-add
+      elementId: technology.technologyprocess.desktop-release-build::accesses::technology.artifact.desktop-shell-binary
+      layerName: technology
+      after:
+        source: technology.technologyprocess.desktop-release-build
+        target: technology.artifact.desktop-shell-binary
+        predicate: accesses
+        layer: technology
+        category: structural
+      timestamp: 2026-11-24T13:56:14.983Z
+  - sequence: 49
+    removedAt: 95
+    change:
+      type: relationship-add
+      elementId: technology.technologyprocess.desktop-release-build::accesses::technology.artifact.bundled-python-runtime
+      layerName: technology
+      after:
+        source: technology.technologyprocess.desktop-release-build
+        target: technology.artifact.bundled-python-runtime
+        predicate: accesses
+        layer: technology
+        category: structural
+      timestamp: 2026-11-24T13:56:14.983Z
+  - sequence: 50
+    removedAt: 95
+    change:
+      type: relationship-add
+      elementId: technology.technologyprocess.desktop-release-build::accesses::technology.artifact.runtime-site-packages
+      layerName: technology
+      after:
+        source: technology.technologyprocess.desktop-release-build
+        target: technology.artifact.runtime-site-packages
+        predicate: accesses
+        layer: technology
+        category: structural
+      timestamp: 2026-11-24T13:56:14.983Z
+  - sequence: 51
+    removedAt: 95
+    change:
+      type: relationship-add
+      elementId: technology.technologyprocess.desktop-release-build::accesses::technology.artifact.local-server-package
+      layerName: technology
+      after:
+        source: technology.technologyprocess.desktop-release-build
+        target: technology.artifact.local-server-package
+        predicate: accesses
+        layer: technology
+        category: structural
+      timestamp: 2026-11-24T13:56:14.983Z
+  - sequence: 52
+    removedAt: 95
+    change:
+      type: relationship-add
+      elementId: technology.technologyprocess.desktop-release-build::accesses::technology.artifact.ui-build
+      layerName: technology
+      after:
+        source: technology.technologyprocess.desktop-release-build
+        target: technology.artifact.ui-build
+        predicate: accesses
+        layer: technology
+        category: structural
+      timestamp: 2026-11-24T13:56:14.983Z
+  - sequence: 53
+    removedAt: 95
+    change:
+      type: relationship-add
+      elementId: technology.technologyprocess.desktop-release-build::accesses::technology.artifact.embedding-model-files
+      layerName: technology
+      after:
+        source: technology.technologyprocess.desktop-release-build
+        target: technology.artifact.embedding-model-files
+        predicate: accesses
+        layer: technology
+        category: structural
+      timestamp: 2026-11-24T13:56:14.983Z
+  - sequence: 54
+    removedAt: 95
+    change:
+      type: relationship-add
+      elementId: technology.technologyprocess.desktop-release-build::realizes::technology.technologyservice.desktop-application-runtime
+      layerName: technology
+      after:
+        source: technology.technologyprocess.desktop-release-build
+        target: technology.technologyservice.desktop-application-runtime
+        predicate: realizes
+        layer: technology
+        category: structural
+      timestamp: 2026-11-24T13:56:14.983Z
+  - sequence: 80
+    removedAt: 95
+    change:
+      type: update
+      elementId: technology.systemsoftware.python
+      layerName: technology
+      before:
+        id: d3a2f657-63bd-400d-a680-0210c78741d1
+        path: technology.systemsoftware.python
+        spec_node_id: technology.systemsoftware
+        type: systemsoftware
+        layer_id: technology
+        name: Python
+        description: Primary backend runtime for local-server — all domain services, adapters, and API routes are implemented in Python 3.x
+        attributes: &a1
+          softwareType: middleware
+        source_reference: &a2
+          provenance: extracted
+          locations:
+            - file: local-server/requirements.txt
+        metadata: &a3
+          created_at: 2026-05-07T22:14:21.881Z
+          updated_at: 2026-05-07T22:14:21.882Z
+          version: 1
+      after:
+        id: d3a2f657-63bd-400d-a680-0210c78741d1
+        path: technology.systemsoftware.python
+        spec_node_id: technology.systemsoftware
+        type: systemsoftware
+        layer_id: technology
+        name: Python
+        description: "Backend runtime for local-server: Python 3.14 (#1648). In development a Homebrew interpreter with local-server/.venv; in the desktop app a standalone CPython 3.14 bundled in the app, run isolated (python -I)."
+        attributes: *a1
+        source_reference: *a2
+        metadata: *a3
+      timestamp: 2026-11-24T13:56:33.620Z
+  - sequence: 6
+    removedAt: 96
+    change:
+      type: add
+      elementId: technology.artifact.bundled-python-runtime
+      layerName: technology
+      after:
+        id: 08f957e4-f10e-4e96-a4c1-3ac9e045171b
+        path: technology.artifact.bundled-python-runtime
+        spec_node_id: technology.artifact
+        type: artifact
+        layer_id: technology
+        name: Bundled Python Runtime
+        description: A relocatable standalone CPython 3.14 (python-build-standalone, install_only_stripped, aarch64-apple-darwin) in Contents/Resources, run as python -I so no user environment or site-packages leaks in.
+        attributes:
+          artifactType: archive
+        metadata:
+          created_at: 2026-11-24T13:56:14.956Z
+          updated_at: 2026-11-24T13:56:14.956Z
+          version: 1
+      timestamp: 2026-11-24T13:56:14.983Z
+    rewritten: true
+  - sequence: 7
+    removedAt: 97
+    change:
+      type: add
+      elementId: technology.artifact.runtime-site-packages
+      layerName: technology
+      after:
+        id: 21d70cd3-1688-4711-8b4c-8e24ac63f83c
+        path: technology.artifact.runtime-site-packages
+        spec_node_id: technology.artifact
+        type: artifact
+        layer_id: technology
+        name: Runtime Site Packages
+        description: The back end's runtime dependencies installed into the bundled runtime from a runtime-only requirements set (no mypy, pip, datasets, arxiv or langgraph), with bytecode compiled at build time so nothing is written into the signed bundle. torch is most of its size.
+        attributes:
+          artifactType: library
+        metadata:
+          created_at: 2026-11-24T13:56:14.956Z
+          updated_at: 2026-11-24T13:56:14.956Z
+          version: 1
+      timestamp: 2026-11-24T13:56:14.983Z
+    rewritten: true
+  - sequence: 8
+    removedAt: 98
+    change:
+      type: add
+      elementId: technology.artifact.local-server-package
+      layerName: technology
+      after:
+        id: 63f430fa-4aef-429f-9376-dcb1458ee85d
+        path: technology.artifact.local-server-package
+        spec_node_id: technology.artifact
+        type: artifact
+        layer_id: technology
+        name: Local Server Package
+        description: The local-server application code (domain, adapters, app.py, the desktop entry point) with its Alembic environments and migration scripts, compiled to bytecode, in Contents/Resources.
+        attributes:
+          artifactType: archive
+        metadata:
+          created_at: 2026-11-24T13:56:14.956Z
+          updated_at: 2026-11-24T13:56:14.956Z
+          version: 1
+      timestamp: 2026-11-24T13:56:14.983Z
+    rewritten: true
+  - sequence: 9
+    removedAt: 99
+    change:
+      type: add
+      elementId: technology.artifact.ui-build
+      layerName: technology
+      after:
+        id: 658547b7-a5d9-4f65-85cc-67837322e3d6
+        path: technology.artifact.ui-build
+        spec_node_id: technology.artifact
+        type: artifact
+        layer_id: technology
+        name: UI Build
+        description: The production Vite build of /ux, built with a same-origin API base, served by the local server at /. No Vite dev server ships.
+        attributes:
+          artifactType: archive
+        metadata:
+          created_at: 2026-11-24T13:56:14.956Z
+          updated_at: 2026-11-24T13:56:14.956Z
+          version: 1
+      timestamp: 2026-11-24T13:56:14.983Z
+    rewritten: true
+  - sequence: 10
+    removedAt: 100
+    change:
+      type: add
+      elementId: technology.artifact.embedding-model-files
+      layerName: technology
+      after:
+        id: 7d941efe-528f-4ad6-acf6-3db15274afd5
+        path: technology.artifact.embedding-model-files
+        spec_node_id: technology.artifact
+        type: artifact
+        layer_id: technology
+        name: Embedding Model Files
+        description: "all-MiniLM-L12-v2 (about 130 MB), shipped in the bundle (decided on #1671) and loaded with the Hugging Face hub offline, so embeddings work with no network."
+        attributes:
+          artifactType: file
+        metadata:
+          created_at: 2026-11-24T13:56:14.956Z
+          updated_at: 2026-11-24T13:56:14.956Z
+          version: 1
+      timestamp: 2026-11-24T14:12:20.253Z
+    rewritten: true
+  - sequence: 5
+    removedAt: 101
+    change:
+      type: add
+      elementId: technology.artifact.desktop-shell-binary
+      layerName: technology
+      after:
+        id: 5a96aaf0-2353-4853-b687-63792d7cf0e2
+        path: technology.artifact.desktop-shell-binary
+        spec_node_id: technology.artifact
+        type: artifact
+        layer_id: technology
+        name: Desktop Shell Binary
+        description: The compiled Tauri shell (app/src-tauri) for aarch64-apple-darwin, in Contents/MacOS.
+        attributes:
+          artifactType: file
+        metadata:
+          created_at: 2026-11-24T13:56:14.956Z
+          updated_at: 2026-11-24T13:56:14.956Z
+          version: 1
+      timestamp: 2026-11-24T13:56:14.983Z
+    rewritten: true
+  - sequence: 11
+    removedAt: 102
+    change:
+      type: add
+      elementId: technology.artifact.desktop-config-file
+      layerName: technology
+      after:
+        id: 9e4251ac-63d0-4041-95ae-531f61d2b060
+        path: technology.artifact.desktop-config-file
+        spec_node_id: technology.artifact
+        type: artifact
+        layer_id: technology
+        name: Desktop Config File
+        description: "config.json in the app-data folder (~/Library/Application Support/com.tinkermonkey.contextstudio/), written with defaults on first run: the databases (local.db, operations.db, reference_api_cache.db) in the same folder, server.port 8765, a generated MCP token. LLM keys and the MCP token stay here for the MVP (decided on #1671), with the file 0600 and the folder 0700; a keychain store is later work."
+        attributes:
+          artifactType: configuration
+        metadata:
+          created_at: 2026-11-24T13:56:14.956Z
+          updated_at: 2026-11-24T13:56:14.956Z
+          version: 1
+      timestamp: 2026-11-24T14:12:20.360Z
+    rewritten: true
+  - sequence: 12
+    removedAt: 103
+    change:
+      type: add
+      elementId: technology.artifact.runtime-discovery-file
+      layerName: technology
+      after:
+        id: 28aa6567-b113-43f1-9644-d4f6552ad210
+        path: technology.artifact.runtime-discovery-file
+        spec_node_id: technology.artifact
+        type: artifact
+        layer_id: technology
+        name: Runtime Discovery File
+        description: "runtime.json in the app-data folder while the app runs: the MCP URL (http://127.0.0.1:<port>/mcp), the UI URL and the pid; never the token. External agents (Claude Code, DR, House) read it when the preferred port was taken."
+        attributes:
+          artifactType: configuration
+        metadata:
+          created_at: 2026-11-24T13:56:14.957Z
+          updated_at: 2026-11-24T13:56:14.957Z
+          version: 1
+      timestamp: 2026-11-24T13:56:14.983Z
+    rewritten: true
+  - sequence: 56
+    removedAt: 106
+    change:
+      type: add
+      elementId: motivation.requirement.desktop-size-and-start-up-budget
+      layerName: motivation
+      after:
+        id: f175910c-edd8-4d31-a859-a595adbeb246
+        path: motivation.requirement.desktop-size-and-start-up-budget
+        spec_node_id: motivation.requirement
+        type: requirement
+        layer_id: motivation
+        name: Desktop Size and Start-up Budget
+        description: "Decided on #1671 (owner, 2026-11-24): the signed DMG at most 600 MB and the installed app at most 1.6 GB with torch; a window (splash) within 1 s; the UI usable within 10 s on a warm start and 30 s on the first launch after install (Gatekeeper's first scan, migrations and the first reindex included). If measurement misses the size budget, embeddings move from torch to ONNX Runtime."
+        attributes:
+          requirementType: non-functional
+          priority: high
+        metadata:
+          created_at: 2026-11-24T13:56:24.128Z
+          updated_at: 2026-11-24T13:56:24.128Z
+          version: 1
+      timestamp: 2026-11-24T14:12:20.100Z
+    rewritten: true
+  - sequence: 58
+    removedAt: 112
+    change:
+      type: add
+      elementId: application.applicationcomponent.local-server
+      layerName: application
+      after:
+        id: 00c57654-ed0c-49e8-9904-3dc86ce862c5
+        path: application.applicationcomponent.local-server
+        spec_node_id: application.applicationcomponent
+        type: applicationcomponent
+        layer_id: application
+        name: Local Server
+        description: "The FastAPI application as a whole (app.py, the composition root): REST API, MCP endpoint and, in the desktop app, the built UI, all at one origin."
+        attributes:
+          type: internal
+        source_reference:
+          provenance: manual
+          locations:
+            - file: local-server/app.py
+              symbol: app
+        metadata:
+          created_at: 2026-11-24T13:56:24.128Z
+          updated_at: 2026-11-24T13:56:24.128Z
+          version: 1
+      timestamp: 2026-11-24T13:56:24.148Z
+    rewritten: true

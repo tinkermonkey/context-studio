@@ -6,7 +6,7 @@ Context Studio is a local-first application for creating and curating knowledge 
 
 Context Studio is local-first, designed to be packaged as a desktop app and run locally on end-user workstations.
 
-- **Back End:** Python, FastAPI, SQLite with SQLiteVector, configurable LLM pipelines, remote sync via duckdb & parquet
+- **Back End:** Python, FastAPI, SQLite (embeddings as BLOB columns, searched by brute-force cosine in numpy), configurable LLM pipelines, remote sync via duckdb & parquet
 - **Front End:** React, Vite, Flowbite-React, TanStack Router/Query/Tables/Forms, Tailwind CSS
 
 ## Repository Structure
@@ -64,7 +64,7 @@ When back-end APIs are added/updated/removed:
 - **Language**: Python 3.x
 - **Web Server**: uvicorn
 - **API Framework**: FastAPI
-- **Database**: SQLite with SQLiteVector for vector storage
+- **Database**: SQLite. Embeddings are BLOB columns searched by brute-force cosine in numpy; no SQLite extension is loaded
 - **Data Validation**: Pydantic
 - **Test Framework**: pytest
 
@@ -78,7 +78,7 @@ Context Studio uses multiple SQLite database files for different purposes:
   - `predicates` - Semantic predicate definitions with optional mappings to external ontologies
   - `change_events` - Audit trail of all database changes across record types
 
-- **`reference.db`**: Multi-source knowledge graph database containing consolidated reference data from external sources like ConceptNet, DBpedia, and Wikidata
+- **`reference.db`**: A configured path (`reference.reference_db_path`) that the server never opens; only `scripts/import_reference_data.py` creates it
 
 - **`reference_api_cache.db`**: Caches API responses from external reference sources to improve performance and reduce API calls
 
@@ -89,7 +89,7 @@ Context Studio uses multiple SQLite database files for different purposes:
   - System audit logs
   - Administrative operations tracking
 
-All databases use SQLite with the SQLiteVector extension for embedding storage and semantic search capabilities.
+Embeddings are stored as BLOB columns and searched in numpy; no SQLite extension is loaded.
 
 ### Setup & Running
 

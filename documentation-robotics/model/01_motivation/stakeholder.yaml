@@ -5,9 +5,7 @@ motivation.stakeholder.desktop-application-user:
   type: stakeholder
   layer_id: motivation
   name: Desktop Application User
-  description: People who will run Context Studio as an installable local-first
-    desktop application (Tauri, /app) on their own workstation. Packaging is a
-    near-term goal; today the app runs from ./dev.sh in a browser.
+  description: People who run Context Studio as an installed local-first desktop application (Tauri, /app) on their own workstation.
   attributes:
     type: end-user
   source_reference:
@@ -25,9 +23,7 @@ motivation.stakeholder.platform-developer:
   type: stakeholder
   layer_id: motivation
   name: Platform Developer
-  description: "The developers who build and maintain Context Studio: the
-    maintainer plus Claude Code subagent sessions, which are also the main users
-    of the DR and CS tooling while building it."
+  description: "The developers who build and maintain Context Studio: the maintainer plus Claude Code subagent sessions, which are also the main users of the DR and CS tooling while building it."
   attributes:
     type: internal
   source_reference:
@@ -45,10 +41,7 @@ motivation.stakeholder.ontology-owner-and-reviewer:
   type: stakeholder
   layer_id: motivation
   name: Ontology Owner and Reviewer
-  description: The person who writes taxonomy visions, adjudicates proposals
-    (accept, edit, reject, revert), checks gold and decides extraction
-    direction. Today one person (the maintainer) working local-first on their
-    own workstation.
+  description: The person who writes taxonomy visions, adjudicates proposals (accept, edit, reject, revert), checks gold and decides extraction direction. Today one person (the maintainer) working local-first on their own workstation.
   attributes:
     type: end-user
   source_reference:
@@ -66,9 +59,7 @@ motivation.stakeholder.agent-claude-code-and-in-app-chat:
   type: stakeholder
   layer_id: motivation
   name: Agent (Claude Code and In-App Chat)
-  description: Agents that read the model through the shared tool registry (MCP
-    tools and resources; the in-app chat uses the same tools) and suggest
-    changes only as proposals.
+  description: Agents that read the model through the shared tool registry (MCP tools and resources; the in-app chat uses the same tools) and suggest changes only as proposals.
   attributes:
     type: system
   source_reference:
@@ -86,10 +77,7 @@ motivation.stakeholder.documentation-robotics-project:
   type: stakeholder
   layer_id: motivation
   name: Documentation Robotics Project
-  description: Client project whose spec is mirrored as the dr_spec taxonomy (and
-    whose own model is the dataset context-studio); its maintainer agent submits
-    reflection plans over MCP and lands decisions and spec changes in the DR
-    repo.
+  description: Client project whose spec is mirrored as the dr_spec taxonomy (and whose own model is the dataset context-studio); its maintainer agent submits reflection plans over MCP and lands decisions and spec changes in the DR repo.
   attributes:
     type: external
   source_reference:
@@ -107,8 +95,7 @@ motivation.stakeholder.house-project:
   type: stakeholder
   layer_id: motivation
   name: House Project
-  description: Client project that round-trips its schema through bundle v1 and a
-    per-taxonomy approval policy, and generates its code from the CS bundle.
+  description: Client project that round-trips its schema through bundle v1 and a per-taxonomy approval policy, and generates its code from the CS bundle.
   attributes:
     type: external
   source_reference:

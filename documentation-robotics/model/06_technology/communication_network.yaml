@@ -5,8 +5,7 @@ technology.communicationnetwork.localhost-lan:
   type: communicationnetwork
   layer_id: technology
   name: Localhost LAN
-  description: The local loopback network over which the React SPA communicates
-    with the FastAPI back-end — standard localhost/127.0.0.1 HTTP
+  description: "The local loopback network the UI and agent clients reach the back end over: http://127.0.0.1:<port>. The desktop app also listens on ::1 so a client that resolves localhost to IPv6 first reaches it (#1692); nothing listens on a LAN address."
   attributes:
     networkType: lan
     documentation: Localhost communication between UX and local-server

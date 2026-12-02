@@ -18,13 +18,13 @@ Product features, capabilities, personas, and milestones.
 | ------------------------- | ----- |
 | Elements                  | 70    |
 | Intra-Layer Relationships | 125   |
-| Inter-Layer Relationships | 363   |
-| Inbound Relationships     | 278   |
+| Inter-Layer Relationships | 364   |
+| Inbound Relationships     | 279   |
 | Outbound Relationships    | 85    |
 
 **Cross-Layer References**:
 
-- **Upstream layers**: [API](./07-api-layer-report.md), [Application](./05-application-layer-report.md), [Testing](./13-testing-layer-report.md), [UX](./10-ux-layer-report.md)
+- **Upstream layers**: [API](./07-api-layer-report.md), [Application](./05-application-layer-report.md), [Technology](./06-technology-layer-report.md), [Testing](./13-testing-layer-report.md), [UX](./10-ux-layer-report.md)
 - **Downstream layers**: [Business](./02-business-layer-report.md), [Motivation](./01-motivation-layer-report.md)
 
 ## Intra-Layer Relationships
@@ -126,6 +126,7 @@ flowchart TB
   application --> product
   product --> business
   product --> motivation
+  technology --> product
   testing --> product
   ux --> product
   class product current
@@ -416,6 +417,7 @@ flowchart TB
 | `product.userworkflow.realizes.business.businessprocess`             | `product.userworkflow.extract-a-document-into-a-dataset`            | `business.businessprocess.extract-a-source-into-a-dataset`                                   | `business`   | `realizes`   | many-to-many | medium   |
 | `product.userworkflow.delivers.motivation.outcome`                   | `product.userworkflow.review-and-decide-a-proposal`                 | `motivation.outcome.curated-domain-ontology`                                                 | `motivation` | `delivers`   | many-to-many | medium   |
 | `product.userworkflow.realizes.business.businessprocess`             | `product.userworkflow.review-and-decide-a-proposal`                 | `business.businessprocess.adjudicate-a-proposal`                                             | `business`   | `realizes`   | many-to-many | medium   |
+| `technology.technologyservice.realizes.product.softwarecapability`   | `technology.technologyservice.desktop-application-runtime`          | `product.softwarecapability.desktop-application-packaging`                                   | `product`    | `realizes`   | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.mapping-pages`                          | `product.feature.mapping-pages`                                                              | `product`    | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.one-review-page`                        | `product.feature.proposal-review-page`                                                       | `product`    | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.proposal-reversal`                      | `product.feature.reversal-proposals`                                                         | `product`    | `covers`     | many-to-many | medium   |
@@ -936,7 +938,7 @@ SuggestField in the taxonomy, scheme, class, property and create drawers: run a 
 
 **Type**: `feature`
 
-A Tauri desktop build of Context Studio that starts the local server and opens the UI without ./dev.sh. The shell in /app/src-tauri is built (#1723); the payload build that bundles Python, the UI and the model is still to come (#1722).
+A Tauri desktop build of Context Studio that starts the local server from a bundled runtime and opens the UI without ./dev.sh. app/build_release.sh builds the app and DMG.
 
 #### Attributes
 
@@ -1688,7 +1690,7 @@ Choice, score and yes/no probabilities through a port (clef on Workers AI, with 
 
 **Type**: `softwarecapability`
 
-Context Studio packaged as an installable Tauri desktop app (/app). Planned; not built.
+Context Studio packaged as an installable Tauri desktop app (/app): a shell, a bundled Python runtime, the server, the UI and the embedding model, built into an ad-hoc signed app and DMG.
 
 #### Attributes
 
@@ -1698,10 +1700,11 @@ Context Studio packaged as an installable Tauri desktop app (/app). Planned; not
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate  | Direction |
-| ----------- | ---------------------------------------------- | ---------- | --------- |
-| inter-layer | `motivation.goal.packaged-desktop-application` | `supports` | outbound  |
-| intra-layer | `product.feature.installable-desktop-app`      | `realizes` | inbound   |
+| Type        | Related Element                                            | Predicate  | Direction |
+| ----------- | ---------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `motivation.goal.packaged-desktop-application`             | `supports` | outbound  |
+| inter-layer | `technology.technologyservice.desktop-application-runtime` | `realizes` | inbound   |
+| intra-layer | `product.feature.installable-desktop-app`                  | `realizes` | inbound   |
 
 ### Extraction Benchmarking {#extraction-benchmarking}
 
@@ -2483,4 +2486,4 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 ---
 
-Generated: 2026-12-02T10:55:28.783Z | Model Version: 0.1.0
+Generated: 2026-12-02T11:35:46.082Z | Model Version: 0.1.0

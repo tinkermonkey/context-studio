@@ -5,9 +5,7 @@ technology.node.local-workstation:
   type: node
   layer_id: technology
   name: Local Workstation
-  description: "The user's own machine as the deployment target: it runs the
-    FastAPI back end, the React SPA (the Vite dev server today, the Tauri
-    desktop app soon) and the local SQLite workspace databases."
+  description: "The user's own machine as the deployment target: today it runs the FastAPI back end, the Vite dev server and a browser from ./dev.sh; with the desktop app (macOS on Apple Silicon first) it runs the installed Context Studio.app, whose shell starts the back end, and keeps the workspace databases and config.json in the app-data folder."
   attributes:
     nodeType: bare-metal
   metadata:

@@ -105,8 +105,8 @@ technology.systemsoftware.sqlite:
   layer_id: technology
   name: SQLite
   description: "Embedded relational database engine. Four databases: local.db,
-    operations.db, reference.db, reference_api_cache.db. Used with SQLiteVector
-    extension for semantic embedding storage"
+    operations.db, reference.db, reference_api_cache.db. Embeddings are
+    stored as float32 BLOBs and searched in numpy; no extension is loaded"
   attributes:
     softwareType: dbms
   source_reference:
