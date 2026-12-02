@@ -407,3 +407,12 @@ body.dark-canvas .form-callout--error .form-callout__icon {
 .app-title__mark::after {
   display: none;
 }
+
+/* The workspace picker on first launch shows the same mark beside its title. */
+.welcome-page .modal__header::before {
+  content: "";
+  flex: none;
+  width: 32px;
+  height: 32px;
+  background: url("/favicon.svg") center / contain no-repeat;
+}
