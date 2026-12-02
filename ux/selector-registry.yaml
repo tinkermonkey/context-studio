@@ -4541,3 +4541,6 @@ selectors:
   - selector: "taxonomy-mappings-panel"
     component: "src/routes/app/schema/taxonomies_.$id.tsx"
     description: "Mappings from or to a taxonomy, on its page"
+  - selector: "welcome-page"
+    component: "src/routes/welcome.tsx"
+    description: "The first-launch workspace picker page, whose dialog header shows the logo"

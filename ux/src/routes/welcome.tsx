@@ -14,5 +14,9 @@ function WelcomePage() {
     navigate({ to: "/app" });
   };
 
-  return <WorkspaceSwitcher onSelect={handleWorkspaceSelect} />;
+  return (
+    <div className="welcome-page" data-testid="welcome-page">
+      <WorkspaceSwitcher onSelect={handleWorkspaceSelect} />
+    </div>
+  );
 }
