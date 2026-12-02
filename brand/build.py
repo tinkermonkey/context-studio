@@ -1,5 +1,5 @@
 """
-Write the Context Studio logo's SVG files (the "Seam" mark, #1861).
+Write the Context Studio logo's SVG files (the "Outline" mark, #1861).
 
 The mark is drawn here once, in a 100-unit box laid out on the macOS icon grid
 (an 80.46-unit tile with an 18-unit corner radius, centred). Every other file is
@@ -26,8 +26,7 @@ FONTS = ROOT / "ux" / "design" / "heimdall" / "fonts"
 
 # Heimdall tokens (heimdall/src/tokens/tokens.css)
 SHELL_BG = "#0F1729"  # --shell-bg
-SHELL_BG_2 = "#13203A"  # --shell-bg-2: the mark's shell
-CANVAS = "#FFFFFF"  # --canvas-bg (light)
+SHELL_BG_2 = "#13203A"  # --shell-bg-2: the mark's tile
 AMBER = "#FBBF24"  # --accent-primary
 INK_DARK = "#0B1220"  # text on a light ground
 INK_LIGHT = "#F1F5F9"  # text on the dark shell
@@ -38,33 +37,34 @@ FG_3 = "#94A3B8"
 TILE = (9.77, 80.46)  # x/y origin and size of the tile inside the 100-unit box
 TILE_PATH = "M27.77 9.77H72.23A18 18 0 0 1 90.23 27.77V72.23A18 18 0 0 1 72.23 90.23H27.77A18 18 0 0 1 9.77 72.23V27.77A18 18 0 0 1 27.77 9.77Z"
 RIM_PATH = "M27.77 10.52H72.23A17.25 17.25 0 0 1 89.48 27.77V72.23A17.25 17.25 0 0 1 72.23 89.48H27.77A17.25 17.25 0 0 1 10.52 72.23V27.77A17.25 17.25 0 0 1 27.77 10.52Z"
-# The canvas: the tile's lower right, inside a 4-unit shell frame, with Heimdall's notched top-left corner
-CANVAS_PATH = "M44 32H86.23V72.23A14 14 0 0 1 72.23 86.23H32V44A12 12 0 0 1 44 32Z"
+# The tree: the root's stem and three branches, drawn like the app's hierarchy rows
+TREE_PATH = "M34 38V70.5M34 48.5H43M34 59.5H43M34 70.5H43"
 
 
-def mark_shapes(shell: str, canvas: str | None, accent: str, ink: str) -> str:
-    """The mark's shapes in the 100-unit box. canvas None leaves the canvas as a cut-out (one-colour versions)."""
-    parts = [f'<path fill="{shell}" fill-rule="evenodd" d="{TILE_PATH} {CANVAS_PATH}"/>']
-    if canvas:
-        parts.append(f'<path fill="{canvas}" d="{CANVAS_PATH}"/>')
+def mark_shapes(tile: str | None, line: str, accent: str, swatches: tuple[str, str, str]) -> str:
+    """The mark's shapes in the 100-unit box. tile None draws the tree alone (one-colour versions)."""
+    parts = []
+    if tile:
+        parts.append(f'<path fill="{tile}" d="{TILE_PATH}"/>')
         # A hairline rim, so the tile keeps its edge on Heimdall's own shell colours
         parts.append(f'<path fill="none" stroke="{RIM}" stroke-width="1.5" d="{RIM_PATH}"/>')
     parts += [
-        f'<rect x="18.5" y="44" width="4" height="14" rx="2" fill="{accent}"/>',
-        f'<path d="M50 60L72 46L72 74Z" stroke="{ink}" stroke-width="3" stroke-linejoin="round" fill="none"/>',
-        f'<circle cx="72" cy="46" r="4.5" fill="{ink}"/>',
-        f'<circle cx="72" cy="74" r="4.5" fill="{ink}"/>',
-        f'<circle cx="50" cy="60" r="7" fill="{accent}"/>',
+        f'<path d="{TREE_PATH}" stroke="{line}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+        f'<rect x="27.5" y="25.5" width="13" height="13" rx="3" fill="{accent}"/>',
+        f'<rect x="46" y="44.5" width="26" height="8" rx="2.5" fill="{swatches[0]}"/>',
+        f'<rect x="46" y="55.5" width="18" height="8" rx="2.5" fill="{swatches[1]}"/>',
+        f'<rect x="46" y="66.5" width="30" height="8" rx="2.5" fill="{swatches[2]}"/>',
     ]
     return "".join(parts)
 
 
-COLOUR = dict(shell=SHELL_BG_2, canvas=CANVAS, accent=AMBER, ink=SHELL_BG_2)
+# Heimdall's domain colours for the branches: emerald, indigo, cyan
+COLOUR = dict(tile=SHELL_BG_2, line="#64748B", accent=AMBER, swatches=("#10B981", "#818CF8", "#22D3EE"))
 
 
 def mono(colour: str) -> dict:
-    """One-colour mark: shell, graph and selection in one colour, the canvas cut out."""
-    return dict(shell=colour, canvas=None, accent=colour, ink=colour)
+    """One-colour mark: the tree alone, in one colour, with no tile."""
+    return dict(tile=None, line=colour, accent=colour, swatches=(colour, colour, colour))
 
 
 def svg(view_box: str, body: str, width: float, height: float, label: str = "Context Studio") -> str:
@@ -134,8 +134,9 @@ def lockup_svg(semibold: Font, colours: dict, text_fill: str) -> str:
 def social_card_svg(semibold: Font, regular: Font, mono_font: Font) -> str:
     """The 1200 x 630 card that link previews show for the field guide."""
     body = [f'<rect width="1200" height="630" fill="{SHELL_BG}"/>']
-    # The Seam's canvas again, large and quiet, in the lower right
-    body.append(f'<path fill="{SHELL_BG_2}" d="M808 360H1200V630H760V408A48 48 0 0 1 808 360Z"/>')
+    # The mark's branches again, large and quiet, in the lower right
+    for y, width in ((376, 340), (448, 240), (520, 400)):
+        body.append(f'<rect x="{1200 - width + 24}" y="{y}" width="{width}" height="48" rx="12" fill="{SHELL_BG_2}"/>')
     body.append(placed_mark(COLOUR, 88, 88, 104))
     word, _ = semibold.text("Context Studio", 64, 88 + 104 + 28, 140 + semibold.cap_height * 64 / 2, INK_LIGHT, tracking=-0.025)
     body.append(word)

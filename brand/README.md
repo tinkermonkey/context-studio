@@ -1,6 +1,6 @@
 # Context Studio logo
 
-The logo is the "Seam" mark (#1861). It draws the app's own frame: the dark Heimdall shell around a light canvas, with the canvas's notched top-left corner, the amber bar of an active nav item, and a small graph on the canvas with the amber node selected. The wordmark is "Context Studio" in Inter SemiBold. Colours are Heimdall tokens: shell `#13203A` (`--shell-bg-2`), canvas `#FFFFFF`, amber `#FBBF24` (`--accent-primary`).
+The logo is the "Outline" mark (#1861): a taxonomy drawn the way the app draws a hierarchy tree, with an amber root and three indented branches in Heimdall's domain colours, on a dark tile. The wordmark is "Context Studio" in Inter SemiBold. Colours are Heimdall tokens: tile `#13203A` (`--shell-bg-2`), root `#FBBF24` (`--accent-primary`), branches emerald `#10B981`, indigo `#818CF8` and cyan `#22D3EE`.
 
 ## Files
 
@@ -10,7 +10,7 @@ The logo is the "Seam" mark (#1861). It draws the app's own frame: the dark Heim
 | --- | --- |
 | `svg/mark.svg` | The mark, edge to edge. Favicons, the app's sidebar, the docs header. |
 | `svg/icon.svg` | The macOS app icon: the mark on the 1024 icon grid, with its transparent margin. |
-| `svg/mark-mono-dark.svg`, `svg/mark-mono-light.svg` | One colour (`#0F1729` or white), the canvas cut out. For print, embossing, or a ground the colour mark clashes with. |
+| `svg/mark-mono-dark.svg`, `svg/mark-mono-light.svg` | The tree alone, in one colour (`#0F1729` or white), with no tile. For print, embossing, or a ground the colour mark clashes with. |
 | `svg/lockup-on-light.svg`, `svg/lockup-on-dark.svg` | Mark and wordmark on one line, for a light or a dark ground. |
 | `svg/lockup-mono-dark.svg`, `svg/lockup-mono-light.svg` | The lockup in one colour. |
 | `svg/social-card.svg` | The 1200 × 630 card link previews show for the field guide. |
