@@ -1,0 +1,15 @@
+id: changeset-1796226852494-28ro44rvm
+name: drop-desktop-size-budget
+description: "Replace the numeric desktop size budget (DMG 600 MiB, app 1638 MiB) with a standing practice: on each release, watch the app and download size and look for unused dependencies and files. Keeps the 10 s start-up target (#1721). Issue #1881."
+created: 2026-12-02T15:54:12.504Z
+modified: 2026-12-02T15:55:14.541Z
+status: committed
+baseSnapshot: v2:sha256:7848053ee88c75356b4d6dce457e30456b41bb2ce84d52ae03d5badffb441b29
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 0
+  modifications: 2
+  deletions: 0
+lastSequence: 1
