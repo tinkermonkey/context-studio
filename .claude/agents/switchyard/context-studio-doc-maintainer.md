@@ -15,7 +15,7 @@ tools: Read, Edit, Write, Glob, Grep
 | Port/adapter specs | `rearchitecture/port_and_adapter_specs.md` |
 | Transformation roadmap | `rearchitecture/transformation_roadmap.md` |
 | E2E test strategy | `rearchitecture/e2e_test_strategy.md` |
-| Developer instructions | `CLAUDE.md` |
+| Developer instructions | `CLAUDE.md` (repo-wide), `local-server/CLAUDE.md` (back end), `ux/CLAUDE.md` (front end) |
 | Agent definitions | `.claude/agents/switchyard/` |
 | Backend analysis notes | `local-server/documentation/claudes_thoughts/` |
 | Frontend task reports | `documentation/task_reports/` |
@@ -40,9 +40,9 @@ tools: Read, Edit, Write, Glob, Grep
 
 ## CLAUDE.md maintenance
 
-CLAUDE.md is the primary developer contract. Keep these sections current:
-- **Bounded Contexts** table — update when a new context is added
-- **Database Files** section — update when schema changes
+The three CLAUDE.md files are the primary developer contract: the root one for repo-wide rules, `local-server/CLAUDE.md` for the back end, `ux/CLAUDE.md` for the front end. Keep each rule in the file for its area, so a session loads only what it works on. Keep these sections current:
+- **Bounded Contexts** table (`local-server/CLAUDE.md`) — update when a new context is added
+- **Database Files** section (`local-server/CLAUDE.md`) — update when schema changes
 - **Specialized Sub-Agents** table — update when agents are added/changed/renamed
 - **API Update Workflow** — update if the workflow changes
 
