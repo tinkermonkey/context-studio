@@ -7,15 +7,11 @@
 # 2. signs every Mach-O file in it (.so, .dylib, executables), ad-hoc until a Developer ID
 #    exists. Tauri signs the shell and the app but leaves the files in Resources alone;
 # 3. runs `tauri build --bundles app,dmg`, which signs the app (ad-hoc) over the signed parts;
-# 4. checks `codesign --verify --deep --strict` and the size budget, and prints sizes.
+# 4. checks `codesign --verify --deep --strict` and prints the app and DMG sizes.
 #
 # Output: app/src-tauri/target/release/bundle/{macos/Context Studio.app,dmg/*.dmg}
 # Needs what build_payload.sh needs, plus app/node_modules (npm ci in app/) and Rust.
 set -euo pipefail
-
-# The budget of #1724: the DMG and the installed app, in MiB.
-DMG_BUDGET_MIB="${DMG_BUDGET_MIB:-600}"
-APP_BUDGET_MIB="${APP_BUDGET_MIB:-1638}"   # 1.6 GiB
 
 APP="$(cd "$(dirname "$0")" && pwd)"
 PAYLOAD="$APP/payload"
@@ -50,12 +46,7 @@ codesign --verify --deep --strict --verbose=2 "$APP_BUNDLE"
 echo "==> Sizes"
 app_mib=$(( $(du -sAk "$APP_BUNDLE" | cut -f1) / 1024 ))
 dmg_mib=$(( $(stat -f %z "$DMG") / 1048576 ))
-echo "    app: ${app_mib} MiB, $(find "$APP_BUNDLE" -type f | wc -l | tr -d ' ') files (budget ${APP_BUDGET_MIB})"
-echo "    dmg: ${dmg_mib} MiB (budget ${DMG_BUDGET_MIB})"
+echo "    app: ${app_mib} MiB, $(find "$APP_BUNDLE" -type f | wc -l | tr -d ' ') files"
+echo "    dmg: ${dmg_mib} MiB"
 echo "    $APP_BUNDLE"
 echo "    $DMG"
-
-over=0
-if (( dmg_mib > DMG_BUDGET_MIB )); then echo "The DMG is over its budget" >&2; over=1; fi
-if (( app_mib > APP_BUDGET_MIB )); then echo "The app is over its budget" >&2; over=1; fi
-exit $over

@@ -1622,13 +1622,13 @@ The desktop app carries its own Python, server, UI and embedding model, so a use
 | inter-layer | `technology.technologyprocess.build-desktop-release` | `satisfies` | inbound   |
 | intra-layer | `motivation.goal.packaged-desktop-application`       | `realizes`  | outbound  |
 
-### Desktop Size and Start-up Budget {#desktop-size-and-start-up-budget}
+### Desktop Size Practice and Start-up Time {#desktop-size-practice-and-start-up-time}
 
 **ID**: `motivation.requirement.desktop-size-and-start-up-budget`
 
 **Type**: `requirement`
 
-The DMG is at most 600 MiB and the installed app at most 1638 MiB (app/build_release.sh fails the build past either); the UI is usable within 10 s of a warm start (#1721). The first launch after install is allowed longer for Gatekeeper's first scan, migrations and the first reindex.
+There is no size limit. On each release, watch the app size and the download (DMG) size, and look for unused dependencies and files that can be removed; the main known saving is dropping PyTorch (#1880). The UI is usable within 10 s of a warm start (#1721). The first launch after install is allowed longer for Gatekeeper's first scan, migrations and the first reindex.
 
 #### Attributes
 
@@ -2567,4 +2567,4 @@ Mechanical changes clear in bulk by threshold, so the reviewer's time goes to th
 
 ---
 
-Generated: 2026-12-02T11:35:46.082Z | Model Version: 0.1.0
+Generated: 2026-12-02T15:52:38.475Z | Model Version: 0.1.0

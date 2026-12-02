@@ -1470,7 +1470,7 @@ app/build_payload.sh: unpacks the pinned python-build-standalone interpreter (di
 
 **Type**: `technologyprocess`
 
-app/build_release.sh: builds the payload, ad-hoc signs every Mach-O file in it, runs tauri build --bundles app,dmg (which signs the app over them), verifies codesign --deep --strict and checks the size budget (DMG 600 MiB, app 1638 MiB). Developer ID signing and notarization are not built.
+app/build_release.sh: builds the payload, ad-hoc signs every Mach-O file in it, runs tauri build --bundles app,dmg (which signs the app over them), verifies codesign --deep --strict and prints the app and DMG sizes (no size limit; the sizes are watched on each release). Developer ID signing and notarization are not built.
 
 #### Relationships
 
@@ -1514,4 +1514,4 @@ What the installed app offers the workstation: one process tree (the Tauri shell
 
 ---
 
-Generated: 2026-12-02T11:35:46.082Z | Model Version: 0.1.0
+Generated: 2026-12-02T15:52:38.475Z | Model Version: 0.1.0

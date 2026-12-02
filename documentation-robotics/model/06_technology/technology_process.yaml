@@ -21,7 +21,7 @@ technology.technologyprocess.build-desktop-release:
   type: technologyprocess
   layer_id: technology
   name: Build Desktop Release
-  description: "app/build_release.sh: builds the payload, ad-hoc signs every Mach-O file in it, runs tauri build --bundles app,dmg (which signs the app over them), verifies codesign --deep --strict and checks the size budget (DMG 600 MiB, app 1638 MiB). Developer ID signing and notarization are not built."
+  description: "app/build_release.sh: builds the payload, ad-hoc signs every Mach-O file in it, runs tauri build --bundles app,dmg (which signs the app over them), verifies codesign --deep --strict and prints the app and DMG sizes (no size limit; the sizes are watched on each release). Developer ID signing and notarization are not built."
   source_reference:
     provenance: manual
     locations:

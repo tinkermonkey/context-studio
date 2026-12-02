@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.9.0
 spec_version: 0.15.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-02T11:35:46.079Z
+updated: 2026-12-02T15:52:38.472Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -297,6 +297,9 @@ changeset_history:
     action: committed
   - name: desktop-packaging
     committed_at: 2026-12-02T11:35:46.072Z
+    action: committed
+  - name: drop-desktop-size-budget
+    committed_at: 2026-12-02T15:52:38.470Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

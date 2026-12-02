@@ -42,14 +42,16 @@ cd app && npm ci          # once: the Tauri CLI
 ./build_release.sh        # or --skip-payload to reuse the payload in app/payload
 ```
 
-It builds the payload, ad-hoc signs every Mach-O file in it (`.so`, `.dylib`, executables; Tauri leaves the files in Resources alone), runs `tauri build --bundles app,dmg` (which signs the app over them: `bundle.macOS.signingIdentity` is `-`), then runs `codesign --verify --deep --strict` and checks the size budget (DMG 600 MiB, app 1638 MiB; override with `DMG_BUDGET_MIB` and `APP_BUDGET_MIB`). It prints the sizes and the file count and exits non-zero when a budget is exceeded.
+It builds the payload, ad-hoc signs every Mach-O file in it (`.so`, `.dylib`, executables; Tauri leaves the files in Resources alone), runs `tauri build --bundles app,dmg` (which signs the app over them: `bundle.macOS.signingIdentity` is `-`), then runs `codesign --verify --deep --strict` and prints the app and DMG sizes and the file count.
+
+There is no size limit. On each release, watch the app size and the download (DMG) size, and look for unused dependencies and files that can be removed. The main known saving is dropping PyTorch by running embeddings without it ([#1880](https://github.com/tinkermonkey/context-studio/issues/1880)).
 
 Measured on 2026-12-02 (PR #1876, release build, Apple silicon, one MacBook; the numbers move with the payload and the machine):
 
-| What | Measured | Target |
+| What | Measured | Start-up target |
 |---|---|---|
-| App | 1596 MiB apparent size (`du -sA`), 40,473 files; 1675 MiB allocated | budget 1638 MiB |
-| DMG | 556 MiB | budget 600 MiB |
+| App | 1596 MiB apparent size (`du -sA`), 40,473 files; 1675 MiB allocated | none |
+| DMG | 556 MiB | none |
 | First launch, no data folder: window shows the UI | 5.0 s | 10 s ([#1721](https://github.com/tinkermonkey/context-studio/issues/1721)) |
 | Warm launches | 3.6 s and 4.2 s | 10 s |
 

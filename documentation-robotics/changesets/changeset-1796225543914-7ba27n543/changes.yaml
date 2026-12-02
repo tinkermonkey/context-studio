@@ -1,0 +1,61 @@
+- type: update
+  elementId: motivation.requirement.desktop-size-and-start-up-budget
+  layerName: motivation
+  before:
+    id: f175910c-edd8-4d31-a859-a595adbeb246
+    path: motivation.requirement.desktop-size-and-start-up-budget
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Desktop Size and Start-up Budget
+    description: The DMG is at most 600 MiB and the installed app at most 1638 MiB (app/build_release.sh fails the build past either); the UI is usable within 10 s of a warm start (#1721). The first launch after install is allowed longer for Gatekeeper's first scan, migrations and the first reindex.
+    attributes: &a1
+      requirementType: non-functional
+      priority: high
+    metadata: &a2
+      created_at: 2026-11-24T13:56:24.128Z
+      updated_at: 2026-11-24T13:56:24.128Z
+      version: 1
+  after:
+    id: f175910c-edd8-4d31-a859-a595adbeb246
+    path: motivation.requirement.desktop-size-and-start-up-budget
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Desktop Size Practice and Start-up Time
+    description: There is no size limit. On each release, watch the app size and the download (DMG) size, and look for unused dependencies and files that can be removed; the main known saving is dropping PyTorch (#1880). The UI is usable within 10 s of a warm start (#1721). The first launch after install is allowed longer for Gatekeeper's first scan, migrations and the first reindex.
+    attributes: *a1
+    metadata: *a2
+  timestamp: 2026-12-02T15:32:33.489Z
+  sequenceNumber: 0
+- type: update
+  elementId: technology.technologyprocess.build-desktop-release
+  layerName: technology
+  before:
+    id: 29731d09-395b-4c2d-ba2f-18b647c1fae1
+    path: technology.technologyprocess.build-desktop-release
+    spec_node_id: technology.technologyprocess
+    type: technologyprocess
+    layer_id: technology
+    name: Build Desktop Release
+    description: "app/build_release.sh: builds the payload, ad-hoc signs every Mach-O file in it, runs tauri build --bundles app,dmg (which signs the app over them), verifies codesign --deep --strict and checks the size budget (DMG 600 MiB, app 1638 MiB). Developer ID signing and notarization are not built."
+    source_reference: &a3
+      provenance: manual
+      locations:
+        - file: app/build_release.sh
+    metadata: &a4
+      created_at: 2026-12-02T11:07:52.834Z
+      updated_at: 2026-12-02T11:07:52.834Z
+      version: 1
+  after:
+    id: 29731d09-395b-4c2d-ba2f-18b647c1fae1
+    path: technology.technologyprocess.build-desktop-release
+    spec_node_id: technology.technologyprocess
+    type: technologyprocess
+    layer_id: technology
+    name: Build Desktop Release
+    description: "app/build_release.sh: builds the payload, ad-hoc signs every Mach-O file in it, runs tauri build --bundles app,dmg (which signs the app over them), verifies codesign --deep --strict and prints the app and DMG sizes (no size limit; the sizes are watched on each release). Developer ID signing and notarization are not built."
+    source_reference: *a3
+    metadata: *a4
+  timestamp: 2026-12-02T15:32:41.447Z
+  sequenceNumber: 1
