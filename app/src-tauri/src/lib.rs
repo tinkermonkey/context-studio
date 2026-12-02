@@ -14,6 +14,7 @@
 //! Start-up timings go to `startup-timings.log` in the log folder.
 
 mod health;
+mod identity;
 mod payload;
 mod ready;
 mod server;
@@ -229,6 +230,11 @@ fn focus_window(app: &AppHandle) {
     }
 }
 
+/// The configuration built into this binary (the identifier is in it).
+fn context() -> tauri::Context<tauri::Wry> {
+    tauri::generate_context!()
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let started = Instant::now();
@@ -253,6 +259,12 @@ pub fn run() {
                 data_dir: app.path().app_data_dir()?,
                 log_dir: app.path().app_log_dir()?,
             };
+            // Before anything is written: a dev run must not touch the release app's folders
+            identity::check(
+                &app.config().identifier,
+                cfg!(debug_assertions),
+                &[&folders.data_dir, &folders.log_dir],
+            )?;
             fs::create_dir_all(&folders.data_dir)?;
             fs::create_dir_all(&folders.log_dir)?;
             let timings_file = OpenOptions::new()
@@ -285,7 +297,7 @@ pub fn run() {
             thread::spawn(move || start_server(&handle));
             Ok(())
         })
-        .build(tauri::generate_context!())
+        .build(context())
         .expect("error while building tauri application");
 
     app.run(|app, event| {

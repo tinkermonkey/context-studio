@@ -23,6 +23,8 @@ Context Studio is local-first, designed to be packaged as a desktop app and run 
 
 `/app` is the Tauri v2 desktop shell. It starts `local-server/desktop_entry.py`, waits for it to be healthy and navigates its window to the address the server serves the built UI at. See `app/README.md` for how it finds its payload and how to run it.
 
+**Dev builds never use the release app's folders.** A debug build has its own bundle identifier (`com.tinkermonkey.contextstudio.dev`, from `app/src-tauri/dev-identity.conf.json`, merged by `build.rs`), so its app-data, log and cache folders and its single-instance lock are separate from the release app's (`com.tinkermonkey.contextstudio`). Pass the shell's folders to `desktop_entry.py` only through the shell, never a hand-typed release path. `src/identity.rs` checks this at start and in `cargo test`; keep it passing when you touch the identifier, the build script or the folders.
+
 ### Important: `legacy-server/` is reference only
 
 **Do not run tests in `legacy-server/`.** Do not modify code there. It exists solely as a functional reference for what the new server needs to implement. Its tests are useful as a reference for expected behavior, but are not part of the active test suite.

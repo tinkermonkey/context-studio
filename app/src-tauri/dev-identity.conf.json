@@ -1,0 +1,14 @@
+{
+  "productName": "Context Studio Dev",
+  "identifier": "com.tinkermonkey.contextstudio.dev",
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Context Studio Dev",
+        "width": 1440,
+        "height": 900
+      }
+    ]
+  }
+}

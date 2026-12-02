@@ -79,3 +79,39 @@ jobs:
 
     - name: Run vitest
       run: npx vitest run
+
+  desktop-shell:
+    name: Desktop shell (fmt, clippy, tests, dev identity)
+    runs-on: macos-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: app/src-tauri
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Cache cargo
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.cargo/registry
+          app/src-tauri/target
+        key: desktop-shell-${{ runner.os }}-${{ hashFiles('app/src-tauri/Cargo.lock') }}
+
+    # Rust 1.88: the version Cargo.lock's Tauri 2.11 is locked for (newer Tauri needs newer Rust)
+    - name: Install Rust 1.88
+      run: |
+        rustup toolchain install 1.88 --profile minimal --component clippy --component rustfmt
+        rustup default 1.88
+        rustc --version
+
+    - name: Check formatting
+      run: cargo fmt --check
+
+    - name: Clippy
+      run: cargo clippy --all-targets
+
+    # Includes src/identity.rs: a debug build must not use the release identifier or folders
+    - name: Test
+      run: cargo test
