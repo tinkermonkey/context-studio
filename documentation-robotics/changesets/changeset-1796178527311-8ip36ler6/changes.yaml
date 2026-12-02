@@ -1,0 +1,36 @@
+- type: update
+  elementId: application.applicationcomponent.desktop-shell
+  layerName: application
+  before:
+    id: 189930e9-e596-4b9a-bc73-8aa02c740595
+    path: application.applicationcomponent.desktop-shell
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Desktop Shell
+    description: The Tauri v2 desktop shell (app/src-tauri, bundle id com.tinkermonkey.contextstudio). It finds its payload (the bundle's payload/ folder; in a debug build the checkout), starts the local server with stdin piped, shows a bundled splash page, and navigates its window to http://127.0.0.1:<port>/ once the server is healthy, so the UI and API are the same origin. When the server will not start or stops, it shows the splash page again with the reason, the log folder and a Restart button; it never restarts the server by itself. Quitting closes the server's stdin and kills it after 10 s. tauri-plugin-single-instance focuses the running window on a second launch.
+    attributes: &a1
+      type: internal
+      documentation: "Modules: payload (where the interpreter, server, UI and model are), ready (the CS_READY line), health (poll /api/v1/admin/health, 120 s), server (spawn, stop, leftover server.pid), lib (Tauri wiring, timings in startup-timings.log). Seam for the payload build (#1722): app/payload/{python/bin/python3, server/desktop_entry.py, ui/, model/}."
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: app/src-tauri/src/lib.rs
+          symbol: run
+    metadata: &a3
+      created_at: 2026-12-01T21:20:45.229Z
+      updated_at: 2026-12-01T21:20:45.229Z
+      version: 1
+  after:
+    id: 189930e9-e596-4b9a-bc73-8aa02c740595
+    path: application.applicationcomponent.desktop-shell
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Desktop Shell
+    description: The Tauri v2 desktop shell (app/src-tauri, bundle id com.tinkermonkey.contextstudio; a debug build has its own, com.tinkermonkey.contextstudio.dev, so its app-data, log and cache folders and single-instance lock are separate, checked by identity.rs). It finds its payload (the bundle's payload/ folder; in a debug build the checkout), starts the local server with stdin piped, shows a bundled splash page, and navigates its window to http://127.0.0.1:<port>/ once the server is healthy, so the UI and API are the same origin. When the server will not start or stops, it shows the splash page again with the reason, the log folder and a Restart button; it never restarts the server by itself. Quitting closes the server's stdin and kills it after 10 s. tauri-plugin-single-instance focuses the running window on a second launch.
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-02T02:28:51.951Z
+  sequenceNumber: 0
