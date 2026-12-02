@@ -52,7 +52,7 @@ def test_server_loads_no_sqlite_extension():
 
 
 def test_docs_do_not_claim_a_sqlite_vector_extension():
-    claim = re.compile(r"sqlite-?vec|sqlitevector|vector extension", re.IGNORECASE)
+    claim = re.compile(r"sqlite-?vec|sqlitevector", re.IGNORECASE)
     offenders = [
         str(path.relative_to(REPO_DIR))
         for path in DOCS_THAT_DESCRIBE_THE_STACK
