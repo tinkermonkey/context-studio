@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.9.0
 spec_version: 0.15.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-02T10:24:23.667Z
+updated: 2026-12-02T10:55:28.760Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -47,7 +47,7 @@ layers:
     path: documentation-robotics/model/03_product/
     enabled: true
     elements:
-      feature: 29
+      feature: 30
       persona: 2
       softwarecapability: 15
       userworkflow: 5
@@ -75,11 +75,11 @@ layers:
       applicationcollaboration: 1
       applicationcomponent: 80
       applicationevent: 4
-      applicationfunction: 24
+      applicationfunction: 26
       applicationinteraction: 3
       applicationinterface: 2
       applicationprocess: 18
-      applicationservice: 72
+      applicationservice: 73
   technology:
     order: 6
     name: Technology
@@ -103,7 +103,7 @@ layers:
     elements:
       info: 1
       openapidocument: 1
-      operation: 176
+      operation: 179
       ratelimit: 1
       requestbody: 54
       response: 88
@@ -139,15 +139,15 @@ layers:
     elements:
       actioncomponent: 7
       componentinstance: 3
-      dataconfig: 145
+      dataconfig: 149
       experiencestate: 1
       librarycomponent: 10
       statepattern: 1
-      subview: 29
+      subview: 34
       uxapplication: 1
       uxlibrary: 1
       uxspec: 1
-      view: 52
+      view: 53
   navigation:
     order: 11
     name: Navigation
@@ -155,7 +155,7 @@ layers:
     enabled: true
     elements:
       navigationflow: 1
-      route: 36
+      route: 37
   apm:
     order: 12
     name: Apm
@@ -181,7 +181,7 @@ layers:
       outcomecategory: 2
       testcasesketch: 20
       testcoveragemodel: 2
-      testcoveragetarget: 31
+      testcoveragetarget: 32
 changeset_history:
   - name: restore-upgrade-drops
     committed_at: 2026-11-17T18:49:10.641Z
@@ -275,6 +275,21 @@ changeset_history:
     action: committed
   - name: dev-builds-own-identity
     committed_at: 2026-12-02T10:24:23.665Z
+    action: committed
+  - name: mappings-bundle-and-sssom-export
+    committed_at: 2026-12-02T10:47:38.711Z
+    action: committed
+  - name: first-run-without-llm-key
+    committed_at: 2026-12-02T10:48:10.166Z
+    action: committed
+  - name: mapping-rules-survive-deletes
+    committed_at: 2026-12-02T10:54:52.056Z
+    action: committed
+  - name: mappings-import-from-a-bundle
+    committed_at: 2026-12-02T10:55:11.030Z
+    action: committed
+  - name: mapping-pages
+    committed_at: 2026-12-02T10:55:28.741Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

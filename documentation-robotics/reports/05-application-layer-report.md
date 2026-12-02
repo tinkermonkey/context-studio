@@ -16,11 +16,11 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 204   |
-| Intra-Layer Relationships | 441   |
-| Inter-Layer Relationships | 474   |
-| Inbound Relationships     | 246   |
-| Outbound Relationships    | 228   |
+| Elements                  | 207   |
+| Intra-Layer Relationships | 445   |
+| Inter-Layer Relationships | 478   |
+| Inbound Relationships     | 248   |
+| Outbound Relationships    | 230   |
 
 **Cross-Layer References**:
 
@@ -81,7 +81,7 @@ Application components, services, and interactions.
 | `application.applicationcomponent.pdf-text-reader`                          | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.pipeline-orchestrator-factory`            | `applicationcomponent`     | 6             |
 | `application.applicationcomponent.plain-text-reader`                        | `applicationcomponent`     | 2             |
-| `application.applicationcomponent.proposal-chat-tools`                      | `applicationcomponent`     | 3             |
+| `application.applicationcomponent.proposal-chat-tools`                      | `applicationcomponent`     | 5             |
 | `application.applicationcomponent.rdflib-query-engine-adapter`              | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.request-guard`                            | `applicationcomponent`     | 1             |
 | `application.applicationcomponent.run-chat-tools`                           | `applicationcomponent`     | 3             |
@@ -124,10 +124,12 @@ Application components, services, and interactions.
 | `application.applicationfunction.embedding-generation`                      | `applicationfunction`      | 2             |
 | `application.applicationfunction.evidence-pack-building`                    | `applicationfunction`      | 4             |
 | `application.applicationfunction.grounding-scoring`                         | `applicationfunction`      | 2             |
-| `application.applicationfunction.in-use-inspection`                         | `applicationfunction`      | 2             |
+| `application.applicationfunction.in-use-inspection`                         | `applicationfunction`      | 3             |
 | `application.applicationfunction.individual-extraction-apply`               | `applicationfunction`      | 3             |
 | `application.applicationfunction.individual-pre-review`                     | `applicationfunction`      | 7             |
 | `application.applicationfunction.llm-provider-routing`                      | `applicationfunction`      | 1             |
+| `application.applicationfunction.mapping-check`                             | `applicationfunction`      | 1             |
+| `application.applicationfunction.mapping-in-use-check`                      | `applicationfunction`      | 2             |
 | `application.applicationfunction.network-metrics-function`                  | `applicationfunction`      | 2             |
 | `application.applicationfunction.proposal-amendment`                        | `applicationfunction`      | 2             |
 | `application.applicationfunction.proposal-linking`                          | `applicationfunction`      | 3             |
@@ -210,7 +212,7 @@ Application components, services, and interactions.
 | `application.applicationservice.metrics-collector`                          | `applicationservice`       | 3             |
 | `application.applicationservice.nlpprocessor`                               | `applicationservice`       | 4             |
 | `application.applicationservice.ontology-deserializer`                      | `applicationservice`       | 3             |
-| `application.applicationservice.ontology-repository`                        | `applicationservice`       | 39            |
+| `application.applicationservice.ontology-repository`                        | `applicationservice`       | 40            |
 | `application.applicationservice.ontology-serializer`                        | `applicationservice`       | 3             |
 | `application.applicationservice.ontology-service`                           | `applicationservice`       | 25            |
 | `application.applicationservice.page-fetcher`                               | `applicationservice`       | 2             |
@@ -233,6 +235,7 @@ Application components, services, and interactions.
 | `application.applicationservice.source-repository`                          | `applicationservice`       | 4             |
 | `application.applicationservice.source-run-reader`                          | `applicationservice`       | 2             |
 | `application.applicationservice.source-service`                             | `applicationservice`       | 12            |
+| `application.applicationservice.sssom-export-service`                       | `applicationservice`       | 1             |
 | `application.applicationservice.sync-target`                                | `applicationservice`       | 4             |
 | `application.applicationservice.transaction-scope`                          | `applicationservice`       | 4             |
 | `application.applicationservice.versioning-service`                         | `applicationservice`       | 11            |
@@ -286,6 +289,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice`            | `api.operation.cancel-batch-runs`                                           | `application.applicationservice.pipeline-selection-service`                                  | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`            | `api.operation.cancel-pipeline-run`                                         | `application.applicationservice.pipeline-selection-service`                                  | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`            | `api.operation.check-cycle`                                                 | `application.applicationservice.graph-analysis-service`                                      | `application` | `references` | many-to-many | medium   |
+| `api.operation.realizes.application.applicationfunction`             | `api.operation.check-mapping`                                               | `application.applicationfunction.mapping-check`                                              | `application` | `realizes`   | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`            | `api.operation.clear-claim-verdict`                                         | `application.applicationservice.claim-service`                                               | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`            | `api.operation.clear-proposal-landed`                                       | `application.applicationservice.proposal-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`            | `api.operation.compare-proposals`                                           | `application.applicationservice.proposal-comparison-service`                                 | `application` | `references` | many-to-many | medium   |
@@ -322,6 +326,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice`            | `api.operation.export-bundle`                                               | `application.applicationservice.bundle-export-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`            | `api.operation.export-claims`                                               | `application.applicationservice.claim-service`                                               | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`            | `api.operation.export-gold`                                                 | `application.applicationservice.proposal-service`                                            | `application` | `references` | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`            | `api.operation.export-mapping-sssom`                                        | `application.applicationservice.sssom-export-service`                                        | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`            | `api.operation.export-ontology`                                             | `application.applicationservice.import-run-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`            | `api.operation.extract-entities`                                            | `application.applicationservice.extraction-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`            | `api.operation.extract-source`                                              | `application.applicationservice.source-extraction-service`                                   | `application` | `references` | many-to-many | medium   |
@@ -681,6 +686,8 @@ flowchart TB
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.source-run-reader`                          | `product.softwarecapability.source-extraction`                                               | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.source-service`                             | `business.businessservice.source-extraction-service`                                         | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.source-service`                             | `product.feature.sources-page-and-extract-flow`                                              | `product`     | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.sssom-export-service`                       | `business.businessservice.client-interchange-service`                                        | `business`    | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.sssom-export-service`                       | `product.softwarecapability.client-interchange`                                              | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.sync-target`                                | `product.softwarecapability.workspace-sync`                                                  | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.versioning-service`                         | `product.softwarecapability.workspace-sync`                                                  | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.serves.business.businessprocess`     | `application.applicationservice.versioning-service`                         | `business.businessprocess.sync-workspace-changes`                                            | `business`    | `serves`     | many-to-many | medium   |
@@ -1902,11 +1909,13 @@ Chat/MCP tools to list, read, propose, land proposals and report DR spec drift.
 
 #### Relationships
 
-| Type        | Related Element                               | Predicate  | Direction |
-| ----------- | --------------------------------------------- | ---------- | --------- |
-| intra-layer | `application.applicationcomponent.mcp-server` | `uses`     | inbound   |
-| intra-layer | `application.applicationservice.chat-service` | `realizes` | outbound  |
-| intra-layer | `application.applicationservice.chat-tool`    | `realizes` | outbound  |
+| Type        | Related Element                                        | Predicate     | Direction |
+| ----------- | ------------------------------------------------------ | ------------- | --------- |
+| intra-layer | `application.applicationcomponent.mcp-server`          | `uses`        | inbound   |
+| intra-layer | `application.applicationfunction.mapping-check`        | `assigned-to` | outbound  |
+| intra-layer | `application.applicationfunction.mapping-in-use-check` | `assigned-to` | outbound  |
+| intra-layer | `application.applicationservice.chat-service`          | `realizes`    | outbound  |
+| intra-layer | `application.applicationservice.chat-tool`             | `realizes`    | outbound  |
 
 ### RDFLib Query Engine Adapter {#rdflib-query-engine-adapter}
 
@@ -2891,11 +2900,12 @@ Finds what blocks deleting or retyping a schema entity (edges, individuals) and 
 
 #### Relationships
 
-| Type        | Related Element                                            | Predicate   | Direction |
-| ----------- | ---------------------------------------------------------- | ----------- | --------- |
-| inter-layer | `motivation.requirement.breaking-changes-never-auto-apply` | `satisfies` | outbound  |
-| intra-layer | `application.applicationservice.proposal-service`          | `realizes`  | outbound  |
-| intra-layer | `application.applicationservice.ontology-repository`       | `serves`    | inbound   |
+| Type        | Related Element                                            | Predicate    | Direction |
+| ----------- | ---------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `motivation.requirement.breaking-changes-never-auto-apply` | `satisfies`  | outbound  |
+| intra-layer | `application.applicationservice.proposal-service`          | `realizes`   | outbound  |
+| intra-layer | `application.applicationfunction.mapping-in-use-check`     | `depends-on` | inbound   |
+| intra-layer | `application.applicationservice.ontology-repository`       | `serves`     | inbound   |
 
 ### Individual Extraction Apply {#individual-extraction-apply}
 
@@ -2957,6 +2967,36 @@ Application function that routes LLM requests to the appropriate provider (OpenA
 | Type        | Related Element                                        | Predicate     | Direction |
 | ----------- | ------------------------------------------------------ | ------------- | --------- |
 | intra-layer | `application.applicationcomponent.llm-provider-router` | `assigned-to` | inbound   |
+
+### Mapping Check {#mapping-check}
+
+**ID**: `application.applicationfunction.mapping-check`
+
+**Type**: `applicationfunction`
+
+Reports what is wrong with a stored mapping that proposals did not catch: broken references, guard values no longer allowed, and element rules an earlier unguarded rule makes unreachable.
+
+#### Relationships
+
+| Type        | Related Element                                        | Predicate     | Direction |
+| ----------- | ------------------------------------------------------ | ------------- | --------- |
+| inter-layer | `api.operation.check-mapping`                          | `realizes`    | inbound   |
+| intra-layer | `application.applicationcomponent.proposal-chat-tools` | `assigned-to` | inbound   |
+
+### Mapping In-Use Check {#mapping-in-use-check}
+
+**ID**: `application.applicationfunction.mapping-in-use-check`
+
+**Type**: `applicationfunction`
+
+Finds the mapping rules (and mapping settings) that name an entity a proposal operation would remove: a class, predicate, relationship type or attribute delete, or an allowed value a guard tests. Flags them on review as mapping_in_use with the order to fix them (rules on another taxonomy are fixed on the owning taxonomy first); apply refuses the operation until none names the entity.
+
+#### Relationships
+
+| Type        | Related Element                                        | Predicate     | Direction |
+| ----------- | ------------------------------------------------------ | ------------- | --------- |
+| intra-layer | `application.applicationcomponent.proposal-chat-tools` | `assigned-to` | inbound   |
+| intra-layer | `application.applicationfunction.in-use-inspection`    | `depends-on`  | outbound  |
 
 ### Network Metrics Function {#network-metrics-function}
 
@@ -3798,7 +3838,7 @@ Hexagonal port: persists and queries batch runs (import and extraction).
 
 **Type**: `applicationservice`
 
-Exports one taxonomy as a Context Studio bundle (v1).
+Exports one taxonomy as a Context Studio bundle (v2), with the mappings it owns.
 
 #### Attributes
 
@@ -3821,7 +3861,7 @@ Exports one taxonomy as a Context Studio bundle (v1).
 
 **Type**: `applicationservice`
 
-Plans a Context Studio bundle against the workspace and proposes it as one change proposal.
+Plans a Context Studio bundle (v2, with its mappings) against the workspace and proposes it as one change proposal; a re-import proposes only what changed.
 
 #### Attributes
 
@@ -4900,6 +4940,7 @@ Hexagonal port: persists and retrieves ontology entities (taxonomies, schemes, c
 | intra-layer | `application.applicationservice.schema-recognition-preview-service`      | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.source-extraction-service`               | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.source-service`                          | `depends-on` | inbound   |
+| intra-layer | `application.applicationservice.sssom-export-service`                    | `depends-on` | inbound   |
 
 ### OntologySerializer {#ontologyserializer}
 
@@ -5650,6 +5691,29 @@ Adds, reads, lists and removes sources (files, web pages, text) of a taxonomy's 
 | intra-layer | `application.applicationservice.source-reader`              | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.source-repository`          | `depends-on` | outbound  |
 
+### SSSOM Export Service {#sssom-export-service}
+
+**ID**: `application.applicationservice.sssom-export-service`
+
+**Type**: `applicationservice`
+
+Exports a mapping's term-level rules (element rules without a guard, and identity rules) as SSSOM TSV.
+
+#### Attributes
+
+| Name        | Value       |
+| ----------- | ----------- |
+| serviceType | synchronous |
+
+#### Relationships
+
+| Type        | Related Element                                       | Predicate    | Direction |
+| ----------- | ----------------------------------------------------- | ------------ | --------- |
+| inter-layer | `api.operation.export-mapping-sssom`                  | `references` | inbound   |
+| inter-layer | `business.businessservice.client-interchange-service` | `realizes`   | outbound  |
+| inter-layer | `product.softwarecapability.client-interchange`       | `realizes`   | outbound  |
+| intra-layer | `application.applicationservice.ontology-repository`  | `depends-on` | outbound  |
+
 ### SyncTarget {#synctarget}
 
 **ID**: `application.applicationservice.sync-target`
@@ -5758,4 +5822,4 @@ Hexagonal port: describes the workspace and the viewed page to the chat model.
 
 ---
 
-Generated: 2026-12-02T10:24:23.670Z | Model Version: 0.1.0
+Generated: 2026-12-02T10:55:11.042Z | Model Version: 0.1.0

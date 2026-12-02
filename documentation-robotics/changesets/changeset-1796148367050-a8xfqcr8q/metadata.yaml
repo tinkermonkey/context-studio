@@ -7,8 +7,8 @@ description: |-
 
   **Done when:** the PR for #1753 merges with its tests green.
 created: 2026-12-01T18:06:07.061Z
-modified: 2026-12-01T18:06:26.228Z
-status: staged
+modified: 2026-12-02T10:54:52.057Z
+status: committed
 baseSnapshot: v2:sha256:97a77024d1dab18bc9170492467983f5fc81ef93ac7837f429317de39e300432
 origin:
   kind: plan

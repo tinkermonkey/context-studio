@@ -600,7 +600,7 @@ ux.view.settings-view:
   type: view
   layer_id: ux
   name: Settings View
-  description: Configuration sections, MCP connection details and demo datasets.
+  description: Configuration sections, LLM provider key fields (saved to the llm section; applied at restart), MCP connection details and demo datasets.
   attributes:
     type: page
     routable: true
@@ -1092,4 +1092,24 @@ ux.view.propose-reversal-dialog:
   metadata:
     created_at: 2026-11-19T17:00:51.603Z
     updated_at: 2026-11-19T17:00:51.603Z
+    version: 1
+ux.view.mapping-detail-view:
+  id: a124b022-2b35-4a94-b294-7bd567379442
+  path: ux.view.mapping-detail-view
+  spec_node_id: ux.view
+  type: view
+  layer_id: ux
+  name: Mapping Detail View
+  description: "One mapping between two taxonomies, read-only: settings, rules by kind and what the check found."
+  attributes:
+    type: page
+    routable: true
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/routes/app/schema/mappings_.$id.tsx
+        symbol: MappingRoute
+  metadata:
+    created_at: 2026-12-01T21:35:52.069Z
+    updated_at: 2026-12-01T21:35:52.069Z
     version: 1

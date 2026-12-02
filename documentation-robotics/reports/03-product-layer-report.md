@@ -16,10 +16,10 @@ Product features, capabilities, personas, and milestones.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 69    |
-| Intra-Layer Relationships | 123   |
-| Inter-Layer Relationships | 355   |
-| Inbound Relationships     | 270   |
+| Elements                  | 70    |
+| Intra-Layer Relationships | 125   |
+| Inter-Layer Relationships | 363   |
+| Inbound Relationships     | 278   |
 | Outbound Relationships    | 85    |
 
 **Cross-Layer References**:
@@ -49,6 +49,7 @@ Product features, capabilities, personas, and milestones.
 | `product.feature.graph-view`                                      | `feature`            | 2             |
 | `product.feature.inline-suggesters-in-drawers`                    | `feature`            | 2             |
 | `product.feature.installable-desktop-app`                         | `feature`            | 2             |
+| `product.feature.mapping-pages`                                   | `feature`            | 2             |
 | `product.feature.mcp-integration-settings`                        | `feature`            | 5             |
 | `product.feature.owl-skos-and-graph-ml-import-and-export`         | `feature`            | 2             |
 | `product.feature.pending-changes-on-entity-pages`                 | `feature`            | 2             |
@@ -63,7 +64,7 @@ Product features, capabilities, personas, and milestones.
 | `product.feature.sources-page-and-extract-flow`                   | `feature`            | 4             |
 | `product.feature.system-health-and-background-tasks`              | `feature`            | 2             |
 | `product.persona.client-maintainer`                               | `persona`            | 8             |
-| `product.persona.ontology-curator`                                | `persona`            | 31            |
+| `product.persona.ontology-curator`                                | `persona`            | 32            |
 | `product.softwarecapability.agent-access-over-mcp`                | `softwarecapability` | 1             |
 | `product.softwarecapability.chat-assistant`                       | `softwarecapability` | 1             |
 | `product.softwarecapability.claims-triage`                        | `softwarecapability` | 1             |
@@ -73,7 +74,7 @@ Product features, capabilities, personas, and milestones.
 | `product.softwarecapability.extraction-benchmarking`              | `softwarecapability` | 2             |
 | `product.softwarecapability.graph-exploration`                    | `softwarecapability` | 1             |
 | `product.softwarecapability.pipeline-configuration-and-selection` | `softwarecapability` | 3             |
-| `product.softwarecapability.proposal-review-and-apply`            | `softwarecapability` | 6             |
+| `product.softwarecapability.proposal-review-and-apply`            | `softwarecapability` | 7             |
 | `product.softwarecapability.reference-grounding`                  | `softwarecapability` | 2             |
 | `product.softwarecapability.schema-and-data-curation`             | `softwarecapability` | 3             |
 | `product.softwarecapability.source-extraction`                    | `softwarecapability` | 4             |
@@ -173,6 +174,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.export-bundle`                                       | `product.feature.export-bundle`                                                              | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.export-claims`                                       | `product.feature.claims-page`                                                                | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.export-gold`                                         | `product.feature.gold-mode`                                                                  | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.export-mapping-sssom`                                | `product.feature.export-bundle`                                                              | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.export-ontology`                                     | `product.feature.owl-skos-and-graph-ml-import-and-export`                                    | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.extract-source`                                      | `product.feature.sources-page-and-extract-flow`                                              | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-all-paths`                                       | `product.feature.graph-view`                                                                 | `product`    | `exposes`    | many-to-many | medium   |
@@ -251,6 +253,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.list-grounding-workflows`                            | `product.feature.reference-sources-and-grounding-workflows`                                  | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-import-runs`                                    | `product.feature.owl-skos-and-graph-ml-import-and-export`                                    | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-individuals`                                    | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.list-mapping-uses`                                   | `product.feature.mapping-pages`                                                              | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-predicates-by-ids`                              | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-property-definitions`                           | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-proposals`                                      | `product.feature.proposal-queue-and-detail`                                                  | `product`    | `exposes`    | many-to-many | medium   |
@@ -324,6 +327,7 @@ flowchart TB
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.source-reader`                      | `product.softwarecapability.source-extraction`                                               | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.source-run-reader`                  | `product.softwarecapability.source-extraction`                                               | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.source-service`                     | `product.feature.sources-page-and-extract-flow`                                              | `product`    | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.sssom-export-service`               | `product.softwarecapability.client-interchange`                                              | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.sync-target`                        | `product.softwarecapability.workspace-sync`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.versioning-service`                 | `product.softwarecapability.workspace-sync`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.workspace-context`                  | `product.softwarecapability.chat-assistant`                                                  | `product`    | `realizes`   | many-to-many | medium   |
@@ -412,6 +416,7 @@ flowchart TB
 | `product.userworkflow.realizes.business.businessprocess`             | `product.userworkflow.extract-a-document-into-a-dataset`            | `business.businessprocess.extract-a-source-into-a-dataset`                                   | `business`   | `realizes`   | many-to-many | medium   |
 | `product.userworkflow.delivers.motivation.outcome`                   | `product.userworkflow.review-and-decide-a-proposal`                 | `motivation.outcome.curated-domain-ontology`                                                 | `motivation` | `delivers`   | many-to-many | medium   |
 | `product.userworkflow.realizes.business.businessprocess`             | `product.userworkflow.review-and-decide-a-proposal`                 | `business.businessprocess.adjudicate-a-proposal`                                             | `business`   | `realizes`   | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.mapping-pages`                          | `product.feature.mapping-pages`                                                              | `product`    | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.one-review-page`                        | `product.feature.proposal-review-page`                                                       | `product`    | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.proposal-reversal`                      | `product.feature.reversal-proposals`                                                         | `product`    | `covers`     | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.app-shell-view`                                            | `product.feature.chat-panel`                                                                 | `product`    | `realizes`   | many-to-many | medium   |
@@ -420,6 +425,7 @@ flowchart TB
 | `ux.view.realizes.product.feature`                                   | `ux.view.benchmark-gold-view`                                       | `product.feature.gold-mode`                                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.cascade-delete-dialog`                                     | `product.feature.schema-and-data-pages`                                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.claims-view`                                               | `product.feature.claims-page`                                                                | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                                   | `ux.view.class-detail-view`                                         | `product.feature.mapping-pages`                                                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.class-detail-view`                                         | `product.feature.pending-changes-on-entity-pages`                                            | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.class-detail-view`                                         | `product.feature.schema-and-data-pages`                                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.class-drawer`                                              | `product.feature.inline-suggesters-in-drawers`                                               | `product`    | `realizes`   | many-to-many | medium   |
@@ -451,10 +457,12 @@ flowchart TB
 | `ux.view.realizes.product.feature`                                   | `ux.view.individual-drawer`                                         | `product.feature.schema-and-data-pages`                                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.individuals-view`                                          | `product.feature.dataset-selector`                                                           | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.individuals-view`                                          | `product.feature.schema-and-data-pages`                                                      | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                                   | `ux.view.mapping-detail-view`                                       | `product.feature.mapping-pages`                                                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.pipeline-runs-view`                                        | `product.feature.runs-page`                                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.pipelines-view`                                            | `product.feature.pipeline-run-wizard`                                                        | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.properties-view`                                           | `product.feature.schema-and-data-pages`                                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.property-drawer`                                           | `product.feature.inline-suggesters-in-drawers`                                               | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                                   | `ux.view.property-drawer`                                           | `product.feature.mapping-pages`                                                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.property-drawer`                                           | `product.feature.pending-changes-on-entity-pages`                                            | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.property-drawer`                                           | `product.feature.schema-and-data-pages`                                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.proposal-compare-view`                                     | `product.feature.compare-two-pipelines`                                                      | `product`    | `realizes`   | many-to-many | medium   |
@@ -482,6 +490,7 @@ flowchart TB
 | `ux.view.realizes.product.feature`                                   | `ux.view.taxonomies-view`                                           | `product.feature.schema-and-data-pages`                                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.taxonomy-detail-view`                                      | `product.feature.check-drift`                                                                | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.taxonomy-detail-view`                                      | `product.feature.export-bundle`                                                              | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                                   | `ux.view.taxonomy-detail-view`                                      | `product.feature.mapping-pages`                                                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.taxonomy-detail-view`                                      | `product.feature.pending-changes-on-entity-pages`                                            | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.taxonomy-detail-view`                                      | `product.feature.schema-and-data-pages`                                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.taxonomy-drawer`                                           | `product.feature.inline-suggesters-in-drawers`                                               | `product`    | `realizes`   | many-to-many | medium   |
@@ -768,6 +777,7 @@ JSON snapshot of a taxonomy, optionally with a dataset or schema only, from the 
 | Type        | Related Element                                        | Predicate  | Direction |
 | ----------- | ------------------------------------------------------ | ---------- | --------- |
 | inter-layer | `api.operation.export-bundle`                          | `exposes`  | inbound   |
+| inter-layer | `api.operation.export-mapping-sssom`                   | `exposes`  | inbound   |
 | inter-layer | `application.applicationservice.bundle-export-service` | `realizes` | inbound   |
 | inter-layer | `motivation.value.knowledge-reusability`               | `delivers` | outbound  |
 | inter-layer | `ux.view.taxonomy-detail-view`                         | `realizes` | inbound   |
@@ -942,6 +952,34 @@ A Tauri desktop build of Context Studio that starts the local server and opens t
 | inter-layer | `motivation.requirement.desktop-app-bundles-its-own-runtime` | `satisfies` | outbound  |
 | intra-layer | `product.softwarecapability.desktop-application-packaging`   | `realizes`  | outbound  |
 | intra-layer | `product.persona.ontology-curator`                           | `serves`    | outbound  |
+
+### Mapping Pages {#mapping-pages}
+
+**ID**: `product.feature.mapping-pages`
+
+**Type**: `feature`
+
+A read-only page for a mapping between taxonomies (rules by kind, in order, as source-to-target chips, broken references marked from the check), mapping and mapping-rule operations on the review page, and 'Used by mapping rules' on class and relationship-type pages. Editing stays in proposals.
+
+#### Attributes
+
+| Name     | Value     |
+| -------- | --------- |
+| priority | high      |
+| status   | delivered |
+
+#### Relationships
+
+| Type        | Related Element                                        | Predicate  | Direction |
+| ----------- | ------------------------------------------------------ | ---------- | --------- |
+| inter-layer | `api.operation.list-mapping-uses`                      | `exposes`  | inbound   |
+| inter-layer | `testing.testcoveragetarget.mapping-pages`             | `covers`   | inbound   |
+| inter-layer | `ux.view.class-detail-view`                            | `realizes` | inbound   |
+| inter-layer | `ux.view.mapping-detail-view`                          | `realizes` | inbound   |
+| inter-layer | `ux.view.property-drawer`                              | `realizes` | inbound   |
+| inter-layer | `ux.view.taxonomy-detail-view`                         | `realizes` | inbound   |
+| intra-layer | `product.softwarecapability.proposal-review-and-apply` | `realizes` | outbound  |
+| intra-layer | `product.persona.ontology-curator`                     | `serves`   | outbound  |
 
 ### MCP Integration Settings {#mcp-integration-settings}
 
@@ -1504,6 +1542,7 @@ Expert who designs schemas, writes taxonomy visions and adjudicates proposals; w
 | intra-layer | `product.feature.graph-view`                                | `serves`     | inbound   |
 | intra-layer | `product.feature.inline-suggesters-in-drawers`              | `serves`     | inbound   |
 | intra-layer | `product.feature.installable-desktop-app`                   | `serves`     | inbound   |
+| intra-layer | `product.feature.mapping-pages`                             | `serves`     | inbound   |
 | intra-layer | `product.feature.mcp-integration-settings`                  | `serves`     | inbound   |
 | intra-layer | `product.feature.pending-changes-on-entity-pages`           | `serves`     | inbound   |
 | intra-layer | `product.feature.pipeline-run-wizard`                       | `serves`     | inbound   |
@@ -1614,6 +1653,7 @@ Bundle import and export, DR reflection plans, drift checks, decisions, spec cha
 | ----------- | ----------------------------------------------------------------------------------------- | ----------- | --------- |
 | inter-layer | `application.applicationservice.bundle-import-service`                                    | `realizes`  | inbound   |
 | inter-layer | `application.applicationservice.import-run-service`                                       | `realizes`  | inbound   |
+| inter-layer | `application.applicationservice.sssom-export-service`                                     | `realizes`  | inbound   |
 | inter-layer | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client` | `satisfies` | outbound  |
 | inter-layer | `motivation.goal.ontology-workbench-for-client-projects`                                  | `supports`  | outbound  |
 | intra-layer | `product.feature.check-drift`                                                             | `realizes`  | inbound   |
@@ -1765,6 +1805,7 @@ Tiered review, edit-then-accept, reject with reason, apply, revert and gold reco
 | inter-layer | `motivation.goal.ontology-workbench-for-client-projects`                    | `supports`  | outbound  |
 | intra-layer | `product.feature.approval-policy`                                           | `realizes`  | inbound   |
 | intra-layer | `product.feature.compare-two-pipelines`                                     | `realizes`  | inbound   |
+| intra-layer | `product.feature.mapping-pages`                                             | `realizes`  | inbound   |
 | intra-layer | `product.feature.pending-changes-on-entity-pages`                           | `realizes`  | inbound   |
 | intra-layer | `product.feature.proposal-queue-and-detail`                                 | `realizes`  | inbound   |
 | intra-layer | `product.feature.proposal-review-page`                                      | `realizes`  | inbound   |
@@ -2442,4 +2483,4 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 ---
 
-Generated: 2026-12-01T21:57:21.976Z | Model Version: 0.1.0
+Generated: 2026-12-02T10:55:28.783Z | Model Version: 0.1.0

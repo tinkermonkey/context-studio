@@ -16,11 +16,11 @@ REST APIs, operations, endpoints, and API integrations.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 490   |
+| Elements                  | 493   |
 | Intra-Layer Relationships | 382   |
-| Inter-Layer Relationships | 584   |
+| Inter-Layer Relationships | 588   |
 | Inbound Relationships     | 231   |
-| Outbound Relationships    | 353   |
+| Outbound Relationships    | 357   |
 
 **Cross-Layer References**:
 
@@ -47,6 +47,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.cancel-batch-runs`                              | `operation`       | 1             |
 | `api.operation.cancel-pipeline-run`                            | `operation`       | 1             |
 | `api.operation.check-cycle`                                    | `operation`       | 2             |
+| `api.operation.check-mapping`                                  | `operation`       | 0             |
 | `api.operation.clear-claim-verdict`                            | `operation`       | 1             |
 | `api.operation.clear-proposal-landed`                          | `operation`       | 1             |
 | `api.operation.compare-proposals`                              | `operation`       | 1             |
@@ -83,6 +84,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.export-bundle`                                  | `operation`       | 0             |
 | `api.operation.export-claims`                                  | `operation`       | 0             |
 | `api.operation.export-gold`                                    | `operation`       | 0             |
+| `api.operation.export-mapping-sssom`                           | `operation`       | 0             |
 | `api.operation.export-ontology`                                | `operation`       | 2             |
 | `api.operation.extract-entities`                               | `operation`       | 2             |
 | `api.operation.extract-source`                                 | `operation`       | 2             |
@@ -165,6 +167,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.list-implementations`                           | `operation`       | 1             |
 | `api.operation.list-import-runs`                               | `operation`       | 1             |
 | `api.operation.list-individuals`                               | `operation`       | 1             |
+| `api.operation.list-mapping-uses`                              | `operation`       | 0             |
 | `api.operation.list-pipeline-configurations`                   | `operation`       | 1             |
 | `api.operation.list-pipeline-types`                            | `operation`       | 1             |
 | `api.operation.list-predicates-by-ids`                         | `operation`       | 1             |
@@ -584,6 +587,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice` | `api.operation.cancel-pipeline-run`                                | `application.applicationservice.pipeline-selection-service`                             | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.check-cycle`                                        | `product.feature.graph-view`                                                            | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.check-cycle`                                        | `application.applicationservice.graph-analysis-service`                                 | `application` | `references` | many-to-many | medium   |
+| `api.operation.realizes.application.applicationfunction`  | `api.operation.check-mapping`                                      | `application.applicationfunction.mapping-check`                                         | `application` | `realizes`   | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.clear-claim-verdict`                                | `product.feature.claims-page`                                                           | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.clear-claim-verdict`                                | `application.applicationservice.claim-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.clear-proposal-landed`                              | `product.feature.proposal-queue-and-detail`                                             | `product`     | `exposes`    | many-to-many | medium   |
@@ -649,6 +653,8 @@ flowchart TB
 | `api.operation.references.application.applicationservice` | `api.operation.export-claims`                                      | `application.applicationservice.claim-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.export-gold`                                        | `product.feature.gold-mode`                                                             | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.export-gold`                                        | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.export-mapping-sssom`                               | `product.feature.export-bundle`                                                         | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.references.application.applicationservice` | `api.operation.export-mapping-sssom`                               | `application.applicationservice.sssom-export-service`                                   | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.export-ontology`                                    | `product.feature.owl-skos-and-graph-ml-import-and-export`                               | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.export-ontology`                                    | `application.applicationservice.import-run-service`                                     | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.extract-entities`                                   | `application.applicationservice.extraction-service`                                     | `application` | `references` | many-to-many | medium   |
@@ -811,6 +817,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice` | `api.operation.list-import-runs`                                   | `application.applicationservice.import-run-service`                                     | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-individuals`                                   | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.list-individuals`                                   | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.list-mapping-uses`                                  | `product.feature.mapping-pages`                                                         | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.list-pipeline-configurations`                       | `application.applicationservice.pipeline-registry`                                      | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.list-pipeline-types`                                | `application.applicationservice.pipeline-registry`                                      | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-predicates-by-ids`                             | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
@@ -1514,6 +1521,30 @@ POST /api/graph/cycle-check — detect if adding a directed edge would create a 
 | inter-layer | `application.applicationservice.graph-analysis-service` | `references` | outbound  |
 | intra-layer | `api.requestbody.cycle-check-request`                   | `composes`   | outbound  |
 | intra-layer | `api.responses.check-cycle-responses`                   | `composes`   | outbound  |
+
+### Check Mapping {#check-mapping}
+
+**ID**: `api.operation.check-mapping`
+
+**Type**: `operation`
+
+GET /api/mappings/\{mapping_id\}/check — report broken references, disallowed guard values and unreachable element rules of a mapping
+
+#### Attributes
+
+| Name        | Value                                             |
+| ----------- | ------------------------------------------------- |
+| http_method | GET                                               |
+| http_path   | /api/mappings/\{mapping_id\}/check                |
+| operationId | check_mapping_api_mappings__mapping_id__check_get |
+| summary     | Check Mapping                                     |
+| tags        | mappings                                          |
+
+#### Relationships
+
+| Type        | Related Element                                 | Predicate  | Direction |
+| ----------- | ----------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationfunction.mapping-check` | `realizes` | outbound  |
 
 ### Clear Claim Verdict {#clear-claim-verdict}
 
@@ -2379,7 +2410,7 @@ POST /api/graph/sparql — execute a SPARQL SELECT query over the in-memory RDF 
 
 **Type**: `operation`
 
-Export one taxonomy as a Context Studio bundle (v1).
+Export one taxonomy as a Context Studio bundle (v2), with the mappings it owns.
 
 #### Attributes
 
@@ -2447,6 +2478,31 @@ The taxonomy's gold as JSONL.
 | ----------- | ------------------------------------------------- | ------------ | --------- |
 | inter-layer | `product.feature.gold-mode`                       | `exposes`    | outbound  |
 | inter-layer | `application.applicationservice.proposal-service` | `references` | outbound  |
+
+### Export Mapping SSSOM {#export-mapping-sssom}
+
+**ID**: `api.operation.export-mapping-sssom`
+
+**Type**: `operation`
+
+Export a mapping's term-level rules as SSSOM TSV.
+
+#### Attributes
+
+| Name        | Value                                                                   |
+| ----------- | ----------------------------------------------------------------------- |
+| http_method | GET                                                                     |
+| http_path   | /api/v1/interchange/mappings/\{mapping_id\}/sssom                       |
+| operationId | export_mapping_sssom_api_v1_interchange_mappings__mapping_id__sssom_get |
+| summary     | Export Mapping Sssom                                                    |
+| tags        | interchange                                                             |
+
+#### Relationships
+
+| Type        | Related Element                                       | Predicate    | Direction |
+| ----------- | ----------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.export-bundle`                       | `exposes`    | outbound  |
+| inter-layer | `application.applicationservice.sssom-export-service` | `references` | outbound  |
 
 ### Export Ontology {#export-ontology}
 
@@ -4120,7 +4176,7 @@ Count the classes, individuals and property definitions of each scheme in a taxo
 
 **Type**: `operation`
 
-Plan a Context Studio bundle and propose it.
+Plan a Context Studio bundle, its mappings included, and propose it.
 
 #### Attributes
 
@@ -4577,6 +4633,30 @@ GET /api/individuals — list all individuals with optional class/scheme filteri
 | inter-layer | `product.feature.schema-and-data-pages`           | `exposes`    | outbound  |
 | inter-layer | `application.applicationservice.ontology-service` | `references` | outbound  |
 | intra-layer | `api.responses.list-individuals-responses`        | `composes`   | outbound  |
+
+### List Mapping Uses {#list-mapping-uses}
+
+**ID**: `api.operation.list-mapping-uses`
+
+**Type**: `operation`
+
+GET /api/mappings/uses — the mapping rules and settings that name any of the given entities
+
+#### Attributes
+
+| Name        | Value                              |
+| ----------- | ---------------------------------- |
+| http_method | GET                                |
+| http_path   | /api/mappings/uses                 |
+| operationId | mapping_uses_api_mappings_uses_get |
+| summary     | Mapping Uses                       |
+| tags        | mappings                           |
+
+#### Relationships
+
+| Type        | Related Element                 | Predicate | Direction |
+| ----------- | ------------------------------- | --------- | --------- |
+| inter-layer | `product.feature.mapping-pages` | `exposes` | outbound  |
 
 ### List Pipeline Configurations {#list-pipeline-configurations}
 
@@ -5948,7 +6028,7 @@ Request body containing text for NLP analysis including entity recognition and r
 
 **Type**: `requestbody`
 
-A context-studio-bundle JSON document (v1; v0 still imports), taken as a free-form object.
+A context-studio-bundle JSON document (v2; v0 and v1 still import), taken as a free-form object.
 
 #### Attributes
 
@@ -10926,4 +11006,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-01T14:45:32.634Z | Model Version: 0.1.0
+Generated: 2026-12-02T10:55:28.783Z | Model Version: 0.1.0

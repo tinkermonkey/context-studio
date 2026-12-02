@@ -16,11 +16,11 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 251   |
-| Intra-Layer Relationships | 485   |
-| Inter-Layer Relationships | 380   |
-| Inbound Relationships     | 75    |
-| Outbound Relationships    | 305   |
+| Elements                  | 261   |
+| Intra-Layer Relationships | 499   |
+| Inter-Layer Relationships | 390   |
+| Inbound Relationships     | 81    |
+| Outbound Relationships    | 309   |
 
 **Cross-Layer References**:
 
@@ -111,7 +111,7 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-grounding-workflow`               | `dataconfig`        | 1             |
 | `ux.dataconfig.use-grounding-workflow-runs`          | `dataconfig`        | 1             |
 | `ux.dataconfig.use-grounding-workflows`              | `dataconfig`        | 1             |
-| `ux.dataconfig.use-health`                           | `dataconfig`        | 3             |
+| `ux.dataconfig.use-health`                           | `dataconfig`        | 4             |
 | `ux.dataconfig.use-individual`                       | `dataconfig`        | 2             |
 | `ux.dataconfig.use-individual-extraction-candidates` | `dataconfig`        | 3             |
 | `ux.dataconfig.use-individual-inherited-properties`  | `dataconfig`        | 1             |
@@ -121,6 +121,10 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-individuals-in-classes`           | `dataconfig`        | 1             |
 | `ux.dataconfig.use-inspector-model`                  | `dataconfig`        | 5             |
 | `ux.dataconfig.use-load-demo-dataset`                | `dataconfig`        | 1             |
+| `ux.dataconfig.use-mapping`                          | `dataconfig`        | 2             |
+| `ux.dataconfig.use-mapping-check`                    | `dataconfig`        | 1             |
+| `ux.dataconfig.use-mapping-uses`                     | `dataconfig`        | 1             |
+| `ux.dataconfig.use-mappings`                         | `dataconfig`        | 1             |
 | `ux.dataconfig.use-mcp-connection`                   | `dataconfig`        | 1             |
 | `ux.dataconfig.use-move-class`                       | `dataconfig`        | 2             |
 | `ux.dataconfig.use-move-scheme`                      | `dataconfig`        | 1             |
@@ -208,7 +212,7 @@ User interface components, screens, and user experience elements.
 | `ux.subview.connection-refinement-wizard`            | `subview`           | 7             |
 | `ux.subview.definition-refinement-review`            | `subview`           | 1             |
 | `ux.subview.definition-refinement-wizard`            | `subview`           | 7             |
-| `ux.subview.entity-navigator`                        | `subview`           | 14            |
+| `ux.subview.entity-navigator`                        | `subview`           | 15            |
 | `ux.subview.extract-run-panel`                       | `subview`           | 2             |
 | `ux.subview.graph-canvas`                            | `subview`           | 1             |
 | `ux.subview.graph-node-inspector`                    | `subview`           | 1             |
@@ -217,8 +221,13 @@ User interface components, screens, and user experience elements.
 | `ux.subview.in-use-resolver`                         | `subview`           | 1             |
 | `ux.subview.individual-candidate-review`             | `subview`           | 15            |
 | `ux.subview.individual-extraction-wizard`            | `subview`           | 7             |
+| `ux.subview.llm-key-banner`                          | `subview`           | 2             |
+| `ux.subview.mapping-rule-line`                       | `subview`           | 2             |
+| `ux.subview.mapping-rules`                           | `subview`           | 1             |
+| `ux.subview.mapping-used-by`                         | `subview`           | 3             |
 | `ux.subview.mcp-connection-panel`                    | `subview`           | 2             |
 | `ux.subview.metrics-panel`                           | `subview`           | 2             |
+| `ux.subview.operation-rule`                          | `subview`           | 2             |
 | `ux.subview.path-finder`                             | `subview`           | 3             |
 | `ux.subview.proposal-id-resolver`                    | `subview`           | 2             |
 | `ux.subview.review-elements-pane`                    | `subview`           | 3             |
@@ -232,12 +241,12 @@ User interface components, screens, and user experience elements.
 | `ux.uxapplication.context-studio-spa`                | `uxapplication`     | 1             |
 | `ux.uxlibrary.heimdall-ui-library`                   | `uxlibrary`         | 3             |
 | `ux.uxspec.ontology-editor-ux-spec`                  | `uxspec`            | 2             |
-| `ux.view.app-shell-view`                             | `view`              | 10            |
+| `ux.view.app-shell-view`                             | `view`              | 11            |
 | `ux.view.batch-detail-view`                          | `view`              | 0             |
 | `ux.view.benchmark-gold-view`                        | `view`              | 1             |
 | `ux.view.cascade-delete-dialog`                      | `view`              | 0             |
 | `ux.view.claims-view`                                | `view`              | 10            |
-| `ux.view.class-detail-view`                          | `view`              | 20            |
+| `ux.view.class-detail-view`                          | `view`              | 21            |
 | `ux.view.class-drawer`                               | `view`              | 16            |
 | `ux.view.classes-view`                               | `view`              | 7             |
 | `ux.view.command-palette`                            | `view`              | 0             |
@@ -259,12 +268,13 @@ User interface components, screens, and user experience elements.
 | `ux.view.individual-detail-view`                     | `view`              | 11            |
 | `ux.view.individual-drawer`                          | `view`              | 13            |
 | `ux.view.individuals-view`                           | `view`              | 5             |
+| `ux.view.mapping-detail-view`                        | `view`              | 5             |
 | `ux.view.pipeline-runs-view`                         | `view`              | 3             |
 | `ux.view.pipelines-view`                             | `view`              | 9             |
 | `ux.view.properties-view`                            | `view`              | 4             |
-| `ux.view.property-drawer`                            | `view`              | 18            |
+| `ux.view.property-drawer`                            | `view`              | 19            |
 | `ux.view.proposal-compare-view`                      | `view`              | 9             |
-| `ux.view.proposal-detail-view`                       | `view`              | 40            |
+| `ux.view.proposal-detail-view`                       | `view`              | 42            |
 | `ux.view.proposals-view`                             | `view`              | 3             |
 | `ux.view.propose-reversal-dialog`                    | `view`              | 2             |
 | `ux.view.reference-source-drawer`                    | `view`              | 1             |
@@ -278,7 +288,7 @@ User interface components, screens, and user experience elements.
 | `ux.view.settings-view`                              | `view`              | 4             |
 | `ux.view.sources-view`                               | `view`              | 6             |
 | `ux.view.taxonomies-view`                            | `view`              | 4             |
-| `ux.view.taxonomy-detail-view`                       | `view`              | 16            |
+| `ux.view.taxonomy-detail-view`                       | `view`              | 17            |
 | `ux.view.taxonomy-drawer`                            | `view`              | 9             |
 | `ux.view.taxonomy-publish-dialog`                    | `view`              | 2             |
 | `ux.view.versioning-view`                            | `view`              | 2             |
@@ -341,6 +351,7 @@ flowchart TB
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.grounding-workflows-route`                                           | `ux.view.grounding-workflows-view`                                           | `ux`         | `maps-to`    | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.individual-detail-route`                                             | `ux.view.individual-detail-view`                                             | `ux`         | `maps-to`    | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.individuals-route`                                                   | `ux.view.individuals-view`                                                   | `ux`         | `maps-to`    | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                      | `navigation.route.mapping-detail-route`                                                | `ux.view.mapping-detail-view`                                                | `ux`         | `maps-to`    | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.pipeline-runs-route`                                                 | `ux.view.pipeline-runs-view`                                                 | `ux`         | `maps-to`    | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.pipelines-route`                                                     | `ux.view.pipelines-view`                                                     | `ux`         | `maps-to`    | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.properties-route`                                                    | `ux.view.properties-view`                                                    | `ux`         | `maps-to`    | many-to-many | medium   |
@@ -374,6 +385,11 @@ flowchart TB
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.extraction-pipeline`                                       | `ux.view.pipelines-view`                                                     | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.graph-analysis`                                            | `ux.view.graph-view`                                                         | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.llm-pipeline-execution`                                    | `ux.view.pipeline-runs-view`                                                 | `ux`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`          | `testing.testcoveragetarget.mapping-pages`                                             | `ux.subview.mapping-rule-line`                                               | `ux`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`          | `testing.testcoveragetarget.mapping-pages`                                             | `ux.subview.mapping-rules`                                                   | `ux`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`          | `testing.testcoveragetarget.mapping-pages`                                             | `ux.subview.mapping-used-by`                                                 | `ux`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`          | `testing.testcoveragetarget.mapping-pages`                                             | `ux.subview.operation-rule`                                                  | `ux`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.mapping-pages`                                             | `ux.view.mapping-detail-view`                                                | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.subview`          | `testing.testcoveragetarget.one-review-page`                                           | `ux.subview.review-elements-pane`                                            | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.subview`          | `testing.testcoveragetarget.one-review-page`                                           | `ux.subview.review-inspector`                                                | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.one-review-page`                                           | `ux.view.proposal-detail-view`                                               | `ux`         | `covers`     | many-to-many | medium   |
@@ -603,6 +619,7 @@ flowchart TB
 | `ux.view.realizes.product.feature`                      | `ux.view.benchmark-gold-view`                                                          | `product.feature.gold-mode`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.cascade-delete-dialog`                                                        | `product.feature.schema-and-data-pages`                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.claims-view`                                                                  | `product.feature.claims-page`                                                | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                      | `ux.view.class-detail-view`                                                            | `product.feature.mapping-pages`                                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.class-detail-view`                                                            | `product.feature.pending-changes-on-entity-pages`                            | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.class-detail-view`                                                            | `product.feature.schema-and-data-pages`                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.depends-on.technology.systemsoftware`          | `ux.view.class-drawer`                                                                 | `technology.systemsoftware.tan-stack-form`                                   | `technology` | `depends-on` | many-to-many | medium   |
@@ -639,11 +656,13 @@ flowchart TB
 | `ux.view.depends-on.technology.systemsoftware`          | `ux.view.individuals-view`                                                             | `technology.systemsoftware.tan-stack-table`                                  | `technology` | `depends-on` | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.individuals-view`                                                             | `product.feature.dataset-selector`                                           | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.individuals-view`                                                             | `product.feature.schema-and-data-pages`                                      | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                      | `ux.view.mapping-detail-view`                                                          | `product.feature.mapping-pages`                                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.pipeline-runs-view`                                                           | `product.feature.runs-page`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.pipelines-view`                                                               | `product.feature.pipeline-run-wizard`                                        | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.properties-view`                                                              | `product.feature.schema-and-data-pages`                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.depends-on.technology.systemsoftware`          | `ux.view.property-drawer`                                                              | `technology.systemsoftware.tan-stack-form`                                   | `technology` | `depends-on` | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.property-drawer`                                                              | `product.feature.inline-suggesters-in-drawers`                               | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                      | `ux.view.property-drawer`                                                              | `product.feature.mapping-pages`                                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.property-drawer`                                                              | `product.feature.pending-changes-on-entity-pages`                            | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.property-drawer`                                                              | `product.feature.schema-and-data-pages`                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.proposal-compare-view`                                                        | `product.feature.compare-two-pipelines`                                      | `product`    | `realizes`   | many-to-many | medium   |
@@ -688,6 +707,7 @@ flowchart TB
 | `ux.view.realizes.product.feature`                      | `ux.view.taxonomies-view`                                                              | `product.feature.schema-and-data-pages`                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.taxonomy-detail-view`                                                         | `product.feature.check-drift`                                                | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.taxonomy-detail-view`                                                         | `product.feature.export-bundle`                                              | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                      | `ux.view.taxonomy-detail-view`                                                         | `product.feature.mapping-pages`                                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.taxonomy-detail-view`                                                         | `product.feature.pending-changes-on-entity-pages`                            | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.taxonomy-detail-view`                                                         | `product.feature.schema-and-data-pages`                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.depends-on.technology.systemsoftware`          | `ux.view.taxonomy-drawer`                                                              | `technology.systemsoftware.tan-stack-form`                                   | `technology` | `depends-on` | many-to-many | medium   |
@@ -2598,6 +2618,7 @@ GET /api/v1/admin/health.
 | Type        | Related Element                       | Predicate  | Direction |
 | ----------- | ------------------------------------- | ---------- | --------- |
 | inter-layer | `api.response.system-health-response` | `maps-to`  | outbound  |
+| intra-layer | `ux.subview.llm-key-banner`           | `binds-to` | inbound   |
 | intra-layer | `ux.view.app-shell-view`              | `binds-to` | inbound   |
 | intra-layer | `ux.view.dashboard-view`              | `binds-to` | inbound   |
 | intra-layer | `ux.view.pipelines-view`              | `binds-to` | inbound   |
@@ -2817,6 +2838,91 @@ POST /api/v1/admin/demo-datasets/\{name\}/load.
 | ----------- | ----------------------------------------- | ---------- | --------- |
 | inter-layer | `api.response.demo-dataset-load-response` | `maps-to`  | outbound  |
 | intra-layer | `ux.subview.hierarchy-tree`               | `binds-to` | inbound   |
+
+### useMapping {#usemapping}
+
+**ID**: `ux.dataconfig.use-mapping`
+
+**Type**: `dataconfig`
+
+GET /api/mappings/\{mapping_id\}.
+
+#### Attributes
+
+| Name   | Value                            |
+| ------ | -------------------------------- |
+| source | api                              |
+| target | GET /api/mappings/\{mapping_id\} |
+
+#### Relationships
+
+| Type        | Related Element               | Predicate  | Direction |
+| ----------- | ----------------------------- | ---------- | --------- |
+| intra-layer | `ux.subview.operation-rule`   | `binds-to` | inbound   |
+| intra-layer | `ux.view.mapping-detail-view` | `binds-to` | inbound   |
+
+### useMappingCheck {#usemappingcheck}
+
+**ID**: `ux.dataconfig.use-mapping-check`
+
+**Type**: `dataconfig`
+
+GET /api/mappings/\{mapping_id\}/check.
+
+#### Attributes
+
+| Name   | Value                                  |
+| ------ | -------------------------------------- |
+| source | api                                    |
+| target | GET /api/mappings/\{mapping_id\}/check |
+
+#### Relationships
+
+| Type        | Related Element               | Predicate  | Direction |
+| ----------- | ----------------------------- | ---------- | --------- |
+| intra-layer | `ux.view.mapping-detail-view` | `binds-to` | inbound   |
+
+### useMappingUses {#usemappinguses}
+
+**ID**: `ux.dataconfig.use-mapping-uses`
+
+**Type**: `dataconfig`
+
+GET /api/mappings/uses.
+
+#### Attributes
+
+| Name   | Value                           |
+| ------ | ------------------------------- |
+| source | api                             |
+| target | api.operation.list-mapping-uses |
+
+#### Relationships
+
+| Type        | Related Element              | Predicate  | Direction |
+| ----------- | ---------------------------- | ---------- | --------- |
+| intra-layer | `ux.subview.mapping-used-by` | `binds-to` | inbound   |
+
+### useMappings {#usemappings}
+
+**ID**: `ux.dataconfig.use-mappings`
+
+**Type**: `dataconfig`
+
+GET /api/mappings (a taxonomy's mappings).
+
+#### Attributes
+
+| Name   | Value             |
+| ------ | ----------------- |
+| source | api               |
+| target | GET /api/mappings |
+
+#### Relationships
+
+| Type        | Related Element                | Predicate  | Direction |
+| ----------- | ------------------------------ | ---------- | --------- |
+| intra-layer | `ux.view.taxonomy-detail-view` | `binds-to` | inbound   |
 
 ### useMcpConnection {#usemcpconnection}
 
@@ -4873,6 +4979,7 @@ Left-hand navigator over taxonomies, schemes, classes and individuals.
 | intra-layer | `ux.view.concept-schemes-index-view` | `composes` | inbound   |
 | intra-layer | `ux.view.individual-detail-view`     | `composes` | inbound   |
 | intra-layer | `ux.view.individuals-view`           | `composes` | inbound   |
+| intra-layer | `ux.view.mapping-detail-view`        | `composes` | inbound   |
 | intra-layer | `ux.view.taxonomies-view`            | `composes` | inbound   |
 | intra-layer | `ux.view.taxonomy-detail-view`       | `composes` | inbound   |
 
@@ -5016,6 +5123,69 @@ Run wizard step set for individual extraction.
 | intra-layer | `ux.dataconfig.use-run-wizard`               | `binds-to` | outbound  |
 | intra-layer | `ux.view.run-wizard-view`                    | `composes` | inbound   |
 
+### LLM Key Banner {#llm-key-banner}
+
+**ID**: `ux.subview.llm-key-banner`
+
+**Type**: `subview`
+
+Banner above every /app page while health reports no LLM provider; points to Settings to add a key. Absent while loading, on error, or when a provider is available.
+
+#### Relationships
+
+| Type        | Related Element            | Predicate  | Direction |
+| ----------- | -------------------------- | ---------- | --------- |
+| intra-layer | `ux.dataconfig.use-health` | `binds-to` | outbound  |
+| intra-layer | `ux.view.app-shell-view`   | `composes` | inbound   |
+
+### Mapping Rule Line {#mapping-rule-line}
+
+**ID**: `ux.subview.mapping-rule-line`
+
+**Type**: `subview`
+
+One mapping rule as source chip, arrow, target chip and notes; shared by the mapping page and the review renderer.
+
+#### Relationships
+
+| Type        | Related Element                            | Predicate  | Direction |
+| ----------- | ------------------------------------------ | ---------- | --------- |
+| inter-layer | `testing.testcoveragetarget.mapping-pages` | `covers`   | inbound   |
+| intra-layer | `ux.view.mapping-detail-view`              | `composes` | inbound   |
+| intra-layer | `ux.view.proposal-detail-view`             | `composes` | inbound   |
+
+### Mapping Rules {#mapping-rules}
+
+**ID**: `ux.subview.mapping-rules`
+
+**Type**: `subview`
+
+A mapping's rules grouped by kind and in order, each as source-to-target chips with the problems the check found marked.
+
+#### Relationships
+
+| Type        | Related Element                            | Predicate  | Direction |
+| ----------- | ------------------------------------------ | ---------- | --------- |
+| inter-layer | `testing.testcoveragetarget.mapping-pages` | `covers`   | inbound   |
+| intra-layer | `ux.view.mapping-detail-view`              | `composes` | inbound   |
+
+### Mapping Used By {#mapping-used-by}
+
+**ID**: `ux.subview.mapping-used-by`
+
+**Type**: `subview`
+
+The mapping rules that name a class, attribute, predicate or relationship type, each linking to its mapping.
+
+#### Relationships
+
+| Type        | Related Element                            | Predicate  | Direction |
+| ----------- | ------------------------------------------ | ---------- | --------- |
+| inter-layer | `testing.testcoveragetarget.mapping-pages` | `covers`   | inbound   |
+| intra-layer | `ux.dataconfig.use-mapping-uses`           | `binds-to` | outbound  |
+| intra-layer | `ux.view.class-detail-view`                | `composes` | inbound   |
+| intra-layer | `ux.view.property-drawer`                  | `composes` | inbound   |
+
 ### MCP Connection Panel {#mcp-connection-panel}
 
 **ID**: `ux.subview.mcp-connection-panel`
@@ -5045,6 +5215,22 @@ Graph metrics, centrality and communities.
 | ----------- | --------------------------------- | ---------- | --------- |
 | intra-layer | `ux.dataconfig.use-graph-metrics` | `binds-to` | outbound  |
 | intra-layer | `ux.view.graph-view`              | `composes` | inbound   |
+
+### Operation Rule {#operation-rule}
+
+**ID**: `ux.subview.operation-rule`
+
+**Type**: `subview`
+
+A mapping_rule operation on the review page as chips: a create's rule, a delete struck through, an update as it is now and as it becomes; also a mapping operation's target taxonomy and settings.
+
+#### Relationships
+
+| Type        | Related Element                            | Predicate  | Direction |
+| ----------- | ------------------------------------------ | ---------- | --------- |
+| inter-layer | `testing.testcoveragetarget.mapping-pages` | `covers`   | inbound   |
+| intra-layer | `ux.dataconfig.use-mapping`                | `binds-to` | outbound  |
+| intra-layer | `ux.view.proposal-detail-view`             | `composes` | inbound   |
 
 ### Path Finder {#path-finder}
 
@@ -5358,6 +5544,7 @@ Application shell: titlebar, sidebar navigation, command palette, chat panel, st
 | intra-layer | `ux.dataconfig.use-schemes`                          | `binds-to`   | outbound  |
 | intra-layer | `ux.dataconfig.use-taxonomies`                       | `binds-to`   | outbound  |
 | intra-layer | `ux.subview.chat-panel`                              | `composes`   | outbound  |
+| intra-layer | `ux.subview.llm-key-banner`                          | `composes`   | outbound  |
 | intra-layer | `ux.subview.status-bar-sync`                         | `composes`   | outbound  |
 
 ### Batch Detail View {#batch-detail-view}
@@ -5478,6 +5665,7 @@ One class with attributes, individuals, relationships and in-use checks.
 | Type        | Related Element                                   | Predicate  | Direction |
 | ----------- | ------------------------------------------------- | ---------- | --------- |
 | inter-layer | `navigation.route.class-detail-route`             | `maps-to`  | inbound   |
+| inter-layer | `product.feature.mapping-pages`                   | `realizes` | outbound  |
 | inter-layer | `product.feature.pending-changes-on-entity-pages` | `realizes` | outbound  |
 | inter-layer | `product.feature.schema-and-data-pages`           | `realizes` | outbound  |
 | intra-layer | `ux.dataconfig.use-attribute-definitions-by-ids`  | `binds-to` | outbound  |
@@ -5500,6 +5688,7 @@ One class with attributes, individuals, relationships and in-use checks.
 | intra-layer | `ux.dataconfig.use-taxonomy`                      | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-update-class`                  | `binds-to` | outbound  |
 | intra-layer | `ux.subview.entity-navigator`                     | `composes` | outbound  |
+| intra-layer | `ux.subview.mapping-used-by`                      | `composes` | outbound  |
 
 ### Class Drawer {#class-drawer}
 
@@ -6113,6 +6302,34 @@ Browse and manage individual instances of classes
 | intra-layer | `ux.dataconfig.use-individuals`             | `binds-to`   | outbound  |
 | intra-layer | `ux.subview.entity-navigator`               | `composes`   | outbound  |
 
+### Mapping Detail View {#mapping-detail-view}
+
+**ID**: `ux.view.mapping-detail-view`
+
+**Type**: `view`
+
+One mapping between two taxonomies, read-only: settings, rules by kind and what the check found.
+
+#### Attributes
+
+| Name     | Value |
+| -------- | ----- |
+| routable | true  |
+| type     | page  |
+
+#### Relationships
+
+| Type        | Related Element                            | Predicate  | Direction |
+| ----------- | ------------------------------------------ | ---------- | --------- |
+| inter-layer | `navigation.route.mapping-detail-route`    | `maps-to`  | inbound   |
+| inter-layer | `testing.testcoveragetarget.mapping-pages` | `covers`   | inbound   |
+| inter-layer | `product.feature.mapping-pages`            | `realizes` | outbound  |
+| intra-layer | `ux.dataconfig.use-mapping`                | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-mapping-check`          | `binds-to` | outbound  |
+| intra-layer | `ux.subview.entity-navigator`              | `composes` | outbound  |
+| intra-layer | `ux.subview.mapping-rule-line`             | `composes` | outbound  |
+| intra-layer | `ux.subview.mapping-rules`                 | `composes` | outbound  |
+
 ### Pipeline Runs View {#pipeline-runs-view}
 
 **ID**: `ux.view.pipeline-runs-view`
@@ -6218,6 +6435,7 @@ Create/edit a property definition (properties page).
 | ----------- | ------------------------------------------------- | ------------ | --------- |
 | inter-layer | `technology.systemsoftware.tan-stack-form`        | `depends-on` | outbound  |
 | inter-layer | `product.feature.inline-suggesters-in-drawers`    | `realizes`   | outbound  |
+| inter-layer | `product.feature.mapping-pages`                   | `realizes`   | outbound  |
 | inter-layer | `product.feature.pending-changes-on-entity-pages` | `realizes`   | outbound  |
 | inter-layer | `product.feature.schema-and-data-pages`           | `realizes`   | outbound  |
 | intra-layer | `ux.dataconfig.use-apply-run`                     | `binds-to`   | outbound  |
@@ -6238,6 +6456,7 @@ Create/edit a property definition (properties page).
 | intra-layer | `ux.dataconfig.use-schemes-by-ids`                | `binds-to`   | outbound  |
 | intra-layer | `ux.dataconfig.use-taxonomies-by-ids`             | `binds-to`   | outbound  |
 | intra-layer | `ux.dataconfig.use-update-property`               | `binds-to`   | outbound  |
+| intra-layer | `ux.subview.mapping-used-by`                      | `composes`   | outbound  |
 
 ### Proposal Compare View {#proposal-compare-view}
 
@@ -6341,6 +6560,8 @@ The one review surface for a proposal (ProposalDetailPage): header (its id chip 
 | intra-layer | `ux.componentinstance.list-rail`                                             | `composes`  | outbound  |
 | intra-layer | `ux.componentinstance.source-rail`                                           | `composes`  | outbound  |
 | intra-layer | `ux.subview.in-use-resolver`                                                 | `composes`  | outbound  |
+| intra-layer | `ux.subview.mapping-rule-line`                                               | `composes`  | outbound  |
+| intra-layer | `ux.subview.operation-rule`                                                  | `composes`  | outbound  |
 | intra-layer | `ux.subview.proposal-id-resolver`                                            | `composes`  | outbound  |
 | intra-layer | `ux.subview.review-elements-pane`                                            | `composes`  | outbound  |
 | intra-layer | `ux.subview.review-inspector`                                                | `composes`  | outbound  |
@@ -6627,7 +6848,7 @@ Create/edit a concept scheme (schemes page).
 
 **Type**: `view`
 
-Configuration sections, MCP connection details and demo datasets.
+Configuration sections, LLM provider key fields (saved to the llm section; applied at restart), MCP connection details and demo datasets.
 
 #### Attributes
 
@@ -6726,6 +6947,7 @@ One taxonomy with schemes, predicates, publish diff and approval policy.
 | inter-layer | `navigation.route.taxonomy-detail-route`          | `maps-to`  | inbound   |
 | inter-layer | `product.feature.check-drift`                     | `realizes` | outbound  |
 | inter-layer | `product.feature.export-bundle`                   | `realizes` | outbound  |
+| inter-layer | `product.feature.mapping-pages`                   | `realizes` | outbound  |
 | inter-layer | `product.feature.pending-changes-on-entity-pages` | `realizes` | outbound  |
 | inter-layer | `product.feature.schema-and-data-pages`           | `realizes` | outbound  |
 | intra-layer | `ux.dataconfig.use-attribute-definitions-by-ids`  | `binds-to` | outbound  |
@@ -6734,6 +6956,7 @@ One taxonomy with schemes, predicates, publish diff and approval policy.
 | intra-layer | `ux.dataconfig.use-datasets`                      | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-export-bundle`                 | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-individuals-by-ids`            | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-mappings`                      | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-predicates-by-ids`             | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-properties-by-ids`             | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-relationships-by-ids`          | `binds-to` | outbound  |
@@ -6878,4 +7101,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-01T14:45:32.634Z | Model Version: 0.1.0
+Generated: 2026-12-02T10:55:28.783Z | Model Version: 0.1.0

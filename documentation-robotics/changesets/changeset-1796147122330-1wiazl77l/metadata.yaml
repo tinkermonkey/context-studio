@@ -2,8 +2,8 @@ id: changeset-1796147122330-1wiazl77l
 name: first-run-without-llm-key
 description: Add the banner that points a user with no LLM key to Settings, and the LLM key fields on Settings (#1717).
 created: 2026-12-01T17:45:22.943Z
-modified: 2026-12-01T17:46:36.558Z
-status: staged
+modified: 2026-12-02T10:48:10.168Z
+status: committed
 baseSnapshot: v2:sha256:97a77024d1dab18bc9170492467983f5fc81ef93ac7837f429317de39e300432
 origin:
   kind: plan

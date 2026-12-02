@@ -2,8 +2,8 @@ id: changeset-1796157468655-isx8854zb
 name: mappings-import-from-a-bundle
 description: Importing a v2 bundle plans its mappings section as mapping and mapping_rule proposal operations on the bundle's taxonomy (#1756).
 created: 2026-12-01T20:37:48.668Z
-modified: 2026-12-01T20:37:54.123Z
-status: staged
+modified: 2026-12-02T10:55:11.032Z
+status: committed
 baseSnapshot: v2:sha256:6b1fdf065c26c94b96507cf57af76896d621f664679ccfc39a372fc2fb56ec46
 origin:
   kind: plan
