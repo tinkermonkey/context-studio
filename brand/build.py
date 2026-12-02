@@ -1,0 +1,176 @@
+"""
+Write the Context Studio logo's SVG files (the "Seam" mark, #1861).
+
+The mark is drawn here once, in a 100-unit box laid out on the macOS icon grid
+(an 80.46-unit tile with an 18-unit corner radius, centred). Every other file is
+cut or composed from it. The wordmark and the social card's text are converted to
+outlines from the Inter and JetBrains Mono fonts in ux/design/heimdall/fonts, so
+the SVGs need no font to render.
+
+Run from the repo root:  python brand/build.py   (needs fonttools, brotli, uharfbuzz)
+Then make the PNGs and the app icon set:  see brand/README.md.
+"""
+
+import io
+import shutil
+from pathlib import Path
+
+import uharfbuzz as hb
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.ttLib import TTFont
+
+ROOT = Path(__file__).resolve().parent.parent
+BRAND = ROOT / "brand"
+FONTS = ROOT / "ux" / "design" / "heimdall" / "fonts"
+
+# Heimdall tokens (heimdall/src/tokens/tokens.css)
+SHELL_BG = "#0F1729"  # --shell-bg
+SHELL_BG_2 = "#13203A"  # --shell-bg-2: the mark's shell
+CANVAS = "#FFFFFF"  # --canvas-bg (light)
+AMBER = "#FBBF24"  # --accent-primary
+INK_DARK = "#0B1220"  # text on a light ground
+INK_LIGHT = "#F1F5F9"  # text on the dark shell
+FG_2 = "#CBD5E1"
+RIM = "#2A3A5C"  # --shell-border-2
+FG_3 = "#94A3B8"
+
+TILE = (9.77, 80.46)  # x/y origin and size of the tile inside the 100-unit box
+TILE_PATH = "M27.77 9.77H72.23A18 18 0 0 1 90.23 27.77V72.23A18 18 0 0 1 72.23 90.23H27.77A18 18 0 0 1 9.77 72.23V27.77A18 18 0 0 1 27.77 9.77Z"
+RIM_PATH = "M27.77 10.52H72.23A17.25 17.25 0 0 1 89.48 27.77V72.23A17.25 17.25 0 0 1 72.23 89.48H27.77A17.25 17.25 0 0 1 10.52 72.23V27.77A17.25 17.25 0 0 1 27.77 10.52Z"
+# The canvas: the tile's lower right, inside a 4-unit shell frame, with Heimdall's notched top-left corner
+CANVAS_PATH = "M44 32H86.23V72.23A14 14 0 0 1 72.23 86.23H32V44A12 12 0 0 1 44 32Z"
+
+
+def mark_shapes(shell: str, canvas: str | None, accent: str, ink: str) -> str:
+    """The mark's shapes in the 100-unit box. canvas None leaves the canvas as a cut-out (one-colour versions)."""
+    parts = [f'<path fill="{shell}" fill-rule="evenodd" d="{TILE_PATH} {CANVAS_PATH}"/>']
+    if canvas:
+        parts.append(f'<path fill="{canvas}" d="{CANVAS_PATH}"/>')
+        # A hairline rim, so the tile keeps its edge on Heimdall's own shell colours
+        parts.append(f'<path fill="none" stroke="{RIM}" stroke-width="1.5" d="{RIM_PATH}"/>')
+    parts += [
+        f'<rect x="18.5" y="44" width="4" height="14" rx="2" fill="{accent}"/>',
+        f'<path d="M50 60L72 46L72 74Z" stroke="{ink}" stroke-width="3" stroke-linejoin="round" fill="none"/>',
+        f'<circle cx="72" cy="46" r="4.5" fill="{ink}"/>',
+        f'<circle cx="72" cy="74" r="4.5" fill="{ink}"/>',
+        f'<circle cx="50" cy="60" r="7" fill="{accent}"/>',
+    ]
+    return "".join(parts)
+
+
+COLOUR = dict(shell=SHELL_BG_2, canvas=CANVAS, accent=AMBER, ink=SHELL_BG_2)
+
+
+def mono(colour: str) -> dict:
+    """One-colour mark: shell, graph and selection in one colour, the canvas cut out."""
+    return dict(shell=colour, canvas=None, accent=colour, ink=colour)
+
+
+def svg(view_box: str, body: str, width: float, height: float, label: str = "Context Studio") -> str:
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{view_box}" width="{width:g}" height="{height:g}" '
+        f'role="img" aria-label="{label}">{body}</svg>\n'
+    )
+
+
+def mark_svg(colours: dict, size: int = 64) -> str:
+    """The mark cut to its tile, edge to edge: favicons, the UI, lockups."""
+    return svg(f"{TILE[0]} {TILE[0]} {TILE[1]} {TILE[1]}", mark_shapes(**colours), size, size)
+
+
+def icon_svg() -> str:
+    """The macOS app icon: the tile on the 1024 icon grid, with its transparent margin."""
+    return svg("0 0 100 100", mark_shapes(**COLOUR), 1024, 1024)
+
+
+class Font:
+    """One font face: shapes a line of text with HarfBuzz and returns it as SVG outlines."""
+
+    def __init__(self, file_name: str):
+        tt = TTFont(FONTS / file_name)
+        tt.flavor = None
+        buf = io.BytesIO()
+        tt.save(buf)
+        self.tt = TTFont(io.BytesIO(buf.getvalue()))
+        self.hb_font = hb.Font(hb.Face(buf.getvalue()))
+        self.upem = self.tt["head"].unitsPerEm
+        self.glyphs = self.tt.getGlyphSet()
+        self.cap_height = self.tt["OS/2"].sCapHeight / self.upem
+
+    def text(self, text: str, size: float, x: float, baseline: float, fill: str, tracking: float = 0.0) -> tuple[str, float]:
+        """An SVG path of text at size px, starting at x on baseline; tracking in em. Returns (path, width)."""
+        buf = hb.Buffer()
+        buf.add_str(text)
+        buf.guess_segment_properties()
+        hb.shape(self.hb_font, buf, {"kern": True, "liga": True})
+        scale = size / self.upem
+        order = self.tt.getGlyphOrder()
+        pen = SVGPathPen(self.glyphs, ntos=lambda v: f"{v:.2f}".rstrip("0").rstrip("."))
+        cursor = 0.0
+        for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
+            name = order[info.codepoint]
+            gx = x + (cursor + pos.x_offset) * scale
+            self.glyphs[name].draw(TransformPen(pen, (scale, 0, 0, -scale, gx, baseline)))
+            cursor += pos.x_advance + tracking * self.upem
+        width = (cursor - tracking * self.upem) * scale
+        return f'<path fill="{fill}" d="{pen.getCommands()}"/>', width
+
+
+def placed_mark(colours: dict, x: float, y: float, size: float) -> str:
+    s = size / TILE[1]
+    return f'<g transform="translate({x - TILE[0] * s:.3f} {y - TILE[0] * s:.3f}) scale({s:.5f})">{mark_shapes(**colours)}</g>'
+
+
+def lockup_svg(semibold: Font, colours: dict, text_fill: str) -> str:
+    """Mark and wordmark on one line: mark 64, Inter SemiBold 40 with -0.02em tracking, centred on the mark."""
+    mark, gap, size = 64, 18, 40
+    baseline = mark / 2 + semibold.cap_height * size / 2
+    word, width = semibold.text("Context Studio", size, mark + gap, baseline, text_fill, tracking=-0.02)
+    total = mark + gap + width
+    return svg(f"0 0 {total:.2f} {mark}", placed_mark(colours, 0, 0, mark) + word, round(total, 2), mark)
+
+
+def social_card_svg(semibold: Font, regular: Font, mono_font: Font) -> str:
+    """The 1200 x 630 card that link previews show for the field guide."""
+    body = [f'<rect width="1200" height="630" fill="{SHELL_BG}"/>']
+    # The Seam's canvas again, large and quiet, in the lower right
+    body.append(f'<path fill="{SHELL_BG_2}" d="M808 360H1200V630H760V408A48 48 0 0 1 808 360Z"/>')
+    body.append(placed_mark(COLOUR, 88, 88, 104))
+    word, _ = semibold.text("Context Studio", 64, 88 + 104 + 28, 140 + semibold.cap_height * 64 / 2, INK_LIGHT, tracking=-0.025)
+    body.append(word)
+    for i, line in enumerate(["A local-first workbench for curating an ontology,", "for people and the agents that work with them."]):
+        text, _ = regular.text(line, 36, 88, 296 + i * 52, FG_2, tracking=-0.01)
+        body.append(text)
+    url, _ = mono_font.text("tinkermonkey.github.io/context-studio", 22, 88, 552, FG_3)
+    body.append(url)
+    return svg("0 0 1200 630", "".join(body), 1200, 630, label="Context Studio: a local-first workbench for curating an ontology")
+
+
+def main() -> None:
+    semibold = Font("inter/Inter-SemiBold.woff2")
+    regular = Font("inter/Inter-Regular.woff2")
+    mono_font = Font("jetbrains-mono/JetBrainsMono-Medium.woff2")
+    files = {
+        "mark.svg": mark_svg(COLOUR),
+        "mark-mono-dark.svg": mark_svg(mono(SHELL_BG)),
+        "mark-mono-light.svg": mark_svg(mono("#FFFFFF")),
+        "icon.svg": icon_svg(),
+        "lockup-on-light.svg": lockup_svg(semibold, COLOUR, INK_DARK),
+        "lockup-on-dark.svg": lockup_svg(semibold, COLOUR, INK_LIGHT),
+        "lockup-mono-dark.svg": lockup_svg(semibold, mono(SHELL_BG), SHELL_BG),
+        "lockup-mono-light.svg": lockup_svg(semibold, mono("#FFFFFF"), "#FFFFFF"),
+        "social-card.svg": social_card_svg(semibold, regular, mono_font),
+    }
+    out = BRAND / "svg"
+    out.mkdir(exist_ok=True)
+    for name, text in files.items():
+        (out / name).write_text(text)
+    # Copies the app and the docs serve as they are
+    shutil.copy(out / "mark.svg", ROOT / "ux" / "public" / "favicon.svg")
+    shutil.copy(out / "mark.svg", ROOT / "documentation" / "field-guide" / "favicon.svg")
+    print(f"wrote {len(files)} files to {out.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

@@ -397,3 +397,13 @@ body.dark-canvas .form-callout--error .form-callout__icon {
   border: none;
   border-radius: calc(var(--radius-md) - 1px);
 }
+
+/* The sidebar's AppTitle draws Heimdall's own amber mark; Context Studio shows its logo
+   (brand/svg/mark.svg, served from ux/public/favicon.svg) in its place. */
+.app-title__mark {
+  background: url("/favicon.svg") center / contain no-repeat;
+  border-radius: 0;
+}
+.app-title__mark::after {
+  display: none;
+}

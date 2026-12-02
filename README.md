@@ -1,4 +1,9 @@
-# Context Studio
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/svg/lockup-on-dark.svg">
+    <img src="brand/svg/lockup-on-light.svg" alt="Context Studio" height="48">
+  </picture>
+</h1>
 
 A local-first workbench for designing and curating an ontology: the taxonomies, classes, relationship types and individuals that describe a domain. Pipelines, the in-app chat, and agents connected over MCP all suggest changes. Every suggestion waits in one review queue with its rationale and evidence, and what you accept becomes the context that people browse and agents query.
 
