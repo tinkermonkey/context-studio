@@ -16,7 +16,6 @@
 /local-server/nlp_sandbox/
 /local-server/triage_scripts/
 /local-server/documentation/
-/local-server/documentation-robotics/
 /local-server/tests/fixtures/
 /local-server/tests/integration/fixtures/
 /local-server/tests/**/_cassettes/
