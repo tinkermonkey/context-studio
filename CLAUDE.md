@@ -6,7 +6,7 @@ Context Studio is a local-first application for creating and curating knowledge 
 
 Context Studio is local-first, designed to be packaged as a desktop app and run locally on end-user workstations.
 
-- **Back End:** Python, FastAPI, SQLite with SQLiteVector, configurable LLM pipelines, remote sync via duckdb & parquet
+- **Back End:** Python, FastAPI, SQLite (embeddings as BLOB columns, searched by brute-force cosine in numpy), configurable LLM pipelines, remote sync via duckdb & parquet
 - **Front End:** React, Vite, Flowbite-React, TanStack Router/Query/Tables/Forms, Tailwind CSS
 - **Architecture Pattern:** Hexagonal (ports & adapters) with bounded contexts — see `rearchitecture/` for full design
 
@@ -90,7 +90,7 @@ The new back-end uses a **hexagonal (ports & adapters) architecture** organized 
 - **Language**: Python 3.x
 - **Web Server**: uvicorn
 - **API Framework**: FastAPI
-- **Database**: SQLite with SQLiteVector for vector storage
+- **Database**: SQLite. Embeddings are float32 BLOB columns on `ontology_entities`, searched by brute-force cosine in numpy (`schema_vector_index.py`, `individual_vector_index.py`). No SQLite extension is loaded
 - **Schema Migrations**: Alembic (autogenerate from SQLAlchemy models)
 - **Data Validation**: Pydantic (in adapter layer only — domain entities use dataclasses)
 - **Test Framework**: pytest
@@ -122,9 +122,9 @@ The back-end is organized into bounded contexts, each owning its domain entities
 
 - **`reference_api_cache.db`**: Cached responses from external knowledge sources (no migrations — can be dropped and rebuilt)
 
-- **`reference.db`**: Imported reference data from ConceptNet, DBpedia, schema.org (no migrations — can be dropped and rebuilt)
+- **`reference.db`**: A path in `config.json` (`reference.reference_db_path`) that the server never opens. Only `scripts/import_reference_data.py` creates it (no migrations — can be dropped and rebuilt). Live reference lookups go through the sources in `adapters/reference/` and `reference_api_cache.db`
 
-All databases use SQLite with the SQLiteVector extension for embedding storage and semantic search.
+The SQLite databases that hold embeddings keep them as plain BLOB columns; similarity search is computed in numpy, not by SQLite.
 
 ### Schema Management
 

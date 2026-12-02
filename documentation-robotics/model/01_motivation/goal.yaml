@@ -5,9 +5,7 @@ motivation.goal.ontology-workbench-for-client-projects:
   type: goal
   layer_id: motivation
   name: Ontology Workbench for Client Projects
-  description: "Context Studio is the ontology workbench for its client projects
-    (DR, House): clients propose, people decide in CS, and each client repo
-    stays the release channel."
+  description: "Context Studio is the ontology workbench for its client projects (DR, House): clients propose, people decide in CS, and each client repo stays the release channel."
   attributes:
     priority: critical
   source_reference:
@@ -25,8 +23,7 @@ motivation.goal.agents-ground-on-the-curated-model:
   type: goal
   layer_id: motivation
   name: Agents Ground on the Curated Model
-  description: Agents look up classes and relationship types in the curated model
-    instead of inventing them, and propose what is missing.
+  description: Agents look up classes and relationship types in the curated model instead of inventing them, and propose what is missing.
   attributes:
     priority: high
   source_reference:
@@ -44,8 +41,7 @@ motivation.goal.trustworthy-extraction-into-datasets:
   type: goal
   layer_id: motivation
   name: Trustworthy Extraction into Datasets
-  description: Turn documents into cited individuals and relationships, typed by
-    one schema, good enough that review is mostly quick accepts.
+  description: Turn documents into cited individuals and relationships, typed by one schema, good enough that review is mostly quick accepts.
   attributes:
     priority: high
   source_reference:
@@ -63,9 +59,7 @@ motivation.goal.every-decision-becomes-data:
   type: goal
   layer_id: motivation
   name: Every Decision Becomes Data
-  description: Accepts, rejects, edits and claim verdicts are stored as gold and
-    used to benchmark the pipelines and decision models that made the
-    suggestion.
+  description: Accepts, rejects, edits and claim verdicts are stored as gold and used to benchmark the pipelines and decision models that made the suggestion.
   attributes:
     priority: medium
   source_reference:
@@ -83,14 +77,10 @@ motivation.goal.packaged-desktop-application:
   type: goal
   layer_id: motivation
   name: Packaged Desktop Application
-  description: "Ship Context Studio as an installable Tauri desktop app (the /app
-    scaffold packaging /ux and the local server) as the functional MVP nears,
-    planned for the next few weeks. Not built yet: today users run ./dev.sh and
-    a browser."
+  description: Ship Context Studio as an installable Tauri desktop app that packages /ux and the local server, so a user runs it without ./dev.sh, a browser or a Python install. The app builds as an ad-hoc signed DMG on macOS on Apple silicon; Developer ID signing and notarization are not built.
   attributes:
     priority: high
-    documentation: Planned. /app holds only the default Tauri v2 starter and is not
-      wired to /ux; no code-layer elements exist for it yet.
+    documentation: Planned. /app holds only the default Tauri v2 starter and is not wired to /ux; no code-layer elements exist for it yet.
   source_reference:
     provenance: manual
     locations:
@@ -106,9 +96,7 @@ motivation.goal.safe-local-first-workspace:
   type: goal
   layer_id: motivation
   name: Safe Local-First Workspace
-  description: "The single-user workspace stays safe on its workstation: nothing
-    off the machine, no foreign web page and no agent can read or change it
-    beyond what the owner allows."
+  description: "The single-user workspace stays safe on its workstation: nothing off the machine, no foreign web page and no agent can read or change it beyond what the owner allows."
   attributes:
     priority: high
   source_reference:
@@ -126,22 +114,15 @@ motivation.goal.one-review-surface:
   type: goal
   layer_id: motivation
   name: One Review Surface
-  description: "#1635: /app/proposals/$id is the only place a proposal is
-    reviewed. One list, one inspector for every operation kind, one header, one
-    URL scheme; a source pane only when the proposal cites a passage. Compare
-    stays a separate page using the same pills."
+  description: "#1635: /app/proposals/$id is the only place a proposal is reviewed. One list, one inspector for every operation kind, one header, one URL scheme; a source pane only when the proposal cites a passage. Compare stays a separate page using the same pills."
   attributes:
     priority: high
-    documentation: "Approved design: review-design-3 proposal (owner decisions 19
-      Nov 2026). Replaces the separate /review page and the proposal-detail
-      table so every proposal (extraction, client plan, MCP, bundle, reflection,
-      gold check, reversal) is reviewed the same way."
+    documentation: "Approved design: review-design-3 proposal (owner decisions 19 Nov 2026). Replaces the separate /review page and the proposal-detail table so every proposal (extraction, client plan, MCP, bundle, reflection, gold check, reversal) is reviewed the same way."
   accepted_gaps:
     - direction: incoming
       predicate: realizes
       other_spec_node_id: motivation.outcome
-      reason: "The design states no measurable outcome for #1635; the goal is a UX
-        consolidation refined by requirements, not a metric."
+      reason: "The design states no measurable outcome for #1635; the goal is a UX consolidation refined by requirements, not a metric."
       decided_by: agent
       decided_at: 2026-11-19T17:02:31.582Z
       changeset: changeset-1795107225483-xwgktrnaj

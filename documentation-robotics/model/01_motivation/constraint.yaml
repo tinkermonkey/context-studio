@@ -5,11 +5,7 @@ motivation.constraint.sqlite-only-persistence:
   type: constraint
   layer_id: motivation
   name: SQLite-Only Persistence
-  description: "SQLite files only: local.db for the workspace, operations.db for
-    pipeline runs, executions and chat, plus the droppable caches
-    reference_api_cache.db and reference.db. Vector similarity is brute-force
-    numpy cosine over embeddings stored in SQLite, not the SQLiteVector
-    extension. S3/DuckDB sync is an optional export, not a store."
+  description: "SQLite files only: local.db for the workspace, operations.db for pipeline runs, executions and chat, plus the droppable caches reference_api_cache.db and reference.db. Vector similarity is brute-force numpy cosine over embeddings stored in SQLite, not the SQLiteVector extension. S3/DuckDB sync is an optional export, not a store."
   attributes:
     constraintType: technical
   source_reference:
@@ -27,10 +23,7 @@ motivation.constraint.external-reference-source-rate-limits:
   type: constraint
   layer_id: motivation
   name: External Reference Source Rate Limits
-  description: "The built-in caching proxy (reference-api-buddy) enforces
-    per-upstream limits: requests_per_hour for each source in config.json
-    reference.proxy.sources (ConceptNet, DBpedia, Wikidata, and Wikipedia pages
-    fetched as sources), with responses cached for 168 h."
+  description: "The built-in caching proxy (reference-api-buddy) enforces per-upstream limits: requests_per_hour for each source in config.json reference.proxy.sources (ConceptNet, DBpedia, Wikidata, and Wikipedia pages fetched as sources), with responses cached for 168 h."
   attributes:
     constraintType: external
   source_reference:
@@ -48,9 +41,7 @@ motivation.constraint.configuration-only-through-the-config-file:
   type: constraint
   layer_id: motivation
   name: Configuration Only Through the Config File
-  description: Settings live in config.json (or the file CONFIG_PATH names); no
-    environment overrides of app settings. The LLM key environment fallback is a
-    development convenience and is never written back.
+  description: Settings live in config.json (or the file CONFIG_PATH names); no environment overrides of app settings. The LLM key environment fallback is a development convenience and is never written back.
   attributes:
     constraintType: technical
   source_reference:
@@ -68,8 +59,7 @@ motivation.constraint.loopback-only-deployment:
   type: constraint
   layer_id: motivation
   name: Loopback-Only Deployment
-  description: The server binds 127.0.0.1 by default and MCP refuses to start on a
-    non-loopback host; remote access is out of scope.
+  description: The server binds 127.0.0.1 by default and MCP refuses to start on a non-loopback host; remote access is out of scope.
   attributes:
     constraintType: technical
   source_reference:
@@ -87,9 +77,7 @@ motivation.constraint.external-llm-provider-required:
   type: constraint
   layer_id: motivation
   name: External LLM Provider Required
-  description: Extraction, chat and refinement need an Anthropic, OpenAI or
-    OpenRouter key (decision models optionally Cloudflare Workers AI); the
-    default extraction costs about $0.7-1.5 per document.
+  description: Extraction, chat and refinement need an Anthropic, OpenAI or OpenRouter key (decision models optionally Cloudflare Workers AI); the default extraction costs about $0.7-1.5 per document.
   attributes:
     constraintType: external
   source_reference:
@@ -107,8 +95,7 @@ motivation.constraint.no-backwards-compatibility-with-legacy-server:
   type: constraint
   layer_id: motivation
   name: No Backwards Compatibility with Legacy Server
-  description: The new server defines its own API contracts and database schema;
-    nothing in legacy-server constrains it.
+  description: The new server defines its own API contracts and database schema; nothing in legacy-server constrains it.
   attributes:
     constraintType: technical
   source_reference:
@@ -126,10 +113,7 @@ motivation.constraint.python-and-nodejs-runtime-versions:
   type: constraint
   layer_id: motivation
   name: Python and Node.js Runtime Versions
-  description: The back end runs on Python 3.14 everywhere (venv, mypy, black, CI,
-    Dockerfile.agent; local-server/.python-version); the front-end toolchain
-    needs Node.js 24. The packaged desktop app ships its own interpreter, so
-    users never choose a Python.
+  description: The back end runs on Python 3.14 everywhere (venv, mypy, black, CI, Dockerfile.agent; local-server/.python-version); the front-end toolchain needs Node.js 24. The packaged desktop app ships its own interpreter, so users never choose a Python.
   attributes:
     constraintType: technical
   source_reference:
@@ -139,4 +123,18 @@ motivation.constraint.python-and-nodejs-runtime-versions:
   metadata:
     created_at: 2026-11-19T16:14:23.186Z
     updated_at: 2026-11-19T16:14:23.186Z
+    version: 1
+motivation.constraint.mac-os-on-apple-silicon-first:
+  id: 909162a5-6482-4878-9380-88858c245e70
+  path: motivation.constraint.mac-os-on-apple-silicon-first
+  spec_node_id: motivation.constraint
+  type: constraint
+  layer_id: motivation
+  name: macOS on Apple Silicon First
+  description: "Decided on #1671 (owner, 2026-11-24): the MVP's packaged build targets macOS on Apple Silicon (aarch64-apple-darwin) only. Intel Macs cannot run torch 2.3 or later, which publishes no macOS x86_64 wheels; Windows and Linux are later work with their own CI runners, signing and torch builds."
+  attributes:
+    constraintType: technical
+  metadata:
+    created_at: 2026-11-24T13:56:24.128Z
+    updated_at: 2026-11-24T13:56:24.128Z
     version: 1

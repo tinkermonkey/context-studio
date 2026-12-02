@@ -46,7 +46,7 @@ Context Studio is a local-first application for creating and curating knowledge 
 #### Core Components
 - **Backend:** Python FastAPI with SQLite database, configurable LLM pipelines
 - **Frontend:** React with Vite, Flowbite-React UI components
-- **Database:** SQLite with vector extensions for embeddings
+- **Database:** SQLite; embeddings are BLOB columns searched in numpy
 - **Storage:** Local-first with planned remote sync via DuckDB & Parquet
 - **Desktop:** Tauri builds (planned) for macOS, Windows, Linux, iOS, Android
 
@@ -318,10 +318,8 @@ Context Studio is a local-first application for creating and curating knowledge 
 
 #### Vector Database Integration
 
-- **SQLite-vec Extension**
-  - Embedding storage and retrieval ✅ IMPLEMENTED
-  - Similarity search capabilities ❌ NOT IMPLEMENTED (API returns 501)
-  - Vector indexing optimization ❌ NOT IMPLEMENTED
+- **Embeddings as BLOB columns**
+  - No SQLite extension is loaded; similarity search is brute-force cosine in numpy (`schema_vector_index.py`, `individual_vector_index.py`)
 
 ### Testing Infrastructure
 

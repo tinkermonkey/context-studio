@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.9.0
 spec_version: 0.15.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-02T11:08:46.029Z
+updated: 2026-12-02T11:35:46.079Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -17,13 +17,13 @@ layers:
     enabled: true
     elements:
       assessment: 4
-      constraint: 7
+      constraint: 8
       driver: 4
       goal: 7
       meaning: 1
       outcome: 4
       principle: 8
-      requirement: 38
+      requirement: 39
       stakeholder: 6
       value: 4
   business:
@@ -73,7 +73,7 @@ layers:
     enabled: true
     elements:
       applicationcollaboration: 1
-      applicationcomponent: 80
+      applicationcomponent: 81
       applicationevent: 4
       applicationfunction: 26
       applicationinteraction: 3
@@ -86,15 +86,16 @@ layers:
     path: documentation-robotics/model/06_technology/
     enabled: true
     elements:
-      artifact: 3
+      artifact: 11
       communicationnetwork: 1
       node: 1
-      systemsoftware: 37
+      systemsoftware: 39
       technologycollaboration: 1
       technologyevent: 1
       technologyinteraction: 1
       technologyinterface: 1
       technologyprocess: 2
+      technologyservice: 1
   api:
     order: 7
     name: Api
@@ -293,6 +294,9 @@ changeset_history:
     action: committed
   - name: desktop-release-build
     committed_at: 2026-12-02T11:08:46.028Z
+    action: committed
+  - name: desktop-packaging
+    committed_at: 2026-12-02T11:35:46.072Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

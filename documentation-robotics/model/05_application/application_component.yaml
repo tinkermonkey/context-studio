@@ -1519,3 +1519,21 @@ application.applicationcomponent.desktop-shell:
     created_at: 2026-12-01T21:20:45.229Z
     updated_at: 2026-12-01T21:20:45.229Z
     version: 1
+application.applicationcomponent.local-server:
+  id: 00c57654-ed0c-49e8-9904-3dc86ce862c5
+  path: application.applicationcomponent.local-server
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Local Server
+  description: "The FastAPI application as a whole (app.py, the composition root): REST API, MCP endpoint and, in the desktop app, the built UI, all at one origin."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/app.py
+  metadata:
+    created_at: 2026-11-24T13:56:24.128Z
+    updated_at: 2026-11-24T13:56:24.128Z
+    version: 1

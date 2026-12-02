@@ -16,10 +16,10 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 83    |
-| Intra-Layer Relationships | 111   |
-| Inter-Layer Relationships | 254   |
-| Inbound Relationships     | 254   |
+| Elements                  | 85    |
+| Intra-Layer Relationships | 113   |
+| Inter-Layer Relationships | 260   |
+| Inbound Relationships     | 260   |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -40,6 +40,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.constraint.external-llm-provider-required`                                       | `constraint`  | 1             |
 | `motivation.constraint.external-reference-source-rate-limits`                                | `constraint`  | 0             |
 | `motivation.constraint.loopback-only-deployment`                                             | `constraint`  | 3             |
+| `motivation.constraint.mac-os-on-apple-silicon-first`                                        | `constraint`  | 1             |
 | `motivation.constraint.no-backwards-compatibility-with-legacy-server`                        | `constraint`  | 1             |
 | `motivation.constraint.python-and-nodejs-runtime-versions`                                   | `constraint`  | 1             |
 | `motivation.constraint.sqlite-only-persistence`                                              | `constraint`  | 1             |
@@ -51,7 +52,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.goal.every-decision-becomes-data`                                                | `goal`        | 4             |
 | `motivation.goal.one-review-surface`                                                         | `goal`        | 16            |
 | `motivation.goal.ontology-workbench-for-client-projects`                                     | `goal`        | 12            |
-| `motivation.goal.packaged-desktop-application`                                               | `goal`        | 4             |
+| `motivation.goal.packaged-desktop-application`                                               | `goal`        | 5             |
 | `motivation.goal.safe-local-first-workspace`                                                 | `goal`        | 7             |
 | `motivation.goal.trustworthy-extraction-into-datasets`                                       | `goal`        | 8             |
 | `motivation.meaning.knowledge-as-infrastructure`                                             | `meaning`     | 3             |
@@ -80,6 +81,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks`                 | `requirement` | 1             |
 | `motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts`         | `requirement` | 1             |
 | `motivation.requirement.desktop-app-bundles-its-own-runtime`                                 | `requirement` | 1             |
+| `motivation.requirement.desktop-size-and-start-up-budget`                                    | `requirement` | 2             |
 | `motivation.requirement.dev-server-not-reachable-from-the-lan`                               | `requirement` | 3             |
 | `motivation.requirement.every-applied-proposal-is-revertible`                                | `requirement` | 3             |
 | `motivation.requirement.extracted-facts-cite-their-source`                                   | `requirement` | 2             |
@@ -364,15 +366,21 @@ flowchart TB
 | `security.threat.references.motivation.driver`                     | `security.threat.server-side-request-forgery-via-url-sources`                                      | `motivation.driver.unauthenticated-local-workspace-api`                                      | `motivation` | `references` | many-to-many | medium   |
 | `security.threat.references.motivation.driver`                     | `security.threat.unauthorized-mcp-access`                                                          | `motivation.driver.unauthenticated-local-workspace-api`                                      | `motivation` | `references` | many-to-many | medium   |
 | `technology.artifact.satisfies.motivation.requirement`             | `technology.artifact.desktop-runtime-payload`                                                      | `motivation.requirement.desktop-app-bundles-its-own-runtime`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
+| `technology.node.satisfies.motivation.constraint`                  | `technology.node.local-workstation`                                                                | `motivation.constraint.mac-os-on-apple-silicon-first`                                        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `technology.systemsoftware.satisfies.motivation.constraint`        | `technology.systemsoftware.anthropic-sdk`                                                          | `motivation.constraint.external-llm-provider-required`                                       | `motivation` | `satisfies`  | many-to-many | medium   |
 | `technology.systemsoftware.satisfies.motivation.constraint`        | `technology.systemsoftware.openai-sdk`                                                             | `motivation.constraint.external-llm-provider-required`                                       | `motivation` | `satisfies`  | many-to-many | medium   |
 | `technology.systemsoftware.satisfies.motivation.constraint`        | `technology.systemsoftware.python`                                                                 | `motivation.constraint.python-and-nodejs-runtime-versions`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `technology.systemsoftware.satisfies.motivation.constraint`        | `technology.systemsoftware.reference-api-buddy`                                                    | `motivation.constraint.external-reference-source-rate-limits`                                | `motivation` | `satisfies`  | many-to-many | medium   |
 | `technology.systemsoftware.satisfies.motivation.constraint`        | `technology.systemsoftware.sqlite`                                                                 | `motivation.constraint.sqlite-only-persistence`                                              | `motivation` | `satisfies`  | many-to-many | medium   |
+| `technology.systemsoftware.satisfies.motivation.constraint`        | `technology.systemsoftware.system-web-view`                                                        | `motivation.constraint.mac-os-on-apple-silicon-first`                                        | `motivation` | `satisfies`  | many-to-many | medium   |
+| `technology.systemsoftware.satisfies.motivation.constraint`        | `technology.systemsoftware.tauri`                                                                  | `motivation.constraint.mac-os-on-apple-silicon-first`                                        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `technology.systemsoftware.satisfies.motivation.constraint`        | `technology.systemsoftware.uvicorn`                                                                | `motivation.constraint.loopback-only-deployment`                                             | `motivation` | `satisfies`  | many-to-many | medium   |
 | `technology.systemsoftware.satisfies.motivation.constraint`        | `technology.systemsoftware.vite`                                                                   | `motivation.constraint.python-and-nodejs-runtime-versions`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `technology.technologyprocess.satisfies.motivation.requirement`    | `technology.technologyprocess.build-desktop-payload`                                               | `motivation.requirement.desktop-app-bundles-its-own-runtime`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `technology.technologyprocess.satisfies.motivation.requirement`    | `technology.technologyprocess.build-desktop-release`                                               | `motivation.requirement.desktop-app-bundles-its-own-runtime`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
+| `technology.technologyprocess.satisfies.motivation.requirement`    | `technology.technologyprocess.build-desktop-release`                                               | `motivation.requirement.desktop-size-and-start-up-budget`                                    | `motivation` | `satisfies`  | many-to-many | medium   |
+| `technology.technologyservice.realizes.motivation.goal`            | `technology.technologyservice.desktop-application-runtime`                                         | `motivation.goal.packaged-desktop-application`                                               | `motivation` | `realizes`   | many-to-many | medium   |
+| `technology.technologyservice.satisfies.motivation.requirement`    | `technology.technologyservice.desktop-application-runtime`                                         | `motivation.requirement.desktop-size-and-start-up-budget`                                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.a-second-open-reversal-is-refused`                                         | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks`                 | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`          | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `motivation.requirement.wide-side-by-side-diff`                                              | `motivation` | `satisfies`  | many-to-many | high     |
@@ -581,6 +589,29 @@ The server binds 127.0.0.1 by default and MCP refuses to start on a non-loopback
 | intra-layer | `motivation.requirement.dev-server-not-reachable-from-the-lan`                            | `constrains` | outbound  |
 | intra-layer | `motivation.requirement.mcp-requires-a-bearer-token-on-loopback`                          | `constrains` | outbound  |
 | intra-layer | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client` | `constrains` | outbound  |
+
+### macOS on Apple Silicon First {#macos-on-apple-silicon-first}
+
+**ID**: `motivation.constraint.mac-os-on-apple-silicon-first`
+
+**Type**: `constraint`
+
+Decided on #1671 (owner, 2026-11-24): the MVP's packaged build targets macOS on Apple Silicon (aarch64-apple-darwin) only. Intel Macs cannot run torch 2.3 or later, which publishes no macOS x86_64 wheels; Windows and Linux are later work with their own CI runners, signing and torch builds.
+
+#### Attributes
+
+| Name           | Value     |
+| -------------- | --------- |
+| constraintType | technical |
+
+#### Relationships
+
+| Type        | Related Element                                           | Predicate    | Direction |
+| ----------- | --------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `technology.node.local-workstation`                       | `satisfies`  | inbound   |
+| inter-layer | `technology.systemsoftware.system-web-view`               | `satisfies`  | inbound   |
+| inter-layer | `technology.systemsoftware.tauri`                         | `satisfies`  | inbound   |
+| intra-layer | `motivation.requirement.desktop-size-and-start-up-budget` | `constrains` | outbound  |
 
 ### No Backwards Compatibility with Legacy Server {#no-backwards-compatibility-with-legacy-server}
 
@@ -881,7 +912,7 @@ Context Studio is the ontology workbench for its client projects (DR, House): cl
 
 **Type**: `goal`
 
-Ship Context Studio as an installable Tauri desktop app (the /app scaffold packaging /ux and the local server) as the functional MVP nears, planned for the next few weeks. Not built yet: today users run ./dev.sh and a browser.
+Ship Context Studio as an installable Tauri desktop app that packages /ux and the local server, so a user runs it without ./dev.sh, a browser or a Python install. The app builds as an ad-hoc signed DMG on macOS on Apple silicon; Developer ID signing and notarization are not built.
 
 #### Attributes
 
@@ -895,9 +926,11 @@ Ship Context Studio as an installable Tauri desktop app (the /app scaffold packa
 | Type        | Related Element                                              | Predicate   | Direction |
 | ----------- | ------------------------------------------------------------ | ----------- | --------- |
 | inter-layer | `product.softwarecapability.desktop-application-packaging`   | `supports`  | inbound   |
+| inter-layer | `technology.technologyservice.desktop-application-runtime`   | `realizes`  | inbound   |
 | intra-layer | `motivation.constraint.python-and-nodejs-runtime-versions`   | `influence` | inbound   |
 | intra-layer | `motivation.constraint.sqlite-only-persistence`              | `influence` | inbound   |
 | intra-layer | `motivation.requirement.desktop-app-bundles-its-own-runtime` | `realizes`  | inbound   |
+| intra-layer | `motivation.requirement.desktop-size-and-start-up-budget`    | `realizes`  | inbound   |
 | intra-layer | `motivation.stakeholder.desktop-application-user`            | `influence` | inbound   |
 
 ### Safe Local-First Workspace {#safe-local-first-workspace}
@@ -1588,6 +1621,30 @@ The desktop app carries its own Python, server, UI and embedding model, so a use
 | inter-layer | `technology.technologyprocess.build-desktop-payload` | `satisfies` | inbound   |
 | inter-layer | `technology.technologyprocess.build-desktop-release` | `satisfies` | inbound   |
 | intra-layer | `motivation.goal.packaged-desktop-application`       | `realizes`  | outbound  |
+
+### Desktop Size and Start-up Budget {#desktop-size-and-start-up-budget}
+
+**ID**: `motivation.requirement.desktop-size-and-start-up-budget`
+
+**Type**: `requirement`
+
+The DMG is at most 600 MiB and the installed app at most 1638 MiB (app/build_release.sh fails the build past either); the UI is usable within 10 s of a warm start (#1721). The first launch after install is allowed longer for Gatekeeper's first scan, migrations and the first reindex.
+
+#### Attributes
+
+| Name            | Value          |
+| --------------- | -------------- |
+| priority        | high           |
+| requirementType | non-functional |
+
+#### Relationships
+
+| Type        | Related Element                                            | Predicate    | Direction |
+| ----------- | ---------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `technology.technologyprocess.build-desktop-release`       | `satisfies`  | inbound   |
+| inter-layer | `technology.technologyservice.desktop-application-runtime` | `satisfies`  | inbound   |
+| intra-layer | `motivation.constraint.mac-os-on-apple-silicon-first`      | `constrains` | inbound   |
+| intra-layer | `motivation.goal.packaged-desktop-application`             | `realizes`   | outbound  |
 
 ### Dev Server Not Reachable from the LAN {#dev-server-not-reachable-from-the-lan}
 
@@ -2304,7 +2361,7 @@ Agents that read the model through the shared tool registry (MCP tools and resou
 
 **Type**: `stakeholder`
 
-People who will run Context Studio as an installable local-first desktop application (Tauri, /app) on their own workstation. Packaging is a near-term goal; today the app runs from ./dev.sh in a browser.
+People who run Context Studio as an installed local-first desktop application (Tauri, /app) on their own workstation.
 
 #### Attributes
 
@@ -2510,4 +2567,4 @@ Mechanical changes clear in bulk by threshold, so the reviewer's time goes to th
 
 ---
 
-Generated: 2026-12-02T11:08:46.032Z | Model Version: 0.1.0
+Generated: 2026-12-02T11:35:46.082Z | Model Version: 0.1.0

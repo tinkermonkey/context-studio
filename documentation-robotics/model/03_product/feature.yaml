@@ -350,7 +350,7 @@ product.feature.installable-desktop-app:
   type: feature
   layer_id: product
   name: Installable Desktop App
-  description: A Tauri desktop build of Context Studio that starts the local server and opens the UI without ./dev.sh. The shell in /app/src-tauri is built (#1723); the payload build that bundles Python, the UI and the model is still to come (#1722).
+  description: A Tauri desktop build of Context Studio that starts the local server from a bundled runtime and opens the UI without ./dev.sh. app/build_release.sh builds the app and DMG.
   attributes:
     priority: high
     status: planned

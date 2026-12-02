@@ -16,16 +16,16 @@ Infrastructure, platforms, systems, and technology components.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 48    |
-| Intra-Layer Relationships | 32    |
-| Inter-Layer Relationships | 65    |
+| Elements                  | 59    |
+| Intra-Layer Relationships | 62    |
+| Inter-Layer Relationships | 80    |
 | Inbound Relationships     | 20    |
-| Outbound Relationships    | 45    |
+| Outbound Relationships    | 60    |
 
 **Cross-Layer References**:
 
 - **Upstream layers**: [APM](./12-apm-layer-report.md), [UX](./10-ux-layer-report.md)
-- **Downstream layers**: [Application](./05-application-layer-report.md), [Motivation](./01-motivation-layer-report.md), [Security](./04-security-layer-report.md)
+- **Downstream layers**: [Application](./05-application-layer-report.md), [Motivation](./01-motivation-layer-report.md), [Product](./03-product-layer-report.md), [Security](./04-security-layer-report.md)
 
 ## Intra-Layer Relationships
 
@@ -33,18 +33,26 @@ Infrastructure, platforms, systems, and technology components.
 
 | Element                                                             | Type                      | Relationships |
 | ------------------------------------------------------------------- | ------------------------- | ------------- |
-| `technology.artifact.desktop-app-bundle`                            | `artifact`                | 2             |
-| `technology.artifact.desktop-runtime-payload`                       | `artifact`                | 4             |
+| `technology.artifact.bundled-python-runtime`                        | `artifact`                | 3             |
+| `technology.artifact.desktop-app-bundle`                            | `artifact`                | 4             |
+| `technology.artifact.desktop-config-file`                           | `artifact`                | 1             |
+| `technology.artifact.desktop-runtime-payload`                       | `artifact`                | 10            |
+| `technology.artifact.desktop-shell-binary`                          | `artifact`                | 3             |
+| `technology.artifact.embedding-model-files`                         | `artifact`                | 2             |
+| `technology.artifact.local-server-package`                          | `artifact`                | 2             |
+| `technology.artifact.runtime-discovery-file`                        | `artifact`                | 1             |
 | `technology.artifact.runtime-requirements`                          | `artifact`                | 2             |
+| `technology.artifact.runtime-site-packages`                         | `artifact`                | 9             |
+| `technology.artifact.ui-build`                                      | `artifact`                | 2             |
 | `technology.communicationnetwork.localhost-lan`                     | `communicationnetwork`    | 1             |
-| `technology.node.local-workstation`                                 | `node`                    | 2             |
-| `technology.systemsoftware.alembic`                                 | `systemsoftware`          | 2             |
+| `technology.node.local-workstation`                                 | `node`                    | 8             |
+| `technology.systemsoftware.alembic`                                 | `systemsoftware`          | 3             |
 | `technology.systemsoftware.anthropic-sdk`                           | `systemsoftware`          | 1             |
 | `technology.systemsoftware.axios`                                   | `systemsoftware`          | 0             |
 | `technology.systemsoftware.boto3`                                   | `systemsoftware`          | 1             |
 | `technology.systemsoftware.certifi`                                 | `systemsoftware`          | 0             |
 | `technology.systemsoftware.duck-db`                                 | `systemsoftware`          | 2             |
-| `technology.systemsoftware.fast-api`                                | `systemsoftware`          | 2             |
+| `technology.systemsoftware.fast-api`                                | `systemsoftware`          | 4             |
 | `technology.systemsoftware.git`                                     | `systemsoftware`          | 0             |
 | `technology.systemsoftware.heimdall-ui`                             | `systemsoftware`          | 0             |
 | `technology.systemsoftware.httpx`                                   | `systemsoftware`          | 1             |
@@ -56,31 +64,34 @@ Infrastructure, platforms, systems, and technology components.
 | `technology.systemsoftware.pyarrow`                                 | `systemsoftware`          | 1             |
 | `technology.systemsoftware.pydantic`                                | `systemsoftware`          | 1             |
 | `technology.systemsoftware.pypdf`                                   | `systemsoftware`          | 0             |
-| `technology.systemsoftware.python`                                  | `systemsoftware`          | 13            |
+| `technology.systemsoftware.python`                                  | `systemsoftware`          | 15            |
 | `technology.systemsoftware.python-multipart`                        | `systemsoftware`          | 0             |
 | `technology.systemsoftware.rdflib`                                  | `systemsoftware`          | 1             |
 | `technology.systemsoftware.react`                                   | `systemsoftware`          | 3             |
 | `technology.systemsoftware.reference-api-buddy`                     | `systemsoftware`          | 0             |
 | `technology.systemsoftware.scikit-learn`                            | `systemsoftware`          | 0             |
-| `technology.systemsoftware.sentence-transformers`                   | `systemsoftware`          | 1             |
-| `technology.systemsoftware.spa-cy`                                  | `systemsoftware`          | 1             |
-| `technology.systemsoftware.sqlalchemy`                              | `systemsoftware`          | 2             |
+| `technology.systemsoftware.sentence-transformers`                   | `systemsoftware`          | 3             |
+| `technology.systemsoftware.spa-cy`                                  | `systemsoftware`          | 2             |
+| `technology.systemsoftware.sqlalchemy`                              | `systemsoftware`          | 3             |
 | `technology.systemsoftware.sqlite`                                  | `systemsoftware`          | 0             |
+| `technology.systemsoftware.system-web-view`                         | `systemsoftware`          | 2             |
 | `technology.systemsoftware.tailwind-css`                            | `systemsoftware`          | 1             |
 | `technology.systemsoftware.tan-stack-form`                          | `systemsoftware`          | 0             |
 | `technology.systemsoftware.tan-stack-query`                         | `systemsoftware`          | 1             |
 | `technology.systemsoftware.tan-stack-router`                        | `systemsoftware`          | 1             |
 | `technology.systemsoftware.tan-stack-table`                         | `systemsoftware`          | 0             |
+| `technology.systemsoftware.tauri`                                   | `systemsoftware`          | 3             |
 | `technology.systemsoftware.trafilatura`                             | `systemsoftware`          | 0             |
-| `technology.systemsoftware.uvicorn`                                 | `systemsoftware`          | 2             |
+| `technology.systemsoftware.uvicorn`                                 | `systemsoftware`          | 3             |
 | `technology.systemsoftware.vite`                                    | `systemsoftware`          | 2             |
 | `technology.systemsoftware.zustand`                                 | `systemsoftware`          | 0             |
 | `technology.technologycollaboration.external-knowledge-integration` | `technologycollaboration` | 1             |
 | `technology.technologyevent.rate-limit-threshold-event`             | `technologyevent`         | 2             |
 | `technology.technologyinteraction.s3-sync-via-boto3`                | `technologyinteraction`   | 3             |
-| `technology.technologyinterface.local-server-loopback-port`         | `technologyinterface`     | 2             |
+| `technology.technologyinterface.local-server-loopback-port`         | `technologyinterface`     | 3             |
 | `technology.technologyprocess.build-desktop-payload`                | `technologyprocess`       | 2             |
-| `technology.technologyprocess.build-desktop-release`                | `technologyprocess`       | 2             |
+| `technology.technologyprocess.build-desktop-release`                | `technologyprocess`       | 4             |
+| `technology.technologyservice.desktop-application-runtime`          | `technologyservice`       | 5             |
 
 ## Inter-Layer Dependencies
 
@@ -103,6 +114,7 @@ flowchart TB
   apm --> technology
   technology --> application
   technology --> motivation
+  technology --> product
   technology --> security
   ux --> technology
   class technology current
@@ -110,75 +122,112 @@ flowchart TB
 
 ## Inter-Layer Relationships Table
 
-| Relationship ID                                                     | Source Node                                                           | Dest Node                                                                 | Dest Layer    | Predicate    | Cardinality  | Strength |
-| ------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------- | ------------ | ------------ | -------- |
-| `apm.instrumentationconfig.monitors.technology.systemsoftware`      | `apm.instrumentationconfig.fast-api-sqlalchemy-httpx-instrumentation` | `technology.systemsoftware.fast-api`                                      | `technology`  | `monitors`   | many-to-many | medium   |
-| `apm.instrumentationconfig.monitors.technology.systemsoftware`      | `apm.instrumentationconfig.fast-api-sqlalchemy-httpx-instrumentation` | `technology.systemsoftware.httpx`                                         | `technology`  | `monitors`   | many-to-many | medium   |
-| `apm.instrumentationconfig.monitors.technology.systemsoftware`      | `apm.instrumentationconfig.fast-api-sqlalchemy-httpx-instrumentation` | `technology.systemsoftware.sqlalchemy`                                    | `technology`  | `monitors`   | many-to-many | medium   |
-| `technology.artifact.satisfies.motivation.requirement`              | `technology.artifact.desktop-runtime-payload`                         | `motivation.requirement.desktop-app-bundles-its-own-runtime`              | `motivation`  | `satisfies`  | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.alembic`                                   | `application.applicationcomponent.database-manager`                       | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.satisfies.motivation.constraint`         | `technology.systemsoftware.anthropic-sdk`                             | `motivation.constraint.external-llm-provider-required`                    | `motivation`  | `satisfies`  | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.anthropic-sdk`                             | `application.applicationcomponent.anthropic-chat-model`                   | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.anthropic-sdk`                             | `application.applicationcomponent.llm-provider-router`                    | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.boto3`                                     | `application.applicationcomponent.s3-sync-adapter`                        | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.certifi`                                   | `application.applicationcomponent.cached-reference-source`                | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.duck-db`                                   | `application.applicationcomponent.duck-db-sync-adapter`                   | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.fast-api`                                  | `application.applicationcomponent.request-guard`                          | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.fast-api`                                  | `application.applicationcomponent.ui-static-route`                        | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.git`                                       | `application.applicationcomponent.dr-spec-reader`                         | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.httpx`                                     | `application.applicationcomponent.concept-net-reference-source`           | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.httpx`                                     | `application.applicationcomponent.dbpedia-reference-source`               | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.httpx`                                     | `application.applicationcomponent.http-page-fetcher`                      | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.httpx`                                     | `application.applicationcomponent.open-router-chat-model`                 | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.httpx`                                     | `application.applicationcomponent.open-router-llm-provider`               | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.httpx`                                     | `application.applicationcomponent.schema-org-reference-source`            | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.httpx`                                     | `application.applicationcomponent.wikidata-reference-source`              | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.mcp-python-sdk`                            | `application.applicationcomponent.mcp-server`                             | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.network-x`                                 | `application.applicationcomponent.network-x-graph-engine-adapter`         | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.open-telemetry-python-sdk`                 | `application.applicationcomponent.telemetry-lifecycle`                    | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.satisfies.motivation.constraint`         | `technology.systemsoftware.openai-sdk`                                | `motivation.constraint.external-llm-provider-required`                    | `motivation`  | `satisfies`  | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.openai-sdk`                                | `application.applicationcomponent.llm-provider-router`                    | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.pyarrow`                                   | `application.applicationcomponent.duck-db-sync-adapter`                   | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.pypdf`                                     | `application.applicationcomponent.pdf-text-reader`                        | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.python-multipart`                          | `application.applicationcomponent.local-source-file-store`                | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.satisfies.motivation.constraint`         | `technology.systemsoftware.python`                                    | `motivation.constraint.python-and-nodejs-runtime-versions`                | `motivation`  | `satisfies`  | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.rdflib`                                    | `application.applicationcomponent.rdflib-query-engine-adapter`            | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.satisfies.motivation.constraint`         | `technology.systemsoftware.reference-api-buddy`                       | `motivation.constraint.external-reference-source-rate-limits`             | `motivation`  | `satisfies`  | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.reference-api-buddy`                       | `application.applicationcomponent.cached-reference-source`                | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.scikit-learn`                              | `application.applicationcomponent.sklearn-clusterer`                      | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.sentence-transformers`                     | `application.applicationcomponent.sentence-transformer-embedding-adapter` | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.spa-cy`                                    | `application.applicationcomponent.sentence-transformer-embedding-adapter` | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.spa-cy`                                    | `application.applicationcomponent.spa-cy-nlp-processor`                   | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.realizes.security.countermeasure`        | `technology.systemsoftware.sqlalchemy`                                | `security.countermeasure.parameterized-queries-via-orm`                   | `security`    | `realizes`   | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.sqlalchemy`                                | `application.applicationcomponent.database-manager`                       | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.sqlalchemy`                                | `application.applicationcomponent.sqlite-ontology-repository`             | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.satisfies.motivation.constraint`         | `technology.systemsoftware.sqlite`                                    | `motivation.constraint.sqlite-only-persistence`                           | `motivation`  | `satisfies`  | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.sqlite`                                    | `application.applicationcomponent.database-manager`                       | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent` | `technology.systemsoftware.trafilatura`                               | `application.applicationcomponent.html-reader`                            | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.satisfies.motivation.constraint`         | `technology.systemsoftware.uvicorn`                                   | `motivation.constraint.loopback-only-deployment`                          | `motivation`  | `satisfies`  | many-to-many | medium   |
-| `technology.systemsoftware.realizes.security.countermeasure`        | `technology.systemsoftware.vite`                                      | `security.countermeasure.vite-dev-server-loopback-binding`                | `security`    | `realizes`   | many-to-many | medium   |
-| `technology.systemsoftware.satisfies.motivation.constraint`         | `technology.systemsoftware.vite`                                      | `motivation.constraint.python-and-nodejs-runtime-versions`                | `motivation`  | `satisfies`  | many-to-many | medium   |
-| `technology.technologyprocess.satisfies.motivation.requirement`     | `technology.technologyprocess.build-desktop-payload`                  | `motivation.requirement.desktop-app-bundles-its-own-runtime`              | `motivation`  | `satisfies`  | many-to-many | medium   |
-| `technology.technologyprocess.satisfies.motivation.requirement`     | `technology.technologyprocess.build-desktop-release`                  | `motivation.requirement.desktop-app-bundles-its-own-runtime`              | `motivation`  | `satisfies`  | many-to-many | medium   |
-| `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.app-shell-view`                                              | `technology.systemsoftware.axios`                                         | `technology`  | `depends-on` | many-to-many | medium   |
-| `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.app-shell-view`                                              | `technology.systemsoftware.heimdall-ui`                                   | `technology`  | `depends-on` | many-to-many | medium   |
-| `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.app-shell-view`                                              | `technology.systemsoftware.open-telemetry-web-sdk`                        | `technology`  | `depends-on` | many-to-many | medium   |
-| `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.app-shell-view`                                              | `technology.systemsoftware.react`                                         | `technology`  | `depends-on` | many-to-many | medium   |
-| `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.app-shell-view`                                              | `technology.systemsoftware.tan-stack-query`                               | `technology`  | `depends-on` | many-to-many | medium   |
-| `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.app-shell-view`                                              | `technology.systemsoftware.tan-stack-router`                              | `technology`  | `depends-on` | many-to-many | medium   |
-| `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.app-shell-view`                                              | `technology.systemsoftware.zustand`                                       | `technology`  | `depends-on` | many-to-many | medium   |
-| `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.class-drawer`                                                | `technology.systemsoftware.tan-stack-form`                                | `technology`  | `depends-on` | many-to-many | medium   |
-| `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.command-palette`                                             | `technology.systemsoftware.heimdall-ui`                                   | `technology`  | `depends-on` | many-to-many | medium   |
-| `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.grounding-workflow-drawer`                                   | `technology.systemsoftware.tan-stack-form`                                | `technology`  | `depends-on` | many-to-many | medium   |
-| `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.individual-drawer`                                           | `technology.systemsoftware.tan-stack-form`                                | `technology`  | `depends-on` | many-to-many | medium   |
-| `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.individuals-view`                                            | `technology.systemsoftware.tan-stack-table`                               | `technology`  | `depends-on` | many-to-many | medium   |
-| `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.property-drawer`                                             | `technology.systemsoftware.tan-stack-form`                                | `technology`  | `depends-on` | many-to-many | medium   |
-| `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.relationship-drawer`                                         | `technology.systemsoftware.tan-stack-form`                                | `technology`  | `depends-on` | many-to-many | medium   |
-| `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.scheme-drawer`                                               | `technology.systemsoftware.tan-stack-form`                                | `technology`  | `depends-on` | many-to-many | medium   |
-| `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.taxonomy-drawer`                                             | `technology.systemsoftware.tan-stack-form`                                | `technology`  | `depends-on` | many-to-many | medium   |
-| `ux.view.depends-on.technology.systemsoftware`                      | `ux.view.wide-diff-overlay`                                           | `technology.systemsoftware.heimdall-ui`                                   | `technology`  | `depends-on` | many-to-many | medium   |
+| Relationship ID                                                        | Source Node                                                           | Dest Node                                                                 | Dest Layer    | Predicate    | Cardinality  | Strength |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------- | ------------ | ------------ | -------- |
+| `apm.instrumentationconfig.monitors.technology.systemsoftware`         | `apm.instrumentationconfig.fast-api-sqlalchemy-httpx-instrumentation` | `technology.systemsoftware.fast-api`                                      | `technology`  | `monitors`   | many-to-many | medium   |
+| `apm.instrumentationconfig.monitors.technology.systemsoftware`         | `apm.instrumentationconfig.fast-api-sqlalchemy-httpx-instrumentation` | `technology.systemsoftware.httpx`                                         | `technology`  | `monitors`   | many-to-many | medium   |
+| `apm.instrumentationconfig.monitors.technology.systemsoftware`         | `apm.instrumentationconfig.fast-api-sqlalchemy-httpx-instrumentation` | `technology.systemsoftware.sqlalchemy`                                    | `technology`  | `monitors`   | many-to-many | medium   |
+| `technology.artifact.satisfies.motivation.requirement`                 | `technology.artifact.desktop-runtime-payload`                         | `motivation.requirement.desktop-app-bundles-its-own-runtime`              | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `technology.artifact.realizes.application.applicationcomponent`        | `technology.artifact.desktop-shell-binary`                            | `application.applicationcomponent.desktop-shell`                          | `application` | `realizes`   | many-to-many | medium   |
+| `technology.artifact.realizes.application.applicationcomponent`        | `technology.artifact.local-server-package`                            | `application.applicationcomponent.local-server`                           | `application` | `realizes`   | many-to-many | medium   |
+| `technology.node.satisfies.motivation.constraint`                      | `technology.node.local-workstation`                                   | `motivation.constraint.mac-os-on-apple-silicon-first`                     | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.alembic`                                   | `application.applicationcomponent.database-manager`                       | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.satisfies.motivation.constraint`            | `technology.systemsoftware.anthropic-sdk`                             | `motivation.constraint.external-llm-provider-required`                    | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.anthropic-sdk`                             | `application.applicationcomponent.anthropic-chat-model`                   | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.anthropic-sdk`                             | `application.applicationcomponent.llm-provider-router`                    | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.boto3`                                     | `application.applicationcomponent.s3-sync-adapter`                        | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.certifi`                                   | `application.applicationcomponent.cached-reference-source`                | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.duck-db`                                   | `application.applicationcomponent.duck-db-sync-adapter`                   | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.fast-api`                                  | `application.applicationcomponent.request-guard`                          | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.fast-api`                                  | `application.applicationcomponent.ui-static-route`                        | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.git`                                       | `application.applicationcomponent.dr-spec-reader`                         | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.httpx`                                     | `application.applicationcomponent.concept-net-reference-source`           | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.httpx`                                     | `application.applicationcomponent.dbpedia-reference-source`               | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.httpx`                                     | `application.applicationcomponent.http-page-fetcher`                      | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.httpx`                                     | `application.applicationcomponent.open-router-chat-model`                 | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.httpx`                                     | `application.applicationcomponent.open-router-llm-provider`               | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.httpx`                                     | `application.applicationcomponent.schema-org-reference-source`            | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.httpx`                                     | `application.applicationcomponent.wikidata-reference-source`              | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.mcp-python-sdk`                            | `application.applicationcomponent.mcp-server`                             | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.network-x`                                 | `application.applicationcomponent.network-x-graph-engine-adapter`         | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.open-telemetry-python-sdk`                 | `application.applicationcomponent.telemetry-lifecycle`                    | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.satisfies.motivation.constraint`            | `technology.systemsoftware.openai-sdk`                                | `motivation.constraint.external-llm-provider-required`                    | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.openai-sdk`                                | `application.applicationcomponent.llm-provider-router`                    | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.pyarrow`                                   | `application.applicationcomponent.duck-db-sync-adapter`                   | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.pypdf`                                     | `application.applicationcomponent.pdf-text-reader`                        | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.python-multipart`                          | `application.applicationcomponent.local-source-file-store`                | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.satisfies.motivation.constraint`            | `technology.systemsoftware.python`                                    | `motivation.constraint.python-and-nodejs-runtime-versions`                | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.python`                                    | `application.applicationcomponent.local-server`                           | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.rdflib`                                    | `application.applicationcomponent.rdflib-query-engine-adapter`            | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.satisfies.motivation.constraint`            | `technology.systemsoftware.reference-api-buddy`                       | `motivation.constraint.external-reference-source-rate-limits`             | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.reference-api-buddy`                       | `application.applicationcomponent.cached-reference-source`                | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.scikit-learn`                              | `application.applicationcomponent.sklearn-clusterer`                      | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.sentence-transformers`                     | `application.applicationcomponent.sentence-transformer-embedding-adapter` | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.spa-cy`                                    | `application.applicationcomponent.sentence-transformer-embedding-adapter` | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.spa-cy`                                    | `application.applicationcomponent.spa-cy-nlp-processor`                   | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.realizes.security.countermeasure`           | `technology.systemsoftware.sqlalchemy`                                | `security.countermeasure.parameterized-queries-via-orm`                   | `security`    | `realizes`   | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.sqlalchemy`                                | `application.applicationcomponent.database-manager`                       | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.sqlalchemy`                                | `application.applicationcomponent.sqlite-ontology-repository`             | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.satisfies.motivation.constraint`            | `technology.systemsoftware.sqlite`                                    | `motivation.constraint.sqlite-only-persistence`                           | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.sqlite`                                    | `application.applicationcomponent.database-manager`                       | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.satisfies.motivation.constraint`            | `technology.systemsoftware.system-web-view`                           | `motivation.constraint.mac-os-on-apple-silicon-first`                     | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.system-web-view`                           | `application.applicationcomponent.desktop-shell`                          | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.satisfies.motivation.constraint`            | `technology.systemsoftware.tauri`                                     | `motivation.constraint.mac-os-on-apple-silicon-first`                     | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.tauri`                                     | `application.applicationcomponent.desktop-shell`                          | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.trafilatura`                               | `application.applicationcomponent.html-reader`                            | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.satisfies.motivation.constraint`            | `technology.systemsoftware.uvicorn`                                   | `motivation.constraint.loopback-only-deployment`                          | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.uvicorn`                                   | `application.applicationcomponent.local-server`                           | `application` | `serves`     | many-to-many | medium   |
+| `technology.systemsoftware.realizes.security.countermeasure`           | `technology.systemsoftware.vite`                                      | `security.countermeasure.vite-dev-server-loopback-binding`                | `security`    | `realizes`   | many-to-many | medium   |
+| `technology.systemsoftware.satisfies.motivation.constraint`            | `technology.systemsoftware.vite`                                      | `motivation.constraint.python-and-nodejs-runtime-versions`                | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `technology.technologyprocess.satisfies.motivation.requirement`        | `technology.technologyprocess.build-desktop-payload`                  | `motivation.requirement.desktop-app-bundles-its-own-runtime`              | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `technology.technologyprocess.satisfies.motivation.requirement`        | `technology.technologyprocess.build-desktop-release`                  | `motivation.requirement.desktop-app-bundles-its-own-runtime`              | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `technology.technologyprocess.satisfies.motivation.requirement`        | `technology.technologyprocess.build-desktop-release`                  | `motivation.requirement.desktop-size-and-start-up-budget`                 | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `technology.technologyservice.realizes.motivation.goal`                | `technology.technologyservice.desktop-application-runtime`            | `motivation.goal.packaged-desktop-application`                            | `motivation`  | `realizes`   | many-to-many | medium   |
+| `technology.technologyservice.realizes.product.softwarecapability`     | `technology.technologyservice.desktop-application-runtime`            | `product.softwarecapability.desktop-application-packaging`                | `product`     | `realizes`   | many-to-many | medium   |
+| `technology.technologyservice.satisfies.motivation.requirement`        | `technology.technologyservice.desktop-application-runtime`            | `motivation.requirement.desktop-size-and-start-up-budget`                 | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `technology.technologyservice.serves.application.applicationcomponent` | `technology.technologyservice.desktop-application-runtime`            | `application.applicationcomponent.desktop-shell`                          | `application` | `serves`     | many-to-many | medium   |
+| `technology.technologyservice.serves.application.applicationcomponent` | `technology.technologyservice.desktop-application-runtime`            | `application.applicationcomponent.local-server`                           | `application` | `serves`     | many-to-many | medium   |
+| `ux.view.depends-on.technology.systemsoftware`                         | `ux.view.app-shell-view`                                              | `technology.systemsoftware.axios`                                         | `technology`  | `depends-on` | many-to-many | medium   |
+| `ux.view.depends-on.technology.systemsoftware`                         | `ux.view.app-shell-view`                                              | `technology.systemsoftware.heimdall-ui`                                   | `technology`  | `depends-on` | many-to-many | medium   |
+| `ux.view.depends-on.technology.systemsoftware`                         | `ux.view.app-shell-view`                                              | `technology.systemsoftware.open-telemetry-web-sdk`                        | `technology`  | `depends-on` | many-to-many | medium   |
+| `ux.view.depends-on.technology.systemsoftware`                         | `ux.view.app-shell-view`                                              | `technology.systemsoftware.react`                                         | `technology`  | `depends-on` | many-to-many | medium   |
+| `ux.view.depends-on.technology.systemsoftware`                         | `ux.view.app-shell-view`                                              | `technology.systemsoftware.tan-stack-query`                               | `technology`  | `depends-on` | many-to-many | medium   |
+| `ux.view.depends-on.technology.systemsoftware`                         | `ux.view.app-shell-view`                                              | `technology.systemsoftware.tan-stack-router`                              | `technology`  | `depends-on` | many-to-many | medium   |
+| `ux.view.depends-on.technology.systemsoftware`                         | `ux.view.app-shell-view`                                              | `technology.systemsoftware.zustand`                                       | `technology`  | `depends-on` | many-to-many | medium   |
+| `ux.view.depends-on.technology.systemsoftware`                         | `ux.view.class-drawer`                                                | `technology.systemsoftware.tan-stack-form`                                | `technology`  | `depends-on` | many-to-many | medium   |
+| `ux.view.depends-on.technology.systemsoftware`                         | `ux.view.command-palette`                                             | `technology.systemsoftware.heimdall-ui`                                   | `technology`  | `depends-on` | many-to-many | medium   |
+| `ux.view.depends-on.technology.systemsoftware`                         | `ux.view.grounding-workflow-drawer`                                   | `technology.systemsoftware.tan-stack-form`                                | `technology`  | `depends-on` | many-to-many | medium   |
+| `ux.view.depends-on.technology.systemsoftware`                         | `ux.view.individual-drawer`                                           | `technology.systemsoftware.tan-stack-form`                                | `technology`  | `depends-on` | many-to-many | medium   |
+| `ux.view.depends-on.technology.systemsoftware`                         | `ux.view.individuals-view`                                            | `technology.systemsoftware.tan-stack-table`                               | `technology`  | `depends-on` | many-to-many | medium   |
+| `ux.view.depends-on.technology.systemsoftware`                         | `ux.view.property-drawer`                                             | `technology.systemsoftware.tan-stack-form`                                | `technology`  | `depends-on` | many-to-many | medium   |
+| `ux.view.depends-on.technology.systemsoftware`                         | `ux.view.relationship-drawer`                                         | `technology.systemsoftware.tan-stack-form`                                | `technology`  | `depends-on` | many-to-many | medium   |
+| `ux.view.depends-on.technology.systemsoftware`                         | `ux.view.scheme-drawer`                                               | `technology.systemsoftware.tan-stack-form`                                | `technology`  | `depends-on` | many-to-many | medium   |
+| `ux.view.depends-on.technology.systemsoftware`                         | `ux.view.taxonomy-drawer`                                             | `technology.systemsoftware.tan-stack-form`                                | `technology`  | `depends-on` | many-to-many | medium   |
+| `ux.view.depends-on.technology.systemsoftware`                         | `ux.view.wide-diff-overlay`                                           | `technology.systemsoftware.heimdall-ui`                                   | `technology`  | `depends-on` | many-to-many | medium   |
 
 ## Element Reference
+
+### Bundled Python Runtime {#bundled-python-runtime}
+
+**ID**: `technology.artifact.bundled-python-runtime`
+
+**Type**: `artifact`
+
+payload/python: a relocatable standalone CPython 3.14 (python-build-standalone, pinned and checked by digest), run as python -I -B so no user environment or site-packages leaks in.
+
+#### Attributes
+
+| Name         | Value   |
+| ------------ | ------- |
+| artifactType | archive |
+
+#### Relationships
+
+| Type        | Related Element                               | Predicate    | Direction |
+| ----------- | --------------------------------------------- | ------------ | --------- |
+| intra-layer | `technology.systemsoftware.python`            | `realizes`   | outbound  |
+| intra-layer | `technology.artifact.desktop-runtime-payload` | `composes`   | inbound   |
+| intra-layer | `technology.artifact.runtime-site-packages`   | `depends-on` | inbound   |
 
 ### Desktop App Bundle {#desktop-app-bundle}
 
@@ -186,7 +235,7 @@ flowchart TB
 
 **Type**: `artifact`
 
-The release Context Studio.app and its DMG under app/src-tauri/target/release/bundle/, ad-hoc signed.
+The release Context Studio.app (bundle identifier com.tinkermonkey.contextstudio) and its DMG under app/src-tauri/target/release/bundle/, ad-hoc signed; no in-app updater. Contents/MacOS holds the shell and Contents/Resources/payload the runtime payload. A debug build has its own identifier, com.tinkermonkey.contextstudio.dev, and so its own app-data, log, cache and WebKit folders.
 
 #### Attributes
 
@@ -198,8 +247,30 @@ The release Context Studio.app and its DMG under app/src-tauri/target/release/bu
 
 | Type        | Related Element                                      | Predicate    | Direction |
 | ----------- | ---------------------------------------------------- | ------------ | --------- |
+| intra-layer | `technology.artifact.desktop-shell-binary`           | `composes`   | outbound  |
 | intra-layer | `technology.artifact.desktop-runtime-payload`        | `depends-on` | outbound  |
+| intra-layer | `technology.node.local-workstation`                  | `composes`   | inbound   |
 | intra-layer | `technology.technologyprocess.build-desktop-release` | `accesses`   | inbound   |
+
+### Desktop Config File {#desktop-config-file}
+
+**ID**: `technology.artifact.desktop-config-file`
+
+**Type**: `artifact`
+
+config.json in the app-data folder, written with defaults on first run (file mode 0600, folder 0700): the paths of the databases in the same folder. Every start sets embedding.model_path and server.ui_dir to the bundle's folders. It holds the LLM keys entered in Settings and the MCP token, so the desktop build keeps no secret anywhere else.
+
+#### Attributes
+
+| Name         | Value         |
+| ------------ | ------------- |
+| artifactType | configuration |
+
+#### Relationships
+
+| Type        | Related Element                     | Predicate  | Direction |
+| ----------- | ----------------------------------- | ---------- | --------- |
+| intra-layer | `technology.node.local-workstation` | `composes` | inbound   |
 
 ### Desktop Runtime Payload {#desktop-runtime-payload}
 
@@ -221,9 +292,101 @@ app/payload/ (git-ignored): python/, server/, ui/ and model/, about 1.6 GB, whic
 | ----------- | ------------------------------------------------------------ | ------------ | --------- |
 | inter-layer | `motivation.requirement.desktop-app-bundles-its-own-runtime` | `satisfies`  | outbound  |
 | intra-layer | `technology.artifact.desktop-app-bundle`                     | `depends-on` | inbound   |
+| intra-layer | `technology.artifact.bundled-python-runtime`                 | `composes`   | outbound  |
+| intra-layer | `technology.artifact.embedding-model-files`                  | `composes`   | outbound  |
+| intra-layer | `technology.artifact.local-server-package`                   | `composes`   | outbound  |
+| intra-layer | `technology.artifact.runtime-site-packages`                  | `composes`   | outbound  |
+| intra-layer | `technology.artifact.ui-build`                               | `composes`   | outbound  |
 | intra-layer | `technology.artifact.runtime-requirements`                   | `depends-on` | outbound  |
+| intra-layer | `technology.artifact.desktop-shell-binary`                   | `depends-on` | inbound   |
 | intra-layer | `technology.technologyprocess.build-desktop-payload`         | `accesses`   | inbound   |
 | intra-layer | `technology.technologyprocess.build-desktop-release`         | `accesses`   | inbound   |
+
+### Desktop Shell Binary {#desktop-shell-binary}
+
+**ID**: `technology.artifact.desktop-shell-binary`
+
+**Type**: `artifact`
+
+The compiled Tauri shell (app/src-tauri) for aarch64-apple-darwin, in Contents/MacOS.
+
+#### Attributes
+
+| Name         | Value |
+| ------------ | ----- |
+| artifactType | file  |
+
+#### Relationships
+
+| Type        | Related Element                                      | Predicate    | Direction |
+| ----------- | ---------------------------------------------------- | ------------ | --------- |
+| inter-layer | `application.applicationcomponent.desktop-shell`     | `realizes`   | outbound  |
+| intra-layer | `technology.artifact.desktop-app-bundle`             | `composes`   | inbound   |
+| intra-layer | `technology.artifact.desktop-runtime-payload`        | `depends-on` | outbound  |
+| intra-layer | `technology.technologyprocess.build-desktop-release` | `accesses`   | inbound   |
+
+### Embedding Model Files {#embedding-model-files}
+
+**ID**: `technology.artifact.embedding-model-files`
+
+**Type**: `artifact`
+
+payload/model: the sentence-transformers/all-MiniLM-L12-v2 model, loaded from disk through embedding.model_path and never downloaded, so embeddings work with no network.
+
+#### Attributes
+
+| Name         | Value |
+| ------------ | ----- |
+| artifactType | file  |
+
+#### Relationships
+
+| Type        | Related Element                                   | Predicate  | Direction |
+| ----------- | ------------------------------------------------- | ---------- | --------- |
+| intra-layer | `technology.artifact.desktop-runtime-payload`     | `composes` | inbound   |
+| intra-layer | `technology.systemsoftware.sentence-transformers` | `accesses` | inbound   |
+
+### Local Server Package {#local-server-package}
+
+**ID**: `technology.artifact.local-server-package`
+
+**Type**: `artifact`
+
+payload/server: local-server's runtime code (domain, adapters, app.py, desktop_entry.py), its Alembic migrations, pipeline configs and data files, compiled to bytecode.
+
+#### Attributes
+
+| Name         | Value   |
+| ------------ | ------- |
+| artifactType | archive |
+
+#### Relationships
+
+| Type        | Related Element                                 | Predicate    | Direction |
+| ----------- | ----------------------------------------------- | ------------ | --------- |
+| inter-layer | `application.applicationcomponent.local-server` | `realizes`   | outbound  |
+| intra-layer | `technology.artifact.desktop-runtime-payload`   | `composes`   | inbound   |
+| intra-layer | `technology.artifact.runtime-site-packages`     | `depends-on` | outbound  |
+
+### Runtime Discovery File {#runtime-discovery-file}
+
+**ID**: `technology.artifact.runtime-discovery-file`
+
+**Type**: `artifact`
+
+runtime.json in the app-data folder while the app runs: the server's URL, its MCP URL, the port and the pid; never the token. External agents (Claude Code, DR, House) read it when the preferred port was taken.
+
+#### Attributes
+
+| Name         | Value         |
+| ------------ | ------------- |
+| artifactType | configuration |
+
+#### Relationships
+
+| Type        | Related Element                     | Predicate  | Direction |
+| ----------- | ----------------------------------- | ---------- | --------- |
+| intra-layer | `technology.node.local-workstation` | `composes` | inbound   |
 
 ### Runtime Requirements {#runtime-requirements}
 
@@ -246,13 +409,62 @@ local-server/requirements-runtime.txt: requirements.txt without the benchmark-on
 | intra-layer | `technology.artifact.desktop-runtime-payload`        | `depends-on` | inbound   |
 | intra-layer | `technology.technologyprocess.build-desktop-payload` | `accesses`   | inbound   |
 
+### Runtime Site Packages {#runtime-site-packages}
+
+**ID**: `technology.artifact.runtime-site-packages`
+
+**Type**: `artifact`
+
+The packages of requirements-runtime.txt installed into payload/python, with bytecode compiled at build time. torch is most of its size.
+
+#### Attributes
+
+| Name         | Value   |
+| ------------ | ------- |
+| artifactType | library |
+
+#### Relationships
+
+| Type        | Related Element                                   | Predicate    | Direction |
+| ----------- | ------------------------------------------------- | ------------ | --------- |
+| intra-layer | `technology.artifact.desktop-runtime-payload`     | `composes`   | inbound   |
+| intra-layer | `technology.artifact.local-server-package`        | `depends-on` | inbound   |
+| intra-layer | `technology.artifact.bundled-python-runtime`      | `depends-on` | outbound  |
+| intra-layer | `technology.systemsoftware.alembic`               | `realizes`   | outbound  |
+| intra-layer | `technology.systemsoftware.fast-api`              | `realizes`   | outbound  |
+| intra-layer | `technology.systemsoftware.sentence-transformers` | `realizes`   | outbound  |
+| intra-layer | `technology.systemsoftware.spa-cy`                | `realizes`   | outbound  |
+| intra-layer | `technology.systemsoftware.sqlalchemy`            | `realizes`   | outbound  |
+| intra-layer | `technology.systemsoftware.uvicorn`               | `realizes`   | outbound  |
+
+### UI Build {#ui-build}
+
+**ID**: `technology.artifact.ui-build`
+
+**Type**: `artifact`
+
+payload/ui: the production build of /ux (npm run build:desktop, API calls relative to the page's own address), served by the local server at /. No Vite dev server ships.
+
+#### Attributes
+
+| Name         | Value   |
+| ------------ | ------- |
+| artifactType | archive |
+
+#### Relationships
+
+| Type        | Related Element                               | Predicate  | Direction |
+| ----------- | --------------------------------------------- | ---------- | --------- |
+| intra-layer | `technology.artifact.desktop-runtime-payload` | `composes` | inbound   |
+| intra-layer | `technology.systemsoftware.fast-api`          | `accesses` | inbound   |
+
 ### Localhost LAN {#localhost-lan}
 
 **ID**: `technology.communicationnetwork.localhost-lan`
 
 **Type**: `communicationnetwork`
 
-The local loopback network over which the React SPA communicates with the FastAPI back-end — standard localhost/127.0.0.1 HTTP
+The local loopback network the UI and agent clients reach the back end over: http://127.0.0.1:&lt;port&gt;. The desktop app also listens on ::1 so a client that resolves localhost to IPv6 first reaches it (#1692); nothing listens on a LAN address.
 
 #### Attributes
 
@@ -273,7 +485,7 @@ The local loopback network over which the React SPA communicates with the FastAP
 
 **Type**: `node`
 
-The user's own machine as the deployment target: it runs the FastAPI back end, the React SPA (the Vite dev server today, the Tauri desktop app soon) and the local SQLite workspace databases.
+The user's own machine as the deployment target: today it runs the FastAPI back end, the Vite dev server and a browser from ./dev.sh; with the desktop app (macOS on Apple Silicon first) it runs the installed Context Studio.app, whose shell starts the back end, and keeps the workspace databases and config.json in the app-data folder.
 
 #### Attributes
 
@@ -283,10 +495,17 @@ The user's own machine as the deployment target: it runs the FastAPI back end, t
 
 #### Relationships
 
-| Type        | Related Element                                             | Predicate  | Direction |
-| ----------- | ----------------------------------------------------------- | ---------- | --------- |
-| intra-layer | `technology.communicationnetwork.localhost-lan`             | `connects` | inbound   |
-| intra-layer | `technology.technologyinterface.local-server-loopback-port` | `composes` | outbound  |
+| Type        | Related Element                                             | Predicate   | Direction |
+| ----------- | ----------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `motivation.constraint.mac-os-on-apple-silicon-first`       | `satisfies` | outbound  |
+| intra-layer | `technology.communicationnetwork.localhost-lan`             | `connects`  | inbound   |
+| intra-layer | `technology.artifact.desktop-app-bundle`                    | `composes`  | outbound  |
+| intra-layer | `technology.artifact.desktop-config-file`                   | `composes`  | outbound  |
+| intra-layer | `technology.artifact.runtime-discovery-file`                | `composes`  | outbound  |
+| intra-layer | `technology.systemsoftware.system-web-view`                 | `composes`  | outbound  |
+| intra-layer | `technology.systemsoftware.tauri`                           | `composes`  | outbound  |
+| intra-layer | `technology.technologyinterface.local-server-loopback-port` | `composes`  | outbound  |
+| intra-layer | `technology.technologyservice.desktop-application-runtime`  | `serves`    | inbound   |
 
 ### Alembic {#alembic}
 
@@ -307,6 +526,7 @@ Database schema migration tool for SQLite — autogenerates migration scripts fr
 | Type        | Related Element                                     | Predicate    | Direction |
 | ----------- | --------------------------------------------------- | ------------ | --------- |
 | inter-layer | `application.applicationcomponent.database-manager` | `serves`     | outbound  |
+| intra-layer | `technology.artifact.runtime-site-packages`         | `realizes`   | inbound   |
 | intra-layer | `technology.systemsoftware.python`                  | `depends-on` | outbound  |
 | intra-layer | `technology.systemsoftware.sqlalchemy`              | `depends-on` | outbound  |
 
@@ -437,6 +657,8 @@ Python HTTP API framework — provides route declarations, dependency injection,
 | inter-layer | `apm.instrumentationconfig.fast-api-sqlalchemy-httpx-instrumentation` | `monitors`   | inbound   |
 | inter-layer | `application.applicationcomponent.request-guard`                      | `serves`     | outbound  |
 | inter-layer | `application.applicationcomponent.ui-static-route`                    | `serves`     | outbound  |
+| intra-layer | `technology.artifact.runtime-site-packages`                           | `realizes`   | inbound   |
+| intra-layer | `technology.artifact.ui-build`                                        | `accesses`   | outbound  |
 | intra-layer | `technology.systemsoftware.python`                                    | `depends-on` | outbound  |
 | intra-layer | `technology.systemsoftware.uvicorn`                                   | `depends-on` | inbound   |
 
@@ -681,7 +903,7 @@ PDF text extraction for PDF sources.
 
 **Type**: `systemsoftware`
 
-Primary backend runtime for local-server — all domain services, adapters, and API routes are implemented in Python 3.14.
+Backend runtime for local-server: Python 3.14 (#1648). In development a Homebrew interpreter with local-server/.venv; in the desktop app a standalone CPython 3.14 bundled in the app, run isolated (python -I).
 
 #### Attributes
 
@@ -694,6 +916,8 @@ Primary backend runtime for local-server — all domain services, adapters, and 
 | Type        | Related Element                                            | Predicate    | Direction |
 | ----------- | ---------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `motivation.constraint.python-and-nodejs-runtime-versions` | `satisfies`  | outbound  |
+| inter-layer | `application.applicationcomponent.local-server`            | `serves`     | outbound  |
+| intra-layer | `technology.artifact.bundled-python-runtime`               | `realizes`   | inbound   |
 | intra-layer | `technology.systemsoftware.alembic`                        | `depends-on` | inbound   |
 | intra-layer | `technology.systemsoftware.anthropic-sdk`                  | `depends-on` | inbound   |
 | intra-layer | `technology.systemsoftware.boto3`                          | `depends-on` | inbound   |
@@ -703,6 +927,7 @@ Primary backend runtime for local-server — all domain services, adapters, and 
 | intra-layer | `technology.systemsoftware.network-x`                      | `depends-on` | inbound   |
 | intra-layer | `technology.systemsoftware.openai-sdk`                     | `depends-on` | inbound   |
 | intra-layer | `technology.systemsoftware.pydantic`                       | `depends-on` | inbound   |
+| intra-layer | `technology.technologyservice.desktop-application-runtime` | `realizes`   | outbound  |
 | intra-layer | `technology.systemsoftware.rdflib`                         | `depends-on` | inbound   |
 | intra-layer | `technology.systemsoftware.sentence-transformers`          | `depends-on` | inbound   |
 | intra-layer | `technology.systemsoftware.spa-cy`                         | `depends-on` | inbound   |
@@ -832,6 +1057,8 @@ Python library providing pre-trained SentenceTransformer models — used by Sent
 | Type        | Related Element                                                           | Predicate    | Direction |
 | ----------- | ------------------------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `application.applicationcomponent.sentence-transformer-embedding-adapter` | `serves`     | outbound  |
+| intra-layer | `technology.artifact.runtime-site-packages`                               | `realizes`   | inbound   |
+| intra-layer | `technology.artifact.embedding-model-files`                               | `accesses`   | outbound  |
 | intra-layer | `technology.systemsoftware.python`                                        | `depends-on` | outbound  |
 
 ### spaCy {#spacy}
@@ -854,6 +1081,7 @@ Industrial-strength NLP library used by SpacyProcessor adapter for tokenization,
 | ----------- | ------------------------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `application.applicationcomponent.sentence-transformer-embedding-adapter` | `serves`     | outbound  |
 | inter-layer | `application.applicationcomponent.spa-cy-nlp-processor`                   | `serves`     | outbound  |
+| intra-layer | `technology.artifact.runtime-site-packages`                               | `realizes`   | inbound   |
 | intra-layer | `technology.systemsoftware.python`                                        | `depends-on` | outbound  |
 
 ### SQLAlchemy {#sqlalchemy}
@@ -878,6 +1106,7 @@ Python ORM and SQL toolkit (v2.0+) used for all SQLite persistence — models, r
 | inter-layer | `security.countermeasure.parameterized-queries-via-orm`               | `realizes`   | outbound  |
 | inter-layer | `application.applicationcomponent.database-manager`                   | `serves`     | outbound  |
 | inter-layer | `application.applicationcomponent.sqlite-ontology-repository`         | `serves`     | outbound  |
+| intra-layer | `technology.artifact.runtime-site-packages`                           | `realizes`   | inbound   |
 | intra-layer | `technology.systemsoftware.alembic`                                   | `depends-on` | inbound   |
 | intra-layer | `technology.systemsoftware.python`                                    | `depends-on` | outbound  |
 
@@ -887,7 +1116,7 @@ Python ORM and SQL toolkit (v2.0+) used for all SQLite persistence — models, r
 
 **Type**: `systemsoftware`
 
-Embedded database engine for local.db, operations.db, reference.db and the reference cache, with sqlite-vec for vectors.
+Embedded database engine for local.db, operations.db and the reference proxy's cache (reference.db is configured but nothing opens it). No vector extension: embeddings are BLOB columns searched by brute-force cosine in numpy. In the desktop app, the SQLite built into the bundled CPython.
 
 #### Attributes
 
@@ -901,6 +1130,29 @@ Embedded database engine for local.db, operations.db, reference.db and the refer
 | ----------- | --------------------------------------------------- | ----------- | --------- |
 | inter-layer | `motivation.constraint.sqlite-only-persistence`     | `satisfies` | outbound  |
 | inter-layer | `application.applicationcomponent.database-manager` | `serves`    | outbound  |
+
+### System WebView {#system-webview}
+
+**ID**: `technology.systemsoftware.system-web-view`
+
+**Type**: `systemsoftware`
+
+The platform webview Tauri renders into: WKWebView on macOS. It loads a bundled splash page, then the UI the local server serves at http://127.0.0.1:&lt;port&gt;/.
+
+#### Attributes
+
+| Name         | Value      |
+| ------------ | ---------- |
+| softwareType | middleware |
+
+#### Relationships
+
+| Type        | Related Element                                       | Predicate    | Direction |
+| ----------- | ----------------------------------------------------- | ------------ | --------- |
+| inter-layer | `motivation.constraint.mac-os-on-apple-silicon-first` | `satisfies`  | outbound  |
+| inter-layer | `application.applicationcomponent.desktop-shell`      | `serves`     | outbound  |
+| intra-layer | `technology.node.local-workstation`                   | `composes`   | inbound   |
+| intra-layer | `technology.systemsoftware.tauri`                     | `depends-on` | inbound   |
 
 ### Tailwind CSS {#tailwind-css}
 
@@ -1010,6 +1262,30 @@ TanStack Table (formerly React Table) used for building data-intensive tables wi
 | ----------- | -------------------------- | ------------ | --------- |
 | inter-layer | `ux.view.individuals-view` | `depends-on` | inbound   |
 
+### Tauri {#tauri}
+
+**ID**: `technology.systemsoftware.tauri`
+
+**Type**: `systemsoftware`
+
+Tauri v2 desktop framework (Rust): owns the app window and its system webview, the bundle, and code signing of the shell. The shell built on it starts and supervises the local server.
+
+#### Attributes
+
+| Name         | Value      |
+| ------------ | ---------- |
+| softwareType | middleware |
+
+#### Relationships
+
+| Type        | Related Element                                            | Predicate    | Direction |
+| ----------- | ---------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `motivation.constraint.mac-os-on-apple-silicon-first`      | `satisfies`  | outbound  |
+| inter-layer | `application.applicationcomponent.desktop-shell`           | `serves`     | outbound  |
+| intra-layer | `technology.node.local-workstation`                        | `composes`   | inbound   |
+| intra-layer | `technology.systemsoftware.system-web-view`                | `depends-on` | outbound  |
+| intra-layer | `technology.technologyservice.desktop-application-runtime` | `realizes`   | outbound  |
+
 ### trafilatura {#trafilatura}
 
 **ID**: `technology.systemsoftware.trafilatura`
@@ -1049,6 +1325,8 @@ ASGI server that serves the FastAPI application. Configured with standard extras
 | Type        | Related Element                                             | Predicate    | Direction |
 | ----------- | ----------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `motivation.constraint.loopback-only-deployment`            | `satisfies`  | outbound  |
+| inter-layer | `application.applicationcomponent.local-server`             | `serves`     | outbound  |
+| intra-layer | `technology.artifact.runtime-site-packages`                 | `realizes`   | inbound   |
 | intra-layer | `technology.systemsoftware.fast-api`                        | `depends-on` | outbound  |
 | intra-layer | `technology.technologyinterface.local-server-loopback-port` | `provides`   | outbound  |
 
@@ -1164,10 +1442,11 @@ The server's listening endpoint: 127.0.0.1 and ::1 (IPV6_V6ONLY) on one port, bo
 
 #### Relationships
 
-| Type        | Related Element                     | Predicate  | Direction |
-| ----------- | ----------------------------------- | ---------- | --------- |
-| intra-layer | `technology.node.local-workstation` | `composes` | inbound   |
-| intra-layer | `technology.systemsoftware.uvicorn` | `provides` | inbound   |
+| Type        | Related Element                                            | Predicate     | Direction |
+| ----------- | ---------------------------------------------------------- | ------------- | --------- |
+| intra-layer | `technology.node.local-workstation`                        | `composes`    | inbound   |
+| intra-layer | `technology.systemsoftware.uvicorn`                        | `provides`    | inbound   |
+| intra-layer | `technology.technologyservice.desktop-application-runtime` | `assigned-to` | outbound  |
 
 ### Build Desktop Payload {#build-desktop-payload}
 
@@ -1191,16 +1470,48 @@ app/build_payload.sh: unpacks the pinned python-build-standalone interpreter (di
 
 **Type**: `technologyprocess`
 
-app/build_release.sh: builds the payload, ad-hoc signs every Mach-O file in it, runs tauri build --bundles app,dmg (which signs the app over them), verifies codesign --deep --strict and checks the size budget (DMG 600 MiB, app 1.6 GiB).
+app/build_release.sh: builds the payload, ad-hoc signs every Mach-O file in it, runs tauri build --bundles app,dmg (which signs the app over them), verifies codesign --deep --strict and checks the size budget (DMG 600 MiB, app 1638 MiB). Developer ID signing and notarization are not built.
 
 #### Relationships
 
 | Type        | Related Element                                              | Predicate   | Direction |
 | ----------- | ------------------------------------------------------------ | ----------- | --------- |
 | inter-layer | `motivation.requirement.desktop-app-bundles-its-own-runtime` | `satisfies` | outbound  |
+| inter-layer | `motivation.requirement.desktop-size-and-start-up-budget`    | `satisfies` | outbound  |
 | intra-layer | `technology.artifact.desktop-app-bundle`                     | `accesses`  | outbound  |
 | intra-layer | `technology.artifact.desktop-runtime-payload`                | `accesses`  | outbound  |
+| intra-layer | `technology.artifact.desktop-shell-binary`                   | `accesses`  | outbound  |
+| intra-layer | `technology.technologyservice.desktop-application-runtime`   | `realizes`  | outbound  |
+
+### Desktop Application Runtime {#desktop-application-runtime}
+
+**ID**: `technology.technologyservice.desktop-application-runtime`
+
+**Type**: `technologyservice`
+
+What the installed app offers the workstation: one process tree (the Tauri shell and the local server it supervises) that runs Context Studio with no ./dev.sh, no Vite dev server and no system Python.
+
+#### Attributes
+
+| Name        | Value   |
+| ----------- | ------- |
+| serviceType | compute |
+
+#### Relationships
+
+| Type        | Related Element                                             | Predicate     | Direction |
+| ----------- | ----------------------------------------------------------- | ------------- | --------- |
+| inter-layer | `motivation.goal.packaged-desktop-application`              | `realizes`    | outbound  |
+| inter-layer | `product.softwarecapability.desktop-application-packaging`  | `realizes`    | outbound  |
+| inter-layer | `motivation.requirement.desktop-size-and-start-up-budget`   | `satisfies`   | outbound  |
+| inter-layer | `application.applicationcomponent.desktop-shell`            | `serves`      | outbound  |
+| inter-layer | `application.applicationcomponent.local-server`             | `serves`      | outbound  |
+| intra-layer | `technology.systemsoftware.python`                          | `realizes`    | inbound   |
+| intra-layer | `technology.systemsoftware.tauri`                           | `realizes`    | inbound   |
+| intra-layer | `technology.technologyinterface.local-server-loopback-port` | `assigned-to` | inbound   |
+| intra-layer | `technology.technologyprocess.build-desktop-release`        | `realizes`    | inbound   |
+| intra-layer | `technology.node.local-workstation`                         | `serves`      | outbound  |
 
 ---
 
-Generated: 2026-12-02T11:08:46.032Z | Model Version: 0.1.0
+Generated: 2026-12-02T11:35:46.082Z | Model Version: 0.1.0

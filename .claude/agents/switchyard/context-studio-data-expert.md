@@ -15,7 +15,7 @@ Two Alembic-managed databases, two unmanaged reference databases:
 | `local.db` | `local-server/local.db` | Alembic (`versions/`) |
 | `operations.db` | `local-server/operations.db` | Alembic (`operations/versions/`) |
 | `reference_api_cache.db` | `local-server/reference_api_cache.db` | None — drop and rebuild |
-| `reference.db` | `local-server/reference.db` | None — drop and rebuild |
+| `reference.db` | `local-server/reference.db` | None — drop and rebuild. Configured but never opened by the server; only `scripts/import_reference_data.py` creates it |
 
 **Never run migrations on reference databases.** They have no Alembic history.
 
@@ -98,9 +98,9 @@ class SQLiteOntologyRepository:
 5. Run integration tests to confirm: `pytest tests/integration/`
 6. If rolling back: `downgrade -1`, then fix the model and regenerate
 
-## SQLiteVector
+## Embeddings
 
-Embedding columns use the `SQLiteVector` extension. The `embedding` column stores dense float vectors. When adding embedding support to a new entity type, follow the pattern in the existing `OntologyEntity` model for the `embedding` and `is_indexed` columns.
+Embedding columns are float32 BLOBs; no SQLite extension is loaded and search is brute-force cosine in numpy (`schema_vector_index.py`, `individual_vector_index.py`). When adding embedding support to a new entity type, follow the pattern in the existing `OntologyEntity` model for the `embedding` and `is_indexed` columns.
 
 ## Antipatterns
 
