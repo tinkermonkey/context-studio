@@ -2894,7 +2894,7 @@ scripts/check_domain_imports.py: fails when domain/ imports infrastructure, impo
 
 **Type**: `applicationfunction`
 
-Application function that generates vector embeddings for ontology entities using the SentenceTransformer adapter — stored in local.db via SQLiteVector
+Application function that generates vector embeddings for ontology entities using the SentenceTransformer adapter — stored as float32 BLOBs in local.db
 
 #### Relationships
 

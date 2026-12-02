@@ -5,7 +5,7 @@ application.applicationfunction.embedding-generation:
   type: applicationfunction
   layer_id: application
   name: Embedding Generation
-  description: Application function that generates vector embeddings for ontology entities using the SentenceTransformer adapter — stored in local.db via SQLiteVector
+  description: Application function that generates vector embeddings for ontology entities using the SentenceTransformer adapter — stored as float32 BLOBs in local.db
   source_reference:
     provenance: extracted
     locations:

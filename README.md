@@ -134,7 +134,7 @@ URL sources (Data › Sources, and the MCP source tools) are fetched by the serv
 
 ## Desktop app
 
-`app/` packages the server and the UI as a macOS app for Apple silicon. `app/build_release.sh` builds the app and a DMG. The installed app keeps `config.json`, the databases and `runtime.json` (the port and MCP URL, for MCP clients) in its own app-data folder, and a debug build uses a different one, so a dev run never touches the installed app's workspace and both can run at once. `./dev.sh` and the QA instances use `local-server/` and their own copies, not these. [app/README.md](app/README.md) has the dev run, the payload, signing, the folders, and the measured size and start-up times.
+`app/` packages the server and the UI as a macOS app for Apple silicon. `app/build_release.sh` builds the app and a DMG. The installed app keeps its workspace in its own app-data folder, and a debug build uses a different one, so a dev run never touches the installed app's workspace. [app/README.md](app/README.md) has the dev run, the payload, signing, the folders, and the measured size and start-up times.
 
 ## Status
 
