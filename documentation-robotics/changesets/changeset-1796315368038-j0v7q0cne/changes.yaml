@@ -13,6 +13,11 @@
       created_at: 2026-12-03T16:30:02.962Z
       updated_at: 2026-12-03T16:30:02.962Z
       version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/mapping/services.py
+          symbol: MappingService.choices
   timestamp: 2026-12-03T16:30:02.970Z
   sequenceNumber: 0
 - type: add
@@ -36,6 +41,11 @@
       created_at: 2026-12-03T16:30:02.962Z
       updated_at: 2026-12-03T16:30:02.962Z
       version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/mapping_routes.py
+          symbol: get_mapping_choices
   timestamp: 2026-12-03T16:30:02.970Z
   sequenceNumber: 1
 - type: add
@@ -53,6 +63,13 @@
       created_at: 2026-12-03T16:30:02.963Z
       updated_at: 2026-12-03T16:30:02.963Z
       version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/mappings/editor/RuleEditor.tsx
+          symbol: RuleEditor
+        - file: ux/src/components/mappings/editor/ruleFields.ts
+          symbol: RULE_FIELDS
   timestamp: 2026-12-03T16:30:02.970Z
   sequenceNumber: 2
 - type: add
@@ -73,6 +90,11 @@
       created_at: 2026-12-03T16:30:02.963Z
       updated_at: 2026-12-03T16:30:02.963Z
       version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/tests/integration/routes/test_mapping_check_routes.py
+          symbol: test_check_problems_carry_the_fixes_to_propose
   timestamp: 2026-12-03T16:30:02.970Z
   sequenceNumber: 3
 - type: add
@@ -93,6 +115,11 @@
       created_at: 2026-12-03T16:30:02.963Z
       updated_at: 2026-12-03T16:30:02.963Z
       version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/mappings/editor/__tests__/ProposeMappingChangeDrawer.test.tsx
+          symbol: RuleEditor
   timestamp: 2026-12-03T16:30:02.970Z
   sequenceNumber: 4
 - type: add
@@ -113,6 +140,11 @@
       created_at: 2026-12-03T16:30:02.963Z
       updated_at: 2026-12-03T16:30:02.963Z
       version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/e2e/tests/proposals/mapping-propose-change.spec.ts
+          symbol: Propose a mapping rule change
   timestamp: 2026-12-03T16:30:02.970Z
   sequenceNumber: 5
 - type: relationship-add
@@ -180,6 +212,11 @@
       created_at: 2026-12-03T16:30:19.146Z
       updated_at: 2026-12-03T16:30:19.146Z
       version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/mappings/editor/ProposeMappingChangeDrawer.tsx
+          symbol: ProposeMappingChangeDrawer
   timestamp: 2026-12-03T16:30:19.158Z
   sequenceNumber: 10
 - type: add
@@ -199,6 +236,11 @@
       created_at: 2026-12-03T16:30:19.147Z
       updated_at: 2026-12-03T16:30:19.147Z
       version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/mapping/choices.py
+          symbol: MappingChoices
   timestamp: 2026-12-03T16:30:19.158Z
   sequenceNumber: 11
 - type: add
@@ -219,6 +261,11 @@
       created_at: 2026-12-03T16:30:19.147Z
       updated_at: 2026-12-03T16:30:19.147Z
       version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/mappings/index.ts
+          symbol: useMappingChoices
   timestamp: 2026-12-03T16:30:19.158Z
   sequenceNumber: 12
 - type: add
@@ -239,6 +286,11 @@
       created_at: 2026-12-03T16:30:19.147Z
       updated_at: 2026-12-03T16:30:19.147Z
       version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/proposals/useProposalMutations.ts
+          symbol: useAmendChangeProposal
   timestamp: 2026-12-03T16:30:19.158Z
   sequenceNumber: 13
 - type: add
@@ -259,6 +311,11 @@
       created_at: 2026-12-03T16:30:19.147Z
       updated_at: 2026-12-03T16:30:19.147Z
       version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/proposals/useProposalMutations.ts
+          symbol: useCreateChangeProposal
   timestamp: 2026-12-03T16:30:19.158Z
   sequenceNumber: 14
 - type: add
@@ -278,6 +335,11 @@
       created_at: 2026-12-03T16:30:19.147Z
       updated_at: 2026-12-03T16:30:19.147Z
       version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/mappings/editor/ProposeMappingChangeDrawer.tsx
+          symbol: ProposeMappingChangeDrawer
   timestamp: 2026-12-03T16:30:19.158Z
   sequenceNumber: 15
 - type: relationship-add
