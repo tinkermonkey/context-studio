@@ -92,7 +92,7 @@ def test_the_owning_taxonomys_bundle_carries_the_mapping(world, exporter):
 
     bundle = exporter.export(world.dr.id)
 
-    assert bundle["version"] == 2
+    assert bundle["version"] == 3
     (mapping,) = bundle["mappings"]
     assert {k: mapping[k] for k in ("identifier", "title", "description", "target")} == {
         "identifier": "c4",

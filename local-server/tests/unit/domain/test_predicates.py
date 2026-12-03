@@ -6,7 +6,8 @@ Studio's own editors add a missing one, clients (proposals) can't.
 
 import pytest
 
-from domain.ontology.entities import Predicate
+from domain.ontology.entities import PREDICATE_CHARACTERISTICS, Predicate
+from domain.ontology.events import PredicateUpdated
 from domain.ontology.exceptions import DuplicateEntityError, EntityInUseError
 from domain.ontology.services import OntologyService
 from domain.versioning.exceptions import ProposalValidationError
@@ -425,3 +426,84 @@ class TestPredicateProposals:
         with pytest.raises(ProposalValidationError) as excinfo:
             proposals.propose(house["taxonomy"], "Reword", [draft], ProposalSource.MCP)
         assert "another taxonomy" in excinfo.value.errors[0].message
+
+
+class TestPredicateCharacteristics:
+    """#1900: a predicate's inverse and OWL characteristics are its own fields."""
+
+    def test_a_predicate_has_none_by_default(self):
+        predicate = Predicate(id="1", taxonomy_id="t", identifier="part_of")
+
+        assert predicate.inverse is None
+        assert not any(getattr(predicate, name) for name in PREDICATE_CHARACTERISTICS)
+
+    @pytest.mark.parametrize("inverse", ["Has Part", "has part", "2x"])
+    def test_an_inverse_must_be_a_verb(self, inverse):
+        with pytest.raises(ValueError):
+            Predicate(id="1", taxonomy_id="t", identifier="part_of", inverse=inverse)
+
+    def test_a_blank_inverse_is_none(self):
+        assert Predicate(id="1", taxonomy_id="t", identifier="part_of", inverse=" ").inverse is None
+
+    def test_create_and_update_set_and_clear_them(self, ontology, house):
+        created = ontology.create_predicate(
+            house["taxonomy"], "contains", inverse="contained_in", transitive=True
+        )
+        assert (created.inverse, created.transitive, created.symmetric) == (
+            "contained_in",
+            True,
+            False,
+        )
+
+        updated = ontology.update_predicate(created.id, inverse="", functional=True)
+
+        assert (updated.inverse, updated.transitive, updated.functional) == (None, True, True)
+        assert ontology.update_predicate(created.id, transitive=False).transitive is False
+
+    def test_an_update_records_what_changed(self, ontology, house):
+        publisher = ontology._event_publisher
+        ontology.update_predicate(house["part_of"], inverse="has_part", transitive=True)
+
+        event = publisher.get_events_of_type(PredicateUpdated)[-1]
+        assert set(event.changed_fields) == {"inverse", "transitive"}
+        assert event.old_values == {"inverse": None, "transitive": False}
+        assert event.new_values == {"inverse": "has_part", "transitive": True}
+
+    def test_a_proposal_sets_and_clears_them(self, proposals, ontology, house):
+        create = OperationDraft(
+            1,
+            T.CREATE,
+            K.PREDICATE,
+            fields={"identifier": "near", "inverse": "near", "symmetric": True},
+        )
+        update = OperationDraft(
+            2,
+            T.UPDATE,
+            K.PREDICATE,
+            house["part_of"],
+            fields={"inverse": "has_part", "transitive": True, "reflexive": True},
+        )
+        proposal = proposals.propose(
+            house["taxonomy"], "Characterise", [create, update], ProposalSource.MCP
+        )
+        applied = apply_all(proposals, proposal).operations
+        assert [o.status for o in applied] == [OperationStatus.APPLIED] * 2, applied
+
+        near = ontology.get_predicate(applied[0].result_entity_id)
+        assert (near.inverse, near.symmetric) == ("near", True)
+        part_of = ontology.get_predicate(house["part_of"])
+        assert (part_of.inverse, part_of.transitive, part_of.reflexive) == ("has_part", True, True)
+
+        clear = OperationDraft(1, T.UPDATE, K.PREDICATE, house["part_of"], fields={"inverse": None})
+        proposal = proposals.propose(house["taxonomy"], "Clear", [clear], ProposalSource.MCP)
+        assert apply_all(proposals, proposal).operations[0].status is OperationStatus.APPLIED
+        assert ontology.get_predicate(house["part_of"]).inverse is None
+
+    @pytest.mark.parametrize(
+        "fields", [{"inverse": "Has Part"}, {"inverse": 3}, {"transitive": "yes"}]
+    )
+    def test_a_proposal_cant_set_a_bad_value(self, proposals, house, fields):
+        draft = OperationDraft(1, T.UPDATE, K.PREDICATE, house["part_of"], fields=fields)
+        with pytest.raises(ProposalValidationError) as excinfo:
+            proposals.propose(house["taxonomy"], "Bad", [draft], ProposalSource.MCP)
+        assert excinfo.value.errors[0].code == "invalid"

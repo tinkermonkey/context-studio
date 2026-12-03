@@ -23,7 +23,7 @@ layers:
       meaning: 1
       outcome: 4
       principle: 8
-      requirement: 39
+      requirement: 40
       stakeholder: 6
       value: 4
   business:
@@ -335,6 +335,9 @@ changeset_history:
     action: committed
   - name: mapping-rule-replacements
     committed_at: 2026-12-03T16:46:42.768Z
+    action: committed
+  - name: predicate-characteristics
+    committed_at: 2026-12-03T15:08:16.577Z
     action: committed
   - name: propose-rule-changes-from-the-mapping-page
     committed_at: 2026-12-03T17:02:50.331Z

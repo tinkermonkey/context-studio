@@ -241,3 +241,23 @@ def test_taxonomy_predicate_and_type_in_one_transaction_scope(tmp_path):
         assert repo.get_property_definition("type-1").canonical_predicate == "part_of"
     finally:
         engine.dispose()
+
+
+def test_inverse_and_characteristics_persist_and_update(repo, taxonomy):
+    """#1900: a predicate's inverse and OWL characteristics are its own columns."""
+    saved = repo.save_predicate(
+        _predicate("p-1", taxonomy.id, "part_of", inverse="has_part", transitive=True)
+    )
+    assert (saved.inverse, saved.transitive, saved.symmetric) == ("has_part", True, False)
+
+    saved.inverse = None
+    saved.functional = True
+    repo.save_predicate(saved)
+
+    found = repo.get_predicate("p-1")
+    assert (found.inverse, found.transitive, found.functional, found.reflexive) == (
+        None,
+        True,
+        True,
+        False,
+    )

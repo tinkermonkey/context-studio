@@ -427,6 +427,8 @@ class TestRelationships:
             TAXONOMY_ID,
             "serves",
             description="Provides functionality to another element",
+            inverse="served-by",
+            transitive=True,
             external_references=[
                 ExternalReference(
                     source="documentation_robotics",
@@ -449,6 +451,11 @@ class TestRelationships:
         assert not outcome.is_error
         serves = next(p for p in result["items"] if p["identifier"] == "serves")
         assert serves["description"] == "Provides functionality to another element"
+        assert (serves["inverse"], serves["transitive"], serves["symmetric"]) == (
+            "served-by",
+            True,
+            False,
+        )
         assert serves["external_references"][0]["metadata"] == {
             "inverse": "served-by",
             "category": "behavioral",

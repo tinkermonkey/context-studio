@@ -839,6 +839,10 @@ class TestPropertyDefinitionCRUD:
         assert update_response.json()["canonical_predicate"] == "flows-to"
         catalog = client.get(f"/api/taxonomies/{taxonomy['id']}/predicates").json()
         assert [p["identifier"] for p in catalog] == ["flows-to", "navigates-to"]
+        # Each lists its inverse and OWL characteristics (#1900), none by default.
+        assert {(p["inverse"], p["transitive"], p["functional"]) for p in catalog} == {
+            (None, False, False)
+        }
         assert update_response.json()["predicate_id"] == catalog[0]["id"]
         by_ids = client.get("/api/predicates", params={"ids": [catalog[0]["id"], "missing"]})
         assert [p["identifier"] for p in by_ids.json()] == ["flows-to"]
