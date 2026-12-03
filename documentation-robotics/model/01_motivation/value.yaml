@@ -5,9 +5,7 @@ motivation.value.knowledge-reusability:
   type: value
   layer_id: motivation
   name: Knowledge Reusability
-  description: "One reviewed schema serves many datasets and client repos: House
-    generates its code from the CS bundle instead of hand-copying the schema
-    into about seven places, and agents read the same model over MCP."
+  description: "One reviewed schema serves many datasets and client repos: House generates its code from the CS bundle instead of hand-copying the schema into about seven places, and agents read the same model over MCP."
   attributes:
     valueType: strategic
   source_reference:
@@ -25,10 +23,7 @@ motivation.value.reduced-manual-curation-effort:
   type: value
   layer_id: motivation
   name: Reduced Manual Curation Effort
-  description: "Proposals plus tiered review save curation time: the DR manual
-    layer walk took 3h54m for 18 rows; through CS the ux layer took 41 min for
-    108 ops and the api layer about 2 min for 113 ops, and Gate C accepted
-    221/221 ops with no edits."
+  description: "Proposals plus tiered review save curation time: the DR manual layer walk took 3h54m for 18 rows; through CS the ux layer took 41 min for 108 ops and the api layer about 2 min for 113 ops, and Gate C accepted 221/221 ops with no edits."
   attributes:
     valueType: operational
   source_reference:
@@ -46,8 +41,7 @@ motivation.value.reviewer-time-goes-to-judgment-calls:
   type: value
   layer_id: motivation
   name: Reviewer Time Goes to Judgment Calls
-  description: Mechanical changes clear in bulk by threshold, so the reviewer's
-    time goes to the rows that need judgment.
+  description: Mechanical changes clear in bulk by threshold, so the reviewer's time goes to the rows that need judgment.
   attributes:
     valueType: operational
   source_reference:
@@ -65,8 +59,7 @@ motivation.value.every-fact-is-traceable:
   type: value
   layer_id: motivation
   name: Every Fact Is Traceable
-  description: "'Where did this come from?' is answerable for any fact from its
-    page: source, passage, proposal and decision."
+  description: "'Where did this come from?' is answerable for any fact from its page: source, passage, proposal and decision."
   attributes:
     valueType: strategic
   source_reference:

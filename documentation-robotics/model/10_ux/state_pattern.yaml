@@ -5,8 +5,7 @@ ux.statepattern.crud-entity-pattern:
   type: statepattern
   layer_id: ux
   name: CRUD Entity Pattern
-  description: "State pattern for create/read/update/delete operations on ontology
-    entities: idle -> form open -> submitting -> success/error"
+  description: "State pattern for create/read/update/delete operations on ontology entities: idle -> form open -> submitting -> success/error"
   attributes:
     description: Standard CRUD state machine for ontology entity operations
     category: form

@@ -5,9 +5,7 @@ motivation.driver.client-ontologies-refined-by-hand:
   type: driver
   layer_id: motivation
   name: Client Ontologies Refined by Hand
-  description: DR's spec was refined with scripts, JSONL and markdown reports, and
-    House's schema was hand-copied into about seven code locations with visible
-    drift; nothing was reusable across ontologies.
+  description: DR's spec was refined with scripts, JSONL and markdown reports, and House's schema was hand-copied into about seven code locations with visible drift; nothing was reusable across ontologies.
   attributes:
     category: operational
   source_reference:
@@ -25,8 +23,7 @@ motivation.driver.agents-invent-vocabulary:
   type: driver
   layer_id: motivation
   name: Agents Invent Vocabulary
-  description: Without a shared, queryable model, each agent learns the vocabulary
-    from whatever was pasted into its prompt and invents names.
+  description: Without a shared, queryable model, each agent learns the vocabulary from whatever was pasted into its prompt and invents names.
   attributes:
     category: technical
   source_reference:
@@ -44,9 +41,7 @@ motivation.driver.review-is-the-normal-workflow:
   type: driver
   layer_id: motivation
   name: Review Is the Normal Workflow
-  description: "Review is the key workflow for the maintainer: every agent, chat
-    and pipeline change arrives as a proposal, and model-made extraction gold
-    had never been checked by a person."
+  description: "Review is the key workflow for the maintainer: every agent, chat and pipeline change arrives as a proposal, and model-made extraction gold had never been checked by a person."
   attributes:
     category: business
   source_reference:
@@ -64,9 +59,7 @@ motivation.driver.unauthenticated-local-workspace-api:
   type: driver
   layer_id: motivation
   name: Unauthenticated Local Workspace API
-  description: "The REST API has no login: anything that can reach the port can
-    read and change the workspace. Safety rests on loopback binding, request
-    checks, a bearer token for MCP and the human review gate for agent writes."
+  description: "The REST API has no login: anything that can reach the port can read and change the workspace. Safety rests on loopback binding, request checks, a bearer token for MCP and the human review gate for agent writes."
   attributes:
     category: technical
   source_reference:
