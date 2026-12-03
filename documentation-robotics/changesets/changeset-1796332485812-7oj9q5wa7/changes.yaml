@@ -11,12 +11,17 @@
     description: "When the mapping rules that block a delete (or allowed-value removal) belong to a mapping on another taxonomy, each of the server's suggested fixes for such a rule is offered as 'Start a proposal on <taxonomy>': choosing one starts a proposal on the owning taxonomy with that fix (or adds it to that taxonomy's open proposal), its rationale naming the blocked proposal. In the review inspector, the apply-failure state and the propose-delete drawer. The blocked change then shows which proposal must land first and its state; once it lands, the rule no longer names the entity, the refusal clears and the failure says the change can now be applied (#1866). The link is computed, not stored."
     attributes:
       priority: high
-      status: planned
+      status: delivered
     metadata:
       created_at: 2026-12-03T21:15:07.311Z
       updated_at: 2026-12-03T21:15:07.311Z
       version: 1
-  timestamp: 2026-12-03T21:15:07.323Z
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/review/BlockedChangeFixes.tsx
+          symbol: BlockedChangeFixes
+  timestamp: 2026-12-03T21:30:16.535Z
   sequenceNumber: 0
 - type: add
   elementId: application.applicationfunction.fix-on-the-owning-taxonomy
@@ -33,6 +38,15 @@
       created_at: 2026-12-03T21:15:07.311Z
       updated_at: 2026-12-03T21:15:07.311Z
       version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/versioning/proposal_service.py
+          symbol: ProposalService.propose_rule_fixes
+        - file: local-server/domain/versioning/proposal_service.py
+          symbol: ProposalService._fixed_elsewhere
+        - file: local-server/domain/mapping/in_use.py
+          symbol: FixElsewhere
   timestamp: 2026-12-03T21:15:07.323Z
   sequenceNumber: 1
 - type: add
@@ -56,7 +70,20 @@
       created_at: 2026-12-03T21:15:07.311Z
       updated_at: 2026-12-03T21:15:07.311Z
       version: 1
-  timestamp: 2026-12-03T21:15:07.323Z
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/proposals_routes.py
+          symbol: propose_rule_fixes
+    accepted_gaps:
+      - direction: outgoing
+        predicate: composes
+        other_spec_node_id: api.responses
+        reason: Its response (created + the proposal) is modelled by the operation's summary and the get-proposal response it reuses; a separate api.responses element would only restate ChangeProposalResponse.
+        decided_by: agent
+        decided_at: 2026-12-03T21:30:21.143Z
+        changeset: changeset-1796332485812-7oj9q5wa7
+  timestamp: 2026-12-03T21:30:21.146Z
   sequenceNumber: 2
 - type: relationship-add
   elementId: product.feature.fix-rules-on-the-owning-taxonomy::scheduled-for::product.milestone.mapping-fixes-are-guided-not-just-blocked
@@ -202,7 +229,20 @@
       created_at: 2026-12-03T21:15:15.950Z
       updated_at: 2026-12-03T21:15:15.950Z
       version: 1
-  timestamp: 2026-12-03T21:15:15.958Z
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/proposals/useProposalMutations.ts
+          symbol: useProposeRuleFixes
+    accepted_gaps:
+      - direction: incoming
+        predicate: binds-to
+        other_spec_node_id: ux.view
+        reason: Bound by the blocked-change-fixes subview, which three views embed (review page, apply failure, delete drawer); no single view binds it.
+        decided_by: agent
+        decided_at: 2026-12-03T21:30:22.609Z
+        changeset: changeset-1796332485812-7oj9q5wa7
+  timestamp: 2026-12-03T21:30:22.612Z
   sequenceNumber: 14
 - type: add
   elementId: testing.testcasesketch.owning-taxonomy-fix-proposal-is-linked-to-the-blocked-change
@@ -216,13 +256,20 @@
     name: Owning taxonomy fix proposal is linked to the blocked change
     description: "pytest: a delete blocked by a rule of another taxonomy shows fixed_elsewhere once an open proposal there fixes the rule (and no suggested fixes); propose_rule_fixes creates a proposal naming the blocked one, or adds to the open one; once it is applied the use is gone and the delete applies."
     attributes:
-      status: draft
+      status: automated
       implementationFormat: automated
     metadata:
       created_at: 2026-12-03T21:15:15.950Z
       updated_at: 2026-12-03T21:15:15.950Z
       version: 1
-  timestamp: 2026-12-03T21:15:15.958Z
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/tests/integration/versioning/test_mapping_in_use.py
+          symbol: TestFixOnTheOwningTaxonomy
+        - file: local-server/tests/integration/routes/test_mapping_check_routes.py
+          symbol: test_rule_fixes_start_a_proposal_on_the_owner_and_the_blocked_delete_names_it
+  timestamp: 2026-12-03T21:30:16.573Z
   sequenceNumber: 15
 - type: add
   elementId: testing.testcasesketch.rule-of-another-taxonomy-offers-a-proposal-there
@@ -236,13 +283,17 @@
     name: Rule of another taxonomy offers a proposal there
     description: "Vitest: BlockedChangeFixes offers a rule of another taxonomy's fixes as Start a proposal on <taxonomy>, calls propose rule fixes with the blocked proposal, and shows the proposal that must land first with its state when fixed_elsewhere is set."
     attributes:
-      status: draft
+      status: automated
       implementationFormat: automated
     metadata:
       created_at: 2026-12-03T21:15:15.950Z
       updated_at: 2026-12-03T21:15:15.950Z
       version: 1
-  timestamp: 2026-12-03T21:15:15.958Z
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/review/__tests__/BlockedChangeFixes.test.tsx
+  timestamp: 2026-12-03T21:30:16.587Z
   sequenceNumber: 16
 - type: add
   elementId: testing.testcasesketch.start-the-fix-on-the-owning-taxonomy
@@ -256,13 +307,17 @@
     name: Start the fix on the owning taxonomy
     description: "Playwright: a delete blocked by a rule of another taxonomy, start a proposal there from the review, see the blocked delete name it as must land first, apply it, and see the delete apply."
     attributes:
-      status: draft
+      status: automated
       implementationFormat: automated
     metadata:
       created_at: 2026-12-03T21:15:15.950Z
       updated_at: 2026-12-03T21:15:15.950Z
       version: 1
-  timestamp: 2026-12-03T21:15:15.958Z
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/e2e/tests/proposals/start-fix-on-owning-taxonomy.spec.ts
+  timestamp: 2026-12-03T21:30:16.603Z
   sequenceNumber: 17
 - type: relationship-add
   elementId: ux.subview.blocked-change-fixes::binds-to::ux.dataconfig.use-propose-rule-fixes
