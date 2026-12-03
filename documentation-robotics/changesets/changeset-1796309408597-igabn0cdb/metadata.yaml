@@ -1,0 +1,54 @@
+id: changeset-1796309408597-igabn0cdb
+name: proposal-document
+description: |-
+  A versioned `context-studio-proposal` JSON document (version 1), used both to submit a proposal and to export any proposal with its decisions (#1894, PR #1921). It names the taxonomy, the base revision and each operation in bundle vocabulary by identifier (scheme, class, attribute, property, predicate, mapping, mapping_rule), each with its decision, the reviewer's edits, its replacement, rationale, decided_at and decided_by. It is the standard interface meant to replace `dr-reflection-plan/1`, `cs-dr-spec-changes/1` and the DR decisions file once DR moves to it.
+
+  **In scope:**
+  - `business.contract.proposal-document-contract`: the format itself.
+  - `application.applicationfunction.proposal-document-import` (`read_document`, `import_document`, proposing through `ProposalService`) and `application.applicationfunction.proposal-document-export` (`export_document`), in `domain/versioning/proposal_document.py`.
+  - `api.operation.import-proposal-document` (`POST /api/proposals/document`, `?source`, `?dry_run`, 422 `invalid_document`) and `api.operation.get-proposal-document` (`GET /api/proposals/{proposal_id}/document`, 409 when a name can't be given).
+  - `application.applicationcomponent.interchange-chat-tools` gains `submit_proposal_document` and `get_proposal_document`.
+  - The import and export scripts (`scripts/import_proposal_document.py`, `scripts/export_proposal_document.py`).
+  - `product.feature.proposal-document`, scheduled for `product.milestone.context-studio-holds-nothing-dr-specific`.
+  - Tests: `tests/integration/interchange/test_proposal_document.py`.
+
+  **Done when:** a proposal submitted in this format, decided and exported, comes back with every operation's decision, edits and replacement.
+created: 2026-12-03T14:50:08.606Z
+modified: 2026-12-03T14:54:13.916Z
+status: staged
+baseSnapshot: v2:sha256:66546e7fb351d8f9a0295a410c357846e8724ef4459857f085c9178d84dfcbd4
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 40
+  modifications: 1
+  deletions: 0
+lastSequence: 43
+unstaged:
+  - sequence: 17
+    removedAt: 43
+    change:
+      type: relationship-add
+      elementId: application.applicationfunction.proposal-document-import::realizes::application.applicationservice.proposal-service
+      layerName: application
+      after:
+        source: application.applicationfunction.proposal-document-import
+        target: application.applicationservice.proposal-service
+        predicate: realizes
+        layer: application
+        category: structural
+      timestamp: 2026-12-03T14:50:50.940Z
+  - sequence: 18
+    removedAt: 43
+    change:
+      type: relationship-add
+      elementId: application.applicationfunction.proposal-document-export::realizes::application.applicationservice.proposal-service
+      layerName: application
+      after:
+        source: application.applicationfunction.proposal-document-export
+        target: application.applicationservice.proposal-service
+        predicate: realizes
+        layer: application
+        category: structural
+      timestamp: 2026-12-03T14:50:50.940Z
