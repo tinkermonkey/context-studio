@@ -15,6 +15,7 @@ import { useSchemeCounts } from "@/api/hooks/ontology/useContentCounts";
 import { useExportBundle } from "@/api/hooks/interchange";
 import { SMALL_SET_LIMIT } from "@/api/config";
 import { useMappings } from "@/api/hooks/mappings";
+import { TaxonomyPanelEditor } from "@/components/advocates/TaxonomyPanelEditor";
 import type { MappingSummary } from "@/api/services/mappings";
 import { EntityNavigator } from "@/components/entity/EntityNavigator";
 import { EntityLink } from "@/components/entity/EntityLink";
@@ -314,6 +315,7 @@ export function TaxonomyPage({ id }: { id: string }) {
           />
         </Panel>
         <MappingsPanel taxonomyId={id} />
+        <TaxonomyPanelEditor taxonomyId={id} />
       </EntityBody>
       <DrSpecDriftDialog open={driftOpen} onClose={() => setDriftOpen(false)} />
     </EntityPageLayout>

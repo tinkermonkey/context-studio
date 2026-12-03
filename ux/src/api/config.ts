@@ -145,4 +145,9 @@ export const QUERY_KEYS = {
   pipelineBatch: (batchId: string) => ["pipeline-batches", batchId] as const,
   // Chat
   chatStatus: ["chat-status"] as const,
+  // Advocates
+  advocatesRoot: ["advocates"] as const,
+  advocates: (includeRetired: boolean) => ["advocates", "list", includeRetired] as const,
+  advocate: (id: string) => ["advocates", id] as const,
+  panel: (taxonomyId: string) => ["advocates", "panel", taxonomyId] as const,
 } as const;

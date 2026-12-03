@@ -237,6 +237,7 @@ function AppShell() {
                 count: openTotal || undefined,
               },
               { id: "claims", label: "Claims", icon: "check" },
+              { id: "advocates", label: "Advocates", icon: "user" },
               {
                 id: "schema",
                 label: "Schema",

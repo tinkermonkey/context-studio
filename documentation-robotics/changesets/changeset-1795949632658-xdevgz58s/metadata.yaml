@@ -11,17 +11,17 @@ description: |-
 
   **Done when** a person or an MCP agent can ask a taxonomy's panel about a proposal and read every advocate's opinion per operation, in the review surface and over MCP, with stale opinions marked.
 created: 2026-11-29T10:53:52.708Z
-modified: 2026-12-03T23:32:06.855Z
+modified: 2026-12-03T23:30:00.000Z
 status: staged
 baseSnapshot: v2:sha256:7e7fd95259ba93563a1e6dfd6e019205bfe06994e17e3a1adad56a39f041637d
 origin:
   kind: cli
 purpose: plan
 stats:
-  additions: 113
-  modifications: 5
+  additions: 141
+  modifications: 4
   deletions: 0
-lastSequence: 152
+lastSequence: 174
 unstaged:
   - sequence: 17
     removedAt: 22
@@ -545,157 +545,45 @@ unstaged:
           version: 1
       timestamp: 2026-11-29T10:54:52.617Z
     rewritten: true
-  - sequence: 4
-    removedAt: 145
+  - sequence: 21
+    removedAt: 173
     change:
       type: add
-      elementId: application.applicationfunction.advocate-lookup-tools
-      layerName: application
+      elementId: testing.testcoveragetarget.advocates
+      layerName: testing
       after:
-        id: b6063396-399b-4a19-94f6-99bc8a333599
-        path: application.applicationfunction.advocate-lookup-tools
-        spec_node_id: application.applicationfunction
-        type: applicationfunction
-        layer_id: application
-        name: Advocate lookup tools
-        description: "Second iteration (decided 2026-11-29): advocates call taxonomy-scoped read-only lookups (search, get entity, neighbours, relationships) through the ChatModel port, in a storage-free tool loop taken out of ChatService, with a round budget; each call is recorded on the opinion. The first iteration briefs advocates without tools."
-        metadata:
-          created_at: 2026-11-29T10:54:18.392Z
-          updated_at: 2026-11-29T10:54:18.392Z
-          version: 1
-      timestamp: 2026-11-29T11:24:44.665Z
-    rewritten: true
-  - sequence: 3
-    removedAt: 146
-    change:
-      type: add
-      elementId: application.applicationprocess.advocate-review-pipeline
-      layerName: application
-      after:
-        id: ad589605-f150-4fbb-9883-c504c5530406
-        path: application.applicationprocess.advocate-review-pipeline
-        spec_node_id: application.applicationprocess
-        type: applicationprocess
-        layer_id: application
-        name: Advocate Review Pipeline
-        description: "The advocate_review pipeline type (domain/pipelines/advocate_review/): input {proposal_id, advocate_ids?, seqs?, taxonomy_id?}; one item per advocate, defaulting to the taxonomy's panel and the proposal's pending operations. A briefing is built once without an LLM (BriefingBuilder: the taxonomy summary, the proposal, and per operation its change, an evidence pack and the schema neighbourhood). Each advocate gets one JSON call through LLMProvider with no tools (advise(), a function other orchestrators can call), with its persona as the system prompt and the model from its configuration_ref or the run's configuration (default Claude Sonnet 5.5). Malformed answers are dropped with a warning; a failed call records nothing and is named in the run's output; cited names are resolved to taxonomy ids. Opinions are recorded with the run id and the advocate's version and digest, with tokens and timing per advocate in the run's llm_metadata. Taxonomy-scoped lookup tools are a later iteration (advocate-lookup-tools)."
-        metadata:
-          created_at: 2026-11-29T10:54:17.694Z
-          updated_at: 2026-11-29T10:54:17.694Z
-          version: 1
-        source_reference:
-          provenance: extracted
-          locations:
-            - file: local-server/domain/pipelines/advocate_review/orchestrator.py
-              symbol: AdvocateReviewOrchestrator
-      timestamp: 2026-12-03T20:43:53.054Z
-    rewritten: true
-  - sequence: 6
-    removedAt: 147
-    change:
-      type: add
-      elementId: data-model.objectschema.advocate-opinion
-      layerName: data-model
-      after:
-        id: e7db2c1b-5015-4988-9c3b-ff4b4d1c78dc
-        path: data-model.objectschema.advocate-opinion
-        spec_node_id: data-model.objectschema
-        type: objectschema
-        layer_id: data-model
-        name: Advocate Opinion
-        description: "{id, proposal_id, operation_id?, seq?, advocate_id, advocate_version, advocate_digest, run_id, stance (support, oppose, concern, no_view), rationale, cited_ids[], suggested_change?, operation_state, created_at}. operation_id and seq both null = an opinion on the whole proposal. operation_state is the operation's amended_at ('as-proposed' when never amended), or for the whole proposal a digest of each operation it still proposes. (advocate_id, advocate_version) names a kept persona version. Staleness is derived on read, never stored."
+        id: 6cb0a5f2-6349-4de7-9c31-03389de1b833
+        path: testing.testcoveragetarget.advocates
+        spec_node_id: testing.testcoveragetarget
+        type: testcoveragetarget
+        layer_id: testing
+        name: Advocates
+        description: Domain unit tests with fake ports (staleness, digest, panel), the pipeline over a recorded LLM cassette, repository and route tests, MCP tool tests, UI component tests for the review surface.
         attributes:
-          type: object
+          targetType: application-component
         metadata:
-          created_at: 2026-11-29T10:54:21.165Z
-          updated_at: 2026-11-29T10:54:21.165Z
-          version: 1
-        source_reference:
-          provenance: extracted
-          locations:
-            - file: local-server/domain/advocacy/opinions.py
-              symbol: AdvocateOpinion
-      timestamp: 2026-12-03T19:22:04.722Z
-    rewritten: true
-  - sequence: 9
-    removedAt: 148
-    change:
-      type: add
-      elementId: data-store.collection.advocate-opinions
-      layerName: data-store
-      after:
-        id: d953cc08-c9ee-494b-b64e-447486a80fe7
-        path: data-store.collection.advocate-opinions
-        spec_node_id: data-store.collection
-        type: collection
-        layer_id: data-store
-        name: advocate_opinions
-        description: "Opinions per proposal, operation and advocate (local.db): rows go with their proposal or operation; (advocate_id, advocate_version) references advocate_versions; a check keeps operation_id and seq both set or both null, and stance in its four values. Indexed by proposal, operation and advocate."
-        metadata:
-          created_at: 2026-11-29T10:54:23.404Z
-          updated_at: 2026-11-29T10:54:23.404Z
+          created_at: 2026-11-29T10:54:56.463Z
+          updated_at: 2026-11-29T10:54:56.463Z
           version: 1
         source_reference:
           provenance: manual
           locations:
-            - file: local-server/adapters/persistence/sqlite/models.py
-              symbol: AdvocateOpinionRecord
-      timestamp: 2026-12-03T19:22:04.777Z
+            - file: local-server/tests/unit/domain/advocacy/test_advocate_service.py
+            - file: local-server/tests/integration/test_advocate_repository.py
+            - file: local-server/tests/unit/domain/advocacy/test_opinion_service.py
+            - file: local-server/tests/integration/test_advocate_opinions.py
+      timestamp: 2026-11-29T10:54:56.500Z
     rewritten: true
-  - sequence: 19
-    removedAt: 150
-    change:
-      type: add
-      elementId: api.operation.list-proposal-opinions
-      layerName: api
-      after:
-        id: 35f2304e-8411-40b8-b87d-c31907881048
-        path: api.operation.list-proposal-opinions
-        spec_node_id: api.operation
-        type: operation
-        layer_id: api
-        name: List proposal opinions
-        description: "GET /api/proposals/{proposal_id}/opinions: the opinions on the whole proposal and on each operation by seq, oldest first, each with the advocate's current name and whether it is stale and why (operation amended or withdrawn, proposal changed, advocate edited); with seq, one operation's. 404 for no such proposal or operation."
-        attributes:
-          operationId: listProposalOpinions
-          summary: List a proposal's opinions
-          tags: advocates
-          http_method: GET
-          http_path: /api/proposals/{proposal_id}/opinions
-        metadata:
-          created_at: 2026-11-29T10:54:54.883Z
-          updated_at: 2026-11-29T10:54:54.883Z
-          version: 1
-        source_reference:
-          provenance: manual
-          locations:
-            - file: local-server/adapters/web/advocate_routes.py
-              symbol: list_proposal_opinions
-      timestamp: 2026-12-03T22:06:39.861Z
-    rewritten: true
-  - sequence: 38
-    removedAt: 151
+  - sequence: 172
+    removedAt: 174
     change:
       type: relationship-add
-      elementId: application.applicationservice.chat-model::serves::application.applicationfunction.advocate-lookup-tools
-      layerName: application
+      elementId: ux.view.retire-advocate-dialog::binds-to::ux.dataconfig.use-retire-advocate
+      layerName: ux
       after:
-        source: application.applicationservice.chat-model
-        target: application.applicationfunction.advocate-lookup-tools
-        predicate: serves
-        layer: application
+        source: ux.view.retire-advocate-dialog
+        target: ux.dataconfig.use-retire-advocate
+        predicate: binds-to
+        layer: ux
         category: structural
-      timestamp: 2026-11-29T10:55:33.767Z
-  - sequence: 144
-    removedAt: 151
-    change:
-      type: relationship-add
-      elementId: application.applicationfunction.advocate-lookup-tools::depends-on::application.applicationfunction.tool-loop
-      layerName: application
-      after:
-        source: application.applicationfunction.advocate-lookup-tools
-        target: application.applicationfunction.tool-loop
-        predicate: depends-on
-        layer: application
-        category: structural
-      timestamp: 2026-12-03T23:28:09.804Z
+      timestamp: 2026-12-03T22:51:20.266Z
