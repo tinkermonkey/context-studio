@@ -1,0 +1,107 @@
+- type: add
+  elementId: ux.subview.attribute-removals
+  layerName: ux
+  after:
+    id: 699c65c9-05ea-47b5-a4ed-1ec9fb8e4012
+    path: ux.subview.attribute-removals
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: AttributeRemovals
+    description: "The attributes of a class or relationship type, each with Remove and, when it allows two or more values, a remove per value (#1949). As Delete on a class (#1870): when a mapping rule names the attribute, the removal opens the Propose delete drawer (the rules it would break, wi..."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/ontology/AttributeRemovals.tsx
+          symbol: AttributeRemovals
+    metadata:
+      created_at: 2026-12-03T21:10:58.164Z
+      updated_at: 2026-12-03T21:10:58.164Z
+      version: 1
+  timestamp: 2026-12-03T21:10:59.198Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-0
+- type: add
+  elementId: ux.dataconfig.use-delete-attribute-definition
+  layerName: ux
+  after:
+    id: f87f2eb2-b340-47e5-9fc4-bee976ffcf9a
+    path: ux.dataconfig.use-delete-attribute-definition
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useDeleteAttributeDefinition
+    attributes:
+      source: api
+      target: DELETE /api/attribute-definitions/{id}
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/ontology/useClasses.ts
+          symbol: useDeleteAttributeDefinition
+    metadata:
+      created_at: 2026-12-03T21:11:23.927Z
+      updated_at: 2026-12-03T21:11:23.927Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:decide-card-0
+  timestamp: 2026-12-03T21:11:25.027Z
+  sequenceNumber: 1
+- type: add
+  elementId: ux.dataconfig.use-update-attribute-definition
+  layerName: ux
+  after:
+    id: 4628134c-f541-49be-9c5c-6df1a4a48e38
+    path: ux.dataconfig.use-update-attribute-definition
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useUpdateAttributeDefinition
+    attributes:
+      source: api
+      target: PUT /api/attribute-definitions/{id}
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/ontology/useClasses.ts
+          symbol: useUpdateAttributeDefinition
+    metadata:
+      created_at: 2026-12-03T21:11:23.927Z
+      updated_at: 2026-12-03T21:11:23.927Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:decide-card-1
+  timestamp: 2026-12-03T21:11:25.027Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: ux.view.class-drawer::composes::ux.subview.attribute-removals
+  layerName: ux
+  after:
+    source: ux.view.class-drawer
+    target: ux.subview.attribute-removals
+    predicate: composes
+    layer: ux
+    category: structural
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+  timestamp: 2026-12-03T21:11:25.027Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: ux.view.property-drawer::composes::ux.subview.attribute-removals
+  layerName: ux
+  after:
+    source: ux.view.property-drawer
+    target: ux.subview.attribute-removals
+    predicate: composes
+    layer: ux
+    category: structural
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+  timestamp: 2026-12-03T21:11:25.027Z
+  sequenceNumber: 4

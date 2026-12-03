@@ -16,6 +16,11 @@
       created_at: 2026-12-03T20:54:00.690Z
       updated_at: 2026-12-03T20:54:00.690Z
       version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/ontology/AttributeRemovals.tsx
+          symbol: AttributeRemovals
   timestamp: 2026-12-03T20:54:00.714Z
   sequenceNumber: 0
 - type: add
@@ -35,6 +40,11 @@
       created_at: 2026-12-03T20:54:00.690Z
       updated_at: 2026-12-03T20:54:00.690Z
       version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/ontology/AttributeRemovals.tsx
+          symbol: AttributeRemovals
   timestamp: 2026-12-03T20:54:00.714Z
   sequenceNumber: 1
 - type: add
@@ -55,6 +65,11 @@
       created_at: 2026-12-03T20:54:00.690Z
       updated_at: 2026-12-03T20:54:00.690Z
       version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/ontology/useClasses.ts
+          symbol: useDeleteAttributeDefinition
   timestamp: 2026-12-03T20:54:00.714Z
   sequenceNumber: 2
 - type: add
@@ -75,6 +90,11 @@
       created_at: 2026-12-03T20:54:00.690Z
       updated_at: 2026-12-03T20:54:00.690Z
       version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/ontology/useClasses.ts
+          symbol: useUpdateAttributeDefinition
   timestamp: 2026-12-03T20:54:00.714Z
   sequenceNumber: 3
 - type: relationship-add
@@ -178,12 +198,19 @@
     name: Attribute removal lists the rules it would break
     description: "Vitest: removing an attribute or an allowed value a mapping rule names opens the Propose delete drawer with the dry run of an attribute delete or update at seq 1 and its rule fixes; a chosen fix goes into the proposal; an attribute no rule names is removed directly after a confirm."
     attributes:
-      status: draft
+      status: automated
     metadata:
       created_at: 2026-12-03T20:54:07.188Z
       updated_at: 2026-12-03T20:54:07.188Z
       version: 1
-  timestamp: 2026-12-03T20:54:07.194Z
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/ontology/__tests__/AttributeRemovals.test.tsx
+          symbol: proposes deleting an attribute a rule names, with the rules it would break
+        - file: ux/src/components/ontology/__tests__/ClassDrawer.delete.test.tsx
+          symbol: lists its attributes, and removing one a rule names proposes it (#1949)
+  timestamp: 2026-12-03T21:11:40.086Z
   sequenceNumber: 12
 - type: add
   elementId: testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value
@@ -197,12 +224,18 @@
     name: Fix a rule before removing an allowed value
     description: "E2E: removing an allowed value a mapping rule's guard tests, from the class drawer, opens the Propose delete drawer; picking a fix and proposing creates one proposal with the value removal and the fix."
     attributes:
-      status: draft
+      status: automated
     metadata:
       created_at: 2026-12-03T20:54:07.188Z
       updated_at: 2026-12-03T20:54:07.188Z
       version: 1
-  timestamp: 2026-12-03T20:54:07.194Z
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/ontology/__tests__/AttributeRemovals.test.tsx
+          symbol: proposes removing a value a rule tests, with its fix, in one proposal
+        - file: ux/e2e/tests/proposals/propose-attribute-removal-with-rule-fixes.spec.ts
+  timestamp: 2026-12-03T21:11:40.103Z
   sequenceNumber: 13
 - type: relationship-add
   elementId: testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break::tests::ux.subview.attribute-removals
