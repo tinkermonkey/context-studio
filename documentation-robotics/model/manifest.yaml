@@ -317,6 +317,9 @@ changeset_history:
   - name: reopen-contradicted-security-gaps
     committed_at: 2026-12-03T14:56:12.356Z
     action: committed
+  - name: 1844 bundle dry runs validate a new taxonomy
+    committed_at: 2026-12-03T14:58:18.989Z
+    action: committed
   - name: verdict-form-configured-categories
     committed_at: 2026-12-03T16:01:39.776Z
     action: committed

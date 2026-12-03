@@ -18689,6 +18689,11 @@
   layer: api
   targetLayer: product
   category: structural
+- source: application.applicationservice.bundle-import-service
+  target: application.applicationservice.transaction-scope
+  predicate: depends-on
+  layer: application
+  category: structural
 - source: api.responses.get-claim-categories-responses
   target: api.response.claim-categories-response
   predicate: composes

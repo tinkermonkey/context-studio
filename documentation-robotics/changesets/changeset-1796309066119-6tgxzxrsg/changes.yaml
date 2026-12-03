@@ -1,0 +1,46 @@
+- type: update
+  elementId: application.applicationservice.bundle-import-service
+  layerName: application
+  before:
+    id: d2b3f921-1b9e-45f8-89ad-64aa6f72fd81
+    path: application.applicationservice.bundle-import-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Bundle Import Service
+    description: Plans a Context Studio bundle (v2, with its mappings) against the workspace and proposes it as one change proposal; a re-import proposes only what changed.
+    attributes: &a1
+      serviceType: synchronous
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/bundle_import.py
+          symbol: BundleImportService
+    metadata: &a3
+      created_at: 2026-11-19T14:52:22.373Z
+      updated_at: 2026-11-19T14:52:22.373Z
+      version: 1
+  after:
+    id: d2b3f921-1b9e-45f8-89ad-64aa6f72fd81
+    path: application.applicationservice.bundle-import-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Bundle Import Service
+    description: Plans a Context Studio bundle (v2, with its mappings) against the workspace and proposes it as one change proposal; a re-import proposes only what changed. A dry run validates the whole import, a new taxonomy included, and writes nothing.
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-03T14:44:30.089Z
+  sequenceNumber: 0
+- type: relationship-add
+  elementId: application.applicationservice.bundle-import-service::depends-on::application.applicationservice.transaction-scope
+  layerName: application
+  after:
+    source: application.applicationservice.bundle-import-service
+    target: application.applicationservice.transaction-scope
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T14:44:33.439Z
+  sequenceNumber: 1
