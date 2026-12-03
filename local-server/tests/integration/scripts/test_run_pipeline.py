@@ -62,6 +62,7 @@ def test_every_pipeline_type_is_covered():
     assert (PipelineType.SCHEMA_RELATIONSHIP_REFLECTION, "default") in EVERY_IMPLEMENTATION
     assert (PipelineType.CLAIM_TRIAGE, "default") in EVERY_IMPLEMENTATION
     assert (PipelineType.NOTES_TO_CLAIMS, "default") in EVERY_IMPLEMENTATION
+    assert (PipelineType.ADVOCATE_REVIEW, "default") in EVERY_IMPLEMENTATION
 
 
 @pytest.mark.parametrize(

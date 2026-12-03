@@ -1,0 +1,120 @@
+- type: add
+  elementId: data-store.collection.advocate-review-run
+  layerName: data-store
+  after:
+    id: 87163e8d-57df-4311-bea4-b76dcfb0b46e
+    path: data-store.collection.advocate-review-run
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: AdvocateReviewRun
+    description: Advocate review runs (advocates' opinions on a proposal, recorded as opinions).
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: AdvocateReviewRun
+    metadata:
+      created_at: 2026-12-03T20:43:05.755Z
+      updated_at: 2026-12-03T20:43:05.755Z
+      version: 1
+  timestamp: 2026-12-03T20:43:07.011Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-1
+- type: add
+  elementId: application.applicationprocess.advocate-review-orchestrator
+  layerName: application
+  after:
+    id: aeb538df-1218-4bc1-ac44-11621bbda9a9
+    path: application.applicationprocess.advocate-review-orchestrator
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: AdvocateReviewOrchestrator
+    description: Asks each advocate for its opinions on a proposal and records them.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/advocate_review/orchestrator.py
+          symbol: AdvocateReviewOrchestrator
+    metadata:
+      created_at: 2026-12-03T20:43:05.755Z
+      updated_at: 2026-12-03T20:43:05.755Z
+      version: 1
+  timestamp: 2026-12-03T20:43:07.011Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:decide-card-0
+- type: relationship-add
+  elementId: application.applicationprocess.advocate-review-orchestrator::depends-on::application.applicationfunction.claim-ref-resolution
+  layerName: application
+  after:
+    source: application.applicationprocess.advocate-review-orchestrator
+    target: application.applicationfunction.claim-ref-resolution
+    predicate: depends-on
+    layer: application
+    category: structural
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+  timestamp: 2026-12-03T20:43:40.163Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: application.applicationprocess.advocate-review-orchestrator::depends-on::application.applicationfunction.evidence-pack-building
+  layerName: application
+  after:
+    source: application.applicationprocess.advocate-review-orchestrator
+    target: application.applicationfunction.evidence-pack-building
+    predicate: depends-on
+    layer: application
+    category: structural
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+  timestamp: 2026-12-03T20:43:40.163Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: application.applicationservice.llmprovider::serves::application.applicationprocess.advocate-review-orchestrator
+  layerName: application
+  after:
+    source: application.applicationservice.llmprovider
+    target: application.applicationprocess.advocate-review-orchestrator
+    predicate: serves
+    layer: application
+    category: structural
+  origin:
+    by: agent
+    suggestedBy: edge:IMPORTS
+  timestamp: 2026-12-03T20:43:40.163Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: application.applicationservice.ontology-repository::serves::application.applicationprocess.advocate-review-orchestrator
+  layerName: application
+  after:
+    source: application.applicationservice.ontology-repository
+    target: application.applicationprocess.advocate-review-orchestrator
+    predicate: serves
+    layer: application
+    category: structural
+  origin:
+    by: agent
+    suggestedBy: edge:IMPORTS
+  timestamp: 2026-12-03T20:43:40.163Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: application.applicationservice.pipeline-run-status-writer::serves::application.applicationprocess.advocate-review-orchestrator
+  layerName: application
+  after:
+    source: application.applicationservice.pipeline-run-status-writer
+    target: application.applicationprocess.advocate-review-orchestrator
+    predicate: serves
+    layer: application
+    category: structural
+  origin:
+    by: agent
+    suggestedBy: edge:IMPORTS
+  timestamp: 2026-12-03T20:43:40.163Z
+  sequenceNumber: 6

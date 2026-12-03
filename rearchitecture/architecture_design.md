@@ -256,6 +256,8 @@ The system decomposes into the bounded contexts below. Each context owns its dom
 
 An opinion records the state of what it was given on: its operation's `amended_at`, or for an opinion on the whole proposal a digest of every operation it still proposes. Staleness is worked out on read, never stored (#1778): an opinion is stale once its operation is amended or withdrawn, the proposal's operations change, or its advocate is edited. Stale opinions are kept. Recording an opinion writes no decision and changes no operation.
 
+Opinions come from the `advocate_review` pipeline (#1779, `domain/pipelines/advocate_review/`). It builds one briefing per run without an LLM: the taxonomy summary, the proposal, and per operation its change, an evidence pack and the schema neighbourhood. It then asks each advocate on the panel (or those named) in one JSON call with no tools, with the persona as the system prompt and the model from the advocate's `configuration_ref` or the run's configuration. A malformed answer is dropped with a warning. A failed call records nothing and is named in the run's output. Opinions carry the run id and the advocate's version. `advise()` is a plain function other pipelines can call.
+
 **Domain Entities:**
 - `Advocate` — name (unique), constituent, perspective (markdown), optional `configuration_ref`, version, digest (computed), `retired_at`
 - `AdvocateVersion` — one kept version of an advocate's persona, with its digest
