@@ -271,6 +271,9 @@ describe("AttributeRemovals", () => {
     expect(await screen.findByTestId("propose-delete-summary")).toHaveTextContent(
       "No mapping rule tests what it removes: the proposal arrives unblocked.",
     );
+    expect(screen.getByTestId("propose-delete-callout")).toHaveTextContent(
+      "Mapping rules name this attribute, but none breaks if the removal goes ahead.",
+    );
   });
 
   it("waits for the rule lookup before removing anything", async () => {

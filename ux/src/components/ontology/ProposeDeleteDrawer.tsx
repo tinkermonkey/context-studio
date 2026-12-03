@@ -169,10 +169,18 @@ function ProposeDeleteForm({ target, onClose }: { target: DeleteTarget; onClose:
 
   return (
     <div className="stack-lg" data-testid="propose-delete-form">
-      <FormCallout variant="warn" icon="alert" data-testid="propose-delete-callout">
-        {words.intro} Pick a fix for each rule to add it to the proposal, applied ahead of the{" "}
-        {words.change}; a rule left unfixed blocks the {words.change} until it is fixed in review.
-      </FormCallout>
+      {deleteOperation && uses.length === 0 ? (
+        // Rules name the attribute, but none tests the value removed
+        <FormCallout variant="info" icon="info" data-testid="propose-delete-callout">
+          Mapping rules name this {KIND_LABELS[target.kind]}, but none breaks if the {words.change}{" "}
+          goes ahead. It goes in as a proposal, to apply in review.
+        </FormCallout>
+      ) : (
+        <FormCallout variant="warn" icon="alert" data-testid="propose-delete-callout">
+          {words.intro} Pick a fix for each rule to add it to the proposal, applied ahead of the{" "}
+          {words.change}; a rule left unfixed blocks the {words.change} until it is fixed in review.
+        </FormCallout>
+      )}
       {preview.isPending && (
         <p className="propose-delete__note" data-testid="propose-delete-loading">
           Finding the rules and their fixes…
