@@ -157,6 +157,10 @@ class FakeOntologyRepository:
         if predicate.id in self._predicates:
             predicate.version = self._predicates[predicate.id].version + 1
         self._predicates[predicate.id] = predicate
+        # A renamed predicate's types read the new verb, as through SQLite's join
+        for prop in self._property_definitions.values():
+            if prop.predicate_id == predicate.id:
+                prop.canonical_predicate = predicate.identifier
         return predicate
 
     def delete_predicate(self, predicate_id: str) -> bool:

@@ -77,6 +77,7 @@ from domain.ontology.value_objects import (
     DataType,
     SourceRevision,
     normalize_distinguish_from,
+    validate_identifier,
     validate_predicate_identifier,
 )
 from domain.versioning.approval_policy import auto_apply_ids
@@ -210,7 +211,7 @@ _RELATIONSHIP_EDIT_FIELDS = frozenset({"property_definition_id", "source_id", "t
 _REF_PREFIX = "$"
 # A relationship's end fields
 _ENDS = ("source_id", "target_id")
-# Marks a predicate an earlier delete of the proposal retires (see _check_predicate_op)
+# Marks a predicate an earlier delete or rename of the proposal retires (see _check_predicate_op)
 _RETIRED = "<retired>"
 
 # A proposal's title is a short summary; its rationale may run to a few pages.
@@ -405,8 +406,9 @@ OPERATION_FIELDS: dict[OperationKind, OperationFields] = {
             }
         ),
         required=frozenset({"concept_scheme_id", "title"}),
+        # An identifier update renames the class in place (a bundle rename, #1893)
         update=frozenset(
-            {"title", "description", "color", "external_references", "derived"}
+            {"identifier", "title", "description", "color", "external_references", "derived"}
             | CLASS_DEFINITION_FIELDS
         ),
         clearable=frozenset({"description", "color"} | CLASS_DEFINITION_FIELDS),
@@ -470,8 +472,10 @@ OPERATION_FIELDS: dict[OperationKind, OperationFields] = {
             }
         ),
         required=frozenset({"identifier", "title", "datatype"}),
+        # An identifier update renames it in place; its stored values follow
         update=frozenset(
             {
+                "identifier",
                 "title",
                 "description",
                 "datatype",
@@ -484,8 +488,8 @@ OPERATION_FIELDS: dict[OperationKind, OperationFields] = {
         ),
         clearable=frozenset({"description", "allowed_values", "default_value"}),
     ),
-    # A predicate is created in the proposal's taxonomy; its identifier never
-    # changes (a rename is a delete with a replacement and a create).
+    # A predicate is created in the proposal's taxonomy; an identifier update
+    # renames it in place, and the relationship types using it keep it.
     K.PREDICATE: OperationFields(
         create=frozenset(
             {"identifier", "title", "description", "external_references", "inverse"}
@@ -493,7 +497,7 @@ OPERATION_FIELDS: dict[OperationKind, OperationFields] = {
         ),
         required=frozenset({"identifier"}),
         update=frozenset(
-            {"title", "description", "external_references", "inverse"}
+            {"identifier", "title", "description", "external_references", "inverse"}
             | set(PREDICATE_CHARACTERISTICS)
         ),
         clearable=frozenset({"description", "inverse"}),
@@ -1568,6 +1572,17 @@ class ProposalService:
                 probability=probability,
                 alternatives=_alternatives(draft.alternatives),
             )
+            # A rename's identifier is checked as a create's is (a predicate's
+            # with the catalog, in _check_predicate_op)
+            renamed = operation.fields.get("identifier")
+            if op is OperationType.UPDATE and kind in (
+                OperationKind.CLASS,
+                OperationKind.ATTRIBUTE,
+            ):
+                if "identifier" in operation.fields:
+                    if not isinstance(renamed, str):
+                        raise ValueError(f"identifier must be text, not {renamed!r}")
+                    operation.fields["identifier"] = validate_identifier(renamed)
         except (TypeError, ValueError) as exc:
             raise _Invalid("invalid", str(exc)) from exc
 
@@ -1960,8 +1975,9 @@ class ProposalService:
     ) -> None:
         """
         A predicate operation stays in the proposal's taxonomy. A create's
-        identifier is a verb the catalog doesn't have yet (recorded in
-        `planned`); a delete names a replacement while relationship types still
+        identifier, or the new one of an update that renames it, is a verb the
+        catalog doesn't have yet (recorded in `planned`, with a rename's old verb
+        retired); a delete names a replacement while relationship types still
         use the predicate (other than ones earlier operations of the proposal
         delete, by id in `deleted`).
         """
@@ -1993,6 +2009,24 @@ class ProposalService:
                 "invalid",
                 f"Predicate {predicate.identifier!r} is in another taxonomy's catalog",
             )
+        if (
+            operation.op is OperationType.UPDATE
+            and predicate is not None
+            and operation.fields.get("identifier") is not None
+        ):
+            try:
+                identifier = validate_predicate_identifier(operation.fields["identifier"])
+            except ValueError as exc:
+                raise _Invalid("invalid", f"identifier: {exc}") from exc
+            operation.fields["identifier"] = identifier
+            if identifier != predicate.identifier:
+                exists = self._repo.get_predicate_by_identifier(taxonomy_id, identifier) is not None
+                if planned[identifier] != _RETIRED if identifier in planned else exists:
+                    raise _Invalid(
+                        "duplicate", f"The taxonomy already has the predicate {identifier!r}"
+                    )
+                planned[identifier] = predicate.id
+                planned[predicate.identifier] = _RETIRED
         if operation.op is OperationType.DELETE and predicate is not None:
             planned[predicate.identifier] = _RETIRED
             users = [
