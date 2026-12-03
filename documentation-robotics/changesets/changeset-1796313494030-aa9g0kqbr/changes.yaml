@@ -107,11 +107,11 @@
     predicate: depends-on
     layer: application
     category: structural
+  timestamp: 2026-12-03T15:59:38.680Z
+  sequenceNumber: 4
   origin:
     by: agent
     suggestedBy: edge:CALLS
-  timestamp: 2026-12-03T15:59:38.680Z
-  sequenceNumber: 4
 - type: relationship-add
   elementId: application.applicationservice.claim-triage-categories::depends-on::application.applicationservice.pipeline-run-repository
   layerName: application
@@ -121,11 +121,11 @@
     predicate: depends-on
     layer: application
     category: structural
+  timestamp: 2026-12-03T15:59:38.680Z
+  sequenceNumber: 5
   origin:
     by: agent
     suggestedBy: edge:CALLS
-  timestamp: 2026-12-03T15:59:38.680Z
-  sequenceNumber: 5
 - type: relationship-add
   elementId: application.applicationservice.claim-triage-categories::depends-on::application.applicationservice.pipeline-selection-service
   layerName: application
@@ -135,8 +135,8 @@
     predicate: depends-on
     layer: application
     category: structural
+  timestamp: 2026-12-03T15:59:38.680Z
+  sequenceNumber: 6
   origin:
     by: agent
     suggestedBy: edge:CALLS
-  timestamp: 2026-12-03T15:59:38.680Z
-  sequenceNumber: 6

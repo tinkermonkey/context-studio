@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-03T14:55:46.964Z
+# Last updated: 2026-12-03T16:01:39.731Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -18688,4 +18688,75 @@
   predicate: exposes
   layer: api
   targetLayer: product
+  category: structural
+- source: api.responses.get-claim-categories-responses
+  target: api.response.claim-categories-response
+  predicate: composes
+  layer: api
+  category: structural
+- source: ux.dataconfig.use-claim-categories
+  target: api.response.claim-categories-response
+  predicate: maps-to
+  layer: ux
+  targetLayer: api
+  category: structural
+- source: ux.subview.claim-inspector
+  target: ux.dataconfig.use-claim-categories
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: api.operation.get-claim-categories
+  target: api.responses.get-claim-categories-responses
+  predicate: composes
+  layer: api
+  category: structural
+- source: api.operation.get-claim-categories
+  target: product.feature.claims-page
+  predicate: exposes
+  layer: api
+  targetLayer: product
+  category: structural
+- source: application.applicationservice.claim-triage-categories
+  target: product.feature.claims-page
+  predicate: realizes
+  layer: application
+  targetLayer: product
+  category: structural
+- source: api.operation.get-claim-categories
+  target: application.applicationservice.claim-triage-categories
+  predicate: references
+  layer: api
+  targetLayer: application
+  category: structural
+- source: ux.view.claims-view
+  target: ux.dataconfig.use-claim-categories
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: application.applicationservice.claim-triage-categories
+  target: application.applicationservice.claim-service
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.claim-triage-categories
+  target: application.applicationservice.pipeline-run-repository
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.claim-triage-categories
+  target: application.applicationservice.pipeline-selection-service
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: testing.testcoveragetarget.domain-unit-tests
+  target: application.applicationservice.claim-triage-categories
+  predicate: covers
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcoveragetarget.route-integration-tests
+  target: api.operation.get-claim-categories
+  predicate: covers
+  layer: testing
+  targetLayer: api
   category: structural

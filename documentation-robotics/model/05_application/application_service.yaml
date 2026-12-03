@@ -1385,3 +1385,22 @@ application.applicationservice.sssom-export-service:
     created_at: 2026-12-01T17:52:31.679Z
     updated_at: 2026-12-01T17:52:31.679Z
     version: 1
+application.applicationservice.claim-triage-categories:
+  id: 467917f4-b8b1-4aa9-8a03-f86072dd18d1
+  path: application.applicationservice.claim-triage-categories
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Claim Triage Categories
+  description: "The categories a claim's verdict may take, as its triage was configured: the categories of the configuration version its triage run was pinned to; for an untriaged claim, or one triaged without a run (imported), those of the run behind the taxonomy's most recently triaged claim; else the default triage configuration's. A configuration that lists none takes the default set, as the orchestrator does."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/claim_triage/categories.py
+        symbol: ClaimTriageCategories
+  metadata:
+    created_at: 2026-12-03T15:50:05.704Z
+    updated_at: 2026-12-03T15:50:05.704Z
+    version: 1
