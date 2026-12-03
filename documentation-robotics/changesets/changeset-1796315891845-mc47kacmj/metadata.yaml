@@ -1,0 +1,19 @@
+id: changeset-1796315891845-mc47kacmj
+name: extract-b670f92..c0bf506
+description: "As-built record of #1867 (mapping rule replacement candidates and rule effects), verifying the plan mapping-rule-replacements."
+created: 2026-12-03T16:38:11.856Z
+modified: 2026-12-03T16:38:23.970Z
+status: staged
+baseSnapshot: v2:sha256:3b703d9c14d25ef222b8daaa97257fdc54fb0cf643d828ad7ac72db4f9c47d4f
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796315372159-s9pudhe7r
+scope:
+  since: origin/main
+  codeCommit: c0bf506ab9022e8a3e567e8b9b7613df783195b4
+stats:
+  additions: 9
+  modifications: 0
+  deletions: 0
+lastSequence: 8
