@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-03T16:11:57.013Z
+# Last updated: 2026-12-03T16:46:42.702Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -18845,6 +18845,55 @@
   predicate: exposes
   layer: api
   targetLayer: product
+- source: testing.testcoveragetarget.ux-api-client-tests
+  target: testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone
+  target: ux.view.property-drawer
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone
+  target: ux.view.class-drawer
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.playwright-e2e-tests
+  target: testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette
+  target: ux.view.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.pipeline-integration-tests
+  target: testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding
+  target: business.businessservice.pipeline-benchmarking-service
+  predicate: tests
+  layer: testing
+  targetLayer: business
+  category: structural
+- source: testing.testcoveragemodel.context-studio-backend-test-coverage-model
+  target: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
+  target: technology.systemsoftware.sentence-transformers
+  predicate: references
+  layer: testing
+  targetLayer: technology
   category: structural
 - source: application.applicationservice.bundle-import-service
   target: application.applicationservice.transaction-scope
@@ -18919,6 +18968,76 @@
   category: structural
 - source: testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through
   target: application.applicationcomponent.proposal-chat-tools
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: product.feature.mapping-rule-replacement-suggestions
+  target: product.milestone.mapping-fixes-are-guided-not-just-blocked
+  predicate: scheduled-for
+  layer: product
+  category: structural
+- source: product.feature.mapping-rule-replacement-suggestions
+  target: product.softwarecapability.proposal-review-and-apply
+  predicate: realizes
+  layer: product
+  category: structural
+- source: product.feature.mapping-rule-replacement-suggestions
+  target: product.persona.ontology-curator
+  predicate: serves
+  layer: product
+  category: structural
+- source: application.applicationfunction.mapping-rule-replacement-candidates
+  target: application.applicationservice.proposal-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.mapping-rule-replacement-candidates
+  target: application.applicationfunction.mapping-rule-fix-suggestions
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.mapping-rule-replacement-candidates
+  target: application.applicationfunction.mapping-rule-effect
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationfunction.mapping-rule-effect
+  target: application.applicationservice.proposal-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationfunction.mapping-rule-effect
+  target: data-model.objectschema.rule-effect
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: data-model.objectschema.rule-effect
+  target: api.response.change-proposal-response
+  predicate: maps-to
+  layer: data-model
+  targetLayer: api
+  category: structural
+- source: api.operation.get-proposal
+  target: product.feature.mapping-rule-replacement-suggestions
+  predicate: exposes
+  layer: api
+  targetLayer: product
+  category: structural
+- source: application.applicationcomponent.proposal-chat-tools
+  target: application.applicationfunction.mapping-rule-replacement-candidates
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule
+  target: product.feature.mapping-rule-replacement-suggestions
+  predicate: tests
+  layer: testing
+  targetLayer: product
+  category: structural
+- source: testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule
+  target: application.applicationfunction.mapping-rule-replacement-candidates
   predicate: tests
   layer: testing
   targetLayer: application

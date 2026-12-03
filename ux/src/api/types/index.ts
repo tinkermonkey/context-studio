@@ -9400,6 +9400,16 @@ export interface components {
       total: number;
     };
     /**
+     * MatchedEntityResponse
+     * @description One individual or relationship a rule matches.
+     */
+    MatchedEntityResponse: {
+      /** Id */
+      id: string;
+      /** Title */
+      title: string;
+    };
+    /**
      * McpConnectionResponse
      * @description What an MCP client such as Claude Code needs to connect to /mcp.
      */
@@ -11642,6 +11652,33 @@ export interface components {
       also_defensible?: string[] | null;
     };
     /**
+     * RuleEffectResponse
+     * @description What a rule would match in its source taxonomy's data once the fix is applied.
+     */
+    RuleEffectResponse: {
+      /**
+       * Matches
+       * @description individuals or relationships
+       */
+      matches: string;
+      /**
+       * Count
+       * @description How many it matches today
+       */
+      count: number;
+      /**
+       * Sample
+       * @description Up to 5 of them, by name
+       */
+      sample?: components["schemas"]["MatchedEntityResponse"][];
+      /**
+       * Names New
+       * @description It names an entity this proposal creates, which has no data yet: the count is what the rest of the rule matches today
+       * @default false
+       */
+      names_new: boolean;
+    };
+    /**
      * RuleKind
      * @description The six kinds of mapping rule.
      *
@@ -12532,7 +12569,7 @@ export interface components {
     SuggestedFixResponse: {
       /**
        * Kind
-       * @description retarget_rule (name the successor the change gives), narrow_guard (stop testing the removed values), drop_parts (leave out the optional parts that name it), edit_settings (the mapping's settings), or delete_rule
+       * @description retarget_rule (name a replacement candidate, see basis), narrow_guard (stop testing the removed values), drop_parts (leave out the optional parts that name it), edit_settings (the mapping's settings), or delete_rule
        */
       kind: string;
       /**
@@ -12540,6 +12577,18 @@ export interface components {
        * @description The fix as a person reads it
        */
       summary: string;
+      /**
+       * Basis
+       * @description For a retarget (or a settings edit naming a replacement), where the candidate comes from: successor (the replacement the change names: a merge, rename or split), parent (the deleted class's parent), same_name (an entity of the same kind with the same identifier or title on the taxonomy, or created by this proposal). Each candidate is its own fix; none is picked for you
+       */
+      basis?: string | null;
+      /**
+       * Replacement Id
+       * @description That candidate: an id, or "$<ref>" of a create in this proposal
+       */
+      replacement_id?: string | null;
+      /** @description For a rule update: what the rule would then match in its source taxonomy's data (individuals or relationships, a count and a sample) */
+      effect?: components["schemas"]["RuleEffectResponse"] | null;
       /**
        * Taxonomy Id
        * @description The taxonomy that owns the mapping, where the fix is proposed

@@ -6,8 +6,11 @@ refused until no rule names it (#1753, `domain.mapping.in_use`). For each such
 use this module works out the edits that would let the change through, so a
 person and an agent work from the same list instead of writing each fix by hand:
 
-- retarget the rule: the change names a successor (a delete's replacement),
-  so the rule names that instead;
+- retarget the rule: name a replacement instead, one fix per candidate (#1867):
+  the successor the change names (a merge, rename or split's replacement), the
+  class's parent, or a same-named entity on the taxonomy; each says where it
+  came from (`basis`) and, once the proposal reads it, what the rule would then
+  match (`effect`, see `domain.mapping.effect`). Never one picked for the user;
 - narrow the guard: only allowed values go, so the guard stops testing them
   (the rule is deleted instead when its `in` list would be left empty);
 - drop the parts that name it: an optional part (a guard, a setter, an id in a
@@ -24,10 +27,11 @@ knows what any taxonomy means.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from enum import Enum
-from typing import Any, Collection, Mapping
+from typing import Any, Collection, Mapping, Sequence
 
+from domain.mapping.effect import RuleEffect
 from domain.mapping.exceptions import InvalidMappingRuleError
 from domain.mapping.in_use import MappingUse
 from domain.mapping.rules import check_params, check_settings
@@ -42,6 +46,39 @@ class FixKind(str, Enum):
     DROP_PARTS = "drop_parts"
     EDIT_SETTINGS = "edit_settings"
     DELETE_RULE = "delete_rule"
+
+
+class ReplacementBasis(str, Enum):
+    """Where a replacement candidate comes from."""
+
+    SUCCESSOR = "successor"  # the replacement the change names (merge, rename, split)
+    PARENT = "parent"  # the deleted class's parent class
+    SAME_NAME = "same_name"  # an entity of the same kind with the same identifier or title
+
+
+_BASIS_TEXT = {
+    ReplacementBasis.SUCCESSOR: "the replacement the change names",
+    ReplacementBasis.PARENT: "the parent class",
+    ReplacementBasis.SAME_NAME: "the same-named entity on the taxonomy",
+}
+
+
+@dataclass(frozen=True)
+class Replacement:
+    """
+    One candidate to name in place of what a change removes.
+
+    Attributes:
+        basis: Where it comes from
+        entity_id: The candidate (an id, or "$<ref>" of a create in the proposal)
+        substitutions: Each removed id -> what names it instead: the removed
+            entity -> entity_id, and for a class, each of its attributes -> the
+            candidate's attribute with the same identifier, where it has one
+    """
+
+    basis: ReplacementBasis
+    entity_id: str
+    substitutions: Mapping[str, str]
 
 
 @dataclass(frozen=True)
@@ -63,6 +100,9 @@ class SuggestedFix:
             change when one is free. None when the rule is on another taxonomy,
             which this proposal can't change
         before_seq: Set on review: the seq of the change it unblocks
+        basis: A retarget's (or settings edit's) candidate: where it comes from
+        replacement_id: That candidate (an id or "$<ref>")
+        effect: Set on review for a rule update: what the rule would then match
     """
 
     kind: FixKind
@@ -75,6 +115,9 @@ class SuggestedFix:
     fields: dict[str, Any] = field(default_factory=dict)
     seq: int | None = None
     before_seq: int | None = None
+    basis: ReplacementBasis | None = None
+    replacement_id: str | None = None
+    effect: RuleEffect | None = None
 
     @property
     def successor_refs(self) -> list[str]:
@@ -90,9 +133,13 @@ def suggest_fixes(
     removed: Collection[str],
     removed_values: Collection[str] | None = None,
     successors: Mapping[str, str] | None = None,
+    replacements: Sequence[Replacement] = (),
 ) -> list[SuggestedFix]:
     """
-    The fixes for one use, the ones that keep most of the rule first.
+    The fixes for one use, the ones that keep most of the rule first: a
+    retarget per replacement candidate (in the order given; two that give the
+    same edit are offered once, the first kept), then the narrower edits, then
+    the delete.
 
     Args:
         use: Where a rule (or settings) names an entity the change removes
@@ -103,26 +150,37 @@ def suggest_fixes(
         removed_values: Given, the change only stops an attribute allowing these
             values: the fix narrows the guards that test them
         successors: Entity id -> what the change says replaces it (an id, or
-            "$<ref>" of a create in the same proposal)
+            "$<ref>" of a create in the same proposal). Used for every removed
+            entity the rule names besides the candidate's own substitutions
+        replacements: The candidates for the entity the use names; none given,
+            the successors make one retarget (basis successor)
     """
     if current is None:
         return []
     successors = {k: v for k, v in (successors or {}).items() if k in removed}
     gone = set(removed)
     values = set(removed_values) if removed_values is not None else None
+    if not replacements and any(_names(current, old) for old in successors):
+        replacements = [Replacement(ReplacementBasis.SUCCESSOR, "", {})]
     if use.rule_id is None:
-        return _settings_fixes(use, dict(current), gone, successors)
+        return _settings_fixes(use, dict(current), gone, successors, replacements)
     rule_id, rule_kind = use.rule_id, use.rule_kind
     assert rule_kind is not None
     fixes: list[SuggestedFix] = []
     name = _rule_name(use)
 
-    def update(kind: FixKind, params: Any, summary: str) -> None:
-        if params is None or params == current:
+    offered: list[Any] = []
+
+    def update(
+        kind: FixKind, params: Any, summary: str, replacement: Replacement | None = None
+    ) -> None:
+        if params is None or params == current or params in offered:
             return
         if not _sound(lambda: check_params(rule_kind, params)[1], gone, values, use):
             return
-        fixes.append(_fix(use, kind, "update", "mapping_rule", rule_id, summary, params))
+        offered.append(params)
+        fix = _fix(use, kind, "update", "mapping_rule", rule_id, summary, params)
+        fixes.append(_with_replacement(fix, replacement))
 
     if values is not None:
         update(
@@ -131,12 +189,15 @@ def suggest_fixes(
             f"Narrow the guard of {name}: stop testing {', '.join(sorted(values))}",
         )
     else:
-        if any(_names(current, old) for old in successors):
-            moved = ", ".join(f"{old} to {new}" for old, new in successors.items())
+        for replacement in replacements:
+            moves = {**successors, **replacement.substitutions}
+            named = {old: new for old, new in moves.items() if _names(current, old)}
+            moved = ", ".join(f"{old} to {new}" for old, new in named.items())
             update(
                 FixKind.RETARGET_RULE,
-                _dropped(_substituted(dict(current), successors), gone),
-                f"Retarget {name}: {moved}",
+                _dropped(_substituted(dict(current), moves), gone),
+                f"Retarget {name}: {moved}{_from(replacement)}",
+                replacement,
             )
         update(
             FixKind.DROP_PARTS,
@@ -158,19 +219,57 @@ def suggest_fixes(
 
 
 def _settings_fixes(
-    use: MappingUse, current: dict[str, Any], gone: set[str], successors: Mapping[str, str]
+    use: MappingUse,
+    current: dict[str, Any],
+    gone: set[str],
+    successors: Mapping[str, str],
+    replacements: Sequence[Replacement],
 ) -> list[SuggestedFix]:
-    """A settings use: the settings with the entity replaced by its successor, or left out."""
-    settings = _dropped(_substituted(current, successors), gone)
-    if settings is None or settings == current:
-        return []
-    if not _sound(lambda: check_settings(settings)[1], gone, None, use):
-        return []
-    what = "name its successor" if successors else "leave it out"
-    summary = f"Edit the settings of mapping {use.mapping_identifier} ({use.role}): {what}"
-    return [
-        _fix(use, FixKind.EDIT_SETTINGS, "update", "mapping", use.mapping_id, summary, settings)
+    """
+    A settings use: the settings naming each candidate instead (one fix each),
+    then the settings with the entity left out.
+    """
+    fixes: list[SuggestedFix] = []
+    offered: list[Any] = []
+    where = f"Edit the settings of mapping {use.mapping_identifier} ({use.role})"
+    options: list[tuple[Replacement | None, Mapping[str, str], str]] = [
+        (r, {**successors, **r.substitutions}, f"name {_named(r)} instead") for r in replacements
     ]
+    options.append((None, {}, "leave it out"))
+    for replacement, moves, what in options:
+        settings = _dropped(_substituted(current, moves), gone)
+        if settings is None or settings == current or settings in offered:
+            continue
+        if not _sound(lambda: check_settings(settings)[1], gone, None, use):
+            continue
+        offered.append(settings)
+        fix = _fix(
+            use,
+            FixKind.EDIT_SETTINGS,
+            "update",
+            "mapping",
+            use.mapping_id,
+            f"{where}: {what}",
+            settings,
+        )
+        fixes.append(_with_replacement(fix, replacement))
+    return fixes
+
+
+def _with_replacement(fix: SuggestedFix, replacement: Replacement | None) -> SuggestedFix:
+    if replacement is None:
+        return fix
+    return replace(fix, basis=replacement.basis, replacement_id=replacement.entity_id or None)
+
+
+def _named(replacement: Replacement) -> str:
+    if replacement.entity_id:
+        return f"{replacement.entity_id} ({_BASIS_TEXT[replacement.basis]})"
+    return _BASIS_TEXT[replacement.basis]
+
+
+def _from(replacement: Replacement) -> str:
+    return f" ({_BASIS_TEXT[replacement.basis]})"
 
 
 def _fix(

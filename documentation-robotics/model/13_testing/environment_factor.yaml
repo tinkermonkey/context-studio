@@ -1,0 +1,21 @@
+testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache:
+  id: a88ae403-2e15-48af-b8ee-5b67b266aa3b
+  path: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
+  spec_node_id: testing.environmentfactor
+  type: environmentfactor
+  layer_id: testing
+  name: Pinned embedding model in the Hugging Face cache
+  description: Tests marked embedding_model need the all-MiniLM-L12-v2 sentence-transformers model in the local Hugging Face cache, downloaded once with network; deselect them with -m 'not embedding_model'.
+  attributes:
+    factorType: dependency-version
+    value: all-MiniLM-L12-v2 in the local Hugging Face cache
+    testImpact: Without it the two-pass benchmark replay tests fail with a message saying how to download it; every other replay test runs offline.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/pytest.ini
+        symbol: embedding_model
+  metadata:
+    created_at: 2026-12-03T14:51:47.615Z
+    updated_at: 2026-12-03T14:51:47.615Z
+    version: 1

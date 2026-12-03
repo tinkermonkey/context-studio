@@ -528,3 +528,41 @@ application.applicationfunction.mapping-rule-fix-suggestions:
     created_at: 2026-12-03T14:59:35.907Z
     updated_at: 2026-12-03T14:59:35.907Z
     version: 1
+application.applicationfunction.mapping-rule-replacement-candidates:
+  id: 42eb48ca-5386-425b-814f-5811bfe41f06
+  path: application.applicationfunction.mapping-rule-replacement-candidates
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Mapping Rule Replacement Candidates
+  description: "ProposalService gathers, for each pending class, predicate or relationship-type delete a mapping rule names, the entities that could take its place: the successor it names (proposed_replacement_id, an id or a $ref), a class's parent class, and entities of the same kind on the proposal's taxonomy with the same identifier or title (existing, or created by the proposal). Each candidate substitutes the deleted entity (and, for a class, each of its attributes by the candidate's same-identifier attribute). suggest_fixes turns each into its own retarget_rule (or edit_settings) fix with its basis (successor, parent, same_name); candidates that give the same params are offered once, the first basis kept. A rule of another taxonomy gets no candidate that names a $ref."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/rule_replacements.py
+        symbol: replacements_for
+      - file: local-server/domain/mapping/fixes.py
+        symbol: Replacement
+  metadata:
+    created_at: 2026-12-03T16:29:48.668Z
+    updated_at: 2026-12-03T16:29:48.668Z
+    version: 1
+application.applicationfunction.mapping-rule-effect:
+  id: 87bc0127-9297-4ec2-98dc-23d570643400
+  path: application.applicationfunction.mapping-rule-effect
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Mapping Rule Effect
+  description: "rule_scope (domain/mapping/effect.py, pure) reads what a rule's params match in its source taxonomy's data: an element rule the individuals of its source class that pass its guard, a derived rule the individuals of its via classes, a containment rule the relationships of its relationship type, an identity, fold or relationship rule the relationships whose type uses its predicate. ProposalService counts them and takes a sample (up to 5) for each rule update a suggested fix makes, as RuleEffect; an entity the proposal creates matches nothing yet (names_new)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/rule_replacements.py
+        symbol: rule_effect
+      - file: local-server/domain/mapping/effect.py
+        symbol: rule_scope
+  metadata:
+    created_at: 2026-12-03T16:29:48.668Z
+    updated_at: 2026-12-03T16:29:48.668Z
+    version: 1
