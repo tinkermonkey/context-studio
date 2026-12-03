@@ -17,6 +17,7 @@ from domain.ontology.datasets import resolve_dataset_id
 from domain.ontology.entities import Class, Individual, PropertyDefinition
 from domain.ontology.events import GraphInvalidated
 from domain.ontology.ports import EntityReference
+from domain.ontology.attribute_values import move_attribute_values
 from domain.ontology.snapshots import entity_field_names, entity_from_snapshot, entity_snapshot
 from domain.ontology.value_objects import DataPropertyValue, DataType, ExternalReference
 from domain.versioning.exceptions import RevertConflictError, RevertRefusedError
@@ -526,6 +527,12 @@ class RevertService:
                 # Their identifiers are unique within a source taxonomy, not in the
                 # ontology's namespace: a mapping "c4" may sit beside a taxonomy "c4".
                 continue
+            if entity_type in ("attribute_definition", "predicate"):
+                # Unique within their owner or catalog, not the ontology's namespace
+                problem = self._scoped_identifier_problem(event, entity_type)
+                if problem:
+                    problems.append(problem)
+                continue
             if event.operation == ChangeOperation.CREATE:
                 release(event.entity_id, entity_type)
                 continue
@@ -548,6 +555,48 @@ class RevertService:
             holder_of[identifier] = event.entity_id
             identifier_of[event.entity_id] = identifier
         return problems
+
+    def _scoped_identifier_problem(self, event: Any, entity_type: str) -> str | None:
+        """
+        An attribute's or predicate's old identifier, given back by reverting its
+        rename, must be free among its owner's attributes or its taxonomy's
+        predicates (as they stand: another rename the same revert undoes isn't
+        followed).
+        """
+        if event.operation != ChangeOperation.UPDATE:
+            return None
+        identifier = (event.previous_state or {}).get("identifier")
+        if not identifier:
+            return None
+        repo = self._ontology_repo
+        holder: Any = None
+        if entity_type == "predicate":
+            predicate = repo.get_predicate(event.entity_id)
+            if predicate is not None:
+                holder = repo.get_predicate_by_identifier(predicate.taxonomy_id, identifier)
+        else:
+            attribute = repo.get_attribute_definition(event.entity_id)
+            if attribute is not None:
+                holder = next(
+                    (
+                        a
+                        for a in repo.list_attribute_definitions(
+                            class_id=attribute.class_id or None,
+                            property_definition_id=(
+                                None if attribute.class_id else attribute.property_definition_id
+                            ),
+                            limit=None,
+                        )
+                        if a.identifier == identifier
+                    ),
+                    None,
+                )
+        if holder is None or holder.id == event.entity_id:
+            return None
+        return (
+            f"{event.entity_id}: identifier '{identifier}' is held by {holder.id} "
+            "when the revert would give it back"
+        )
 
     def _check_no_outside_dependents(self, batch_run_id: str, pending: list) -> None:
         """
@@ -968,8 +1017,12 @@ class RevertService:
         elif entity_type == "attribute_definition":
             attr = self._ontology_repo.get_attribute_definition(entity_id)
             if attr:
+                renamed_from = attr.identifier
                 self._restore_entity_state(attr, previous_state)
                 self._ontology_repo.save_attribute_definition(attr)
+                if attr.identifier != renamed_from:
+                    # A rename moved its stored values: move them back
+                    move_attribute_values(self._ontology_repo, attr, renamed_from)
                 return True
         elif entity_type == "predicate":
             predicate = self._ontology_repo.get_predicate(entity_id)

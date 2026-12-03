@@ -18,6 +18,7 @@ from uuid import uuid4
 
 from domain.ports import EventPublisher, TransactionScope
 
+from .attribute_values import move_attribute_values
 from .datasets import resolve_dataset_id
 from .entities import (
     PREDICATE_CHARACTERISTICS,
@@ -149,6 +150,7 @@ def _check_structure(prop_def: PropertyDefinition) -> None:
 def _predicate_event_values(predicate: Predicate) -> dict[str, object]:
     """The updatable fields of a predicate, as an event payload records them."""
     return {
+        "identifier": predicate.identifier,
         "title": predicate.title,
         "description": predicate.description,
         "inverse": predicate.inverse,
@@ -1265,17 +1267,22 @@ class OntologyService:
         distinguish_from: list[dict[str, str]] | None = None,
         evidence_signals: list[str] | None = None,
         standard_reference: str | None = None,
+        identifier: str | None = None,
     ) -> Class:
         """
-        Update a class's title, description, color, external references,
-        derived flag and/or operational definition (distinguish_from,
-        evidence_signals, standard_reference).
+        Update a class's identifier, title, description, color, external
+        references, derived flag and/or operational definition
+        (distinguish_from, evidence_signals, standard_reference).
 
-        Identifier is immutable post-create and cannot be updated.
+        A new identifier is checked as a create checks it: unused across the
+        ontology (taxonomies, schemes, classes and relationship types share one
+        namespace). The class keeps its id, so its individuals, attributes and
+        relationship types keep pointing at it (a bundle rename, #1893).
 
         Validates that:
         - The class exists
         - If a new title is provided, it is unique within the scheme (excluding the current class)
+        - If a new identifier is provided, no other entity has it
 
         If either title or description changed, regenerates the embedding.
         If only color changed, the embedding is left unchanged.
@@ -1291,6 +1298,7 @@ class OntologyService:
             distinguish_from: New distinguish_from, replacing it ([] clears it)
             evidence_signals: New evidence signals, replacing them ([] clears them)
             standard_reference: New standard reference ("" clears it)
+            identifier: New identifier (optional)
 
         Returns:
             The updated Class
@@ -1298,12 +1306,18 @@ class OntologyService:
         Raises:
             EntityNotFoundError: If the class does not exist
             DuplicateEntityError: If a class with the new title already exists in this scheme
-            ValueError: If the color is invalid, or distinguish_from names the
-                class itself or a class outside its taxonomy
+            IdentifierConflictError: If another entity already has the new identifier
+            ValueError: If the color is invalid, the new identifier is blank, or
+                distinguish_from names the class itself or a class outside its taxonomy
         """
         cls = self._repository.get_class(class_id)
         if cls is None:
             raise EntityNotFoundError("Class", class_id)
+
+        old_identifier = cls.identifier
+        identifier_changed = identifier is not None and identifier != cls.identifier
+        if identifier is not None and identifier_changed:
+            self._check_identifier_free(identifier)
 
         # Capture old values before modification
         old_title = cls.title
@@ -1366,6 +1380,9 @@ class OntologyService:
                 definition_changes["standard_reference"] = (cls.standard_reference, new_standard)
                 cls.standard_reference = new_standard
 
+        if identifier_changed:
+            cls.identifier = identifier
+
         # Regenerate embedding only if title or description changed
         if title_changed or desc_changed:
             embed_text = f"{cls.title} {cls.description or ''}".strip()
@@ -1374,7 +1391,8 @@ class OntologyService:
 
         # Guard against no-op updates
         if not (
-            title_changed
+            identifier_changed
+            or title_changed
             or desc_changed
             or color_changed
             or refs_changed
@@ -1391,6 +1409,7 @@ class OntologyService:
         changed = tuple(
             f
             for f, was_changed in [
+                ("identifier", identifier_changed),
                 ("title", title_changed),
                 ("description", desc_changed),
                 ("external_references", refs_changed),
@@ -1401,6 +1420,9 @@ class OntologyService:
 
         old_values: dict[str, object] = {}
         new_values: dict[str, object] = {}
+        if identifier_changed:
+            old_values["identifier"] = old_identifier
+            new_values["identifier"] = cls.identifier
         if title_changed:
             old_values["title"] = old_title
             new_values["title"] = cls.title
@@ -2042,6 +2064,23 @@ class OntologyService:
                 ", ".join(name for name, _ in failures),
             )
 
+    def _check_identifier_free(self, identifier: str) -> None:
+        """
+        A new identifier for a taxonomy, scheme, class or relationship type: not
+        blank, and no entity of the shared namespace has it.
+
+        Raises:
+            ValueError: If it is blank
+            IdentifierConflictError: If an entity already has it
+        """
+        if not identifier.strip():
+            raise ValueError("Identifier cannot be empty")
+        if (
+            self._repository.get_by_identifier(identifier) is not None
+            or self._repository.get_property_definition_by_identifier(identifier) is not None
+        ):
+            raise IdentifierConflictError(identifier)
+
     def check_relationship_attributes(
         self, property_identifier: str, attributes: dict[str, Any]
     ) -> None:
@@ -2340,18 +2379,32 @@ class OntologyService:
         symmetric: bool | None = None,
         reflexive: bool | None = None,
         functional: bool | None = None,
+        identifier: str | None = None,
     ) -> Predicate:
         """
-        Change a predicate's title, description, inverse, characteristics or
-        references (None: unchanged; an empty description or inverse clears it).
-        Its identifier never changes.
+        Change a predicate's identifier, title, description, inverse,
+        characteristics or references (None: unchanged; an empty description or
+        inverse clears it).
+
+        A new identifier is checked as a create checks it: a verb the taxonomy's
+        catalog doesn't have yet. Relationship types point at the predicate by
+        id, so they keep it and read the new verb (a bundle rename, #1893).
 
         Raises:
             EntityNotFoundError: If there's no such predicate
-            ValueError: If the inverse isn't a predicate verb
+            DuplicateEntityError: If the taxonomy already has the new identifier
+            ValueError: If the identifier or inverse isn't a predicate verb
         """
         predicate = self.get_predicate(predicate_id)
         before = _predicate_event_values(predicate)
+        if identifier is not None:
+            identifier = validate_predicate_identifier(identifier)
+            if identifier != predicate.identifier:
+                if self._repository.get_predicate_by_identifier(predicate.taxonomy_id, identifier):
+                    raise DuplicateEntityError(
+                        f"Taxonomy {predicate.taxonomy_id} already has the predicate {identifier!r}"
+                    )
+                predicate.identifier = identifier
         if title is not None and title.strip():
             predicate.title = title
         if description is not None:
@@ -4198,12 +4251,20 @@ class OntologyService:
         default_value: str | None = None,
         sort_order: int | None = None,
         external_references: list[ExternalReference] | None = None,
+        identifier: str | None = None,
     ) -> AttributeDefinition:
         """
         Update an attribute definition (partial update).
 
+        A new identifier is checked as a create checks it: unique within the
+        attribute's class or relationship type. The values stored under the old
+        identifier (on the class's individuals and its subclasses' that don't
+        define their own, or on the relationship type's relationships) move to
+        the new one, so a rename (a bundle's, #1893) keeps them.
+
         Args:
             attribute_definition_id: The ID of the attribute definition
+            identifier: New identifier (or None to leave unchanged)
             title: New title (or None to leave unchanged)
             description: New description (or None to leave unchanged)
             datatype: New datatype (or None to leave unchanged)
@@ -4219,6 +4280,7 @@ class OntologyService:
 
         Raises:
             EntityNotFoundError: If the attribute definition does not exist
+            DuplicateEntityError: If its owner already has an attribute with the new identifier
             ValueError: If an updated field is empty/invalid
         """
         attr_def = self._repository.get_attribute_definition(attribute_definition_id)
@@ -4229,6 +4291,27 @@ class OntologyService:
         changed_fields: list[str] = []
         old_values: dict[str, object] = {}
         new_values: dict[str, object] = {}
+
+        old_identifier = attr_def.identifier
+        if identifier is not None and identifier != attr_def.identifier:
+            if not identifier.strip():
+                raise ValueError("Identifier cannot be empty")
+            siblings = self._repository.list_attribute_definitions(
+                class_id=attr_def.class_id or None,
+                property_definition_id=(
+                    None if attr_def.class_id else attr_def.property_definition_id
+                ),
+                limit=None,
+            )
+            if any(a.identifier == identifier and a.id != attr_def.id for a in siblings):
+                owner = attr_def.class_id or attr_def.property_definition_id
+                raise DuplicateEntityError(
+                    f"AttributeDefinition with identifier '{identifier}' already exists in {owner}"
+                )
+            changed_fields.append("identifier")
+            old_values["identifier"] = old_identifier
+            new_values["identifier"] = identifier
+            attr_def.identifier = identifier
 
         if title is not None:
             if not title.strip():
@@ -4316,6 +4399,8 @@ class OntologyService:
         if changed_fields:
             attr_def.last_modified = datetime.now(timezone.utc)
             attr_def = self._repository.save_attribute_definition(attr_def)
+            if attr_def.identifier != old_identifier:
+                move_attribute_values(self._repository, attr_def, old_identifier)
 
             # Emit event
             failures = self._event_publisher.publish(

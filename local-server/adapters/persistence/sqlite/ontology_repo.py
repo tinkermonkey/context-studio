@@ -847,8 +847,9 @@ class SQLiteOntologyRepository:
                 orm_entity.version = 1
                 session.add(orm_entity)
             else:
-                # Update existing — identifier is immutable post-create
+                # Update existing; a class may be renamed (#1893)
                 mapped_orm = map_domain_to_orm(cls)
+                orm_entity.identifier = cls.identifier
                 orm_entity.title = cls.title
                 orm_entity.description = cls.description
                 orm_entity.color = cls.color

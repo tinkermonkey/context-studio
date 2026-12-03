@@ -662,7 +662,7 @@ class PropertyDefinition(Base):
 
     Attributes:
         id: UUID as string, primary key (matches OntologyEntity.id)
-        identifier: Machine-readable identifier (unique, immutable)
+        identifier: Machine-readable identifier (unique; may change by update)
         title: Display name
         description: Longer description
         ontology_mapping: JSON mapping to external ontology standards

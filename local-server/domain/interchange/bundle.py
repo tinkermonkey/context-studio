@@ -9,16 +9,21 @@ reading and writing files is left to the scripts.
 
     {
       "format": "context-studio-bundle", "version": 3, "source": "house",
+      "revision": {"repo", "commit", "version"},       # optional (v3)
       "taxonomy": {"identifier", "title", "description", "vision"},
       "schemes": [{"identifier", "title", "description"}],
-      "predicates": [{"identifier", "title", "description", "inverse",
+      "predicates": [{"identifier", "previous_identifiers": [...], "title",
+                      "description", "inverse",
                       "transitive", "symmetric", "reflexive", "functional",
                       "external_references": [...]}],
-      "classes": [{"identifier", "scheme", "parent", "title", "description",
+      "classes": [{"identifier", "previous_identifiers": [...], "scheme", "parent",
+                   "title", "description",
                    "derived", "constraints": {}, "external_references": [...],
-                   "attributes": [{"identifier", "title", "datatype", "description",
+                   "attributes": [{"identifier", "previous_identifiers": [...],
+                                   "title", "datatype", "description",
                                    "required", "allowed_values", "default"}]}],
-      "properties": [{"identifier", "title", "description", "predicate",
+      "properties": [{"identifier", "previous_identifiers": [...], "title",
+                      "description", "predicate",
                       "domain", "range", "derived",
                       "cardinality": {"min_per_source", "max_per_source",
                                       "max_per_target"},
@@ -47,7 +52,8 @@ Planning. `plan_bundle` only reads: it compares the bundle with the workspace
 and returns the operations that would make the workspace match, as drafts for
 a change proposal (`domain.versioning.bundle_import` proposes and applies them).
 A bundle that matches the workspace plans no operations. The taxonomy, schemes,
-classes and properties are matched on `identifier`. Individuals are matched on
+classes and properties are matched on `identifier` (then, v3, on
+`previous_identifiers`). Individuals are matched on
 the source's ExternalReference identifier, then on their UUID: an individual
 created in Context Studio exports its UUID as its `id`. Relationships are
 matched on their (source, property, target) triple; their `attributes` (JSON
@@ -80,6 +86,26 @@ leaves the rest as they are, so a v0 to v2 bundle, which has none, changes
 none. A client's other predicate fields (DR's category and ArchiMate alignment,
 say) stay in its `external_references` metadata, round-tripped and never
 checked. A v2 bundle reads as a v3 one whose predicates carry none of them.
+
+Version 3 (#1893) also lets a class, an attribute (a class's or an edge
+attribute), a relationship type or a predicate list the identifiers it had
+before, `previous_identifiers`, and lets the bundle name the source revision it
+was made from, `revision` ({repo, commit, version}, each optional text; at
+least one), which the import proposal records as its source revision. Planning
+matches an entry on its identifier first and, when nothing has it, on a
+previous identifier, in the scope its identifier is matched in (the taxonomy's
+classes, its class's or relationship type's attributes, the relationship types
+this source loaded or that lie within the taxonomy, the taxonomy's predicate
+catalog). A match plans an update that gives the entity its new identifier (a
+class in another scheme is moved too), never a delete and a create, so it keeps
+its id and everything that points at it: a class its individuals, attributes
+and relationship types, an attribute its stored values. The source's reference
+on a renamed class or relationship type takes the new identifier when it had
+the old one. A previous identifier that is another entry's identifier in the
+same scope, or entries whose previous identifiers match more than one entity
+or the same one, refuse the bundle. Context Studio doesn't keep previous
+identifiers, so an export lists none, and it names no revision. Bundles without
+them (v0 to v2) plan as before.
 
 Mappings. A mapping belongs to its source taxonomy, so it travels in that
 taxonomy's bundle (a schema-only export carries it; so does a dataset's). It
@@ -223,7 +249,11 @@ from domain.ontology.entities import (
     validate_relationship_attributes,
 )
 from domain.ontology.ports import OntologyRepository
-from domain.ontology.value_objects import ExternalReference, validate_predicate_identifier
+from domain.ontology.value_objects import (
+    ExternalReference,
+    SourceRevision,
+    validate_predicate_identifier,
+)
 from domain.versioning.proposals import OperationDraft, OperationKind, OperationType
 
 if TYPE_CHECKING:
@@ -263,10 +293,12 @@ class BundlePlan:
         taxonomy: The bundle's taxonomy entry (identifier, title, description, vision)
         taxonomy_id: The matching taxonomy, or None when the import would create it
             (its schemes then point at the placeholder NEW_TAXONOMY)
-        operations: Drafts in apply order: updates that clear a derived flag, then
-            creates, then other updates and moves, then deletes
+        operations: Drafts in apply order: updates that clear a derived flag or
+            rename a predicate or edge attribute, then creates, then other
+            updates and moves, then deletes
         counts: Per kind of entity, what the plan does
         deletes: A description of each entity the plan deletes
+        revision: The source revision the bundle names (v3), else None
     """
 
     source: str
@@ -275,6 +307,7 @@ class BundlePlan:
     operations: list[OperationDraft] = field(default_factory=list)
     counts: dict[str, KindCounts] = field(default_factory=dict)
     deletes: list[str] = field(default_factory=list)
+    revision: SourceRevision | None = None
 
     def kind(self, name: str) -> KindCounts:
         return self.counts.setdefault(name, KindCounts())
@@ -294,12 +327,12 @@ def check_bundle_header(bundle: dict[str, Any]) -> None:
     Check a bundle's format, version, source and taxonomy identifier.
 
     Raises:
-        BundleError: If the bundle is not a v0, v1 or v2 bundle or lacks a source or taxonomy
+        BundleError: If the bundle is not a v0 to v3 bundle or lacks a source or taxonomy
             identifier
     """
     if bundle.get("format") != BUNDLE_FORMAT or bundle.get("version") not in _READABLE_VERSIONS:
         raise BundleError(
-            f"Not a {BUNDLE_FORMAT} v0, v1 or v2 bundle "
+            f"Not a {BUNDLE_FORMAT} v0 to v3 bundle "
             f"(format={bundle.get('format')!r}, version={bundle.get('version')!r})"
         )
     if not bundle.get("source") or not bundle.get("taxonomy", {}).get("identifier"):
@@ -324,7 +357,8 @@ def plan_bundle(
     Raises:
         BundleError: If the bundle is malformed, an identifier already belongs
             to another taxonomy, a reference inside the bundle does not resolve,
-            or a mapping's target taxonomy is not in the workspace
+            a previous identifier is ambiguous, or a mapping's target taxonomy
+            is not in the workspace
     """
     check_bundle_header(bundle)
     return _Planner(repo, bundle, dataset_id, mappings).run()
@@ -422,10 +456,17 @@ class _Planner:
         self._bundle_triples: set[tuple[str, str, str]] = set()
         # Classes and relationship types (ids or "$refs") derived once the plan applies.
         self._derived_ids: set[str] = set()
+        # Entities matched on a previous identifier -> the entry that claimed them
+        self._claimed: dict[str, str] = {}
+        # A renamed predicate's old identifier -> its new one
+        self._predicate_renames: dict[str, str] = {}
+        # Relationship type id -> {an edge attribute's old identifier: its new one}
+        self._edge_renames: dict[str, dict[str, str]] = {}
 
     # ------------------------------------------------------------------ run
 
     def run(self) -> BundlePlan:
+        self.plan.revision = _revision(self._bundle)
         # Checked before anything else: a bad edge refuses the whole bundle.
         edge_properties = _edge_properties(self._bundle)
         for spec in self._bundle.get("relationships", []):
@@ -512,6 +553,9 @@ class _Planner:
             identifier = spec.get("identifier")
             if not isinstance(identifier, str) or not identifier:
                 raise BundleError(f"A predicate needs an identifier: {spec!r}")
+        _check_previous(specs, "predicate")
+        for spec in specs:
+            identifier = spec["identifier"]
             where = f"Predicate {identifier!r}"
             listed = _listed(spec, self._source, where)
             existing = (
@@ -519,6 +563,13 @@ class _Planner:
                 if taxonomy_id
                 else None
             )
+            if existing is None and taxonomy_id:
+                catalog = taxonomy_id
+                existing = self._match_previous(
+                    spec,
+                    where,
+                    lambda prev: self._repo.get_predicate_by_identifier(catalog, prev),
+                )
             if existing is not None:
                 self._predicate_ids[identifier] = existing.id
             characteristics = _predicate_characteristics(spec, where)
@@ -541,6 +592,7 @@ class _Planner:
                 continue
             changed = _changed(
                 {
+                    "identifier": (existing.identifier, identifier),
                     "title": (existing.title, spec.get("title") or identifier),
                     "description": (_text(existing.description), _text(spec.get("description"))),
                     **{
@@ -552,7 +604,15 @@ class _Planner:
             references = _with_listed(list(existing.external_references), listed)
             if references != existing.external_references:
                 changed["external_references"] = [r.to_dict() for r in references]
-            if changed:
+            if "identifier" in changed:
+                # Before the creates and updates of relationship types that name it
+                self._predicate_renames[existing.identifier] = identifier
+                self._early.append(
+                    OperationDraft(
+                        seq=0, op=T.UPDATE, kind=K.PREDICATE, target_id=existing.id, fields=changed
+                    )
+                )
+            elif changed:
                 self._update(K.PREDICATE, existing.id, changed)
             counts.record("updated" if changed else "unchanged")
 
@@ -654,6 +714,7 @@ class _Planner:
     ) -> dict[str, str]:
         counts = self.plan.kind("class")
         ids: dict[str, str] = {}
+        _check_previous(specs, "class")
         for spec in _parents_first(specs):
             identifier = spec["identifier"]
             where = f"Class {identifier!r}"
@@ -668,6 +729,10 @@ class _Planner:
                         f"Class {identifier!r} names unknown parent {spec['parent']!r}"
                     )
             existing = self._in_taxonomy(Class, taxonomy_id, identifier)
+            if existing is None and taxonomy_id is not None:
+                existing = self._match_previous(
+                    spec, where, lambda prev: self._class_named(taxonomy_id, prev)
+                )
             if existing is None:
                 derived = _derived(spec, spec.get("constraints"), None, where)
                 ids[identifier] = self._create(
@@ -696,7 +761,10 @@ class _Planner:
                 if "constraints" in spec
                 else list(existing.external_references)
             )
-            references = _with_listed(references, _listed(spec, self._source, where))
+            references = _with_listed(
+                self._follow_rename(references, existing.identifier, identifier),
+                _listed(spec, self._source, where),
+            )
             derived = _derived(spec, self._own_metadata(references), existing, where)
             if derived:
                 self._derived_ids.add(existing.id)
@@ -724,6 +792,7 @@ class _Planner:
     ) -> str:
         changed = _changed(
             {
+                "identifier": (existing.identifier, spec["identifier"]),
                 "title": (existing.title, spec["title"]),
                 "description": (_text(existing.description), _text(spec.get("description"))),
                 "derived": (existing.derived, derived),
@@ -758,19 +827,29 @@ class _Planner:
         relationship type's edge attributes: creates, updates and deletes.
         """
         counts = self.plan.kind("attribute")
-        wanted_identifiers = {spec["identifier"] for spec in specs}
+        _check_previous(specs, f"attribute of {class_key!r}")
+        # Each entry's attribute: by identifier, else by a previous one
+        matched: dict[str, AttributeDefinition] = {}
+        for spec in specs:
+            found = current.get(spec["identifier"]) or self._match_previous(
+                spec, f"Attribute {class_key}/{spec['identifier']}", current.get
+            )
+            if found is not None:
+                matched[spec["identifier"]] = found
+        kept = {a.id: key for key, a in matched.items()}
         for identifier, attribute in current.items():
-            if identifier not in wanted_identifiers and cls is not None:
+            if attribute.id not in kept and cls is not None:
                 self._delete(
                     K.ATTRIBUTE,
                     attribute,
                     f"AttributeDefinition {attribute.title!r} ({identifier}) on {cls.title!r}",
                     "attribute",
                 )
-        sort_orders = _sort_orders(current, specs)
+        # Keyed by the entries' identifiers, so a renamed attribute keeps its place
+        sort_orders = _sort_orders({kept.get(a.id, key): a for key, a in current.items()}, specs)
         edge = owner_field == "property_definition_id"
         for spec in specs:
-            existing = current.get(spec["identifier"])
+            existing = matched.get(spec["identifier"])
             wanted = {
                 "title": spec["title"],
                 "description": spec.get("description") or None,
@@ -791,7 +870,9 @@ class _Planner:
                 )
                 counts.record("created")
                 continue
+            wanted = {"identifier": spec["identifier"], **wanted}
             have = {
+                "identifier": existing.identifier,
                 "title": existing.title,
                 "description": existing.description or None,
                 "datatype": str(getattr(existing.datatype, "value", existing.datatype)),
@@ -804,8 +885,17 @@ class _Planner:
                 # Same value, however the stored text spells it ("1.50", 1.5).
                 wanted["default_value"] = existing.default_value
             changed = {name: value for name, value in wanted.items() if have[name] != value}
-            if changed and edge and self._widens(spec["identifier"], existing, changed):
-                # Before the relationships whose values only the change admits.
+            if "identifier" in changed and edge:
+                self._edge_renames.setdefault(class_id, {})[existing.identifier] = spec[
+                    "identifier"
+                ]
+            if (
+                changed
+                and edge
+                and ("identifier" in changed or self._widens(spec["identifier"], existing, changed))
+            ):
+                # Before the relationships that use its new name or whose values
+                # only the change admits.
                 self._early.append(
                     OperationDraft(
                         seq=0, op=T.UPDATE, kind=K.ATTRIBUTE, target_id=existing.id, fields=changed
@@ -841,6 +931,7 @@ class _Planner:
     ) -> dict[str, str]:
         counts = self.plan.kind("property")
         ids: dict[str, str] = {}
+        _check_previous(specs, "relationship type")
         for spec in specs:
             identifier = spec["identifier"]
             where = f"Relationship type {identifier!r}"
@@ -855,6 +946,10 @@ class _Planner:
                     f"Relationship type {identifier!r} already exists, was not loaded from"
                     f" {self._source!r} and does not lie within this taxonomy; prefix the"
                     " bundle's identifiers"
+                )
+            if existing is None:
+                existing = self._match_previous(
+                    spec, where, lambda prev: self._property_named(prev, taxonomy_class_ids)
                 )
             if self._v1:
                 structure = _v1_structure(spec, where)
@@ -887,16 +982,26 @@ class _Planner:
                 counts.record("created")
                 continue
             references = _with_listed(
-                self._references(existing, identifier, metadata, keep_derived=True), listed
+                self._follow_rename(
+                    self._references(existing, identifier, metadata, keep_derived=True),
+                    existing.identifier,
+                    identifier,
+                ),
+                listed,
             )
             derived = _derived(spec, spec.get("constraints"), existing, where)
             if derived:
                 self._derived_ids.add(existing.id)
+            predicate = existing.canonical_predicate
             changed = _changed(
                 {
+                    "identifier": (existing.identifier, identifier),
                     "title": (existing.title, spec["title"]),
                     "description": (_text(existing.description), _text(spec.get("description"))),
-                    "canonical_predicate": (existing.canonical_predicate, spec.get("predicate")),
+                    "canonical_predicate": (
+                        self._predicate_renames.get(predicate or "", predicate),
+                        spec.get("predicate"),
+                    ),
                     "domain_class_id": (existing.domain_class_id, domain_id),
                     "range_class_id": (existing.range_class_id, range_id),
                     "derived": (existing.derived, derived),
@@ -1144,7 +1249,8 @@ class _Planner:
                 )
                 counts.record("created")
             elif same_attributes(
-                existing[0].attributes, self._with_defaults(property_id, attributes)
+                self._renamed_edge_values(property_id, existing[0].attributes),
+                self._with_defaults(property_id, attributes),
             ):
                 counts.record("unchanged")
             else:
@@ -1157,14 +1263,21 @@ class _Planner:
         edge attribute takes its default (see edge_attribute_values).
         """
         values = dict(attributes)
+        renames = self._edge_renames.get(property_id, {})
         for definition in self._repo.list_attribute_definitions(
             property_definition_id=property_id, limit=None
         ):
-            if definition.is_required and values.get(definition.identifier) is None:
+            name = renames.get(definition.identifier, definition.identifier)
+            if definition.is_required and values.get(name) is None:
                 default = edge_default(definition)
                 if default is not None:
-                    values[definition.identifier] = default
+                    values[name] = default
         return values
+
+    def _renamed_edge_values(self, property_id: str, values: dict[str, Any]) -> dict[str, Any]:
+        """A relationship's attributes under the names the plan's renames give them."""
+        renames = self._edge_renames.get(property_id, {})
+        return {renames.get(name, name): value for name, value in values.items()}
 
     # -------------------------------------------------------------- deletes
 
@@ -1321,6 +1434,67 @@ class _Planner:
     def _taxonomy_classes(self, taxonomy_id: str | None) -> list[Class]:
         return _taxonomy_classes(self._repo, taxonomy_id) if taxonomy_id else []
 
+    def _match_previous(self, spec: dict[str, Any], where: str, find: Any) -> Any:
+        """
+        The entity one of the entry's previous identifiers names (find: an
+        identifier -> the entity of the entry's scope with it, or None).
+
+        Raises:
+            BundleError: If they name more than one entity, or another entry
+                already claimed the one they name
+        """
+        found: dict[str, tuple[str, Any]] = {}
+        for previous in _previous_identifiers(spec, where):
+            entity = find(previous)
+            if entity is not None:
+                found.setdefault(entity.id, (previous, entity))
+        if not found:
+            return None
+        if len(found) > 1:
+            names = ", ".join(sorted(previous for previous, _ in found.values()))
+            raise BundleError(
+                f"{where}: its previous identifiers ({names}) name {len(found)} different"
+                " entities; a rename names one"
+            )
+        previous, entity = next(iter(found.values()))
+        if entity.id in self._claimed:
+            raise BundleError(
+                f"{where} and {self._claimed[entity.id]} both claim {previous!r} as a"
+                " previous identifier"
+            )
+        self._claimed[entity.id] = where
+        return entity
+
+    def _class_named(self, taxonomy_id: str, identifier: str) -> Class | None:
+        """The taxonomy's class with this identifier, if any (none elsewhere counts)."""
+        entity = self._repo.get_by_identifier(identifier)
+        if isinstance(entity, Class) and entity.taxonomy_id == taxonomy_id:
+            return entity
+        return None
+
+    def _property_named(
+        self, identifier: str, taxonomy_class_ids: set[str]
+    ) -> PropertyDefinition | None:
+        """The relationship type with this identifier, if this source or taxonomy has it."""
+        prop = self._repo.get_property_definition_by_identifier(identifier)
+        if prop is not None and (self._owns(prop) or _within(prop, taxonomy_class_ids)):
+            return prop
+        return None
+
+    def _follow_rename(
+        self, references: list[ExternalReference], old: str | None, new: str
+    ) -> list[ExternalReference]:
+        """
+        A renamed entity's references: the source's takes the new identifier when
+        it had the old one (one keyed otherwise, as by a DR spec id, is kept).
+        """
+        if old is None or old == new:
+            return references
+        return [
+            replace(r, identifier=new) if r.source == self._source and r.identifier == old else r
+            for r in references
+        ]
+
     def _owned_individuals(self, taxonomy_id: str | None) -> dict[str, Individual]:
         found: dict[str, Individual] = {}
         for cls in self._taxonomy_classes(taxonomy_id):
@@ -1358,6 +1532,61 @@ class _Planner:
         return class_ids[name]
 
 
+def _previous_identifiers(spec: dict[str, Any], where: str) -> list[str]:
+    """
+    An entry's `previous_identifiers` (none when absent), less its own identifier.
+
+    Raises:
+        BundleError: If it isn't a list of non-empty text
+    """
+    raw = spec.get("previous_identifiers")
+    if raw is None:
+        return []
+    if not isinstance(raw, list) or not all(isinstance(i, str) and i for i in raw):
+        raise BundleError(f"{where}: previous_identifiers must be a list of identifiers")
+    return [i for i in dict.fromkeys(raw) if i != spec.get("identifier")]
+
+
+def _check_previous(specs: list[dict[str, Any]], kind: str) -> None:
+    """
+    No entry of one scope lists another entry's identifier as a previous one:
+    that entity is the other entry's, so the rename would be ambiguous.
+
+    Raises:
+        BundleError: If one does, or previous_identifiers is malformed
+    """
+    current = {spec.get("identifier") for spec in specs}
+    for spec in specs:
+        where = f"The {kind} {spec.get('identifier')!r}"
+        for previous in _previous_identifiers(spec, where):
+            if previous in current:
+                raise BundleError(
+                    f"{where} lists {previous!r} as a previous identifier, but another"
+                    f" {kind} in the bundle has that identifier"
+                )
+
+
+def _revision(bundle: dict[str, Any]) -> SourceRevision | None:
+    """
+    The source revision a bundle names (v3 `revision`), or None.
+
+    Raises:
+        BundleError: If it isn't an object of repo, commit and version (text,
+            at least one)
+    """
+    raw = bundle.get("revision")
+    if raw is None:
+        return None
+    if not isinstance(raw, dict) or set(raw) - {"repo", "commit", "version"}:
+        raise BundleError(f"A bundle's revision is an object of repo, commit and version: {raw!r}")
+    try:
+        return SourceRevision(
+            repo=raw.get("repo"), commit=raw.get("commit"), spec_version=raw.get("version")
+        )
+    except ValueError as exc:
+        raise BundleError(f"revision: {exc}") from None
+
+
 def _changed(pairs: dict[str, tuple[Any, Any]]) -> dict[str, Any]:
     """The fields whose (have, want) differ, with the wanted value ("" becomes None: clear it)."""
     return {
@@ -1391,9 +1620,11 @@ def _depths(classes: list[Class]) -> dict[str, int]:
 
 class BundleExporter:
     """
-    Export one taxonomy as a v2 bundle, the inverse of `plan_bundle`.
+    Export one taxonomy as a v3 bundle, the inverse of `plan_bundle`.
 
     Planning the exported bundle against the same workspace plans nothing.
+    Context Studio keeps no previous identifiers, so entries list none, and the
+    bundle names no revision.
     Entries are sorted by key so that a bundle kept in a repository diffs cleanly.
     """
 
@@ -1891,7 +2122,8 @@ def _sort_orders(
     break differently on the next load, so positions (all distinct) are written.
     """
     positions = {spec["identifier"]: position for position, spec in enumerate(specs)}
-    if [a.identifier for a in _attribute_order(current.values())] != list(positions):
+    order = sorted(current, key=lambda key: (current[key].sort_order, current[key].title))
+    if order != list(positions):
         return positions
     tied = len({a.sort_order for a in current.values()}) < len(current)
     retitled = any(current[spec["identifier"]].title != spec["title"] for spec in specs)
