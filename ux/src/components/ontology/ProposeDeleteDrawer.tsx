@@ -68,9 +68,10 @@ function ProposeDeleteForm({ target, onClose }: { target: DeleteTarget; onClose:
   const preview = usePreviewChangeProposal(done ? null : previewRequest);
   const deleteOperation = preview.data?.operations.find((o) => o.seq === DELETE_SEQ);
   const uses = deleteOperation?.mapping_in_use?.uses ?? [];
-  const unfixed = uses.filter(
-    (u) => u.fixed_by_seq == null && u.owner_taxonomy_id === target.taxonomyId,
-  ).length;
+  const open = uses.filter((u) => u.fixed_by_seq == null);
+  const unfixed = open.filter((u) => u.owner_taxonomy_id === target.taxonomyId).length;
+  // Another taxonomy's rule is fixed by a proposal there, never by this one
+  const elsewhere = open.length - unfixed;
 
   // A fix for the same rule takes the same seq: the latest choice replaces the earlier one
   const hold = (operation: ProposedOperationRequest) =>
@@ -167,14 +168,21 @@ function ProposeDeleteForm({ target, onClose }: { target: DeleteTarget; onClose:
           ))}
         </FormCallout>
       )}
+      {deleteOperation && (
+        <p className="propose-delete__note" data-testid="propose-delete-summary">
+          {open.length === 0
+            ? "Every rule here is fixed: the proposal arrives unblocked."
+            : [
+                unfixed > 0 &&
+                  `${unfixed} rule${unfixed === 1 ? "" : "s"} still to fix, here or in review.`,
+                elsewhere > 0 &&
+                  `${elsewhere} rule${elsewhere === 1 ? "" : "s"} of another taxonomy must be fixed there first.`,
+              ]
+                .filter(Boolean)
+                .join(" ")}
+        </p>
+      )}
       <div className="propose-delete__footer">
-        {deleteOperation && (
-          <span className="propose-delete__note" data-testid="propose-delete-summary">
-            {unfixed === 0
-              ? "Every rule here is fixed: the proposal arrives unblocked."
-              : `${unfixed} rule${unfixed === 1 ? "" : "s"} still to fix, here or in review.`}
-          </span>
-        )}
         <Button variant="ghost" onClick={onClose} data-testid="propose-delete-cancel">
           Cancel
         </Button>
@@ -207,6 +215,7 @@ export function ProposeDeleteDrawer({ target, onClose }: ProposeDeleteDrawerProp
       title={target ? `Propose deleting ${target.title}` : ""}
       position="right"
       width="min(520px, 100vw)"
+      className="propose-delete__drawer"
       data-testid="propose-delete"
     >
       {target && <ProposeDeleteForm key={target.id} target={target} onClose={onClose} />}

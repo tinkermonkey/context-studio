@@ -500,11 +500,13 @@ function ProposeForm({
           disabled={saving || blocked}
           data-testid="propose-mapping-change-submit"
         >
-          {chosen === NEW_PROPOSAL
-            ? "Start the proposal"
-            : replacing && !blocked
-              ? `Replace operation #${replacing.seq}`
-              : "Add to the proposal"}
+          {target?.onDraft
+            ? "Use this fix"
+            : chosen === NEW_PROPOSAL
+              ? "Start the proposal"
+              : replacing && !blocked
+                ? `Replace operation #${replacing.seq}`
+                : "Add to the proposal"}
         </Button>
       </div>
     </div>
