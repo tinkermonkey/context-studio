@@ -6,6 +6,8 @@ interface EntityLinkProps {
   kind: PageKind;
   id: string;
   children: ReactNode;
+  /** Query parameters for the page, such as the rule a mapping page highlights. */
+  search?: Record<string, string>;
   className?: string;
   "data-testid"?: string;
 }
@@ -18,11 +20,14 @@ export function EntityLink({
   kind,
   id,
   children,
+  search,
   className = "entity-link",
   "data-testid": testId,
 }: EntityLinkProps) {
   const navigate = useNavigate();
-  const href = entityPath(kind, id);
+  const path = entityPath(kind, id);
+  const query = search ? new URLSearchParams(search).toString() : "";
+  const href = query ? `${path}?${query}` : path;
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
@@ -30,7 +35,7 @@ export function EntityLink({
     }
     event.preventDefault();
     event.stopPropagation();
-    navigate({ to: href });
+    navigate({ to: path, search });
   };
 
   return (

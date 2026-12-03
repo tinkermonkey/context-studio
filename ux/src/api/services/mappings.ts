@@ -8,6 +8,10 @@ export type RuleReference = components["schemas"]["RuleReferenceResponse"];
 export type MappingCheck = components["schemas"]["MappingCheckResponse"];
 export type MappingProblem = components["schemas"]["MappingProblemResponse"];
 export type MappingUse = components["schemas"]["MappingUseResponse"];
+export type SuggestedFix = components["schemas"]["SuggestedFixResponse"];
+export type MappingChoices = components["schemas"]["MappingChoicesResponse"];
+export type SideChoices = components["schemas"]["SideChoicesResponse"];
+export type Choice = components["schemas"]["ChoiceResponse"];
 
 class MappingsService extends BaseService {
   /** Every mapping, or those from or to one taxonomy. */
@@ -27,6 +31,11 @@ class MappingsService extends BaseService {
   /** What is wrong with a mapping: broken references, guard values, shadowed rules. */
   async checkMapping(id: string): Promise<MappingCheck> {
     return this.get<MappingCheck>(`/api/mappings/${encodeURIComponent(id)}/check`);
+  }
+
+  /** What each side of a mapping offers a rule: classes, predicates, relationship types, attributes. */
+  async getChoices(id: string): Promise<MappingChoices> {
+    return this.get<MappingChoices>(`/api/mappings/${encodeURIComponent(id)}/choices`);
   }
 
   /** The mapping rules (and settings) that name any of these entities. */

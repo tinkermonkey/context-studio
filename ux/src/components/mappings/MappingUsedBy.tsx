@@ -31,7 +31,14 @@ function UseRow({ use }: { use: MappingUse }) {
       <EntityLink kind="mapping" id={use.mapping_id}>
         {use.mapping_identifier}
       </EntityLink>
-      <span>{placeOf(use)}</span>
+      <EntityLink
+        kind="mapping"
+        id={use.mapping_id}
+        search={{ rule: use.rule_id ?? "settings" }}
+        data-testid={`mapping-use-link-${use.rule_id ?? use.mapping_id}-${use.entity_id}`}
+      >
+        {placeOf(use)}
+      </EntityLink>
       <Chip form="id-tag" title={`Where in the rule: ${use.role}`}>
         {use.side}
       </Chip>
@@ -43,7 +50,8 @@ function UseRow({ use }: { use: MappingUse }) {
 /**
  * The mapping rules (and mapping settings) that name an entity, each linking to
  * its mapping. Renders nothing while loading, on a failed lookup, or when none
- * names it.
+ * names it. The rule's place links to the rule on the mapping page, which
+ * scrolls to it and highlights it.
  */
 export function MappingUsedBy({ entityIds, inInspector }: MappingUsedByProps) {
   const { data: uses } = useMappingUses(entityIds);

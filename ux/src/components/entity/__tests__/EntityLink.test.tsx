@@ -31,4 +31,16 @@ describe("EntityLink", () => {
     expect(link).toHaveClass("entity-link");
     expect(link).toHaveAttribute("data-testid", "entity-parent-link");
   });
+
+  it("carries query parameters in its href", () => {
+    render(
+      <EntityLink kind="mapping" id="m1" search={{ rule: "r-1" }}>
+        rule
+      </EntityLink>,
+    );
+    expect(screen.getByRole("link", { name: "rule" })).toHaveAttribute(
+      "href",
+      "/app/schema/mappings/m1?rule=r-1",
+    );
+  });
 });

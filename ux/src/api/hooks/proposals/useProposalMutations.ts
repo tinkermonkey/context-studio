@@ -8,6 +8,7 @@ import {
   type ChangeProposalCreateRequest,
   type ChangeProposalRejectRequest,
   type ChangeProposalReopenRequest,
+  type ProposedOperationRequest,
   type SplitIndividualRequest,
 } from "@/api/services/proposals";
 
@@ -37,6 +38,36 @@ export function useCreateChangeProposal() {
     mutationFn: (data: ChangeProposalCreateRequest) => proposalsService.createProposal(data),
     // The taxonomy's approval policy may apply operations as soon as they are proposed.
     onSuccess: () => invalidateOntology(queryClient),
+  });
+}
+
+/**
+ * Add operations to an open proposal: each takes the next seq after the
+ * proposal's last, in the order given (any seq they carry is replaced). The
+ * caller shows a refusal (422 an invalid operation, 409 not open) next to its
+ * form, so the global toast is skipped.
+ */
+export function useAmendChangeProposal() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({
+      id,
+      operations,
+    }: {
+      id: string;
+      operations: Array<Omit<ProposedOperationRequest, "seq">>;
+    }) => {
+      const proposal = await proposalsService.getProposal(id);
+      const last = Math.max(0, ...proposal.operations.map((o) => o.seq));
+      const add = operations.map((operation, index) => ({ ...operation, seq: last + 1 + index }));
+      return proposalsService.amendProposal(id, { add });
+    },
+    meta: { skipGlobalErrorToast: true },
+    onSuccess: (proposal) => {
+      queryClient.setQueryData(QUERY_KEYS.changeProposal(proposal.id), proposal);
+      // The taxonomy's approval policy may apply what was added.
+      invalidateOntology(queryClient);
+    },
   });
 }
 

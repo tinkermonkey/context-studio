@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Chip, Panel, StatGrid, StatTile, FormCallout } from "@tinkermonkey/heimdall-ui";
 import { useMapping, useMappingCheck } from "@/api/hooks/mappings";
@@ -12,10 +13,27 @@ import {
   formatCount,
   formatDate,
 } from "@/components/entity/EntityPageParts";
-import { MappingRules } from "@/components/mappings/MappingRules";
+import {
+  MappingRules,
+  ProposeActions,
+  SuggestedFixes,
+  uniqueFixes,
+  useScrollIntoView,
+} from "@/components/mappings/MappingRules";
+import {
+  ProposeMappingChangeDrawer,
+  type MappingChangeDraft,
+} from "@/components/mappings/editor/ProposeMappingChangeDrawer";
 import { usePageBreadcrumbs } from "@/hooks/usePageBreadcrumbs";
 import { entityPath } from "@/lib/entityPaths";
-import type { Mapping } from "@/api/services/mappings";
+import type { Mapping, MappingProblem } from "@/api/services/mappings";
+
+/** `?rule=<id>` names a rule to scroll to and highlight; `?rule=settings` the settings. */
+export interface MappingSearchParams {
+  rule?: string;
+}
+
+const SETTINGS = "settings";
 
 function TaxonomyLink({ side }: { side: Mapping["source_taxonomy"] }) {
   const label = side.title ?? side.identifier ?? side.id;
@@ -28,50 +46,85 @@ function TaxonomyLink({ side }: { side: Mapping["source_taxonomy"] }) {
   );
 }
 
-function Settings({ mapping }: { mapping: Mapping }) {
+function Settings({
+  mapping,
+  problems,
+  highlighted,
+  onPropose,
+}: {
+  mapping: Mapping;
+  problems: MappingProblem[];
+  highlighted: boolean;
+  onPropose: (draft: MappingChangeDraft) => void;
+}) {
+  const ref = useScrollIntoView<HTMLDivElement>(highlighted);
   const merged = mapping.settings_references.filter((ref) =>
     ref.role.startsWith("settings.merge_by_name"),
   );
   const depth = mapping.settings.fold_depth;
-  if (merged.length === 0 && depth === undefined) return null;
+  const empty = merged.length === 0 && depth === undefined;
   return (
-    <Panel
-      title="Settings"
-      subtitle="Apply to the mapping as a whole"
-      data-testid="mapping-settings"
+    <div
+      ref={ref}
+      className={highlighted ? "mapping-settings-panel--highlighted" : undefined}
+      data-highlighted={highlighted || undefined}
     >
-      <dl className="mapping-settings">
-        {merged.length > 0 && (
-          <div>
-            <dt>Merged by name</dt>
-            <dd>
-              {merged.map((ref) => (
-                <Chip
-                  key={ref.entity_id}
-                  form={ref.found ? "id-tag" : "default"}
-                  variant={ref.found ? undefined : "rose"}
-                >
-                  {ref.title || ref.identifier || ref.entity_id}
-                </Chip>
-              ))}
-            </dd>
-          </div>
-        )}
-        {depth !== undefined && (
-          <div>
-            <dt>Fold depth</dt>
-            <dd>{String(depth)}</dd>
-          </div>
-        )}
-      </dl>
-    </Panel>
+      <Panel
+        title="Settings"
+        subtitle="Apply to the mapping as a whole"
+        data-testid="mapping-settings"
+      >
+        <div className="stack-sm">
+          {empty ? (
+            <span className="entity-note">No settings.</span>
+          ) : (
+            <dl className="mapping-settings">
+              {merged.length > 0 && (
+                <div>
+                  <dt>Merged by name</dt>
+                  <dd>
+                    {merged.map((ref) => (
+                      <Chip
+                        key={ref.entity_id}
+                        form={ref.found ? "id-tag" : "default"}
+                        variant={ref.found ? undefined : "rose"}
+                      >
+                        {ref.title || ref.identifier || ref.entity_id}
+                      </Chip>
+                    ))}
+                  </dd>
+                </div>
+              )}
+              {depth !== undefined && (
+                <div>
+                  <dt>Fold depth</dt>
+                  <dd>{String(depth)}</dd>
+                </div>
+              )}
+            </dl>
+          )}
+          <SuggestedFixes
+            fixes={uniqueFixes(problems)}
+            rule={undefined}
+            onPropose={onPropose}
+            testId="mapping-settings-fixes"
+          />
+          <ProposeActions rule={undefined} onPropose={onPropose} testId="mapping-settings-actions" />
+        </div>
+      </Panel>
+    </div>
   );
 }
 
-/** A mapping between two taxonomies, read-only: its rules by kind and what is wrong with them. */
-export function MappingPage({ id }: { id: string }) {
+/**
+ * A mapping between two taxonomies: its rules by kind and what is wrong with
+ * them. Rules change through proposals on the source taxonomy, which each rule
+ * and the settings can start from here (#1874).
+ */
+export function MappingPage({ id, highlight }: { id: string; highlight?: string }) {
   const { data: mapping, error, refetch } = useMapping(id);
   const { data: check } = useMappingCheck(id);
+  const [draft, setDraft] = useState<MappingChangeDraft | null>(null);
 
   usePageBreadcrumbs(
     entityPath("mapping", id),
@@ -144,8 +197,9 @@ export function MappingPage({ id }: { id: string }) {
         }
       >
         <FormCallout variant="info" icon="info" data-testid="mapping-read-only">
-          Read only. Rules change through a proposal on{" "}
-          {mapping.source_taxonomy.title ?? "the source taxonomy"}.
+          Rules change through a proposal on{" "}
+          {mapping.source_taxonomy.title ?? "the source taxonomy"}: propose a change to a rule
+          or the settings below, and review it there.
         </FormCallout>
         {problems.length > 0 && (
           <FormCallout variant="warn" icon="alert" data-testid="mapping-problems">
@@ -160,14 +214,29 @@ export function MappingPage({ id }: { id: string }) {
             )}
           </FormCallout>
         )}
-        <Settings mapping={mapping} />
+        <Settings
+          mapping={mapping}
+          problems={settingsProblems}
+          highlighted={highlight === SETTINGS}
+          onPropose={setDraft}
+        />
         {mapping.rules.length === 0 ? (
           <Panel title="Rules" data-testid="mapping-no-rules">
             <span className="entity-note">No rules yet.</span>
           </Panel>
         ) : (
-          <MappingRules mapping={mapping} check={check} />
+          <MappingRules
+            mapping={mapping}
+            check={check}
+            highlightedRuleId={highlight}
+            onPropose={setDraft}
+          />
         )}
+        <ProposeMappingChangeDrawer
+          mapping={mapping}
+          draft={draft}
+          onClose={() => setDraft(null)}
+        />
       </EntityBody>
     </EntityPageLayout>
   );
@@ -175,9 +244,13 @@ export function MappingPage({ id }: { id: string }) {
 
 function MappingRoute() {
   const { id } = Route.useParams();
-  return <MappingPage id={id} />;
+  const { rule } = Route.useSearch();
+  return <MappingPage id={id} highlight={rule} />;
 }
 
 export const Route = createFileRoute("/app/schema/mappings_/$id")({
+  validateSearch: (search: Record<string, unknown>): MappingSearchParams => ({
+    rule: typeof search.rule === "string" && search.rule ? search.rule : undefined,
+  }),
   component: MappingRoute,
 });

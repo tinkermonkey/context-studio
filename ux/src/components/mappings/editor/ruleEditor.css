@@ -1,0 +1,83 @@
+@layer app {
+  /* ============= A rule editor (#1874) ============= */
+  .rule-editor__picker,
+  .rule-editor__group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .rule-editor__picked {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+  }
+
+  .rule-editor__picked-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .rule-editor__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rule-editor__setters {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rule-editor__setter {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 10px;
+    border: 1px solid rgb(var(--canvas-border));
+    border-radius: 6px;
+  }
+
+  .rule-editor__leg {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid rgb(var(--canvas-border));
+    border-radius: 6px;
+  }
+
+  .rule-editor__leg legend {
+    padding: 0 4px;
+    color: rgb(var(--canvas-fg-2));
+    font-size: 12px;
+  }
+
+  /* ============= The propose drawer ============= */
+  .propose-mapping-change__section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .propose-mapping-change__label {
+    color: rgb(var(--canvas-fg-3));
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .propose-mapping-change__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+}
