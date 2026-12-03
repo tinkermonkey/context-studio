@@ -50,24 +50,28 @@ kind's rules), `curation`. On every kind `identifier`, `title`, `description`
 and the rest of what an operation on it may set (`color`,
 `external_references`, a class's `distinguish_from` / `evidence_signals` /
 `standard_reference`, an attribute's `sort_order`, a relationship type's
-`is_relevant`). A rule's params and a mapping's settings name entities as the
-bundle's mappings do: a source-side name as above, a target-side one behind
-the target taxonomy's identifier (`c4:person`). A scheme belongs to the
-document's taxonomy. A move changes a class's `scheme`, `parent` or both, or a
-mapping rule's `position`.
+`is_relevant`). A relationship type is the taxonomy's when one of its ends
+is one of the taxonomy's classes, or it has no ends. A rule's params and a
+mapping's settings name entities as the bundle's mappings do: a source-side
+name as above, a target-side one behind the target taxonomy's identifier
+(`c4:person`). A scheme belongs to the document's taxonomy. A move changes a
+class's `scheme`, `parent` or both, or a mapping rule's `position`.
 
-An entity created earlier in the same document is named like any other;
-Context Studio links the two. A delete's `replacement` names the class,
-relationship type or predicate that replaces the deleted one, in the workspace
-or created earlier in the document.
+A field may name an entity created earlier in the same document; Context
+Studio links the two. A delete's `replacement` names the class, relationship
+type or predicate that replaces the deleted one, in the workspace or created
+earlier in the document. An operation's `target` must already be in the
+workspace: to change what a create makes, put it in the create's fields.
 
 `base_revision` is the revision of the client's source the changes were drafted
 against; without one, the proposal records the revision the taxonomy was last
 imported at, and the export gives that.
 
-Export adds the proposal's `proposal_id`, `status`, `source`, `created_at`
-and `landed` ({revision, landed_at} once the client landed it), each
-operation's computed `scope` and its `decision`:
+`scope` is the proposer's claim of how much the change can break; Context
+Studio computes its own. Export adds the proposal's `proposal_id`, `status`,
+`source`, `created_at` and `landed` ({revision, landed_at} once the client
+landed it), each operation's `scope` (now the computed one) and its
+`decision`:
 
     {"status": "pending" | "applied" | "rejected" | "failed" | "withdrawn",
      "reason", "reason_code",           # a rejection's note and code
@@ -79,11 +83,14 @@ operation's computed `scope` and its `decision`:
 `edits` is in the same vocabulary as `fields`: an edited relationship-type
 delete applied as an update, so its edits are that update's fields. An
 operation of a kind the document doesn't carry (an individual, a relationship,
-the taxonomy), or one that names something no identifier names, is listed in
-`skipped` with the reason instead.
+the taxonomy), or one that names something no identifier names (such as an
+entity deleted since by another proposal), is listed in `skipped` with the
+reason instead. An attribute's `default` is exported as the text Context Studio
+stores (`5` as `"5"`).
 
-Import reads only what a proposer submits: export's additions are ignored, so a
-document exported and imported again proposes the same changes afresh.
+Import reads only what a proposer submits: export's additions other than
+`scope` are ignored, so a document exported and imported again proposes the
+same changes afresh, claiming the scope Context Studio computed.
 """
 
 from __future__ import annotations
@@ -274,7 +281,9 @@ class _Names:
         properties = [
             prop
             for prop in repo.list_property_definitions(limit=None)
-            if prop.domain_class_id in class_ids or prop.range_class_id in class_ids
+            if prop.domain_class_id in class_ids
+            or prop.range_class_id in class_ids
+            or (prop.domain_class_id is None and prop.range_class_id is None)
         ]
         entities: dict[OperationKind, list[Any]] = {
             K.SCHEME: schemes,
@@ -296,12 +305,13 @@ class _Names:
         """The id of the entity of this kind with this name, if the taxonomy has one."""
         if kind is K.ATTRIBUTE:
             owner, _, identifier = name.rpartition(".")
-            owners = [
-                found for k in (K.CLASS, K.PROPERTY) if (found := self.id_of(k, owner)) is not None
+            found = [
+                attribute_id
+                for k in (K.CLASS, K.PROPERTY)
+                if (owner_id := self.id_of(k, owner)) is not None
+                and (attribute_id := self._owned_attributes(owner_id).get(identifier))
             ]
-            if len(owners) != 1:
-                return None
-            return self._owned_attributes(owners[0]).get(identifier)
+            return found[0] if len(found) == 1 else None
         if kind is K.MAPPING_RULE:
             mapping, _, rest = name.partition("/")
             mapping_id = self._ids[K.MAPPING].get(mapping)
@@ -447,6 +457,11 @@ class _Reader:
             if not isinstance(target, str) or not target:
                 raise ValueError(f"an {op.value} needs a target, the {kind.value}'s name")
             target_id = self.names.id_of(kind, target)
+            if target_id is None and (kind, target) in self.planned:
+                raise ValueError(
+                    f"{target!r} is created earlier in the document; an {op.value} targets"
+                    " what is already in the workspace, so put the change in the create"
+                )
             if target_id is None:
                 raise ValueError(f"no {kind.value} {target!r} in {self.taxonomy.identifier!r}")
         resolved = self._fields(kind, op, fields, target_id)
@@ -491,7 +506,10 @@ class _Reader:
                     raise ValueError(
                         f"cardinality must be an object of {', '.join(CARDINALITY_FIELDS)}"
                     )
-                resolved.update(value)
+                for key, cardinality in value.items():
+                    if key not in settable:
+                        raise ValueError(f"unknown field {CARDINALITY}.{key}")
+                    resolved[key] = cardinality
                 continue
             internal = _FROM_DOCUMENT[kind].get(name, name)
             if (
@@ -712,7 +730,9 @@ class _Writer:
         # A mapping's id or "$ref" -> its target taxonomy's id, for one the
         # proposal creates or deletes
         self._mapping_targets: dict[str, str] = {}
-        for operation in sorted(proposal.operations, key=lambda o: o.seq):
+        # Owners first, so an attribute or rule deleted with its owner is named
+        owned_last = (K.ATTRIBUTE, K.MAPPING_RULE)
+        for operation in sorted(proposal.operations, key=lambda o: (o.kind in owned_last, o.seq)):
             if operation.kind not in DOCUMENT_KINDS:
                 continue
             if operation.op is OperationType.DELETE and operation.target_id:
@@ -900,7 +920,9 @@ class _Writer:
             and operation.op is OperationType.CREATE
             and operation.result_entity_id
         ):
-            written["result"] = self._name(operation.kind, operation.result_entity_id)
+            # The name it was made with, which outlasts the entity if it is deleted since
+            made = self._refs.get(f"${operation.ref}") if operation.ref else None
+            written["result"] = made or self._name(operation.kind, operation.result_entity_id)
         if operation.status is OperationStatus.APPLIED and operation.resolution is not None:
             resolution = operation.resolution
             written["resolution"] = {

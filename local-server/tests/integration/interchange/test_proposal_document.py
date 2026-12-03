@@ -288,6 +288,87 @@ def test_proposal_service_problems_come_through(house, repo):  # noqa: F811
         import_document(document, house, repo, ProposalSource.MCP)
 
 
+def _document(*operations):
+    return copy.deepcopy(DOCUMENT) | {"operations": [copy.deepcopy(o) for o in operations]}
+
+
+def _apply_all(house, document, repo):  # noqa: F811
+    proposal = import_document(document, house, repo, ProposalSource.MCP)
+    house.apply(proposal.id, [o.id for o in proposal.operations])
+    return house.get(proposal.id)
+
+
+def test_an_applied_create_keeps_its_name_after_a_later_delete(house, repo):  # noqa: F811
+    created = _apply_all(house, _document(DOCUMENT["operations"][1]), repo)
+    delete = {"seq": 1, "op": "delete", "kind": "class", "target": "house_garden"}
+    _apply_all(house, _document(delete), repo)
+    assert repo.get_class(created.operations[0].result_entity_id) is None
+
+    exported = export_document(created, repo, house.decisions_of(created.id))
+
+    assert exported["skipped"] == []
+    assert _by_seq(exported)[2]["decision"]["result"] == "house_garden"
+
+
+def test_an_attribute_deleted_with_its_class_is_named(house, repo):  # noqa: F811
+    _apply_all(house, _document(*DOCUMENT["operations"][1:3]), repo)
+    deletes = _apply_all(
+        house,
+        _document(
+            {"seq": 1, "op": "delete", "kind": "class", "target": "house_garden"},
+            {"seq": 2, "op": "delete", "kind": "attribute", "target": "house_garden.area"},
+        ),
+        repo,
+    )
+
+    exported = export_document(deletes, repo, house.decisions_of(deletes.id))
+
+    assert exported["skipped"] == []
+    assert _by_seq(exported)[2]["target"] == "house_garden.area"
+
+
+def test_a_relationship_type_without_ends_can_be_named(house, repo):  # noqa: F811
+    create = {
+        "seq": 1,
+        "op": "create",
+        "kind": "property",
+        "fields": {"identifier": "house_depends_on", "title": "depends on"},
+    }
+    _apply_all(house, _document(create), repo)
+    update = {
+        "seq": 1,
+        "op": "update",
+        "kind": "property",
+        "target": "house_depends_on",
+        "fields": {"description": "Needs it first."},
+    }
+
+    _, drafts, _ = read_document(_document(update), repo)
+
+    assert drafts[0].target_id == repo.get_property_definition_by_identifier("house_depends_on").id
+
+
+def test_a_target_created_earlier_in_the_document_says_so(house, repo):  # noqa: F811
+    move = {"seq": 3, "op": "move", "kind": "class", "target": "house_garden"}
+    move["fields"] = {"parent": "house_room"}
+
+    with pytest.raises(ProposalDocumentError, match="created earlier in the document"):
+        read_document(_document(DOCUMENT["operations"][1], move), repo)
+
+
+def test_cardinality_is_checked_like_any_field(house, repo):  # noqa: F811
+    move = {
+        "seq": 1,
+        "op": "move",
+        "kind": "property",
+        "target": "house_activity_is_a_activity",
+        "fields": {"cardinality": {"max_per_source": 1}},
+    }
+
+    with pytest.raises(ProposalDocumentError, match="unknown field cardinality.max_per_source"):
+        read_document(_document(move), repo)
+
+
 # ---------------------------------------------------------------- REST routes
 
 
@@ -387,6 +468,7 @@ def test_the_submit_tool_lists_every_problem(house, repo, mappings):  # noqa: F8
     payload = _payload(outcome)
     assert payload["stored"] is False and len(payload["problems"]) == 2
     assert "submit_proposal_document" in payload["next"]
+    assert outcome.summary.startswith("Document not proposed")
 
 
 # ---------------------------------------------------------------- mappings (#1871's fixes)
