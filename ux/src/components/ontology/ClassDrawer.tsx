@@ -15,6 +15,7 @@ import { InlineInspector } from "@/components/ui/InlineInspector";
 import { EditableField } from "@/components/ui/EditableField";
 import { TypeToConfirmDialog } from "@/components/ui/TypeToConfirmDialog";
 import { ProposeDeleteDrawer } from "./ProposeDeleteDrawer";
+import { AttributeRemovals } from "./AttributeRemovals";
 import {
   useUpdateClass,
   useDeleteClass,
@@ -246,6 +247,17 @@ export function ClassDrawer({ classData }: ClassDrawerProps) {
             <InspectorPanel.Section title="Operational definition">
               <OperationalDefinitionView classData={classData} />
             </InspectorPanel.Section>
+            {(attributesQuery.data?.items.length ?? 0) > 0 && (
+              <InspectorPanel.Section title="Attributes">
+                <AttributeRemovals
+                  attributes={attributesQuery.data?.items ?? []}
+                  uses={usesQuery.data}
+                  checkError={usesQuery.error}
+                  taxonomyId={classData.taxonomy_id}
+                  data-testid="class-attributes"
+                />
+              </InspectorPanel.Section>
+            )}
             <InspectorPanel.Section title="Metrics">
               <KVGrid
                 rows={[

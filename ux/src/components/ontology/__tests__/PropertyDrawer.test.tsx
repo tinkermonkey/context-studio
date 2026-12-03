@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { describe, it, expect, beforeAll, afterEach, afterAll } from "vitest";
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
@@ -195,7 +195,10 @@ describe("PropertyDrawer - structure (#1482)", () => {
     expect(screen.getByText("yes (no cycles)")).toBeInTheDocument();
     const attributes = await screen.findByTestId("property-edge-attributes");
     expect(attributes).toHaveTextContent("quantitynumber");
-    expect(attributes).toHaveTextContent("unitstring (each, kg) required default each");
+    expect(attributes).toHaveTextContent("unitstring required default each");
+    expect(within(attributes).getByRole("list", { name: "Allowed values" })).toHaveTextContent(
+      "each×kg×",
+    );
   });
 
   it("leaves the edge attributes section out when there are none", async () => {

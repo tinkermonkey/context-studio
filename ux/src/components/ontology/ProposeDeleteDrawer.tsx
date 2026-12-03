@@ -11,10 +11,14 @@ import { BlockedChangeFixes } from "@/components/proposals/review/BlockedChangeF
 import { ProposalLink } from "@/components/proposals/ProposalLink";
 import "./ProposeDeleteDrawer.css";
 
-/** The delete's seq: a fix the server suggests takes a seq ahead of it (0) or after. */
+/** The removal's seq: a fix the server suggests takes a seq ahead of it (0) or after. */
 const DELETE_SEQ = 1;
 
-const KIND_LABELS = { class: "class", property: "relationship type" } as const;
+const KIND_LABELS = {
+  class: "class",
+  property: "relationship type",
+  attribute: "attribute",
+} as const;
 
 export interface DeleteTarget {
   kind: keyof typeof KIND_LABELS;
@@ -22,17 +26,54 @@ export interface DeleteTarget {
   title: string;
   /** The taxonomy the proposal is on: the entity's own. */
   taxonomyId: string;
+  /**
+   * For an attribute: remove only this allowed value (#1949), an update that
+   * keeps the others, instead of deleting the attribute.
+   */
+  removeValue?: { value: string; allowedValues: string[] };
 }
 
 interface ProposeDeleteDrawerProps {
-  /** What to delete; the drawer is closed without one. */
+  /** What to remove; the drawer is closed without one. */
   target: DeleteTarget | null;
   onClose: () => void;
 }
 
-function ProposeDeleteForm({ target, onClose }: { target: DeleteTarget; onClose: () => void }) {
+/** The proposal's own change, at seq 1: the delete, or the allowed-value removal. */
+function removalOperation(target: DeleteTarget): ProposedOperationRequest {
+  const { kind, id, removeValue } = target;
+  if (removeValue) {
+    const kept = removeValue.allowedValues.filter((v) => v !== removeValue.value);
+    return { seq: DELETE_SEQ, op: "update", kind, target_id: id, fields: { allowed_values: kept } };
+  }
+  return { seq: DELETE_SEQ, op: "delete", kind, target_id: id, fields: {} };
+}
+
+/** The proposal's default title, the drawer's title, and how the text names the removal. */
+function removalWords(target: DeleteTarget) {
   const what = KIND_LABELS[target.kind];
-  const [title, setTitle] = useState(`Delete ${what} ${target.title}`);
+  if (target.removeValue) {
+    const value = target.removeValue.value;
+    return {
+      title: `Remove allowed value ${value} of attribute ${target.title}`,
+      heading: `Propose removing ${value} from ${target.title}`,
+      change: "removal",
+      action: "Propose removal",
+      intro: `Mapping rules name this attribute, so removing its allowed value ${value} directly could break the ones that test it. The removal goes in as a proposal instead.`,
+    };
+  }
+  return {
+    title: `Delete ${what} ${target.title}`,
+    heading: `Propose deleting ${target.title}`,
+    change: "delete",
+    action: "Propose delete",
+    intro: `Mapping rules name this ${what}, so deleting it directly would break them. The delete goes in as a proposal instead.`,
+  };
+}
+
+function ProposeDeleteForm({ target, onClose }: { target: DeleteTarget; onClose: () => void }) {
+  const words = removalWords(target);
+  const [title, setTitle] = useState(words.title);
   const [rationale, setRationale] = useState("");
   // The fixes chosen so far, one per rule, each at the seq the server gave it
   const [held, setHeld] = useState<ProposedOperationRequest[]>([]);
@@ -40,30 +81,20 @@ function ProposeDeleteForm({ target, onClose }: { target: DeleteTarget; onClose:
   const create = useCreateChangeProposal({ silent: true });
 
   const operations = useMemo<ProposedOperationRequest[]>(
-    () => [
-      {
-        seq: DELETE_SEQ,
-        op: "delete",
-        kind: target.kind,
-        target_id: target.id,
-        fields: {},
-        rationale: rationale.trim() || null,
-      },
-      ...held,
-    ],
+    () => [{ ...removalOperation(target), rationale: rationale.trim() || null }, ...held],
     [target, rationale, held],
   );
-  // The rationale and title don't change which rules a delete breaks or their fixes
+  // The rationale and title don't change which rules a removal breaks or their fixes
   const previewRequest = useMemo<ChangeProposalCreateRequest>(
     () => ({
       taxonomy_id: target.taxonomyId,
-      title: `Delete ${what} ${target.title}`,
+      title: words.title,
       source: "user",
       review_only: false,
       supersedes: [],
       operations: operations.map((o) => (o.seq === DELETE_SEQ ? { ...o, rationale: null } : o)),
     }),
-    [target, what, operations],
+    [target, words.title, operations],
   );
   const preview = usePreviewChangeProposal(done ? null : previewRequest);
   const deleteOperation = preview.data?.operations.find((o) => o.seq === DELETE_SEQ);
@@ -111,7 +142,7 @@ function ProposeDeleteForm({ target, onClose }: { target: DeleteTarget; onClose:
             {done.title}
           </ProposalLink>
           {fixes > 0
-            ? `, with ${fixes} rule fix${fixes === 1 ? "" : "es"} applied ahead of the delete. `
+            ? `, with ${fixes} rule fix${fixes === 1 ? "" : "es"} applied ahead of the ${words.change}. `
             : ". "}
           Review it there to apply it.
         </FormCallout>
@@ -139,9 +170,8 @@ function ProposeDeleteForm({ target, onClose }: { target: DeleteTarget; onClose:
   return (
     <div className="stack-lg" data-testid="propose-delete-form">
       <FormCallout variant="warn" icon="alert" data-testid="propose-delete-callout">
-        Mapping rules name this {what}, so deleting it directly would break them. The delete goes in
-        as a proposal instead. Pick a fix for each rule to add it to the proposal, applied ahead of
-        the delete; a rule left unfixed blocks the delete until it is fixed in review.
+        {words.intro} Pick a fix for each rule to add it to the proposal, applied ahead of the{" "}
+        {words.change}; a rule left unfixed blocks the {words.change} until it is fixed in review.
       </FormCallout>
       {preview.isPending && (
         <p className="propose-delete__note" data-testid="propose-delete-loading">
@@ -157,7 +187,7 @@ function ProposeDeleteForm({ target, onClose }: { target: DeleteTarget; onClose:
         </FormCallout>
       )}
       {deleteOperation && preview.data && (
-        <section aria-label="Mapping rules this delete would break">
+        <section aria-label={`Mapping rules this ${words.change} would break`}>
           <BlockedChangeFixes
             operation={deleteOperation}
             taxonomyId={target.taxonomyId}
@@ -195,18 +225,20 @@ function ProposeDeleteForm({ target, onClose }: { target: DeleteTarget; onClose:
       {deleteOperation && (
         <div className="propose-delete__summary">
           <p className="propose-delete__note" data-testid="propose-delete-summary">
-            {open.length === 0
-              ? "Every rule here is fixed: the proposal arrives unblocked."
-              : [
-                  unfixed > 0 &&
-                    `${unfixed} rule${unfixed === 1 ? "" : "s"} still to fix, here or in review.`,
-                  elsewhere > 0 &&
-                    `${elsewhere} rule${elsewhere === 1 ? "" : "s"} of another taxonomy must be fixed there first.`,
-                  ineffective > 0 &&
-                    `${ineffective} chosen fix${ineffective === 1 ? "" : "es"} still ${ineffective === 1 ? "leaves its" : "leave their"} rule naming it.`,
-                ]
-                  .filter(Boolean)
-                  .join(" ")}
+            {uses.length === 0
+              ? "No mapping rule tests what it removes: the proposal arrives unblocked."
+              : open.length === 0
+                ? "Every rule here is fixed: the proposal arrives unblocked."
+                : [
+                    unfixed > 0 &&
+                      `${unfixed} rule${unfixed === 1 ? "" : "s"} still to fix, here or in review.`,
+                    elsewhere > 0 &&
+                      `${elsewhere} rule${elsewhere === 1 ? "" : "s"} of another taxonomy must be fixed there first.`,
+                    ineffective > 0 &&
+                      `${ineffective} chosen fix${ineffective === 1 ? "" : "es"} still ${ineffective === 1 ? "leaves its" : "leave their"} rule naming it.`,
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
           </p>
           {ineffective > 0 && clearHeld}
         </div>
@@ -221,7 +253,7 @@ function ProposeDeleteForm({ target, onClose }: { target: DeleteTarget; onClose:
           disabled={create.isPending || preview.isFetching || !title.trim()}
           data-testid="propose-delete-submit"
         >
-          Propose delete
+          {words.action}
         </Button>
       </div>
     </div>
@@ -229,12 +261,13 @@ function ProposeDeleteForm({ target, onClose }: { target: DeleteTarget; onClose:
 }
 
 /**
- * Delete a class or relationship type that mapping rules name, as a proposal
- * (#1870): the rules it would break, each with the fixes review offers
- * (BlockedChangeFixes over a dry run of the proposal), and Propose delete,
- * which starts one proposal with the delete and every fix chosen here. A fix
- * keeps the seq the server gave it: one after the delete still applies ahead
- * of it, so the proposal arrives with those rules fixed.
+ * Delete a class, relationship type or attribute that mapping rules name, or
+ * remove one of an attribute's allowed values (#1949), as a proposal (#1870):
+ * the rules it would break, each with the fixes review offers
+ * (BlockedChangeFixes over a dry run of the proposal), and Propose, which
+ * starts one proposal with the removal and every fix chosen here. A fix keeps
+ * the seq the server gave it: one after the removal still applies ahead of
+ * it, so the proposal arrives with those rules fixed.
  */
 export function ProposeDeleteDrawer({ target, onClose }: ProposeDeleteDrawerProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -250,13 +283,19 @@ export function ProposeDeleteDrawer({ target, onClose }: ProposeDeleteDrawerProp
       ref={ref}
       isOpen={!!target}
       onClose={close}
-      title={target ? `Propose deleting ${target.title}` : ""}
+      title={target ? removalWords(target).heading : ""}
       position="right"
       width="min(520px, 100vw)"
       className="propose-delete__drawer"
       data-testid="propose-delete"
     >
-      {target && <ProposeDeleteForm key={target.id} target={target} onClose={onClose} />}
+      {target && (
+        <ProposeDeleteForm
+          key={`${target.id}:${target.removeValue?.value ?? ""}`}
+          target={target}
+          onClose={onClose}
+        />
+      )}
     </Drawer>
   );
 }

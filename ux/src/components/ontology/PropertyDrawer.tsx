@@ -20,7 +20,8 @@ import {
   useCreateProperty,
   useEdgeAttributes,
 } from "@/api/hooks/ontology/useProperties";
-import { cardinalityLabel, edgeAttributeLabel } from "./relationshipStructure";
+import { cardinalityLabel } from "./relationshipStructure";
+import { AttributeRemovals } from "./AttributeRemovals";
 import { useRelationships } from "@/api/hooks/ontology/useRelationships";
 import { useClass, useClassesByIds } from "@/api/hooks/ontology/useClasses";
 import { useToasts } from "@/components/ui/Toast";
@@ -218,16 +219,13 @@ export function PropertyDrawer({ property }: PropertyDrawerProps) {
 
             {edgeAttributes.length > 0 && (
               <InspectorPanel.Section title="Edge Attributes">
-                <div data-testid="property-edge-attributes">
-                  <KVGrid
-                    rows={[...edgeAttributes]
-                      .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
-                      .map((attribute) => ({
-                        key: attribute.identifier,
-                        value: edgeAttributeLabel(attribute),
-                      }))}
-                  />
-                </div>
+                <AttributeRemovals
+                  attributes={edgeAttributes}
+                  uses={usesQuery.data}
+                  checkError={usesQuery.error ?? endClassQuery.error}
+                  taxonomyId={endClassId ? endClass?.taxonomy_id : null}
+                  data-testid="property-edge-attributes"
+                />
               </InspectorPanel.Section>
             )}
 

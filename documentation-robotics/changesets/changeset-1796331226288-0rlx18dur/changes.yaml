@@ -1,0 +1,327 @@
+- type: add
+  elementId: product.feature.warn-before-removing-an-attribute-or-allowed-value
+  layerName: product
+  after:
+    id: 9074818a-4395-41f9-8977-963cc484e2ae
+    path: product.feature.warn-before-removing-an-attribute-or-allowed-value
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Warn Before Removing an Attribute or Allowed Value
+    description: "In the class drawer's Attributes list and the relationship-type drawer's Edge Attributes, each attribute has Remove and each of its allowed values (when it has two or more) a remove ×. When a mapping rule names the attribute, the removal opens the Propose delete drawer: the rules it would break with review's fixes from a dry run, chosen fixes held and proposed with the removal in one proposal. When none does, a confirm, then the change is made directly. #1949, follow-up to #1870."
+    attributes:
+      priority: medium
+      status: developing
+    metadata:
+      created_at: 2026-12-03T20:54:00.690Z
+      updated_at: 2026-12-03T20:54:00.690Z
+      version: 1
+  timestamp: 2026-12-03T20:54:00.714Z
+  sequenceNumber: 0
+- type: add
+  elementId: ux.subview.attribute-removals
+  layerName: ux
+  after:
+    id: 20a0d1cc-5427-4e84-a32d-01d9a7ea489b
+    path: ux.subview.attribute-removals
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Attribute Removals
+    description: "AttributeRemovals: the attributes of a class or relationship type, each with its type and allowed values, a Remove button and, when it allows two or more values, a remove × per value. Once the mapping-use lookup has answered (a toast until then), a removal of an attribute a mapping rule names opens the Propose delete drawer on it (an attribute delete, or an attribute update with the remaining allowed values); otherwise a confirm dialog, then DELETE or PUT directly."
+    attributes:
+      title: Attributes
+    metadata:
+      created_at: 2026-12-03T20:54:00.690Z
+      updated_at: 2026-12-03T20:54:00.690Z
+      version: 1
+  timestamp: 2026-12-03T20:54:00.714Z
+  sequenceNumber: 1
+- type: add
+  elementId: ux.dataconfig.use-delete-attribute-definition
+  layerName: ux
+  after:
+    id: 299a0c0a-8f1d-4875-a51d-f37f884a8766
+    path: ux.dataconfig.use-delete-attribute-definition
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useDeleteAttributeDefinition
+    description: DELETE /api/attribute-definitions/{attribute_definition_id}. On success refreshes the class attribute lists and the edge attribute lists.
+    attributes:
+      source: api
+      target: api.operation.delete-attribute-definition
+    metadata:
+      created_at: 2026-12-03T20:54:00.690Z
+      updated_at: 2026-12-03T20:54:00.690Z
+      version: 1
+  timestamp: 2026-12-03T20:54:00.714Z
+  sequenceNumber: 2
+- type: add
+  elementId: ux.dataconfig.use-update-attribute-definition
+  layerName: ux
+  after:
+    id: 49f3faca-17c9-4a7c-8a93-bed817e28a66
+    path: ux.dataconfig.use-update-attribute-definition
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useUpdateAttributeDefinition
+    description: PUT /api/attribute-definitions/{attribute_definition_id}, used to remove an allowed value (the remaining list). On success refreshes the class attribute lists and the edge attribute lists.
+    attributes:
+      source: api
+      target: api.operation.update-attribute-definition
+    metadata:
+      created_at: 2026-12-03T20:54:00.690Z
+      updated_at: 2026-12-03T20:54:00.690Z
+      version: 1
+  timestamp: 2026-12-03T20:54:00.714Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: product.feature.warn-before-removing-an-attribute-or-allowed-value::scheduled-for::product.milestone.mapping-fixes-are-guided-not-just-blocked
+  layerName: product
+  after:
+    source: product.feature.warn-before-removing-an-attribute-or-allowed-value
+    target: product.milestone.mapping-fixes-are-guided-not-just-blocked
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T20:54:00.714Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: product.feature.warn-before-removing-an-attribute-or-allowed-value::realizes::product.softwarecapability.proposal-review-and-apply
+  layerName: product
+  after:
+    source: product.feature.warn-before-removing-an-attribute-or-allowed-value
+    target: product.softwarecapability.proposal-review-and-apply
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T20:54:00.714Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: product.feature.warn-before-removing-an-attribute-or-allowed-value::serves::product.persona.ontology-curator
+  layerName: product
+  after:
+    source: product.feature.warn-before-removing-an-attribute-or-allowed-value
+    target: product.persona.ontology-curator
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T20:54:00.714Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: ux.subview.attribute-removals::binds-to::ux.dataconfig.use-delete-attribute-definition
+  layerName: ux
+  after:
+    source: ux.subview.attribute-removals
+    target: ux.dataconfig.use-delete-attribute-definition
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T20:54:00.714Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: ux.subview.attribute-removals::binds-to::ux.dataconfig.use-update-attribute-definition
+  layerName: ux
+  after:
+    source: ux.subview.attribute-removals
+    target: ux.dataconfig.use-update-attribute-definition
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T20:54:00.714Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: ux.view.class-drawer::composes::ux.subview.attribute-removals
+  layerName: ux
+  after:
+    source: ux.view.class-drawer
+    target: ux.subview.attribute-removals
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T20:54:00.714Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: ux.view.property-drawer::composes::ux.subview.attribute-removals
+  layerName: ux
+  after:
+    source: ux.view.property-drawer
+    target: ux.subview.attribute-removals
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T20:54:00.714Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: ux.view.propose-delete-drawer::realizes::product.feature.warn-before-removing-an-attribute-or-allowed-value
+  layerName: ux
+  after:
+    source: ux.view.propose-delete-drawer
+    target: product.feature.warn-before-removing-an-attribute-or-allowed-value
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T20:54:00.714Z
+  sequenceNumber: 11
+- type: add
+  elementId: testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break
+  layerName: testing
+  after:
+    id: 36360662-748b-49c3-85de-12e5bb311f0a
+    path: testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Attribute removal lists the rules it would break
+    description: "Vitest: removing an attribute or an allowed value a mapping rule names opens the Propose delete drawer with the dry run of an attribute delete or update at seq 1 and its rule fixes; a chosen fix goes into the proposal; an attribute no rule names is removed directly after a confirm."
+    attributes:
+      status: draft
+    metadata:
+      created_at: 2026-12-03T20:54:07.188Z
+      updated_at: 2026-12-03T20:54:07.188Z
+      version: 1
+  timestamp: 2026-12-03T20:54:07.194Z
+  sequenceNumber: 12
+- type: add
+  elementId: testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value
+  layerName: testing
+  after:
+    id: 857d25ec-d7a7-4c9a-9b1b-beab93755cf6
+    path: testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Fix a rule before removing an allowed value
+    description: "E2E: removing an allowed value a mapping rule's guard tests, from the class drawer, opens the Propose delete drawer; picking a fix and proposing creates one proposal with the value removal and the fix."
+    attributes:
+      status: draft
+    metadata:
+      created_at: 2026-12-03T20:54:07.188Z
+      updated_at: 2026-12-03T20:54:07.188Z
+      version: 1
+  timestamp: 2026-12-03T20:54:07.194Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break::tests::ux.subview.attribute-removals
+  layerName: testing
+  after:
+    source: testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break
+    target: ux.subview.attribute-removals
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T20:54:07.194Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break::tests::product.feature.warn-before-removing-an-attribute-or-allowed-value
+  layerName: testing
+  after:
+    source: testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break
+    target: product.feature.warn-before-removing-an-attribute-or-allowed-value
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T20:54:07.194Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value::tests::product.feature.warn-before-removing-an-attribute-or-allowed-value
+  layerName: testing
+  after:
+    source: testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value
+    target: product.feature.warn-before-removing-an-attribute-or-allowed-value
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T20:54:07.194Z
+  sequenceNumber: 16
+- type: update
+  elementId: ux.view.propose-delete-drawer
+  layerName: ux
+  before:
+    id: 9a213977-a2f1-47aa-9523-f837de455711
+    path: ux.view.propose-delete-drawer
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Propose Delete Drawer
+    description: "ProposeDeleteDrawer: opened from the class or property drawer when mapping rules name what Delete would remove (the entity or its attributes); those drawers only decide once the rule lookup has answered, and never fall back to the direct delete while it is loading or failed. Says the delete goes in as a proposal because rules name it, then lists the rules with BlockedChangeFixes in draft mode over a dry run of the proposal (the delete plus the fixes chosen so far), so a chosen fix shows its rule as fixed and can be taken back. One fix is held per rule; a summary line says how many rules are still open, whether any belong to another taxonomy, and whether a chosen fix leaves its rule open, with Clear chosen fixes (also offered when the dry run refuses them). Propose delete creates the proposal with the delete at seq 1 and each chosen fix at the seq the dry run suggested (apply runs fixes first), then shows a link to the proposal for review. Escape while a rule's edit drawer is open closes only that drawer, keeping the held fixes."
+    attributes: &a1
+      type: drawer
+      routable: false
+      title: Propose deleting <entity>
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: ux/src/components/ontology/ProposeDeleteDrawer.tsx
+          symbol: ProposeDeleteDrawer
+    metadata: &a3
+      created_at: 2026-12-03T20:11:29.857Z
+      updated_at: 2026-12-03T20:11:29.857Z
+      version: 1
+  after:
+    id: 9a213977-a2f1-47aa-9523-f837de455711
+    path: ux.view.propose-delete-drawer
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Propose Delete Drawer
+    description: "ProposeDeleteDrawer: opened from the class or property drawer when mapping rules name what Delete would remove (the entity or its attributes), and from Attribute Removals when they name an attribute being removed or losing an allowed value (#1949); those drawers only decide once the rule lookup has answered, and never fall back to the direct change while it is loading or failed. Says the change goes in as a proposal because rules name it, then lists the rules with BlockedChangeFixes in draft mode over a dry run of the proposal (the removal plus the fixes chosen so far), so a chosen fix shows its rule as fixed and can be taken back. The removal at seq 1 is a delete of the class, relationship type or attribute, or an attribute update with the remaining allowed values. One fix is held per rule; a summary line says how many rules are still open (or that none is broken, as when no rule tests the value removed), whether any belong to another taxonomy, and whether a chosen fix leaves its rule open, with Clear chosen fixes (also offered when the dry run refuses them). Propose creates the proposal with the removal at seq 1 and each chosen fix at the seq the dry run suggested (apply runs fixes first), then shows a link to the proposal for review. Escape while a rule's edit drawer is open closes only that drawer, keeping the held fixes."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-03T20:54:14.171Z
+  sequenceNumber: 17
+- type: relationship-add
+  elementId: api.operation.create-proposal::exposes::product.feature.warn-before-removing-an-attribute-or-allowed-value
+  layerName: api
+  after:
+    source: api.operation.create-proposal
+    target: product.feature.warn-before-removing-an-attribute-or-allowed-value
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T20:54:18.216Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value::tests::ux.subview.attribute-removals
+  layerName: testing
+  after:
+    source: testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value
+    target: ux.subview.attribute-removals
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T20:54:18.216Z
+  sequenceNumber: 19
+- type: relationship-add
+  elementId: testing.testcoveragetarget.mapping-pages::covers::ux.subview.attribute-removals
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.mapping-pages
+    target: ux.subview.attribute-removals
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T20:54:18.216Z
+  sequenceNumber: 20
+- type: relationship-add
+  elementId: testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break::tests::ux.view.propose-delete-drawer
+  layerName: testing
+  after:
+    source: testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break
+    target: ux.view.propose-delete-drawer
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T20:54:18.216Z
+  sequenceNumber: 21
