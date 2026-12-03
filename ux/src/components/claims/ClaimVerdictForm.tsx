@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Button, Chip, Field, Select, TextArea } from "@tinkermonkey/heimdall-ui";
-import { useClearClaimVerdict, useSetClaimVerdict } from "@/api/hooks/claims";
+import { useClaimCategories, useClearClaimVerdict, useSetClaimVerdict } from "@/api/hooks/claims";
 import type { Claim, Validity } from "@/api/services/claims";
 import { useToasts } from "@/components/ui/Toast";
 import { formatDate } from "@/utils/dateFormatting";
@@ -50,7 +50,8 @@ export function ClaimVerdictForm({ claim }: ClaimVerdictFormProps) {
   const [rationale, setRationale] = useState(verdict?.rationale ?? "");
   const [validityError, setValidityError] = useState<string | undefined>();
   const busy = setVerdict.isPending || clearVerdict.isPending;
-  const categories = categoryOptions(claim);
+  const configured = useClaimCategories(claim.id).data?.categories ?? {};
+  const categories = categoryOptions(claim, Object.keys(configured));
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
@@ -144,7 +145,7 @@ export function ClaimVerdictForm({ claim }: ClaimVerdictFormProps) {
         >
           <Select.Item value={NONE}>None</Select.Item>
           {categories.map((c) => (
-            <Select.Item key={c} value={c}>
+            <Select.Item key={c} value={c} description={configured[c]}>
               {c}
             </Select.Item>
           ))}

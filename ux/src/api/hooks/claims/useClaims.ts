@@ -13,6 +13,15 @@ export function useClaims(taxonomyId: string | undefined, params?: ClaimListPara
   });
 }
 
+/** The categories a claim's verdict may take, as its triage was configured; skipped without an id. */
+export function useClaimCategories(id: string | undefined) {
+  return useQuery({
+    queryKey: QUERY_KEYS.claimCategories(id ?? ""),
+    queryFn: () => claimsService.getClaimCategories(id!),
+    enabled: !!id,
+  });
+}
+
 /** One claim, with its triage and verdict; skipped without an id. */
 export function useClaim(id: string | undefined) {
   return useQuery({

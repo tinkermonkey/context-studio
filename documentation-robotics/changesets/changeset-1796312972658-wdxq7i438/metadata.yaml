@@ -1,0 +1,104 @@
+id: changeset-1796312972658-wdxq7i438
+name: verdict-form-configured-categories
+description: |-
+  The claims page's verdict form offers the categories a claim's triage run was configured with, read from the run's configuration through the API, instead of inferring them from the triage's probability map (#1919).
+
+  **In scope:**
+  - `application.applicationfunction.claim-triage-categories`: the configured categories for a claim: its triage run's configuration; for an untriaged claim (or one triaged without a run) the configuration of the taxonomy's latest triage run; else the default configuration
+  - `api.operation.get-claim-categories` (`GET /api/claims/{claim_id}/categories`) with `api.response.claim-categories-response`
+  - `ux.dataconfig.use-claim-categories`, bound by `ux.subview.claim-inspector`'s verdict form, which still keeps any category already in play
+
+  **Done when:** the verdict form lists every category the run was configured with (not only those the decision model returned probabilities for), an untriaged claim of a taxonomy triaged with a client's vocabulary is offered that vocabulary, and the frontend no longer hard-codes the default set.
+created: 2026-12-03T15:49:32.667Z
+modified: 2026-12-03T15:50:16.847Z
+status: staged
+baseSnapshot: v2:sha256:76996646632e34468737e741ca14126b32d00982736008725d4ff9a3bf389f15
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 19
+  modifications: 0
+  deletions: 0
+lastSequence: 27
+unstaged:
+  - sequence: 0
+    removedAt: 13
+    change:
+      type: add
+      elementId: application.applicationfunction.claim-triage-categories
+      layerName: application
+      after:
+        id: 0187fe33-8bed-4732-9722-3409d8d8df4e
+        path: application.applicationfunction.claim-triage-categories
+        spec_node_id: application.applicationfunction
+        type: applicationfunction
+        layer_id: application
+        name: Claim Triage Categories
+        description: "The categories a claim's verdict may take, as its triage was configured: the categories of the configuration version its triage run was pinned to; for an untriaged claim, or one triaged without a run (imported), those of the run behind the taxonomy's most recently triaged claim; else the default triage configuration's. A configuration that lists none takes the default set, as the orchestrator does."
+        metadata:
+          created_at: 2026-12-03T15:49:42.225Z
+          updated_at: 2026-12-03T15:49:42.225Z
+          version: 1
+      timestamp: 2026-12-03T15:49:42.235Z
+    rewritten: true
+  - sequence: 0
+    removedAt: 14
+    change:
+      type: add
+      elementId: application.applicationfunction.claim-triage-categories
+      layerName: application
+      after:
+        id: 0187fe33-8bed-4732-9722-3409d8d8df4e
+        path: application.applicationfunction.claim-triage-categories
+        spec_node_id: application.applicationservice
+        type: applicationservice
+        layer_id: application
+        name: Claim Triage Categories
+        description: "The categories a claim's verdict may take, as its triage was configured: the categories of the configuration version its triage run was pinned to; for an untriaged claim, or one triaged without a run (imported), those of the run behind the taxonomy's most recently triaged claim; else the default triage configuration's. A configuration that lists none takes the default set, as the orchestrator does."
+        metadata:
+          created_at: 2026-12-03T15:49:42.225Z
+          updated_at: 2026-12-03T15:49:42.225Z
+          version: 1
+        attributes:
+          serviceType: synchronous
+      timestamp: 2026-12-03T15:49:56.442Z
+  - sequence: 4
+    removedAt: 15
+    change:
+      type: relationship-add
+      elementId: application.applicationservice.claim-service::serves::application.applicationfunction.claim-triage-categories
+      layerName: application
+      after:
+        source: application.applicationservice.claim-service
+        target: application.applicationfunction.claim-triage-categories
+        predicate: serves
+        layer: application
+        category: structural
+      timestamp: 2026-12-03T15:49:42.235Z
+  - sequence: 5
+    removedAt: 16
+    change:
+      type: relationship-add
+      elementId: application.applicationservice.pipeline-run-repository::serves::application.applicationfunction.claim-triage-categories
+      layerName: application
+      after:
+        source: application.applicationservice.pipeline-run-repository
+        target: application.applicationfunction.claim-triage-categories
+        predicate: serves
+        layer: application
+        category: structural
+      timestamp: 2026-12-03T15:49:42.235Z
+  - sequence: 6
+    removedAt: 17
+    change:
+      type: relationship-add
+      elementId: application.applicationservice.pipeline-selection-service::serves::application.applicationfunction.claim-triage-categories
+      layerName: application
+      after:
+        source: application.applicationservice.pipeline-selection-service
+        target: application.applicationfunction.claim-triage-categories
+        predicate: serves
+        layer: application
+        category: structural
+      timestamp: 2026-12-03T15:49:42.235Z

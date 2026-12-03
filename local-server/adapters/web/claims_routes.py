@@ -7,6 +7,7 @@ verdict. Claims change nothing in the taxonomy.
 - POST   /api/taxonomies/{taxonomy_id}/claims          Add or replace by key
 - GET    /api/taxonomies/{taxonomy_id}/claims/export   JSONL
 - GET    /api/claims/{claim_id}                        One claim
+- GET    /api/claims/{claim_id}/categories             The categories its verdict may take
 - PUT    /api/claims/{claim_id}/verdict                Record a person's verdict
 - DELETE /api/claims/{claim_id}/verdict                Clear it
 """
@@ -16,10 +17,16 @@ from typing import Any, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from fastapi.responses import StreamingResponse
 
-from adapters.web.dependencies import get_claim_service
-from adapters.web.schemas.claims import ClaimResponse, ClaimsSubmitRequest, ClaimVerdictRequest
+from adapters.web.dependencies import get_claim_service, get_claim_triage_categories
+from adapters.web.schemas.claims import (
+    ClaimCategoriesResponse,
+    ClaimResponse,
+    ClaimsSubmitRequest,
+    ClaimVerdictRequest,
+)
 from adapters.web.schemas.ontology import ListResponse
 from domain.ontology.exceptions import EntityNotFoundError
+from domain.pipelines.claim_triage.categories import ClaimTriageCategories
 from domain.versioning.claims import ClaimFilter, ClaimService, Validity
 from domain.versioning.gold import DECIDED_BY_USER
 from utils.async_executor import run_sync_in_executor
@@ -160,6 +167,25 @@ async def get_claim(
     """One claim, with its triage and verdict."""
     try:
         return ClaimResponse.from_domain(await run_sync_in_executor(service.get, claim_id))
+    except Exception as exc:
+        raise _http_error(exc) from exc
+
+
+@router.get(
+    "/claims/{claim_id}/categories", response_model=ClaimCategoriesResponse, responses=_NOT_FOUND
+)
+async def get_claim_categories(
+    claim_id: str, categories: ClaimTriageCategories = Depends(get_claim_triage_categories)
+) -> ClaimCategoriesResponse:
+    """
+    The categories a claim's verdict may take: every category its triage run was
+    configured with; for a claim no run triaged, those of the run behind the
+    taxonomy's most recently triaged claim; else the default configuration's.
+    """
+    try:
+        return ClaimCategoriesResponse(
+            categories=await run_sync_in_executor(categories.for_claim, claim_id)
+        )
     except Exception as exc:
         raise _http_error(exc) from exc
 

@@ -148,9 +148,14 @@ describe("ClaimVerdictForm", () => {
 
     await user.click(screen.getByRole("button", { name: "Validity" }));
     await user.click(screen.getByRole("option", { name: "real defect" }));
-    // The triage's category is offered among the categories its run weighed.
+    // Every category the triage run was configured with is offered, not only
+    // those the triage returned probabilities for.
     await user.click(screen.getByRole("button", { name: "Category" }));
-    await user.click(screen.getByRole("option", { name: "attribute_typing" }));
+    expect(
+      await screen.findByRole("option", { name: /relationship_redundant/ }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("An attribute is absent")).toBeInTheDocument();
+    await user.click(screen.getByRole("option", { name: /attribute_typing/ }));
     await user.click(screen.getByRole("button", { name: "Severity" }));
     await user.click(screen.getByRole("option", { name: "3 · blocking" }));
     await user.type(screen.getByTestId("claim-verdict-rationale"), "  Names are required.  ");

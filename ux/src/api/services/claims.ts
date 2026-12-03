@@ -10,6 +10,8 @@ export type ClaimVerdict = components["schemas"]["ClaimVerdictSchema"];
 export type ClaimVerdictRequest = components["schemas"]["ClaimVerdictRequest"];
 export type Validity = components["schemas"]["Validity"];
 type ClaimList = components["schemas"]["ListResponse_ClaimResponse_"];
+/** The categories a claim's verdict may take: those its triage was configured with. */
+export type ClaimCategories = components["schemas"]["ClaimCategoriesResponse"];
 
 /** The list and export routes' filters. */
 export interface ClaimFilters {
@@ -50,6 +52,14 @@ class ClaimsService extends BaseService {
 
   async getClaim(id: string): Promise<Claim> {
     return this.get<Claim>(`/api/claims/${id}`);
+  }
+
+  /**
+   * The categories its verdict may take (category -> when it applies): its
+   * triage run's configured ones, else the taxonomy's, else the default set.
+   */
+  async getClaimCategories(id: string): Promise<ClaimCategories> {
+    return this.get<ClaimCategories>(`/api/claims/${id}/categories`);
   }
 
   /** Record a person's verdict, replacing any earlier one. */

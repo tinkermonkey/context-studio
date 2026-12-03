@@ -94,6 +94,19 @@ class ClaimVerdictSchema(ClaimVerdictRequest):
         return cls(**asdict(verdict))
 
 
+class ClaimCategoriesResponse(BaseModel):
+    """The categories a claim's verdict may take: those its triage was configured with."""
+
+    categories: dict[str, str] = Field(
+        ...,
+        description=(
+            "Category -> when it applies, in the configuration's order: the claim's triage"
+            " run's configuration, else that of the run behind the taxonomy's latest"
+            " triage, else the default triage configuration"
+        ),
+    )
+
+
 class ClaimResponse(ClaimInput):
     """A stored claim, with its triage and verdict once given."""
 
