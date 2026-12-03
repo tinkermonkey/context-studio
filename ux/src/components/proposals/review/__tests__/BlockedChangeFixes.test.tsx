@@ -269,6 +269,22 @@ describe("BlockedChangeFixes", () => {
     expect(added.fields.params).toEqual(params);
   });
 
+  it("says why the server refused a fix, and keeps the actions", async () => {
+    serve();
+    server.use(
+      http.post("*/api/proposals/:id/amend", () =>
+        HttpResponse.json({ detail: "seq 1 is taken in this proposal" }, { status: 409 }),
+      ),
+    );
+    const user = userEvent.setup();
+    renderFixes([use()]);
+    await user.click(screen.getByTestId("review-blocked-fix-0-remove"));
+    expect(await screen.findByTestId("review-blocked-fixes-error")).toHaveTextContent(
+      "seq 1 is taken in this proposal",
+    );
+    expect(screen.getByTestId("review-blocked-fix-0-remove")).toBeEnabled();
+  });
+
   it("shows a fixed use's seq and no actions", () => {
     serve();
     renderFixes([use({ fixed_by_seq: 1, suggested_fixes: [] })]);
