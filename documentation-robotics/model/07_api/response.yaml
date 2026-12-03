@@ -5,8 +5,7 @@ api.response.taxonomy-response:
   type: response
   layer_id: api
   name: TaxonomyResponse
-  description: Response containing a taxonomy's ID, title, description, and
-    associated concept schemes
+  description: Response containing a taxonomy's ID, title, description, and associated concept schemes
   attributes:
     description: API response schema for taxonomy  response
   source_reference:
@@ -25,8 +24,7 @@ api.response.concept-scheme-response:
   type: response
   layer_id: api
   name: ConceptSchemeResponse
-  description: Response containing a concept scheme's ID, title, description, and
-    root concept count
+  description: Response containing a concept scheme's ID, title, description, and root concept count
   attributes:
     description: API response schema for concept  scheme  response
   source_reference:
@@ -45,8 +43,7 @@ api.response.data-property-value-response:
   type: response
   layer_id: api
   name: DataPropertyValueResponse
-  description: Response containing a data property value with property ID, typed
-    value, and unit
+  description: Response containing a data property value with property ID, typed value, and unit
   attributes:
     description: API response schema for data  property  value  response
   source_reference:
@@ -65,8 +62,7 @@ api.response.class-response:
   type: response
   layer_id: api
   name: ClassResponse
-  description: Response containing an ontology class with ID, label, definition,
-    parent hierarchy, and child count
+  description: Response containing an ontology class with ID, label, definition, parent hierarchy, and child count
   attributes:
     description: API response schema for class  response
   source_reference:
@@ -85,8 +81,7 @@ api.response.relationship-response:
   type: response
   layer_id: api
   name: RelationshipResponse
-  description: Response containing a typed directed relationship between two
-    ontology entities with property definition details
+  description: Response containing a typed directed relationship between two ontology entities with property definition details
   attributes:
     description: API response schema for relationship  response
   source_reference:
@@ -105,8 +100,7 @@ api.response.property-definition-response:
   type: response
   layer_id: api
   name: PropertyDefinitionResponse
-  description: Response containing a property definition with ID, label,
-    domain/range constraints, and symmetry metadata
+  description: Response containing a property definition with ID, label, domain/range constraints, and symmetry metadata
   attributes:
     description: API response schema for property  definition  response
   source_reference:
@@ -125,8 +119,7 @@ api.response.individual-response:
   type: response
   layer_id: api
   name: IndividualResponse
-  description: Response containing a named ontology individual with class
-    memberships, lexical senses, and property values
+  description: Response containing a named ontology individual with class memberships, lexical senses, and property values
   attributes:
     description: API response schema for individual  response
   source_reference:
@@ -145,8 +138,7 @@ api.response.versioning-change-event-response:
   type: response
   layer_id: api
   name: VersioningChangeEventResponse
-  description: Response containing a versioning change event with operation type,
-    entity reference, before/after state, and author
+  description: Response containing a versioning change event with operation type, entity reference, before/after state, and author
   attributes:
     description: API response schema for versioning  change  event  response
   source_reference:
@@ -165,8 +157,7 @@ api.response.change-history-response:
   type: response
   layer_id: api
   name: ChangeHistoryResponse
-  description: Response containing paginated change history for an entity with
-    ordered change events
+  description: Response containing paginated change history for an entity with ordered change events
   attributes:
     description: API response schema for change  history  response
   source_reference:
@@ -185,8 +176,7 @@ api.response.sync-status-response:
   type: response
   layer_id: api
   name: SyncStatusResponse
-  description: Response containing current sync status with remote, including last
-    sync time and pending change count
+  description: Response containing current sync status with remote, including last sync time and pending change count
   attributes:
     description: API response schema for sync  status  response
   source_reference:
@@ -205,8 +195,7 @@ api.response.sync-result-response:
   type: response
   layer_id: api
   name: SyncResultResponse
-  description: Response containing the result of a sync operation with
-    pushed/pulled entity counts and conflict summary
+  description: Response containing the result of a sync operation with pushed/pulled entity counts and conflict summary
   attributes:
     description: API response schema for sync  result  response
   source_reference:
@@ -225,8 +214,7 @@ api.response.knowledge-graph-response:
   type: response
   layer_id: api
   name: KnowledgeGraphResponse
-  description: Response containing the full in-memory knowledge graph with nodes,
-    edges, and metadata
+  description: Response containing the full in-memory knowledge graph with nodes, edges, and metadata
   attributes:
     description: API response schema for knowledge  graph  response
   source_reference:
@@ -245,8 +233,7 @@ api.response.graph-metrics-response:
   type: response
   layer_id: api
   name: GraphMetricsResponse
-  description: Response containing computed graph metrics including node count,
-    edge count, density, diameter, and clustering coefficient
+  description: Response containing computed graph metrics including node count, edge count, density, diameter, and clustering coefficient
   attributes:
     description: API response schema for graph  metrics  response
   source_reference:
@@ -265,8 +252,7 @@ api.response.path-result-response:
   type: response
   layer_id: api
   name: PathResultResponse
-  description: Response containing shortest path results between two nodes with
-    node sequence and path length
+  description: Response containing shortest path results between two nodes with node sequence and path length
   attributes:
     description: API response schema for path  result  response
   source_reference:
@@ -285,8 +271,7 @@ api.response.centrality-response:
   type: response
   layer_id: api
   name: CentralityResponse
-  description: Response containing node centrality scores (degree, betweenness,
-    pagerank) for knowledge graph nodes
+  description: Response containing node centrality scores (degree, betweenness, pagerank) for knowledge graph nodes
   attributes:
     description: API response schema for centrality  response
   source_reference:
@@ -305,8 +290,7 @@ api.response.communities-response:
   type: response
   layer_id: api
   name: CommunitiesResponse
-  description: Response containing detected graph communities with member node IDs
-    and community metadata
+  description: Response containing detected graph communities with member node IDs and community metadata
   attributes:
     description: API response schema for communities  response
   source_reference:
@@ -325,8 +309,7 @@ api.response.neighbors-response:
   type: response
   layer_id: api
   name: NeighborsResponse
-  description: Response containing direct neighbors of a node with relationship
-    type and direction
+  description: Response containing direct neighbors of a node with relationship type and direction
   attributes:
     description: API response schema for neighbors  response
   source_reference:
@@ -345,8 +328,7 @@ api.response.cycle-check-response:
   type: response
   layer_id: api
   name: CycleCheckResponse
-  description: Response indicating whether directed cycles exist from a starting
-    node with cycle path details
+  description: Response indicating whether directed cycles exist from a starting node with cycle path details
   attributes:
     description: API response schema for cycle  check  response
   source_reference:
@@ -384,8 +366,7 @@ api.response.triples-response:
   type: response
   layer_id: api
   name: TriplesResponse
-  description: Response containing a collection of RDF triples extracted from the
-    knowledge graph
+  description: Response containing a collection of RDF triples extracted from the knowledge graph
   attributes:
     description: API response schema for triples  response
   source_reference:
@@ -442,8 +423,7 @@ api.response.subgraph-data-response:
   type: response
   layer_id: api
   name: SubgraphDataResponse
-  description: Response containing subgraph node and edge data for a given node
-    set and depth
+  description: Response containing subgraph node and edge data for a given node set and depth
   attributes:
     description: API response schema for subgraph  data  response
   source_reference:
@@ -462,8 +442,7 @@ api.response.subgraph-result-response:
   type: response
   layer_id: api
   name: SubgraphResultResponse
-  description: Response containing the result of a subgraph extraction with
-    node/edge counts and data
+  description: Response containing the result of a subgraph extraction with node/edge counts and data
   attributes:
     description: API response schema for subgraph  result  response
   source_reference:
@@ -482,8 +461,7 @@ api.response.resolution-record-response:
   type: response
   layer_id: api
   name: ResolutionRecordResponse
-  description: Response recording the resolution applied to an import conflict
-    with resolution strategy
+  description: Response recording the resolution applied to an import conflict with resolution strategy
   attributes:
     description: API response schema for resolution  record  response
   source_reference:
@@ -502,8 +480,7 @@ api.response.import-plan-response:
   type: response
   layer_id: api
   name: ImportPlanResponse
-  description: Response containing a preview import plan with entity counts,
-    conflicts, and resolution recommendations
+  description: Response containing a preview import plan with entity counts, conflicts, and resolution recommendations
   attributes:
     description: API response schema for import  plan  response
   source_reference:
@@ -522,8 +499,7 @@ api.response.import-run-response:
   type: response
   layer_id: api
   name: ImportRunResponse
-  description: Response containing the result of an executed import with imported,
-    skipped, and conflicted entity counts
+  description: Response containing the result of an executed import with imported, skipped, and conflicted entity counts
   attributes:
     description: API response schema for import  run  response
   source_reference:
@@ -542,8 +518,7 @@ api.response.interchange-change-event-response:
   type: response
   layer_id: api
   name: InterchangeChangeEventResponse
-  description: Response containing a change event generated during an interchange
-    import or export operation
+  description: Response containing a change event generated during an interchange import or export operation
   attributes:
     description: API response schema for interchange  change  event  response
   source_reference:
@@ -562,8 +537,7 @@ api.response.reference-search-response-schema:
   type: response
   layer_id: api
   name: ReferenceSearchResponseSchema
-  description: Response containing paginated external reference search results
-    with total count
+  description: Response containing paginated external reference search results with total count
   attributes:
     description: API response schema for reference  search  response
   source_reference:
@@ -582,8 +556,7 @@ api.response.reference-relations-response-schema:
   type: response
   layer_id: api
   name: ReferenceRelationsResponseSchema
-  description: Response containing typed relations for a concept from external
-    knowledge sources
+  description: Response containing typed relations for a concept from external knowledge sources
   attributes:
     description: API response schema for reference  relations  response
   source_reference:
@@ -621,8 +594,7 @@ api.response.extraction-result-schema:
   type: response
   layer_id: api
   name: ExtractionResultSchema
-  description: Response containing extraction results organized by layer with
-    extracted entities and confidence scores
+  description: Response containing extraction results organized by layer with extracted entities and confidence scores
   attributes:
     description: API response schema for extraction  result
   source_reference:
@@ -641,8 +613,7 @@ api.response.system-health-response:
   type: response
   layer_id: api
   name: SystemHealthResponse
-  description: Response containing overall system health status with per-service
-    health checks and uptime
+  description: Response containing overall system health status with per-service health checks and uptime
   attributes:
     description: API response schema for system  health  response
   source_reference:
@@ -661,8 +632,7 @@ api.response.database-health-response:
   type: response
   layer_id: api
   name: DatabaseHealthResponse
-  description: Response containing database health details including connection
-    status, size, and migration version
+  description: Response containing database health details including connection status, size, and migration version
   attributes:
     description: API response schema for database  health  response
   source_reference:
@@ -681,8 +651,7 @@ api.response.service-metrics-response:
   type: response
   layer_id: api
   name: ServiceMetricsResponse
-  description: Response containing service-level metrics including request counts,
-    error rates, and latency percentiles
+  description: Response containing service-level metrics including request counts, error rates, and latency percentiles
   attributes:
     description: API response schema for service  metrics  response
   source_reference:
@@ -701,8 +670,7 @@ api.response.component-status-response:
   type: response
   layer_id: api
   name: ComponentStatusResponse
-  description: Response containing the operational status of a named system
-    component with details
+  description: Response containing the operational status of a named system component with details
   attributes:
     description: API response schema for component  status  response
   source_reference:
@@ -721,8 +689,7 @@ api.response.background-task-summary-response:
   type: response
   layer_id: api
   name: BackgroundTaskSummaryResponse
-  description: Response containing a summary of background task statuses with
-    counts by state
+  description: Response containing a summary of background task statuses with counts by state
   attributes:
     description: API response schema for background  task  summary  response
   source_reference:
@@ -741,8 +708,7 @@ api.response.app-configuration-response:
   type: response
   layer_id: api
   name: AppConfigurationResponse
-  description: Response containing the full application configuration with all
-    sections and current values
+  description: Response containing the full application configuration with all sections and current values
   attributes:
     description: API response schema for app  configuration  response
   source_reference:
@@ -761,8 +727,7 @@ api.response.background-task-response:
   type: response
   layer_id: api
   name: BackgroundTaskResponse
-  description: Response containing a background task's ID, status, progress
-    percentage, and result or error details
+  description: Response containing a background task's ID, status, progress percentage, and result or error details
   attributes:
     description: API response schema for background  task  response
   source_reference:
@@ -781,8 +746,7 @@ api.response.pipeline-configuration-response:
   type: response
   layer_id: api
   name: PipelineConfigurationResponse
-  description: Response containing a pipeline configuration with ID, name,
-    provider, model, and parameter settings
+  description: Response containing a pipeline configuration with ID, name, provider, model, and parameter settings
   attributes:
     description: API response schema for pipeline  configuration  response
   source_reference:
@@ -801,8 +765,7 @@ api.response.publish-diff-stats:
   type: response
   layer_id: api
   name: PublishDiffStats
-  description: "Statistics about differences between draft and published taxonomy
-    state: added, modified, removed class counts"
+  description: "Statistics about differences between draft and published taxonomy state: added, modified, removed class counts"
   attributes:
     description: Publish diff statistics with added, modified, removed counts
   source_reference:
@@ -947,15 +910,7 @@ api.response.change-proposal-response:
   type: response
   layer_id: api
   name: ChangeProposalResponse
-  description: "A change proposal with its operations in seq order, status (open,
-    done, reverted, withdrawn, reversed), landing and counts: how many
-    operations share each op, kind, status and scope. In a list's summary form,
-    operations is empty and counts still holds. It also carries review_only
-    (true: the approval policy never applies it) and its links to other
-    proposals seen from it (supersedes, superseded_by, reverses, reversed_by);
-    on a reversed_by link, operations_applied and operations_total say how many
-    of the reversal's changes were applied ('38 of 41 changes reversed'). Each
-    operation carries amended_at and amendments."
+  description: "A change proposal with its operations in seq order, status (open, done, reverted, withdrawn, reversed), landing and counts: how many operations share each op, kind, status and scope. In a list's summary form, operations is empty and counts still holds. It also carries review_only (true: the approval policy never applies it) and its links to other proposals seen from it (supersedes, superseded_by, reverses, reversed_by); on a reversed_by link, operations_applied and operations_total say how many of the reversal's changes were applied ('38 of 41 changes reversed'). Each operation carries amended_at and amendments, and, when it would orphan mapping rules, mapping_in_use: each use (MappingUseResponse) that nothing in the proposal fixes yet carries suggested_fixes (SuggestedFixResponse: kind, summary, owning taxonomy, in_this_proposal, and a ready operation with its seq)."
   attributes:
     description: ChangeProposalResponse
   source_reference:
@@ -1586,8 +1541,7 @@ api.response.gold-decision-response:
   type: response
   layer_id: api
   name: GoldDecisionResponse
-  description: One reviewer or policy decision on a proposal operation (gold),
-    returned in a paged list.
+  description: One reviewer or policy decision on a proposal operation (gold), returned in a paged list.
   attributes:
     description: One reviewer or policy decision on a proposal operation (gold)
   source_reference:
@@ -1606,9 +1560,7 @@ api.response.candidate-item:
   type: response
   layer_id: api
   name: CandidateItem
-  description: "A pipeline run's candidate, discriminated by candidate_type:
-    schema class, property, attribute or connection, triple, grounding or
-    refinement candidate."
+  description: "A pipeline run's candidate, discriminated by candidate_type: schema class, property, attribute or connection, triple, grounding or refinement candidate."
   attributes:
     description: List of a run's candidates (discriminated union on candidate_type)
   source_reference:
@@ -1629,8 +1581,7 @@ api.response.operation-count-response:
   name: Operation Count Response
   description: One OperationCount in ChangeProposalResponse.counts.
   attributes:
-    description: How many of the proposal's operations share this op, kind, status
-      and scope.
+    description: How many of the proposal's operations share this op, kind, status and scope.
   source_reference:
     provenance: manual
     locations:
@@ -1647,9 +1598,7 @@ api.response.proposal-link-response:
   type: response
   layer_id: api
   name: Proposal Link Response
-  description: "One link on ChangeProposalResponse.links, seen from the proposal:
-    kind supersedes | superseded_by | reverses | reversed_by, the other
-    proposal's id, title and status, created_at."
+  description: "One link on ChangeProposalResponse.links, seen from the proposal: kind supersedes | superseded_by | reverses | reversed_by, the other proposal's id, title and status, created_at."
   attributes:
     description: A link between this proposal and another.
   source_reference:
@@ -1668,8 +1617,7 @@ api.response.revert-preview-response:
   type: response
   layer_id: api
   name: RevertPreviewResponse
-  description: "Fields an in-place revert would overwrite: entity id, kind and
-    label, field, applied value and current value."
+  description: "Fields an in-place revert would overwrite: entity id, kind and label, field, applied value and current value."
   attributes:
     description: RevertPreviewResponse
   source_reference:

@@ -87,11 +87,11 @@
     layer: application
     targetLayer: data-model
     category: structural
+  timestamp: 2026-12-03T15:01:36.684Z
+  sequenceNumber: 3
   origin:
     by: agent
     suggestedBy: edge:CALLS
-  timestamp: 2026-12-03T15:01:36.684Z
-  sequenceNumber: 3
 - type: relationship-add
   elementId: application.applicationfunction.suggest-fixes::realizes::application.applicationservice.proposal-service
   layerName: application
@@ -101,11 +101,11 @@
     predicate: realizes
     layer: application
     category: structural
+  timestamp: 2026-12-03T15:01:36.684Z
+  sequenceNumber: 4
   origin:
     by: agent
     suggestedBy: edge:CALLS
-  timestamp: 2026-12-03T15:01:36.684Z
-  sequenceNumber: 4
 - type: relationship-add
   elementId: application.applicationservice.proposal-service::accesses::data-model.objectschema.suggested-fix
   layerName: application
@@ -116,11 +116,11 @@
     layer: application
     targetLayer: data-model
     category: structural
+  timestamp: 2026-12-03T15:01:36.684Z
+  sequenceNumber: 5
   origin:
     by: agent
     suggestedBy: edge:USAGE
-  timestamp: 2026-12-03T15:01:36.684Z
-  sequenceNumber: 5
 - type: relationship-add
   elementId: testing.testcasesketch.test-a-suggested-retarget-added-as-is-lets-the-delete-through::tests::application.applicationcomponent.proposal-chat-tools
   layerName: testing
@@ -131,8 +131,8 @@
     layer: testing
     targetLayer: application
     category: structural
+  timestamp: 2026-12-03T15:01:36.684Z
+  sequenceNumber: 6
   origin:
     by: agent
     suggestedBy: edge:TEST_CALL_VIA_REJECTED
-  timestamp: 2026-12-03T15:01:36.684Z
-  sequenceNumber: 6

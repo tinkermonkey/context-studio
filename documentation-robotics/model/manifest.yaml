@@ -1,9 +1,9 @@
 version: 0.1.0
 schema: documentation-robotics-v1
-cli_version: 0.9.0
+cli_version: 0.11.0
 spec_version: 0.16.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-03T13:48:03.170Z
+updated: 2026-12-03T15:36:13.422Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -47,12 +47,12 @@ layers:
     path: documentation-robotics/model/03_product/
     enabled: true
     elements:
-      feature: 30
+      feature: 31
+      milestone: 31
       persona: 2
       softwarecapability: 15
       userworkflow: 5
       workflowstep: 18
-      milestone: 31
   security:
     order: 4
     name: Security
@@ -76,7 +76,7 @@ layers:
       applicationcollaboration: 1
       applicationcomponent: 81
       applicationevent: 4
-      applicationfunction: 26
+      applicationfunction: 27
       applicationinteraction: 3
       applicationinterface: 2
       applicationprocess: 18
@@ -118,7 +118,7 @@ layers:
     enabled: true
     elements:
       arrayschema: 1
-      objectschema: 54
+      objectschema: 55
       stringschema: 2
   data-store:
     order: 9
@@ -181,7 +181,7 @@ layers:
       coveragerequirement: 3
       inputspacepartition: 1
       outcomecategory: 2
-      testcasesketch: 20
+      testcasesketch: 21
       testcoveragemodel: 2
       testcoveragetarget: 32
 changeset_history:
@@ -304,6 +304,9 @@ changeset_history:
     action: committed
   - name: house-milestones-2026-12-03
     committed_at: 2026-12-03T13:48:03.167Z
+    action: committed
+  - name: suggested-mapping-rule-fixes
+    committed_at: 2026-12-03T15:36:13.420Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code
