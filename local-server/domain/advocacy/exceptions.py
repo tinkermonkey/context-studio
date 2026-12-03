@@ -27,3 +27,12 @@ class DuplicateAdvocateError(AdvocacyError):
     def __init__(self, name: str) -> None:
         self.name = name
         super().__init__(f"An advocate named '{name}' already exists")
+
+
+class OperationNotInProposalError(AdvocacyError):
+    """The proposal has no operation with that seq."""
+
+    def __init__(self, proposal_id: str, seq: int) -> None:
+        self.proposal_id = proposal_id
+        self.seq = seq
+        super().__init__(f"Change proposal {proposal_id} has no operation {seq}")

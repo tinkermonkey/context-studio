@@ -11,17 +11,17 @@ description: |-
 
   **Done when** a person or an MCP agent can ask a taxonomy's panel about a proposal and read every advocate's opinion per operation, in the review surface and over MCP, with stale opinions marked.
 created: 2026-11-29T10:53:52.708Z
-modified: 2026-12-03T17:39:35.939Z
+modified: 2026-12-03T19:22:09.294Z
 status: staged
 baseSnapshot: v2:sha256:7e7fd95259ba93563a1e6dfd6e019205bfe06994e17e3a1adad56a39f041637d
 origin:
   kind: cli
 purpose: plan
 stats:
-  additions: 62
+  additions: 65
   modifications: 0
   deletions: 0
-lastSequence: 69
+lastSequence: 78
 unstaged:
   - sequence: 17
     removedAt: 22
@@ -183,4 +183,150 @@ unstaged:
             - file: local-server/adapters/persistence/sqlite/models.py
               symbol: TaxonomyAdvocateRecord
       timestamp: 2026-11-29T10:54:22.711Z
+    rewritten: true
+  - sequence: 6
+    removedAt: 70
+    change:
+      type: add
+      elementId: data-model.objectschema.advocate-opinion
+      layerName: data-model
+      after:
+        id: e7db2c1b-5015-4988-9c3b-ff4b4d1c78dc
+        path: data-model.objectschema.advocate-opinion
+        spec_node_id: data-model.objectschema
+        type: objectschema
+        layer_id: data-model
+        name: Advocate Opinion
+        description: "{id, proposal_id, operation_id?, seq?, advocate_id, advocate_version, advocate_digest, run_id, stance, rationale, cited_ids[], suggested_change?, operation_state (amended_at or hash), created_at}; operation_id null = an opinion on the whole proposal"
+        attributes:
+          type: object
+        metadata:
+          created_at: 2026-11-29T10:54:21.165Z
+          updated_at: 2026-11-29T10:54:21.165Z
+          version: 1
+      timestamp: 2026-11-29T10:54:21.193Z
+    rewritten: true
+  - sequence: 9
+    removedAt: 71
+    change:
+      type: add
+      elementId: data-store.collection.advocate-opinions
+      layerName: data-store
+      after:
+        id: d953cc08-c9ee-494b-b64e-447486a80fe7
+        path: data-store.collection.advocate-opinions
+        spec_node_id: data-store.collection
+        type: collection
+        layer_id: data-store
+        name: advocate_opinions
+        description: Opinions per proposal, operation and advocate (local.db).
+        metadata:
+          created_at: 2026-11-29T10:54:23.404Z
+          updated_at: 2026-11-29T10:54:23.404Z
+          version: 1
+      timestamp: 2026-11-29T10:54:23.443Z
+    rewritten: true
+  - sequence: 12
+    removedAt: 72
+    change:
+      type: add
+      elementId: motivation.requirement.an-opinion-goes-stale-when-its-operation-changes
+      layerName: motivation
+      after:
+        id: 57067c83-7a9f-4a5f-99a0-e60a0bcebb90
+        path: motivation.requirement.an-opinion-goes-stale-when-its-operation-changes
+        spec_node_id: motivation.requirement
+        type: requirement
+        layer_id: motivation
+        name: An opinion goes stale when its operation changes
+        description: An opinion records the operation as it was when given (its amended_at, or a hash of fields and base). Once the operation is amended the opinion shows as stale; it is kept, never deleted.
+        attributes:
+          requirementType: functional
+          priority: high
+        metadata:
+          created_at: 2026-11-29T10:54:49.655Z
+          updated_at: 2026-11-29T10:54:49.655Z
+          version: 1
+      timestamp: 2026-11-29T10:54:49.688Z
+    rewritten: true
+  - sequence: 15
+    removedAt: 73
+    change:
+      type: add
+      elementId: application.applicationservice.advocate-service
+      layerName: application
+      after:
+        id: cfa6a01d-206a-4558-beb7-bfb3f15d277c
+        path: application.applicationservice.advocate-service
+        spec_node_id: application.applicationservice
+        type: applicationservice
+        layer_id: application
+        name: Advocate Service
+        description: "domain/advocacy/: create, update and retire advocates (each edit bumps its version and digest), set a taxonomy's panel, record and read opinions, and work out which are stale against the proposal's operations."
+        attributes:
+          serviceType: synchronous
+        metadata:
+          created_at: 2026-11-29T10:54:51.859Z
+          updated_at: 2026-11-29T10:54:51.859Z
+          version: 1
+        source_reference:
+          provenance: extracted
+          locations:
+            - file: local-server/domain/advocacy/services.py
+              symbol: AdvocateService
+      timestamp: 2026-11-29T10:54:51.893Z
+    rewritten: true
+  - sequence: 23
+    removedAt: 74
+    change:
+      type: add
+      elementId: application.applicationcomponent.sqlite-advocate-repository
+      layerName: application
+      after:
+        id: ebaf0e31-73fc-4e1a-98a5-a62158a7eb53
+        path: application.applicationcomponent.sqlite-advocate-repository
+        spec_node_id: application.applicationcomponent
+        type: applicationcomponent
+        layer_id: application
+        name: SQLite Advocate Repository
+        description: Stores advocates, taxonomy panels and opinions in local.db (adapters/persistence/sqlite/advocate_repo.py).
+        attributes:
+          type: internal
+        metadata:
+          created_at: 2026-11-29T10:55:13.234Z
+          updated_at: 2026-11-29T10:55:13.234Z
+          version: 1
+        source_reference:
+          provenance: extracted
+          locations:
+            - file: local-server/adapters/persistence/sqlite/advocate_repo.py
+              symbol: SQLiteAdvocateRepository
+      timestamp: 2026-11-29T10:55:13.266Z
+    rewritten: true
+  - sequence: 5
+    removedAt: 75
+    change:
+      type: add
+      elementId: data-model.objectschema.advocate
+      layerName: data-model
+      after:
+        id: 9a23a2eb-5234-4bc7-9684-b71b565e5628
+        path: data-model.objectschema.advocate
+        spec_node_id: data-model.objectschema
+        type: objectschema
+        layer_id: data-model
+        name: Advocate
+        description: "{id, name (unique in the workspace), constituent, perspective (markdown), configuration_ref?, version, digest, retired_at?, created_at, updated_at}. The digest is computed from name, constituent, perspective and configuration_ref, never stored; every edit to them bumps the version."
+        attributes:
+          type: object
+        metadata:
+          created_at: 2026-11-29T10:54:20.431Z
+          updated_at: 2026-11-29T10:54:20.431Z
+          version: 1
+        source_reference:
+          provenance: extracted
+          locations:
+            - file: local-server/domain/advocacy/entities.py
+              symbol: Advocate
+      timestamp: 2026-12-03T17:39:35.865Z
     rewritten: true
