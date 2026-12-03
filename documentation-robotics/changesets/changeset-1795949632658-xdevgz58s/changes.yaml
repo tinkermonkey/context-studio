@@ -366,16 +366,23 @@
     type: operation
     layer_id: api
     name: Ask advocates
-    description: "POST /api/proposals/{id}/opinions/runs: start an advocate_review run on a proposal for its taxonomy's panel or named advocates."
+    description: "POST /api/proposals/{proposal_id}/opinions/runs: start an advocate_review run in the background on a proposal (202, the pending run) for its taxonomy's panel or named advocate_ids, about its pending operations or named seqs. Refused before a run starts with 404 for no such proposal and 422 when there is nobody to ask (an empty panel, an unknown or retired advocate); 503 when background runs are off."
     attributes:
       operationId: askAdvocates
       summary: Ask the advocates about a proposal
       tags: advocates
+      http_method: POST
+      http_path: /api/proposals/{proposal_id}/opinions/runs
     metadata:
       created_at: 2026-11-29T10:54:54.076Z
       updated_at: 2026-11-29T10:54:54.076Z
       version: 1
-  timestamp: 2026-11-29T10:54:54.124Z
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: ask_advocates
+  timestamp: 2026-12-03T22:06:39.802Z
   sequenceNumber: 18
 - type: add
   elementId: api.operation.list-proposal-opinions
@@ -387,38 +394,24 @@
     type: operation
     layer_id: api
     name: List proposal opinions
-    description: "GET /api/proposals/{id}/opinions: every opinion on a proposal, by operation, stale ones marked."
+    description: "GET /api/proposals/{proposal_id}/opinions: the opinions on the whole proposal and on each operation by seq, oldest first, each with the advocate's current name and whether it is stale and why (operation amended or withdrawn, proposal changed, advocate edited); with seq, one operation's. 404 for no such proposal or operation."
     attributes:
       operationId: listProposalOpinions
       summary: List a proposal's opinions
       tags: advocates
+      http_method: GET
+      http_path: /api/proposals/{proposal_id}/opinions
     metadata:
       created_at: 2026-11-29T10:54:54.883Z
       updated_at: 2026-11-29T10:54:54.883Z
       version: 1
-  timestamp: 2026-11-29T10:54:54.941Z
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: list_proposal_opinions
+  timestamp: 2026-12-03T22:06:39.861Z
   sequenceNumber: 19
-- type: add
-  elementId: api.operation.manage-advocates
-  layerName: api
-  after:
-    id: 28051b5c-23ee-45db-bcea-3515af4ac9e8
-    path: api.operation.manage-advocates
-    spec_node_id: api.operation
-    type: operation
-    layer_id: api
-    name: Manage advocates
-    description: GET/POST /api/advocates, GET/PATCH/DELETE /api/advocates/{id}, PUT /api/taxonomies/{id}/advocates (the panel).
-    attributes:
-      operationId: manageAdvocates
-      summary: Create, read, update and retire advocates; set a taxonomy panel
-      tags: advocates
-    metadata:
-      created_at: 2026-11-29T10:54:55.726Z
-      updated_at: 2026-11-29T10:54:55.726Z
-      version: 1
-  timestamp: 2026-11-29T10:54:55.774Z
-  sequenceNumber: 20
 - type: add
   elementId: testing.testcoveragetarget.advocates
   layerName: testing
@@ -773,18 +766,6 @@
   timestamp: 2026-11-29T10:56:11.896Z
   sequenceNumber: 49
 - type: relationship-add
-  elementId: api.operation.manage-advocates::references::application.applicationservice.advocate-service
-  layerName: api
-  after:
-    source: api.operation.manage-advocates
-    target: application.applicationservice.advocate-service
-    predicate: references
-    layer: api
-    targetLayer: application
-    category: structural
-  timestamp: 2026-11-29T10:56:13.249Z
-  sequenceNumber: 50
-- type: relationship-add
   elementId: api.operation.ask-advocates::exposes::product.feature.advocate-opinions-in-review
   layerName: api
   after:
@@ -808,18 +789,6 @@
     category: structural
   timestamp: 2026-11-29T10:56:17.097Z
   sequenceNumber: 52
-- type: relationship-add
-  elementId: api.operation.manage-advocates::exposes::product.feature.advocates-page
-  layerName: api
-  after:
-    source: api.operation.manage-advocates
-    target: product.feature.advocates-page
-    predicate: exposes
-    layer: api
-    targetLayer: product
-    category: structural
-  timestamp: 2026-11-29T10:56:19.148Z
-  sequenceNumber: 53
 - type: relationship-add
   elementId: application.applicationcomponent.advocate-chat-tools::realizes::application.applicationservice.chat-tool
   layerName: application
@@ -1023,3 +992,451 @@
     category: structural
   timestamp: 2026-12-03T20:44:07.728Z
   sequenceNumber: 85
+- type: add
+  elementId: api.operation.list-advocates
+  layerName: api
+  after:
+    id: a1e1c79d-8daa-4e03-9b38-28a921b2f2d5
+    path: api.operation.list-advocates
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: List Advocates
+    description: GET /api/advocates — the workspace's advocates by name; retired ones with include_retired=true.
+    attributes:
+      operationId: listAdvocates
+      summary: List the workspace's advocates
+      tags: advocates
+      http_method: GET
+      http_path: /api/advocates
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: list_advocates
+    metadata:
+      created_at: 2026-12-03T22:06:36.115Z
+      updated_at: 2026-12-03T22:06:36.115Z
+      version: 1
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 89
+- type: add
+  elementId: api.operation.create-advocate
+  layerName: api
+  after:
+    id: e51e7ffe-3cb0-4e16-be1e-0a8275664410
+    path: api.operation.create-advocate
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Create Advocate
+    description: POST /api/advocates — define an advocate at version 1 (201); 409 when another advocate has the name, 422 for an empty name, constituent or perspective.
+    attributes:
+      operationId: createAdvocate
+      summary: Define an advocate
+      tags: advocates
+      http_method: POST
+      http_path: /api/advocates
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: create_advocate
+    metadata:
+      created_at: 2026-12-03T22:06:36.116Z
+      updated_at: 2026-12-03T22:06:36.116Z
+      version: 1
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 90
+- type: add
+  elementId: api.operation.get-advocate
+  layerName: api
+  after:
+    id: d1a58bd4-1ba6-4d31-b7ed-b63ed3bb58f5
+    path: api.operation.get-advocate
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Get Advocate
+    description: GET /api/advocates/{advocate_id} — one advocate, retired or not, with its version and persona digest; 404 when there is none.
+    attributes:
+      operationId: getAdvocate
+      summary: Read one advocate
+      tags: advocates
+      http_method: GET
+      http_path: /api/advocates/{advocate_id}
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: get_advocate
+    metadata:
+      created_at: 2026-12-03T22:06:36.116Z
+      updated_at: 2026-12-03T22:06:36.116Z
+      version: 1
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 91
+- type: add
+  elementId: api.operation.update-advocate
+  layerName: api
+  after:
+    id: 136ac920-4c09-4b60-b953-17779ded0901
+    path: api.operation.update-advocate
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Update Advocate
+    description: "PATCH /api/advocates/{advocate_id} — edit the persona: only the fields sent change, configuration_ref sent as null goes back to the type's default, and a change bumps the version and digest (its earlier opinions read as stale). 409 for a retired advocate, a taken name or a concurrent edit."
+    attributes:
+      operationId: updateAdvocate
+      summary: Edit an advocate's persona
+      tags: advocates
+      http_method: PATCH
+      http_path: /api/advocates/{advocate_id}
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: update_advocate
+    metadata:
+      created_at: 2026-12-03T22:06:36.116Z
+      updated_at: 2026-12-03T22:06:36.116Z
+      version: 1
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 92
+- type: add
+  elementId: api.operation.retire-advocate
+  layerName: api
+  after:
+    id: ddad463e-f38b-4ddc-bdf1-8ad3d57ef65f
+    path: api.operation.retire-advocate
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Retire Advocate
+    description: DELETE /api/advocates/{advocate_id} — retire the advocate and take it off every panel; its opinions are kept and retiring again changes nothing.
+    attributes:
+      operationId: retireAdvocate
+      summary: Retire an advocate
+      tags: advocates
+      http_method: DELETE
+      http_path: /api/advocates/{advocate_id}
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: retire_advocate
+    metadata:
+      created_at: 2026-12-03T22:06:36.116Z
+      updated_at: 2026-12-03T22:06:36.116Z
+      version: 1
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 93
+- type: add
+  elementId: api.operation.get-panel
+  layerName: api
+  after:
+    id: 41c9cb16-7e0f-4f47-8fd8-a6ef938d600f
+    path: api.operation.get-panel
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Get Panel
+    description: GET /api/taxonomies/{taxonomy_id}/advocates — the advocates on the taxonomy's panel, by name; 404 for no such taxonomy.
+    attributes:
+      operationId: getPanel
+      summary: Read a taxonomy's panel
+      tags: advocates
+      http_method: GET
+      http_path: /api/taxonomies/{taxonomy_id}/advocates
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: get_panel
+    metadata:
+      created_at: 2026-12-03T22:06:36.116Z
+      updated_at: 2026-12-03T22:06:36.116Z
+      version: 1
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 94
+- type: add
+  elementId: api.operation.set-panel
+  layerName: api
+  after:
+    id: cd95816f-5010-4c8a-9002-2a4f382033a1
+    path: api.operation.set-panel
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Set Panel
+    description: PUT /api/taxonomies/{taxonomy_id}/advocates — replace the panel (an empty list clears it); 422 for an unknown advocate, 409 for a retired one, 404 for no such taxonomy.
+    attributes:
+      operationId: setPanel
+      summary: Replace a taxonomy's panel
+      tags: advocates
+      http_method: PUT
+      http_path: /api/taxonomies/{taxonomy_id}/advocates
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: set_panel
+    metadata:
+      created_at: 2026-12-03T22:06:36.116Z
+      updated_at: 2026-12-03T22:06:36.116Z
+      version: 1
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 95
+- type: relationship-add
+  elementId: api.operation.list-advocates::references::application.applicationservice.advocate-service
+  layerName: api
+  after:
+    source: api.operation.list-advocates
+    target: application.applicationservice.advocate-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 96
+- type: relationship-add
+  elementId: api.operation.list-advocates::exposes::product.feature.advocates-page
+  layerName: api
+  after:
+    source: api.operation.list-advocates
+    target: product.feature.advocates-page
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 97
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::api.operation.list-advocates
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: api.operation.list-advocates
+    predicate: covers
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 98
+- type: relationship-add
+  elementId: api.operation.create-advocate::references::application.applicationservice.advocate-service
+  layerName: api
+  after:
+    source: api.operation.create-advocate
+    target: application.applicationservice.advocate-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 99
+- type: relationship-add
+  elementId: api.operation.create-advocate::exposes::product.feature.advocates-page
+  layerName: api
+  after:
+    source: api.operation.create-advocate
+    target: product.feature.advocates-page
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 100
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::api.operation.create-advocate
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: api.operation.create-advocate
+    predicate: covers
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 101
+- type: relationship-add
+  elementId: api.operation.get-advocate::references::application.applicationservice.advocate-service
+  layerName: api
+  after:
+    source: api.operation.get-advocate
+    target: application.applicationservice.advocate-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 102
+- type: relationship-add
+  elementId: api.operation.get-advocate::exposes::product.feature.advocates-page
+  layerName: api
+  after:
+    source: api.operation.get-advocate
+    target: product.feature.advocates-page
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 103
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::api.operation.get-advocate
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: api.operation.get-advocate
+    predicate: covers
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 104
+- type: relationship-add
+  elementId: api.operation.update-advocate::references::application.applicationservice.advocate-service
+  layerName: api
+  after:
+    source: api.operation.update-advocate
+    target: application.applicationservice.advocate-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 105
+- type: relationship-add
+  elementId: api.operation.update-advocate::exposes::product.feature.advocates-page
+  layerName: api
+  after:
+    source: api.operation.update-advocate
+    target: product.feature.advocates-page
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 106
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::api.operation.update-advocate
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: api.operation.update-advocate
+    predicate: covers
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 107
+- type: relationship-add
+  elementId: api.operation.retire-advocate::references::application.applicationservice.advocate-service
+  layerName: api
+  after:
+    source: api.operation.retire-advocate
+    target: application.applicationservice.advocate-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 108
+- type: relationship-add
+  elementId: api.operation.retire-advocate::exposes::product.feature.advocates-page
+  layerName: api
+  after:
+    source: api.operation.retire-advocate
+    target: product.feature.advocates-page
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 109
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::api.operation.retire-advocate
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: api.operation.retire-advocate
+    predicate: covers
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 110
+- type: relationship-add
+  elementId: api.operation.get-panel::references::application.applicationservice.advocate-service
+  layerName: api
+  after:
+    source: api.operation.get-panel
+    target: application.applicationservice.advocate-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 111
+- type: relationship-add
+  elementId: api.operation.get-panel::exposes::product.feature.advocates-page
+  layerName: api
+  after:
+    source: api.operation.get-panel
+    target: product.feature.advocates-page
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 112
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::api.operation.get-panel
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: api.operation.get-panel
+    predicate: covers
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 113
+- type: relationship-add
+  elementId: api.operation.set-panel::references::application.applicationservice.advocate-service
+  layerName: api
+  after:
+    source: api.operation.set-panel
+    target: application.applicationservice.advocate-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 114
+- type: relationship-add
+  elementId: api.operation.set-panel::exposes::product.feature.advocates-page
+  layerName: api
+  after:
+    source: api.operation.set-panel
+    target: product.feature.advocates-page
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 115
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::api.operation.set-panel
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: api.operation.set-panel
+    predicate: covers
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 116
