@@ -1,0 +1,265 @@
+- type: add
+  elementId: api.responses.get-claim-categories-responses
+  layerName: api
+  after:
+    id: 005d7a08-68f8-47e7-81b8-a94def4537d4
+    path: api.responses.get-claim-categories-responses
+    spec_node_id: api.responses
+    type: responses
+    layer_id: api
+    name: get-claim-categories-responses
+    metadata:
+      created_at: 2026-12-03T15:49:42.225Z
+      updated_at: 2026-12-03T15:49:42.225Z
+      version: 1
+  timestamp: 2026-12-03T15:49:42.235Z
+  sequenceNumber: 1
+- type: add
+  elementId: api.response.claim-categories-response
+  layerName: api
+  after:
+    id: 51dcc2d6-c11c-41c3-93e7-2510ed0b6895
+    path: api.response.claim-categories-response
+    spec_node_id: api.response
+    type: response
+    layer_id: api
+    name: ClaimCategoriesResponse
+    attributes:
+      description: "categories: category -> when it applies, in the configuration's order"
+    metadata:
+      created_at: 2026-12-03T15:49:42.225Z
+      updated_at: 2026-12-03T15:49:42.225Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/schemas/claims.py
+          symbol: ClaimCategoriesResponse
+  timestamp: 2026-12-03T15:49:42.235Z
+  sequenceNumber: 2
+- type: add
+  elementId: ux.dataconfig.use-claim-categories
+  layerName: ux
+  after:
+    id: 981bd983-ce99-449f-90a4-b5e7c3276e20
+    path: ux.dataconfig.use-claim-categories
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useClaimCategories
+    description: GET /api/claims/{claim_id}/categories.
+    attributes:
+      source: api
+      target: api.operation.get-claim-categories
+    metadata:
+      created_at: 2026-12-03T15:49:42.225Z
+      updated_at: 2026-12-03T15:49:42.225Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/claims/useClaims.ts
+          symbol: useClaimCategories
+  timestamp: 2026-12-03T15:49:42.235Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: api.responses.get-claim-categories-responses::composes::api.response.claim-categories-response
+  layerName: api
+  after:
+    source: api.responses.get-claim-categories-responses
+    target: api.response.claim-categories-response
+    predicate: composes
+    layer: api
+    category: structural
+  timestamp: 2026-12-03T15:49:42.235Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: ux.dataconfig.use-claim-categories::maps-to::api.response.claim-categories-response
+  layerName: ux
+  after:
+    source: ux.dataconfig.use-claim-categories
+    target: api.response.claim-categories-response
+    predicate: maps-to
+    layer: ux
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-03T15:49:42.235Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: ux.subview.claim-inspector::binds-to::ux.dataconfig.use-claim-categories
+  layerName: ux
+  after:
+    source: ux.subview.claim-inspector
+    target: ux.dataconfig.use-claim-categories
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T15:49:42.235Z
+  sequenceNumber: 9
+- type: add
+  elementId: api.operation.get-claim-categories
+  layerName: api
+  after:
+    id: a2fc733a-f92c-4148-8ad8-b6f51e42cc81
+    path: api.operation.get-claim-categories
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Get Claim Categories
+    description: "The categories a claim's verdict may take: its triage run's configured categories (category -> when it applies), else the taxonomy's, else the default set."
+    attributes:
+      operationId: get_claim_categories_api_claims__claim_id__categories_get
+      summary: Get Claim Categories
+      tags: claims
+      http_method: GET
+      http_path: /api/claims/{claim_id}/categories
+    metadata:
+      created_at: 2026-12-03T15:49:48.517Z
+      updated_at: 2026-12-03T15:49:48.517Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/claims_routes.py
+          symbol: get_claim_categories
+  timestamp: 2026-12-03T15:49:48.535Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: api.operation.get-claim-categories::composes::api.responses.get-claim-categories-responses
+  layerName: api
+  after:
+    source: api.operation.get-claim-categories
+    target: api.responses.get-claim-categories-responses
+    predicate: composes
+    layer: api
+    category: structural
+  timestamp: 2026-12-03T15:49:48.535Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: api.operation.get-claim-categories::exposes::product.feature.claims-page
+  layerName: api
+  after:
+    source: api.operation.get-claim-categories
+    target: product.feature.claims-page
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T15:49:48.535Z
+  sequenceNumber: 12
+- type: add
+  elementId: application.applicationservice.claim-triage-categories
+  layerName: application
+  after:
+    id: 467917f4-b8b1-4aa9-8a03-f86072dd18d1
+    path: application.applicationservice.claim-triage-categories
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Claim Triage Categories
+    description: "The categories a claim's verdict may take, as its triage was configured: the categories of the configuration version its triage run was pinned to; for an untriaged claim, or one triaged without a run (imported), those of the run behind the taxonomy's most recently triaged claim; else the default triage configuration's. A configuration that lists none takes the default set, as the orchestrator does."
+    attributes:
+      serviceType: synchronous
+    metadata:
+      created_at: 2026-12-03T15:50:05.704Z
+      updated_at: 2026-12-03T15:50:05.704Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/claim_triage/categories.py
+          symbol: ClaimTriageCategories
+  timestamp: 2026-12-03T15:50:05.710Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: application.applicationservice.claim-triage-categories::realizes::product.feature.claims-page
+  layerName: application
+  after:
+    source: application.applicationservice.claim-triage-categories
+    target: product.feature.claims-page
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T15:50:05.710Z
+  sequenceNumber: 19
+- type: relationship-add
+  elementId: api.operation.get-claim-categories::references::application.applicationservice.claim-triage-categories
+  layerName: api
+  after:
+    source: api.operation.get-claim-categories
+    target: application.applicationservice.claim-triage-categories
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T15:50:05.710Z
+  sequenceNumber: 20
+- type: relationship-add
+  elementId: ux.view.claims-view::binds-to::ux.dataconfig.use-claim-categories
+  layerName: ux
+  after:
+    source: ux.view.claims-view
+    target: ux.dataconfig.use-claim-categories
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T15:50:05.710Z
+  sequenceNumber: 21
+- type: relationship-add
+  elementId: application.applicationservice.claim-triage-categories::depends-on::application.applicationservice.claim-service
+  layerName: application
+  after:
+    source: application.applicationservice.claim-triage-categories
+    target: application.applicationservice.claim-service
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T15:50:09.866Z
+  sequenceNumber: 22
+- type: relationship-add
+  elementId: application.applicationservice.claim-triage-categories::depends-on::application.applicationservice.pipeline-run-repository
+  layerName: application
+  after:
+    source: application.applicationservice.claim-triage-categories
+    target: application.applicationservice.pipeline-run-repository
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T15:50:09.866Z
+  sequenceNumber: 23
+- type: relationship-add
+  elementId: application.applicationservice.claim-triage-categories::depends-on::application.applicationservice.pipeline-selection-service
+  layerName: application
+  after:
+    source: application.applicationservice.claim-triage-categories
+    target: application.applicationservice.pipeline-selection-service
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T15:50:09.866Z
+  sequenceNumber: 24
+- type: relationship-add
+  elementId: testing.testcoveragetarget.domain-unit-tests::covers::application.applicationservice.claim-triage-categories
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.domain-unit-tests
+    target: application.applicationservice.claim-triage-categories
+    predicate: covers
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T15:50:16.845Z
+  sequenceNumber: 26
+- type: relationship-add
+  elementId: testing.testcoveragetarget.route-integration-tests::covers::api.operation.get-claim-categories
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.route-integration-tests
+    target: api.operation.get-claim-categories
+    predicate: covers
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-03T15:50:16.845Z
+  sequenceNumber: 27

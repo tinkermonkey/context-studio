@@ -49,6 +49,7 @@ from domain.mapping.ports import MappingRepository
 from domain.mapping.services import MappingService
 from domain.ontology.ports import OntologyRepository
 from domain.ontology.services import OntologyService
+from domain.pipelines.claim_triage.categories import ClaimTriageCategories
 from domain.pipelines.proposal_comparison import ProposalComparisonService
 from domain.versioning.approval_policy import ApprovalPolicyService
 from domain.versioning.bundle_import import BundleImportService
@@ -421,6 +422,19 @@ async def get_claim_service(request: Request) -> ClaimService:
     if service is None:
         raise RuntimeError("ClaimService not initialized in app.state")
     return service
+
+
+async def get_claim_triage_categories(request: Request) -> ClaimTriageCategories:
+    """
+    Extract ClaimTriageCategories from app state.
+
+    Raises:
+        RuntimeError: If it is not initialized in app.state
+    """
+    categories = getattr(request.app.state, "claim_triage_categories", None)
+    if categories is None:
+        raise RuntimeError("ClaimTriageCategories not initialized in app.state")
+    return categories
 
 
 async def get_source_service(request: Request) -> SourceService:

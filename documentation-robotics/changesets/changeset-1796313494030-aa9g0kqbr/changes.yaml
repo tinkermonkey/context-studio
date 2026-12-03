@@ -1,0 +1,142 @@
+- type: add
+  elementId: api.operation.get-claim-categories
+  layerName: api
+  after:
+    id: 488ea3ea-f42a-4442-aeb3-312f8b565d2b
+    path: api.operation.get-claim-categories
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: get_claim_categories
+    description: "GET /api/claims/{claim_id}/categories: the categories a claim's verdict may take."
+    attributes:
+      operationId: get_claim_categories_api_claims__claim_id__categories_get
+      summary: Get Claim Categories
+      tags: claims
+      http_method: GET
+      http_path: /api/claims/{claim_id}/categories
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/claims_routes.py
+          symbol: get_claim_categories
+    metadata:
+      created_at: 2026-12-03T15:58:23.532Z
+      updated_at: 2026-12-03T15:58:23.532Z
+      version: 1
+  timestamp: 2026-12-03T15:58:23.543Z
+  sequenceNumber: 0
+- type: add
+  elementId: api.response.claim-categories-response
+  layerName: api
+  after:
+    id: 49b18fd3-d432-435e-87d9-9feb5cf6ba90
+    path: api.response.claim-categories-response
+    spec_node_id: api.response
+    type: response
+    layer_id: api
+    name: ClaimCategoriesResponse
+    attributes:
+      description: ClaimCategoriesResponse
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/schemas/claims.py
+          symbol: ClaimCategoriesResponse
+    metadata:
+      created_at: 2026-12-03T15:58:23.532Z
+      updated_at: 2026-12-03T15:58:23.532Z
+      version: 1
+  timestamp: 2026-12-03T15:58:23.543Z
+  sequenceNumber: 1
+- type: add
+  elementId: application.applicationservice.claim-triage-categories
+  layerName: application
+  after:
+    id: 6314180c-bb09-4b11-baa7-b309bc50750a
+    path: application.applicationservice.claim-triage-categories
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: ClaimTriageCategories
+    description: Finds the triage configuration behind a claim and reads its categories.
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/claim_triage/categories.py
+          symbol: ClaimTriageCategories
+    metadata:
+      created_at: 2026-12-03T15:58:23.532Z
+      updated_at: 2026-12-03T15:58:23.532Z
+      version: 1
+  timestamp: 2026-12-03T15:58:23.543Z
+  sequenceNumber: 2
+- type: add
+  elementId: ux.dataconfig.use-claim-categories
+  layerName: ux
+  after:
+    id: a854ee95-a1a0-4d9f-bde4-7ecf0e2dbaeb
+    path: ux.dataconfig.use-claim-categories
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useClaimCategories
+    description: GET /api/claims/{claim_id}/categories.
+    attributes:
+      source: api
+      target: api.operation.get-claim-categories
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/claims/useClaims.ts
+          symbol: useClaimCategories
+    metadata:
+      created_at: 2026-12-03T15:58:23.532Z
+      updated_at: 2026-12-03T15:58:23.532Z
+      version: 1
+  timestamp: 2026-12-03T15:58:23.543Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: application.applicationservice.claim-triage-categories::depends-on::application.applicationservice.claim-service
+  layerName: application
+  after:
+    source: application.applicationservice.claim-triage-categories
+    target: application.applicationservice.claim-service
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T15:59:38.680Z
+  sequenceNumber: 4
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.claim-triage-categories::depends-on::application.applicationservice.pipeline-run-repository
+  layerName: application
+  after:
+    source: application.applicationservice.claim-triage-categories
+    target: application.applicationservice.pipeline-run-repository
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T15:59:38.680Z
+  sequenceNumber: 5
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.claim-triage-categories::depends-on::application.applicationservice.pipeline-selection-service
+  layerName: application
+  after:
+    source: application.applicationservice.claim-triage-categories
+    target: application.applicationservice.pipeline-selection-service
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T15:59:38.680Z
+  sequenceNumber: 6
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS

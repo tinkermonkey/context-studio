@@ -3879,6 +3879,53 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/proposals/{proposal_id}/document": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Proposal Document
+     * @description Any proposal as a proposal document (`context-studio-proposal`, version 1):
+     *     the same JSON `scripts/export_proposal_document.py` writes. Each operation
+     *     names its target and the entities its fields point at by identifier, and
+     *     carries its decision: status, reason, the reviewer's edits, what an applied
+     *     create made, decided_at and decided_by. Operations of a kind the document
+     *     doesn't carry are listed under `skipped`.
+     */
+    get: operations["get_proposal_document_api_proposals__proposal_id__document_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/proposals/document": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Import Proposal Document
+     * @description Propose a proposal document's operations as one change proposal on the
+     *     taxonomy it names, as `scripts/import_proposal_document.py` does. An
+     *     exported document's decisions are ignored: it proposes its operations afresh.
+     */
+    post: operations["import_proposal_document_api_proposals_document_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/proposals/{proposal_id}/amend": {
     parameters: {
       query?: never;
@@ -4431,6 +4478,28 @@ export interface paths {
      * @description One claim, with its triage and verdict.
      */
     get: operations["get_claim_api_claims__claim_id__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/claims/{claim_id}/categories": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Claim Categories
+     * @description The categories a claim's verdict may take: every category its triage run was
+     *     configured with; for a claim no run triaged, those of the run behind the
+     *     taxonomy's most recently triaged claim; else the default configuration's.
+     */
+    get: operations["get_claim_categories_api_claims__claim_id__categories_get"];
     put?: never;
     post?: never;
     delete?: never;
@@ -6056,6 +6125,19 @@ export interface components {
        * @description Known model ids of the configured chat providers; OpenRouter ids also work
        */
       available_models?: string[];
+    };
+    /**
+     * ClaimCategoriesResponse
+     * @description The categories a claim's verdict may take: those its triage was configured with.
+     */
+    ClaimCategoriesResponse: {
+      /**
+       * Categories
+       * @description Category -> when it applies, in the configuration's order: the claim's triage run's configuration, else that of the run behind the taxonomy's latest triage, else the default triage configuration
+       */
+      categories: {
+        [key: string]: string;
+      };
     };
     /**
      * ClaimInput
@@ -17759,6 +17841,100 @@ export interface operations {
       };
     };
   };
+  get_proposal_document_api_proposals__proposal_id__document_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        proposal_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description The proposal as a context-studio-proposal document: its operations by identifier, each with its decision */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": unknown;
+        };
+      };
+      /** @description Change proposal not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The proposal's taxonomy is gone or has no identifier */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  import_proposal_document_api_proposals_document_post: {
+    parameters: {
+      query?: {
+        /** @description Who made it; bundle is refused */
+        source?: components["schemas"]["ProposalSource"];
+        /** @description Validate only (200); store and apply nothing */
+        dry_run?: boolean;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          [key: string]: unknown;
+        };
+      };
+    };
+    responses: {
+      /** @description A dry run: the proposal as it would be stored, nothing stored */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ChangeProposalResponse"];
+        };
+      };
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ChangeProposalResponse"];
+        };
+      };
+      /** @description The document is malformed, names what the taxonomy doesn't hold, or its operations are invalid; detail.errors lists every problem, and nothing was stored */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ChangeProposalValidationErrorResponse"];
+        };
+      };
+    };
+  };
   amend_proposal_api_proposals__proposal_id__amend_post: {
     parameters: {
       query?: {
@@ -18808,6 +18984,44 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["ClaimResponse"];
+        };
+      };
+      /** @description Taxonomy or claim not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_claim_categories_api_claims__claim_id__categories_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        claim_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ClaimCategoriesResponse"];
         };
       };
       /** @description Taxonomy or claim not found */
