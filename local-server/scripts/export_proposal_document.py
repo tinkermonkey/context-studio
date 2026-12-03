@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """
 Write a change proposal as a proposal document (`context-studio-proposal`, see
-domain/interchange/proposal_document.py): its operations by identifier, each
+domain/versioning/proposal_document.py): its operations by identifier, each
 with its decision (status, reason, the reviewer's edits, what it made,
 decided_at and decided_by). Works for any proposal; operations of a kind the
 document doesn't carry are listed under `skipped`.

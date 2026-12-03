@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """
 Propose a proposal document (`context-studio-proposal`, see
-domain/interchange/proposal_document.py) as one change proposal on the taxonomy
+domain/versioning/proposal_document.py) as one change proposal on the taxonomy
 it names, for review in Context Studio.
 
 Nothing in the ontology changes: the operations wait as pending until someone
