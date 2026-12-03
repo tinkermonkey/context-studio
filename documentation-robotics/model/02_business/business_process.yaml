@@ -5,9 +5,7 @@ business.businessprocess.adjudicate-a-proposal:
   type: businessprocess
   layer_id: business
   name: Adjudicate a Proposal
-  description: Proposed, then classified (editorial, additive, breaking), decided
-    per operation, applied (change events and gold written), and later landed by
-    the client or reverted.
+  description: Proposed, then classified (editorial, additive, breaking), decided per operation, applied (change events and gold written), and later landed by the client or reverted.
   source_reference:
     provenance: manual
     locations:
@@ -23,9 +21,7 @@ business.businessprocess.client-round-trip:
   type: businessprocess
   layer_id: business
   name: Client Round Trip
-  description: A client submits a plan, the reviewer adjudicates it in CS, the
-    client reads decisions and spec changes, lands them in its repo and marks
-    the proposal landed.
+  description: A client submits a plan, the reviewer adjudicates it in CS, the client reads decisions and spec changes, lands them in its repo and marks the proposal landed.
   source_reference:
     provenance: manual
     locations:
@@ -41,8 +37,7 @@ business.businessprocess.extract-a-source-into-a-dataset:
   type: businessprocess
   layer_id: business
   name: Extract a Source into a Dataset
-  description: Add a source, chunk it, extract, receive one proposal, review it
-    and apply it with provenance.
+  description: Add a source, chunk it, extract, receive one proposal, review it and apply it with provenance.
   source_reference:
     provenance: manual
     locations:
@@ -58,8 +53,7 @@ business.businessprocess.check-benchmark-gold:
   type: businessprocess
   layer_id: business
   name: Check Benchmark Gold
-  description: Open a gold-check proposal for a benchmark document, review it in
-    the Review page's gold mode, write the gold back and replay to re-score.
+  description: Open a gold-check proposal for a benchmark document, review it in the Review page's gold mode, write the gold back and replay to re-score.
   source_reference:
     provenance: manual
     locations:
@@ -75,8 +69,7 @@ business.businessprocess.triage-claims:
   type: businessprocess
   layer_id: business
   name: Triage Claims
-  description: Notes become atomic claims, a decision model triages them, the
-    reviewer gives a verdict, and fixes go back as proposals.
+  description: Notes become atomic claims, a decision model triages them, the reviewer gives a verdict, and fixes go back as proposals.
   source_reference:
     provenance: manual
     locations:
@@ -92,8 +85,7 @@ business.businessprocess.sync-workspace-changes:
   type: businessprocess
   layer_id: business
   name: Sync Workspace Changes
-  description: Optionally push the workspace's change events to S3 or
-    DuckDB/Parquet (and pull them back), from the Versioning page's Sync tab.
+  description: Optionally push the workspace's change events to S3 or DuckDB/Parquet (and pull them back), from the Versioning page's Sync tab.
   source_reference:
     provenance: manual
     locations:

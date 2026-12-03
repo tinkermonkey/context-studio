@@ -5,9 +5,7 @@ ux.librarycomponent.app-ui-primitives:
   type: librarycomponent
   layer_id: ux
   name: App UI Primitives
-  description: "The app's own UI primitives over Heimdall: Drawer,
-    InlineInspector, TypeToConfirmDialog, Toast, EmptyState, ErrorBanner,
-    EditableField, ErrorBoundary."
+  description: "The app's own UI primitives over Heimdall: Drawer, InlineInspector, TypeToConfirmDialog, Toast, EmptyState, ErrorBanner, EditableField, ErrorBoundary."
   attributes:
     type: display
     category: ui-primitives
@@ -29,8 +27,7 @@ ux.librarycomponent.editable-field:
   type: librarycomponent
   layer_id: ux
   name: Editable Field
-  description: "Inline-editable field primitive: click to edit, saves on blur or
-    Enter, cancels on Escape."
+  description: "Inline-editable field primitive: click to edit, saves on blur or Enter, cancels on Escape."
   attributes:
     type: input
     category: ui-primitives
@@ -50,8 +47,7 @@ ux.librarycomponent.empty-state:
   type: librarycomponent
   layer_id: ux
   name: Empty State
-  description: Placeholder shown when a list or panel has nothing to show, with an
-    optional action.
+  description: Placeholder shown when a list or panel has nothing to show, with an optional action.
   attributes:
     type: feedback
     category: ui-primitives
@@ -91,8 +87,7 @@ ux.librarycomponent.error-boundary:
   type: librarycomponent
   layer_id: ux
   name: Error Boundary
-  description: React error boundary that catches render errors in a subtree and
-    shows a fallback.
+  description: React error boundary that catches render errors in a subtree and shows a fallback.
   attributes:
     type: feedback
     category: ui-primitives
@@ -112,8 +107,7 @@ ux.librarycomponent.inline-inspector:
   type: librarycomponent
   layer_id: ux
   name: Inline Inspector
-  description: Inspector panel shown beside a table for the selected row, with a
-    row action menu.
+  description: Inspector panel shown beside a table for the selected row, with a row action menu.
   attributes:
     type: display
     category: ui-primitives
@@ -133,8 +127,7 @@ ux.librarycomponent.toast:
   type: librarycomponent
   layer_id: ux
   name: Toast
-  description: "Toast notifications: the provider, viewport and useToasts hook the
-    app reports outcomes and errors through."
+  description: "Toast notifications: the provider, viewport and useToasts hook the app reports outcomes and errors through."
   attributes:
     type: feedback
     category: ui-primitives
@@ -154,8 +147,7 @@ ux.librarycomponent.type-to-confirm-dialog:
   type: librarycomponent
   layer_id: ux
   name: Type To Confirm Dialog
-  description: Confirmation dialog for destructive actions that requires typing
-    the target's name.
+  description: Confirmation dialog for destructive actions that requires typing the target's name.
   attributes:
     type: form
     category: ui-primitives
@@ -175,10 +167,7 @@ ux.librarycomponent.pane-rail:
   type: librarycomponent
   layer_id: ux
   name: Pane Rail
-  description: "New Heimdall component: a 40 px folded pane with, top to bottom,
-    the expand button, a map of the pane's items (marks at their positions, with
-    hover cards), an amber selection notch, the pane's name written up the rail
-    and its key. Clicking the rail or a mark expands it."
+  description: "New Heimdall component: a 40 px folded pane with, top to bottom, the expand button, a map of the pane's items (marks at their positions, with hover cards), an amber selection notch, the pane's name written up the rail and its key. Clicking the rail or a mark expands it."
   attributes:
     type: layout
     category: pane-rail
@@ -193,8 +182,7 @@ ux.librarycomponent.side-by-side-diff:
   type: librarycomponent
   layer_id: ux
   name: Side By Side Diff
-  description: "Heimdall SideBySideDiff, extended where the wide diff needs it:
-    sentences paired across the two sides and unchanged runs folded."
+  description: "Heimdall SideBySideDiff, extended where the wide diff needs it: sentences paired across the two sides and unchanged runs folded."
   attributes:
     type: display
     category: diff

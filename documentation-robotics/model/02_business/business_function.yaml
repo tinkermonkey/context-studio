@@ -5,9 +5,7 @@ business.businessfunction.semantic-search:
   type: businessfunction
   layer_id: business
   name: Semantic Search
-  description: Semantic and name search over schema and individuals (MCP and chat
-    search_entities, extraction recognition). Embeddings are SentenceTransformer
-    vectors stored in SQLite and compared by brute-force cosine.
+  description: Semantic and name search over schema and individuals (MCP and chat search_entities, extraction recognition). Embeddings are SentenceTransformer vectors stored in SQLite and compared by brute-force cosine.
   source_reference:
     provenance: extracted
     locations:
@@ -23,10 +21,7 @@ business.businessfunction.schema-refinement:
   type: businessfunction
   layer_id: business
   name: Schema Refinement
-  description: Refinement pipelines (grounding to DBpedia and ConceptNet,
-    definition refinement, connection refinement, relationship reflection)
-    produce proposals, never direct writes, and run when a client or the
-    reviewer starts them.
+  description: Refinement pipelines (grounding to DBpedia and ConceptNet, definition refinement, connection refinement, relationship reflection) produce proposals, never direct writes, and run when a client or the reviewer starts them.
   source_reference:
     provenance: manual
     locations:

@@ -5,9 +5,7 @@ business.businessservice.proposal-adjudication-service:
   type: businessservice
   layer_id: business
   name: Proposal Adjudication Service
-  description: Review, edit-then-accept, reject with reason, apply, revert and
-    gold recording for every proposed change, with tiered review and a
-    per-taxonomy approval policy.
+  description: Review, edit-then-accept, reject with reason, apply, revert and gold recording for every proposed change, with tiered review and a per-taxonomy approval policy.
   source_reference:
     provenance: manual
     locations:
@@ -23,8 +21,7 @@ business.businessservice.agent-context-service:
   type: businessservice
   layer_id: business
   name: Agent Context Service
-  description: "Read access to the curated model for agents: search, neighbours,
-    paths, taxonomy vision and bundle resources over MCP and the in-app chat."
+  description: "Read access to the curated model for agents: search, neighbours, paths, taxonomy vision and bundle resources over MCP and the in-app chat."
   source_reference:
     provenance: manual
     locations:
@@ -40,8 +37,7 @@ business.businessservice.source-extraction-service:
   type: businessservice
   layer_id: business
   name: Source Extraction Service
-  description: Turn a file, web page or text into one proposal of cited
-    individuals and relationships in a dataset (optionally a schema proposal).
+  description: Turn a file, web page or text into one proposal of cited individuals and relationships in a dataset (optionally a schema proposal).
   source_reference:
     provenance: manual
     locations:
@@ -57,9 +53,7 @@ business.businessservice.client-interchange-service:
   type: businessservice
   layer_id: business
   name: Client Interchange Service
-  description: Import client plans and bundles as proposals, run drift checks
-    against a client spec, export decisions, spec changes and bundles, and
-    record landings.
+  description: Import client plans and bundles as proposals, run drift checks against a client spec, export decisions, spec changes and bundles, and record landings.
   source_reference:
     provenance: manual
     locations:
@@ -75,9 +69,7 @@ business.businessservice.pipeline-benchmarking-service:
   type: businessservice
   layer_id: business
   name: Pipeline Benchmarking Service
-  description: Score pipeline implementations on the extraction benchmark against
-    human-checked gold, and compare two pipelines' proposals for the same
-    source.
+  description: Score pipeline implementations on the extraction benchmark against human-checked gold, and compare two pipelines' proposals for the same source.
   source_reference:
     provenance: manual
     locations:

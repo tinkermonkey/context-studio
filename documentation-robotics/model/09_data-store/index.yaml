@@ -5,9 +5,7 @@ data-store.index.ix-proposal-links-target-proposal-id:
   type: index
   layer_id: data-store
   name: ix_proposal_links_target_proposal_id
-  description: "Finds the links into a proposal: what supersedes or reverses it
-    (superseded_by, reversed_by), and the open reversal that blocks a second
-    one."
+  description: "Finds the links into a proposal: what supersedes or reverses it (superseded_by, reversed_by), and the open reversal that blocks a second one."
   attributes:
     fields: target_proposal_id
     method: BTREE

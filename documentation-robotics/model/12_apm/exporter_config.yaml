@@ -45,8 +45,7 @@ apm.exporterconfig.browser-otlp-http-span-exporter:
   type: exporterconfig
   layer_id: apm
   name: Browser OTLP HTTP Span Exporter
-  description: OTLPTraceExporter over HTTP that the UX's tracer provider sends
-    finished spans to, batched; a console exporter is added in development.
+  description: OTLPTraceExporter over HTTP that the UX's tracer provider sends finished spans to, batched; a console exporter is added in development.
   attributes:
     type: otlp
     endpoint: VITE_OTLP_ENDPOINT (default http://localhost:4318)

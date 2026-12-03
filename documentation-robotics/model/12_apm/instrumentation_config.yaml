@@ -5,8 +5,7 @@ apm.instrumentationconfig.fast-api-sqlalchemy-httpx-instrumentation:
   type: instrumentationconfig
   layer_id: apm
   name: FastAPI SQLAlchemy httpx Instrumentation
-  description: Auto-instrumentation of FastAPI requests, SQLAlchemy queries and
-    httpx client calls.
+  description: Auto-instrumentation of FastAPI requests, SQLAlchemy queries and httpx client calls.
   attributes:
     type: auto
   source_reference:

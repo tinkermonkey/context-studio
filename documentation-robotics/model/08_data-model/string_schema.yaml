@@ -5,8 +5,7 @@ data-model.stringschema.uuid-string:
   type: stringschema
   layer_id: data-model
   name: UUID string
-  description: String schema for entity identifiers — UUID v4 format, used as
-    primary keys across all ontology entities and stored as TEXT in SQLite
+  description: String schema for entity identifiers — UUID v4 format, used as primary keys across all ontology entities and stored as TEXT in SQLite
   attributes:
     type: string
     format: uuid
@@ -28,8 +27,7 @@ data-model.stringschema.iso-8601-datetime:
   type: stringschema
   layer_id: data-model
   name: ISO 8601 datetime
-  description: String schema for timestamp fields (created_at, updated_at) — ISO
-    8601 format stored as TEXT in SQLite
+  description: String schema for timestamp fields (created_at, updated_at) — ISO 8601 format stored as TEXT in SQLite
   attributes:
     type: string
     format: date-time

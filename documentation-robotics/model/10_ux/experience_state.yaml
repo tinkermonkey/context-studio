@@ -5,10 +5,7 @@ ux.experiencestate.entity-crud-state:
   type: experiencestate
   layer_id: ux
   name: Entity CRUD State
-  description: The composite experience state representing the loading, success,
-    and error states for entity CRUD operations in the Context Studio SPA.
-    Governs component visibility and enabled/disabled states during entity
-    create, read, update, and delete workflows.
+  description: The composite experience state representing the loading, success, and error states for entity CRUD operations in the Context Studio SPA. Governs component visibility and enabled/disabled states during entity create, read, update, and delete workflows.
   attributes:
     initial: false
     channel: web

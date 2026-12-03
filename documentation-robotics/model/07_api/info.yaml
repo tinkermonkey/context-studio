@@ -5,9 +5,7 @@ api.info.context-studio-api:
   type: info
   layer_id: api
   name: Context Studio API
-  description: OpenAPI Info object for the Context Studio local-server REST API —
-    knowledge graph management, RAG pipeline, and system administration
-    endpoints
+  description: OpenAPI Info object for the Context Studio local-server REST API — knowledge graph management, RAG pipeline, and system administration endpoints
   attributes:
     title: Context Studio API
     version: 0.1.0

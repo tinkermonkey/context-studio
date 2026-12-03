@@ -5,9 +5,7 @@ data-store.database.localdb:
   type: database
   layer_id: data-store
   name: local.db
-  description: Primary workspace database (Alembic-managed SQLite) — stores
-    ontology entities, relationships, property definitions, change events,
-    extraction results, versioning artefacts, and interchange import runs
+  description: Primary workspace database (Alembic-managed SQLite) — stores ontology entities, relationships, property definitions, change events, extraction results, versioning artefacts, and interchange import runs
   attributes:
     engine: SQLite
     paradigm: RELATIONAL
@@ -27,8 +25,7 @@ data-store.database.operationsdb:
   type: database
   layer_id: data-store
   name: operations.db
-  description: Operational database (Alembic-managed SQLite) — stores pipeline
-    configurations and execution records with LLM traceability logs
+  description: Operational database (Alembic-managed SQLite) — stores pipeline configurations and execution records with LLM traceability logs
   attributes:
     engine: SQLite
     paradigm: RELATIONAL
@@ -48,9 +45,7 @@ data-store.database.reference-api-cachedb:
   type: database
   layer_id: data-store
   name: reference_api_cache.db
-  description: "SQLite cache database of the in-process reference proxy
-    (cache_db_path): successful upstream responses from ConceptNet, DBpedia,
-    Wikidata and schema.org. Can be dropped and rebuilt."
+  description: "SQLite cache database of the in-process reference proxy (cache_db_path): successful upstream responses from ConceptNet, DBpedia, Wikidata and schema.org. Can be dropped and rebuilt."
   attributes:
     engine: SQLite
     paradigm: RELATIONAL
@@ -70,9 +65,7 @@ data-store.database.referencedb:
   type: database
   layer_id: data-store
   name: reference.db
-  description: Imported reference data from ConceptNet, DBpedia, Wikidata, and
-    schema.org — no Alembic migrations, can be dropped and rebuilt from source
-    APIs
+  description: Imported reference data from ConceptNet, DBpedia, Wikidata, and schema.org — no Alembic migrations, can be dropped and rebuilt from source APIs
   attributes:
     engine: SQLite
     paradigm: RELATIONAL

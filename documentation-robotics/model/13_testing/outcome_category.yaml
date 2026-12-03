@@ -5,8 +5,7 @@ testing.outcomecategory.entity-creation-success:
   type: outcomecategory
   layer_id: testing
   name: Entity Creation Success
-  description: "Expected outcome category: entity created with correct node_type,
-    title, and parent assignment, returned with UUID"
+  description: "Expected outcome category: entity created with correct node_type, title, and parent assignment, returned with UUID"
   attributes:
     outcomeType: success
     description: Entity successfully created and returned
@@ -25,8 +24,7 @@ testing.outcomecategory.validation-error:
   type: outcomecategory
   layer_id: testing
   name: Validation Error
-  description: "Expected outcome for invalid inputs: missing required fields,
-    duplicate titles, or invalid node_type values"
+  description: "Expected outcome for invalid inputs: missing required fields, duplicate titles, or invalid node_type values"
   attributes:
     outcomeType: validation-error
     description: Validation failure with descriptive error message
