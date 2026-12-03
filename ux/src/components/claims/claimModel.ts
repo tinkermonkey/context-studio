@@ -28,20 +28,17 @@ export const SEVERITY_LABELS = ["cosmetic", "minor", "significant", "blocking"] 
 export const FIX_SCOPE_LABELS = ["wording", "additive", "breaking", "roadmap"] as const;
 
 /**
- * DR's triage categories (local-server domain/pipelines/claim_triage/
- * configurations/default.py DR_CATEGORIES), offered as verdict categories.
+ * The triage pipelines' default categories (local-server domain/pipelines/
+ * claim_triage/configurations/default.py DEFAULT_CATEGORIES): offered when a
+ * claim's triage doesn't show which categories its run was configured with.
  */
-export const DR_CATEGORIES = [
-  "attribute_typing",
-  "attribute_naming",
-  "enum_gap",
+export const DEFAULT_CATEGORIES = [
+  "definition",
+  "attribute",
   "missing_attribute",
-  "type_overlap",
-  "definition_conflict",
-  "relationship_redundant",
-  "relationship_direction",
-  "relationship_missing",
-  "classifier_concern",
+  "overlap",
+  "relationship",
+  "missing_relationship",
   "other",
 ] as const;
 
@@ -72,10 +69,15 @@ export function rankedProbabilities(
   return Object.entries(probabilities ?? {}).sort((a, b) => b[1] - a[1]);
 }
 
-/** The verdict's category choices: DR's list, plus any other category already in play. */
-export function categoryOptions(...extra: Array<string | null | undefined>): string[] {
-  const options: string[] = [...DR_CATEGORIES];
-  for (const category of extra) {
+/**
+ * The verdict's category choices: the categories the claim's triage weighed
+ * (its run's configured vocabulary), else the default set, plus any other
+ * category already in play (the triage's, the splitter's hint, a verdict's).
+ */
+export function categoryOptions(claim: Claim): string[] {
+  const weighed = Object.keys(claim.triage?.category_probabilities ?? {});
+  const options: string[] = weighed.length > 0 ? weighed : [...DEFAULT_CATEGORIES];
+  for (const category of [claim.triage?.category, claim.category_hint, claim.verdict?.category]) {
     if (category && !options.includes(category)) options.push(category);
   }
   return options;

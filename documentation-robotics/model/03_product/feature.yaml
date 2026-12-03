@@ -459,3 +459,22 @@ product.feature.mapping-pages:
     created_at: 2026-12-01T21:35:52.067Z
     updated_at: 2026-12-01T21:35:52.067Z
     version: 1
+product.feature.import-claims-file:
+  id: 9c2ac0f0-5e69-49b4-8a93-38445ca81014
+  path: product.feature.import-claims-file
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Import Claims File
+  description: Import a client's review claims from a context-studio-claims JSONL file (scripts/import_claims.py), with no client-specific code in Context Studio.
+  attributes:
+    priority: high
+    status: developing
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/scripts/import_claims.py
+  metadata:
+    created_at: 2026-12-03T14:33:11.692Z
+    updated_at: 2026-12-03T14:33:11.692Z
+    version: 1

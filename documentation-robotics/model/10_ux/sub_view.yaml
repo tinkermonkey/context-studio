@@ -24,7 +24,7 @@ ux.subview.claim-inspector:
   type: subview
   layer_id: ux
   name: Claim Inspector
-  description: "Inspector for one claim: triage answers and verdict form."
+  description: "Inspector for one claim: triage answers and verdict form. The verdict form offers the categories the claim's triage run used (from its triage probabilities) plus the neutral default categories, not a client's list."
   source_reference:
     provenance: extracted
     locations:

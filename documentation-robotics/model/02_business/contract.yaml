@@ -5,8 +5,7 @@ business.contract.dr-interchange-contract:
   type: contract
   layer_id: business
   name: DR Interchange Contract
-  description: dr-reflection-plan/1 in; cs-dr-spec-changes/1 and decisions out.
-    Agreed with DR on 2026-10-27 and extended since.
+  description: dr-reflection-plan/1 in; cs-dr-spec-changes/1 and decisions out. Agreed with DR on 2026-10-27 and extended since.
   source_reference:
     provenance: manual
     locations:
@@ -22,8 +21,7 @@ business.contract.bundle-v1-contract:
   type: contract
   layer_id: business
   name: Bundle v1 Contract
-  description: The versioned JSON taxonomy bundle (schema, optionally a dataset)
-    that House generates its code from.
+  description: The versioned JSON taxonomy bundle (schema, optionally a dataset) that House generates its code from.
   source_reference:
     provenance: manual
     locations:
@@ -31,4 +29,22 @@ business.contract.bundle-v1-contract:
   metadata:
     created_at: 2026-11-19T16:16:28.348Z
     updated_at: 2026-11-19T16:16:28.348Z
+    version: 1
+business.contract.claims-file-v1-contract:
+  id: b76c9590-c959-4a7e-89f1-0234741b3c94
+  path: business.contract.claims-file-v1-contract
+  spec_node_id: business.contract
+  type: contract
+  layer_id: business
+  name: Claims File v1 Contract
+  description: "context-studio-claims, version 1: the JSONL file a client hands Context Studio its review claims in (a header line, then one claim per line, entities named by Context Studio identifier, optional verdicts). Client-neutral: DR is one client that writes it."
+  attributes:
+    documentation: Between Context Studio and any client that reviews a taxonomy (DR first, DR#1608). Context Studio reads it; a client writes it. Unresolvable entity names are kept as unresolved refs on the claim.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: documentation/features/backend/claims-file-format.md
+  metadata:
+    created_at: 2026-12-03T14:33:07.321Z
+    updated_at: 2026-12-03T14:33:07.321Z
     version: 1

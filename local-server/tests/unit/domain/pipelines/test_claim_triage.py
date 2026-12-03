@@ -14,6 +14,7 @@ from domain.ontology.entities import (
     Taxonomy,
 )
 from domain.pipelines.claim_triage import ClaimTriageOrchestrator, ClaimTriageState
+from domain.pipelines.claim_triage.configurations.default import DEFAULT_CATEGORIES
 from domain.pipelines.claim_triage.orchestrator import _level
 from domain.pipelines.entities import PipelineType
 from domain.pipelines.exceptions import PipelineExecutionError, PipelineInputError
@@ -219,6 +220,14 @@ class TestTriage:
         assert set(questions["validity"].options()) == {v.value for v in Validity}
         assert set(questions["category"].options()) == {"naming"}
         assert len(questions["severity"].levels) == len(questions["fix_scope"].levels) == 4
+
+    def test_without_configured_categories_the_neutral_defaults_are_asked(self, repo, claims):
+        fake = model(choices={"validity": "works_as_designed", "category": "definition"})
+        run(make(repo, claims, fake), ["n-svc#1"])
+
+        _, questions = fake.calls[0]
+        assert set(questions["category"].options()) == set(DEFAULT_CATEGORIES)
+        assert "attribute_typing" not in DEFAULT_CATEGORIES
 
     def test_the_configured_decision_model_is_used(self, repo, claims):
         models = FakeDecisionModels(model())
