@@ -20,10 +20,10 @@ from domain.ports import EventPublisher, TransactionScope
 
 from .datasets import resolve_dataset_id
 from .entities import (
+    PREDICATE_CHARACTERISTICS,
     AttributeDefinition,
     Class,
     ConceptScheme,
-    PREDICATE_CHARACTERISTICS,
     Dataset,
     Individual,
     Predicate,
