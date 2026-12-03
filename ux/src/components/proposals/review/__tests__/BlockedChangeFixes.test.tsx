@@ -340,7 +340,7 @@ describe("BlockedChangeFixes", () => {
     expect(screen.queryByTestId("review-blocked-fix-0-remove")).not.toBeInTheDocument();
   });
 
-  it("only notes a rule on another taxonomy", () => {
+  it("names the taxonomy that owns a rule on another taxonomy, with links and no fix", () => {
     serve();
     renderFixes([
       use({
@@ -352,7 +352,32 @@ describe("BlockedChangeFixes", () => {
     expect(screen.getByTestId("review-blocked-fix-0-elsewhere")).toHaveTextContent(
       "This rule belongs to C4",
     );
+    // #1869: the owning taxonomy and the rule are links; starting a proposal there is #1866
+    const owner = screen.getByTestId("review-blocked-fix-0-owner-taxonomy");
+    expect(owner).toHaveTextContent("C4");
+    expect(owner).toHaveAttribute("href", "/app/schema/taxonomies/tax-c4");
+    expect(screen.getByTestId("review-blocked-fix-0-mapping")).toHaveAttribute(
+      "href",
+      "/app/schema/mappings/map-1?rule=r-1",
+    );
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("links a settings use on another taxonomy to the mapping's settings", () => {
+    serve();
+    renderFixes([
+      use({
+        owner_taxonomy_id: "tax-c4",
+        owner_taxonomy_title: "C4",
+        rule_id: null,
+        rule_kind: null,
+        role: "settings.merge_by_name",
+        suggested_fixes: [],
+      }),
+    ]);
+    const link = screen.getByTestId("review-blocked-fix-0-mapping");
+    expect(link).toHaveTextContent("Open the settings");
+    expect(link).toHaveAttribute("href", "/app/schema/mappings/map-1?rule=settings");
   });
 
   it("offers no action on a proposal that is not open", () => {

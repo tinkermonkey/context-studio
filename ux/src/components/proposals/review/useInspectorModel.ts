@@ -6,7 +6,7 @@ import { useSplitProposalIndividual } from "@/api/hooks/proposals";
 import { useSchemes } from "@/api/hooks/ontology/useSchemes";
 import type { ChangeProposal, ProposedOperation, RejectionReason } from "@/api/services/proposals";
 import { useToasts } from "@/components/ui/Toast";
-import { staleCause, takesDecisions } from "../decisionModel";
+import { mappingFailureOf, staleCause, takesDecisions } from "../decisionModel";
 import { useHoverOverlay } from "../HoverOverlay";
 import { isAwaiting } from "../proposalModel";
 import {
@@ -394,7 +394,15 @@ export function useInspectorModel(
     if (outcome.error || outcome.cancelled || !outcome.proposal) return undefined;
     const after = outcome.proposal.operations.find((o) => o.id === operation.id);
     if (after?.status === "failed") {
-      toast("error", "Apply failed", after.reason ?? "The server gave no reason.");
+      // #1869: a mapping failure's rules and fixes are in its failure state, not the toast
+      const mapping = mappingFailureOf(after, outcome.proposal.operations);
+      toast(
+        "error",
+        "Apply failed",
+        mapping
+          ? "Mapping rules name what it removes: the failure shows each rule and its fix."
+          : (after.reason ?? "The server gave no reason."),
+      );
       return undefined;
     }
     return outcome.proposal.operations;
@@ -535,6 +543,8 @@ export function useInspectorModel(
       onPickClass: (classId) => void decide(operation, { kind: "class", classId }),
       onReject: (reasonCode, note) => void decide(operation, { kind: "reject", reasonCode, note }),
       onAcceptEdited: (edit) => void decide(operation, { kind: "edit", edit }),
+      // #1869: a mapping failure retries after the operations that fix its rules
+      onRetry: deciding ? (fixes) => void actions.retry(operation.id, { fixes }) : undefined,
       onRejectRelationships: () => void rejectRelationshipsOf(operation),
       onSplit: splits ? (parts, carry) => split(operation, parts, carry) : undefined,
       gold: gold

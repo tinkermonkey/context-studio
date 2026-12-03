@@ -18,9 +18,9 @@ REST APIs, operations, endpoints, and API integrations.
 | ------------------------- | ----- |
 | Elements                  | 509   |
 | Intra-Layer Relationships | 391   |
-| Inter-Layer Relationships | 624   |
+| Inter-Layer Relationships | 625   |
 | Inbound Relationships     | 240   |
-| Outbound Relationships    | 384   |
+| Outbound Relationships    | 385   |
 
 **Cross-Layer References**:
 
@@ -592,6 +592,7 @@ flowchart TB
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.amend-proposal`                                                       | `motivation.requirement.a-proposer-amends-its-open-proposal-in-place`                   | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.analyze-text`                                                         | `application.applicationservice.extraction-service`                                     | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.apply-pipeline-run`                                                   | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.apply-proposal`                                                       | `product.feature.apply-failures-point-to-the-fix`                                       | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.apply-proposal`                                                       | `product.feature.fix-blocked-rules-from-review`                                         | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.apply-proposal`                                                       | `product.feature.proposal-queue-and-detail`                                             | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.apply-proposal`                                                       | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
@@ -1462,6 +1463,7 @@ Apply the chosen operations in seq order under the proposal's run.
 
 | Type        | Related Element                                                                     | Predicate    | Direction |
 | ----------- | ----------------------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.apply-failures-point-to-the-fix`                                   | `exposes`    | outbound  |
 | inter-layer | `product.feature.fix-blocked-rules-from-review`                                     | `exposes`    | outbound  |
 | inter-layer | `product.feature.proposal-queue-and-detail`                                         | `exposes`    | outbound  |
 | inter-layer | `application.applicationservice.proposal-service`                                   | `references` | outbound  |
@@ -11402,4 +11404,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-03T20:44:20.940Z | Model Version: 0.1.0
+Generated: 2026-12-03T20:52:38.490Z | Model Version: 0.1.0

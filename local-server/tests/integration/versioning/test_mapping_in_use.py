@@ -319,6 +319,61 @@ class TestDeletingAMappedClassOnTheOtherTaxonomy:
         assert "the settings of mapping c4" in applied.reason
 
 
+class TestAFailedApplyPointsToItsFixAndClears:
+    """#1869: a failed mapping_in_use apply is read again on every read, so it clears itself."""
+
+    def test_a_failed_delete_still_names_its_rules_with_fixes_on_the_next_read(self, world):
+        _, rules = world.a_mapping()
+        proposal = world.propose(delete(0, K.CLASS, world.persona.id))
+        assert apply_ops(world, proposal, 0)[0].status is OperationStatus.FAILED
+
+        (uses,) = world.service.mapping_uses(world.service.get(proposal.id)).values()
+        assert [u.rule_id for u in uses] == [rules[0].id]
+        assert "delete_rule" in {f.kind.value for f in uses[0].suggested_fixes}
+
+    def test_a_fix_amended_in_after_the_failure_applies_with_it_ahead_of_it(self, world):
+        # Retry with its fixes: the fix takes a later seq (none is free ahead of 0)
+        # and still runs first; no seq moves
+        _, rules = world.a_mapping()
+        proposal = world.propose(delete(0, K.CLASS, world.persona.id))
+        apply_ops(world, proposal, 0)
+        (uses,) = world.service.mapping_uses(world.service.get(proposal.id)).values()
+        (removal,) = [f for f in uses[0].suggested_fixes if f.kind.value == "delete_rule"]
+        amended = world.service.amend(
+            proposal.id,
+            add=[
+                OperationDraft(removal.seq, T.DELETE, K.MAPPING_RULE, target_id=removal.target_id)
+            ],
+        )
+        (uses,) = world.service.mapping_uses(amended).values()
+        assert [u.fixed_by_seq for u in uses] == [1]
+
+        applied = apply_ops(world, amended, 0, 1)
+        assert {s: o.status for s, o in applied.items()} == {
+            0: OperationStatus.APPLIED,
+            1: OperationStatus.APPLIED,
+        }, {s: o.reason for s, o in applied.items()}
+        assert world.repo.get_class(world.persona.id) is None
+
+    def test_a_failure_whose_rules_are_fixed_elsewhere_is_no_longer_named(self, world):
+        _, rules = world.a_mapping()
+        proposal = world.propose(delete(1, K.CLASS, world.person.id), taxonomy_id=world.c4.id)
+        assert apply_ops(world, proposal, 1)[1].status is OperationStatus.FAILED
+        assert world.service.mapping_uses(world.service.get(proposal.id))
+
+        fix = world.propose(
+            *[
+                OperationDraft(n, T.DELETE, K.MAPPING_RULE, target_id=r.id)
+                for n, r in enumerate(rules, 1)
+            ]
+        )
+        apply_ops(world, fix, 1, 2)
+
+        failed = world.service.get(proposal.id)
+        assert world.service.mapping_uses(failed) == {}
+        assert apply_ops(world, failed, 1)[1].status is OperationStatus.APPLIED
+
+
 class TestOtherEntitiesAMappingNames:
     def test_a_relationship_rule_blocks_deleting_either_predicate(self, world):
         applied = world.apply_all(

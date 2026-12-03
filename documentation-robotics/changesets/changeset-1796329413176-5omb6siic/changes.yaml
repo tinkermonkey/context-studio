@@ -1,0 +1,25 @@
+- type: add
+  elementId: ux.subview.mapping-apply-failure
+  layerName: ux
+  after:
+    id: 7daed5a8-ddbe-4073-944a-b78bed23a4cb
+    path: ux.subview.mapping-apply-failure
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: MappingApplyFailure
+    description: "The failure of an operation that mapping rules refused at apply (#1869), as the proposal reads now, in the apply results and the review inspector. While a rule still names what it removes, each rule with its fixes (BlockedChangeFixes: Point at, Remove rule, Edit rule here; a l..."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/review/MappingApplyFailure.tsx
+          symbol: MappingApplyFailure
+    metadata:
+      created_at: 2026-12-03T20:24:49.572Z
+      updated_at: 2026-12-03T20:24:49.572Z
+      version: 1
+  timestamp: 2026-12-03T20:24:50.578Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-0
