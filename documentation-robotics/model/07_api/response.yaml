@@ -910,7 +910,7 @@ api.response.change-proposal-response:
   type: response
   layer_id: api
   name: ChangeProposalResponse
-  description: "A change proposal with its operations in seq order, status (open, done, reverted, withdrawn, reversed), landing and counts: how many operations share each op, kind, status and scope. In a list's summary form, operations is empty and counts still holds. It also carries review_only (true: the approval policy never applies it) and its links to other proposals seen from it (supersedes, superseded_by, reverses, reversed_by); on a reversed_by link, operations_applied and operations_total say how many of the reversal's changes were applied ('38 of 41 changes reversed'). Each operation carries amended_at and amendments."
+  description: "A change proposal with its operations in seq order, status (open, done, reverted, withdrawn, reversed), landing and counts: how many operations share each op, kind, status and scope. In a list's summary form, operations is empty and counts still holds. It also carries review_only (true: the approval policy never applies it) and its links to other proposals seen from it (supersedes, superseded_by, reverses, reversed_by); on a reversed_by link, operations_applied and operations_total say how many of the reversal's changes were applied ('38 of 41 changes reversed'). Each operation carries amended_at and amendments, and, when it would orphan mapping rules, mapping_in_use: each use (MappingUseResponse) that nothing in the proposal fixes yet carries suggested_fixes (SuggestedFixResponse: kind, summary, owning taxonomy, in_this_proposal, and a ready operation with its seq)."
   attributes:
     description: ChangeProposalResponse
   source_reference:

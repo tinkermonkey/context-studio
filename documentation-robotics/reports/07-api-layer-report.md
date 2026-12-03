@@ -18,9 +18,9 @@ REST APIs, operations, endpoints, and API integrations.
 | ------------------------- | ----- |
 | Elements                  | 502   |
 | Intra-Layer Relationships | 387   |
-| Inter-Layer Relationships | 597   |
-| Inbound Relationships     | 234   |
-| Outbound Relationships    | 363   |
+| Inter-Layer Relationships | 599   |
+| Inbound Relationships     | 235   |
+| Outbound Relationships    | 364   |
 
 **Cross-Layer References**:
 
@@ -747,6 +747,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                   | `api.operation.get-proposal-decisions`                             | `product.feature.proposal-queue-and-detail`                                             | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-proposal-decisions`                             | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-proposal`                                       | `product.feature.proposal-queue-and-detail`                                             | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.get-proposal`                                       | `product.feature.suggested-mapping-rule-fixes`                                          | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-proposal`                                       | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-publish-diff-stats`                             | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-publish-diff-stats`                             | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
@@ -958,6 +959,7 @@ flowchart TB
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.revert-preview-result`                    | `api.response.revert-preview-response`                                                  | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.subgraph`                                 | `api.response.subgraph-data-response`                                                   | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.subgraph-result`                          | `api.response.subgraph-result-response`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
+| `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.suggested-fix`                            | `api.response.change-proposal-response`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.system-health`                            | `api.response.database-health-response`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.taxonomy-entity`                          | `api.response.taxonomy-response`                                                        | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.triple-extraction-result`                 | `api.response.triples-response`                                                         | `api`         | `maps-to`    | many-to-many | medium   |
@@ -3585,6 +3587,7 @@ A proposal; each pending or failed operation says whether it is stale.
 | Type        | Related Element                                   | Predicate    | Direction |
 | ----------- | ------------------------------------------------- | ------------ | --------- |
 | inter-layer | `product.feature.proposal-queue-and-detail`       | `exposes`    | outbound  |
+| inter-layer | `product.feature.suggested-mapping-rule-fixes`    | `exposes`    | outbound  |
 | inter-layer | `application.applicationservice.proposal-service` | `references` | outbound  |
 | intra-layer | `api.responses.get-proposal-responses`            | `composes`   | outbound  |
 
@@ -7116,7 +7119,7 @@ Response containing paginated change history for an entity with ordered change e
 
 **Type**: `response`
 
-A change proposal with its operations in seq order, status (open, done, reverted, withdrawn, reversed), landing and counts: how many operations share each op, kind, status and scope. In a list's summary form, operations is empty and counts still holds. It also carries review_only (true: the approval policy never applies it) and its links to other proposals seen from it (supersedes, superseded_by, reverses, reversed_by); on a reversed_by link, operations_applied and operations_total say how many of the reversal's changes were applied ('38 of 41 changes reversed'). Each operation carries amended_at and amendments.
+A change proposal with its operations in seq order, status (open, done, reverted, withdrawn, reversed), landing and counts: how many operations share each op, kind, status and scope. In a list's summary form, operations is empty and counts still holds. It also carries review_only (true: the approval policy never applies it) and its links to other proposals seen from it (supersedes, superseded_by, reverses, reversed_by); on a reversed_by link, operations_applied and operations_total say how many of the reversal's changes were applied ('38 of 41 changes reversed'). Each operation carries amended_at and amendments, and, when it would orphan mapping rules, mapping_in_use: each use (MappingUseResponse) that nothing in the proposal fixes yet carries suggested_fixes (SuggestedFixResponse: kind, summary, owning taxonomy, in_this_proposal, and a ready operation with its seq).
 
 #### Attributes
 
@@ -7128,6 +7131,7 @@ A change proposal with its operations in seq order, status (open, done, reverted
 
 | Type        | Related Element                                   | Predicate  | Direction |
 | ----------- | ------------------------------------------------- | ---------- | --------- |
+| inter-layer | `data-model.objectschema.suggested-fix`           | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-add-proposal-individual`       | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-all-change-proposals`          | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-apply-change-proposal`         | `maps-to`  | inbound   |
@@ -11202,4 +11206,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-03T16:20:20.729Z | Model Version: 0.1.0
+Generated: 2026-12-03T16:31:14.242Z | Model Version: 0.1.0
