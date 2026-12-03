@@ -63,6 +63,38 @@ export function mappingUseText(use: MappingUse): string {
   return `${where} (${use.role})${owner}${detail}${fix}`;
 }
 
+/**
+ * Where an operation whose apply mapping rules refused (mapping_in_use) stands
+ * now (#1869). The server reads its rules again on every read of the proposal,
+ * so this changes as the rules are fixed, here or on another taxonomy:
+ * - blocked: a rule still names what it removes and nothing in the proposal fixes it;
+ * - fixed: operations of this proposal fix every rule; retrying applies them
+ *   with it (fixIds, by seq), and a fix with a later seq runs just ahead of it;
+ * - clear: nothing names it any more, so it can be retried alone.
+ */
+export type MappingFailure =
+  | { state: "blocked" }
+  | { state: "fixed"; fixSeqs: number[]; fixIds: string[] }
+  | { state: "clear" };
+
+/** The mapping failure of a failed operation, or undefined when it failed for another reason. */
+export function mappingFailureOf(
+  operation: ProposedOperation,
+  operations: ProposedOperation[],
+): MappingFailure | undefined {
+  if (operation.status !== "failed" || !operation.reason?.startsWith("mapping_in_use")) {
+    return undefined;
+  }
+  const uses = operation.mapping_in_use?.uses ?? [];
+  if (uses.length === 0) return { state: "clear" };
+  if (uses.some((u) => u.fixed_by_seq == null)) return { state: "blocked" };
+  const fixSeqs = [...new Set(uses.map((u) => u.fixed_by_seq as number))].sort((a, b) => a - b);
+  const fixIds = operations
+    .filter((o) => fixSeqs.includes(o.seq) && isAwaiting(o))
+    .map((o) => o.id);
+  return { state: "fixed", fixSeqs, fixIds };
+}
+
 // ==================== Who can decide ====================
 
 /** A proposal takes decisions until it is reverted, or reversed by a landed reversal. */

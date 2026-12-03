@@ -3236,7 +3236,7 @@ selectors:
     description: "Verdict chip: awaiting (amber), correct (emerald), class changed (violet), not an element (rose), added (cyan)"
   - selector: review-failed
     component: src/components/proposals/review/ReviewInspector.tsx
-    description: "Alert with the reason the last apply failed"
+    description: "Alert with the reason the last apply failed; for a mapping_in_use failure, the mapping-apply-failure state instead (#1869)"
   - selector: review-evidence
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "EVIDENCE (· N for an element; a relationship's has Show in source): each passage a button (review-evidence-{n}), the first amber, the rest neutral (.review-evidence--more); a click scrolls the source to it and flashes it. With no source pane (proposal detail) each passage is a plain blockquote (.review-evidence--plain) and there is no Show in source"
@@ -4481,7 +4481,16 @@ selectors:
     description: "Why adding a fix to the proposal was refused"
   - selector: "review-blocked-fix-*"
     component: "src/components/proposals/review/BlockedChangeFixes.tsx"
-    description: "One rule of a blocked change, by index, and its parts: fixed, undo (a fix held for a delete not yet proposed), elsewhere, closed, none, remove, edit, retarget-N (and -why), narrow_guard-N, drop_parts-N, edit_settings-N"
+    description: "One rule of a blocked change, by index, and its parts: fixed, undo (a fix held for a delete not yet proposed), elsewhere (with owner-taxonomy and mapping links, #1869), closed, none, remove, edit, retarget-N (and -why), narrow_guard-N, drop_parts-N, edit_settings-N"
+  - selector: "mapping-apply-failure"
+    component: "src/components/proposals/review/MappingApplyFailure.tsx"
+    description: "A failed apply mapping rules refused (#1869), in the apply results and the review inspector; data-state blocked, fixed or clear"
+  - selector: "mapping-apply-failure-text"
+    component: "src/components/proposals/review/MappingApplyFailure.tsx"
+    description: "What stands in the way now: rules to fix, fixes staged in this proposal, or nothing"
+  - selector: "mapping-apply-failure-retry"
+    component: "src/components/proposals/review/MappingApplyFailure.tsx"
+    description: "Retry (nothing names it any more) or Retry with its fixes (applies the staged fixes with it)"
 
   - selector: llm-key-banner
     component: src/components/shell/LlmKeyBanner.tsx

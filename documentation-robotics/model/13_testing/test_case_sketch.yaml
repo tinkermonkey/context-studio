@@ -733,3 +733,63 @@ testing.testcasesketch.fix-a-rule-before-proposing-a-delete:
     created_at: 2026-12-03T20:11:29.857Z
     updated_at: 2026-12-03T20:11:29.857Z
     version: 1
+testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry:
+  id: 37d5c6d6-8cdf-4522-b4f3-288fe2741373
+  path: testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Mapping apply failure offers its fix and retry
+  description: "Vitest: MappingApplyFailure shows the rule fixes while a rule still names the entity, Retry with its fixes (fix ids and the change) when staged operations fix every rule, and Retry once nothing names it; a rule of another taxonomy links to that taxonomy and the mapping."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/__tests__/MappingApplyFailure.test.tsx
+        symbol: MappingApplyFailure
+  metadata:
+    created_at: 2026-12-03T20:10:05.109Z
+    updated_at: 2026-12-03T20:10:05.109Z
+    version: 1
+testing.testcasesketch.retry-a-mapping-in-use-failure-once-its-rule-is-fixed:
+  id: 7058aad6-f3a7-42bd-a927-0c9f28c0471b
+  path: testing.testcasesketch.retry-a-mapping-in-use-failure-once-its-rule-is-fixed
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Retry a mapping in use failure once its rule is fixed
+  description: "pytest: a delete refused with mapping_in_use carries no mapping_in_use once the rule is fixed outside the proposal, and applying it again succeeds; a fix staged at a later seq applied together with the failed change runs first."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/versioning/test_mapping_in_use.py
+        symbol: TestAFailedApplyPointsToItsFixAndClears
+  metadata:
+    created_at: 2026-12-03T20:10:05.109Z
+    updated_at: 2026-12-03T20:10:05.109Z
+    version: 1
+testing.testcasesketch.fix-a-failed-apply-from-the-results:
+  id: b04462fb-1bed-429d-9a3b-153ac4703a64
+  path: testing.testcasesketch.fix-a-failed-apply-from-the-results
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Fix a failed apply from the results
+  description: "Playwright: apply a delete a mapping rule names, see it fail in the apply results with the rule and its fixes, remove the rule from there, retry with its fix, and see both applied."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/e2e/tests/proposals/apply-failure-points-to-fix.spec.ts
+        symbol: An apply failure points to the fix
+  metadata:
+    created_at: 2026-12-03T20:10:05.109Z
+    updated_at: 2026-12-03T20:10:05.109Z
+    version: 1

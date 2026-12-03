@@ -16,11 +16,11 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 271   |
-| Intra-Layer Relationships | 516   |
-| Inter-Layer Relationships | 410   |
-| Inbound Relationships     | 91    |
-| Outbound Relationships    | 319   |
+| Elements                  | 272   |
+| Intra-Layer Relationships | 518   |
+| Inter-Layer Relationships | 412   |
+| Inbound Relationships     | 92    |
+| Outbound Relationships    | 320   |
 
 **Cross-Layer References**:
 
@@ -49,7 +49,7 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-add-proposal-individual`          | `dataconfig`        | 1             |
 | `ux.dataconfig.use-add-source`                       | `dataconfig`        | 1             |
 | `ux.dataconfig.use-all-change-proposals`             | `dataconfig`        | 1             |
-| `ux.dataconfig.use-amend-change-proposal`            | `dataconfig`        | 2             |
+| `ux.dataconfig.use-amend-change-proposal`            | `dataconfig`        | 3             |
 | `ux.dataconfig.use-apply-change-proposal`            | `dataconfig`        | 2             |
 | `ux.dataconfig.use-apply-reviewed-run`               | `dataconfig`        | 2             |
 | `ux.dataconfig.use-apply-run`                        | `dataconfig`        | 6             |
@@ -229,6 +229,7 @@ User interface components, screens, and user experience elements.
 | `ux.subview.individual-candidate-review`             | `subview`           | 15            |
 | `ux.subview.individual-extraction-wizard`            | `subview`           | 7             |
 | `ux.subview.llm-key-banner`                          | `subview`           | 2             |
+| `ux.subview.mapping-apply-failure`                   | `subview`           | 2             |
 | `ux.subview.mapping-rule-editor`                     | `subview`           | 2             |
 | `ux.subview.mapping-rule-line`                       | `subview`           | 2             |
 | `ux.subview.mapping-rules`                           | `subview`           | 1             |
@@ -282,7 +283,7 @@ User interface components, screens, and user experience elements.
 | `ux.view.properties-view`                            | `view`              | 4             |
 | `ux.view.property-drawer`                            | `view`              | 20            |
 | `ux.view.proposal-compare-view`                      | `view`              | 9             |
-| `ux.view.proposal-detail-view`                       | `view`              | 43            |
+| `ux.view.proposal-detail-view`                       | `view`              | 44            |
 | `ux.view.proposals-view`                             | `view`              | 3             |
 | `ux.view.propose-delete-drawer`                      | `view`              | 3             |
 | `ux.view.propose-mapping-change-drawer`              | `view`              | 5             |
@@ -391,6 +392,7 @@ flowchart TB
 | `testing.testcasesketch.tests.ux.view`                  | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                       | `ux.view.mapping-detail-view`                                                | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.librarycomponent`      | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                           | `ux.librarycomponent.pane-rail`                                              | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.actioncomponent`       | `testing.testcasesketch.landed-proposal-offers-the-reversal`                           | `ux.actioncomponent.revert-control`                                          | `ux`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry`                | `ux.subview.mapping-apply-failure`                                           | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.actioncomponent`       | `testing.testcasesketch.not-an-element-opens-the-reason-step`                          | `ux.actioncomponent.not-an-element-button`                                   | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.not-an-element-opens-the-reason-step`                          | `ux.subview.review-inspector`                                                | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.actioncomponent`       | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                   | `ux.actioncomponent.proposal-short-id`                                       | `ux`         | `tests`      | many-to-many | medium   |
@@ -691,6 +693,7 @@ flowchart TB
 | `ux.view.realizes.product.feature`                      | `ux.view.property-drawer`                                                              | `product.feature.schema-and-data-pages`                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.property-drawer`                                                              | `product.feature.warn-before-proposing-a-delete`                             | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.proposal-compare-view`                                                        | `product.feature.compare-two-pipelines`                                      | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                      | `ux.view.proposal-detail-view`                                                         | `product.feature.apply-failures-point-to-the-fix`                            | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.proposal-detail-view`                                                         | `product.feature.fix-blocked-rules-from-review`                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.proposal-detail-view`                                                         | `product.feature.gold-mode`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.proposal-detail-view`                                                         | `product.feature.proposal-queue-and-detail`                                  | `product`    | `realizes`   | many-to-many | medium   |
@@ -1149,6 +1152,7 @@ POST /api/proposals/\{proposal_id\}/amend.
 | Type        | Related Element                         | Predicate  | Direction |
 | ----------- | --------------------------------------- | ---------- | --------- |
 | intra-layer | `ux.subview.blocked-change-fixes`       | `binds-to` | inbound   |
+| intra-layer | `ux.subview.mapping-apply-failure`      | `binds-to` | inbound   |
 | intra-layer | `ux.view.propose-mapping-change-drawer` | `binds-to` | inbound   |
 
 ### useApplyChangeProposal {#useapplychangeproposal}
@@ -5328,6 +5332,22 @@ Banner above every /app page while health reports no LLM provider; points to Set
 | intra-layer | `ux.dataconfig.use-health` | `binds-to` | outbound  |
 | intra-layer | `ux.view.app-shell-view`   | `composes` | inbound   |
 
+### Mapping Apply Failure {#mapping-apply-failure}
+
+**ID**: `ux.subview.mapping-apply-failure`
+
+**Type**: `subview`
+
+MappingApplyFailure: the failure state of an operation whose apply failed with mapping_in_use, shared by the apply results table and the review inspector. Blocked: says mapping rules name what it removes and renders BlockedChangeFixes. Fixed in this proposal: names the fixing seqs and offers Retry with its fixes (the fixes and the change in one apply). Clear: says nothing names it any more and offers Retry.
+
+#### Relationships
+
+| Type        | Related Element                                                         | Predicate  | Direction |
+| ----------- | ----------------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry` | `tests`    | inbound   |
+| intra-layer | `ux.dataconfig.use-amend-change-proposal`                               | `binds-to` | outbound  |
+| intra-layer | `ux.view.proposal-detail-view`                                          | `composes` | inbound   |
+
 ### Mapping Rule Editor {#mapping-rule-editor}
 
 **ID**: `ux.subview.mapping-rule-editor`
@@ -6730,6 +6750,7 @@ The one review surface for a proposal (ProposalDetailPage): header (its id chip 
 | inter-layer | `testing.testcoveragetarget.one-review-page`                                 | `covers`    | inbound   |
 | inter-layer | `testing.testcoveragetarget.pane-rails`                                      | `covers`    | inbound   |
 | inter-layer | `testing.testcoveragetarget.ux-component-tests`                              | `covers`    | inbound   |
+| inter-layer | `product.feature.apply-failures-point-to-the-fix`                            | `realizes`  | outbound  |
 | inter-layer | `product.feature.fix-blocked-rules-from-review`                              | `realizes`  | outbound  |
 | inter-layer | `product.feature.gold-mode`                                                  | `realizes`  | outbound  |
 | inter-layer | `product.feature.proposal-queue-and-detail`                                  | `realizes`  | outbound  |
@@ -6780,6 +6801,7 @@ The one review surface for a proposal (ProposalDetailPage): header (its id chip 
 | intra-layer | `ux.componentinstance.source-rail`                                           | `composes`  | outbound  |
 | intra-layer | `ux.subview.blocked-change-fixes`                                            | `composes`  | outbound  |
 | intra-layer | `ux.subview.in-use-resolver`                                                 | `composes`  | outbound  |
+| intra-layer | `ux.subview.mapping-apply-failure`                                           | `composes`  | outbound  |
 | intra-layer | `ux.subview.mapping-rule-line`                                               | `composes`  | outbound  |
 | intra-layer | `ux.subview.operation-rule`                                                  | `composes`  | outbound  |
 | intra-layer | `ux.subview.proposal-id-resolver`                                            | `composes`  | outbound  |
@@ -7377,4 +7399,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-03T20:44:20.940Z | Model Version: 0.1.0
+Generated: 2026-12-03T20:52:38.490Z | Model Version: 0.1.0
