@@ -92,10 +92,18 @@ def upgrade() -> None:
         sa.PrimaryKeyConstraint("id"),
     )
     op.create_index(
-        op.f("ix_change_proposals_source"), "change_proposals", ["source"], unique=False
+        op.f("ix_change_proposals_source"),
+        "change_proposals",
+        ["source"],
+        unique=False,
+        if_not_exists=True,
     )
     op.create_index(
-        op.f("ix_change_proposals_taxonomy_id"), "change_proposals", ["taxonomy_id"], unique=False
+        op.f("ix_change_proposals_taxonomy_id"),
+        "change_proposals",
+        ["taxonomy_id"],
+        unique=False,
+        if_not_exists=True,
     )
     op.create_table(
         "proposal_operations",
@@ -124,22 +132,39 @@ def upgrade() -> None:
         "proposal_operations",
         ["proposal_id"],
         unique=False,
+        if_not_exists=True,
     )
     op.create_index(
-        op.f("ix_proposal_operations_status"), "proposal_operations", ["status"], unique=False
+        op.f("ix_proposal_operations_status"),
+        "proposal_operations",
+        ["status"],
+        unique=False,
+        if_not_exists=True,
     )
     op.create_index(
-        op.f("ix_proposal_operations_target_id"), "proposal_operations", ["target_id"], unique=False
+        op.f("ix_proposal_operations_target_id"),
+        "proposal_operations",
+        ["target_id"],
+        unique=False,
+        if_not_exists=True,
     )
 
 
 def downgrade() -> None:
-    op.drop_index(op.f("ix_proposal_operations_target_id"), table_name="proposal_operations")
-    op.drop_index(op.f("ix_proposal_operations_status"), table_name="proposal_operations")
-    op.drop_index(op.f("ix_proposal_operations_proposal_id"), table_name="proposal_operations")
+    op.drop_index(
+        op.f("ix_proposal_operations_target_id"), table_name="proposal_operations", if_exists=True
+    )
+    op.drop_index(
+        op.f("ix_proposal_operations_status"), table_name="proposal_operations", if_exists=True
+    )
+    op.drop_index(
+        op.f("ix_proposal_operations_proposal_id"), table_name="proposal_operations", if_exists=True
+    )
     op.drop_table("proposal_operations")
-    op.drop_index(op.f("ix_change_proposals_taxonomy_id"), table_name="change_proposals")
-    op.drop_index(op.f("ix_change_proposals_source"), table_name="change_proposals")
+    op.drop_index(
+        op.f("ix_change_proposals_taxonomy_id"), table_name="change_proposals", if_exists=True
+    )
+    op.drop_index(op.f("ix_change_proposals_source"), table_name="change_proposals", if_exists=True)
     op.drop_table("change_proposals")
     op.execute(
         "UPDATE change_events SET batch_run_id = NULL WHERE batch_run_id IN "

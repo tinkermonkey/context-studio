@@ -34,10 +34,12 @@ def upgrade() -> None:
         sa.PrimaryKeyConstraint("id", name="pk_extraction_results"),
     )
     # Create index on created_at for efficient sorting
-    op.create_index("idx_created_at", "extraction_results", ["created_at"], unique=False)
+    op.create_index(
+        "idx_created_at", "extraction_results", ["created_at"], unique=False, if_not_exists=True
+    )
 
 
 def downgrade() -> None:
     # Drop index and table
-    op.drop_index("idx_created_at", table_name="extraction_results")
+    op.drop_index("idx_created_at", table_name="extraction_results", if_exists=True)
     op.drop_table("extraction_results")

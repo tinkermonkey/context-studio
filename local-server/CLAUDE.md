@@ -54,13 +54,13 @@ Alembic is configured under `adapters/persistence/sqlite/` with separate environ
 To make a schema change for **`local.db`**:
 1. Edit the ORM model in `adapters/persistence/sqlite/models.py`
 2. Run `alembic --config adapters/persistence/sqlite/alembic.ini revision --autogenerate --version-path adapters/persistence/sqlite/versions -m "description of change"`
-3. Review the generated script in `adapters/persistence/sqlite/versions/`, then run `alembic --config adapters/persistence/sqlite/alembic.ini upgrade head`
+3. Review the generated script in `adapters/persistence/sqlite/versions/` and add `if_not_exists=True` to each `op.create_index` and `if_exists=True` to each `op.drop_index` (autogenerate leaves them out; `tests/unit/test_migration_index_operations.py` fails without them), then run `alembic --config adapters/persistence/sqlite/alembic.ini upgrade head`
 4. To roll back: `alembic --config adapters/persistence/sqlite/alembic.ini downgrade -1`
 
 To make a schema change for **`operations.db`** (when models are implemented):
 1. Edit the ORM model in `adapters/persistence/sqlite/operations/models.py`
 2. Run `alembic --config adapters/persistence/sqlite/alembic.ini -x db=operations revision --autogenerate --version-path adapters/persistence/sqlite/operations/versions -m "description of change"`
-3. Review the generated script in `adapters/persistence/sqlite/operations/versions/`, then run `alembic --config adapters/persistence/sqlite/alembic.ini -x db=operations upgrade head`
+3. Review the generated script in `adapters/persistence/sqlite/operations/versions/` and add the same `if_not_exists` / `if_exists` to its index operations, then run `alembic --config adapters/persistence/sqlite/alembic.ini -x db=operations upgrade head`
 4. To roll back: `alembic --config adapters/persistence/sqlite/alembic.ini -x db=operations downgrade -1`
 
 Alternatively, use the helper script:
@@ -74,6 +74,8 @@ python scripts/run_migrations.py operations upgrade head
 # For both
 python scripts/run_migrations.py all upgrade head
 ```
+
+`python app.py` checks both databases against head and refuses to start when one is behind, naming the command above; it never migrates a developer's database. The desktop entry (`desktop_entry.py`) upgrades its databases, after a backup, before the server starts. A request that hits a missing table or column answers with a 500 that says the schema is behind and how to upgrade it (`adapters/web/database_errors.py`).
 
 `tests/integration/test_migrations_match_models.py` migrates empty databases to head and fails when autogenerate would find a difference, so a model change without its migration fails CI.
 
@@ -142,6 +144,7 @@ python app.py
 
 - The `.venv` directory lives at `local-server/.venv` and is gitignored
 - `requirements-dev.txt` holds `pytest`, `pytest-asyncio`, `black` and `mypy`; the tests need it
+- Format with `black` (the version pinned in `requirements-dev.txt`; settings in `pyproject.toml`) from `local-server/`, on the files you touched: `black <files>`. CI runs `black --check .` and fails on any file black would change. The repo uses no other formatter or linter: don't run `ruff format` or another tool, which rewrites unrelated files
 - Type-check with `mypy` from `local-server/` (venv active). `mypy.ini` sets `files = .`, so it checks the whole tree (`domain/`, `adapters/`, `experiments/`, `scripts/`, `tests/`) in about two minutes; CI runs the same command and fails on any error. Fix the type; where a `# type: ignore[code]` is unavoidable, add a one-line reason
 - Server logs are at `local-server/logs/context_studio.log`
 

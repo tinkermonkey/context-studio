@@ -31,10 +31,26 @@ def upgrade() -> None:
         sa.CheckConstraint("run_type IN ('import', 'extraction')", name="check_valid_run_type"),
         sa.PrimaryKeyConstraint("id"),
     )
-    op.create_index("idx_run_type_status", "batch_runs", ["run_type", "status"], unique=False)
-    op.create_index(op.f("ix_batch_runs_created_at"), "batch_runs", ["created_at"], unique=False)
-    op.create_index(op.f("ix_batch_runs_run_type"), "batch_runs", ["run_type"], unique=False)
-    op.create_index(op.f("ix_batch_runs_status"), "batch_runs", ["status"], unique=False)
+    op.create_index(
+        "idx_run_type_status",
+        "batch_runs",
+        ["run_type", "status"],
+        unique=False,
+        if_not_exists=True,
+    )
+    op.create_index(
+        op.f("ix_batch_runs_created_at"),
+        "batch_runs",
+        ["created_at"],
+        unique=False,
+        if_not_exists=True,
+    )
+    op.create_index(
+        op.f("ix_batch_runs_run_type"), "batch_runs", ["run_type"], unique=False, if_not_exists=True
+    )
+    op.create_index(
+        op.f("ix_batch_runs_status"), "batch_runs", ["status"], unique=False, if_not_exists=True
+    )
 
     # Step 2: Migrate data from import_runs to batch_runs with integrity verification
     # First, count existing import_runs for validation
@@ -190,9 +206,9 @@ def downgrade() -> None:
 
     # Drop extraction_runs and batch_runs
     op.drop_table("extraction_runs")
-    op.drop_index(op.f("ix_batch_runs_status"), table_name="batch_runs")
-    op.drop_index(op.f("ix_batch_runs_run_type"), table_name="batch_runs")
-    op.drop_index(op.f("ix_batch_runs_created_at"), table_name="batch_runs")
-    op.drop_index("idx_run_type_status", table_name="batch_runs")
+    op.drop_index(op.f("ix_batch_runs_status"), table_name="batch_runs", if_exists=True)
+    op.drop_index(op.f("ix_batch_runs_run_type"), table_name="batch_runs", if_exists=True)
+    op.drop_index(op.f("ix_batch_runs_created_at"), table_name="batch_runs", if_exists=True)
+    op.drop_index("idx_run_type_status", table_name="batch_runs", if_exists=True)
     op.drop_table("batch_runs")
     # ### end Alembic commands ###
