@@ -169,6 +169,8 @@ export function useRejectChangeProposal() {
     onSuccess: (proposal) => {
       queryClient.setQueryData(QUERY_KEYS.changeProposal(proposal.id), proposal);
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.changeProposalsRoot });
+      // A rejected delete no longer puts mapping rules at risk (#1868)
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.mappingsRoot });
     },
   });
 }
@@ -244,6 +246,8 @@ export function useProposeReversal() {
     onSuccess: (reversal) => {
       queryClient.setQueryData(QUERY_KEYS.changeProposal(reversal.id), reversal);
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.changeProposalsRoot });
+      // A reversal may delete what a mapping rule names (#1868)
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.mappingsRoot });
     },
     onError: (error, id) => {
       if (error instanceof ApiError && error.status === 409) {

@@ -1,12 +1,13 @@
-/** The check behind the drawer's warning (#1934), and where an added operation goes. */
+/** The check behind the drawer's warning (#1934), and where an added operation or fix goes. */
 import { describe, it, expect } from "vitest";
-import type { Mapping, MappingRule } from "@/api/services/mappings";
+import type { Mapping, MappingRule, SuggestedFix } from "@/api/services/mappings";
 import {
   createChangeProposal,
   createProposedOperation,
 } from "@/api/services/__tests__/fixtures/proposals.fixtures";
 import { seqsFor } from "@/api/hooks/proposals/useProposalMutations";
 import { existingRuleChange, isEditable } from "../existingChange";
+import { fixDraft } from "../../MappingRules";
 
 const mapping = { id: "map-1" } as Mapping;
 const rule = { id: "r-1" } as MappingRule;
@@ -70,5 +71,32 @@ describe("seqsFor", () => {
 
   it("adds after the last when nothing below is free", () => {
     expect(seqsFor([0, 1], 1, 1)).toEqual([2]);
+  });
+});
+
+describe("fixDraft", () => {
+  const into = { proposal: { id: "p-1", title: "Drop persona" }, before: 1 };
+  const fix = (seq: number) =>
+    ({
+      kind: "rule_delete",
+      summary: "Delete the rule",
+      operation: { seq, op: "delete", kind: "mapping_rule", target_id: "r-1" },
+    }) as unknown as SuggestedFix;
+
+  it("goes ahead of the change it unblocks, whatever seq the server suggested", () => {
+    // The server falls back to after the proposal's last operation when nothing
+    // below the change is free; the draft still aims ahead of the change.
+    expect(fixDraft(fix(2), rule, into)).toMatchObject({
+      op: "delete",
+      proposal: into.proposal,
+      before: 1,
+    });
+    expect(fixDraft(fix(0), rule, into).before).toBe(1);
+  });
+
+  it("names no proposal without one", () => {
+    const draft = fixDraft(fix(0), rule);
+    expect(draft.proposal).toBeUndefined();
+    expect(draft.before).toBeUndefined();
   });
 });

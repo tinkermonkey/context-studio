@@ -239,8 +239,8 @@ export function MappingPage({ id, highlight }: { id: string; highlight?: string 
           <FormCallout variant="warn" icon="alert" data-testid="mapping-at-risk">
             {rulesAtRisk === 1 ? "1 rule is" : `${rulesAtRisk} rules are`} at risk: an open proposal
             would delete what {rulesAtRisk === 1 ? "it names" : "they name"} (or a value a guard
-            tests), and can&apos;t apply until the rule is fixed. They are marked below, each with
-            its proposal.
+            tests), and can&apos;t apply while a rule still names it. They are marked below, each
+            with its proposal and its fix.
           </FormCallout>
         )}
         <Settings

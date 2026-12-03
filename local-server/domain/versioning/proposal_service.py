@@ -5200,7 +5200,10 @@ class ProposalService:
         return self.in_use(proposal, with_usage=False)[0]
 
     def mapping_uses(
-        self, proposal: ChangeProposal, with_fixes: bool = True
+        self,
+        proposal: ChangeProposal,
+        with_fixes: bool = True,
+        mapping_id: str | None = None,
     ) -> dict[str, list[MappingUse]]:
         """
         For each pending or failed operation that would orphan a mapping rule
@@ -5232,7 +5235,8 @@ class ProposalService:
         basis; every rule update carries its effect, what the rule would then
         match in its source taxonomy's data. None is picked for the user.
         with_fixes False leaves the suggested fixes out, for a caller that only
-        needs which operations are blocked.
+        needs which operations are blocked. mapping_id keeps only the uses of
+        that mapping, so the fixes of other mappings' rules are not worked out.
         """
         if self._mappings is None:
             return {}
@@ -5254,6 +5258,8 @@ class ProposalService:
         effects: dict[str, RuleEffect | None] = {}
         for operation in sorted(proposal.pending, key=lambda o: o.seq):
             uses = self._operation_mapping_uses(operation, operation.fields)
+            if mapping_id is not None:
+                uses = [u for u in uses if u.mapping_id == mapping_id]
             if not uses:
                 continue
             removed = self._removed_values(operation, operation.fields)
@@ -5329,12 +5335,11 @@ class ProposalService:
         found: list[RuleAtRisk] = []
         for proposal in proposals:
             by_id = {o.id: o for o in proposal.operations}
-            uses = self.mapping_uses(proposal)
+            uses = self.mapping_uses(proposal, mapping_id=mapping_id)
             summary = replace(proposal, operations=[])
             for operation in sorted(proposal.pending, key=lambda o: o.seq):
                 for use in uses.get(operation.id, []):
-                    if use.mapping_id == mapping_id:
-                        found.append(RuleAtRisk(summary, by_id[operation.id], use))
+                    found.append(RuleAtRisk(summary, by_id[operation.id], use))
         return found
 
     def _suggested_fixes(

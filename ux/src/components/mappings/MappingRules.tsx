@@ -88,7 +88,8 @@ export interface DraftTarget {
 
 /**
  * The draft a suggested fix starts: its operation, in the editor or as a
- * delete; into `into`'s proposal when given, at the fix's own seq if it has one.
+ * delete; into `into`'s proposal when given, at the highest free seq ahead of
+ * the change it unblocks (`into.before`), so it applies first.
  */
 export function fixDraft(
   fix: SuggestedFix,
@@ -97,7 +98,6 @@ export function fixDraft(
 ): MappingChangeDraft {
   const fields = (fix.operation.fields ?? {}) as Record<string, unknown>;
   const value = (rule ? fields.params : fields.settings) as Record<string, unknown> | undefined;
-  const seq = typeof fix.operation.seq === "number" ? fix.operation.seq : undefined;
   return {
     rule,
     op: fix.operation.op === "delete" ? "delete" : "update",
@@ -105,7 +105,7 @@ export function fixDraft(
     rationale: fix.summary,
     ...(into && {
       proposal: into.proposal,
-      before: seq !== undefined ? seq + 1 : into.before,
+      before: into.before,
     }),
   };
 }
