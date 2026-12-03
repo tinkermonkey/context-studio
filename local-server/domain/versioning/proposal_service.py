@@ -44,7 +44,8 @@ from uuid import uuid4
 from domain.interchange.services import get_current_batch_run_id, set_batch_run_context
 from domain.mapping.entities import Mapping as RuleMapping
 from domain.mapping.exceptions import InvalidMappingRuleError, MappingError
-from domain.mapping.fixes import SuggestedFix, suggest_fixes
+from domain.mapping.effect import RuleEffect
+from domain.mapping.fixes import Replacement, SuggestedFix, suggest_fixes
 from domain.mapping.in_use import MappingUse, refusal as mapping_refusal
 from domain.mapping.rules import check_params, check_settings
 from domain.mapping.value_objects import Curation, EntityKind, RuleReference
@@ -141,6 +142,7 @@ from domain.versioning.provenance import (
     evidence_problem,
 )
 from domain.versioning.reversal import plan_reversal
+from domain.versioning.rule_replacements import replacements_for, rule_effect
 from domain.versioning.text_edits import (
     TEXT_EDIT_FIELDS,
     TextEditError,
@@ -1304,7 +1306,7 @@ class ProposalService:
             self.in_use_blockers(proposal).keys()
             | mismatches.keys()
             | deferred
-            | self.mapping_uses(proposal).keys()
+            | self.mapping_uses(proposal, with_fixes=False).keys()
         )
         return [i for i in allowed if i not in blocked]
 
@@ -5147,7 +5149,9 @@ class ProposalService:
         """
         return self.in_use(proposal, with_usage=False)[0]
 
-    def mapping_uses(self, proposal: ChangeProposal) -> dict[str, list[MappingUse]]:
+    def mapping_uses(
+        self, proposal: ChangeProposal, with_fixes: bool = True
+    ) -> dict[str, list[MappingUse]]:
         """
         For each pending or failed operation that would orphan a mapping rule
         (#1753): the rules (and mappings' settings) that name what it removes,
@@ -5170,6 +5174,15 @@ class ProposalService:
         first on its own. A fix leaves out everything the proposal's deletes
         remove, not only what its own change removes. A rule of another
         taxonomy gets no seq: its fix is proposed on the taxonomy that owns it.
+
+        A class, predicate or relationship-type delete (a merge, split or
+        rename too) gets a retarget per replacement candidate (#1867): the
+        successor it names, a class's parent, a same-named entity on the
+        taxonomy (see `domain.versioning.rule_replacements`), each with its
+        basis; every rule update carries its effect, what the rule would then
+        match in its source taxonomy's data. None is picked for the user.
+        with_fixes False leaves the suggested fixes out, for a caller that only
+        needs which operations are blocked.
         """
         if self._mappings is None:
             return {}
@@ -5188,18 +5201,27 @@ class ProposalService:
         # named by both), and one rule's fixes share one seq, ahead of the first change
         gone = [e for o in proposal.pending for e in self._removed_entities(o)]
         seqs: dict[str, int] = {}
+        effects: dict[str, RuleEffect | None] = {}
         for operation in sorted(proposal.pending, key=lambda o: o.seq):
             uses = self._operation_mapping_uses(operation, operation.fields)
             if not uses:
                 continue
             removed = self._removed_values(operation, operation.fields)
             marked = [replace(u, fixed_by_seq=self._fixed_by(proposal, u, removed)) for u in uses]
-            with_fixes: list[MappingUse] = []
+            if not with_fixes:
+                found[operation.id] = marked
+                continue
+            candidates = replacements_for(
+                self._repo, proposal, operation, gone, successors.get(str(operation.target_id))
+            )
+            suggested: list[MappingUse] = []
             for use in marked:
                 if use.fixed_by_seq is not None:
-                    with_fixes.append(use)
+                    suggested.append(use)
                     continue
-                fixes = self._suggested_fixes(proposal, use, gone, removed, successors)
+                fixes = self._suggested_fixes(
+                    proposal, use, gone, removed, successors, candidates, effects
+                )
                 if use.owner_taxonomy_id == proposal.taxonomy_id and fixes:
                     target = use.rule_id or f"settings:{use.mapping_id}"
                     if target not in seqs:
@@ -5211,8 +5233,8 @@ class ProposalService:
                         taken.add(seqs[target])
                     fixes = [replace(f, seq=seqs[target]) for f in fixes]
                 fixes = [replace(f, before_seq=operation.seq) for f in fixes]
-                with_fixes.append(replace(use, suggested_fixes=tuple(fixes)))
-            found[operation.id] = with_fixes
+                suggested.append(replace(use, suggested_fixes=tuple(fixes)))
+            found[operation.id] = suggested
         return found
 
     def _suggested_fixes(
@@ -5222,8 +5244,14 @@ class ProposalService:
         gone: Collection[str],
         removed: Collection[str] | None,
         successors: Mapping[str, str],
+        candidates: Sequence[Replacement] = (),
+        effects: dict[str, RuleEffect | None] | None = None,
     ) -> list[SuggestedFix]:
-        """The fixes for one use (see `domain.mapping.fixes.suggest_fixes`)."""
+        """
+        The fixes for one use (see `domain.mapping.fixes.suggest_fixes`), each
+        rule update with its effect (effects caches them within one read, by
+        rule kind, source taxonomy and params).
+        """
         assert self._mappings is not None
         if use.rule_id is not None:
             rule = self._mappings.get_rule(use.rule_id)
@@ -5234,7 +5262,24 @@ class ProposalService:
         if use.owner_taxonomy_id != proposal.taxonomy_id:
             # A "$ref" names a create of this proposal, which the owner's proposal can't see
             successors = {k: v for k, v in successors.items() if not _is_ref(v)}
-        return suggest_fixes(use, current, gone, removed or None, successors)
+            candidates = [
+                c for c in candidates if not any(_is_ref(v) for v in c.substitutions.values())
+            ]
+        fixes = suggest_fixes(use, current, gone, removed or None, successors, candidates)
+        rule_kind = use.rule_kind
+        if rule_kind is None:
+            return fixes
+        cache = effects if effects is not None else {}
+
+        def effect(params: Mapping[str, Any]) -> RuleEffect | None:
+            key = json.dumps([rule_kind.value, use.owner_taxonomy_id, params], sort_keys=True)
+            if key not in cache:
+                cache[key] = rule_effect(self._repo, rule_kind, params, use.owner_taxonomy_id)
+            return cache[key]
+
+        return [
+            replace(f, effect=effect(f.fields["params"])) if f.op == "update" else f for f in fixes
+        ]
 
     def _removed_entities(self, operation: ProposedOperation) -> list[str]:
         """What a delete removes that a rule can name: its target and a class's attributes."""

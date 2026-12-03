@@ -6,6 +6,7 @@ from typing import Any, Optional
 from pydantic import BaseModel, Field
 
 from domain.mapping.check import MappingCheck, MappingProblem
+from domain.mapping.effect import RuleEffect
 from domain.mapping.fixes import SuggestedFix
 from domain.mapping.in_use import MappingUse, order_to_fix
 
@@ -144,16 +145,63 @@ class MappingCheckResponse(BaseModel):
         )
 
 
+class MatchedEntityResponse(BaseModel):
+    """One individual or relationship a rule matches."""
+
+    id: str
+    title: str
+
+
+class RuleEffectResponse(BaseModel):
+    """What a rule would match in its source taxonomy's data once the fix is applied."""
+
+    matches: str = Field(..., description="individuals or relationships")
+    count: int = Field(..., description="How many it matches today")
+    sample: list[MatchedEntityResponse] = Field(
+        default_factory=list, description="Up to 5 of them, by name"
+    )
+    names_new: bool = Field(
+        False,
+        description="It names an entity this proposal creates, which has no data yet: the "
+        "count is what the rest of the rule matches today",
+    )
+
+    @classmethod
+    def from_domain(cls, effect: RuleEffect) -> "RuleEffectResponse":
+        return cls(
+            matches=effect.matches.value,
+            count=effect.count,
+            sample=[MatchedEntityResponse(id=m.id, title=m.title) for m in effect.sample],
+            names_new=effect.names_new,
+        )
+
+
 class SuggestedFixResponse(BaseModel):
     """One edit that stops a rule (or a mapping's settings) naming what a change removes."""
 
     kind: str = Field(
         ...,
-        description="retarget_rule (name the successor the change gives), narrow_guard (stop "
+        description="retarget_rule (name a replacement candidate, see basis), narrow_guard (stop "
         "testing the removed values), drop_parts (leave out the optional parts that name it), "
         "edit_settings (the mapping's settings), or delete_rule",
     )
     summary: str = Field(..., description="The fix as a person reads it")
+    basis: Optional[str] = Field(
+        None,
+        description="For a retarget (or a settings edit naming a replacement), where the "
+        "candidate comes from: successor (the replacement the change names: a merge, rename "
+        "or split), parent (the deleted class's parent), same_name (an entity of the same "
+        "kind with the same identifier or title on the taxonomy, or created by this "
+        "proposal). Each candidate is its own fix; none is picked for you",
+    )
+    replacement_id: Optional[str] = Field(
+        None, description='That candidate: an id, or "$<ref>" of a create in this proposal'
+    )
+    effect: Optional[RuleEffectResponse] = Field(
+        None,
+        description="For a rule update: what the rule would then match in its source "
+        "taxonomy's data (individuals or relationships, a count and a sample)",
+    )
     taxonomy_id: str = Field(
         ..., description="The taxonomy that owns the mapping, where the fix is proposed"
     )
@@ -187,6 +235,9 @@ class SuggestedFixResponse(BaseModel):
         return cls(
             kind=fix.kind.value,
             summary=fix.summary,
+            basis=fix.basis.value if fix.basis else None,
+            replacement_id=fix.replacement_id,
+            effect=RuleEffectResponse.from_domain(fix.effect) if fix.effect else None,
             taxonomy_id=fix.taxonomy_id,
             taxonomy_title=fix.taxonomy_title,
             in_this_proposal=fix.taxonomy_id == proposal_taxonomy_id,

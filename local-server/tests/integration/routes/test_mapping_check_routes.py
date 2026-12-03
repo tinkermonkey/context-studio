@@ -161,6 +161,17 @@ def _fixes(client, proposal_id):
     return [u["suggested_fixes"] for u in blocked["mapping_in_use"]["uses"]]
 
 
+def _without_empty(value):
+    """A REST value as the tools give it: no None, {} or [] values."""
+    if isinstance(value, dict):
+        return {
+            k: _without_empty(v) for k, v in value.items() if v is not None and v != {} and v != []
+        }
+    if isinstance(value, list):
+        return [_without_empty(v) for v in value]
+    return value
+
+
 def _apply_all(client, proposal_id):
     proposal = client.get(f"/api/proposals/{proposal_id}").json()
     ids = [o["id"] for o in proposal["operations"] if o["status"] in ("pending", "failed")]
@@ -291,6 +302,51 @@ def test_get_proposal_gives_an_agent_the_same_fixes(world, client):
     operation = json.loads(outcome.content)["operations"][0]
     (use,) = operation["mapping_in_use"]["uses"]
     rest = _fixes(client, proposal.id)[0]
-    for fix in rest:  # the tools leave out empty values, such as a delete's fields
-        fix["operation"] = {k: v for k, v in fix["operation"].items() if v != {}}
-    assert use["suggested_fixes"] == rest
+    # the tools leave out empty values, such as a delete's fields or effect
+    assert use["suggested_fixes"] == _without_empty(rest)
+
+
+def test_a_merge_offers_each_candidate_with_its_effect_over_rest_and_mcp(world, client):
+    """#1867: merging Persona into Actor offers Actor (successor) and its parent, each with
+    what the rule would then match, over REST and from get_proposal alike."""
+    world.a_mapping()
+    party = world.ontology.create_class(
+        world.persona.concept_scheme_id, "Party", identifier="party"
+    )
+    world.ontology.move_class(world.persona.id, party.id)
+    for title in ("Ana", "Bob"):
+        world.ontology.create_individual(world.actor.id, title)
+    created = client.post(
+        "/api/proposals",
+        json={
+            "taxonomy_id": world.dr.id,
+            "title": "Persona merges into Actor",
+            "operations": [
+                {
+                    "seq": 1,
+                    "op": "delete",
+                    "kind": "class",
+                    "target_id": world.persona.id,
+                    "replacement": world.actor.id,
+                }
+            ],
+        },
+    )
+    assert created.status_code == 201, created.text
+    proposal_id = created.json()["id"]
+    (fixes,) = _fixes(client, proposal_id)
+    retargets = [f for f in fixes if f["kind"] == "retarget_rule"]
+    assert [(f["basis"], f["replacement_id"]) for f in retargets] == [
+        ("successor", world.actor.id),
+        ("parent", party.id),
+    ]
+    merged = retargets[0]
+    assert merged["operation"]["fields"]["params"]["source_class"] == world.actor.id
+    assert merged["effect"]["matches"] == "individuals"
+    assert merged["effect"]["count"] == 2
+    assert {m["title"] for m in merged["effect"]["sample"]} == {"Ana", "Bob"}
+    assert fixes[-1]["kind"] == "delete_rule" and fixes[-1]["effect"] is None
+
+    outcome = GetProposalTool(world.service, ProposalSource.MCP).run({"id": proposal_id})
+    (use,) = json.loads(outcome.content)["operations"][0]["mapping_in_use"]["uses"]
+    assert use["suggested_fixes"] == _without_empty(fixes)

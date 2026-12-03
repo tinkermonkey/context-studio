@@ -2,7 +2,7 @@
 
 from dataclasses import replace
 
-from domain.mapping.fixes import FixKind, suggest_fixes
+from domain.mapping.fixes import FixKind, Replacement, ReplacementBasis, suggest_fixes
 from domain.mapping.in_use import MappingUse
 from domain.mapping.value_objects import EntityKind, RuleKind, Side
 from domain.versioning.proposal_service import _free_seq
@@ -177,3 +177,68 @@ class TestFreeSeq:
 
     def test_none_free_ahead_takes_the_next_after_the_last(self):
         assert _free_seq({0, 1, 2}, -1, 1) == 3
+
+
+class TestReplacementCandidates:
+    """#1867: one retarget per candidate, each saying where it came from."""
+
+    params = {"source_class": "persona", "target_class": "person"}
+
+    def candidates(self):
+        return [
+            Replacement(ReplacementBasis.SUCCESSOR, "$role", {"persona": "$role"}),
+            Replacement(ReplacementBasis.PARENT, "actor", {"persona": "actor"}),
+            Replacement(ReplacementBasis.SAME_NAME, "persona2", {"persona": "persona2"}),
+        ]
+
+    def test_each_candidate_is_its_own_retarget_in_order(self):
+        fixes = suggest_fixes(USE, self.params, ["persona"], replacements=self.candidates())
+        retargets = [f for f in fixes if f.kind is FixKind.RETARGET_RULE]
+        assert [(f.basis, f.replacement_id) for f in retargets] == [
+            (ReplacementBasis.SUCCESSOR, "$role"),
+            (ReplacementBasis.PARENT, "actor"),
+            (ReplacementBasis.SAME_NAME, "persona2"),
+        ]
+        assert [f.fields["params"]["source_class"] for f in retargets] == [
+            "$role",
+            "actor",
+            "persona2",
+        ]
+        assert "parent class" in retargets[1].summary
+        assert kinds(fixes)[-1] is FixKind.DELETE_RULE
+
+    def test_two_candidates_giving_one_edit_are_offered_once(self):
+        candidates = [
+            Replacement(ReplacementBasis.SUCCESSOR, "actor", {"persona": "actor"}),
+            Replacement(ReplacementBasis.PARENT, "actor", {"persona": "actor"}),
+        ]
+        fixes = suggest_fixes(USE, self.params, ["persona"], replacements=candidates)
+        assert [f.basis for f in fixes if f.kind is FixKind.RETARGET_RULE] == [
+            ReplacementBasis.SUCCESSOR
+        ]
+
+    def test_a_class_candidate_carries_the_guard_to_its_own_attribute(self):
+        params = {**self.params, "when": {"attribute": "persona_kind", "in": ["human"]}}
+        candidate = Replacement(
+            ReplacementBasis.PARENT, "actor", {"persona": "actor", "persona_kind": "actor_kind"}
+        )
+        fixes = suggest_fixes(USE, params, ["persona", "persona_kind"], replacements=[candidate])
+        retarget = fixes[0]
+        assert retarget.kind is FixKind.RETARGET_RULE
+        assert retarget.fields["params"]["when"] == {"attribute": "actor_kind", "in": ["human"]}
+
+    def test_settings_name_each_candidate_then_leave_it_out(self):
+        use = replace(
+            USE, rule_id=None, rule_kind=None, role="settings.merge_by_name", side=Side.TARGET
+        )
+        settings = {"merge_by_name": ["persona", "person"]}
+        candidates = [Replacement(ReplacementBasis.SAME_NAME, "persona2", {"persona": "persona2"})]
+        fixes = suggest_fixes(use, settings, ["persona"], replacements=candidates)
+        assert [(f.kind, f.basis) for f in fixes] == [
+            (FixKind.EDIT_SETTINGS, ReplacementBasis.SAME_NAME),
+            (FixKind.EDIT_SETTINGS, None),
+        ]
+        assert [f.fields["settings"]["merge_by_name"] for f in fixes] == [
+            ["persona2", "person"],
+            ["person"],
+        ]

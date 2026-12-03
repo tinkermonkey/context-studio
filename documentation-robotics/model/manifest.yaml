@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-03T16:11:57.057Z
+updated: 2026-12-03T16:46:42.771Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -47,7 +47,7 @@ layers:
     path: documentation-robotics/model/03_product/
     enabled: true
     elements:
-      feature: 32
+      feature: 33
       milestone: 31
       persona: 2
       softwarecapability: 15
@@ -76,7 +76,7 @@ layers:
       applicationcollaboration: 1
       applicationcomponent: 82
       applicationevent: 4
-      applicationfunction: 28
+      applicationfunction: 30
       applicationinteraction: 3
       applicationinterface: 2
       applicationprocess: 18
@@ -118,7 +118,7 @@ layers:
     enabled: true
     elements:
       arrayschema: 1
-      objectschema: 57
+      objectschema: 58
       stringschema: 2
   data-store:
     order: 9
@@ -182,7 +182,7 @@ layers:
       environmentfactor: 1
       inputspacepartition: 1
       outcomecategory: 2
-      testcasesketch: 24
+      testcasesketch: 25
       testcoveragemodel: 2
       testcoveragetarget: 32
 changeset_history:
@@ -323,6 +323,9 @@ changeset_history:
     action: committed
   - name: suggested-mapping-rule-fixes
     committed_at: 2026-12-03T16:11:57.055Z
+    action: committed
+  - name: mapping-rule-replacements
+    committed_at: 2026-12-03T16:46:42.768Z
     action: committed
   - name: fix-failing-tests
     committed_at: 2026-12-03T14:56:59.617Z
