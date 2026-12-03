@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 62    |
-| Intra-Layer Relationships | 53    |
-| Inter-Layer Relationships | 118   |
+| Elements                  | 63    |
+| Intra-Layer Relationships | 54    |
+| Inter-Layer Relationships | 124   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 118   |
+| Outbound Relationships    | 124   |
 
 **Cross-Layer References**:
 
@@ -41,6 +41,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.outcomecategory.entity-creation-success`                                                  | `outcomecategory`     | 1             |
 | `testing.outcomecategory.validation-error`                                                         | `outcomecategory`     | 1             |
 | `testing.testcasesketch.a-second-open-reversal-is-refused`                                         | `testcasesketch`      | 1             |
+| `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions`               | `testcasesketch`      | 1             |
 | `testing.testcasesketch.an-edited-end-names-an-element-by-its-ref`                                 | `testcasesketch`      | 0             |
 | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `testcasesketch`      | 1             |
 | `testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends`             | `testcasesketch`      | 0             |
@@ -71,7 +72,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcoveragetarget.e2e-test-suite`                                                        | `testcoveragetarget`  | 2             |
 | `testing.testcoveragetarget.extraction-pipeline`                                                   | `testcoveragetarget`  | 4             |
 | `testing.testcoveragetarget.graph-analysis`                                                        | `testcoveragetarget`  | 1             |
-| `testing.testcoveragetarget.interchange-integration-tests`                                         | `testcoveragetarget`  | 1             |
+| `testing.testcoveragetarget.interchange-integration-tests`                                         | `testcoveragetarget`  | 2             |
 | `testing.testcoveragetarget.llm-pipeline-execution`                                                | `testcoveragetarget`  | 2             |
 | `testing.testcoveragetarget.mapping-pages`                                                         | `testcoveragetarget`  | 1             |
 | `testing.testcoveragetarget.one-review-page`                                                       | `testcoveragetarget`  | 3             |
@@ -132,6 +133,10 @@ flowchart TB
 | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------- | ----------- | ------------ | -------- |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.a-second-open-reversal-is-refused`                                         | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`  | `motivation`  | `satisfies` | many-to-many | high     |
 | `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.a-second-open-reversal-is-refused`                                         | `api.operation.propose-reversal`                                             | `api`         | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions`               | `api.operation.get-proposal-document`                                        | `api`         | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions`               | `api.operation.import-proposal-document`                                     | `api`         | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions`               | `application.applicationfunction.proposal-document-export`                   | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions`               | `application.applicationfunction.proposal-document-import`                   | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.an-edited-end-names-an-element-by-its-ref`                                 | `api.operation.apply-proposal`                                               | `api`         | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks` | `motivation`  | `satisfies` | many-to-many | high     |
 | `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `ux.actioncomponent.bulk-select`                                             | `ux`          | `tests`     | many-to-many | medium   |
@@ -192,6 +197,8 @@ flowchart TB
 | `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.graph-analysis`                                                        | `ux.view.graph-view`                                                         | `ux`          | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.interchange-integration-tests`                                         | `application.applicationcomponent.skos-interchange-adapter`                  | `application` | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.interchange-integration-tests`                                         | `application.applicationcomponent.sqlite-interchange-repository`             | `application` | `covers`    | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationfunction`  | `testing.testcoveragetarget.interchange-integration-tests`                                         | `application.applicationfunction.proposal-document-export`                   | `application` | `covers`    | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationfunction`  | `testing.testcoveragetarget.interchange-integration-tests`                                         | `application.applicationfunction.proposal-document-import`                   | `application` | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.interchange-integration-tests`                                         | `application.applicationservice.bundle-import-service`                       | `application` | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.business.businessprocess`         | `testing.testcoveragetarget.interchange-integration-tests`                                         | `business.businessprocess.client-round-trip`                                 | `business`    | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.llm-pipeline-execution`                                                | `ux.view.pipeline-runs-view`                                                 | `ux`          | `covers`    | many-to-many | medium   |
@@ -445,6 +452,30 @@ With a reversal of a landed proposal still open, POST /reversal again returns 40
 | inter-layer | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal` | `satisfies` | outbound  |
 | inter-layer | `api.operation.propose-reversal`                                            | `tests`     | outbound  |
 | intra-layer | `testing.testcoveragetarget.proposal-reversal`                              | `composes`  | inbound   |
+
+### A submitted proposal document comes back with its decisions {#a-submitted-proposal-document-comes-back-with-its-decisions}
+
+**ID**: `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions`
+
+**Type**: `testcasesketch`
+
+tests/integration/interchange/test_proposal_document.py: a document submitted, decided and exported comes back with every operation's decision, edits and replacement; malformed documents and unresolved names are refused with every problem, nothing stored.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                            | Predicate  | Direction |
+| ----------- | ---------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `api.operation.get-proposal-document`                      | `tests`    | outbound  |
+| inter-layer | `api.operation.import-proposal-document`                   | `tests`    | outbound  |
+| inter-layer | `application.applicationfunction.proposal-document-export` | `tests`    | outbound  |
+| inter-layer | `application.applicationfunction.proposal-document-import` | `tests`    | outbound  |
+| intra-layer | `testing.testcoveragetarget.interchange-integration-tests` | `composes` | inbound   |
 
 ### An Edited End Names An Element By Its Ref {#an-edited-end-names-an-element-by-its-ref}
 
@@ -1176,13 +1207,16 @@ Integration test suite for SKOS/OWL/GraphML round-trip serialization, import run
 
 #### Relationships
 
-| Type        | Related Element                                                        | Predicate  | Direction |
-| ----------- | ---------------------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `application.applicationcomponent.skos-interchange-adapter`            | `covers`   | outbound  |
-| inter-layer | `application.applicationcomponent.sqlite-interchange-repository`       | `covers`   | outbound  |
-| inter-layer | `application.applicationservice.bundle-import-service`                 | `covers`   | outbound  |
-| inter-layer | `business.businessprocess.client-round-trip`                           | `covers`   | outbound  |
-| intra-layer | `testing.testcoveragemodel.context-studio-backend-test-coverage-model` | `composes` | inbound   |
+| Type        | Related Element                                                                      | Predicate  | Direction |
+| ----------- | ------------------------------------------------------------------------------------ | ---------- | --------- |
+| inter-layer | `application.applicationcomponent.skos-interchange-adapter`                          | `covers`   | outbound  |
+| inter-layer | `application.applicationcomponent.sqlite-interchange-repository`                     | `covers`   | outbound  |
+| inter-layer | `application.applicationfunction.proposal-document-export`                           | `covers`   | outbound  |
+| inter-layer | `application.applicationfunction.proposal-document-import`                           | `covers`   | outbound  |
+| inter-layer | `application.applicationservice.bundle-import-service`                               | `covers`   | outbound  |
+| inter-layer | `business.businessprocess.client-round-trip`                                         | `covers`   | outbound  |
+| intra-layer | `testing.testcoveragemodel.context-studio-backend-test-coverage-model`               | `composes` | inbound   |
+| intra-layer | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions` | `composes` | outbound  |
 
 ### LLM Pipeline Execution {#llm-pipeline-execution}
 
@@ -1719,4 +1753,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-02T10:55:28.783Z | Model Version: 0.1.0
+Generated: 2026-12-03T15:08:25.736Z | Model Version: 0.1.0

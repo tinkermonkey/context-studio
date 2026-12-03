@@ -16,8 +16,8 @@ Business processes, functions, roles, and services.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 37    |
-| Intra-Layer Relationships | 58    |
+| Elements                  | 38    |
+| Intra-Layer Relationships | 60    |
 | Inter-Layer Relationships | 96    |
 | Inbound Relationships     | 67    |
 | Outbound Relationships    | 29    |
@@ -56,7 +56,7 @@ Business processes, functions, roles, and services.
 | `business.businessobject.taxonomy-charter`                       | `businessobject`        | 1             |
 | `business.businessprocess.adjudicate-a-proposal`                 | `businessprocess`       | 15            |
 | `business.businessprocess.check-benchmark-gold`                  | `businessprocess`       | 4             |
-| `business.businessprocess.client-round-trip`                     | `businessprocess`       | 9             |
+| `business.businessprocess.client-round-trip`                     | `businessprocess`       | 10            |
 | `business.businessprocess.extract-a-source-into-a-dataset`       | `businessprocess`       | 7             |
 | `business.businessprocess.sync-workspace-changes`                | `businessprocess`       | 2             |
 | `business.businessprocess.triage-claims`                         | `businessprocess`       | 3             |
@@ -64,12 +64,13 @@ Business processes, functions, roles, and services.
 | `business.businessrole.proposer`                                 | `businessrole`          | 5             |
 | `business.businessrole.reviewer`                                 | `businessrole`          | 11            |
 | `business.businessservice.agent-context-service`                 | `businessservice`       | 2             |
-| `business.businessservice.client-interchange-service`            | `businessservice`       | 4             |
+| `business.businessservice.client-interchange-service`            | `businessservice`       | 5             |
 | `business.businessservice.pipeline-benchmarking-service`         | `businessservice`       | 2             |
 | `business.businessservice.proposal-adjudication-service`         | `businessservice`       | 4             |
 | `business.businessservice.source-extraction-service`             | `businessservice`       | 3             |
 | `business.contract.bundle-v1-contract`                           | `contract`              | 2             |
 | `business.contract.dr-interchange-contract`                      | `contract`              | 2             |
+| `business.contract.proposal-document-contract`                   | `contract`              | 2             |
 
 ## Inter-Layer Dependencies
 
@@ -658,6 +659,7 @@ A client submits a plan, the reviewer adjudicates it in CS, the client reads dec
 | intra-layer | `business.businessobject.change-proposal`                          | `accesses`    | outbound  |
 | intra-layer | `business.contract.bundle-v1-contract`                             | `accesses`    | outbound  |
 | intra-layer | `business.contract.dr-interchange-contract`                        | `accesses`    | outbound  |
+| intra-layer | `business.contract.proposal-document-contract`                     | `accesses`    | outbound  |
 | intra-layer | `business.businessservice.client-interchange-service`              | `realizes`    | outbound  |
 | intra-layer | `business.businessevent.proposal-landed`                           | `triggers`    | outbound  |
 | intra-layer | `business.businessevent.proposal-submitted`                        | `triggers`    | outbound  |
@@ -846,6 +848,7 @@ Import client plans and bundles as proposals, run drift checks against a client 
 | intra-layer | `business.businessrole.client-lander`                                                     | `serves`    | outbound  |
 | intra-layer | `business.contract.bundle-v1-contract`                                                    | `governs`   | inbound   |
 | intra-layer | `business.contract.dr-interchange-contract`                                               | `governs`   | inbound   |
+| intra-layer | `business.contract.proposal-document-contract`                                            | `governs`   | inbound   |
 
 ### Pipeline Benchmarking Service {#pipeline-benchmarking-service}
 
@@ -950,6 +953,21 @@ dr-reflection-plan/1 in; cs-dr-spec-changes/1 and decisions out. Agreed with DR 
 | intra-layer | `business.businessprocess.client-round-trip`          | `accesses` | inbound   |
 | intra-layer | `business.businessservice.client-interchange-service` | `governs`  | outbound  |
 
+### Proposal Document Contract {#proposal-document-contract}
+
+**ID**: `business.contract.proposal-document-contract`
+
+**Type**: `contract`
+
+The versioned context-studio-proposal JSON document (version 1): a taxonomy, its base revision and each operation in bundle vocabulary by identifier (scheme, class, attribute, property, predicate, mapping, mapping_rule), each with its decision, the reviewer's edits, its replacement, rationale, decided_at and decided_by. Used to submit a proposal and to export any proposal; meant to replace dr-reflection-plan/1, cs-dr-spec-changes/1 and the DR decisions file once DR moves to it.
+
+#### Relationships
+
+| Type        | Related Element                                       | Predicate  | Direction |
+| ----------- | ----------------------------------------------------- | ---------- | --------- |
+| intra-layer | `business.businessprocess.client-round-trip`          | `accesses` | inbound   |
+| intra-layer | `business.businessservice.client-interchange-service` | `governs`  | outbound  |
+
 ---
 
-Generated: 2026-12-02T10:47:38.728Z | Model Version: 0.1.0
+Generated: 2026-12-03T15:08:25.736Z | Model Version: 0.1.0
