@@ -17,6 +17,7 @@ from sqlalchemy.exc import IntegrityError, OperationalError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from adapters.persistence.sqlite.models import (
+    AdvocateReviewRun,
     BatchRun,
     ChangeEvent,
     ClaimTriageRun,
@@ -30,6 +31,7 @@ from adapters.persistence.sqlite.models import (
     SchemaGroundingRun,
     SchemaRelationshipReflectionRun,
 )
+from domain.pipelines.entities import AdvocateReviewRun as DomainAdvocateReviewRun
 from domain.pipelines.entities import ClaimTriageRun as DomainClaimTriageRun
 from domain.pipelines.entities import (
     IndividualExtractionRun as DomainIndividualExtractionRun,
@@ -87,6 +89,7 @@ _PIPELINE_TYPE_TO_ORM = {
     PipelineType.SCHEMA_RELATIONSHIP_REFLECTION: SchemaRelationshipReflectionRun,
     PipelineType.CLAIM_TRIAGE: ClaimTriageRun,
     PipelineType.NOTES_TO_CLAIMS: NotesToClaimsRun,
+    PipelineType.ADVOCATE_REVIEW: AdvocateReviewRun,
 }
 
 
@@ -1123,6 +1126,10 @@ class PipelineRepository:
             )
         elif isinstance(orm_obj, NotesToClaimsRun):
             return DomainNotesToClaimsRun(
+                **common,
+            )
+        elif isinstance(orm_obj, AdvocateReviewRun):
+            return DomainAdvocateReviewRun(
                 **common,
             )
         else:

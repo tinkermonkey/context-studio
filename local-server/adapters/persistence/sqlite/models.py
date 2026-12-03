@@ -1704,6 +1704,33 @@ class NotesToClaimsRun(PipelineRun):
         return f"<NotesToClaimsRun(id={self.id}, status={self.status})>"
 
 
+class AdvocateReviewRun(PipelineRun):
+    """
+    Advocate review runs (advocates' opinions on a proposal, recorded as opinions).
+
+    Uses joined-table inheritance from PipelineRun with discriminator
+    run_type='advocate_review'.
+
+    Per-type fields: (none)
+    """
+
+    __tablename__ = "advocate_review_runs"
+
+    id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("pipeline_runs.id", ondelete="CASCADE"),
+        primary_key=True,
+        nullable=False,
+    )
+
+    __mapper_args__: Dict[str, Any] = {
+        "polymorphic_identity": "advocate_review",
+    }
+
+    def __repr__(self) -> str:
+        return f"<AdvocateReviewRun(id={self.id}, status={self.status})>"
+
+
 class ChangeProposalRun(BatchRun):
     """
     A change proposal: ontology changes proposed by an agent, pipeline, bundle
