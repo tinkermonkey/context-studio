@@ -294,3 +294,92 @@ def test_get_proposal_gives_an_agent_the_same_fixes(world, client):
     for fix in rest:  # the tools leave out empty values, such as a delete's fields
         fix["operation"] = {k: v for k, v in fix["operation"].items() if v != {}}
     assert use["suggested_fixes"] == rest
+
+
+# ---------------------------------------------- fixes and choices for the mapping page (#1874)
+
+
+def test_check_problems_carry_the_fixes_to_propose(world, client):
+    mapping, rules = world.a_mapping()
+    fold = world.mappings.create_rule(
+        mapping_id=mapping.id,
+        kind="fold",
+        params={
+            "predicate": world.serves.id,
+            "folded": "source",
+            "classes": [world.persona.id, world.actor.id],
+        },
+    )
+    break_the_mapping(world)
+
+    problems = client.get(f"/api/mappings/{mapping.id}/check").json()["problems"]
+    by_rule = {p["rule_id"]: p for p in problems if p["kind"] != "unreachable_rule"}
+    # The persona rule can't do without its source class: only its delete.
+    assert [f["kind"] for f in by_rule[rules[0].id]["suggested_fixes"]] == ["delete_rule"]
+    # The guard tests only "human", which is gone: nothing narrower is left.
+    assert [f["kind"] for f in by_rule[rules[1].id]["suggested_fixes"]] == ["delete_rule"]
+    # The fold keeps its other class.
+    drop, delete = by_rule[fold.id]["suggested_fixes"]
+    assert (drop["kind"], delete["kind"]) == ("drop_parts", "delete_rule")
+    assert drop["operation"] == {
+        "op": "update",
+        "kind": "mapping_rule",
+        "target_id": fold.id,
+        "fields": {
+            "params": {
+                "predicate": world.serves.id,
+                "folded": "source",
+                "classes": [world.actor.id],
+            }
+        },
+        "rationale": drop["summary"],
+    }
+    assert drop["taxonomy_id"] == world.dr.id and drop["in_this_proposal"] is True
+
+    # Proposed as they come (a seq added), the fixes leave nothing for the check to find.
+    operations = [
+        {**by_rule[rid]["suggested_fixes"][0]["operation"], "seq": n}
+        for n, rid in enumerate([rules[0].id, rules[1].id, fold.id], start=1)
+    ]
+    created = client.post(
+        "/api/proposals",
+        json={"taxonomy_id": world.dr.id, "title": "Fix the mapping", "operations": operations},
+    )
+    assert created.status_code == 201, created.text
+    applied = _apply_all(client, created.json()["id"])
+    assert {o["status"] for o in applied.values()} == {"applied"}, applied
+    assert client.get(f"/api/mappings/{mapping.id}/check").json()["ok"] is True
+
+
+def test_a_settings_problem_suggests_editing_the_settings(world, client):
+    mapping, _ = world.a_mapping()
+    world.mappings.update_mapping(
+        mapping.id, settings={"merge_by_name": [world.person.id, world.external.id]}
+    )
+    world.repo.delete_class(world.external.id)
+
+    (problem,) = client.get(f"/api/mappings/{mapping.id}/check").json()["problems"]
+    assert problem["rule_id"] is None
+    (fix,) = problem["suggested_fixes"]
+    assert fix["kind"] == "edit_settings"
+    assert fix["operation"]["kind"] == "mapping" and fix["operation"]["target_id"] == mapping.id
+    assert fix["operation"]["fields"] == {"settings": {"merge_by_name": [world.person.id]}}
+
+
+def test_choices_list_what_each_side_offers_a_rule(world, client):
+    mapping, _ = world.a_mapping()
+    response = client.get(f"/api/mappings/{mapping.id}/choices")
+    assert response.status_code == 200, response.text
+    body = response.json()
+    source, target = body["source"], body["target"]
+    assert source["taxonomy_id"] == world.dr.id and target["taxonomy_id"] == world.c4.id
+    assert [c["title"] for c in source["classes"]] == ["Actor", "Persona"]
+    assert [c["title"] for c in target["classes"]] == ["External system", "Person"]
+    assert [p["identifier"] for p in source["predicates"]] == ["serves"]
+    assert [p["identifier"] for p in target["predicates"]] == ["uses"]
+    (attribute,) = source["attributes"]
+    assert attribute["id"] == world.actor_type.id
+    assert attribute["owner_id"] == world.actor.id and attribute["owner_title"] == "Actor"
+    assert attribute["allowed_values"] == ["human", "system"]
+    assert target["attributes"] == []
+    assert client.get("/api/mappings/nope/choices").status_code == 404

@@ -4710,6 +4710,29 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/mappings/{mapping_id}/choices": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Mapping Choices
+     * @description What a rule of this mapping can name, for a rule editor's pickers: the classes,
+     *     predicates, relationship types and attributes (with their owner and allowed values) of
+     *     its source and of its target taxonomy. Rules change only through proposals on the
+     *     source taxonomy (mapping_rule operations).
+     */
+    get: operations["get_mapping_choices_api_mappings__mapping_id__choices_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -6056,6 +6079,30 @@ export interface components {
        * @description Known model ids of the configured chat providers; OpenRouter ids also work
        */
       available_models?: string[];
+    };
+    /**
+     * ChoiceResponse
+     * @description One entity a rule can name.
+     */
+    ChoiceResponse: {
+      /** Id */
+      id: string;
+      /** Title */
+      title: string;
+      /** Identifier */
+      identifier?: string | null;
+      /**
+       * Owner Id
+       * @description For an attribute, the class or relationship type it is on
+       */
+      owner_id?: string | null;
+      /** Owner Title */
+      owner_title?: string | null;
+      /**
+       * Allowed Values
+       * @description For an attribute, the values it allows (empty: any)
+       */
+      allowed_values?: string[];
     };
     /**
      * ClaimInput
@@ -9065,6 +9112,16 @@ export interface components {
       problems: components["schemas"]["MappingProblemResponse"][];
     };
     /**
+     * MappingChoicesResponse
+     * @description What a mapping's source and target taxonomies offer its rules, for a rule editor.
+     */
+    MappingChoicesResponse: {
+      /** Mapping Id */
+      mapping_id: string;
+      source: components["schemas"]["SideChoicesResponse"];
+      target: components["schemas"]["SideChoicesResponse"];
+    };
+    /**
      * MappingInUseResponse
      * @description What stops an operation from applying because mapping rules name what it removes.
      */
@@ -9134,6 +9191,11 @@ export interface components {
        * @description For an unreachable rule, the earlier rule that matches first
        */
       shadowed_by_rule_id?: string | null;
+      /**
+       * Suggested Fixes
+       * @description For a broken reference or a guard value no longer allowed: the edits that would stop the rule (or the settings) naming it, the ones that keep most of it first (drop the parts that name it, narrow the guard, edit the settings, then delete the rule). Each operation has no seq: propose it on the mapping's source taxonomy (a new proposal, or an open one's /amend with the next free seq)
+       */
+      suggested_fixes?: components["schemas"]["SuggestedFixResponse"][];
     };
     /**
      * MappingResponse
@@ -12085,6 +12147,28 @@ export interface components {
        * @description List of available LLM provider names
        */
       llm_providers_available?: string[];
+    };
+    /**
+     * SideChoicesResponse
+     * @description What one taxonomy of a mapping offers a rule, each list by title.
+     */
+    SideChoicesResponse: {
+      /** Taxonomy Id */
+      taxonomy_id: string;
+      /** Classes */
+      classes: components["schemas"]["ChoiceResponse"][];
+      /** Predicates */
+      predicates: components["schemas"]["ChoiceResponse"][];
+      /**
+       * Relationship Types
+       * @description Those whose predicate, or one of whose ends, is in the taxonomy
+       */
+      relationship_types: components["schemas"]["ChoiceResponse"][];
+      /**
+       * Attributes
+       * @description Of its classes and of its relationship types (edge attributes)
+       */
+      attributes: components["schemas"]["ChoiceResponse"][];
     };
     /**
      * SourceExtractRequest
@@ -19383,6 +19467,44 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["MappingCheckResponse"];
+        };
+      };
+      /** @description No mapping with this id */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_mapping_choices_api_mappings__mapping_id__choices_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        mapping_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["MappingChoicesResponse"];
         };
       };
       /** @description No mapping with this id */

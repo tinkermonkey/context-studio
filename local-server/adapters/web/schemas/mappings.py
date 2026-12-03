@@ -6,6 +6,7 @@ from typing import Any, Optional
 from pydantic import BaseModel, Field
 
 from domain.mapping.check import MappingCheck, MappingProblem
+from domain.mapping.choices import Choice, MappingChoices, SideChoices
 from domain.mapping.fixes import SuggestedFix
 from domain.mapping.in_use import MappingUse, order_to_fix
 
@@ -106,6 +107,14 @@ class MappingProblemResponse(BaseModel):
     shadowed_by_rule_id: Optional[str] = Field(
         default=None, description="For an unreachable rule, the earlier rule that matches first"
     )
+    suggested_fixes: list["SuggestedFixResponse"] = Field(
+        default_factory=list,
+        description="For a broken reference or a guard value no longer allowed: the edits that "
+        "would stop the rule (or the settings) naming it, the ones that keep most of it first "
+        "(drop the parts that name it, narrow the guard, edit the settings, then delete the "
+        "rule). Each operation has no seq: propose it on the mapping's source taxonomy (a new "
+        "proposal, or an open one's /amend with the next free seq)",
+    )
 
     @classmethod
     def from_domain(cls, problem: MappingProblem) -> "MappingProblemResponse":
@@ -120,6 +129,10 @@ class MappingProblemResponse(BaseModel):
             role=problem.role,
             entity_id=problem.entity_id,
             shadowed_by_rule_id=problem.shadowed_by_rule_id,
+            suggested_fixes=[
+                SuggestedFixResponse.from_domain(fix, fix.taxonomy_id)
+                for fix in problem.suggested_fixes
+            ],
         )
 
 
@@ -287,3 +300,76 @@ class MappingUsesResponse(BaseModel):
 
     uses: list[MappingUseResponse]
     total: int
+
+
+class ChoiceResponse(BaseModel):
+    """One entity a rule can name."""
+
+    id: str
+    title: str
+    identifier: Optional[str] = None
+    owner_id: Optional[str] = Field(
+        default=None, description="For an attribute, the class or relationship type it is on"
+    )
+    owner_title: Optional[str] = None
+    allowed_values: list[str] = Field(
+        default_factory=list, description="For an attribute, the values it allows (empty: any)"
+    )
+
+    @classmethod
+    def from_domain(cls, choice: Choice) -> "ChoiceResponse":
+        return cls(
+            id=choice.id,
+            title=choice.title,
+            identifier=choice.identifier,
+            owner_id=choice.owner_id,
+            owner_title=choice.owner_title,
+            allowed_values=list(choice.allowed_values),
+        )
+
+
+class SideChoicesResponse(BaseModel):
+    """What one taxonomy of a mapping offers a rule, each list by title."""
+
+    taxonomy_id: str
+    classes: list[ChoiceResponse]
+    predicates: list[ChoiceResponse]
+    relationship_types: list[ChoiceResponse] = Field(
+        ..., description="Those whose predicate, or one of whose ends, is in the taxonomy"
+    )
+    attributes: list[ChoiceResponse] = Field(
+        ..., description="Of its classes and of its relationship types (edge attributes)"
+    )
+
+    @classmethod
+    def from_domain(cls, side: SideChoices) -> "SideChoicesResponse":
+        def each(choices: list[Choice]) -> list[ChoiceResponse]:
+            return [ChoiceResponse.from_domain(c) for c in choices]
+
+        return cls(
+            taxonomy_id=side.taxonomy_id,
+            classes=each(side.classes),
+            predicates=each(side.predicates),
+            relationship_types=each(side.relationship_types),
+            attributes=each(side.attributes),
+        )
+
+
+class MappingChoicesResponse(BaseModel):
+    """What a mapping's source and target taxonomies offer its rules, for a rule editor."""
+
+    mapping_id: str
+    source: SideChoicesResponse
+    target: SideChoicesResponse
+
+    @classmethod
+    def from_domain(cls, choices: MappingChoices) -> "MappingChoicesResponse":
+        return cls(
+            mapping_id=choices.mapping_id,
+            source=SideChoicesResponse.from_domain(choices.source),
+            target=SideChoicesResponse.from_domain(choices.target),
+        )
+
+
+# MappingProblemResponse names SuggestedFixResponse, defined after it
+MappingProblemResponse.model_rebuild()
