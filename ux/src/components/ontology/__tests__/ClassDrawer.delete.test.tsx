@@ -136,4 +136,58 @@ describe("ClassDrawer delete", () => {
     expect(screen.queryByTestId("type-confirm-dialog")).not.toBeInTheDocument();
     release();
   });
+
+  it("lists its attributes, and removing one a rule names proposes it (#1949)", async () => {
+    const previews: ChangeProposalCreateRequest[] = [];
+    server.use(
+      http.get("*/api/classes/:id/attribute-definitions", () =>
+        HttpResponse.json({ items: [statusAttribute], total: 1, limit: 500, offset: 0 }),
+      ),
+      http.get("*/api/mappings/uses", ({ request }) => {
+        const asked = new URL(request.url).searchParams.getAll("entity_id");
+        return HttpResponse.json({
+          uses: asked.includes(statusAttribute.id) ? [attributeUse] : [],
+          total: 1,
+        });
+      }),
+      http.post("*/api/proposals", async ({ request }) => {
+        previews.push((await request.json()) as ChangeProposalCreateRequest);
+        return HttpResponse.json({
+          id: "preview",
+          taxonomy_id: "tax-1",
+          title: "Remove",
+          status: "open",
+          source: "user",
+          operations: [],
+          counts: [],
+          links: [],
+        });
+      }),
+    );
+    render(<ClassDrawer classData={component} />);
+    const attributes = await screen.findByTestId("class-attributes");
+    expect(attributes).toHaveTextContent(statusAttribute.identifier);
+    const remove = screen.getByRole("button", {
+      name: "Remove allowed value done of component_status",
+    });
+    // The lookup answers before a removal is decided
+    await waitFor(async () => {
+      await userEvent.setup().click(remove);
+      expect(screen.getByTestId("propose-delete")).toBeInTheDocument();
+    });
+    await waitFor(() =>
+      expect(previews[0]).toMatchObject({
+        taxonomy_id: component.taxonomy_id,
+        operations: [
+          {
+            seq: 1,
+            op: "update",
+            kind: "attribute",
+            target_id: statusAttribute.id,
+            fields: { allowed_values: ["open"] },
+          },
+        ],
+      }),
+    );
+  });
 });

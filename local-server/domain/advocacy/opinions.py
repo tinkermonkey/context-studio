@@ -29,6 +29,7 @@ from enum import Enum
 from typing import TYPE_CHECKING, Sequence
 from uuid import uuid4
 
+from domain.advocacy.entities import Advocate
 from domain.advocacy.exceptions import AdvocateNotFoundError, OperationNotInProposalError
 from domain.versioning.exceptions import ChangeProposalNotFoundError
 from domain.versioning.proposals import ChangeProposal, OperationStatus, ProposedOperation
@@ -177,11 +178,17 @@ class OpinionService:
         seq: int | None = None,
         cited_ids: Sequence[str] = (),
         suggested_change: str | None = None,
+        advocate_as_asked: Advocate | None = None,
+        proposal_as_asked: ChangeProposal | None = None,
     ) -> AdvocateOpinion:
         """
         Record an advocate's opinion on an operation (by seq) or, with no seq,
-        on the whole proposal, under the advocate's current version and the
-        proposal's current state. Writes nothing else.
+        on the whole proposal. Writes nothing else.
+
+        The opinion is stamped with the persona and the operation as the
+        advocate was given them: advocate_as_asked and proposal_as_asked when
+        a run read them earlier (so an edit or an amendment made while it ran
+        reads as stale), else as they are now.
 
         Raises:
             ChangeProposalNotFoundError: if there is no such proposal
@@ -198,6 +205,14 @@ class OpinionService:
             operation = next((o for o in proposal.operations if o.seq == seq), None)
             if operation is None:
                 raise OperationNotInProposalError(proposal_id, seq)
+        if advocate_as_asked is not None and advocate_as_asked.id == advocate.id:
+            advocate = advocate_as_asked
+        asked = proposal_as_asked if proposal_as_asked is not None else proposal
+        if asked.id != proposal.id:
+            asked = proposal
+        asked_operation = operation
+        if operation is not None:
+            asked_operation = next((o for o in asked.operations if o.id == operation.id), operation)
         opinion = self._opinions.save_opinion(
             AdvocateOpinion(
                 proposal_id=proposal.id,
@@ -212,7 +227,7 @@ class OpinionService:
                 cited_ids=list(cited_ids),
                 suggested_change=suggested_change,
                 operation_state=(
-                    operation_state(operation) if operation else proposal_state(proposal)
+                    operation_state(asked_operation) if asked_operation else proposal_state(asked)
                 ),
             )
         )

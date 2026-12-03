@@ -59,6 +59,10 @@ from adapters.llm.provider_router import LLMProviderRouter
 from adapters.mcp.server import McpEndpoint, is_loopback_host, start_mcp_server
 from adapters.metrics.system_collector import SystemMetricsCollector
 from adapters.nlp.spacy_processor import SpacyNLPProcessor
+from adapters.persistence.sqlite.advocate_repo import (
+    SQLiteAdvocateOpinionRepository,
+    SQLiteAdvocateRepository,
+)
 from adapters.persistence.sqlite.approval_policy_repo import SQLiteApprovalPolicyRepository
 from adapters.persistence.sqlite.batch_repo import BatchRepository
 from adapters.persistence.sqlite.change_repo import SQLiteChangeRepository
@@ -138,6 +142,8 @@ from config import EmbeddingProvider, SyncAdapterType, get_config_manager, get_s
 from domain.admin.demo_dataset_service import LoadDemoDataset
 from domain.admin.exceptions import ConfigurationError
 from domain.admin.services import AdminService
+from domain.advocacy.opinions import OpinionService
+from domain.advocacy.services import AdvocateService
 from domain.chat.services import ChatService
 from domain.extraction.events import ExtractionCompleted
 from domain.extraction.ports import ReferenceSource
@@ -632,6 +638,15 @@ async def lifespan(app: FastAPI):
         claim_service = ClaimService(
             SQLiteClaimRepository(shared_session_factory), cast(OntologyRepository, ontology_repo)
         )
+        advocate_repo = SQLiteAdvocateRepository(shared_session_factory)
+        advocate_service = AdvocateService(
+            advocate_repo,
+            cast(OntologyRepository, ontology_repo),
+            transaction_scope=SqliteTransactionScope(shared_session_factory),
+        )
+        opinion_service = OpinionService(
+            SQLiteAdvocateOpinionRepository(shared_session_factory), advocate_repo, proposal_repo
+        )
         # Sources' original files are kept beside the workspace databases
         sources_dir = Path(settings.database.local_db_path).resolve().parent / "sources"
         source_service = SourceService(
@@ -853,6 +868,8 @@ async def lifespan(app: FastAPI):
         )
         app.state.approval_policy_service = approval_policy_service
         app.state.claim_service = claim_service
+        app.state.advocate_service = advocate_service
+        app.state.opinion_service = opinion_service
         app.state.claim_triage_categories = ClaimTriageCategories(
             claim_service, pipeline_run_repo, pipeline_resolver
         )

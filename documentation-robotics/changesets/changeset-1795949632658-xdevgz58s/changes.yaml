@@ -59,12 +59,17 @@
     type: applicationprocess
     layer_id: application
     name: Advocate Review Pipeline
-    description: "The advocate_review pipeline type (domain/pipelines/advocacy/): input {proposal_id, advocate_ids?, seqs?}; one item per advocate. Each advocate gets the taxonomy summary, the proposal and a briefing per operation (an evidence pack and the schema neighbourhood), answers in JSON, and its opinions are recorded with the run id and the persona digest. Written as a function other orchestrators (extraction) can call later."
+    description: "The advocate_review pipeline type (domain/pipelines/advocate_review/): input {proposal_id, advocate_ids?, seqs?, taxonomy_id?}; one item per advocate, defaulting to the taxonomy's panel and the proposal's pending operations. A briefing is built once without an LLM (BriefingBuilder: the taxonomy summary, the proposal, and per operation its change, an evidence pack and the schema neighbourhood). Each advocate gets one JSON call through LLMProvider with no tools (advise(), a function other orchestrators can call), with its persona as the system prompt and the model from its configuration_ref or the run's configuration (default Claude Sonnet 5.5). Malformed answers are dropped with a warning; a failed call records nothing and is named in the run's output; cited names are resolved to taxonomy ids. Opinions are recorded with the run id and the advocate's version and digest, with tokens and timing per advocate in the run's llm_metadata. Taxonomy-scoped lookup tools are a later iteration (advocate-lookup-tools)."
     metadata:
       created_at: 2026-11-29T10:54:17.694Z
       updated_at: 2026-11-29T10:54:17.694Z
       version: 1
-  timestamp: 2026-11-29T10:54:17.733Z
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/advocate_review/orchestrator.py
+          symbol: AdvocateReviewOrchestrator
+  timestamp: 2026-12-03T20:43:53.054Z
   sequenceNumber: 3
 - type: add
   elementId: application.applicationfunction.advocate-lookup-tools
@@ -207,12 +212,19 @@
     type: collection
     layer_id: data-store
     name: advocate_review_runs
-    description: The advocate_review run subclass table (pipeline_runs family).
+    description: The advocate_review run subclass table (pipeline_runs family, joined on id with ON DELETE CASCADE); the run's opinions live in advocate_opinions, keyed by run id. Created by migration ab203410b586.
     metadata:
       created_at: 2026-11-29T10:54:24.094Z
       updated_at: 2026-11-29T10:54:24.094Z
       version: 1
-  timestamp: 2026-11-29T10:54:24.127Z
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: AdvocateReviewRun
+        - file: local-server/adapters/persistence/sqlite/versions/ab203410b586_add_advocate_review_runs_table_1779.py
+          symbol: upgrade
+  timestamp: 2026-12-03T20:43:56.453Z
   sequenceNumber: 10
 - type: add
   elementId: motivation.requirement.advocates-advise-and-people-decide
@@ -967,3 +979,47 @@
     category: structural
   timestamp: 2026-12-03T19:22:09.286Z
   sequenceNumber: 78
+- type: relationship-add
+  elementId: application.applicationprocess.advocate-review-pipeline::depends-on::application.applicationfunction.claim-ref-resolution
+  layerName: application
+  after:
+    source: application.applicationprocess.advocate-review-pipeline
+    target: application.applicationfunction.claim-ref-resolution
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T20:44:07.728Z
+  sequenceNumber: 82
+- type: relationship-add
+  elementId: application.applicationservice.llmprovider::serves::application.applicationprocess.advocate-review-pipeline
+  layerName: application
+  after:
+    source: application.applicationservice.llmprovider
+    target: application.applicationprocess.advocate-review-pipeline
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T20:44:07.728Z
+  sequenceNumber: 83
+- type: relationship-add
+  elementId: application.applicationservice.ontology-repository::serves::application.applicationprocess.advocate-review-pipeline
+  layerName: application
+  after:
+    source: application.applicationservice.ontology-repository
+    target: application.applicationprocess.advocate-review-pipeline
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T20:44:07.728Z
+  sequenceNumber: 84
+- type: relationship-add
+  elementId: application.applicationservice.pipeline-run-status-writer::serves::application.applicationprocess.advocate-review-pipeline
+  layerName: application
+  after:
+    source: application.applicationservice.pipeline-run-status-writer
+    target: application.applicationprocess.advocate-review-pipeline
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T20:44:07.728Z
+  sequenceNumber: 85
