@@ -514,3 +514,63 @@ testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding:
     created_at: 2026-12-03T14:51:47.615Z
     updated_at: 2026-12-03T14:51:47.615Z
     version: 1
+testing.testcasesketch.check-problems-carry-suggested-fixes:
+  id: a4b03ced-300c-47b4-9fac-83960fe578a1
+  path: testing.testcasesketch.check-problems-carry-suggested-fixes
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Check problems carry suggested fixes
+  description: "Over REST: a rule naming a deleted class gets suggested_fixes on GET /check (drop parts or delete); a guard value no longer allowed gets a narrow_guard fix; GET /choices lists both sides' classes, predicates, relationship types and attributes."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/routes/test_mapping_check_routes.py
+        symbol: test_check_problems_carry_the_fixes_to_propose
+  metadata:
+    created_at: 2026-12-03T16:30:02.963Z
+    updated_at: 2026-12-03T16:30:02.963Z
+    version: 1
+testing.testcasesketch.rule-editor-builds-each-kinds-params:
+  id: b743c3b2-7914-4626-abc4-b7dc5fc40813
+  path: testing.testcasesketch.rule-editor-builds-each-kinds-params
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Rule editor builds each kind's params
+  description: "Vitest: the rule editor renders each rule kind's fields with pickers scoped to the right side and returns params the server's check_params accepts; the drawer adds the operation to an open proposal (amend) or starts one."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/mappings/editor/__tests__/ProposeMappingChangeDrawer.test.tsx
+        symbol: RuleEditor
+  metadata:
+    created_at: 2026-12-03T16:30:02.963Z
+    updated_at: 2026-12-03T16:30:02.963Z
+    version: 1
+testing.testcasesketch.propose-a-rule-fix-from-the-mapping-page:
+  id: 26c225e0-8c07-4d02-9a90-460e88a3ebe8
+  path: testing.testcasesketch.propose-a-rule-fix-from-the-mapping-page
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Propose a rule fix from the mapping page
+  description: "E2E: open a mapping with a broken rule, apply a suggested fix into a new proposal, and land on its review with the mapping_rule operation; a 'Used by mapping rules' link scrolls to the rule."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/e2e/tests/proposals/mapping-propose-change.spec.ts
+        symbol: Propose a mapping rule change
+  metadata:
+    created_at: 2026-12-03T16:30:02.963Z
+    updated_at: 2026-12-03T16:30:02.963Z
+    version: 1

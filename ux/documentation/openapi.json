@@ -10601,6 +10601,52 @@
           }
         }
       }
+    },
+    "/api/mappings/{mapping_id}/choices": {
+      "get": {
+        "tags": [
+          "mappings"
+        ],
+        "summary": "Get Mapping Choices",
+        "description": "What a rule of this mapping can name, for a rule editor's pickers: the classes,\npredicates, relationship types and attributes (with their owner and allowed values) of\nits source and of its target taxonomy. Rules change only through proposals on the\nsource taxonomy (mapping_rule operations).",
+        "operationId": "get_mapping_choices_api_mappings__mapping_id__choices_get",
+        "parameters": [
+          {
+            "name": "mapping_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Mapping Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MappingChoicesResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No mapping with this id"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -12853,6 +12899,67 @@
         ],
         "title": "ChatStatusResponse",
         "description": "Whether chat can run with the configured model."
+      },
+      "ChoiceResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "identifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Identifier"
+          },
+          "owner_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Owner Id",
+            "description": "For an attribute, the class or relationship type it is on"
+          },
+          "owner_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Owner Title"
+          },
+          "allowed_values": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Allowed Values",
+            "description": "For an attribute, the values it allows (empty: any)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "ChoiceResponse",
+        "description": "One entity a rule can name."
       },
       "ClaimCategoriesResponse": {
         "properties": {
@@ -18204,6 +18311,28 @@
         "title": "MappingCheckResponse",
         "description": "What is wrong with a mapping that proposals didn't catch."
       },
+      "MappingChoicesResponse": {
+        "properties": {
+          "mapping_id": {
+            "type": "string",
+            "title": "Mapping Id"
+          },
+          "source": {
+            "$ref": "#/components/schemas/SideChoicesResponse"
+          },
+          "target": {
+            "$ref": "#/components/schemas/SideChoicesResponse"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mapping_id",
+          "source",
+          "target"
+        ],
+        "title": "MappingChoicesResponse",
+        "description": "What a mapping's source and target taxonomies offer its rules, for a rule editor."
+      },
       "MappingInUseResponse": {
         "properties": {
           "uses": {
@@ -18346,6 +18475,14 @@
             ],
             "title": "Shadowed By Rule Id",
             "description": "For an unreachable rule, the earlier rule that matches first"
+          },
+          "suggested_fixes": {
+            "items": {
+              "$ref": "#/components/schemas/SuggestedFixResponse"
+            },
+            "type": "array",
+            "title": "Suggested Fixes",
+            "description": "For a broken reference or a guard value no longer allowed: the edits that would stop the rule (or the settings) naming it, the ones that keep most of it first (drop the parts that name it, narrow the guard, edit the settings, then delete the rule). Each operation has no seq: propose it on the mapping's source taxonomy (a new proposal, or an open one's /amend with the next free seq). A check has no proposal, so in_this_proposal is always true here: the fix goes on the mapping's own taxonomy. A proposal holds one operation per target, so an open proposal that already changes the rule refuses a second one"
           }
         },
         "type": "object",
@@ -23694,6 +23831,54 @@
         ],
         "title": "ServiceMetricsResponse",
         "description": "Response containing service-level metrics."
+      },
+      "SideChoicesResponse": {
+        "properties": {
+          "taxonomy_id": {
+            "type": "string",
+            "title": "Taxonomy Id"
+          },
+          "classes": {
+            "items": {
+              "$ref": "#/components/schemas/ChoiceResponse"
+            },
+            "type": "array",
+            "title": "Classes"
+          },
+          "predicates": {
+            "items": {
+              "$ref": "#/components/schemas/ChoiceResponse"
+            },
+            "type": "array",
+            "title": "Predicates"
+          },
+          "relationship_types": {
+            "items": {
+              "$ref": "#/components/schemas/ChoiceResponse"
+            },
+            "type": "array",
+            "title": "Relationship Types",
+            "description": "Those whose predicate, or one of whose ends, is in the taxonomy"
+          },
+          "attributes": {
+            "items": {
+              "$ref": "#/components/schemas/ChoiceResponse"
+            },
+            "type": "array",
+            "title": "Attributes",
+            "description": "Of its classes and of its relationship types (edge attributes)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "taxonomy_id",
+          "classes",
+          "predicates",
+          "relationship_types",
+          "attributes"
+        ],
+        "title": "SideChoicesResponse",
+        "description": "What one taxonomy of a mapping offers a rule, each list by title."
       },
       "SourceExtractRequest": {
         "properties": {

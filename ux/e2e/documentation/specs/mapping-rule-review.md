@@ -104,7 +104,7 @@ One `test(...)` with `test.step` blocks, since the steps share the proposal and 
 2. Assert `taxonomy-mappings-panel` is visible (it renders nothing until the taxonomy has a mapping).
 3. Click `taxonomy-mapping-link-${mappingId}`.
 4. Wait for the URL to match `/app/schema/mappings/${mappingId}` and `mapping-page` to be visible.
-5. Assert `mapping-read-only` is visible and the rule row has no button (count 0 for `button` inside `mapping-rule-${ruleId}`).
+5. Assert `mapping-read-only` is visible and the rule row's only buttons are the two that start a proposal (#1874): count 2 for `button` inside `mapping-rule-${ruleId}`, `mapping-rule-actions-${ruleId}-change` has text `Propose a change` and `mapping-rule-actions-${ruleId}-delete` has text `Propose delete`.
 6. Assert `mapping-rules-element` is visible and contains `mapping-rule-${ruleId}`. Its fixed title text may be asserted with `toContainText("Element rules")`.
 7. Inside `mapping-rule-line-${ruleId}`: `...-source-chip` has text `E2E Mapping Persona` and `data-entity-id` `sourceClass.id`; `...-target-chip` has text `E2E Mapping Person` and `data-entity-id` `targetClass.id`; no `-broken` chip (count 0).
 8. Assert `mapping-problems` (count 0), `mapping-rule-problem-${ruleId}` (count 0) and `mapping-no-rules` (count 0).
@@ -122,7 +122,7 @@ One `test(...)` with `test.step` blocks, since the steps share the proposal and 
 - **Expected Result**: both classes name the rule as a use and the link goes to the mapping page.
 
 - **Selectors Used**: `proposal-page`, `proposal-operation-filter`, `proposal-tally`, `proposal-decided-counts`, `review-row-*`, `operation-diff-*`, `operation-rule-after-*` (children `-source-chip`, `-target-chip`), `operation-rule-before-*` (absence only), `review-inspector`, `review-inspector-status`, `review-the-change`, `review-mapping-rule-where`, `review-correct`, `taxonomy-page`, `taxonomy-mappings-panel`, `taxonomy-mapping-link-*`, `mapping-page`, `mapping-read-only`, `mapping-rules-*`, `mapping-rule-*`, `mapping-rule-line-*` (children `-source-chip`, `-target-chip`, `-broken`), `mapping-rule-problem-*`, `mapping-problems`, `mapping-no-rules`, `class-page`, `mapping-used-by`, `mapping-uses`, `mapping-use-*`
-- **Invariants Verified**: a mapping changes only through a proposal (read-only page, no edit control); operations apply in `seq` order and a `$ref` resolves to the entity the earlier operation made; a rule names only entities that exist (no broken chip, no problems); the same rule reads the same on the review page and on the stored mapping page.
+- **Invariants Verified**: a mapping changes only through a proposal (the mapping page has no edit control, only buttons that start a proposal); operations apply in `seq` order and a `$ref` resolves to the entity the earlier operation made; a rule names only entities that exist (no broken chip, no problems); the same rule reads the same on the review page and on the stored mapping page.
 
 ### Test Case 2 (optional, not recommended): a rule whose class is gone shows a broken chip
 

@@ -16,10 +16,10 @@ Data entities, relationships, and data structure definitions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 61    |
+| Elements                  | 62    |
 | Intra-Layer Relationships | 11    |
-| Inter-Layer Relationships | 152   |
-| Inbound Relationships     | 73    |
+| Inter-Layer Relationships | 153   |
+| Inbound Relationships     | 74    |
 | Outbound Relationships    | 79    |
 
 **Cross-Layer References**:
@@ -59,6 +59,7 @@ Data entities, relationships, and data structure definitions.
 | `data-model.objectschema.individual-class`              | `objectschema` | 0             |
 | `data-model.objectschema.individual-entity`             | `objectschema` | 0             |
 | `data-model.objectschema.knowledge-graph`               | `objectschema` | 0             |
+| `data-model.objectschema.mapping-choices`               | `objectschema` | 0             |
 | `data-model.objectschema.ontology-class-entity`         | `objectschema` | 0             |
 | `data-model.objectschema.ontology-entity`               | `objectschema` | 3             |
 | `data-model.objectschema.operation-amendment`           | `objectschema` | 0             |
@@ -180,6 +181,7 @@ flowchart TB
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.anchored-text-edits`                       | `data-model.objectschema.text-edit`                                                  | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.individual-pre-review`                     | `data-model.objectschema.pipeline-configuration-entity`                              | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.individual-pre-review`                     | `data-model.objectschema.pre-review-verdict`                                         | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.mapping-rule-choices`                      | `data-model.objectschema.mapping-choices`                                            | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.mapping-rule-effect`                       | `data-model.objectschema.rule-effect`                                                | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.mapping-rule-fix-suggestions`              | `data-model.objectschema.suggested-fix`                                              | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.proposal-amendment`                        | `data-model.objectschema.operation-amendment`                                        | `data-model` | `accesses`  | many-to-many | medium   |
@@ -854,6 +856,26 @@ Lightweight snapshot descriptor of the in-memory knowledge graph state; carries 
 | Type        | Related Element                         | Predicate | Direction |
 | ----------- | --------------------------------------- | --------- | --------- |
 | inter-layer | `api.response.knowledge-graph-response` | `maps-to` | outbound  |
+
+### Mapping Choices {#mapping-choices}
+
+**ID**: `data-model.objectschema.mapping-choices`
+
+**Type**: `objectschema`
+
+MappingChoicesResponse: \{source, target\}, each \{classes, predicates, relationship_types, attributes\}; an entry is \{id, title, identifier\}, an attribute also \{owner_id, owner_title, allowed_values\}.
+
+#### Attributes
+
+| Name | Value  |
+| ---- | ------ |
+| type | object |
+
+#### Relationships
+
+| Type        | Related Element                                        | Predicate  | Direction |
+| ----------- | ------------------------------------------------------ | ---------- | --------- |
+| inter-layer | `application.applicationfunction.mapping-rule-choices` | `accesses` | inbound   |
 
 ### Ontology Class Entity {#ontology-class-entity}
 
@@ -1630,4 +1652,4 @@ String schema for entity identifiers — UUID v4 format, used as primary keys ac
 
 ---
 
-Generated: 2026-12-03T18:11:08.157Z | Model Version: 0.1.0
+Generated: 2026-12-03T18:36:24.063Z | Model Version: 0.1.0

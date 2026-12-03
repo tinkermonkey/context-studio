@@ -21,8 +21,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
+from typing import TYPE_CHECKING
 
 from domain.mapping.value_objects import RuleKind
+
+if TYPE_CHECKING:
+    from domain.mapping.fixes import SuggestedFix
 
 
 class ProblemKind(str, Enum):
@@ -49,6 +53,10 @@ class MappingProblem:
         entity_id: The entity named, for the reference problems
         shadowed_by_rule_id: For an unreachable rule, the earlier rule that
             matches every element it could
+        suggested_fixes: For a broken reference or a guard value no longer
+            allowed, the edits that would stop the rule (or settings) naming it,
+            the ones that keep most of it first (see `domain.mapping.fixes`).
+            Each has no seq: it is proposed on the mapping's source taxonomy
     """
 
     kind: ProblemKind
@@ -60,6 +68,7 @@ class MappingProblem:
     role: str | None = None
     entity_id: str | None = None
     shadowed_by_rule_id: str | None = None
+    suggested_fixes: tuple["SuggestedFix", ...] = ()
 
 
 @dataclass(frozen=True)

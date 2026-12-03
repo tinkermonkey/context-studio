@@ -7,6 +7,7 @@ export {
 } from "./useProposals";
 export {
   useCreateChangeProposal,
+  useAmendChangeProposal,
   useApplyChangeProposal,
   useRejectChangeProposal,
   useReopenProposalOperations,
