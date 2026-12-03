@@ -1,9 +1,9 @@
 version: 0.1.0
 schema: documentation-robotics-v1
 cli_version: 0.11.0
-spec_version: 0.16.0
+spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-03T14:56:59.618Z
+updated: 2026-12-03T15:02:41.856Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -179,12 +179,12 @@ layers:
       coverageexclusion: 1
       coveragegap: 1
       coveragerequirement: 3
+      environmentfactor: 1
       inputspacepartition: 1
       outcomecategory: 2
       testcasesketch: 23
       testcoveragemodel: 2
       testcoveragetarget: 32
-      environmentfactor: 1
 changeset_history:
   - name: restore-upgrade-drops
     committed_at: 2026-11-17T18:49:10.641Z
