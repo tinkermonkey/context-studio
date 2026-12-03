@@ -1,0 +1,33 @@
+id: changeset-1796325377521-q4jpbe30h
+name: mapping-rules-at-risk-as-built
+description: "As-built record of #1868 and #1934 (rules at risk on the mapping page, second-change warning in the propose drawer), to verify the plan mapping-rules-at-risk."
+created: 2026-12-03T19:16:17.534Z
+modified: 2026-12-03T19:17:02.111Z
+status: staged
+baseSnapshot: v2:sha256:483db1fc8b010142a27d33bba22ff6c0a36038e33d4b5b68a3d48a22f86f7378
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796324467053-25ccfqsux
+scope:
+  since: origin/main
+  codeCommit: 2b1316222d1f5ac585a1f8b078528e8ebb028ab1
+stats:
+  additions: 10
+  modifications: 0
+  deletions: 0
+lastSequence: 11
+unstaged:
+  - sequence: 8
+    removedAt: 10
+    change:
+      type: relationship-add
+      elementId: ux.subview.mapping-rules::binds-to::ux.dataconfig.use-mapping-rules-at-risk
+      layerName: ux
+      after:
+        source: ux.subview.mapping-rules
+        target: ux.dataconfig.use-mapping-rules-at-risk
+        predicate: binds-to
+        layer: ux
+        category: structural
+      timestamp: 2026-12-03T19:16:53.895Z

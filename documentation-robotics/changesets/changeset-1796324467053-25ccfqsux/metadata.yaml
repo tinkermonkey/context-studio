@@ -10,7 +10,7 @@ description: |-
 
   **Done when:** a rule a pending proposal would orphan is flagged on its mapping and links to the proposal with the fix offered; submitting a rule change to a proposal that already changes that rule shows the warning first, with edit-instead or pick-another.
 created: 2026-12-03T19:01:07.064Z
-modified: 2026-12-03T19:01:57.755Z
+modified: 2026-12-03T19:18:13.607Z
 status: staged
 baseSnapshot: v2:sha256:483db1fc8b010142a27d33bba22ff6c0a36038e33d4b5b68a3d48a22f86f7378
 origin:
@@ -20,4 +20,181 @@ stats:
   additions: 34
   modifications: 2
   deletions: 0
-lastSequence: 35
+lastSequence: 43
+unstaged:
+  - sequence: 16
+    removedAt: 36
+    change:
+      type: relationship-add
+      elementId: ux.subview.mapping-rules::binds-to::ux.dataconfig.use-mapping-rules-at-risk
+      layerName: ux
+      after:
+        source: ux.subview.mapping-rules
+        target: ux.dataconfig.use-mapping-rules-at-risk
+        predicate: binds-to
+        layer: ux
+        category: structural
+      timestamp: 2026-12-03T19:01:39.956Z
+  - sequence: 5
+    removedAt: 38
+    change:
+      type: add
+      elementId: data-model.objectschema.mapping-rules-at-risk
+      layerName: data-model
+      after:
+        id: 2efdd952-0220-459a-a8bf-e1a8dc040fd8
+        path: data-model.objectschema.mapping-rules-at-risk
+        spec_node_id: data-model.objectschema
+        type: objectschema
+        layer_id: data-model
+        name: Mapping Rules At Risk
+        description: "MappingRulesAtRiskResponse: {mapping_id, risks, total}; a risk is {proposal_id, proposal_title, taxonomy_id, operation_id, seq, op, kind, target_id, status, use}, where use is a MappingUseResponse (rule_id null for the settings; fixed_by_seq set when another operation of that proposal already fixes it)."
+        attributes:
+          type: object
+        metadata:
+          created_at: 2026-12-03T19:01:39.946Z
+          updated_at: 2026-12-03T19:01:39.946Z
+          version: 1
+      timestamp: 2026-12-03T19:01:39.956Z
+    rewritten: true
+  - sequence: 7
+    removedAt: 39
+    change:
+      type: add
+      elementId: testing.testcasesketch.rules-at-risk-read
+      layerName: testing
+      after:
+        id: 279286a0-3c5d-4252-af97-0a8fb5527ad1
+        path: testing.testcasesketch.rules-at-risk-read
+        spec_node_id: testing.testcasesketch
+        type: testcasesketch
+        layer_id: testing
+        name: Rules at risk read
+        description: "pytest: a pending class delete and an allowed-value removal in open proposals flag the rules that name them, on this mapping only; a decided operation, a closed proposal and another mapping's rules are left out; a proposal that already fixes the rule marks fixed_by_seq; 404 for an unknown mapping."
+        attributes:
+          status: draft
+        metadata:
+          created_at: 2026-12-03T19:01:39.946Z
+          updated_at: 2026-12-03T19:01:39.946Z
+          version: 1
+        source_reference:
+          provenance: manual
+          locations:
+            - file: local-server/tests/integration/routes/test_mapping_at_risk_routes.py
+            - file: local-server/tests/unit/domain/test_proposal_filter_query.py
+      timestamp: 2026-12-03T19:01:39.956Z
+    rewritten: true
+  - sequence: 8
+    removedAt: 40
+    change:
+      type: add
+      elementId: testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page
+      layerName: testing
+      after:
+        id: 9bca6588-47e1-4108-928b-7eee71794c03
+        path: testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page
+        spec_node_id: testing.testcasesketch
+        type: testcasesketch
+        layer_id: testing
+        name: Flag a rule at risk on the mapping page
+        description: "E2E: a pending delete of a class a rule names flags that rule on its mapping page, links to the proposal, and Propose a change opens the drawer with that proposal picked."
+        attributes:
+          status: draft
+        metadata:
+          created_at: 2026-12-03T19:01:39.946Z
+          updated_at: 2026-12-03T19:01:39.946Z
+          version: 1
+        source_reference:
+          provenance: manual
+          locations:
+            - file: ux/e2e/tests/proposals/mapping-propose-change.spec.ts
+            - file: ux/src/routes/app/schema/__tests__/-mappings.test.tsx
+      timestamp: 2026-12-03T19:01:39.956Z
+    rewritten: true
+  - sequence: 9
+    removedAt: 41
+    change:
+      type: add
+      elementId: testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule
+      layerName: testing
+      after:
+        id: 7c4eb587-9f98-4ec3-a8f2-cebc406a538f
+        path: testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule
+        spec_node_id: testing.testcasesketch
+        type: testcasesketch
+        layer_id: testing
+        name: Warn when the proposal already changes the rule
+        description: "Vitest for the check (existingRuleChange) and E2E: picking an open proposal that already changes the rule shows the warning with that change; Edit that change instead replaces its operation; Submit is held until the person chooses."
+        attributes:
+          status: draft
+        metadata:
+          created_at: 2026-12-03T19:01:39.946Z
+          updated_at: 2026-12-03T19:01:39.946Z
+          version: 1
+        source_reference:
+          provenance: manual
+          locations:
+            - file: ux/src/components/mappings/editor/__tests__/existingChange.test.ts
+            - file: ux/src/components/mappings/editor/__tests__/ProposeMappingChangeDrawer.test.tsx
+            - file: ux/e2e/tests/proposals/mapping-propose-change.spec.ts
+      timestamp: 2026-12-03T19:01:39.956Z
+    rewritten: true
+  - sequence: 3
+    removedAt: 42
+    change:
+      type: add
+      elementId: product.feature.mapping-rules-at-risk
+      layerName: product
+      after:
+        id: e940d4bf-7403-4436-a964-129c013ec80d
+        path: product.feature.mapping-rules-at-risk
+        spec_node_id: product.feature
+        type: feature
+        layer_id: product
+        name: Mapping Rules At Risk
+        description: "On the mapping page, each rule (and the mapping's settings) that a pending or failed delete, or allowed-value removal, in an open proposal would orphan is flagged before it blocks anyone. The flag names the proposal and operation, links to it, and offers the fix there: Propose a change or Propose delete opens the drawer with that proposal picked (#1868)."
+        attributes:
+          priority: high
+          status: planned
+        metadata:
+          created_at: 2026-12-03T19:01:39.946Z
+          updated_at: 2026-12-03T19:01:39.946Z
+          version: 1
+        source_reference:
+          provenance: manual
+          locations:
+            - file: ux/src/components/mappings/MappingRules.tsx
+              symbol: RulesAtRisk
+            - file: local-server/domain/versioning/proposal_service.py
+              symbol: ProposalService.mapping_rules_at_risk
+      timestamp: 2026-12-03T19:01:39.956Z
+    rewritten: true
+  - sequence: 5
+    removedAt: 43
+    change:
+      type: add
+      elementId: data-model.objectschema.mapping-rules-at-risk
+      layerName: data-model
+      after:
+        id: 2efdd952-0220-459a-a8bf-e1a8dc040fd8
+        path: data-model.objectschema.mapping-rules-at-risk
+        spec_node_id: data-model.objectschema
+        type: objectschema
+        layer_id: data-model
+        name: Mapping Rules At Risk
+        description: "MappingRulesAtRiskResponse: {mapping_id, risks, total}; a risk (RuleAtRiskResponse) is {proposal_id, proposal_title, taxonomy_id, operation_id, seq, op, kind, target_id, target_title, status, use}, where use is a MappingUseResponse (rule_id null for the settings; fixed_by_seq set when another operation of that proposal already fixes it; suggested_fixes go in that proposal ahead of the change)."
+        attributes:
+          type: object
+        metadata:
+          created_at: 2026-12-03T19:01:39.946Z
+          updated_at: 2026-12-03T19:01:39.946Z
+          version: 1
+        source_reference:
+          provenance: manual
+          locations:
+            - file: local-server/adapters/web/schemas/mappings.py
+              symbol: MappingRulesAtRiskResponse
+            - file: local-server/adapters/web/schemas/mappings.py
+              symbol: RuleAtRiskResponse
+      timestamp: 2026-12-03T19:17:32.931Z
+    rewritten: true
