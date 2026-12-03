@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Button, Drawer, Field, FormCallout, TextArea, TextInput } from "@tinkermonkey/heimdall-ui";
 import { useCreateChangeProposal, usePreviewChangeProposal } from "@/api/hooks/proposals";
 import type {
@@ -208,10 +208,20 @@ function ProposeDeleteForm({ target, onClose }: { target: DeleteTarget; onClose:
  * of it, so the proposal arrives with those rules fixed.
  */
 export function ProposeDeleteDrawer({ target, onClose }: ProposeDeleteDrawerProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  // Every open Heimdall drawer closes on Escape. While a rule's edit drawer is
+  // open over this one, Escape is meant for that drawer alone: closing this one
+  // too would drop the fixes held so far.
+  const close = () => {
+    const focused = document.activeElement?.closest('[role="dialog"]');
+    if (focused && ref.current && focused !== ref.current) return;
+    onClose();
+  };
   return (
     <Drawer
+      ref={ref}
       isOpen={!!target}
-      onClose={onClose}
+      onClose={close}
       title={target ? `Propose deleting ${target.title}` : ""}
       position="right"
       width="min(520px, 100vw)"

@@ -9,7 +9,7 @@ import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 import { render } from "@/test/test-utils";
-import type { MappingUse, SuggestedFix } from "@/api/services/mappings";
+import type { Mapping, MappingChoices, MappingUse, SuggestedFix } from "@/api/services/mappings";
 import type {
   ChangeProposalCreateRequest,
   ProposedOperationRequest,
@@ -76,6 +76,39 @@ function use(fixedBy: number | null): MappingUse {
     suggested_fixes: fixedBy == null ? [removeRule] : [],
   };
 }
+
+const side = { classes: [], predicates: [], relationship_types: [], attributes: [] };
+const choices: MappingChoices = {
+  mapping_id: "map-1",
+  source: { taxonomy_id: "tax-1", ...side },
+  target: { taxonomy_id: "tax-c4", ...side },
+};
+const mapping: Mapping = {
+  id: "map-1",
+  identifier: "c4",
+  title: "DR spec as C4",
+  description: null,
+  source_taxonomy: { id: "tax-1", identifier: "dr_spec", title: "DR spec" },
+  target_taxonomy: { id: "tax-c4", identifier: "c4", title: "C4" },
+  rule_count: 1,
+  last_modified: "2026-11-30T12:00:00Z",
+  created_at: "2026-11-28T12:00:00Z",
+  settings: {},
+  settings_references: [],
+  rules: [
+    {
+      id: "r-1",
+      kind: "element",
+      position: 0,
+      identifier: null,
+      description: null,
+      params: { source_class: "c-persona", target_class: "c-person" },
+      curation: null,
+      references: [],
+      last_modified: "2026-11-30T12:00:00Z",
+    },
+  ],
+};
 
 /** The server's dry run: the delete is fixed once the request holds a fix at seq 0. */
 function dryRun(request: ChangeProposalCreateRequest) {
@@ -225,6 +258,31 @@ describe("ProposeDeleteDrawer", () => {
     expect(await screen.findByTestId("propose-delete-error")).toHaveTextContent(
       "Class has individuals",
     );
+  });
+
+  it("keeps the drawer and its held fixes when Escape closes a rule's edit drawer", async () => {
+    serve();
+    server.use(
+      http.get("*/api/mappings/:id/choices", () => HttpResponse.json(choices)),
+      http.get("*/api/mappings/:id", () => HttpResponse.json(mapping)),
+    );
+    const onClose = vi.fn();
+    const user = userEvent.setup();
+    render(<ProposeDeleteDrawer target={target} onClose={onClose} />);
+    await user.click(await screen.findByTestId("review-blocked-fix-0-edit"));
+    // The edit drawer's focus trap holds focus inside it
+    const inner = await screen.findByTestId("propose-mapping-change");
+    inner.querySelector<HTMLElement>("button")!.focus();
+    await user.keyboard("{Escape}");
+    await waitFor(() =>
+      expect(screen.queryByTestId("propose-mapping-change")).not.toBeInTheDocument(),
+    );
+    expect(onClose).not.toHaveBeenCalled();
+    expect(screen.getByTestId("propose-delete-form")).toBeInTheDocument();
+
+    screen.getByTestId("propose-delete-title").focus();
+    await user.keyboard("{Escape}");
+    expect(onClose).toHaveBeenCalled();
   });
 
   it("renders nothing without a target", () => {
