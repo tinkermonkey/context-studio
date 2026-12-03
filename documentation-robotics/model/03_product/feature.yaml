@@ -611,3 +611,18 @@ product.feature.fix-blocked-rules-from-review:
     created_at: 2026-12-03T19:02:58.608Z
     updated_at: 2026-12-03T19:02:58.608Z
     version: 1
+product.feature.warn-before-proposing-a-delete:
+  id: 3f93f1e1-2f21-453a-a902-ddb4c6888e00
+  path: product.feature.warn-before-proposing-a-delete
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Warn Before Proposing a Delete
+  description: "In the class and relationship-type drawers, deleting something mapping rules name (a class's attributes included) opens a Propose delete drawer instead of deleting directly: it lists each rule with the server's suggested fixes (Point at <entity>, Remove rule, Edit rule and the other fix kinds, as in review), none pre-selected. Chosen fixes are held in the drawer; Propose delete creates one proposal with the delete and every chosen fix at the seq the server suggested, so the proposal arrives with those rules shown as fixed. A fix whose seq comes after the delete still runs ahead of it at apply. A rule left unfixed is fixed in review. #1870."
+  attributes:
+    priority: high
+    status: developing
+  metadata:
+    created_at: 2026-12-03T20:11:29.856Z
+    updated_at: 2026-12-03T20:11:29.856Z
+    version: 1

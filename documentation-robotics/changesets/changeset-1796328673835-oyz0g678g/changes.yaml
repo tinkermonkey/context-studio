@@ -1,0 +1,391 @@
+- type: add
+  elementId: product.feature.warn-before-proposing-a-delete
+  layerName: product
+  after:
+    id: 3f93f1e1-2f21-453a-a902-ddb4c6888e00
+    path: product.feature.warn-before-proposing-a-delete
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Warn Before Proposing a Delete
+    description: "In the class and relationship-type drawers, deleting something mapping rules name (a class's attributes included) opens a Propose delete drawer instead of deleting directly: it lists each rule with the server's suggested fixes (Point at <entity>, Remove rule, Edit rule and the other fix kinds, as in review), none pre-selected. Chosen fixes are held in the drawer; Propose delete creates one proposal with the delete and every chosen fix at the seq the server suggested, so the proposal arrives with those rules shown as fixed. A fix whose seq comes after the delete still runs ahead of it at apply. A rule left unfixed is fixed in review. #1870."
+    attributes:
+      priority: high
+      status: developing
+    metadata:
+      created_at: 2026-12-03T20:11:29.856Z
+      updated_at: 2026-12-03T20:11:29.856Z
+      version: 1
+  timestamp: 2026-12-03T20:11:29.866Z
+  sequenceNumber: 0
+- type: add
+  elementId: ux.view.propose-delete-drawer
+  layerName: ux
+  after:
+    id: 9a213977-a2f1-47aa-9523-f837de455711
+    path: ux.view.propose-delete-drawer
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Propose Delete Drawer
+    description: "ProposeDeleteDrawer: opened from the class or property drawer when mapping rules name what Delete would remove (the entity or its attributes); those drawers only decide once the rule lookup has answered, and never fall back to the direct delete while it is loading or failed. Says the delete goes in as a proposal because rules name it, then lists the rules with BlockedChangeFixes in draft mode over a dry run of the proposal (the delete plus the fixes chosen so far), so a chosen fix shows its rule as fixed and can be taken back. One fix is held per rule; a summary line says how many rules are still open, whether any belong to another taxonomy, and whether a chosen fix leaves its rule open, with Clear chosen fixes (also offered when the dry run refuses them). Propose delete creates the proposal with the delete at seq 1 and each chosen fix at the seq the dry run suggested (apply runs fixes first), then shows a link to the proposal for review. Escape while a rule's edit drawer is open closes only that drawer, keeping the held fixes."
+    attributes:
+      type: drawer
+      routable: false
+      title: Propose deleting <entity>
+    metadata:
+      created_at: 2026-12-03T20:11:29.857Z
+      updated_at: 2026-12-03T20:11:29.857Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/ontology/ProposeDeleteDrawer.tsx
+          symbol: ProposeDeleteDrawer
+  timestamp: 2026-12-03T20:37:40.946Z
+  sequenceNumber: 1
+- type: add
+  elementId: ux.dataconfig.use-preview-change-proposal
+  layerName: ux
+  after:
+    id: e41805de-650e-44b4-9bf6-937d9556a390
+    path: ux.dataconfig.use-preview-change-proposal
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: usePreviewChangeProposal
+    description: "POST /api/proposals?dry_run=true: the proposal as it would be stored (blockers, mapping_in_use with suggested fixes), nothing stored."
+    attributes:
+      source: api
+      target: api.operation.create-proposal
+    metadata:
+      created_at: 2026-12-03T20:11:29.857Z
+      updated_at: 2026-12-03T20:11:29.857Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/proposals/useProposals.ts
+          symbol: usePreviewChangeProposal
+  timestamp: 2026-12-03T20:29:21.000Z
+  sequenceNumber: 2
+- type: add
+  elementId: testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break
+  layerName: testing
+  after:
+    id: da72a7f0-45e9-482b-a7fc-18fd153ac18c
+    path: testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Delete drawer lists the rules a delete would break
+    description: "Vitest: the class and property drawers open the Propose delete drawer when mapping rules name the entity (direct delete otherwise); the drawer shows each rule with its fixes from the dry run, a chosen fix shows the rule fixed and can be undone, and Propose delete creates the proposal with the delete and the chosen fixes at their suggested seqs."
+    attributes:
+      status: automated
+    metadata:
+      created_at: 2026-12-03T20:11:29.857Z
+      updated_at: 2026-12-03T20:11:29.857Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/ontology/__tests__/ProposeDeleteDrawer.test.tsx
+          symbol: ProposeDeleteDrawer
+        - file: ux/src/components/ontology/__tests__/ClassDrawer.delete.test.tsx
+          symbol: ClassDrawer delete
+        - file: ux/e2e/tests/proposals/propose-delete-with-rule-fixes.spec.ts
+          symbol: Propose a delete with its rule fixes
+  timestamp: 2026-12-03T20:11:29.866Z
+  sequenceNumber: 3
+- type: add
+  elementId: testing.testcasesketch.fix-a-rule-before-proposing-a-delete
+  layerName: testing
+  after:
+    id: 606b6edd-2895-4fd9-a3fe-495dc92d42ba
+    path: testing.testcasesketch.fix-a-rule-before-proposing-a-delete
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Fix a rule before proposing a delete
+    description: "E2E: deleting a class a mapping rule names, from its drawer, opens the Propose delete drawer; picking Remove rule and proposing creates a proposal whose review shows the rule fixed, and applying it applies the fix and the delete."
+    attributes:
+      status: automated
+    metadata:
+      created_at: 2026-12-03T20:11:29.857Z
+      updated_at: 2026-12-03T20:11:29.857Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/ontology/__tests__/ProposeDeleteDrawer.test.tsx
+          symbol: ProposeDeleteDrawer
+        - file: ux/e2e/tests/proposals/propose-delete-with-rule-fixes.spec.ts
+          symbol: Propose a delete with its rule fixes
+  timestamp: 2026-12-03T20:11:29.866Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: product.feature.warn-before-proposing-a-delete::scheduled-for::product.milestone.mapping-fixes-are-guided-not-just-blocked
+  layerName: product
+  after:
+    source: product.feature.warn-before-proposing-a-delete
+    target: product.milestone.mapping-fixes-are-guided-not-just-blocked
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T20:11:29.866Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: product.feature.warn-before-proposing-a-delete::realizes::product.softwarecapability.proposal-review-and-apply
+  layerName: product
+  after:
+    source: product.feature.warn-before-proposing-a-delete
+    target: product.softwarecapability.proposal-review-and-apply
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T20:11:29.866Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: product.feature.warn-before-proposing-a-delete::serves::product.persona.ontology-curator
+  layerName: product
+  after:
+    source: product.feature.warn-before-proposing-a-delete
+    target: product.persona.ontology-curator
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T20:11:29.866Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: ux.view.propose-delete-drawer::realizes::product.feature.warn-before-proposing-a-delete
+  layerName: ux
+  after:
+    source: ux.view.propose-delete-drawer
+    target: product.feature.warn-before-proposing-a-delete
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T20:11:29.866Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: ux.view.propose-delete-drawer::composes::ux.subview.blocked-change-fixes
+  layerName: ux
+  after:
+    source: ux.view.propose-delete-drawer
+    target: ux.subview.blocked-change-fixes
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T20:11:29.866Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: ux.view.propose-delete-drawer::binds-to::ux.dataconfig.use-preview-change-proposal
+  layerName: ux
+  after:
+    source: ux.view.propose-delete-drawer
+    target: ux.dataconfig.use-preview-change-proposal
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T20:11:29.866Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: ux.view.propose-delete-drawer::binds-to::ux.dataconfig.use-create-change-proposal
+  layerName: ux
+  after:
+    source: ux.view.propose-delete-drawer
+    target: ux.dataconfig.use-create-change-proposal
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T20:11:29.866Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: ux.view.class-drawer::realizes::product.feature.warn-before-proposing-a-delete
+  layerName: ux
+  after:
+    source: ux.view.class-drawer
+    target: product.feature.warn-before-proposing-a-delete
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T20:11:29.866Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: ux.view.class-drawer::binds-to::ux.dataconfig.use-mapping-uses
+  layerName: ux
+  after:
+    source: ux.view.class-drawer
+    target: ux.dataconfig.use-mapping-uses
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T20:11:29.866Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: ux.view.property-drawer::realizes::product.feature.warn-before-proposing-a-delete
+  layerName: ux
+  after:
+    source: ux.view.property-drawer
+    target: product.feature.warn-before-proposing-a-delete
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T20:11:29.866Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: ux.view.property-drawer::binds-to::ux.dataconfig.use-mapping-uses
+  layerName: ux
+  after:
+    source: ux.view.property-drawer
+    target: ux.dataconfig.use-mapping-uses
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T20:11:29.866Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: ux.view.propose-mapping-change-drawer::realizes::product.feature.warn-before-proposing-a-delete
+  layerName: ux
+  after:
+    source: ux.view.propose-mapping-change-drawer
+    target: product.feature.warn-before-proposing-a-delete
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T20:11:29.866Z
+  sequenceNumber: 16
+- type: relationship-add
+  elementId: testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break::tests::ux.view.propose-delete-drawer
+  layerName: testing
+  after:
+    source: testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break
+    target: ux.view.propose-delete-drawer
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T20:11:29.866Z
+  sequenceNumber: 17
+- type: relationship-add
+  elementId: testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break::tests::product.feature.warn-before-proposing-a-delete
+  layerName: testing
+  after:
+    source: testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break
+    target: product.feature.warn-before-proposing-a-delete
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T20:11:29.866Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: testing.testcasesketch.fix-a-rule-before-proposing-a-delete::tests::product.feature.warn-before-proposing-a-delete
+  layerName: testing
+  after:
+    source: testing.testcasesketch.fix-a-rule-before-proposing-a-delete
+    target: product.feature.warn-before-proposing-a-delete
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T20:11:29.866Z
+  sequenceNumber: 19
+- type: relationship-add
+  elementId: api.operation.create-proposal::exposes::product.feature.warn-before-proposing-a-delete
+  layerName: api
+  after:
+    source: api.operation.create-proposal
+    target: product.feature.warn-before-proposing-a-delete
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T20:11:35.989Z
+  sequenceNumber: 20
+- type: relationship-add
+  elementId: testing.testcoveragetarget.mapping-pages::covers::ux.view.propose-delete-drawer
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.mapping-pages
+    target: ux.view.propose-delete-drawer
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T20:11:35.989Z
+  sequenceNumber: 21
+- type: update
+  elementId: ux.subview.blocked-change-fixes
+  layerName: ux
+  before:
+    id: 3089e491-a6d6-471f-83c9-133fa4cff63b
+    path: ux.subview.blocked-change-fixes
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Blocked Change Fixes
+    description: "BlockedChangeFixes: in the review inspector's Decide block, under a mapping_in_use callout, each rule (or settings) that names what the operation removes with its suggested fixes as buttons: Remove rule, Edit rule, Point at <entity> (basis and what the rule would then match). A use already fixed shows the seq that fixes it; a rule on another taxonomy shows a plain note. Remove and Point at amend the proposal with the fix's operation at once; Edit rule opens the propose drawer on this proposal and seq."
+    attributes: &a1
+      title: Fix the rules
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/review/BlockedChangeFixes.tsx
+          symbol: BlockedChangeFixes
+    metadata: &a3
+      created_at: 2026-12-03T19:02:49.047Z
+      updated_at: 2026-12-03T19:02:49.047Z
+      version: 1
+  after:
+    id: 3089e491-a6d6-471f-83c9-133fa4cff63b
+    path: ux.subview.blocked-change-fixes
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Blocked Change Fixes
+    description: "BlockedChangeFixes: in the review inspector's Decide block, under a mapping_in_use callout, each rule (or settings) that names what the operation removes with its suggested fixes as buttons: Remove rule, Edit rule, Point at <entity> (basis and what the rule would then match). A use already fixed shows the seq that fixes it; a rule on another taxonomy shows a plain note. Remove and Point at amend the proposal with the fix's operation at once; Edit rule opens the propose drawer on this proposal and seq. In draft mode (onDraft, from the Propose delete drawer, #1870) there is no proposal yet: a chosen fix is handed back to be held, the rule reads as fixed by a change the proposal will make first, and Undo fix takes it back."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-03T20:27:54.950Z
+  sequenceNumber: 22
+- type: update
+  elementId: ux.view.propose-mapping-change-drawer
+  layerName: ux
+  before:
+    id: 3bf34ae0-a161-401c-9a5d-fa30feb5b307
+    path: ux.view.propose-mapping-change-drawer
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Propose Mapping Change Drawer
+    description: "ProposeMappingChangeDrawer: proposes an update or delete of a rule or the mapping's settings (edited in the rule editor, or a suggested fix pre-filled), into a new proposal on the source taxonomy or one of the people's open proposals there, or one a rule at risk names (picked for the person). From review (#1865) it is given the proposal and the seq the fix takes, hides the proposal picker, and adds the operation there. Before submitting, when the chosen proposal already holds an operation on the same rule (or the settings), it says so, shows that change, and offers to edit that operation instead (amend replace by seq) or pick another proposal (not from review); submit is held until they choose (#1934)."
+    attributes: &a4
+      type: drawer
+    source_reference: &a5
+      provenance: extracted
+      locations:
+        - file: ux/src/components/mappings/editor/ProposeMappingChangeDrawer.tsx
+          symbol: ProposeMappingChangeDrawer
+    metadata: &a6
+      created_at: 2026-12-03T16:30:19.147Z
+      updated_at: 2026-12-03T16:30:19.147Z
+      version: 1
+  after:
+    id: 3bf34ae0-a161-401c-9a5d-fa30feb5b307
+    path: ux.view.propose-mapping-change-drawer
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Propose Mapping Change Drawer
+    description: "ProposeMappingChangeDrawer: proposes an update or delete of a rule or the mapping's settings (edited in the rule editor, or a suggested fix pre-filled), into a new proposal on the source taxonomy or one of the people's open proposals there, or one a rule at risk names (picked for the person). From review (#1865) it is given the proposal and the seq the fix takes, hides the proposal picker, and adds the operation there. From the Propose delete drawer (#1870) it is given an onDraft target instead: Use this fix hands the operation back at its seq for the delete's proposal, which does not exist yet. Before submitting, when the chosen proposal already holds an operation on the same rule (or the settings), it says so, shows that change, and offers to edit that operation instead (amend replace by seq) or pick another proposal (not from review); submit is held until they choose (#1934)."
+    attributes: *a4
+    source_reference: *a5
+    metadata: *a6
+  timestamp: 2026-12-03T20:27:54.976Z
+  sequenceNumber: 23

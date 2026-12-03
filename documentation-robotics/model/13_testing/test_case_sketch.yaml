@@ -689,3 +689,47 @@ testing.testcasesketch.unblock-a-delete-from-review:
     created_at: 2026-12-03T19:02:58.608Z
     updated_at: 2026-12-03T19:02:58.608Z
     version: 1
+testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break:
+  id: da72a7f0-45e9-482b-a7fc-18fd153ac18c
+  path: testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Delete drawer lists the rules a delete would break
+  description: "Vitest: the class and property drawers open the Propose delete drawer when mapping rules name the entity (direct delete otherwise); the drawer shows each rule with its fixes from the dry run, a chosen fix shows the rule fixed and can be undone, and Propose delete creates the proposal with the delete and the chosen fixes at their suggested seqs."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/ontology/__tests__/ProposeDeleteDrawer.test.tsx
+        symbol: ProposeDeleteDrawer
+      - file: ux/src/components/ontology/__tests__/ClassDrawer.delete.test.tsx
+        symbol: ClassDrawer delete
+      - file: ux/e2e/tests/proposals/propose-delete-with-rule-fixes.spec.ts
+        symbol: Propose a delete with its rule fixes
+  metadata:
+    created_at: 2026-12-03T20:11:29.857Z
+    updated_at: 2026-12-03T20:11:29.857Z
+    version: 1
+testing.testcasesketch.fix-a-rule-before-proposing-a-delete:
+  id: 606b6edd-2895-4fd9-a3fe-495dc92d42ba
+  path: testing.testcasesketch.fix-a-rule-before-proposing-a-delete
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Fix a rule before proposing a delete
+  description: "E2E: deleting a class a mapping rule names, from its drawer, opens the Propose delete drawer; picking Remove rule and proposing creates a proposal whose review shows the rule fixed, and applying it applies the fix and the delete."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/ontology/__tests__/ProposeDeleteDrawer.test.tsx
+        symbol: ProposeDeleteDrawer
+      - file: ux/e2e/tests/proposals/propose-delete-with-rule-fixes.spec.ts
+        symbol: Propose a delete with its rule fixes
+  metadata:
+    created_at: 2026-12-03T20:11:29.857Z
+    updated_at: 2026-12-03T20:11:29.857Z
+    version: 1
