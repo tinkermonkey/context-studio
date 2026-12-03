@@ -21,9 +21,7 @@ business.businessactor.documentation-robotics-project:
   type: businessactor
   layer_id: business
   name: Documentation Robotics Project
-  description: Client project whose spec is the mirrored dr_spec taxonomy; its
-    maintainer agent submits reflection plans and lands decisions and spec
-    changes.
+  description: Client project whose spec is the mirrored dr_spec taxonomy; its maintainer agent submits reflection plans and lands decisions and spec changes.
   source_reference:
     provenance: manual
     locations:
@@ -39,8 +37,7 @@ business.businessactor.house-project:
   type: businessactor
   layer_id: business
   name: House Project
-  description: Client project that round-trips its schema via bundle v1 and a
-    per-taxonomy approval policy.
+  description: Client project that round-trips its schema via bundle v1 and a per-taxonomy approval policy.
   source_reference:
     provenance: manual
     locations:

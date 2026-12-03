@@ -5,10 +5,7 @@ motivation.outcome.curated-domain-ontology:
   type: outcome
   layer_id: motivation
   name: Curated Domain Ontology
-  description: Reviewed, versioned schemas and datasets for the client projects
-    (the DR spec as the mirrored taxonomy dr_spec, House, CS's own DR model as
-    dataset context-studio), every change traceable to a proposal, a decision
-    and, for extracted facts, a source passage.
+  description: Reviewed, versioned schemas and datasets for the client projects (the DR spec as the mirrored taxonomy dr_spec, House, CS's own DR model as dataset context-studio), every change traceable to a proposal, a decision and, for extracted facts, a source passage.
   attributes:
     status: achieved
   source_reference:
@@ -26,9 +23,7 @@ motivation.outcome.client-changes-land-without-hand-edited-specs:
   type: outcome
   layer_id: motivation
   name: Client Changes Land Without Hand-Edited Specs
-  description: "Gate C: 221/221 DR ops accepted unchanged and landed from CS's
-    export; House pulls its structure from CS bundles instead of hand-copying
-    the schema."
+  description: "Gate C: 221/221 DR ops accepted unchanged and landed from CS's export; House pulls its structure from CS bundles instead of hand-copying the schema."
   attributes:
     status: achieved
   source_reference:
@@ -46,8 +41,7 @@ motivation.outcome.agents-use-the-curated-vocabulary:
   type: outcome
   layer_id: motivation
   name: Agents Use the Curated Vocabulary
-  description: Agents answer with the model's class and relationship names and
-    propose new ones instead of inventing them.
+  description: Agents answer with the model's class and relationship names and propose new ones instead of inventing them.
   attributes:
     status: in-progress
   source_reference:
@@ -65,10 +59,7 @@ motivation.outcome.extraction-proposals-worth-a-reviewers-time:
   type: outcome
   layer_id: motivation
   name: Extraction Proposals Worth a Reviewer's Time
-  description: "Extraction proposals are good enough that a reviewer's time on
-    them is well spent: most candidates are quick accepts. Judged by the
-    reviewer, with no numeric target (owner decision 2026-11-19); the benchmark
-    numbers in the extraction README are context, not the target."
+  description: "Extraction proposals are good enough that a reviewer's time on them is well spent: most candidates are quick accepts. Judged by the reviewer, with no numeric target (owner decision 2026-11-19); the benchmark numbers in the extraction README are context, not the target."
   attributes:
     status: in-progress
   source_reference:

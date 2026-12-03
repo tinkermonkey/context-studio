@@ -5,9 +5,7 @@ testing.testcoveragemodel.context-studio-backend-test-coverage-model:
   type: testcoveragemodel
   layer_id: testing
   name: Context Studio Backend Test Coverage Model
-  description: ISP-based test coverage model for the Context Studio local-server
-    backend, covering unit, integration, E2E, and performance test tiers across
-    all bounded contexts
+  description: ISP-based test coverage model for the Context Studio local-server backend, covering unit, integration, E2E, and performance test tiers across all bounded contexts
   attributes:
     version: "1.0"
     application: context-studio-local-server
@@ -27,9 +25,7 @@ testing.testcoveragemodel.context-studio-ux-test-coverage-model:
   type: testcoveragemodel
   layer_id: testing
   name: Context Studio UX Test Coverage Model
-  description: "Suite-level coverage model for the React UX: vitest
-    component/route/API-client suites and the Playwright end-to-end suite. Test
-    functions are not modelled one by one."
+  description: "Suite-level coverage model for the React UX: vitest component/route/API-client suites and the Playwright end-to-end suite. Test functions are not modelled one by one."
   attributes:
     version: "1.0"
     application: context-studio-ux

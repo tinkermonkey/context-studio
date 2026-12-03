@@ -5,8 +5,7 @@ security.countermeasure.parameterized-queries-via-orm:
   type: countermeasure
   layer_id: security
   name: Parameterized Queries via ORM
-  description: SQLAlchemy ORM uses parameterized queries for all database
-    operations across all bounded contexts, preventing SQL injection
+  description: SQLAlchemy ORM uses parameterized queries for all database operations across all bounded contexts, preventing SQL injection
   attributes:
     type: technical
     description: SQLAlchemy ORM parameterized queries prevent SQL injection
@@ -27,8 +26,7 @@ security.countermeasure.origin-and-host-request-guard:
   type: countermeasure
   layer_id: security
   name: Origin and Host Request Guard
-  description: RequestGuard refuses requests with a foreign Origin and, on
-    loopback, a non-loopback Host header; the CORS allowlist ignores '*'.
+  description: RequestGuard refuses requests with a foreign Origin and, on loopback, a non-loopback Host header; the CORS allowlist ignores '*'.
   attributes:
     type: technical
     effectiveness: high
@@ -49,8 +47,7 @@ security.countermeasure.loopback-only-mcp-startup:
   type: countermeasure
   layer_id: security
   name: Loopback-Only MCP Startup
-  description: MCP is not started when server.host is not a loopback address, and
-    its transport accepts only loopback Host and Origin headers.
+  description: MCP is not started when server.host is not a loopback address, and its transport accepts only loopback Host and Origin headers.
   attributes:
     type: technical
     effectiveness: high
@@ -71,8 +68,7 @@ security.countermeasure.mcp-bearer-token-check:
   type: countermeasure
   layer_id: security
   name: MCP Bearer Token Check
-  description: Each MCP request's bearer token is compared to the configured token
-    in constant time; requests without it are refused.
+  description: Each MCP request's bearer token is compared to the configured token in constant time; requests without it are refused.
   attributes:
     type: technical
     effectiveness: high
@@ -93,9 +89,7 @@ security.countermeasure.source-path-allowlist:
   type: countermeasure
   layer_id: security
   name: Source Path Allowlist
-  description: MCP and chat file sources are read only from under absolute
-    sources.allowed_roots (empty by default), resolving the real path and
-    checking it on the open file descriptor.
+  description: MCP and chat file sources are read only from under absolute sources.allowed_roots (empty by default), resolving the real path and checking it on the open file descriptor.
   attributes:
     type: technical
     effectiveness: high
@@ -116,9 +110,7 @@ security.countermeasure.human-review-gate-for-agent-writes:
   type: countermeasure
   layer_id: security
   name: Human Review Gate for Agent Writes
-  description: Agent, chat and pipeline writes are proposals a person decides; the
-    approval policy never auto-applies breaking or no-passage operations, and
-    there is no apply tool over MCP.
+  description: Agent, chat and pipeline writes are proposals a person decides; the approval policy never auto-applies breaking or no-passage operations, and there is no apply tool over MCP.
   attributes:
     type: operational
     effectiveness: high
@@ -160,11 +152,7 @@ security.countermeasure.secret-safe-configuration:
   type: countermeasure
   layer_id: security
   name: Secret-Safe Configuration
-  description: config.json is untracked (config.example.json is the template);
-    keys derived from the environment are not written back; configuration models
-    that may hold credentials hide input values in validation errors. Loading
-    sets an invalid value aside with its field named (never its value) and loads
-    the rest, rather than discarding the file.
+  description: config.json is untracked (config.example.json is the template); keys derived from the environment are not written back; configuration models that may hold credentials hide input values in validation errors. Loading sets an invalid value aside with its field named (never its value) and loads the rest, rather than discarding the file.
   attributes:
     type: technical
     effectiveness: medium
@@ -185,9 +173,7 @@ security.countermeasure.vite-dev-server-loopback-binding:
   type: countermeasure
   layer_id: security
   name: Vite Dev Server Loopback Binding
-  description: vite.config.ts sets no server.host, so Vite's default (localhost)
-    applies to npm run dev, vite preview, the QA instances and the E2E stack. A
-    vitest test pins the default.
+  description: vite.config.ts sets no server.host, so Vite's default (localhost) applies to npm run dev, vite preview, the QA instances and the E2E stack. A vitest test pins the default.
   attributes:
     type: technical
     effectiveness: high
@@ -208,14 +194,7 @@ security.countermeasure.connect-time-address-check-for-url-sources:
   type: countermeasure
   layer_id: security
   name: Connect-Time Address Check for URL Sources
-  description: The page fetcher connects through a guarded httpcore network
-    backend that resolves the host once, refuses the connection when any address
-    is not public (loopback, private, link-local, unspecified, multicast, or one
-    embedded in an IPv4-mapped, NAT64 or 6to4 address) and connects to the
-    vetted IP, keeping SNI. Each redirect hop is a new vetted connection, proxy
-    environment variables are ignored, and only the reference proxy's loopback
-    origin is allowed. sources.allow_private_urls (off by default) lifts the
-    check.
+  description: The page fetcher connects through a guarded httpcore network backend that resolves the host once, refuses the connection when any address is not public (loopback, private, link-local, unspecified, multicast, or one embedded in an IPv4-mapped, NAT64 or 6to4 address) and connects to the vetted IP, keeping SNI. Each redirect hop is a new vetted connection, proxy environment variables are ignored, and only the reference proxy's loopback origin is allowed. sources.allow_private_urls (off by default) lifts the check.
   attributes:
     type: technical
     effectiveness: high

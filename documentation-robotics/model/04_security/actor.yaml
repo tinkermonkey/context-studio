@@ -5,8 +5,7 @@ security.actor.local-operator:
   type: actor
   layer_id: security
   name: Local Operator
-  description: The browser UI and any local process that reaches the REST port; it
-    has full read and write, including apply and revert.
+  description: The browser UI and any local process that reaches the REST port; it has full read and write, including apply and revert.
   attributes:
     type: human
     trustLevel: full
@@ -25,8 +24,7 @@ security.actor.mcp-client-agent:
   type: actor
   layer_id: security
   name: MCP Client Agent
-  description: Claude Code or a client project's maintainer agent connected over
-    MCP with the bearer token.
+  description: Claude Code or a client project's maintainer agent connected over MCP with the bearer token.
   attributes:
     type: system
     trustLevel: medium
