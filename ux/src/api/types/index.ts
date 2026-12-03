@@ -6598,7 +6598,8 @@ export interface components {
     };
     /**
      * ClassUpdateRequest
-     * @description Request to update a class. Identifier is immutable post-create.
+     * @description Request to update a class. This route keeps the identifier; a proposal's
+     *     class update may change it (#1893).
      */
     ClassUpdateRequest: {
       /**

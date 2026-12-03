@@ -833,11 +833,10 @@ class _Writer:
         if old and operation.kind is not K.ATTRIBUTE:
             return str(old)
         name = self._name(operation.kind, operation.target_id)
-        if old and operation.kind is K.ATTRIBUTE:
+        new = operation.fields.get("identifier")
+        if old and new and name.endswith(f".{new}"):
             # A renamed attribute: its owner's name with the identifier it had
-            attribute = self.names._repo.get_attribute_definition(operation.target_id)
-            if attribute is not None and name.endswith(f".{attribute.identifier}"):
-                return f"{name[: -len(attribute.identifier)]}{old}"
+            return f"{name[: -len(new)]}{old}"
         return name
 
     def fields(self, operation: ProposedOperation, fields: Mapping[str, Any]) -> dict[str, Any]:
