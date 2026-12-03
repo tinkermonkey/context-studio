@@ -1,0 +1,19 @@
+id: changeset-1796338312697-ompur533c
+name: extract-86b61a9..9bd7267
+description: asbuilt-1783-advocates-page
+created: 2026-12-03T22:51:52.707Z
+modified: 2026-12-03T22:53:25.545Z
+status: staged
+baseSnapshot: v2:sha256:2ce07affa39182975f829f6abbd05a35cadaaaa8fcc35fd1166458827b40bd7e
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1795949632658-xdevgz58s
+scope:
+  since: origin/main
+  codeCommit: 9bd7267537993f6be7b312beabd0f098cf7e64c0
+stats:
+  additions: 26
+  modifications: 0
+  deletions: 0
+lastSequence: 25

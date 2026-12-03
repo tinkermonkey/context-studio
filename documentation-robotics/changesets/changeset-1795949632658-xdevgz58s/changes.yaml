@@ -289,6 +289,11 @@
       created_at: 2026-11-29T10:54:50.383Z
       updated_at: 2026-11-29T10:54:50.383Z
       version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/advocates/AdvocatesPage.tsx
+          symbol: AdvocatesPage
   timestamp: 2026-11-29T10:54:50.418Z
   sequenceNumber: 13
 - type: add
@@ -422,7 +427,7 @@
     type: testcoveragetarget
     layer_id: testing
     name: Advocates
-    description: Domain unit tests with fake ports (staleness, digest, panel), the pipeline over a recorded LLM cassette, repository and route tests, MCP tool tests, UI component tests for the review surface.
+    description: Domain unit tests with fake ports (staleness, digest, panel), the pipeline over a recorded LLM cassette, repository and route tests, MCP tool tests, UI component tests for the Advocates page and a taxonomy's panel (AdvocatesPage, TaxonomyPanelEditor) and for the review surface.
     attributes:
       targetType: application-component
     metadata:
@@ -436,7 +441,9 @@
         - file: local-server/tests/integration/test_advocate_repository.py
         - file: local-server/tests/unit/domain/advocacy/test_opinion_service.py
         - file: local-server/tests/integration/test_advocate_opinions.py
-  timestamp: 2026-11-29T10:54:56.500Z
+        - file: ux/src/components/advocates/__tests__/AdvocatesPage.test.tsx
+        - file: ux/src/components/advocates/__tests__/TaxonomyPanelEditor.test.tsx
+  timestamp: 2026-12-03T22:51:21.160Z
   sequenceNumber: 21
 - type: add
   elementId: application.applicationcomponent.sqlite-advocate-repository
@@ -1440,3 +1447,556 @@
     category: structural
   timestamp: 2026-12-03T22:06:36.219Z
   sequenceNumber: 116
+- type: add
+  elementId: ux.dataconfig.use-advocates
+  layerName: ux
+  after:
+    id: aa602108-2604-4633-8e38-0e8fcfb17e56
+    path: ux.dataconfig.use-advocates
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useAdvocates
+    description: GET /api/advocates (include_retired when asked).
+    attributes:
+      source: api
+      target: api.operation.list-advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: useAdvocates
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 120
+- type: add
+  elementId: ux.dataconfig.use-panel
+  layerName: ux
+  after:
+    id: 1392a2d3-a169-437c-965d-2dbd4d34e106
+    path: ux.dataconfig.use-panel
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: usePanel
+    description: GET /api/taxonomies/{taxonomy_id}/advocates.
+    attributes:
+      source: api
+      target: api.operation.get-panel
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: usePanel
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 121
+- type: add
+  elementId: ux.dataconfig.use-seats-by-advocate
+  layerName: ux
+  after:
+    id: 11e82a1b-31dc-4b84-92f0-4f011fad8285
+    path: ux.dataconfig.use-seats-by-advocate
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useSeatsByAdvocate
+    description: GET /api/taxonomies/{taxonomy_id}/advocates for each taxonomy, combined into the taxonomies that seat each advocate.
+    attributes:
+      source: api
+      target: api.operation.get-panel
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: useSeatsByAdvocate
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 122
+- type: add
+  elementId: ux.dataconfig.use-create-advocate
+  layerName: ux
+  after:
+    id: e1cd90f7-f7f9-4c5e-bd3d-1f5ce5f3c9a6
+    path: ux.dataconfig.use-create-advocate
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useCreateAdvocate
+    description: POST /api/advocates.
+    attributes:
+      source: api
+      target: api.operation.create-advocate
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: useCreateAdvocate
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 123
+- type: add
+  elementId: ux.dataconfig.use-update-advocate
+  layerName: ux
+  after:
+    id: d0483061-0ffd-4957-8630-21f333f716cc
+    path: ux.dataconfig.use-update-advocate
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useUpdateAdvocate
+    description: PATCH /api/advocates/{advocate_id}.
+    attributes:
+      source: api
+      target: api.operation.update-advocate
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: useUpdateAdvocate
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 124
+- type: add
+  elementId: ux.dataconfig.use-retire-advocate
+  layerName: ux
+  after:
+    id: 747ca3cf-10bb-4fd6-b4c1-b96080652020
+    path: ux.dataconfig.use-retire-advocate
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useRetireAdvocate
+    description: DELETE /api/advocates/{advocate_id}.
+    attributes:
+      source: api
+      target: api.operation.retire-advocate
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: useRetireAdvocate
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 125
+- type: add
+  elementId: ux.dataconfig.use-set-panel
+  layerName: ux
+  after:
+    id: da1fa6d1-ccfc-4ed2-ab0d-c136014430fe
+    path: ux.dataconfig.use-set-panel
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useSetPanel
+    description: PUT /api/taxonomies/{taxonomy_id}/advocates.
+    attributes:
+      source: api
+      target: api.operation.set-panel
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: useSetPanel
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 126
+- type: add
+  elementId: ux.view.advocates-view
+  layerName: ux
+  after:
+    id: 8d14b9ef-80f2-4ca2-94de-85f70f12993a
+    path: ux.view.advocates-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Advocates View
+    description: "The Advocates page: the workspace's advocates (active, or with retired ones) with who they speak for, the panels that seat them and their version, searchable, with an inspector beside the table."
+    attributes:
+      type: page
+      title: Advocates
+      routable: true
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/advocates/AdvocatesPage.tsx
+          symbol: AdvocatesPage
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 127
+- type: add
+  elementId: ux.subview.advocate-inspector
+  layerName: ux
+  after:
+    id: 0b40e104-8b48-4a5a-8d82-f228ea223949
+    path: ux.subview.advocate-inspector
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Advocate Inspector
+    description: "The selected advocate beside the Advocates table: who it speaks for, its configuration, digest, the panels that seat it and its perspective as markdown, with edit and retire actions (none on a retired advocate)."
+    attributes:
+      title: Advocate
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/advocates/AdvocateInspector.tsx
+          symbol: AdvocateInspector
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 128
+- type: add
+  elementId: ux.view.advocate-form-modal
+  layerName: ux
+  after:
+    id: 4a2da941-e7fe-442c-88a5-191e9e861d11
+    path: ux.view.advocate-form-modal
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Advocate Form Modal
+    description: Define an advocate, or edit one's persona (name, who it speaks for, perspective, advocate_review configuration); an edit sends only what changed.
+    attributes:
+      type: modal
+      title: New advocate / Edit advocate
+      routable: false
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/advocates/AdvocateFormModal.tsx
+          symbol: AdvocateFormModal
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 129
+- type: add
+  elementId: ux.view.retire-advocate-dialog
+  layerName: ux
+  after:
+    id: 2166f74b-aa1c-4c0d-abe9-fa046278756d
+    path: ux.view.retire-advocate-dialog
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Retire Advocate Dialog
+    description: "Confirm retiring an advocate: it leaves every panel; its opinions are kept."
+    attributes:
+      type: dialog
+      title: Retire advocate?
+      routable: false
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/advocates/RetireAdvocateDialog.tsx
+          symbol: RetireAdvocateDialog
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 130
+- type: add
+  elementId: ux.subview.taxonomy-panel-editor
+  layerName: ux
+  after:
+    id: 02454183-4e08-45c8-ab65-6d5e3f05f798
+    path: ux.subview.taxonomy-panel-editor
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Taxonomy Panel Editor
+    description: "The Advocates panel on a taxonomy's page: the advocates on its panel, each linking to the Advocates page, and a picker of the workspace's active advocates that saves the panel whole."
+    attributes:
+      title: Advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/advocates/TaxonomyPanelEditor.tsx
+          symbol: TaxonomyPanelEditor
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 131
+- type: add
+  elementId: navigation.route.advocates-route
+  layerName: navigation
+  after:
+    id: fa58ebb3-ed8f-4a7d-af23-c0c06636b399
+    path: navigation.route.advocates-route
+    spec_node_id: navigation.route
+    type: route
+    layer_id: navigation
+    name: Advocates Route
+    description: Route for the Advocates page — /app/advocates, with the open advocate in ?selected.
+    attributes:
+      type: public
+      title: /app/advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/routes/app/advocates.tsx
+          symbol: Route
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 132
+- type: relationship-add
+  elementId: navigation.route.advocates-route::maps-to::ux.view.advocates-view
+  layerName: navigation
+  after:
+    source: navigation.route.advocates-route
+    target: ux.view.advocates-view
+    predicate: maps-to
+    layer: navigation
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 133
+- type: relationship-add
+  elementId: navigation.route.app-root-route::navigates-to::navigation.route.advocates-route
+  layerName: navigation
+  after:
+    source: navigation.route.app-root-route
+    target: navigation.route.advocates-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 134
+- type: relationship-add
+  elementId: ux.view.advocates-view::realizes::product.feature.advocates-page
+  layerName: ux
+  after:
+    source: ux.view.advocates-view
+    target: product.feature.advocates-page
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 135
+- type: relationship-add
+  elementId: ux.view.advocates-view::binds-to::ux.dataconfig.use-advocates
+  layerName: ux
+  after:
+    source: ux.view.advocates-view
+    target: ux.dataconfig.use-advocates
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 136
+- type: relationship-add
+  elementId: ux.view.advocates-view::binds-to::ux.dataconfig.use-retire-advocate
+  layerName: ux
+  after:
+    source: ux.view.advocates-view
+    target: ux.dataconfig.use-retire-advocate
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 137
+- type: relationship-add
+  elementId: ux.view.advocates-view::binds-to::ux.dataconfig.use-seats-by-advocate
+  layerName: ux
+  after:
+    source: ux.view.advocates-view
+    target: ux.dataconfig.use-seats-by-advocate
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 138
+- type: relationship-add
+  elementId: ux.view.advocates-view::binds-to::ux.dataconfig.use-taxonomies
+  layerName: ux
+  after:
+    source: ux.view.advocates-view
+    target: ux.dataconfig.use-taxonomies
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 139
+- type: relationship-add
+  elementId: ux.view.advocates-view::composes::ux.subview.advocate-inspector
+  layerName: ux
+  after:
+    source: ux.view.advocates-view
+    target: ux.subview.advocate-inspector
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 140
+- type: relationship-add
+  elementId: ux.view.advocate-form-modal::realizes::product.feature.advocates-page
+  layerName: ux
+  after:
+    source: ux.view.advocate-form-modal
+    target: product.feature.advocates-page
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 141
+- type: relationship-add
+  elementId: ux.view.advocate-form-modal::binds-to::ux.dataconfig.use-create-advocate
+  layerName: ux
+  after:
+    source: ux.view.advocate-form-modal
+    target: ux.dataconfig.use-create-advocate
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 142
+- type: relationship-add
+  elementId: ux.view.advocate-form-modal::binds-to::ux.dataconfig.use-update-advocate
+  layerName: ux
+  after:
+    source: ux.view.advocate-form-modal
+    target: ux.dataconfig.use-update-advocate
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 143
+- type: relationship-add
+  elementId: ux.view.advocate-form-modal::binds-to::ux.dataconfig.use-pipeline-configurations
+  layerName: ux
+  after:
+    source: ux.view.advocate-form-modal
+    target: ux.dataconfig.use-pipeline-configurations
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 144
+- type: relationship-add
+  elementId: ux.view.retire-advocate-dialog::realizes::product.feature.advocates-page
+  layerName: ux
+  after:
+    source: ux.view.retire-advocate-dialog
+    target: product.feature.advocates-page
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 145
+- type: relationship-add
+  elementId: ux.view.taxonomy-detail-view::composes::ux.subview.taxonomy-panel-editor
+  layerName: ux
+  after:
+    source: ux.view.taxonomy-detail-view
+    target: ux.subview.taxonomy-panel-editor
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 146
+- type: relationship-add
+  elementId: ux.subview.taxonomy-panel-editor::binds-to::ux.dataconfig.use-panel
+  layerName: ux
+  after:
+    source: ux.subview.taxonomy-panel-editor
+    target: ux.dataconfig.use-panel
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 147
+- type: relationship-add
+  elementId: ux.subview.taxonomy-panel-editor::binds-to::ux.dataconfig.use-set-panel
+  layerName: ux
+  after:
+    source: ux.subview.taxonomy-panel-editor
+    target: ux.dataconfig.use-set-panel
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 148
+- type: relationship-add
+  elementId: ux.subview.taxonomy-panel-editor::binds-to::ux.dataconfig.use-advocates
+  layerName: ux
+  after:
+    source: ux.subview.taxonomy-panel-editor
+    target: ux.dataconfig.use-advocates
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 149
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::ux.view.advocates-view
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: ux.view.advocates-view
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 150
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::ux.subview.taxonomy-panel-editor
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: ux.subview.taxonomy-panel-editor
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 151
+- type: relationship-add
+  elementId: ux.view.advocates-view::satisfies::motivation.requirement.advocates-advise-and-people-decide
+  layerName: ux
+  after:
+    source: ux.view.advocates-view
+    target: motivation.requirement.advocates-advise-and-people-decide
+    predicate: satisfies
+    layer: ux
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-03T22:51:20.266Z
+  sequenceNumber: 152
