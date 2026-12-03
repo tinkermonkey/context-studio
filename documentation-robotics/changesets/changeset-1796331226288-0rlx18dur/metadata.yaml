@@ -14,8 +14,8 @@ description: |-
 
   **Done when:** removing a rule-named attribute or allowed value opens the drawer with the rules and fixes, chosen fixes go into the same proposal, an unnamed one removes directly after a confirm; vitest and E2E cover it.
 created: 2026-12-03T20:53:46.303Z
-modified: 2026-12-03T21:11:40.108Z
-status: staged
+modified: 2026-12-03T22:00:31.305Z
+status: committed
 baseSnapshot: v2:sha256:a20c3cf5d10647e8c7beda8bf2e76fada48ef23a6105e149c503f00efbb7e385
 origin:
   kind: plan
