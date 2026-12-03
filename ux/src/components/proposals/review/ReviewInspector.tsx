@@ -684,7 +684,12 @@ export function ReviewInspector({
           <FormCallout variant="warn" icon="alert" data-testid="review-mapping-in-use-callout">
             {operation.mapping_in_use.uses.every((u) => u.fixed_by_seq != null)
               ? "Mapping rules name what this removes; this proposal fixes each of them first."
-              : "Mapping rules name what this removes, so applying it fails until they are fixed. Pick a fix for each rule below: it is added to this proposal, ahead of this change."}
+              : proposalId &&
+                  operation.mapping_in_use.uses.some(
+                    (u) => u.fixed_by_seq == null && u.owner_taxonomy_id === taxonomyId,
+                  )
+                ? "Mapping rules name what this removes, so applying it fails until they are fixed. Pick a fix for each rule below: it is added to this proposal, ahead of this change."
+                : "Mapping rules name what this removes, so applying it fails until they are fixed."}
           </FormCallout>
           <BlockedChangeFixes
             operation={operation}

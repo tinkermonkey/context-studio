@@ -4481,7 +4481,7 @@ selectors:
     description: "Why adding a fix to the proposal was refused"
   - selector: "review-blocked-fix-*"
     component: "src/components/proposals/review/BlockedChangeFixes.tsx"
-    description: "One rule of a blocked change, by index, and its parts: fixed, elsewhere, closed, remove, edit, retarget-N (and -why), narrow_guard, drop_parts, edit_settings"
+    description: "One rule of a blocked change, by index, and its parts: fixed, elsewhere, closed, none, remove, edit, retarget-N (and -why), narrow_guard-N, drop_parts-N, edit_settings-N"
 
   - selector: llm-key-banner
     component: src/components/shell/LlmKeyBanner.tsx

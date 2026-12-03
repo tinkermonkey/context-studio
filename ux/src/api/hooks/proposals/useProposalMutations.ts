@@ -70,10 +70,16 @@ export function useAmendChangeProposal() {
         });
       }
       const proposal = await proposalsService.getProposal(id);
-      const last = Math.max(0, ...proposal.operations.map((o) => o.seq));
-      const add = operations.map((operation, index) => ({
+      // Next seqs come after the proposal's last and after any seq given here
+      let next =
+        Math.max(
+          0,
+          ...proposal.operations.map((o) => o.seq),
+          ...operations.map((o) => o.seq ?? 0),
+        ) + 1;
+      const add = operations.map((operation) => ({
         ...operation,
-        seq: operation.seq ?? last + 1 + index,
+        seq: operation.seq ?? next++,
       }));
       return proposalsService.amendProposal(id, { add });
     },

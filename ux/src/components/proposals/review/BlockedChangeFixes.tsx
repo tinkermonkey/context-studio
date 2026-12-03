@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { Button, FormCallout } from "@tinkermonkey/heimdall-ui";
 import { useMapping, useMappingChoices } from "@/api/hooks/mappings";
 import { useAmendChangeProposal } from "@/api/hooks/proposals";
@@ -44,6 +44,12 @@ const KIND_LABELS: Record<string, string> = {
   edit_settings: "Edit the settings as suggested",
 };
 
+/** A fix's button label: a settings fix says what it names instead, or that it leaves it out. */
+function fixLabel(fix: SuggestedFix, nameOf: (id: string | null | undefined) => string): string {
+  if (fix.kind !== "edit_settings") return KIND_LABELS[fix.kind];
+  return fix.replacement_id ? `Name ${nameOf(fix.replacement_id)} instead` : "Leave it out";
+}
+
 interface UseFixesProps {
   use: MappingUse;
   index: number;
@@ -67,12 +73,14 @@ function UseFixes({
   onEdit,
 }: UseFixesProps) {
   const testId = `review-blocked-fix-${index}`;
+  const ruleId = useId();
   const own = use.owner_taxonomy_id === taxonomyId;
   const fixes = use.suggested_fixes ?? [];
   const retargets = fixes.filter((f) => f.kind === "retarget_rule" && f.in_this_proposal);
+  const others = fixes.filter((f) => f.in_this_proposal && f.kind in KIND_LABELS);
   const { data: choices } = useMappingChoices(
     use.mapping_id,
-    own && !!proposalId && retargets.length > 0,
+    own && !!proposalId && (retargets.length > 0 || others.some((f) => !!f.replacement_id)),
   );
   // A candidate's name: an entity either side offers, or a create of this proposal ("$ref").
   const nameOf = useMemo(() => {
@@ -95,7 +103,6 @@ function UseFixes({
 
   const seq = fixSeq(fixes);
   const removal = fixes.find((f) => f.kind === "delete_rule" && f.in_this_proposal);
-  const others = fixes.filter((f) => f.in_this_proposal && f.kind in KIND_LABELS);
 
   let body;
   if (use.fixed_by_seq != null) {
@@ -111,10 +118,16 @@ function UseFixes({
         proposal there, which lands first. This proposal can&apos;t change it.
       </span>
     );
-  } else if (!proposalId || seq === undefined) {
+  } else if (!proposalId) {
     body = (
       <span className="review-muted" data-testid={`${testId}-closed`}>
         Only an open proposal takes a fix.
+      </span>
+    );
+  } else if (seq === undefined) {
+    body = (
+      <span className="review-muted" data-testid={`${testId}-none`}>
+        No fix to suggest here: change the mapping on its own page, then come back.
       </span>
     );
   } else {
@@ -129,11 +142,16 @@ function UseFixes({
                   size="sm"
                   disabled={busy}
                   onClick={() => onAdd(fix)}
+                  aria-describedby={`${ruleId} ${ruleId}-why-${i}`}
                   data-testid={`${testId}-retarget-${i}`}
                 >
                   Point at {nameOf(fix.replacement_id)}
                 </Button>
-                <span className="review-muted" data-testid={`${testId}-retarget-${i}-why`}>
+                <span
+                  id={`${ruleId}-why-${i}`}
+                  className="review-muted"
+                  data-testid={`${testId}-retarget-${i}-why`}
+                >
                   {[fix.basis ? (BASIS_TEXT[fix.basis] ?? fix.basis) : undefined, effectText(fix)]
                     .filter(Boolean)
                     .join(". ")}
@@ -149,6 +167,7 @@ function UseFixes({
               size="sm"
               disabled={busy}
               onClick={() => onAdd(removal)}
+              aria-describedby={ruleId}
               data-testid={`${testId}-remove`}
             >
               Remove rule
@@ -162,9 +181,10 @@ function UseFixes({
               disabled={busy}
               title={fix.summary}
               onClick={() => onAdd(fix)}
-              data-testid={`${testId}-${fix.kind}`}
+              aria-describedby={ruleId}
+              data-testid={`${testId}-${fix.kind}-${i}`}
             >
-              {KIND_LABELS[fix.kind]}
+              {fixLabel(fix, nameOf)}
             </Button>
           ))}
           <Button
@@ -172,6 +192,7 @@ function UseFixes({
             size="sm"
             disabled={busy}
             onClick={() => onEdit(use, { proposalId, seq })}
+            aria-describedby={ruleId}
             data-testid={`${testId}-edit`}
           >
             {use.rule_id ? "Edit rule" : "Edit settings"}
@@ -183,7 +204,7 @@ function UseFixes({
 
   return (
     <li className="review-blocked-fix" data-testid={testId}>
-      <span className="review-blocked-fix__rule">
+      <span id={ruleId} className="review-blocked-fix__rule">
         {mappingUseText({ ...use, fixed_by_seq: null })}
       </span>
       {body}

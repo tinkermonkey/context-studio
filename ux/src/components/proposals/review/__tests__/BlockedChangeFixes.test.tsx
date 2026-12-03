@@ -285,6 +285,52 @@ describe("BlockedChangeFixes", () => {
     expect(screen.getByTestId("review-blocked-fix-0-remove")).toBeEnabled();
   });
 
+  it("names each settings fix by what it does, and ties every action to its rule", async () => {
+    serve();
+    renderFixes([
+      use({
+        rule_id: null,
+        rule_kind: null,
+        role: "merge_by_name",
+        suggested_fixes: [
+          fix("edit_settings", { replacement_id: "c-actor" }, { target_id: "map-1" }),
+          fix("edit_settings", {}, { target_id: "map-1" }),
+        ],
+      }),
+    ]);
+    await waitFor(() =>
+      expect(screen.getByTestId("review-blocked-fix-0-edit_settings-0")).toHaveTextContent(
+        "Name Actor instead",
+      ),
+    );
+    expect(screen.getByTestId("review-blocked-fix-0-edit_settings-1")).toHaveTextContent(
+      "Leave it out",
+    );
+    expect(screen.getByTestId("review-blocked-fix-0-edit")).toHaveTextContent("Edit settings");
+    // Screen readers hear which rule an action belongs to
+    const rule = screen
+      .getByTestId("review-blocked-fix-0")
+      .querySelector(".review-blocked-fix__rule");
+    expect(screen.getByTestId("review-blocked-fix-0-edit")).toHaveAttribute(
+      "aria-describedby",
+      rule?.id,
+    );
+  });
+
+  it("describes a retarget by its rule and why", async () => {
+    serve();
+    renderFixes([use()]);
+    const button = await screen.findByTestId("review-blocked-fix-0-retarget-0");
+    expect(button).toHaveAccessibleDescription(/element rule.*The parent class/);
+  });
+
+  it("says when an open proposal has no fix to offer", () => {
+    serve();
+    renderFixes([use({ rule_id: null, role: "merge_by_name", suggested_fixes: [] })]);
+    expect(screen.getByTestId("review-blocked-fix-0-none")).toBeInTheDocument();
+    expect(screen.queryByTestId("review-blocked-fix-0-closed")).not.toBeInTheDocument();
+  });
+
   it("shows a fixed use's seq and no actions", () => {
     serve();
     renderFixes([use({ fixed_by_seq: 1, suggested_fixes: [] })]);
