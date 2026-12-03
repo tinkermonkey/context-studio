@@ -203,6 +203,7 @@ def _validation_problems(exc: ProposalValidationError) -> list[dict[str, Any]]:
 
 def _not_stored(problems: list[Any], tool: str = "submit_reflection_plan") -> ToolOutcome:
     """A plan or document that can't be proposed: every problem, nothing stored."""
+    what = "Document" if tool == "submit_proposal_document" else "Plan"
     payload: dict[str, Any] = {
         "stored": False,
         "id": None,
@@ -213,7 +214,7 @@ def _not_stored(problems: list[Any], tool: str = "submit_reflection_plan") -> To
         ),
     }
     content, _ = _capped(payload, "problems", lambda _: "fix these and resend to see the rest")
-    return ToolOutcome(content=content, summary=f"Plan not proposed: {len(problems)} problems")
+    return ToolOutcome(content=content, summary=f"{what} not proposed: {len(problems)} problems")
 
 
 class SubmitProposalDocumentTool(ToolBase):

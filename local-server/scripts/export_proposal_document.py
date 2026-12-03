@@ -24,8 +24,8 @@ from adapters.persistence.sqlite.mapping_repo import SQLiteMappingRepository
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.persistence.sqlite.proposal_repo import SQLiteChangeProposalRepository
 from config import get_config_manager
-from domain.versioning.gold import DecisionFilter, by_operation
 from domain.versioning.proposal_document import ProposalDocumentError, export_document
+from domain.versioning.proposal_service import latest_decisions
 
 
 def main() -> int:
@@ -46,9 +46,7 @@ def main() -> int:
     if proposal is None:
         print(f"No change proposal {args.proposal_id}", file=sys.stderr)
         return 1
-    recorded = by_operation(
-        proposals.list_decisions(DecisionFilter(proposal_id=proposal.id, include_superseded=True))
-    )
+    recorded = latest_decisions(proposals, proposal.id)
     try:
         document = export_document(
             proposal,

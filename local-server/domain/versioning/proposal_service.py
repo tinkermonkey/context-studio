@@ -771,6 +771,15 @@ def _has_field_type(name: str, value: Any) -> bool:
     return True
 
 
+def latest_decisions(
+    proposals: ChangeProposalRepository, proposal_id: str
+) -> dict[str, ProposalDecision]:
+    """A proposal's operations' latest decisions, superseded or not, by operation id."""
+    return by_operation(
+        proposals.list_decisions(DecisionFilter(proposal_id=proposal_id, include_superseded=True))
+    )
+
+
 class ProposalService:
     """Propose, apply, reject and revert change proposals."""
 
@@ -5006,11 +5015,7 @@ class ProposalService:
 
     def decisions_of(self, proposal_id: str) -> dict[str, ProposalDecision]:
         """Operation id -> its latest decision, superseded or not."""
-        return by_operation(
-            self._proposals.list_decisions(
-                DecisionFilter(proposal_id=proposal_id, include_superseded=True)
-            )
-        )
+        return latest_decisions(self._proposals, proposal_id)
 
     def _check_taxonomy(self, filters: DecisionFilter) -> None:
         if filters.taxonomy_id is not None and self._repo.get_taxonomy(filters.taxonomy_id) is None:
