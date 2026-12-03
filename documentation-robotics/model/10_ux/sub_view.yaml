@@ -679,3 +679,22 @@ ux.subview.mapping-apply-failure:
     created_at: 2026-12-03T20:09:53.892Z
     updated_at: 2026-12-03T20:09:53.892Z
     version: 1
+ux.subview.attribute-removals:
+  id: 20a0d1cc-5427-4e84-a32d-01d9a7ea489b
+  path: ux.subview.attribute-removals
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Attribute Removals
+  description: "AttributeRemovals: the attributes of a class or relationship type, each with its type and allowed values, a Remove button and, when it allows two or more values, a remove × per value. Once the mapping-use lookup has answered (a toast until then), a removal of an attribute a mapping rule names opens the Propose delete drawer on it (an attribute delete, or an attribute update with the remaining allowed values); otherwise a confirm dialog, then DELETE or PUT directly."
+  attributes:
+    title: Attributes
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/ontology/AttributeRemovals.tsx
+        symbol: AttributeRemovals
+  metadata:
+    created_at: 2026-12-03T20:54:00.690Z
+    updated_at: 2026-12-03T20:54:00.690Z
+    version: 1

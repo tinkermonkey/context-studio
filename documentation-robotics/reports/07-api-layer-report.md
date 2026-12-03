@@ -18,9 +18,9 @@ REST APIs, operations, endpoints, and API integrations.
 | ------------------------- | ----- |
 | Elements                  | 509   |
 | Intra-Layer Relationships | 391   |
-| Inter-Layer Relationships | 627   |
+| Inter-Layer Relationships | 628   |
 | Inbound Relationships     | 240   |
-| Outbound Relationships    | 387   |
+| Outbound Relationships    | 388   |
 
 **Cross-Layer References**:
 
@@ -633,6 +633,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice` | `api.operation.create-property-definition`                                           | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.create-proposal`                                                      | `product.feature.proposal-queue-and-detail`                                             | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.create-proposal`                                                      | `product.feature.warn-before-proposing-a-delete`                                        | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.create-proposal`                                                      | `product.feature.warn-before-removing-an-attribute-or-allowed-value`                    | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.create-proposal`                                                      | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.create-proposal`                                                      | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.create-relationship`                                                  | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
@@ -1966,6 +1967,7 @@ Propose changes to a taxonomy; every operation starts pending.
 | ----------- | ------------------------------------------------------------------------ | ------------ | --------- |
 | inter-layer | `product.feature.proposal-queue-and-detail`                              | `exposes`    | outbound  |
 | inter-layer | `product.feature.warn-before-proposing-a-delete`                         | `exposes`    | outbound  |
+| inter-layer | `product.feature.warn-before-removing-an-attribute-or-allowed-value`     | `exposes`    | outbound  |
 | inter-layer | `application.applicationservice.proposal-service`                        | `references` | outbound  |
 | inter-layer | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits` | `satisfies`  | outbound  |
 | inter-layer | `testing.testcoveragetarget.anchored-text-edits`                         | `covers`     | inbound   |
@@ -11408,4 +11410,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-03T21:11:12.527Z | Model Version: 0.1.0
+Generated: 2026-12-03T22:00:31.310Z | Model Version: 0.1.0

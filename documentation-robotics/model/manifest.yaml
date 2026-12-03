@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-03T21:11:12.523Z
+updated: 2026-12-03T22:00:31.307Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -47,7 +47,7 @@ layers:
     path: documentation-robotics/model/03_product/
     enabled: true
     elements:
-      feature: 39
+      feature: 40
       milestone: 31
       persona: 2
       softwarecapability: 15
@@ -141,11 +141,11 @@ layers:
     elements:
       actioncomponent: 7
       componentinstance: 3
-      dataconfig: 155
+      dataconfig: 157
       experiencestate: 1
       librarycomponent: 10
       statepattern: 1
-      subview: 37
+      subview: 38
       uxapplication: 1
       uxlibrary: 1
       uxspec: 1
@@ -182,7 +182,7 @@ layers:
       environmentfactor: 1
       inputspacepartition: 1
       outcomecategory: 2
-      testcasesketch: 40
+      testcasesketch: 42
       testcoveragemodel: 2
       testcoveragetarget: 32
 changeset_history:
@@ -356,6 +356,9 @@ changeset_history:
     action: committed
   - name: bundle-previous-identifiers-and-revision
     committed_at: 2026-12-03T21:11:12.520Z
+    action: committed
+  - name: warn-before-attribute-removal
+    committed_at: 2026-12-03T22:00:31.304Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code
