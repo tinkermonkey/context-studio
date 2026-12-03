@@ -372,31 +372,16 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
 
     def _advocates_asked(self, proposal: ChangeProposal, advocate_ids: Any) -> list[Advocate]:
         """The advocates named, or the taxonomy's panel."""
-        if advocate_ids is None:
-            try:
-                panel = self._advocates.get_panel(proposal.taxonomy_id)
-            except EntityNotFoundError as exc:
-                raise PipelineInputError(str(exc)) from exc
-            if not panel:
-                raise PipelineInputError(
-                    "The taxonomy's panel has no advocates; seat some, or name advocate_ids"
-                )
-            return panel
-        if (
+        if advocate_ids is not None and (
             not isinstance(advocate_ids, list)
             or not advocate_ids
             or not all(isinstance(a, str) and a for a in advocate_ids)
         ):
             raise PipelineInputError("advocate_ids must be a list of advocate ids")
-        advocates = []
-        for advocate_id in dict.fromkeys(advocate_ids):
-            advocate = self._advocates.get(advocate_id)
-            if advocate is None:
-                raise PipelineInputError(f"No advocate {advocate_id}")
-            if advocate.retired:
-                raise PipelineInputError(f"Advocate {advocate.name} is retired")
-            advocates.append(advocate)
-        return advocates
+        try:
+            return self._advocates.advocates_to_ask(proposal.taxonomy_id, advocate_ids)
+        except (AdvocacyError, EntityNotFoundError) as exc:
+            raise PipelineInputError(str(exc)) from exc
 
 
 def _is_int(value: Any) -> bool:
