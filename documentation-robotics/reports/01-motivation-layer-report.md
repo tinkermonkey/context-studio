@@ -16,10 +16,10 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 86    |
-| Intra-Layer Relationships | 114   |
-| Inter-Layer Relationships | 275   |
-| Inbound Relationships     | 275   |
+| Elements                  | 88    |
+| Intra-Layer Relationships | 116   |
+| Inter-Layer Relationships | 291   |
+| Inbound Relationships     | 291   |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -51,7 +51,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.goal.agents-ground-on-the-curated-model`                                         | `goal`        | 5             |
 | `motivation.goal.every-decision-becomes-data`                                                | `goal`        | 4             |
 | `motivation.goal.one-review-surface`                                                         | `goal`        | 16            |
-| `motivation.goal.ontology-workbench-for-client-projects`                                     | `goal`        | 13            |
+| `motivation.goal.ontology-workbench-for-client-projects`                                     | `goal`        | 15            |
 | `motivation.goal.packaged-desktop-application`                                               | `goal`        | 5             |
 | `motivation.goal.safe-local-first-workspace`                                                 | `goal`        | 7             |
 | `motivation.goal.trustworthy-extraction-into-datasets`                                       | `goal`        | 8             |
@@ -79,6 +79,8 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule` | `requirement` | 1             |
 | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `requirement` | 1             |
 | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks`                 | `requirement` | 1             |
+| `motivation.requirement.bundle-import-records-its-source-revision`                           | `requirement` | 1             |
+| `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `requirement` | 1             |
 | `motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts`         | `requirement` | 1             |
 | `motivation.requirement.desktop-app-bundles-its-own-runtime`                                 | `requirement` | 1             |
 | `motivation.requirement.desktop-size-and-start-up-budget`                                    | `requirement` | 2             |
@@ -163,6 +165,8 @@ flowchart TB
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.export-bundle`                                                                      | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.export-ontology`                                                                    | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.get-individual-sources`                                                             | `motivation.requirement.extracted-facts-cite-their-source`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
+| `api.operation.satisfies.motivation.requirement`                    | `api.operation.import-bundle`                                                                      | `motivation.requirement.bundle-import-records-its-source-revision`                           | `motivation` | `satisfies`  | many-to-many | medium   |
+| `api.operation.satisfies.motivation.requirement`                    | `api.operation.import-bundle`                                                                      | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.import-bundle`                                                                      | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.list-predicates-by-ids`                                                             | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.list-proposals`                                                                     | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                      | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -194,7 +198,10 @@ flowchart TB
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.spec-changes-for-a-proposal`                                      | `motivation.requirement.one-unexportable-operation-never-blocks-a-dr-spec-export`            | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.approval-policy-service`                                           | `motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule` | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.approval-policy-service`                                           | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.bundle-export-service`                                             | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.bundle-export-service`                                             | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.bundle-import-service`                                             | `motivation.requirement.bundle-import-records-its-source-revision`                           | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.bundle-import-service`                                             | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.bundle-import-service`                                             | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.change-proposal-repository`                                        | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.change-proposal-repository`                                        | `motivation.requirement.the-proposals-list-filters-in-the-query-and-has-a-summary-form`      | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -203,6 +210,7 @@ flowchart TB
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.drift-import-service`                                              | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client`    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.extraction-service`                                                | `motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts`         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.import-run-service`                                                | `motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts`         | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.ontology-service`                                                  | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.ontology-service`                                                  | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.ontology-service`                                                  | `motivation.requirement.relationships-limited-to-allowed-types`                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.pipeline-selection-service`                                        | `motivation.requirement.one-way-to-select-a-pipeline`                                        | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -213,6 +221,8 @@ flowchart TB
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.proposal-service`                                                  | `motivation.requirement.a-proposer-withdraws-its-open-proposal`                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.proposal-service`                                                  | `motivation.requirement.a-review-only-proposal-is-never-auto-applied`                        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.proposal-service`                                                  | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale`          | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.proposal-service`                                                  | `motivation.requirement.bundle-import-records-its-source-revision`                           | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.proposal-service`                                                  | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.proposal-service`                                                  | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.proposal-service`                                                  | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client`    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.proposal-service`                                                  | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -220,6 +230,7 @@ flowchart TB
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.proposal-service`                                                  | `motivation.requirement.reason-codes-for-every-reject`                                       | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.proposal-service`                                                  | `motivation.requirement.reversal-is-decided-like-any-proposal`                               | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.proposal-service`                                                  | `motivation.requirement.reversed-proposal-status`                                            | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.revert-service`                                                    | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.revert-service`                                                    | `motivation.requirement.every-applied-proposal-is-revertible`                                | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.revert-service`                                                    | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`                          | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.source-extraction-service`                                         | `motivation.requirement.extracted-facts-cite-their-source`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -238,6 +249,8 @@ flowchart TB
 | `business.businessservice.delivers.motivation.value`                | `business.businessservice.agent-context-service`                                                   | `motivation.value.knowledge-reusability`                                                     | `motivation` | `delivers`   | many-to-many | medium   |
 | `business.businessservice.realizes.motivation.goal`                 | `business.businessservice.agent-context-service`                                                   | `motivation.goal.agents-ground-on-the-curated-model`                                         | `motivation` | `realizes`   | many-to-many | medium   |
 | `business.businessservice.realizes.motivation.outcome`              | `business.businessservice.client-interchange-service`                                              | `motivation.outcome.client-changes-land-without-hand-edited-specs`                           | `motivation` | `realizes`   | many-to-many | medium   |
+| `business.businessservice.satisfies.motivation.requirement`         | `business.businessservice.client-interchange-service`                                              | `motivation.requirement.bundle-import-records-its-source-revision`                           | `motivation` | `satisfies`  | many-to-many | medium   |
+| `business.businessservice.satisfies.motivation.requirement`         | `business.businessservice.client-interchange-service`                                              | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `business.businessservice.satisfies.motivation.requirement`         | `business.businessservice.client-interchange-service`                                              | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client`    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `business.businessservice.satisfies.motivation.requirement`         | `business.businessservice.client-interchange-service`                                              | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `business.businessservice.realizes.motivation.goal`                 | `business.businessservice.pipeline-benchmarking-service`                                           | `motivation.goal.every-decision-becomes-data`                                                | `motivation` | `realizes`   | many-to-many | medium   |
@@ -265,6 +278,7 @@ flowchart TB
 | `data-model.objectschema.satisfies.motivation.requirement`          | `data-model.objectschema.proposal-link`                                                            | `motivation.requirement.proposals-link-to-each-other-through-one-link-model`                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-model.objectschema.satisfies.motivation.requirement`          | `data-model.objectschema.text-edit`                                                                | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`            | `data-store.collection.approval-policies`                                                          | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
+| `data-store.collection.satisfies.motivation.requirement`            | `data-store.collection.attribute-definitions`                                                      | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`            | `data-store.collection.change-events`                                                              | `motivation.requirement.every-applied-proposal-is-revertible`                                | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`            | `data-store.collection.datasets`                                                                   | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`            | `data-store.collection.entity-sources`                                                             | `motivation.requirement.extracted-facts-cite-their-source`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -273,6 +287,7 @@ flowchart TB
 | `data-store.collection.satisfies.motivation.requirement`            | `data-store.collection.proposal-decisions`                                                         | `motivation.requirement.reason-codes-for-every-reject`                                       | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`            | `data-store.collection.proposal-links`                                                             | `motivation.requirement.proposals-link-to-each-other-through-one-link-model`                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`            | `data-store.collection.proposal-operations`                                                        | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                     | `motivation` | `satisfies`  | many-to-many | medium   |
+| `data-store.collection.satisfies.motivation.requirement`            | `data-store.collection.proposals-table`                                                            | `motivation.requirement.bundle-import-records-its-source-revision`                           | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`            | `data-store.collection.proposals-table`                                                            | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`            | `data-store.collection.proposals-table`                                                            | `motivation.requirement.proposals-record-their-pipeline-and-version`                         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`            | `data-store.collection.proposals-table`                                                            | `motivation.requirement.reversal-is-decided-like-any-proposal`                               | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -293,6 +308,7 @@ flowchart TB
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.configuration-settings`                                                           | `motivation.requirement.secrets-stay-in-the-configuration-file`                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.dataset-selector`                                                                 | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.delivers.motivation.value`                         | `product.feature.export-bundle`                                                                    | `motivation.value.knowledge-reusability`                                                     | `motivation` | `delivers`   | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                  | `product.feature.export-bundle`                                                                    | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.export-bundle`                                                                    | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.delivers.motivation.value`                         | `product.feature.extraction-pre-review`                                                            | `motivation.value.reviewer-time-goes-to-judgment-calls`                                      | `motivation` | `delivers`   | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.extraction-pre-review`                                                            | `motivation.requirement.pre-review-is-adopted-only-by-a-rule-set-in-advance`                 | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -333,6 +349,8 @@ flowchart TB
 | `product.softwarecapability.supports.motivation.goal`               | `product.softwarecapability.agent-access-over-mcp`                                                 | `motivation.goal.agents-ground-on-the-curated-model`                                         | `motivation` | `supports`   | many-to-many | medium   |
 | `product.softwarecapability.supports.motivation.goal`               | `product.softwarecapability.chat-assistant`                                                        | `motivation.goal.agents-ground-on-the-curated-model`                                         | `motivation` | `supports`   | many-to-many | medium   |
 | `product.softwarecapability.supports.motivation.goal`               | `product.softwarecapability.claims-triage`                                                         | `motivation.goal.ontology-workbench-for-client-projects`                                     | `motivation` | `supports`   | many-to-many | medium   |
+| `product.softwarecapability.satisfies.motivation.requirement`       | `product.softwarecapability.client-interchange`                                                    | `motivation.requirement.bundle-import-records-its-source-revision`                           | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.softwarecapability.satisfies.motivation.requirement`       | `product.softwarecapability.client-interchange`                                                    | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.softwarecapability.satisfies.motivation.requirement`       | `product.softwarecapability.client-interchange`                                                    | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client`    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.softwarecapability.satisfies.motivation.requirement`       | `product.softwarecapability.client-interchange`                                                    | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.softwarecapability.supports.motivation.goal`               | `product.softwarecapability.client-interchange`                                                    | `motivation.goal.ontology-workbench-for-client-projects`                                     | `motivation` | `supports`   | many-to-many | medium   |
@@ -917,6 +935,8 @@ Context Studio is the ontology workbench for its client projects (DR, House): cl
 | intra-layer | `motivation.principle.agents-propose-and-people-decide`                   | `influence`       | inbound   |
 | intra-layer | `motivation.principle.clients-drive-proposals`                            | `influence`       | inbound   |
 | intra-layer | `motivation.principle.the-repo-releases-and-context-studio-refines`       | `influence`       | inbound   |
+| intra-layer | `motivation.requirement.bundle-import-records-its-source-revision`        | `realizes`        | inbound   |
+| intra-layer | `motivation.requirement.bundle-renames-re-import-as-updates`              | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics` | `realizes`        | inbound   |
 | intra-layer | `motivation.stakeholder.documentation-robotics-project`                   | `influence`       | inbound   |
 | intra-layer | `motivation.stakeholder.house-project`                                    | `influence`       | inbound   |
@@ -1588,6 +1608,64 @@ Select ▾ (all ready · at threshold · all awaiting) and the bulk bar (Accept 
 | inter-layer | `ux.actioncomponent.bulk-select`                       | `satisfies` | inbound   |
 | inter-layer | `ux.view.proposal-detail-view`                         | `satisfies` | inbound   |
 | intra-layer | `motivation.goal.one-review-surface`                   | `realizes`  | outbound  |
+
+### Bundle Import Records Its Source Revision {#bundle-import-records-its-source-revision}
+
+**ID**: `motivation.requirement.bundle-import-records-its-source-revision`
+
+**Type**: `requirement`
+
+#1893: a bundle may name the source revision it was made from (top-level revision: repo, commit, version); the import proposal, dry runs included, records it as its source revision. Exports carry none.
+
+#### Attributes
+
+| Name            | Value      |
+| --------------- | ---------- |
+| priority        | medium     |
+| requirementType | functional |
+
+#### Relationships
+
+| Type        | Related Element                                          | Predicate   | Direction |
+| ----------- | -------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `api.operation.import-bundle`                            | `satisfies` | inbound   |
+| inter-layer | `application.applicationservice.bundle-import-service`   | `satisfies` | inbound   |
+| inter-layer | `application.applicationservice.proposal-service`        | `satisfies` | inbound   |
+| inter-layer | `business.businessservice.client-interchange-service`    | `satisfies` | inbound   |
+| inter-layer | `data-store.collection.proposals-table`                  | `satisfies` | inbound   |
+| inter-layer | `product.softwarecapability.client-interchange`          | `satisfies` | inbound   |
+| intra-layer | `motivation.goal.ontology-workbench-for-client-projects` | `realizes`  | outbound  |
+
+### Bundle Renames Re-import as Updates {#bundle-renames-re-import-as-updates}
+
+**ID**: `motivation.requirement.bundle-renames-re-import-as-updates`
+
+**Type**: `requirement`
+
+#1893: a bundle v3 class, attribute (class or edge), relationship type or predicate may list its previous_identifiers; planning matches on the current identifier first, then on a previous one in the same scope, and plans an update that sets the new identifier (and a move for a class in another scheme) instead of a delete and a create, so the entity keeps its individuals, attributes, relationships and stored values. A previous identifier that matches more than one entity, or is another entry's current identifier, refuses the bundle. Context Studio stores no previous identifiers, so exports list none.
+
+#### Attributes
+
+| Name            | Value      |
+| --------------- | ---------- |
+| priority        | medium     |
+| requirementType | functional |
+
+#### Relationships
+
+| Type        | Related Element                                          | Predicate   | Direction |
+| ----------- | -------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `api.operation.import-bundle`                            | `satisfies` | inbound   |
+| inter-layer | `application.applicationservice.bundle-export-service`   | `satisfies` | inbound   |
+| inter-layer | `application.applicationservice.bundle-import-service`   | `satisfies` | inbound   |
+| inter-layer | `application.applicationservice.ontology-service`        | `satisfies` | inbound   |
+| inter-layer | `application.applicationservice.proposal-service`        | `satisfies` | inbound   |
+| inter-layer | `application.applicationservice.revert-service`          | `satisfies` | inbound   |
+| inter-layer | `business.businessservice.client-interchange-service`    | `satisfies` | inbound   |
+| inter-layer | `data-store.collection.attribute-definitions`            | `satisfies` | inbound   |
+| inter-layer | `product.feature.export-bundle`                          | `satisfies` | inbound   |
+| inter-layer | `product.softwarecapability.client-interchange`          | `satisfies` | inbound   |
+| intra-layer | `motivation.goal.ontology-workbench-for-client-projects` | `realizes`  | outbound  |
 
 ### Contexts depend on each other only through public contracts {#contexts-depend-on-each-other-only-through-public-contracts}
 
@@ -2620,4 +2698,4 @@ Mechanical changes clear in bulk by threshold, so the reviewer's time goes to th
 
 ---
 
-Generated: 2026-12-03T18:36:24.063Z | Model Version: 0.1.0
+Generated: 2026-12-03T21:07:09.446Z | Model Version: 0.1.0

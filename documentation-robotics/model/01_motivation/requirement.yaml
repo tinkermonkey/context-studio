@@ -720,3 +720,56 @@ motivation.requirement.predicates-carry-inverse-and-owl-characteristics:
     created_at: 2026-12-03T14:55:42.540Z
     updated_at: 2026-12-03T14:55:42.540Z
     version: 1
+motivation.requirement.bundle-renames-re-import-as-updates:
+  id: 4c0c9ef8-a938-4a28-b9e1-454030ed2914
+  path: motivation.requirement.bundle-renames-re-import-as-updates
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Bundle Renames Re-import as Updates
+  description: "#1893: a bundle v3 class, attribute (class or edge), relationship type or predicate may list its previous_identifiers; planning matches on the current identifier first, then on a previous one in the same scope, and plans an update that sets the new identifier (and a move for a class in another scheme) instead of a delete and a create, so the entity keeps its individuals, attributes, relationships and stored values. A previous identifier that matches more than one entity, or is another entry's current identifier, refuses the bundle. Context Studio stores no previous identifiers, so exports list none."
+  attributes:
+    requirementType: functional
+    priority: medium
+  accepted_gaps:
+    - direction: incoming
+      predicate: satisfies
+      other_spec_node_id: application.applicationfunction
+      reason: Bundle planning, renames and revert are modelled as application services (bundle import, ontology, proposal, revert), all wired; no application function models them.
+      decided_by: agent
+      decided_at: 2026-12-03T18:42:42.029Z
+      changeset: changeset-1796323316808-kt0zb1eem
+  metadata:
+    created_at: 2026-12-03T18:42:07.142Z
+    updated_at: 2026-12-03T18:42:07.142Z
+    version: 1
+motivation.requirement.bundle-import-records-its-source-revision:
+  id: 98a75bdf-4484-40dd-9a67-efa0b716060b
+  path: motivation.requirement.bundle-import-records-its-source-revision
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Bundle Import Records Its Source Revision
+  description: "#1893: a bundle may name the source revision it was made from (top-level revision: repo, commit, version); the import proposal, dry runs included, records it as its source revision. Exports carry none."
+  attributes:
+    requirementType: functional
+    priority: medium
+  accepted_gaps:
+    - direction: incoming
+      predicate: satisfies
+      other_spec_node_id: product.feature
+      reason: Bundle import has no product feature of its own (it is the client-interchange capability, wired); the export feature carries no revision.
+      decided_by: agent
+      decided_at: 2026-12-03T18:42:36.952Z
+      changeset: changeset-1796323316808-kt0zb1eem
+    - direction: incoming
+      predicate: satisfies
+      other_spec_node_id: application.applicationfunction
+      reason: Recording the revision is the bundle import and proposal services' job, both wired; no application function models it.
+      decided_by: agent
+      decided_at: 2026-12-03T18:42:42.346Z
+      changeset: changeset-1796323316808-kt0zb1eem
+  metadata:
+    created_at: 2026-12-03T18:42:07.142Z
+    updated_at: 2026-12-03T18:42:07.142Z
+    version: 1
