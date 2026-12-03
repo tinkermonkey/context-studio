@@ -10,7 +10,9 @@ revertible. The taxonomy's approval policy auto-applies what it allows; with
 A bundle that matches the workspace plans nothing, and no proposal is made.
 A bundle whose taxonomy does not exist yet has it created first, directly (a
 proposal is about an existing taxonomy); reverting the proposal leaves that
-empty taxonomy in place.
+empty taxonomy in place. A dry run of such a bundle (#1844) does the same inside
+one transaction that is then rolled back, so the whole import, the new taxonomy
+included, is validated and nothing is written.
 
 A new import supersedes the taxonomy's open proposals from earlier imports of
 the same bundle source (their source_detail is "bundle:<source>"): their
@@ -43,6 +45,7 @@ if TYPE_CHECKING:
     from domain.mapping.ports import MappingRepository
     from domain.ontology.ports import OntologyRepository
     from domain.ontology.services import OntologyService
+    from domain.ports import TransactionScope
     from domain.versioning.proposal_service import ProposalService
 
 # Why a new import rejects what is undecided in an earlier import's open proposal:
@@ -54,6 +57,14 @@ MATCHED_REASON = MATCHED_PREFIX + "{!r} bundle now matches the workspace"
 _PAGE = 200
 
 
+class _RollBackDryRun(Exception):
+    """Carries a dry run's result out of the transaction it rolls back."""
+
+    def __init__(self, result: BundleImportResult) -> None:
+        super().__init__("dry run: roll back")
+        self.result = result
+
+
 @dataclass
 class BundleImportResult:
     """
@@ -62,7 +73,8 @@ class BundleImportResult:
     Attributes:
         plan: The planned operations and per-kind counts
         proposal: The proposal (unstored on a dry run), or None when the plan is
-            empty or a dry run would first create the taxonomy
+            empty, or when a dry run would first create the taxonomy and the
+            service has no transaction scope to validate it in
         dry_run: Whether nothing was stored
         taxonomy_created: Whether the import created the taxonomy (on a dry run:
             would create it)
@@ -83,13 +95,19 @@ class BundleImportService:
         ontology_service: OntologyService,
         ontology_repo: OntologyRepository,
         mappings: MappingRepository | None = None,
+        transaction_scope: TransactionScope | None = None,
     ) -> None:
         """
         Args:
             mappings: Reads the stored mappings, so a bundle's `mappings` are
                 planned against them; without it a bundle that carries some is refused
+            transaction_scope: Joins every repository write the import makes; a
+                dry run of a bundle for a new taxonomy runs the real import in it
+                and rolls it back. Without one, that dry run plans the bundle but
+                cannot validate the proposal (there is no taxonomy to check it against)
         """
         self._mappings = mappings
+        self._scope = transaction_scope
         self._proposals = proposals
         self._ontology = ontology_service
         self._repo = ontology_repo
@@ -128,6 +146,8 @@ class BundleImportService:
             dataset_id = self._dataset_id(bundle, named, create=not dry_run)
             plan = plan_bundle(self._repo, bundle, dataset_id, self._mappings)
             if dry_run:
+                if plan.taxonomy_id is None and self._scope is not None:
+                    return self._dry_run_new_taxonomy(bundle, plan, named, file_name)
                 proposal = None
                 if plan.taxonomy_id is not None and plan.operations:
                     proposal = self._propose(plan, file_name, dataset_id, dry_run=True)
@@ -167,6 +187,40 @@ class BundleImportService:
                         proposal.id, chosen, decided_by=DECIDED_BY_BUNDLE
                     )
             return BundleImportResult(plan, proposal, False, created_taxonomy_id is not None)
+
+    def _dry_run_new_taxonomy(
+        self,
+        bundle: dict[str, Any],
+        planned: BundlePlan,
+        named: str | None,
+        file_name: str | None,
+    ) -> BundleImportResult:
+        """
+        A dry run of a bundle whose taxonomy doesn't exist: create the taxonomy
+        and its dataset, plan and validate the proposal against them, then roll
+        everything back. The result's plan and proposal name the taxonomy id the
+        rolled-back import made, which no longer exists.
+        """
+        assert self._scope is not None
+        try:
+            with self._scope.atomic():
+                spec = planned.taxonomy
+                self._ontology.create_taxonomy(
+                    title=spec["title"],
+                    description=spec.get("description"),
+                    identifier=spec["identifier"],
+                    vision=spec.get("vision"),
+                )
+                dataset_id = self._dataset_id(bundle, named, create=True)
+                plan = plan_bundle(self._repo, bundle, dataset_id, self._mappings)
+                proposal = (
+                    self._propose(plan, file_name, dataset_id, dry_run=True)
+                    if plan.operations
+                    else None
+                )
+                raise _RollBackDryRun(BundleImportResult(plan, proposal, True, True))
+        except _RollBackDryRun as done:
+            return done.result
 
     def _dataset_id(self, bundle: dict[str, Any], named: str | None, create: bool) -> str | None:
         """
