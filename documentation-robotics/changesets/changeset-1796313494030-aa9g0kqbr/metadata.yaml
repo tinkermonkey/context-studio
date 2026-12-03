@@ -1,0 +1,19 @@
+id: changeset-1796313494030-aa9g0kqbr
+name: verdict-form-configured-categories-as-built
+description: "As-built record of #1919 (verdict form offers the triage run's configured categories), verifying the plan verdict-form-configured-categories."
+created: 2026-12-03T15:58:14.040Z
+modified: 2026-12-03T15:59:38.681Z
+status: staged
+baseSnapshot: v2:sha256:76996646632e34468737e741ca14126b32d00982736008725d4ff9a3bf389f15
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796312972658-wdxq7i438
+scope:
+  since: origin/main
+  codeCommit: a9c2da00edb204f18128ec25987dcc659da35993
+stats:
+  additions: 7
+  modifications: 0
+  deletions: 0
+lastSequence: 6

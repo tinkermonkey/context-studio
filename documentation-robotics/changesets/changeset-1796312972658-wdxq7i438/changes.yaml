@@ -30,6 +30,11 @@
       created_at: 2026-12-03T15:49:42.225Z
       updated_at: 2026-12-03T15:49:42.225Z
       version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/schemas/claims.py
+          symbol: ClaimCategoriesResponse
   timestamp: 2026-12-03T15:49:42.235Z
   sequenceNumber: 2
 - type: add
@@ -50,6 +55,11 @@
       created_at: 2026-12-03T15:49:42.225Z
       updated_at: 2026-12-03T15:49:42.225Z
       version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/claims/useClaims.ts
+          symbol: useClaimCategories
   timestamp: 2026-12-03T15:49:42.235Z
   sequenceNumber: 3
 - type: relationship-add
@@ -107,6 +117,11 @@
       created_at: 2026-12-03T15:49:48.517Z
       updated_at: 2026-12-03T15:49:48.517Z
       version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/claims_routes.py
+          symbol: get_claim_categories
   timestamp: 2026-12-03T15:49:48.535Z
   sequenceNumber: 10
 - type: relationship-add
@@ -149,6 +164,11 @@
       created_at: 2026-12-03T15:50:05.704Z
       updated_at: 2026-12-03T15:50:05.704Z
       version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/claim_triage/categories.py
+          symbol: ClaimTriageCategories
   timestamp: 2026-12-03T15:50:05.710Z
   sequenceNumber: 18
 - type: relationship-add
@@ -219,18 +239,6 @@
     category: structural
   timestamp: 2026-12-03T15:50:09.866Z
   sequenceNumber: 24
-- type: relationship-add
-  elementId: application.applicationservice.claim-triage-categories::serves::ux.subview.claim-inspector
-  layerName: application
-  after:
-    source: application.applicationservice.claim-triage-categories
-    target: ux.subview.claim-inspector
-    predicate: serves
-    layer: application
-    targetLayer: ux
-    category: structural
-  timestamp: 2026-12-03T15:50:09.866Z
-  sequenceNumber: 25
 - type: relationship-add
   elementId: testing.testcoveragetarget.domain-unit-tests::covers::application.applicationservice.claim-triage-categories
   layerName: testing
