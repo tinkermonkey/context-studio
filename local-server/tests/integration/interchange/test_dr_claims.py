@@ -17,6 +17,7 @@ from adapters.persistence.sqlite.claim_repo import SQLiteClaimRepository
 from adapters.persistence.sqlite.connection import create_local_db_engine, create_session_factory
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
+from domain.interchange.claims_file import import_claims_file, read_claims_file
 from domain.versioning.claims import ClaimFilter, ClaimService, ClaimVerdict, Validity
 from scripts.dr_ontology_loader import import_dr_ontology
 from scripts.import_dr_model import build_import_service
@@ -107,6 +108,30 @@ def test_importing_again_replaces_rather_than_adds(workspace):
     after = by_key(service, taxonomy_id, "node:security.accesscondition#1")
     assert after.id == before.id
     assert after.verdict == before.verdict
+
+
+def test_the_claims_file_fixture_is_this_import_in_the_claims_format(workspace):
+    """
+    The committed claims-file fixture (#1895) is DR's claims and gold converted
+    into the context-studio-claims format: importing it stores the same claims.
+    """
+    repo, service, taxonomy_id, _ = workspace
+    dr_import = {c.key: c for c in service.list_claims(ClaimFilter(taxonomy_id=taxonomy_id))}
+    claims_file = read_claims_file(read_jsonl(FIXTURES / "claims.context-studio-claims.jsonl.xz"))
+
+    import_claims_file(service, repo, claims_file)
+
+    for line in claims_file.claims:
+        claim = by_key(service, taxonomy_id, line.key)
+        before = dr_import[line.key]
+        assert (claim.id, claim.text, claim.subject_id) == (
+            before.id,
+            before.text,
+            before.subject_id,
+        )
+        assert claim.affected_ids == before.affected_ids, line.key
+        assert len(claim.unresolved_refs) == len(before.unresolved_refs), line.key
+        assert (claim.verdict is None) == (before.verdict is None), line.key
 
 
 def test_without_the_dr_spec_the_import_is_refused(tmp_path):

@@ -5,8 +5,7 @@ security.threat.sql-injection:
   type: threat
   layer_id: security
   name: SQL Injection
-  description: "Threat: SQL injection attacks against the SQLite databases
-    (local.db, operations.db) via unsanitized API inputs"
+  description: "Threat: SQL injection attacks against the SQLite databases (local.db, operations.db) via unsanitized API inputs"
   attributes:
     threatens: data-store
     likelihood: moderate
@@ -28,10 +27,7 @@ security.threat.information-disclosure-via-error-messages:
   type: threat
   layer_id: security
   name: Information Disclosure via Error Messages
-  description: "Internal details or secret values leaking through error responses.
-    There is no global exception handler: routes map domain exceptions to HTTP
-    codes, unhandled errors fall back to FastAPI's plain 500, and configuration
-    models that may hold credentials hide input values in validation errors."
+  description: "Internal details or secret values leaking through error responses. There is no global exception handler: routes map domain exceptions to HTTP codes, unhandled errors fall back to FastAPI's plain 500, and configuration models that may hold credentials hide input values in validation errors."
   attributes:
     threatens: api
     likelihood: low
@@ -53,8 +49,7 @@ security.threat.cross-site-request-and-dns-rebinding-against-the-local-api:
   type: threat
   layer_id: security
   name: Cross-Site Request and DNS Rebinding against the Local API
-  description: A web page open in the user's browser drives the unauthenticated
-    local API, directly or through DNS rebinding.
+  description: A web page open in the user's browser drives the unauthenticated local API, directly or through DNS rebinding.
   attributes:
     threatens: api
     likelihood: moderate
@@ -76,10 +71,7 @@ security.threat.lan-exposure-via-the-vite-dev-server:
   type: threat
   layer_id: security
   name: LAN Exposure via the Vite Dev Server
-  description: "Mitigated (#1655). The dev server used to listen on all interfaces
-    (server.host: true) and proxy /api, so another machine on the network could
-    read and change the workspace. It now binds to loopback only; LAN access
-    would need an explicit edit of vite.config.ts or a --host flag."
+  description: "Mitigated (#1655). The dev server used to listen on all interfaces (server.host: true) and proxy /api, so another machine on the network could read and change the workspace. It now binds to loopback only; LAN access would need an explicit edit of vite.config.ts or a --host flag."
   attributes:
     threatens: api
     likelihood: moderate
@@ -90,16 +82,6 @@ security.threat.lan-exposure-via-the-vite-dev-server:
     provenance: manual
     locations:
       - file: README.md
-  accepted_gaps:
-    - direction: incoming
-      predicate: mitigates
-      other_spec_node_id: security.countermeasure
-      reason: "Unmitigated today; the fix is tracked as requirement
-        dev-server-not-reachable-from-the-lan and GitHub issue #1655. Add the
-        countermeasure when that lands."
-      decided_by: agent
-      decided_at: 2026-11-19T16:36:27.928Z
-      changeset: changeset-1795099306929-dmd727eav
   metadata:
     created_at: 2026-11-19T16:18:36.733Z
     updated_at: 2026-11-19T16:18:36.733Z
@@ -111,11 +93,7 @@ security.threat.server-side-request-forgery-via-url-sources:
   type: threat
   layer_id: security
   name: Server-Side Request Forgery via URL Sources
-  description: Mitigated (#1656). Adding a URL source used to fetch any http(s)
-    URL and follow redirects with no address check, so the server could be made
-    to reach loopback, private and link-local services. The fetcher now vets the
-    resolved address at connect time and on every redirect hop;
-    sources.allow_private_urls is the explicit opt-out.
+  description: Mitigated (#1656). Adding a URL source used to fetch any http(s) URL and follow redirects with no address check, so the server could be made to reach loopback, private and link-local services. The fetcher now vets the resolved address at connect time and on every redirect hop; sources.allow_private_urls is the explicit opt-out.
   attributes:
     threatens: api
     likelihood: low
@@ -127,20 +105,10 @@ security.threat.server-side-request-forgery-via-url-sources:
     locations:
       - file: local-server/adapters/sources/fetcher.py
   accepted_gaps:
-    - direction: incoming
-      predicate: mitigates
-      other_spec_node_id: security.countermeasure
-      reason: "Unmitigated today (check_url checks the scheme only); the fix is
-        tracked as requirement url-sources-refuse-private-network-addresses and
-        GitHub issue #1656."
-      decided_by: agent
-      decided_at: 2026-11-19T16:36:30.945Z
-      changeset: changeset-1795099306929-dmd727eav
     - direction: outgoing
       predicate: influence
       other_spec_node_id: security.dataclassification
-      reason: SSRF reaches services on the private network, not a workspace data
-        classification; its impact is on whatever internal service answers.
+      reason: SSRF reaches services on the private network, not a workspace data classification; its impact is on whatever internal service answers.
       decided_by: agent
       decided_at: 2026-11-19T16:36:34.016Z
       changeset: changeset-1795099306929-dmd727eav
@@ -155,8 +123,7 @@ security.threat.arbitrary-file-read-via-mcp-sources:
   type: threat
   layer_id: security
   name: Arbitrary File Read via MCP Sources
-  description: An agent asks to add a local path outside the intended folders as a
-    source and reads it back.
+  description: An agent asks to add a local path outside the intended folders as a source and reads it back.
   attributes:
     threatens: file
     likelihood: moderate
@@ -178,8 +145,7 @@ security.threat.prompt-injection-via-sources-or-client-plans:
   type: threat
   layer_id: security
   name: Prompt Injection via Sources or Client Plans
-  description: Document text or a client plan steers an LLM pipeline or the chat
-    into proposing harmful changes.
+  description: Document text or a client plan steers an LLM pipeline or the chat into proposing harmful changes.
   attributes:
     threatens: business-process
     likelihood: moderate
@@ -201,8 +167,7 @@ security.threat.workspace-data-sent-to-llm-providers:
   type: threat
   layer_id: security
   name: Workspace Data Sent to LLM Providers
-  description: Source text, ontology content and chat go to Anthropic, OpenAI,
-    OpenRouter or Cloudflare during extraction, chat, refinement and triage.
+  description: Source text, ontology content and chat go to Anthropic, OpenAI, OpenRouter or Cloudflare during extraction, chat, refinement and triage.
   attributes:
     threatens: data
     likelihood: high
@@ -217,9 +182,7 @@ security.threat.workspace-data-sent-to-llm-providers:
     - direction: incoming
       predicate: mitigates
       other_spec_node_id: security.countermeasure
-      reason: Inherent to using external LLM providers (constraint
-        external-llm-provider-required); no technical countermeasure exists. The
-        owner chooses the provider in config.json.
+      reason: Inherent to using external LLM providers (constraint external-llm-provider-required); no technical countermeasure exists. The owner chooses the provider in config.json.
       decided_by: agent
       decided_at: 2026-11-19T16:36:37.056Z
       changeset: changeset-1795099306929-dmd727eav
@@ -234,8 +197,7 @@ security.threat.unauthorized-mcp-access:
   type: threat
   layer_id: security
   name: Unauthorized MCP Access
-  description: A local or remote process without the token calls MCP tools to read
-    the model or submit proposals.
+  description: A local or remote process without the token calls MCP tools to read the model or submit proposals.
   attributes:
     threatens: api
     likelihood: moderate

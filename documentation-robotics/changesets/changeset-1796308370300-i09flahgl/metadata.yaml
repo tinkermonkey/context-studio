@@ -1,0 +1,164 @@
+id: changeset-1796308370300-i09flahgl
+name: claims-file-format
+description: |-
+  Claims reach Context Studio through a client-neutral file format, and claim triage's categories come from the pipeline configuration instead of DR's list (#1895, PR #1917, milestone *Context Studio holds nothing DR-specific*).
+
+  **The format.** `context-studio-claims`, JSONL, version 1 (documented in `documentation/features/backend/claims-file-format.md`). Line 1 is a header `{format, version, taxonomy, source}` (taxonomy by identifier). Every other line is one claim `{key, note_ref, note_source, text, note_text?, subject?, affected?: [entity names], category_hint?, proposed_change?, verdict?: {validity, adjudicated_by, category?, severity?, fix_scope?, rationale?}}`. Entities are named by Context Studio identifier (taxonomy, scheme, class or relationship type, or `<class identifier>.<attribute identifier>`; an id is accepted too). A name that resolves to nothing is kept on the claim as an unresolved ref.
+
+  **Built:**
+  - `business.contract.claims-file-v1-contract`; the line shapes `data-model.objectschema.claims-file-header` (`ClaimsHeader`) and `data-model.objectschema.claims-file-claim` (`ClaimLine`).
+  - `application.applicationcomponent.claims-file-importer`: `local-server/domain/interchange/claims_file.py` (`read_claims_file`, `import_claims_file`). Required fields are read stripped; claims are submitted by key, so a re-import replaces; a line's verdict is recorded unless another adjudicator's verdict is on the claim, and a verdict already recorded as stated is left alone. `local-server/scripts/import_claims.py` runs it and names the line of a JSON error.
+  - `application.applicationfunction.claim-ref-resolution`: `EntityRefResolver`, moved from `domain/pipelines/notes_to_claims/context.py` to `domain/versioning/claim_refs.py`, shared by notes-to-claims and the importer.
+  - `application.applicationprocess.claim-triage-pipeline` and `application.applicationprocess.notes-to-claims-pipeline`: default configurations carry the neutral `DEFAULT_CATEGORIES`; `DR_CATEGORIES` is gone; categories come from the run's configuration. `scripts/bench_triage.py --categories` takes a vocabulary, and uses DR's (`tests/integration/fixtures/dr_triage/categories.json`) for the `dr_spec` taxonomy.
+  - `ux.subview.claim-inspector`: the verdict form offers the categories the claim's triage weighed (its run's vocabulary), else the default set, plus any category already in play (`categoryOptions` in `claimModel.ts`).
+  - `product.feature.import-claims-file`, scheduled for `product.milestone.context-studio-holds-nothing-dr-specific`.
+  - Fixture: today's DR claims converted to the format (`tests/integration/fixtures/.../claims.context-studio-claims.jsonl.xz`), with integration and unit tests (`interchange-integration-tests`, `domain-unit-tests` cover the importer and resolver).
+  - Model gaps closed while verifying: notes-to-claims accesses `claim-entity` and `proposal-decision-entity` (it builds Claims and reads decisions).
+
+  **Out of scope:** removing the DR claims importer (#1914); `application.applicationcomponent.dr-claims-importer` stays until then.
+
+  **Done when:** DR's claims (DR#1608) import through this format with no DR code in the path; no `DR_CATEGORIES` remains in local-server or ux.
+created: 2026-12-03T14:32:50.310Z
+modified: 2026-12-03T14:55:44.452Z
+status: committed
+baseSnapshot: v2:sha256:66546e7fb351d8f9a0295a410c357846e8724ef4459857f085c9178d84dfcbd4
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 26
+  modifications: 4
+  deletions: 0
+lastSequence: 34
+unstaged:
+  - sequence: 2
+    removedAt: 26
+    change:
+      type: add
+      elementId: data-model.objectschema.claims-file-claim
+      layerName: data-model
+      after:
+        id: a70329c8-5db4-4a7d-99e4-066e3361c91b
+        path: data-model.objectschema.claims-file-claim
+        spec_node_id: data-model.objectschema
+        type: objectschema
+        layer_id: data-model
+        name: Claims File Claim
+        description: "One claim line of a context-studio-claims file: key, the note it came from, its text, the entities it affects by Context Studio identifier, an optional category hint and proposed change, and an optional verdict."
+        attributes:
+          type: object
+          properties:
+            key:
+              type: string
+            note_ref:
+              type: string
+            note_source:
+              type: string
+            note_text:
+              type: string
+            text:
+              type: string
+            subject:
+              type: string
+            affected:
+              type: array
+              items:
+                type: string
+              description: "Entity names: class, scheme, taxonomy or relationship type identifier, or <class identifier>.<attribute identifier>"
+            category_hint:
+              type: string
+            proposed_change:
+              type: string
+            verdict:
+              type: object
+              properties:
+                validity:
+                  type: string
+                category:
+                  type: string
+                severity:
+                  type: string
+                fix_scope:
+                  type: string
+                rationale:
+                  type: string
+                adjudicated_by:
+                  type: string
+              required:
+                - validity
+                - adjudicated_by
+          required:
+            - key
+            - note_ref
+            - note_source
+            - text
+            - affected
+        metadata:
+          created_at: 2026-12-03T14:33:07.339Z
+          updated_at: 2026-12-03T14:33:07.339Z
+          version: 1
+        source_reference:
+          provenance: manual
+          locations:
+            - file: local-server/domain/interchange/claims_file.py
+              symbol: ClaimLine
+      timestamp: 2026-12-03T14:33:07.352Z
+    rewritten: true
+  - sequence: 3
+    removedAt: 27
+    change:
+      type: add
+      elementId: application.applicationcomponent.claims-file-importer
+      layerName: application
+      after:
+        id: 06c9d94a-e7cd-4a4c-8c2a-e5be1abfe836
+        path: application.applicationcomponent.claims-file-importer
+        spec_node_id: application.applicationcomponent
+        type: applicationcomponent
+        layer_id: application
+        name: Claims File Importer
+        description: Reads a context-studio-claims file and imports its claims into the taxonomy it names through ClaimService (submit by key; verdicts recorded when present), resolving entity names with claim ref resolution. domain/interchange/claims_file.py; scripts/import_claims.py runs it from the command line.
+        attributes:
+          type: internal
+        metadata:
+          created_at: 2026-12-03T14:33:07.339Z
+          updated_at: 2026-12-03T14:33:07.339Z
+          version: 1
+        source_reference:
+          provenance: manual
+          locations:
+            - file: local-server/domain/interchange/claims_file.py
+              symbol: import_claims_file
+            - file: local-server/domain/interchange/claims_file.py
+              symbol: read_claims_file
+            - file: local-server/scripts/import_claims.py
+              symbol: main
+      timestamp: 2026-12-03T14:33:07.352Z
+    rewritten: true
+  - sequence: 17
+    removedAt: 34
+    change:
+      type: relationship-add
+      elementId: application.applicationfunction.claim-ref-resolution::realizes::application.applicationservice.claim-service
+      layerName: application
+      after:
+        source: application.applicationfunction.claim-ref-resolution
+        target: application.applicationservice.claim-service
+        predicate: realizes
+        layer: application
+        category: structural
+      timestamp: 2026-12-03T14:33:07.352Z
+  - sequence: 25
+    removedAt: 34
+    change:
+      type: relationship-add
+      elementId: application.applicationfunction.claim-ref-resolution::accesses::data-model.objectschema.claims-file-claim
+      layerName: application
+      after:
+        source: application.applicationfunction.claim-ref-resolution
+        target: data-model.objectschema.claims-file-claim
+        predicate: accesses
+        layer: application
+        targetLayer: data-model
+        category: structural
+      timestamp: 2026-12-03T14:33:28.810Z

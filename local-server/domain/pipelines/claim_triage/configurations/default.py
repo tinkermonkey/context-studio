@@ -2,44 +2,30 @@
 Default configuration for the claim triage pipeline.
 
 The decision model is the configured default instance (decision_model None).
-The categories are DR's triage vocabulary (cli/scripts/spec-enrich/lib/
-triage-types.ts CATEGORIES); a configuration for another taxonomy can list
-its own.
+The categories are the run's configuration: a client with its own triage
+vocabulary passes it as `categories` (category -> when it applies). The
+default set below names kinds of problem any taxonomy can have, and nothing
+specific to one client.
 """
 
-DR_CATEGORIES = {
-    "attribute_typing": (
-        "An attribute's type, required-ness or value format is wrong or inconsistent with how"
-        " siblings or the standard treat it"
+DEFAULT_CATEGORIES = {
+    "definition": (
+        "A definition is unclear or wrong, or contradicts the entity's attributes or"
+        " relationships"
     ),
-    "attribute_naming": (
-        "An attribute's name is misleading, collides with another concept, or differs from"
-        " siblings for no reason"
+    "attribute": (
+        "An attribute's name, type, required-ness or allowed values are wrong or inconsistent"
+        " with its siblings"
     ),
-    "enum_gap": "An enum lacks values that real systems need, or mixes values from different axes",
-    "missing_attribute": (
-        "The type cannot capture something essential about its instances because an attribute"
-        " is absent"
+    "missing_attribute": "Instances cannot be described because an attribute is absent",
+    "overlap": (
+        "Two classes or relationship types cover the same things and need a boundary or"
+        " precedence rule"
     ),
-    "type_overlap": (
-        "Two element types (in this or another layer) cover the same things and need a boundary"
-        " or precedence rule"
+    "relationship": (
+        "A relationship type points the wrong way, repeats another, or its meaning does not fit"
     ),
-    "definition_conflict": (
-        "The type's definition contradicts its attributes, its relationships, or its layer's"
-        " intent"
-    ),
-    "relationship_redundant": (
-        "Two relationship types between the same pair express the same meaning"
-    ),
-    "relationship_direction": (
-        "A relationship points the wrong way or uses a predicate whose semantics do not fit"
-    ),
-    "relationship_missing": "A relationship that real models need does not exist in the catalog",
-    "classifier_concern": (
-        "The concern is about whether a classifier can recognise instances from code, not about"
-        " the spec's correctness"
-    ),
+    "missing_relationship": "A relationship that real data needs does not exist",
     "other": "None of the above",
 }
 
@@ -50,5 +36,5 @@ def get_default_config() -> dict:
         "description": "Triage questions per claim, answered by the default decision model",
         "decision_model": None,
         "context_policy": "summary",
-        "categories": dict(DR_CATEGORIES),
+        "categories": dict(DEFAULT_CATEGORIES),
     }

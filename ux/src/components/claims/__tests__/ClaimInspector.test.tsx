@@ -148,7 +148,7 @@ describe("ClaimVerdictForm", () => {
 
     await user.click(screen.getByRole("button", { name: "Validity" }));
     await user.click(screen.getByRole("option", { name: "real defect" }));
-    // The triage's category is offered among DR's categories.
+    // The triage's category is offered among the categories its run weighed.
     await user.click(screen.getByRole("button", { name: "Category" }));
     await user.click(screen.getByRole("option", { name: "attribute_typing" }));
     await user.click(screen.getByRole("button", { name: "Severity" }));
