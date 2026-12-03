@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-03T14:55:46.964Z
+# Last updated: 2026-12-03T14:58:18.941Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -18688,6 +18688,11 @@
   predicate: exposes
   layer: api
   targetLayer: product
+  category: structural
+- source: application.applicationservice.bundle-import-service
+  target: application.applicationservice.transaction-scope
+  predicate: depends-on
+  layer: application
   category: structural
 - source: motivation.requirement.predicates-carry-inverse-and-owl-characteristics
   target: motivation.goal.ontology-workbench-for-client-projects

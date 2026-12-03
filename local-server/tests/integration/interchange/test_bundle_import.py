@@ -18,6 +18,7 @@ import copy
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 
 from adapters.persistence.sqlite.change_repo import SQLiteChangeRepository
@@ -26,6 +27,7 @@ from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.persistence.sqlite.proposal_repo import SQLiteChangeProposalRepository
 from adapters.web.bundle_routes import router
 from domain.interchange.bundle import BundleExporter
+from domain.versioning.exceptions import ProposalValidationError
 from domain.versioning.proposals import (
     ChangeScope,
     OperationKind,
@@ -164,6 +166,68 @@ def test_dry_run_stores_nothing(importer, repo, session_factory):
     )
 
 
+def _row_counts(session_factory):
+    """Rows in every table of the workspace database."""
+    with session_factory() as session:
+        names = [
+            row[0]
+            for row in session.execute(text("SELECT name FROM sqlite_master WHERE type='table'"))
+        ]
+        return {n: session.execute(text(f'SELECT COUNT(*) FROM "{n}"')).scalar() for n in names}
+
+
+def test_dry_run_of_a_new_taxonomy_validates_the_whole_import_and_writes_nothing(
+    importer, repo, session_factory
+):
+    """#1844: the proposal is checked against the taxonomy the import would create."""
+    before = _row_counts(session_factory)
+
+    result = importer.import_bundle(house_with_kits(), dry_run=True, file_name="house.json")
+
+    assert result.dry_run and result.taxonomy_created
+    proposal = result.proposal
+    assert proposal is not None
+    assert len(proposal.operations) == len(result.plan.operations) > 100
+    assert {o.status for o in proposal.operations} == {OperationStatus.PENDING}
+    assert {o.scope for o in proposal.operations} == {ChangeScope.ADDITIVE}
+    assert _row_counts(session_factory) == before
+    assert repo.get_by_identifier("house") is None
+
+    # The real import still creates the taxonomy and proposes the same operations.
+    applied = importer.import_bundle(house_with_kits(), apply=True)
+    assert applied.taxonomy_created
+    assert len(applied.proposal.operations) == len(proposal.operations)
+
+
+def test_dry_run_of_a_new_taxonomy_reports_what_the_import_would_refuse(
+    importer, repo, session_factory
+):
+    """#1844: a bundle the real import refuses fails its dry run the same way."""
+    house = house_with_kits()
+    house["taxonomy"]["title"] = "T" * 600  # the proposal's title is then too long
+    before = _row_counts(session_factory)
+
+    with pytest.raises(ProposalValidationError, match="too_long") as dry:
+        importer.import_bundle(house, dry_run=True)
+    assert _row_counts(session_factory) == before
+
+    with pytest.raises(ProposalValidationError, match="too_long") as real:
+        importer.import_bundle(house)
+    assert [e.code for e in dry.value.errors] == [e.code for e in real.value.errors]
+    assert repo.get_by_identifier("house") is None
+
+
+def test_dry_run_of_a_new_taxonomy_with_a_dataset_creates_none(importer, repo, session_factory):
+    house = house_with_kits()
+    house["dataset"] = {"identifier": "starter", "title": "Starter"}
+    before = _row_counts(session_factory)
+
+    result = importer.import_bundle(house, dry_run=True)
+
+    assert result.proposal is not None and result.proposal.dataset_id is not None
+    assert _row_counts(session_factory) == before
+
+
 # ------------------------------------------------------------------- route
 
 
@@ -182,8 +246,9 @@ def test_route_dry_run_then_apply_then_nothing_to_do(client, repo):
     dry = client.post("/api/v1/interchange/bundles", params={"dry_run": True}, json=house)
     assert dry.status_code == 200, dry.text
     body = dry.json()
-    assert body["dry_run"] and body["taxonomy_created"] and body["proposal"] is None
+    assert body["dry_run"] and body["taxonomy_created"]
     assert body["operation_count"] > 100
+    assert len(body["proposal"]["operations"]) == body["operation_count"]
     assert repo.get_by_identifier("house") is None
 
     applied = client.post(

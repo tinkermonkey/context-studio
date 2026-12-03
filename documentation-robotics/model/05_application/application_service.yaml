@@ -233,7 +233,7 @@ application.applicationservice.bundle-import-service:
   type: applicationservice
   layer_id: application
   name: Bundle Import Service
-  description: Plans a Context Studio bundle (v3, with its mappings; v0 to v2 still import) against the workspace and proposes it as one change proposal; a re-import proposes only what changed. A predicate entry's inverse and OWL characteristics are set only when the entry carries them.
+  description: Plans a Context Studio bundle (v3, with its mappings; v0 to v2 still import) against the workspace and proposes it as one change proposal; a re-import proposes only what changed. A predicate entry's inverse and OWL characteristics are set only when the entry carries them. A dry run validates the whole import, a new taxonomy included, and writes nothing.
   attributes:
     serviceType: synchronous
   source_reference:
