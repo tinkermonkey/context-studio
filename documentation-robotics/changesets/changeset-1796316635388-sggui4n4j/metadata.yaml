@@ -2,8 +2,8 @@ id: changeset-1796316635388-sggui4n4j
 name: extract-b670f92..5a18100
 description: "As-built record of #1874: propose rule changes from the mapping page"
 created: 2026-12-03T16:50:35.397Z
-modified: 2026-12-03T16:52:10.987Z
-status: staged
+modified: 2026-12-03T17:02:50.400Z
+status: recorded
 baseSnapshot: v2:sha256:3b703d9c14d25ef222b8daaa97257fdc54fb0cf643d828ad7ac72db4f9c47d4f
 origin:
   kind: extract

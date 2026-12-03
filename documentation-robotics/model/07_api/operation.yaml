@@ -4097,7 +4097,7 @@ api.operation.check-mapping:
   type: operation
   layer_id: api
   name: Check Mapping
-  description: GET /api/mappings/{mapping_id}/check — report broken references, disallowed guard values and unreachable element rules of a mapping
+  description: GET /api/mappings/{mapping_id}/check — report broken references, disallowed guard values and unreachable element rules of a mapping, each reference problem with its suggested fixes
   attributes:
     operationId: check_mapping_api_mappings__mapping_id__check_get
     summary: Check Mapping
@@ -4204,4 +4204,27 @@ api.operation.get-mapping:
   metadata:
     created_at: 2026-12-03T14:53:44.170Z
     updated_at: 2026-12-03T14:53:44.170Z
+    version: 1
+api.operation.get-mapping-choices:
+  id: 0bfcd854-edf7-4ca3-99e8-11ac5ded2014
+  path: api.operation.get-mapping-choices
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Get Mapping Choices
+  description: GET /api/mappings/{mapping_id}/choices — the classes, predicates, relationship types and attributes of the mapping's source and target taxonomies, for a rule editor's pickers.
+  attributes:
+    operationId: get_mapping_choices_api_mappings__mapping_id__choices_get
+    summary: Get Mapping Choices
+    tags: mappings
+    http_method: GET
+    http_path: /api/mappings/{mapping_id}/choices
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/mapping_routes.py
+        symbol: get_mapping_choices
+  metadata:
+    created_at: 2026-12-03T16:30:02.962Z
+    updated_at: 2026-12-03T16:30:02.962Z
     version: 1

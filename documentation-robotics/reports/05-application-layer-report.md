@@ -16,11 +16,11 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 213   |
-| Intra-Layer Relationships | 467   |
-| Inter-Layer Relationships | 501   |
-| Inbound Relationships     | 263   |
-| Outbound Relationships    | 238   |
+| Elements                  | 214   |
+| Intra-Layer Relationships | 468   |
+| Inter-Layer Relationships | 505   |
+| Inbound Relationships     | 266   |
+| Outbound Relationships    | 239   |
 
 **Cross-Layer References**:
 
@@ -131,10 +131,11 @@ Application components, services, and interactions.
 | `application.applicationfunction.individual-extraction-apply`               | `applicationfunction`      | 3             |
 | `application.applicationfunction.individual-pre-review`                     | `applicationfunction`      | 7             |
 | `application.applicationfunction.llm-provider-routing`                      | `applicationfunction`      | 1             |
-| `application.applicationfunction.mapping-check`                             | `applicationfunction`      | 1             |
+| `application.applicationfunction.mapping-check`                             | `applicationfunction`      | 2             |
 | `application.applicationfunction.mapping-in-use-check`                      | `applicationfunction`      | 3             |
+| `application.applicationfunction.mapping-rule-choices`                      | `applicationfunction`      | 0             |
 | `application.applicationfunction.mapping-rule-effect`                       | `applicationfunction`      | 2             |
-| `application.applicationfunction.mapping-rule-fix-suggestions`              | `applicationfunction`      | 4             |
+| `application.applicationfunction.mapping-rule-fix-suggestions`              | `applicationfunction`      | 5             |
 | `application.applicationfunction.mapping-rule-replacement-candidates`       | `applicationfunction`      | 4             |
 | `application.applicationfunction.network-metrics-function`                  | `applicationfunction`      | 2             |
 | `application.applicationfunction.proposal-amendment`                        | `applicationfunction`      | 2             |
@@ -362,6 +363,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice`              | `api.operation.get-individual-inherited-properties`                                 | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-individual`                                                      | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-individual-sources`                                              | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
+| `api.operation.realizes.application.applicationfunction`               | `api.operation.get-mapping-choices`                                                 | `application.applicationfunction.mapping-rule-choices`                                       | `application` | `realizes`   | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-mcp-connection-details`                                          | `application.applicationservice.admin-service`                                               | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-neighbors`                                                       | `application.applicationservice.graph-analysis-service`                                      | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-nlp-health`                                                      | `application.applicationservice.admin-service`                                               | `application` | `references` | many-to-many | medium   |
@@ -576,6 +578,7 @@ flowchart TB
 | `application.applicationfunction.satisfies.motivation.requirement`     | `application.applicationfunction.individual-extraction-apply`                       | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`     | `application.applicationfunction.individual-pre-review`                             | `data-model.objectschema.pipeline-configuration-entity`                                      | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`     | `application.applicationfunction.individual-pre-review`                             | `data-model.objectschema.pre-review-verdict`                                                 | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`     | `application.applicationfunction.mapping-rule-choices`                              | `data-model.objectschema.mapping-choices`                                                    | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`     | `application.applicationfunction.mapping-rule-effect`                               | `data-model.objectschema.rule-effect`                                                        | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`     | `application.applicationfunction.mapping-rule-fix-suggestions`                      | `data-model.objectschema.suggested-fix`                                                      | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`     | `application.applicationfunction.proposal-amendment`                                | `data-model.objectschema.operation-amendment`                                                | `data-model`  | `accesses`   | many-to-many | medium   |
@@ -750,6 +753,8 @@ flowchart TB
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.uvicorn`                                                 | `application.applicationcomponent.local-server`                                              | `application` | `serves`     | many-to-many | medium   |
 | `technology.technologyservice.serves.application.applicationcomponent` | `technology.technologyservice.desktop-application-runtime`                          | `application.applicationcomponent.desktop-shell`                                             | `application` | `serves`     | many-to-many | medium   |
 | `technology.technologyservice.serves.application.applicationcomponent` | `technology.technologyservice.desktop-application-runtime`                          | `application.applicationcomponent.local-server`                                              | `application` | `serves`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`         | `testing.testcasesketch.check-problems-carry-suggested-fixes`                       | `application.applicationfunction.mapping-check`                                              | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`         | `testing.testcasesketch.check-problems-carry-suggested-fixes`                       | `application.applicationfunction.mapping-rule-choices`                                       | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`         | `testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule` | `application.applicationfunction.mapping-rule-replacement-candidates`                        | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationservice`          | `testing.testcasesketch.partial-reversal-marks-the-original-reversed`               | `application.applicationservice.proposal-service`                                            | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`         | `testing.testcasesketch.pre-review-verdicts-reach-the-proposal-visibly`             | `application.applicationfunction.individual-pre-review`                                      | `application` | `tests`      | many-to-many | medium   |
@@ -3090,14 +3095,16 @@ Application function that routes LLM requests to the appropriate provider (OpenA
 
 **Type**: `applicationfunction`
 
-Reports what is wrong with a stored mapping that proposals did not catch: broken references, guard values no longer allowed, and element rules an earlier unguarded rule makes unreachable.
+Reports what is wrong with a stored mapping that proposals did not catch: broken references, guard values no longer allowed, and element rules an earlier unguarded rule for the same class makes unreachable. Each broken reference and disallowed guard value carries suggested_fixes from suggest_fixes (drop the parts that name it, narrow the guard, edit the settings or delete the rule), as ready operations without a seq, to propose on the mapping's source taxonomy.
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate     | Direction |
-| ----------- | ------------------------------------------------------ | ------------- | --------- |
-| inter-layer | `api.operation.check-mapping`                          | `realizes`    | inbound   |
-| intra-layer | `application.applicationcomponent.proposal-chat-tools` | `assigned-to` | inbound   |
+| Type        | Related Element                                                | Predicate     | Direction |
+| ----------- | -------------------------------------------------------------- | ------------- | --------- |
+| inter-layer | `api.operation.check-mapping`                                  | `realizes`    | inbound   |
+| inter-layer | `testing.testcasesketch.check-problems-carry-suggested-fixes`  | `tests`       | inbound   |
+| intra-layer | `application.applicationcomponent.proposal-chat-tools`         | `assigned-to` | inbound   |
+| intra-layer | `application.applicationfunction.mapping-rule-fix-suggestions` | `depends-on`  | outbound  |
 
 ### Mapping In-Use Check {#mapping-in-use-check}
 
@@ -3114,6 +3121,22 @@ Finds the mapping rules (and mapping settings) that name an entity a proposal op
 | intra-layer | `application.applicationcomponent.proposal-chat-tools`         | `assigned-to` | inbound   |
 | intra-layer | `application.applicationfunction.in-use-inspection`            | `depends-on`  | outbound  |
 | intra-layer | `application.applicationfunction.mapping-rule-fix-suggestions` | `depends-on`  | inbound   |
+
+### Mapping Rule Choices {#mapping-rule-choices}
+
+**ID**: `application.applicationfunction.mapping-rule-choices`
+
+**Type**: `applicationfunction`
+
+MappingService.choices: what each side of a mapping offers a rule, read from the two taxonomies: classes, predicates, relationship types and attributes (with their owner and allowed values), for the rule editor's pickers.
+
+#### Relationships
+
+| Type        | Related Element                                               | Predicate  | Direction |
+| ----------- | ------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `api.operation.get-mapping-choices`                           | `realizes` | inbound   |
+| inter-layer | `data-model.objectschema.mapping-choices`                     | `accesses` | outbound  |
+| inter-layer | `testing.testcasesketch.check-problems-carry-suggested-fixes` | `tests`    | inbound   |
 
 ### Mapping Rule Effect {#mapping-rule-effect}
 
@@ -3146,6 +3169,7 @@ suggest_fixes (domain/mapping/fixes.py, pure): for one mapping use (a rule or a 
 | inter-layer | `data-model.objectschema.suggested-fix`                                 | `accesses`    | outbound  |
 | inter-layer | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through` | `tests`       | inbound   |
 | intra-layer | `application.applicationcomponent.proposal-chat-tools`                  | `assigned-to` | inbound   |
+| intra-layer | `application.applicationfunction.mapping-check`                         | `depends-on`  | inbound   |
 | intra-layer | `application.applicationfunction.mapping-in-use-check`                  | `depends-on`  | outbound  |
 | intra-layer | `application.applicationservice.proposal-service`                       | `realizes`    | outbound  |
 | intra-layer | `application.applicationfunction.mapping-rule-replacement-candidates`   | `depends-on`  | inbound   |
@@ -6009,4 +6033,4 @@ Hexagonal port: describes the workspace and the viewed page to the chat model.
 
 ---
 
-Generated: 2026-12-03T16:46:42.775Z | Model Version: 0.1.0
+Generated: 2026-12-03T17:02:50.340Z | Model Version: 0.1.0

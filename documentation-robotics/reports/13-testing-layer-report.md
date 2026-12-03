@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 64    |
+| Elements                  | 67    |
 | Intra-Layer Relationships | 53    |
-| Inter-Layer Relationships | 126   |
+| Inter-Layer Relationships | 130   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 126   |
+| Outbound Relationships    | 130   |
 
 **Cross-Layer References**:
 
@@ -43,6 +43,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.a-second-open-reversal-is-refused`                                         | `testcasesketch`      | 1             |
 | `testing.testcasesketch.an-edited-end-names-an-element-by-its-ref`                                 | `testcasesketch`      | 0             |
 | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `testcasesketch`      | 1             |
+| `testing.testcasesketch.check-problems-carry-suggested-fixes`                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends`             | `testcasesketch`      | 0             |
 | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `testcasesketch`      | 1             |
 | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                                       | `testcasesketch`      | 1             |
@@ -53,9 +54,11 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.partial-reversal-marks-the-original-reversed`                              | `testcasesketch`      | 1             |
 | `testing.testcasesketch.pre-review-verdicts-reach-the-proposal-visibly`                            | `testcasesketch`      | 1             |
 | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                               | `testcasesketch`      | 1             |
+| `testing.testcasesketch.propose-a-rule-fix-from-the-mapping-page`                                  | `testcasesketch`      | 0             |
 | `testing.testcasesketch.reversal-restores-a-deleted-entity-with-its-id`                            | `testcasesketch`      | 1             |
 | `testing.testcasesketch.revert-preview-lists-a-later-edit`                                         | `testcasesketch`      | 1             |
 | `testing.testcasesketch.review-route-redirects-to-proposal-detail`                                 | `testcasesketch`      | 1             |
+| `testing.testcasesketch.rule-editor-builds-each-kinds-params`                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.seeded-errors-are-built-and-scored-offline`                                | `testcasesketch`      | 1             |
 | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `testcasesketch`      | 1             |
 | `testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits`                                | `testcasesketch`      | 1             |
@@ -138,6 +141,8 @@ flowchart TB
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks` | `motivation`  | `satisfies` | many-to-many | high     |
 | `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `ux.actioncomponent.bulk-select`                                             | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `ux.subview.review-elements-pane`                                            | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.check-problems-carry-suggested-fixes`                                      | `application.applicationfunction.mapping-check`                              | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.check-problems-carry-suggested-fixes`                                      | `application.applicationfunction.mapping-rule-choices`                       | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends`             | `ux.actioncomponent.reverse-relationship-button`                             | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends`             | `ux.subview.review-inspector`                                                | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `motivation.requirement.wide-side-by-side-diff`                              | `motivation`  | `satisfies` | many-to-many | high     |
@@ -159,12 +164,14 @@ flowchart TB
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                               | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`      | `motivation`  | `satisfies` | many-to-many | high     |
 | `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                               | `ux.actioncomponent.proposal-short-id`                                       | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                               | `ux.view.proposals-view`                                                     | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.propose-a-rule-fix-from-the-mapping-page`                                  | `product.feature.propose-mapping-rule-changes`                               | `product`     | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.reversal-restores-a-deleted-entity-with-its-id`                            | `motivation.requirement.reversal-restores-deleted-entities-with-their-ids`   | `motivation`  | `satisfies` | many-to-many | high     |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.reversal-restores-a-deleted-entity-with-its-id`                            | `application.applicationfunction.reversal-planning`                          | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.revert-preview-lists-a-later-edit`                                         | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`          | `motivation`  | `satisfies` | many-to-many | high     |
 | `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.revert-preview-lists-a-later-edit`                                         | `api.operation.preview-revert`                                               | `api`         | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.revert-preview-lists-a-later-edit`                                         | `application.applicationfunction.revert-preview`                             | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.navigation.route`                      | `testing.testcasesketch.review-route-redirects-to-proposal-detail`                                 | `navigation.route.proposal-review-route`                                     | `navigation`  | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.rule-editor-builds-each-kinds-params`                                      | `product.feature.propose-mapping-rule-changes`                               | `product`     | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.seeded-errors-are-built-and-scored-offline`                                | `motivation.requirement.pre-review-is-adopted-only-by-a-rule-set-in-advance` | `motivation`  | `satisfies` | many-to-many | high     |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.seeded-errors-are-built-and-scored-offline`                                | `application.applicationfunction.individual-pre-review`                      | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`      | `motivation`  | `satisfies` | many-to-many | high     |
@@ -501,6 +508,28 @@ Select and the bulk bar render on an extraction proposal and are absent on a gol
 | inter-layer | `ux.subview.review-elements-pane`                                            | `tests`     | outbound  |
 | intra-layer | `testing.testcoveragetarget.one-review-page`                                 | `composes`  | inbound   |
 
+### Check problems carry suggested fixes {#check-problems-carry-suggested-fixes}
+
+**ID**: `testing.testcasesketch.check-problems-carry-suggested-fixes`
+
+**Type**: `testcasesketch`
+
+Over REST: a rule naming a deleted class gets suggested_fixes on GET /check (drop parts or delete); a guard value no longer allowed gets a narrow_guard fix; GET /choices lists both sides' classes, predicates, relationship types and attributes.
+
+#### Attributes
+
+| Name                 | Value     |
+| -------------------- | --------- |
+| implementationFormat | automated |
+| status               | automated |
+
+#### Relationships
+
+| Type        | Related Element                                        | Predicate | Direction |
+| ----------- | ------------------------------------------------------ | --------- | --------- |
+| inter-layer | `application.applicationfunction.mapping-check`        | `tests`   | outbound  |
+| inter-layer | `application.applicationfunction.mapping-rule-choices` | `tests`   | outbound  |
+
 ### End Search Finds A Pending Element And Reverse Swaps The Ends {#end-search-finds-a-pending-element-and-reverse-swaps-the-ends}
 
 **ID**: `testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends`
@@ -726,6 +755,27 @@ ProposalsListPage.test.tsx: typing in the search box searches the list with q on
 | inter-layer | `ux.view.proposals-view`                                                | `tests`     | outbound  |
 | intra-layer | `testing.testcoveragetarget.ux-component-tests`                         | `composes`  | inbound   |
 
+### Propose a rule fix from the mapping page {#propose-a-rule-fix-from-the-mapping-page}
+
+**ID**: `testing.testcasesketch.propose-a-rule-fix-from-the-mapping-page`
+
+**Type**: `testcasesketch`
+
+E2E: open a mapping with a broken rule, apply a suggested fix into a new proposal, and land on its review with the mapping_rule operation; a 'Used by mapping rules' link scrolls to the rule.
+
+#### Attributes
+
+| Name                 | Value     |
+| -------------------- | --------- |
+| implementationFormat | automated |
+| status               | automated |
+
+#### Relationships
+
+| Type        | Related Element                                | Predicate | Direction |
+| ----------- | ---------------------------------------------- | --------- | --------- |
+| inter-layer | `product.feature.propose-mapping-rule-changes` | `tests`   | outbound  |
+
 ### Reversal Restores a Deleted Entity with Its Id {#reversal-restores-a-deleted-entity-with-its-id}
 
 **ID**: `testing.testcasesketch.reversal-restores-a-deleted-entity-with-its-id`
@@ -794,6 +844,27 @@ Apply an update, edit the same field afterwards, then GET the revert preview: th
 | ----------- | -------------------------------------------- | ---------- | --------- |
 | inter-layer | `navigation.route.proposal-review-route`     | `tests`    | outbound  |
 | intra-layer | `testing.testcoveragetarget.one-review-page` | `composes` | inbound   |
+
+### Rule editor builds each kind's params {#rule-editor-builds-each-kind-s-params}
+
+**ID**: `testing.testcasesketch.rule-editor-builds-each-kinds-params`
+
+**Type**: `testcasesketch`
+
+Vitest: the rule editor renders each rule kind's fields with pickers scoped to the right side and returns params the server's check_params accepts; the drawer adds the operation to an open proposal (amend) or starts one.
+
+#### Attributes
+
+| Name                 | Value     |
+| -------------------- | --------- |
+| implementationFormat | automated |
+| status               | automated |
+
+#### Relationships
+
+| Type        | Related Element                                | Predicate | Direction |
+| ----------- | ---------------------------------------------- | --------- | --------- |
+| inter-layer | `product.feature.propose-mapping-rule-changes` | `tests`   | outbound  |
 
 ### Seeded errors are built and scored offline {#seeded-errors-are-built-and-scored-offline}
 
@@ -1776,4 +1847,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-03T16:46:42.775Z | Model Version: 0.1.0
+Generated: 2026-12-03T17:02:50.340Z | Model Version: 0.1.0

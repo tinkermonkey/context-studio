@@ -16,11 +16,11 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 261   |
-| Intra-Layer Relationships | 499   |
-| Inter-Layer Relationships | 390   |
+| Elements                  | 266   |
+| Intra-Layer Relationships | 504   |
+| Inter-Layer Relationships | 392   |
 | Inbound Relationships     | 81    |
-| Outbound Relationships    | 309   |
+| Outbound Relationships    | 311   |
 
 **Cross-Layer References**:
 
@@ -49,6 +49,7 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-add-proposal-individual`          | `dataconfig`        | 1             |
 | `ux.dataconfig.use-add-source`                       | `dataconfig`        | 1             |
 | `ux.dataconfig.use-all-change-proposals`             | `dataconfig`        | 1             |
+| `ux.dataconfig.use-amend-change-proposal`            | `dataconfig`        | 1             |
 | `ux.dataconfig.use-apply-change-proposal`            | `dataconfig`        | 2             |
 | `ux.dataconfig.use-apply-reviewed-run`               | `dataconfig`        | 2             |
 | `ux.dataconfig.use-apply-run`                        | `dataconfig`        | 6             |
@@ -56,7 +57,7 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-build-graph`                      | `dataconfig`        | 1             |
 | `ux.dataconfig.use-cancel-extraction-run`            | `dataconfig`        | 1             |
 | `ux.dataconfig.use-change-proposal`                  | `dataconfig`        | 6             |
-| `ux.dataconfig.use-change-proposals`                 | `dataconfig`        | 7             |
+| `ux.dataconfig.use-change-proposals`                 | `dataconfig`        | 8             |
 | `ux.dataconfig.use-changes`                          | `dataconfig`        | 2             |
 | `ux.dataconfig.use-chat-session`                     | `dataconfig`        | 1             |
 | `ux.dataconfig.use-chat-status`                      | `dataconfig`        | 2             |
@@ -71,6 +72,7 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-classes-by-ids`                   | `dataconfig`        | 16            |
 | `ux.dataconfig.use-clear-claim-verdict`              | `dataconfig`        | 1             |
 | `ux.dataconfig.use-config`                           | `dataconfig`        | 4             |
+| `ux.dataconfig.use-create-change-proposal`           | `dataconfig`        | 1             |
 | `ux.dataconfig.use-create-class`                     | `dataconfig`        | 2             |
 | `ux.dataconfig.use-create-configuration`             | `dataconfig`        | 1             |
 | `ux.dataconfig.use-create-dataset`                   | `dataconfig`        | 1             |
@@ -123,6 +125,7 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-load-demo-dataset`                | `dataconfig`        | 1             |
 | `ux.dataconfig.use-mapping`                          | `dataconfig`        | 2             |
 | `ux.dataconfig.use-mapping-check`                    | `dataconfig`        | 1             |
+| `ux.dataconfig.use-mapping-choices`                  | `dataconfig`        | 1             |
 | `ux.dataconfig.use-mapping-uses`                     | `dataconfig`        | 1             |
 | `ux.dataconfig.use-mappings`                         | `dataconfig`        | 1             |
 | `ux.dataconfig.use-mcp-connection`                   | `dataconfig`        | 1             |
@@ -222,6 +225,7 @@ User interface components, screens, and user experience elements.
 | `ux.subview.individual-candidate-review`             | `subview`           | 15            |
 | `ux.subview.individual-extraction-wizard`            | `subview`           | 7             |
 | `ux.subview.llm-key-banner`                          | `subview`           | 2             |
+| `ux.subview.mapping-rule-editor`                     | `subview`           | 2             |
 | `ux.subview.mapping-rule-line`                       | `subview`           | 2             |
 | `ux.subview.mapping-rules`                           | `subview`           | 1             |
 | `ux.subview.mapping-used-by`                         | `subview`           | 3             |
@@ -276,6 +280,7 @@ User interface components, screens, and user experience elements.
 | `ux.view.proposal-compare-view`                      | `view`              | 9             |
 | `ux.view.proposal-detail-view`                       | `view`              | 42            |
 | `ux.view.proposals-view`                             | `view`              | 3             |
+| `ux.view.propose-mapping-change-drawer`              | `view`              | 4             |
 | `ux.view.propose-reversal-dialog`                    | `view`              | 2             |
 | `ux.view.reference-source-drawer`                    | `view`              | 1             |
 | `ux.view.reference-sources-view`                     | `view`              | 1             |
@@ -657,6 +662,7 @@ flowchart TB
 | `ux.view.realizes.product.feature`                      | `ux.view.individuals-view`                                                             | `product.feature.dataset-selector`                                           | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.individuals-view`                                                             | `product.feature.schema-and-data-pages`                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.mapping-detail-view`                                                          | `product.feature.mapping-pages`                                              | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                      | `ux.view.mapping-detail-view`                                                          | `product.feature.propose-mapping-rule-changes`                               | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.pipeline-runs-view`                                                           | `product.feature.runs-page`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.pipelines-view`                                                               | `product.feature.pipeline-run-wizard`                                        | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.properties-view`                                                              | `product.feature.schema-and-data-pages`                                      | `product`    | `realizes`   | many-to-many | medium   |
@@ -681,6 +687,7 @@ flowchart TB
 | `ux.view.satisfies.motivation.requirement`              | `ux.view.proposals-view`                                                               | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`              | `ux.view.proposals-view`                                                               | `motivation.requirement.reversed-proposal-status`                            | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.serves.business.businessrole`                  | `ux.view.proposals-view`                                                               | `business.businessrole.reviewer`                                             | `business`   | `serves`     | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                      | `ux.view.propose-mapping-change-drawer`                                                | `product.feature.propose-mapping-rule-changes`                               | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.propose-reversal-dialog`                                                      | `product.feature.reversal-proposals`                                         | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`              | `ux.view.propose-reversal-dialog`                                                      | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`  | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.serves.business.businessrole`                  | `ux.view.propose-reversal-dialog`                                                      | `business.businessrole.reviewer`                                             | `business`   | `serves`     | many-to-many | medium   |
@@ -1099,6 +1106,27 @@ GET /api/proposals.
 | inter-layer | `api.response.change-proposal-response` | `maps-to`  | outbound  |
 | intra-layer | `ux.view.benchmark-gold-view`           | `binds-to` | inbound   |
 
+### useAmendChangeProposal {#useamendchangeproposal}
+
+**ID**: `ux.dataconfig.use-amend-change-proposal`
+
+**Type**: `dataconfig`
+
+POST /api/proposals/\{proposal_id\}/amend.
+
+#### Attributes
+
+| Name   | Value                                     |
+| ------ | ----------------------------------------- |
+| source | api                                       |
+| target | POST /api/proposals/\{proposal_id\}/amend |
+
+#### Relationships
+
+| Type        | Related Element                         | Predicate  | Direction |
+| ----------- | --------------------------------------- | ---------- | --------- |
+| intra-layer | `ux.view.propose-mapping-change-drawer` | `binds-to` | inbound   |
+
 ### useApplyChangeProposal {#useapplychangeproposal}
 
 **ID**: `ux.dataconfig.use-apply-change-proposal`
@@ -1297,6 +1325,7 @@ GET /api/proposals.
 | intra-layer | `ux.view.property-drawer`               | `binds-to` | inbound   |
 | intra-layer | `ux.view.proposal-detail-view`          | `binds-to` | inbound   |
 | intra-layer | `ux.view.proposals-view`                | `binds-to` | inbound   |
+| intra-layer | `ux.view.propose-mapping-change-drawer` | `binds-to` | inbound   |
 | intra-layer | `ux.view.taxonomy-detail-view`          | `binds-to` | inbound   |
 
 ### useChanges {#usechanges}
@@ -1649,6 +1678,27 @@ GET /api/v1/admin/configuration.
 | intra-layer | `ux.view.app-shell-view`                  | `binds-to` | inbound   |
 | intra-layer | `ux.view.settings-view`                   | `binds-to` | inbound   |
 | intra-layer | `ux.view.welcome-view`                    | `binds-to` | inbound   |
+
+### useCreateChangeProposal {#usecreatechangeproposal}
+
+**ID**: `ux.dataconfig.use-create-change-proposal`
+
+**Type**: `dataconfig`
+
+POST /api/proposals.
+
+#### Attributes
+
+| Name   | Value               |
+| ------ | ------------------- |
+| source | api                 |
+| target | POST /api/proposals |
+
+#### Relationships
+
+| Type        | Related Element                         | Predicate  | Direction |
+| ----------- | --------------------------------------- | ---------- | --------- |
+| intra-layer | `ux.view.propose-mapping-change-drawer` | `binds-to` | inbound   |
 
 ### useCreateClass {#usecreateclass}
 
@@ -2881,6 +2931,27 @@ GET /api/mappings/\{mapping_id\}/check.
 | Type        | Related Element               | Predicate  | Direction |
 | ----------- | ----------------------------- | ---------- | --------- |
 | intra-layer | `ux.view.mapping-detail-view` | `binds-to` | inbound   |
+
+### useMappingChoices {#usemappingchoices}
+
+**ID**: `ux.dataconfig.use-mapping-choices`
+
+**Type**: `dataconfig`
+
+GET /api/mappings/\{mapping_id\}/choices.
+
+#### Attributes
+
+| Name   | Value                                    |
+| ------ | ---------------------------------------- |
+| source | api                                      |
+| target | GET /api/mappings/\{mapping_id\}/choices |
+
+#### Relationships
+
+| Type        | Related Element                  | Predicate  | Direction |
+| ----------- | -------------------------------- | ---------- | --------- |
+| intra-layer | `ux.subview.mapping-rule-editor` | `binds-to` | inbound   |
 
 ### useMappingUses {#usemappinguses}
 
@@ -5138,6 +5209,21 @@ Banner above every /app page while health reports no LLM provider; points to Set
 | intra-layer | `ux.dataconfig.use-health` | `binds-to` | outbound  |
 | intra-layer | `ux.view.app-shell-view`   | `composes` | inbound   |
 
+### Mapping Rule Editor {#mapping-rule-editor}
+
+**ID**: `ux.subview.mapping-rule-editor`
+
+**Type**: `subview`
+
+RuleEditor: one entry point that renders the editor for a rule kind's params (element, identity, containment, fold, relationship, derived) or the mapping's settings, each field an entity picker scoped to the side of the mapping the params name, a choice or text. Reused by the review page's 'Edit rule' (#1865).
+
+#### Relationships
+
+| Type        | Related Element                         | Predicate  | Direction |
+| ----------- | --------------------------------------- | ---------- | --------- |
+| intra-layer | `ux.dataconfig.use-mapping-choices`     | `binds-to` | outbound  |
+| intra-layer | `ux.view.propose-mapping-change-drawer` | `composes` | inbound   |
+
 ### Mapping Rule Line {#mapping-rule-line}
 
 **ID**: `ux.subview.mapping-rule-line`
@@ -5160,7 +5246,7 @@ One mapping rule as source chip, arrow, target chip and notes; shared by the map
 
 **Type**: `subview`
 
-A mapping's rules grouped by kind and in order, each as source-to-target chips with the problems the check found marked.
+A mapping's rules grouped by kind and in order, each as source-to-target chips with the problems the check found marked, the check's suggested fixes, and Propose a change / Propose delete actions; the rule named in the URL is highlighted.
 
 #### Relationships
 
@@ -5175,7 +5261,7 @@ A mapping's rules grouped by kind and in order, each as source-to-target chips w
 
 **Type**: `subview`
 
-The mapping rules that name a class, attribute, predicate or relationship type, each linking to its mapping.
+The mapping rules that name a class, attribute, predicate or relationship type, each linking to that rule on its mapping page (scrolled to and highlighted).
 
 #### Relationships
 
@@ -6308,7 +6394,7 @@ Browse and manage individual instances of classes
 
 **Type**: `view`
 
-One mapping between two taxonomies, read-only: settings, rules by kind and what the check found.
+One mapping between two taxonomies: settings, rules by kind and what the check found. Each rule and the settings offer Propose a change and Propose delete, a broken rule its suggested fixes, all opening the propose drawer; ?rule=&lt;id&gt; scrolls to and highlights a rule.
 
 #### Attributes
 
@@ -6319,16 +6405,17 @@ One mapping between two taxonomies, read-only: settings, rules by kind and what 
 
 #### Relationships
 
-| Type        | Related Element                            | Predicate  | Direction |
-| ----------- | ------------------------------------------ | ---------- | --------- |
-| inter-layer | `navigation.route.mapping-detail-route`    | `maps-to`  | inbound   |
-| inter-layer | `testing.testcoveragetarget.mapping-pages` | `covers`   | inbound   |
-| inter-layer | `product.feature.mapping-pages`            | `realizes` | outbound  |
-| intra-layer | `ux.dataconfig.use-mapping`                | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-mapping-check`          | `binds-to` | outbound  |
-| intra-layer | `ux.subview.entity-navigator`              | `composes` | outbound  |
-| intra-layer | `ux.subview.mapping-rule-line`             | `composes` | outbound  |
-| intra-layer | `ux.subview.mapping-rules`                 | `composes` | outbound  |
+| Type        | Related Element                                | Predicate  | Direction |
+| ----------- | ---------------------------------------------- | ---------- | --------- |
+| inter-layer | `navigation.route.mapping-detail-route`        | `maps-to`  | inbound   |
+| inter-layer | `testing.testcoveragetarget.mapping-pages`     | `covers`   | inbound   |
+| inter-layer | `product.feature.mapping-pages`                | `realizes` | outbound  |
+| inter-layer | `product.feature.propose-mapping-rule-changes` | `realizes` | outbound  |
+| intra-layer | `ux.dataconfig.use-mapping`                    | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-mapping-check`              | `binds-to` | outbound  |
+| intra-layer | `ux.subview.entity-navigator`                  | `composes` | outbound  |
+| intra-layer | `ux.subview.mapping-rule-line`                 | `composes` | outbound  |
+| intra-layer | `ux.subview.mapping-rules`                     | `composes` | outbound  |
 
 ### Pipeline Runs View {#pipeline-runs-view}
 
@@ -6595,6 +6682,30 @@ The review queue: proposals filtered by status and taxonomy and searched by a se
 | intra-layer | `ux.dataconfig.use-change-proposals`                                    | `binds-to`  | outbound  |
 | intra-layer | `ux.dataconfig.use-taxonomies`                                          | `binds-to`  | outbound  |
 | intra-layer | `ux.actioncomponent.proposal-short-id`                                  | `composes`  | outbound  |
+
+### Propose Mapping Change Drawer {#propose-mapping-change-drawer}
+
+**ID**: `ux.view.propose-mapping-change-drawer`
+
+**Type**: `view`
+
+ProposeMappingChangeDrawer: proposes an update or delete of a rule or the mapping's settings (edited in the rule editor, or a suggested fix pre-filled). It starts a proposal on the mapping's source taxonomy, or adds the operation to one of the people's (source user) open proposals there when the person picks it, then links to its review.
+
+#### Attributes
+
+| Name | Value  |
+| ---- | ------ |
+| type | drawer |
+
+#### Relationships
+
+| Type        | Related Element                                | Predicate  | Direction |
+| ----------- | ---------------------------------------------- | ---------- | --------- |
+| inter-layer | `product.feature.propose-mapping-rule-changes` | `realizes` | outbound  |
+| intra-layer | `ux.dataconfig.use-amend-change-proposal`      | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-change-proposals`           | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-create-change-proposal`     | `binds-to` | outbound  |
+| intra-layer | `ux.subview.mapping-rule-editor`               | `composes` | outbound  |
 
 ### Propose Reversal Dialog {#propose-reversal-dialog}
 
@@ -7101,4 +7212,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-03T14:55:44.458Z | Model Version: 0.1.0
+Generated: 2026-12-03T17:02:50.340Z | Model Version: 0.1.0

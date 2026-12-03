@@ -448,7 +448,7 @@ application.applicationfunction.mapping-check:
   type: applicationfunction
   layer_id: application
   name: Mapping Check
-  description: "Reports what is wrong with a stored mapping that proposals did not catch: broken references, guard values no longer allowed, and element rules an earlier unguarded rule makes unreachable."
+  description: "Reports what is wrong with a stored mapping that proposals did not catch: broken references, guard values no longer allowed, and element rules an earlier unguarded rule for the same class makes unreachable. Each broken reference and disallowed guard value carries suggested_fixes from suggest_fixes (drop the parts that name it, narrow the guard, edit the settings or delete the rule), as ready operations without a seq, to propose on the mapping's source taxonomy."
   source_reference:
     provenance: manual
     locations:
@@ -529,4 +529,21 @@ application.applicationfunction.mapping-rule-effect:
   metadata:
     created_at: 2026-12-03T16:29:48.668Z
     updated_at: 2026-12-03T16:29:48.668Z
+    version: 1
+application.applicationfunction.mapping-rule-choices:
+  id: ce5d0910-7bc8-41f5-9b5f-8086d2bbe1bc
+  path: application.applicationfunction.mapping-rule-choices
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Mapping Rule Choices
+  description: "MappingService.choices: what each side of a mapping offers a rule, read from the two taxonomies: classes, predicates, relationship types and attributes (with their owner and allowed values), for the rule editor's pickers."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/mapping/services.py
+        symbol: MappingService.choices
+  metadata:
+    created_at: 2026-12-03T16:30:02.962Z
+    updated_at: 2026-12-03T16:30:02.962Z
     version: 1

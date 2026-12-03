@@ -1191,3 +1191,22 @@ data-model.objectschema.rule-effect:
     created_at: 2026-12-03T16:29:48.668Z
     updated_at: 2026-12-03T16:29:48.668Z
     version: 1
+data-model.objectschema.mapping-choices:
+  id: 0a01f52d-5202-469a-a2ee-e45a5933ddb7
+  path: data-model.objectschema.mapping-choices
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Mapping Choices
+  description: "MappingChoicesResponse: {source, target}, each {classes, predicates, relationship_types, attributes}; an entry is {id, title, identifier}, an attribute also {owner_id, owner_title, allowed_values}."
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/mapping/choices.py
+        symbol: MappingChoices
+  metadata:
+    created_at: 2026-12-03T16:30:19.147Z
+    updated_at: 2026-12-03T16:30:19.147Z
+    version: 1

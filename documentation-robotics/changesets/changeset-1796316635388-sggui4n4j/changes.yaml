@@ -458,11 +458,11 @@
     layer: application
     targetLayer: data-model
     category: structural
+  timestamp: 2026-12-03T16:52:10.984Z
+  sequenceNumber: 17
   origin:
     by: agent
     suggestedBy: edge:CALLS
-  timestamp: 2026-12-03T16:52:10.984Z
-  sequenceNumber: 17
 - type: relationship-add
   elementId: ux.view.propose-mapping-change-drawer::composes::ux.subview.mapping-rule-line
   layerName: ux
@@ -472,11 +472,11 @@
     predicate: composes
     layer: ux
     category: structural
+  timestamp: 2026-12-03T16:52:10.984Z
+  sequenceNumber: 18
   origin:
     by: agent
     suggestedBy: edge:CALLS
-  timestamp: 2026-12-03T16:52:10.984Z
-  sequenceNumber: 18
 - type: relationship-add
   elementId: ux.view.propose-mapping-change-drawer::composes::ux.subview.rule-editor
   layerName: ux
@@ -486,11 +486,11 @@
     predicate: composes
     layer: ux
     category: structural
+  timestamp: 2026-12-03T16:52:10.984Z
+  sequenceNumber: 19
   origin:
     by: agent
     suggestedBy: edge:CALLS
-  timestamp: 2026-12-03T16:52:10.984Z
-  sequenceNumber: 19
 - type: relationship-add
   elementId: testing.testcasesketch.rule-editor-edits-the-settings-fold-depth::tests::ux.view.propose-mapping-change-drawer
   layerName: testing
@@ -501,11 +501,11 @@
     layer: testing
     targetLayer: ux
     category: structural
+  timestamp: 2026-12-03T16:52:10.984Z
+  sequenceNumber: 20
   origin:
     by: agent
     suggestedBy: edge:TEST_FILE_NAME
-  timestamp: 2026-12-03T16:52:10.984Z
-  sequenceNumber: 20
 - type: relationship-add
   elementId: testing.testcasesketch.rule-editor-marks-a-picked-id-the-side-doesnt-offer::tests::ux.view.propose-mapping-change-drawer
   layerName: testing
@@ -516,11 +516,11 @@
     layer: testing
     targetLayer: ux
     category: structural
+  timestamp: 2026-12-03T16:52:10.984Z
+  sequenceNumber: 21
   origin:
     by: agent
     suggestedBy: edge:TEST_FILE_NAME
-  timestamp: 2026-12-03T16:52:10.984Z
-  sequenceNumber: 21
 - type: relationship-add
   elementId: testing.testcasesketch.rule-editor-picks-an-entity-from-the-right-side-of-the-mapping::tests::ux.view.propose-mapping-change-drawer
   layerName: testing
@@ -531,11 +531,11 @@
     layer: testing
     targetLayer: ux
     category: structural
+  timestamp: 2026-12-03T16:52:10.984Z
+  sequenceNumber: 22
   origin:
     by: agent
     suggestedBy: edge:TEST_FILE_NAME
-  timestamp: 2026-12-03T16:52:10.984Z
-  sequenceNumber: 22
 - type: relationship-add
   elementId: testing.testcasesketch.rule-editor-shows-the-fields-of-the-rules-kind::tests::ux.view.propose-mapping-change-drawer
   layerName: testing
@@ -546,11 +546,11 @@
     layer: testing
     targetLayer: ux
     category: structural
+  timestamp: 2026-12-03T16:52:10.984Z
+  sequenceNumber: 23
   origin:
     by: agent
     suggestedBy: edge:TEST_FILE_NAME
-  timestamp: 2026-12-03T16:52:10.984Z
-  sequenceNumber: 23
 - type: relationship-add
   elementId: testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through::tests::application.applicationservice.source-service
   layerName: testing
@@ -561,11 +561,11 @@
     layer: testing
     targetLayer: application
     category: structural
+  timestamp: 2026-12-03T16:52:10.984Z
+  sequenceNumber: 24
   origin:
     by: agent
     suggestedBy: edge:TEST_CALL_VIA_REJECTED
-  timestamp: 2026-12-03T16:52:10.984Z
-  sequenceNumber: 24
 - type: relationship-add
   elementId: testing.testcasesketch.test-check-problems-carry-the-fixes-to-propose::tests::application.applicationcomponent.dr-relationship-rules
   layerName: testing
@@ -576,11 +576,11 @@
     layer: testing
     targetLayer: application
     category: structural
+  timestamp: 2026-12-03T16:52:10.984Z
+  sequenceNumber: 25
   origin:
     by: agent
     suggestedBy: edge:TEST_CALL_VIA_REJECTED
-  timestamp: 2026-12-03T16:52:10.984Z
-  sequenceNumber: 25
 - type: relationship-add
   elementId: testing.testcasesketch.test-check-problems-carry-the-fixes-to-propose::tests::application.applicationservice.source-service
   layerName: testing
@@ -591,8 +591,8 @@
     layer: testing
     targetLayer: application
     category: structural
+  timestamp: 2026-12-03T16:52:10.984Z
+  sequenceNumber: 26
   origin:
     by: agent
     suggestedBy: edge:TEST_CALL_VIA_REJECTED
-  timestamp: 2026-12-03T16:52:10.984Z
-  sequenceNumber: 26
