@@ -302,13 +302,19 @@ export function useProposalActions(proposal: ChangeProposal | undefined) {
   /** The resolution this blocked delete's last apply sent, if any. */
   const lastResolutionOf = (opId: string) => lastResolutions[opId];
 
-  /** Apply a failed operation again from the results: with its last edit or resolution. */
-  const retry = (opId: string, { asProposed = false } = {}) => {
+  /**
+   * Apply a failed operation again from the results: with its last edit or
+   * resolution, and after the operations in fixes (a mapping failure's fixes, #1869).
+   */
+  const retry = (
+    opId: string,
+    { asProposed = false, fixes = [] }: { asProposed?: boolean; fixes?: string[] } = {},
+  ) => {
     const edit = asProposed ? undefined : lastEdits[opId];
     // With an edit (a reflection's picks) or alone (a near match's existing individual).
     const alternative = asProposed ? undefined : lastAlternatives[opId];
     const resolution = asProposed ? undefined : lastResolutions[opId];
-    return accept([opId], {
+    return accept([...fixes, opId], {
       edits: edit ? { [opId]: edit } : undefined,
       chosenAlternatives: alternative ? { [opId]: alternative } : undefined,
       resolutions: resolution ? { [opId]: resolution } : undefined,

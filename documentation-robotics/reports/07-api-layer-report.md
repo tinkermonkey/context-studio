@@ -18,9 +18,9 @@ REST APIs, operations, endpoints, and API integrations.
 | ------------------------- | ----- |
 | Elements                  | 509   |
 | Intra-Layer Relationships | 391   |
-| Inter-Layer Relationships | 623   |
+| Inter-Layer Relationships | 627   |
 | Inbound Relationships     | 240   |
-| Outbound Relationships    | 383   |
+| Outbound Relationships    | 387   |
 
 **Cross-Layer References**:
 
@@ -592,6 +592,7 @@ flowchart TB
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.amend-proposal`                                                       | `motivation.requirement.a-proposer-amends-its-open-proposal-in-place`                   | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.analyze-text`                                                         | `application.applicationservice.extraction-service`                                     | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.apply-pipeline-run`                                                   | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.apply-proposal`                                                       | `product.feature.apply-failures-point-to-the-fix`                                       | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.apply-proposal`                                                       | `product.feature.fix-blocked-rules-from-review`                                         | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.apply-proposal`                                                       | `product.feature.proposal-queue-and-detail`                                             | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.apply-proposal`                                                       | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
@@ -631,6 +632,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                   | `api.operation.create-property-definition`                                           | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.create-property-definition`                                           | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.create-proposal`                                                      | `product.feature.proposal-queue-and-detail`                                             | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.create-proposal`                                                      | `product.feature.warn-before-proposing-a-delete`                                        | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.create-proposal`                                                      | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.create-proposal`                                                      | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.create-relationship`                                                  | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
@@ -819,6 +821,8 @@ flowchart TB
 | `api.operation.exposes.product.feature`                   | `api.operation.get-taxonomy-scheme-counts`                                           | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-taxonomy-scheme-counts`                                           | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.import-bundle`                                                        | `application.applicationservice.bundle-import-service`                                  | `application` | `references` | many-to-many | medium   |
+| `api.operation.satisfies.motivation.requirement`          | `api.operation.import-bundle`                                                        | `motivation.requirement.bundle-import-records-its-source-revision`                      | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `api.operation.satisfies.motivation.requirement`          | `api.operation.import-bundle`                                                        | `motivation.requirement.bundle-renames-re-import-as-updates`                            | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.import-bundle`                                                        | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`               | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.import-ontology`                                                      | `product.feature.owl-skos-and-graph-ml-import-and-export`                               | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.import-ontology`                                                      | `application.applicationservice.import-run-service`                                     | `application` | `references` | many-to-many | medium   |
@@ -1461,6 +1465,7 @@ Apply the chosen operations in seq order under the proposal's run.
 
 | Type        | Related Element                                                                     | Predicate    | Direction |
 | ----------- | ----------------------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.apply-failures-point-to-the-fix`                                   | `exposes`    | outbound  |
 | inter-layer | `product.feature.fix-blocked-rules-from-review`                                     | `exposes`    | outbound  |
 | inter-layer | `product.feature.proposal-queue-and-detail`                                         | `exposes`    | outbound  |
 | inter-layer | `application.applicationservice.proposal-service`                                   | `references` | outbound  |
@@ -1960,6 +1965,7 @@ Propose changes to a taxonomy; every operation starts pending.
 | Type        | Related Element                                                          | Predicate    | Direction |
 | ----------- | ------------------------------------------------------------------------ | ------------ | --------- |
 | inter-layer | `product.feature.proposal-queue-and-detail`                              | `exposes`    | outbound  |
+| inter-layer | `product.feature.warn-before-proposing-a-delete`                         | `exposes`    | outbound  |
 | inter-layer | `application.applicationservice.proposal-service`                        | `references` | outbound  |
 | inter-layer | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits` | `satisfies`  | outbound  |
 | inter-layer | `testing.testcoveragetarget.anchored-text-edits`                         | `covers`     | inbound   |
@@ -4380,6 +4386,8 @@ Plan a Context Studio bundle, its mappings included, and propose it.
 | Type        | Related Element                                                           | Predicate    | Direction |
 | ----------- | ------------------------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `application.applicationservice.bundle-import-service`                    | `references` | outbound  |
+| inter-layer | `motivation.requirement.bundle-import-records-its-source-revision`        | `satisfies`  | outbound  |
+| inter-layer | `motivation.requirement.bundle-renames-re-import-as-updates`              | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics` | `satisfies`  | outbound  |
 | intra-layer | `api.requestbody.bundle-document`                                         | `composes`   | outbound  |
 | intra-layer | `api.responses.import-bundle-responses`                                   | `composes`   | outbound  |
@@ -6298,7 +6306,7 @@ Request body containing text for NLP analysis including entity recognition and r
 
 **Type**: `requestbody`
 
-A context-studio-bundle JSON document (v3; v0 to v2 still import), taken as a free-form object.
+A context-studio-bundle JSON document (v3, whose entries may list previous_identifiers and whose top level may name its source revision; v0 to v2 still import), taken as a free-form object.
 
 #### Attributes
 
@@ -11400,4 +11408,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-03T19:45:01.771Z | Model Version: 0.1.0
+Generated: 2026-12-03T21:11:12.527Z | Model Version: 0.1.0

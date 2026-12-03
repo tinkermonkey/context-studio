@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 78    |
+| Elements                  | 83    |
 | Intra-Layer Relationships | 61    |
-| Inter-Layer Relationships | 158   |
+| Inter-Layer Relationships | 166   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 158   |
+| Outbound Relationships    | 166   |
 
 **Cross-Layer References**:
 
@@ -50,18 +50,23 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `testcasesketch`      | 1             |
 | `testing.testcasesketch.check-problems-carry-suggested-fixes`                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette`                                | `testcasesketch`      | 1             |
+| `testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break`                        | `testcasesketch`      | 0             |
 | `testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends`             | `testcasesketch`      | 0             |
 | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `testcasesketch`      | 1             |
+| `testing.testcasesketch.fix-a-failed-apply-from-the-results`                                       | `testcasesketch`      | 0             |
+| `testing.testcasesketch.fix-a-rule-before-proposing-a-delete`                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                                   | `testcasesketch`      | 1             |
 | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                                       | `testcasesketch`      | 1             |
 | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `testcasesketch`      | 1             |
 | `testing.testcasesketch.landed-proposal-offers-the-reversal`                                       | `testcasesketch`      | 1             |
+| `testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry`                            | `testcasesketch`      | 0             |
 | `testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule`                | `testcasesketch`      | 0             |
 | `testing.testcasesketch.not-an-element-opens-the-reason-step`                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.partial-reversal-marks-the-original-reversed`                              | `testcasesketch`      | 1             |
 | `testing.testcasesketch.pre-review-verdicts-reach-the-proposal-visibly`                            | `testcasesketch`      | 1             |
 | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                               | `testcasesketch`      | 1             |
 | `testing.testcasesketch.propose-a-rule-fix-from-the-mapping-page`                                  | `testcasesketch`      | 0             |
+| `testing.testcasesketch.retry-a-mapping-in-use-failure-once-its-rule-is-fixed`                     | `testcasesketch`      | 0             |
 | `testing.testcasesketch.reversal-restores-a-deleted-entity-with-its-id`                            | `testcasesketch`      | 1             |
 | `testing.testcasesketch.revert-preview-lists-a-later-edit`                                         | `testcasesketch`      | 1             |
 | `testing.testcasesketch.review-route-redirects-to-proposal-detail`                                 | `testcasesketch`      | 1             |
@@ -166,10 +171,14 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.check-problems-carry-suggested-fixes`                                      | `application.applicationfunction.mapping-check`                              | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.check-problems-carry-suggested-fixes`                                      | `application.applicationfunction.mapping-rule-choices`                       | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette`                                | `ux.view.command-palette`                                                    | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break`                        | `product.feature.warn-before-proposing-a-delete`                             | `product`     | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break`                        | `ux.view.propose-delete-drawer`                                              | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends`             | `ux.actioncomponent.reverse-relationship-button`                             | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends`             | `ux.subview.review-inspector`                                                | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `motivation.requirement.wide-side-by-side-diff`                              | `motivation`  | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `ux.view.wide-diff-overlay`                                                  | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.fix-a-failed-apply-from-the-results`                                       | `product.feature.apply-failures-point-to-the-fix`                            | `product`     | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.fix-a-rule-before-proposing-a-delete`                                      | `product.feature.warn-before-proposing-a-delete`                             | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                                   | `product.feature.mapping-rules-at-risk`                                      | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                                   | `ux.subview.mapping-rules`                                                   | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                                   | `ux.view.mapping-detail-view`                                                | `ux`          | `tests`      | many-to-many | medium   |
@@ -179,6 +188,8 @@ flowchart TB
 | `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `api.operation.reject-proposal`                                              | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.landed-proposal-offers-the-reversal`                                       | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`  | `motivation`  | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.landed-proposal-offers-the-reversal`                                       | `ux.actioncomponent.revert-control`                                          | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry`                            | `product.feature.apply-failures-point-to-the-fix`                            | `product`     | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry`                            | `ux.subview.mapping-apply-failure`                                           | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule`                | `application.applicationfunction.mapping-rule-replacement-candidates`        | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule`                | `product.feature.mapping-rule-replacement-suggestions`                       | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.not-an-element-opens-the-reason-step`                                      | `ux.actioncomponent.not-an-element-button`                                   | `ux`          | `tests`      | many-to-many | medium   |
@@ -191,6 +202,7 @@ flowchart TB
 | `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                               | `ux.actioncomponent.proposal-short-id`                                       | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                               | `ux.view.proposals-view`                                                     | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.propose-a-rule-fix-from-the-mapping-page`                                  | `product.feature.propose-mapping-rule-changes`                               | `product`     | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.retry-a-mapping-in-use-failure-once-its-rule-is-fixed`                     | `product.feature.apply-failures-point-to-the-fix`                            | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.reversal-restores-a-deleted-entity-with-its-id`                            | `motivation.requirement.reversal-restores-deleted-entities-with-their-ids`   | `motivation`  | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.reversal-restores-a-deleted-entity-with-its-id`                            | `application.applicationfunction.reversal-planning`                          | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.revert-preview-lists-a-later-edit`                                         | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`          | `motivation`  | `satisfies`  | many-to-many | high     |
@@ -257,6 +269,7 @@ flowchart TB
 | `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.mapping-used-by`                                                 | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.operation-rule`                                                  | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.view.mapping-detail-view`                                                | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.view.propose-delete-drawer`                                              | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.view.propose-mapping-change-drawer`                                      | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.navigation.route`                 | `testing.testcoveragetarget.one-review-page`                                                       | `navigation.route.proposal-review-route`                                     | `navigation`  | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.one-review-page`                                                       | `product.feature.proposal-review-page`                                       | `product`     | `covers`     | many-to-many | medium   |
@@ -705,6 +718,27 @@ E2E Test Case 12 and a useKeyboardShortcut unit test: a meta shortcut also fires
 | inter-layer | `ux.view.command-palette`                         | `tests`    | outbound  |
 | intra-layer | `testing.testcoveragetarget.playwright-e2e-tests` | `composes` | inbound   |
 
+### Delete drawer lists the rules a delete would break {#delete-drawer-lists-the-rules-a-delete-would-break}
+
+**ID**: `testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break`
+
+**Type**: `testcasesketch`
+
+Vitest: the class and property drawers open the Propose delete drawer when mapping rules name the entity (direct delete otherwise); the drawer shows each rule with its fixes from the dry run, a chosen fix shows the rule fixed and can be undone, and Propose delete creates the proposal with the delete and the chosen fixes at their suggested seqs.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                  | Predicate | Direction |
+| ----------- | ------------------------------------------------ | --------- | --------- |
+| inter-layer | `product.feature.warn-before-proposing-a-delete` | `tests`   | outbound  |
+| inter-layer | `ux.view.propose-delete-drawer`                  | `tests`   | outbound  |
+
 ### End Search Finds A Pending Element And Reverse Swaps The Ends {#end-search-finds-a-pending-element-and-reverse-swaps-the-ends}
 
 **ID**: `testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends`
@@ -749,6 +783,47 @@ Open the wide diff with W, step fields with the arrows, press Esc: the overlay c
 | inter-layer | `motivation.requirement.wide-side-by-side-diff` | `satisfies` | outbound  |
 | inter-layer | `ux.view.wide-diff-overlay`                     | `tests`     | outbound  |
 | intra-layer | `testing.testcoveragetarget.wide-diff-overlay`  | `composes`  | inbound   |
+
+### Fix a failed apply from the results {#fix-a-failed-apply-from-the-results}
+
+**ID**: `testing.testcasesketch.fix-a-failed-apply-from-the-results`
+
+**Type**: `testcasesketch`
+
+Playwright: apply a delete a mapping rule names, see it fail in the apply results with the rule and its fixes, remove the rule from there, retry with its fix, and see both applied.
+
+#### Attributes
+
+| Name                 | Value     |
+| -------------------- | --------- |
+| implementationFormat | automated |
+| status               | automated |
+
+#### Relationships
+
+| Type        | Related Element                                   | Predicate | Direction |
+| ----------- | ------------------------------------------------- | --------- | --------- |
+| inter-layer | `product.feature.apply-failures-point-to-the-fix` | `tests`   | outbound  |
+
+### Fix a rule before proposing a delete {#fix-a-rule-before-proposing-a-delete}
+
+**ID**: `testing.testcasesketch.fix-a-rule-before-proposing-a-delete`
+
+**Type**: `testcasesketch`
+
+E2E: deleting a class a mapping rule names, from its drawer, opens the Propose delete drawer; picking Remove rule and proposing creates a proposal whose review shows the rule fixed, and applying it applies the fix and the delete.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                  | Predicate | Direction |
+| ----------- | ------------------------------------------------ | --------- | --------- |
+| inter-layer | `product.feature.warn-before-proposing-a-delete` | `tests`   | outbound  |
 
 ### Flag a rule at risk on the mapping page {#flag-a-rule-at-risk-on-the-mapping-page}
 
@@ -841,6 +916,28 @@ On a landed proposal the Revert control reads 'Propose the reversal…'; confirm
 | inter-layer | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal` | `satisfies` | outbound  |
 | inter-layer | `ux.actioncomponent.revert-control`                                         | `tests`     | outbound  |
 | intra-layer | `testing.testcoveragetarget.revert-and-reversal-ui`                         | `composes`  | inbound   |
+
+### Mapping apply failure offers its fix and retry {#mapping-apply-failure-offers-its-fix-and-retry}
+
+**ID**: `testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry`
+
+**Type**: `testcasesketch`
+
+Vitest: MappingApplyFailure shows the rule fixes while a rule still names the entity, Retry with its fixes (fix ids and the change) when staged operations fix every rule, and Retry once nothing names it; a rule of another taxonomy links to that taxonomy and the mapping.
+
+#### Attributes
+
+| Name                 | Value     |
+| -------------------- | --------- |
+| implementationFormat | automated |
+| status               | automated |
+
+#### Relationships
+
+| Type        | Related Element                                   | Predicate | Direction |
+| ----------- | ------------------------------------------------- | --------- | --------- |
+| inter-layer | `product.feature.apply-failures-point-to-the-fix` | `tests`   | outbound  |
+| inter-layer | `ux.subview.mapping-apply-failure`                | `tests`   | outbound  |
 
 ### Merge rename and split surface a replacement for each rule {#merge-rename-and-split-surface-a-replacement-for-each-rule}
 
@@ -973,6 +1070,27 @@ E2E: open a mapping with a broken rule, apply a suggested fix into a new proposa
 | Type        | Related Element                                | Predicate | Direction |
 | ----------- | ---------------------------------------------- | --------- | --------- |
 | inter-layer | `product.feature.propose-mapping-rule-changes` | `tests`   | outbound  |
+
+### Retry a mapping in use failure once its rule is fixed {#retry-a-mapping-in-use-failure-once-its-rule-is-fixed}
+
+**ID**: `testing.testcasesketch.retry-a-mapping-in-use-failure-once-its-rule-is-fixed`
+
+**Type**: `testcasesketch`
+
+pytest: a delete refused with mapping_in_use carries no mapping_in_use once the rule is fixed outside the proposal, and applying it again succeeds; a fix staged at a later seq applied together with the failed change runs first.
+
+#### Attributes
+
+| Name                 | Value     |
+| -------------------- | --------- |
+| implementationFormat | automated |
+| status               | automated |
+
+#### Relationships
+
+| Type        | Related Element                                   | Predicate | Direction |
+| ----------- | ------------------------------------------------- | --------- | --------- |
+| inter-layer | `product.feature.apply-failures-point-to-the-fix` | `tests`   | outbound  |
 
 ### Reversal Restores a Deleted Entity with Its Id {#reversal-restores-a-deleted-entity-with-its-id}
 
@@ -1652,6 +1770,7 @@ The mapping page's rules by kind and flagged rules, the taxonomy page's mappings
 | inter-layer | `ux.subview.mapping-used-by`                                             | `covers`   | outbound  |
 | inter-layer | `ux.subview.operation-rule`                                              | `covers`   | outbound  |
 | inter-layer | `ux.view.mapping-detail-view`                                            | `covers`   | outbound  |
+| inter-layer | `ux.view.propose-delete-drawer`                                          | `covers`   | outbound  |
 | inter-layer | `ux.view.propose-mapping-change-drawer`                                  | `covers`   | outbound  |
 | intra-layer | `testing.testcoveragemodel.context-studio-ux-test-coverage-model`        | `composes` | inbound   |
 | intra-layer | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`         | `composes` | outbound  |
@@ -2145,4 +2264,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-03T19:45:01.771Z | Model Version: 0.1.0
+Generated: 2026-12-03T20:52:38.490Z | Model Version: 0.1.0

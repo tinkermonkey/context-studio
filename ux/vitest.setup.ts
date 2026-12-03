@@ -514,6 +514,13 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
     },
   ),
   Drawer: React.forwardRef(({ isOpen, onClose, title, children, ...props }: any, ref: any) => {
+    // As Heimdall's: every open drawer closes on Escape, from a document listener
+    React.useEffect(() => {
+      if (!isOpen) return;
+      const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+      document.addEventListener("keydown", onKey);
+      return () => document.removeEventListener("keydown", onKey);
+    }, [isOpen, onClose]);
     if (!isOpen) return null;
     const handleBackdropClick = (e: React.MouseEvent) => {
       if (e.target === e.currentTarget) {

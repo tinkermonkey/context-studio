@@ -1812,6 +1812,32 @@
     gap: 6px;
   }
 
+  /* ============= A failed apply mapping rules refused (#1869) ============= */
+  .mapping-apply-failure {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mapping-apply-failure__text {
+    font-size: 13px;
+    color: rgb(var(--canvas-fg-1));
+  }
+
+  .mapping-apply-failure__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* A fix held for a delete not yet proposed, with its Undo (#1870) */
+  .review-blocked-fix__fixed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
   /* ============= The wide diff (#1661) ============= */
   .review-diff__field {
     display: flex;

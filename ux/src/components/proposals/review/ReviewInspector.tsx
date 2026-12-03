@@ -6,6 +6,7 @@ import {
   datasetImpactText,
   decidedRecord,
   decisionState,
+  mappingFailureOf,
   staleCauseText,
   type StaleCause,
 } from "../decisionModel";
@@ -23,6 +24,7 @@ import {
 } from "../proposalModel";
 import type { OptionDefinition, Picks, ReflectionOption } from "../tieredModel";
 import { BlockedChangeFixes } from "./BlockedChangeFixes";
+import { MappingApplyFailure } from "./MappingApplyFailure";
 import { ReplacementBlock } from "./ReplacementBlock";
 import { TypeDecision, type TypeDecisionProps } from "./TypeDecision";
 import { EvidencePack, TypeQuestions } from "./TypeQuestions";
@@ -165,6 +167,11 @@ export interface ReviewInspectorProps {
   /** Accept a relationship with another predicate, source or target. */
   onAcceptEdited: (edit: Record<string, string>) => void;
   onReject: (reasonCode: RejectionReason, note: string) => void;
+  /**
+   * Apply this failed operation again, after the operations that fix the
+   * mapping rules that refused it, with its last edit or resolution (#1869).
+   */
+  onRetry?: (fixIds: string[]) => void;
   /**
    * Split an element awaiting its decision into parts (#1679): absent where the
    * proposal takes no additions. Resolves with why the server refused, if it did.
@@ -509,6 +516,7 @@ export function ReviewInspector({
   onPickClass,
   onAcceptEdited,
   onReject,
+  onRetry,
   onRejectRelationships,
   onSplit,
   onShowPassage,
@@ -517,6 +525,8 @@ export function ReviewInspector({
 }: ReviewInspectorProps) {
   const [note, setNote] = useState("");
   const [changing, setChanging] = useState(false);
+  // A failed apply mapping rules refused, as the proposal reads now (#1869).
+  const mappingFailure = mappingFailureOf(operation, operations);
   // "Not an element" (or X) was pressed: the reasons are highlighted with a prompt.
   const [prompting, setPrompting] = useState(false);
   const reasonsRef = useRef<HTMLDivElement>(null);
@@ -679,7 +689,7 @@ export function ReviewInspector({
           {`It doesn't fit its relationship type: ${operation.domain_range_mismatch}. Applying it fails; reject it, or change its type or an end under Or correct it.`}
         </FormCallout>
       )}
-      {operation.mapping_in_use && (
+      {operation.mapping_in_use && !mappingFailure && (
         <>
           <FormCallout variant="warn" icon="alert" data-testid="review-mapping-in-use-callout">
             {operation.mapping_in_use.uses.every((u) => u.fixed_by_seq != null)
@@ -1139,7 +1149,19 @@ export function ReviewInspector({
         {operation.status === "failed" && !operation.domain_range_mismatch && (
           <div className="review-block">
             <div className="review-failed" role="alert" data-testid="review-failed">
-              The last apply failed: {operation.reason ?? "no reason given"}
+              {mappingFailure ? (
+                <MappingApplyFailure
+                  operation={operation}
+                  failure={mappingFailure}
+                  operations={operations}
+                  taxonomyId={taxonomyId}
+                  proposalId={deciding ? proposalId : undefined}
+                  busy={busy}
+                  onRetry={onRetry}
+                />
+              ) : (
+                `The last apply failed: ${operation.reason ?? "no reason given"}`
+              )}
             </div>
           </div>
         )}

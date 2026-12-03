@@ -4,6 +4,7 @@ export {
   useChangeProposal,
   useProposalDecisions,
   useRevertPreview,
+  usePreviewChangeProposal,
 } from "./useProposals";
 export {
   useCreateChangeProposal,

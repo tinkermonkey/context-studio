@@ -340,7 +340,7 @@ describe("BlockedChangeFixes", () => {
     expect(screen.queryByTestId("review-blocked-fix-0-remove")).not.toBeInTheDocument();
   });
 
-  it("only notes a rule on another taxonomy", () => {
+  it("names the taxonomy that owns a rule on another taxonomy, with links and no fix", () => {
     serve();
     renderFixes([
       use({
@@ -352,7 +352,32 @@ describe("BlockedChangeFixes", () => {
     expect(screen.getByTestId("review-blocked-fix-0-elsewhere")).toHaveTextContent(
       "This rule belongs to C4",
     );
+    // #1869: the owning taxonomy and the rule are links; starting a proposal there is #1866
+    const owner = screen.getByTestId("review-blocked-fix-0-owner-taxonomy");
+    expect(owner).toHaveTextContent("C4");
+    expect(owner).toHaveAttribute("href", "/app/schema/taxonomies/tax-c4");
+    expect(screen.getByTestId("review-blocked-fix-0-mapping")).toHaveAttribute(
+      "href",
+      "/app/schema/mappings/map-1?rule=r-1",
+    );
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("links a settings use on another taxonomy to the mapping's settings", () => {
+    serve();
+    renderFixes([
+      use({
+        owner_taxonomy_id: "tax-c4",
+        owner_taxonomy_title: "C4",
+        rule_id: null,
+        rule_kind: null,
+        role: "settings.merge_by_name",
+        suggested_fixes: [],
+      }),
+    ]);
+    const link = screen.getByTestId("review-blocked-fix-0-mapping");
+    expect(link).toHaveTextContent("Open the settings");
+    expect(link).toHaveAttribute("href", "/app/schema/mappings/map-1?rule=settings");
   });
 
   it("offers no action on a proposal that is not open", () => {
@@ -378,5 +403,64 @@ describe("effectText and fixSeq", () => {
       undefined,
     );
     expect(fixSeq([fix("delete_rule")])).toBe(1);
+  });
+});
+
+describe("BlockedChangeFixes holding fixes for a delete not yet proposed (#1870)", () => {
+  function renderDraft(uses: MappingUse[]) {
+    const held: unknown[] = [];
+    const undone: number[] = [];
+    const operation = { ...remove, mapping_in_use: { uses, order: [] } };
+    render(
+      <BlockedChangeFixes
+        operation={operation}
+        taxonomyId="tax-1"
+        operations={[create, operation]}
+        onDraft={(o) => held.push(o)}
+        onUndo={(seq) => undone.push(seq)}
+      />,
+    );
+    return { held, undone };
+  }
+
+  it("hands a chosen fix to the caller instead of amending a proposal", async () => {
+    const sent = serve();
+    const user = userEvent.setup();
+    const { held } = renderDraft([use()]);
+    await user.click(screen.getByTestId("review-blocked-fix-0-remove"));
+    expect(held).toEqual([expect.objectContaining({ seq: 1, kind: "mapping_rule", op: "delete" })]);
+    expect(sent.amend).toHaveLength(0);
+  });
+
+  it("hands the rule editor's change to the caller at the fix's seq", async () => {
+    const sent = serve();
+    const user = userEvent.setup();
+    const { held } = renderDraft([use()]);
+    await user.click(screen.getByTestId("review-blocked-fix-0-edit"));
+    const drawer = await screen.findByTestId("propose-mapping-change-form");
+    expect(within(drawer).getByTestId("propose-mapping-change-target")).toHaveTextContent(
+      "Goes into the delete's proposal",
+    );
+    await user.click(within(drawer).getByTestId("propose-mapping-change-submit"));
+    await waitFor(() =>
+      expect(held).toEqual([
+        expect.objectContaining({ seq: 1, kind: "mapping_rule", op: "update" }),
+      ]),
+    );
+    expect(sent.amend).toHaveLength(0);
+    await waitFor(() =>
+      expect(screen.queryByTestId("propose-mapping-change-form")).not.toBeInTheDocument(),
+    );
+  });
+
+  it("lets a held fix be taken back", async () => {
+    serve();
+    const user = userEvent.setup();
+    const { undone } = renderDraft([use({ fixed_by_seq: 0, suggested_fixes: [] })]);
+    expect(screen.getByTestId("review-blocked-fix-0-fixed")).toHaveTextContent(
+      "Fixed by a change this proposal will make first.",
+    );
+    await user.click(screen.getByTestId("review-blocked-fix-0-undo"));
+    expect(undone).toEqual([0]);
   });
 });

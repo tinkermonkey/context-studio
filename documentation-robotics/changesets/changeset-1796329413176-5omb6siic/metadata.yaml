@@ -1,0 +1,19 @@
+id: changeset-1796329413176-5omb6siic
+name: extract-41ad85b..a6650e9
+description: "As-built record of #1869 (apply failures point to the fix), verifying the apply-failures-point-to-the-fix plan"
+created: 2026-12-03T20:23:33.186Z
+modified: 2026-12-03T20:52:38.548Z
+status: recorded
+baseSnapshot: v2:sha256:5518088eabb3aa5e5096408bfc6b47925b75c724ca66cbb2038567b9ac08481b
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796328580427-c6cibl4q4
+scope:
+  since: origin/main
+  codeCommit: a6650e955d661568683b35887bddf368c35b5e6c
+stats:
+  additions: 1
+  modifications: 0
+  deletions: 0
+lastSequence: 0

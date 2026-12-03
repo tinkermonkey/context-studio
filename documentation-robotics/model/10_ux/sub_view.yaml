@@ -650,7 +650,7 @@ ux.subview.blocked-change-fixes:
   type: subview
   layer_id: ux
   name: Blocked Change Fixes
-  description: "BlockedChangeFixes: in the review inspector's Decide block, under a mapping_in_use callout, each rule (or settings) that names what the operation removes with its suggested fixes as buttons: Remove rule, Edit rule, Point at <entity> (basis and what the rule would then match). A use already fixed shows the seq that fixes it; a rule on another taxonomy shows a plain note. Remove and Point at amend the proposal with the fix's operation at once; Edit rule opens the propose drawer on this proposal and seq."
+  description: "BlockedChangeFixes: in the review inspector's Decide block, under a mapping_in_use callout, each rule (or settings) that names what the operation removes with its suggested fixes as buttons: Remove rule, Edit rule, Point at <entity> (basis and what the rule would then match). A use already fixed shows the seq that fixes it; a rule on another taxonomy shows a plain note. Remove and Point at amend the proposal with the fix's operation at once; Edit rule opens the propose drawer on this proposal and seq. In draft mode (onDraft, from the Propose delete drawer, #1870) there is no proposal yet: a chosen fix is handed back to be held, the rule reads as fixed by a change the proposal will make first, and Undo fix takes it back."
   attributes:
     title: Fix the rules
   source_reference:
@@ -661,4 +661,21 @@ ux.subview.blocked-change-fixes:
   metadata:
     created_at: 2026-12-03T19:02:49.047Z
     updated_at: 2026-12-03T19:02:49.047Z
+    version: 1
+ux.subview.mapping-apply-failure:
+  id: 2602f83c-1a26-413c-b33b-57417e24873e
+  path: ux.subview.mapping-apply-failure
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Mapping Apply Failure
+  description: "MappingApplyFailure: the failure state of an operation whose apply failed with mapping_in_use, shared by the apply results table and the review inspector. Blocked: says mapping rules name what it removes and renders BlockedChangeFixes. Fixed in this proposal: names the fixing seqs and offers Retry with its fixes (the fixes and the change in one apply). Clear: says nothing names it any more and offers Retry."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/review/MappingApplyFailure.tsx
+        symbol: MappingApplyFailure
+  metadata:
+    created_at: 2026-12-03T20:09:53.892Z
+    updated_at: 2026-12-03T20:09:53.892Z
     version: 1

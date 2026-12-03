@@ -832,7 +832,12 @@ class _Writer:
         old = operation.base.get("identifier")
         if old and operation.kind is not K.ATTRIBUTE:
             return str(old)
-        return self._name(operation.kind, operation.target_id)
+        name = self._name(operation.kind, operation.target_id)
+        new = operation.fields.get("identifier")
+        if old and new and name.endswith(f".{new}"):
+            # A renamed attribute: its owner's name with the identifier it had
+            return f"{name[: -len(new)]}{old}"
+        return name
 
     def fields(self, operation: ProposedOperation, fields: Mapping[str, Any]) -> dict[str, Any]:
         """An operation's fields (or a reviewer's edits of them) in the document's vocabulary."""
