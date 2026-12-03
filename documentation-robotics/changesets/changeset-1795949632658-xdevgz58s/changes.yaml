@@ -124,6 +124,11 @@
       created_at: 2026-11-29T10:54:21.165Z
       updated_at: 2026-11-29T10:54:21.165Z
       version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/advocacy/opinions.py
+          symbol: AdvocateOpinion
   timestamp: 2026-12-03T19:22:04.722Z
   sequenceNumber: 6
 - type: add
@@ -185,6 +190,11 @@
       created_at: 2026-11-29T10:54:23.404Z
       updated_at: 2026-11-29T10:54:23.404Z
       version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: AdvocateOpinionRecord
   timestamp: 2026-12-03T19:22:04.777Z
   sequenceNumber: 9
 - type: add
@@ -242,6 +252,11 @@
       created_at: 2026-11-29T10:54:49.655Z
       updated_at: 2026-11-29T10:54:49.655Z
       version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/advocacy/opinions.py
+          symbol: _stale_reasons
   timestamp: 2026-12-03T19:22:04.813Z
   sequenceNumber: 12
 - type: add
@@ -302,10 +317,12 @@
       updated_at: 2026-11-29T10:54:51.859Z
       version: 1
     source_reference:
-      provenance: extracted
+      provenance: manual
       locations:
         - file: local-server/domain/advocacy/services.py
           symbol: AdvocateService
+        - file: local-server/domain/advocacy/opinions.py
+          symbol: OpinionService
   timestamp: 2026-12-03T19:22:04.863Z
   sequenceNumber: 15
 - type: add
@@ -412,6 +429,8 @@
       locations:
         - file: local-server/tests/unit/domain/advocacy/test_advocate_service.py
         - file: local-server/tests/integration/test_advocate_repository.py
+        - file: local-server/tests/unit/domain/advocacy/test_opinion_service.py
+        - file: local-server/tests/integration/test_advocate_opinions.py
   timestamp: 2026-11-29T10:54:56.500Z
   sequenceNumber: 21
 - type: add
@@ -432,10 +451,12 @@
       updated_at: 2026-11-29T10:55:13.234Z
       version: 1
     source_reference:
-      provenance: extracted
+      provenance: manual
       locations:
         - file: local-server/adapters/persistence/sqlite/advocate_repo.py
           symbol: SQLiteAdvocateRepository
+        - file: local-server/adapters/persistence/sqlite/advocate_repo.py
+          symbol: SQLiteAdvocateOpinionRepository
   timestamp: 2026-12-03T19:22:04.912Z
   sequenceNumber: 23
 - type: relationship-add
@@ -915,6 +936,11 @@
       created_at: 2026-12-03T19:22:08.492Z
       updated_at: 2026-12-03T19:22:08.492Z
       version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: AdvocateVersionRecord
   timestamp: 2026-12-03T19:22:09.286Z
   sequenceNumber: 76
 - type: relationship-add
