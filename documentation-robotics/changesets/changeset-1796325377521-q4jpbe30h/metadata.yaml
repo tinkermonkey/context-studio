@@ -2,8 +2,8 @@ id: changeset-1796325377521-q4jpbe30h
 name: mapping-rules-at-risk-as-built
 description: "As-built record of #1868 and #1934 (rules at risk on the mapping page, second-change warning in the propose drawer), to verify the plan mapping-rules-at-risk."
 created: 2026-12-03T19:16:17.534Z
-modified: 2026-12-03T19:17:02.111Z
-status: staged
+modified: 2026-12-03T19:24:27.934Z
+status: recorded
 baseSnapshot: v2:sha256:483db1fc8b010142a27d33bba22ff6c0a36038e33d4b5b68a3d48a22f86f7378
 origin:
   kind: extract

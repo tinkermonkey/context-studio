@@ -1210,3 +1210,24 @@ data-model.objectschema.mapping-choices:
     created_at: 2026-12-03T16:30:19.147Z
     updated_at: 2026-12-03T16:30:19.147Z
     version: 1
+data-model.objectschema.mapping-rules-at-risk:
+  id: 2efdd952-0220-459a-a8bf-e1a8dc040fd8
+  path: data-model.objectschema.mapping-rules-at-risk
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: MappingRulesAtRiskResponse
+  description: "MappingRulesAtRiskResponse: {mapping_id, risks, total}; a risk (RuleAtRiskResponse) is {proposal_id, proposal_title, taxonomy_id, operation_id, seq, op, kind, target_id, target_title, status, use}, where use is a MappingUseResponse (rule_id null for the settings; fixed_by_seq set when another operation of that proposal already fixes it; suggested_fixes go in that proposal ahead of the change)."
+  attributes:
+    type: object
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/schemas/mappings.py
+        symbol: MappingRulesAtRiskResponse
+      - file: local-server/adapters/web/schemas/mappings.py
+        symbol: RuleAtRiskResponse
+  metadata:
+    created_at: 2026-12-03T19:01:39.946Z
+    updated_at: 2026-12-03T19:01:39.946Z
+    version: 1

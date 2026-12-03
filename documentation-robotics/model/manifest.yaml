@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-03T16:46:42.771Z
+updated: 2026-12-03T19:24:27.846Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -47,7 +47,7 @@ layers:
     path: documentation-robotics/model/03_product/
     enabled: true
     elements:
-      feature: 35
+      feature: 36
       milestone: 31
       persona: 2
       softwarecapability: 15
@@ -76,7 +76,7 @@ layers:
       applicationcollaboration: 1
       applicationcomponent: 83
       applicationevent: 4
-      applicationfunction: 33
+      applicationfunction: 34
       applicationinteraction: 3
       applicationinterface: 2
       applicationprocess: 18
@@ -105,7 +105,7 @@ layers:
     elements:
       info: 1
       openapidocument: 1
-      operation: 186
+      operation: 187
       ratelimit: 1
       requestbody: 55
       response: 89
@@ -118,7 +118,7 @@ layers:
     enabled: true
     elements:
       arrayschema: 1
-      objectschema: 59
+      objectschema: 60
       stringschema: 2
   data-store:
     order: 9
@@ -141,7 +141,7 @@ layers:
     elements:
       actioncomponent: 7
       componentinstance: 3
-      dataconfig: 153
+      dataconfig: 154
       experiencestate: 1
       librarycomponent: 10
       statepattern: 1
@@ -182,7 +182,7 @@ layers:
       environmentfactor: 1
       inputspacepartition: 1
       outcomecategory: 2
-      testcasesketch: 29
+      testcasesketch: 32
       testcoveragemodel: 2
       testcoveragetarget: 32
 changeset_history:
@@ -341,6 +341,9 @@ changeset_history:
     action: committed
   - name: propose-rule-changes-from-the-mapping-page
     committed_at: 2026-12-03T17:02:50.331Z
+    action: committed
+  - name: mapping-rules-at-risk
+    committed_at: 2026-12-03T19:24:27.840Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

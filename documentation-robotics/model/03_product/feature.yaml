@@ -569,3 +569,25 @@ product.feature.propose-mapping-rule-changes:
     created_at: 2026-12-03T16:30:19.146Z
     updated_at: 2026-12-03T16:30:19.146Z
     version: 1
+product.feature.mapping-rules-at-risk:
+  id: e940d4bf-7403-4436-a964-129c013ec80d
+  path: product.feature.mapping-rules-at-risk
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Mapping Rules At Risk
+  description: "On the mapping page, each rule (and the mapping's settings) that a pending or failed delete, or allowed-value removal, in an open proposal would orphan is flagged before it blocks anyone. The flag names the proposal and operation, links to it, and offers the fix there: Propose a change or Propose delete opens the drawer with that proposal picked (#1868)."
+  attributes:
+    priority: high
+    status: delivered
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/mappings/MappingRules.tsx
+        symbol: RulesAtRisk
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService.mapping_rules_at_risk
+  metadata:
+    created_at: 2026-12-03T19:01:39.946Z
+    updated_at: 2026-12-03T19:01:39.946Z
+    version: 1

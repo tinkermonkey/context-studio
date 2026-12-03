@@ -4297,3 +4297,24 @@ api.operation.get-mapping-choices:
     created_at: 2026-12-03T16:30:02.962Z
     updated_at: 2026-12-03T16:30:02.962Z
     version: 1
+api.operation.get-mapping-rules-at-risk:
+  id: b72bf59a-8d32-4c23-9b2c-ad69a4bb8240
+  path: api.operation.get-mapping-rules-at-risk
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Get Mapping Rules At Risk
+  description: GET /api/mappings/{mapping_id}/at-risk — the rules (and settings) of a mapping that an open proposal's pending or failed delete or allowed-value removal would orphan, each with the proposal and operation; 404 for no such mapping.
+  attributes:
+    operationId: get_mapping_rules_at_risk_api_mappings__mapping_id__at_risk_get
+    summary: Get Mapping Rules At Risk
+    tags: mappings
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/mapping_routes.py
+        symbol: get_mapping_rules_at_risk
+  metadata:
+    created_at: 2026-12-03T19:01:39.946Z
+    updated_at: 2026-12-03T19:01:39.946Z
+    version: 1

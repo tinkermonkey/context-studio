@@ -574,3 +574,61 @@ testing.testcasesketch.propose-a-rule-fix-from-the-mapping-page:
     created_at: 2026-12-03T16:30:02.963Z
     updated_at: 2026-12-03T16:30:02.963Z
     version: 1
+testing.testcasesketch.rules-at-risk-read:
+  id: 279286a0-3c5d-4252-af97-0a8fb5527ad1
+  path: testing.testcasesketch.rules-at-risk-read
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Rules at risk read
+  description: "pytest: a pending class delete and an allowed-value removal in open proposals flag the rules that name them, on this mapping only; a decided operation, a closed proposal and another mapping's rules are left out; a proposal that already fixes the rule marks fixed_by_seq; 404 for an unknown mapping."
+  attributes:
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/routes/test_mapping_at_risk_routes.py
+      - file: local-server/tests/unit/domain/test_proposal_filter_query.py
+  metadata:
+    created_at: 2026-12-03T19:01:39.946Z
+    updated_at: 2026-12-03T19:01:39.946Z
+    version: 1
+testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page:
+  id: 9bca6588-47e1-4108-928b-7eee71794c03
+  path: testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Flag a rule at risk on the mapping page
+  description: "E2E: a pending delete of a class a rule names flags that rule on its mapping page, links to the proposal, and Propose a change opens the drawer with that proposal picked."
+  attributes:
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/e2e/tests/proposals/mapping-propose-change.spec.ts
+      - file: ux/src/routes/app/schema/__tests__/-mappings.test.tsx
+  metadata:
+    created_at: 2026-12-03T19:01:39.946Z
+    updated_at: 2026-12-03T19:01:39.946Z
+    version: 1
+testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule:
+  id: 7c4eb587-9f98-4ec3-a8f2-cebc406a538f
+  path: testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Warn when the proposal already changes the rule
+  description: "Vitest for the check (existingRuleChange) and E2E: picking an open proposal that already changes the rule shows the warning with that change; Edit that change instead replaces its operation; Submit is held until the person chooses."
+  attributes:
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/mappings/editor/__tests__/existingChange.test.ts
+      - file: ux/src/components/mappings/editor/__tests__/ProposeMappingChangeDrawer.test.tsx
+      - file: ux/e2e/tests/proposals/mapping-propose-change.spec.ts
+  metadata:
+    created_at: 2026-12-03T19:01:39.946Z
+    updated_at: 2026-12-03T19:01:39.946Z
+    version: 1

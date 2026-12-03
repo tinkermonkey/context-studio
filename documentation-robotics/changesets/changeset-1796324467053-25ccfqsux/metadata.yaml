@@ -10,8 +10,8 @@ description: |-
 
   **Done when:** a rule a pending proposal would orphan is flagged on its mapping and links to the proposal with the fix offered; submitting a rule change to a proposal that already changes that rule shows the warning first, with edit-instead or pick-another.
 created: 2026-12-03T19:01:07.064Z
-modified: 2026-12-03T19:18:13.607Z
-status: staged
+modified: 2026-12-03T19:24:27.841Z
+status: committed
 baseSnapshot: v2:sha256:483db1fc8b010142a27d33bba22ff6c0a36038e33d4b5b68a3d48a22f86f7378
 origin:
   kind: plan

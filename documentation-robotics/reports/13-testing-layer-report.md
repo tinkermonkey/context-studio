@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 72    |
-| Intra-Layer Relationships | 58    |
-| Inter-Layer Relationships | 143   |
+| Elements                  | 75    |
+| Intra-Layer Relationships | 61    |
+| Inter-Layer Relationships | 153   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 143   |
+| Outbound Relationships    | 153   |
 
 **Cross-Layer References**:
 
@@ -51,6 +51,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette`                                | `testcasesketch`      | 1             |
 | `testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends`             | `testcasesketch`      | 0             |
 | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `testcasesketch`      | 1             |
+| `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                                   | `testcasesketch`      | 1             |
 | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                                       | `testcasesketch`      | 1             |
 | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `testcasesketch`      | 1             |
 | `testing.testcasesketch.landed-proposal-offers-the-reversal`                                       | `testcasesketch`      | 1             |
@@ -64,12 +65,14 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.revert-preview-lists-a-later-edit`                                         | `testcasesketch`      | 1             |
 | `testing.testcasesketch.review-route-redirects-to-proposal-detail`                                 | `testcasesketch`      | 1             |
 | `testing.testcasesketch.rule-editor-builds-each-kinds-params`                                      | `testcasesketch`      | 0             |
+| `testing.testcasesketch.rules-at-risk-read`                                                        | `testcasesketch`      | 1             |
 | `testing.testcasesketch.seeded-errors-are-built-and-scored-offline`                                | `testcasesketch`      | 1             |
 | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `testcasesketch`      | 1             |
 | `testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits`                                | `testcasesketch`      | 1             |
 | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`                            | `testcasesketch`      | 0             |
 | `testing.testcasesketch.url-sources-refuse-private-addresses`                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-the-network-mode-s` | `testcasesketch`      | 0             |
+| `testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule`                           | `testcasesketch`      | 1             |
 | `testing.testcoveragemodel.context-studio-backend-test-coverage-model`                             | `testcoveragemodel`   | 23            |
 | `testing.testcoveragemodel.context-studio-ux-test-coverage-model`                                  | `testcoveragemodel`   | 9             |
 | `testing.testcoveragetarget.adapter-integration-tests`                                             | `testcoveragetarget`  | 1             |
@@ -83,7 +86,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcoveragetarget.graph-analysis`                                                        | `testcoveragetarget`  | 1             |
 | `testing.testcoveragetarget.interchange-integration-tests`                                         | `testcoveragetarget`  | 2             |
 | `testing.testcoveragetarget.llm-pipeline-execution`                                                | `testcoveragetarget`  | 2             |
-| `testing.testcoveragetarget.mapping-pages`                                                         | `testcoveragetarget`  | 1             |
+| `testing.testcoveragetarget.mapping-pages`                                                         | `testcoveragetarget`  | 4             |
 | `testing.testcoveragetarget.one-review-page`                                                       | `testcoveragetarget`  | 3             |
 | `testing.testcoveragetarget.ontology-crud`                                                         | `testcoveragetarget`  | 3             |
 | `testing.testcoveragetarget.pane-rails`                                                            | `testcoveragetarget`  | 2             |
@@ -162,6 +165,9 @@ flowchart TB
 | `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends`             | `ux.subview.review-inspector`                                                | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `motivation.requirement.wide-side-by-side-diff`                              | `motivation`  | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `ux.view.wide-diff-overlay`                                                  | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                                   | `product.feature.mapping-rules-at-risk`                                      | `product`     | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                                   | `ux.subview.mapping-rules`                                                   | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                                   | `ux.view.mapping-detail-view`                                                | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                                       | `motivation.requirement.focus-by-folding-panes-to-rails`                     | `motivation`  | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.tests.ux.librarycomponent`                   | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                                       | `ux.librarycomponent.pane-rail`                                              | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `motivation.requirement.reason-codes-for-every-reject`                       | `motivation`  | `satisfies`  | many-to-many | high     |
@@ -187,6 +193,9 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.revert-preview-lists-a-later-edit`                                         | `application.applicationfunction.revert-preview`                             | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.navigation.route`                      | `testing.testcasesketch.review-route-redirects-to-proposal-detail`                                 | `navigation.route.proposal-review-route`                                     | `navigation`  | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.rule-editor-builds-each-kinds-params`                                      | `product.feature.propose-mapping-rule-changes`                               | `product`     | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.rules-at-risk-read`                                                        | `api.operation.get-mapping-rules-at-risk`                                    | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.rules-at-risk-read`                                                        | `application.applicationfunction.mapping-rules-at-risk`                      | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.rules-at-risk-read`                                                        | `product.feature.mapping-rules-at-risk`                                      | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.seeded-errors-are-built-and-scored-offline`                                | `motivation.requirement.pre-review-is-adopted-only-by-a-rule-set-in-advance` | `motivation`  | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.seeded-errors-are-built-and-scored-offline`                                | `application.applicationfunction.individual-pre-review`                      | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`      | `motivation`  | `satisfies`  | many-to-many | high     |
@@ -200,6 +209,8 @@ flowchart TB
 | `testing.testcasesketch.tests.security.countermeasure`               | `testing.testcasesketch.url-sources-refuse-private-addresses`                                      | `security.countermeasure.connect-time-address-check-for-url-sources`         | `security`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-the-network-mode-s` | `motivation.requirement.dev-server-not-reachable-from-the-lan`               | `motivation`  | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.tests.security.countermeasure`               | `testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-the-network-mode-s` | `security.countermeasure.vite-dev-server-loopback-binding`                   | `security`    | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule`                           | `product.feature.propose-mapping-rule-changes`                               | `product`     | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule`                           | `ux.view.propose-mapping-change-drawer`                                      | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcoveragemodel.covers.ux.uxapplication`                  | `testing.testcoveragemodel.context-studio-ux-test-coverage-model`                                  | `ux.uxapplication.context-studio-spa`                                        | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.adapter-integration-tests`                                             | `application.applicationcomponent.sqlite-change-proposal-repository`         | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.adapter-integration-tests`                                             | `application.applicationcomponent.sqlite-ontology-repository`                | `application` | `covers`     | many-to-many | medium   |
@@ -232,11 +243,13 @@ flowchart TB
 | `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.llm-pipeline-execution`                                                | `ux.view.pipeline-runs-view`                                                 | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.navigation.route`                 | `testing.testcoveragetarget.mapping-pages`                                                         | `navigation.route.mapping-detail-route`                                      | `navigation`  | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.mapping-pages`                                                         | `product.feature.mapping-pages`                                              | `product`     | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.mapping-pages`                                                         | `product.feature.mapping-rules-at-risk`                                      | `product`     | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.mapping-rule-line`                                               | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.mapping-rules`                                                   | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.mapping-used-by`                                                 | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.operation-rule`                                                  | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.view.mapping-detail-view`                                                | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.view.propose-mapping-change-drawer`                                      | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.navigation.route`                 | `testing.testcoveragetarget.one-review-page`                                                       | `navigation.route.proposal-review-route`                                     | `navigation`  | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.one-review-page`                                                       | `product.feature.proposal-review-page`                                       | `product`     | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.one-review-page`                                                       | `ux.subview.review-elements-pane`                                            | `ux`          | `covers`     | many-to-many | medium   |
@@ -708,6 +721,29 @@ Open the wide diff with W, step fields with the arrows, press Esc: the overlay c
 | inter-layer | `ux.view.wide-diff-overlay`                     | `tests`     | outbound  |
 | intra-layer | `testing.testcoveragetarget.wide-diff-overlay`  | `composes`  | inbound   |
 
+### Flag a rule at risk on the mapping page {#flag-a-rule-at-risk-on-the-mapping-page}
+
+**ID**: `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`
+
+**Type**: `testcasesketch`
+
+E2E: a pending delete of a class a rule names flags that rule on its mapping page, links to the proposal, and Propose a change opens the drawer with that proposal picked.
+
+#### Attributes
+
+| Name   | Value       |
+| ------ | ----------- |
+| status | implemented |
+
+#### Relationships
+
+| Type        | Related Element                            | Predicate  | Direction |
+| ----------- | ------------------------------------------ | ---------- | --------- |
+| inter-layer | `product.feature.mapping-rules-at-risk`    | `tests`    | outbound  |
+| inter-layer | `ux.subview.mapping-rules`                 | `tests`    | outbound  |
+| inter-layer | `ux.view.mapping-detail-view`              | `tests`    | outbound  |
+| intra-layer | `testing.testcoveragetarget.mapping-pages` | `composes` | inbound   |
+
 ### Folded List Keeps J/K and A/X Working {#folded-list-keeps-j-k-and-a-x-working}
 
 **ID**: `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`
@@ -999,6 +1035,29 @@ Vitest: the rule editor renders each rule kind's fields with pickers scoped to t
 | ----------- | ---------------------------------------------- | --------- | --------- |
 | inter-layer | `product.feature.propose-mapping-rule-changes` | `tests`   | outbound  |
 
+### Rules at risk read {#rules-at-risk-read}
+
+**ID**: `testing.testcasesketch.rules-at-risk-read`
+
+**Type**: `testcasesketch`
+
+pytest: a pending class delete and an allowed-value removal in open proposals flag the rules that name them, on this mapping only; a decided operation, a closed proposal and another mapping's rules are left out; a proposal that already fixes the rule marks fixed_by_seq; 404 for an unknown mapping.
+
+#### Attributes
+
+| Name   | Value       |
+| ------ | ----------- |
+| status | implemented |
+
+#### Relationships
+
+| Type        | Related Element                                         | Predicate  | Direction |
+| ----------- | ------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `api.operation.get-mapping-rules-at-risk`               | `tests`    | outbound  |
+| inter-layer | `application.applicationfunction.mapping-rules-at-risk` | `tests`    | outbound  |
+| inter-layer | `product.feature.mapping-rules-at-risk`                 | `tests`    | outbound  |
+| intra-layer | `testing.testcoveragetarget.mapping-pages`              | `composes` | inbound   |
+
 ### Seeded errors are built and scored offline {#seeded-errors-are-built-and-scored-offline}
 
 **ID**: `testing.testcasesketch.seeded-errors-are-built-and-scored-offline`
@@ -1131,6 +1190,28 @@ vite.config.ts resolves with no server.host or preview.host (so Vite's localhost
 | ----------- | -------------------------------------------------------------- | ----------- | --------- |
 | inter-layer | `motivation.requirement.dev-server-not-reachable-from-the-lan` | `satisfies` | outbound  |
 | inter-layer | `security.countermeasure.vite-dev-server-loopback-binding`     | `tests`     | outbound  |
+
+### Warn when the proposal already changes the rule {#warn-when-the-proposal-already-changes-the-rule}
+
+**ID**: `testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule`
+
+**Type**: `testcasesketch`
+
+Vitest for the check (existingRuleChange) and E2E: picking an open proposal that already changes the rule shows the warning with that change; Edit that change instead replaces its operation; Submit is held until the person chooses.
+
+#### Attributes
+
+| Name   | Value       |
+| ------ | ----------- |
+| status | implemented |
+
+#### Relationships
+
+| Type        | Related Element                                | Predicate  | Direction |
+| ----------- | ---------------------------------------------- | ---------- | --------- |
+| inter-layer | `product.feature.propose-mapping-rule-changes` | `tests`    | outbound  |
+| inter-layer | `ux.view.propose-mapping-change-drawer`        | `tests`    | outbound  |
+| intra-layer | `testing.testcoveragetarget.mapping-pages`     | `composes` | inbound   |
 
 ### Context Studio Backend Test Coverage Model {#context-studio-backend-test-coverage-model}
 
@@ -1491,16 +1572,21 @@ The mapping page's rules by kind and flagged rules, the taxonomy page's mappings
 
 #### Relationships
 
-| Type        | Related Element                                                   | Predicate  | Direction |
-| ----------- | ----------------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `navigation.route.mapping-detail-route`                           | `covers`   | outbound  |
-| inter-layer | `product.feature.mapping-pages`                                   | `covers`   | outbound  |
-| inter-layer | `ux.subview.mapping-rule-line`                                    | `covers`   | outbound  |
-| inter-layer | `ux.subview.mapping-rules`                                        | `covers`   | outbound  |
-| inter-layer | `ux.subview.mapping-used-by`                                      | `covers`   | outbound  |
-| inter-layer | `ux.subview.operation-rule`                                       | `covers`   | outbound  |
-| inter-layer | `ux.view.mapping-detail-view`                                     | `covers`   | outbound  |
-| intra-layer | `testing.testcoveragemodel.context-studio-ux-test-coverage-model` | `composes` | inbound   |
+| Type        | Related Element                                                          | Predicate  | Direction |
+| ----------- | ------------------------------------------------------------------------ | ---------- | --------- |
+| inter-layer | `navigation.route.mapping-detail-route`                                  | `covers`   | outbound  |
+| inter-layer | `product.feature.mapping-pages`                                          | `covers`   | outbound  |
+| inter-layer | `product.feature.mapping-rules-at-risk`                                  | `covers`   | outbound  |
+| inter-layer | `ux.subview.mapping-rule-line`                                           | `covers`   | outbound  |
+| inter-layer | `ux.subview.mapping-rules`                                               | `covers`   | outbound  |
+| inter-layer | `ux.subview.mapping-used-by`                                             | `covers`   | outbound  |
+| inter-layer | `ux.subview.operation-rule`                                              | `covers`   | outbound  |
+| inter-layer | `ux.view.mapping-detail-view`                                            | `covers`   | outbound  |
+| inter-layer | `ux.view.propose-mapping-change-drawer`                                  | `covers`   | outbound  |
+| intra-layer | `testing.testcoveragemodel.context-studio-ux-test-coverage-model`        | `composes` | inbound   |
+| intra-layer | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`         | `composes` | outbound  |
+| intra-layer | `testing.testcasesketch.rules-at-risk-read`                              | `composes` | outbound  |
+| intra-layer | `testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule` | `composes` | outbound  |
 
 ### One Review Page {#one-review-page}
 
@@ -1989,4 +2075,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-03T18:36:24.063Z | Model Version: 0.1.0
+Generated: 2026-12-03T19:24:27.851Z | Model Version: 0.1.0
