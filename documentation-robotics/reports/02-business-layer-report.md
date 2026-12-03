@@ -980,4 +980,4 @@ dr-reflection-plan/1 in; cs-dr-spec-changes/1 and decisions out. Agreed with DR 
 
 ---
 
-Generated: 2026-12-03T15:50:51.823Z | Model Version: 0.1.0
+Generated: 2026-12-03T17:28:10.006Z | Model Version: 0.1.0

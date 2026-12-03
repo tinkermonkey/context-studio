@@ -80,7 +80,7 @@ layers:
       applicationinteraction: 3
       applicationinterface: 2
       applicationprocess: 18
-      applicationservice: 73
+      applicationservice: 74
   technology:
     order: 6
     name: Technology
@@ -105,11 +105,11 @@ layers:
     elements:
       info: 1
       openapidocument: 1
-      operation: 182
+      operation: 183
       ratelimit: 1
       requestbody: 54
-      response: 88
-      responses: 171
+      response: 89
+      responses: 172
       securityscheme: 1
   data-model:
     order: 8
@@ -141,7 +141,7 @@ layers:
     elements:
       actioncomponent: 7
       componentinstance: 3
-      dataconfig: 149
+      dataconfig: 150
       experiencestate: 1
       librarycomponent: 10
       statepattern: 1
@@ -329,6 +329,9 @@ changeset_history:
     action: committed
   - name: fix-failing-tests
     committed_at: 2026-12-03T14:56:59.617Z
+    action: committed
+  - name: verdict-form-configured-categories
+    committed_at: 2026-12-03T16:01:39.776Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

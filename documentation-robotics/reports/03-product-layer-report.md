@@ -18,8 +18,8 @@ Product features, capabilities, personas, and milestones.
 | ------------------------- | ----- |
 | Elements                  | 104   |
 | Intra-Layer Relationships | 154   |
-| Inter-Layer Relationships | 372   |
-| Inbound Relationships     | 287   |
+| Inter-Layer Relationships | 374   |
+| Inbound Relationships     | 289   |
 | Outbound Relationships    | 85    |
 
 **Cross-Layer References**:
@@ -221,6 +221,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.get-change-history-all`                                              | `product.feature.change-history-and-sync`                                                    | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-change-history-by-entity`                                        | `product.feature.change-history-and-sync`                                                    | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-chat-status`                                                     | `product.feature.chat-panel`                                                                 | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.get-claim-categories`                                                | `product.feature.claims-page`                                                                | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-claim`                                                           | `product.feature.claims-page`                                                                | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-class`                                                           | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-communities`                                                     | `product.feature.graph-view`                                                                 | `product`    | `exposes`    | many-to-many | medium   |
@@ -340,6 +341,7 @@ flowchart TB
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.claim-repository`                                   | `product.softwarecapability.claims-triage`                                                   | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.claim-service`                                      | `product.feature.import-claims-file`                                                         | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.claim-service`                                      | `product.softwarecapability.claims-triage`                                                   | `product`    | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`            | `application.applicationservice.claim-triage-categories`                            | `product.feature.claims-page`                                                                | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.configuration-store`                                | `product.softwarecapability.workspace-administration`                                        | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.decision-models`                                    | `product.softwarecapability.decision-models`                                                 | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.demo-dataset-service`                               | `product.feature.demo-dataset-loader`                                                        | `product`    | `realizes`   | many-to-many | medium   |
@@ -677,18 +679,20 @@ Compare the mirrored dr_spec taxonomy with the DR spec on disk and propose the d
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate  | Direction |
-| ----------- | -------------------------------------------- | ---------- | --------- |
-| inter-layer | `api.operation.clear-claim-verdict`          | `exposes`  | inbound   |
-| inter-layer | `api.operation.export-claims`                | `exposes`  | inbound   |
-| inter-layer | `api.operation.get-claim`                    | `exposes`  | inbound   |
-| inter-layer | `api.operation.list-claims`                  | `exposes`  | inbound   |
-| inter-layer | `api.operation.set-claim-verdict`            | `exposes`  | inbound   |
-| inter-layer | `api.operation.submit-claims`                | `exposes`  | inbound   |
-| inter-layer | `ux.view.claims-view`                        | `realizes` | inbound   |
-| intra-layer | `product.softwarecapability.claims-triage`   | `realizes` | outbound  |
-| intra-layer | `product.softwarecapability.decision-models` | `realizes` | outbound  |
-| intra-layer | `product.persona.ontology-curator`           | `serves`   | outbound  |
+| Type        | Related Element                                          | Predicate  | Direction |
+| ----------- | -------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `api.operation.clear-claim-verdict`                      | `exposes`  | inbound   |
+| inter-layer | `api.operation.export-claims`                            | `exposes`  | inbound   |
+| inter-layer | `api.operation.get-claim-categories`                     | `exposes`  | inbound   |
+| inter-layer | `api.operation.get-claim`                                | `exposes`  | inbound   |
+| inter-layer | `api.operation.list-claims`                              | `exposes`  | inbound   |
+| inter-layer | `api.operation.set-claim-verdict`                        | `exposes`  | inbound   |
+| inter-layer | `api.operation.submit-claims`                            | `exposes`  | inbound   |
+| inter-layer | `application.applicationservice.claim-triage-categories` | `realizes` | inbound   |
+| inter-layer | `ux.view.claims-view`                                    | `realizes` | inbound   |
+| intra-layer | `product.softwarecapability.claims-triage`               | `realizes` | outbound  |
+| intra-layer | `product.softwarecapability.decision-models`             | `realizes` | outbound  |
+| intra-layer | `product.persona.ontology-curator`                       | `serves`   | outbound  |
 
 ### Compare Two Pipelines {#compare-two-pipelines}
 
@@ -3412,4 +3416,4 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 ---
 
-Generated: 2026-12-03T16:46:42.775Z | Model Version: 0.1.0
+Generated: 2026-12-03T17:28:10.006Z | Model Version: 0.1.0

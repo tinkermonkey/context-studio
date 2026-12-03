@@ -16,11 +16,11 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 213   |
-| Intra-Layer Relationships | 467   |
-| Inter-Layer Relationships | 501   |
-| Inbound Relationships     | 263   |
-| Outbound Relationships    | 238   |
+| Elements                  | 214   |
+| Intra-Layer Relationships | 470   |
+| Inter-Layer Relationships | 504   |
+| Inbound Relationships     | 265   |
+| Outbound Relationships    | 239   |
 
 **Cross-Layer References**:
 
@@ -188,7 +188,8 @@ Application components, services, and interactions.
 | `application.applicationservice.chat-settings`                              | `applicationservice`       | 2             |
 | `application.applicationservice.chat-tool`                                  | `applicationservice`       | 8             |
 | `application.applicationservice.claim-repository`                           | `applicationservice`       | 2             |
-| `application.applicationservice.claim-service`                              | `applicationservice`       | 9             |
+| `application.applicationservice.claim-service`                              | `applicationservice`       | 10            |
+| `application.applicationservice.claim-triage-categories`                    | `applicationservice`       | 3             |
 | `application.applicationservice.clustering-port`                            | `applicationservice`       | 3             |
 | `application.applicationservice.configuration-store`                        | `applicationservice`       | 3             |
 | `application.applicationservice.conversation-repository`                    | `applicationservice`       | 2             |
@@ -223,10 +224,10 @@ Application components, services, and interactions.
 | `application.applicationservice.ontology-service`                           | `applicationservice`       | 25            |
 | `application.applicationservice.page-fetcher`                               | `applicationservice`       | 2             |
 | `application.applicationservice.pipeline-registry`                          | `applicationservice`       | 1             |
-| `application.applicationservice.pipeline-run-repository`                    | `applicationservice`       | 1             |
+| `application.applicationservice.pipeline-run-repository`                    | `applicationservice`       | 2             |
 | `application.applicationservice.pipeline-run-status-writer`                 | `applicationservice`       | 13            |
 | `application.applicationservice.pipeline-run-submitter`                     | `applicationservice`       | 2             |
-| `application.applicationservice.pipeline-selection-service`                 | `applicationservice`       | 23            |
+| `application.applicationservice.pipeline-selection-service`                 | `applicationservice`       | 24            |
 | `application.applicationservice.proposal-apply-rules`                       | `applicationservice`       | 3             |
 | `application.applicationservice.proposal-comparison-service`                | `applicationservice`       | 2             |
 | `application.applicationservice.proposal-service`                           | `applicationservice`       | 38            |
@@ -345,6 +346,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice`              | `api.operation.get-change-history-all`                                              | `application.applicationservice.versioning-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-change-history-by-entity`                                        | `application.applicationservice.versioning-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-chat-status`                                                     | `application.applicationservice.chat-service`                                                | `application` | `references` | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`              | `api.operation.get-claim-categories`                                                | `application.applicationservice.claim-triage-categories`                                     | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-claim`                                                           | `application.applicationservice.claim-service`                                               | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-class`                                                           | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-communities`                                                     | `application.applicationservice.graph-analysis-service`                                      | `application` | `references` | many-to-many | medium   |
@@ -636,6 +638,7 @@ flowchart TB
 | `application.applicationservice.realizes.business.businessservice`     | `application.applicationservice.claim-service`                                      | `business.businessservice.proposal-adjudication-service`                                     | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.claim-service`                                      | `product.feature.import-claims-file`                                                         | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability`   | `application.applicationservice.claim-service`                                      | `product.softwarecapability.claims-triage`                                                   | `product`     | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`              | `application.applicationservice.claim-triage-categories`                            | `product.feature.claims-page`                                                                | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability`   | `application.applicationservice.configuration-store`                                | `product.softwarecapability.workspace-administration`                                        | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability`   | `application.applicationservice.decision-models`                                    | `product.softwarecapability.decision-models`                                                 | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.demo-dataset-service`                               | `product.feature.demo-dataset-loader`                                                        | `product`     | `realizes`   | many-to-many | medium   |
@@ -768,6 +771,7 @@ flowchart TB
 | `testing.testcoveragetarget.covers.application.applicationcomponent`   | `testing.testcoveragetarget.domain-unit-tests`                                      | `application.applicationcomponent.claims-file-importer`                                      | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationcomponent`   | `testing.testcoveragetarget.domain-unit-tests`                                      | `application.applicationcomponent.sqlite-ontology-repository`                                | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationfunction`    | `testing.testcoveragetarget.domain-unit-tests`                                      | `application.applicationfunction.claim-ref-resolution`                                       | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationservice`     | `testing.testcoveragetarget.domain-unit-tests`                                      | `application.applicationservice.claim-triage-categories`                                     | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationservice`     | `testing.testcoveragetarget.domain-unit-tests`                                      | `application.applicationservice.ontology-service`                                            | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationservice`     | `testing.testcoveragetarget.domain-unit-tests`                                      | `application.applicationservice.proposal-service`                                            | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationcomponent`   | `testing.testcoveragetarget.interchange-integration-tests`                          | `application.applicationcomponent.claims-file-importer`                                      | `application` | `covers`     | many-to-many | medium   |
@@ -4305,6 +4309,32 @@ A taxonomy's claims: submit by key, triage, verdicts, export.
 | intra-layer | `application.applicationcomponent.dr-claims-importer`      | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.claim-triage-pipeline`     | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.notes-to-claims-pipeline`  | `serves`     | outbound  |
+| intra-layer | `application.applicationservice.claim-triage-categories`   | `depends-on` | inbound   |
+
+### Claim Triage Categories {#claim-triage-categories}
+
+**ID**: `application.applicationservice.claim-triage-categories`
+
+**Type**: `applicationservice`
+
+The categories a claim's verdict may take, as its triage was configured: the categories of the configuration version its triage run was pinned to; for an untriaged claim, or one triaged without a run (imported), those of the run behind the taxonomy's most recently triaged claim; else the default triage configuration's. A configuration that lists none takes the default set, as the orchestrator does.
+
+#### Attributes
+
+| Name        | Value       |
+| ----------- | ----------- |
+| serviceType | synchronous |
+
+#### Relationships
+
+| Type        | Related Element                                             | Predicate    | Direction |
+| ----------- | ----------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `api.operation.get-claim-categories`                        | `references` | inbound   |
+| inter-layer | `product.feature.claims-page`                               | `realizes`   | outbound  |
+| inter-layer | `testing.testcoveragetarget.domain-unit-tests`              | `covers`     | inbound   |
+| intra-layer | `application.applicationservice.claim-service`              | `depends-on` | outbound  |
+| intra-layer | `application.applicationservice.pipeline-run-repository`    | `depends-on` | outbound  |
+| intra-layer | `application.applicationservice.pipeline-selection-service` | `depends-on` | outbound  |
 
 ### ClusteringPort {#clusteringport}
 
@@ -5312,10 +5342,11 @@ Hexagonal port: persists and retrieves pipeline run entities.
 
 #### Relationships
 
-| Type        | Related Element                                                   | Predicate  | Direction |
-| ----------- | ----------------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `product.softwarecapability.pipeline-configuration-and-selection` | `realizes` | outbound  |
-| intra-layer | `application.applicationcomponent.sqlite-pipeline-repository`     | `realizes` | inbound   |
+| Type        | Related Element                                                   | Predicate    | Direction |
+| ----------- | ----------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.softwarecapability.pipeline-configuration-and-selection` | `realizes`   | outbound  |
+| intra-layer | `application.applicationcomponent.sqlite-pipeline-repository`     | `realizes`   | inbound   |
+| intra-layer | `application.applicationservice.claim-triage-categories`          | `depends-on` | inbound   |
 
 ### PipelineRunStatusWriter {#pipelinerunstatuswriter}
 
@@ -5427,6 +5458,7 @@ Resolves a requested pipeline (type, implementation, configuration) to what runs
 | intra-layer | `application.applicationprocess.schema-node-grounding-pipeline`          | `realizes`   | inbound   |
 | intra-layer | `application.applicationprocess.schema-relationship-reflection-pipeline` | `realizes`   | inbound   |
 | intra-layer | `application.applicationprocess.single-call-individual-extraction`       | `realizes`   | inbound   |
+| intra-layer | `application.applicationservice.claim-triage-categories`                 | `depends-on` | inbound   |
 | intra-layer | `application.applicationcomponent.background-run-executor`               | `serves`     | outbound  |
 | intra-layer | `application.applicationservice.source-extraction-service`               | `depends-on` | inbound   |
 
@@ -6009,4 +6041,4 @@ Hexagonal port: describes the workspace and the viewed page to the chat model.
 
 ---
 
-Generated: 2026-12-03T16:46:42.775Z | Model Version: 0.1.0
+Generated: 2026-12-03T17:28:10.006Z | Model Version: 0.1.0

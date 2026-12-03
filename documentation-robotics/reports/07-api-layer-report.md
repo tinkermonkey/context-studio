@@ -16,11 +16,11 @@ REST APIs, operations, endpoints, and API integrations.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 499   |
-| Intra-Layer Relationships | 385   |
-| Inter-Layer Relationships | 597   |
-| Inbound Relationships     | 234   |
-| Outbound Relationships    | 363   |
+| Elements                  | 502   |
+| Intra-Layer Relationships | 387   |
+| Inter-Layer Relationships | 601   |
+| Inbound Relationships     | 236   |
+| Outbound Relationships    | 365   |
 
 **Cross-Layer References**:
 
@@ -98,6 +98,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.get-change-history-by-entity`                   | `operation`       | 1             |
 | `api.operation.get-chat-status`                                | `operation`       | 1             |
 | `api.operation.get-claim`                                      | `operation`       | 1             |
+| `api.operation.get-claim-categories`                           | `operation`       | 1             |
 | `api.operation.get-class`                                      | `operation`       | 1             |
 | `api.operation.get-communities`                                | `operation`       | 1             |
 | `api.operation.get-concept-scheme`                             | `operation`       | 1             |
@@ -288,6 +289,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.response.change-proposal-response`                        | `response`        | 10            |
 | `api.response.change-proposal-revert-response`                 | `response`        | 1             |
 | `api.response.chat-status-response`                            | `response`        | 1             |
+| `api.response.claim-categories-response`                       | `response`        | 1             |
 | `api.response.claim-response`                                  | `response`        | 5             |
 | `api.response.class-counts-response`                           | `response`        | 1             |
 | `api.response.class-response`                                  | `response`        | 6             |
@@ -414,6 +416,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.responses.get-change-history-all-responses`               | `responses`       | 2             |
 | `api.responses.get-change-history-by-entity-responses`         | `responses`       | 2             |
 | `api.responses.get-chat-status-responses`                      | `responses`       | 2             |
+| `api.responses.get-claim-categories-responses`                 | `responses`       | 2             |
 | `api.responses.get-claim-responses`                            | `responses`       | 2             |
 | `api.responses.get-class-responses`                            | `responses`       | 2             |
 | `api.responses.get-communities-responses`                      | `responses`       | 2             |
@@ -684,6 +687,8 @@ flowchart TB
 | `api.operation.references.application.applicationservice` | `api.operation.get-change-history-by-entity`                       | `application.applicationservice.versioning-service`                                     | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-chat-status`                                    | `product.feature.chat-panel`                                                            | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-chat-status`                                    | `application.applicationservice.chat-service`                                           | `application` | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.get-claim-categories`                               | `product.feature.claims-page`                                                           | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.references.application.applicationservice` | `api.operation.get-claim-categories`                               | `application.applicationservice.claim-triage-categories`                                | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-claim`                                          | `product.feature.claims-page`                                                           | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-claim`                                          | `application.applicationservice.claim-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-class`                                          | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
@@ -973,6 +978,7 @@ flowchart TB
 | `testing.testcoveragetarget.covers.api.operation`         | `testing.testcoveragetarget.proposal-search-and-short-id`          | `api.operation.list-proposals`                                                          | `api`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.api.operation`         | `testing.testcoveragetarget.reject-reason-codes`                   | `api.operation.reject-proposal`                                                         | `api`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.api.operation`         | `testing.testcoveragetarget.revert-preview`                        | `api.operation.preview-revert`                                                          | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`         | `testing.testcoveragetarget.route-integration-tests`               | `api.operation.get-claim-categories`                                                    | `api`         | `covers`     | many-to-many | medium   |
 | `ux.actioncomponent.triggers.api.operation`               | `ux.actioncomponent.bulk-select`                                   | `api.operation.apply-proposal`                                                          | `api`         | `triggers`   | many-to-many | medium   |
 | `ux.actioncomponent.triggers.api.operation`               | `ux.actioncomponent.bulk-select`                                   | `api.operation.reject-proposal`                                                         | `api`         | `triggers`   | many-to-many | medium   |
 | `ux.actioncomponent.triggers.api.operation`               | `ux.actioncomponent.reject-reason-picker`                          | `api.operation.reject-proposal`                                                         | `api`         | `triggers`   | many-to-many | medium   |
@@ -1002,6 +1008,7 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-chat-session`                                   | `api.response.conversation-detail-response`                                             | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-chat-session`                                   | `api.response.conversation-response`                                                    | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-chat-status`                                    | `api.response.chat-status-response`                                                     | `api`         | `maps-to`    | many-to-many | medium   |
+| `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-claim-categories`                               | `api.response.claim-categories-response`                                                | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-claim`                                          | `api.response.claim-response`                                                           | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-claims`                                         | `api.response.claim-response`                                                           | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-class-attribute-definitions`                    | `api.response.attribute-definition-response`                                            | `api`         | `maps-to`    | many-to-many | medium   |
@@ -2856,6 +2863,33 @@ One claim, with its triage and verdict.
 | inter-layer | `product.feature.claims-page`                  | `exposes`    | outbound  |
 | inter-layer | `application.applicationservice.claim-service` | `references` | outbound  |
 | intra-layer | `api.responses.get-claim-responses`            | `composes`   | outbound  |
+
+### Get Claim Categories {#get-claim-categories}
+
+**ID**: `api.operation.get-claim-categories`
+
+**Type**: `operation`
+
+The categories a claim's verdict may take: its triage run's configured categories (category -&gt; when it applies), else the taxonomy's, else the default set.
+
+#### Attributes
+
+| Name        | Value                                                     |
+| ----------- | --------------------------------------------------------- |
+| http_method | GET                                                       |
+| http_path   | /api/claims/\{claim_id\}/categories                       |
+| operationId | get_claim_categories_api_claims__claim_id__categories_get |
+| summary     | Get Claim Categories                                      |
+| tags        | claims                                                    |
+
+#### Relationships
+
+| Type        | Related Element                                          | Predicate    | Direction |
+| ----------- | -------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.claims-page`                            | `exposes`    | outbound  |
+| inter-layer | `application.applicationservice.claim-triage-categories` | `references` | outbound  |
+| inter-layer | `testing.testcoveragetarget.route-integration-tests`     | `covers`     | inbound   |
+| intra-layer | `api.responses.get-claim-categories-responses`           | `composes`   | outbound  |
 
 ### Get Class {#get-class}
 
@@ -7161,6 +7195,25 @@ A change proposal with its operations in seq order, status (open, done, reverted
 | inter-layer | `ux.dataconfig.use-chat-status`           | `maps-to`  | inbound   |
 | intra-layer | `api.responses.get-chat-status-responses` | `composes` | inbound   |
 
+### ClaimCategoriesResponse {#claimcategoriesresponse}
+
+**ID**: `api.response.claim-categories-response`
+
+**Type**: `response`
+
+#### Attributes
+
+| Name        | Value                                                                    |
+| ----------- | ------------------------------------------------------------------------ |
+| description | categories: category -&gt; when it applies, in the configuration's order |
+
+#### Relationships
+
+| Type        | Related Element                                | Predicate  | Direction |
+| ----------- | ---------------------------------------------- | ---------- | --------- |
+| inter-layer | `ux.dataconfig.use-claim-categories`           | `maps-to`  | inbound   |
+| intra-layer | `api.responses.get-claim-categories-responses` | `composes` | inbound   |
+
 ### ClaimResponse {#claimresponse}
 
 **ID**: `api.response.claim-response`
@@ -9478,6 +9531,19 @@ Responses map of the get-change-history-by-entity operation.
 | intra-layer | `api.operation.get-chat-status`     | `composes` | inbound   |
 | intra-layer | `api.response.chat-status-response` | `composes` | outbound  |
 
+### get-claim-categories-responses {#get-claim-categories-responses}
+
+**ID**: `api.responses.get-claim-categories-responses`
+
+**Type**: `responses`
+
+#### Relationships
+
+| Type        | Related Element                          | Predicate  | Direction |
+| ----------- | ---------------------------------------- | ---------- | --------- |
+| intra-layer | `api.operation.get-claim-categories`     | `composes` | inbound   |
+| intra-layer | `api.response.claim-categories-response` | `composes` | outbound  |
+
 ### get-claim-responses {#get-claim-responses}
 
 **ID**: `api.responses.get-claim-responses`
@@ -11144,4 +11210,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-03T16:46:42.775Z | Model Version: 0.1.0
+Generated: 2026-12-03T17:28:10.006Z | Model Version: 0.1.0
