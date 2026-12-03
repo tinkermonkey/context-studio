@@ -5,9 +5,7 @@ data-store.accesspattern.entity-by-parent-range-scan:
   type: accesspattern
   layer_id: data-store
   name: entity_by_parent RANGE_SCAN
-  description: Range scan access pattern for retrieving all ontology entities with
-    a specific parent_entity_id — supports hierarchy traversal in the Ontology
-    Management bounded context
+  description: Range scan access pattern for retrieving all ontology entities with a specific parent_entity_id — supports hierarchy traversal in the Ontology Management bounded context
   attributes:
     patternType: RANGE_SCAN
     targetCollection: ontology_entities
@@ -30,10 +28,7 @@ data-store.accesspattern.vector-similarity-search:
   type: accesspattern
   layer_id: data-store
   name: vector_similarity_search
-  description: "Vector similarity search over ontology_entities: brute-force
-    cosine (numpy) over the title/definition embedding columns stored on each
-    row, read through the same SQLAlchemy session as the structured data (no
-    sqlite-vec extension yet)."
+  description: "Vector similarity search over ontology_entities: brute-force cosine (numpy) over the title/definition embedding columns stored on each row, read through the same SQLAlchemy session as the structured data (no sqlite-vec extension yet)."
   attributes:
     patternType: VECTOR_SIMILARITY
     targetCollection: ontology_entities

@@ -5,10 +5,7 @@ apm.logprocessor.rotating-file-log-processor:
   type: logprocessor
   layer_id: apm
   name: Rotating File Log Processor
-  description: Python RotatingFileHandler-based log processor writing to
-    context_studio.log. Rotates based on configurable max_bytes and
-    backup_count. Used by all domain, adapter, and route modules via
-    utils/logger.py.
+  description: Python RotatingFileHandler-based log processor writing to context_studio.log. Rotates based on configurable max_bytes and backup_count. Used by all domain, adapter, and route modules via utils/logger.py.
   attributes:
     type: simple
     enabled: true

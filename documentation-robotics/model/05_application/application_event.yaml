@@ -5,9 +5,7 @@ application.applicationevent.ontology-changed-event:
   type: applicationevent
   layer_id: application
   name: Ontology Changed Event
-  description: Domain events fired when ontology entities are created, updated, or
-    deleted (TaxonomyCreated, ClassCreated, ClassUpdated, ClassDeleted,
-    ClassMoved, etc.)
+  description: Domain events fired when ontology entities are created, updated, or deleted (TaxonomyCreated, ClassCreated, ClassUpdated, ClassDeleted, ClassMoved, etc.)
   attributes:
     eventType: domain
   source_reference:
@@ -26,8 +24,7 @@ application.applicationevent.graph-invalidated-event:
   type: applicationevent
   layer_id: application
   name: Graph Invalidated Event
-  description: Domain event fired when ontology changes require the in-memory
-    knowledge graph to be rebuilt
+  description: Domain event fired when ontology changes require the in-memory knowledge graph to be rebuilt
   attributes:
     eventType: domain
   source_reference:
@@ -46,9 +43,7 @@ application.applicationevent.extraction-completed-event:
   type: applicationevent
   layer_id: application
   name: Extraction Completed Event
-  description: Domain event fired when an entity extraction pipeline run completes
-    successfully. Carries the run's batch_run_id explicitly, so the change event
-    recorder tags the change with it without an ambient context.
+  description: Domain event fired when an entity extraction pipeline run completes successfully. Carries the run's batch_run_id explicitly, so the change event recorder tags the change with it without an ambient context.
   attributes:
     eventType: domain
   source_reference:

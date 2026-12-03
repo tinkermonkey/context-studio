@@ -5,9 +5,7 @@ data-model.arrayschema.external-references-list:
   type: arrayschema
   layer_id: data-model
   name: external_references list
-  description: Array schema for the external_references list on the Class entity —
-    holds enrichment references from ConceptNet, DBpedia, Wikidata, and
-    schema.org
+  description: Array schema for the external_references list on the Class entity — holds enrichment references from ConceptNet, DBpedia, Wikidata, and schema.org
   attributes:
     items: string
     minItems: 0

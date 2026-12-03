@@ -5,9 +5,7 @@ data-store.validationrule.entity-cascade-delete:
   type: validationrule
   layer_id: data-store
   name: entity_cascade_delete
-  description: Foreign key cascade delete rule on parent_entity_id in
-    ontology_entities — deleting a parent Taxonomy or ConceptScheme cascades to
-    child entities
+  description: Foreign key cascade delete rule on parent_entity_id in ontology_entities — deleting a parent Taxonomy or ConceptScheme cascades to child entities
   attributes:
     ruleType: FOREIGN_KEY
     targetFields: parent_entity_id
@@ -53,8 +51,7 @@ data-store.validationrule.uk-individual-position:
   type: validationrule
   layer_id: data-store
   name: uk_individual_position
-  description: An individual's class memberships have distinct positions (ordered
-    parent classes).
+  description: An individual's class memberships have distinct positions (ordered parent classes).
   attributes:
     ruleType: UNIQUE
     targetFields: individual_id, position
@@ -159,8 +156,7 @@ data-store.validationrule.uq-claim-taxonomy-key:
   type: validationrule
   layer_id: data-store
   name: uq_claim_taxonomy_key
-  description: A claim's key is unique within its taxonomy (resubmitting a claim
-    updates it).
+  description: A claim's key is unique within its taxonomy (resubmitting a claim updates it).
   attributes:
     ruleType: UNIQUE
     targetFields: taxonomy_id, key
@@ -223,8 +219,7 @@ data-store.validationrule.uq-proposal-links-source-kind-target:
   type: validationrule
   layer_id: data-store
   name: uq_proposal_links_source_kind_target
-  description: "A link is recorded once: unique (source_proposal_id, kind,
-    target_proposal_id)."
+  description: "A link is recorded once: unique (source_proposal_id, kind, target_proposal_id)."
   attributes:
     ruleType: UNIQUE
   metadata:
@@ -238,8 +233,7 @@ data-store.validationrule.fk-proposal-links-source:
   type: validationrule
   layer_id: data-store
   name: fk_proposal_links_source
-  description: proposal_links.source_proposal_id references change_proposals.id;
-    deleting the proposal deletes its links.
+  description: proposal_links.source_proposal_id references change_proposals.id; deleting the proposal deletes its links.
   attributes:
     ruleType: FOREIGN_KEY
   metadata:
@@ -253,8 +247,7 @@ data-store.validationrule.fk-proposal-links-target:
   type: validationrule
   layer_id: data-store
   name: fk_proposal_links_target
-  description: proposal_links.target_proposal_id references change_proposals.id;
-    deleting the proposal deletes its links.
+  description: proposal_links.target_proposal_id references change_proposals.id; deleting the proposal deletes its links.
   attributes:
     ruleType: FOREIGN_KEY
   metadata:

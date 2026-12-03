@@ -5,8 +5,7 @@ business.businessrole.reviewer:
   type: businessrole
   layer_id: business
   name: Reviewer
-  description: Decides proposals (accept, edit then accept, reject with reason,
-    apply, revert) and claim verdicts, and checks benchmark gold.
+  description: Decides proposals (accept, edit then accept, reject with reason, apply, revert) and claim verdicts, and checks benchmark gold.
   source_reference:
     provenance: manual
     locations:
@@ -22,8 +21,7 @@ business.businessrole.proposer:
   type: businessrole
   layer_id: business
   name: Proposer
-  description: "Any party that suggests a change: an agent over MCP, the chat, a
-    pipeline, a bundle import, or the user."
+  description: "Any party that suggests a change: an agent over MCP, the chat, a pipeline, a bundle import, or the user."
   source_reference:
     provenance: manual
     locations:
@@ -39,8 +37,7 @@ business.businessrole.client-lander:
   type: businessrole
   layer_id: business
   name: Client Lander
-  description: The client-side role that reads decisions and spec changes, writes
-    them into its own spec and records where they landed.
+  description: The client-side role that reads decisions and spec changes, writes them into its own spec and records where they landed.
   source_reference:
     provenance: manual
     locations:

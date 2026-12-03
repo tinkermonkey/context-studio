@@ -5,9 +5,7 @@ testing.coveragerequirement.domain-unit-test-coverage:
   type: coveragerequirement
   layer_id: testing
   name: Domain Unit Test Coverage
-  description: "Coverage requirement for domain layer pure unit tests: all domain
-    entities, services, and value objects must be tested with fake port
-    implementations"
+  description: "Coverage requirement for domain layer pure unit tests: all domain entities, services, and value objects must be tested with fake port implementations"
   attributes:
     coverageCriteria: all-partitions
     priority: critical
@@ -27,9 +25,7 @@ testing.coveragerequirement.route-integration-test-coverage:
   type: coveragerequirement
   layer_id: testing
   name: Route Integration Test Coverage
-  description: "Coverage requirement for FastAPI route integration tests: all CRUD
-    endpoints must be tested with real SQLite DB, covering success and error
-    paths"
+  description: "Coverage requirement for FastAPI route integration tests: all CRUD endpoints must be tested with real SQLite DB, covering success and error paths"
   attributes:
     coverageCriteria: each-choice
     priority: high
@@ -49,9 +45,7 @@ testing.coveragerequirement.e2e-test-coverage:
   type: coveragerequirement
   layer_id: testing
   name: E2E Test Coverage
-  description: "Coverage requirement for end-to-end workflow tests: key
-    multi-bounded-context flows (extraction, versioning, pipeline) must be
-    covered"
+  description: "Coverage requirement for end-to-end workflow tests: key multi-bounded-context flows (extraction, versioning, pipeline) must be covered"
   attributes:
     coverageCriteria: path-coverage
     priority: high

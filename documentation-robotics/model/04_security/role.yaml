@@ -5,8 +5,7 @@ security.role.local-operator:
   type: role
   layer_id: security
   name: Local Operator
-  description: "No RBAC: whoever reaches the REST port (the UI or local processes)
-    has full read and write, including apply and revert."
+  description: "No RBAC: whoever reaches the REST port (the UI or local processes) has full read and write, including apply and revert."
   attributes:
     displayName: Local Operator
     level: 1
@@ -27,9 +26,7 @@ security.role.mcp-agent:
   type: role
   layer_id: security
   name: MCP Agent
-  description: Read, propose, extract, run, triage and landing tools over MCP;
-    there is no apply or revert tool, so an agent cannot change the workspace
-    without a person deciding.
+  description: Read, propose, extract, run, triage and landing tools over MCP; there is no apply or revert tool, so an agent cannot change the workspace without a person deciding.
   attributes:
     displayName: MCP Agent
     level: 2
