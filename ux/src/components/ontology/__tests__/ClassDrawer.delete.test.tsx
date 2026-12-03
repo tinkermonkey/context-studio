@@ -167,7 +167,9 @@ describe("ClassDrawer delete", () => {
     render(<ClassDrawer classData={component} />);
     const attributes = await screen.findByTestId("class-attributes");
     expect(attributes).toHaveTextContent(statusAttribute.identifier);
-    const remove = screen.getByRole("button", { name: "Remove allowed value done" });
+    const remove = screen.getByRole("button", {
+      name: "Remove allowed value done of component_status",
+    });
     // The lookup answers before a removal is decided
     await waitFor(async () => {
       await userEvent.setup().click(remove);

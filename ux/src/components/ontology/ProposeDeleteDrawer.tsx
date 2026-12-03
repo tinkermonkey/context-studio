@@ -28,9 +28,10 @@ export interface DeleteTarget {
   taxonomyId: string;
   /**
    * For an attribute: remove only this allowed value (#1949), an update that
-   * keeps the others, instead of deleting the attribute.
+   * keeps the others, instead of deleting the attribute. clearsDefault: the
+   * value is the attribute's default, which the update clears with it.
    */
-  removeValue?: { value: string; allowedValues: string[] };
+  removeValue?: { value: string; allowedValues: string[]; clearsDefault?: boolean };
 }
 
 interface ProposeDeleteDrawerProps {
@@ -44,7 +45,11 @@ function removalOperation(target: DeleteTarget): ProposedOperationRequest {
   const { kind, id, removeValue } = target;
   if (removeValue) {
     const kept = removeValue.allowedValues.filter((v) => v !== removeValue.value);
-    return { seq: DELETE_SEQ, op: "update", kind, target_id: id, fields: { allowed_values: kept } };
+    // The default must stay an allowed value: removing it clears the default (null)
+    const fields = removeValue.clearsDefault
+      ? { allowed_values: kept, default_value: null }
+      : { allowed_values: kept };
+    return { seq: DELETE_SEQ, op: "update", kind, target_id: id, fields };
   }
   return { seq: DELETE_SEQ, op: "delete", kind, target_id: id, fields: {} };
 }
@@ -59,7 +64,9 @@ function removalWords(target: DeleteTarget) {
       heading: `Propose removing ${value} from ${target.title}`,
       change: "removal",
       action: "Propose removal",
-      intro: `Mapping rules name this attribute, so removing its allowed value ${value} directly could break the ones that test it. The removal goes in as a proposal instead.`,
+      intro: `Mapping rules name this attribute, so removing its allowed value ${value} directly could break the ones that test it. The removal goes in as a proposal instead${
+        target.removeValue.clearsDefault ? `, and clears the default, ${value}` : ""
+      }.`,
     };
   }
   return {

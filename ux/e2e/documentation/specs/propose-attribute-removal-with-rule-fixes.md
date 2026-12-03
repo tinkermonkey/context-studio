@@ -68,7 +68,7 @@ Returns `{ sourceTaxonomy, sourceClass, statusAttr, noteAttr, mappingId, ruleId 
 
 - **Preconditions**: `seedGuardedAttribute(page)`; `openClassAttributes(page, sourceClass, [statusAttr.id, noteAttr.id])`.
 - **Steps**:
-  1. `attribute-value-<statusAttr.id>-1` contains `done`. Click `attribute-value-remove-<statusAttr.id>-1` (aria-label `Remove allowed value done`).
+  1. `attribute-value-<statusAttr.id>-1` contains `done`. Click `attribute-value-remove-<statusAttr.id>-1` (aria-label `Remove allowed value done of e2e_status`).
   2. `propose-delete` is visible with role `dialog` and accessible name `Propose removing done from e2e_status`. No dialog named `Remove allowed value` is present (count 0).
   3. `propose-delete-callout` contains `removing its allowed value done directly could break the ones that test it`.
   4. Wait for `propose-delete-loading` to have count 0; `propose-delete-preview-error` has count 0.

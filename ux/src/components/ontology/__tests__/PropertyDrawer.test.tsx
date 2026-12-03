@@ -196,9 +196,9 @@ describe("PropertyDrawer - structure (#1482)", () => {
     const attributes = await screen.findByTestId("property-edge-attributes");
     expect(attributes).toHaveTextContent("quantitynumber");
     expect(attributes).toHaveTextContent("unitstring required default each");
-    expect(within(attributes).getByRole("list", { name: "Allowed values" })).toHaveTextContent(
-      "each×kg×",
-    );
+    expect(
+      within(attributes).getByRole("list", { name: "Allowed values of unit" }),
+    ).toHaveTextContent("each×kg×");
   });
 
   it("leaves the edge attributes section out when there are none", async () => {

@@ -296,7 +296,10 @@ test.describe("Propose an attribute removal with its rule fixes", () => {
         "done",
       );
       const removeDone = attributes.getByTestId(`attribute-value-remove-${statusAttr.id}-1`);
-      await expect(removeDone).toHaveAttribute("aria-label", "Remove allowed value done");
+      await expect(removeDone).toHaveAttribute(
+        "aria-label",
+        "Remove allowed value done of e2e_status",
+      );
       await removeDone.click();
 
       await expect(drawer).toBeVisible();

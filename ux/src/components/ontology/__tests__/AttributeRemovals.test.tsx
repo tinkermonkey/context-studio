@@ -127,18 +127,23 @@ function serve({ breaks = true }: { breaks?: boolean } = {}) {
   return { previews, created };
 }
 
+/** The status attribute with done as its default. */
+const doneByDefault = { ...statusAttribute, default_value: "done" };
+
 function Removals({
   uses,
   taxonomyId = "tax-1",
+  attributes = [singleValue, statusAttribute],
 }: {
   uses: MappingUse[] | undefined;
   taxonomyId?: string | null;
+  attributes?: (typeof statusAttribute)[];
 }) {
   const { toasts, dismiss } = useToasts();
   return (
     <>
       <AttributeRemovals
-        attributes={[singleValue, statusAttribute]}
+        attributes={attributes}
         uses={uses}
         taxonomyId={taxonomyId}
         data-testid="class-attributes"
@@ -161,10 +166,14 @@ describe("AttributeRemovals", () => {
     ]);
     expect(rows[0]).toHaveTextContent("component_statusstring");
     expect(rows[1]).toHaveTextContent("component_kindstring required default service");
-    expect(screen.getByRole("button", { name: "Remove allowed value open" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Remove allowed value done" })).toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Remove allowed value service" }),
+      screen.getByRole("button", { name: "Remove allowed value open of component_status" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Remove allowed value done of component_status" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Remove allowed value service of component_kind" }),
     ).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Remove attribute component_kind" })).toBeEnabled();
   });
@@ -201,7 +210,9 @@ describe("AttributeRemovals", () => {
     const user = userEvent.setup();
     render(<Removals uses={[]} />);
 
-    await user.click(screen.getByRole("button", { name: "Remove allowed value done" }));
+    await user.click(
+      screen.getByRole("button", { name: "Remove allowed value done of component_status" }),
+    );
     const dialog = await screen.findByRole("dialog");
     expect(dialog).toHaveTextContent("Remove done from the allowed values of component_status?");
     await user.click(within(dialog).getByRole("button", { name: "Remove" }));
@@ -230,7 +241,9 @@ describe("AttributeRemovals", () => {
     const user = userEvent.setup();
     render(<Removals uses={[guardUse(null)]} />);
 
-    await user.click(screen.getByRole("button", { name: "Remove allowed value done" }));
+    await user.click(
+      screen.getByRole("button", { name: "Remove allowed value done of component_status" }),
+    );
     expect(await screen.findByTestId("propose-delete-callout")).toHaveTextContent(
       "removing its allowed value done directly could break the ones that test it",
     );
@@ -267,13 +280,77 @@ describe("AttributeRemovals", () => {
     const user = userEvent.setup();
     render(<Removals uses={[guardUse(null)]} />);
 
-    await user.click(screen.getByRole("button", { name: "Remove allowed value open" }));
+    await user.click(
+      screen.getByRole("button", { name: "Remove allowed value open of component_status" }),
+    );
     expect(await screen.findByTestId("propose-delete-summary")).toHaveTextContent(
       "No mapping rule tests what it removes: the proposal arrives unblocked.",
     );
     expect(screen.getByTestId("propose-delete-callout")).toHaveTextContent(
       "Mapping rules name this attribute, but none breaks if the removal goes ahead.",
     );
+  });
+
+  it("clears the default with the value it removes, so the server accepts it", async () => {
+    let sent: unknown = null;
+    server.use(
+      http.put("*/api/attribute-definitions/:id", async ({ request }) => {
+        sent = await request.json();
+        return HttpResponse.json({ ...statusAttribute, allowed_values: ["open"] });
+      }),
+    );
+    const user = userEvent.setup();
+    render(<Removals uses={[]} attributes={[doneByDefault]} />);
+
+    await user.click(
+      screen.getByRole("button", { name: "Remove allowed value done of component_status" }),
+    );
+    const dialog = await screen.findByRole("dialog");
+    expect(dialog).toHaveTextContent("It is the default, so the attribute will have no default.");
+    await user.click(within(dialog).getByRole("button", { name: "Remove" }));
+
+    await waitFor(() => expect(sent).toEqual({ allowed_values: ["open"], default_value: "" }));
+  });
+
+  it("proposes clearing the default with the value it removes", async () => {
+    const { previews } = serve();
+    const user = userEvent.setup();
+    render(<Removals uses={[guardUse(null)]} attributes={[doneByDefault]} />);
+
+    await user.click(
+      screen.getByRole("button", { name: "Remove allowed value done of component_status" }),
+    );
+    expect(await screen.findByTestId("propose-delete-callout")).toHaveTextContent(
+      "and clears the default, done.",
+    );
+    await waitFor(() =>
+      expect(previews[0].operations[0].fields).toEqual({
+        allowed_values: ["open"],
+        default_value: null,
+      }),
+    );
+  });
+
+  it("sends the removal once, however fast Remove is clicked", async () => {
+    let deletes = 0;
+    server.use(
+      http.delete("*/api/attribute-definitions/:id", () => {
+        deletes += 1;
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+    const user = userEvent.setup();
+    render(<Removals uses={[]} />);
+
+    await user.click(screen.getByTestId("attribute-remove-attr-1"));
+    const confirm = within(await screen.findByRole("dialog")).getByRole("button", {
+      name: "Remove",
+    });
+    await user.dblClick(confirm);
+
+    expect(await screen.findByText("Removed the attribute component_status")).toBeInTheDocument();
+    expect(deletes).toBe(1);
+    expect(screen.queryByText(/Couldn't remove it/)).not.toBeInTheDocument();
   });
 
   it("waits for the rule lookup before removing anything", async () => {

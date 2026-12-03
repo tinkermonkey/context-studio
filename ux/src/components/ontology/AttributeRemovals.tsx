@@ -42,6 +42,11 @@ function typeLabel(attribute: AttributeDefinition): string {
   return parts.join(" ");
 }
 
+/** Whether the value is the attribute's default, which removing it clears. */
+function isDefault(attribute: AttributeDefinition, value: string): boolean {
+  return !!attribute.default_value && attribute.default_value === value;
+}
+
 /**
  * The attributes of a class or relationship type, each with Remove and, when
  * it allows two or more values, a remove per value (#1949). As Delete on a
@@ -90,27 +95,37 @@ export function AttributeRemovals({
       title: attribute.identifier,
       taxonomyId,
       removeValue:
-        value === undefined ? undefined : { value, allowedValues: attribute.allowed_values ?? [] },
+        value === undefined
+          ? undefined
+          : {
+              value,
+              allowedValues: attribute.allowed_values ?? [],
+              clearsDefault: isDefault(attribute, value),
+            },
     });
   };
 
   const removeDirectly = async () => {
     if (!confirming) return;
     const { attribute, value } = confirming;
+    // Closed before the request, so a second click can't send it again
+    setConfirming(null);
     try {
       if (value === undefined) {
         await deleteMutation.mutateAsync(attribute.id);
         toast("success", `Removed the attribute ${attribute.identifier}`);
       } else {
         const kept = (attribute.allowed_values ?? []).filter((v) => v !== value);
-        await updateMutation.mutateAsync({ id: attribute.id, data: { allowed_values: kept } });
+        // The default must stay an allowed value: removing it clears the default ("")
+        const data = isDefault(attribute, value)
+          ? { allowed_values: kept, default_value: "" }
+          : { allowed_values: kept };
+        await updateMutation.mutateAsync({ id: attribute.id, data });
         toast("success", `Removed ${value} from ${attribute.identifier}`);
       }
     } catch (error) {
       const message = error instanceof ApiError ? error.detail : (error as Error).message;
       toast("error", `Couldn't remove it: ${message}`);
-    } finally {
-      setConfirming(null);
     }
   };
 
@@ -139,10 +154,13 @@ export function AttributeRemovals({
               </Button>
             </div>
             {values.length > 0 && (
-              <ul className="attribute-removals__values" aria-label="Allowed values">
+              <ul
+                className="attribute-removals__values"
+                aria-label={`Allowed values of ${attribute.identifier}`}
+              >
                 {values.map((value, i) => (
                   <li
-                    key={value}
+                    key={i}
                     className="attribute-removals__value"
                     data-testid={`attribute-value-${attribute.id}-${i}`}
                   >
@@ -153,7 +171,7 @@ export function AttributeRemovals({
                         type="button"
                         className="attribute-removals__value-remove"
                         onClick={() => remove({ attribute, value })}
-                        aria-label={`Remove allowed value ${value}`}
+                        aria-label={`Remove allowed value ${value} of ${attribute.identifier}`}
                         data-testid={`attribute-value-remove-${attribute.id}-${i}`}
                       >
                         ×
@@ -174,7 +192,11 @@ export function AttributeRemovals({
         message={
           confirming?.value === undefined
             ? `Remove the attribute ${confirming?.attribute.identifier}? This cannot be undone.`
-            : `Remove ${confirming.value} from the allowed values of ${confirming.attribute.identifier}?`
+            : `Remove ${confirming.value} from the allowed values of ${confirming.attribute.identifier}?${
+                isDefault(confirming.attribute, confirming.value)
+                  ? " It is the default, so the attribute will have no default."
+                  : ""
+              }`
         }
         confirmLabel="Remove"
       />
