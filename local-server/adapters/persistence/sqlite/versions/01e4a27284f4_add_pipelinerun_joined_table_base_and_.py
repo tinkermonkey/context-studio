@@ -41,7 +41,13 @@ def upgrade() -> None:
         sa.ForeignKeyConstraint(["id"], ["batch_runs.id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("id"),
     )
-    op.create_index("idx_pipeline_impl_id", "pipeline_runs", ["implementation_id"], unique=False)
+    op.create_index(
+        "idx_pipeline_impl_id",
+        "pipeline_runs",
+        ["implementation_id"],
+        unique=False,
+        if_not_exists=True,
+    )
     op.create_table(
         "individual_extraction_runs",
         sa.Column("id", sa.String(length=36), nullable=False),
@@ -84,6 +90,6 @@ def downgrade() -> None:
     op.drop_table("schema_node_connection_refinement_runs")
     op.drop_table("schema_extraction_runs")
     op.drop_table("individual_extraction_runs")
-    op.drop_index("idx_pipeline_impl_id", table_name="pipeline_runs")
+    op.drop_index("idx_pipeline_impl_id", table_name="pipeline_runs", if_exists=True)
     op.drop_table("pipeline_runs")
     # ### end Alembic commands ###

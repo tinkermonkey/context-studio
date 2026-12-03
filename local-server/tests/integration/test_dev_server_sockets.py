@@ -104,3 +104,26 @@ def test_a_taken_port_is_an_error_not_a_fallback(tmp_path: Path) -> None:
         )
     assert process.returncode != 0
     assert "Address already in use" in process.stderr
+
+
+def test_a_database_behind_the_code_stops_the_start_and_names_the_command(
+    tmp_path: Path,
+) -> None:
+    """From source the server does not migrate a developer's database: it says how (#1887)."""
+    config_path = write_dev_config(tmp_path, free_port())
+    (tmp_path / "local.db").unlink()
+
+    process = subprocess.run(
+        [sys.executable, str(SERVER_DIR / "app.py")],
+        cwd=tmp_path,
+        env={**os.environ, "CONFIG_PATH": str(config_path)},
+        capture_output=True,
+        text=True,
+        timeout=START_TIMEOUT_SECONDS,
+    )
+
+    assert process.returncode != 0
+    assert "the database schema is behind the code" in process.stderr
+    assert "python scripts/run_migrations.py local upgrade head" in process.stderr
+    assert "operations upgrade head" not in process.stderr
+    assert not (tmp_path / "local.db").exists()

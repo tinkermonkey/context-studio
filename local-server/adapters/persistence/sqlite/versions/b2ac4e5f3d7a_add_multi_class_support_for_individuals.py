@@ -35,7 +35,9 @@ def upgrade() -> None:
         sa.PrimaryKeyConstraint("individual_id", "class_id", name="pk_individual_classes"),
         sa.UniqueConstraint("individual_id", "position", name="uk_individual_position"),
     )
-    op.create_index("idx_class_id", "individual_classes", ["class_id"], unique=False)
+    op.create_index(
+        "idx_class_id", "individual_classes", ["class_id"], unique=False, if_not_exists=True
+    )
 
     # Migrate existing single-class data from ontology_entities.class_id to individual_classes
     # Each existing Individual.class_id becomes the first (position 0) entry
@@ -50,5 +52,5 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     # Drop the individual_classes table
-    op.drop_index("idx_class_id", "individual_classes")
+    op.drop_index("idx_class_id", "individual_classes", if_exists=True)
     op.drop_table("individual_classes")
