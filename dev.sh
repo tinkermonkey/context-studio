@@ -192,9 +192,15 @@ setup_links() {
   fi
   link_from_main local-server/.venv
   if [[ -L "$SERVER_DIR/.venv" ]]; then
+    # Only lines this worktree adds can be missing from the shared venv; a line
+    # only the main checkout has is extra there and harmless.
+    local req added
     for req in requirements.txt requirements-dev.txt; do
-      if ! cmp -s "$SERVER_DIR/$req" "$MAIN/local-server/$req"; then
-        echo "    warning: $req differs from the main checkout; the linked venv may lack new packages"
+      added=$(comm -23 <(sort "$SERVER_DIR/$req") <(sort "$MAIN/local-server/$req") | grep -v -e '^#' -e '^$' || true)
+      if [[ -n "$added" ]]; then
+        echo "    warning: $req here asks for what the main checkout's doesn't:"
+        sed 's/^/      /' <<<"$added"
+        echo "      the linked venv may lack them; install them with: $MAIN/local-server/.venv/bin/pip install -r local-server/$req"
       fi
     done
   fi

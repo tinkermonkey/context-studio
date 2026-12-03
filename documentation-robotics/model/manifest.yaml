@@ -47,7 +47,7 @@ layers:
     path: documentation-robotics/model/03_product/
     enabled: true
     elements:
-      feature: 34
+      feature: 35
       milestone: 31
       persona: 2
       softwarecapability: 15
@@ -76,7 +76,7 @@ layers:
       applicationcollaboration: 1
       applicationcomponent: 83
       applicationevent: 4
-      applicationfunction: 32
+      applicationfunction: 33
       applicationinteraction: 3
       applicationinterface: 2
       applicationprocess: 18
@@ -105,7 +105,7 @@ layers:
     elements:
       info: 1
       openapidocument: 1
-      operation: 185
+      operation: 186
       ratelimit: 1
       requestbody: 55
       response: 89
@@ -118,7 +118,7 @@ layers:
     enabled: true
     elements:
       arrayschema: 1
-      objectschema: 58
+      objectschema: 59
       stringschema: 2
   data-store:
     order: 9
@@ -141,15 +141,15 @@ layers:
     elements:
       actioncomponent: 7
       componentinstance: 3
-      dataconfig: 150
+      dataconfig: 153
       experiencestate: 1
       librarycomponent: 10
       statepattern: 1
-      subview: 34
+      subview: 35
       uxapplication: 1
       uxlibrary: 1
       uxspec: 1
-      view: 53
+      view: 54
   navigation:
     order: 11
     name: Navigation
@@ -182,7 +182,7 @@ layers:
       environmentfactor: 1
       inputspacepartition: 1
       outcomecategory: 2
-      testcasesketch: 26
+      testcasesketch: 29
       testcoveragemodel: 2
       testcoveragetarget: 32
 changeset_history:
@@ -338,6 +338,9 @@ changeset_history:
     action: committed
   - name: predicate-characteristics
     committed_at: 2026-12-03T15:08:16.577Z
+    action: committed
+  - name: propose-rule-changes-from-the-mapping-page
+    committed_at: 2026-12-03T17:02:50.331Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

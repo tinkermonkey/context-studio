@@ -107,6 +107,43 @@
     font-size: 12.5px;
   }
 
+  .mapping-rule--highlighted {
+    box-shadow: inset 3px 0 0 var(--accent-cyan);
+    background: rgb(var(--status-cyan) / 0.08);
+  }
+
+  .mapping-settings-panel--highlighted > * {
+    box-shadow: 0 0 0 2px var(--accent-cyan);
+  }
+
+  .mapping-rule__fixes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mapping-rule__fix {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    padding: 6px 10px;
+    border: 1px dashed rgb(var(--canvas-border-strong));
+    border-radius: 6px;
+    color: rgb(var(--canvas-fg-2));
+    font-size: 12.5px;
+  }
+
+  .mapping-rule__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
   .mapping-problems {
     margin: 0;
     padding-left: 18px;

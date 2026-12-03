@@ -2,9 +2,11 @@
  * The mapping page (#1758): a read-only view of a mapping's rules grouped by
  * kind and in order, as source-to-target chips, with what the check found marked;
  * the mappings on a taxonomy page; and "Used by mapping rules" on classes.
+ * Proposing a change from the page, suggested fixes and deep links to a rule: #1874.
  */
 import { describe, it, expect, beforeAll, afterEach, afterAll, vi } from "vitest";
 import { screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 import { render } from "@/test/test-utils";
@@ -130,6 +132,16 @@ const check: MappingCheck = {
       role: "source_class",
       entity_id: "c-gone",
       shadowed_by_rule_id: null,
+      suggested_fixes: [
+        {
+          kind: "delete_rule",
+          summary: "Delete element rule #2",
+          taxonomy_id: "tax-1",
+          taxonomy_title: "Documentation Robotics",
+          in_this_proposal: false,
+          operation: { op: "delete", kind: "mapping_rule", target_id: "r-2", fields: {} },
+        },
+      ],
     },
   ],
 };
@@ -193,14 +205,19 @@ describe("MappingPage", () => {
     expect(screen.queryByTestId("mapping-problems")).not.toBeInTheDocument();
   });
 
-  it("is read-only, shows the settings, and links the taxonomies", async () => {
+  it("changes rules through proposals, shows the settings, and links the taxonomies", async () => {
     serveMapping();
     render(<MappingPage id="map-1" />);
 
-    expect(await screen.findByTestId("mapping-read-only")).toHaveTextContent("Read only");
+    expect(await screen.findByTestId("mapping-read-only")).toHaveTextContent(
+      "Rules change through a proposal on Documentation Robotics",
+    );
     expect(screen.getByTestId("mapping-settings")).toHaveTextContent("SoftwareSystem");
     expect(screen.getByTestId("mapping-settings")).toHaveTextContent("Fold depth");
-    expect(screen.queryByRole("button", { name: /new|edit|delete/i })).not.toBeInTheDocument();
+    expect(screen.getByTestId("mapping-settings-actions-change")).toHaveTextContent(
+      "Propose a change",
+    );
+    expect(screen.queryByRole("button", { name: /^(new|edit|delete)/i })).not.toBeInTheDocument();
     const identity = screen.getByTestId("entity-identity");
     expect(within(identity).getByRole("link", { name: "Documentation Robotics" })).toHaveAttribute(
       "href",
@@ -219,6 +236,64 @@ describe("MappingPage", () => {
     );
     render(<MappingPage id="missing" />);
     expect(await screen.findByText("Mapping not found")).toBeInTheDocument();
+  });
+});
+
+describe("proposing a change from the mapping page", () => {
+  it("offers each rule Propose a change and Propose delete", async () => {
+    serveMapping();
+    render(<MappingPage id="map-1" />);
+
+    const actions = await screen.findByTestId("mapping-rule-actions-r-1");
+    expect(within(actions).getByRole("button", { name: "Propose a change" })).toBeInTheDocument();
+    expect(within(actions).getByRole("button", { name: "Propose delete" })).toBeInTheDocument();
+    expect(screen.getByTestId("mapping-rule-actions-r-3")).toBeInTheDocument();
+  });
+
+  it("opens the editor for the rule's kind", async () => {
+    const user = userEvent.setup();
+    serveMapping();
+    server.use(
+      http.get("*/api/mappings/:id/choices", () => HttpResponse.json(null, { status: 404 })),
+      http.get("*/api/proposals", () => HttpResponse.json({ items: [], total: 0 })),
+    );
+    render(<MappingPage id="map-1" />);
+
+    await user.click(await screen.findByTestId("mapping-rule-actions-r-3-change"));
+    const drawer = await screen.findByTestId("propose-mapping-change");
+    expect(drawer).toHaveTextContent("Propose a change to relationship rule #1");
+    expect(within(drawer).getByTestId("rule-editor")).toHaveAttribute("data-kind", "relationship");
+    expect(within(drawer).getByTestId("propose-mapping-change-before")).toHaveTextContent("calls");
+  });
+
+  it("shows a broken rule's suggested fix, which opens the drawer with it", async () => {
+    const user = userEvent.setup();
+    serveMapping();
+    server.use(http.get("*/api/proposals", () => HttpResponse.json({ items: [], total: 0 })));
+    render(<MappingPage id="map-1" />);
+
+    const fixes = await screen.findByTestId("mapping-rule-fixes-r-2");
+    expect(fixes).toHaveTextContent("Delete element rule #2");
+    expect(screen.queryByTestId("mapping-rule-fixes-r-1")).not.toBeInTheDocument();
+    await user.click(within(fixes).getByTestId("mapping-rule-fixes-r-2-delete_rule"));
+
+    const drawer = await screen.findByTestId("propose-mapping-change");
+    expect(drawer).toHaveTextContent("Propose deleting element rule #2");
+    expect(within(drawer).getByTestId("propose-mapping-change-rationale")).toHaveValue(
+      "Delete element rule #2",
+    );
+  });
+
+  it("highlights the rule a deep link names", async () => {
+    serveMapping();
+    render(<MappingPage id="map-1" highlight="r-3" />);
+
+    const linked = await screen.findByTestId("mapping-rule-r-3");
+    expect(linked).toHaveAttribute("data-highlighted", "true");
+    expect(linked).toHaveAttribute("aria-current", "location");
+    expect(linked).toHaveClass("mapping-rule--highlighted");
+    expect(linked).toHaveAttribute("id", "rule-r-3");
+    expect(screen.getByTestId("mapping-rule-r-1")).not.toHaveAttribute("data-highlighted");
   });
 });
 
@@ -280,6 +355,10 @@ describe("Used by mapping rules on a class page", () => {
     expect(within(row).getByRole("link", { name: "c4" })).toHaveAttribute(
       "href",
       "/app/schema/mappings/map-1",
+    );
+    expect(within(row).getByRole("link", { name: "element rule #1 'human-actor'" })).toHaveAttribute(
+      "href",
+      "/app/schema/mappings/map-1?rule=r-1",
     );
   });
 

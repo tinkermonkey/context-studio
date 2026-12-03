@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING, Any, Collection, Iterable
 from uuid import uuid4
 
 from domain.mapping.check import MappingCheck, MappingProblem, ProblemKind
+from domain.mapping.choices import Choice, MappingChoices, SideChoices
 from domain.mapping.entities import Mapping, MappingRule
 from domain.mapping.events import (
     MappingCreated,
@@ -24,6 +25,7 @@ from domain.mapping.events import (
     MappingUpdated,
 )
 from domain.mapping.exceptions import InvalidMappingRuleError, MappingNotFoundError
+from domain.mapping.fixes import suggest_fixes
 from domain.mapping.in_use import MappingUse
 from domain.mapping.rules import check_params, check_settings
 from domain.mapping.value_objects import Curation, EntityKind, RuleKind, RuleReference, Side
@@ -193,6 +195,8 @@ class MappingService:
         What is wrong with a mapping that proposals didn't catch: broken
         references, guard values the attribute no longer allows, and element
         rules an earlier unguarded rule for the same class makes unreachable.
+        Each broken reference and disallowed guard value carries the fixes that
+        would stop the rule (or the settings) naming it (`suggest_fixes`).
 
         Raises:
             MappingNotFoundError: if there is no such mapping
@@ -200,26 +204,106 @@ class MappingService:
         mapping = self._mapping(mapping_id)
         rules = self._mappings.list_rules(mapping_id)
         source, target = mapping.source_taxonomy_id, mapping.target_taxonomy_id
-        problems = [
-            MappingProblem(kind=kind, message=message, role=ref.role, entity_id=ref.entity_id)
-            for kind, ref, message in self._reference_issues(source, target, mapping.references)
-        ]
+        title = getattr(self._ontology.get_taxonomy(source), "title", None)
+        problems = self._problems(
+            mapping, title, None, self._reference_issues(source, target, mapping.references)
+        )
         for rule in rules:
-            problems.extend(
+            issues = self._reference_issues(source, target, rule.references)
+            problems.extend(self._problems(mapping, title, rule, issues))
+        problems.extend(_unreachable_rules(rules))
+        return MappingCheck(mapping_id=mapping_id, rules_checked=len(rules), problems=problems)
+
+    def _problems(
+        self,
+        mapping: Mapping,
+        owner_title: str | None,
+        rule: MappingRule | None,
+        issues: list[tuple[ProblemKind, RuleReference, str]],
+    ) -> list[MappingProblem]:
+        """
+        One rule's (or the settings') reference problems, each with its suggested
+        fixes. The fixes for a broken reference leave out every entity the rule
+        names that is broken, so none puts another broken one back.
+        """
+        broken = {r.entity_id for k, r, _ in issues if k is ProblemKind.BROKEN_REFERENCE}
+        current = rule.params if rule is not None else mapping.settings
+        problems = []
+        for kind, ref, message in issues:
+            use = _use(mapping, owner_title, rule, ref, None)
+            if kind is ProblemKind.GUARD_VALUE_NOT_ALLOWED:
+                found = self._entity(ref.kind, ref.entity_id)[0]
+                allowed = getattr(found, "allowed_values", None) or []
+                unknown = [v for v in ref.values if v not in allowed]
+                fixes = suggest_fixes(use, current, set(), removed_values=unknown)
+            else:
+                fixes = suggest_fixes(use, current, broken)
+            problems.append(
                 MappingProblem(
                     kind=kind,
                     message=message,
-                    rule_id=rule.id,
-                    rule_kind=rule.kind,
-                    rule_identifier=rule.identifier,
-                    rule_position=rule.position,
+                    rule_id=rule.id if rule else None,
+                    rule_kind=rule.kind if rule else None,
+                    rule_identifier=rule.identifier if rule else None,
+                    rule_position=rule.position if rule else None,
                     role=ref.role,
                     entity_id=ref.entity_id,
+                    suggested_fixes=tuple(fixes),
                 )
-                for kind, ref, message in self._reference_issues(source, target, rule.references)
             )
-        problems.extend(_unreachable_rules(rules))
-        return MappingCheck(mapping_id=mapping_id, rules_checked=len(rules), problems=problems)
+        return problems
+
+    def choices(self, mapping_id: str) -> MappingChoices:
+        """
+        What the mapping's source and target taxonomies offer its rules: their
+        classes, predicates, relationship types and attributes, for a person
+        picking what a rule names.
+
+        Raises:
+            MappingNotFoundError: if there is no such mapping
+        """
+        mapping = self._mapping(mapping_id)
+        return MappingChoices(
+            mapping_id=mapping_id,
+            source=self._side_choices(mapping.source_taxonomy_id),
+            target=self._side_choices(mapping.target_taxonomy_id),
+        )
+
+    def _side_choices(self, taxonomy_id: str) -> SideChoices:
+        """
+        One taxonomy's choices. A relationship type is in it as `_entity` reads
+        it: its predicate, or one of its ends, is in the taxonomy.
+        """
+        repo = self._ontology
+        classes = repo.list_classes(taxonomy_id=taxonomy_id, limit=None)
+        predicates = repo.list_predicates(taxonomy_id)
+        class_ids = {c.id for c in classes}
+        predicate_ids = {p.id for p in predicates}
+        relationship_types = [
+            prop
+            for prop in repo.list_property_definitions(limit=None)
+            if prop.predicate_id in predicate_ids
+            or prop.domain_class_id in class_ids
+            or prop.range_class_id in class_ids
+        ]
+        attributes: list[Choice] = []
+        for cls in classes:
+            for attr in repo.list_attribute_definitions(class_id=cls.id, limit=None):
+                attributes.append(_attribute_choice(attr, cls.id, cls.title))
+        for prop in relationship_types:
+            edge = repo.list_attribute_definitions(property_definition_id=prop.id, limit=None)
+            attributes.extend(_attribute_choice(attr, prop.id, prop.title) for attr in edge)
+        return SideChoices(
+            taxonomy_id=taxonomy_id,
+            classes=_by_title(Choice(c.id, c.title, c.identifier) for c in classes),
+            predicates=_by_title(
+                Choice(p.id, p.title or p.identifier, p.identifier) for p in predicates
+            ),
+            relationship_types=_by_title(
+                Choice(p.id, p.title, p.identifier) for p in relationship_types
+            ),
+            attributes=sorted(attributes, key=lambda a: (a.title.lower(), a.owner_title or "")),
+        )
 
     def _entity(self, kind: EntityKind, entity_id: str) -> tuple[Any, set[str]]:
         """The entity an id names as `kind`, and the taxonomies it is in."""
@@ -488,6 +572,21 @@ def _use(
         entity_id=ref.entity_id,
         detail=detail,
     )
+
+
+def _attribute_choice(attr: Any, owner_id: str, owner_title: str | None) -> Choice:
+    return Choice(
+        id=attr.id,
+        title=attr.title or attr.identifier,
+        identifier=attr.identifier,
+        owner_id=owner_id,
+        owner_title=owner_title,
+        allowed_values=tuple(attr.allowed_values or ()),
+    )
+
+
+def _by_title(choices: Iterable[Choice]) -> list[Choice]:
+    return sorted(choices, key=lambda c: c.title.lower())
 
 
 def _unreachable_rules(rules: list[MappingRule]) -> list[MappingProblem]:

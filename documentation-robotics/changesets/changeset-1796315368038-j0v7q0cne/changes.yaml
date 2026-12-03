@@ -1,0 +1,687 @@
+- type: add
+  elementId: application.applicationfunction.mapping-rule-choices
+  layerName: application
+  after:
+    id: ce5d0910-7bc8-41f5-9b5f-8086d2bbe1bc
+    path: application.applicationfunction.mapping-rule-choices
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Mapping Rule Choices
+    description: "MappingService.choices: what each side of a mapping offers a rule, read from the two taxonomies: classes, predicates, relationship types and attributes (with their owner and allowed values), for the rule editor's pickers."
+    metadata:
+      created_at: 2026-12-03T16:30:02.962Z
+      updated_at: 2026-12-03T16:30:02.962Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/mapping/services.py
+          symbol: MappingService.choices
+  timestamp: 2026-12-03T16:30:02.970Z
+  sequenceNumber: 0
+- type: add
+  elementId: api.operation.get-mapping-choices
+  layerName: api
+  after:
+    id: 0bfcd854-edf7-4ca3-99e8-11ac5ded2014
+    path: api.operation.get-mapping-choices
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Get Mapping Choices
+    description: GET /api/mappings/{mapping_id}/choices — the classes, predicates, relationship types and attributes of the mapping's source and target taxonomies, for a rule editor's pickers.
+    attributes:
+      operationId: get_mapping_choices_api_mappings__mapping_id__choices_get
+      summary: Get Mapping Choices
+      tags: mappings
+      http_method: GET
+      http_path: /api/mappings/{mapping_id}/choices
+    metadata:
+      created_at: 2026-12-03T16:30:02.962Z
+      updated_at: 2026-12-03T16:30:02.962Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/mapping_routes.py
+          symbol: get_mapping_choices
+  timestamp: 2026-12-03T16:30:02.970Z
+  sequenceNumber: 1
+- type: add
+  elementId: ux.subview.mapping-rule-editor
+  layerName: ux
+  after:
+    id: a931f756-c4d3-43b3-b6e4-aa3b2af2ab96
+    path: ux.subview.mapping-rule-editor
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Mapping Rule Editor
+    description: "RuleEditor: one entry point that renders the editor for a rule kind's params (element, identity, containment, fold, relationship, derived) or the mapping's settings, each field an entity picker scoped to the side of the mapping the params name, a choice or text. Reused by the review page's 'Edit rule' (#1865)."
+    metadata:
+      created_at: 2026-12-03T16:30:02.963Z
+      updated_at: 2026-12-03T16:30:02.963Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/mappings/editor/RuleEditor.tsx
+          symbol: RuleEditor
+        - file: ux/src/components/mappings/editor/ruleFields.ts
+          symbol: RULE_FIELDS
+  timestamp: 2026-12-03T16:30:02.970Z
+  sequenceNumber: 2
+- type: add
+  elementId: testing.testcasesketch.check-problems-carry-suggested-fixes
+  layerName: testing
+  after:
+    id: a4b03ced-300c-47b4-9fac-83960fe578a1
+    path: testing.testcasesketch.check-problems-carry-suggested-fixes
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Check problems carry suggested fixes
+    description: "Over REST: a rule naming a deleted class gets suggested_fixes on GET /check (drop parts or delete); a guard value no longer allowed gets a narrow_guard fix; GET /choices lists both sides' classes, predicates, relationship types and attributes."
+    attributes:
+      status: automated
+      implementationFormat: automated
+    metadata:
+      created_at: 2026-12-03T16:30:02.963Z
+      updated_at: 2026-12-03T16:30:02.963Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/tests/integration/routes/test_mapping_check_routes.py
+          symbol: test_check_problems_carry_the_fixes_to_propose
+  timestamp: 2026-12-03T16:30:02.970Z
+  sequenceNumber: 3
+- type: add
+  elementId: testing.testcasesketch.rule-editor-builds-each-kinds-params
+  layerName: testing
+  after:
+    id: b743c3b2-7914-4626-abc4-b7dc5fc40813
+    path: testing.testcasesketch.rule-editor-builds-each-kinds-params
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Rule editor builds each kind's params
+    description: "Vitest: the rule editor renders each rule kind's fields with pickers scoped to the right side and returns params the server's check_params accepts; the drawer adds the operation to an open proposal (amend) or starts one."
+    attributes:
+      status: automated
+      implementationFormat: automated
+    metadata:
+      created_at: 2026-12-03T16:30:02.963Z
+      updated_at: 2026-12-03T16:30:02.963Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/mappings/editor/__tests__/ProposeMappingChangeDrawer.test.tsx
+          symbol: RuleEditor
+  timestamp: 2026-12-03T16:30:02.970Z
+  sequenceNumber: 4
+- type: add
+  elementId: testing.testcasesketch.propose-a-rule-fix-from-the-mapping-page
+  layerName: testing
+  after:
+    id: 26c225e0-8c07-4d02-9a90-460e88a3ebe8
+    path: testing.testcasesketch.propose-a-rule-fix-from-the-mapping-page
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Propose a rule fix from the mapping page
+    description: "E2E: open a mapping with a broken rule, apply a suggested fix into a new proposal, and land on its review with the mapping_rule operation; a 'Used by mapping rules' link scrolls to the rule."
+    attributes:
+      status: automated
+      implementationFormat: automated
+    metadata:
+      created_at: 2026-12-03T16:30:02.963Z
+      updated_at: 2026-12-03T16:30:02.963Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/e2e/tests/proposals/mapping-propose-change.spec.ts
+          symbol: Propose a mapping rule change
+  timestamp: 2026-12-03T16:30:02.970Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: api.operation.get-mapping-choices::realizes::application.applicationfunction.mapping-rule-choices
+  layerName: api
+  after:
+    source: api.operation.get-mapping-choices
+    target: application.applicationfunction.mapping-rule-choices
+    predicate: realizes
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T16:30:02.970Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: application.applicationfunction.mapping-check::depends-on::application.applicationfunction.mapping-rule-fix-suggestions
+  layerName: application
+  after:
+    source: application.applicationfunction.mapping-check
+    target: application.applicationfunction.mapping-rule-fix-suggestions
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T16:30:02.970Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: testing.testcasesketch.check-problems-carry-suggested-fixes::tests::application.applicationfunction.mapping-check
+  layerName: testing
+  after:
+    source: testing.testcasesketch.check-problems-carry-suggested-fixes
+    target: application.applicationfunction.mapping-check
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T16:30:02.970Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: testing.testcasesketch.check-problems-carry-suggested-fixes::tests::application.applicationfunction.mapping-rule-choices
+  layerName: testing
+  after:
+    source: testing.testcasesketch.check-problems-carry-suggested-fixes
+    target: application.applicationfunction.mapping-rule-choices
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T16:30:02.970Z
+  sequenceNumber: 9
+- type: add
+  elementId: product.feature.propose-mapping-rule-changes
+  layerName: product
+  after:
+    id: afdbab31-469d-4e28-a34e-3dddf743a622
+    path: product.feature.propose-mapping-rule-changes
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Propose Mapping-Rule Changes
+    description: "On the mapping page each rule and the mapping's settings get Propose a change and Propose delete: an editor for that rule kind's params (entity pickers scoped to the mapping's source or target taxonomy) adds a mapping_rule or mapping operation to an open proposal on the mapping's source taxonomy, or starts one. Rules the check marks broken show the server's suggested fixes, each opening the editor pre-filled. 'Used by mapping rules' entries deep-link to the rule on the mapping page (#1874)."
+    attributes:
+      priority: high
+      status: developing
+    metadata:
+      created_at: 2026-12-03T16:30:19.146Z
+      updated_at: 2026-12-03T16:30:19.146Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/mappings/editor/ProposeMappingChangeDrawer.tsx
+          symbol: ProposeMappingChangeDrawer
+  timestamp: 2026-12-03T16:30:19.158Z
+  sequenceNumber: 10
+- type: add
+  elementId: data-model.objectschema.mapping-choices
+  layerName: data-model
+  after:
+    id: 0a01f52d-5202-469a-a2ee-e45a5933ddb7
+    path: data-model.objectschema.mapping-choices
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Mapping Choices
+    description: "MappingChoicesResponse: {source, target}, each {classes, predicates, relationship_types, attributes}; an entry is {id, title, identifier}, an attribute also {owner_id, owner_title, allowed_values}."
+    attributes:
+      type: object
+    metadata:
+      created_at: 2026-12-03T16:30:19.147Z
+      updated_at: 2026-12-03T16:30:19.147Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/mapping/choices.py
+          symbol: MappingChoices
+  timestamp: 2026-12-03T16:30:19.158Z
+  sequenceNumber: 11
+- type: add
+  elementId: ux.dataconfig.use-mapping-choices
+  layerName: ux
+  after:
+    id: bcb8ac2f-e7f6-4ea0-86d2-ba5376b5ae00
+    path: ux.dataconfig.use-mapping-choices
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useMappingChoices
+    description: GET /api/mappings/{mapping_id}/choices.
+    attributes:
+      source: api
+      target: GET /api/mappings/{mapping_id}/choices
+    metadata:
+      created_at: 2026-12-03T16:30:19.147Z
+      updated_at: 2026-12-03T16:30:19.147Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/mappings/index.ts
+          symbol: useMappingChoices
+  timestamp: 2026-12-03T16:30:19.158Z
+  sequenceNumber: 12
+- type: add
+  elementId: ux.dataconfig.use-amend-change-proposal
+  layerName: ux
+  after:
+    id: db44fa59-34d3-49a5-a4a9-a81916eb14e2
+    path: ux.dataconfig.use-amend-change-proposal
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useAmendChangeProposal
+    description: POST /api/proposals/{proposal_id}/amend.
+    attributes:
+      source: api
+      target: POST /api/proposals/{proposal_id}/amend
+    metadata:
+      created_at: 2026-12-03T16:30:19.147Z
+      updated_at: 2026-12-03T16:30:19.147Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/proposals/useProposalMutations.ts
+          symbol: useAmendChangeProposal
+  timestamp: 2026-12-03T16:30:19.158Z
+  sequenceNumber: 13
+- type: add
+  elementId: ux.dataconfig.use-create-change-proposal
+  layerName: ux
+  after:
+    id: 7ab342ba-0053-466e-9bac-37a2ca0a3538
+    path: ux.dataconfig.use-create-change-proposal
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useCreateChangeProposal
+    description: POST /api/proposals.
+    attributes:
+      source: api
+      target: POST /api/proposals
+    metadata:
+      created_at: 2026-12-03T16:30:19.147Z
+      updated_at: 2026-12-03T16:30:19.147Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/proposals/useProposalMutations.ts
+          symbol: useCreateChangeProposal
+  timestamp: 2026-12-03T16:30:19.158Z
+  sequenceNumber: 14
+- type: add
+  elementId: ux.view.propose-mapping-change-drawer
+  layerName: ux
+  after:
+    id: 3bf34ae0-a161-401c-9a5d-fa30feb5b307
+    path: ux.view.propose-mapping-change-drawer
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Propose Mapping Change Drawer
+    description: "ProposeMappingChangeDrawer: proposes an update or delete of a rule or the mapping's settings (edited in the rule editor, or a suggested fix pre-filled). It starts a proposal on the mapping's source taxonomy, or adds the operation to one of the people's (source user) open proposals there when the person picks it, then links to its review."
+    attributes:
+      type: drawer
+    metadata:
+      created_at: 2026-12-03T16:30:19.147Z
+      updated_at: 2026-12-03T16:30:19.147Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/mappings/editor/ProposeMappingChangeDrawer.tsx
+          symbol: ProposeMappingChangeDrawer
+  timestamp: 2026-12-03T16:59:08.276Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: product.feature.propose-mapping-rule-changes::scheduled-for::product.milestone.mapping-fixes-are-guided-not-just-blocked
+  layerName: product
+  after:
+    source: product.feature.propose-mapping-rule-changes
+    target: product.milestone.mapping-fixes-are-guided-not-just-blocked
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T16:30:19.158Z
+  sequenceNumber: 16
+- type: relationship-add
+  elementId: product.feature.propose-mapping-rule-changes::realizes::product.softwarecapability.proposal-review-and-apply
+  layerName: product
+  after:
+    source: product.feature.propose-mapping-rule-changes
+    target: product.softwarecapability.proposal-review-and-apply
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T16:30:19.158Z
+  sequenceNumber: 17
+- type: relationship-add
+  elementId: product.feature.propose-mapping-rule-changes::serves::product.persona.ontology-curator
+  layerName: product
+  after:
+    source: product.feature.propose-mapping-rule-changes
+    target: product.persona.ontology-curator
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T16:30:19.158Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: ux.view.mapping-detail-view::realizes::product.feature.propose-mapping-rule-changes
+  layerName: ux
+  after:
+    source: ux.view.mapping-detail-view
+    target: product.feature.propose-mapping-rule-changes
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T16:30:19.158Z
+  sequenceNumber: 19
+- type: relationship-add
+  elementId: ux.view.propose-mapping-change-drawer::realizes::product.feature.propose-mapping-rule-changes
+  layerName: ux
+  after:
+    source: ux.view.propose-mapping-change-drawer
+    target: product.feature.propose-mapping-rule-changes
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T16:30:19.158Z
+  sequenceNumber: 20
+- type: relationship-add
+  elementId: ux.view.propose-mapping-change-drawer::composes::ux.subview.mapping-rule-editor
+  layerName: ux
+  after:
+    source: ux.view.propose-mapping-change-drawer
+    target: ux.subview.mapping-rule-editor
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T16:30:19.158Z
+  sequenceNumber: 21
+- type: relationship-add
+  elementId: ux.view.propose-mapping-change-drawer::binds-to::ux.dataconfig.use-amend-change-proposal
+  layerName: ux
+  after:
+    source: ux.view.propose-mapping-change-drawer
+    target: ux.dataconfig.use-amend-change-proposal
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T16:30:19.158Z
+  sequenceNumber: 22
+- type: relationship-add
+  elementId: ux.view.propose-mapping-change-drawer::binds-to::ux.dataconfig.use-create-change-proposal
+  layerName: ux
+  after:
+    source: ux.view.propose-mapping-change-drawer
+    target: ux.dataconfig.use-create-change-proposal
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T16:30:19.158Z
+  sequenceNumber: 23
+- type: relationship-add
+  elementId: ux.view.propose-mapping-change-drawer::binds-to::ux.dataconfig.use-change-proposals
+  layerName: ux
+  after:
+    source: ux.view.propose-mapping-change-drawer
+    target: ux.dataconfig.use-change-proposals
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T16:30:19.158Z
+  sequenceNumber: 24
+- type: relationship-add
+  elementId: ux.subview.mapping-rule-editor::binds-to::ux.dataconfig.use-mapping-choices
+  layerName: ux
+  after:
+    source: ux.subview.mapping-rule-editor
+    target: ux.dataconfig.use-mapping-choices
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T16:30:19.158Z
+  sequenceNumber: 25
+- type: relationship-add
+  elementId: api.operation.get-mapping-choices::exposes::product.feature.propose-mapping-rule-changes
+  layerName: api
+  after:
+    source: api.operation.get-mapping-choices
+    target: product.feature.propose-mapping-rule-changes
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T16:30:19.158Z
+  sequenceNumber: 26
+- type: relationship-add
+  elementId: api.operation.check-mapping::exposes::product.feature.propose-mapping-rule-changes
+  layerName: api
+  after:
+    source: api.operation.check-mapping
+    target: product.feature.propose-mapping-rule-changes
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T16:30:19.158Z
+  sequenceNumber: 27
+- type: relationship-add
+  elementId: application.applicationfunction.mapping-rule-choices::accesses::data-model.objectschema.mapping-choices
+  layerName: application
+  after:
+    source: application.applicationfunction.mapping-rule-choices
+    target: data-model.objectschema.mapping-choices
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-03T16:30:19.158Z
+  sequenceNumber: 28
+- type: relationship-add
+  elementId: testing.testcasesketch.rule-editor-builds-each-kinds-params::tests::product.feature.propose-mapping-rule-changes
+  layerName: testing
+  after:
+    source: testing.testcasesketch.rule-editor-builds-each-kinds-params
+    target: product.feature.propose-mapping-rule-changes
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T16:30:19.158Z
+  sequenceNumber: 29
+- type: relationship-add
+  elementId: testing.testcasesketch.propose-a-rule-fix-from-the-mapping-page::tests::product.feature.propose-mapping-rule-changes
+  layerName: testing
+  after:
+    source: testing.testcasesketch.propose-a-rule-fix-from-the-mapping-page
+    target: product.feature.propose-mapping-rule-changes
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T16:30:19.158Z
+  sequenceNumber: 30
+- type: update
+  elementId: application.applicationfunction.mapping-check
+  layerName: application
+  before:
+    id: 0f79e36f-56cb-4e00-b361-13eda52f65ab
+    path: application.applicationfunction.mapping-check
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Mapping Check
+    description: "Reports what is wrong with a stored mapping that proposals did not catch: broken references, guard values no longer allowed, and element rules an earlier unguarded rule makes unreachable."
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: local-server/domain/mapping/services.py
+          symbol: MappingService.check_mapping
+    metadata: &a2
+      created_at: 2026-12-01T18:06:18.282Z
+      updated_at: 2026-12-01T18:06:18.282Z
+      version: 1
+  after:
+    id: 0f79e36f-56cb-4e00-b361-13eda52f65ab
+    path: application.applicationfunction.mapping-check
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Mapping Check
+    description: "Reports what is wrong with a stored mapping that proposals did not catch: broken references, guard values no longer allowed, and element rules an earlier unguarded rule for the same class makes unreachable. Each broken reference and disallowed guard value carries suggested_fixes from suggest_fixes (drop the parts that name it, narrow the guard, edit the settings or delete the rule), as ready operations without a seq, to propose on the mapping's source taxonomy."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-03T16:30:28.627Z
+  sequenceNumber: 31
+- type: update
+  elementId: ux.view.mapping-detail-view
+  layerName: ux
+  before:
+    id: a124b022-2b35-4a94-b294-7bd567379442
+    path: ux.view.mapping-detail-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Mapping Detail View
+    description: "One mapping between two taxonomies, read-only: settings, rules by kind and what the check found."
+    attributes: &a3
+      type: page
+      routable: true
+    source_reference: &a4
+      provenance: manual
+      locations:
+        - file: ux/src/routes/app/schema/mappings_.$id.tsx
+          symbol: MappingRoute
+    metadata: &a5
+      created_at: 2026-12-01T21:35:52.069Z
+      updated_at: 2026-12-01T21:35:52.069Z
+      version: 1
+  after:
+    id: a124b022-2b35-4a94-b294-7bd567379442
+    path: ux.view.mapping-detail-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Mapping Detail View
+    description: "One mapping between two taxonomies: settings, rules by kind and what the check found. Each rule and the settings offer Propose a change and Propose delete, a broken rule its suggested fixes, all opening the propose drawer; ?rule=<id> scrolls to and highlights a rule."
+    attributes: *a3
+    source_reference: *a4
+    metadata: *a5
+  timestamp: 2026-12-03T16:30:28.659Z
+  sequenceNumber: 32
+- type: update
+  elementId: ux.subview.mapping-rules
+  layerName: ux
+  before:
+    id: 94f336f1-4222-4952-b9b3-b90d25328a88
+    path: ux.subview.mapping-rules
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Mapping Rules
+    description: A mapping's rules grouped by kind and in order, each as source-to-target chips with the problems the check found marked.
+    source_reference: &a6
+      provenance: manual
+      locations:
+        - file: ux/src/components/mappings/MappingRules.tsx
+          symbol: MappingRules
+    metadata: &a7
+      created_at: 2026-12-01T21:35:52.068Z
+      updated_at: 2026-12-01T21:35:52.068Z
+      version: 1
+  after:
+    id: 94f336f1-4222-4952-b9b3-b90d25328a88
+    path: ux.subview.mapping-rules
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Mapping Rules
+    description: A mapping's rules grouped by kind and in order, each as source-to-target chips with the problems the check found marked, the check's suggested fixes, and Propose a change / Propose delete actions; the rule named in the URL is highlighted.
+    source_reference: *a6
+    metadata: *a7
+  timestamp: 2026-12-03T16:30:28.676Z
+  sequenceNumber: 33
+- type: update
+  elementId: ux.subview.mapping-used-by
+  layerName: ux
+  before:
+    id: 369dbbe8-25cf-4600-a73b-202bce394dd6
+    path: ux.subview.mapping-used-by
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Mapping Used By
+    description: The mapping rules that name a class, attribute, predicate or relationship type, each linking to its mapping.
+    source_reference: &a8
+      provenance: manual
+      locations:
+        - file: ux/src/components/mappings/MappingUsedBy.tsx
+          symbol: MappingUsedBy
+    metadata: &a9
+      created_at: 2026-12-01T21:35:52.068Z
+      updated_at: 2026-12-01T21:35:52.068Z
+      version: 1
+  after:
+    id: 369dbbe8-25cf-4600-a73b-202bce394dd6
+    path: ux.subview.mapping-used-by
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Mapping Used By
+    description: The mapping rules that name a class, attribute, predicate or relationship type, each linking to that rule on its mapping page (scrolled to and highlighted).
+    source_reference: *a8
+    metadata: *a9
+  timestamp: 2026-12-03T16:30:28.693Z
+  sequenceNumber: 34
+- type: update
+  elementId: api.operation.check-mapping
+  layerName: api
+  before:
+    id: 03174d91-bc4f-45d8-9fcb-2a5f0f5a1e43
+    path: api.operation.check-mapping
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Check Mapping
+    description: GET /api/mappings/{mapping_id}/check — report broken references, disallowed guard values and unreachable element rules of a mapping
+    attributes: &a10
+      operationId: check_mapping_api_mappings__mapping_id__check_get
+      summary: Check Mapping
+      tags: mappings
+      http_method: GET
+      http_path: /api/mappings/{mapping_id}/check
+    source_reference: &a11
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/mapping_routes.py
+          symbol: check_mapping
+    metadata: &a12
+      created_at: 2026-12-01T18:06:18.282Z
+      updated_at: 2026-12-01T18:06:18.282Z
+      version: 1
+  after:
+    id: 03174d91-bc4f-45d8-9fcb-2a5f0f5a1e43
+    path: api.operation.check-mapping
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Check Mapping
+    description: GET /api/mappings/{mapping_id}/check — report broken references, disallowed guard values and unreachable element rules of a mapping, each reference problem with its suggested fixes
+    attributes: *a10
+    source_reference: *a11
+    metadata: *a12
+  timestamp: 2026-12-03T16:30:28.708Z
+  sequenceNumber: 35

@@ -5,7 +5,8 @@ GET /api/mappings lists them (from or to one taxonomy with ?taxonomy_id=), and
 GET /api/mappings/{id} shows one with its rules; see
 `adapters.serialization.mapping_views`. GET /api/mappings/uses?entity_id= lists the rules that name entities, and
 GET /api/mappings/{id}/check reports what is
-wrong with one (#1753). Mappings change only through change
+wrong with one (#1753), with fixes to propose, and GET /api/mappings/{id}/choices
+lists what each side offers a rule editor (#1874). Mappings change only through change
 proposals (kinds mapping and mapping_rule, POST /api/proposals).
 """
 
@@ -17,6 +18,7 @@ from adapters.serialization.mapping_views import mapping_summary, mapping_view
 from adapters.web.dependencies import get_mapping_service
 from adapters.web.schemas.mappings import (
     MappingCheckResponse,
+    MappingChoicesResponse,
     MappingListResponse,
     MappingResponse,
     MappingSummaryResponse,
@@ -115,3 +117,28 @@ async def check_mapping(
     is not checked here: only an engine that runs the mapping can say.
     """
     return await run_sync_in_executor(_check, service, mapping_id)
+
+
+def _choices(service: MappingService, mapping_id: str) -> MappingChoicesResponse:
+    try:
+        return MappingChoicesResponse.from_domain(service.choices(mapping_id))
+    except MappingNotFoundError:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Mapping not found")
+
+
+@router.get(
+    "/{mapping_id}/choices",
+    response_model=MappingChoicesResponse,
+    responses={404: {"description": "No mapping with this id"}},
+)
+async def get_mapping_choices(
+    mapping_id: str,
+    service: MappingService = Depends(get_mapping_service),
+) -> MappingChoicesResponse:
+    """
+    What a rule of this mapping can name, for a rule editor's pickers: the classes,
+    predicates, relationship types and attributes (with their owner and allowed values) of
+    its source and of its target taxonomy. Rules change only through proposals on the
+    source taxonomy (mapping_rule operations).
+    """
+    return await run_sync_in_executor(_choices, service, mapping_id)

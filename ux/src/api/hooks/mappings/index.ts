@@ -29,6 +29,15 @@ export function useMappingCheck(id: string | undefined) {
   });
 }
 
+/** What each side of a mapping offers a rule editor; skipped until `enabled`. */
+export function useMappingChoices(id: string | undefined, enabled = true) {
+  return useQuery({
+    queryKey: QUERY_KEYS.mappingChoices(id ?? ""),
+    queryFn: () => mappingsService.getChoices(id!),
+    enabled: enabled && !!id,
+  });
+}
+
 /** The mapping rules that name any of these entities; skipped when there are none. */
 export function useMappingUses(entityIds: Array<string | null | undefined>) {
   const ids = [...new Set(entityIds.filter((id): id is string => !!id))].sort();
