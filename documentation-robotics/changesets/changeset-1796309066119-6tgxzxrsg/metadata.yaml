@@ -1,0 +1,22 @@
+id: changeset-1796309066119-6tgxzxrsg
+name: 1844 bundle dry runs validate a new taxonomy
+description: |-
+  A dry run of a bundle whose taxonomy is not yet in the workspace runs the real import (create the taxonomy and dataset, plan, validate the proposal) inside one transaction and rolls it back, so the dry run validates the whole import and writes nothing (#1844, PR #1918). `POST /api/v1/interchange/bundles?dry_run=true` now returns the validated proposal for a new taxonomy.
+
+  **In scope:**
+  - `application.applicationservice.bundle-import-service`: description says a dry run validates the whole import, a new taxonomy included, and writes nothing
+  - `application.applicationservice.bundle-import-service` depends-on `application.applicationservice.transaction-scope` (it takes an optional `TransactionScope`, wired in `app.py` and `scripts/import_bundle.py`)
+
+  **Done when:** the model says the bundle import service's dry run validates a new taxonomy's import, and that the service runs in the transaction scope; the build is verified against this plan.
+created: 2026-12-03T14:44:26.129Z
+modified: 2026-12-03T14:44:33.441Z
+status: staged
+baseSnapshot: v2:sha256:66546e7fb351d8f9a0295a410c357846e8724ef4459857f085c9178d84dfcbd4
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 1
+  modifications: 1
+  deletions: 0
+lastSequence: 1
