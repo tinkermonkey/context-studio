@@ -1,0 +1,26 @@
+id: changeset-1796309726149-gm61usfzi
+name: predicate-characteristics
+description: |-
+  Predicates carry `inverse` and the OWL property characteristics (`transitive`, `symmetric`, `reflexive`, `functional`) as first-class fields: held on the Predicate entity, persisted, editable through proposals, listed by the predicate API, carried in bundle v3 and exported to OWL (#1900, part of the milestone *Context Studio holds nothing DR-specific*). DR's category and ArchiMate alignment stay opaque external-reference metadata.
+
+  **In scope:**
+  - `motivation.requirement.predicates-carry-inverse-and-owl-characteristics` (new), and what satisfies it
+  - `data-model.objectschema.predicate-entity`, `data-store.collection.predicates` (five new columns, migration 8c1075f2ed41)
+  - `application.applicationservice.ontology-service`, `application.applicationservice.proposal-service` (create/update predicate take the fields)
+  - `application.applicationservice.bundle-export-service`, `application.applicationservice.bundle-import-service`, `api.operation.export-bundle`, `api.operation.import-bundle`, `api.requestbody.bundle-document` (bundle v3; v0 to v2 still import)
+  - `application.applicationcomponent.owl-interchange-adapter` (characteristics as OWL property types, owl:inverseOf; taxonomy-scope export includes relationship types)
+  - `api.response.predicate-response` (lists the five fields)
+
+  **Done when:** a bundle with predicate characteristics round-trips through export and import, and they appear in the OWL export.
+created: 2026-12-03T14:55:26.158Z
+modified: 2026-12-03T14:56:07.324Z
+status: staged
+baseSnapshot: v2:sha256:66546e7fb351d8f9a0295a410c357846e8724ef4459857f085c9178d84dfcbd4
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 21
+  modifications: 10
+  deletions: 0
+lastSequence: 30

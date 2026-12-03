@@ -1,0 +1,19 @@
+id: changeset-1796309804085-k9g17mbms
+name: extract-5ca162e..a95e256
+description: As-built record of branch 1900-predicate-characteristics (#1900, predicates carry inverse and OWL characteristics), verifying the plan predicate-characteristics.
+created: 2026-12-03T14:56:44.100Z
+modified: 2026-12-03T14:57:22.987Z
+status: staged
+baseSnapshot: v2:sha256:66546e7fb351d8f9a0295a410c357846e8724ef4459857f085c9178d84dfcbd4
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796309726149-gm61usfzi
+scope:
+  since: 5ca162e5
+  codeCommit: a95e256a16810d4ade09a31120365bb928de2727
+stats:
+  additions: 3
+  modifications: 0
+  deletions: 0
+lastSequence: 2
