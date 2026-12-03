@@ -6,10 +6,13 @@ the format): loading the exported bundle back into the same workspace changes
 nothing. Read-only.
 
 Usage (from local-server/, venv active):
-    python scripts/export_bundle.py TAXONOMY [--source SOURCE] [--output PATH]
+    python scripts/export_bundle.py TAXONOMY [--source SOURCE] [--schema-only]
+        [--output PATH]
 
 TAXONOMY is the taxonomy's identifier or id. SOURCE defaults to the taxonomy's
-identifier. Without --output the bundle is written to stdout.
+identifier. --schema-only leaves out every individual and relationship, so the
+bundle is the taxonomy's schema alone. Without --output the bundle is written
+to stdout.
 """
 
 import argparse
@@ -41,6 +44,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("taxonomy", help="Taxonomy identifier or id")
     parser.add_argument("--source", help="Bundle source (default: the taxonomy identifier)")
+    parser.add_argument(
+        "--schema-only",
+        action="store_true",
+        help="Export the schema alone: no individuals or relationships",
+    )
     parser.add_argument("--output", type=Path, help="Write the bundle here instead of stdout")
     args = parser.parse_args()
 
@@ -58,7 +66,7 @@ def main() -> int:
             repo, SQLiteMappingRepository(db_manager.get_local_session_factory())
         )
         bundle = BundleExporter(repo, mappings).export(
-            taxonomy_id_for(repo, args.taxonomy), args.source
+            taxonomy_id_for(repo, args.taxonomy), args.source, schema_only=args.schema_only
         )
     except BundleError as exc:
         print(f"Export failed: {exc}", file=sys.stderr)
