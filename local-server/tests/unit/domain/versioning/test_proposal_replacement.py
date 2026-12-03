@@ -1,5 +1,4 @@
 # The in-use fixtures are imported for pytest, so test arguments shadow them.
-# ruff: noqa: F811
 """
 Unit tests for a relationship-type delete's named replacement (#1398): it is
 validated and resolved when proposed, its pair of classes is compared with the

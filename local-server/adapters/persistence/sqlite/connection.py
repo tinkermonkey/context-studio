@@ -29,6 +29,8 @@ from sqlalchemy import create_engine, event
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
+from adapters.persistence.sqlite.schema_errors import watch_for_schema_errors
+
 # Type alias for SQLAlchemy Engine (mypy compatibility)
 Engine = Any
 
@@ -102,6 +104,7 @@ def _create_sqlite_engine(database_url: str) -> Engine:
         finally:
             cursor.close()
 
+    watch_for_schema_errors(engine)
     return engine
 
 

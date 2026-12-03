@@ -28,17 +28,25 @@ def upgrade() -> None:
             server_default=sa.func.current_timestamp(),
         ),
     )
-    op.create_index("idx_batch_id_status", "batches", ["id", "status"], unique=False)
-    op.create_index("ix_batches_started_at", "batches", ["started_at"], unique=False)
-    op.create_index("ix_batches_completed_at", "batches", ["completed_at"], unique=False)
-    op.create_index("ix_batches_last_updated", "batches", ["last_updated"], unique=False)
+    op.create_index(
+        "idx_batch_id_status", "batches", ["id", "status"], unique=False, if_not_exists=True
+    )
+    op.create_index(
+        "ix_batches_started_at", "batches", ["started_at"], unique=False, if_not_exists=True
+    )
+    op.create_index(
+        "ix_batches_completed_at", "batches", ["completed_at"], unique=False, if_not_exists=True
+    )
+    op.create_index(
+        "ix_batches_last_updated", "batches", ["last_updated"], unique=False, if_not_exists=True
+    )
 
 
 def downgrade() -> None:
-    op.drop_index("ix_batches_last_updated", table_name="batches")
-    op.drop_index("ix_batches_completed_at", table_name="batches")
-    op.drop_index("ix_batches_started_at", table_name="batches")
-    op.drop_index("idx_batch_id_status", table_name="batches")
+    op.drop_index("ix_batches_last_updated", table_name="batches", if_exists=True)
+    op.drop_index("ix_batches_completed_at", table_name="batches", if_exists=True)
+    op.drop_index("ix_batches_started_at", table_name="batches", if_exists=True)
+    op.drop_index("idx_batch_id_status", table_name="batches", if_exists=True)
     op.drop_column("batches", "last_updated")
     op.drop_column("batches", "completed_at")
     op.drop_column("batches", "started_at")
