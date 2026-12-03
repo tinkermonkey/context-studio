@@ -12,6 +12,7 @@ split: the keys, the text, and how the names resolve.
 """
 
 import asyncio
+import json
 from pathlib import Path
 
 import pytest
@@ -40,6 +41,8 @@ from tests.fakes.fake_note_splitter import FakeNoteSplitter
 from tests.integration.pipelines._harness.dr_spec import GOLDEN_DR_SPEC_VERSION, dr_spec_dir
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "dr_triage"
+# DR's triage vocabulary: the categories DR's runs are configured with
+DR_CATEGORIES = json.loads((FIXTURES / "categories.json").read_text())
 
 # DR's notes, as its split-notes.ts read them: {id, subject (spec node id), text}
 DR_NOTES = [
@@ -148,9 +151,14 @@ def split_notes(repo, claims, llm, taxonomy_id, notes):
             REQUESTED_VIA: RequestedVia.MCP.value,
         },
     )
-    # The model the cassette was recorded with: the registered configuration's
+    # The model the cassette was recorded with (the registered configuration's)
+    # and DR's categories, as DR's own configuration lists them
     orchestrator = NotesToClaimsOrchestrator(
-        llm, repo, claims, config={"model": get_default_config()["model"]}, run_id="run-golden"
+        llm,
+        repo,
+        claims,
+        config={"model": get_default_config()["model"], "categories": DR_CATEGORIES},
+        run_id="run-golden",
     )
     return asyncio.run(orchestrator.execute(state)).result
 

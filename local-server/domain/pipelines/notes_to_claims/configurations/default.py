@@ -1,12 +1,12 @@
 """
 Default configuration for the notes-to-claims pipeline.
 
-The categories are DR's triage vocabulary, shared with the claim triage
-pipeline (cli/scripts/spec-enrich/lib/triage-types.ts CATEGORIES); a
-configuration for another taxonomy can list its own.
+The categories are the run's configuration, shared in meaning with the claim
+triage pipeline's: the default is triage's neutral set, and a client with its
+own vocabulary passes it as `categories`.
 """
 
-from domain.pipelines.claim_triage.configurations.default import DR_CATEGORIES
+from domain.pipelines.claim_triage.configurations.default import DEFAULT_CATEGORIES
 
 
 def get_default_config() -> dict:
@@ -19,5 +19,5 @@ def get_default_config() -> dict:
         "max_tokens": 4000,
         # Notes split at once (DR's split-notes.ts default)
         "concurrency": 6,
-        "categories": dict(DR_CATEGORIES),
+        "categories": dict(DEFAULT_CATEGORIES),
     }

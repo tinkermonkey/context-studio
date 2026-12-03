@@ -1,0 +1,568 @@
+- type: add
+  elementId: business.contract.claims-file-v1-contract
+  layerName: business
+  after:
+    id: b76c9590-c959-4a7e-89f1-0234741b3c94
+    path: business.contract.claims-file-v1-contract
+    spec_node_id: business.contract
+    type: contract
+    layer_id: business
+    name: Claims File v1 Contract
+    description: "context-studio-claims, version 1: the JSONL file a client hands Context Studio its review claims in (a header line, then one claim per line, entities named by Context Studio identifier, optional verdicts). Client-neutral: DR is one client that writes it."
+    attributes:
+      documentation: Between Context Studio and any client that reviews a taxonomy (DR first, DR#1608). Context Studio reads it; a client writes it. Unresolvable entity names are kept as unresolved refs on the claim.
+    metadata:
+      created_at: 2026-12-03T14:33:07.321Z
+      updated_at: 2026-12-03T14:33:07.321Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: documentation/features/backend/claims-file-format.md
+  timestamp: 2026-12-03T14:33:07.352Z
+  sequenceNumber: 0
+- type: add
+  elementId: data-model.objectschema.claims-file-header
+  layerName: data-model
+  after:
+    id: 6131fc37-7e09-46be-95d1-c99428524f39
+    path: data-model.objectschema.claims-file-header
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Claims File Header
+    description: "Line 1 of a context-studio-claims file: which format and version, the taxonomy (by identifier) the claims are about, and the source that wrote them."
+    attributes:
+      type: object
+      properties:
+        format:
+          type: string
+          const: context-studio-claims
+        version:
+          type: integer
+          const: 1
+        taxonomy:
+          type: string
+          description: Taxonomy identifier
+        source:
+          type: string
+          description: Who or what wrote the file
+      required:
+        - format
+        - version
+        - taxonomy
+        - source
+    metadata:
+      created_at: 2026-12-03T14:33:07.336Z
+      updated_at: 2026-12-03T14:33:07.336Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/interchange/claims_file.py
+          symbol: ClaimsHeader
+  timestamp: 2026-12-03T14:33:07.352Z
+  sequenceNumber: 1
+- type: add
+  elementId: data-model.objectschema.claims-file-claim
+  layerName: data-model
+  after:
+    id: a70329c8-5db4-4a7d-99e4-066e3361c91b
+    path: data-model.objectschema.claims-file-claim
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Claims File Claim
+    description: "One claim line of a context-studio-claims file (ClaimLine): key, the note it came from, its text, the entities it names by Context Studio identifier (subject, affected), an optional category hint and proposed change, and an optional verdict. Required text fields are read stripped; unknown fields are refused."
+    attributes:
+      type: object
+      properties:
+        key:
+          type: string
+        note_ref:
+          type: string
+        note_source:
+          type: string
+        note_text:
+          type: string
+        text:
+          type: string
+        subject:
+          type: string
+        affected:
+          type: array
+          items:
+            type: string
+          description: "Entity names: class, scheme, taxonomy or relationship type identifier, or <class identifier>.<attribute identifier>"
+        category_hint:
+          type: string
+        proposed_change:
+          type: string
+        verdict:
+          type: object
+          properties:
+            validity:
+              type: string
+            category:
+              type: string
+            severity:
+              type: string
+            fix_scope:
+              type: string
+            rationale:
+              type: string
+            adjudicated_by:
+              type: string
+          required:
+            - validity
+            - adjudicated_by
+      required:
+        - key
+        - note_ref
+        - note_source
+        - text
+    metadata:
+      created_at: 2026-12-03T14:33:07.339Z
+      updated_at: 2026-12-03T14:33:07.339Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/interchange/claims_file.py
+          symbol: ClaimLine
+  timestamp: 2026-12-03T14:51:26.481Z
+  sequenceNumber: 2
+- type: add
+  elementId: application.applicationcomponent.claims-file-importer
+  layerName: application
+  after:
+    id: 06c9d94a-e7cd-4a4c-8c2a-e5be1abfe836
+    path: application.applicationcomponent.claims-file-importer
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Claims File Importer
+    description: "domain/interchange/claims_file.py: read_claims_file checks a context-studio-claims file's parsed lines (header first, required fields stripped); import_claims_file stores its claims on the taxonomy the header names through ClaimService (by key, so a re-import replaces), resolving names with EntityRefResolver and keeping unresolved ones as unresolved refs. A line's verdict is recorded unless another adjudicator's verdict is already on the claim, and a verdict already recorded as stated is left alone. scripts/import_claims.py runs it from the command line and names the line of a JSON error."
+    attributes:
+      type: internal
+    metadata:
+      created_at: 2026-12-03T14:33:07.339Z
+      updated_at: 2026-12-03T14:33:07.339Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/interchange/claims_file.py
+          symbol: import_claims_file
+        - file: local-server/domain/interchange/claims_file.py
+          symbol: read_claims_file
+        - file: local-server/scripts/import_claims.py
+          symbol: main
+  timestamp: 2026-12-03T14:51:26.503Z
+  sequenceNumber: 3
+- type: add
+  elementId: application.applicationfunction.claim-ref-resolution
+  layerName: application
+  after:
+    id: dfc6a11f-5137-41d6-928a-57762cae336f
+    path: application.applicationfunction.claim-ref-resolution
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Claim Ref Resolution
+    description: Resolves a claim's entity names (class, scheme, taxonomy or relationship type identifier, or <class identifier>.<attribute identifier>) to entity ids in one taxonomy; names that resolve to nothing are returned as unresolved refs. Moved from notes_to_claims/context.py (EntityRefResolver) to domain/versioning/claim_refs.py so the notes-to-claims pipeline and the claims file importer share it.
+    metadata:
+      created_at: 2026-12-03T14:33:07.340Z
+      updated_at: 2026-12-03T14:33:07.340Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/versioning/claim_refs.py
+          symbol: EntityRefResolver
+  timestamp: 2026-12-03T14:33:07.352Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: business.contract.claims-file-v1-contract::governs::business.businessservice.client-interchange-service
+  layerName: business
+  after:
+    source: business.contract.claims-file-v1-contract
+    target: business.businessservice.client-interchange-service
+    predicate: governs
+    layer: business
+    category: structural
+  timestamp: 2026-12-03T14:33:07.352Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: business.businessprocess.triage-claims::accesses::business.contract.claims-file-v1-contract
+  layerName: business
+  after:
+    source: business.businessprocess.triage-claims
+    target: business.contract.claims-file-v1-contract
+    predicate: accesses
+    layer: business
+    category: structural
+  timestamp: 2026-12-03T14:33:07.352Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: data-model.objectschema.claims-file-claim::realizes::business.businessobject.claim
+  layerName: data-model
+  after:
+    source: data-model.objectschema.claims-file-claim
+    target: business.businessobject.claim
+    predicate: realizes
+    layer: data-model
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-03T14:33:07.352Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: data-model.objectschema.claims-file-claim::maps-to::api.requestbody.claims-submit-request
+  layerName: data-model
+  after:
+    source: data-model.objectschema.claims-file-claim
+    target: api.requestbody.claims-submit-request
+    predicate: maps-to
+    layer: data-model
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-03T14:33:07.352Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: application.applicationcomponent.claims-file-importer::realizes::application.applicationservice.claim-service
+  layerName: application
+  after:
+    source: application.applicationcomponent.claims-file-importer
+    target: application.applicationservice.claim-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T14:33:07.352Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: application.applicationservice.claim-service::serves::application.applicationcomponent.claims-file-importer
+  layerName: application
+  after:
+    source: application.applicationservice.claim-service
+    target: application.applicationcomponent.claims-file-importer
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T14:33:07.352Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: application.applicationservice.ontology-repository::serves::application.applicationcomponent.claims-file-importer
+  layerName: application
+  after:
+    source: application.applicationservice.ontology-repository
+    target: application.applicationcomponent.claims-file-importer
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T14:33:07.352Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: application.applicationcomponent.claims-file-importer::accesses::data-model.objectschema.claims-file-header
+  layerName: application
+  after:
+    source: application.applicationcomponent.claims-file-importer
+    target: data-model.objectschema.claims-file-header
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-03T14:33:07.352Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: application.applicationcomponent.claims-file-importer::accesses::data-model.objectschema.claims-file-claim
+  layerName: application
+  after:
+    source: application.applicationcomponent.claims-file-importer
+    target: data-model.objectschema.claims-file-claim
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-03T14:33:07.352Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: application.applicationcomponent.claims-file-importer::assigned-to::application.applicationfunction.claim-ref-resolution
+  layerName: application
+  after:
+    source: application.applicationcomponent.claims-file-importer
+    target: application.applicationfunction.claim-ref-resolution
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T14:33:07.352Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: application.applicationprocess.notes-to-claims-pipeline::depends-on::application.applicationfunction.claim-ref-resolution
+  layerName: application
+  after:
+    source: application.applicationprocess.notes-to-claims-pipeline
+    target: application.applicationfunction.claim-ref-resolution
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T14:33:07.352Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: application.applicationservice.ontology-repository::serves::application.applicationfunction.claim-ref-resolution
+  layerName: application
+  after:
+    source: application.applicationservice.ontology-repository
+    target: application.applicationfunction.claim-ref-resolution
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T14:33:07.352Z
+  sequenceNumber: 16
+- type: add
+  elementId: product.feature.import-claims-file
+  layerName: product
+  after:
+    id: 9c2ac0f0-5e69-49b4-8a93-38445ca81014
+    path: product.feature.import-claims-file
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Import Claims File
+    description: Import a client's review claims from a context-studio-claims JSONL file (scripts/import_claims.py), with no client-specific code in Context Studio.
+    attributes:
+      priority: high
+      status: developing
+    metadata:
+      created_at: 2026-12-03T14:33:11.692Z
+      updated_at: 2026-12-03T14:33:11.692Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/scripts/import_claims.py
+  timestamp: 2026-12-03T14:33:11.701Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: product.feature.import-claims-file::realizes::product.softwarecapability.claims-triage
+  layerName: product
+  after:
+    source: product.feature.import-claims-file
+    target: product.softwarecapability.claims-triage
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T14:33:11.701Z
+  sequenceNumber: 19
+- type: relationship-add
+  elementId: product.feature.import-claims-file::scheduled-for::product.milestone.context-studio-holds-nothing-dr-specific
+  layerName: product
+  after:
+    source: product.feature.import-claims-file
+    target: product.milestone.context-studio-holds-nothing-dr-specific
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T14:33:11.701Z
+  sequenceNumber: 20
+- type: relationship-add
+  elementId: application.applicationservice.claim-service::realizes::product.feature.import-claims-file
+  layerName: application
+  after:
+    source: application.applicationservice.claim-service
+    target: product.feature.import-claims-file
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T14:33:15.693Z
+  sequenceNumber: 21
+- type: update
+  elementId: application.applicationprocess.claim-triage-pipeline
+  layerName: application
+  before:
+    id: 43d8b20d-9c0d-4ef4-b230-794ab2378dc5
+    path: application.applicationprocess.claim-triage-pipeline
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Claim Triage Pipeline
+    description: Triages a taxonomy's claims with decision-model questions and saves each claim's answers.
+    source_reference: &a1
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/claim_triage/orchestrator.py
+          symbol: ClaimTriageOrchestrator
+    metadata: &a2
+      created_at: 2026-11-19T14:52:22.373Z
+      updated_at: 2026-11-19T14:52:22.373Z
+      version: 1
+  after:
+    id: 43d8b20d-9c0d-4ef4-b230-794ab2378dc5
+    path: application.applicationprocess.claim-triage-pipeline
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Claim Triage Pipeline
+    description: Triages a taxonomy's claims with decision-model questions and saves each claim's answers. The categories it triages into come from the run's configuration; the default configuration carries a neutral category set (no client's list).
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-03T14:33:19.630Z
+  sequenceNumber: 22
+- type: update
+  elementId: application.applicationprocess.notes-to-claims-pipeline
+  layerName: application
+  before:
+    id: 79efbaf9-5554-49b4-8aa5-6fd74aec19f2
+    path: application.applicationprocess.notes-to-claims-pipeline
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Notes To Claims Pipeline
+    description: Splits notes into claims against the taxonomy and stores them, keeping verdicts on rerun.
+    source_reference: &a3
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/notes_to_claims/orchestrator.py
+          symbol: NotesToClaimsOrchestrator
+    metadata: &a4
+      created_at: 2026-11-19T14:52:22.373Z
+      updated_at: 2026-11-19T14:52:22.373Z
+      version: 1
+  after:
+    id: 79efbaf9-5554-49b4-8aa5-6fd74aec19f2
+    path: application.applicationprocess.notes-to-claims-pipeline
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Notes To Claims Pipeline
+    description: Splits notes into claims against the taxonomy and stores them, keeping verdicts on rerun. Entity names resolve through claim ref resolution; category hints come from the run's configuration, whose default is the neutral category set.
+    source_reference: *a3
+    metadata: *a4
+  timestamp: 2026-12-03T14:33:19.647Z
+  sequenceNumber: 23
+- type: update
+  elementId: ux.subview.claim-inspector
+  layerName: ux
+  before:
+    id: beb9b141-8c04-4acf-827d-d3048d704ffb
+    path: ux.subview.claim-inspector
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Claim Inspector
+    description: "Inspector for one claim: triage answers and verdict form."
+    source_reference: &a5
+      provenance: extracted
+      locations:
+        - file: ux/src/components/claims/ClaimInspector.tsx
+          symbol: ClaimInspector
+        - file: ux/src/components/claims/ClaimInspector.tsx
+          symbol: ux.src.components.claims.ClaimInspector
+    metadata: &a6
+      created_at: 2026-11-19T15:02:28.473Z
+      updated_at: 2026-11-19T15:02:28.473Z
+      version: 1
+  after:
+    id: beb9b141-8c04-4acf-827d-d3048d704ffb
+    path: ux.subview.claim-inspector
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Claim Inspector
+    description: "Inspector for one claim: triage answers and verdict form. The verdict form offers the categories the claim's triage run used (from its triage probabilities) plus the neutral default categories, not a client's list."
+    source_reference: *a5
+    metadata: *a6
+  timestamp: 2026-12-03T14:33:19.675Z
+  sequenceNumber: 24
+- type: update
+  elementId: application.applicationprocess.claim-triage-pipeline
+  layerName: application
+  before:
+    id: 43d8b20d-9c0d-4ef4-b230-794ab2378dc5
+    path: application.applicationprocess.claim-triage-pipeline
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Claim Triage Pipeline
+    description: Triages a taxonomy's claims with decision-model questions and saves each claim's answers. The categories it triages into come from the run's configuration; the default configuration carries a neutral category set (no client's list).
+    source_reference: &a7
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/claim_triage/orchestrator.py
+          symbol: ClaimTriageOrchestrator
+    metadata: &a8
+      created_at: 2026-11-19T14:52:22.373Z
+      updated_at: 2026-11-19T14:52:22.373Z
+      version: 1
+  after:
+    id: 43d8b20d-9c0d-4ef4-b230-794ab2378dc5
+    path: application.applicationprocess.claim-triage-pipeline
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Claim Triage Pipeline
+    description: Triages a taxonomy's claims with decision-model questions and saves each claim's answers. The categories it triages into come from the run's configuration; the default configuration carries a neutral category set (DEFAULT_CATEGORIES). scripts/bench_triage.py takes --categories, and uses DR's vocabulary (tests/integration/fixtures/dr_triage/categories.json) for the dr_spec taxonomy.
+    source_reference: *a7
+    metadata: *a8
+  timestamp: 2026-12-03T14:51:26.669Z
+  sequenceNumber: 28
+- type: relationship-add
+  elementId: application.applicationprocess.notes-to-claims-pipeline::accesses::data-model.objectschema.claim-entity
+  layerName: application
+  after:
+    source: application.applicationprocess.notes-to-claims-pipeline
+    target: data-model.objectschema.claim-entity
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-03T14:51:27.109Z
+  sequenceNumber: 29
+- type: relationship-add
+  elementId: application.applicationprocess.notes-to-claims-pipeline::accesses::data-model.objectschema.proposal-decision-entity
+  layerName: application
+  after:
+    source: application.applicationprocess.notes-to-claims-pipeline
+    target: data-model.objectschema.proposal-decision-entity
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-03T14:51:27.109Z
+  sequenceNumber: 30
+- type: relationship-add
+  elementId: testing.testcoveragetarget.interchange-integration-tests::covers::application.applicationcomponent.claims-file-importer
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.interchange-integration-tests
+    target: application.applicationcomponent.claims-file-importer
+    predicate: covers
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T14:51:27.109Z
+  sequenceNumber: 31
+- type: relationship-add
+  elementId: testing.testcoveragetarget.domain-unit-tests::covers::application.applicationcomponent.claims-file-importer
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.domain-unit-tests
+    target: application.applicationcomponent.claims-file-importer
+    predicate: covers
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T14:51:27.109Z
+  sequenceNumber: 32
+- type: relationship-add
+  elementId: testing.testcoveragetarget.domain-unit-tests::covers::application.applicationfunction.claim-ref-resolution
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.domain-unit-tests
+    target: application.applicationfunction.claim-ref-resolution
+    predicate: covers
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T14:51:27.109Z
+  sequenceNumber: 33

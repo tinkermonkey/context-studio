@@ -12,6 +12,7 @@ This directory contains comprehensive technical documentation for Context Studio
 - [LLM Pipeline Infrastructure](./backend/llm-pipeline-infrastructure.md) - Configurable AI model integration
 - [NLP Processing](./backend/nlp-processing.md) - Text analysis and external integrations
 - [Version Control & Change Management](./backend/version-control.md) - Entity versioning and collaboration workflow
+- [Claims File Format](./backend/claims-file-format.md) - Hand a taxonomy's claims to Context Studio as a JSONL file
 - [Graph Services](./backend/graph-services.md) - Graph analysis capabilities
 - [Performance & Monitoring](./backend/performance-monitoring.md) - System monitoring and analytics
 
