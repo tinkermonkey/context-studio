@@ -2028,3 +2028,14 @@ api.responses.get-mapping-responses:
     created_at: 2026-12-03T14:55:08.150Z
     updated_at: 2026-12-03T14:55:08.150Z
     version: 1
+api.responses.get-claim-categories-responses:
+  id: 005d7a08-68f8-47e7-81b8-a94def4537d4
+  path: api.responses.get-claim-categories-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-claim-categories-responses
+  metadata:
+    created_at: 2026-12-03T15:49:42.225Z
+    updated_at: 2026-12-03T15:49:42.225Z
+    version: 1

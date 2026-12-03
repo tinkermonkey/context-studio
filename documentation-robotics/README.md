@@ -4,8 +4,8 @@
 
 | Metric              | Value                    |
 | ------------------- | ------------------------ |
-| Total Elements      | 1549                     |
-| Total Relationships | 3401                     |
+| Total Elements      | 1554                     |
+| Total Relationships | 3414                     |
 | Populated Layers    | 13                       |
 | Last Updated        | 2026-12-03T16:46:42.771Z |
 | CLI Version         | 0.11.0                   |
@@ -61,16 +61,16 @@ Each layer is independently managed but interconnected, allowing elements in hig
 | Business    | 39       | [02-business-layer-report.md](./reports/02-business-layer-report.md)       |
 | Product     | 105      | [03-product-layer-report.md](./reports/03-product-layer-report.md)         |
 | Security    | 32       | [04-security-layer-report.md](./reports/04-security-layer-report.md)       |
-| Application | 216      | [05-application-layer-report.md](./reports/05-application-layer-report.md) |
+| Application | 217      | [05-application-layer-report.md](./reports/05-application-layer-report.md) |
 | Technology  | 59       | [06-technology-layer-report.md](./reports/06-technology-layer-report.md)   |
-| API         | 504      | [07-api-layer-report.md](./reports/07-api-layer-report.md)                 |
+| API         | 507      | [07-api-layer-report.md](./reports/07-api-layer-report.md)                 |
 | Data Model  | 61       | [08-data-model-layer-report.md](./reports/08-data-model-layer-report.md)   |
 | Data Store  | 63       | [09-data-store-layer-report.md](./reports/09-data-store-layer-report.md)   |
-| UX          | 261      | [10-ux-layer-report.md](./reports/10-ux-layer-report.md)                   |
+| UX          | 262      | [10-ux-layer-report.md](./reports/10-ux-layer-report.md)                   |
 | Navigation  | 38       | [11-navigation-layer-report.md](./reports/11-navigation-layer-report.md)   |
 | APM         | 17       | [12-apm-layer-report.md](./reports/12-apm-layer-report.md)                 |
 | Testing     | 69       | [13-testing-layer-report.md](./reports/13-testing-layer-report.md)         |
 
 ---
 
-Generated: 2026-12-03T17:28:18.215Z | Model Version: 0.1.0
+Generated: 2026-12-03T17:48:58.761Z | Model Version: 0.1.0

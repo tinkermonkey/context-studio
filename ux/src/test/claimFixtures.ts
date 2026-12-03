@@ -2,7 +2,8 @@
  * Claims on taxonomy "tax-1" (identifier dr_spec): "claim-1" is triaged as a
  * real defect about class cls-actor, naming the class, its "name" attribute,
  * a property and an unresolved DR id; "claim-2" is untriaged and has DR's
- * bench-gold verdict. The handlers serve them, the ontology they name, and
+ * bench-gold verdict. Both are triaged with DR's own categories
+ * (claimCategories). The handlers serve them, the ontology they name, and
  * record each claims request (list, export, verdict) for assertions.
  */
 import { http, HttpResponse } from "msw";
@@ -75,6 +76,17 @@ export const claimTwo: Claim = {
   updated_at: "2026-11-02T10:00:00Z",
 };
 
+/**
+ * The categories the claims' triage run was configured with: more than the
+ * triage of claim-1 returned probabilities for.
+ */
+export const claimCategories: Record<string, string> = {
+  attribute_typing: "An attribute's type is wrong",
+  missing_attribute: "An attribute is absent",
+  relationship_redundant: "Two relationship types say the same thing",
+  other: "None of the above",
+};
+
 export const claimTaxonomies = [
   createTaxonomy({ id: "tax-1", identifier: "dr_spec", title: "DR spec" }),
   createTaxonomy({ id: "tax-2", identifier: "house", title: "House" }),
@@ -125,6 +137,11 @@ export function claimHandlers(claims: Claim[] = [claimOne, claimTwo]) {
       requests.lists.push(params);
       return HttpResponse.json({ items: claims, total: claims.length, limit: 50, offset: 0 });
     }),
+    http.get("*/api/claims/:claimId/categories", ({ params }) =>
+      claims.some((c) => c.id === params.claimId)
+        ? HttpResponse.json({ categories: claimCategories })
+        : HttpResponse.json({ detail: "not found" }, { status: 404 }),
+    ),
     http.get("*/api/claims/:claimId", ({ params }) => {
       const claim = claims.find((c) => c.id === params.claimId);
       return claim ? HttpResponse.json(claim) : HttpResponse.json({}, { status: 404 });

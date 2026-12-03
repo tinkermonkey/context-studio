@@ -1517,4 +1517,4 @@ What the installed app offers the workstation: one process tree (the Tauri shell
 
 ---
 
-Generated: 2026-12-03T17:28:18.215Z | Model Version: 0.1.0
+Generated: 2026-12-03T17:48:58.761Z | Model Version: 0.1.0

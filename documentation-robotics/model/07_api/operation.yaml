@@ -4251,3 +4251,26 @@ api.operation.get-mapping:
     created_at: 2026-12-03T14:53:44.170Z
     updated_at: 2026-12-03T14:53:44.170Z
     version: 1
+api.operation.get-claim-categories:
+  id: a2fc733a-f92c-4148-8ad8-b6f51e42cc81
+  path: api.operation.get-claim-categories
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Get Claim Categories
+  description: "The categories a claim's verdict may take: its triage run's configured categories (category -> when it applies), else the taxonomy's, else the default set."
+  attributes:
+    operationId: get_claim_categories_api_claims__claim_id__categories_get
+    summary: Get Claim Categories
+    tags: claims
+    http_method: GET
+    http_path: /api/claims/{claim_id}/categories
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/claims_routes.py
+        symbol: get_claim_categories
+  metadata:
+    created_at: 2026-12-03T15:49:48.517Z
+    updated_at: 2026-12-03T15:49:48.517Z
+    version: 1

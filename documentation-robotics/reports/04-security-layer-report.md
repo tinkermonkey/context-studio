@@ -1035,4 +1035,4 @@ Source text, ontology content and chat go to Anthropic, OpenAI, OpenRouter or Cl
 
 ---
 
-Generated: 2026-12-03T15:49:01.939Z | Model Version: 0.1.0
+Generated: 2026-12-03T17:48:58.761Z | Model Version: 0.1.0

@@ -15,9 +15,34 @@ from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.web.claims_routes import router
 from domain.ontology.entities import Class, ConceptScheme, Taxonomy
+from domain.pipelines.claim_triage import register_claim_triage
+from domain.pipelines.claim_triage.categories import ClaimTriageCategories
+from domain.pipelines.entities import ClaimTriageRun, PipelineType
+from domain.pipelines.registry import (
+    PipelineConfigurationRegistry,
+    PipelineImplementationRegistry,
+)
+from domain.pipelines.selection import PipelineResolver
 from domain.versioning.claims import ClaimService, ClaimTriage
 
 T = "tax-1"
+# A client's own triage vocabulary, in its configuration's order
+CLIENT_CATEGORIES = {"typing": "A type is wrong", "naming": "A name is wrong"}
+RUN = ClaimTriageRun(
+    id="run-1",
+    batch_run_id="batch-1",
+    implementation_id="default",
+    configuration_ref="client",
+    configuration_slug="client",
+    configuration_version=1,
+)
+
+
+class OneRun:
+    """The pipeline run repository, holding one triage run."""
+
+    def get(self, run_id):
+        return RUN if run_id == RUN.id else None
 
 
 @pytest.fixture()
@@ -41,6 +66,15 @@ def client(service):
     app = FastAPI()
     app.include_router(router)
     app.state.claim_service = service
+    implementations = PipelineImplementationRegistry()
+    configurations = PipelineConfigurationRegistry()
+    register_claim_triage(implementations, configurations)
+    configurations.register(
+        PipelineType.CLAIM_TRIAGE, "default", "client", {"categories": CLIENT_CATEGORIES}
+    )
+    app.state.claim_triage_categories = ClaimTriageCategories(
+        service, OneRun(), PipelineResolver(implementations, configurations)
+    )
     return TestClient(app)
 
 
@@ -160,3 +194,26 @@ def test_an_export_submitted_again_changes_nothing(client):
         {k: c[k] for k in content} for c in exported
     ]
     assert again.json()[0]["verdict"]["validity"] == "real_defect"
+
+
+def test_categories_are_the_triage_runs_configured_ones(client, service):
+    triaged, untriaged = client.post(
+        f"/api/taxonomies/{T}/claims", json=body("n1#1", "n1#2")
+    ).json()
+    service.save_triage(
+        triaged["id"],
+        ClaimTriage(
+            validity="real_defect",
+            model="clef",
+            category="naming",
+            category_probabilities={"naming": 1.0},
+            run_id=RUN.id,
+        ),
+    )
+
+    for claim in (triaged, untriaged):
+        response = client.get(f"/api/claims/{claim['id']}/categories")
+        assert response.status_code == 200, response.text
+        assert response.json()["categories"] == CLIENT_CATEGORIES
+        assert list(response.json()["categories"]) == ["typing", "naming"]
+    assert client.get("/api/claims/nope/categories").status_code == 404
