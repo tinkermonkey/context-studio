@@ -6584,7 +6584,7 @@
           "admin"
         ],
         "summary": "Load Demo Dataset",
-        "description": "Load a demo dataset into the ontology repository.\n\nMaterializes the dataset's gold-standard ontology slice (taxonomies, concept\nschemes, classes with parent_class_id chains, property definitions, and\nexternal references) directly into the database. No LLM, no network.\n\nArgs:\n    name: Stable identifier of the dataset (e.g. 'software-architecture').\n\nReturns:\n    DemoDatasetLoadResponse with counts of each persisted entity type.\n\nRaises:\n    HTTPException 404: if `name` is not registered.\n    HTTPException 409: if the dataset's root taxonomy already exists.\n    HTTPException 500: for internal errors.",
+        "description": "Load a demo dataset into the ontology repository.\n\nMaterializes the dataset (a curated canon slice, or bundles imported and\napplied as a change proposal) and creates the starter advocates it names,\nseated on the panels of the taxonomies it creates. Taxonomies and advocates\nthe workspace already has are left as they are. No LLM, no network.\n\nArgs:\n    name: Stable identifier of the dataset (e.g. 'software-architecture').\n\nReturns:\n    DemoDatasetLoadResponse with counts of each persisted entity type.\n\nRaises:\n    HTTPException 404: if `name` is not registered.\n    HTTPException 409: if the load would create nothing (already loaded).\n    HTTPException 422: if the dataset's files don't load whole.\n    HTTPException 500: for internal errors.",
         "operationId": "load_demo_dataset_api_v1_admin_demo_datasets__name__load_post",
         "parameters": [
           {
