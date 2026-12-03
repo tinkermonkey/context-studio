@@ -113,7 +113,10 @@ class MappingProblemResponse(BaseModel):
         "would stop the rule (or the settings) naming it, the ones that keep most of it first "
         "(drop the parts that name it, narrow the guard, edit the settings, then delete the "
         "rule). Each operation has no seq: propose it on the mapping's source taxonomy (a new "
-        "proposal, or an open one's /amend with the next free seq)",
+        "proposal, or an open one's /amend with the next free seq). A check has no proposal, "
+        "so in_this_proposal is always true here: the fix goes on the mapping's own taxonomy. "
+        "A proposal holds one operation per target, so an open proposal that already changes "
+        "the rule refuses a second one",
     )
 
     @classmethod
