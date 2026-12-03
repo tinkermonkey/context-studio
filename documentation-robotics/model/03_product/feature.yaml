@@ -641,3 +641,23 @@ product.feature.apply-failures-point-to-the-fix:
     created_at: 2026-12-03T20:10:05.109Z
     updated_at: 2026-12-03T20:10:05.109Z
     version: 1
+product.feature.warn-before-removing-an-attribute-or-allowed-value:
+  id: 9074818a-4395-41f9-8977-963cc484e2ae
+  path: product.feature.warn-before-removing-an-attribute-or-allowed-value
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Warn Before Removing an Attribute or Allowed Value
+  description: "In the class drawer's Attributes list and the relationship-type drawer's Edge Attributes, each attribute has Remove and each of its allowed values (when it has two or more) a remove ×. When a mapping rule names the attribute, the removal opens the Propose delete drawer: the rules it would break with review's fixes from a dry run, chosen fixes held and proposed with the removal in one proposal. When none does, a confirm, then the change is made directly. #1949, follow-up to #1870."
+  attributes:
+    priority: medium
+    status: developing
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/ontology/AttributeRemovals.tsx
+        symbol: AttributeRemovals
+  metadata:
+    created_at: 2026-12-03T20:54:00.690Z
+    updated_at: 2026-12-03T20:54:00.690Z
+    version: 1

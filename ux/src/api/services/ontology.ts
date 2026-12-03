@@ -18,6 +18,7 @@ type ClassMoveRequest = components["schemas"]["ClassMoveRequest"];
 type ListClasses = components["schemas"]["ListResponse_ClassResponse_"];
 type ListAttributeDefinitions = components["schemas"]["ListResponse_AttributeDefinitionResponse_"];
 type AttributeDefinitionResponse = components["schemas"]["AttributeDefinitionResponse"];
+type AttributeDefinitionUpdateRequest = components["schemas"]["AttributeDefinitionUpdateRequest"];
 
 type IndividualResponse = components["schemas"]["IndividualResponse"];
 type IndividualCreateRequest = components["schemas"]["IndividualCreateRequest"];
@@ -207,6 +208,17 @@ class OntologyService extends BaseService {
 
   async getAttributeDefinition(id: string): Promise<AttributeDefinitionResponse> {
     return this.get<AttributeDefinitionResponse>(`/api/attribute-definitions/${id}`);
+  }
+
+  async updateAttributeDefinition(
+    id: string,
+    data: AttributeDefinitionUpdateRequest,
+  ): Promise<AttributeDefinitionResponse> {
+    return this.put<AttributeDefinitionResponse>(`/api/attribute-definitions/${id}`, data);
+  }
+
+  async deleteAttributeDefinition(id: string): Promise<void> {
+    return this.delete<void>(`/api/attribute-definitions/${id}`);
   }
 
   async createClass(schemeId: string, data: ClassCreateRequest): Promise<ClassResponse> {

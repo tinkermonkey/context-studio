@@ -1,0 +1,19 @@
+id: changeset-1796332235446-q9cqffxe3
+name: extract-64e607e..4f1dde4
+description: "As-built record of #1949 (warn before removing an attribute or allowed value), extracted since origin/main. Verifies the plan `warn-before-attribute-removal`; never landed."
+created: 2026-12-03T21:10:35.459Z
+modified: 2026-12-03T22:00:31.361Z
+status: recorded
+baseSnapshot: v2:sha256:a20c3cf5d10647e8c7beda8bf2e76fada48ef23a6105e149c503f00efbb7e385
+origin:
+  kind: plan
+purpose: verification
+verifies: changeset-1796331226288-0rlx18dur
+scope:
+  since: origin/main
+  codeCommit: 4f1dde49980bda7e016599b13e5683509d78d26c
+stats:
+  additions: 5
+  modifications: 0
+  deletions: 0
+lastSequence: 4
