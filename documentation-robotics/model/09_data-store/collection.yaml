@@ -5,10 +5,7 @@ data-store.collection.ontology-entities:
   type: collection
   layer_id: data-store
   name: ontology_entities
-  description: Unified table for all ontology entities (Taxonomy, ConceptScheme,
-    Class, Individual) using single-table inheritance with node_type
-    discriminator — includes vector embedding column for semantic search via
-    sqlite-vec
+  description: Unified table for all ontology entities (Taxonomy, ConceptScheme, Class, Individual) using single-table inheritance with node_type discriminator — includes vector embedding column for semantic search via sqlite-vec
   attributes:
     collectionType: TABLE
   source_reference:
@@ -27,9 +24,7 @@ data-store.collection.relationships:
   type: collection
   layer_id: data-store
   name: relationships
-  description: Typed directed edges between ontology entities — stores
-    source/target entity references, relationship type, and optional metadata
-    for the knowledge graph structure
+  description: Typed directed edges between ontology entities — stores source/target entity references, relationship type, and optional metadata for the knowledge graph structure
   attributes:
     collectionType: TABLE
   source_reference:
@@ -48,9 +43,7 @@ data-store.collection.change-events:
   type: collection
   layer_id: data-store
   name: change_events
-  description: Audit trail of all entity changes — stores entity_id, entity_type,
-    event_type, actor, timestamp, and before/after snapshots for versioning and
-    audit compliance
+  description: Audit trail of all entity changes — stores entity_id, entity_type, event_type, actor, timestamp, and before/after snapshots for versioning and audit compliance
   attributes:
     collectionType: TABLE
   source_reference:
@@ -69,9 +62,7 @@ data-store.collection.individual-classes-table:
   type: collection
   layer_id: data-store
   name: individual_classes table
-  description: "SQLite table: individual_classes — association table mapping
-    individual instances to their parent classes with ordering index; in
-    local.db"
+  description: "SQLite table: individual_classes — association table mapping individual instances to their parent classes with ordering index; in local.db"
   attributes:
     collectionType: TABLE
   source_reference:
@@ -90,9 +81,7 @@ data-store.collection.property-definitions-table:
   type: collection
   layer_id: data-store
   name: property_definitions table
-  description: "SQLite table: property_definitions — stores relationship type
-    definitions (object properties) with domain, range, and inverse property
-    FKs; in local.db"
+  description: "SQLite table: property_definitions — stores relationship type definitions (object properties) with domain, range, and inverse property FKs; in local.db"
   attributes:
     collectionType: TABLE
   source_reference:
@@ -111,9 +100,7 @@ data-store.collection.extraction-results-table:
   type: collection
   layer_id: data-store
   name: extraction_results table
-  description: "SQLite table: extraction_results — stores NLP/LLM extraction run
-    outputs, source text, extracted entity IDs, and processing metrics; in
-    local.db"
+  description: "SQLite table: extraction_results — stores NLP/LLM extraction run outputs, source text, extracted entity IDs, and processing metrics; in local.db"
   attributes:
     collectionType: TABLE
   source_reference:
@@ -132,9 +119,7 @@ data-store.collection.proposals-table:
   type: collection
   layer_id: data-store
   name: change_proposals
-  description: "Change proposals (a batch_runs subtype): taxonomy, origin, status
-    and landing of each proposal. Links between proposals, a reversal's to the
-    proposal it reverses among them, are in proposal_links (#1624)."
+  description: "Change proposals (a batch_runs subtype): taxonomy, origin, status and landing of each proposal. Links between proposals, a reversal's to the proposal it reverses among them, are in proposal_links (#1624)."
   attributes:
     collectionType: TABLE
   source_reference:
@@ -153,8 +138,7 @@ data-store.collection.import-runs-table:
   type: collection
   layer_id: data-store
   name: import_runs table
-  description: "SQLite table: import_runs — stores interchange import run metadata
-    (format, status, entity counts, error details, timestamps); in local.db"
+  description: "SQLite table: import_runs — stores interchange import run metadata (format, status, entity counts, error details, timestamps); in local.db"
   attributes:
     collectionType: TABLE
   source_reference:
@@ -173,9 +157,7 @@ data-store.collection.pipeline-configurations-table:
   type: collection
   layer_id: data-store
   name: pipeline_configurations table
-  description: "SQLite table: pipeline_configurations — stores LLM pipeline
-    definitions (provider, model, prompt templates, parameters) in
-    operations.db"
+  description: "SQLite table: pipeline_configurations — stores LLM pipeline definitions (provider, model, prompt templates, parameters) in operations.db"
   attributes:
     collectionType: TABLE
   source_reference:
@@ -194,9 +176,7 @@ data-store.collection.batch-runs:
   type: collection
   layer_id: data-store
   name: batch_runs
-  description: "Base table for every run (joined-table inheritance): import runs,
-    extraction runs, pipeline runs and change proposals share its id, status and
-    timestamps."
+  description: "Base table for every run (joined-table inheritance): import runs, extraction runs, pipeline runs and change proposals share its id, status and timestamps."
   source_reference:
     provenance: extracted
     locations:
@@ -213,8 +193,7 @@ data-store.collection.extraction-runs:
   type: collection
   layer_id: data-store
   name: extraction_runs
-  description: Tracks individual extraction pipeline runs, including NLP and LLM
-    extraction phases. Stored in local.db as a subtype of batch_runs.
+  description: Tracks individual extraction pipeline runs, including NLP and LLM extraction phases. Stored in local.db as a subtype of batch_runs.
   source_reference:
     provenance: extracted
     locations:
@@ -231,8 +210,7 @@ data-store.collection.predicates:
   type: collection
   layer_id: data-store
   name: predicates
-  description: "A taxonomy's predicate catalog: relation verbs used by property
-    definitions (local.db)."
+  description: "A taxonomy's predicate catalog: relation verbs used by property definitions (local.db)."
   attributes:
     collectionType: TABLE
   source_reference:
@@ -308,9 +286,7 @@ data-store.collection.pipeline-runs:
   type: collection
   layer_id: data-store
   name: pipeline_runs
-  description: "Pipeline runs (a batch_runs subtype): type, implementation,
-    configuration version, input, candidates and LLM metadata; specialized by
-    one table per pipeline type."
+  description: "Pipeline runs (a batch_runs subtype): type, implementation, configuration version, input, candidates and LLM metadata; specialized by one table per pipeline type."
   attributes:
     collectionType: TABLE
   source_reference:
@@ -500,8 +476,7 @@ data-store.collection.proposal-operations:
   type: collection
   layer_id: data-store
   name: proposal_operations
-  description: The ordered operations of each change proposal, with status and
-    payload (local.db).
+  description: The ordered operations of each change proposal, with status and payload (local.db).
   attributes:
     collectionType: TABLE
   source_reference:
@@ -520,8 +495,7 @@ data-store.collection.proposal-decisions:
   type: collection
   layer_id: data-store
   name: proposal_decisions
-  description: "Reviewer and policy decisions on proposal operations, with reason
-    codes and timing: the gold record (local.db)."
+  description: "Reviewer and policy decisions on proposal operations, with reason codes and timing: the gold record (local.db)."
   attributes:
     collectionType: TABLE
   source_reference:
@@ -540,8 +514,7 @@ data-store.collection.entity-sources:
   type: collection
   layer_id: data-store
   name: entity_sources
-  description: "Provenance: which source passage each entity or relationship was
-    extracted from (local.db)."
+  description: "Provenance: which source passage each entity or relationship was extracted from (local.db)."
   attributes:
     collectionType: TABLE
   source_reference:
@@ -579,8 +552,7 @@ data-store.collection.sources:
   type: collection
   layer_id: data-store
   name: sources
-  description: "Source documents of a taxonomy's dataset: kind, status, text and
-    pages (local.db)."
+  description: "Source documents of a taxonomy's dataset: kind, status, text and pages (local.db)."
   attributes:
     collectionType: TABLE
   source_reference:
@@ -694,9 +666,7 @@ data-store.collection.references:
   type: collection
   layer_id: data-store
   name: references
-  description: "reference.db table of imported reference entities (ConceptNet,
-    DBpedia, schema.org): uri (unique), label, description, source. Created by
-    LocalReferenceRepository on first use; no migrations."
+  description: "reference.db table of imported reference entities (ConceptNet, DBpedia, schema.org): uri (unique), label, description, source. Created by LocalReferenceRepository on first use; no migrations."
   attributes:
     collectionType: TABLE
   source_reference:
@@ -715,9 +685,7 @@ data-store.collection.reference-relations:
   type: collection
   layer_id: data-store
   name: reference_relations
-  description: "reference.db table of imported reference triples: subject_uri,
-    predicate, object_uri, source. Created by LocalReferenceRepository on first
-    use; no migrations."
+  description: "reference.db table of imported reference triples: subject_uri, predicate, object_uri, source. Created by LocalReferenceRepository on first use; no migrations."
   attributes:
     collectionType: TABLE
   source_reference:
@@ -736,11 +704,7 @@ data-store.collection.proposal-links:
   type: collection
   layer_id: data-store
   name: proposal_links
-  description: "local.db table proposal_links: one row per link between two
-    proposals. Columns: id (VARCHAR 36, PK), source_proposal_id and
-    target_proposal_id (VARCHAR 36, FK change_proposals.id ON DELETE CASCADE),
-    kind (VARCHAR 20: supersedes | reverses), created_at, note (TEXT, nullable).
-    Added by an autogenerated Alembic migration after #1628's."
+  description: "local.db table proposal_links: one row per link between two proposals. Columns: id (VARCHAR 36, PK), source_proposal_id and target_proposal_id (VARCHAR 36, FK change_proposals.id ON DELETE CASCADE), kind (VARCHAR 20: supersedes | reverses), created_at, note (TEXT, nullable). Added by an autogenerated Alembic migration after #1628's."
   source_reference:
     provenance: manual
     locations:

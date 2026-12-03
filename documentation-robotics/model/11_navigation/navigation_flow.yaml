@@ -5,8 +5,7 @@ navigation.navigationflow.ontology-hierarchy-flow:
   type: navigationflow
   layer_id: navigation
   name: Ontology Hierarchy Flow
-  description: "Three-step navigation flow guiding the user through the knowledge
-    graph hierarchy: Taxonomies -> Concept Schemes -> Classes"
+  description: "Three-step navigation flow guiding the user through the knowledge graph hierarchy: Taxonomies -> Concept Schemes -> Classes"
   attributes:
     description: Hierarchical drill-down through taxonomy, concept scheme, and class levels
   source_reference:

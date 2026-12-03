@@ -11140,4 +11140,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-03T15:54:57.753Z | Model Version: 0.1.0
+Generated: 2026-12-03T16:11:57.060Z | Model Version: 0.1.0

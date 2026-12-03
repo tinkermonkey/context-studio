@@ -5,9 +5,7 @@ ux.uxspec.ontology-editor-ux-spec:
   type: uxspec
   layer_id: ux
   name: Ontology Editor UX Spec
-  description: UX specification for the Ontology Editor experience within Context
-    Studio SPA. Covers the views for managing layers, domains, terms,
-    predicates, datasets, and configuration within the React/Vite front-end.
+  description: UX specification for the Ontology Editor experience within Context Studio SPA. Covers the views for managing layers, domains, terms, predicates, datasets, and configuration within the React/Vite front-end.
   attributes:
     experience: visual
     version: 0.1.0

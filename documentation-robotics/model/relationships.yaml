@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-03T15:54:57.701Z
+# Last updated: 2026-12-03T16:11:57.013Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -18688,6 +18688,11 @@
   predicate: exposes
   layer: api
   targetLayer: product
+  category: structural
+- source: application.applicationservice.bundle-import-service
+  target: application.applicationservice.transaction-scope
+  predicate: depends-on
+  layer: application
   category: structural
 - source: product.feature.suggested-mapping-rule-fixes
   target: product.milestone.mapping-fixes-are-guided-not-just-blocked

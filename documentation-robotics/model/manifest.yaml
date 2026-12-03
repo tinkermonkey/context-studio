@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-03T15:54:57.750Z
+updated: 2026-12-03T16:11:57.057Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -317,8 +317,11 @@ changeset_history:
   - name: reopen-contradicted-security-gaps
     committed_at: 2026-12-03T14:56:12.356Z
     action: committed
+  - name: 1844 bundle dry runs validate a new taxonomy
+    committed_at: 2026-12-03T14:58:18.989Z
+    action: committed
   - name: suggested-mapping-rule-fixes
-    committed_at: 2026-12-03T15:54:57.748Z
+    committed_at: 2026-12-03T16:11:57.055Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

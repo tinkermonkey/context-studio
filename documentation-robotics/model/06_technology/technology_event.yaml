@@ -5,9 +5,7 @@ technology.technologyevent.rate-limit-threshold-event:
   type: technologyevent
   layer_id: technology
   name: Rate Limit Threshold Event
-  description: Technology event fired when per-source request rate approaches the
-    configured limit in config.json for external reference adapters (ConceptNet,
-    DBpedia, Wikidata, schema.org)
+  description: Technology event fired when per-source request rate approaches the configured limit in config.json for external reference adapters (ConceptNet, DBpedia, Wikidata, schema.org)
   attributes:
     eventType: threshold-breach
     documentation: Per-source rate limit enforcement event in reference adapter

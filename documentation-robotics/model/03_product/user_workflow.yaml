@@ -5,8 +5,7 @@ product.userworkflow.review-and-decide-a-proposal:
   type: userworkflow
   layer_id: product
   name: Review and Decide a Proposal
-  description: Open a proposal, clear the mechanical tier by threshold, judge the
-    rest, apply, and revert if needed.
+  description: Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, and revert if needed.
   attributes:
     complexity: moderate
   metadata:
@@ -20,8 +19,7 @@ product.userworkflow.extract-a-document-into-a-dataset:
   type: userworkflow
   layer_id: product
   name: Extract a Document into a Dataset
-  description: Add a source, extract it into a dataset, review the proposal and
-    see the citations.
+  description: Add a source, extract it into a dataset, review the proposal and see the citations.
   attributes:
     complexity: moderate
   metadata:
@@ -35,8 +33,7 @@ product.userworkflow.adjudicate-a-client-plan:
   type: userworkflow
   layer_id: product
   name: Adjudicate a Client Plan
-  description: A client's plan arrives as a proposal, the curator reviews it, and
-    the client reads the decisions and lands them.
+  description: A client's plan arrives as a proposal, the curator reviews it, and the client reads the decisions and lands them.
   attributes:
     complexity: complex
   metadata:
@@ -50,8 +47,7 @@ product.userworkflow.check-benchmark-gold-workflow:
   type: userworkflow
   layer_id: product
   name: Check Benchmark Gold Workflow
-  description: Open a gold-check proposal in gold mode, judge it on the Review
-    page and write the gold back.
+  description: Open a gold-check proposal in gold mode, judge it on the Review page and write the gold back.
   attributes:
     complexity: moderate
   metadata:
@@ -65,8 +61,7 @@ product.userworkflow.connect-an-agent:
   type: userworkflow
   layer_id: product
   name: Connect an Agent
-  description: Copy the token and command from Settings, run claude mcp add, and
-    ask the agent about the model.
+  description: Copy the token and command from Settings, run claude mcp add, and ask the agent about the model.
   attributes:
     complexity: simple
   metadata:
