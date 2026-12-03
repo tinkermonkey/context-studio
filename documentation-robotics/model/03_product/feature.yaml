@@ -497,3 +497,27 @@ product.feature.import-claims-file:
     created_at: 2026-12-03T14:33:11.692Z
     updated_at: 2026-12-03T14:33:11.692Z
     version: 1
+product.feature.suggested-mapping-rule-fixes:
+  id: 9ff50530-4c5c-46fb-b296-d545023c6cf5
+  path: product.feature.suggested-mapping-rule-fixes
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Suggested Mapping-Rule Fixes
+  description: "When a proposed change would orphan a mapping rule, the proposal shows, for each rule nothing in it fixes yet, ready fixes: retarget the rule to the replacement the delete names, narrow its guard, drop the parts that name the entity, edit the mapping's settings, or delete the rule. A person or an agent adds one to the proposal (amend) and the change goes through; a rule of another taxonomy's mapping is fixed by proposing the operation there."
+  attributes:
+    priority: high
+    status: delivered
+    size: m
+  accepted_gaps:
+    - direction: incoming
+      predicate: realizes
+      other_spec_node_id: ux.view
+      reason: "#1871 delivers the fixes on the proposal read and the MCP proposal tools only; showing them on the review page is later work in the same milestone."
+      decided_by: agent
+      decided_at: 2026-12-03T15:00:02.865Z
+      changeset: changeset-1796309960915-fijbhv6ft
+  metadata:
+    created_at: 2026-12-03T14:59:35.907Z
+    updated_at: 2026-12-03T14:59:35.907Z
+    version: 1

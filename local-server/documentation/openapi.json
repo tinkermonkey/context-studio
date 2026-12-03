@@ -18676,6 +18676,14 @@
             ],
             "title": "Fixed By Seq",
             "description": "The seq of the operation of this proposal that deletes or updates the rule so it no longer names the entity; that one applies first. Null when none does or the rule is on another taxonomy"
+          },
+          "suggested_fixes": {
+            "items": {
+              "$ref": "#/components/schemas/SuggestedFixResponse"
+            },
+            "type": "array",
+            "title": "Suggested Fixes",
+            "description": "On a proposal read, when no operation of the proposal fixes it yet: the edits that would let the change through, the ones that keep most of the rule first (retarget, narrow or drop parts, then delete). Apply one, then the change. Empty on the /mappings/uses lookup"
           }
         },
         "type": "object",
@@ -21245,7 +21253,7 @@
                 "type": "null"
               }
             ],
-            "description": "A pending or failed delete of a class (or its attributes), predicate, relationship type or attribute that a mapping rule (or a mapping's settings) names, or an attribute update that stops allowing a value a rule's guard tests: the rules involved, on either taxonomy, and the order to fix them in. Applying it fails (mapping_in_use) until no rule names it; the approval policy never auto-applies it. Rules of another taxonomy are fixed by a proposal on that taxonomy first. Null otherwise, and in proposal lists (read the proposal for it)"
+            "description": "A pending or failed delete of a class (or its attributes), predicate, relationship type or attribute that a mapping rule (or a mapping's settings) names, or an attribute update that stops allowing a value a rule's guard tests: the rules involved, on either taxonomy, and the order to fix them in. Applying it fails (mapping_in_use) until no rule names it; the approval policy never auto-applies it. Rules of another taxonomy are fixed by a proposal on that taxonomy first. Each use nothing fixes yet carries suggested_fixes, each a ready operation. Null otherwise, and in proposal lists (read the proposal for it)"
           },
           "proposed_replacement_id": {
             "anyOf": [
@@ -24278,6 +24286,57 @@
         ],
         "title": "SubgraphResultResponse",
         "description": "Response containing depth-based subgraph extraction result."
+      },
+      "SuggestedFixResponse": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind",
+            "description": "retarget_rule (name the successor the change gives), narrow_guard (stop testing the removed values), drop_parts (leave out the optional parts that name it), edit_settings (the mapping's settings), or delete_rule"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "description": "The fix as a person reads it"
+          },
+          "taxonomy_id": {
+            "type": "string",
+            "title": "Taxonomy Id",
+            "description": "The taxonomy that owns the mapping, where the fix is proposed"
+          },
+          "taxonomy_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Taxonomy Title"
+          },
+          "in_this_proposal": {
+            "type": "boolean",
+            "title": "In This Proposal",
+            "description": "Whether the fix goes in this proposal. False for a rule of another taxonomy: propose `operation` on that taxonomy and apply it first"
+          },
+          "operation": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Operation",
+            "description": "The fix as a ready operation ({seq, op, kind, target_id, fields, rationale}), to add to this proposal as it is (amend_proposal add, or the REST amend). seq is the highest free seq ahead of the change when one is free (after the create of a successor it names), else the next free one: then apply the fix on its own first. No seq for another taxonomy's rule"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "summary",
+          "taxonomy_id",
+          "in_this_proposal",
+          "operation"
+        ],
+        "title": "SuggestedFixResponse",
+        "description": "One edit that stops a rule (or a mapping's settings) naming what a change removes."
       },
       "SyncResultResponse": {
         "properties": {

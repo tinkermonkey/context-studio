@@ -448,7 +448,12 @@ class ProposeChangesTool(_ProposalTool):
         " change. Rules of another taxonomy (the mapping's owner, e.g. C4's rules naming a"
         " DR class): this proposal can't change them, so first propose the rule fix on the"
         " owning taxonomy and let it land, then apply this change again (or propose it"
-        " again). check_mapping lists what is wrong with a stored mapping.\n"
+        " again). Each use in mapping_in_use that nothing in the proposal fixes yet has"
+        " suggested_fixes: ready operations (retarget to the replacement the delete names,"
+        " narrow the guard, drop the parts that name it, edit the settings, or delete the"
+        " rule). Add one with amend_proposal (add: [its operation]) and apply it before the"
+        " change; for another taxonomy's rule (in_this_proposal false) propose its operation"
+        " there. check_mapping lists what is wrong with a stored mapping.\n"
         "To change part of a long description or vision, send anchored edits instead of"
         ' the whole text: "vision": {"edits": [{"after": anchor, "insert": text},'
         ' {"replace": anchor, "with": text}, {"delete": anchor}]}. They apply in order;'

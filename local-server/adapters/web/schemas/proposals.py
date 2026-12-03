@@ -785,6 +785,7 @@ class ProposedOperationResponse(BaseModel):
         "involved, on either taxonomy, and the order to fix them in. Applying it fails "
         "(mapping_in_use) until no rule names it; the approval policy never auto-applies "
         "it. Rules of another taxonomy are fixed by a proposal on that taxonomy first. "
+        "Each use nothing fixes yet carries suggested_fixes, each a ready operation. "
         "Null otherwise, and in proposal lists (read the proposal for it)",
     )
     proposed_replacement_id: Optional[str] = Field(

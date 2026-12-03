@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-03T15:08:25.689Z
+# Last updated: 2026-12-03T16:11:57.013Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -18850,4 +18850,76 @@
   target: application.applicationservice.transaction-scope
   predicate: depends-on
   layer: application
+  category: structural
+- source: product.feature.suggested-mapping-rule-fixes
+  target: product.milestone.mapping-fixes-are-guided-not-just-blocked
+  predicate: scheduled-for
+  layer: product
+  category: structural
+- source: product.feature.suggested-mapping-rule-fixes
+  target: product.softwarecapability.proposal-review-and-apply
+  predicate: realizes
+  layer: product
+  category: structural
+- source: product.feature.suggested-mapping-rule-fixes
+  target: product.persona.ontology-curator
+  predicate: serves
+  layer: product
+  category: structural
+- source: application.applicationfunction.mapping-rule-fix-suggestions
+  target: application.applicationfunction.mapping-in-use-check
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationcomponent.proposal-chat-tools
+  target: application.applicationfunction.mapping-rule-fix-suggestions
+  predicate: assigned-to
+  layer: application
+  category: structural
+- source: api.operation.get-proposal
+  target: product.feature.suggested-mapping-rule-fixes
+  predicate: exposes
+  layer: api
+  targetLayer: product
+  category: structural
+- source: testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through
+  target: application.applicationfunction.mapping-rule-fix-suggestions
+  predicate: tests
+  layer: testing
+  targetLayer: application
+  category: structural
+- source: testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through
+  target: product.feature.suggested-mapping-rule-fixes
+  predicate: tests
+  layer: testing
+  targetLayer: product
+  category: structural
+- source: application.applicationfunction.mapping-rule-fix-suggestions
+  target: data-model.objectschema.suggested-fix
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: data-model.objectschema.suggested-fix
+  target: api.response.change-proposal-response
+  predicate: maps-to
+  layer: data-model
+  targetLayer: api
+  category: structural
+- source: application.applicationfunction.mapping-rule-fix-suggestions
+  target: application.applicationservice.proposal-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationservice.proposal-service
+  target: data-model.objectschema.suggested-fix
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through
+  target: application.applicationcomponent.proposal-chat-tools
+  predicate: tests
+  layer: testing
+  targetLayer: application
   category: structural

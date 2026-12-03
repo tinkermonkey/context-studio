@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 63    |
+| Elements                  | 64    |
 | Intra-Layer Relationships | 54    |
-| Inter-Layer Relationships | 127   |
+| Inter-Layer Relationships | 130   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 127   |
+| Outbound Relationships    | 130   |
 
 **Cross-Layer References**:
 
@@ -59,6 +59,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.seeded-errors-are-built-and-scored-offline`                                | `testcasesketch`      | 1             |
 | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `testcasesketch`      | 1             |
 | `testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits`                                | `testcasesketch`      | 1             |
+| `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`                            | `testcasesketch`      | 0             |
 | `testing.testcasesketch.url-sources-refuse-private-addresses`                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-the-network-mode-s` | `testcasesketch`      | 0             |
 | `testing.testcoveragemodel.context-studio-backend-test-coverage-model`                             | `testcoveragemodel`   | 22            |
@@ -172,6 +173,9 @@ flowchart TB
 | `testing.testcasesketch.tests.navigation.route`                      | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `navigation.route.proposal-detail-route`                                     | `navigation`  | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `ux.subview.proposal-id-resolver`                                            | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits`                                | `application.applicationfunction.split-witness`                              | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationcomponent`      | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`                            | `application.applicationcomponent.proposal-chat-tools`                       | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`                            | `application.applicationfunction.mapping-rule-fix-suggestions`               | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`                            | `product.feature.suggested-mapping-rule-fixes`                               | `product`     | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.url-sources-refuse-private-addresses`                                      | `motivation.requirement.url-sources-refuse-private-network-addresses`        | `motivation`  | `satisfies` | many-to-many | high     |
 | `testing.testcasesketch.tests.security.countermeasure`               | `testing.testcasesketch.url-sources-refuse-private-addresses`                                      | `security.countermeasure.connect-time-address-check-for-url-sources`         | `security`    | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-the-network-mode-s` | `motivation.requirement.dev-server-not-reachable-from-the-lan`               | `motivation`  | `satisfies` | many-to-many | high     |
@@ -863,6 +867,29 @@ Unit: the split witness marks 'Torx T20, T25', 'Copper water supply kits WX8X2, 
 | ----------- | ------------------------------------------------ | ---------- | --------- |
 | inter-layer | `application.applicationfunction.split-witness`  | `tests`    | outbound  |
 | intra-layer | `testing.testcoveragetarget.extraction-pipeline` | `composes` | inbound   |
+
+### Suggested fix lets an orphaning change through {#suggested-fix-lets-an-orphaning-change-through}
+
+**ID**: `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`
+
+**Type**: `testcasesketch`
+
+Over REST: a proposal deletes a class a mapping rule names, with a replacement; the proposal read lists a retarget fix; adding it as is through /amend lets the delete apply and the rule ends up naming the new class. Also: a suggested fix lets an allowed-value removal through; another taxonomy's fixes are proposed there first; get_proposal returns the same fixes.
+
+#### Attributes
+
+| Name                 | Value     |
+| -------------------- | --------- |
+| implementationFormat | automated |
+| status               | automated |
+
+#### Relationships
+
+| Type        | Related Element                                                | Predicate | Direction |
+| ----------- | -------------------------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationcomponent.proposal-chat-tools`         | `tests`   | outbound  |
+| inter-layer | `application.applicationfunction.mapping-rule-fix-suggestions` | `tests`   | outbound  |
+| inter-layer | `product.feature.suggested-mapping-rule-fixes`                 | `tests`   | outbound  |
 
 ### URL sources refuse private addresses {#url-sources-refuse-private-addresses}
 
@@ -1759,4 +1786,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-03T15:49:01.939Z | Model Version: 0.1.0
+Generated: 2026-12-03T16:26:57.428Z | Model Version: 0.1.0

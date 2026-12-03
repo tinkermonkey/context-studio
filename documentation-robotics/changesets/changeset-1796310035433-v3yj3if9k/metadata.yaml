@@ -1,0 +1,19 @@
+id: changeset-1796310035433-v3yj3if9k
+name: extract-5ca162e..2f860ae
+description: "As-built record of PR #1924 (suggested mapping-rule fixes, #1871), verifying the plan suggested-mapping-rule-fixes."
+created: 2026-12-03T15:00:35.443Z
+modified: 2026-12-03T15:36:13.488Z
+status: recorded
+baseSnapshot: v2:sha256:66546e7fb351d8f9a0295a410c357846e8724ef4459857f085c9178d84dfcbd4
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796309960915-fijbhv6ft
+scope:
+  since: origin/main
+  codeCommit: 2f860ae4ba22e05a2da9aa222f1c20e1a7363e96
+stats:
+  additions: 7
+  modifications: 0
+  deletions: 0
+lastSequence: 6
