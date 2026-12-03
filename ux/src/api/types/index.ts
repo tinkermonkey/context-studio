@@ -3539,7 +3539,7 @@ export interface paths {
     };
     /**
      * Export Bundle
-     * @description Export one taxonomy as a Context Studio bundle (v2), with the mappings it owns.
+     * @description Export one taxonomy as a Context Studio bundle (v3), with the mappings it owns.
      *
      *     Loading the returned bundle back into this workspace changes nothing.
      *     See domain/interchange/bundle.py for the format.
@@ -10272,8 +10272,37 @@ export interface components {
        */
       description?: string | null;
       /**
+       * Inverse
+       * @description The verb that reads the relation the other way (owl:inverseOf), or null; it need not be in the catalog
+       */
+      inverse?: string | null;
+      /**
+       * Transitive
+       * @description a -> b and b -> c give a -> c (owl:TransitiveProperty)
+       * @default false
+       */
+      transitive: boolean;
+      /**
+       * Symmetric
+       * @description a -> b gives b -> a (owl:SymmetricProperty)
+       * @default false
+       */
+      symmetric: boolean;
+      /**
+       * Reflexive
+       * @description Every element relates to itself (owl:ReflexiveProperty)
+       * @default false
+       */
+      reflexive: boolean;
+      /**
+       * Functional
+       * @description An element relates to at most one other (owl:FunctionalProperty)
+       * @default false
+       */
+      functional: boolean;
+      /**
        * External References
-       * @description Client metadata; DR's inverse, category, archimate_alignment and semantics ride in its documentation_robotics reference
+       * @description Client metadata, round-tripped and never checked (DR's category and archimate_alignment, say)
        */
       external_references?: components["schemas"]["ExternalReferenceResponse"][];
       /**

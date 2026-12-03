@@ -1343,6 +1343,7 @@ api.response.predicate-response:
   type: response
   layer_id: api
   name: PredicateResponse
+  description: "A predicate as GET /api/taxonomies/{id}/predicates and GET /api/predicates list it: identifier, title, description, inverse, transitive, symmetric, reflexive, functional and client external references."
   attributes:
     description: PredicateResponse
   source_reference:

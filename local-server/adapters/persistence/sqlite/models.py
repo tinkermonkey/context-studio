@@ -413,8 +413,10 @@ class Predicate(Base):
         identifier: The verb, unique within the taxonomy
         title: Display name
         description: What the relation means (optional)
-        external_references: JSON list of client metadata, e.g. DR's inverse,
-            category, archimate_alignment and semantics
+        inverse: The verb that reads the relation the other way (optional)
+        transitive, symmetric, reflexive, functional: OWL property characteristics
+        external_references: JSON list of client metadata, e.g. DR's category
+            and archimate_alignment
         status: Publication status (draft or published, default draft)
         version: Version number for optimistic concurrency control
         created_at: Timestamp of creation (UTC, auto-set)
@@ -438,6 +440,39 @@ class Predicate(Base):
     )
     title: Mapped[str] = mapped_column(String(255), nullable=False)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    inverse: Mapped[str | None] = mapped_column(
+        String(255),
+        nullable=True,
+        doc="The verb that reads the relation the other way (owl:inverseOf), or NULL",
+    )
+    transitive: Mapped[bool] = mapped_column(
+        Boolean,
+        nullable=False,
+        default=False,
+        server_default=text("0"),
+        doc="a -> b and b -> c give a -> c (owl:TransitiveProperty)",
+    )
+    symmetric: Mapped[bool] = mapped_column(
+        Boolean,
+        nullable=False,
+        default=False,
+        server_default=text("0"),
+        doc="a -> b gives b -> a (owl:SymmetricProperty)",
+    )
+    reflexive: Mapped[bool] = mapped_column(
+        Boolean,
+        nullable=False,
+        default=False,
+        server_default=text("0"),
+        doc="Every element relates to itself (owl:ReflexiveProperty)",
+    )
+    functional: Mapped[bool] = mapped_column(
+        Boolean,
+        nullable=False,
+        default=False,
+        server_default=text("0"),
+        doc="An element relates to at most one other (owl:FunctionalProperty)",
+    )
     external_references: Mapped[Any] = mapped_column(
         JSON,
         nullable=False,

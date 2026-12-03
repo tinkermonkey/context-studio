@@ -855,7 +855,7 @@ api.requestbody.bundle-document:
   type: requestbody
   layer_id: api
   name: Bundle Document
-  description: A context-studio-bundle JSON document (v2; v0 and v1 still import), taken as a free-form object.
+  description: A context-studio-bundle JSON document (v3; v0 to v2 still import), taken as a free-form object.
   attributes:
     required: true
   metadata:
