@@ -306,6 +306,9 @@ changeset_history:
   - name: house-milestones-2026-12-03
     committed_at: 2026-12-03T13:48:03.167Z
     action: committed
+  - name: 1887-migrations-hold-up
+    committed_at: 2026-12-03T14:51:02.652Z
+    action: committed
   - name: fix-failing-tests
     committed_at: 2026-12-03T14:56:59.617Z
     action: committed

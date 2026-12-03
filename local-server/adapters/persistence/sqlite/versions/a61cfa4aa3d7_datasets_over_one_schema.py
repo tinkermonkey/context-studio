@@ -96,8 +96,8 @@ def _backfill_default_datasets() -> None:
 
 def upgrade() -> None:
     # The old table never held rows: the feature only flipped a flag.
-    op.drop_index(op.f("ix_datasets_is_active"), table_name="datasets")
-    op.drop_index(op.f("ix_datasets_title"), table_name="datasets")
+    op.drop_index(op.f("ix_datasets_is_active"), table_name="datasets", if_exists=True)
+    op.drop_index(op.f("ix_datasets_title"), table_name="datasets", if_exists=True)
     op.drop_table("datasets")
     op.create_table(
         "datasets",
@@ -117,7 +117,13 @@ def upgrade() -> None:
         sa.PrimaryKeyConstraint("id"),
         sa.UniqueConstraint("taxonomy_id", "identifier", name="uk_dataset_taxonomy_identifier"),
     )
-    op.create_index(op.f("ix_datasets_taxonomy_id"), "datasets", ["taxonomy_id"], unique=False)
+    op.create_index(
+        op.f("ix_datasets_taxonomy_id"),
+        "datasets",
+        ["taxonomy_id"],
+        unique=False,
+        if_not_exists=True,
+    )
 
     with op.batch_alter_table("ontology_entities", schema=None) as batch_op:
         batch_op.add_column(sa.Column("dataset_id", sa.String(length=36), nullable=True))
@@ -146,7 +152,7 @@ def downgrade() -> None:
         batch_op.drop_index(op.f("ix_ontology_entities_dataset_id"))
         batch_op.drop_column("dataset_id")
 
-    op.drop_index(op.f("ix_datasets_taxonomy_id"), table_name="datasets")
+    op.drop_index(op.f("ix_datasets_taxonomy_id"), table_name="datasets", if_exists=True)
     op.drop_table("datasets")
     op.create_table(
         "datasets",
@@ -166,5 +172,9 @@ def downgrade() -> None:
         sa.Column("version", sa.Integer(), nullable=False),
         sa.PrimaryKeyConstraint("id"),
     )
-    op.create_index(op.f("ix_datasets_is_active"), "datasets", ["is_active"], unique=False)
-    op.create_index(op.f("ix_datasets_title"), "datasets", ["title"], unique=False)
+    op.create_index(
+        op.f("ix_datasets_is_active"), "datasets", ["is_active"], unique=False, if_not_exists=True
+    )
+    op.create_index(
+        op.f("ix_datasets_title"), "datasets", ["title"], unique=False, if_not_exists=True
+    )
