@@ -18,9 +18,9 @@ Databases, data stores, and persistence mechanisms.
 | ------------------------- | ----- |
 | Elements                  | 63    |
 | Intra-Layer Relationships | 92    |
-| Inter-Layer Relationships | 104   |
+| Inter-Layer Relationships | 105   |
 | Inbound Relationships     | 78    |
-| Outbound Relationships    | 26    |
+| Outbound Relationships    | 27    |
 
 **Cross-Layer References**:
 
@@ -213,6 +213,7 @@ flowchart TB
 | `data-store.collection.satisfies.motivation.requirement`          | `data-store.collection.datasets`                                            | `motivation.requirement.individuals-belong-to-one-dataset`                   | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`          | `data-store.collection.entity-sources`                                      | `motivation.requirement.extracted-facts-cite-their-source`                   | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.references.security.dataclassification`    | `data-store.collection.ontology-entities`                                   | `security.dataclassification.internal-knowledge-graph-data`                  | `security`    | `references` | many-to-many | medium   |
+| `data-store.collection.satisfies.motivation.requirement`          | `data-store.collection.predicates`                                          | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`    | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`          | `data-store.collection.predicates`                                          | `motivation.requirement.relationships-limited-to-allowed-types`              | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`          | `data-store.collection.proposal-decisions`                                  | `motivation.requirement.reason-codes-for-every-reject`                       | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`          | `data-store.collection.proposal-links`                                      | `motivation.requirement.proposals-link-to-each-other-through-one-link-model` | `motivation`  | `satisfies`  | many-to-many | medium   |
@@ -833,7 +834,7 @@ Pipeline runs (a batch_runs subtype): type, implementation, configuration versio
 
 **Type**: `collection`
 
-A taxonomy's predicate catalog: relation verbs used by property definitions (local.db).
+A taxonomy's predicate catalog: relation verbs used by property definitions (local.db), with each predicate's inverse and its transitive, symmetric, reflexive and functional flags (migration 8c1075f2ed41).
 
 #### Attributes
 
@@ -843,15 +844,16 @@ A taxonomy's predicate catalog: relation verbs used by property definitions (loc
 
 #### Relationships
 
-| Type        | Related Element                                                 | Predicate    | Direction |
-| ----------- | --------------------------------------------------------------- | ------------ | --------- |
-| inter-layer | `application.applicationcomponent.sqlite-ontology-repository`   | `accesses`   | inbound   |
-| inter-layer | `data-model.objectschema.predicate-entity`                      | `maps-to`    | inbound   |
-| inter-layer | `motivation.requirement.relationships-limited-to-allowed-types` | `satisfies`  | outbound  |
-| intra-layer | `data-store.collection.ontology-entities`                       | `references` | inbound   |
-| intra-layer | `data-store.validationrule.uk-predicate-taxonomy-identifier`    | `composes`   | outbound  |
-| intra-layer | `data-store.collection.ontology-entities`                       | `references` | outbound  |
-| intra-layer | `data-store.database.localdb`                                   | `composes`   | inbound   |
+| Type        | Related Element                                                           | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `application.applicationcomponent.sqlite-ontology-repository`             | `accesses`   | inbound   |
+| inter-layer | `data-model.objectschema.predicate-entity`                                | `maps-to`    | inbound   |
+| inter-layer | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics` | `satisfies`  | outbound  |
+| inter-layer | `motivation.requirement.relationships-limited-to-allowed-types`           | `satisfies`  | outbound  |
+| intra-layer | `data-store.collection.ontology-entities`                                 | `references` | inbound   |
+| intra-layer | `data-store.validationrule.uk-predicate-taxonomy-identifier`              | `composes`   | outbound  |
+| intra-layer | `data-store.collection.ontology-entities`                                 | `references` | outbound  |
+| intra-layer | `data-store.database.localdb`                                             | `composes`   | inbound   |
 
 ### property_definitions table {#property-definitions-table}
 
@@ -1750,4 +1752,4 @@ A proposal's operations have distinct sequence numbers.
 
 ---
 
-Generated: 2026-12-03T17:48:58.761Z | Model Version: 0.1.0
+Generated: 2026-12-03T18:11:08.157Z | Model Version: 0.1.0

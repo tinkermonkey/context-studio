@@ -210,7 +210,7 @@ data-store.collection.predicates:
   type: collection
   layer_id: data-store
   name: predicates
-  description: "A taxonomy's predicate catalog: relation verbs used by property definitions (local.db)."
+  description: "A taxonomy's predicate catalog: relation verbs used by property definitions (local.db), with each predicate's inverse and its transitive, symmetric, reflexive and functional flags (migration 8c1075f2ed41)."
   attributes:
     collectionType: TABLE
   source_reference:

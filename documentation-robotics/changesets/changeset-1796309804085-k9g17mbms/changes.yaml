@@ -1,0 +1,42 @@
+- type: relationship-add
+  elementId: application.applicationservice.bundle-export-service::accesses::data-model.objectschema.predicate-entity
+  layerName: application
+  after:
+    source: application.applicationservice.bundle-export-service
+    target: data-model.objectschema.predicate-entity
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+    properties:
+      basis: "domain/interchange/bundle.py _predicate(predicate: Predicate, source) writes each predicate entry"
+  timestamp: 2026-12-03T14:57:22.987Z
+  sequenceNumber: 0
+- type: relationship-add
+  elementId: application.applicationservice.bundle-import-service::accesses::data-model.objectschema.predicate-entity
+  layerName: application
+  after:
+    source: application.applicationservice.bundle-import-service
+    target: data-model.objectschema.predicate-entity
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+    properties:
+      basis: domain/interchange/bundle.py _Planner._plan_predicates reads get_predicate_by_identifier and plans its update
+  timestamp: 2026-12-03T14:57:22.987Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: application.applicationcomponent.owl-interchange-adapter::accesses::data-model.objectschema.predicate-entity
+  layerName: application
+  after:
+    source: application.applicationcomponent.owl-interchange-adapter
+    target: data-model.objectschema.predicate-entity
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+    properties:
+      basis: adapters/interchange/owl.py OWLSerializer._predicate reads ontology_repo.get_predicate
+  timestamp: 2026-12-03T14:57:22.987Z
+  sequenceNumber: 2

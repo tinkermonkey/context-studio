@@ -482,6 +482,11 @@ def map_orm_to_predicate(orm_predicate: PredicateORM) -> Predicate:
         identifier=cast(str, orm_predicate.identifier),
         title=cast(str, orm_predicate.title),
         description=cast(str | None, orm_predicate.description),
+        inverse=cast(str | None, orm_predicate.inverse),
+        transitive=bool(orm_predicate.transitive),
+        symmetric=bool(orm_predicate.symmetric),
+        reflexive=bool(orm_predicate.reflexive),
+        functional=bool(orm_predicate.functional),
         external_references=deserialize_external_references(
             cast(list[dict[str, Any]], orm_predicate.external_references) or []
         ),
@@ -508,6 +513,11 @@ def map_predicate_to_orm(predicate: Predicate) -> PredicateORM:
         identifier=predicate.identifier,
         title=predicate.title,
         description=predicate.description,
+        inverse=predicate.inverse,
+        transitive=predicate.transitive,
+        symmetric=predicate.symmetric,
+        reflexive=predicate.reflexive,
+        functional=predicate.functional,
         external_references=serialize_external_references(predicate.external_references),
         created_at=predicate.created_at,
         last_modified=predicate.last_modified,

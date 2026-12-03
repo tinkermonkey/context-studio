@@ -292,6 +292,30 @@ describe("changeRows", () => {
     ]);
   });
 
+  it("keeps one inverse row when the predicate's own inverse changes (#1900)", () => {
+    const ref = [
+      {
+        source: "documentation_robotics",
+        identifier: "guards",
+        uri: null,
+        metadata: { inverse: "guarded-by" },
+      },
+    ];
+    const update = createProposedOperation({
+      op: "update",
+      kind: "predicate",
+      target_id: "pred-1",
+      fields: { inverse: "guarded-by", transitive: true, external_references: ref },
+      base: { inverse: null, transitive: false, external_references: ref },
+    });
+
+    expect(changeRows(update).map(({ field, before, after }) => [field, before, after])).toEqual([
+      ["inverse", null, "guarded-by"],
+      ["external_references", ref, ref],
+      ["transitive", false, true],
+    ]);
+  });
+
   it("names a predicate update's target and a predicate delete's replacement", () => {
     const update = createProposedOperation({
       op: "update",

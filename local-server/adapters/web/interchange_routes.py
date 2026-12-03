@@ -282,7 +282,7 @@ async def export_bundle(
     mapping_repo: MappingRepository = Depends(get_mapping_repo),
 ) -> dict[str, Any]:
     """
-    Export one taxonomy as a Context Studio bundle (v2), with the mappings it owns.
+    Export one taxonomy as a Context Studio bundle (v3), with the mappings it owns.
 
     Loading the returned bundle back into this workspace changes nothing.
     See domain/interchange/bundle.py for the format.

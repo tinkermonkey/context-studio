@@ -1312,6 +1312,11 @@ class SQLiteOntologyRepository:
                 orm_predicate.identifier = predicate.identifier
                 orm_predicate.title = predicate.title
                 orm_predicate.description = predicate.description
+                orm_predicate.inverse = predicate.inverse
+                orm_predicate.transitive = predicate.transitive
+                orm_predicate.symmetric = predicate.symmetric
+                orm_predicate.reflexive = predicate.reflexive
+                orm_predicate.functional = predicate.functional
                 orm_predicate.external_references = serialize_external_references(
                     predicate.external_references
                 )

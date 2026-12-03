@@ -550,6 +550,10 @@ def validate_relationship_attributes(attributes: Any) -> None:
             )
 
 
+# A predicate's OWL property characteristics, in the order they're listed
+PREDICATE_CHARACTERISTICS = ("transitive", "symmetric", "reflexive", "functional")
+
+
 @dataclass
 class Predicate:
     """
@@ -566,9 +570,16 @@ class Predicate:
         identifier: The verb, unique within the taxonomy
         title: Display name (the identifier when none is given)
         description: What the relation means
-        external_references: Client metadata (DR's inverse, category,
-            archimate_alignment and semantics ride in its documentation_robotics
-            reference's metadata)
+        inverse: The verb that reads the relation the other way ("part_of" ->
+            "has_part"), or None. It names a relation, not necessarily one in
+            the catalog (OWL's owl:inverseOf)
+        transitive: a -> b and b -> c give a -> c (owl:TransitiveProperty)
+        symmetric: a -> b gives b -> a (owl:SymmetricProperty)
+        reflexive: Every element relates to itself (owl:ReflexiveProperty)
+        functional: An element relates to at most one other
+            (owl:FunctionalProperty)
+        external_references: Client metadata, round-tripped and never checked
+            (DR's category and archimate_alignment, say)
         status, version, created_at, last_modified: As on other entities
     """
 
@@ -577,6 +588,11 @@ class Predicate:
     identifier: str
     title: str = ""
     description: str | None = None
+    inverse: str | None = None
+    transitive: bool = False
+    symmetric: bool = False
+    reflexive: bool = False
+    functional: bool = False
     external_references: list[ExternalReference] = field(default_factory=list)
     created_at: datetime | None = None
     last_modified: datetime | None = None
@@ -585,6 +601,10 @@ class Predicate:
 
     def __post_init__(self) -> None:
         self.identifier = validate_predicate_identifier(self.identifier)
+        if self.inverse is not None and not self.inverse.strip():
+            self.inverse = None
+        if self.inverse is not None:
+            self.inverse = validate_predicate_identifier(self.inverse)
         if not self.title or not self.title.strip():
             self.title = self.identifier
 

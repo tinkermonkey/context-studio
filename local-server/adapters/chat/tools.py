@@ -22,6 +22,7 @@ from domain.chat.value_objects import ENTITY_KINDS, EntityRef, ToolOutcome, Tool
 from domain.graph.exceptions import NodeNotFoundError
 from domain.graph.services import GraphAnalysisService
 from domain.ontology.entities import (
+    PREDICATE_CHARACTERISTICS,
     AttributeDefinition,
     Class,
     ConceptScheme,
@@ -994,9 +995,10 @@ class ListPredicatesTool(_Tool):
     name = "list_predicates"
     description = (
         "List a taxonomy's predicates: the relation verbs (e.g. part_of, navigates-to)"
-        " its relationship types use, each with its description and client metadata"
-        " (a DR predicate's inverse, category, archimate_alignment and semantics, in"
-        " its documentation_robotics reference). A relationship type's"
+        " its relationship types use, each with its description, inverse, OWL"
+        " characteristics (transitive, symmetric, reflexive, functional) and client"
+        " metadata (DR's category and archimate_alignment, in its"
+        " documentation_robotics reference). A relationship type's"
         " canonical_predicate in a proposal must be one of them."
     )
     input_schema = {
@@ -1014,6 +1016,8 @@ class ListPredicatesTool(_Tool):
                 "identifier": p.identifier,
                 "title": p.title,
                 "description": p.description,
+                "inverse": p.inverse,
+                **{name: getattr(p, name) for name in PREDICATE_CHARACTERISTICS},
                 "external_references": [r.to_dict() for r in p.external_references],
             }
             for p in predicates

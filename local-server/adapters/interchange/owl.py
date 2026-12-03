@@ -9,7 +9,13 @@ Mapping strategy:
 - ConceptScheme → skos:ConceptScheme (with parent reference via dct:isPartOf)
 - Class → owl:Class (with rdfs:subClassOf for hierarchy)
 - Individual → owl:NamedIndividual (with rdf:type indicating class membership)
-- PropertyDefinition → owl:ObjectProperty
+- PropertyDefinition → owl:ObjectProperty, typed with its predicate's
+  characteristics (owl:TransitiveProperty, owl:SymmetricProperty,
+  owl:ReflexiveProperty, owl:FunctionalProperty; symmetric also when the type
+  itself is) and, when the predicate has an inverse, owl:inverseOf a property
+  named for the type read the other way (`<type id>/inverse`, labelled with the
+  inverse verb). The inverse isn't declared an owl:ObjectProperty, so an import
+  doesn't take it for a relationship type. Import doesn't read either back.
 - Relationship → RDF triple using the property predicate
 - external_references → LOCAL:externalReferences (JSON-encoded full object with
 source/identifier/uri)
@@ -42,9 +48,11 @@ from domain.interchange.value_objects import (
     SerializationScopeType,
 )
 from domain.ontology.entities import (
+    PREDICATE_CHARACTERISTICS,
     Class,
     ConceptScheme,
     Individual,
+    Predicate,
     PropertyDefinition,
     Relationship,
     Taxonomy,
@@ -57,6 +65,13 @@ OWL = Namespace("http://www.w3.org/2002/07/owl#")
 SKOS = Namespace("http://www.w3.org/2004/02/skos/core#")
 DCT = Namespace("http://purl.org/dc/terms/")
 LOCAL = Namespace("http://context-studio.local/ontology/")
+# The OWL class a property with each predicate characteristic is typed with
+_OWL_CHARACTERISTICS = {
+    "transitive": OWL.TransitiveProperty,
+    "symmetric": OWL.SymmetricProperty,
+    "reflexive": OWL.ReflexiveProperty,
+    "functional": OWL.FunctionalProperty,
+}
 
 logger = get_logger(__name__)
 
@@ -94,6 +109,7 @@ class OWLSerializer(OntologySerializer):
         self.format = format
         self.split_mode = split_mode
         self.graph: Optional[Graph] = None
+        self._predicates: dict[str, Predicate | None] = {}
 
     def serialize(self, scope: SerializationScope) -> bytes:
         """
@@ -112,6 +128,7 @@ class OWLSerializer(OntologySerializer):
         scope.validate()
 
         self.graph = Graph()
+        self._predicates = {}
         self.graph.bind("owl", OWL)
         self.graph.bind("skos", SKOS)
         self.graph.bind("rdfs", RDFS)
@@ -174,12 +191,16 @@ class OWLSerializer(OntologySerializer):
                 self._add_relationship_to_graph(relationship)
 
     def _serialize_taxonomy(self, taxonomy_id: str) -> None:
-        """Serialize a single taxonomy and its descendants."""
+        """Serialize a single taxonomy, its descendants and its relationship types."""
         taxonomy = self.ontology_repo.get_taxonomy(taxonomy_id)
         if not taxonomy:
             raise ValueError(f"Taxonomy not found: {taxonomy_id}")
 
         self._add_taxonomy_to_graph(taxonomy)
+        for prop in self.ontology_repo.list_property_definitions(
+            taxonomy_id=taxonomy_id, limit=None
+        ):
+            self._add_property_to_graph(prop)
 
     def _serialize_scheme(self, scheme_id: str, include_descendants: bool = True) -> None:
         """Serialize a single concept scheme and optionally its classes.
@@ -346,6 +367,30 @@ class OWLSerializer(OntologySerializer):
         self.graph.add((prop_uri, RDFS.isDefinedBy, LOCAL.ontology))
         if prop.description:
             self.graph.add((prop_uri, RDFS.comment, Literal(prop.description)))
+
+        predicate = self._predicate(prop.predicate_id)
+        characteristics = {
+            name
+            for name in PREDICATE_CHARACTERISTICS
+            if predicate is not None and getattr(predicate, name)
+        }
+        if prop.symmetric:
+            characteristics.add("symmetric")
+        for name in PREDICATE_CHARACTERISTICS:
+            if name in characteristics:
+                self.graph.add((prop_uri, RDF.type, _OWL_CHARACTERISTICS[name]))
+        if predicate is not None and predicate.inverse:
+            inverse_uri = URIRef(f"{prop_uri}/inverse")
+            self.graph.add((prop_uri, OWL.inverseOf, inverse_uri))
+            self.graph.add((inverse_uri, RDFS.label, Literal(predicate.inverse)))
+
+    def _predicate(self, predicate_id: str | None) -> Predicate | None:
+        """A relationship type's predicate, looked up once per export."""
+        if predicate_id is None:
+            return None
+        if predicate_id not in self._predicates:
+            self._predicates[predicate_id] = self.ontology_repo.get_predicate(predicate_id)
+        return self._predicates[predicate_id]
 
     def _add_relationship_to_graph(self, relationship: Relationship) -> None:
         """Add a relationship to the graph."""

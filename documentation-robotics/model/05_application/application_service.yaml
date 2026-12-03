@@ -5,7 +5,7 @@ application.applicationservice.ontology-service:
   type: applicationservice
   layer_id: application
   name: Ontology Service
-  description: Core domain service managing the full ontology lifecycle — create/read/update/delete for taxonomies, concept schemes, classes, individuals, and property definitions; generates embeddings and publishes domain events
+  description: Core domain service managing the full ontology lifecycle — create/read/update/delete for taxonomies, concept schemes, classes, individuals, property definitions and predicates (a predicate's inverse and OWL characteristics included); generates embeddings and publishes domain events
   attributes:
     serviceType: synchronous
   source_reference:
@@ -157,7 +157,7 @@ application.applicationservice.proposal-service:
   type: applicationservice
   layer_id: application
   name: Proposal Service
-  description: "Change proposals: create, decide, apply, reject (always with a reason code), reopen, land and read operations; applies them under a run with approval rules. Proposes the reversal of a landed proposal (one open reversal at a time), applies its restore creates with the snapshot's ids, and marks the original reversed when the reversal lands, recording how many of its changes were reversed."
+  description: "Change proposals: create, decide, apply, reject (always with a reason code), reopen, land and read operations; applies them under a run with approval rules. Predicate create and update operations take the inverse (validated, clearable) and the OWL characteristics. Proposes the reversal of a landed proposal (one open reversal at a time), applies its restore creates with the snapshot's ids, and marks the original reversed when the reversal lands, recording how many of its changes were reversed."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -233,7 +233,7 @@ application.applicationservice.bundle-import-service:
   type: applicationservice
   layer_id: application
   name: Bundle Import Service
-  description: Plans a Context Studio bundle (v2, with its mappings) against the workspace and proposes it as one change proposal; a re-import proposes only what changed. A dry run validates the whole import, a new taxonomy included, and writes nothing.
+  description: Plans a Context Studio bundle (v3, with its mappings; v0 to v2 still import) against the workspace and proposes it as one change proposal; a re-import proposes only what changed. A predicate entry's inverse and OWL characteristics are set only when the entry carries them. A dry run validates the whole import, a new taxonomy included, and writes nothing.
   attributes:
     serviceType: synchronous
   source_reference:
@@ -271,7 +271,7 @@ application.applicationservice.bundle-export-service:
   type: applicationservice
   layer_id: application
   name: Bundle Export Service
-  description: Exports one taxonomy as a Context Studio bundle (v2), with the mappings it owns.
+  description: Exports one taxonomy as a Context Studio bundle (v3), with the mappings it owns; each predicate entry lists its inverse and its four OWL characteristics.
   attributes:
     serviceType: synchronous
   source_reference:
