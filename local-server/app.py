@@ -843,6 +843,7 @@ async def lifespan(app: FastAPI):
             ontology_service,
             cast(OntologyRepository, ontology_repo),
             mapping_repo,
+            transaction_scope=SqliteTransactionScope(shared_session_factory),
         )
         app.state.drift_import_service = DriftImportService(
             proposal_service,

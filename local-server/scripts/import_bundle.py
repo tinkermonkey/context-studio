@@ -7,7 +7,8 @@ proposed (source=bundle) for review: nothing changes until operations are
 applied. The taxonomy's approval policy applies what it allows; --apply also
 applies every other non-breaking operation. Breaking operations, such as
 deleting what the bundle no longer contains, always wait for review. A bundle
-that matches the workspace proposes nothing.
+that matches the workspace proposes nothing. --dry-run validates the whole import,
+a new taxonomy included, and writes nothing.
 
 Usage (from local-server/, venv active):
     python scripts/import_bundle.py PATH/TO/project.bundle.json [--apply | --dry-run]
@@ -96,7 +97,9 @@ def build_bundle_importer(
         approval_policies=SQLiteApprovalPolicyRepository(shared),
         mapping_service=MappingService(mapping_repo, repo, publisher),
     )
-    return BundleImportService(proposals, ontology, repo, mapping_repo)
+    return BundleImportService(
+        proposals, ontology, repo, mapping_repo, transaction_scope=SqliteTransactionScope(shared)
+    )
 
 
 def print_result(result: BundleImportResult) -> None:
