@@ -11,7 +11,7 @@ description: |-
 
   **Done when:** the flow works end to end, with pytest for the API, vitest for the editor and page, an E2E test, and visual QA.
 created: 2026-12-03T16:29:28.047Z
-modified: 2026-12-03T16:30:28.714Z
+modified: 2026-12-03T16:59:08.286Z
 status: staged
 baseSnapshot: v2:sha256:3b703d9c14d25ef222b8daaa97257fdc54fb0cf643d828ad7ac72db4f9c47d4f
 origin:
@@ -21,4 +21,32 @@ stats:
   additions: 31
   modifications: 5
   deletions: 0
-lastSequence: 35
+lastSequence: 36
+unstaged:
+  - sequence: 15
+    removedAt: 36
+    change:
+      type: add
+      elementId: ux.view.propose-mapping-change-drawer
+      layerName: ux
+      after:
+        id: 3bf34ae0-a161-401c-9a5d-fa30feb5b307
+        path: ux.view.propose-mapping-change-drawer
+        spec_node_id: ux.view
+        type: view
+        layer_id: ux
+        name: Propose Mapping Change Drawer
+        description: "ProposeMappingChangeDrawer: proposes an update or delete of a rule or the mapping's settings (edited in the rule editor, or a suggested fix pre-filled), adding the operation to a chosen open proposal on the mapping's source taxonomy or starting one, then links to its review."
+        attributes:
+          type: drawer
+        metadata:
+          created_at: 2026-12-03T16:30:19.147Z
+          updated_at: 2026-12-03T16:30:19.147Z
+          version: 1
+        source_reference:
+          provenance: extracted
+          locations:
+            - file: ux/src/components/mappings/editor/ProposeMappingChangeDrawer.tsx
+              symbol: ProposeMappingChangeDrawer
+      timestamp: 2026-12-03T16:30:19.158Z
+    rewritten: true
