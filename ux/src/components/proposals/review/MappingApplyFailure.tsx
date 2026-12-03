@@ -45,12 +45,13 @@ export function MappingApplyFailure({
   let text: string;
   let retry: { label: string; fixIds: string[] } | undefined;
   if (failure.state === "blocked") {
-    const fixableHere = (operation.mapping_in_use?.uses ?? []).some(
-      (u) => u.fixed_by_seq == null && u.owner_taxonomy_id === taxonomyId,
-    );
+    const open = (operation.mapping_in_use?.uses ?? []).filter((u) => u.fixed_by_seq == null);
+    const fixableHere = open.some((u) => u.owner_taxonomy_id === taxonomyId);
     text = fixableHere
       ? "The last apply failed: mapping rules name what it removes. Fix each rule below, then retry."
-      : "The last apply failed: mapping rules of another taxonomy name what it removes. Once a proposal there fixes them and lands, this offers Retry.";
+      : open.every((u) => u.fixed_elsewhere)
+        ? "The last apply failed: mapping rules of another taxonomy name what it removes. A proposal there fixes them: once it lands, this offers Retry."
+        : "The last apply failed: mapping rules of another taxonomy name what it removes. Start the fix there below; once it lands, this offers Retry.";
   } else if (failure.state === "fixed") {
     text = `The last apply failed: mapping rules named what it removes. ${seqText(failure.fixSeqs)} of this proposal fix${failure.fixSeqs.length === 1 ? "es" : ""} them; retrying applies ${failure.fixSeqs.length === 1 ? "it" : "them"} first.`;
     retry = { label: "Retry with its fixes", fixIds: failure.fixIds };
