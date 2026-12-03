@@ -1315,6 +1315,8 @@ class OntologyService:
             raise EntityNotFoundError("Class", class_id)
 
         old_identifier = cls.identifier
+        if identifier is not None:
+            identifier = validate_identifier(identifier)
         identifier_changed = identifier is not None and identifier != cls.identifier
         if identifier is not None and identifier_changed:
             self._check_identifier_free(identifier)
@@ -4293,9 +4295,9 @@ class OntologyService:
         new_values: dict[str, object] = {}
 
         old_identifier = attr_def.identifier
+        if identifier is not None:
+            identifier = validate_identifier(identifier)
         if identifier is not None and identifier != attr_def.identifier:
-            if not identifier.strip():
-                raise ValueError("Identifier cannot be empty")
             siblings = self._repository.list_attribute_definitions(
                 class_id=attr_def.class_id or None,
                 property_definition_id=(

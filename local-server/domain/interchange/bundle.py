@@ -102,8 +102,9 @@ its id and everything that points at it: a class its individuals, attributes
 and relationship types, an attribute its stored values. The source's reference
 on a renamed class or relationship type takes the new identifier when it had
 the old one. A previous identifier that is another entry's identifier in the
-same scope, or entries whose previous identifiers match more than one entity
-or the same one, refuse the bundle. Context Studio doesn't keep previous
+same scope while the workspace still has it (a swap), or entries whose previous
+identifiers match more than one entity or the same one, refuse the bundle; an
+old name the workspace no longer has may be reused by another entry. Context Studio doesn't keep previous
 identifiers, so an export lists none, and it names no revision. Bundles without
 them (v0 to v2) plan as before.
 
@@ -553,7 +554,13 @@ class _Planner:
             identifier = spec.get("identifier")
             if not isinstance(identifier, str) or not identifier:
                 raise BundleError(f"A predicate needs an identifier: {spec!r}")
-        _check_previous(specs, "predicate")
+        _check_previous(
+            specs,
+            "predicate",
+            lambda prev: (
+                self._repo.get_predicate_by_identifier(taxonomy_id, prev) if taxonomy_id else None
+            ),
+        )
         for spec in specs:
             identifier = spec["identifier"]
             where = f"Predicate {identifier!r}"
@@ -714,7 +721,11 @@ class _Planner:
     ) -> dict[str, str]:
         counts = self.plan.kind("class")
         ids: dict[str, str] = {}
-        _check_previous(specs, "class")
+        _check_previous(
+            specs,
+            "class",
+            lambda prev: self._class_named(taxonomy_id, prev) if taxonomy_id else None,
+        )
         for spec in _parents_first(specs):
             identifier = spec["identifier"]
             where = f"Class {identifier!r}"
@@ -800,6 +811,10 @@ class _Planner:
         )
         if existing.external_references != references:
             changed["external_references"] = [r.to_dict() for r in references]
+        if "identifier" in changed:
+            self._check_rename_free(
+                existing.id, spec["identifier"], f"Class {spec['identifier']!r}"
+            )
         cleared = self._clear_derived(K.CLASS, existing, changed)
         if changed:
             self._update(K.CLASS, existing.id, changed)
@@ -827,7 +842,7 @@ class _Planner:
         relationship type's edge attributes: creates, updates and deletes.
         """
         counts = self.plan.kind("attribute")
-        _check_previous(specs, f"attribute of {class_key!r}")
+        _check_previous(specs, f"attribute of {class_key!r}", current.get)
         # Each entry's attribute: by identifier, else by a previous one
         matched: dict[str, AttributeDefinition] = {}
         for spec in specs:
@@ -931,7 +946,11 @@ class _Planner:
     ) -> dict[str, str]:
         counts = self.plan.kind("property")
         ids: dict[str, str] = {}
-        _check_previous(specs, "relationship type")
+        _check_previous(
+            specs,
+            "relationship type",
+            lambda prev: self._property_named(prev, taxonomy_class_ids),
+        )
         for spec in specs:
             identifier = spec["identifier"]
             where = f"Relationship type {identifier!r}"
@@ -1010,6 +1029,8 @@ class _Planner:
             )
             if existing.external_references != references:
                 changed["external_references"] = [r.to_dict() for r in references]
+            if "identifier" in changed:
+                self._check_rename_free(existing.id, identifier, where)
             cleared = self._clear_derived(K.PROPERTY, existing, changed)
             if changed:
                 self._update(K.PROPERTY, existing.id, changed)
@@ -1465,6 +1486,25 @@ class _Planner:
         self._claimed[entity.id] = where
         return entity
 
+    def _check_rename_free(self, entity_id: str, identifier: str, where: str) -> None:
+        """
+        A class or relationship type renamed to `identifier`: no other entity of
+        the namespace they share with taxonomies and schemes has it. Renames
+        apply before deletes, so one that takes the name of an entity the
+        bundle drops is refused here rather than failing when applied.
+
+        Raises:
+            BundleError: If another entity has it
+        """
+        holder = self._repo.get_by_identifier(identifier) or (
+            self._repo.get_property_definition_by_identifier(identifier)
+        )
+        if holder is not None and holder.id != entity_id:
+            raise BundleError(
+                f"{where} is renamed to an identifier another entity has; rename or drop"
+                " that one in an earlier import"
+            )
+
     def _class_named(self, taxonomy_id: str, identifier: str) -> Class | None:
         """The taxonomy's class with this identifier, if any (none elsewhere counts)."""
         entity = self._repo.get_by_identifier(identifier)
@@ -1547,10 +1587,13 @@ def _previous_identifiers(spec: dict[str, Any], where: str) -> list[str]:
     return [i for i in dict.fromkeys(raw) if i != spec.get("identifier")]
 
 
-def _check_previous(specs: list[dict[str, Any]], kind: str) -> None:
+def _check_previous(specs: list[dict[str, Any]], kind: str, find: Any) -> None:
     """
-    No entry of one scope lists another entry's identifier as a previous one:
-    that entity is the other entry's, so the rename would be ambiguous.
+    No entry of one scope lists, as a previous identifier, another entry's
+    identifier that the workspace has (find: an identifier -> the scope's
+    entity with it, or None): that entity is the other entry's, so the rename
+    would be ambiguous. A previous identifier the workspace no longer has may
+    be another entry's (an old rename whose name was then reused).
 
     Raises:
         BundleError: If one does, or previous_identifiers is malformed
@@ -1559,7 +1602,7 @@ def _check_previous(specs: list[dict[str, Any]], kind: str) -> None:
     for spec in specs:
         where = f"The {kind} {spec.get('identifier')!r}"
         for previous in _previous_identifiers(spec, where):
-            if previous in current:
+            if previous in current and find(previous) is not None:
                 raise BundleError(
                     f"{where} lists {previous!r} as a previous identifier, but another"
                     f" {kind} in the bundle has that identifier"

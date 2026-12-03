@@ -13,11 +13,11 @@ from contextlib import nullcontext
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Callable, Collection, Optional
 
+from domain.ontology.attribute_values import move_attribute_values
 from domain.ontology.datasets import resolve_dataset_id
 from domain.ontology.entities import Class, Individual, PropertyDefinition
 from domain.ontology.events import GraphInvalidated
 from domain.ontology.ports import EntityReference
-from domain.ontology.attribute_values import move_attribute_values
 from domain.ontology.snapshots import entity_field_names, entity_from_snapshot, entity_snapshot
 from domain.ontology.value_objects import DataPropertyValue, DataType, ExternalReference
 from domain.versioning.exceptions import RevertConflictError, RevertRefusedError
@@ -558,39 +558,46 @@ class RevertService:
 
     def _scoped_identifier_problem(self, event: Any, entity_type: str) -> str | None:
         """
-        An attribute's or predicate's old identifier, given back by reverting its
-        rename, must be free among its owner's attributes or its taxonomy's
-        predicates (as they stand: another rename the same revert undoes isn't
-        followed).
+        An attribute's or predicate's identifier, given back by reverting its
+        rename or restoring it after its delete, must be free among its owner's
+        attributes or its taxonomy's predicates (as they stand: another rename
+        the same revert undoes isn't followed).
         """
-        if event.operation != ChangeOperation.UPDATE:
-            return None
-        identifier = (event.previous_state or {}).get("identifier")
-        if not identifier:
-            return None
         repo = self._ontology_repo
+        if event.operation == ChangeOperation.UPDATE:
+            identifier = (event.previous_state or {}).get("identifier")
+            current = (
+                repo.get_predicate(event.entity_id)
+                if entity_type == "predicate"
+                else repo.get_attribute_definition(event.entity_id)
+            )
+            scope = entity_snapshot(current) if current is not None else None
+        elif event.operation == ChangeOperation.DELETE:
+            scope = self._deleted_state(event)
+            identifier = scope.get("identifier")
+        else:
+            return None
+        if not identifier or not scope:
+            return None
         holder: Any = None
         if entity_type == "predicate":
-            predicate = repo.get_predicate(event.entity_id)
-            if predicate is not None:
-                holder = repo.get_predicate_by_identifier(predicate.taxonomy_id, identifier)
-        else:
-            attribute = repo.get_attribute_definition(event.entity_id)
-            if attribute is not None:
-                holder = next(
-                    (
-                        a
-                        for a in repo.list_attribute_definitions(
-                            class_id=attribute.class_id or None,
-                            property_definition_id=(
-                                None if attribute.class_id else attribute.property_definition_id
-                            ),
-                            limit=None,
-                        )
-                        if a.identifier == identifier
-                    ),
-                    None,
-                )
+            if scope.get("taxonomy_id"):
+                holder = repo.get_predicate_by_identifier(scope["taxonomy_id"], identifier)
+        elif scope.get("class_id") or scope.get("property_definition_id"):
+            holder = next(
+                (
+                    a
+                    for a in repo.list_attribute_definitions(
+                        class_id=scope.get("class_id") or None,
+                        property_definition_id=(
+                            None if scope.get("class_id") else scope.get("property_definition_id")
+                        ),
+                        limit=None,
+                    )
+                    if a.identifier == identifier
+                ),
+                None,
+            )
         if holder is None or holder.id == event.entity_id:
             return None
         return (

@@ -10,7 +10,8 @@ import copy
 import pytest
 
 from domain.interchange.bundle import BundleError, BundleExporter
-from domain.ontology.value_objects import DataPropertyValue, ExternalReference
+from domain.ontology.value_objects import DataPropertyValue, ExternalReference, SourceRevision
+from domain.versioning.exceptions import RevertRefusedError
 from domain.versioning.proposal_document import export_document
 from domain.versioning.proposals import OperationType
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
@@ -254,6 +255,96 @@ def test_a_rename_proposal_document_names_targets_as_they_were(importer, repo, h
     assert renames["class"] == ("house_resource_tool", "house_implement")
     assert renames["attribute"][0].endswith(".quantity")
     assert renames["attribute"][1] == "count"
+
+
+def _apply(importer, bundle, deletes=False):
+    result = importer.import_bundle(bundle)
+    chosen = [o.id for o in result.proposal.pending if deletes or o.op is not OperationType.DELETE]
+    return importer._proposals.apply(result.proposal.id, chosen)
+
+
+def _edge_renamed(bundle):
+    requires = by_key(bundle["properties"], "identifier", "house_activity_requires_resource")
+    _renamed(requires["attributes"], "quantity", "count")
+    for rel in bundle["relationships"]:
+        if "quantity" in rel.get("attributes", {}):
+            rel["attributes"]["count"] = rel["attributes"].pop("quantity")
+
+
+def test_a_reversal_proposal_undoes_a_landed_rename(importer, repo, house):
+    tool = repo.get_by_identifier("house_resource_tool")
+    renamed = copy.deepcopy(house)
+    _rename_class(renamed, "house_resource_tool", "house_implement")
+    _edge_renamed(renamed)
+    proposals = importer._proposals
+    applied = _apply(importer, renamed)
+    proposals.mark_landed(applied.id, SourceRevision(commit="abc1234"))
+
+    reversal = proposals.propose_reversal(applied.id)
+    proposals.apply(reversal.id, [o.id for o in reversal.pending])
+
+    assert repo.get_class(tool.id).identifier == "house_resource_tool"
+    exported = BundleExporter(repo).export(_taxonomy_id(repo, "house"))
+    assert by_key(exported["relationships"], "target", "kit_hammer")["attributes"] == {
+        "quantity": 1,
+        "unit": "each",
+    }
+
+
+def test_a_revert_is_refused_when_the_old_name_was_taken_since(importer, repo, service, house):
+    tool = repo.get_by_identifier("house_resource_tool")
+    renamed = copy.deepcopy(house)
+    _rename_class(renamed, "house_resource_tool", "house_implement")
+    applied = _apply(importer, renamed)
+    service.create_class(tool.concept_scheme_id, "Tool again", identifier="house_resource_tool")
+
+    with pytest.raises(RevertRefusedError, match="house_resource_tool"):
+        importer._proposals.revert(applied.id)
+
+    assert repo.get_class(tool.id).identifier == "house_implement"
+
+
+def test_restoring_an_attribute_whose_name_its_owner_reused_is_refused(
+    importer, repo, service, house
+):
+    activity = repo.get_by_identifier("house_activity")
+    dropped = copy.deepcopy(house)
+    cls = by_key(dropped["classes"], "identifier", "house_activity")
+    cls["attributes"] = [
+        a for a in cls["attributes"] if a["identifier"] != "house_estimate_minutes"
+    ]
+    applied = _apply(importer, dropped, deletes=True)
+    service.create_attribute_definition(
+        activity.id, "house_estimate_minutes", "Estimate", "integer"
+    )
+
+    with pytest.raises(RevertRefusedError, match="house_estimate_minutes"):
+        importer._proposals.revert(applied.id)
+
+
+def test_an_old_name_may_be_reused_once_the_workspace_has_dropped_it(importer, repo, house):
+    tool = repo.get_by_identifier("house_resource_tool")
+    renamed = copy.deepcopy(house)
+    _rename_class(renamed, "house_resource_tool", "house_implement")
+    load_bundle(importer, renamed)
+    reused = copy.deepcopy(renamed)
+    reused["classes"].append(
+        {"identifier": "house_resource_tool", "scheme": "house_vocabulary", "title": "Hand tool"}
+    )
+
+    plan = load_bundle(importer, reused)
+
+    assert (plan.kind("class").created, plan.kind("class").updated) == (1, 0)
+    assert repo.get_by_identifier("house_implement").id == tool.id
+    assert repo.get_by_identifier("house_resource_tool").id != tool.id
+
+
+def test_a_rename_onto_another_kinds_identifier_is_refused(importer, house):
+    bundle = copy.deepcopy(house)
+    _rename_class(bundle, "house_resource_tool", "house_task_depends_on_task")
+
+    with pytest.raises(BundleError, match="another entity has"):
+        importer.import_bundle(bundle)
 
 
 def test_a_v3_bundle_round_trips(importer, repo, session_factory, house):

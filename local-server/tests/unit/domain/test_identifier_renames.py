@@ -10,6 +10,7 @@ from domain.ontology.events import AttributeDefinitionUpdated, ClassUpdated
 from domain.ontology.exceptions import DuplicateEntityError, IdentifierConflictError
 from domain.ontology.services import OntologyService
 from domain.ontology.value_objects import DataPropertyValue
+from domain.versioning.exceptions import ProposalValidationError
 from domain.versioning.proposal_service import ProposalService
 from domain.versioning.proposals import (
     OperationDraft,
@@ -154,3 +155,29 @@ class TestProposedRenames:
         assert [o.status for o in applied] == [OperationStatus.APPLIED] * 2, applied
         assert ontology.get_class(house["place"]).identifier == "location"
         assert ontology.get_attribute_definition(house["size"]).identifier == "area"
+
+
+class TestRenameValidation:
+    def test_a_class_identifier_is_normalized_like_a_create(self, ontology, house):
+        assert ontology.update_class(house["place"], identifier="Location").identifier == "location"
+
+    @pytest.mark.parametrize("bad", ["house.Tool", "two words", " "])
+    def test_an_invalid_identifier_is_refused(self, ontology, house, bad):
+        with pytest.raises(ValueError):
+            ontology.update_class(house["place"], identifier=bad)
+        with pytest.raises(ValueError):
+            ontology.update_attribute_definition(house["size"], identifier=bad)
+
+    def test_a_proposal_refuses_an_invalid_one_when_proposed(self, ontology, house):
+        proposals = ProposalService(
+            FakeChangeProposalRepository(), ontology, ontology._repository, StubRevertService()
+        )
+        drafts = [
+            OperationDraft(1, T.UPDATE, K.CLASS, house["place"], fields={"identifier": "a.B"}),
+            OperationDraft(2, T.UPDATE, K.ATTRIBUTE, house["size"], fields={"identifier": 7}),
+        ]
+
+        with pytest.raises(ProposalValidationError) as caught:
+            proposals.propose(house["taxonomy"], "Rename", drafts, ProposalSource.MCP)
+
+        assert {(e.seq, e.code) for e in caught.value.errors} == {(1, "invalid"), (2, "invalid")}

@@ -19,7 +19,8 @@ def move_attribute_values(
     an edge attribute's on its relationship type's relationships, a class
     attribute's on the individuals of its class and of the subclasses that
     don't define `from_identifier` themselves. A value already held under the
-    new identifier is left as it is. Called when the attribute is renamed, and
+    new identifier is left as it is, and so is the old value beside it (a
+    subclass that defines the new identifier itself has its own value there). Called when the attribute is renamed, and
     when a revert gives it its old identifier back.
     """
     to_identifier = attribute.identifier

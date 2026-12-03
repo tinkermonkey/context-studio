@@ -73,6 +73,7 @@ from domain.ontology.value_objects import (
     DataType,
     SourceRevision,
     normalize_distinguish_from,
+    validate_identifier,
     validate_predicate_identifier,
 )
 from domain.versioning.approval_policy import auto_apply_ids
@@ -1525,6 +1526,17 @@ class ProposalService:
                 probability=probability,
                 alternatives=_alternatives(draft.alternatives),
             )
+            # A rename's identifier is checked as a create's is (a predicate's
+            # with the catalog, in _check_predicate_op)
+            renamed = operation.fields.get("identifier")
+            if op is OperationType.UPDATE and kind in (
+                OperationKind.CLASS,
+                OperationKind.ATTRIBUTE,
+            ):
+                if "identifier" in operation.fields:
+                    if not isinstance(renamed, str):
+                        raise ValueError(f"identifier must be text, not {renamed!r}")
+                    operation.fields["identifier"] = validate_identifier(renamed)
         except (TypeError, ValueError) as exc:
             raise _Invalid("invalid", str(exc)) from exc
 
