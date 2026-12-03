@@ -1264,3 +1264,38 @@
     metadata: *a8
   timestamp: 2026-12-03T22:12:09.606Z
   sequenceNumber: 98
+- type: update
+  elementId: application.applicationcomponent.canon-demo-dataset-loader
+  layerName: application
+  before:
+    id: 442e7228-0718-49d2-b38d-c1f8e95581e6
+    path: application.applicationcomponent.canon-demo-dataset-loader
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Canon Demo Dataset Loader
+    description: "Loads a demo dataset on request (DemoDatasetLoader port): a canon slice written through the ontology repository, or bundles imported through the bundle importer and applied whole (the dr-spec dataset: c4 then dr_spec). Creates the starter advocates the dataset names that the workspace lacks and seats the panels of the taxonomies the load created (the Senior Ontologist on every one). Existing taxonomies, advocates and panels are left alone; a load that would create nothing is refused as already loaded; with a transaction scope a load lands whole or not at all."
+    attributes: &a9
+      type: service-component
+    source_reference: &a10
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/demo/canon_loader.py
+          symbol: CanonDemoDatasetLoader
+    metadata: &a11
+      created_at: 2026-11-19T14:51:26.963Z
+      updated_at: 2026-11-19T14:51:26.963Z
+      version: 1
+  after:
+    id: 442e7228-0718-49d2-b38d-c1f8e95581e6
+    path: application.applicationcomponent.canon-demo-dataset-loader
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Canon Demo Dataset Loader
+    description: "Loads a demo dataset on request (DemoDatasetLoader port): a canon slice written through the ontology repository, or bundles imported through the bundle importer with every operation applied, breaking ones included (the dr-spec dataset: c4 then dr_spec). Creates the starter advocates the dataset names that the workspace lacks and seats the panels of the taxonomies the load created (the Senior Ontologist on every one). Existing taxonomies, advocates and panels are left alone; a load that would create nothing is refused as already loaded. The starter advocates are read and checked before anything is written. With a transaction scope a canon load and the advocates each land whole or not at all; a bundle import is not held in one transaction (it would hold SQLite's write lock for a minute), so a bundle that doesn't apply whole stays as its proposal for a person to review, and the load is refused as malformed."
+    attributes: *a9
+    source_reference: *a10
+    metadata: *a11
+  timestamp: 2026-12-03T22:24:53.466Z
+  sequenceNumber: 99
