@@ -23,6 +23,7 @@ from .entities import (
     AttributeDefinition,
     Class,
     ConceptScheme,
+    PREDICATE_CHARACTERISTICS,
     Dataset,
     Individual,
     Predicate,
@@ -94,6 +95,7 @@ from .value_objects import (
     validate_default_value_against_allowed_values,
     validate_hex_color,
     validate_identifier,
+    validate_predicate_identifier,
 )
 
 _logger = logging.getLogger(__name__)
@@ -149,6 +151,8 @@ def _predicate_event_values(predicate: Predicate) -> dict[str, object]:
     return {
         "title": predicate.title,
         "description": predicate.description,
+        "inverse": predicate.inverse,
+        **{name: getattr(predicate, name) for name in PREDICATE_CHARACTERISTICS},
         "external_references": _serialize_external_references(predicate.external_references),
     }
 
@@ -2279,6 +2283,11 @@ class OntologyService:
         title: str | None = None,
         description: str | None = None,
         external_references: list[ExternalReference] | None = None,
+        inverse: str | None = None,
+        transitive: bool = False,
+        symmetric: bool = False,
+        reflexive: bool = False,
+        functional: bool = False,
     ) -> Predicate:
         """
         Add a predicate to the taxonomy's catalog.
@@ -2286,7 +2295,7 @@ class OntologyService:
         Raises:
             EntityNotFoundError: If the taxonomy does not exist
             DuplicateEntityError: If the taxonomy already has the predicate
-            ValueError: If the identifier isn't a predicate verb
+            ValueError: If the identifier or inverse isn't a predicate verb
         """
         if self._repository.get_taxonomy(taxonomy_id) is None:
             raise EntityNotFoundError("Taxonomy", taxonomy_id)
@@ -2297,6 +2306,11 @@ class OntologyService:
             identifier=identifier,
             title=title or "",
             description=description,
+            inverse=inverse,
+            transitive=bool(transitive),
+            symmetric=bool(symmetric),
+            reflexive=bool(reflexive),
+            functional=bool(functional),
             external_references=list(external_references or []),
             created_at=now,
             last_modified=now,
@@ -2321,13 +2335,20 @@ class OntologyService:
         title: str | None = None,
         description: str | None = None,
         external_references: list[ExternalReference] | None = None,
+        inverse: str | None = None,
+        transitive: bool | None = None,
+        symmetric: bool | None = None,
+        reflexive: bool | None = None,
+        functional: bool | None = None,
     ) -> Predicate:
         """
-        Change a predicate's title, description or references (None: unchanged).
+        Change a predicate's title, description, inverse, characteristics or
+        references (None: unchanged; an empty description or inverse clears it).
         Its identifier never changes.
 
         Raises:
             EntityNotFoundError: If there's no such predicate
+            ValueError: If the inverse isn't a predicate verb
         """
         predicate = self.get_predicate(predicate_id)
         before = _predicate_event_values(predicate)
@@ -2335,6 +2356,14 @@ class OntologyService:
             predicate.title = title
         if description is not None:
             predicate.description = description or None
+        if inverse is not None:
+            predicate.inverse = validate_predicate_identifier(inverse) if inverse.strip() else None
+        flags = dict(
+            zip(PREDICATE_CHARACTERISTICS, (transitive, symmetric, reflexive, functional))
+        )
+        for name, value in flags.items():
+            if value is not None:
+                setattr(predicate, name, bool(value))
         if external_references is not None:
             predicate.external_references = list(external_references)
         after = _predicate_event_values(predicate)

@@ -734,6 +734,8 @@ export function changeRows(operation: ProposedOperation): ChangeRow[] {
     const after = drMetadata(references.after, drFields);
     for (const field of drFields) {
       if (!(field in before) && !(field in after)) continue;
+      // A field of the entity's own (a predicate's inverse, #1900) has its row already.
+      if (rows.some((row) => row.field === field)) continue;
       rows.push({
         field,
         before: before[field],

@@ -1,5 +1,5 @@
 """
-Context Studio bundle (v2; v0 and v1 still import): plan a bundle import as proposal
+Context Studio bundle (v3; v0 to v2 still import): plan a bundle import as proposal
 operations; export one.
 
 A bundle is one JSON document describing one taxonomy: its summary and vision,
@@ -8,10 +8,11 @@ individuals and relationships. Planning and exporting both work on a dict;
 reading and writing files is left to the scripts.
 
     {
-      "format": "context-studio-bundle", "version": 2, "source": "house",
+      "format": "context-studio-bundle", "version": 3, "source": "house",
       "taxonomy": {"identifier", "title", "description", "vision"},
       "schemes": [{"identifier", "title", "description"}],
-      "predicates": [{"identifier", "title", "description",
+      "predicates": [{"identifier", "title", "description", "inverse",
+                      "transitive", "symmetric", "reflexive", "functional",
                       "external_references": [...]}],
       "classes": [{"identifier", "scheme", "parent", "title", "description",
                    "derived", "constraints": {}, "external_references": [...],
@@ -62,7 +63,7 @@ there is neither exported nor removed). An attribute's `default` is JSON
 typed by its datatype (a number, true or false, else text). An edge attribute
 change that admits values the bundle's new relationships use applies before
 them. A v1 property's `predicate` must be in `predicates` or the catalog.
-Exports are v2.
+Exports are the current version.
 
 Version 2 (#1757) adds `mappings`, the mappings the taxonomy owns, and nothing
 else: a v2 bundle's other sections are v1's. A v1 bundle reads as a v2 one with
@@ -70,6 +71,15 @@ no mappings. Planning also plans the section, as `mapping` and `mapping_rule`
 operations on the taxonomy (#1756; see `domain.interchange.mapping_import`): the
 target taxonomy must already be in the workspace, a name that resolves to
 nothing refuses the bundle, and a re-import plans only what changed.
+
+Version 3 (#1900) gives each predicate its `inverse` (the verb that reads the
+relation the other way, or null) and its OWL property characteristics,
+`transitive`, `symmetric`, `reflexive` and `functional` (true or false). An
+export always lists all five; an import sets the ones an entry carries and
+leaves the rest as they are, so a v0 to v2 bundle, which has none, changes
+none. A client's other predicate fields (DR's category and ArchiMate alignment,
+say) stay in its `external_references` metadata, round-tripped and never
+checked. A v2 bundle reads as a v3 one whose predicates carry none of them.
 
 Mappings. A mapping belongs to its source taxonomy, so it travels in that
 taxonomy's bundle (a schema-only export carries it; so does a dataset's). It
@@ -143,7 +153,8 @@ when the current one already holds them) and keeps the rest as the reference
 metadata. v0 has no `default`, so a class attribute's default is left as it is.
 
 Predicates. A bundle adds predicates and (v1) updates their title,
-description and other sources' references; it never deletes one. A create names its new entity
+description, (v3) inverse and characteristics, and other sources' references;
+it never deletes one. A create names its new entity
 with a ref ("class:house_room"), so later operations point at it as "$class:...".
 
 References. A class, property or individual the plan creates carries an
@@ -198,6 +209,7 @@ from domain.interchange.errors import BundleError
 from domain.interchange.mapping_import import MappingImporter, SourceNames
 from domain.mapping.ports import MappingRepository
 from domain.ontology.entities import (
+    PREDICATE_CHARACTERISTICS,
     AttributeDefinition,
     Class,
     ConceptScheme,
@@ -211,17 +223,17 @@ from domain.ontology.entities import (
     validate_relationship_attributes,
 )
 from domain.ontology.ports import OntologyRepository
-from domain.ontology.value_objects import ExternalReference
+from domain.ontology.value_objects import ExternalReference, validate_predicate_identifier
 from domain.versioning.proposals import OperationDraft, OperationKind, OperationType
 
 if TYPE_CHECKING:
     from domain.interchange.mapping_export import MappingBundleExporter
 
 BUNDLE_FORMAT = "context-studio-bundle"
-BUNDLE_VERSION = 2
+BUNDLE_VERSION = 3
 # Versions an import reads: v0 carries a relationship type's structure and edge
 # attributes in `constraints` (House's keys) and has no predicate catalog.
-_READABLE_VERSIONS = (0, 1, 2)
+_READABLE_VERSIONS = (0, 1, 2, 3)
 _RELATIONSHIP_KEYS = {"source", "property", "target", "attributes"}
 _Keyed = TypeVar("_Keyed", ConceptScheme, Class)
 
@@ -509,6 +521,7 @@ class _Planner:
             )
             if existing is not None:
                 self._predicate_ids[identifier] = existing.id
+            characteristics = _predicate_characteristics(spec, where)
             if existing is None:
                 self._predicate_ids[identifier] = self._create(
                     K.PREDICATE,
@@ -517,6 +530,7 @@ class _Planner:
                         "identifier": identifier,
                         "title": spec.get("title"),
                         "description": spec.get("description"),
+                        **characteristics,
                         "external_references": [r.to_dict() for r in listed] or None,
                     },
                 )
@@ -529,6 +543,10 @@ class _Planner:
                 {
                     "title": (existing.title, spec.get("title") or identifier),
                     "description": (_text(existing.description), _text(spec.get("description"))),
+                    **{
+                        name: (getattr(existing, name), value)
+                        for name, value in characteristics.items()
+                    },
                 }
             )
             references = _with_listed(list(existing.external_references), listed)
@@ -1674,8 +1692,36 @@ def _predicate(predicate: Predicate, source: str) -> dict[str, Any]:
         "identifier": predicate.identifier,
         "title": predicate.title,
         "description": predicate.description,
+        "inverse": predicate.inverse,
+        **{name: getattr(predicate, name) for name in PREDICATE_CHARACTERISTICS},
     }
     return _add_other_references(spec, predicate, source)
+
+
+def _predicate_characteristics(spec: dict[str, Any], where: str) -> dict[str, Any]:
+    """
+    The inverse and OWL characteristics a predicate entry gives (v3): only the
+    keys it carries, so an entry without them (v0 to v2) leaves them as they are.
+
+    Raises:
+        BundleError: If the inverse isn't a predicate verb or null, or a
+            characteristic isn't true or false
+    """
+    found: dict[str, Any] = {}
+    if "inverse" in spec:
+        inverse = spec["inverse"]
+        if inverse is not None:
+            try:
+                inverse = validate_predicate_identifier(inverse if isinstance(inverse, str) else "")
+            except ValueError as exc:
+                raise BundleError(f"{where}: inverse {spec['inverse']!r} is not a verb") from exc
+        found["inverse"] = inverse
+    for name in PREDICATE_CHARACTERISTICS:
+        if name in spec:
+            if not isinstance(spec[name], bool):
+                raise BundleError(f"{where}: {name} must be true or false, not {spec[name]!r}")
+            found[name] = spec[name]
+    return found
 
 
 def _constraints(entity: Any, source: str) -> dict[str, Any]:

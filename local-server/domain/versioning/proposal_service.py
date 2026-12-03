@@ -49,6 +49,7 @@ from domain.mapping.rules import check_params, check_settings
 from domain.mapping.value_objects import Curation, EntityKind, RuleReference
 from domain.ontology.datasets import resolve_dataset_id
 from domain.ontology.entities import (
+    PREDICATE_CHARACTERISTICS,
     Class,
     Predicate,
     PropertyDefinition,
@@ -251,13 +252,17 @@ _TEXT_FIELDS = frozenset(
         "identifier",
         "vision",
         "canonical_predicate",
+        # A predicate's inverse verb
+        "inverse",
         "datatype",
         "default_value",
         # A mapping rule's kind (domain.mapping.value_objects.RuleKind)
         "kind",
     }
 )
-_BOOL_FIELDS = frozenset({"is_required", "is_relevant", "derived", "hierarchy", "symmetric"})
+_BOOL_FIELDS = frozenset(
+    {"is_required", "is_relevant", "derived", "hierarchy", *PREDICATE_CHARACTERISTICS}
+)
 _INT_FIELDS = frozenset(
     {"sort_order", "min_per_source", "max_per_source", "max_per_target", "position"}
 )
@@ -452,10 +457,16 @@ OPERATION_FIELDS: dict[OperationKind, OperationFields] = {
     # A predicate is created in the proposal's taxonomy; its identifier never
     # changes (a rename is a delete with a replacement and a create).
     K.PREDICATE: OperationFields(
-        create=frozenset({"identifier", "title", "description", "external_references"}),
+        create=frozenset(
+            {"identifier", "title", "description", "external_references", "inverse"}
+            | set(PREDICATE_CHARACTERISTICS)
+        ),
         required=frozenset({"identifier"}),
-        update=frozenset({"title", "description", "external_references"}),
-        clearable=frozenset({"description"}),
+        update=frozenset(
+            {"title", "description", "external_references", "inverse"}
+            | set(PREDICATE_CHARACTERISTICS)
+        ),
+        clearable=frozenset({"description", "inverse"}),
     ),
     K.INDIVIDUAL: OperationFields(
         create=frozenset({"class_ids", "title", "description", "external_references", DATA_FIELD}),
@@ -1887,6 +1898,13 @@ class ProposalService:
         """
         if operation.kind is not K.PREDICATE:
             return
+        if operation.fields.get("inverse") is not None:
+            try:
+                operation.fields["inverse"] = validate_predicate_identifier(
+                    operation.fields["inverse"]
+                )
+            except ValueError as exc:
+                raise _Invalid("invalid", f"inverse: {exc}") from exc
         if operation.op is OperationType.CREATE:
             try:
                 identifier = validate_predicate_identifier(operation.fields.get("identifier"))

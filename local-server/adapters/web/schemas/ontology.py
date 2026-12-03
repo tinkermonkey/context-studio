@@ -637,11 +637,29 @@ class PredicateResponse(BaseModel):
     )
     title: str = Field(..., description="Display name")
     description: Optional[str] = Field(default=None, description="What the relation means")
+    inverse: Optional[str] = Field(
+        default=None,
+        description=(
+            "The verb that reads the relation the other way (owl:inverseOf), or null;"
+            " it need not be in the catalog"
+        ),
+    )
+    transitive: bool = Field(
+        default=False, description="a -> b and b -> c give a -> c (owl:TransitiveProperty)"
+    )
+    symmetric: bool = Field(default=False, description="a -> b gives b -> a (owl:SymmetricProperty)")
+    reflexive: bool = Field(
+        default=False, description="Every element relates to itself (owl:ReflexiveProperty)"
+    )
+    functional: bool = Field(
+        default=False,
+        description="An element relates to at most one other (owl:FunctionalProperty)",
+    )
     external_references: list[ExternalReferenceResponse] = Field(
         default_factory=list,
         description=(
-            "Client metadata; DR's inverse, category, archimate_alignment and semantics"
-            " ride in its documentation_robotics reference"
+            "Client metadata, round-tripped and never checked (DR's category and"
+            " archimate_alignment, say)"
         ),
     )
     created_at: Optional[datetime] = Field(default=None, description="Creation timestamp")

@@ -6662,7 +6662,7 @@
           "interchange"
         ],
         "summary": "Export Bundle",
-        "description": "Export one taxonomy as a Context Studio bundle (v2), with the mappings it owns.\n\nLoading the returned bundle back into this workspace changes nothing.\nSee domain/interchange/bundle.py for the format.\n\nRaises:\n    HTTPException: 404 if the taxonomy or dataset does not exist; 409 if the\n        workspace cannot be expressed as a bundle (an entity has no stored identifier)",
+        "description": "Export one taxonomy as a Context Studio bundle (v3), with the mappings it owns.\n\nLoading the returned bundle back into this workspace changes nothing.\nSee domain/interchange/bundle.py for the format.\n\nRaises:\n    HTTPException: 404 if the taxonomy or dataset does not exist; 409 if the\n        workspace cannot be expressed as a bundle (an entity has no stored identifier)",
         "operationId": "export_bundle_api_v1_interchange_bundles__taxonomy_id__get",
         "parameters": [
           {
@@ -10136,7 +10136,7 @@
               "schema": {
                 "type": "object",
                 "additionalProperties": true,
-                "description": "A context-studio-bundle document (v2; v0 and v1 still import)",
+                "description": "A context-studio-bundle document (v3; v0 to v2 still import)",
                 "title": "Bundle"
               }
             }
@@ -20047,13 +20047,49 @@
             "title": "Description",
             "description": "What the relation means"
           },
+          "inverse": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inverse",
+            "description": "The verb that reads the relation the other way (owl:inverseOf), or null; it need not be in the catalog"
+          },
+          "transitive": {
+            "type": "boolean",
+            "title": "Transitive",
+            "description": "a -> b and b -> c give a -> c (owl:TransitiveProperty)",
+            "default": false
+          },
+          "symmetric": {
+            "type": "boolean",
+            "title": "Symmetric",
+            "description": "a -> b gives b -> a (owl:SymmetricProperty)",
+            "default": false
+          },
+          "reflexive": {
+            "type": "boolean",
+            "title": "Reflexive",
+            "description": "Every element relates to itself (owl:ReflexiveProperty)",
+            "default": false
+          },
+          "functional": {
+            "type": "boolean",
+            "title": "Functional",
+            "description": "An element relates to at most one other (owl:FunctionalProperty)",
+            "default": false
+          },
           "external_references": {
             "items": {
               "$ref": "#/components/schemas/ExternalReferenceResponse"
             },
             "type": "array",
             "title": "External References",
-            "description": "Client metadata; DR's inverse, category, archimate_alignment and semantics ride in its documentation_robotics reference"
+            "description": "Client metadata, round-tripped and never checked (DR's category and archimate_alignment, say)"
           },
           "created_at": {
             "anyOf": [
