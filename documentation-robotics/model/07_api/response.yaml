@@ -1630,3 +1630,21 @@ api.response.revert-preview-response:
     created_at: 2026-11-19T16:59:46.682Z
     updated_at: 2026-11-19T16:59:46.682Z
     version: 1
+api.response.claim-categories-response:
+  id: 51dcc2d6-c11c-41c3-93e7-2510ed0b6895
+  path: api.response.claim-categories-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: ClaimCategoriesResponse
+  attributes:
+    description: "categories: category -> when it applies, in the configuration's order"
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/schemas/claims.py
+        symbol: ClaimCategoriesResponse
+  metadata:
+    created_at: 2026-12-03T15:49:42.225Z
+    updated_at: 2026-12-03T15:49:42.225Z
+    version: 1

@@ -458,6 +458,42 @@ application.applicationfunction.mapping-check:
     created_at: 2026-12-01T18:06:18.282Z
     updated_at: 2026-12-01T18:06:18.282Z
     version: 1
+application.applicationfunction.proposal-document-import:
+  id: 7a768624-d277-4243-bf71-b9599acd95b2
+  path: application.applicationfunction.proposal-document-import
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Proposal Document Import
+  description: "read_document and import_document: check a context-studio-proposal document, resolve every name to the taxonomy's entities (or to ones created earlier in the document), and propose its operations as one change proposal through ProposalService. Reports every problem at once as ProposalDocumentError and stores nothing; an exported document's decisions are ignored."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/proposal_document.py
+        symbol: import_document
+      - file: local-server/domain/versioning/proposal_document.py
+        symbol: read_document
+  metadata:
+    created_at: 2026-12-03T14:50:28.967Z
+    updated_at: 2026-12-03T14:50:28.967Z
+    version: 1
+application.applicationfunction.proposal-document-export:
+  id: dfd57950-71ef-4492-929c-183e3ce1abb1
+  path: application.applicationfunction.proposal-document-export
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Proposal Document Export
+  description: "export_document: any proposal as a context-studio-proposal document, each operation naming its target and the entities its fields point at by identifier, with its decision (status, reason, the reviewer's edits, what an applied create made, decided_at, decided_by); operations of a kind the document doesn't carry are listed under skipped."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/proposal_document.py
+        symbol: export_document
+  metadata:
+    created_at: 2026-12-03T14:50:28.967Z
+    updated_at: 2026-12-03T14:50:28.967Z
+    version: 1
 application.applicationfunction.claim-ref-resolution:
   id: dfc6a11f-5137-41d6-928a-57762cae336f
   path: application.applicationfunction.claim-ref-resolution

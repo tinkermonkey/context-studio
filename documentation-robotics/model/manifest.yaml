@@ -40,14 +40,14 @@ layers:
       businessprocess: 6
       businessrole: 3
       businessservice: 5
-      contract: 3
+      contract: 4
   product:
     order: 3
     name: Product
     path: documentation-robotics/model/03_product/
     enabled: true
     elements:
-      feature: 33
+      feature: 34
       milestone: 31
       persona: 2
       softwarecapability: 15
@@ -74,13 +74,13 @@ layers:
     enabled: true
     elements:
       applicationcollaboration: 1
-      applicationcomponent: 82
+      applicationcomponent: 83
       applicationevent: 4
-      applicationfunction: 30
+      applicationfunction: 32
       applicationinteraction: 3
       applicationinterface: 2
       applicationprocess: 18
-      applicationservice: 73
+      applicationservice: 74
   technology:
     order: 6
     name: Technology
@@ -105,11 +105,11 @@ layers:
     elements:
       info: 1
       openapidocument: 1
-      operation: 182
+      operation: 185
       ratelimit: 1
-      requestbody: 54
-      response: 88
-      responses: 171
+      requestbody: 55
+      response: 89
+      responses: 174
       securityscheme: 1
   data-model:
     order: 8
@@ -141,7 +141,7 @@ layers:
     elements:
       actioncomponent: 7
       componentinstance: 3
-      dataconfig: 149
+      dataconfig: 150
       experiencestate: 1
       librarycomponent: 10
       statepattern: 1
@@ -182,7 +182,7 @@ layers:
       environmentfactor: 1
       inputspacepartition: 1
       outcomecategory: 2
-      testcasesketch: 25
+      testcasesketch: 26
       testcoveragemodel: 2
       testcoveragetarget: 32
 changeset_history:
@@ -318,17 +318,23 @@ changeset_history:
   - name: reopen-contradicted-security-gaps
     committed_at: 2026-12-03T14:56:12.356Z
     action: committed
+  - name: fix-failing-tests
+    committed_at: 2026-12-03T14:56:59.617Z
+    action: committed
   - name: 1844 bundle dry runs validate a new taxonomy
     committed_at: 2026-12-03T14:58:18.989Z
+    action: committed
+  - name: proposal-document
+    committed_at: 2026-12-03T15:08:25.731Z
+    action: committed
+  - name: verdict-form-configured-categories
+    committed_at: 2026-12-03T16:01:39.776Z
     action: committed
   - name: suggested-mapping-rule-fixes
     committed_at: 2026-12-03T16:11:57.055Z
     action: committed
   - name: mapping-rule-replacements
     committed_at: 2026-12-03T16:46:42.768Z
-    action: committed
-  - name: fix-failing-tests
-    committed_at: 2026-12-03T14:56:59.617Z
     action: committed
   - name: predicate-characteristics
     committed_at: 2026-12-03T15:08:16.577Z

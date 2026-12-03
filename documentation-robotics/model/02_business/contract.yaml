@@ -30,6 +30,23 @@ business.contract.bundle-v1-contract:
     created_at: 2026-11-19T16:16:28.348Z
     updated_at: 2026-11-19T16:16:28.348Z
     version: 1
+business.contract.proposal-document-contract:
+  id: 423a3a6b-ddb8-430a-953c-05987168d9b2
+  path: business.contract.proposal-document-contract
+  spec_node_id: business.contract
+  type: contract
+  layer_id: business
+  name: Proposal Document Contract
+  description: "The versioned context-studio-proposal JSON document (version 1): a taxonomy, its base revision and each operation in bundle vocabulary by identifier (scheme, class, attribute, property, predicate, mapping, mapping_rule), each with its decision, the reviewer's edits, its replacement, rationale, decided_at and decided_by. Used to submit a proposal and to export any proposal; meant to replace dr-reflection-plan/1, cs-dr-spec-changes/1 and the DR decisions file once DR moves to it."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/proposal_document.py
+        symbol: PROPOSAL_DOCUMENT_FORMAT
+  metadata:
+    created_at: 2026-12-03T14:50:28.966Z
+    updated_at: 2026-12-03T14:50:28.966Z
+    version: 1
 business.contract.claims-file-v1-contract:
   id: b76c9590-c959-4a7e-89f1-0234741b3c94
   path: business.contract.claims-file-v1-contract

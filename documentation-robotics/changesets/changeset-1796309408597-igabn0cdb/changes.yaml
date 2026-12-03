@@ -1,0 +1,629 @@
+- type: add
+  elementId: business.contract.proposal-document-contract
+  layerName: business
+  after:
+    id: 423a3a6b-ddb8-430a-953c-05987168d9b2
+    path: business.contract.proposal-document-contract
+    spec_node_id: business.contract
+    type: contract
+    layer_id: business
+    name: Proposal Document Contract
+    description: "The versioned context-studio-proposal JSON document (version 1): a taxonomy, its base revision and each operation in bundle vocabulary by identifier (scheme, class, attribute, property, predicate, mapping, mapping_rule), each with its decision, the reviewer's edits, its replacement, rationale, decided_at and decided_by. Used to submit a proposal and to export any proposal; meant to replace dr-reflection-plan/1, cs-dr-spec-changes/1 and the DR decisions file once DR moves to it."
+    metadata:
+      created_at: 2026-12-03T14:50:28.966Z
+      updated_at: 2026-12-03T14:50:28.966Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/versioning/proposal_document.py
+          symbol: PROPOSAL_DOCUMENT_FORMAT
+  timestamp: 2026-12-03T14:50:29.014Z
+  sequenceNumber: 0
+- type: add
+  elementId: application.applicationfunction.proposal-document-import
+  layerName: application
+  after:
+    id: 7a768624-d277-4243-bf71-b9599acd95b2
+    path: application.applicationfunction.proposal-document-import
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Proposal Document Import
+    description: "read_document and import_document: check a context-studio-proposal document, resolve every name to the taxonomy's entities (or to ones created earlier in the document), and propose its operations as one change proposal through ProposalService. Reports every problem at once as ProposalDocumentError and stores nothing; an exported document's decisions are ignored."
+    metadata:
+      created_at: 2026-12-03T14:50:28.967Z
+      updated_at: 2026-12-03T14:50:28.967Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/versioning/proposal_document.py
+          symbol: import_document
+        - file: local-server/domain/versioning/proposal_document.py
+          symbol: read_document
+  timestamp: 2026-12-03T14:50:29.014Z
+  sequenceNumber: 1
+- type: add
+  elementId: application.applicationfunction.proposal-document-export
+  layerName: application
+  after:
+    id: dfd57950-71ef-4492-929c-183e3ce1abb1
+    path: application.applicationfunction.proposal-document-export
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Proposal Document Export
+    description: "export_document: any proposal as a context-studio-proposal document, each operation naming its target and the entities its fields point at by identifier, with its decision (status, reason, the reviewer's edits, what an applied create made, decided_at, decided_by); operations of a kind the document doesn't carry are listed under skipped."
+    metadata:
+      created_at: 2026-12-03T14:50:28.967Z
+      updated_at: 2026-12-03T14:50:28.967Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/versioning/proposal_document.py
+          symbol: export_document
+  timestamp: 2026-12-03T14:50:29.014Z
+  sequenceNumber: 2
+- type: add
+  elementId: api.requestbody.proposal-document
+  layerName: api
+  after:
+    id: bcf2b01a-7732-4002-b36a-2f82e48ecfa7
+    path: api.requestbody.proposal-document
+    spec_node_id: api.requestbody
+    type: requestbody
+    layer_id: api
+    name: Proposal Document
+    description: "A context-studio-proposal JSON document (version 1): taxonomy, title, rationale, base_revision and operations, by identifier; taken as a free-form object."
+    metadata:
+      created_at: 2026-12-03T14:50:28.967Z
+      updated_at: 2026-12-03T14:50:28.967Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/proposals_routes.py
+          symbol: import_proposal_document
+  timestamp: 2026-12-03T14:50:29.014Z
+  sequenceNumber: 3
+- type: add
+  elementId: api.responses.import-proposal-document-responses
+  layerName: api
+  after:
+    id: ab30f164-1076-443a-a18a-adde8b5d6986
+    path: api.responses.import-proposal-document-responses
+    spec_node_id: api.responses
+    type: responses
+    layer_id: api
+    name: import-proposal-document-responses
+    description: "201: ChangeProposalResponse; 200 on a dry run; 422: ChangeProposalValidationErrorResponse (invalid_document, invalid_source)."
+    metadata:
+      created_at: 2026-12-03T14:50:28.968Z
+      updated_at: 2026-12-03T14:50:28.968Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/proposals_routes.py
+          symbol: import_proposal_document
+  timestamp: 2026-12-03T14:50:29.014Z
+  sequenceNumber: 4
+- type: add
+  elementId: api.responses.get-proposal-document-responses
+  layerName: api
+  after:
+    id: ec5f9dbd-2462-4a38-b420-05f02cc09e3a
+    path: api.responses.get-proposal-document-responses
+    spec_node_id: api.responses
+    type: responses
+    layer_id: api
+    name: get-proposal-document-responses
+    description: "200: the context-studio-proposal document; 404 unknown proposal; 409 the taxonomy is gone or has no identifier."
+    metadata:
+      created_at: 2026-12-03T14:50:28.968Z
+      updated_at: 2026-12-03T14:50:28.968Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/proposals_routes.py
+          symbol: get_proposal_document
+  timestamp: 2026-12-03T14:50:29.014Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: business.contract.proposal-document-contract::governs::business.businessservice.client-interchange-service
+  layerName: business
+  after:
+    source: business.contract.proposal-document-contract
+    target: business.businessservice.client-interchange-service
+    predicate: governs
+    layer: business
+    category: structural
+  timestamp: 2026-12-03T14:50:29.014Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: testing.testcoveragetarget.interchange-integration-tests::covers::application.applicationfunction.proposal-document-import
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.interchange-integration-tests
+    target: application.applicationfunction.proposal-document-import
+    predicate: covers
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T14:50:29.014Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: testing.testcoveragetarget.interchange-integration-tests::covers::application.applicationfunction.proposal-document-export
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.interchange-integration-tests
+    target: application.applicationfunction.proposal-document-export
+    predicate: covers
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T14:50:29.014Z
+  sequenceNumber: 8
+- type: add
+  elementId: product.feature.proposal-document
+  layerName: product
+  after:
+    id: 5a60179a-d371-496c-b1b9-efd50514636f
+    path: product.feature.proposal-document
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Proposal Document
+    description: Submit a proposal as a context-studio-proposal document, and export any proposal, decided or not, as the same document with every operation's decision, edits and replacement. Over REST, the chat/MCP tools and two scripts.
+    attributes:
+      priority: high
+      status: developing
+    metadata:
+      created_at: 2026-12-03T14:50:50.908Z
+      updated_at: 2026-12-03T14:50:50.908Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/proposals_routes.py
+  timestamp: 2026-12-03T14:50:50.940Z
+  sequenceNumber: 9
+- type: add
+  elementId: application.applicationcomponent.proposal-document-scripts
+  layerName: application
+  after:
+    id: ddb4dda8-e2c4-4063-b508-80771de04ca7
+    path: application.applicationcomponent.proposal-document-scripts
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Proposal Document Scripts
+    description: "scripts/import_proposal_document.py and scripts/export_proposal_document.py: submit a proposal document from a file, and write any proposal as one, against a workspace."
+    attributes:
+      type: internal
+    metadata:
+      created_at: 2026-12-03T14:50:50.908Z
+      updated_at: 2026-12-03T14:50:50.908Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/scripts/import_proposal_document.py
+          symbol: main
+        - file: local-server/scripts/export_proposal_document.py
+          symbol: main
+  timestamp: 2026-12-03T14:50:50.940Z
+  sequenceNumber: 10
+- type: add
+  elementId: api.operation.import-proposal-document
+  layerName: api
+  after:
+    id: 3022ba2d-807b-4583-968c-d0abb69a732c
+    path: api.operation.import-proposal-document
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Import Proposal Document
+    description: "POST /api/proposals/document: propose a context-studio-proposal document's operations as one change proposal on the taxonomy it names (?source, bundle refused; ?dry_run validates only, 200). 422 invalid_document lists every problem and stores nothing."
+    attributes:
+      operationId: import_proposal_document_api_proposals_document_post
+      summary: Import Proposal Document
+      tags: proposals
+      http_method: POST
+      http_path: /api/proposals/document
+    metadata:
+      created_at: 2026-12-03T14:50:50.908Z
+      updated_at: 2026-12-03T14:50:50.908Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/proposals_routes.py
+          symbol: import_proposal_document
+  timestamp: 2026-12-03T14:50:50.940Z
+  sequenceNumber: 11
+- type: add
+  elementId: api.operation.get-proposal-document
+  layerName: api
+  after:
+    id: 0927bd2f-d954-4440-bc88-634d65b03876
+    path: api.operation.get-proposal-document
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Get Proposal Document
+    description: "GET /api/proposals/{proposal_id}/document: any proposal as a context-studio-proposal document, each operation with its decision. 409 when its taxonomy is gone or a name can't be given."
+    attributes:
+      operationId: get_proposal_document_api_proposals__proposal_id__document_get
+      summary: Get Proposal Document
+      tags: proposals
+      http_method: GET
+      http_path: /api/proposals/{proposal_id}/document
+    metadata:
+      created_at: 2026-12-03T14:50:50.908Z
+      updated_at: 2026-12-03T14:50:50.908Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/proposals_routes.py
+          symbol: get_proposal_document
+  timestamp: 2026-12-03T14:50:50.940Z
+  sequenceNumber: 12
+- type: add
+  elementId: testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions
+  layerName: testing
+  after:
+    id: f2848286-5d31-4246-92d7-30e5ba4ce21b
+    path: testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: A submitted proposal document comes back with its decisions
+    description: "tests/integration/interchange/test_proposal_document.py: a document submitted, decided and exported comes back with every operation's decision, edits and replacement; malformed documents and unresolved names are refused with every problem, nothing stored."
+    attributes:
+      status: automated
+    metadata:
+      created_at: 2026-12-03T14:50:50.909Z
+      updated_at: 2026-12-03T14:50:50.909Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/tests/integration/interchange/test_proposal_document.py
+  timestamp: 2026-12-03T14:50:50.940Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: product.feature.proposal-document::realizes::product.softwarecapability.client-interchange
+  layerName: product
+  after:
+    source: product.feature.proposal-document
+    target: product.softwarecapability.client-interchange
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T14:50:50.940Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: product.feature.proposal-document::serves::product.persona.client-maintainer
+  layerName: product
+  after:
+    source: product.feature.proposal-document
+    target: product.persona.client-maintainer
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T14:50:50.940Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: product.feature.proposal-document::scheduled-for::product.milestone.context-studio-holds-nothing-dr-specific
+  layerName: product
+  after:
+    source: product.feature.proposal-document
+    target: product.milestone.context-studio-holds-nothing-dr-specific
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T14:50:50.940Z
+  sequenceNumber: 16
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::serves::application.applicationfunction.proposal-document-import
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: application.applicationfunction.proposal-document-import
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T14:50:50.940Z
+  sequenceNumber: 19
+- type: relationship-add
+  elementId: application.applicationservice.ontology-repository::serves::application.applicationfunction.proposal-document-import
+  layerName: application
+  after:
+    source: application.applicationservice.ontology-repository
+    target: application.applicationfunction.proposal-document-import
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T14:50:50.940Z
+  sequenceNumber: 20
+- type: relationship-add
+  elementId: application.applicationservice.ontology-repository::serves::application.applicationfunction.proposal-document-export
+  layerName: application
+  after:
+    source: application.applicationservice.ontology-repository
+    target: application.applicationfunction.proposal-document-export
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T14:50:50.940Z
+  sequenceNumber: 21
+- type: relationship-add
+  elementId: application.applicationcomponent.interchange-chat-tools::assigned-to::application.applicationfunction.proposal-document-import
+  layerName: application
+  after:
+    source: application.applicationcomponent.interchange-chat-tools
+    target: application.applicationfunction.proposal-document-import
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T14:50:50.940Z
+  sequenceNumber: 22
+- type: relationship-add
+  elementId: application.applicationcomponent.interchange-chat-tools::assigned-to::application.applicationfunction.proposal-document-export
+  layerName: application
+  after:
+    source: application.applicationcomponent.interchange-chat-tools
+    target: application.applicationfunction.proposal-document-export
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T14:50:50.940Z
+  sequenceNumber: 23
+- type: relationship-add
+  elementId: application.applicationcomponent.proposal-document-scripts::assigned-to::application.applicationfunction.proposal-document-import
+  layerName: application
+  after:
+    source: application.applicationcomponent.proposal-document-scripts
+    target: application.applicationfunction.proposal-document-import
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T14:50:50.940Z
+  sequenceNumber: 24
+- type: relationship-add
+  elementId: application.applicationcomponent.proposal-document-scripts::assigned-to::application.applicationfunction.proposal-document-export
+  layerName: application
+  after:
+    source: application.applicationcomponent.proposal-document-scripts
+    target: application.applicationfunction.proposal-document-export
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T14:50:50.940Z
+  sequenceNumber: 25
+- type: relationship-add
+  elementId: api.operation.import-proposal-document::composes::api.requestbody.proposal-document
+  layerName: api
+  after:
+    source: api.operation.import-proposal-document
+    target: api.requestbody.proposal-document
+    predicate: composes
+    layer: api
+    category: structural
+  timestamp: 2026-12-03T14:50:50.940Z
+  sequenceNumber: 26
+- type: relationship-add
+  elementId: api.operation.import-proposal-document::composes::api.responses.import-proposal-document-responses
+  layerName: api
+  after:
+    source: api.operation.import-proposal-document
+    target: api.responses.import-proposal-document-responses
+    predicate: composes
+    layer: api
+    category: structural
+  timestamp: 2026-12-03T14:50:50.940Z
+  sequenceNumber: 27
+- type: relationship-add
+  elementId: api.operation.get-proposal-document::composes::api.responses.get-proposal-document-responses
+  layerName: api
+  after:
+    source: api.operation.get-proposal-document
+    target: api.responses.get-proposal-document-responses
+    predicate: composes
+    layer: api
+    category: structural
+  timestamp: 2026-12-03T14:50:50.940Z
+  sequenceNumber: 28
+- type: relationship-add
+  elementId: api.operation.import-proposal-document::exposes::product.feature.proposal-document
+  layerName: api
+  after:
+    source: api.operation.import-proposal-document
+    target: product.feature.proposal-document
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T14:50:50.940Z
+  sequenceNumber: 29
+- type: relationship-add
+  elementId: api.operation.get-proposal-document::exposes::product.feature.proposal-document
+  layerName: api
+  after:
+    source: api.operation.get-proposal-document
+    target: product.feature.proposal-document
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T14:50:50.940Z
+  sequenceNumber: 30
+- type: relationship-add
+  elementId: testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions::tests::application.applicationfunction.proposal-document-import
+  layerName: testing
+  after:
+    source: testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions
+    target: application.applicationfunction.proposal-document-import
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T14:50:50.940Z
+  sequenceNumber: 31
+- type: relationship-add
+  elementId: testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions::tests::application.applicationfunction.proposal-document-export
+  layerName: testing
+  after:
+    source: testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions
+    target: application.applicationfunction.proposal-document-export
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T14:50:50.940Z
+  sequenceNumber: 32
+- type: relationship-add
+  elementId: api.operation.import-proposal-document::realizes::application.applicationfunction.proposal-document-import
+  layerName: api
+  after:
+    source: api.operation.import-proposal-document
+    target: application.applicationfunction.proposal-document-import
+    predicate: realizes
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T14:50:56.675Z
+  sequenceNumber: 33
+- type: relationship-add
+  elementId: api.operation.get-proposal-document::realizes::application.applicationfunction.proposal-document-export
+  layerName: api
+  after:
+    source: api.operation.get-proposal-document
+    target: application.applicationfunction.proposal-document-export
+    predicate: realizes
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T14:50:56.675Z
+  sequenceNumber: 34
+- type: update
+  elementId: application.applicationcomponent.interchange-chat-tools
+  layerName: application
+  before:
+    id: 3d52bad2-ab5d-472b-9caf-f39cdd0451d6
+    path: application.applicationcomponent.interchange-chat-tools
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Interchange Chat Tools
+    description: "Chat/MCP tools for DR clients: submit a reflection plan, read spec changes and decisions."
+    attributes: &a1
+      type: internal
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/chat/interchange_tools.py
+          symbol: build_interchange_tools
+    metadata: &a3
+      created_at: 2026-11-19T14:51:26.964Z
+      updated_at: 2026-11-19T14:51:26.964Z
+      version: 1
+  after:
+    id: 3d52bad2-ab5d-472b-9caf-f39cdd0451d6
+    path: application.applicationcomponent.interchange-chat-tools
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Interchange Chat Tools
+    description: "Chat/MCP tools for clients: submit a proposal document and read any proposal as one (submit_proposal_document, get_proposal_document); and, until DR moves to the document, submit a DR reflection plan and read spec changes and decisions."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-03T14:51:01.649Z
+  sequenceNumber: 35
+- type: relationship-add
+  elementId: business.businessprocess.client-round-trip::accesses::business.contract.proposal-document-contract
+  layerName: business
+  after:
+    source: business.businessprocess.client-round-trip
+    target: business.contract.proposal-document-contract
+    predicate: accesses
+    layer: business
+    category: structural
+  timestamp: 2026-12-03T14:51:09.366Z
+  sequenceNumber: 36
+- type: relationship-add
+  elementId: api.responses.import-proposal-document-responses::composes::api.response.change-proposal-response
+  layerName: api
+  after:
+    source: api.responses.import-proposal-document-responses
+    target: api.response.change-proposal-response
+    predicate: composes
+    layer: api
+    category: structural
+  timestamp: 2026-12-03T14:51:09.366Z
+  sequenceNumber: 37
+- type: relationship-add
+  elementId: api.operation.import-proposal-document::references::application.applicationservice.proposal-service
+  layerName: api
+  after:
+    source: api.operation.import-proposal-document
+    target: application.applicationservice.proposal-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T14:51:09.366Z
+  sequenceNumber: 38
+- type: relationship-add
+  elementId: api.operation.get-proposal-document::references::application.applicationservice.proposal-service
+  layerName: api
+  after:
+    source: api.operation.get-proposal-document
+    target: application.applicationservice.proposal-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T14:51:09.366Z
+  sequenceNumber: 39
+- type: relationship-add
+  elementId: testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions::tests::api.operation.import-proposal-document
+  layerName: testing
+  after:
+    source: testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions
+    target: api.operation.import-proposal-document
+    predicate: tests
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-03T14:51:09.366Z
+  sequenceNumber: 40
+- type: relationship-add
+  elementId: testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions::tests::api.operation.get-proposal-document
+  layerName: testing
+  after:
+    source: testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions
+    target: api.operation.get-proposal-document
+    predicate: tests
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-03T14:51:09.366Z
+  sequenceNumber: 41
+- type: relationship-add
+  elementId: testing.testcoveragetarget.interchange-integration-tests::composes::testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.interchange-integration-tests
+    target: testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-03T14:51:09.366Z
+  sequenceNumber: 42

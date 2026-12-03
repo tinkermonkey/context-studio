@@ -111,6 +111,7 @@ export const QUERY_KEYS = {
   claimsRoot: ["claims"] as const,
   claims: (taxonomyId: string, params?: object) => ["claims", "list", taxonomyId, params] as const,
   claim: (id: string) => ["claims", "by-id", id] as const,
+  claimCategories: (id: string) => ["claims", "categories", id] as const,
   // Reference
   referenceSearch: (q?: string) => ["reference-search", q] as const,
   referenceStatus: ["reference-status"] as const,

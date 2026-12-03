@@ -896,3 +896,20 @@ api.requestbody.proposal-withdraw-request:
     created_at: 2026-11-24T12:39:53.770Z
     updated_at: 2026-11-24T12:39:53.770Z
     version: 1
+api.requestbody.proposal-document:
+  id: bcf2b01a-7732-4002-b36a-2f82e48ecfa7
+  path: api.requestbody.proposal-document
+  spec_node_id: api.requestbody
+  type: requestbody
+  layer_id: api
+  name: Proposal Document
+  description: "A context-studio-proposal JSON document (version 1): taxonomy, title, rationale, base_revision and operations, by identifier; taken as a free-form object."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/proposals_routes.py
+        symbol: import_proposal_document
+  metadata:
+    created_at: 2026-12-03T14:50:28.967Z
+    updated_at: 2026-12-03T14:50:28.967Z
+    version: 1
