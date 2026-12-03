@@ -3033,7 +3033,7 @@ api.operation.export-bundle:
   type: operation
   layer_id: api
   name: Export Bundle
-  description: Export one taxonomy as a Context Studio bundle (v2), with the mappings it owns.
+  description: Export one taxonomy as a Context Studio bundle (v3), with the mappings it owns.
   attributes:
     operationId: export_bundle_api_v1_interchange_bundles__taxonomy_id__get
     summary: Export Bundle

@@ -100,7 +100,7 @@ application.applicationcomponent.owl-interchange-adapter:
   type: applicationcomponent
   layer_id: application
   name: OWL Interchange Adapter
-  description: Infrastructure adapter implementing OWL (Web Ontology Language) serialization and deserialization for ontology round-trip import/export
+  description: Infrastructure adapter implementing OWL (Web Ontology Language) serialization and deserialization for ontology round-trip import/export. A relationship type's owl:ObjectProperty is typed owl:TransitiveProperty, SymmetricProperty, ReflexiveProperty or FunctionalProperty from its predicate, and is owl:inverseOf an undeclared `<type>/inverse` node labelled with the predicate's inverse verb; import reads neither back. A taxonomy-scope export includes the taxonomy's relationship types.
   attributes:
     type: service-component
   source_reference:

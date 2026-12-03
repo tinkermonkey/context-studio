@@ -651,7 +651,7 @@ data-model.objectschema.predicate-entity:
   type: objectschema
   layer_id: data-model
   name: Predicate Entity
-  description: "Domain entity: a relation verb in a taxonomy's predicate catalog, used by relationship types."
+  description: "Domain entity: a relation verb in a taxonomy's predicate catalog, used by relationship types. Carries its inverse (the verb read the other way, or none; it need not be in the catalog) and the OWL property characteristics transitive, symmetric, reflexive and functional (PREDICATE_CHARACTERISTICS), plus client external references round-tripped and never checked."
   attributes:
     type: object
   source_reference:

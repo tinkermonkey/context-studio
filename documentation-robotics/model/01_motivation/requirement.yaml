@@ -700,3 +700,23 @@ motivation.requirement.desktop-size-and-start-up-budget:
     created_at: 2026-11-24T13:56:24.128Z
     updated_at: 2026-11-24T13:56:24.128Z
     version: 1
+motivation.requirement.predicates-carry-inverse-and-owl-characteristics:
+  id: 33b09edd-81ee-462e-a97a-1eb4fca44ee0
+  path: motivation.requirement.predicates-carry-inverse-and-owl-characteristics
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Predicates Carry Inverse and OWL Characteristics
+  description: "#1900: a predicate holds its inverse (the verb that reads the relation the other way, or none) and the OWL property characteristics transitive, symmetric, reflexive and functional as first-class fields: persisted, editable by proposal, listed by the predicate API, carried in bundle v3 and exported to OWL (owl:inverseOf, owl:TransitiveProperty and the like). A client's other predicate fields (DR's category and ArchiMate alignment) stay opaque external-reference metadata, round-tripped and never checked. v0 to v2 bundles still import."
+  attributes:
+    requirementType: functional
+    priority: medium
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/ontology/entities.py
+        symbol: PREDICATE_CHARACTERISTICS
+  metadata:
+    created_at: 2026-12-03T14:55:42.540Z
+    updated_at: 2026-12-03T14:55:42.540Z
+    version: 1

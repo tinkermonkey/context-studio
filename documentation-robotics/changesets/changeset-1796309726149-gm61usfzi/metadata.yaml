@@ -13,8 +13,8 @@ description: |-
 
   **Done when:** a bundle with predicate characteristics round-trips through export and import, and they appear in the OWL export.
 created: 2026-12-03T14:55:26.158Z
-modified: 2026-12-03T14:56:07.324Z
-status: staged
+modified: 2026-12-03T15:08:16.578Z
+status: committed
 baseSnapshot: v2:sha256:66546e7fb351d8f9a0295a410c357846e8724ef4459857f085c9178d84dfcbd4
 origin:
   kind: plan
