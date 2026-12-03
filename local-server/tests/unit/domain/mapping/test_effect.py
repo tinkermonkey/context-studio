@@ -46,3 +46,6 @@ class TestGuard:
     def test_not_in_admits_a_missing_value(self):
         guard = Guard("kind", frozenset({"bot"}), include=False)
         assert guard.admits(None) and guard.admits("human") and not guard.admits("bot")
+
+    def test_a_boolean_value_reads_as_a_guard_lists_it(self):
+        assert Guard("flag", frozenset({"true"}), include=True).admits(True)

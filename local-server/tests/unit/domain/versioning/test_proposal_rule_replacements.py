@@ -132,3 +132,27 @@ def test_a_guarded_rule_counts_only_what_passes_its_guard(world):
     narrowed = use.suggested_fixes[0]
     assert narrowed.kind is FixKind.NARROW_GUARD
     assert narrowed.effect.count == 2  # Ana and Bob; Robo is a bot
+
+
+def test_a_same_named_create_after_the_delete_is_not_offered_and_keeps_the_early_seq(world):
+    """A fix naming a later create couldn't apply before the delete; it must not push the
+    rule's other fixes past the delete either (review of PR #1930)."""
+    proposal = world.propose(
+        OperationDraft(2, T.DELETE, K.CLASS, target_id=world.persona.id),
+        OperationDraft(
+            3,
+            T.CREATE,
+            K.CLASS,
+            ref="p2",
+            fields={"concept_scheme_id": world.persona.concept_scheme_id, "title": "Persona"},
+        ),
+    )
+    (use,) = only_uses(world, proposal)
+    assert "$p2" not in [f.replacement_id for f in retargets(use)]
+    assert {(f.seq, f.before_seq) for f in use.suggested_fixes} == {(1, 2)}
+
+
+def test_the_auto_apply_check_needs_no_fixes(world):
+    proposal = world.propose(OperationDraft(1, T.DELETE, K.CLASS, target_id=world.persona.id))
+    (uses,) = world.service.mapping_uses(proposal, with_fixes=False).values()
+    assert uses and all(u.suggested_fixes == () for u in uses)

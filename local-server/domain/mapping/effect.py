@@ -48,9 +48,9 @@ class Guard:
         if value is None:
             held: set[str] = set()
         elif isinstance(value, list):
-            held = {str(v) for v in value}
+            held = {_text(v) for v in value}
         else:
-            held = {str(value)}
+            held = {_text(value)}
         return bool(held & self.values) if self.include else not held & self.values
 
 
@@ -130,3 +130,10 @@ def rule_scope(kind: RuleKind | str, params: Mapping[str, Any]) -> RuleScope:
     if kind is RuleKind.CONTAINMENT:
         return RuleScope(MatchKind.RELATIONSHIPS, property_ids=(str(params["relationship_type"]),))
     return RuleScope(MatchKind.RELATIONSHIPS, predicate_ids=(str(params["predicate"]),))
+
+
+def _text(value: Any) -> str:
+    """A stored value as a guard lists it (a boolean as true or false)."""
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    return str(value)

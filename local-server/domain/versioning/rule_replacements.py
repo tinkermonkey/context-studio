@@ -73,7 +73,7 @@ def replacements_for(
         found.append((ReplacementBasis.PARENT, str(entity.parent_class_id)))
     names = _names_of(entity) or _names_of_fields(operation.base)
     if names:
-        for other in _same_named(repo, proposal, operation.kind, names):
+        for other in _same_named(repo, proposal, operation, names):
             found.append((ReplacementBasis.SAME_NAME, other))
     attributes = _attributes(repo, operation.kind, target)
     out: list[Replacement] = []
@@ -195,11 +195,15 @@ def _folded(*names: Any) -> set[str]:
 def _same_named(
     repo: OntologyRepository,
     proposal: ChangeProposal,
-    kind: OperationKind,
+    delete: ProposedOperation,
     names: set[str],
 ) -> list[str]:
-    """Entities of the kind on the proposal's taxonomy (or created by it) named alike."""
-    taxonomy_id = proposal.taxonomy_id
+    """
+    Entities of the delete's kind on the proposal's taxonomy named alike, or
+    created by the proposal ahead of the delete: a fix naming a later create
+    could not apply before the delete it unblocks.
+    """
+    taxonomy_id, kind = proposal.taxonomy_id, delete.kind
     existing: list[Any]
     if kind is K.CLASS:
         existing = [
@@ -217,7 +221,12 @@ def _same_named(
         ]
     found = [str(e.id) for e in existing if _names_of(e) & names]
     for operation in proposal.pending:
-        if operation.op is OperationType.CREATE and operation.kind is kind and operation.ref:
+        if (
+            operation.op is OperationType.CREATE
+            and operation.kind is kind
+            and operation.ref
+            and operation.seq < delete.seq
+        ):
             if _names_of_fields(operation.fields) & names:
                 found.append(f"{_REF_PREFIX}{operation.ref}")
     return list(dict.fromkeys(found))
