@@ -13,7 +13,7 @@ from adapters.persistence.sqlite.claim_repo import SQLiteClaimRepository
 from adapters.persistence.sqlite.connection import create_local_db_engine, create_session_factory
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
-from domain.interchange.claims_file import import_claims_file, read_claims_file
+from domain.interchange.claims_file import ClaimsFileError, import_claims_file, read_claims_file
 from domain.versioning.claims import ClaimFilter, ClaimService, Validity
 from scripts.dr_ontology_loader import import_dr_ontology
 from scripts.import_claims import read_jsonl, report
@@ -121,3 +121,11 @@ def test_the_fixture_names_no_dr_ids_that_the_spec_resolves(workspace):
     named = {name for line in lines for name in line.get("affected", [])}
     # Every dotted DR-style id left in the file is one the spec has no entity for
     assert {n for n in named if n.count(".") >= 2} <= unresolved
+
+
+def test_a_line_that_is_not_json_is_named(tmp_path):
+    path = tmp_path / "claims.jsonl"
+    path.write_text('{"format": "context-studio-claims"}\n\n{"key": \n')
+
+    with pytest.raises(ClaimsFileError, match="Line 3: not JSON"):
+        read_jsonl(path)

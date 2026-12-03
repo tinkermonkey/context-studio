@@ -109,6 +109,7 @@ class ClaimsImport:
     # Distinct names that resolved to nothing, and subjects among them
     unresolved: list[str] = field(default_factory=list)
     unresolved_subjects: list[str] = field(default_factory=list)
+    # Verdicts recorded or changed (one already recorded as the file states it isn't counted)
     verdicts: int = 0
     # Keys whose verdict was not recorded: the claim has someone else's
     verdicts_under_other_verdicts: list[str] = field(default_factory=list)
@@ -165,9 +166,21 @@ def import_claims_file(
         if claim.verdict is not None and claim.verdict.adjudicated_by != verdict.adjudicated_by:
             result.verdicts_under_other_verdicts.append(line.key)
             continue
+        if claim.verdict is not None and _same_judgment(claim.verdict, verdict):
+            continue  # already recorded; keep when it was given
         claims.set_verdict(claim.id, verdict)
         result.verdicts += 1
     return result
+
+
+def _same_judgment(a: ClaimVerdict, b: ClaimVerdict) -> bool:
+    return (a.validity, a.category, a.severity, a.fix_scope, a.rationale) == (
+        b.validity,
+        b.category,
+        b.severity,
+        b.fix_scope,
+        b.rationale,
+    )
 
 
 def _claim(taxonomy_id: str, line: ClaimLine, resolver: EntityRefResolver) -> Claim:
@@ -218,7 +231,8 @@ def _claim_line(row: Mapping[str, Any], number: int) -> ClaimLine:
     if unknown:
         raise ClaimsFileError(f"Line {number}: unknown fields {', '.join(unknown)}")
     required = {name: _text(row, name, number) for name in ("key", "note_ref", "note_source")}
-    affected = row.get("affected") or []
+    affected = row.get("affected")
+    affected = [] if affected is None else affected
     if not isinstance(affected, list) or not all(isinstance(a, str) for a in affected):
         raise ClaimsFileError(f"Line {number}: affected is a list of names")
     try:
@@ -268,7 +282,7 @@ def _text(row: Mapping[str, Any], name: str, number: int) -> str:
     value = row.get(name)
     if not isinstance(value, str) or not value.strip():
         raise ClaimsFileError(f"Line {number}: {name} is required text")
-    return value
+    return value.strip()
 
 
 def _optional_text(row: Mapping[str, Any], name: str, number: int) -> Optional[str]:

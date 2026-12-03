@@ -36,10 +36,23 @@ from domain.versioning.claims import ClaimService
 
 
 def read_jsonl(path: Path) -> list[Any]:
-    """The JSON values in a JSONL file, read through xz when the name ends in .xz."""
+    """
+    The JSON values in a JSONL file, read through xz when the name ends in .xz.
+
+    Raises:
+        ClaimsFileError: If a line is not JSON (naming the line)
+    """
     opener: Any = lzma.open if path.suffix == ".xz" else open
+    values = []
     with opener(path, "rt", encoding="utf-8") as handle:
-        return [json.loads(line) for line in handle if line.strip()]
+        for number, line in enumerate(handle, start=1):
+            if not line.strip():
+                continue
+            try:
+                values.append(json.loads(line))
+            except json.JSONDecodeError as exc:
+                raise ClaimsFileError(f"Line {number}: not JSON ({exc.msg})") from exc
+    return values
 
 
 def report(result: ClaimsImport) -> str:
@@ -77,8 +90,9 @@ def main() -> int:
     service = ClaimService(SQLiteClaimRepository(session_factory), repo)
     try:
         result = import_claims_file(service, repo, read_claims_file(read_jsonl(args.path)))
-    except (ClaimsFileError, json.JSONDecodeError) as exc:
-        print(str(exc), file=sys.stderr)
+    except (OSError, lzma.LZMAError, UnicodeDecodeError, ValueError) as exc:
+        # ClaimsFileError is a ValueError, as are the claim service's refusals
+        print(f"{args.path}: {exc}", file=sys.stderr)
         return 1
     print(report(result))
     return 0

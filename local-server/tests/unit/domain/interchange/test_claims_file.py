@@ -117,6 +117,15 @@ class TestRead:
         with pytest.raises(ClaimsFileError, match="repeat: n#1"):
             read_claims_file([HEADER, line(), line()])
 
+    def test_keys_are_read_without_surrounding_whitespace(self):
+        with pytest.raises(ClaimsFileError, match="repeat: n#1"):
+            read_claims_file([HEADER, line(), line(key=" n#1 ")])
+
+    @pytest.mark.parametrize("affected", ["", {}, 0, False])
+    def test_affected_that_is_not_a_list_is_refused_even_when_empty(self, affected):
+        with pytest.raises(ClaimsFileError, match="affected is a list"):
+            read_claims_file([HEADER, line(affected=affected)])
+
 
 class TestImport:
     def test_names_resolve_to_the_taxonomys_entities(self, service, ontology):
@@ -164,6 +173,19 @@ class TestImport:
         assert (verdict.validity, verdict.severity) == (Validity.REAL_DEFECT, 2)
         assert verdict.adjudicated_by == "house-gold"
         assert stored(service, "b#1").verdict.adjudicated_by == "user"
+
+    def test_a_verdict_already_recorded_as_stated_is_left_alone(self, service, ontology):
+        gold = {"validity": "real_defect", "adjudicated_by": "house-gold"}
+        imported(service, ontology, line(verdict=gold))
+        first = stored(service, "n#1").verdict
+
+        again = imported(service, ontology, line(verdict=gold))
+
+        assert again.verdicts == 0
+        assert stored(service, "n#1").verdict.adjudicated_at == first.adjudicated_at
+        changed = imported(service, ontology, line(verdict={**gold, "severity": 1}))
+        assert changed.verdicts == 1
+        assert stored(service, "n#1").verdict.severity == 1
 
     def test_importing_again_replaces_by_key(self, service, ontology):
         imported(service, ontology, line(text="First"))
