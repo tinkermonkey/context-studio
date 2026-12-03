@@ -9,7 +9,8 @@ load, on real SQLite.
 - the software-architecture dataset seats the Senior Ontologist
 - a fresh workspace has no advocates; loading twice changes nothing; a reload
   never undoes a person's edits to an advocate or a panel, and seats no retired one
-- a failed load leaves nothing behind
+- a load with a broken file is refused as malformed: a missing starter before
+  anything is written, a bundle that doesn't validate without its taxonomy
 """
 
 import json
@@ -33,7 +34,11 @@ from adapters.persistence.sqlite.proposal_repo import SQLiteChangeProposalReposi
 from adapters.persistence.sqlite.transaction import SharedSessionFactory, SqliteTransactionScope
 from adapters.web.admin_routes import router
 from domain.admin.demo_dataset_service import LoadDemoDataset
-from domain.admin.exceptions import DemoDatasetAlreadyLoadedError, DemoDatasetMalformedError
+from domain.admin.exceptions import (
+    DemoDatasetAlreadyLoadedError,
+    DemoDatasetMalformedError,
+    DemoDatasetNotFoundError,
+)
 from domain.advocacy.services import AdvocateService
 from domain.versioning.proposals import OperationStatus, ProposalFilter
 from scripts.import_bundle import build_bundle_importer
@@ -194,22 +199,65 @@ def test_existing_taxonomies_are_left_alone_and_the_starters_still_load(world):
     assert world.panel("dr_spec") == []
 
 
-def test_a_failed_load_leaves_nothing_behind(tmp_path):
+def _datafiles(tmp_path: Path) -> Path:
+    """A copy of the datafiles to break."""
     datafiles = tmp_path / "datafiles"
     shutil.copytree(DATAFILES / "canon", datafiles / "canon")
-    for file in ("c4.bundle.json", "dr_spec.bundle.json"):
+    for file in ("c4.bundle.json", "dr_spec.bundle.json", "starter_advocates.json"):
         shutil.copy(DATAFILES / file, datafiles / file)
-    # A starter the dataset names is missing from the file
-    data = json.loads((DATAFILES / "starter_advocates.json").read_text())
-    data["advocates"] = [a for a in data["advocates"] if a["name"] != "Senior Software Engineer"]
-    (datafiles / "starter_advocates.json").write_text(json.dumps(data))
+    return datafiles
+
+
+def _edit(path: Path, change) -> None:
+    data = json.loads(path.read_text())
+    change(data)
+    path.write_text(json.dumps(data))
+
+
+def test_a_missing_starter_is_found_before_anything_is_written(tmp_path):
+    datafiles = _datafiles(tmp_path)
+    _edit(
+        datafiles / "starter_advocates.json",
+        lambda d: d.update(
+            advocates=[a for a in d["advocates"] if a["name"] != "Senior Software Engineer"]
+        ),
+    )
     world = World(tmp_path / "local.db", datafiles)
     try:
-        with pytest.raises(DemoDatasetMalformedError):
+        with pytest.raises(DemoDatasetMalformedError, match="Senior Software Engineer"):
             world.service.execute("dr-spec")
         assert world.repo.list_taxonomies() == []
         assert world.advocates.list_advocates(include_retired=True) == []
         assert world.proposals.list_proposals(ProposalFilter()) == []
+        # A dataset that doesn't seat the missing one still loads
+        world.service.execute("software-architecture")
+    finally:
+        world.factory.kw["bind"].dispose()
+
+
+def test_a_bundle_that_does_not_validate_is_malformed_and_leaves_no_taxonomy(tmp_path):
+    datafiles = _datafiles(tmp_path)
+    # A class in a scheme the bundle doesn't have
+    _edit(datafiles / "dr_spec.bundle.json", lambda d: d["classes"][0].update(scheme="nowhere"))
+    world = World(tmp_path / "local.db", datafiles)
+    try:
+        with pytest.raises(DemoDatasetMalformedError):
+            world.service.execute("dr-spec")
+        assert world.repo.get_by_identifier("dr_spec") is None
+        assert world.advocates.list_advocates(include_retired=True) == []
+    finally:
+        world.factory.kw["bind"].dispose()
+
+
+def test_a_bundle_without_a_taxonomy_identifier_is_not_offered(tmp_path):
+    datafiles = _datafiles(tmp_path)
+    _edit(datafiles / "c4.bundle.json", lambda d: d["taxonomy"].pop("identifier"))
+    world = World(tmp_path / "local.db", datafiles)
+    try:
+        assert "dr-spec" not in {d.name for d in world.service.list_available()}
+        with pytest.raises(DemoDatasetNotFoundError):
+            world.service.execute("dr-spec")
+        assert world.repo.list_taxonomies() == []
     finally:
         world.factory.kw["bind"].dispose()
 

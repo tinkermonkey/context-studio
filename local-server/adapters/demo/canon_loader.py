@@ -26,7 +26,11 @@ Idempotency: a taxonomy that already exists (matched by its identifier) is left
 as it is, and so is an advocate that exists and any panel the load didn't
 create. A load that would create nothing raises DemoDatasetAlreadyLoadedError,
 so loading a dataset twice changes nothing and never undoes a person's edits.
-With a transaction scope the load is one write: it lands whole or not at all.
+With a transaction scope a canon load and the advocates each land whole or
+not at all; the starter advocates are read before anything is written. A
+bundle import is not held in one transaction (it would hold SQLite's write
+lock for a minute): a bundle that doesn't apply whole stays as its proposal,
+for a person to review.
 """
 
 from __future__ import annotations
@@ -61,6 +65,7 @@ from domain.ontology.value_objects import (
 )
 from domain.ports import TransactionScope
 from domain.versioning.bundle_import import BundleImportService
+from domain.versioning.exceptions import ProposalValidationError
 from domain.versioning.proposals import OperationStatus
 from utils.logger import get_logger
 
@@ -224,14 +229,12 @@ class CanonDemoDatasetLoader:
         if name not in _DATASETS:
             raise DemoDatasetNotFoundError(name)
 
-        scope = self._scope.atomic() if self._scope is not None else nullcontext()
         try:
-            with scope:
-                result = self._perform_load(name, run_id)
+            result = self._perform_load(name, run_id)
         except (DemoDatasetNotFoundError, DemoDatasetAlreadyLoadedError):
             # Preserve typed domain failures verbatim.
             raise
-        except (ValueError, BundleError) as exc:
+        except (ValueError, KeyError, BundleError, ProposalValidationError) as exc:
             # Convert integrity errors into a typed domain exception so
             # the route layer maps them to 422 rather than an opaque 500.
             raise DemoDatasetMalformedError(name=name, reason=str(exc)) from exc
@@ -245,19 +248,35 @@ class CanonDemoDatasetLoader:
         return result
 
     def _perform_load(self, name: str, run_id: str) -> LoadResult:
-        """Inner load body. Raises domain exceptions; ValueError is wrapped by load()."""
+        """
+        Inner load body. Raises domain exceptions; load() wraps integrity errors.
+
+        A canon load and the advocates are each one write (with a transaction
+        scope). A bundle import is not held in one: applying a large taxonomy
+        computes an embedding per entity, and holding SQLite's write lock that
+        long would make every other write in the app time out. Each bundle is
+        its own proposal, applied an operation at a time as any import is, and
+        the starter advocates are read before anything is written.
+        """
         meta = _DATASETS[name]
+        personas = self._read_starter_advocates(meta)
         if meta["kind"] == "canon":
-            counts, created = self._load_canon(meta, run_id)
+            with self._atomic():
+                counts, created = self._load_canon(meta, run_id)
+                advocates_created = self._seat_advocates(meta, created, personas)
         else:
             counts, created = self._load_bundles(meta)
-        advocates_created = self._seat_advocates(meta, created)
+            with self._atomic():
+                advocates_created = self._seat_advocates(meta, created, personas)
         if not created and not advocates_created:
             raise DemoDatasetAlreadyLoadedError(name)
         counts["taxonomies"] = len(created)
         return LoadResult(
             dataset_name=name, source_run_id=run_id, advocates=advocates_created, **counts
         )
+
+    def _atomic(self) -> Any:
+        return self._scope.atomic() if self._scope is not None else nullcontext()
 
     # ------------------------------------------------------------------ #
     # Descriptors                                                         #
@@ -294,7 +313,11 @@ class CanonDemoDatasetLoader:
                 ", ".join(missing),
             )
             return None
-        bundles = [self._read_bundle(path) for path in paths]
+        try:
+            bundles = [self._read_bundle(path) for path in paths]
+        except BundleError as exc:
+            logger.warning("Demo dataset '%s' is not offered: %s", name, exc)
+            return None
         return DemoDatasetDescriptor(
             name=name,
             title=meta["title"],
@@ -338,7 +361,8 @@ class CanonDemoDatasetLoader:
                     first = unapplied[0]
                     raise ValueError(
                         f"{len(unapplied)} operations of bundle {file} did not apply "
-                        f"(first: seq {first.seq}, {first.status.value}: {first.reason})"
+                        f"(first: seq {first.seq}, {first.status.value}: {first.reason}); "
+                        f"review proposal {proposal.id}"
                     )
             assert result.plan.taxonomy_id is not None
             created[identifier] = result.plan.taxonomy_id
@@ -354,15 +378,26 @@ class CanonDemoDatasetLoader:
             bundle = json.loads(path.read_text(encoding="utf-8"))
         except json.JSONDecodeError as exc:
             raise BundleError(f"Malformed JSON in {path.name}: {exc}") from exc
-        if not isinstance(bundle, dict) or not isinstance(bundle.get("taxonomy"), dict):
-            raise BundleError(f"{path.name} is not a bundle: it has no taxonomy")
+        taxonomy = bundle.get("taxonomy") if isinstance(bundle, dict) else None
+        if not isinstance(taxonomy, dict) or not taxonomy.get("identifier"):
+            raise BundleError(f"{path.name} is not a bundle: it names no taxonomy identifier")
         return bundle
 
     # ------------------------------------------------------------------ #
     # Starter advocates                                                   #
     # ------------------------------------------------------------------ #
 
-    def _seat_advocates(self, meta: dict[str, Any], created: dict[str, str]) -> int:
+    def _wanted_advocates(self, meta: dict[str, Any]) -> list[str]:
+        """The starter advocates a dataset seats, by name, in order."""
+        named = (n for names in meta["panels"].values() for n in names)
+        return list(dict.fromkeys([*EVERY_PANEL, *named]))
+
+    def _seat_advocates(
+        self,
+        meta: dict[str, Any],
+        created: dict[str, str],
+        personas: dict[str, dict[str, str]],
+    ) -> int:
         """
         Create the starter advocates the dataset names that don't exist yet, and
         seat the panel of each taxonomy the load created.
@@ -370,49 +405,49 @@ class CanonDemoDatasetLoader:
         Returns:
             How many advocates were created
         """
-        if self._advocates is None or self._advocates_file is None:
+        if self._advocates is None or not personas:
             return 0
-        panels: dict[str, list[str]] = {
-            identifier: [*EVERY_PANEL, *meta["panels"].get(identifier, [])]
-            for identifier in created
-        }
-        wanted = list(
-            dict.fromkeys([*EVERY_PANEL, *(n for names in meta["panels"].values() for n in names)])
-        )
-        personas = self._read_starter_advocates()
         existing = {a.name: a for a in self._advocates.list_advocates(include_retired=True)}
         made = 0
-        for advocate_name in wanted:
+        for advocate_name in self._wanted_advocates(meta):
             if advocate_name in existing:
                 continue
-            persona = personas.get(advocate_name)
-            if persona is None:
-                raise ValueError(f"No starter advocate named '{advocate_name}'")
+            persona = personas[advocate_name]
             existing[advocate_name] = self._advocates.create(
                 name=advocate_name,
                 constituent=persona["constituent"],
                 perspective=persona["perspective"],
             )
             made += 1
-        for identifier, names in panels.items():
+        for identifier, taxonomy_id in created.items():
+            names = [*EVERY_PANEL, *meta["panels"].get(identifier, [])]
             # A retired advocate is one a person took out of service: not seated
             seated = [existing[n].id for n in names if not existing[n].retired]
-            self._advocates.set_panel(created[identifier], seated)
+            self._advocates.set_panel(taxonomy_id, seated)
         return made
 
-    def _read_starter_advocates(self) -> dict[str, dict[str, str]]:
-        """The starter advocates' personas, by name."""
-        assert self._advocates_file is not None
+    def _read_starter_advocates(self, meta: dict[str, Any]) -> dict[str, dict[str, str]]:
+        """
+        The personas of the starter advocates the dataset seats, by name; empty
+        when the loader seats no advocates.
+
+        Raises:
+            ValueError: if the file lacks one of them, or one is incomplete
+        """
+        if self._advocates is None or self._advocates_file is None:
+            return {}
         data = json.loads(self._advocates_file.read_text(encoding="utf-8"))
         personas: dict[str, dict[str, str]] = {}
         for entry in data.get("advocates", []):
-            if not all(
-                isinstance(entry.get(k), str) for k in ("name", "constituent", "perspective")
-            ):
+            fields = ("name", "constituent", "perspective")
+            if not all(isinstance(entry.get(k), str) and entry[k].strip() for k in fields):
                 raise ValueError(
                     f"A starter advocate needs a name, constituent and perspective: {entry}"
                 )
             personas[entry["name"]] = entry
+        missing = [n for n in self._wanted_advocates(meta) if n not in personas]
+        if missing:
+            raise ValueError(f"No starter advocate named {', '.join(missing)}")
         return personas
 
     # ------------------------------------------------------------------ #
