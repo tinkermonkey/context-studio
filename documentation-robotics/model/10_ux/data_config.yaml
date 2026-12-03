@@ -3005,6 +3005,26 @@ ux.dataconfig.use-mapping-uses:
     created_at: 2026-12-01T21:35:52.068Z
     updated_at: 2026-12-01T21:35:52.068Z
     version: 1
+ux.dataconfig.use-claim-categories:
+  id: 981bd983-ce99-449f-90a4-b5e7c3276e20
+  path: ux.dataconfig.use-claim-categories
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useClaimCategories
+  description: GET /api/claims/{claim_id}/categories.
+  attributes:
+    source: api
+    target: api.operation.get-claim-categories
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/claims/useClaims.ts
+        symbol: useClaimCategories
+  metadata:
+    created_at: 2026-12-03T15:49:42.225Z
+    updated_at: 2026-12-03T15:49:42.225Z
+    version: 1
 ux.dataconfig.use-mapping-choices:
   id: bcb8ac2f-e7f6-4ea0-86d2-ba5376b5ae00
   path: ux.dataconfig.use-mapping-choices

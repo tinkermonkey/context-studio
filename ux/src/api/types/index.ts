@@ -4439,6 +4439,28 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/claims/{claim_id}/categories": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Claim Categories
+     * @description The categories a claim's verdict may take: every category its triage run was
+     *     configured with; for a claim no run triaged, those of the run behind the
+     *     taxonomy's most recently triaged claim; else the default configuration's.
+     */
+    get: operations["get_claim_categories_api_claims__claim_id__categories_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/claims/{claim_id}/verdict": {
     parameters: {
       query?: never;
@@ -6103,6 +6125,19 @@ export interface components {
        * @description For an attribute, the values it allows (empty: any)
        */
       allowed_values?: string[];
+    };
+    /**
+     * ClaimCategoriesResponse
+     * @description The categories a claim's verdict may take: those its triage was configured with.
+     */
+    ClaimCategoriesResponse: {
+      /**
+       * Categories
+       * @description Category -> when it applies, in the configuration's order: the claim's triage run's configuration, else that of the run behind the taxonomy's latest triage, else the default triage configuration
+       */
+      categories: {
+        [key: string]: string;
+      };
     };
     /**
      * ClaimInput
@@ -18892,6 +18927,44 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["ClaimResponse"];
+        };
+      };
+      /** @description Taxonomy or claim not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_claim_categories_api_claims__claim_id__categories_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        claim_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ClaimCategoriesResponse"];
         };
       };
       /** @description Taxonomy or claim not found */

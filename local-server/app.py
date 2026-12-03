@@ -181,6 +181,7 @@ from domain.ontology.events import (
 from domain.ontology.ports import OntologyRepository
 from domain.ontology.services import OntologyService
 from domain.pipelines.bootstrap import register_pipelines
+from domain.pipelines.claim_triage.categories import ClaimTriageCategories
 from domain.pipelines.individual_extraction.apply_service import (
     IndividualExtractionApplyService,
 )
@@ -852,6 +853,9 @@ async def lifespan(app: FastAPI):
         )
         app.state.approval_policy_service = approval_policy_service
         app.state.claim_service = claim_service
+        app.state.claim_triage_categories = ClaimTriageCategories(
+            claim_service, pipeline_run_repo, pipeline_resolver
+        )
         app.state.source_service = source_service
         app.state.admin_service = admin_service
         app.state.load_demo_dataset = load_demo_dataset

@@ -27,21 +27,6 @@ export const SEVERITY_LABELS = ["cosmetic", "minor", "significant", "blocking"] 
 /** Fix scope 0 to 3. */
 export const FIX_SCOPE_LABELS = ["wording", "additive", "breaking", "roadmap"] as const;
 
-/**
- * The triage pipelines' default categories (local-server domain/pipelines/
- * claim_triage/configurations/default.py DEFAULT_CATEGORIES): offered when a
- * claim's triage doesn't show which categories its run was configured with.
- */
-export const DEFAULT_CATEGORIES = [
-  "definition",
-  "attribute",
-  "missing_attribute",
-  "overlap",
-  "relationship",
-  "missing_relationship",
-  "other",
-] as const;
-
 export function isValidity(value: unknown): value is Validity {
   return VALIDITIES.includes(value as Validity);
 }
@@ -70,13 +55,13 @@ export function rankedProbabilities(
 }
 
 /**
- * The verdict's category choices: the categories the claim's triage weighed
- * (its run's configured vocabulary), else the default set, plus any other
- * category already in play (the triage's, the splitter's hint, a verdict's).
+ * The verdict's category choices: the categories the claim's triage was
+ * configured with (GET /api/claims/{id}/categories, in their configured
+ * order), plus any other category already in play (the triage's, the
+ * splitter's hint, a verdict's).
  */
-export function categoryOptions(claim: Claim): string[] {
-  const weighed = Object.keys(claim.triage?.category_probabilities ?? {});
-  const options: string[] = weighed.length > 0 ? weighed : [...DEFAULT_CATEGORIES];
+export function categoryOptions(claim: Claim, configured: readonly string[]): string[] {
+  const options = [...configured];
   for (const category of [claim.triage?.category, claim.category_hint, claim.verdict?.category]) {
     if (category && !options.includes(category)) options.push(category);
   }

@@ -9512,6 +9512,52 @@
         }
       }
     },
+    "/api/claims/{claim_id}/categories": {
+      "get": {
+        "tags": [
+          "claims"
+        ],
+        "summary": "Get Claim Categories",
+        "description": "The categories a claim's verdict may take: every category its triage run was\nconfigured with; for a claim no run triaged, those of the run behind the\ntaxonomy's most recently triaged claim; else the default configuration's.",
+        "operationId": "get_claim_categories_api_claims__claim_id__categories_get",
+        "parameters": [
+          {
+            "name": "claim_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Claim Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClaimCategoriesResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Taxonomy or claim not found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/claims/{claim_id}/verdict": {
       "put": {
         "tags": [
@@ -12787,6 +12833,24 @@
         ],
         "title": "ChoiceResponse",
         "description": "One entity a rule can name."
+      },
+      "ClaimCategoriesResponse": {
+        "properties": {
+          "categories": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Categories",
+            "description": "Category -> when it applies, in the configuration's order: the claim's triage run's configuration, else that of the run behind the taxonomy's latest triage, else the default triage configuration"
+          }
+        },
+        "type": "object",
+        "required": [
+          "categories"
+        ],
+        "title": "ClaimCategoriesResponse",
+        "description": "The categories a claim's verdict may take: those its triage was configured with."
       },
       "ClaimInput": {
         "properties": {

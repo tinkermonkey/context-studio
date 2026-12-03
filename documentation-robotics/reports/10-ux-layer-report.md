@@ -16,11 +16,11 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 266   |
-| Intra-Layer Relationships | 504   |
-| Inter-Layer Relationships | 395   |
+| Elements                  | 267   |
+| Intra-Layer Relationships | 506   |
+| Inter-Layer Relationships | 396   |
 | Inbound Relationships     | 84    |
-| Outbound Relationships    | 311   |
+| Outbound Relationships    | 312   |
 
 **Cross-Layer References**:
 
@@ -62,6 +62,7 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-chat-session`                     | `dataconfig`        | 1             |
 | `ux.dataconfig.use-chat-status`                      | `dataconfig`        | 2             |
 | `ux.dataconfig.use-claim`                            | `dataconfig`        | 1             |
+| `ux.dataconfig.use-claim-categories`                 | `dataconfig`        | 2             |
 | `ux.dataconfig.use-claims`                           | `dataconfig`        | 1             |
 | `ux.dataconfig.use-class`                            | `dataconfig`        | 6             |
 | `ux.dataconfig.use-class-attribute-definitions`      | `dataconfig`        | 1             |
@@ -210,7 +211,7 @@ User interface components, screens, and user experience elements.
 | `ux.subview.add-source-panel`                        | `subview`           | 2             |
 | `ux.subview.change-history-list`                     | `subview`           | 2             |
 | `ux.subview.chat-panel`                              | `subview`           | 5             |
-| `ux.subview.claim-inspector`                         | `subview`           | 6             |
+| `ux.subview.claim-inspector`                         | `subview`           | 7             |
 | `ux.subview.connection-refinement-review`            | `subview`           | 1             |
 | `ux.subview.connection-refinement-wizard`            | `subview`           | 7             |
 | `ux.subview.definition-refinement-review`            | `subview`           | 1             |
@@ -249,7 +250,7 @@ User interface components, screens, and user experience elements.
 | `ux.view.batch-detail-view`                          | `view`              | 0             |
 | `ux.view.benchmark-gold-view`                        | `view`              | 1             |
 | `ux.view.cascade-delete-dialog`                      | `view`              | 0             |
-| `ux.view.claims-view`                                | `view`              | 10            |
+| `ux.view.claims-view`                                | `view`              | 11            |
 | `ux.view.class-detail-view`                          | `view`              | 21            |
 | `ux.view.class-drawer`                               | `view`              | 16            |
 | `ux.view.classes-view`                               | `view`              | 7             |
@@ -452,6 +453,7 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-chat-session`                                                       | `api.response.conversation-detail-response`                                  | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-chat-session`                                                       | `api.response.conversation-response`                                         | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-chat-status`                                                        | `api.response.chat-status-response`                                          | `api`        | `maps-to`    | many-to-many | medium   |
+| `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-claim-categories`                                                   | `api.response.claim-categories-response`                                     | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-claim`                                                              | `api.response.claim-response`                                                | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-claims`                                                             | `api.response.claim-response`                                                | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-class-attribute-definitions`                                        | `api.response.attribute-definition-response`                                 | `api`        | `maps-to`    | many-to-many | medium   |
@@ -1422,6 +1424,29 @@ GET /api/claims/\{claim_id\}.
 | ----------- | ----------------------------- | ---------- | --------- |
 | inter-layer | `api.response.claim-response` | `maps-to`  | outbound  |
 | intra-layer | `ux.view.claims-view`         | `binds-to` | inbound   |
+
+### useClaimCategories {#useclaimcategories}
+
+**ID**: `ux.dataconfig.use-claim-categories`
+
+**Type**: `dataconfig`
+
+GET /api/claims/\{claim_id\}/categories.
+
+#### Attributes
+
+| Name   | Value                              |
+| ------ | ---------------------------------- |
+| source | api                                |
+| target | api.operation.get-claim-categories |
+
+#### Relationships
+
+| Type        | Related Element                          | Predicate  | Direction |
+| ----------- | ---------------------------------------- | ---------- | --------- |
+| inter-layer | `api.response.claim-categories-response` | `maps-to`  | outbound  |
+| intra-layer | `ux.subview.claim-inspector`             | `binds-to` | inbound   |
+| intra-layer | `ux.view.claims-view`                    | `binds-to` | inbound   |
 
 ### useClaims {#useclaims}
 
@@ -4954,6 +4979,7 @@ Inspector for one claim: triage answers and verdict form. The verdict form offer
 
 | Type        | Related Element                         | Predicate  | Direction |
 | ----------- | --------------------------------------- | ---------- | --------- |
+| intra-layer | `ux.dataconfig.use-claim-categories`    | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-classes-by-ids`      | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-clear-claim-verdict` | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-properties-by-ids`   | `binds-to` | outbound  |
@@ -5724,6 +5750,7 @@ A taxonomy's claims with triage and verdicts.
 | inter-layer | `navigation.route.claims-route`       | `maps-to`  | inbound   |
 | inter-layer | `product.feature.claims-page`         | `realizes` | outbound  |
 | intra-layer | `ux.dataconfig.use-claim`             | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-claim-categories`  | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-claims`            | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-classes-by-ids`    | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-entities-by-id`    | `binds-to` | outbound  |
@@ -7218,4 +7245,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-03T17:27:41.280Z | Model Version: 0.1.0
+Generated: 2026-12-03T17:48:53.754Z | Model Version: 0.1.0

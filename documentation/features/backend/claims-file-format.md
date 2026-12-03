@@ -113,3 +113,11 @@ default configurations carry a neutral set that suits any taxonomy:
 `definition`, `attribute`, `missing_attribute`, `overlap`, `relationship`,
 `missing_relationship` and `other`. A client with its own vocabulary creates
 a pipeline configuration that lists it.
+
+A person's verdict is gold for the triage, so it is given in the same
+vocabulary. `GET /api/claims/{claim_id}/categories` returns the categories a
+claim's verdict may take: those of the configuration its triage run used; for
+a claim no run triaged (not yet triaged, or triaged by an import), those of the
+run behind the taxonomy's most recently triaged claim; else the default set.
+The claims page's verdict form offers them, with any category the claim
+already carries.
