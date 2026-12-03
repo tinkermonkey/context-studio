@@ -16,11 +16,11 @@ Product features, capabilities, personas, and milestones.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 101   |
-| Intra-Layer Relationships | 146   |
-| Inter-Layer Relationships | 367   |
-| Inbound Relationships     | 279   |
-| Outbound Relationships    | 88    |
+| Elements                  | 102   |
+| Intra-Layer Relationships | 148   |
+| Inter-Layer Relationships | 368   |
+| Inbound Relationships     | 283   |
+| Outbound Relationships    | 85    |
 
 **Cross-Layer References**:
 
@@ -47,6 +47,7 @@ Product features, capabilities, personas, and milestones.
 | `product.feature.extraction-review-bench`                           | `feature`            | 4             |
 | `product.feature.gold-mode`                                         | `feature`            | 5             |
 | `product.feature.graph-view`                                        | `feature`            | 2             |
+| `product.feature.import-claims-file`                                | `feature`            | 2             |
 | `product.feature.inline-suggesters-in-drawers`                      | `feature`            | 2             |
 | `product.feature.installable-desktop-app`                           | `feature`            | 3             |
 | `product.feature.mapping-pages`                                     | `feature`            | 3             |
@@ -68,7 +69,7 @@ Product features, capabilities, personas, and milestones.
 | `product.milestone.chat-with-schema-and-data`                       | `milestone`          | 1             |
 | `product.milestone.clean-developer-tooling`                         | `milestone`          | 0             |
 | `product.milestone.client-round-trip`                               | `milestone`          | 1             |
-| `product.milestone.context-studio-holds-nothing-dr-specific`        | `milestone`          | 1             |
+| `product.milestone.context-studio-holds-nothing-dr-specific`        | `milestone`          | 2             |
 | `product.milestone.context-studios-own-tests-and-tooling-run-clean` | `milestone`          | 2             |
 | `product.milestone.decision-model-groundwork`                       | `milestone`          | 1             |
 | `product.milestone.design-system-and-visualization`                 | `milestone`          | 0             |
@@ -98,7 +99,7 @@ Product features, capabilities, personas, and milestones.
 | `product.persona.ontology-curator`                                  | `persona`            | 32            |
 | `product.softwarecapability.agent-access-over-mcp`                  | `softwarecapability` | 1             |
 | `product.softwarecapability.chat-assistant`                         | `softwarecapability` | 1             |
-| `product.softwarecapability.claims-triage`                          | `softwarecapability` | 1             |
+| `product.softwarecapability.claims-triage`                          | `softwarecapability` | 2             |
 | `product.softwarecapability.client-interchange`                     | `softwarecapability` | 3             |
 | `product.softwarecapability.decision-models`                        | `softwarecapability` | 1             |
 | `product.softwarecapability.desktop-application-packaging`          | `softwarecapability` | 1             |
@@ -235,6 +236,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.get-individual-extraction-candidates`                | `product.feature.runs-page`                                                                  | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-individual-inherited-properties`                 | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-individual-sources`                              | `product.feature.source-citations-on-entity-pages`                                           | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.get-mapping`                                         | `product.feature.mapping-pages`                                                              | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-mcp-connection-details`                          | `product.feature.mcp-integration-settings`                                                   | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-neighbors`                                       | `product.feature.graph-view`                                                                 | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-nlp-health`                                      | `product.feature.system-health-and-background-tasks`                                         | `product`    | `exposes`    | many-to-many | medium   |
@@ -286,6 +288,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.list-import-runs`                                    | `product.feature.owl-skos-and-graph-ml-import-and-export`                                    | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-individuals`                                    | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-mapping-uses`                                   | `product.feature.mapping-pages`                                                              | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.list-mappings`                                       | `product.feature.mapping-pages`                                                              | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-predicates-by-ids`                              | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-property-definitions`                           | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-proposals`                                      | `product.feature.proposal-queue-and-detail`                                                  | `product`    | `exposes`    | many-to-many | medium   |
@@ -315,6 +318,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.send-message`                                        | `product.feature.chat-panel`                                                                 | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.set-approval-policy`                                 | `product.feature.approval-policy`                                                            | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.set-claim-verdict`                                   | `product.feature.claims-page`                                                                | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.split-individual`                                    | `product.feature.proposal-review-page`                                                       | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.submit-claims`                                       | `product.feature.claims-page`                                                                | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.update-attribute-definition`                         | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.update-class`                                        | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
@@ -330,6 +334,7 @@ flowchart TB
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.chat-settings`                      | `product.softwarecapability.chat-assistant`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.chat-tool`                          | `product.softwarecapability.agent-access-over-mcp`                                           | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.claim-repository`                   | `product.softwarecapability.claims-triage`                                                   | `product`    | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`            | `application.applicationservice.claim-service`                      | `product.feature.import-claims-file`                                                         | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.claim-service`                      | `product.softwarecapability.claims-triage`                                                   | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.configuration-store`                | `product.softwarecapability.workspace-administration`                                        | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.decision-models`                    | `product.softwarecapability.decision-models`                                                 | `product`    | `realizes`   | many-to-many | medium   |
@@ -370,14 +375,12 @@ flowchart TB
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.configuration-settings`                            | `motivation.requirement.secrets-stay-in-the-configuration-file`                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.dataset-selector`                                  | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.delivers.motivation.value`                          | `product.feature.export-bundle`                                     | `motivation.value.knowledge-reusability`                                                     | `motivation` | `delivers`   | many-to-many | medium   |
-| `product.feature.satisfies.motivation.requirement`                   | `product.feature.export-bundle`                                     | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.delivers.motivation.value`                          | `product.feature.extraction-pre-review`                             | `motivation.value.reviewer-time-goes-to-judgment-calls`                                      | `motivation` | `delivers`   | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.extraction-pre-review`                             | `motivation.requirement.pre-review-is-adopted-only-by-a-rule-set-in-advance`                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.gold-mode`                                         | `motivation.requirement.proposals-record-their-pipeline-and-version`                         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.installable-desktop-app`                           | `motivation.requirement.desktop-app-bundles-its-own-runtime`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.mcp-integration-settings`                          | `motivation.requirement.mcp-requires-a-bearer-token-on-loopback`                             | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.delivers.motivation.value`                          | `product.feature.owl-skos-and-graph-ml-import-and-export`           | `motivation.value.knowledge-reusability`                                                     | `motivation` | `delivers`   | many-to-many | medium   |
-| `product.feature.satisfies.motivation.requirement`                   | `product.feature.owl-skos-and-graph-ml-import-and-export`           | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.pipeline-run-wizard`                               | `motivation.requirement.one-way-to-select-a-pipeline`                                        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.proposal-queue-and-detail`                         | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.proposal-queue-and-detail`                         | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                      | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -415,7 +418,6 @@ flowchart TB
 | `product.softwarecapability.supports.motivation.goal`                | `product.softwarecapability.chat-assistant`                         | `motivation.goal.agents-ground-on-the-curated-model`                                         | `motivation` | `supports`   | many-to-many | medium   |
 | `product.softwarecapability.supports.motivation.goal`                | `product.softwarecapability.claims-triage`                          | `motivation.goal.ontology-workbench-for-client-projects`                                     | `motivation` | `supports`   | many-to-many | medium   |
 | `product.softwarecapability.satisfies.motivation.requirement`        | `product.softwarecapability.client-interchange`                     | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client`    | `motivation` | `satisfies`  | many-to-many | medium   |
-| `product.softwarecapability.satisfies.motivation.requirement`        | `product.softwarecapability.client-interchange`                     | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.softwarecapability.supports.motivation.goal`                | `product.softwarecapability.client-interchange`                     | `motivation.goal.ontology-workbench-for-client-projects`                                     | `motivation` | `supports`   | many-to-many | medium   |
 | `product.softwarecapability.supports.motivation.goal`                | `product.softwarecapability.decision-models`                        | `motivation.goal.trustworthy-extraction-into-datasets`                                       | `motivation` | `supports`   | many-to-many | medium   |
 | `product.softwarecapability.supports.motivation.goal`                | `product.softwarecapability.desktop-application-packaging`          | `motivation.goal.packaged-desktop-application`                                               | `motivation` | `supports`   | many-to-many | medium   |
@@ -812,16 +814,15 @@ JSON snapshot of a taxonomy, optionally with a dataset or schema only, from the 
 
 #### Relationships
 
-| Type        | Related Element                                                           | Predicate   | Direction |
-| ----------- | ------------------------------------------------------------------------- | ----------- | --------- |
-| inter-layer | `api.operation.export-bundle`                                             | `exposes`   | inbound   |
-| inter-layer | `api.operation.export-mapping-sssom`                                      | `exposes`   | inbound   |
-| inter-layer | `application.applicationservice.bundle-export-service`                    | `realizes`  | inbound   |
-| inter-layer | `motivation.value.knowledge-reusability`                                  | `delivers`  | outbound  |
-| inter-layer | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics` | `satisfies` | outbound  |
-| inter-layer | `ux.view.taxonomy-detail-view`                                            | `realizes`  | inbound   |
-| intra-layer | `product.softwarecapability.client-interchange`                           | `realizes`  | outbound  |
-| intra-layer | `product.persona.client-maintainer`                                       | `serves`    | outbound  |
+| Type        | Related Element                                        | Predicate  | Direction |
+| ----------- | ------------------------------------------------------ | ---------- | --------- |
+| inter-layer | `api.operation.export-bundle`                          | `exposes`  | inbound   |
+| inter-layer | `api.operation.export-mapping-sssom`                   | `exposes`  | inbound   |
+| inter-layer | `application.applicationservice.bundle-export-service` | `realizes` | inbound   |
+| inter-layer | `motivation.value.knowledge-reusability`               | `delivers` | outbound  |
+| inter-layer | `ux.view.taxonomy-detail-view`                         | `realizes` | inbound   |
+| intra-layer | `product.softwarecapability.client-interchange`        | `realizes` | outbound  |
+| intra-layer | `product.persona.client-maintainer`                    | `serves`   | outbound  |
 
 ### Extraction Pre-Review {#extraction-pre-review}
 
@@ -944,6 +945,29 @@ Paste-text tuning bench with an example library and recognition preview; applies
 | intra-layer | `product.softwarecapability.graph-exploration` | `realizes` | outbound  |
 | intra-layer | `product.persona.ontology-curator`             | `serves`   | outbound  |
 
+### Import Claims File {#import-claims-file}
+
+**ID**: `product.feature.import-claims-file`
+
+**Type**: `feature`
+
+Import a client's review claims from a context-studio-claims JSONL file (scripts/import_claims.py), with no client-specific code in Context Studio.
+
+#### Attributes
+
+| Name     | Value      |
+| -------- | ---------- |
+| priority | high       |
+| status   | developing |
+
+#### Relationships
+
+| Type        | Related Element                                              | Predicate       | Direction |
+| ----------- | ------------------------------------------------------------ | --------------- | --------- |
+| inter-layer | `application.applicationservice.claim-service`               | `realizes`      | inbound   |
+| intra-layer | `product.softwarecapability.claims-triage`                   | `realizes`      | outbound  |
+| intra-layer | `product.milestone.context-studio-holds-nothing-dr-specific` | `scheduled-for` | outbound  |
+
 ### Inline Suggesters in Drawers {#inline-suggesters-in-drawers}
 
 **ID**: `product.feature.inline-suggesters-in-drawers`
@@ -1014,7 +1038,9 @@ A read-only page for a mapping between taxonomies (rules by kind, in order, as s
 
 | Type        | Related Element                                        | Predicate       | Direction |
 | ----------- | ------------------------------------------------------ | --------------- | --------- |
+| inter-layer | `api.operation.get-mapping`                            | `exposes`       | inbound   |
 | inter-layer | `api.operation.list-mapping-uses`                      | `exposes`       | inbound   |
+| inter-layer | `api.operation.list-mappings`                          | `exposes`       | inbound   |
 | inter-layer | `testing.testcoveragetarget.mapping-pages`             | `covers`        | inbound   |
 | inter-layer | `ux.view.class-detail-view`                            | `realizes`      | inbound   |
 | inter-layer | `ux.view.mapping-detail-view`                          | `realizes`      | inbound   |
@@ -1069,18 +1095,17 @@ Import and export a taxonomy as OWL, SKOS or GraphML, with import runs and their
 
 #### Relationships
 
-| Type        | Related Element                                                           | Predicate   | Direction |
-| ----------- | ------------------------------------------------------------------------- | ----------- | --------- |
-| inter-layer | `api.operation.export-ontology`                                           | `exposes`   | inbound   |
-| inter-layer | `api.operation.get-import-run`                                            | `exposes`   | inbound   |
-| inter-layer | `api.operation.get-run-change-events`                                     | `exposes`   | inbound   |
-| inter-layer | `api.operation.import-ontology`                                           | `exposes`   | inbound   |
-| inter-layer | `api.operation.list-import-runs`                                          | `exposes`   | inbound   |
-| inter-layer | `application.applicationservice.import-run-service`                       | `realizes`  | inbound   |
-| inter-layer | `motivation.value.knowledge-reusability`                                  | `delivers`  | outbound  |
-| inter-layer | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics` | `satisfies` | outbound  |
-| intra-layer | `product.softwarecapability.client-interchange`                           | `realizes`  | outbound  |
-| intra-layer | `product.persona.client-maintainer`                                       | `serves`    | outbound  |
+| Type        | Related Element                                     | Predicate  | Direction |
+| ----------- | --------------------------------------------------- | ---------- | --------- |
+| inter-layer | `api.operation.export-ontology`                     | `exposes`  | inbound   |
+| inter-layer | `api.operation.get-import-run`                      | `exposes`  | inbound   |
+| inter-layer | `api.operation.get-run-change-events`               | `exposes`  | inbound   |
+| inter-layer | `api.operation.import-ontology`                     | `exposes`  | inbound   |
+| inter-layer | `api.operation.list-import-runs`                    | `exposes`  | inbound   |
+| inter-layer | `application.applicationservice.import-run-service` | `realizes` | inbound   |
+| inter-layer | `motivation.value.knowledge-reusability`            | `delivers` | outbound  |
+| intra-layer | `product.softwarecapability.client-interchange`     | `realizes` | outbound  |
+| intra-layer | `product.persona.client-maintainer`                 | `serves`   | outbound  |
 
 ### Pending Changes on Entity Pages {#pending-changes-on-entity-pages}
 
@@ -1206,6 +1231,7 @@ Proposal list with the needs-decision banner, status filters (reversed included)
 | ----------- | ----------------------------------------------------------------------------------- | --------------- | --------- |
 | inter-layer | `api.operation.add-proposal-operations`                                             | `exposes`       | inbound   |
 | inter-layer | `api.operation.get-source-text`                                                     | `exposes`       | inbound   |
+| inter-layer | `api.operation.split-individual`                                                    | `exposes`       | inbound   |
 | inter-layer | `motivation.value.reviewer-time-goes-to-judgment-calls`                             | `delivers`      | outbound  |
 | inter-layer | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale` | `satisfies`     | outbound  |
 | inter-layer | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks`        | `satisfies`     | outbound  |
@@ -1679,9 +1705,10 @@ Context Studio offers only standard, stable interfaces and data models for excha
 
 #### Relationships
 
-| Type        | Related Element                              | Predicate  | Direction |
-| ----------- | -------------------------------------------- | ---------- | --------- |
-| intra-layer | `product.milestone.notarized-public-release` | `precedes` | outbound  |
+| Type        | Related Element                              | Predicate       | Direction |
+| ----------- | -------------------------------------------- | --------------- | --------- |
+| intra-layer | `product.feature.import-claims-file`         | `scheduled-for` | inbound   |
+| intra-layer | `product.milestone.notarized-public-release` | `precedes`      | outbound  |
 
 ### Context Studio's own tests and tooling run clean {#context-studio-s-own-tests-and-tooling-run-clean}
 
@@ -2468,6 +2495,7 @@ Notes to atomic claims, decision-model triage and reviewer verdicts.
 | inter-layer | `application.applicationservice.claim-service`           | `realizes` | inbound   |
 | inter-layer | `motivation.goal.ontology-workbench-for-client-projects` | `supports` | outbound  |
 | intra-layer | `product.feature.claims-page`                            | `realizes` | inbound   |
+| intra-layer | `product.feature.import-claims-file`                     | `realizes` | inbound   |
 
 ### Client Interchange {#client-interchange}
 
@@ -2491,7 +2519,6 @@ Bundle import and export, DR reflection plans, drift checks, decisions, spec cha
 | inter-layer | `application.applicationservice.import-run-service`                                       | `realizes`  | inbound   |
 | inter-layer | `application.applicationservice.sssom-export-service`                                     | `realizes`  | inbound   |
 | inter-layer | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client` | `satisfies` | outbound  |
-| inter-layer | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                 | `satisfies` | outbound  |
 | inter-layer | `motivation.goal.ontology-workbench-for-client-projects`                                  | `supports`  | outbound  |
 | intra-layer | `product.feature.check-drift`                                                             | `realizes`  | inbound   |
 | intra-layer | `product.feature.export-bundle`                                                           | `realizes`  | inbound   |
@@ -3321,4 +3348,4 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 ---
 
-Generated: 2026-12-03T15:08:16.583Z | Model Version: 0.1.0
+Generated: 2026-12-03T14:55:47.014Z | Model Version: 0.1.0

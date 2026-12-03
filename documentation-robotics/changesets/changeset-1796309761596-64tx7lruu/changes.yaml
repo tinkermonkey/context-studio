@@ -1,0 +1,103 @@
+- type: update
+  elementId: security.threat.lan-exposure-via-the-vite-dev-server
+  layerName: security
+  before:
+    id: 27eab9a2-e886-4205-8dc9-ad793fe8fcf0
+    path: security.threat.lan-exposure-via-the-vite-dev-server
+    spec_node_id: security.threat
+    type: threat
+    layer_id: security
+    name: LAN Exposure via the Vite Dev Server
+    description: "Mitigated (#1655). The dev server used to listen on all interfaces (server.host: true) and proxy /api, so another machine on the network could read and change the workspace. It now binds to loopback only; LAN access would need an explicit edit of vite.config.ts or a --host flag."
+    attributes: &a1
+      threatens: api
+      likelihood: moderate
+      impact: high
+      criticality: high
+      description: Dev server exposes the API and MCP token to the LAN (#1655)
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: README.md
+    accepted_gaps:
+      - direction: incoming
+        predicate: mitigates
+        other_spec_node_id: security.countermeasure
+        reason: "Unmitigated today; the fix is tracked as requirement dev-server-not-reachable-from-the-lan and GitHub issue #1655. Add the countermeasure when that lands."
+        decided_by: agent
+        decided_at: 2026-11-19T16:36:27.928Z
+        changeset: changeset-1795099306929-dmd727eav
+    metadata: &a3
+      created_at: 2026-11-19T16:18:36.733Z
+      updated_at: 2026-11-19T16:18:36.733Z
+      version: 1
+  after:
+    id: 27eab9a2-e886-4205-8dc9-ad793fe8fcf0
+    path: security.threat.lan-exposure-via-the-vite-dev-server
+    spec_node_id: security.threat
+    type: threat
+    layer_id: security
+    name: LAN Exposure via the Vite Dev Server
+    description: "Mitigated (#1655). The dev server used to listen on all interfaces (server.host: true) and proxy /api, so another machine on the network could read and change the workspace. It now binds to loopback only; LAN access would need an explicit edit of vite.config.ts or a --host flag."
+    attributes: *a1
+    source_reference: *a2
+    accepted_gaps: []
+    metadata: *a3
+  timestamp: 2026-12-03T14:56:06.424Z
+  sequenceNumber: 0
+- type: update
+  elementId: security.threat.server-side-request-forgery-via-url-sources
+  layerName: security
+  before:
+    id: 8e630d6a-17a8-44a7-acc4-f35291bccb71
+    path: security.threat.server-side-request-forgery-via-url-sources
+    spec_node_id: security.threat
+    type: threat
+    layer_id: security
+    name: Server-Side Request Forgery via URL Sources
+    description: Mitigated (#1656). Adding a URL source used to fetch any http(s) URL and follow redirects with no address check, so the server could be made to reach loopback, private and link-local services. The fetcher now vets the resolved address at connect time and on every redirect hop; sources.allow_private_urls is the explicit opt-out.
+    attributes: &a4
+      threatens: api
+      likelihood: low
+      impact: moderate
+      criticality: medium
+      description: URL sources can reach private addresses (#1656)
+    source_reference: &a5
+      provenance: manual
+      locations:
+        - file: local-server/adapters/sources/fetcher.py
+    accepted_gaps:
+      - direction: incoming
+        predicate: mitigates
+        other_spec_node_id: security.countermeasure
+        reason: "Unmitigated today (check_url checks the scheme only); the fix is tracked as requirement url-sources-refuse-private-network-addresses and GitHub issue #1656."
+        decided_by: agent
+        decided_at: 2026-11-19T16:36:30.945Z
+        changeset: changeset-1795099306929-dmd727eav
+      - &a6
+        direction: outgoing
+        predicate: influence
+        other_spec_node_id: security.dataclassification
+        reason: SSRF reaches services on the private network, not a workspace data classification; its impact is on whatever internal service answers.
+        decided_by: agent
+        decided_at: 2026-11-19T16:36:34.016Z
+        changeset: changeset-1795099306929-dmd727eav
+    metadata: &a7
+      created_at: 2026-11-19T16:18:36.733Z
+      updated_at: 2026-11-19T16:18:36.733Z
+      version: 1
+  after:
+    id: 8e630d6a-17a8-44a7-acc4-f35291bccb71
+    path: security.threat.server-side-request-forgery-via-url-sources
+    spec_node_id: security.threat
+    type: threat
+    layer_id: security
+    name: Server-Side Request Forgery via URL Sources
+    description: Mitigated (#1656). Adding a URL source used to fetch any http(s) URL and follow redirects with no address check, so the server could be made to reach loopback, private and link-local services. The fetcher now vets the resolved address at connect time and on every redirect hop; sources.allow_private_urls is the explicit opt-out.
+    attributes: *a4
+    source_reference: *a5
+    accepted_gaps:
+      - *a6
+    metadata: *a7
+  timestamp: 2026-12-03T14:56:06.739Z
+  sequenceNumber: 1

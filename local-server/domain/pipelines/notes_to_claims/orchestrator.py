@@ -37,13 +37,14 @@ from domain.pipelines.orchestration.base import (
 from domain.pipelines.ports import LLMProvider, LLMResponse, PipelineRunStatusWriter
 from domain.pipelines.refinement.neighborhood import SchemaNeighborhoodTraversal
 from domain.pipelines.requested_via import ensure_may_propose_to
+from domain.versioning.claim_refs import EntityRefResolver
 from domain.versioning.claims import Claim, ClaimFilter, ClaimService
 from domain.versioning.exceptions import ChangeProposalNotFoundError
 from domain.versioning.gold import DecisionFilter
 from domain.versioning.proposal_service import ProposalService
 
 from .configurations.default import get_default_config
-from .context import EntityRefResolver, NoteContextRenderer
+from .context import NoteContextRenderer
 from .notes import Note, client_notes, decision_notes, proposal_notes
 from .prompt import parse_split, system_prompt, user_prompt
 

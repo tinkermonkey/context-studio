@@ -18,9 +18,9 @@ Test strategies, test cases, test data, and test coverage.
 | ------------------------- | ----- |
 | Elements                  | 62    |
 | Intra-Layer Relationships | 53    |
-| Inter-Layer Relationships | 118   |
+| Inter-Layer Relationships | 121   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 118   |
+| Outbound Relationships    | 121   |
 
 **Cross-Layer References**:
 
@@ -183,13 +183,16 @@ flowchart TB
 | `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.anchored-text-edits`                                                   | `ux.subview.review-inspector`                                                | `ux`          | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.chat-and-mcp-integration-tests`                                        | `application.applicationcomponent.mcp-server`                                | `application` | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.chat-and-mcp-integration-tests`                                        | `application.applicationservice.chat-service`                                | `application` | `covers`    | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.domain-unit-tests`                                                     | `application.applicationcomponent.claims-file-importer`                      | `application` | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.domain-unit-tests`                                                     | `application.applicationcomponent.sqlite-ontology-repository`                | `application` | `covers`    | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationfunction`  | `testing.testcoveragetarget.domain-unit-tests`                                                     | `application.applicationfunction.claim-ref-resolution`                       | `application` | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.domain-unit-tests`                                                     | `application.applicationservice.ontology-service`                            | `application` | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.domain-unit-tests`                                                     | `application.applicationservice.proposal-service`                            | `application` | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.business.businessprocess`         | `testing.testcoveragetarget.domain-unit-tests`                                                     | `business.businessprocess.adjudicate-a-proposal`                             | `business`    | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.data-store.collection`            | `testing.testcoveragetarget.e2e-test-suite`                                                        | `data-store.collection.ontology-entities`                                    | `data-store`  | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.extraction-pipeline`                                                   | `ux.view.pipelines-view`                                                     | `ux`          | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.graph-analysis`                                                        | `ux.view.graph-view`                                                         | `ux`          | `covers`    | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.interchange-integration-tests`                                         | `application.applicationcomponent.claims-file-importer`                      | `application` | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.interchange-integration-tests`                                         | `application.applicationcomponent.skos-interchange-adapter`                  | `application` | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.interchange-integration-tests`                                         | `application.applicationcomponent.sqlite-interchange-repository`             | `application` | `covers`    | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.interchange-integration-tests`                                         | `application.applicationservice.bundle-import-service`                       | `application` | `covers`    | many-to-many | medium   |
@@ -1080,7 +1083,9 @@ Pure unit suites for the domain contexts (ontology, graph, extraction, pipelines
 
 | Type        | Related Element                                                        | Predicate  | Direction |
 | ----------- | ---------------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationcomponent.claims-file-importer`                | `covers`   | outbound  |
 | inter-layer | `application.applicationcomponent.sqlite-ontology-repository`          | `covers`   | outbound  |
+| inter-layer | `application.applicationfunction.claim-ref-resolution`                 | `covers`   | outbound  |
 | inter-layer | `application.applicationservice.ontology-service`                      | `covers`   | outbound  |
 | inter-layer | `application.applicationservice.proposal-service`                      | `covers`   | outbound  |
 | inter-layer | `business.businessprocess.adjudicate-a-proposal`                       | `covers`   | outbound  |
@@ -1178,6 +1183,7 @@ Integration test suite for SKOS/OWL/GraphML round-trip serialization, import run
 
 | Type        | Related Element                                                        | Predicate  | Direction |
 | ----------- | ---------------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationcomponent.claims-file-importer`                | `covers`   | outbound  |
 | inter-layer | `application.applicationcomponent.skos-interchange-adapter`            | `covers`   | outbound  |
 | inter-layer | `application.applicationcomponent.sqlite-interchange-repository`       | `covers`   | outbound  |
 | inter-layer | `application.applicationservice.bundle-import-service`                 | `covers`   | outbound  |
@@ -1719,4 +1725,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-02T10:55:28.783Z | Model Version: 0.1.0
+Generated: 2026-12-03T14:55:44.458Z | Model Version: 0.1.0

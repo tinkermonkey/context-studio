@@ -4,12 +4,12 @@
 
 | Metric              | Value                    |
 | ------------------- | ------------------------ |
-| Total Elements      | 1514                     |
-| Total Relationships | 3329                     |
+| Total Elements      | 1525                     |
+| Total Relationships | 3336                     |
 | Populated Layers    | 13                       |
-| Last Updated        | 2026-12-03T15:08:16.580Z |
-| CLI Version         | 0.9.0                    |
-| Spec Version        | 0.16.0                   |
+| Last Updated        | 2026-12-03T14:55:47.011Z |
+| CLI Version         | 0.11.0                   |
+| Spec Version        | 0.17.0                   |
 
 ## Project Summary
 
@@ -57,14 +57,14 @@ Each layer is independently managed but interconnected, allowing elements in hig
 
 | Layer       | Elements | Report                                                                     |
 | ----------- | -------- | -------------------------------------------------------------------------- |
-| Motivation  | 86       | [01-motivation-layer-report.md](./reports/01-motivation-layer-report.md)   |
-| Business    | 37       | [02-business-layer-report.md](./reports/02-business-layer-report.md)       |
-| Product     | 101      | [03-product-layer-report.md](./reports/03-product-layer-report.md)         |
+| Motivation  | 85       | [01-motivation-layer-report.md](./reports/01-motivation-layer-report.md)   |
+| Business    | 38       | [02-business-layer-report.md](./reports/02-business-layer-report.md)       |
+| Product     | 102      | [03-product-layer-report.md](./reports/03-product-layer-report.md)         |
 | Security    | 32       | [04-security-layer-report.md](./reports/04-security-layer-report.md)       |
-| Application | 208      | [05-application-layer-report.md](./reports/05-application-layer-report.md) |
+| Application | 210      | [05-application-layer-report.md](./reports/05-application-layer-report.md) |
 | Technology  | 59       | [06-technology-layer-report.md](./reports/06-technology-layer-report.md)   |
-| API         | 493      | [07-api-layer-report.md](./reports/07-api-layer-report.md)                 |
-| Data Model  | 57       | [08-data-model-layer-report.md](./reports/08-data-model-layer-report.md)   |
+| API         | 499      | [07-api-layer-report.md](./reports/07-api-layer-report.md)                 |
+| Data Model  | 59       | [08-data-model-layer-report.md](./reports/08-data-model-layer-report.md)   |
 | Data Store  | 63       | [09-data-store-layer-report.md](./reports/09-data-store-layer-report.md)   |
 | UX          | 261      | [10-ux-layer-report.md](./reports/10-ux-layer-report.md)                   |
 | Navigation  | 38       | [11-navigation-layer-report.md](./reports/11-navigation-layer-report.md)   |
@@ -73,4 +73,4 @@ Each layer is independently managed but interconnected, allowing elements in hig
 
 ---
 
-Generated: 2026-12-03T15:08:16.583Z | Model Version: 0.1.0
+Generated: 2026-12-03T14:55:47.014Z | Model Version: 0.1.0
