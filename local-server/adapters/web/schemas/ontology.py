@@ -647,7 +647,9 @@ class PredicateResponse(BaseModel):
     transitive: bool = Field(
         default=False, description="a -> b and b -> c give a -> c (owl:TransitiveProperty)"
     )
-    symmetric: bool = Field(default=False, description="a -> b gives b -> a (owl:SymmetricProperty)")
+    symmetric: bool = Field(
+        default=False, description="a -> b gives b -> a (owl:SymmetricProperty)"
+    )
     reflexive: bool = Field(
         default=False, description="Every element relates to itself (owl:ReflexiveProperty)"
     )

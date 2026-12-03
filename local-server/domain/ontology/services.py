@@ -2358,9 +2358,7 @@ class OntologyService:
             predicate.description = description or None
         if inverse is not None:
             predicate.inverse = validate_predicate_identifier(inverse) if inverse.strip() else None
-        flags = dict(
-            zip(PREDICATE_CHARACTERISTICS, (transitive, symmetric, reflexive, functional))
-        )
+        flags = dict(zip(PREDICATE_CHARACTERISTICS, (transitive, symmetric, reflexive, functional)))
         for name, value in flags.items():
             if value is not None:
                 setattr(predicate, name, bool(value))

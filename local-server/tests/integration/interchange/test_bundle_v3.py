@@ -50,9 +50,7 @@ def test_v3_lists_every_predicates_inverse_and_characteristics(importer, repo):
         ] * 4
 
 
-def test_characteristics_round_trip_through_export_and_import(
-    importer, repo, session_factory
-):
+def test_characteristics_round_trip_through_export_and_import(importer, repo, session_factory):
     load_bundle(importer, _characterised(_house_v3(importer, repo)))
 
     exported = _assert_round_trip_writes_nothing(
@@ -111,9 +109,7 @@ def test_a_v2_bundle_leaves_them_as_they_are(importer, repo):
     assert (part_of.inverse, part_of.transitive) == ("has_part", True)
 
 
-@pytest.mark.parametrize(
-    "change", [{"inverse": "Has Part"}, {"inverse": 3}, {"transitive": "yes"}]
-)
+@pytest.mark.parametrize("change", [{"inverse": "Has Part"}, {"inverse": 3}, {"transitive": "yes"}])
 def test_a_bad_value_refuses_the_bundle(importer, repo, change):
     exported = _house_v3(importer, repo)
     by_key(exported["predicates"], "identifier", "part_of").update(change)
@@ -132,7 +128,8 @@ def test_they_appear_in_the_owl_export(importer, repo):
 
     graph = Graph().parse(data=exported, format="turtle")
     part_of_types = [
-        p for p in repo.list_property_definitions(taxonomy_id=taxonomy_id, limit=None)
+        p
+        for p in repo.list_property_definitions(taxonomy_id=taxonomy_id, limit=None)
         if p.canonical_predicate == "part_of"
     ]
     assert part_of_types
