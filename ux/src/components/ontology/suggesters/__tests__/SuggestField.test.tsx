@@ -29,7 +29,9 @@ describe("SuggestField", () => {
       },
     ] as never);
 
-    renderWithProviders(<SuggestField entityId="cls-1" value="" onChange={vi.fn()} />);
+    renderWithProviders(
+      <SuggestField entityId="cls-1" value="" onChange={vi.fn()} />,
+    );
     await userEvent.click(screen.getByRole("button", { name: /Suggest/ }));
 
     const proposals = await screen.findByTestId("suggest-field-proposals");
@@ -53,7 +55,9 @@ describe("SuggestField", () => {
     } as never);
     const getCandidates = vi.spyOn(pipelineService, "getCandidates");
 
-    renderWithProviders(<SuggestField entityId="cls-1" value="" onChange={vi.fn()} />);
+    renderWithProviders(
+      <SuggestField entityId="cls-1" value="" onChange={vi.fn()} />,
+    );
     await userEvent.click(screen.getByRole("button", { name: /Suggest/ }));
 
     expect(await screen.findByTestId("suggest-field-error")).toHaveTextContent("provider error");
