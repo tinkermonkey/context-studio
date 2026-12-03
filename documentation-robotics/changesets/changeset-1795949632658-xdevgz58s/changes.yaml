@@ -321,7 +321,7 @@
     type: applicationservice
     layer_id: application
     name: Advocate Service
-    description: "domain/advocacy/: AdvocateService creates, updates and retires advocates (each edit bumps its version and digest, and each version of the persona is kept) and sets a taxonomy's panel; OpinionService (opinions.py) records opinions and reads a proposal's or an operation's opinions, each with why it is stale against the proposal's operations and the advocate's current version."
+    description: "domain/advocacy/: AdvocateService creates, updates and retires advocates (each edit bumps its version and digest, and each version of the persona is kept), sets a taxonomy's panel, and says which advocates a review asks (advocates_to_ask: those named, or the panel; refused when there is nobody to ask, shared by the REST route and the advocate_review pipeline); OpinionService (opinions.py) records opinions and reads a proposal's or an operation's opinions, each with why it is stale against the proposal's operations and the advocate's current version."
     attributes:
       serviceType: synchronous
     metadata:
@@ -335,7 +335,7 @@
           symbol: AdvocateService
         - file: local-server/domain/advocacy/opinions.py
           symbol: OpinionService
-  timestamp: 2026-12-03T19:22:04.863Z
+  timestamp: 2026-12-03T22:10:59.161Z
   sequenceNumber: 15
 - type: add
   elementId: application.applicationcomponent.advocate-chat-tools

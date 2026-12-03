@@ -10162,8 +10162,11 @@ export interface components {
      * @description A taxonomy's whole panel: an empty list clears it, an id given twice is seated once.
      */
     PanelRequest: {
-      /** Advocate Ids */
-      advocate_ids?: string[];
+      /**
+       * Advocate Ids
+       * @description The whole panel; [] clears it
+       */
+      advocate_ids: string[];
     };
     /**
      * PanelResponse

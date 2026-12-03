@@ -499,7 +499,7 @@ def test_an_opinion_that_cannot_be_saved_keeps_the_others_and_the_tokens(world):
         ({"proposal_id": "nope"}, "No proposal nope"),
         ({"seqs": [7]}, "has no operation 7"),
         ({"seqs": "1"}, "seqs must be a list"),
-        ({"advocate_ids": ["nobody"]}, "No advocate nobody"),
+        ({"advocate_ids": ["nobody"]}, "Advocate nobody not found"),
         ({"taxonomy_id": "other"}, "about another taxonomy"),
     ],
 )

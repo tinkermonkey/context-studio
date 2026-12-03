@@ -89,7 +89,7 @@ class AdvocateListResponse(BaseModel):
 class PanelRequest(BaseModel):
     """A taxonomy's whole panel: an empty list clears it, an id given twice is seated once."""
 
-    advocate_ids: list[str] = Field(default_factory=list)
+    advocate_ids: list[str] = Field(..., description="The whole panel; [] clears it")
 
 
 class PanelResponse(BaseModel):

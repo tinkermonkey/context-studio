@@ -161,6 +161,7 @@ def test_set_and_read_a_panel(client, world):
 def test_a_panel_refuses_unknown_and_retired_advocates_and_unknown_taxonomies(client, world):
     path = f"/api/taxonomies/{world.taxonomy.id}/advocates"
     assert client.put(path, json={"advocate_ids": ["nope"]}).status_code == 422
+    assert client.put(path, json={}).status_code == 422  # the whole panel, not a patch
     client.delete(f"/api/advocates/{world.ontologist.id}")
     assert client.put(path, json={"advocate_ids": [world.ontologist.id]}).status_code == 409
     assert client.get("/api/taxonomies/nope/advocates").status_code == 404

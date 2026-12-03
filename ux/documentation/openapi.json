@@ -20478,10 +20478,14 @@
               "type": "string"
             },
             "type": "array",
-            "title": "Advocate Ids"
+            "title": "Advocate Ids",
+            "description": "The whole panel; [] clears it"
           }
         },
         "type": "object",
+        "required": [
+          "advocate_ids"
+        ],
         "title": "PanelRequest",
         "description": "A taxonomy's whole panel: an empty list clears it, an id given twice is seated once."
       },

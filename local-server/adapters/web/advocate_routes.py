@@ -39,6 +39,7 @@ from adapters.web.schemas.advocates import (
 )
 from adapters.web.schemas.pipelines import PipelineRunResponse
 from domain.advocacy.exceptions import (
+    AdvocacyError,
     AdvocateEditConflictError,
     AdvocateNotFoundError,
     AdvocateRetiredError,
@@ -247,22 +248,16 @@ def _check_who_is_asked(
     advocate_ids: Optional[list[str]],
 ) -> None:
     """
-    Refuse a run that could only fail before anything is spent: no such
-    proposal (404), or nobody to ask (422). The run checks the rest.
+    Refuse a run that could only fail before anything is stored: no such
+    proposal (404), or nobody to ask (422: the run would refuse the same).
+    The run checks the rest.
     """
     proposal = proposals.get(proposal_id)
-    if advocate_ids is None:
-        if not advocates.get_panel(proposal.taxonomy_id):
-            raise ValueError(
-                "The taxonomy's panel has no advocates; seat some, or name advocate_ids"
-            )
-        return
-    for advocate_id in dict.fromkeys(advocate_ids):
-        advocate = advocates.get(advocate_id)
-        if advocate is None:
-            raise ValueError(f"No advocate {advocate_id}")
-        if advocate.retired:
-            raise ValueError(f"Advocate {advocate.name} is retired")
+    try:
+        advocates.advocates_to_ask(proposal.taxonomy_id, advocate_ids)
+    except AdvocacyError as exc:
+        # Advocates named in the body or the panel, not the resource the path names
+        raise ValueError(str(exc)) from exc
 
 
 @router.post(
