@@ -1,0 +1,317 @@
+- type: add
+  elementId: product.feature.suggested-mapping-rule-fixes
+  layerName: product
+  after:
+    id: 9ff50530-4c5c-46fb-b296-d545023c6cf5
+    path: product.feature.suggested-mapping-rule-fixes
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Suggested Mapping-Rule Fixes
+    description: "When a proposed change would orphan a mapping rule, the proposal shows, for each rule nothing in it fixes yet, ready fixes: retarget the rule to the replacement the delete names, narrow its guard, drop the parts that name the entity, edit the mapping's settings, or delete the rule. A person or an agent adds one to the proposal (amend) and the change goes through; a rule of another taxonomy's mapping is fixed by proposing the operation there."
+    attributes:
+      priority: high
+      status: delivered
+      size: m
+    metadata:
+      created_at: 2026-12-03T14:59:35.907Z
+      updated_at: 2026-12-03T14:59:35.907Z
+      version: 1
+    accepted_gaps:
+      - direction: incoming
+        predicate: realizes
+        other_spec_node_id: ux.view
+        reason: "#1871 delivers the fixes on the proposal read and the MCP proposal tools only; showing them on the review page is later work in the same milestone."
+        decided_by: agent
+        decided_at: 2026-12-03T15:00:02.865Z
+        changeset: changeset-1796309960915-fijbhv6ft
+  timestamp: 2026-12-03T15:00:02.869Z
+  sequenceNumber: 0
+- type: add
+  elementId: application.applicationfunction.mapping-rule-fix-suggestions
+  layerName: application
+  after:
+    id: ed9b8482-c67f-4bde-a722-d96d9c75eb5e
+    path: application.applicationfunction.mapping-rule-fix-suggestions
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Mapping Rule Fix Suggestions
+    description: "suggest_fixes (domain/mapping/fixes.py, pure): for one mapping use (a rule or a mapping's settings naming what a change removes), the edits that would stop it naming it, as whole mapping_rule or mapping operations, the ones that keep most of the rule first: retarget_rule (the delete names a successor), narrow_guard (only allowed values go), drop_parts (an optional guard, setter or list id goes), edit_settings, delete_rule (always). Each fix is checked with check_params / check_settings and must name nothing the change removes (a deleted class's attributes included). ProposalService.mapping_uses attaches them to each unfixed MappingUse with the seq each takes: the highest free seq ahead of the change (after the create of a successor it names), else the next after the proposal's last; a rule of another taxonomy gets no seq and no $ref successor."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/mapping/fixes.py
+          symbol: suggest_fixes
+    metadata:
+      created_at: 2026-12-03T14:59:35.907Z
+      updated_at: 2026-12-03T14:59:35.907Z
+      version: 1
+  timestamp: 2026-12-03T14:59:35.928Z
+  sequenceNumber: 1
+- type: add
+  elementId: testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through
+  layerName: testing
+  after:
+    id: 5c47c8c9-1ae7-4098-a6c4-2264e57b4ca6
+    path: testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Suggested fix lets an orphaning change through
+    description: "Over REST: a proposal deletes a class a mapping rule names, with a replacement; the proposal read lists a retarget fix; adding it as is through /amend lets the delete apply and the rule ends up naming the new class. Also: a suggested fix lets an allowed-value removal through; another taxonomy's fixes are proposed there first; get_proposal returns the same fixes."
+    attributes:
+      status: automated
+      implementationFormat: automated
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/tests/integration/routes/test_mapping_check_routes.py
+          symbol: test_a_suggested_retarget_added_as_is_lets_the_delete_through
+    metadata:
+      created_at: 2026-12-03T14:59:35.908Z
+      updated_at: 2026-12-03T14:59:35.908Z
+      version: 1
+  timestamp: 2026-12-03T14:59:35.928Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: product.feature.suggested-mapping-rule-fixes::scheduled-for::product.milestone.mapping-fixes-are-guided-not-just-blocked
+  layerName: product
+  after:
+    source: product.feature.suggested-mapping-rule-fixes
+    target: product.milestone.mapping-fixes-are-guided-not-just-blocked
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T14:59:35.928Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: product.feature.suggested-mapping-rule-fixes::realizes::product.softwarecapability.proposal-review-and-apply
+  layerName: product
+  after:
+    source: product.feature.suggested-mapping-rule-fixes
+    target: product.softwarecapability.proposal-review-and-apply
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T14:59:35.928Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: product.feature.suggested-mapping-rule-fixes::serves::product.persona.ontology-curator
+  layerName: product
+  after:
+    source: product.feature.suggested-mapping-rule-fixes
+    target: product.persona.ontology-curator
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T14:59:35.928Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: application.applicationfunction.mapping-rule-fix-suggestions::depends-on::application.applicationfunction.mapping-in-use-check
+  layerName: application
+  after:
+    source: application.applicationfunction.mapping-rule-fix-suggestions
+    target: application.applicationfunction.mapping-in-use-check
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T14:59:35.928Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: application.applicationcomponent.proposal-chat-tools::assigned-to::application.applicationfunction.mapping-rule-fix-suggestions
+  layerName: application
+  after:
+    source: application.applicationcomponent.proposal-chat-tools
+    target: application.applicationfunction.mapping-rule-fix-suggestions
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T14:59:35.928Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: api.operation.get-proposal::exposes::product.feature.suggested-mapping-rule-fixes
+  layerName: api
+  after:
+    source: api.operation.get-proposal
+    target: product.feature.suggested-mapping-rule-fixes
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T14:59:35.928Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through::tests::application.applicationfunction.mapping-rule-fix-suggestions
+  layerName: testing
+  after:
+    source: testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through
+    target: application.applicationfunction.mapping-rule-fix-suggestions
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T14:59:35.928Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through::tests::product.feature.suggested-mapping-rule-fixes
+  layerName: testing
+  after:
+    source: testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through
+    target: product.feature.suggested-mapping-rule-fixes
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T14:59:35.928Z
+  sequenceNumber: 10
+- type: add
+  elementId: data-model.objectschema.suggested-fix
+  layerName: data-model
+  after:
+    id: 026a347b-3959-437b-a417-0440b65c629e
+    path: data-model.objectschema.suggested-fix
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Suggested Fix
+    description: "SuggestedFix (domain/mapping/fixes.py): kind (FixKind: retarget_rule, narrow_guard, drop_parts, edit_settings, delete_rule), summary, op (update or delete), target_kind (mapping_rule or mapping), target_id, fields, taxonomy_id and taxonomy_title of the mapping's owner, seq (set on review; None for another taxonomy's rule) and before_seq (the change it unblocks). Carried on MappingUse.suggested_fixes and returned as SuggestedFixResponse on MappingUseResponse.suggested_fixes."
+    attributes:
+      type: object
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/mapping/fixes.py
+          symbol: SuggestedFix
+    metadata:
+      created_at: 2026-12-03T14:59:42.161Z
+      updated_at: 2026-12-03T14:59:42.161Z
+      version: 1
+  timestamp: 2026-12-03T14:59:42.171Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: application.applicationfunction.mapping-rule-fix-suggestions::accesses::data-model.objectschema.suggested-fix
+  layerName: application
+  after:
+    source: application.applicationfunction.mapping-rule-fix-suggestions
+    target: data-model.objectschema.suggested-fix
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-03T14:59:42.171Z
+  sequenceNumber: 12
+- type: update
+  elementId: application.applicationfunction.mapping-in-use-check
+  layerName: application
+  before:
+    id: 7ef06d90-9785-47ac-898e-dc22eb16a48c
+    path: application.applicationfunction.mapping-in-use-check
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Mapping In-Use Check
+    description: "Finds the mapping rules (and mapping settings) that name an entity a proposal operation would remove: a class, predicate, relationship type or attribute delete, or an allowed value a guard tests. Flags them on review as mapping_in_use with the order to fix them (rules on another taxonomy are fixed on the owning taxonomy first); apply refuses the operation until none names the entity."
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: local-server/domain/mapping/in_use.py
+          symbol: MappingUse
+    metadata: &a2
+      created_at: 2026-12-01T18:06:18.281Z
+      updated_at: 2026-12-01T18:06:18.281Z
+      version: 1
+  after:
+    id: 7ef06d90-9785-47ac-898e-dc22eb16a48c
+    path: application.applicationfunction.mapping-in-use-check
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Mapping In-Use Check
+    description: "Finds the mapping rules (and mapping settings) that name an entity a proposal operation would remove: a class, predicate, relationship type or attribute delete, or an allowed value a guard tests. Flags them on review as mapping_in_use with the order to fix them (rules on another taxonomy are fixed on the owning taxonomy first), each use nothing in the proposal fixes yet carrying suggested fixes (Mapping Rule Fix Suggestions); apply refuses the operation until none names the entity."
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-03T14:59:42.487Z
+  sequenceNumber: 13
+- type: update
+  elementId: api.response.change-proposal-response
+  layerName: api
+  before:
+    id: 2f4dc526-a1c7-40c9-8173-5cc609b51427
+    path: api.response.change-proposal-response
+    spec_node_id: api.response
+    type: response
+    layer_id: api
+    name: ChangeProposalResponse
+    description: "A change proposal with its operations in seq order, status (open, done, reverted, withdrawn, reversed), landing and counts: how many operations share each op, kind, status and scope. In a list's summary form, operations is empty and counts still holds. It also carries review_only (true: the approval policy never applies it) and its links to other proposals seen from it (supersedes, superseded_by, reverses, reversed_by); on a reversed_by link, operations_applied and operations_total say how many of the reversal's changes were applied ('38 of 41 changes reversed'). Each operation carries amended_at and amendments."
+    attributes: &a3
+      description: ChangeProposalResponse
+    source_reference: &a4
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/schemas/proposals.py
+          symbol: ChangeProposalResponse
+    metadata: &a5
+      created_at: 2026-11-19T15:15:02.501Z
+      updated_at: 2026-11-19T15:15:02.501Z
+      version: 1
+  after:
+    id: 2f4dc526-a1c7-40c9-8173-5cc609b51427
+    path: api.response.change-proposal-response
+    spec_node_id: api.response
+    type: response
+    layer_id: api
+    name: ChangeProposalResponse
+    description: "A change proposal with its operations in seq order, status (open, done, reverted, withdrawn, reversed), landing and counts: how many operations share each op, kind, status and scope. In a list's summary form, operations is empty and counts still holds. It also carries review_only (true: the approval policy never applies it) and its links to other proposals seen from it (supersedes, superseded_by, reverses, reversed_by); on a reversed_by link, operations_applied and operations_total say how many of the reversal's changes were applied ('38 of 41 changes reversed'). Each operation carries amended_at and amendments, and, when it would orphan mapping rules, mapping_in_use: each use (MappingUseResponse) that nothing in the proposal fixes yet carries suggested_fixes (SuggestedFixResponse: kind, summary, owning taxonomy, in_this_proposal, and a ready operation with its seq)."
+    attributes: *a3
+    source_reference: *a4
+    metadata: *a5
+  timestamp: 2026-12-03T14:59:53.205Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: data-model.objectschema.suggested-fix::maps-to::api.response.change-proposal-response
+  layerName: data-model
+  after:
+    source: data-model.objectschema.suggested-fix
+    target: api.response.change-proposal-response
+    predicate: maps-to
+    layer: data-model
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-03T14:59:58.190Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: application.applicationfunction.mapping-rule-fix-suggestions::realizes::application.applicationservice.proposal-service
+  layerName: application
+  after:
+    source: application.applicationfunction.mapping-rule-fix-suggestions
+    target: application.applicationservice.proposal-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T15:01:42.422Z
+  sequenceNumber: 17
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::accesses::data-model.objectschema.suggested-fix
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: data-model.objectschema.suggested-fix
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-03T15:01:42.422Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through::tests::application.applicationcomponent.proposal-chat-tools
+  layerName: testing
+  after:
+    source: testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through
+    target: application.applicationcomponent.proposal-chat-tools
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T15:01:42.422Z
+  sequenceNumber: 19

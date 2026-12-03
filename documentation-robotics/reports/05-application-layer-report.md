@@ -16,11 +16,11 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 210   |
-| Intra-Layer Relationships | 459   |
-| Inter-Layer Relationships | 495   |
-| Inbound Relationships     | 260   |
-| Outbound Relationships    | 235   |
+| Elements                  | 211   |
+| Intra-Layer Relationships | 462   |
+| Inter-Layer Relationships | 499   |
+| Inbound Relationships     | 262   |
+| Outbound Relationships    | 237   |
 
 **Cross-Layer References**:
 
@@ -83,7 +83,7 @@ Application components, services, and interactions.
 | `application.applicationcomponent.pdf-text-reader`                          | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.pipeline-orchestrator-factory`            | `applicationcomponent`     | 6             |
 | `application.applicationcomponent.plain-text-reader`                        | `applicationcomponent`     | 2             |
-| `application.applicationcomponent.proposal-chat-tools`                      | `applicationcomponent`     | 5             |
+| `application.applicationcomponent.proposal-chat-tools`                      | `applicationcomponent`     | 6             |
 | `application.applicationcomponent.rdflib-query-engine-adapter`              | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.request-guard`                            | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.run-chat-tools`                           | `applicationcomponent`     | 3             |
@@ -132,7 +132,8 @@ Application components, services, and interactions.
 | `application.applicationfunction.individual-pre-review`                     | `applicationfunction`      | 7             |
 | `application.applicationfunction.llm-provider-routing`                      | `applicationfunction`      | 1             |
 | `application.applicationfunction.mapping-check`                             | `applicationfunction`      | 1             |
-| `application.applicationfunction.mapping-in-use-check`                      | `applicationfunction`      | 2             |
+| `application.applicationfunction.mapping-in-use-check`                      | `applicationfunction`      | 3             |
+| `application.applicationfunction.mapping-rule-fix-suggestions`              | `applicationfunction`      | 3             |
 | `application.applicationfunction.network-metrics-function`                  | `applicationfunction`      | 2             |
 | `application.applicationfunction.proposal-amendment`                        | `applicationfunction`      | 2             |
 | `application.applicationfunction.proposal-linking`                          | `applicationfunction`      | 3             |
@@ -226,7 +227,7 @@ Application components, services, and interactions.
 | `application.applicationservice.pipeline-selection-service`                 | `applicationservice`       | 23            |
 | `application.applicationservice.proposal-apply-rules`                       | `applicationservice`       | 3             |
 | `application.applicationservice.proposal-comparison-service`                | `applicationservice`       | 2             |
-| `application.applicationservice.proposal-service`                           | `applicationservice`       | 35            |
+| `application.applicationservice.proposal-service`                           | `applicationservice`       | 36            |
 | `application.applicationservice.reference-source`                           | `applicationservice`       | 6             |
 | `application.applicationservice.revert-service`                             | `applicationservice`       | 6             |
 | `application.applicationservice.schema-recognition-preview-service`         | `applicationservice`       | 3             |
@@ -573,6 +574,7 @@ flowchart TB
 | `application.applicationfunction.satisfies.motivation.requirement`     | `application.applicationfunction.individual-extraction-apply`               | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`     | `application.applicationfunction.individual-pre-review`                     | `data-model.objectschema.pipeline-configuration-entity`                                      | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`     | `application.applicationfunction.individual-pre-review`                     | `data-model.objectschema.pre-review-verdict`                                                 | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`     | `application.applicationfunction.mapping-rule-fix-suggestions`              | `data-model.objectschema.suggested-fix`                                                      | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`     | `application.applicationfunction.proposal-amendment`                        | `data-model.objectschema.operation-amendment`                                                | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`     | `application.applicationfunction.proposal-amendment`                        | `motivation.requirement.a-proposer-amends-its-open-proposal-in-place`                        | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`     | `application.applicationfunction.proposal-amendment`                        | `motivation.requirement.an-amended-operation-shows-what-it-replaced`                         | `motivation`  | `satisfies`  | many-to-many | medium   |
@@ -664,6 +666,7 @@ flowchart TB
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.proposal-comparison-service`                | `product.feature.compare-two-pipelines`                                                      | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`      | `application.applicationservice.proposal-service`                           | `data-model.objectschema.operation-draft`                                                    | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`      | `application.applicationservice.proposal-service`                           | `data-model.objectschema.proposal-filter`                                                    | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`      | `application.applicationservice.proposal-service`                           | `data-model.objectschema.suggested-fix`                                                      | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`     | `application.applicationservice.proposal-service`                           | `business.businessservice.proposal-adjudication-service`                                     | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.proposal-service`                           | `product.feature.reversal-proposals`                                                         | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability`   | `application.applicationservice.proposal-service`                           | `product.softwarecapability.proposal-review-and-apply`                                       | `product`     | `realizes`   | many-to-many | medium   |
@@ -750,6 +753,8 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`         | `testing.testcasesketch.revert-preview-lists-a-later-edit`                  | `application.applicationfunction.revert-preview`                                             | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`         | `testing.testcasesketch.seeded-errors-are-built-and-scored-offline`         | `application.applicationfunction.individual-pre-review`                                      | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`         | `testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits`         | `application.applicationfunction.split-witness`                                              | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationcomponent`        | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`     | `application.applicationcomponent.proposal-chat-tools`                                       | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`         | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`     | `application.applicationfunction.mapping-rule-fix-suggestions`                               | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationcomponent`   | `testing.testcoveragetarget.adapter-integration-tests`                      | `application.applicationcomponent.sqlite-change-proposal-repository`                         | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationcomponent`   | `testing.testcoveragetarget.adapter-integration-tests`                      | `application.applicationcomponent.sqlite-ontology-repository`                                | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationcomponent`   | `testing.testcoveragetarget.adapter-integration-tests`                      | `application.applicationcomponent.sqlite-pipeline-repository`                                | `application` | `covers`     | many-to-many | medium   |
@@ -1994,13 +1999,15 @@ Chat/MCP tools to list, read, propose, land proposals and report DR spec drift.
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate     | Direction |
-| ----------- | ------------------------------------------------------ | ------------- | --------- |
-| intra-layer | `application.applicationcomponent.mcp-server`          | `uses`        | inbound   |
-| intra-layer | `application.applicationfunction.mapping-check`        | `assigned-to` | outbound  |
-| intra-layer | `application.applicationfunction.mapping-in-use-check` | `assigned-to` | outbound  |
-| intra-layer | `application.applicationservice.chat-service`          | `realizes`    | outbound  |
-| intra-layer | `application.applicationservice.chat-tool`             | `realizes`    | outbound  |
+| Type        | Related Element                                                         | Predicate     | Direction |
+| ----------- | ----------------------------------------------------------------------- | ------------- | --------- |
+| inter-layer | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through` | `tests`       | inbound   |
+| intra-layer | `application.applicationcomponent.mcp-server`                           | `uses`        | inbound   |
+| intra-layer | `application.applicationfunction.mapping-check`                         | `assigned-to` | outbound  |
+| intra-layer | `application.applicationfunction.mapping-in-use-check`                  | `assigned-to` | outbound  |
+| intra-layer | `application.applicationfunction.mapping-rule-fix-suggestions`          | `assigned-to` | outbound  |
+| intra-layer | `application.applicationservice.chat-service`                           | `realizes`    | outbound  |
+| intra-layer | `application.applicationservice.chat-tool`                              | `realizes`    | outbound  |
 
 ### RDFLib Query Engine Adapter {#rdflib-query-engine-adapter}
 
@@ -3093,14 +3100,33 @@ Reports what is wrong with a stored mapping that proposals did not catch: broken
 
 **Type**: `applicationfunction`
 
-Finds the mapping rules (and mapping settings) that name an entity a proposal operation would remove: a class, predicate, relationship type or attribute delete, or an allowed value a guard tests. Flags them on review as mapping_in_use with the order to fix them (rules on another taxonomy are fixed on the owning taxonomy first); apply refuses the operation until none names the entity.
+Finds the mapping rules (and mapping settings) that name an entity a proposal operation would remove: a class, predicate, relationship type or attribute delete, or an allowed value a guard tests. Flags them on review as mapping_in_use with the order to fix them (rules on another taxonomy are fixed on the owning taxonomy first), each use nothing in the proposal fixes yet carrying suggested fixes (Mapping Rule Fix Suggestions); apply refuses the operation until none names the entity.
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate     | Direction |
-| ----------- | ------------------------------------------------------ | ------------- | --------- |
-| intra-layer | `application.applicationcomponent.proposal-chat-tools` | `assigned-to` | inbound   |
-| intra-layer | `application.applicationfunction.in-use-inspection`    | `depends-on`  | outbound  |
+| Type        | Related Element                                                | Predicate     | Direction |
+| ----------- | -------------------------------------------------------------- | ------------- | --------- |
+| intra-layer | `application.applicationcomponent.proposal-chat-tools`         | `assigned-to` | inbound   |
+| intra-layer | `application.applicationfunction.in-use-inspection`            | `depends-on`  | outbound  |
+| intra-layer | `application.applicationfunction.mapping-rule-fix-suggestions` | `depends-on`  | inbound   |
+
+### Mapping Rule Fix Suggestions {#mapping-rule-fix-suggestions}
+
+**ID**: `application.applicationfunction.mapping-rule-fix-suggestions`
+
+**Type**: `applicationfunction`
+
+suggest_fixes (domain/mapping/fixes.py, pure): for one mapping use (a rule or a mapping's settings naming what a change removes), the edits that would stop it naming it, as whole mapping_rule or mapping operations, the ones that keep most of the rule first: retarget_rule (the delete names a successor), narrow_guard (only allowed values go), drop_parts (an optional guard, setter or list id goes), edit_settings, delete_rule (always). Each fix is checked with check_params / check_settings and must name nothing the change removes (a deleted class's attributes included). ProposalService.mapping_uses attaches them to each unfixed MappingUse with the seq each takes: the highest free seq ahead of the change (after the create of a successor it names), else the next after the proposal's last; a rule of another taxonomy gets no seq and no $ref successor.
+
+#### Relationships
+
+| Type        | Related Element                                                         | Predicate     | Direction |
+| ----------- | ----------------------------------------------------------------------- | ------------- | --------- |
+| inter-layer | `data-model.objectschema.suggested-fix`                                 | `accesses`    | outbound  |
+| inter-layer | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through` | `tests`       | inbound   |
+| intra-layer | `application.applicationcomponent.proposal-chat-tools`                  | `assigned-to` | inbound   |
+| intra-layer | `application.applicationfunction.mapping-in-use-check`                  | `depends-on`  | outbound  |
+| intra-layer | `application.applicationservice.proposal-service`                       | `realizes`    | outbound  |
 
 ### Network Metrics Function {#network-metrics-function}
 
@@ -5451,6 +5477,7 @@ Change proposals: create, decide, apply, reject (always with a reason code), reo
 | inter-layer | `api.operation.withdraw-proposal`                                                         | `references` | inbound   |
 | inter-layer | `data-model.objectschema.operation-draft`                                                 | `accesses`   | outbound  |
 | inter-layer | `data-model.objectschema.proposal-filter`                                                 | `accesses`   | outbound  |
+| inter-layer | `data-model.objectschema.suggested-fix`                                                   | `accesses`   | outbound  |
 | inter-layer | `business.businessservice.proposal-adjudication-service`                                  | `realizes`   | outbound  |
 | inter-layer | `product.feature.reversal-proposals`                                                      | `realizes`   | outbound  |
 | inter-layer | `product.softwarecapability.proposal-review-and-apply`                                    | `realizes`   | outbound  |
@@ -5478,6 +5505,7 @@ Change proposals: create, decide, apply, reject (always with a reason code), reo
 | intra-layer | `application.applicationfunction.anchored-text-edits`                                     | `realizes`   | inbound   |
 | intra-layer | `application.applicationfunction.in-use-inspection`                                       | `realizes`   | inbound   |
 | intra-layer | `application.applicationfunction.individual-extraction-apply`                             | `realizes`   | inbound   |
+| intra-layer | `application.applicationfunction.mapping-rule-fix-suggestions`                            | `realizes`   | inbound   |
 | intra-layer | `application.applicationfunction.proposal-amendment`                                      | `realizes`   | inbound   |
 | intra-layer | `application.applicationfunction.proposal-linking`                                        | `realizes`   | inbound   |
 | intra-layer | `application.applicationfunction.proposal-withdrawal`                                     | `realizes`   | inbound   |
@@ -5939,4 +5967,4 @@ Hexagonal port: describes the workspace and the viewed page to the chat model.
 
 ---
 
-Generated: 2026-12-03T15:48:56.999Z | Model Version: 0.1.0
+Generated: 2026-12-03T16:11:57.060Z | Model Version: 0.1.0

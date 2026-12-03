@@ -388,6 +388,26 @@ testing.testcasesketch.proposal-list-searches-and-copies-short-ids:
     created_at: 2026-12-01T14:41:08.714Z
     updated_at: 2026-12-01T14:41:08.714Z
     version: 1
+testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through:
+  id: 5c47c8c9-1ae7-4098-a6c4-2264e57b4ca6
+  path: testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Suggested fix lets an orphaning change through
+  description: "Over REST: a proposal deletes a class a mapping rule names, with a replacement; the proposal read lists a retarget fix; adding it as is through /amend lets the delete apply and the rule ends up naming the new class. Also: a suggested fix lets an allowed-value removal through; another taxonomy's fixes are proposed there first; get_proposal returns the same fixes."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/routes/test_mapping_check_routes.py
+        symbol: test_a_suggested_retarget_added_as_is_lets_the_delete_through
+  metadata:
+    created_at: 2026-12-03T14:59:35.908Z
+    updated_at: 2026-12-03T14:59:35.908Z
+    version: 1
 testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone:
   id: ccb98d87-f5a1-4254-a990-f1083a6c82ec
   path: testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone

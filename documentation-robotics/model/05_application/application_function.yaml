@@ -431,7 +431,7 @@ application.applicationfunction.mapping-in-use-check:
   type: applicationfunction
   layer_id: application
   name: Mapping In-Use Check
-  description: "Finds the mapping rules (and mapping settings) that name an entity a proposal operation would remove: a class, predicate, relationship type or attribute delete, or an allowed value a guard tests. Flags them on review as mapping_in_use with the order to fix them (rules on another taxonomy are fixed on the owning taxonomy first); apply refuses the operation until none names the entity."
+  description: "Finds the mapping rules (and mapping settings) that name an entity a proposal operation would remove: a class, predicate, relationship type or attribute delete, or an allowed value a guard tests. Flags them on review as mapping_in_use with the order to fix them (rules on another taxonomy are fixed on the owning taxonomy first), each use nothing in the proposal fixes yet carrying suggested fixes (Mapping Rule Fix Suggestions); apply refuses the operation until none names the entity."
   source_reference:
     provenance: manual
     locations:
@@ -474,4 +474,21 @@ application.applicationfunction.claim-ref-resolution:
   metadata:
     created_at: 2026-12-03T14:33:07.340Z
     updated_at: 2026-12-03T14:33:07.340Z
+    version: 1
+application.applicationfunction.mapping-rule-fix-suggestions:
+  id: ed9b8482-c67f-4bde-a722-d96d9c75eb5e
+  path: application.applicationfunction.mapping-rule-fix-suggestions
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Mapping Rule Fix Suggestions
+  description: "suggest_fixes (domain/mapping/fixes.py, pure): for one mapping use (a rule or a mapping's settings naming what a change removes), the edits that would stop it naming it, as whole mapping_rule or mapping operations, the ones that keep most of the rule first: retarget_rule (the delete names a successor), narrow_guard (only allowed values go), drop_parts (an optional guard, setter or list id goes), edit_settings, delete_rule (always). Each fix is checked with check_params / check_settings and must name nothing the change removes (a deleted class's attributes included). ProposalService.mapping_uses attaches them to each unfixed MappingUse with the seq each takes: the highest free seq ahead of the change (after the create of a successor it names), else the next after the proposal's last; a rule of another taxonomy gets no seq and no $ref successor."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/mapping/fixes.py
+        symbol: suggest_fixes
+  metadata:
+    created_at: 2026-12-03T14:59:35.907Z
+    updated_at: 2026-12-03T14:59:35.907Z
     version: 1
