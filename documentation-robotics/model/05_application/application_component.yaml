@@ -1537,3 +1537,26 @@ application.applicationcomponent.local-server:
     created_at: 2026-11-24T13:56:24.128Z
     updated_at: 2026-11-24T13:56:24.128Z
     version: 1
+application.applicationcomponent.claims-file-importer:
+  id: 06c9d94a-e7cd-4a4c-8c2a-e5be1abfe836
+  path: application.applicationcomponent.claims-file-importer
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Claims File Importer
+  description: "domain/interchange/claims_file.py: read_claims_file checks a context-studio-claims file's parsed lines (header first, required fields stripped); import_claims_file stores its claims on the taxonomy the header names through ClaimService (by key, so a re-import replaces), resolving names with EntityRefResolver and keeping unresolved ones as unresolved refs. A line's verdict is recorded unless another adjudicator's verdict is already on the claim, and a verdict already recorded as stated is left alone. scripts/import_claims.py runs it from the command line and names the line of a JSON error."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/interchange/claims_file.py
+        symbol: import_claims_file
+      - file: local-server/domain/interchange/claims_file.py
+        symbol: read_claims_file
+      - file: local-server/scripts/import_claims.py
+        symbol: main
+  metadata:
+    created_at: 2026-12-03T14:33:07.339Z
+    updated_at: 2026-12-03T14:33:07.339Z
+    version: 1

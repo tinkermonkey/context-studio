@@ -1052,3 +1052,104 @@ data-model.objectschema.proposal-filter:
     created_at: 2026-12-01T14:41:08.707Z
     updated_at: 2026-12-01T14:41:08.707Z
     version: 1
+data-model.objectschema.claims-file-header:
+  id: 6131fc37-7e09-46be-95d1-c99428524f39
+  path: data-model.objectschema.claims-file-header
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Claims File Header
+  description: "Line 1 of a context-studio-claims file: which format and version, the taxonomy (by identifier) the claims are about, and the source that wrote them."
+  attributes:
+    type: object
+    properties:
+      format:
+        type: string
+        const: context-studio-claims
+      version:
+        type: integer
+        const: 1
+      taxonomy:
+        type: string
+        description: Taxonomy identifier
+      source:
+        type: string
+        description: Who or what wrote the file
+    required:
+      - format
+      - version
+      - taxonomy
+      - source
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/interchange/claims_file.py
+        symbol: ClaimsHeader
+  metadata:
+    created_at: 2026-12-03T14:33:07.336Z
+    updated_at: 2026-12-03T14:33:07.336Z
+    version: 1
+data-model.objectschema.claims-file-claim:
+  id: a70329c8-5db4-4a7d-99e4-066e3361c91b
+  path: data-model.objectschema.claims-file-claim
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Claims File Claim
+  description: "One claim line of a context-studio-claims file (ClaimLine): key, the note it came from, its text, the entities it names by Context Studio identifier (subject, affected), an optional category hint and proposed change, and an optional verdict. Required text fields are read stripped; unknown fields are refused."
+  attributes:
+    type: object
+    properties:
+      key:
+        type: string
+      note_ref:
+        type: string
+      note_source:
+        type: string
+      note_text:
+        type: string
+      text:
+        type: string
+      subject:
+        type: string
+      affected:
+        type: array
+        items:
+          type: string
+        description: "Entity names: class, scheme, taxonomy or relationship type identifier, or <class identifier>.<attribute identifier>"
+      category_hint:
+        type: string
+      proposed_change:
+        type: string
+      verdict:
+        type: object
+        properties:
+          validity:
+            type: string
+          category:
+            type: string
+          severity:
+            type: string
+          fix_scope:
+            type: string
+          rationale:
+            type: string
+          adjudicated_by:
+            type: string
+        required:
+          - validity
+          - adjudicated_by
+    required:
+      - key
+      - note_ref
+      - note_source
+      - text
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/interchange/claims_file.py
+        symbol: ClaimLine
+  metadata:
+    created_at: 2026-12-03T14:33:07.339Z
+    updated_at: 2026-12-03T14:33:07.339Z
+    version: 1

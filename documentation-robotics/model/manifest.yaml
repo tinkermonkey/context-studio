@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-03T14:48:04.724Z
+updated: 2026-12-03T14:56:12.358Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -40,14 +40,14 @@ layers:
       businessprocess: 6
       businessrole: 3
       businessservice: 5
-      contract: 2
+      contract: 3
   product:
     order: 3
     name: Product
     path: documentation-robotics/model/03_product/
     enabled: true
     elements:
-      feature: 30
+      feature: 31
       milestone: 31
       persona: 2
       softwarecapability: 15
@@ -74,9 +74,9 @@ layers:
     enabled: true
     elements:
       applicationcollaboration: 1
-      applicationcomponent: 81
+      applicationcomponent: 82
       applicationevent: 4
-      applicationfunction: 26
+      applicationfunction: 27
       applicationinteraction: 3
       applicationinterface: 2
       applicationprocess: 18
@@ -105,11 +105,11 @@ layers:
     elements:
       info: 1
       openapidocument: 1
-      operation: 179
+      operation: 182
       ratelimit: 1
       requestbody: 54
       response: 88
-      responses: 168
+      responses: 171
       securityscheme: 1
   data-model:
     order: 8
@@ -118,7 +118,7 @@ layers:
     enabled: true
     elements:
       arrayschema: 1
-      objectschema: 54
+      objectschema: 56
       stringschema: 2
   data-store:
     order: 9
@@ -304,6 +304,15 @@ changeset_history:
     action: committed
   - name: house-milestones-2026-12-03
     committed_at: 2026-12-03T13:48:03.167Z
+    action: committed
+  - name: claims-file-format
+    committed_at: 2026-12-03T14:55:44.452Z
+    action: committed
+  - name: close-model-gaps-found-reviewing-pr-1917
+    committed_at: 2026-12-03T14:55:47.009Z
+    action: committed
+  - name: reopen-contradicted-security-gaps
+    committed_at: 2026-12-03T14:56:12.356Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code
