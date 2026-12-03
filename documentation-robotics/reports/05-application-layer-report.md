@@ -17,7 +17,7 @@ Application components, services, and interactions.
 | Metric                    | Count |
 | ------------------------- | ----- |
 | Elements                  | 208   |
-| Intra-Layer Relationships | 452   |
+| Intra-Layer Relationships | 453   |
 | Inter-Layer Relationships | 486   |
 | Inbound Relationships     | 256   |
 | Outbound Relationships    | 230   |
@@ -174,7 +174,7 @@ Application components, services, and interactions.
 | `application.applicationservice.batch-repository`                           | `applicationservice`       | 2             |
 | `application.applicationservice.batch-run-repository`                       | `applicationservice`       | 2             |
 | `application.applicationservice.bundle-export-service`                      | `applicationservice`       | 1             |
-| `application.applicationservice.bundle-import-service`                      | `applicationservice`       | 1             |
+| `application.applicationservice.bundle-import-service`                      | `applicationservice`       | 2             |
 | `application.applicationservice.change-proposal-repository`                 | `applicationservice`       | 3             |
 | `application.applicationservice.change-record-port`                         | `applicationservice`       | 2             |
 | `application.applicationservice.change-repository`                          | `applicationservice`       | 7             |
@@ -238,7 +238,7 @@ Application components, services, and interactions.
 | `application.applicationservice.source-service`                             | `applicationservice`       | 12            |
 | `application.applicationservice.sssom-export-service`                       | `applicationservice`       | 1             |
 | `application.applicationservice.sync-target`                                | `applicationservice`       | 4             |
-| `application.applicationservice.transaction-scope`                          | `applicationservice`       | 4             |
+| `application.applicationservice.transaction-scope`                          | `applicationservice`       | 5             |
 | `application.applicationservice.versioning-service`                         | `applicationservice`       | 11            |
 | `application.applicationservice.workspace-context`                          | `applicationservice`       | 2             |
 
@@ -3396,9 +3396,10 @@ HTTP REST interface exposed by FastAPI, providing all routes for ontology manage
 
 #### Attributes
 
-| Name     | Value |
-| -------- | ----- |
-| protocol | REST  |
+| Name          | Value |
+| ------------- | ----- |
+| interfaceType | api   |
+| protocol      | HTTP  |
 
 #### Relationships
 
@@ -3911,7 +3912,7 @@ Exports one taxonomy as a Context Studio bundle (v2), with the mappings it owns.
 
 **Type**: `applicationservice`
 
-Plans a Context Studio bundle (v2, with its mappings) against the workspace and proposes it as one change proposal; a re-import proposes only what changed.
+Plans a Context Studio bundle (v2, with its mappings) against the workspace and proposes it as one change proposal; a re-import proposes only what changed. A dry run validates the whole import, a new taxonomy included, and writes nothing.
 
 #### Attributes
 
@@ -3928,6 +3929,7 @@ Plans a Context Studio bundle (v2, with its mappings) against the workspace and 
 | inter-layer | `product.softwarecapability.client-interchange`            | `realizes`   | outbound  |
 | inter-layer | `testing.testcoveragetarget.interchange-integration-tests` | `covers`     | inbound   |
 | intra-layer | `application.applicationservice.ontology-repository`       | `depends-on` | outbound  |
+| intra-layer | `application.applicationservice.transaction-scope`         | `depends-on` | outbound  |
 
 ### ChangeProposalRepository {#changeproposalrepository}
 
@@ -5807,6 +5809,7 @@ Hexagonal port: runs several repository writes as one unit, all kept or none.
 | Type        | Related Element                                             | Predicate    | Direction |
 | ----------- | ----------------------------------------------------------- | ------------ | --------- |
 | intra-layer | `application.applicationcomponent.sqlite-transaction-scope` | `realizes`   | inbound   |
+| intra-layer | `application.applicationservice.bundle-import-service`      | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.ontology-service`           | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.proposal-service`           | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.revert-service`             | `depends-on` | inbound   |
@@ -5872,4 +5875,4 @@ Hexagonal port: describes the workspace and the viewed page to the chat model.
 
 ---
 
-Generated: 2026-12-02T11:35:46.082Z | Model Version: 0.1.0
+Generated: 2026-12-03T14:58:18.993Z | Model Version: 0.1.0
