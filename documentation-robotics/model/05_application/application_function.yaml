@@ -600,3 +600,20 @@ application.applicationfunction.mapping-rules-at-risk:
     created_at: 2026-12-03T19:01:24.023Z
     updated_at: 2026-12-03T19:01:24.023Z
     version: 1
+application.applicationfunction.staged-mapping-fixes-apply-first:
+  id: ce1c81b6-f6a9-4b69-b4ea-41cb13c30558
+  path: application.applicationfunction.staged-mapping-fixes-apply-first
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Staged Mapping Fixes Apply First
+  description: "ProposalService apply ordering: operations apply in seq order, except that a chosen mapping-rule fix whose seq comes after the change it unblocks (none was free ahead of it) runs just ahead of that change. A fix that names a create made after the change runs after that create, and the change waits just after the fix. Seqs never move (clients such as DR join decisions to their plans by seq); the change applied without its fix is still refused."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService._fixes_first
+  metadata:
+    created_at: 2026-12-03T19:02:49.047Z
+    updated_at: 2026-12-03T19:02:49.047Z
+    version: 1

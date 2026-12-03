@@ -18,9 +18,9 @@ REST APIs, operations, endpoints, and API integrations.
 | ------------------------- | ----- |
 | Elements                  | 509   |
 | Intra-Layer Relationships | 391   |
-| Inter-Layer Relationships | 621   |
+| Inter-Layer Relationships | 623   |
 | Inbound Relationships     | 240   |
-| Outbound Relationships    | 381   |
+| Outbound Relationships    | 383   |
 
 **Cross-Layer References**:
 
@@ -585,12 +585,14 @@ flowchart TB
 | `api.operation.exposes.product.feature`                   | `api.operation.add-source`                                                           | `product.feature.sources-page-and-extract-flow`                                         | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.add-source`                                                           | `application.applicationservice.source-service`                                         | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.security.threat`                | `api.operation.add-source`                                                           | `security.threat.server-side-request-forgery-via-url-sources`                           | `security`    | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.amend-proposal`                                                       | `product.feature.fix-blocked-rules-from-review`                                         | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.amend-proposal`                                                       | `product.feature.proposal-queue-and-detail`                                             | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.amend-proposal`                                                       | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.amend-proposal`                                                       | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.amend-proposal`                                                       | `motivation.requirement.a-proposer-amends-its-open-proposal-in-place`                   | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.analyze-text`                                                         | `application.applicationservice.extraction-service`                                     | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.apply-pipeline-run`                                                   | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.apply-proposal`                                                       | `product.feature.fix-blocked-rules-from-review`                                         | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.apply-proposal`                                                       | `product.feature.proposal-queue-and-detail`                                             | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.apply-proposal`                                                       | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.apply-proposal`                                                       | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale`     | `motivation`  | `satisfies`  | many-to-many | medium   |
@@ -1375,6 +1377,7 @@ Replace, add or remove pending operations of an open proposal (dry_run validates
 
 | Type        | Related Element                                                          | Predicate    | Direction |
 | ----------- | ------------------------------------------------------------------------ | ------------ | --------- |
+| inter-layer | `product.feature.fix-blocked-rules-from-review`                          | `exposes`    | outbound  |
 | inter-layer | `product.feature.proposal-queue-and-detail`                              | `exposes`    | outbound  |
 | inter-layer | `application.applicationservice.proposal-service`                        | `references` | outbound  |
 | inter-layer | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits` | `satisfies`  | outbound  |
@@ -1458,6 +1461,7 @@ Apply the chosen operations in seq order under the proposal's run.
 
 | Type        | Related Element                                                                     | Predicate    | Direction |
 | ----------- | ----------------------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.fix-blocked-rules-from-review`                                     | `exposes`    | outbound  |
 | inter-layer | `product.feature.proposal-queue-and-detail`                                         | `exposes`    | outbound  |
 | inter-layer | `application.applicationservice.proposal-service`                                   | `references` | outbound  |
 | inter-layer | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale` | `satisfies`  | outbound  |
@@ -11396,4 +11400,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-03T19:24:27.851Z | Model Version: 0.1.0
+Generated: 2026-12-03T19:45:01.771Z | Model Version: 0.1.0

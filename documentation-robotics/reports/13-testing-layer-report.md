@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 75    |
+| Elements                  | 78    |
 | Intra-Layer Relationships | 61    |
-| Inter-Layer Relationships | 153   |
+| Inter-Layer Relationships | 158   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 153   |
+| Outbound Relationships    | 158   |
 
 **Cross-Layer References**:
 
@@ -46,6 +46,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions`               | `testcasesketch`      | 1             |
 | `testing.testcasesketch.an-edited-end-names-an-element-by-its-ref`                                 | `testcasesketch`      | 0             |
 | `testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding`                     | `testcasesketch`      | 1             |
+| `testing.testcasesketch.blocked-change-offers-rule-fixes-in-review`                                | `testcasesketch`      | 0             |
 | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `testcasesketch`      | 1             |
 | `testing.testcasesketch.check-problems-carry-suggested-fixes`                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette`                                | `testcasesketch`      | 1             |
@@ -69,7 +70,9 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.seeded-errors-are-built-and-scored-offline`                                | `testcasesketch`      | 1             |
 | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `testcasesketch`      | 1             |
 | `testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits`                                | `testcasesketch`      | 1             |
+| `testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks`                        | `testcasesketch`      | 0             |
 | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`                            | `testcasesketch`      | 0             |
+| `testing.testcasesketch.unblock-a-delete-from-review`                                              | `testcasesketch`      | 0             |
 | `testing.testcasesketch.url-sources-refuse-private-addresses`                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-the-network-mode-s` | `testcasesketch`      | 0             |
 | `testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule`                           | `testcasesketch`      | 1             |
@@ -155,6 +158,8 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions`               | `application.applicationfunction.proposal-document-import`                   | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.an-edited-end-names-an-element-by-its-ref`                                 | `api.operation.apply-proposal`                                               | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`              | `testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding`                     | `business.businessservice.pipeline-benchmarking-service`                     | `business`    | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.blocked-change-offers-rule-fixes-in-review`                                | `product.feature.fix-blocked-rules-from-review`                              | `product`     | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.blocked-change-offers-rule-fixes-in-review`                                | `ux.subview.blocked-change-fixes`                                            | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks` | `motivation`  | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `ux.actioncomponent.bulk-select`                                             | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `ux.subview.review-elements-pane`                                            | `ux`          | `tests`      | many-to-many | medium   |
@@ -202,9 +207,12 @@ flowchart TB
 | `testing.testcasesketch.tests.navigation.route`                      | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `navigation.route.proposal-detail-route`                                     | `navigation`  | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `ux.subview.proposal-id-resolver`                                            | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits`                                | `application.applicationfunction.split-witness`                              | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks`                        | `application.applicationfunction.staged-mapping-fixes-apply-first`           | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks`                        | `product.feature.fix-blocked-rules-from-review`                              | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationcomponent`      | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`                            | `application.applicationcomponent.proposal-chat-tools`                       | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`                            | `application.applicationfunction.mapping-rule-fix-suggestions`               | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`                            | `product.feature.suggested-mapping-rule-fixes`                               | `product`     | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.unblock-a-delete-from-review`                                              | `product.feature.fix-blocked-rules-from-review`                              | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.url-sources-refuse-private-addresses`                                      | `motivation.requirement.url-sources-refuse-private-network-addresses`        | `motivation`  | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.tests.security.countermeasure`               | `testing.testcasesketch.url-sources-refuse-private-addresses`                                      | `security.countermeasure.connect-time-address-check-for-url-sources`         | `security`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-the-network-mode-s` | `motivation.requirement.dev-server-not-reachable-from-the-lan`               | `motivation`  | `satisfies`  | many-to-many | high     |
@@ -607,6 +615,27 @@ The benchmark ontology built with embedding_model=None embeds with the hash-base
 | ----------- | -------------------------------------------------------- | ---------- | --------- |
 | inter-layer | `business.businessservice.pipeline-benchmarking-service` | `tests`    | outbound  |
 | intra-layer | `testing.testcoveragetarget.pipeline-integration-tests`  | `composes` | inbound   |
+
+### Blocked change offers rule fixes in review {#blocked-change-offers-rule-fixes-in-review}
+
+**ID**: `testing.testcasesketch.blocked-change-offers-rule-fixes-in-review`
+
+**Type**: `testcasesketch`
+
+Vitest: BlockedChangeFixes renders Remove rule, Edit rule and one Point at per retarget with basis and effect, none pre-selected; Remove amends the proposal with the fix at its seq; a fixed use shows its seq; another taxonomy's rule shows only a note.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                 | Predicate | Direction |
+| ----------- | ----------------------------------------------- | --------- | --------- |
+| inter-layer | `product.feature.fix-blocked-rules-from-review` | `tests`   | outbound  |
+| inter-layer | `ux.subview.blocked-change-fixes`               | `tests`   | outbound  |
 
 ### Bulk Is Hidden on Gold Checks {#bulk-is-hidden-on-gold-checks}
 
@@ -1124,6 +1153,27 @@ Unit: the split witness marks 'Torx T20, T25', 'Copper water supply kits WX8X2, 
 | inter-layer | `application.applicationfunction.split-witness`  | `tests`    | outbound  |
 | intra-layer | `testing.testcoveragetarget.extraction-pipeline` | `composes` | inbound   |
 
+### Staged fix applies ahead of the change it unblocks {#staged-fix-applies-ahead-of-the-change-it-unblocks}
+
+**ID**: `testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks`
+
+**Type**: `testcasesketch`
+
+pytest: a delete with two blocking rules, one fix staged below it and one above (no free seq): applying all three goes through; a fix not chosen leaves the delete refused; a late fix runs ahead of its change, not after the change that follows it; a fix naming a later create runs after that create, the change after the fix.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                                    | Predicate | Direction |
+| ----------- | ------------------------------------------------------------------ | --------- | --------- |
+| inter-layer | `application.applicationfunction.staged-mapping-fixes-apply-first` | `tests`   | outbound  |
+| inter-layer | `product.feature.fix-blocked-rules-from-review`                    | `tests`   | outbound  |
+
 ### Suggested fix lets an orphaning change through {#suggested-fix-lets-an-orphaning-change-through}
 
 **ID**: `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`
@@ -1146,6 +1196,26 @@ Over REST: a proposal deletes a class a mapping rule names, with a replacement; 
 | inter-layer | `application.applicationcomponent.proposal-chat-tools`         | `tests`   | outbound  |
 | inter-layer | `application.applicationfunction.mapping-rule-fix-suggestions` | `tests`   | outbound  |
 | inter-layer | `product.feature.suggested-mapping-rule-fixes`                 | `tests`   | outbound  |
+
+### Unblock a delete from review {#unblock-a-delete-from-review}
+
+**ID**: `testing.testcasesketch.unblock-a-delete-from-review`
+
+**Type**: `testcasesketch`
+
+E2E: a proposal deletes a class a mapping rule names; on review the reviewer picks Remove rule, the use shows fixed by its seq, and applying the proposal applies the fix and the delete.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                 | Predicate | Direction |
+| ----------- | ----------------------------------------------- | --------- | --------- |
+| inter-layer | `product.feature.fix-blocked-rules-from-review` | `tests`   | outbound  |
 
 ### URL sources refuse private addresses {#url-sources-refuse-private-addresses}
 
@@ -2075,4 +2145,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-03T19:24:27.851Z | Model Version: 0.1.0
+Generated: 2026-12-03T19:45:01.771Z | Model Version: 0.1.0

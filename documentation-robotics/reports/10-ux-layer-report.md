@@ -16,11 +16,11 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 268   |
-| Intra-Layer Relationships | 508   |
-| Inter-Layer Relationships | 401   |
-| Inbound Relationships     | 88    |
-| Outbound Relationships    | 313   |
+| Elements                  | 269   |
+| Intra-Layer Relationships | 511   |
+| Inter-Layer Relationships | 404   |
+| Inbound Relationships     | 89    |
+| Outbound Relationships    | 315   |
 
 **Cross-Layer References**:
 
@@ -49,7 +49,7 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-add-proposal-individual`          | `dataconfig`        | 1             |
 | `ux.dataconfig.use-add-source`                       | `dataconfig`        | 1             |
 | `ux.dataconfig.use-all-change-proposals`             | `dataconfig`        | 1             |
-| `ux.dataconfig.use-amend-change-proposal`            | `dataconfig`        | 1             |
+| `ux.dataconfig.use-amend-change-proposal`            | `dataconfig`        | 2             |
 | `ux.dataconfig.use-apply-change-proposal`            | `dataconfig`        | 2             |
 | `ux.dataconfig.use-apply-reviewed-run`               | `dataconfig`        | 2             |
 | `ux.dataconfig.use-apply-run`                        | `dataconfig`        | 6             |
@@ -124,7 +124,7 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-individuals-in-classes`           | `dataconfig`        | 1             |
 | `ux.dataconfig.use-inspector-model`                  | `dataconfig`        | 5             |
 | `ux.dataconfig.use-load-demo-dataset`                | `dataconfig`        | 1             |
-| `ux.dataconfig.use-mapping`                          | `dataconfig`        | 2             |
+| `ux.dataconfig.use-mapping`                          | `dataconfig`        | 3             |
 | `ux.dataconfig.use-mapping-check`                    | `dataconfig`        | 1             |
 | `ux.dataconfig.use-mapping-choices`                  | `dataconfig`        | 1             |
 | `ux.dataconfig.use-mapping-rules-at-risk`            | `dataconfig`        | 1             |
@@ -210,6 +210,7 @@ User interface components, screens, and user experience elements.
 | `ux.librarycomponent.type-to-confirm-dialog`         | `librarycomponent`  | 1             |
 | `ux.statepattern.crud-entity-pattern`                | `statepattern`      | 1             |
 | `ux.subview.add-source-panel`                        | `subview`           | 2             |
+| `ux.subview.blocked-change-fixes`                    | `subview`           | 3             |
 | `ux.subview.change-history-list`                     | `subview`           | 2             |
 | `ux.subview.chat-panel`                              | `subview`           | 5             |
 | `ux.subview.claim-inspector`                         | `subview`           | 7             |
@@ -280,7 +281,7 @@ User interface components, screens, and user experience elements.
 | `ux.view.properties-view`                            | `view`              | 4             |
 | `ux.view.property-drawer`                            | `view`              | 19            |
 | `ux.view.proposal-compare-view`                      | `view`              | 9             |
-| `ux.view.proposal-detail-view`                       | `view`              | 42            |
+| `ux.view.proposal-detail-view`                       | `view`              | 43            |
 | `ux.view.proposals-view`                             | `view`              | 3             |
 | `ux.view.propose-mapping-change-drawer`              | `view`              | 5             |
 | `ux.view.propose-reversal-dialog`                    | `view`              | 2             |
@@ -376,6 +377,7 @@ flowchart TB
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.welcome-route`                                                       | `ux.view.welcome-view`                                                       | `ux`         | `maps-to`    | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                  | `testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone`             | `ux.view.class-drawer`                                                       | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                  | `testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone`             | `ux.view.property-drawer`                                                    | `ux`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.blocked-change-offers-rule-fixes-in-review`                    | `ux.subview.blocked-change-fixes`                                            | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.actioncomponent`       | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                 | `ux.actioncomponent.bulk-select`                                             | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                 | `ux.subview.review-elements-pane`                                            | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                  | `testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette`                    | `ux.view.command-palette`                                                    | `ux`         | `tests`      | many-to-many | medium   |
@@ -683,6 +685,7 @@ flowchart TB
 | `ux.view.realizes.product.feature`                      | `ux.view.property-drawer`                                                              | `product.feature.pending-changes-on-entity-pages`                            | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.property-drawer`                                                              | `product.feature.schema-and-data-pages`                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.proposal-compare-view`                                                        | `product.feature.compare-two-pipelines`                                      | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                      | `ux.view.proposal-detail-view`                                                         | `product.feature.fix-blocked-rules-from-review`                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.proposal-detail-view`                                                         | `product.feature.gold-mode`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.proposal-detail-view`                                                         | `product.feature.proposal-queue-and-detail`                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.proposal-detail-view`                                                         | `product.feature.proposal-review-page`                                       | `product`    | `realizes`   | many-to-many | medium   |
@@ -698,6 +701,7 @@ flowchart TB
 | `ux.view.satisfies.motivation.requirement`              | `ux.view.proposals-view`                                                               | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`              | `ux.view.proposals-view`                                                               | `motivation.requirement.reversed-proposal-status`                            | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.serves.business.businessrole`                  | `ux.view.proposals-view`                                                               | `business.businessrole.reviewer`                                             | `business`   | `serves`     | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                      | `ux.view.propose-mapping-change-drawer`                                                | `product.feature.fix-blocked-rules-from-review`                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.propose-mapping-change-drawer`                                                | `product.feature.propose-mapping-rule-changes`                               | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.propose-reversal-dialog`                                                      | `product.feature.reversal-proposals`                                         | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`              | `ux.view.propose-reversal-dialog`                                                      | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`  | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -1136,6 +1140,7 @@ POST /api/proposals/\{proposal_id\}/amend.
 
 | Type        | Related Element                         | Predicate  | Direction |
 | ----------- | --------------------------------------- | ---------- | --------- |
+| intra-layer | `ux.subview.blocked-change-fixes`       | `binds-to` | inbound   |
 | intra-layer | `ux.view.propose-mapping-change-drawer` | `binds-to` | inbound   |
 
 ### useApplyChangeProposal {#useapplychangeproposal}
@@ -2941,10 +2946,11 @@ GET /api/mappings/\{mapping_id\}.
 
 #### Relationships
 
-| Type        | Related Element               | Predicate  | Direction |
-| ----------- | ----------------------------- | ---------- | --------- |
-| intra-layer | `ux.subview.operation-rule`   | `binds-to` | inbound   |
-| intra-layer | `ux.view.mapping-detail-view` | `binds-to` | inbound   |
+| Type        | Related Element                   | Predicate  | Direction |
+| ----------- | --------------------------------- | ---------- | --------- |
+| intra-layer | `ux.subview.blocked-change-fixes` | `binds-to` | inbound   |
+| intra-layer | `ux.subview.operation-rule`       | `binds-to` | inbound   |
+| intra-layer | `ux.view.mapping-detail-view`     | `binds-to` | inbound   |
 
 ### useMappingCheck {#usemappingcheck}
 
@@ -4962,6 +4968,29 @@ Add a file, web page or text as a source.
 | intra-layer | `ux.dataconfig.use-add-source` | `binds-to` | outbound  |
 | intra-layer | `ux.view.sources-view`         | `composes` | inbound   |
 
+### Blocked Change Fixes {#blocked-change-fixes}
+
+**ID**: `ux.subview.blocked-change-fixes`
+
+**Type**: `subview`
+
+BlockedChangeFixes: in the review inspector's Decide block, under a mapping_in_use callout, each rule (or settings) that names what the operation removes with its suggested fixes as buttons: Remove rule, Edit rule, Point at &lt;entity&gt; (basis and what the rule would then match). A use already fixed shows the seq that fixes it; a rule on another taxonomy shows a plain note. Remove and Point at amend the proposal with the fix's operation at once; Edit rule opens the propose drawer on this proposal and seq.
+
+#### Attributes
+
+| Name  | Value         |
+| ----- | ------------- |
+| title | Fix the rules |
+
+#### Relationships
+
+| Type        | Related Element                                                     | Predicate  | Direction |
+| ----------- | ------------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `testing.testcasesketch.blocked-change-offers-rule-fixes-in-review` | `tests`    | inbound   |
+| intra-layer | `ux.dataconfig.use-amend-change-proposal`                           | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-mapping`                                         | `binds-to` | outbound  |
+| intra-layer | `ux.view.proposal-detail-view`                                      | `composes` | inbound   |
+
 ### Change History List {#change-history-list}
 
 **ID**: `ux.subview.change-history-list`
@@ -6664,6 +6693,7 @@ The one review surface for a proposal (ProposalDetailPage): header (its id chip 
 | inter-layer | `testing.testcoveragetarget.one-review-page`                                 | `covers`    | inbound   |
 | inter-layer | `testing.testcoveragetarget.pane-rails`                                      | `covers`    | inbound   |
 | inter-layer | `testing.testcoveragetarget.ux-component-tests`                              | `covers`    | inbound   |
+| inter-layer | `product.feature.fix-blocked-rules-from-review`                              | `realizes`  | outbound  |
 | inter-layer | `product.feature.gold-mode`                                                  | `realizes`  | outbound  |
 | inter-layer | `product.feature.proposal-queue-and-detail`                                  | `realizes`  | outbound  |
 | inter-layer | `product.feature.proposal-review-page`                                       | `realizes`  | outbound  |
@@ -6711,6 +6741,7 @@ The one review surface for a proposal (ProposalDetailPage): header (its id chip 
 | intra-layer | `ux.actioncomponent.wide-diff-button`                                        | `composes`  | outbound  |
 | intra-layer | `ux.componentinstance.list-rail`                                             | `composes`  | outbound  |
 | intra-layer | `ux.componentinstance.source-rail`                                           | `composes`  | outbound  |
+| intra-layer | `ux.subview.blocked-change-fixes`                                            | `composes`  | outbound  |
 | intra-layer | `ux.subview.in-use-resolver`                                                 | `composes`  | outbound  |
 | intra-layer | `ux.subview.mapping-rule-line`                                               | `composes`  | outbound  |
 | intra-layer | `ux.subview.operation-rule`                                                  | `composes`  | outbound  |
@@ -6754,7 +6785,7 @@ The review queue: proposals filtered by status and taxonomy and searched by a se
 
 **Type**: `view`
 
-ProposeMappingChangeDrawer: proposes an update or delete of a rule or the mapping's settings (edited in the rule editor, or a suggested fix pre-filled), into a new proposal on the source taxonomy or one of the people's open proposals there, or one a rule at risk names (picked for the person). Before submitting, when the chosen proposal already holds an operation on the same rule (or the settings), it says so, shows that change, and offers to edit that operation instead (amend replace by seq) or pick another proposal; submit is held until they choose (#1934).
+ProposeMappingChangeDrawer: proposes an update or delete of a rule or the mapping's settings (edited in the rule editor, or a suggested fix pre-filled), into a new proposal on the source taxonomy or one of the people's open proposals there, or one a rule at risk names (picked for the person). From review (#1865) it is given the proposal and the seq the fix takes, hides the proposal picker, and adds the operation there. Before submitting, when the chosen proposal already holds an operation on the same rule (or the settings), it says so, shows that change, and offers to edit that operation instead (amend replace by seq) or pick another proposal (not from review); submit is held until they choose (#1934).
 
 #### Attributes
 
@@ -6768,6 +6799,7 @@ ProposeMappingChangeDrawer: proposes an update or delete of a rule or the mappin
 | ----------- | ------------------------------------------------------------------------ | ---------- | --------- |
 | inter-layer | `testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule` | `tests`    | inbound   |
 | inter-layer | `testing.testcoveragetarget.mapping-pages`                               | `covers`   | inbound   |
+| inter-layer | `product.feature.fix-blocked-rules-from-review`                          | `realizes` | outbound  |
 | inter-layer | `product.feature.propose-mapping-rule-changes`                           | `realizes` | outbound  |
 | intra-layer | `ux.dataconfig.use-amend-change-proposal`                                | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-change-proposal`                                      | `binds-to` | outbound  |
@@ -7280,4 +7312,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-03T19:24:27.851Z | Model Version: 0.1.0
+Generated: 2026-12-03T19:45:01.771Z | Model Version: 0.1.0

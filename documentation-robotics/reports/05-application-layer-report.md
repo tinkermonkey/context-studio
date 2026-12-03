@@ -16,10 +16,10 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 219   |
-| Intra-Layer Relationships | 480   |
-| Inter-Layer Relationships | 527   |
-| Inbound Relationships     | 278   |
+| Elements                  | 220   |
+| Intra-Layer Relationships | 483   |
+| Inter-Layer Relationships | 528   |
+| Inbound Relationships     | 279   |
 | Outbound Relationships    | 249   |
 
 **Cross-Layer References**:
@@ -133,7 +133,7 @@ Application components, services, and interactions.
 | `application.applicationfunction.individual-pre-review`                     | `applicationfunction`      | 7             |
 | `application.applicationfunction.llm-provider-routing`                      | `applicationfunction`      | 1             |
 | `application.applicationfunction.mapping-check`                             | `applicationfunction`      | 2             |
-| `application.applicationfunction.mapping-in-use-check`                      | `applicationfunction`      | 4             |
+| `application.applicationfunction.mapping-in-use-check`                      | `applicationfunction`      | 5             |
 | `application.applicationfunction.mapping-rule-choices`                      | `applicationfunction`      | 0             |
 | `application.applicationfunction.mapping-rule-effect`                       | `applicationfunction`      | 2             |
 | `application.applicationfunction.mapping-rule-fix-suggestions`              | `applicationfunction`      | 5             |
@@ -155,6 +155,7 @@ Application components, services, and interactions.
 | `application.applicationfunction.sparql-query-function`                     | `applicationfunction`      | 2             |
 | `application.applicationfunction.spec-changes-for-a-proposal`               | `applicationfunction`      | 1             |
 | `application.applicationfunction.split-witness`                             | `applicationfunction`      | 2             |
+| `application.applicationfunction.staged-mapping-fixes-apply-first`          | `applicationfunction`      | 3             |
 | `application.applicationinteraction.domain-event-publication`               | `applicationinteraction`   | 1             |
 | `application.applicationinteraction.external-reference-enrichment`          | `applicationinteraction`   | 1             |
 | `application.applicationinteraction.llm-provider-request`                   | `applicationinteraction`   | 1             |
@@ -235,7 +236,7 @@ Application components, services, and interactions.
 | `application.applicationservice.pipeline-selection-service`                 | `applicationservice`       | 24            |
 | `application.applicationservice.proposal-apply-rules`                       | `applicationservice`       | 3             |
 | `application.applicationservice.proposal-comparison-service`                | `applicationservice`       | 2             |
-| `application.applicationservice.proposal-service`                           | `applicationservice`       | 40            |
+| `application.applicationservice.proposal-service`                           | `applicationservice`       | 42            |
 | `application.applicationservice.reference-source`                           | `applicationservice`       | 6             |
 | `application.applicationservice.revert-service`                             | `applicationservice`       | 6             |
 | `application.applicationservice.schema-recognition-preview-service`         | `applicationservice`       | 3             |
@@ -786,6 +787,7 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`         | `testing.testcasesketch.rules-at-risk-read`                                          | `application.applicationfunction.mapping-rules-at-risk`                                      | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`         | `testing.testcasesketch.seeded-errors-are-built-and-scored-offline`                  | `application.applicationfunction.individual-pre-review`                                      | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`         | `testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits`                  | `application.applicationfunction.split-witness`                                              | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`         | `testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks`          | `application.applicationfunction.staged-mapping-fixes-apply-first`                           | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationcomponent`        | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`              | `application.applicationcomponent.proposal-chat-tools`                                       | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`         | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`              | `application.applicationfunction.mapping-rule-fix-suggestions`                               | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationcomponent`   | `testing.testcoveragetarget.adapter-integration-tests`                               | `application.applicationcomponent.sqlite-change-proposal-repository`                         | `application` | `covers`     | many-to-many | medium   |
@@ -3168,12 +3170,13 @@ Finds the mapping rules (and mapping settings) that name an entity a proposal op
 
 #### Relationships
 
-| Type        | Related Element                                                | Predicate     | Direction |
-| ----------- | -------------------------------------------------------------- | ------------- | --------- |
-| intra-layer | `application.applicationcomponent.proposal-chat-tools`         | `assigned-to` | inbound   |
-| intra-layer | `application.applicationfunction.in-use-inspection`            | `depends-on`  | outbound  |
-| intra-layer | `application.applicationfunction.mapping-rule-fix-suggestions` | `depends-on`  | inbound   |
-| intra-layer | `application.applicationfunction.mapping-rules-at-risk`        | `depends-on`  | inbound   |
+| Type        | Related Element                                                    | Predicate     | Direction |
+| ----------- | ------------------------------------------------------------------ | ------------- | --------- |
+| intra-layer | `application.applicationcomponent.proposal-chat-tools`             | `assigned-to` | inbound   |
+| intra-layer | `application.applicationfunction.in-use-inspection`                | `depends-on`  | outbound  |
+| intra-layer | `application.applicationfunction.mapping-rule-fix-suggestions`     | `depends-on`  | inbound   |
+| intra-layer | `application.applicationfunction.mapping-rules-at-risk`            | `depends-on`  | inbound   |
+| intra-layer | `application.applicationfunction.staged-mapping-fixes-apply-first` | `depends-on`  | inbound   |
 
 ### Mapping Rule Choices {#mapping-rule-choices}
 
@@ -3558,6 +3561,23 @@ Deterministic and free: marks the extracted titles the split question applies to
 | inter-layer | `testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits` | `tests`      | inbound   |
 | intra-layer | `application.applicationfunction.individual-pre-review`             | `depends-on` | inbound   |
 | intra-layer | `application.applicationfunction.individual-pre-review`             | `flows-to`   | outbound  |
+
+### Staged Mapping Fixes Apply First {#staged-mapping-fixes-apply-first}
+
+**ID**: `application.applicationfunction.staged-mapping-fixes-apply-first`
+
+**Type**: `applicationfunction`
+
+ProposalService apply ordering: operations apply in seq order, except that a chosen mapping-rule fix whose seq comes after the change it unblocks (none was free ahead of it) runs just ahead of that change. A fix that names a create made after the change runs after that create, and the change waits just after the fix. Seqs never move (clients such as DR join decisions to their plans by seq); the change applied without its fix is still refused.
+
+#### Relationships
+
+| Type        | Related Element                                                             | Predicate    | Direction |
+| ----------- | --------------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks` | `tests`      | inbound   |
+| intra-layer | `application.applicationfunction.mapping-in-use-check`                      | `depends-on` | outbound  |
+| intra-layer | `application.applicationservice.proposal-service`                           | `realizes`   | outbound  |
+| intra-layer | `application.applicationservice.proposal-service`                           | `serves`     | inbound   |
 
 ### Domain Event Publication {#domain-event-publication}
 
@@ -5729,6 +5749,7 @@ Change proposals: create, decide, apply, reject (always with a reason code), reo
 | intra-layer | `application.applicationfunction.schema-definition-refinement-apply`                      | `realizes`   | inbound   |
 | intra-layer | `application.applicationfunction.schema-extraction-apply`                                 | `realizes`   | inbound   |
 | intra-layer | `application.applicationfunction.schema-grounding-apply`                                  | `realizes`   | inbound   |
+| intra-layer | `application.applicationfunction.staged-mapping-fixes-apply-first`                        | `realizes`   | inbound   |
 | intra-layer | `application.applicationservice.proposal-comparison-service`                              | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.approval-policy-repository`                               | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.change-proposal-repository`                               | `depends-on` | outbound  |
@@ -5745,6 +5766,7 @@ Change proposals: create, decide, apply, reject (always with a reason code), reo
 | intra-layer | `application.applicationfunction.proposal-document-import`                                | `serves`     | outbound  |
 | intra-layer | `application.applicationfunction.proposal-linking`                                        | `serves`     | outbound  |
 | intra-layer | `application.applicationfunction.proposal-withdrawal`                                     | `serves`     | outbound  |
+| intra-layer | `application.applicationfunction.staged-mapping-fixes-apply-first`                        | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.claim-triage-pipeline`                                    | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.notes-to-claims-pipeline`                                 | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.schema-relationship-reflection-pipeline`                  | `serves`     | outbound  |
@@ -6183,4 +6205,4 @@ Hexagonal port: describes the workspace and the viewed page to the chat model.
 
 ---
 
-Generated: 2026-12-03T19:24:27.851Z | Model Version: 0.1.0
+Generated: 2026-12-03T19:45:01.771Z | Model Version: 0.1.0

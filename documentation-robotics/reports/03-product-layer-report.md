@@ -16,10 +16,10 @@ Product features, capabilities, personas, and milestones.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 107   |
-| Intra-Layer Relationships | 164   |
-| Inter-Layer Relationships | 392   |
-| Inbound Relationships     | 304   |
+| Elements                  | 108   |
+| Intra-Layer Relationships | 167   |
+| Inter-Layer Relationships | 399   |
+| Inbound Relationships     | 311   |
 | Outbound Relationships    | 88    |
 
 **Cross-Layer References**:
@@ -45,6 +45,7 @@ Product features, capabilities, personas, and milestones.
 | `product.feature.export-bundle`                                     | `feature`            | 2             |
 | `product.feature.extraction-pre-review`                             | `feature`            | 3             |
 | `product.feature.extraction-review-bench`                           | `feature`            | 4             |
+| `product.feature.fix-blocked-rules-from-review`                     | `feature`            | 3             |
 | `product.feature.gold-mode`                                         | `feature`            | 5             |
 | `product.feature.graph-view`                                        | `feature`            | 2             |
 | `product.feature.import-claims-file`                                | `feature`            | 2             |
@@ -87,7 +88,7 @@ Product features, capabilities, personas, and milestones.
 | `product.milestone.extraction-you-can-trust-on-real-documents`      | `milestone`          | 4             |
 | `product.milestone.honest-ci-gates`                                 | `milestone`          | 0             |
 | `product.milestone.human-checked-benchmark-gold`                    | `milestone`          | 0             |
-| `product.milestone.mapping-fixes-are-guided-not-just-blocked`       | `milestone`          | 6             |
+| `product.milestone.mapping-fixes-are-guided-not-just-blocked`       | `milestone`          | 7             |
 | `product.milestone.navigation-and-entity-pages`                     | `milestone`          | 0             |
 | `product.milestone.notarized-public-release`                        | `milestone`          | 6             |
 | `product.milestone.ontology-mappings`                               | `milestone`          | 2             |
@@ -101,7 +102,7 @@ Product features, capabilities, personas, and milestones.
 | `product.milestone.review-workflow`                                 | `milestone`          | 3             |
 | `product.milestone.security-gaps-closed`                            | `milestone`          | 0             |
 | `product.persona.client-maintainer`                                 | `persona`            | 9             |
-| `product.persona.ontology-curator`                                  | `persona`            | 36            |
+| `product.persona.ontology-curator`                                  | `persona`            | 37            |
 | `product.softwarecapability.agent-access-over-mcp`                  | `softwarecapability` | 1             |
 | `product.softwarecapability.chat-assistant`                         | `softwarecapability` | 1             |
 | `product.softwarecapability.claims-triage`                          | `softwarecapability` | 2             |
@@ -111,7 +112,7 @@ Product features, capabilities, personas, and milestones.
 | `product.softwarecapability.extraction-benchmarking`                | `softwarecapability` | 2             |
 | `product.softwarecapability.graph-exploration`                      | `softwarecapability` | 1             |
 | `product.softwarecapability.pipeline-configuration-and-selection`   | `softwarecapability` | 3             |
-| `product.softwarecapability.proposal-review-and-apply`              | `softwarecapability` | 11            |
+| `product.softwarecapability.proposal-review-and-apply`              | `softwarecapability` | 12            |
 | `product.softwarecapability.reference-grounding`                    | `softwarecapability` | 2             |
 | `product.softwarecapability.schema-and-data-curation`               | `softwarecapability` | 3             |
 | `product.softwarecapability.source-extraction`                      | `softwarecapability` | 4             |
@@ -178,7 +179,9 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.add-proposal-operations`                                             | `product.feature.proposal-queue-and-detail`                                                  | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.add-proposal-operations`                                             | `product.feature.proposal-review-page`                                                       | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.add-source`                                                          | `product.feature.sources-page-and-extract-flow`                                              | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.amend-proposal`                                                      | `product.feature.fix-blocked-rules-from-review`                                              | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.amend-proposal`                                                      | `product.feature.proposal-queue-and-detail`                                                  | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.apply-proposal`                                                      | `product.feature.fix-blocked-rules-from-review`                                              | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.apply-proposal`                                                      | `product.feature.proposal-queue-and-detail`                                                  | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.build-graph`                                                         | `product.feature.graph-view`                                                                 | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.cancel-batch-runs`                                                   | `product.feature.runs-page`                                                                  | `product`    | `exposes`    | many-to-many | medium   |
@@ -472,12 +475,15 @@ flowchart TB
 | `product.userworkflow.delivers.motivation.outcome`                   | `product.userworkflow.review-and-decide-a-proposal`                                 | `motivation.outcome.curated-domain-ontology`                                                 | `motivation` | `delivers`   | many-to-many | medium   |
 | `product.userworkflow.realizes.business.businessprocess`             | `product.userworkflow.review-and-decide-a-proposal`                                 | `business.businessprocess.adjudicate-a-proposal`                                             | `business`   | `realizes`   | many-to-many | medium   |
 | `technology.technologyservice.realizes.product.softwarecapability`   | `technology.technologyservice.desktop-application-runtime`                          | `product.softwarecapability.desktop-application-packaging`                                   | `product`    | `realizes`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.blocked-change-offers-rule-fixes-in-review`                 | `product.feature.fix-blocked-rules-from-review`                                              | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                    | `product.feature.mapping-rules-at-risk`                                                      | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule` | `product.feature.mapping-rule-replacement-suggestions`                                       | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.propose-a-rule-fix-from-the-mapping-page`                   | `product.feature.propose-mapping-rule-changes`                                               | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.rule-editor-builds-each-kinds-params`                       | `product.feature.propose-mapping-rule-changes`                                               | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.rules-at-risk-read`                                         | `product.feature.mapping-rules-at-risk`                                                      | `product`    | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks`         | `product.feature.fix-blocked-rules-from-review`                                              | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`             | `product.feature.suggested-mapping-rule-fixes`                                               | `product`    | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.unblock-a-delete-from-review`                               | `product.feature.fix-blocked-rules-from-review`                                              | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule`            | `product.feature.propose-mapping-rule-changes`                                               | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.mapping-pages`                                          | `product.feature.mapping-pages`                                                              | `product`    | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.mapping-pages`                                          | `product.feature.mapping-rules-at-risk`                                                      | `product`    | `covers`     | many-to-many | medium   |
@@ -532,11 +538,13 @@ flowchart TB
 | `ux.view.realizes.product.feature`                                   | `ux.view.property-drawer`                                                           | `product.feature.pending-changes-on-entity-pages`                                            | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.property-drawer`                                                           | `product.feature.schema-and-data-pages`                                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.proposal-compare-view`                                                     | `product.feature.compare-two-pipelines`                                                      | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                                   | `ux.view.proposal-detail-view`                                                      | `product.feature.fix-blocked-rules-from-review`                                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.proposal-detail-view`                                                      | `product.feature.gold-mode`                                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.proposal-detail-view`                                                      | `product.feature.proposal-queue-and-detail`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.proposal-detail-view`                                                      | `product.feature.proposal-review-page`                                                       | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.proposal-detail-view`                                                      | `product.feature.reversal-proposals`                                                         | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.proposals-view`                                                            | `product.feature.proposal-queue-and-detail`                                                  | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                                   | `ux.view.propose-mapping-change-drawer`                                             | `product.feature.fix-blocked-rules-from-review`                                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.propose-mapping-change-drawer`                                             | `product.feature.propose-mapping-rule-changes`                                               | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.propose-reversal-dialog`                                                   | `product.feature.reversal-proposals`                                                         | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.reference-source-drawer`                                                   | `product.feature.reference-sources-and-grounding-workflows`                                  | `product`    | `realizes`   | many-to-many | medium   |
@@ -908,6 +916,36 @@ Paste-text tuning bench with an example library and recognition preview; applies
 | intra-layer | `product.softwarecapability.source-extraction`                      | `realizes`      | outbound  |
 | intra-layer | `product.milestone.extraction-review-and-tuning`                    | `scheduled-for` | outbound  |
 | intra-layer | `product.persona.ontology-curator`                                  | `serves`        | outbound  |
+
+### Fix Blocked Rules from Review {#fix-blocked-rules-from-review}
+
+**ID**: `product.feature.fix-blocked-rules-from-review`
+
+**Type**: `feature`
+
+On the proposal review page, a delete (or allowed-value removal) that mapping rules block offers the server's suggested fixes as actions, per rule: Remove rule, Edit rule (the rule editor drawer, prefilled, adding to this proposal) and Point at &lt;entity&gt; for each replacement candidate with its basis and effect, never pre-selected. Choosing one adds the operation to the same proposal at the seq the server gives, so review then shows the use as fixed. Rules on another taxonomy get a note that their fix needs a proposal there (#1866). #1865.
+
+#### Attributes
+
+| Name     | Value      |
+| -------- | ---------- |
+| priority | high       |
+| status   | developing |
+
+#### Relationships
+
+| Type        | Related Element                                                             | Predicate       | Direction |
+| ----------- | --------------------------------------------------------------------------- | --------------- | --------- |
+| inter-layer | `api.operation.amend-proposal`                                              | `exposes`       | inbound   |
+| inter-layer | `api.operation.apply-proposal`                                              | `exposes`       | inbound   |
+| inter-layer | `testing.testcasesketch.blocked-change-offers-rule-fixes-in-review`         | `tests`         | inbound   |
+| inter-layer | `testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks` | `tests`         | inbound   |
+| inter-layer | `testing.testcasesketch.unblock-a-delete-from-review`                       | `tests`         | inbound   |
+| inter-layer | `ux.view.proposal-detail-view`                                              | `realizes`      | inbound   |
+| inter-layer | `ux.view.propose-mapping-change-drawer`                                     | `realizes`      | inbound   |
+| intra-layer | `product.softwarecapability.proposal-review-and-apply`                      | `realizes`      | outbound  |
+| intra-layer | `product.milestone.mapping-fixes-are-guided-not-just-blocked`               | `scheduled-for` | outbound  |
+| intra-layer | `product.persona.ontology-curator`                                          | `serves`        | outbound  |
 
 ### Gold Mode {#gold-mode}
 
@@ -2200,6 +2238,7 @@ When a change would orphan a mapping rule, Context Studio offers the fix (sugges
 
 | Type        | Related Element                                        | Predicate       | Direction |
 | ----------- | ------------------------------------------------------ | --------------- | --------- |
+| intra-layer | `product.feature.fix-blocked-rules-from-review`        | `scheduled-for` | inbound   |
 | intra-layer | `product.feature.mapping-rule-replacement-suggestions` | `scheduled-for` | inbound   |
 | intra-layer | `product.feature.mapping-rules-at-risk`                | `scheduled-for` | inbound   |
 | intra-layer | `product.feature.propose-mapping-rule-changes`         | `scheduled-for` | inbound   |
@@ -2578,6 +2617,7 @@ Expert who designs schemas, writes taxonomy visions and adjudicates proposals; w
 | intra-layer | `product.feature.demo-dataset-loader`                       | `serves`     | inbound   |
 | intra-layer | `product.feature.extraction-pre-review`                     | `serves`     | inbound   |
 | intra-layer | `product.feature.extraction-review-bench`                   | `serves`     | inbound   |
+| intra-layer | `product.feature.fix-blocked-rules-from-review`             | `serves`     | inbound   |
 | intra-layer | `product.feature.gold-mode`                                 | `serves`     | inbound   |
 | intra-layer | `product.feature.graph-view`                                | `serves`     | inbound   |
 | intra-layer | `product.feature.inline-suggesters-in-drawers`              | `serves`     | inbound   |
@@ -2853,6 +2893,7 @@ Tiered review, edit-then-accept, reject with reason, apply, revert and gold reco
 | inter-layer | `motivation.goal.ontology-workbench-for-client-projects`                    | `supports`  | outbound  |
 | intra-layer | `product.feature.approval-policy`                                           | `realizes`  | inbound   |
 | intra-layer | `product.feature.compare-two-pipelines`                                     | `realizes`  | inbound   |
+| intra-layer | `product.feature.fix-blocked-rules-from-review`                             | `realizes`  | inbound   |
 | intra-layer | `product.feature.mapping-pages`                                             | `realizes`  | inbound   |
 | intra-layer | `product.feature.mapping-rule-replacement-suggestions`                      | `realizes`  | inbound   |
 | intra-layer | `product.feature.mapping-rules-at-risk`                                     | `realizes`  | inbound   |
@@ -3535,4 +3576,4 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 ---
 
-Generated: 2026-12-03T19:24:27.851Z | Model Version: 0.1.0
+Generated: 2026-12-03T19:45:01.771Z | Model Version: 0.1.0
