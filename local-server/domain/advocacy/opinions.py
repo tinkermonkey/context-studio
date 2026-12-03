@@ -7,11 +7,15 @@ version of the advocate that gave it, and staleness is worked out on read from
 those, never stored:
 
 - the operation was amended since (or, for an opinion on the whole proposal,
-  any of its operations was amended, added or removed), or
-- the operation was withdrawn, or
+  any of its operations was amended, added or removed: by its proposer, or
+  by a reviewer's split or added element), or
+- the operation was withdrawn (removed by its proposer, or the proposal
+  withdrawn), or
 - the advocate's persona was edited since.
 
-Stale opinions are kept and shown as stale.
+Decisions don't make an opinion stale: applying or rejecting an operation,
+or reverting the proposal (which rejects what it hadn't applied), leaves it
+current. Stale opinions are kept and shown as stale.
 """
 
 from __future__ import annotations
@@ -76,7 +80,8 @@ def proposal_state(proposal: ChangeProposal) -> str:
     """
     The state of a whole proposal an opinion on it records: a digest of each
     operation it still proposes (id and state), so amending, adding or
-    removing any of them moves it. Decisions on operations don't.
+    removing any of them moves it, a reviewer's split or added element
+    included. Decisions on operations don't.
     """
     parts = sorted(
         (o.id, operation_state(o))

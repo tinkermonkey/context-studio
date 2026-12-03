@@ -24,6 +24,7 @@ from adapters.persistence.sqlite.models import Base, ProposalDecisionRecord
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.persistence.sqlite.proposal_repo import SQLiteChangeProposalRepository
 from adapters.persistence.sqlite.transaction import SharedSessionFactory, SqliteTransactionScope
+from domain.advocacy.exceptions import AdvocateEditConflictError
 from domain.advocacy.opinions import AdvocateOpinion, OpinionService, StaleReason
 from domain.advocacy.services import AdvocateService
 from domain.ontology.services import OntologyService
@@ -202,3 +203,16 @@ def test_opinions_are_not_decisions(world):
     assert [o.status.value for o in stored.operations] == ["pending", "pending"]
     with world.session_factory() as session:
         assert session.query(ProposalDecisionRecord).count() == 0
+
+
+def test_two_edits_of_one_version_refuse_the_later_and_keep_the_history_true(world):
+    first = world.advocate_repo.get(world.ontologist.id)
+    second = world.advocate_repo.get(world.ontologist.id)
+    first.edit(perspective="Cares about definitions.")
+    second.edit(perspective="Cares about naming.")
+    world.advocate_repo.save(first)
+    with pytest.raises(AdvocateEditConflictError):
+        world.advocate_repo.save(second)
+    assert world.advocate_repo.get(world.ontologist.id).perspective == "Cares about definitions."
+    kept = world.advocate_repo.get_version(world.ontologist.id, 2)
+    assert kept.perspective == "Cares about definitions."

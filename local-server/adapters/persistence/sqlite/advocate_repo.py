@@ -19,7 +19,7 @@ from adapters.persistence.sqlite.models import (
 )
 from adapters.persistence.sqlite.transaction import SessionFactory
 from domain.advocacy.entities import Advocate, AdvocateVersion
-from domain.advocacy.exceptions import DuplicateAdvocateError
+from domain.advocacy.exceptions import AdvocateEditConflictError, DuplicateAdvocateError
 from domain.advocacy.opinions import AdvocateOpinion, Stance
 
 
@@ -93,16 +93,27 @@ class SQLiteAdvocateRepository:
                 session.commit()
             except IntegrityError as exc:
                 session.rollback()
-                if "UNIQUE" in str(exc.orig).upper():
+                if "advocates.name" in str(exc.orig):
                     raise DuplicateAdvocateError(advocate.name) from exc
                 raise
         return self.get(str(advocate.id))  # type: ignore[return-value]
 
     @staticmethod
     def _keep_version(session: Session, advocate: Advocate) -> None:
-        """Keep the advocate's persona as its version, once (a kept version never changes)."""
+        """
+        Keep the advocate's persona as its version, once: a kept version never
+        changes.
+
+        Raises:
+            AdvocateEditConflictError: if that version is kept with another
+                persona (two edits of the same version, the later one lost)
+        """
         persona = advocate.persona()
-        if session.get(AdvocateVersionRecord, (persona.advocate_id, persona.version)) is None:
+        kept = session.get(AdvocateVersionRecord, (persona.advocate_id, persona.version))
+        if kept is not None:
+            if _to_version(kept).digest != persona.digest:
+                raise AdvocateEditConflictError(persona.advocate_id, persona.version)
+        else:
             session.add(
                 AdvocateVersionRecord(
                     advocate_id=persona.advocate_id,

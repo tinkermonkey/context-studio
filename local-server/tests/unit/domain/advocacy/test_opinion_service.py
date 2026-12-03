@@ -150,6 +150,23 @@ def test_a_decision_leaves_opinions_current(service, proposal):
     assert not any(a.stale for a in service.opinions("p1"))
 
 
+def test_a_reviewer_addition_makes_whole_proposal_opinions_stale(service, proposal):
+    service.record("p1", "a1", "run-1", "support", "Good.", seq=1)
+    service.record("p1", "a1", "run-1", "support", "Good.")
+    proposal.operations.append(replace(_operation(3), added_by_reviewer=True))
+    reasons = {a.opinion.seq: a.stale_reasons for a in service.opinions("p1")}
+    assert reasons == {1: (), None: (StaleReason.PROPOSAL_CHANGED,)}
+
+
+def test_a_revert_leaves_opinions_current(service, proposal):
+    # A revert rejects what it hadn't applied: decisions, not changes
+    service.record("p1", "a1", "run-1", "support", "Good.", seq=2)
+    service.record("p1", "a1", "run-1", "support", "Good.")
+    proposal.operations[0].status = OperationStatus.APPLIED
+    proposal.operations[1].status = OperationStatus.REJECTED
+    assert not any(a.stale for a in service.opinions("p1"))
+
+
 def test_editing_the_advocate_makes_its_opinions_stale(service, advocate, proposal):
     service.record("p1", "a1", "run-1", "support", "Good.", seq=1)
     advocate.edit(perspective="Cares about definitions.")
