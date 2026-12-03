@@ -25,14 +25,14 @@ import uvicorn
 from fastapi import FastAPI
 from sqlalchemy.exc import OperationalError
 
-from adapters.chat.claim_tools import build_claim_tools
-from adapters.chat.context import ConfigChatSettings, OntologyWorkspaceContext
-from adapters.chat.interchange_tools import build_interchange_tools
 from adapters.chat.advocate_tools import (
     AskAdvocatesTool,
     PanelSummary,
     build_advocate_read_tools,
 )
+from adapters.chat.claim_tools import build_claim_tools
+from adapters.chat.context import ConfigChatSettings, OntologyWorkspaceContext
+from adapters.chat.interchange_tools import build_interchange_tools
 from adapters.chat.mapping_tools import build_mapping_tools
 from adapters.chat.proposal_tools import (
     AmendProposalTool,
