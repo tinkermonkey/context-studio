@@ -1120,7 +1120,7 @@ ux.view.propose-mapping-change-drawer:
   type: view
   layer_id: ux
   name: Propose Mapping Change Drawer
-  description: "ProposeMappingChangeDrawer: proposes an update or delete of a rule or the mapping's settings (edited in the rule editor, or a suggested fix pre-filled). It starts a proposal on the mapping's source taxonomy, or adds the operation to one of the people's (source user) open proposals there when the person picks it, then links to its review."
+  description: "ProposeMappingChangeDrawer: proposes an update or delete of a rule or the mapping's settings (edited in the rule editor, or a suggested fix pre-filled), into a new proposal on the source taxonomy or one of the people's open proposals there, or one a rule at risk names (picked for the person). Before submitting, when the chosen proposal already holds an operation on the same rule (or the settings), it says so, shows that change, and offers to edit that operation instead (amend replace by seq) or pick another proposal; submit is held until they choose (#1934)."
   attributes:
     type: drawer
   source_reference:

@@ -583,3 +583,20 @@ application.applicationfunction.mapping-rule-choices:
     created_at: 2026-12-03T16:30:02.962Z
     updated_at: 2026-12-03T16:30:02.962Z
     version: 1
+application.applicationfunction.mapping-rules-at-risk:
+  id: 4c80884b-35b2-403b-9d69-873ab56a43ff
+  path: application.applicationfunction.mapping-rules-at-risk
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Mapping Rules At Risk
+  description: "ProposalService.mapping_rules_at_risk: the open proposals whose pending or failed operations would orphan one of a mapping's rules or its settings. It takes the entities the mapping names (mapping_rule_refs, plus the class or relationship type that owns a named attribute), lists the open proposals with an undecided operation on one of them (ProposalFilter.target_ids), and keeps the mapping_uses of those proposals that are this mapping's, each with its proposal and operation and whether another operation of that proposal already fixes it."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService.mapping_rules_at_risk
+  metadata:
+    created_at: 2026-12-03T19:01:24.023Z
+    updated_at: 2026-12-03T19:01:24.023Z
+    version: 1

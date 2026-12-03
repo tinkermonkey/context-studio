@@ -66,6 +66,7 @@ export const QUERY_KEYS = {
   mapping: (id: string) => ["mappings", id] as const,
   mappingCheck: (id: string) => ["mappings", id, "check"] as const,
   mappingChoices: (id: string) => ["mappings", id, "choices"] as const,
+  mappingRulesAtRisk: (id: string) => ["mappings", id, "at-risk"] as const,
   mappingUses: (entityIds: string[]) => ["mappings", "uses", entityIds] as const,
   predicates: ["predicates"] as const,
   property: (id: string) => ["properties", id] as const,

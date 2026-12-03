@@ -74,6 +74,31 @@
     background: rgb(var(--status-rose) / 0.06);
   }
 
+  .mapping-rule--at-risk {
+    box-shadow: inset 3px 0 0 rgb(var(--status-amber));
+  }
+
+  .mapping-rule__risks {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mapping-rule__risk {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 10px;
+    border: 1px solid rgb(var(--status-amber) / 0.45);
+    border-radius: 6px;
+    background: rgb(var(--status-amber) / 0.06);
+    color: rgb(var(--canvas-fg-2));
+    font-size: 12.5px;
+  }
+
   .mapping-rule__position {
     color: rgb(var(--canvas-fg-3));
     font-family: var(--font-mono);

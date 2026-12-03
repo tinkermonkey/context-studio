@@ -10647,6 +10647,52 @@
           }
         }
       }
+    },
+    "/api/mappings/{mapping_id}/at-risk": {
+      "get": {
+        "tags": [
+          "mappings"
+        ],
+        "summary": "Get Mapping Rules At Risk",
+        "description": "The rules of a mapping (and its settings) that an open proposal would orphan: a\npending or failed delete of what a rule names (a class's attributes with it), or an\nattribute update that stops allowing a value a rule's guard tests. Each names the\nproposal and operation, so the rule can be fixed there before the change is applied\n(applying it is refused with mapping_in_use while a rule names what it removes).",
+        "operationId": "get_mapping_rules_at_risk_api_mappings__mapping_id__at_risk_get",
+        "parameters": [
+          {
+            "name": "mapping_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Mapping Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MappingRulesAtRiskResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No mapping with this id"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -18664,6 +18710,34 @@
         "title": "MappingRuleResponse",
         "description": "One rule of a mapping."
       },
+      "MappingRulesAtRiskResponse": {
+        "properties": {
+          "mapping_id": {
+            "type": "string",
+            "title": "Mapping Id"
+          },
+          "risks": {
+            "items": {
+              "$ref": "#/components/schemas/RuleAtRiskResponse"
+            },
+            "type": "array",
+            "title": "Risks",
+            "description": "By proposal (newest first), then operation seq"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mapping_id",
+          "risks",
+          "total"
+        ],
+        "title": "MappingRulesAtRiskResponse",
+        "description": "The rules of a mapping that open proposals would orphan (#1868)."
+      },
       "MappingSummaryResponse": {
         "properties": {
           "id": {
@@ -22989,6 +23063,81 @@
         "type": "object",
         "title": "ReviewAnnotationRequest",
         "description": "What a reviewer notes for gold beside a decision."
+      },
+      "RuleAtRiskResponse": {
+        "properties": {
+          "proposal_id": {
+            "type": "string",
+            "title": "Proposal Id"
+          },
+          "proposal_title": {
+            "type": "string",
+            "title": "Proposal Title"
+          },
+          "taxonomy_id": {
+            "type": "string",
+            "title": "Taxonomy Id",
+            "description": "The taxonomy the proposal is on"
+          },
+          "operation_id": {
+            "type": "string",
+            "title": "Operation Id"
+          },
+          "seq": {
+            "type": "integer",
+            "title": "Seq"
+          },
+          "op": {
+            "type": "string",
+            "title": "Op",
+            "description": "delete, or update (an allowed-value removal)"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind",
+            "description": "What it changes: class, predicate, property or attribute"
+          },
+          "target_id": {
+            "type": "string",
+            "title": "Target Id"
+          },
+          "target_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Title",
+            "description": "The title (else identifier) of what it changes, as proposed"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "pending or failed"
+          },
+          "use": {
+            "$ref": "#/components/schemas/MappingUseResponse",
+            "description": "Where the rule names it; fixed_by_seq is set when another operation of the proposal already stops the rule naming it"
+          }
+        },
+        "type": "object",
+        "required": [
+          "proposal_id",
+          "proposal_title",
+          "taxonomy_id",
+          "operation_id",
+          "seq",
+          "op",
+          "kind",
+          "target_id",
+          "status",
+          "use"
+        ],
+        "title": "RuleAtRiskResponse",
+        "description": "A rule (or the settings) an open proposal's undecided operation would orphan."
       },
       "RuleEffectResponse": {
         "properties": {

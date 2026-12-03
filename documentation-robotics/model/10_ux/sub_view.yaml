@@ -563,7 +563,7 @@ ux.subview.mapping-rules:
   type: subview
   layer_id: ux
   name: Mapping Rules
-  description: A mapping's rules grouped by kind and in order, each as source-to-target chips with the problems the check found marked, the check's suggested fixes, and Propose a change / Propose delete actions; the rule named in the URL is highlighted.
+  description: A mapping's rules grouped by kind and in order, each as source-to-target chips with the problems the check found marked, the check's suggested fixes, and Propose a change / Propose delete. A rule (or the settings) that an open proposal's pending or failed delete or allowed-value removal would orphan is flagged 'At risk', naming and linking the proposal and operation, with the fix offered into that proposal (#1868).
   source_reference:
     provenance: manual
     locations:

@@ -3,6 +3,7 @@
  * kind and in order, as source-to-target chips, with what the check found marked;
  * the mappings on a taxonomy page; and "Used by mapping rules" on classes.
  * Proposing a change from the page, suggested fixes and deep links to a rule: #1874.
+ * Rules open proposals would orphan, flagged with the proposal: #1868.
  */
 import { describe, it, expect, beforeAll, afterEach, afterAll, vi } from "vitest";
 import { screen, waitFor, within } from "@testing-library/react";
@@ -11,7 +12,13 @@ import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 import { render } from "@/test/test-utils";
 import { entityPageHandlers } from "@/test/entityPageHandlers";
-import type { Mapping, MappingCheck, MappingRule, RuleReference } from "@/api/services/mappings";
+import type {
+  Mapping,
+  MappingCheck,
+  MappingRule,
+  RuleAtRisk,
+  RuleReference,
+} from "@/api/services/mappings";
 import { MappingPage } from "../mappings_.$id";
 import { ClassPage } from "../classes_.$id";
 import { TaxonomyPage } from "../taxonomies_.$id";
@@ -146,8 +153,58 @@ const check: MappingCheck = {
   ],
 };
 
-function serveMapping(overrides: { mapping?: Mapping; check?: MappingCheck } = {}) {
+/** Proposal "Drop Actor" (seq 2, pending) would delete class Actor, which rule r-1 names. */
+const risk: RuleAtRisk = {
+  proposal_id: "prop-9",
+  proposal_title: "Drop Actor",
+  taxonomy_id: "tax-1",
+  operation_id: "op-9",
+  seq: 2,
+  op: "delete",
+  kind: "class",
+  target_id: "c-actor",
+  target_title: "Actor",
+  status: "pending",
+  use: {
+    mapping_id: "map-1",
+    mapping_identifier: "c4",
+    mapping_title: "DR spec as C4",
+    owner_taxonomy_id: "tax-1",
+    owner_taxonomy_title: "Documentation Robotics",
+    rule_id: "r-1",
+    rule_kind: "element",
+    rule_identifier: "human-actor",
+    rule_position: 0,
+    role: "source_class",
+    side: "source",
+    entity_kind: "class",
+    entity_id: "c-actor",
+    detail: null,
+    fixed_by_seq: null,
+    suggested_fixes: [
+      {
+        kind: "delete_rule",
+        summary: "Delete element rule #1",
+        taxonomy_id: "tax-1",
+        taxonomy_title: "Documentation Robotics",
+        in_this_proposal: true,
+        operation: { seq: 1, op: "delete", kind: "mapping_rule", target_id: "r-1", fields: {} },
+      },
+    ],
+  },
+};
+
+function serveMapping(
+  overrides: { mapping?: Mapping; check?: MappingCheck; risks?: RuleAtRisk[] } = {},
+) {
   server.use(
+    http.get("*/api/mappings/:id/at-risk", () =>
+      HttpResponse.json({
+        mapping_id: "map-1",
+        risks: overrides.risks ?? [],
+        total: overrides.risks?.length ?? 0,
+      }),
+    ),
     http.get("*/api/mappings/:id/check", () => HttpResponse.json(overrides.check ?? check)),
     http.get("*/api/mappings/:id", () => HttpResponse.json(overrides.mapping ?? mapping)),
   );
@@ -297,6 +354,69 @@ describe("proposing a change from the mapping page", () => {
   });
 });
 
+describe("rules at risk from open proposals", () => {
+  it("flags the rule, links to the proposal and offers the fix there", async () => {
+    const user = userEvent.setup();
+    serveMapping({ risks: [risk] });
+    server.use(
+      http.get("*/api/proposals", () => HttpResponse.json({ items: [], total: 0 })),
+      http.get("*/api/proposals/:id", () => HttpResponse.json(null, { status: 404 })),
+    );
+    render(<MappingPage id="map-1" />);
+
+    expect(await screen.findByTestId("mapping-rule-at-risk-r-1")).toHaveTextContent("At risk");
+    expect(screen.getByTestId("mapping-rule-r-1")).toHaveAttribute("data-at-risk", "true");
+    expect(screen.getByTestId("mapping-rule-r-1")).toHaveClass("mapping-rule--at-risk");
+    expect(screen.queryByTestId("mapping-rule-at-risk-r-3")).not.toBeInTheDocument();
+    expect(screen.getByTestId("mapping-at-risk")).toHaveTextContent("1 rule is at risk");
+
+    const item = screen.getByTestId("mapping-rule-risks-r-1-op-9");
+    expect(item).toHaveTextContent("Deletes class Actor in Drop Actor (operation #2, pending)");
+    expect(within(item).getByTestId("mapping-rule-risks-r-1-op-9-link")).toHaveAttribute(
+      "href",
+      "/app/proposals/prop-9?selected=op-9",
+    );
+    expect(item).toHaveTextContent("Delete element rule #1");
+
+    await user.click(within(item).getByTestId("mapping-rule-risks-r-1-op-9-change"));
+    const drawer = await screen.findByTestId("propose-mapping-change");
+    expect(drawer).toHaveTextContent("Propose a change to element rule #1");
+    expect(within(drawer).getByTestId("propose-mapping-change-proposal")).toHaveValue("prop-9");
+  });
+
+  it("says when the proposal already fixes the rule, and offers nothing more", async () => {
+    serveMapping({
+      risks: [{ ...risk, use: { ...risk.use, fixed_by_seq: 1, suggested_fixes: [] } }],
+    });
+    render(<MappingPage id="map-1" />);
+
+    const item = await screen.findByTestId("mapping-rule-risks-r-1-op-9");
+    expect(item).toHaveTextContent("Operation #1 there already fixes this rule.");
+    expect(screen.queryByTestId("mapping-rule-risks-r-1-op-9-change")).not.toBeInTheDocument();
+  });
+
+  it("sends the fix to the source taxonomy when the proposal is on the other one", async () => {
+    serveMapping({ risks: [{ ...risk, taxonomy_id: "tax-c4" }] });
+    render(<MappingPage id="map-1" />);
+
+    const item = await screen.findByTestId("mapping-rule-risks-r-1-op-9");
+    expect(item).toHaveTextContent(
+      "Fix it in a proposal on Documentation Robotics, applied first.",
+    );
+    expect(screen.queryByTestId("mapping-rule-risks-r-1-op-9-change")).not.toBeInTheDocument();
+  });
+
+  it("flags the settings when a setting names what goes", async () => {
+    serveMapping({ risks: [{ ...risk, use: { ...risk.use, rule_id: null, rule_kind: null } }] });
+    render(<MappingPage id="map-1" />);
+
+    expect(await screen.findByTestId("mapping-settings-risks-op-9")).toHaveTextContent(
+      "Drop Actor",
+    );
+    expect(screen.queryByTestId("mapping-rule-at-risk-r-1")).not.toBeInTheDocument();
+  });
+});
+
 describe("mappings on a taxonomy page", () => {
   it("lists the mappings from or to the taxonomy", async () => {
     server.use(
@@ -356,10 +476,9 @@ describe("Used by mapping rules on a class page", () => {
       "href",
       "/app/schema/mappings/map-1",
     );
-    expect(within(row).getByRole("link", { name: "element rule #1 'human-actor'" })).toHaveAttribute(
-      "href",
-      "/app/schema/mappings/map-1?rule=r-1",
-    );
+    expect(
+      within(row).getByRole("link", { name: "element rule #1 'human-actor'" }),
+    ).toHaveAttribute("href", "/app/schema/mappings/map-1?rule=r-1");
   });
 
   it("shows nothing when no rule names it", async () => {

@@ -38,6 +38,15 @@ export function useMappingChoices(id: string | undefined, enabled = true) {
   });
 }
 
+/** The rules (and settings) of a mapping that open proposals' deletes would orphan. */
+export function useMappingRulesAtRisk(id: string | undefined) {
+  return useQuery({
+    queryKey: QUERY_KEYS.mappingRulesAtRisk(id ?? ""),
+    queryFn: () => mappingsService.getRulesAtRisk(id!),
+    enabled: !!id,
+  });
+}
+
 /** The mapping rules that name any of these entities; skipped when there are none. */
 export function useMappingUses(entityIds: Array<string | null | undefined>) {
   const ids = [...new Set(entityIds.filter((id): id is string => !!id))].sort();
