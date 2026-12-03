@@ -1,0 +1,190 @@
+- type: add
+  elementId: application.applicationcomponent.sqlite-advocate-repository
+  layerName: application
+  after:
+    id: 46b7b1ea-bc76-498a-a649-23465f22db56
+    path: application.applicationcomponent.sqlite-advocate-repository
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: SQLiteAdvocateRepository
+    description: AdvocateRepository over local.db.
+    attributes:
+      type: internal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/persistence/sqlite/advocate_repo.py
+          symbol: SQLiteAdvocateRepository
+    metadata:
+      created_at: 2026-12-03T17:38:36.614Z
+      updated_at: 2026-12-03T17:38:36.614Z
+      version: 1
+  timestamp: 2026-12-03T17:38:37.608Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-1
+- type: add
+  elementId: application.applicationservice.advocate-service
+  layerName: application
+  after:
+    id: bd1adc01-4456-441b-b04b-d484dde6c823
+    path: application.applicationservice.advocate-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: AdvocateService
+    description: The write path for advocates and panels, and their reads.
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/advocacy/services.py
+          symbol: AdvocateService
+    metadata:
+      created_at: 2026-12-03T17:38:36.614Z
+      updated_at: 2026-12-03T17:38:36.614Z
+      version: 1
+  timestamp: 2026-12-03T17:38:37.608Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:decide-card-0
+- type: add
+  elementId: data-model.objectschema.advocate
+  layerName: data-model
+  after:
+    id: f2ddcb4f-74af-4669-a879-813e47033e1e
+    path: data-model.objectschema.advocate
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Advocate
+    description: A reusable persona that speaks for one constituent of a taxonomy.
+    attributes:
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/advocacy/entities.py
+          symbol: Advocate
+    metadata:
+      created_at: 2026-12-03T17:38:36.614Z
+      updated_at: 2026-12-03T17:38:36.614Z
+      version: 1
+  timestamp: 2026-12-03T17:38:37.608Z
+  sequenceNumber: 2
+  origin:
+    by: agent
+    rule: project:decide-card-2
+- type: relationship-add
+  elementId: application.applicationcomponent.sqlite-advocate-repository::accesses::data-model.objectschema.advocate
+  layerName: application
+  after:
+    source: application.applicationcomponent.sqlite-advocate-repository
+    target: data-model.objectschema.advocate
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-03T17:39:01.809Z
+  sequenceNumber: 3
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.advocate-service::accesses::data-model.objectschema.advocate
+  layerName: application
+  after:
+    source: application.applicationservice.advocate-service
+    target: data-model.objectschema.advocate
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-03T17:39:01.809Z
+  sequenceNumber: 4
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: add
+  elementId: data-store.collection.advocates
+  layerName: data-store
+  after:
+    id: 5319a671-011c-4241-8b9a-1108ff61ca79
+    path: data-store.collection.advocates
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: advocates
+    description: "Advocate personas (local.db): name unique, version, retired_at; the digest is computed, not stored."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: AdvocateRecord
+    metadata:
+      created_at: 2026-12-03T17:39:14.314Z
+      updated_at: 2026-12-03T17:39:14.314Z
+      version: 1
+  timestamp: 2026-12-03T17:39:14.329Z
+  sequenceNumber: 5
+- type: add
+  elementId: data-store.collection.taxonomy-advocates
+  layerName: data-store
+  after:
+    id: 56047dbf-0db3-43b5-ae58-e5850ce3dc84
+    path: data-store.collection.taxonomy-advocates
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: taxonomy_advocates
+    description: Which advocates sit on each taxonomy's panel (local.db); rows go with the taxonomy or the advocate.
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: TaxonomyAdvocateRecord
+    metadata:
+      created_at: 2026-12-03T17:39:14.314Z
+      updated_at: 2026-12-03T17:39:14.314Z
+      version: 1
+  timestamp: 2026-12-03T17:39:14.329Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: data-model.objectschema.advocate::maps-to::data-store.collection.advocates
+  layerName: data-model
+  after:
+    source: data-model.objectschema.advocate
+    target: data-store.collection.advocates
+    predicate: maps-to
+    layer: data-model
+    targetLayer: data-store
+    category: structural
+  timestamp: 2026-12-03T17:39:14.329Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: data-model.objectschema.advocate::maps-to::data-store.collection.taxonomy-advocates
+  layerName: data-model
+  after:
+    source: data-model.objectschema.advocate
+    target: data-store.collection.taxonomy-advocates
+    predicate: maps-to
+    layer: data-model
+    targetLayer: data-store
+    category: structural
+  timestamp: 2026-12-03T17:39:14.329Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: application.applicationcomponent.sqlite-advocate-repository::realizes::application.applicationservice.advocate-service
+  layerName: application
+  after:
+    source: application.applicationcomponent.sqlite-advocate-repository
+    target: application.applicationservice.advocate-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T17:39:14.329Z
+  sequenceNumber: 9
