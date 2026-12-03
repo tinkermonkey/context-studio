@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 63    |
+| Elements                  | 64    |
 | Intra-Layer Relationships | 53    |
-| Inter-Layer Relationships | 124   |
+| Inter-Layer Relationships | 126   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 124   |
+| Outbound Relationships    | 126   |
 
 **Cross-Layer References**:
 
@@ -48,6 +48,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                                       | `testcasesketch`      | 1             |
 | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `testcasesketch`      | 1             |
 | `testing.testcasesketch.landed-proposal-offers-the-reversal`                                       | `testcasesketch`      | 1             |
+| `testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule`                | `testcasesketch`      | 0             |
 | `testing.testcasesketch.not-an-element-opens-the-reason-step`                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.partial-reversal-marks-the-original-reversed`                              | `testcasesketch`      | 1             |
 | `testing.testcasesketch.pre-review-verdicts-reach-the-proposal-visibly`                            | `testcasesketch`      | 1             |
@@ -147,6 +148,8 @@ flowchart TB
 | `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `api.operation.reject-proposal`                                              | `api`         | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.landed-proposal-offers-the-reversal`                                       | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`  | `motivation`  | `satisfies` | many-to-many | high     |
 | `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.landed-proposal-offers-the-reversal`                                       | `ux.actioncomponent.revert-control`                                          | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule`                | `application.applicationfunction.mapping-rule-replacement-candidates`        | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule`                | `product.feature.mapping-rule-replacement-suggestions`                       | `product`     | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.not-an-element-opens-the-reason-step`                                      | `ux.actioncomponent.not-an-element-button`                                   | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.not-an-element-opens-the-reason-step`                                      | `ux.subview.review-inspector`                                                | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.partial-reversal-marks-the-original-reversed`                              | `motivation.requirement.reversal-is-decided-like-any-proposal`               | `motivation`  | `satisfies` | many-to-many | high     |
@@ -611,6 +614,27 @@ On a landed proposal the Revert control reads 'Propose the reversal…'; confirm
 | inter-layer | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal` | `satisfies` | outbound  |
 | inter-layer | `ux.actioncomponent.revert-control`                                         | `tests`     | outbound  |
 | intra-layer | `testing.testcoveragetarget.revert-and-reversal-ui`                         | `composes`  | inbound   |
+
+### Merge rename and split surface a replacement for each rule {#merge-rename-and-split-surface-a-replacement-for-each-rule}
+
+**ID**: `testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule`
+
+**Type**: `testcasesketch`
+
+Domain: a class delete naming a successor, with a parent and a same-named class on the taxonomy, gives three retarget fixes with bases successor, parent and same_name, each with its effect (the individuals the rule would match); a delete naming nothing still offers parent and same_name; duplicate candidates are offered once. Route/MCP: the proposal read carries basis and effect on each fix.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                                       | Predicate | Direction |
+| ----------- | --------------------------------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationfunction.mapping-rule-replacement-candidates` | `tests`   | outbound  |
+| inter-layer | `product.feature.mapping-rule-replacement-suggestions`                | `tests`   | outbound  |
 
 ### Not An Element Opens The Reason Step {#not-an-element-opens-the-reason-step}
 
@@ -1752,4 +1776,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-03T16:11:57.060Z | Model Version: 0.1.0
+Generated: 2026-12-03T16:46:42.775Z | Model Version: 0.1.0

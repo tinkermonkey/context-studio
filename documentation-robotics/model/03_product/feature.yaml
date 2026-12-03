@@ -502,3 +502,31 @@ product.feature.suggested-mapping-rule-fixes:
     created_at: 2026-12-03T14:59:35.907Z
     updated_at: 2026-12-03T14:59:35.907Z
     version: 1
+product.feature.mapping-rule-replacement-suggestions:
+  id: 17958e47-3e4a-415f-b237-bed8f8275e94
+  path: product.feature.mapping-rule-replacement-suggestions
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Mapping Rule Replacement Suggestions
+  description: "When a proposal deletes, merges, splits or renames a class, predicate or relationship type a mapping rule (or a mapping's settings) names, its suggested fixes offer each replacement candidate as its own ready retarget: the successor the proposal names (merge, rename, split), the class's parent, or a same-named entity on the taxonomy (or one the proposal creates). Each says where it came from (basis) and what the retargeted rule would then match (effect: the individuals or relationships of its source taxonomy's data, a count and a sample). Never picks for the user; the one-click edit in review is #1865."
+  attributes:
+    priority: high
+    status: delivered
+    size: m
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/rule_replacements.py
+  accepted_gaps:
+    - direction: incoming
+      predicate: realizes
+      other_spec_node_id: ux.view
+      reason: "#1867 is server side only (Austin, 2026-12-03); the review page renders the one-click edit in #1865."
+      decided_by: agent
+      decided_at: 2026-12-03T16:30:02.503Z
+      changeset: changeset-1796315372159-s9pudhe7r
+  metadata:
+    created_at: 2026-12-03T16:29:48.668Z
+    updated_at: 2026-12-03T16:29:48.668Z
+    version: 1
