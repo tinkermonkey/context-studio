@@ -5,8 +5,7 @@ product.persona.ontology-curator:
   type: persona
   layer_id: product
   name: Ontology Curator
-  description: Expert who designs schemas, writes taxonomy visions and adjudicates
-    proposals; works locally, often alongside Claude Code.
+  description: Expert who designs schemas, writes taxonomy visions and adjudicates proposals; works locally, often alongside Claude Code.
   attributes:
     category: primary
     proficiency: expert
@@ -25,8 +24,7 @@ product.persona.client-maintainer:
   type: persona
   layer_id: product
   name: Client Maintainer
-  description: Maintainer of a client project (DR, House) who sends plans through
-    an agent and lands decisions in the client repo.
+  description: Maintainer of a client project (DR, House) who sends plans through an agent and lands decisions in the client repo.
   attributes:
     category: secondary
     proficiency: expert

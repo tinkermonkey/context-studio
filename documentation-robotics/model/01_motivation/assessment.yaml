@@ -5,14 +5,7 @@ motivation.assessment.security-posture-assessment:
   type: assessment
   layer_id: motivation
   name: Security Posture Assessment
-  description: "Single-user, loopback-only posture. The REST API has no login, so
-    anything that can reach the port can read and change the workspace.
-    RequestGuard refuses foreign Origin and non-loopback Host headers. MCP needs
-    a bearer token and starts only on loopback. Agent writes are proposals.
-    Gaps, tracked as requirements to fix: the Vite dev server exposes /api
-    (including the MCP token endpoint) to the LAN (#1655), and URL sources have
-    no private-address (SSRF) check (#1656). Source text and ontology content go
-    to external LLM providers."
+  description: "Single-user, loopback-only posture. The REST API has no login, so anything that can reach the port can read and change the workspace. RequestGuard refuses foreign Origin and non-loopback Host headers. MCP needs a bearer token and starts only on loopback. Agent writes are proposals. Gaps, tracked as requirements to fix: the Vite dev server exposes /api (including the MCP token endpoint) to the LAN (#1655), and URL sources have no private-address (SSRF) check (#1656). Source text and ontology content go to external LLM providers."
   attributes:
     assessmentType: gap
   source_reference:
@@ -30,9 +23,7 @@ motivation.assessment.benchmark-gold-is-thin-and-mostly-model-made:
   type: assessment
   layer_id: motivation
   name: Benchmark Gold Is Thin and Mostly Model-Made
-  description: The extraction benchmark has 3 documents and 294 gold individuals
-    covering 51 of 193 classes; only edit_check is human-checked; differences
-    under 0.08 typed F1 are noise.
+  description: The extraction benchmark has 3 documents and 294 gold individuals covering 51 of 193 classes; only edit_check is human-checked; differences under 0.08 typed F1 are noise.
   attributes:
     assessmentType: risk
   source_reference:
@@ -50,8 +41,7 @@ motivation.assessment.relationship-extraction-is-unsolved:
   type: assessment
   layer_id: motivation
   name: Relationship Extraction Is Unsolved
-  description: Best relationship recall is 0.32 dev / 0.16 holdout, limited mostly
-    by the individuals found.
+  description: Best relationship recall is 0.32 dev / 0.16 holdout, limited mostly by the individuals found.
   attributes:
     assessmentType: gap
   source_reference:
@@ -69,16 +59,7 @@ motivation.assessment.splits-and-retypes-are-half-of-reviewer-changes:
   type: assessment
   layer_id: motivation
   name: Splits and Retypes Are Half of Reviewer Changes
-  description: "Gate D (2026-11-21, one take per document, one reviewer): 15 of
-    the 29 rejections and retypes the person made on two real documents came
-    down to two questions: one item or several (4 House nodes naming two or
-    three tools or kits) and the better class (11 retypes, 5 on the DR viewer
-    README). The DR document had no splits; its other 5 rejections were 'not an
-    element' (dependencies or facts stated as elements). Only DR's half reflects
-    real use. Source:
-    documentation/extraction/experiments/2026-11-21-gate-d-real-documents.md and
-    the Gate D reading in rearchitecture/ontology_workbench_proposal.md (PR
-    tinkermonkey/context-studio#1675, branch claude/gate-d-value-log)."
+  description: "Gate D (2026-11-21, one take per document, one reviewer): 15 of the 29 rejections and retypes the person made on two real documents came down to two questions: one item or several (4 House nodes naming two or three tools or kits) and the better class (11 retypes, 5 on the DR viewer README). The DR document had no splits; its other 5 rejections were 'not an element' (dependencies or facts stated as elements). Only DR's half reflects real use. Source: documentation/extraction/experiments/2026-11-21-gate-d-real-documents.md and the Gate D reading in rearchitecture/ontology_workbench_proposal.md (PR tinkermonkey/context-studio#1675, branch claude/gate-d-value-log)."
   attributes:
     assessmentType: gap
   metadata:

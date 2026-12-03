@@ -5,8 +5,7 @@ technology.technologyinteraction.s3-sync-via-boto3:
   type: technologyinteraction
   layer_id: technology
   name: S3 Sync via boto3
-  description: Technology interaction in which the sync adapter serializes the
-    local knowledge graph to Parquet format and uploads to S3 using boto3
+  description: Technology interaction in which the sync adapter serializes the local knowledge graph to Parquet format and uploads to S3 using boto3
   source_reference:
     provenance: extracted
     locations:

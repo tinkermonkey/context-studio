@@ -5,9 +5,7 @@ motivation.meaning.knowledge-as-infrastructure:
   type: meaning
   layer_id: motivation
   name: Knowledge as Infrastructure
-  description: "A curated ontology that changes only by reviewed proposal is the
-    shared context that people and agents both rely on: agents propose, people
-    decide, the graph becomes everyone's context."
+  description: "A curated ontology that changes only by reviewed proposal is the shared context that people and agents both rely on: agents propose, people decide, the graph becomes everyone's context."
   source_reference:
     provenance: manual
     locations:

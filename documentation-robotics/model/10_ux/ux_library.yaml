@@ -5,9 +5,7 @@ ux.uxlibrary.heimdall-ui-library:
   type: uxlibrary
   layer_id: ux
   name: Heimdall UI Library
-  description: "@tinkermonkey/heimdall-ui design system: shell, navigation,
-    inputs, overlays, data display, charts, graph, chat and observability
-    components used by every view."
+  description: "@tinkermonkey/heimdall-ui design system: shell, navigation, inputs, overlays, data display, charts, graph, chat and observability components used by every view."
   attributes:
     version: 0.14.0
     description: Heimdall design system (React)

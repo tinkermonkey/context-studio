@@ -5,8 +5,7 @@ ux.uxapplication.context-studio-spa:
   type: uxapplication
   layer_id: ux
   name: Context Studio SPA
-  description: React single-page application for knowledge graph management — the
-    shared front end connecting to the local-server API
+  description: React single-page application for knowledge graph management — the shared front end connecting to the local-server API
   attributes:
     channel: web
     version: 1.0.0

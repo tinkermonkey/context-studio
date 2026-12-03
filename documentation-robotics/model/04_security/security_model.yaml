@@ -5,11 +5,7 @@ security.securitymodel.context-studio-security-model:
   type: securitymodel
   layer_id: security
   name: Context Studio Security Model
-  description: "Single-user local-first posture: unauthenticated REST guarded by
-    Origin/Host checks and loopback binding; bearer-token MCP on loopback only;
-    agent writes limited to proposals adjudicated by a person; path allowlist
-    for agent file sources. Open gaps to fix: LAN exposure via the Vite dev
-    server (#1655) and SSRF via URL sources (#1656)."
+  description: "Single-user local-first posture: unauthenticated REST guarded by Origin/Host checks and loopback binding; bearer-token MCP on loopback only; agent writes limited to proposals adjudicated by a person; path allowlist for agent file sources. Open gaps to fix: LAN exposure via the Vite dev server (#1655) and SSRF via URL sources (#1656)."
   attributes:
     version: "2.0"
     application: context-studio-local-server

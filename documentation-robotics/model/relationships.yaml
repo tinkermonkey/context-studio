@@ -18738,3 +18738,8 @@
   layer: testing
   targetLayer: technology
   category: structural
+- source: application.applicationservice.bundle-import-service
+  target: application.applicationservice.transaction-scope
+  predicate: depends-on
+  layer: application
+  category: structural

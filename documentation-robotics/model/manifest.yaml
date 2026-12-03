@@ -318,6 +318,9 @@ changeset_history:
   - name: reopen-contradicted-security-gaps
     committed_at: 2026-12-03T14:56:12.356Z
     action: committed
+  - name: 1844 bundle dry runs validate a new taxonomy
+    committed_at: 2026-12-03T14:58:18.989Z
+    action: committed
   - name: fix-failing-tests
     committed_at: 2026-12-03T14:56:59.617Z
     action: committed

@@ -5,9 +5,7 @@ technology.technologycollaboration.external-knowledge-integration:
   type: technologycollaboration
   layer_id: technology
   name: External Knowledge Integration
-  description: Technology collaboration between the reference adapter and external
-    knowledge sources (ConceptNet, DBpedia, Wikidata, schema.org) coordinated by
-    the reference adapter
+  description: Technology collaboration between the reference adapter and external knowledge sources (ConceptNet, DBpedia, Wikidata, schema.org) coordinated by the reference adapter
   source_reference:
     provenance: extracted
     locations:

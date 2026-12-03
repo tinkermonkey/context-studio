@@ -5,11 +5,7 @@ security.dataclassification.internal-knowledge-graph-data:
   type: dataclassification
   layer_id: security
   name: Internal Knowledge Graph Data
-  description: "Workspace data: the ontology and datasets in local.db, plus
-    uploaded files and fetched pages (sources), proposals, decisions and gold,
-    and claims; operations.db holds LLM traces and chat. Internal, no encryption
-    at rest for the single-user desktop case. This data is sent to the
-    configured LLM providers during extraction, chat, refinement and triage."
+  description: "Workspace data: the ontology and datasets in local.db, plus uploaded files and fetched pages (sources), proposals, decisions and gold, and claims; operations.db holds LLM traces and chat. Internal, no encryption at rest for the single-user desktop case. This data is sent to the configured LLM providers during extraction, chat, refinement and triage."
   attributes:
     classificationLevel: internal
     encryptionRequirement: none
@@ -29,8 +25,7 @@ security.dataclassification.secrets:
   type: dataclassification
   layer_id: security
   name: Secrets
-  description: API keys and tokens in config.json. Never written back from the
-    environment; validation errors never echo their values.
+  description: API keys and tokens in config.json. Never written back from the environment; validation errors never echo their values.
   attributes:
     classificationLevel: confidential
     encryptionRequirement: none
