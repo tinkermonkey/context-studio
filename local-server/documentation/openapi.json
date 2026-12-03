@@ -7763,6 +7763,133 @@
         }
       }
     },
+    "/api/proposals/{proposal_id}/document": {
+      "get": {
+        "tags": [
+          "proposals"
+        ],
+        "summary": "Get Proposal Document",
+        "description": "Any proposal as a proposal document (`context-studio-proposal`, version 1):\nthe same JSON `scripts/export_proposal_document.py` writes. Each operation\nnames its target and the entities its fields point at by identifier, and\ncarries its decision: status, reason, the reviewer's edits, what an applied\ncreate made, decided_at and decided_by. Operations of a kind the document\ndoesn't carry are listed under `skipped`.",
+        "operationId": "get_proposal_document_api_proposals__proposal_id__document_get",
+        "parameters": [
+          {
+            "name": "proposal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Proposal Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The proposal as a context-studio-proposal document: its operations by identifier, each with its decision",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "description": "Change proposal not found"
+          },
+          "409": {
+            "description": "The proposal's taxonomy is gone or has no identifier"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/proposals/document": {
+      "post": {
+        "tags": [
+          "proposals"
+        ],
+        "summary": "Import Proposal Document",
+        "description": "Propose a proposal document's operations as one change proposal on the\ntaxonomy it names, as `scripts/import_proposal_document.py` does. An\nexported document's decisions are ignored: it proposes its operations afresh.",
+        "operationId": "import_proposal_document_api_proposals_document_post",
+        "parameters": [
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/ProposalSource",
+              "description": "Who made it; bundle is refused",
+              "default": "user"
+            },
+            "description": "Who made it; bundle is refused"
+          },
+          {
+            "name": "dry_run",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Validate only (200); store and apply nothing",
+              "default": false,
+              "title": "Dry Run"
+            },
+            "description": "Validate only (200); store and apply nothing"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "A context-studio-proposal document (version 1): taxonomy, title, rationale, base_revision and operations, by identifier",
+                "title": "Document"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangeProposalResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "A dry run: the proposal as it would be stored, nothing stored",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangeProposalResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The document is malformed, names what the taxonomy doesn't hold, or its operations are invalid; detail.errors lists every problem, and nothing was stored",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangeProposalValidationErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/proposals/{proposal_id}/amend": {
       "post": {
         "tags": [
