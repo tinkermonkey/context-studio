@@ -9,6 +9,8 @@ import {
 import { InlineInspector } from "@/components/ui/InlineInspector";
 import { PendingProposalOperations } from "@/components/entity/PendingProposalOperations";
 import { MappingUsedBy } from "@/components/mappings/MappingUsedBy";
+import { useMappingUses } from "@/api/hooks/mappings";
+import { ProposeDeleteDrawer } from "./ProposeDeleteDrawer";
 import { EditableField } from "@/components/ui/EditableField";
 import { SuggestField } from "@/components/ontology/suggesters/SuggestField";
 import {
@@ -19,7 +21,7 @@ import {
 } from "@/api/hooks/ontology/useProperties";
 import { cardinalityLabel, edgeAttributeLabel } from "./relationshipStructure";
 import { useRelationships } from "@/api/hooks/ontology/useRelationships";
-import { useClassesByIds } from "@/api/hooks/ontology/useClasses";
+import { useClass, useClassesByIds } from "@/api/hooks/ontology/useClasses";
 import { useToasts } from "@/components/ui/Toast";
 import { useUndoDelete } from "@/hooks/useUndoDelete";
 import { propertiesCopy } from "@/routes/app/schema/properties/-copy";
@@ -53,6 +55,7 @@ function stringToRelevance(value: string): boolean | null {
 export function PropertyDrawer({ property }: PropertyDrawerProps) {
   const [mode, setMode] = useState<"view" | "edit">("view");
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [proposingDelete, setProposingDelete] = useState(false);
   const [descriptionDraft, setDescriptionDraft] = useState(property?.description ?? "");
   const [relevanceValue, setRelevanceValue] = useState<boolean | null>(
     property?.is_relevant ?? null,
@@ -70,6 +73,11 @@ export function PropertyDrawer({ property }: PropertyDrawerProps) {
   );
   const propertyRelationships = relationshipsResponse?.items || [];
   const { data: edgeAttributes = [] } = useEdgeAttributes(property?.id);
+  // Mapping rules that name the type or its edge attributes: deleting it directly
+  // would break them, so Delete proposes it instead (#1870), on the taxonomy of
+  // its domain class (else its range class), as the server reads it
+  const { data: mappingUses } = useMappingUses([property?.id, ...edgeAttributes.map((a) => a.id)]);
+  const { data: endClass } = useClass(property?.domain_class_id ?? property?.range_class_id ?? "");
   const relationshipTotal = relationshipsResponse?.total ?? propertyRelationships.length;
   const { data: classesResponse } = useClassesByIds(
     propertyRelationships.flatMap((rel) => [rel.source_id, rel.target_id]),
@@ -151,7 +159,11 @@ export function PropertyDrawer({ property }: PropertyDrawerProps) {
         mode={mode}
         onEdit={() => setMode("edit")}
         onDone={() => setMode("view")}
-        onDelete={() => setShowDeleteConfirm(true)}
+        onDelete={() =>
+          (mappingUses?.length ?? 0) > 0 && endClass
+            ? setProposingDelete(true)
+            : setShowDeleteConfirm(true)
+        }
         onDuplicate={() => {
           void handleDuplicate();
         }}
@@ -316,6 +328,19 @@ export function PropertyDrawer({ property }: PropertyDrawerProps) {
           void handleDelete();
         }}
         variant="danger"
+      />
+      <ProposeDeleteDrawer
+        target={
+          proposingDelete && endClass
+            ? {
+                kind: "property",
+                id: property.id,
+                title: property.title,
+                taxonomyId: endClass.taxonomy_id,
+              }
+            : null
+        }
+        onClose={() => setProposingDelete(false)}
       />
     </>
   );

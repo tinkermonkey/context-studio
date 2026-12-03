@@ -1,0 +1,16 @@
+@layer app {
+  /* ============= Propose a delete that mapping rules name (#1870) ============= */
+  .propose-delete__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .propose-delete__note {
+    margin: 0 auto 0 0;
+    color: rgb(var(--canvas-fg-3));
+    font-size: 12.5px;
+  }
+}

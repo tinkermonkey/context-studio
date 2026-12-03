@@ -6,6 +6,7 @@ import { setupServer } from "msw/node";
 import { render } from "@/test/test-utils";
 import { PropertyDrawer } from "../PropertyDrawer";
 import {
+  createClass,
   createPropertyDefinition,
   createListClasses,
   createListRelationships,
@@ -30,6 +31,7 @@ function setupDefaultHandlers() {
     http.get("*/api/classes", () => HttpResponse.json(createListClasses([]))),
     http.get("*/api/relationships", () => HttpResponse.json(createListRelationships([]))),
     http.get("*/api/properties/:id/attributes", () => HttpResponse.json([])),
+    http.get("*/api/mappings/uses", () => HttpResponse.json({ uses: [], total: 0 })),
   );
 }
 
@@ -219,5 +221,88 @@ describe("PropertyDrawer - definition Suggest", () => {
     // The server's default implementation and configuration run: none is named.
     expect(runBody).not.toHaveProperty("implementation_id");
     expect(runBody).not.toHaveProperty("configuration_ref");
+  });
+});
+
+describe("PropertyDrawer - delete a relationship type mapping rules name (#1870)", () => {
+  const use = {
+    mapping_id: "map-1",
+    mapping_identifier: "c4",
+    mapping_title: "DR spec as C4",
+    owner_taxonomy_id: "tax-1",
+    owner_taxonomy_title: "DR spec",
+    rule_id: "r-1",
+    rule_kind: "relationship",
+    rule_identifier: null,
+    rule_position: 0,
+    role: "source_relationship_type",
+    side: "source",
+    entity_kind: "property",
+    entity_id: "prop-001",
+    detail: null,
+    fixed_by_seq: null,
+    suggested_fixes: [],
+  };
+
+  it("proposes the delete on the domain class's taxonomy instead of deleting", async () => {
+    const user = userEvent.setup();
+    const previews: Array<Record<string, unknown>> = [];
+    setupDefaultHandlers();
+    server.use(
+      http.get("*/api/mappings/uses", () => HttpResponse.json({ uses: [use], total: 1 })),
+      http.get("*/api/classes/c-dom", () =>
+        HttpResponse.json(createClass({ id: "c-dom", taxonomy_id: "tax-1" })),
+      ),
+      http.post("*/api/proposals", async ({ request }) => {
+        previews.push((await request.json()) as Record<string, unknown>);
+        return HttpResponse.json({
+          id: "preview",
+          taxonomy_id: "tax-1",
+          title: "Delete",
+          status: "open",
+          source: "user",
+          operations: [],
+          counts: [],
+          links: [],
+        });
+      }),
+    );
+
+    const { container } = render(
+      <PropertyDrawer
+        property={createPropertyDefinition({
+          id: "prop-001",
+          title: "Uses",
+          domain_class_id: "c-dom",
+        })}
+      />,
+    );
+    // Delete proposes once the rules and the domain class are read
+    await screen.findByText("Used by mapping rules");
+    await waitFor(async () => {
+      await user.click(container.querySelector('[data-action="delete"]')!);
+      expect(screen.getByTestId("propose-delete")).toBeInTheDocument();
+    });
+    expect(screen.queryByTestId("property-delete-confirm")).not.toBeInTheDocument();
+    await waitFor(() =>
+      expect(previews[0]).toMatchObject({
+        taxonomy_id: "tax-1",
+        operations: [{ seq: 1, op: "delete", kind: "property", target_id: "prop-001" }],
+      }),
+    );
+  });
+
+  it("deletes directly when no mapping rule names it", async () => {
+    const user = userEvent.setup();
+    setupDefaultHandlers();
+    const { container } = render(
+      <PropertyDrawer property={createPropertyDefinition({ id: "prop-001" })} />,
+    );
+    await waitFor(() =>
+      expect(container.querySelector('[data-action="delete"]')).toBeInTheDocument(),
+    );
+    await user.click(container.querySelector('[data-action="delete"]')!);
+    expect(await screen.findByTestId("property-delete-confirm")).toBeInTheDocument();
+    expect(screen.queryByTestId("propose-delete")).not.toBeInTheDocument();
   });
 });

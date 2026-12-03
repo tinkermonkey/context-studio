@@ -14,6 +14,7 @@ import { ErrorBanner } from "@/components/ui/ErrorBanner";
 import { InlineInspector } from "@/components/ui/InlineInspector";
 import { EditableField } from "@/components/ui/EditableField";
 import { TypeToConfirmDialog } from "@/components/ui/TypeToConfirmDialog";
+import { ProposeDeleteDrawer } from "./ProposeDeleteDrawer";
 import {
   useUpdateClass,
   useDeleteClass,
@@ -21,11 +22,17 @@ import {
   useCreateClass,
 } from "@/api/hooks/ontology/useClasses";
 import { useSchemes } from "@/api/hooks/ontology/useSchemes";
-import { useClass, useClasses, useClassesByIds } from "@/api/hooks/ontology/useClasses";
+import {
+  useClass,
+  useClasses,
+  useClassesByIds,
+  useClassAttributeDefinitions,
+} from "@/api/hooks/ontology/useClasses";
 import { useToasts } from "@/components/ui/Toast";
 import { useUndoDelete } from "@/hooks/useUndoDelete";
 import { useIndividuals } from "@/api/hooks/ontology/useIndividuals";
 import { useRelationships } from "@/api/hooks/ontology/useRelationships";
+import { useMappingUses } from "@/api/hooks/mappings";
 import { usePropertiesByIds } from "@/api/hooks/ontology/useProperties";
 import { SMALL_SET_LIMIT } from "@/api/config";
 import { ApiError } from "@/api/client/interceptors";
@@ -48,6 +55,7 @@ export function ClassDrawer({ classData }: ClassDrawerProps) {
   const [mode, setMode] = useState<"view" | "edit">("view");
   const [domainId, setDomainId] = useState(classData?.concept_scheme_id ?? "");
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [proposingDelete, setProposingDelete] = useState(false);
   const [descriptionDraft, setDescriptionDraft] = useState(classData?.description ?? "");
 
   const navigate = useNavigate();
@@ -84,6 +92,13 @@ export function ClassDrawer({ classData }: ClassDrawerProps) {
     refetch: refetchIncoming,
   } = useRelationships({ ...relationshipPage, target_id: classId }, { enabled: !!classId });
   const relationshipsError = outgoingError ?? incomingError;
+  // Mapping rules that name the class or one of its attributes: deleting it
+  // directly would break them, so Delete proposes it instead (#1870)
+  const { data: attributes } = useClassAttributeDefinitions(classId);
+  const { data: mappingUses } = useMappingUses([
+    classId,
+    ...(attributes?.items ?? []).map((a) => a.id),
+  ]);
   const refetchRelationships = () => {
     void refetchOutgoing();
     void refetchIncoming();
@@ -199,7 +214,9 @@ export function ClassDrawer({ classData }: ClassDrawerProps) {
         mode={mode}
         onEdit={() => setMode("edit")}
         onDone={() => setMode("view")}
-        onDelete={() => setShowDeleteConfirm(true)}
+        onDelete={() =>
+          (mappingUses?.length ?? 0) > 0 ? setProposingDelete(true) : setShowDeleteConfirm(true)
+        }
         onDuplicate={() => {
           void handleDuplicate();
         }}
@@ -461,6 +478,19 @@ export function ClassDrawer({ classData }: ClassDrawerProps) {
         }}
         isLoading={deleteMutation.isPending}
         data-testid="class-delete-confirm"
+      />
+      <ProposeDeleteDrawer
+        target={
+          proposingDelete
+            ? {
+                kind: "class",
+                id: classData.id,
+                title: classData.title,
+                taxonomyId: classData.taxonomy_id,
+              }
+            : null
+        }
+        onClose={() => setProposingDelete(false)}
       />
     </>
   );
