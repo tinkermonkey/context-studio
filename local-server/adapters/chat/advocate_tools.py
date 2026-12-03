@@ -288,7 +288,8 @@ class GetOpinionsTool(ToolBase):
         "Get the advocates' opinions on a change proposal, grouped by operation (seq;"
         " null for opinions on the whole proposal), oldest first, each with its advocate"
         " (and the version of its persona that gave it), stance (support, concern,"
-        " oppose or no_view), rationale, cited_ids, suggested_change and run_id. Each"
+        " oppose or no_view), rationale, cited_ids, suggested_change, lookups (the taxonomy"
+        " lookups the advocate made, one line each) and run_id. Each"
         " group has panel: one line on each advocate's latest opinion. A stale opinion"
         " no longer speaks to what is there, and stale_reasons says why:"
         " operation_amended, operation_withdrawn, proposal_changed (an opinion on the"
@@ -366,6 +367,7 @@ def _opinion_view(item: AssessedOpinion, names: dict[str, str]) -> dict[str, Any
         "rationale": opinion.rationale,
         "suggested_change": opinion.suggested_change,
         "cited_ids": opinion.cited_ids or None,
+        "lookups": [f"{c.name}: {c.summary}" for c in opinion.tool_calls] or None,
         "run_id": opinion.run_id,
         "created_at": opinion.created_at,
         "stale": item.stale,

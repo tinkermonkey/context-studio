@@ -98,6 +98,7 @@ class World:
         publisher = InProcessEventPublisher()
         wire_change_recorder(publisher, changes)
         ontology = OntologyService(self.repo, FakeEmbeddingService(), publisher)
+        self.ontology = ontology
         scope = SqliteTransactionScope(shared)
         self.proposal_repo = SQLiteChangeProposalRepository(shared)
         self.proposals = ProposalService(

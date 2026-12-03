@@ -2634,6 +2634,13 @@ class AdvocateOpinionRecord(Base):
     rationale: Mapped[str] = mapped_column(Text, nullable=False)
     cited_ids: Mapped[Any] = mapped_column(JSON, nullable=False, default=list)
     suggested_change: Mapped[str | None] = mapped_column(Text, nullable=True)
+    tool_calls: Mapped[Any] = mapped_column(
+        JSON,
+        nullable=False,
+        default=list,
+        server_default="[]",
+        doc="The lookups the advocate made for its answer: [{name, input, summary, is_error}]",
+    )
     operation_state: Mapped[str] = mapped_column(
         String(64),
         nullable=False,

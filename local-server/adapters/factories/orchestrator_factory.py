@@ -333,6 +333,9 @@ def _build_advocate_review(
         in_taxonomy=claim_service.in_taxonomy if claim_service else None,
         # DR's predicate meanings for the dr_spec taxonomy's evidence packs
         predicate_catalog=lambda taxonomy_id: dr_predicate_catalog_for(ontology_repo, taxonomy_id),
+        # Advocates look the taxonomy up through the chat model's tool calling (#1782)
+        chat_model=services.get("chat_model"),
+        lookup_tools=services.get("advocate_lookup_tools"),
         config=services.get("refinement_config", {}),
         run_id=services.get("run_id"),
         status_writer=services.get("status_writer"),
@@ -439,6 +442,8 @@ def build_orchestrator_services(
         "advocate_service": getattr(app_state, "advocate_service", None),
         "opinion_service": getattr(app_state, "opinion_service", None),
         "advocate_parameters": _advocate_parameters(app_state),
+        "chat_model": getattr(app_state, "chat_model", None),
+        "advocate_lookup_tools": getattr(app_state, "advocate_lookup_tools", None),
         "extraction_repo": getattr(app_state, "extraction_repo", None),
         "grounding_adapter": getattr(app_state, "grounding_adapter", None),
         "scorer": getattr(app_state, "grounding_scorer", None),

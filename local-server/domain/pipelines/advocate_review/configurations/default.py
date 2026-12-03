@@ -24,4 +24,7 @@ def get_default_config() -> dict:
         # summary, each class's scheme note and definition), "full" (also the
         # taxonomy's vision) or "none"
         "context_policy": "summary",
+        # Rounds of taxonomy lookups an advocate may make before it answers (when
+        # the app wires a chat model and lookup tools); 0 asks it without tools
+        "lookup_rounds": 4,
     }

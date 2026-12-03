@@ -10029,6 +10029,11 @@ export interface components {
       /** Suggested Change */
       suggested_change?: string | null;
       /**
+       * Tool Calls
+       * @description The lookups the advocate made for the answer this opinion is part of, in order; empty when it was asked without tools
+       */
+      tool_calls?: components["schemas"]["ToolCallResponse"][];
+      /**
        * Created At
        * Format: date-time
        */
@@ -13469,6 +13474,35 @@ export interface components {
       type: "text_delta";
       /** Text */
       text: string;
+    };
+    /**
+     * ToolCallResponse
+     * @description One lookup an advocate made while forming its opinions.
+     */
+    ToolCallResponse: {
+      /**
+       * Name
+       * @description The tool it called (search_entities, get_entity, ...)
+       */
+      name: string;
+      /**
+       * Input
+       * @description Its arguments
+       */
+      input?: {
+        [key: string]: unknown;
+      };
+      /**
+       * Summary
+       * @description What the tool answered, in one line
+       * @default
+       */
+      summary: string;
+      /**
+       * Is Error
+       * @default false
+       */
+      is_error: boolean;
     };
     /**
      * ToolEndEvent
