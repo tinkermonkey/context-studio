@@ -18,9 +18,9 @@ Data entities, relationships, and data structure definitions.
 | ------------------------- | ----- |
 | Elements                  | 59    |
 | Intra-Layer Relationships | 11    |
-| Inter-Layer Relationships | 142   |
-| Inbound Relationships     | 67    |
-| Outbound Relationships    | 75    |
+| Inter-Layer Relationships | 147   |
+| Inbound Relationships     | 70    |
+| Outbound Relationships    | 77    |
 
 **Cross-Layer References**:
 
@@ -134,6 +134,7 @@ flowchart TB
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.json-file-config-store`                   | `data-model.objectschema.app-configuration`                                          | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.network-x-graph-engine-adapter`           | `data-model.objectschema.graph-view`                                                 | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.owl-interchange-adapter`                  | `data-model.objectschema.concept-scheme-entity`                                      | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.owl-interchange-adapter`                  | `data-model.objectschema.predicate-entity`                                           | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.rdflib-query-engine-adapter`              | `data-model.objectschema.concept-scheme-entity`                                      | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.rdflib-query-engine-adapter`              | `data-model.objectschema.ontology-class-entity`                                      | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.rdflib-query-engine-adapter`              | `data-model.objectschema.taxonomy-entity`                                            | `data-model` | `accesses`  | many-to-many | medium   |
@@ -186,6 +187,8 @@ flowchart TB
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.revert-preview`                            | `data-model.objectschema.revert-preview-result`                                      | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationprocess.accesses.data-model.objectschema`   | `application.applicationprocess.notes-to-claims-pipeline`                   | `data-model.objectschema.claim-entity`                                               | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationprocess.accesses.data-model.objectschema`   | `application.applicationprocess.notes-to-claims-pipeline`                   | `data-model.objectschema.proposal-decision-entity`                                   | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.bundle-export-service`                      | `data-model.objectschema.predicate-entity`                                           | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.bundle-import-service`                      | `data-model.objectschema.predicate-entity`                                           | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.change-proposal-repository`                 | `data-model.objectschema.operation-count`                                            | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.change-proposal-repository`                 | `data-model.objectschema.proposal-filter`                                            | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.proposal-service`                           | `data-model.objectschema.operation-draft`                                            | `data-model` | `accesses`  | many-to-many | medium   |
@@ -233,7 +236,9 @@ flowchart TB
 | `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.path-result`                                       | `api.response.path-result-response`                                                  | `api`        | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.pipeline-configuration`                            | `data-store.collection.pipeline-configurations-table`                                | `data-store` | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.pipeline-run-entity`                               | `data-store.collection.pipeline-runs`                                                | `data-store` | `maps-to`   | many-to-many | medium   |
+| `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.predicate-entity`                                  | `api.response.predicate-response`                                                    | `api`        | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.predicate-entity`                                  | `data-store.collection.predicates`                                                   | `data-store` | `maps-to`   | many-to-many | medium   |
+| `data-model.objectschema.satisfies.motivation.requirement`          | `data-model.objectschema.predicate-entity`                                  | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`            | `motivation` | `satisfies` | many-to-many | medium   |
 | `data-model.objectschema.satisfies.motivation.requirement`          | `data-model.objectschema.predicate-entity`                                  | `motivation.requirement.relationships-limited-to-allowed-types`                      | `motivation` | `satisfies` | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.processing-metrics`                                | `api.response.service-metrics-response`                                              | `api`        | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.requestbody`                   | `data-model.objectschema.property-definition-entity`                        | `api.requestbody.property-definition-create-request`                                 | `api`        | `maps-to`   | many-to-many | medium   |
@@ -1069,7 +1074,7 @@ Domain value (dataclass, domain/extraction/entities.py): the pre-review stage's 
 
 **Type**: `objectschema`
 
-Domain entity: a relation verb in a taxonomy's predicate catalog, used by relationship types.
+Domain entity: a relation verb in a taxonomy's predicate catalog, used by relationship types. Carries its inverse (the verb read the other way, or none; it need not be in the catalog) and the OWL property characteristics transitive, symmetric, reflexive and functional (PREDICATE_CHARACTERISTICS), plus client external references round-tripped and never checked.
 
 #### Attributes
 
@@ -1079,11 +1084,16 @@ Domain entity: a relation verb in a taxonomy's predicate catalog, used by relati
 
 #### Relationships
 
-| Type        | Related Element                                                 | Predicate   | Direction |
-| ----------- | --------------------------------------------------------------- | ----------- | --------- |
-| inter-layer | `application.applicationcomponent.sqlite-ontology-repository`   | `accesses`  | inbound   |
-| inter-layer | `data-store.collection.predicates`                              | `maps-to`   | outbound  |
-| inter-layer | `motivation.requirement.relationships-limited-to-allowed-types` | `satisfies` | outbound  |
+| Type        | Related Element                                                           | Predicate   | Direction |
+| ----------- | ------------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `application.applicationcomponent.owl-interchange-adapter`                | `accesses`  | inbound   |
+| inter-layer | `application.applicationcomponent.sqlite-ontology-repository`             | `accesses`  | inbound   |
+| inter-layer | `application.applicationservice.bundle-export-service`                    | `accesses`  | inbound   |
+| inter-layer | `application.applicationservice.bundle-import-service`                    | `accesses`  | inbound   |
+| inter-layer | `api.response.predicate-response`                                         | `maps-to`   | outbound  |
+| inter-layer | `data-store.collection.predicates`                                        | `maps-to`   | outbound  |
+| inter-layer | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics` | `satisfies` | outbound  |
+| inter-layer | `motivation.requirement.relationships-limited-to-allowed-types`           | `satisfies` | outbound  |
 
 ### Processing Metrics {#processing-metrics}
 
@@ -1570,4 +1580,4 @@ String schema for entity identifiers — UUID v4 format, used as primary keys ac
 
 ---
 
-Generated: 2026-12-03T14:55:44.458Z | Model Version: 0.1.0
+Generated: 2026-12-03T15:53:46.741Z | Model Version: 0.1.0

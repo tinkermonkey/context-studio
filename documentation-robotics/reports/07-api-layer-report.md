@@ -18,9 +18,9 @@ REST APIs, operations, endpoints, and API integrations.
 | ------------------------- | ----- |
 | Elements                  | 499   |
 | Intra-Layer Relationships | 385   |
-| Inter-Layer Relationships | 593   |
-| Inbound Relationships     | 232   |
-| Outbound Relationships    | 361   |
+| Inter-Layer Relationships | 599   |
+| Inbound Relationships     | 233   |
+| Outbound Relationships    | 366   |
 
 **Cross-Layer References**:
 
@@ -655,6 +655,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice` | `api.operation.execute-sparql`                                     | `application.applicationservice.graph-analysis-service`                                 | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.export-bundle`                                      | `product.feature.export-bundle`                                                         | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.export-bundle`                                      | `application.applicationservice.bundle-export-service`                                  | `application` | `references` | many-to-many | medium   |
+| `api.operation.satisfies.motivation.requirement`          | `api.operation.export-bundle`                                      | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`               | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.export-claims`                                      | `product.feature.claims-page`                                                           | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.export-claims`                                      | `application.applicationservice.claim-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.export-gold`                                        | `product.feature.gold-mode`                                                             | `product`     | `exposes`    | many-to-many | medium   |
@@ -663,6 +664,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice` | `api.operation.export-mapping-sssom`                               | `application.applicationservice.sssom-export-service`                                   | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.export-ontology`                                    | `product.feature.owl-skos-and-graph-ml-import-and-export`                               | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.export-ontology`                                    | `application.applicationservice.import-run-service`                                     | `application` | `references` | many-to-many | medium   |
+| `api.operation.satisfies.motivation.requirement`          | `api.operation.export-ontology`                                    | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`               | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.extract-entities`                                   | `application.applicationservice.extraction-service`                                     | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.extract-source`                                     | `product.feature.sources-page-and-extract-flow`                                         | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.extract-source`                                     | `application.applicationservice.source-extraction-service`                              | `application` | `references` | many-to-many | medium   |
@@ -793,6 +795,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                   | `api.operation.get-taxonomy-scheme-counts`                         | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-taxonomy-scheme-counts`                         | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.import-bundle`                                      | `application.applicationservice.bundle-import-service`                                  | `application` | `references` | many-to-many | medium   |
+| `api.operation.satisfies.motivation.requirement`          | `api.operation.import-bundle`                                      | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`               | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.import-ontology`                                    | `product.feature.owl-skos-and-graph-ml-import-and-export`                               | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.import-ontology`                                    | `application.applicationservice.import-run-service`                                     | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-background-tasks`                              | `product.feature.system-health-and-background-tasks`                                    | `product`     | `exposes`    | many-to-many | medium   |
@@ -830,6 +833,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice` | `api.operation.list-pipeline-types`                                | `application.applicationservice.pipeline-registry`                                      | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-predicates-by-ids`                             | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.list-predicates-by-ids`                             | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
+| `api.operation.satisfies.motivation.requirement`          | `api.operation.list-predicates-by-ids`                             | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`               | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-property-definitions`                          | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.list-property-definitions`                          | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-proposals`                                     | `product.feature.proposal-queue-and-detail`                                             | `product`     | `exposes`    | many-to-many | medium   |
@@ -848,6 +852,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice` | `api.operation.list-taxonomy-classes`                              | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-taxonomy-predicates`                           | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.list-taxonomy-predicates`                           | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
+| `api.operation.satisfies.motivation.requirement`          | `api.operation.list-taxonomy-predicates`                           | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`               | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-workflow-runs`                                 | `product.feature.reference-sources-and-grounding-workflows`                             | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.list-workflow-runs`                                 | `application.applicationservice.extraction-service`                                     | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.load-demo-dataset`                                  | `product.feature.demo-dataset-loader`                                                   | `product`     | `exposes`    | many-to-many | medium   |
@@ -943,6 +948,7 @@ flowchart TB
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.ontology-class-entity`                    | `api.response.class-response`                                                           | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.operation-count`                          | `api.response.operation-count-response`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.path-result`                              | `api.response.path-result-response`                                                     | `api`         | `maps-to`    | many-to-many | medium   |
+| `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.predicate-entity`                         | `api.response.predicate-response`                                                       | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.processing-metrics`                       | `api.response.service-metrics-response`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.requestbody`         | `data-model.objectschema.property-definition-entity`               | `api.requestbody.property-definition-create-request`                                    | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.requestbody`         | `data-model.objectschema.property-definition`                      | `api.requestbody.property-definition-create-request`                                    | `api`         | `maps-to`    | many-to-many | medium   |
@@ -2421,7 +2427,7 @@ POST /api/graph/sparql — execute a SPARQL SELECT query over the in-memory RDF 
 
 **Type**: `operation`
 
-Export one taxonomy as a Context Studio bundle (v2), with the mappings it owns.
+Export one taxonomy as a Context Studio bundle (v3), with the mappings it owns.
 
 #### Attributes
 
@@ -2435,10 +2441,11 @@ Export one taxonomy as a Context Studio bundle (v2), with the mappings it owns.
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate    | Direction |
-| ----------- | ------------------------------------------------------ | ------------ | --------- |
-| inter-layer | `product.feature.export-bundle`                        | `exposes`    | outbound  |
-| inter-layer | `application.applicationservice.bundle-export-service` | `references` | outbound  |
+| Type        | Related Element                                                           | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.export-bundle`                                           | `exposes`    | outbound  |
+| inter-layer | `application.applicationservice.bundle-export-service`                    | `references` | outbound  |
+| inter-layer | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics` | `satisfies`  | outbound  |
 
 ### Export Claims {#export-claims}
 
@@ -2535,12 +2542,13 @@ POST /api/v1/interchange/export — export ontology in SKOS, OWL, or GraphML for
 
 #### Relationships
 
-| Type        | Related Element                                           | Predicate    | Direction |
-| ----------- | --------------------------------------------------------- | ------------ | --------- |
-| inter-layer | `product.feature.owl-skos-and-graph-ml-import-and-export` | `exposes`    | outbound  |
-| inter-layer | `application.applicationservice.import-run-service`       | `references` | outbound  |
-| intra-layer | `api.requestbody.export-request`                          | `composes`   | outbound  |
-| intra-layer | `api.responses.export-ontology-responses`                 | `composes`   | outbound  |
+| Type        | Related Element                                                           | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.owl-skos-and-graph-ml-import-and-export`                 | `exposes`    | outbound  |
+| inter-layer | `application.applicationservice.import-run-service`                       | `references` | outbound  |
+| inter-layer | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics` | `satisfies`  | outbound  |
+| intra-layer | `api.requestbody.export-request`                                          | `composes`   | outbound  |
+| intra-layer | `api.responses.export-ontology-responses`                                 | `composes`   | outbound  |
 
 ### Extract Entities {#extract-entities}
 
@@ -4226,11 +4234,12 @@ Plan a Context Studio bundle, its mappings included, and propose it.
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate    | Direction |
-| ----------- | ------------------------------------------------------ | ------------ | --------- |
-| inter-layer | `application.applicationservice.bundle-import-service` | `references` | outbound  |
-| intra-layer | `api.requestbody.bundle-document`                      | `composes`   | outbound  |
-| intra-layer | `api.responses.import-bundle-responses`                | `composes`   | outbound  |
+| Type        | Related Element                                                           | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `application.applicationservice.bundle-import-service`                    | `references` | outbound  |
+| inter-layer | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics` | `satisfies`  | outbound  |
+| intra-layer | `api.requestbody.bundle-document`                                         | `composes`   | outbound  |
+| intra-layer | `api.responses.import-bundle-responses`                                   | `composes`   | outbound  |
 
 ### Import Ontology {#import-ontology}
 
@@ -4789,11 +4798,12 @@ The predicates with these IDs, in any taxonomy; unknown IDs are left out.
 
 #### Relationships
 
-| Type        | Related Element                                   | Predicate    | Direction |
-| ----------- | ------------------------------------------------- | ------------ | --------- |
-| inter-layer | `product.feature.schema-and-data-pages`           | `exposes`    | outbound  |
-| inter-layer | `application.applicationservice.ontology-service` | `references` | outbound  |
-| intra-layer | `api.responses.list-predicates-by-ids-responses`  | `composes`   | outbound  |
+| Type        | Related Element                                                           | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.schema-and-data-pages`                                   | `exposes`    | outbound  |
+| inter-layer | `application.applicationservice.ontology-service`                         | `references` | outbound  |
+| inter-layer | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics` | `satisfies`  | outbound  |
+| intra-layer | `api.responses.list-predicates-by-ids-responses`                          | `composes`   | outbound  |
 
 ### List Property Definitions {#list-property-definitions}
 
@@ -4976,11 +4986,12 @@ The taxonomy's predicate catalog: the relation verbs its relationship types use.
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate    | Direction |
-| ----------- | -------------------------------------------------- | ------------ | --------- |
-| inter-layer | `product.feature.schema-and-data-pages`            | `exposes`    | outbound  |
-| inter-layer | `application.applicationservice.ontology-service`  | `references` | outbound  |
-| intra-layer | `api.responses.list-taxonomy-predicates-responses` | `composes`   | outbound  |
+| Type        | Related Element                                                           | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.schema-and-data-pages`                                   | `exposes`    | outbound  |
+| inter-layer | `application.applicationservice.ontology-service`                         | `references` | outbound  |
+| inter-layer | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics` | `satisfies`  | outbound  |
+| intra-layer | `api.responses.list-taxonomy-predicates-responses`                        | `composes`   | outbound  |
 
 ### List Workflow Runs {#list-workflow-runs}
 
@@ -6115,7 +6126,7 @@ Request body containing text for NLP analysis including entity recognition and r
 
 **Type**: `requestbody`
 
-A context-studio-bundle JSON document (v2; v0 and v1 still import), taken as a free-form object.
+A context-studio-bundle JSON document (v3; v0 to v2 still import), taken as a free-form object.
 
 #### Attributes
 
@@ -8058,6 +8069,8 @@ Response containing a pipeline configuration with ID, name, provider, model, and
 
 **Type**: `response`
 
+A predicate as GET /api/taxonomies/\{id\}/predicates and GET /api/predicates list it: identifier, title, description, inverse, transitive, symmetric, reflexive, functional and client external references.
+
 #### Attributes
 
 | Name        | Value             |
@@ -8068,6 +8081,7 @@ Response containing a pipeline configuration with ID, name, provider, model, and
 
 | Type        | Related Element                                    | Predicate  | Direction |
 | ----------- | -------------------------------------------------- | ---------- | --------- |
+| inter-layer | `data-model.objectschema.predicate-entity`         | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-predicates-by-ids`              | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-taxonomy-predicates`            | `maps-to`  | inbound   |
 | intra-layer | `api.responses.list-predicates-by-ids-responses`   | `composes` | inbound   |
@@ -11136,4 +11150,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-03T14:55:47.014Z | Model Version: 0.1.0
+Generated: 2026-12-03T15:53:46.741Z | Model Version: 0.1.0

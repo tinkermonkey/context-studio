@@ -18,9 +18,9 @@ Business processes, functions, roles, and services.
 | ------------------------- | ----- |
 | Elements                  | 38    |
 | Intra-Layer Relationships | 60    |
-| Inter-Layer Relationships | 97    |
+| Inter-Layer Relationships | 98    |
 | Inbound Relationships     | 68    |
-| Outbound Relationships    | 29    |
+| Outbound Relationships    | 30    |
 
 **Cross-Layer References**:
 
@@ -153,6 +153,7 @@ flowchart TB
 | `business.businessservice.realizes.motivation.goal`                  | `business.businessservice.agent-context-service`                      | `motivation.goal.agents-ground-on-the-curated-model`                                      | `motivation` | `realizes`   | many-to-many | medium   |
 | `business.businessservice.realizes.motivation.outcome`               | `business.businessservice.client-interchange-service`                 | `motivation.outcome.client-changes-land-without-hand-edited-specs`                        | `motivation` | `realizes`   | many-to-many | medium   |
 | `business.businessservice.satisfies.motivation.requirement`          | `business.businessservice.client-interchange-service`                 | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client` | `motivation` | `satisfies`  | many-to-many | medium   |
+| `business.businessservice.satisfies.motivation.requirement`          | `business.businessservice.client-interchange-service`                 | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `business.businessservice.realizes.motivation.goal`                  | `business.businessservice.pipeline-benchmarking-service`              | `motivation.goal.every-decision-becomes-data`                                             | `motivation` | `realizes`   | many-to-many | medium   |
 | `business.businessservice.delivers.motivation.value`                 | `business.businessservice.proposal-adjudication-service`              | `motivation.value.reduced-manual-curation-effort`                                         | `motivation` | `delivers`   | many-to-many | medium   |
 | `business.businessservice.delivers.motivation.value`                 | `business.businessservice.proposal-adjudication-service`              | `motivation.value.reviewer-time-goes-to-judgment-calls`                                   | `motivation` | `delivers`   | many-to-many | medium   |
@@ -846,6 +847,7 @@ Import client plans and bundles as proposals, run drift checks against a client 
 | inter-layer | `application.applicationservice.sssom-export-service`                                     | `realizes`  | inbound   |
 | inter-layer | `motivation.outcome.client-changes-land-without-hand-edited-specs`                        | `realizes`  | outbound  |
 | inter-layer | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client` | `satisfies` | outbound  |
+| inter-layer | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                 | `satisfies` | outbound  |
 | intra-layer | `business.businessprocess.client-round-trip`                                              | `realizes`  | inbound   |
 | intra-layer | `business.businessrole.client-lander`                                                     | `serves`    | outbound  |
 | intra-layer | `business.contract.bundle-v1-contract`                                                    | `governs`   | inbound   |
@@ -978,4 +980,4 @@ dr-reflection-plan/1 in; cs-dr-spec-changes/1 and decisions out. Agreed with DR 
 
 ---
 
-Generated: 2026-12-03T14:55:44.458Z | Model Version: 0.1.0
+Generated: 2026-12-03T15:53:46.741Z | Model Version: 0.1.0
