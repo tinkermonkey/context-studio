@@ -1,0 +1,101 @@
+id: changeset-1796328673835-oyz0g678g
+name: warn-before-proposing-a-delete
+description: |-
+  Show which mapping rules a delete would break before it is proposed, with the same fix actions as review (#1870, workstream "Warn before proposing a delete", milestone "Mapping fixes are guided, not just blocked").
+
+  In the class and property (relationship type) drawers, Delete first checks the mapping rules that name the entity (and a class's attributes). With none, the delete is direct as today. With some, a **Propose delete** drawer opens instead: it lists each rule with the server's suggested fixes (a dry run of the proposal, `POST /api/proposals?dry_run=true`), reusing `BlockedChangeFixes` and the rule editor drawer in a draft mode where a chosen fix is held in the drawer, not amended into a stored proposal. **Propose delete** creates one proposal: the delete plus every chosen fix at the seq the server suggested; a fix whose seq comes after the delete runs ahead of it at apply (`ProposalService._fixes_first`), so no seq is renumbered. Fixing early means the proposal arrives unblocked; a rule left unfixed is fixed in review.
+
+  **In scope:** new `ux.view.propose-delete-drawer`, new `ux.dataconfig.use-preview-change-proposal`, `ux.subview.blocked-change-fixes` and `ux.view.propose-mapping-change-drawer` (draft mode), `ux.view.class-drawer`, `ux.view.property-drawer`, new feature `product.feature.warn-before-proposing-a-delete`, vitest and E2E test sketches. No server or API change.
+
+  **Not in scope:** attribute deletes and allowed-value removals: no drawer offers them today.
+
+  **Done when:** deleting a class or relationship type that mapping rules name opens the drawer listing the rules with their fixes, and the proposal it creates holds the chosen fixes and arrives with those rules shown as fixed in review.
+created: 2026-12-03T20:11:13.844Z
+modified: 2026-12-03T20:44:20.932Z
+status: committed
+baseSnapshot: v2:sha256:5518088eabb3aa5e5096408bfc6b47925b75c724ca66cbb2038567b9ac08481b
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 22
+  modifications: 2
+  deletions: 0
+lastSequence: 26
+unstaged:
+  - sequence: 1
+    removedAt: 24
+    change:
+      type: add
+      elementId: ux.view.propose-delete-drawer
+      layerName: ux
+      after:
+        id: 9a213977-a2f1-47aa-9523-f837de455711
+        path: ux.view.propose-delete-drawer
+        spec_node_id: ux.view
+        type: view
+        layer_id: ux
+        name: Propose Delete Drawer
+        description: "ProposeDeleteDrawer: opened from the class or property drawer when mapping rules name what Delete would remove. Says the delete goes in as a proposal because rules name it, then lists the rules with BlockedChangeFixes in draft mode over a dry run of the proposal (the delete plus the fixes chosen so far), so a chosen fix shows its rule as fixed and can be taken back. Propose delete creates the proposal with the delete at seq 1 and each chosen fix at the seq the dry run suggested, then closes and offers the proposal's review."
+        attributes:
+          type: drawer
+          routable: false
+          title: Propose deleting <entity>
+        metadata:
+          created_at: 2026-12-03T20:11:29.857Z
+          updated_at: 2026-12-03T20:11:29.857Z
+          version: 1
+      timestamp: 2026-12-03T20:11:29.866Z
+    rewritten: true
+  - sequence: 2
+    removedAt: 25
+    change:
+      type: add
+      elementId: ux.dataconfig.use-preview-change-proposal
+      layerName: ux
+      after:
+        id: e41805de-650e-44b4-9bf6-937d9556a390
+        path: ux.dataconfig.use-preview-change-proposal
+        spec_node_id: ux.dataconfig
+        type: dataconfig
+        layer_id: ux
+        name: usePreviewChangeProposal
+        description: "POST /api/proposals?dry_run=true: the proposal as it would be stored (blockers, mapping_in_use with suggested fixes), nothing stored."
+        attributes:
+          source: api
+          target: POST /api/proposals?dry_run=true
+        metadata:
+          created_at: 2026-12-03T20:11:29.857Z
+          updated_at: 2026-12-03T20:11:29.857Z
+          version: 1
+      timestamp: 2026-12-03T20:11:29.866Z
+    rewritten: true
+  - sequence: 1
+    removedAt: 26
+    change:
+      type: add
+      elementId: ux.view.propose-delete-drawer
+      layerName: ux
+      after:
+        id: 9a213977-a2f1-47aa-9523-f837de455711
+        path: ux.view.propose-delete-drawer
+        spec_node_id: ux.view
+        type: view
+        layer_id: ux
+        name: Propose Delete Drawer
+        description: "ProposeDeleteDrawer: opened from the class or property drawer when mapping rules name what Delete would remove (the entity or its attributes). Says the delete goes in as a proposal because rules name it, then lists the rules with BlockedChangeFixes in draft mode over a dry run of the proposal (the delete plus the fixes chosen so far), so a chosen fix shows its rule as fixed and can be taken back; a summary line says how many rules are still open and whether any belong to another taxonomy. Propose delete creates the proposal with the delete at seq 1 and each chosen fix at the seq the dry run suggested (apply runs fixes first), then shows a link to the proposal for review. Escape while a rule's edit drawer is open closes only that drawer, keeping the held fixes."
+        attributes:
+          type: drawer
+          routable: false
+          title: Propose deleting <entity>
+        metadata:
+          created_at: 2026-12-03T20:11:29.857Z
+          updated_at: 2026-12-03T20:11:29.857Z
+          version: 1
+        source_reference:
+          provenance: extracted
+          locations:
+            - file: ux/src/components/ontology/ProposeDeleteDrawer.tsx
+              symbol: ProposeDeleteDrawer
+      timestamp: 2026-12-03T20:27:54.995Z
+    rewritten: true

@@ -1,6 +1,10 @@
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/api/config";
-import { proposalsService, type ChangeProposalListParams } from "@/api/services/proposals";
+import {
+  proposalsService,
+  type ChangeProposalCreateRequest,
+  type ChangeProposalListParams,
+} from "@/api/services/proposals";
 
 /** `refetchInterval` (ms) polls, for counts that should notice proposals made over MCP. */
 export function useChangeProposals(
@@ -57,5 +61,21 @@ export function useChangeProposal(id: string) {
     queryKey: QUERY_KEYS.changeProposal(id),
     queryFn: () => proposalsService.getProposal(id),
     enabled: !!id,
+  });
+}
+
+/**
+ * A proposal as it would be stored, nothing stored (a dry run): what blocks
+ * each operation, the mapping rules it would break and their suggested fixes
+ * (#1870). Kept while a changed request is read again, so the view doesn't
+ * blank between them.
+ */
+export function usePreviewChangeProposal(request: ChangeProposalCreateRequest | null) {
+  return useQuery({
+    queryKey: QUERY_KEYS.changeProposalPreview(request ?? {}),
+    queryFn: () => proposalsService.previewProposal(request as ChangeProposalCreateRequest),
+    enabled: !!request,
+    placeholderData: keepPreviousData,
+    retry: false,
   });
 }

@@ -144,6 +144,11 @@ class ProposalsService extends BaseService {
     return this.post<ChangeProposal>("/api/proposals", data);
   }
 
+  /** The proposal as it would be stored (blockers, mapping rules in use with their fixes); nothing stored. */
+  async previewProposal(data: ChangeProposalCreateRequest): Promise<ChangeProposal> {
+    return this.post<ChangeProposal>("/api/proposals", data, { dry_run: true });
+  }
+
   /** Replace, add or remove pending operations of an open proposal, as its proposer. */
   async amendProposal(id: string, data: ChangeProposalAmendRequest): Promise<ChangeProposal> {
     return this.post<ChangeProposal>(`/api/proposals/${id}/amend`, data);

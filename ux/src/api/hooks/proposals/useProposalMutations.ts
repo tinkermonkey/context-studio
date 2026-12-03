@@ -95,7 +95,7 @@ export function useAmendChangeProposal() {
       before?: number;
       replace?: ProposedOperationRequest[];
     }) => {
-      let add: ProposedOperationRequest[] = [];
+      let add: ProposedOperationRequest[];
       const seqless = operations.filter((o) => o.seq == null);
       if (seqless.length > 0) {
         const proposal = await proposalsService.getProposal(id);

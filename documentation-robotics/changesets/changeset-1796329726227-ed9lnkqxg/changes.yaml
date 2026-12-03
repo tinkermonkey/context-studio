@@ -1,0 +1,106 @@
+- type: add
+  elementId: ux.dataconfig.use-preview-change-proposal
+  layerName: ux
+  after:
+    id: c3bb0f74-dd14-4ef4-be4b-516bd4ea9e4c
+    path: ux.dataconfig.use-preview-change-proposal
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: usePreviewChangeProposal
+    description: "Dry run of a change proposal (POST /api/proposals?dry_run=true) as a query keyed by the request: the operations as they would be created, each with mapping_in_use and suggested fixes. Keeps the previous answer while the request changes."
+    attributes:
+      source: api
+      target: api.operation.create-proposal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/proposals/useProposals.ts
+          symbol: usePreviewChangeProposal
+    metadata:
+      created_at: 2026-12-03T20:29:01.838Z
+      updated_at: 2026-12-03T20:29:01.838Z
+      version: 1
+  timestamp: 2026-12-03T20:29:01.859Z
+  sequenceNumber: 0
+- type: add
+  elementId: ux.view.propose-delete-drawer
+  layerName: ux
+  after:
+    id: d51272b5-6f9e-421c-b6d0-83316ed2451b
+    path: ux.view.propose-delete-drawer
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: ProposeDeleteDrawer
+    description: "Drawer that proposes deleting a class or relationship type that mapping rules name: lists the rules from a dry run with BlockedChangeFixes holding chosen fixes, and creates one proposal with the delete at seq 1 and the fixes at their seqs."
+    attributes:
+      type: drawer
+      routable: false
+      title: Propose deleting <entity>
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/ontology/ProposeDeleteDrawer.tsx
+          symbol: ProposeDeleteDrawer
+    metadata:
+      created_at: 2026-12-03T20:29:01.839Z
+      updated_at: 2026-12-03T20:29:01.839Z
+      version: 1
+  timestamp: 2026-12-03T20:29:01.859Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: ux.view.propose-delete-drawer::composes::ux.subview.blocked-change-fixes
+  layerName: ux
+  after:
+    source: ux.view.propose-delete-drawer
+    target: ux.subview.blocked-change-fixes
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T20:29:01.859Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: ux.view.propose-delete-drawer::binds-to::ux.dataconfig.use-preview-change-proposal
+  layerName: ux
+  after:
+    source: ux.view.propose-delete-drawer
+    target: ux.dataconfig.use-preview-change-proposal
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T20:29:01.859Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: ux.view.propose-delete-drawer::binds-to::ux.dataconfig.use-create-change-proposal
+  layerName: ux
+  after:
+    source: ux.view.propose-delete-drawer
+    target: ux.dataconfig.use-create-change-proposal
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T20:29:01.859Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: ux.view.class-drawer::binds-to::ux.dataconfig.use-mapping-uses
+  layerName: ux
+  after:
+    source: ux.view.class-drawer
+    target: ux.dataconfig.use-mapping-uses
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T20:29:01.859Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: ux.view.property-drawer::binds-to::ux.dataconfig.use-mapping-uses
+  layerName: ux
+  after:
+    source: ux.view.property-drawer
+    target: ux.dataconfig.use-mapping-uses
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T20:29:01.859Z
+  sequenceNumber: 6

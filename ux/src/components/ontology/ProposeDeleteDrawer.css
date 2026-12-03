@@ -1,0 +1,30 @@
+@layer app {
+  /* ============= Propose a delete that mapping rules name (#1870) ============= */
+  /* studio.css makes .drawer an inline, sticky panel; this one overlays the page. */
+  .drawer.propose-delete__drawer {
+    position: fixed;
+    top: 0;
+    border-radius: 0;
+  }
+
+  .propose-delete__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .propose-delete__summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .propose-delete__note {
+    margin: 0;
+    color: rgb(var(--canvas-fg-3));
+    font-size: 12.5px;
+  }
+}
