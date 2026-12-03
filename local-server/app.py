@@ -707,15 +707,6 @@ async def lifespan(app: FastAPI):
         app.state.extraction_examples = load_extraction_examples()
         logger.info(f"Loaded {len(app.state.extraction_examples)} extraction examples")
 
-        # Demo dataset loader (canon-backed, offline)
-        canon_root = Path(__file__).resolve().parent / "datafiles" / "canon"
-        demo_loader = CanonDemoDatasetLoader(
-            canon_root=canon_root,
-            ontology_repo=ontology_repo,
-        )
-        load_demo_dataset = LoadDemoDataset(loader=demo_loader)
-        logger.info("CanonDemoDatasetLoader and LoadDemoDataset use case created")
-
         # --- Wire event subscriptions ---
 
         event_publisher.subscribe(GraphInvalidated, graph_service.on_graph_invalidated)
@@ -860,13 +851,29 @@ async def lifespan(app: FastAPI):
         app.state.proposal_comparison_service = ProposalComparisonService(
             proposal_service, cast(OntologyRepository, ontology_repo)
         )
-        app.state.bundle_import_service = BundleImportService(
+        bundle_import_service = BundleImportService(
             proposal_service,
             ontology_service,
             cast(OntologyRepository, ontology_repo),
             mapping_repo,
             transaction_scope=SqliteTransactionScope(shared_session_factory),
         )
+        app.state.bundle_import_service = bundle_import_service
+        # Demo datasets (offline), loaded only when a person asks: canon slices,
+        # bundles, and the starter advocates they seat on their taxonomies' panels
+        datafiles = Path(__file__).resolve().parent / "datafiles"
+        load_demo_dataset = LoadDemoDataset(
+            loader=CanonDemoDatasetLoader(
+                canon_root=datafiles / "canon",
+                ontology_repo=ontology_repo,
+                bundle_root=datafiles,
+                bundle_importer=bundle_import_service,
+                advocates=advocate_service,
+                advocates_file=datafiles / "starter_advocates.json",
+                transaction_scope=SqliteTransactionScope(shared_session_factory),
+            )
+        )
+        logger.info("CanonDemoDatasetLoader and LoadDemoDataset use case created")
         app.state.drift_import_service = DriftImportService(
             proposal_service,
             ontology_service,

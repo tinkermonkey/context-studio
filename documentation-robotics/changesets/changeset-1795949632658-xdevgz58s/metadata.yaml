@@ -11,17 +11,17 @@ description: |-
 
   **Done when** a person or an MCP agent can ask a taxonomy's panel about a proposal and read every advocate's opinion per operation, in the review surface and over MCP, with stale opinions marked.
 created: 2026-11-29T10:53:52.708Z
-modified: 2026-12-03T22:40:53.682Z
+modified: 2026-12-03T23:05:00.000Z
 status: staged
 baseSnapshot: v2:sha256:7e7fd95259ba93563a1e6dfd6e019205bfe06994e17e3a1adad56a39f041637d
 origin:
   kind: cli
 purpose: plan
 stats:
-  additions: 98
-  modifications: 0
+  additions: 108
+  modifications: 4
   deletions: 0
-lastSequence: 124
+lastSequence: 138
 unstaged:
   - sequence: 17
     removedAt: 22

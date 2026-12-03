@@ -39,18 +39,18 @@ class DemoDatasetNotFoundError(AdminError):
 
 
 class DemoDatasetAlreadyLoadedError(AdminError):
-    """Raised when attempting to load a demo dataset whose root taxonomy already exists."""
+    """Raised when loading a demo dataset would create nothing (all of it is there)."""
 
     def __init__(self, name: str) -> None:
         self.name = name
         super().__init__(
-            f"Demo dataset '{name}' is already loaded. "
-            "Delete the existing taxonomy or load into a fresh database."
+            f"Demo dataset '{name}' is already loaded: its taxonomies and starter advocates"
+            " are in the workspace. Delete the taxonomy to load it again."
         )
 
 
 class DemoDatasetMalformedError(AdminError):
-    """Raised when a demo dataset's canon JSON has structural defects.
+    """Raised when a demo dataset's files have structural defects or don't load whole.
 
     Examples: dangling parent_class_identifier, cyclic class hierarchy,
     concept_scheme referencing an unknown taxonomy, malformed paper fixtures.
