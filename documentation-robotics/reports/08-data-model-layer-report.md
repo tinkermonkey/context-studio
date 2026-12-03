@@ -16,11 +16,11 @@ Data entities, relationships, and data structure definitions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 57    |
+| Elements                  | 59    |
 | Intra-Layer Relationships | 11    |
-| Inter-Layer Relationships | 136   |
-| Inbound Relationships     | 63    |
-| Outbound Relationships    | 73    |
+| Inter-Layer Relationships | 142   |
+| Inbound Relationships     | 67    |
+| Outbound Relationships    | 75    |
 
 **Cross-Layer References**:
 
@@ -43,6 +43,8 @@ Data entities, relationships, and data structure definitions.
 | `data-model.objectschema.change-event-entity`           | `objectschema` | 1             |
 | `data-model.objectschema.chat-message-entity`           | `objectschema` | 0             |
 | `data-model.objectschema.claim-entity`                  | `objectschema` | 0             |
+| `data-model.objectschema.claims-file-claim`             | `objectschema` | 0             |
+| `data-model.objectschema.claims-file-header`            | `objectschema` | 0             |
 | `data-model.objectschema.concept-scheme-entity`         | `objectschema` | 0             |
 | `data-model.objectschema.conversation-entity`           | `objectschema` | 0             |
 | `data-model.objectschema.dataset-entity`                | `objectschema` | 0             |
@@ -126,6 +128,8 @@ flowchart TB
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.canon-demo-dataset-loader`                | `data-model.objectschema.ontology-class-entity`                                      | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.canon-demo-dataset-loader`                | `data-model.objectschema.property-definition-entity`                                 | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.canon-demo-dataset-loader`                | `data-model.objectschema.taxonomy-entity`                                            | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.claims-file-importer`                     | `data-model.objectschema.claims-file-claim`                                          | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.claims-file-importer`                     | `data-model.objectschema.claims-file-header`                                         | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.duck-db-sync-adapter`                     | `data-model.objectschema.change-event-entity`                                        | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.json-file-config-store`                   | `data-model.objectschema.app-configuration`                                          | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.network-x-graph-engine-adapter`           | `data-model.objectschema.graph-view`                                                 | `data-model` | `accesses`  | many-to-many | medium   |
@@ -180,6 +184,8 @@ flowchart TB
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.reversal-planning`                         | `data-model.objectschema.proposed-operation`                                         | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.revert-preview`                            | `data-model.objectschema.change-event-entity`                                        | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.revert-preview`                            | `data-model.objectschema.revert-preview-result`                                      | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationprocess.accesses.data-model.objectschema`   | `application.applicationprocess.notes-to-claims-pipeline`                   | `data-model.objectschema.claim-entity`                                               | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationprocess.accesses.data-model.objectschema`   | `application.applicationprocess.notes-to-claims-pipeline`                   | `data-model.objectschema.proposal-decision-entity`                                   | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.change-proposal-repository`                 | `data-model.objectschema.operation-count`                                            | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.change-proposal-repository`                 | `data-model.objectschema.proposal-filter`                                            | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.proposal-service`                           | `data-model.objectschema.operation-draft`                                            | `data-model` | `accesses`  | many-to-many | medium   |
@@ -195,6 +201,8 @@ flowchart TB
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.chat-message-entity`                               | `data-store.collection.chat-messages`                                                | `data-store` | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.claim-entity`                                      | `data-store.collection.claims`                                                       | `data-store` | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.realizes.business.businessobject`          | `data-model.objectschema.claim-entity`                                      | `business.businessobject.claim`                                                      | `business`   | `realizes`  | many-to-many | medium   |
+| `data-model.objectschema.maps-to.api.requestbody`                   | `data-model.objectschema.claims-file-claim`                                 | `api.requestbody.claims-submit-request`                                              | `api`        | `maps-to`   | many-to-many | medium   |
+| `data-model.objectschema.realizes.business.businessobject`          | `data-model.objectschema.claims-file-claim`                                 | `business.businessobject.claim`                                                      | `business`   | `realizes`  | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.concept-scheme-entity`                             | `api.response.concept-scheme-response`                                               | `api`        | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.concept-scheme-entity`                             | `data-store.collection.ontology-entities`                                            | `data-store` | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.conversation-entity`                               | `data-store.collection.chat-conversations`                                           | `data-store` | `maps-to`   | many-to-many | medium   |
@@ -480,8 +488,55 @@ Domain entity: a claim about a taxonomy (from notes or a client), with its triag
 | Type        | Related Element                                            | Predicate  | Direction |
 | ----------- | ---------------------------------------------------------- | ---------- | --------- |
 | inter-layer | `application.applicationcomponent.sqlite-claim-repository` | `accesses` | inbound   |
+| inter-layer | `application.applicationprocess.notes-to-claims-pipeline`  | `accesses` | inbound   |
 | inter-layer | `data-store.collection.claims`                             | `maps-to`  | outbound  |
 | inter-layer | `business.businessobject.claim`                            | `realizes` | outbound  |
+
+### Claims File Claim {#claims-file-claim}
+
+**ID**: `data-model.objectschema.claims-file-claim`
+
+**Type**: `objectschema`
+
+One claim line of a context-studio-claims file (ClaimLine): key, the note it came from, its text, the entities it names by Context Studio identifier (subject, affected), an optional category hint and proposed change, and an optional verdict. Required text fields are read stripped; unknown fields are refused.
+
+#### Attributes
+
+| Name       | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| properties | `{"key":{"type":"string"},"note_ref":{"type":"string"},"note_source":{"type":"string"},"note_text":{"type":"string"},"text":{"type":"string"},"subject":{"type":"string"},"affected":{"type":"array","items":{"type":"string"},"description":"Entity names: class, scheme, taxonomy or relationship type identifier, or <class identifier>.<attribute identifier>"},"category_hint":{"type":"string"},"proposed_change":{"type":"string"},"verdict":{"type":"object","properties":{"validity":{"type":"string"},"category":{"type":"string"},"severity":{"type":"string"},"fix_scope":{"type":"string"},"rationale":{"type":"string"},"adjudicated_by":{"type":"string"}},"required":["validity","adjudicated_by"]}}` |
+| required   | [key, note_ref, note_source, text]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| type       | object                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+
+#### Relationships
+
+| Type        | Related Element                                         | Predicate  | Direction |
+| ----------- | ------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationcomponent.claims-file-importer` | `accesses` | inbound   |
+| inter-layer | `api.requestbody.claims-submit-request`                 | `maps-to`  | outbound  |
+| inter-layer | `business.businessobject.claim`                         | `realizes` | outbound  |
+
+### Claims File Header {#claims-file-header}
+
+**ID**: `data-model.objectschema.claims-file-header`
+
+**Type**: `objectschema`
+
+Line 1 of a context-studio-claims file: which format and version, the taxonomy (by identifier) the claims are about, and the source that wrote them.
+
+#### Attributes
+
+| Name       | Value                                                                                                                                                                                                                                        |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| properties | `{"format":{"type":"string","const":"context-studio-claims"},"version":{"type":"integer","const":1},"taxonomy":{"type":"string","description":"Taxonomy identifier"},"source":{"type":"string","description":"Who or what wrote the file"}}` |
+| required   | [format, version, taxonomy, source]                                                                                                                                                                                                          |
+| type       | object                                                                                                                                                                                                                                       |
+
+#### Relationships
+
+| Type        | Related Element                                         | Predicate  | Direction |
+| ----------- | ------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationcomponent.claims-file-importer` | `accesses` | inbound   |
 
 ### Concept Scheme Entity {#concept-scheme-entity}
 
@@ -1137,6 +1192,7 @@ Domain entity: a reviewer's or policy's decision on a proposal operation, with r
 | Type        | Related Element                                                      | Predicate   | Direction |
 | ----------- | -------------------------------------------------------------------- | ----------- | --------- |
 | inter-layer | `application.applicationcomponent.sqlite-change-proposal-repository` | `accesses`  | inbound   |
+| inter-layer | `application.applicationprocess.notes-to-claims-pipeline`            | `accesses`  | inbound   |
 | inter-layer | `data-store.collection.proposal-decisions`                           | `maps-to`   | outbound  |
 | inter-layer | `motivation.requirement.reason-codes-for-every-reject`               | `satisfies` | outbound  |
 | inter-layer | `testing.testcoveragetarget.reject-reason-codes`                     | `covers`    | inbound   |
@@ -1514,4 +1570,4 @@ String schema for entity identifiers — UUID v4 format, used as primary keys ac
 
 ---
 
-Generated: 2026-12-01T14:45:32.634Z | Model Version: 0.1.0
+Generated: 2026-12-03T14:55:44.458Z | Model Version: 0.1.0

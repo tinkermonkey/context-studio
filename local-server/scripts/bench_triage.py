@@ -11,14 +11,23 @@ Usage (from local-server/; calls the decision model unless --score-only):
     python scripts/bench_triage.py                       # the dr_spec taxonomy
     python scripts/bench_triage.py --taxonomy ID --model clef-flash --policy full
     python scripts/bench_triage.py --score-only          # score the saved triage
+    python scripts/bench_triage.py --taxonomy ID --categories PATH
+
+Triage asks the categories its configuration lists, and the default set is
+neutral, so a bench against verdicts in a client's vocabulary passes that
+vocabulary (--categories, a JSON object of category -> when it applies). The
+dr_spec bench uses DR's, committed with its gold in
+tests/integration/fixtures/dr_triage/categories.json.
 """
 
 import argparse
 import asyncio
+import json
 import os
 import sys
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any, Optional
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -39,6 +48,14 @@ from domain.pipelines.entities import PipelineType
 from domain.versioning.claims import Claim, ClaimFilter, ClaimService, TriageScore, score_triage
 
 BENCH_RUN_ID = "bench"
+DR_CATEGORIES_FILE = (
+    Path(__file__).resolve().parents[1]
+    / "tests"
+    / "integration"
+    / "fixtures"
+    / "dr_triage"
+    / "categories.json"
+)
 
 
 @dataclass
@@ -149,6 +166,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--model", help="Decision model instance (default: the configured one)")
     parser.add_argument("--policy", choices=["full", "summary", "none"], help="Context policy")
     parser.add_argument(
+        "--categories",
+        type=Path,
+        help="JSON object of category -> when it applies (default: DR's for dr_spec,"
+        " else the neutral default set)",
+    )
+    parser.add_argument(
         "--score-only", action="store_true", help="Score the saved triage; call no model"
     )
     return parser.parse_args()
@@ -182,6 +205,11 @@ def main() -> int:
         for k, v in (("decision_model", args.model), ("context_policy", args.policy))
         if v is not None
     }
+    categories = args.categories
+    if categories is None and taxonomy.identifier == DR_TAXONOMY_IDENTIFIER:
+        categories = DR_CATEGORIES_FILE
+    if categories is not None:
+        config["categories"] = json.loads(categories.read_text())
     bench = run_bench(
         repo,
         claims,

@@ -1892,9 +1892,7 @@ api.responses.amend-proposal-responses:
   type: responses
   layer_id: api
   name: Amend Proposal Responses
-  description: "200 the amended proposal (a dry run: validated only); 404 unknown
-    proposal; 409 not open, or a named operation is decided; 422 an invalid
-    operation."
+  description: "200 the amended proposal (a dry run: validated only); 404 unknown proposal; 409 not open, or a named operation is decided; 422 an invalid operation."
   metadata:
     created_at: 2026-11-24T12:40:18.623Z
     updated_at: 2026-11-24T12:40:18.623Z
@@ -1906,9 +1904,7 @@ api.responses.withdraw-proposal-responses:
   type: responses
   layer_id: api
   name: Withdraw Proposal Responses
-  description: 200 the withdrawn proposal; 404 unknown proposal or superseded_by;
-    409 not open, or the rollback conflicts
-    (ChangeProposalRevertConflictResponse blockers).
+  description: 200 the withdrawn proposal; 404 unknown proposal or superseded_by; 409 not open, or the rollback conflicts (ChangeProposalRevertConflictResponse blockers).
   metadata:
     created_at: 2026-11-24T12:40:18.625Z
     updated_at: 2026-11-24T12:40:18.625Z
@@ -1946,4 +1942,55 @@ api.responses.preview-revert-responses:
   metadata:
     created_at: 2026-11-19T16:59:46.682Z
     updated_at: 2026-11-19T16:59:46.682Z
+    version: 1
+api.responses.split-individual-responses:
+  id: ca978c61-59d4-47fd-a344-414ef04cf556
+  path: api.responses.split-individual-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: split-individual-responses
+  description: "201: the proposal after the split (ChangeProposalResponse); 404 no proposal; 409 the proposal or operation can't be split; 422 the parts or carry are invalid (ChangeProposalValidationErrorResponse)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/proposals_routes.py
+        symbol: split_individual
+  metadata:
+    created_at: 2026-12-03T14:55:08.150Z
+    updated_at: 2026-12-03T14:55:08.150Z
+    version: 1
+api.responses.list-mappings-responses:
+  id: cf0545d8-1f30-4e68-8360-d78de73d67b2
+  path: api.responses.list-mappings-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: list-mappings-responses
+  description: "200: the mappings (MappingListResponse)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/mapping_routes.py
+        symbol: list_mappings
+  metadata:
+    created_at: 2026-12-03T14:55:08.150Z
+    updated_at: 2026-12-03T14:55:08.150Z
+    version: 1
+api.responses.get-mapping-responses:
+  id: 3e851e9a-adf5-4558-82a7-ae996e49eb25
+  path: api.responses.get-mapping-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-mapping-responses
+  description: "200: the mapping (MappingResponse); 404 no mapping with this id."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/mapping_routes.py
+        symbol: get_mapping
+  metadata:
+    created_at: 2026-12-03T14:55:08.150Z
+    updated_at: 2026-12-03T14:55:08.150Z
     version: 1

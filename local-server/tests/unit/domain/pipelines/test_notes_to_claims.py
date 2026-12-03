@@ -283,7 +283,7 @@ class TestSplit:
 
         call = llm.calls[0]
         assert "split a maintainer's or reviewer's note into atomic claims" in call["system"]
-        assert "- missing_attribute: The type cannot capture" in call["system"]
+        assert "- missing_attribute: Instances cannot be described" in call["system"]
         assert call["response_format"] == "json"
         user = call["user"]
         assert user.startswith("Note about the class api_callback (scheme api):")

@@ -1,0 +1,22 @@
+id: changeset-1796309615725-aaihn7j9o
+name: close-model-gaps-found-reviewing-pr-1917
+description: |-
+  Model gaps codebase_verify found while reviewing PR #1917 that the PR did not create: three HTTP routes in the code with no API operation in the model.
+
+  **In scope:**
+  - `api.operation.split-individual`: `POST /api/proposals/{proposal_id}/split` (`proposals_routes.py` `split_individual`, #1679), on the proposal service.
+  - `api.operation.list-mappings`: `GET /api/mappings` and `api.operation.get-mapping`: `GET /api/mappings/{mapping_id}` (`mapping_routes.py`), exposing the mapping pages.
+
+  **Done when:** codebase_verify's api layer lists none of these routes as in the code only.
+created: 2026-12-03T14:53:35.735Z
+modified: 2026-12-03T14:55:47.010Z
+status: committed
+baseSnapshot: v2:sha256:66546e7fb351d8f9a0295a410c357846e8724ef4459857f085c9178d84dfcbd4
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 13
+  modifications: 0
+  deletions: 0
+lastSequence: 12

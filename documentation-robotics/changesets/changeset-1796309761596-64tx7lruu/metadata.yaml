@@ -1,0 +1,22 @@
+id: changeset-1796309761596-64tx7lruu
+name: reopen-contradicted-security-gaps
+description: |-
+  Two accepted gaps say no countermeasure mitigates a threat, but the model has one that does; model_validate reported them while reviewing PR #1917.
+
+  **In scope:**
+  - `security.threat.lan-exposure-via-the-vite-dev-server`: mitigated by `security.countermeasure.vite-dev-server-loopback-binding`.
+  - `security.threat.server-side-request-forgery-via-url-sources`: mitigated by `security.countermeasure.connect-time-address-check-for-url-sources`.
+
+  **Done when:** model_validate reports no contradicted accepted gap.
+created: 2026-12-03T14:56:01.605Z
+modified: 2026-12-03T14:56:12.357Z
+status: committed
+baseSnapshot: v2:sha256:67f2bcee36616f4331875e54d46580c83692a1ea10a005bcd3f9ea32331ab0f1
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 0
+  modifications: 2
+  deletions: 0
+lastSequence: 1

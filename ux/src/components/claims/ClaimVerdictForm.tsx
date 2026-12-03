@@ -50,7 +50,7 @@ export function ClaimVerdictForm({ claim }: ClaimVerdictFormProps) {
   const [rationale, setRationale] = useState(verdict?.rationale ?? "");
   const [validityError, setValidityError] = useState<string | undefined>();
   const busy = setVerdict.isPending || clearVerdict.isPending;
-  const categories = categoryOptions(claim.triage?.category, verdict?.category);
+  const categories = categoryOptions(claim);
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
