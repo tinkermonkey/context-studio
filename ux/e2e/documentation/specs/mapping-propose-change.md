@@ -121,6 +121,28 @@ A proposal holds one operation per target: the server refuses a second operation
 - **Selectors Used**: `mapping-page`, `mapping-rule-*` (and its `-actions-<id>-change`, `-actions-<id>-delete`), `mapping-rule-line-*` (child `-target-chip`), `propose-mapping-change`, `propose-mapping-change-*` (`-form`, `-before` with `-source-chip`/`-target-chip`, `-after` with `-source-chip`/`-target-chip`, `-delete`, `-missing`, `-rationale`, `-proposal`, `-title`, `-submit`, `-done`, `-proposal-link`, `-close`), `rule-editor`, `rule-editor-*` (`-source_class-picked`, `-target_class-picked`, `-target_class-remove`, `-target_class-input`), `proposal-page`, `review-row-*`
 - **Invariants Verified**: a mapping changes only through a proposal on its source taxonomy (stored rule unchanged after submit); an operation targets an existing rule by id (`target_id`); an amend adds at the next seq and keeps earlier operations; without an approval policy nothing auto-applies; the editor sends only non-empty params and names only entities the mapping's side offers.
 
+#### Step D: A second change to the rule warns first, then edits the first (#1934)
+
+1. Reload the mapping page, open `mapping-rule-actions-${ruleId}-change`, and pick "Add to: E2E propose change" (the proposal from Step B, which already holds operation #1 on the rule).
+2. `propose-mapping-change-existing` shows: "This proposal already changes this rule", `propose-mapping-change-existing-link` reads "operation #1", and `propose-mapping-change-existing-line-target-chip` reads "E2E Propose Agent". `propose-mapping-change-submit` is disabled.
+3. Click `propose-mapping-change-edit-existing`. The warning goes, `propose-mapping-change-replacing` reads "Editing operation #1", the target picker holds the Agent class, and the rationale holds Step B's.
+4. Change the rationale to "E2E: edited in place". Submit reads "Replace operation #1"; submit.
+5. Done reads "Edited operation #1". The API shows the proposal still has 2 operations, and operation #1 keeps its id and fields, with the new rationale.
+
+### Test Case 4: A rule an open proposal would orphan is flagged, with its fix there (#1868)
+
+1. Seed the applied mapping, then `POST /api/proposals` on the source taxonomy (source `user`, title "E2E drop persona"): seq 1 deletes the source class. It stays pending.
+2. On the mapping page:
+   - `mapping-at-risk` reads "1 rule is at risk".
+   - `mapping-rule-at-risk-${ruleId}` reads "At risk", and the row has `data-at-risk="true"`.
+   - `mapping-rule-risks-${ruleId}-${deleteOpId}` reads "Deletes class E2E Propose Persona in E2E drop persona (operation #1, pending)".
+   - Its `-link` goes to `/app/proposals/<id>?selected=<deleteOpId>`.
+3. Click its `-delete` ("Propose delete there"). The drawer opens titled "Propose deleting element rule #1", with "E2E drop persona" already picked. Submit reads "Add to the proposal".
+4. Submit. Done reads "operation #0 of E2E drop persona". The API shows the proposal's operations in seq order, with the rule delete first:
+   - seq 0: delete of the mapping_rule.
+   - seq 1: delete of the class.
+5. Close the drawer. The risk item now reads "Operation #0 there already fixes this rule.", and its `-delete` button is gone.
+
 ### Test Case 3 (not planned): Propose a suggested fix
 
 A suggested fix appears only on a rule with a check problem (a broken reference). As `mapping-rule-review.md` Test Case 2 found, a class named by an applied rule cannot be deleted through the public API (in-use refusal, #1753), so no rule can be broken cleanly. `mapping-rule-fixes-*` is covered by Vitest (`ux/src/routes/app/schema/__tests__/-mappings.test.tsx`, `ux/src/components/mappings/editor/__tests__/ProposeMappingChangeDrawer.test.tsx`). See Open Questions item 3.
