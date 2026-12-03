@@ -119,6 +119,7 @@ from adapters.sync.s3_sync import S3SyncAdapter
 from adapters.telemetry import setup_telemetry
 from adapters.telemetry.log_bridge import OTLPLogHandler
 from adapters.web.admin_routes import router as admin_router
+from adapters.web.advocate_routes import router as advocates_router
 from adapters.web.bundle_routes import router as bundle_router
 from adapters.web.chat_routes import router as chat_router
 from adapters.web.claims_routes import router as claims_router
@@ -1107,6 +1108,7 @@ app.include_router(bundle_router)
 app.include_router(drift_router)
 app.include_router(decision_router)
 app.include_router(mappings_router)
+app.include_router(advocates_router)
 # A route rather than a mount, so POST /mcp is served without a redirect to /mcp/
 # mcp_endpoint is an ASGI app, which Route serves as one; the stubs only list request handlers
 app.add_route("/mcp", mcp_endpoint, include_in_schema=False)  # type: ignore[arg-type]

@@ -342,7 +342,17 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
         return operations_asked(proposal, seqs, int(self._config.get("max_operations") or 0))
 
     def _advocates_asked(self, proposal: ChangeProposal, advocate_ids: Any) -> list[Advocate]:
-        return advocates_asked(self._advocates, proposal, advocate_ids)
+        """The advocates named, or the taxonomy's panel."""
+        if advocate_ids is not None and (
+            not isinstance(advocate_ids, list)
+            or not advocate_ids
+            or not all(isinstance(a, str) and a for a in advocate_ids)
+        ):
+            raise PipelineInputError("advocate_ids must be a list of advocate ids")
+        try:
+            return self._advocates.advocates_to_ask(proposal.taxonomy_id, advocate_ids)
+        except (AdvocacyError, EntityNotFoundError) as exc:
+            raise PipelineInputError(str(exc)) from exc
 
 
 def operations_asked(
@@ -390,43 +400,6 @@ def operations_asked(
             " name the seqs to ask about"
         )
     return operations
-
-
-def advocates_asked(
-    advocates: AdvocateService, proposal: ChangeProposal, advocate_ids: Any
-) -> list[Advocate]:
-    """
-    The advocates a run asks: those named, or the proposal's taxonomy's panel.
-
-    Raises:
-        PipelineInputError: if the panel is empty, or an advocate named is
-            unknown or retired
-    """
-    if advocate_ids is None:
-        try:
-            panel = advocates.get_panel(proposal.taxonomy_id)
-        except EntityNotFoundError as exc:
-            raise PipelineInputError(str(exc)) from exc
-        if not panel:
-            raise PipelineInputError(
-                "The taxonomy's panel has no advocates; seat some, or name advocate_ids"
-            )
-        return panel
-    if (
-        not isinstance(advocate_ids, list)
-        or not advocate_ids
-        or not all(isinstance(a, str) and a for a in advocate_ids)
-    ):
-        raise PipelineInputError("advocate_ids must be a list of advocate ids")
-    asked = []
-    for advocate_id in dict.fromkeys(advocate_ids):
-        advocate = advocates.get(advocate_id)
-        if advocate is None:
-            raise PipelineInputError(f"No advocate {advocate_id}")
-        if advocate.retired:
-            raise PipelineInputError(f"Advocate {advocate.name} is retired")
-        asked.append(advocate)
-    return asked
 
 
 def _is_int(value: Any) -> bool:

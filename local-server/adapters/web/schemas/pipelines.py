@@ -45,6 +45,7 @@ from pydantic import BaseModel, ConfigDict, Discriminator, Field, Tag, model_val
 
 from adapters.web.schemas.extraction import SourceSpanSchema
 from domain.pipelines.apply_result import SkipReason
+from domain.pipelines.entities import PipelineRun
 from domain.pipelines.selection import MAX_OUTPUT_TOKENS
 
 
@@ -492,6 +493,45 @@ class PipelineRunResponse(BaseModel):
     proposal_id: Optional[str] = Field(
         default=None, description="The change proposal the run produced, if it produced one"
     )
+
+    @classmethod
+    def from_domain(
+        cls, run: PipelineRun, include_source_text: bool = True
+    ) -> "PipelineRunResponse":
+        """
+        A run as the API returns it.
+
+        Args:
+            run: The run
+            include_source_text: Whether to return the run's input text (left out
+                of list responses to keep pages small)
+        """
+        return cls.model_validate(
+            {
+                "id": run.id,
+                "batch_run_id": run.batch_run_id,
+                "pipeline_type": run.pipeline_type.value,
+                "implementation_id": run.implementation_id,
+                "configuration_ref": run.configuration_ref,
+                "configuration_slug": run.configuration_slug,
+                "configuration_version": run.configuration_version,
+                "input_summary": run.input_summary,
+                "output_summary": run.output_summary,
+                "llm_metadata": run.llm_metadata,
+                "status": run.status.value,
+                "created_at": run.created_at,
+                "updated_at": None,
+                "started_at": run.started_at,
+                "failure_reason": run.failure_reason,
+                "source_text": run.source_text if include_source_text else None,
+                "items_done": run.items_done,
+                "items_total": run.items_total,
+                "stage": run.stage,
+                "stage_done": run.stage_done,
+                "stage_total": run.stage_total,
+                "proposal_id": run.proposal_id,
+            }
+        )
 
 
 class ApplyRunResponse(BaseModel):

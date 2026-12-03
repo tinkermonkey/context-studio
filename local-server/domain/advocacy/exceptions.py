@@ -21,6 +21,14 @@ class AdvocateRetiredError(AdvocacyError):
         super().__init__(f"Advocate {advocate_id} is retired")
 
 
+class EmptyPanelError(AdvocacyError):
+    """A review would ask the taxonomy's panel, and it has no advocates."""
+
+    def __init__(self, taxonomy_id: str) -> None:
+        self.taxonomy_id = taxonomy_id
+        super().__init__("The taxonomy's panel has no advocates; seat some, or name advocate_ids")
+
+
 class DuplicateAdvocateError(AdvocacyError):
     """Another advocate already has that name."""
 

@@ -9,6 +9,7 @@ import { invalidateAfterDelete } from "./invalidateAfterDelete";
 type ClassCreateRequest = components["schemas"]["ClassCreateRequest"];
 type ClassUpdateRequest = components["schemas"]["ClassUpdateRequest"];
 type ClassMoveRequest = components["schemas"]["ClassMoveRequest"];
+type AttributeDefinitionUpdateRequest = components["schemas"]["AttributeDefinitionUpdateRequest"];
 
 export function useClasses(params?: ClassListParams, options?: ListQueryOptions) {
   return useQuery({
@@ -101,6 +102,33 @@ export function useAttributeDefinitionsByIds(ids: Array<string | null | undefine
       retry: false,
     })),
     combine: loadedData,
+  });
+}
+
+/** Attribute definitions are read under the class and property keys: refresh both. */
+function invalidateAttributeLists(queryClient: ReturnType<typeof useQueryClient>) {
+  void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.classesRoot });
+  void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.properties });
+}
+
+export function useUpdateAttributeDefinition() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, data }: { id: string; data: AttributeDefinitionUpdateRequest }) =>
+      ontologyService.updateAttributeDefinition(id, data),
+    onSuccess: () => invalidateAttributeLists(queryClient),
+  });
+}
+
+export function useDeleteAttributeDefinition() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => ontologyService.deleteAttributeDefinition(id),
+    onSuccess: (_result, id) => {
+      // Its own query could only answer 404 now
+      queryClient.removeQueries({ queryKey: QUERY_KEYS.attributeDefinition(id) });
+      invalidateAttributeLists(queryClient);
+    },
   });
 }
 

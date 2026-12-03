@@ -3125,3 +3125,43 @@ ux.dataconfig.use-preview-change-proposal:
     created_at: 2026-12-03T20:11:29.857Z
     updated_at: 2026-12-03T20:11:29.857Z
     version: 1
+ux.dataconfig.use-delete-attribute-definition:
+  id: 299a0c0a-8f1d-4875-a51d-f37f884a8766
+  path: ux.dataconfig.use-delete-attribute-definition
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useDeleteAttributeDefinition
+  description: DELETE /api/attribute-definitions/{attribute_definition_id}. On success refreshes the class attribute lists and the edge attribute lists.
+  attributes:
+    source: api
+    target: api.operation.delete-attribute-definition
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/ontology/useClasses.ts
+        symbol: useDeleteAttributeDefinition
+  metadata:
+    created_at: 2026-12-03T20:54:00.690Z
+    updated_at: 2026-12-03T20:54:00.690Z
+    version: 1
+ux.dataconfig.use-update-attribute-definition:
+  id: 49f3faca-17c9-4a7c-8a93-bed817e28a66
+  path: ux.dataconfig.use-update-attribute-definition
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useUpdateAttributeDefinition
+  description: PUT /api/attribute-definitions/{attribute_definition_id}, used to remove an allowed value (the remaining list). On success refreshes the class attribute lists and the edge attribute lists.
+  attributes:
+    source: api
+    target: api.operation.update-attribute-definition
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/ontology/useClasses.ts
+        symbol: useUpdateAttributeDefinition
+  metadata:
+    created_at: 2026-12-03T20:54:00.690Z
+    updated_at: 2026-12-03T20:54:00.690Z
+    version: 1

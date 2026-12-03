@@ -254,7 +254,7 @@ async def test_ask_advocates_is_allowed_on_a_mirrored_taxonomy_from_the_chat(wor
     "args, error",
     [
         ({"seqs": [9]}, "has no operation 9"),
-        ({"advocate_ids": ["nope"]}, "No advocate nope"),
+        ({"advocate_ids": ["nope"]}, "Advocate nope not found"),
     ],
 )
 async def test_ask_advocates_tells_a_mistake_before_starting_a_run(world, args, error):

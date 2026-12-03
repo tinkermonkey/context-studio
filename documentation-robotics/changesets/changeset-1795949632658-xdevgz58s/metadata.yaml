@@ -11,17 +11,17 @@ description: |-
 
   **Done when** a person or an MCP agent can ask a taxonomy's panel about a proposal and read every advocate's opinion per operation, in the review surface and over MCP, with stale opinions marked.
 created: 2026-11-29T10:53:52.708Z
-modified: 2026-12-03T22:05:42.931Z
+modified: 2026-12-03T22:40:53.682Z
 status: staged
 baseSnapshot: v2:sha256:7e7fd95259ba93563a1e6dfd6e019205bfe06994e17e3a1adad56a39f041637d
 origin:
   kind: cli
 purpose: plan
 stats:
-  additions: 73
+  additions: 98
   modifications: 0
   deletions: 0
-lastSequence: 90
+lastSequence: 124
 unstaged:
   - sequence: 17
     removedAt: 22
@@ -395,8 +395,136 @@ unstaged:
               symbol: AdvocateReviewRun
       timestamp: 2026-12-03T20:43:53.129Z
     rewritten: true
-  - sequence: 16
+  - sequence: 20
     removedAt: 86
+    change:
+      type: add
+      elementId: api.operation.manage-advocates
+      layerName: api
+      after:
+        id: 28051b5c-23ee-45db-bcea-3515af4ac9e8
+        path: api.operation.manage-advocates
+        spec_node_id: api.operation
+        type: operation
+        layer_id: api
+        name: Manage advocates
+        description: GET/POST /api/advocates, GET/PATCH/DELETE /api/advocates/{id}, PUT /api/taxonomies/{id}/advocates (the panel).
+        attributes:
+          operationId: manageAdvocates
+          summary: Create, read, update and retire advocates; set a taxonomy panel
+          tags: advocates
+        metadata:
+          created_at: 2026-11-29T10:54:55.726Z
+          updated_at: 2026-11-29T10:54:55.726Z
+          version: 1
+      timestamp: 2026-11-29T10:54:55.774Z
+  - sequence: 50
+    removedAt: 87
+    change:
+      type: relationship-add
+      elementId: api.operation.manage-advocates::references::application.applicationservice.advocate-service
+      layerName: api
+      after:
+        source: api.operation.manage-advocates
+        target: application.applicationservice.advocate-service
+        predicate: references
+        layer: api
+        targetLayer: application
+        category: structural
+      timestamp: 2026-11-29T10:56:13.249Z
+  - sequence: 53
+    removedAt: 88
+    change:
+      type: relationship-add
+      elementId: api.operation.manage-advocates::exposes::product.feature.advocates-page
+      layerName: api
+      after:
+        source: api.operation.manage-advocates
+        target: product.feature.advocates-page
+        predicate: exposes
+        layer: api
+        targetLayer: product
+        category: structural
+      timestamp: 2026-11-29T10:56:19.148Z
+  - sequence: 18
+    removedAt: 117
+    change:
+      type: add
+      elementId: api.operation.ask-advocates
+      layerName: api
+      after:
+        id: 0fbad2cd-0339-46c5-ae6f-f3e65a472573
+        path: api.operation.ask-advocates
+        spec_node_id: api.operation
+        type: operation
+        layer_id: api
+        name: Ask advocates
+        description: "POST /api/proposals/{id}/opinions/runs: start an advocate_review run on a proposal for its taxonomy's panel or named advocates."
+        attributes:
+          operationId: askAdvocates
+          summary: Ask the advocates about a proposal
+          tags: advocates
+        metadata:
+          created_at: 2026-11-29T10:54:54.076Z
+          updated_at: 2026-11-29T10:54:54.076Z
+          version: 1
+      timestamp: 2026-11-29T10:54:54.124Z
+    rewritten: true
+  - sequence: 19
+    removedAt: 118
+    change:
+      type: add
+      elementId: api.operation.list-proposal-opinions
+      layerName: api
+      after:
+        id: 35f2304e-8411-40b8-b87d-c31907881048
+        path: api.operation.list-proposal-opinions
+        spec_node_id: api.operation
+        type: operation
+        layer_id: api
+        name: List proposal opinions
+        description: "GET /api/proposals/{id}/opinions: every opinion on a proposal, by operation, stale ones marked."
+        attributes:
+          operationId: listProposalOpinions
+          summary: List a proposal's opinions
+          tags: advocates
+        metadata:
+          created_at: 2026-11-29T10:54:54.883Z
+          updated_at: 2026-11-29T10:54:54.883Z
+          version: 1
+      timestamp: 2026-11-29T10:54:54.941Z
+    rewritten: true
+  - sequence: 15
+    removedAt: 119
+    change:
+      type: add
+      elementId: application.applicationservice.advocate-service
+      layerName: application
+      after:
+        id: cfa6a01d-206a-4558-beb7-bfb3f15d277c
+        path: application.applicationservice.advocate-service
+        spec_node_id: application.applicationservice
+        type: applicationservice
+        layer_id: application
+        name: Advocate Service
+        description: "domain/advocacy/: AdvocateService creates, updates and retires advocates (each edit bumps its version and digest, and each version of the persona is kept) and sets a taxonomy's panel; OpinionService (opinions.py) records opinions and reads a proposal's or an operation's opinions, each with why it is stale against the proposal's operations and the advocate's current version."
+        attributes:
+          serviceType: synchronous
+        metadata:
+          created_at: 2026-11-29T10:54:51.859Z
+          updated_at: 2026-11-29T10:54:51.859Z
+          version: 1
+        source_reference:
+          provenance: manual
+          locations:
+            - file: local-server/domain/advocacy/services.py
+              symbol: AdvocateService
+            - file: local-server/domain/advocacy/opinions.py
+              symbol: OpinionService
+      timestamp: 2026-12-03T19:22:04.863Z
+    rewritten: true
+  - sequence: 16
+    removedAt: 120
     change:
       type: add
       elementId: application.applicationcomponent.advocate-chat-tools

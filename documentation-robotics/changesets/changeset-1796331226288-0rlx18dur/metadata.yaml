@@ -1,0 +1,85 @@
+id: changeset-1796331226288-0rlx18dur
+name: warn-before-attribute-removal
+description: |-
+  Removing an attribute, or one of its allowed values, from a class or relationship type lists the mapping rules it would break, with review's fix actions, before the proposal is submitted (#1949, follow-up to #1870). UX only: the server already reports `mapping_in_use` for an attribute delete and for an allowed-value removal, in the dry run too.
+
+  The drawers have no attribute removal today, so this adds the smallest one: an **Attributes** list in the class drawer (view mode) and the relationship-type drawer's **Edge Attributes** section, each attribute with a Remove button and each of its allowed values (when it has two or more) with a remove ×. As with Delete on a class (#1870): when no mapping rule names the attribute, a confirm then the direct API call (DELETE, or PUT with the remaining allowed values); when a rule names it, the Propose delete drawer opens on the removal, with the same dry run, fix actions and held fixes, all in one proposal.
+
+  **In scope:**
+  - `ux.subview.attribute-removals` (new): the list, the decision, the confirm and the direct calls
+  - `ux.dataconfig.use-delete-attribute-definition`, `ux.dataconfig.use-update-attribute-definition` (new hooks)
+  - `ux.view.propose-delete-drawer`: also takes an attribute delete and an allowed-value removal (an attribute update at seq 1)
+  - `ux.view.class-drawer`, `ux.view.property-drawer`: compose the list
+  - `product.feature.warn-before-removing-an-attribute-or-allowed-value` (new), its test sketches
+
+  **Done when:** removing a rule-named attribute or allowed value opens the drawer with the rules and fixes, chosen fixes go into the same proposal, an unnamed one removes directly after a confirm; vitest and E2E cover it.
+created: 2026-12-03T20:53:46.303Z
+modified: 2026-12-03T22:00:31.305Z
+status: committed
+baseSnapshot: v2:sha256:a20c3cf5d10647e8c7beda8bf2e76fada48ef23a6105e149c503f00efbb7e385
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 21
+  modifications: 1
+  deletions: 0
+lastSequence: 23
+unstaged:
+  - sequence: 12
+    removedAt: 22
+    change:
+      type: add
+      elementId: testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break
+      layerName: testing
+      after:
+        id: 36360662-748b-49c3-85de-12e5bb311f0a
+        path: testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break
+        spec_node_id: testing.testcasesketch
+        type: testcasesketch
+        layer_id: testing
+        name: Attribute removal lists the rules it would break
+        description: "Vitest: removing an attribute or an allowed value a mapping rule names opens the Propose delete drawer with the dry run of an attribute delete or update at seq 1 and its rule fixes; a chosen fix goes into the proposal; an attribute no rule names is removed directly after a confirm."
+        attributes:
+          status: draft
+        metadata:
+          created_at: 2026-12-03T20:54:07.188Z
+          updated_at: 2026-12-03T20:54:07.188Z
+          version: 1
+        source_reference:
+          provenance: manual
+          locations:
+            - file: ux/src/components/ontology/__tests__/AttributeRemovals.test.tsx
+              symbol: proposes deleting an attribute a rule names, with the rules it would break
+            - file: ux/src/components/ontology/__tests__/ClassDrawer.delete.test.tsx
+              symbol: lists its attributes, and removing one a rule names proposes it (#1949)
+      timestamp: 2026-12-03T20:54:07.194Z
+    rewritten: true
+  - sequence: 13
+    removedAt: 23
+    change:
+      type: add
+      elementId: testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value
+      layerName: testing
+      after:
+        id: 857d25ec-d7a7-4c9a-9b1b-beab93755cf6
+        path: testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value
+        spec_node_id: testing.testcasesketch
+        type: testcasesketch
+        layer_id: testing
+        name: Fix a rule before removing an allowed value
+        description: "E2E: removing an allowed value a mapping rule's guard tests, from the class drawer, opens the Propose delete drawer; picking a fix and proposing creates one proposal with the value removal and the fix."
+        attributes:
+          status: draft
+        metadata:
+          created_at: 2026-12-03T20:54:07.188Z
+          updated_at: 2026-12-03T20:54:07.188Z
+          version: 1
+        source_reference:
+          provenance: manual
+          locations:
+            - file: ux/src/components/ontology/__tests__/AttributeRemovals.test.tsx
+              symbol: proposes removing a value a rule tests, with its fix, in one proposal
+            - file: ux/e2e/tests/proposals/propose-attribute-removal-with-rule-fixes.spec.ts
+      timestamp: 2026-12-03T20:54:07.194Z
+    rewritten: true

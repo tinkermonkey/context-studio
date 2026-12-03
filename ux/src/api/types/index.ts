@@ -4828,6 +4828,134 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/advocates": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List Advocates
+     * @description The workspace's advocates, by name.
+     */
+    get: operations["list_advocates_api_advocates_get"];
+    put?: never;
+    /**
+     * Create Advocate
+     * @description Define an advocate, at version 1. It sits on no panel until one seats it.
+     */
+    post: operations["create_advocate_api_advocates_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/advocates/{advocate_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Advocate
+     * @description One advocate, retired or not.
+     */
+    get: operations["get_advocate_api_advocates__advocate_id__get"];
+    put?: never;
+    post?: never;
+    /**
+     * Retire Advocate
+     * @description Retire an advocate: it leaves every panel and can't be edited or seated again.
+     *     Its opinions are kept. Retiring a retired advocate changes nothing.
+     */
+    delete: operations["retire_advocate_api_advocates__advocate_id__delete"];
+    options?: never;
+    head?: never;
+    /**
+     * Update Advocate
+     * @description Edit an advocate's persona: only the fields sent change, and configuration_ref
+     *     sent as null goes back to the type's default. A change bumps its version and
+     *     digest, so its earlier opinions read as stale; an edit that changes nothing
+     *     stores nothing. A retired advocate can't be edited (409).
+     */
+    patch: operations["update_advocate_api_advocates__advocate_id__patch"];
+    trace?: never;
+  };
+  "/api/taxonomies/{taxonomy_id}/advocates": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Panel
+     * @description The advocates on a taxonomy's panel, by name.
+     */
+    get: operations["get_panel_api_taxonomies__taxonomy_id__advocates_get"];
+    /**
+     * Set Panel
+     * @description Replace a taxonomy's panel. An empty list clears it.
+     */
+    put: operations["set_panel_api_taxonomies__taxonomy_id__advocates_put"];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/proposals/{proposal_id}/opinions/runs": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Ask Advocates
+     * @description Ask advocates for their opinions on a proposal: starts an advocate_review run
+     *     in the background and returns it, pending (202). The taxonomy's panel is asked
+     *     unless advocate_ids names others; the proposal's pending operations unless seqs
+     *     names others. Follow the run at GET /api/pipelines/runs/{id}; its opinions
+     *     appear at GET /api/proposals/{proposal_id}/opinions as each advocate answers.
+     */
+    post: operations["ask_advocates_api_proposals__proposal_id__opinions_runs_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/proposals/{proposal_id}/opinions": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List Proposal Opinions
+     * @description The advocates' opinions on a proposal: those on the whole proposal, and those on
+     *     each operation by seq, oldest first. Each says whether it is stale (its operation
+     *     was amended or withdrawn, the proposal changed, or its advocate was edited since)
+     *     and why. Stale opinions are kept and shown, not dropped. With seq, only that
+     *     operation's.
+     */
+    get: operations["list_proposal_opinions_api_proposals__proposal_id__opinions_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -4909,6 +5037,98 @@ export interface components {
        * @description The passage: exactly the source's text at [start, end)
        */
       quote: string;
+    };
+    /**
+     * AdvocateCreateRequest
+     * @description A new advocate, at version 1.
+     */
+    AdvocateCreateRequest: {
+      /**
+       * Name
+       * @description Unique in the workspace, retired included
+       */
+      name: string;
+      /**
+       * Constituent
+       * @description Who it speaks for
+       */
+      constituent: string;
+      /**
+       * Perspective
+       * @description Markdown: what it cares about, what it would object to, how it weighs a change
+       */
+      perspective: string;
+      /**
+       * Configuration Ref
+       * @description The advocate_review configuration that runs it; the type's default when absent
+       */
+      configuration_ref?: string | null;
+    };
+    /**
+     * AdvocateListResponse
+     * @description Advocates by name.
+     */
+    AdvocateListResponse: {
+      /** Items */
+      items: components["schemas"]["AdvocateResponse"][];
+      /** Total */
+      total: number;
+    };
+    /**
+     * AdvocateResponse
+     * @description An advocate, with the version and digest of its persona.
+     */
+    AdvocateResponse: {
+      /** Id */
+      id: string;
+      /** Name */
+      name: string;
+      /** Constituent */
+      constituent: string;
+      /** Perspective */
+      perspective: string;
+      /** Configuration Ref */
+      configuration_ref?: string | null;
+      /**
+       * Version
+       * @description 1 when created, bumped by every edit to its persona
+       */
+      version: number;
+      /**
+       * Digest
+       * @description A digest of its persona; opinions record it
+       */
+      digest: string;
+      /** Retired */
+      retired: boolean;
+      /** Retired At */
+      retired_at?: string | null;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /**
+       * Updated At
+       * Format: date-time
+       */
+      updated_at: string;
+    };
+    /**
+     * AdvocateUpdateRequest
+     * @description An edit to an advocate's persona: only the fields sent change. Sending
+     *     configuration_ref as null goes back to the type's default configuration.
+     *     A change bumps the version; an edit that changes nothing stores nothing.
+     */
+    AdvocateUpdateRequest: {
+      /** Name */
+      name?: string | null;
+      /** Constituent */
+      constituent?: string | null;
+      /** Perspective */
+      perspective?: string | null;
+      /** Configuration Ref */
+      configuration_ref?: string | null;
     };
     /**
      * AlternativeRequest
@@ -5234,6 +5454,17 @@ export interface components {
       auto_apply: components["schemas"]["AutoApplyRuleSchema"][];
       /** Min Probability */
       min_probability: number;
+    };
+    /**
+     * AskAdvocatesRequest
+     * @description Whom to ask about which operations. With no advocate_ids the taxonomy's
+     *     panel is asked; with no seqs the proposal's pending operations.
+     */
+    AskAdvocatesRequest: {
+      /** Advocate Ids */
+      advocate_ids?: string[] | null;
+      /** Seqs */
+      seqs?: number[] | null;
     };
     /**
      * AttributeDefinitionCreateRequest
@@ -9740,6 +9971,18 @@ export interface components {
       | "mapping"
       | "mapping_rule";
     /**
+     * OperationOpinionsResponse
+     * @description The opinions on one operation, oldest first.
+     */
+    OperationOpinionsResponse: {
+      /** Operation Id */
+      operation_id: string;
+      /** Seq */
+      seq: number;
+      /** Opinions */
+      opinions: components["schemas"]["OpinionResponse"][];
+    };
+    /**
      * OperationStatus
      * @description Where an operation stands.
      * @enum {string}
@@ -9751,6 +9994,53 @@ export interface components {
      * @enum {string}
      */
     OperationType: "create" | "update" | "move" | "delete";
+    /**
+     * OpinionResponse
+     * @description One advocate's opinion, marked stale when what it was given on has changed.
+     */
+    OpinionResponse: {
+      /** Id */
+      id: string;
+      /** Advocate Id */
+      advocate_id: string;
+      /**
+       * Advocate Name
+       * @description The advocate's current name; null if it no longer exists
+       */
+      advocate_name?: string | null;
+      /**
+       * Advocate Version
+       * @description The version of the persona that gave it
+       */
+      advocate_version: number;
+      /** Advocate Digest */
+      advocate_digest: string;
+      /** Run Id */
+      run_id: string;
+      /** Operation Id */
+      operation_id?: string | null;
+      /** Seq */
+      seq?: number | null;
+      stance: components["schemas"]["Stance"];
+      /** Rationale */
+      rationale: string;
+      /** Cited Ids */
+      cited_ids: string[];
+      /** Suggested Change */
+      suggested_change?: string | null;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /** Stale */
+      stale: boolean;
+      /**
+       * Stale Reasons
+       * @description Why it no longer speaks to what is there
+       */
+      stale_reasons?: components["schemas"]["StaleReason"][];
+    };
     /**
      * PageContextSchema
      * @description The page the user is viewing when sending a message.
@@ -9867,6 +10157,27 @@ export interface components {
      * @enum {string}
      */
     PairState: "open" | "decided" | "partly_decided" | "failed";
+    /**
+     * PanelRequest
+     * @description A taxonomy's whole panel: an empty list clears it, an id given twice is seated once.
+     */
+    PanelRequest: {
+      /**
+       * Advocate Ids
+       * @description The whole panel; [] clears it
+       */
+      advocate_ids: string[];
+    };
+    /**
+     * PanelResponse
+     * @description The advocates on a taxonomy's panel, by name.
+     */
+    PanelResponse: {
+      /** Taxonomy Id */
+      taxonomy_id: string;
+      /** Advocates */
+      advocates: components["schemas"]["AdvocateResponse"][];
+    };
     /**
      * PathResultResponse
      * @description Response containing a single path between two nodes.
@@ -10712,6 +11023,31 @@ export interface components {
        * @description On a reversed_by link: how many operations the reversal has
        */
       operations_total?: number | null;
+    };
+    /**
+     * ProposalOpinionsResponse
+     * @description A proposal's opinions: on the whole proposal, and by operation (by seq).
+     */
+    ProposalOpinionsResponse: {
+      /** Proposal Id */
+      proposal_id: string;
+      /**
+       * Proposal
+       * @description Opinions on the whole proposal, oldest first
+       */
+      proposal?: components["schemas"]["OpinionResponse"][];
+      /**
+       * Operations
+       * @description The operations that have opinions, by seq
+       */
+      operations?: components["schemas"]["OperationOpinionsResponse"][];
+      /** Total */
+      total: number;
+      /**
+       * Stale
+       * @description How many of them are stale
+       */
+      stale: number;
     };
     /**
      * ProposalOriginResponse
@@ -12722,6 +13058,22 @@ export interface components {
        */
       is_default: boolean;
     };
+    /**
+     * StaleReason
+     * @description Why an opinion no longer speaks to what is there.
+     * @enum {string}
+     */
+    StaleReason:
+      | "operation_amended"
+      | "operation_withdrawn"
+      | "proposal_changed"
+      | "advocate_edited";
+    /**
+     * Stance
+     * @description What an advocate thinks of the change.
+     * @enum {string}
+     */
+    Stance: "support" | "oppose" | "concern" | "no_view";
     /**
      * StatsTrendsResponse
      * @description Response containing 7-day rolling daily creation counts per entity type.
@@ -19923,6 +20275,376 @@ export interface operations {
         };
       };
       /** @description No mapping with this id */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  list_advocates_api_advocates_get: {
+    parameters: {
+      query?: {
+        /** @description Include retired advocates */
+        include_retired?: boolean;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["AdvocateListResponse"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  create_advocate_api_advocates_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["AdvocateCreateRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["AdvocateResponse"];
+        };
+      };
+      /** @description Another advocate has the name */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_advocate_api_advocates__advocate_id__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        advocate_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["AdvocateResponse"];
+        };
+      };
+      /** @description No such advocate */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  retire_advocate_api_advocates__advocate_id__delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        advocate_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["AdvocateResponse"];
+        };
+      };
+      /** @description No such advocate */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  update_advocate_api_advocates__advocate_id__patch: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        advocate_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["AdvocateUpdateRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["AdvocateResponse"];
+        };
+      };
+      /** @description No such advocate */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Name taken, advocate retired, or edited meanwhile */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_panel_api_taxonomies__taxonomy_id__advocates_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        taxonomy_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PanelResponse"];
+        };
+      };
+      /** @description No such taxonomy */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  set_panel_api_taxonomies__taxonomy_id__advocates_put: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        taxonomy_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["PanelRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PanelResponse"];
+        };
+      };
+      /** @description No such taxonomy */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description An advocate is retired */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description An advocate doesn't exist */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  ask_advocates_api_proposals__proposal_id__opinions_runs_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        proposal_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: {
+      content: {
+        "application/json": components["schemas"]["AskAdvocatesRequest"] | null;
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      202: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PipelineRunResponse"];
+        };
+      };
+      /** @description No such proposal */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Nobody to ask: the panel is empty, or an advocate is unknown */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Background pipeline runs are not available */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  list_proposal_opinions_api_proposals__proposal_id__opinions_get: {
+    parameters: {
+      query?: {
+        /** @description Only the opinions on this operation */
+        seq?: number | null;
+      };
+      header?: never;
+      path: {
+        proposal_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ProposalOpinionsResponse"];
+        };
+      };
+      /** @description No such proposal, or no such operation */
       404: {
         headers: {
           [name: string]: unknown;

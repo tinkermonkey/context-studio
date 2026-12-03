@@ -31,12 +31,12 @@ from adapters.chat.tools import (
 from adapters.factories.orchestrator_factory import build_run_specific_data
 from adapters.pipelines.run_executor import BackgroundRunExecutor
 from domain.advocacy.entities import Advocate
-from domain.advocacy.exceptions import OperationNotInProposalError
+from domain.advocacy.exceptions import AdvocacyError, OperationNotInProposalError
 from domain.advocacy.opinions import AssessedOpinion, OpinionService, Stance
 from domain.advocacy.services import AdvocateService
 from domain.chat.value_objects import ToolOutcome
 from domain.ontology.exceptions import EntityNotFoundError
-from domain.pipelines.advocate_review.orchestrator import advocates_asked, operations_asked
+from domain.pipelines.advocate_review.orchestrator import operations_asked
 from domain.pipelines.entities import PipelineType
 from domain.pipelines.exceptions import PipelineInputError, PipelineSelectionError
 from domain.pipelines.requested_via import REQUESTED_VIA, RequestedVia
@@ -243,11 +243,11 @@ class AskAdvocatesTool(ToolBase):
             proposal = self._proposals.get(proposal_id)
         except ChangeProposalNotFoundError:
             return _not_found(proposal_id)
+        # The run checks these again; checked here so a mistake is told now
         try:
-            # The run checks these again; checked here so a mistake is told now
-            asked = advocates_asked(self._advocates, proposal, advocate_ids)
+            asked = self._advocates.advocates_to_ask(proposal.taxonomy_id, advocate_ids)
             operations = operations_asked(proposal, seqs)
-        except PipelineInputError as e:
+        except (AdvocacyError, EntityNotFoundError, PipelineInputError) as e:
             return error_outcome(str(e), "Advocates not asked")
         input_data: dict[str, Any] = {
             "proposal_id": proposal.id,
