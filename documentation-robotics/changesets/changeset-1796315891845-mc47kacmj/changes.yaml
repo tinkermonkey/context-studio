@@ -1,0 +1,152 @@
+- type: add
+  elementId: data-model.objectschema.rule-effect
+  layerName: data-model
+  after:
+    id: d0965786-c1a3-4a91-a1c6-e9a6fd1a4367
+    path: data-model.objectschema.rule-effect
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: RuleEffect
+    description: What a rule would match in its source taxonomy's data.
+    attributes:
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/mapping/effect.py
+          symbol: RuleEffect
+    metadata:
+      created_at: 2026-12-03T16:38:10.893Z
+      updated_at: 2026-12-03T16:38:10.893Z
+      version: 1
+  timestamp: 2026-12-03T16:38:11.860Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-0
+- type: add
+  elementId: application.applicationfunction.replacements-for
+  layerName: application
+  after:
+    id: e55d2125-eaf2-4a66-b177-085c6482ecdf
+    path: application.applicationfunction.replacements-for
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: replacements_for
+    description: "Replacement candidates for a pending class, predicate or relationship-type delete a mapping rule names: the successor it names, a class's parent, same-named entities on the proposal's taxonomy or created by the proposal; never one the proposal removes. A class candidate substitutes its same-identifier attributes too."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/rule_replacements.py
+          symbol: replacements_for
+    metadata:
+      created_at: 2026-12-03T16:38:23.956Z
+      updated_at: 2026-12-03T16:38:23.956Z
+      version: 1
+  timestamp: 2026-12-03T16:38:23.969Z
+  sequenceNumber: 1
+- type: add
+  elementId: application.applicationfunction.rule-effect
+  layerName: application
+  after:
+    id: dde352b3-02db-4957-91f7-a3dae611046b
+    path: application.applicationfunction.rule-effect
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: rule_effect
+    description: "What a rule's params match in its source taxonomy's data (rule_scope in domain/mapping/effect.py reads the scope): individuals of its classes through its guard, or relationships of its type or predicate; count and sample of 5; names_new when it names a $ref."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/rule_replacements.py
+          symbol: rule_effect
+    metadata:
+      created_at: 2026-12-03T16:38:23.956Z
+      updated_at: 2026-12-03T16:38:23.956Z
+      version: 1
+  timestamp: 2026-12-03T16:38:23.969Z
+  sequenceNumber: 2
+- type: add
+  elementId: testing.testcasesketch.test-a-merge-offers-the-successor-parent-and-same-named-class
+  layerName: testing
+  after:
+    id: d23d5a90-70cb-4e35-947b-5e4cabd6715c
+    path: testing.testcasesketch.test-a-merge-offers-the-successor-parent-and-same-named-class
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: test_a_merge_offers_the_successor_parent_and_same_named_class
+    description: A class delete naming a successor offers successor, parent and same-named retargets in order, each with its effect; also rename, split, no-successor, removed-candidate and guarded-count cases in the same file, and REST/MCP in test_mapping_check_routes.
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/tests/unit/domain/versioning/test_proposal_rule_replacements.py
+          symbol: test_a_merge_offers_the_successor_parent_and_same_named_class
+    metadata:
+      created_at: 2026-12-03T16:38:23.956Z
+      updated_at: 2026-12-03T16:38:23.956Z
+      version: 1
+  timestamp: 2026-12-03T16:38:23.969Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: application.applicationfunction.rule-effect::accesses::data-model.objectschema.rule-effect
+  layerName: application
+  after:
+    source: application.applicationfunction.rule-effect
+    target: data-model.objectschema.rule-effect
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-03T16:38:23.969Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: application.applicationfunction.rule-effect::realizes::application.applicationservice.proposal-service
+  layerName: application
+  after:
+    source: application.applicationfunction.rule-effect
+    target: application.applicationservice.proposal-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T16:38:23.969Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: application.applicationfunction.replacements-for::realizes::application.applicationservice.proposal-service
+  layerName: application
+  after:
+    source: application.applicationfunction.replacements-for
+    target: application.applicationservice.proposal-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T16:38:23.969Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: application.applicationfunction.replacements-for::depends-on::application.applicationfunction.mapping-rule-fix-suggestions
+  layerName: application
+  after:
+    source: application.applicationfunction.replacements-for
+    target: application.applicationfunction.mapping-rule-fix-suggestions
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T16:38:23.969Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: testing.testcasesketch.test-a-merge-offers-the-successor-parent-and-same-named-class::tests::application.applicationfunction.replacements-for
+  layerName: testing
+  after:
+    source: testing.testcasesketch.test-a-merge-offers-the-successor-parent-and-same-named-class
+    target: application.applicationfunction.replacements-for
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T16:38:23.969Z
+  sequenceNumber: 8

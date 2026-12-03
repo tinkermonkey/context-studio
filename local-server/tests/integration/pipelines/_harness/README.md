@@ -278,7 +278,10 @@ def quality_llm_provider(request, llm_provider_mode, cassette_path, llm_provider
 ```python
 @pytest.mark.real_llm        # Run against live LLM
 @pytest.mark.external_network # Allow network access (implied by real_llm)
+@pytest.mark.embedding_model  # Needs all-MiniLM-L12-v2 in the local Hugging Face cache
 ```
+
+`embedding_model` tests still run by default; they need the pinned model downloaded once, with network (`python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L12-v2')"`, as the pipeline quality workflow does). Offline without it, deselect them with `-m "not embedding_model"`. In `test_extraction_benchmark_replay.py` only the replays of the two-pass recordings need it: their prompts offer the classes the schema index finds with that model. The rest use the hash-based fake.
 
 ### Command-line Options
 

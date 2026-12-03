@@ -33,7 +33,7 @@ httpx
 # CA bundle the desktop entry point (desktop_entry.py) gives the reference proxy's urllib
 certifi
 # Caching, rate-limiting proxy for reference API calls (adapters/reference/proxy.py)
-reference-api-buddy==0.5.2
+reference-api-buddy==0.5.3
 python-dotenv
 boto3
 python-multipart

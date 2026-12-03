@@ -18659,6 +18659,25 @@
         "title": "MappingUsesResponse",
         "description": "Where mappings name some entities: the rules, by mapping and position."
       },
+      "MatchedEntityResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "MatchedEntityResponse",
+        "description": "One individual or relationship a rule matches."
+      },
       "McpConnectionResponse": {
         "properties": {
           "url": {
@@ -22671,6 +22690,41 @@
         "title": "ReviewAnnotationRequest",
         "description": "What a reviewer notes for gold beside a decision."
       },
+      "RuleEffectResponse": {
+        "properties": {
+          "matches": {
+            "type": "string",
+            "title": "Matches",
+            "description": "individuals or relationships"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count",
+            "description": "How many it matches today"
+          },
+          "sample": {
+            "items": {
+              "$ref": "#/components/schemas/MatchedEntityResponse"
+            },
+            "type": "array",
+            "title": "Sample",
+            "description": "Up to 5 of them, by name"
+          },
+          "names_new": {
+            "type": "boolean",
+            "title": "Names New",
+            "description": "It names an entity this proposal creates, which has no data yet: the count is what the rest of the rule matches today",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "matches",
+          "count"
+        ],
+        "title": "RuleEffectResponse",
+        "description": "What a rule would match in its source taxonomy's data once the fix is applied."
+      },
       "RuleKind": {
         "type": "string",
         "enum": [
@@ -24229,12 +24283,47 @@
           "kind": {
             "type": "string",
             "title": "Kind",
-            "description": "retarget_rule (name the successor the change gives), narrow_guard (stop testing the removed values), drop_parts (leave out the optional parts that name it), edit_settings (the mapping's settings), or delete_rule"
+            "description": "retarget_rule (name a replacement candidate, see basis), narrow_guard (stop testing the removed values), drop_parts (leave out the optional parts that name it), edit_settings (the mapping's settings), or delete_rule"
           },
           "summary": {
             "type": "string",
             "title": "Summary",
             "description": "The fix as a person reads it"
+          },
+          "basis": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Basis",
+            "description": "For a retarget (or a settings edit naming a replacement), where the candidate comes from: successor (the replacement the change names: a merge, rename or split), parent (the deleted class's parent), same_name (an entity of the same kind with the same identifier or title on the taxonomy, or created by this proposal). Each candidate is its own fix; none is picked for you"
+          },
+          "replacement_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replacement Id",
+            "description": "That candidate: an id, or \"$<ref>\" of a create in this proposal"
+          },
+          "effect": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RuleEffectResponse"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "For a rule update: what the rule would then match in its source taxonomy's data (individuals or relationships, a count and a sample)"
           },
           "taxonomy_id": {
             "type": "string",

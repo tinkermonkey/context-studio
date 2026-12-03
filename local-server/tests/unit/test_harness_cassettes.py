@@ -433,31 +433,24 @@ class TestRecordingLLMProvider:
     def test_flush_io_error_raises(self):
         """Flush raises IOError on write failure."""
         with tempfile.TemporaryDirectory() as tmpdir:
-            # Create a read-only file path
-            cassette_path = Path(tmpdir) / "readonly" / "test.json"
-            cassette_path.parent.mkdir(parents=True, exist_ok=True)
+            # The cassette's folder is a file, so the write fails for every
+            # user: a read-only folder doesn't stop root (CI containers).
+            blocker = Path(tmpdir) / "not_a_folder"
+            blocker.write_text("")
+            cassette_path = blocker / "test.json"
 
-            # Create the directory and make it read-only
-            import os
+            delegate = FakeLLMProvider()
+            recorder = RecordingLLMProvider(delegate, cassette_path)
+            recorder.complete(
+                system_prompt="sys",
+                user_prompt="user",
+                model="test",
+                temperature=0.5,
+                seed=42,
+            )
 
-            os.chmod(cassette_path.parent, 0o444)
-
-            try:
-                delegate = FakeLLMProvider()
-                recorder = RecordingLLMProvider(delegate, cassette_path)
-
-                recorder.complete(
-                    system_prompt="sys",
-                    user_prompt="user",
-                    model="test",
-                    temperature=0.5,
-                    seed=42,
-                )
-
-                with pytest.raises(IOError, match="Failed to write cassette"):
-                    recorder.flush()
-            finally:
-                os.chmod(cassette_path.parent, 0o755)
+            with pytest.raises(IOError, match="Failed to write cassette"):
+                recorder.flush()
 
 
 class TestForget:

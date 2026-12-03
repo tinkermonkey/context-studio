@@ -56,6 +56,7 @@ from uuid import uuid4
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from adapters.embedding.fake_embedding_service import FakeEmbeddingService
 from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
 from adapters.events.in_process import InProcessEventPublisher
 from adapters.persistence.sqlite.connection import create_local_db_engine, create_session_factory
@@ -66,7 +67,7 @@ from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.persistence.sqlite.schema_vector_index import SqliteSchemaVectorIndex
 from adapters.sources.readers import MarkdownReader
 from domain.extraction.services import ExtractionService
-from domain.ontology.ports import OntologyRepository
+from domain.ontology.ports import EmbeddingService, OntologyRepository
 from domain.ontology.services import OntologyService
 from domain.pipelines.entities import PipelineType
 from domain.pipelines.exceptions import (
@@ -317,13 +318,26 @@ class BenchmarkOntology:
 
 
 @cache
-def benchmark_ontology() -> BenchmarkOntology:
-    """Build the pinned DR ontology once per process (about a minute)."""
+def benchmark_ontology(embedding_model: str | None = EMBEDDING_MODEL) -> BenchmarkOntology:
+    """
+    Build the pinned DR ontology once per process (about a minute) for each
+    embedding model asked for.
+
+    The two-pass implementation offers the classes the schema index finds for a
+    chunk, so its prompts, and the recordings that answer them, depend on the
+    embedding model. `embedding_model=None` embeds with the hash-based fake
+    instead: no model and no network, for runs whose prompts don't depend on
+    which classes the index finds.
+    """
     engine = create_local_db_engine("sqlite:///:memory:")
     Base.metadata.create_all(engine)
     session_factory = create_session_factory(engine)
     repo = cast(OntologyRepository, SQLiteOntologyRepository(session_factory))
-    embedding = SentenceTransformerEmbedding(model_name=EMBEDDING_MODEL)
+    embedding: EmbeddingService = (
+        SentenceTransformerEmbedding(model_name=embedding_model)
+        if embedding_model
+        else FakeEmbeddingService()
+    )
     # schema_index=None while importing: index once afterwards, not per entity
     service = OntologyService(
         repository=repo,
@@ -480,9 +494,14 @@ class DocumentResult:
 
 
 async def replay_document(
-    document_id: str, target: BenchmarkTarget | None = None
+    document_id: str,
+    target: BenchmarkTarget | None = None,
+    ontology: BenchmarkOntology | None = None,
 ) -> DocumentResult:
-    """Replay one document from a target's cassette and score it."""
+    """
+    Replay one document from a target's cassette and score it, against the
+    ontology given (by default the one built with the pinned embedding model).
+    """
     target = target or resolve_target()
     path = cassette_path(document_id, target)
     if not path.exists():
@@ -493,7 +512,7 @@ async def replay_document(
     failure = ""
     try:
         individuals, relationships = await extract_document(
-            benchmark_ontology(), cast(LLMProvider, provider), document_id, target
+            ontology or benchmark_ontology(), cast(LLMProvider, provider), document_id, target
         )
     except PipelineExecutionError as exc:
         # A prompt with no recording fails its chunk, and the run with it when

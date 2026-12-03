@@ -16,15 +16,15 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 63    |
-| Intra-Layer Relationships | 53    |
-| Inter-Layer Relationships | 126   |
+| Elements                  | 68    |
+| Intra-Layer Relationships | 57    |
+| Inter-Layer Relationships | 133   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 126   |
+| Outbound Relationships    | 133   |
 
 **Cross-Layer References**:
 
-- **Downstream layers**: [API](./07-api-layer-report.md), [Application](./05-application-layer-report.md), [Business](./02-business-layer-report.md), [Data Model](./08-data-model-layer-report.md), [Data Store](./09-data-store-layer-report.md), [Motivation](./01-motivation-layer-report.md), [Navigation](./11-navigation-layer-report.md), [Product](./03-product-layer-report.md), [Security](./04-security-layer-report.md), [UX](./10-ux-layer-report.md)
+- **Downstream layers**: [API](./07-api-layer-report.md), [Application](./05-application-layer-report.md), [Business](./02-business-layer-report.md), [Data Model](./08-data-model-layer-report.md), [Data Store](./09-data-store-layer-report.md), [Motivation](./01-motivation-layer-report.md), [Navigation](./11-navigation-layer-report.md), [Product](./03-product-layer-report.md), [Security](./04-security-layer-report.md), [Technology](./06-technology-layer-report.md), [UX](./10-ux-layer-report.md)
 
 ## Intra-Layer Relationships
 
@@ -37,17 +37,22 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.coveragerequirement.domain-unit-test-coverage`                                            | `coveragerequirement` | 1             |
 | `testing.coveragerequirement.e2e-test-coverage`                                                    | `coveragerequirement` | 1             |
 | `testing.coveragerequirement.route-integration-test-coverage`                                      | `coveragerequirement` | 1             |
+| `testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache`                       | `environmentfactor`   | 1             |
 | `testing.inputspacepartition.entity-node-type-discriminator`                                       | `inputspacepartition` | 1             |
 | `testing.outcomecategory.entity-creation-success`                                                  | `outcomecategory`     | 1             |
 | `testing.outcomecategory.validation-error`                                                         | `outcomecategory`     | 1             |
+| `testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone`                         | `testcasesketch`      | 1             |
 | `testing.testcasesketch.a-second-open-reversal-is-refused`                                         | `testcasesketch`      | 1             |
 | `testing.testcasesketch.an-edited-end-names-an-element-by-its-ref`                                 | `testcasesketch`      | 0             |
+| `testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding`                     | `testcasesketch`      | 1             |
 | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `testcasesketch`      | 1             |
+| `testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette`                                | `testcasesketch`      | 1             |
 | `testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends`             | `testcasesketch`      | 0             |
 | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `testcasesketch`      | 1             |
 | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                                       | `testcasesketch`      | 1             |
 | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `testcasesketch`      | 1             |
 | `testing.testcasesketch.landed-proposal-offers-the-reversal`                                       | `testcasesketch`      | 1             |
+| `testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule`                | `testcasesketch`      | 0             |
 | `testing.testcasesketch.not-an-element-opens-the-reason-step`                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.partial-reversal-marks-the-original-reversed`                              | `testcasesketch`      | 1             |
 | `testing.testcasesketch.pre-review-verdicts-reach-the-proposal-visibly`                            | `testcasesketch`      | 1             |
@@ -61,7 +66,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`                            | `testcasesketch`      | 0             |
 | `testing.testcasesketch.url-sources-refuse-private-addresses`                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-the-network-mode-s` | `testcasesketch`      | 0             |
-| `testing.testcoveragemodel.context-studio-backend-test-coverage-model`                             | `testcoveragemodel`   | 22            |
+| `testing.testcoveragemodel.context-studio-backend-test-coverage-model`                             | `testcoveragemodel`   | 23            |
 | `testing.testcoveragemodel.context-studio-ux-test-coverage-model`                                  | `testcoveragemodel`   | 9             |
 | `testing.testcoveragetarget.adapter-integration-tests`                                             | `testcoveragetarget`  | 1             |
 | `testing.testcoveragetarget.adapter-unit-tests`                                                    | `testcoveragetarget`  | 1             |
@@ -79,8 +84,8 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcoveragetarget.ontology-crud`                                                         | `testcoveragetarget`  | 3             |
 | `testing.testcoveragetarget.pane-rails`                                                            | `testcoveragetarget`  | 2             |
 | `testing.testcoveragetarget.performance-test-suite`                                                | `testcoveragetarget`  | 1             |
-| `testing.testcoveragetarget.pipeline-integration-tests`                                            | `testcoveragetarget`  | 1             |
-| `testing.testcoveragetarget.playwright-e2e-tests`                                                  | `testcoveragetarget`  | 1             |
+| `testing.testcoveragetarget.pipeline-integration-tests`                                            | `testcoveragetarget`  | 2             |
+| `testing.testcoveragetarget.playwright-e2e-tests`                                                  | `testcoveragetarget`  | 2             |
 | `testing.testcoveragetarget.proposal-amend-withdraw-and-links`                                     | `testcoveragetarget`  | 0             |
 | `testing.testcoveragetarget.proposal-reversal`                                                     | `testcoveragetarget`  | 4             |
 | `testing.testcoveragetarget.proposal-search-and-short-id`                                          | `testcoveragetarget`  | 1             |
@@ -89,7 +94,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcoveragetarget.revert-preview`                                                        | `testcoveragetarget`  | 2             |
 | `testing.testcoveragetarget.route-integration-tests`                                               | `testcoveragetarget`  | 2             |
 | `testing.testcoveragetarget.source-integration-tests`                                              | `testcoveragetarget`  | 1             |
-| `testing.testcoveragetarget.ux-api-client-tests`                                                   | `testcoveragetarget`  | 1             |
+| `testing.testcoveragetarget.ux-api-client-tests`                                                   | `testcoveragetarget`  | 2             |
 | `testing.testcoveragetarget.ux-component-tests`                                                    | `testcoveragetarget`  | 3             |
 | `testing.testcoveragetarget.ux-route-tests`                                                        | `testcoveragetarget`  | 1             |
 | `testing.testcoveragetarget.versioning-integration-tests`                                          | `testcoveragetarget`  | 1             |
@@ -123,140 +128,148 @@ flowchart TB
   testing --> navigation
   testing --> product
   testing --> security
+  testing --> technology
   testing --> ux
   class testing current
 ```
 
 ## Inter-Layer Relationships Table
 
-| Relationship ID                                                      | Source Node                                                                                        | Dest Node                                                                    | Dest Layer    | Predicate   | Cardinality  | Strength |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------- | ----------- | ------------ | -------- |
-| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.a-second-open-reversal-is-refused`                                         | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`  | `motivation`  | `satisfies` | many-to-many | high     |
-| `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.a-second-open-reversal-is-refused`                                         | `api.operation.propose-reversal`                                             | `api`         | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.an-edited-end-names-an-element-by-its-ref`                                 | `api.operation.apply-proposal`                                               | `api`         | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks` | `motivation`  | `satisfies` | many-to-many | high     |
-| `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `ux.actioncomponent.bulk-select`                                             | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `ux.subview.review-elements-pane`                                            | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends`             | `ux.actioncomponent.reverse-relationship-button`                             | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends`             | `ux.subview.review-inspector`                                                | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `motivation.requirement.wide-side-by-side-diff`                              | `motivation`  | `satisfies` | many-to-many | high     |
-| `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `ux.view.wide-diff-overlay`                                                  | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                                       | `motivation.requirement.focus-by-folding-panes-to-rails`                     | `motivation`  | `satisfies` | many-to-many | high     |
-| `testing.testcasesketch.tests.ux.librarycomponent`                   | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                                       | `ux.librarycomponent.pane-rail`                                              | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `motivation.requirement.reason-codes-for-every-reject`                       | `motivation`  | `satisfies` | many-to-many | high     |
-| `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `api.operation.reject-proposal`                                              | `api`         | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.landed-proposal-offers-the-reversal`                                       | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`  | `motivation`  | `satisfies` | many-to-many | high     |
-| `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.landed-proposal-offers-the-reversal`                                       | `ux.actioncomponent.revert-control`                                          | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.not-an-element-opens-the-reason-step`                                      | `ux.actioncomponent.not-an-element-button`                                   | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.not-an-element-opens-the-reason-step`                                      | `ux.subview.review-inspector`                                                | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.partial-reversal-marks-the-original-reversed`                              | `motivation.requirement.reversal-is-decided-like-any-proposal`               | `motivation`  | `satisfies` | many-to-many | high     |
-| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.partial-reversal-marks-the-original-reversed`                              | `motivation.requirement.reversed-proposal-status`                            | `motivation`  | `satisfies` | many-to-many | high     |
-| `testing.testcasesketch.tests.application.applicationservice`        | `testing.testcasesketch.partial-reversal-marks-the-original-reversed`                              | `application.applicationservice.proposal-service`                            | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.pre-review-verdicts-reach-the-proposal-visibly`                            | `application.applicationfunction.individual-pre-review`                      | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                               | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`      | `motivation`  | `satisfies` | many-to-many | high     |
-| `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                               | `ux.actioncomponent.proposal-short-id`                                       | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                               | `ux.view.proposals-view`                                                     | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.reversal-restores-a-deleted-entity-with-its-id`                            | `motivation.requirement.reversal-restores-deleted-entities-with-their-ids`   | `motivation`  | `satisfies` | many-to-many | high     |
-| `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.reversal-restores-a-deleted-entity-with-its-id`                            | `application.applicationfunction.reversal-planning`                          | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.revert-preview-lists-a-later-edit`                                         | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`          | `motivation`  | `satisfies` | many-to-many | high     |
-| `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.revert-preview-lists-a-later-edit`                                         | `api.operation.preview-revert`                                               | `api`         | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.revert-preview-lists-a-later-edit`                                         | `application.applicationfunction.revert-preview`                             | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.navigation.route`                      | `testing.testcasesketch.review-route-redirects-to-proposal-detail`                                 | `navigation.route.proposal-review-route`                                     | `navigation`  | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.seeded-errors-are-built-and-scored-offline`                                | `motivation.requirement.pre-review-is-adopted-only-by-a-rule-set-in-advance` | `motivation`  | `satisfies` | many-to-many | high     |
-| `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.seeded-errors-are-built-and-scored-offline`                                | `application.applicationfunction.individual-pre-review`                      | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`      | `motivation`  | `satisfies` | many-to-many | high     |
-| `testing.testcasesketch.tests.navigation.route`                      | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `navigation.route.proposal-detail-route`                                     | `navigation`  | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `ux.subview.proposal-id-resolver`                                            | `ux`          | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits`                                | `application.applicationfunction.split-witness`                              | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationcomponent`      | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`                            | `application.applicationcomponent.proposal-chat-tools`                       | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`                            | `application.applicationfunction.mapping-rule-fix-suggestions`               | `application` | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`                            | `product.feature.suggested-mapping-rule-fixes`                               | `product`     | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.url-sources-refuse-private-addresses`                                      | `motivation.requirement.url-sources-refuse-private-network-addresses`        | `motivation`  | `satisfies` | many-to-many | high     |
-| `testing.testcasesketch.tests.security.countermeasure`               | `testing.testcasesketch.url-sources-refuse-private-addresses`                                      | `security.countermeasure.connect-time-address-check-for-url-sources`         | `security`    | `tests`     | many-to-many | medium   |
-| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-the-network-mode-s` | `motivation.requirement.dev-server-not-reachable-from-the-lan`               | `motivation`  | `satisfies` | many-to-many | high     |
-| `testing.testcasesketch.tests.security.countermeasure`               | `testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-the-network-mode-s` | `security.countermeasure.vite-dev-server-loopback-binding`                   | `security`    | `tests`     | many-to-many | medium   |
-| `testing.testcoveragemodel.covers.ux.uxapplication`                  | `testing.testcoveragemodel.context-studio-ux-test-coverage-model`                                  | `ux.uxapplication.context-studio-spa`                                        | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.adapter-integration-tests`                                             | `application.applicationcomponent.sqlite-change-proposal-repository`         | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.adapter-integration-tests`                                             | `application.applicationcomponent.sqlite-ontology-repository`                | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.adapter-integration-tests`                                             | `application.applicationcomponent.sqlite-pipeline-repository`                | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.adapter-unit-tests`                                                    | `application.applicationcomponent.spa-cy-nlp-processor`                      | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.admin-health`                                                          | `ux.view.settings-view`                                                      | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.anchored-text-edits`                                                   | `api.operation.amend-proposal`                                               | `api`         | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.anchored-text-edits`                                                   | `api.operation.apply-proposal`                                               | `api`         | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.anchored-text-edits`                                                   | `api.operation.create-proposal`                                              | `api`         | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.anchored-text-edits`                                                   | `ux.subview.review-inspector`                                                | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.chat-and-mcp-integration-tests`                                        | `application.applicationcomponent.mcp-server`                                | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.chat-and-mcp-integration-tests`                                        | `application.applicationservice.chat-service`                                | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.domain-unit-tests`                                                     | `application.applicationcomponent.claims-file-importer`                      | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.domain-unit-tests`                                                     | `application.applicationcomponent.sqlite-ontology-repository`                | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationfunction`  | `testing.testcoveragetarget.domain-unit-tests`                                                     | `application.applicationfunction.claim-ref-resolution`                       | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.domain-unit-tests`                                                     | `application.applicationservice.claim-triage-categories`                     | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.domain-unit-tests`                                                     | `application.applicationservice.ontology-service`                            | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.domain-unit-tests`                                                     | `application.applicationservice.proposal-service`                            | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.business.businessprocess`         | `testing.testcoveragetarget.domain-unit-tests`                                                     | `business.businessprocess.adjudicate-a-proposal`                             | `business`    | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.data-store.collection`            | `testing.testcoveragetarget.e2e-test-suite`                                                        | `data-store.collection.ontology-entities`                                    | `data-store`  | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.extraction-pipeline`                                                   | `ux.view.pipelines-view`                                                     | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.graph-analysis`                                                        | `ux.view.graph-view`                                                         | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.interchange-integration-tests`                                         | `application.applicationcomponent.claims-file-importer`                      | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.interchange-integration-tests`                                         | `application.applicationcomponent.skos-interchange-adapter`                  | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.interchange-integration-tests`                                         | `application.applicationcomponent.sqlite-interchange-repository`             | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.interchange-integration-tests`                                         | `application.applicationservice.bundle-import-service`                       | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.business.businessprocess`         | `testing.testcoveragetarget.interchange-integration-tests`                                         | `business.businessprocess.client-round-trip`                                 | `business`    | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.llm-pipeline-execution`                                                | `ux.view.pipeline-runs-view`                                                 | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.navigation.route`                 | `testing.testcoveragetarget.mapping-pages`                                                         | `navigation.route.mapping-detail-route`                                      | `navigation`  | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.mapping-pages`                                                         | `product.feature.mapping-pages`                                              | `product`     | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.mapping-rule-line`                                               | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.mapping-rules`                                                   | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.mapping-used-by`                                                 | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.operation-rule`                                                  | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.view.mapping-detail-view`                                                | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.navigation.route`                 | `testing.testcoveragetarget.one-review-page`                                                       | `navigation.route.proposal-review-route`                                     | `navigation`  | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.one-review-page`                                                       | `product.feature.proposal-review-page`                                       | `product`     | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.one-review-page`                                                       | `ux.subview.review-elements-pane`                                            | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.one-review-page`                                                       | `ux.subview.review-inspector`                                                | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.one-review-page`                                                       | `ux.view.proposal-detail-view`                                               | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.pane-rails`                                                            | `ux.librarycomponent.pane-rail`                                              | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.pane-rails`                                                            | `ux.view.proposal-detail-view`                                               | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.data-store.collection`            | `testing.testcoveragetarget.performance-test-suite`                                                | `data-store.collection.ontology-entities`                                    | `data-store`  | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.pipeline-integration-tests`                                            | `application.applicationservice.pipeline-selection-service`                  | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.pipeline-integration-tests`                                            | `application.applicationservice.source-extraction-service`                   | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.business.businessprocess`         | `testing.testcoveragetarget.pipeline-integration-tests`                                            | `business.businessprocess.extract-a-source-into-a-dataset`                   | `business`    | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.playwright-e2e-tests`                                                  | `ux.view.classes-view`                                                       | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.playwright-e2e-tests`                                                  | `ux.view.extraction-review-view`                                             | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.playwright-e2e-tests`                                                  | `ux.view.graph-view`                                                         | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.playwright-e2e-tests`                                                  | `ux.view.proposals-view`                                                     | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.proposal-amend-withdraw-and-links`                                     | `api.operation.amend-proposal`                                               | `api`         | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.proposal-amend-withdraw-and-links`                                     | `api.operation.withdraw-proposal`                                            | `api`         | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.proposal-reversal`                                                     | `api.operation.propose-reversal`                                             | `api`         | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.proposal-reversal`                                                     | `application.applicationservice.proposal-service`                            | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.data-store.collection`            | `testing.testcoveragetarget.proposal-reversal`                                                     | `data-store.collection.proposals-table`                                      | `data-store`  | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.proposal-reversal`                                                     | `product.feature.reversal-proposals`                                         | `product`     | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.proposal-search-and-short-id`                                          | `api.operation.list-proposals`                                               | `api`         | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.proposal-search-and-short-id`                                          | `application.applicationcomponent.sqlite-change-proposal-repository`         | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.reject-reason-codes`                                                   | `api.operation.reject-proposal`                                              | `api`         | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.data-model.objectschema`          | `testing.testcoveragetarget.reject-reason-codes`                                                   | `data-model.objectschema.proposal-decision-entity`                           | `data-model`  | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.revert-and-reversal-ui`                                                | `ux.view.propose-reversal-dialog`                                            | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.revert-and-reversal-ui`                                                | `ux.view.revert-proposal-dialog`                                             | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.revert-preview`                                                        | `api.operation.preview-revert`                                               | `api`         | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.revert-preview`                                                        | `application.applicationservice.revert-service`                              | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.route-integration-tests`                                               | `api.operation.get-claim-categories`                                         | `api`         | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.route-integration-tests`                                               | `application.applicationcomponent.sqlite-ontology-repository`                | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.business.businessprocess`         | `testing.testcoveragetarget.route-integration-tests`                                               | `business.businessprocess.adjudicate-a-proposal`                             | `business`    | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.source-integration-tests`                                              | `application.applicationservice.source-service`                              | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.business.businessprocess`         | `testing.testcoveragetarget.source-integration-tests`                                              | `business.businessprocess.extract-a-source-into-a-dataset`                   | `business`    | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.ux-component-tests`                                                    | `ux.librarycomponent.app-ui-primitives`                                      | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.ux-component-tests`                                                    | `ux.subview.proposal-id-resolver`                                            | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.ux-component-tests`                                                    | `ux.view.proposal-detail-view`                                               | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.ux-component-tests`                                                    | `ux.view.run-detail-drawer`                                                  | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.ux-route-tests`                                                        | `ux.view.dashboard-view`                                                     | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.ux-route-tests`                                                        | `ux.view.individuals-view`                                                   | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.versioning-integration-tests`                                          | `application.applicationcomponent.sqlite-change-repository`                  | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.versioning-integration-tests`                                          | `application.applicationservice.claim-service`                               | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.versioning-integration-tests`                                          | `application.applicationservice.proposal-service`                            | `application` | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.business.businessprocess`         | `testing.testcoveragetarget.versioning-integration-tests`                                          | `business.businessprocess.adjudicate-a-proposal`                             | `business`    | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.versioning-workflow`                                                   | `ux.view.datasets-view`                                                      | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.wide-diff-overlay`                                                     | `ux.librarycomponent.side-by-side-diff`                                      | `ux`          | `covers`    | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.wide-diff-overlay`                                                     | `ux.view.wide-diff-overlay`                                                  | `ux`          | `covers`    | many-to-many | medium   |
+| Relationship ID                                                      | Source Node                                                                                        | Dest Node                                                                    | Dest Layer    | Predicate    | Cardinality  | Strength |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------- | ------------ | ------------ | -------- |
+| `testing.environmentfactor.references.technology.systemsoftware`     | `testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache`                       | `technology.systemsoftware.sentence-transformers`                            | `technology`  | `references` | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone`                         | `ux.view.class-drawer`                                                       | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone`                         | `ux.view.property-drawer`                                                    | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.a-second-open-reversal-is-refused`                                         | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`  | `motivation`  | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.a-second-open-reversal-is-refused`                                         | `api.operation.propose-reversal`                                             | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.an-edited-end-names-an-element-by-its-ref`                                 | `api.operation.apply-proposal`                                               | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.business.businessservice`              | `testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding`                     | `business.businessservice.pipeline-benchmarking-service`                     | `business`    | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks` | `motivation`  | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `ux.actioncomponent.bulk-select`                                             | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `ux.subview.review-elements-pane`                                            | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette`                                | `ux.view.command-palette`                                                    | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends`             | `ux.actioncomponent.reverse-relationship-button`                             | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends`             | `ux.subview.review-inspector`                                                | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `motivation.requirement.wide-side-by-side-diff`                              | `motivation`  | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `ux.view.wide-diff-overlay`                                                  | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                                       | `motivation.requirement.focus-by-folding-panes-to-rails`                     | `motivation`  | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.tests.ux.librarycomponent`                   | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                                       | `ux.librarycomponent.pane-rail`                                              | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `motivation.requirement.reason-codes-for-every-reject`                       | `motivation`  | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `api.operation.reject-proposal`                                              | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.landed-proposal-offers-the-reversal`                                       | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`  | `motivation`  | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.landed-proposal-offers-the-reversal`                                       | `ux.actioncomponent.revert-control`                                          | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule`                | `application.applicationfunction.mapping-rule-replacement-candidates`        | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule`                | `product.feature.mapping-rule-replacement-suggestions`                       | `product`     | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.not-an-element-opens-the-reason-step`                                      | `ux.actioncomponent.not-an-element-button`                                   | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.not-an-element-opens-the-reason-step`                                      | `ux.subview.review-inspector`                                                | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.partial-reversal-marks-the-original-reversed`                              | `motivation.requirement.reversal-is-decided-like-any-proposal`               | `motivation`  | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.partial-reversal-marks-the-original-reversed`                              | `motivation.requirement.reversed-proposal-status`                            | `motivation`  | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.tests.application.applicationservice`        | `testing.testcasesketch.partial-reversal-marks-the-original-reversed`                              | `application.applicationservice.proposal-service`                            | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.pre-review-verdicts-reach-the-proposal-visibly`                            | `application.applicationfunction.individual-pre-review`                      | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                               | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`      | `motivation`  | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                               | `ux.actioncomponent.proposal-short-id`                                       | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                               | `ux.view.proposals-view`                                                     | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.reversal-restores-a-deleted-entity-with-its-id`                            | `motivation.requirement.reversal-restores-deleted-entities-with-their-ids`   | `motivation`  | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.reversal-restores-a-deleted-entity-with-its-id`                            | `application.applicationfunction.reversal-planning`                          | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.revert-preview-lists-a-later-edit`                                         | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`          | `motivation`  | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.revert-preview-lists-a-later-edit`                                         | `api.operation.preview-revert`                                               | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.revert-preview-lists-a-later-edit`                                         | `application.applicationfunction.revert-preview`                             | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.navigation.route`                      | `testing.testcasesketch.review-route-redirects-to-proposal-detail`                                 | `navigation.route.proposal-review-route`                                     | `navigation`  | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.seeded-errors-are-built-and-scored-offline`                                | `motivation.requirement.pre-review-is-adopted-only-by-a-rule-set-in-advance` | `motivation`  | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.seeded-errors-are-built-and-scored-offline`                                | `application.applicationfunction.individual-pre-review`                      | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`      | `motivation`  | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.tests.navigation.route`                      | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `navigation.route.proposal-detail-route`                                     | `navigation`  | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `ux.subview.proposal-id-resolver`                                            | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits`                                | `application.applicationfunction.split-witness`                              | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationcomponent`      | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`                            | `application.applicationcomponent.proposal-chat-tools`                       | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`                            | `application.applicationfunction.mapping-rule-fix-suggestions`               | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`                            | `product.feature.suggested-mapping-rule-fixes`                               | `product`     | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.url-sources-refuse-private-addresses`                                      | `motivation.requirement.url-sources-refuse-private-network-addresses`        | `motivation`  | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.tests.security.countermeasure`               | `testing.testcasesketch.url-sources-refuse-private-addresses`                                      | `security.countermeasure.connect-time-address-check-for-url-sources`         | `security`    | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-the-network-mode-s` | `motivation.requirement.dev-server-not-reachable-from-the-lan`               | `motivation`  | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.tests.security.countermeasure`               | `testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-the-network-mode-s` | `security.countermeasure.vite-dev-server-loopback-binding`                   | `security`    | `tests`      | many-to-many | medium   |
+| `testing.testcoveragemodel.covers.ux.uxapplication`                  | `testing.testcoveragemodel.context-studio-ux-test-coverage-model`                                  | `ux.uxapplication.context-studio-spa`                                        | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.adapter-integration-tests`                                             | `application.applicationcomponent.sqlite-change-proposal-repository`         | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.adapter-integration-tests`                                             | `application.applicationcomponent.sqlite-ontology-repository`                | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.adapter-integration-tests`                                             | `application.applicationcomponent.sqlite-pipeline-repository`                | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.adapter-unit-tests`                                                    | `application.applicationcomponent.spa-cy-nlp-processor`                      | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.admin-health`                                                          | `ux.view.settings-view`                                                      | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.anchored-text-edits`                                                   | `api.operation.amend-proposal`                                               | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.anchored-text-edits`                                                   | `api.operation.apply-proposal`                                               | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.anchored-text-edits`                                                   | `api.operation.create-proposal`                                              | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.anchored-text-edits`                                                   | `ux.subview.review-inspector`                                                | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.chat-and-mcp-integration-tests`                                        | `application.applicationcomponent.mcp-server`                                | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.chat-and-mcp-integration-tests`                                        | `application.applicationservice.chat-service`                                | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.domain-unit-tests`                                                     | `application.applicationcomponent.claims-file-importer`                      | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.domain-unit-tests`                                                     | `application.applicationcomponent.sqlite-ontology-repository`                | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationfunction`  | `testing.testcoveragetarget.domain-unit-tests`                                                     | `application.applicationfunction.claim-ref-resolution`                       | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.domain-unit-tests`                                                     | `application.applicationservice.claim-triage-categories`                     | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.domain-unit-tests`                                                     | `application.applicationservice.ontology-service`                            | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.domain-unit-tests`                                                     | `application.applicationservice.proposal-service`                            | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.business.businessprocess`         | `testing.testcoveragetarget.domain-unit-tests`                                                     | `business.businessprocess.adjudicate-a-proposal`                             | `business`    | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.data-store.collection`            | `testing.testcoveragetarget.e2e-test-suite`                                                        | `data-store.collection.ontology-entities`                                    | `data-store`  | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.extraction-pipeline`                                                   | `ux.view.pipelines-view`                                                     | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.graph-analysis`                                                        | `ux.view.graph-view`                                                         | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.interchange-integration-tests`                                         | `application.applicationcomponent.claims-file-importer`                      | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.interchange-integration-tests`                                         | `application.applicationcomponent.skos-interchange-adapter`                  | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.interchange-integration-tests`                                         | `application.applicationcomponent.sqlite-interchange-repository`             | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.interchange-integration-tests`                                         | `application.applicationservice.bundle-import-service`                       | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.business.businessprocess`         | `testing.testcoveragetarget.interchange-integration-tests`                                         | `business.businessprocess.client-round-trip`                                 | `business`    | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.llm-pipeline-execution`                                                | `ux.view.pipeline-runs-view`                                                 | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.navigation.route`                 | `testing.testcoveragetarget.mapping-pages`                                                         | `navigation.route.mapping-detail-route`                                      | `navigation`  | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.mapping-pages`                                                         | `product.feature.mapping-pages`                                              | `product`     | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.mapping-rule-line`                                               | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.mapping-rules`                                                   | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.mapping-used-by`                                                 | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.operation-rule`                                                  | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.view.mapping-detail-view`                                                | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.navigation.route`                 | `testing.testcoveragetarget.one-review-page`                                                       | `navigation.route.proposal-review-route`                                     | `navigation`  | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.one-review-page`                                                       | `product.feature.proposal-review-page`                                       | `product`     | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.one-review-page`                                                       | `ux.subview.review-elements-pane`                                            | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.one-review-page`                                                       | `ux.subview.review-inspector`                                                | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.one-review-page`                                                       | `ux.view.proposal-detail-view`                                               | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.pane-rails`                                                            | `ux.librarycomponent.pane-rail`                                              | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.pane-rails`                                                            | `ux.view.proposal-detail-view`                                               | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.data-store.collection`            | `testing.testcoveragetarget.performance-test-suite`                                                | `data-store.collection.ontology-entities`                                    | `data-store`  | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.pipeline-integration-tests`                                            | `application.applicationservice.pipeline-selection-service`                  | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.pipeline-integration-tests`                                            | `application.applicationservice.source-extraction-service`                   | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.business.businessprocess`         | `testing.testcoveragetarget.pipeline-integration-tests`                                            | `business.businessprocess.extract-a-source-into-a-dataset`                   | `business`    | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.playwright-e2e-tests`                                                  | `ux.view.classes-view`                                                       | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.playwright-e2e-tests`                                                  | `ux.view.extraction-review-view`                                             | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.playwright-e2e-tests`                                                  | `ux.view.graph-view`                                                         | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.playwright-e2e-tests`                                                  | `ux.view.proposals-view`                                                     | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.proposal-amend-withdraw-and-links`                                     | `api.operation.amend-proposal`                                               | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.proposal-amend-withdraw-and-links`                                     | `api.operation.withdraw-proposal`                                            | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.proposal-reversal`                                                     | `api.operation.propose-reversal`                                             | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.proposal-reversal`                                                     | `application.applicationservice.proposal-service`                            | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.data-store.collection`            | `testing.testcoveragetarget.proposal-reversal`                                                     | `data-store.collection.proposals-table`                                      | `data-store`  | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.proposal-reversal`                                                     | `product.feature.reversal-proposals`                                         | `product`     | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.proposal-search-and-short-id`                                          | `api.operation.list-proposals`                                               | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.proposal-search-and-short-id`                                          | `application.applicationcomponent.sqlite-change-proposal-repository`         | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.reject-reason-codes`                                                   | `api.operation.reject-proposal`                                              | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.data-model.objectschema`          | `testing.testcoveragetarget.reject-reason-codes`                                                   | `data-model.objectschema.proposal-decision-entity`                           | `data-model`  | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.revert-and-reversal-ui`                                                | `ux.view.propose-reversal-dialog`                                            | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.revert-and-reversal-ui`                                                | `ux.view.revert-proposal-dialog`                                             | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.revert-preview`                                                        | `api.operation.preview-revert`                                               | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.revert-preview`                                                        | `application.applicationservice.revert-service`                              | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.route-integration-tests`                                               | `api.operation.get-claim-categories`                                         | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.route-integration-tests`                                               | `application.applicationcomponent.sqlite-ontology-repository`                | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.business.businessprocess`         | `testing.testcoveragetarget.route-integration-tests`                                               | `business.businessprocess.adjudicate-a-proposal`                             | `business`    | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.source-integration-tests`                                              | `application.applicationservice.source-service`                              | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.business.businessprocess`         | `testing.testcoveragetarget.source-integration-tests`                                              | `business.businessprocess.extract-a-source-into-a-dataset`                   | `business`    | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.ux-component-tests`                                                    | `ux.librarycomponent.app-ui-primitives`                                      | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.ux-component-tests`                                                    | `ux.subview.proposal-id-resolver`                                            | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.ux-component-tests`                                                    | `ux.view.proposal-detail-view`                                               | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.ux-component-tests`                                                    | `ux.view.run-detail-drawer`                                                  | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.ux-route-tests`                                                        | `ux.view.dashboard-view`                                                     | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.ux-route-tests`                                                        | `ux.view.individuals-view`                                                   | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.versioning-integration-tests`                                          | `application.applicationcomponent.sqlite-change-repository`                  | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.versioning-integration-tests`                                          | `application.applicationservice.claim-service`                               | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.versioning-integration-tests`                                          | `application.applicationservice.proposal-service`                            | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.business.businessprocess`         | `testing.testcoveragetarget.versioning-integration-tests`                                          | `business.businessprocess.adjudicate-a-proposal`                             | `business`    | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.versioning-workflow`                                                   | `ux.view.datasets-view`                                                      | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.librarycomponent`              | `testing.testcoveragetarget.wide-diff-overlay`                                                     | `ux.librarycomponent.side-by-side-diff`                                      | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.wide-diff-overlay`                                                     | `ux.view.wide-diff-overlay`                                                  | `ux`          | `covers`     | many-to-many | medium   |
 
 ## Element Reference
 
@@ -369,6 +382,29 @@ Coverage requirement for FastAPI route integration tests: all CRUD endpoints mus
 | ----------- | ---------------------------------------------------- | ---------- | --------- |
 | intra-layer | `testing.testcoveragetarget.route-integration-tests` | `composes` | inbound   |
 
+### Pinned embedding model in the Hugging Face cache {#pinned-embedding-model-in-the-hugging-face-cache}
+
+**ID**: `testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache`
+
+**Type**: `environmentfactor`
+
+Tests marked embedding_model need the all-MiniLM-L12-v2 sentence-transformers model in the local Hugging Face cache, downloaded once with network; deselect them with -m 'not embedding_model'.
+
+#### Attributes
+
+| Name       | Value                                                                                                                               |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| factorType | dependency-version                                                                                                                  |
+| testImpact | Without it the two-pass benchmark replay tests fail with a message saying how to download it; every other replay test runs offline. |
+| value      | all-MiniLM-L12-v2 in the local Hugging Face cache                                                                                   |
+
+#### Relationships
+
+| Type        | Related Element                                                        | Predicate    | Direction |
+| ----------- | ---------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `technology.systemsoftware.sentence-transformers`                      | `references` | outbound  |
+| intra-layer | `testing.testcoveragemodel.context-studio-backend-test-coverage-model` | `composes`   | inbound   |
+
 ### Entity node_type Discriminator {#entity-node-type-discriminator}
 
 **ID**: `testing.inputspacepartition.entity-node-type-discriminator`
@@ -432,6 +468,29 @@ Expected outcome for invalid inputs: missing required fields, duplicate titles, 
 | ----------- | ------------------------------------------ | ---------- | --------- |
 | intra-layer | `testing.testcoveragetarget.ontology-crud` | `composes` | inbound   |
 
+### A delete leaves the deleted entity's queries alone {#a-delete-leaves-the-deleted-entity-s-queries-alone}
+
+**ID**: `testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone`
+
+**Type**: `testcasesketch`
+
+Regression (#1823): after a successful useDeleteProperty or useDeleteClass, the other property's edge attributes and the other class's attribute definitions are fetched again and the deleted one's are not, so a drawer still showing it logs no 404.
+
+#### Attributes
+
+| Name                 | Value     |
+| -------------------- | --------- |
+| implementationFormat | automated |
+| status               | automated |
+
+#### Relationships
+
+| Type        | Related Element                                  | Predicate  | Direction |
+| ----------- | ------------------------------------------------ | ---------- | --------- |
+| inter-layer | `ux.view.class-drawer`                           | `tests`    | outbound  |
+| inter-layer | `ux.view.property-drawer`                        | `tests`    | outbound  |
+| intra-layer | `testing.testcoveragetarget.ux-api-client-tests` | `composes` | inbound   |
+
 ### A Second Open Reversal Is Refused {#a-second-open-reversal-is-refused}
 
 **ID**: `testing.testcasesketch.a-second-open-reversal-is-refused`
@@ -476,6 +535,28 @@ A relationship create accepted with an end changed to another element of the pro
 | ----------- | ------------------------------ | --------- | --------- |
 | inter-layer | `api.operation.apply-proposal` | `tests`   | outbound  |
 
+### Benchmark replay runs offline with the fake embedding {#benchmark-replay-runs-offline-with-the-fake-embedding}
+
+**ID**: `testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding`
+
+**Type**: `testcasesketch`
+
+The benchmark ontology built with embedding_model=None embeds with the hash-based fake, so the replay tests whose prompts don't depend on the schema index (find-then-type, single call, stale cassette) run with no model and no network; only the two-pass recordings need the pinned model.
+
+#### Attributes
+
+| Name                 | Value     |
+| -------------------- | --------- |
+| implementationFormat | automated |
+| status               | automated |
+
+#### Relationships
+
+| Type        | Related Element                                          | Predicate  | Direction |
+| ----------- | -------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `business.businessservice.pipeline-benchmarking-service` | `tests`    | outbound  |
+| intra-layer | `testing.testcoveragetarget.pipeline-integration-tests`  | `composes` | inbound   |
+
 ### Bulk Is Hidden on Gold Checks {#bulk-is-hidden-on-gold-checks}
 
 **ID**: `testing.testcasesketch.bulk-is-hidden-on-gold-checks`
@@ -499,6 +580,28 @@ Select and the bulk bar render on an extraction proposal and are absent on a gol
 | inter-layer | `ux.actioncomponent.bulk-select`                                             | `tests`     | outbound  |
 | inter-layer | `ux.subview.review-elements-pane`                                            | `tests`     | outbound  |
 | intra-layer | `testing.testcoveragetarget.one-review-page`                                 | `composes`  | inbound   |
+
+### Ctrl+K opens and closes the command palette {#ctrl-k-opens-and-closes-the-command-palette}
+
+**ID**: `testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette`
+
+**Type**: `testcasesketch`
+
+E2E Test Case 12 and a useKeyboardShortcut unit test: a meta shortcut also fires on Ctrl, the modifier on Linux and Windows, so Ctrl+K opens the palette with its input focused and Ctrl+K again closes it.
+
+#### Attributes
+
+| Name                 | Value     |
+| -------------------- | --------- |
+| implementationFormat | automated |
+| status               | automated |
+
+#### Relationships
+
+| Type        | Related Element                                   | Predicate  | Direction |
+| ----------- | ------------------------------------------------- | ---------- | --------- |
+| inter-layer | `ux.view.command-palette`                         | `tests`    | outbound  |
+| intra-layer | `testing.testcoveragetarget.playwright-e2e-tests` | `composes` | inbound   |
 
 ### End Search Finds A Pending Element And Reverse Swaps The Ends {#end-search-finds-a-pending-element-and-reverse-swaps-the-ends}
 
@@ -613,6 +716,27 @@ On a landed proposal the Revert control reads 'Propose the reversal…'; confirm
 | inter-layer | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal` | `satisfies` | outbound  |
 | inter-layer | `ux.actioncomponent.revert-control`                                         | `tests`     | outbound  |
 | intra-layer | `testing.testcoveragetarget.revert-and-reversal-ui`                         | `composes`  | inbound   |
+
+### Merge rename and split surface a replacement for each rule {#merge-rename-and-split-surface-a-replacement-for-each-rule}
+
+**ID**: `testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule`
+
+**Type**: `testcasesketch`
+
+Domain: a class delete naming a successor, with a parent and a same-named class on the taxonomy, gives three retarget fixes with bases successor, parent and same_name, each with its effect (the individuals the rule would match); a delete naming nothing still offers parent and same_name; duplicate candidates are offered once. Route/MCP: the proposal read carries basis and effect on each fix.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                                       | Predicate | Direction |
+| ----------- | --------------------------------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationfunction.mapping-rule-replacement-candidates` | `tests`   | outbound  |
+| inter-layer | `product.feature.mapping-rule-replacement-suggestions`                | `tests`   | outbound  |
 
 ### Not An Element Opens The Reason Step {#not-an-element-opens-the-reason-step}
 
@@ -923,30 +1047,31 @@ ISP-based test coverage model for the Context Studio local-server backend, cover
 
 #### Relationships
 
-| Type        | Related Element                                              | Predicate  | Direction |
-| ----------- | ------------------------------------------------------------ | ---------- | --------- |
-| intra-layer | `testing.inputspacepartition.entity-node-type-discriminator` | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.adapter-integration-tests`       | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.adapter-unit-tests`              | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.admin-health`                    | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.chat-and-mcp-integration-tests`  | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.domain-unit-tests`               | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.e2e-test-suite`                  | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.extraction-pipeline`             | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.graph-analysis`                  | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.interchange-integration-tests`   | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.llm-pipeline-execution`          | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.ontology-crud`                   | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.performance-test-suite`          | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.pipeline-integration-tests`      | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.proposal-reversal`               | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.proposal-search-and-short-id`    | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.reject-reason-codes`             | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.revert-preview`                  | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.route-integration-tests`         | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.source-integration-tests`        | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.versioning-integration-tests`    | `composes` | outbound  |
-| intra-layer | `testing.testcoveragetarget.versioning-workflow`             | `composes` | outbound  |
+| Type        | Related Element                                                              | Predicate  | Direction |
+| ----------- | ---------------------------------------------------------------------------- | ---------- | --------- |
+| intra-layer | `testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache` | `composes` | outbound  |
+| intra-layer | `testing.inputspacepartition.entity-node-type-discriminator`                 | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.adapter-integration-tests`                       | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.adapter-unit-tests`                              | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.admin-health`                                    | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.chat-and-mcp-integration-tests`                  | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.domain-unit-tests`                               | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.e2e-test-suite`                                  | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.extraction-pipeline`                             | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.graph-analysis`                                  | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.interchange-integration-tests`                   | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.llm-pipeline-execution`                          | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.ontology-crud`                                   | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.performance-test-suite`                          | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.pipeline-integration-tests`                      | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.proposal-reversal`                               | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.proposal-search-and-short-id`                    | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.reject-reason-codes`                             | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.revert-preview`                                  | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.route-integration-tests`                         | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.source-integration-tests`                        | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.versioning-integration-tests`                    | `composes` | outbound  |
+| intra-layer | `testing.testcoveragetarget.versioning-workflow`                             | `composes` | outbound  |
 
 ### Context Studio UX Test Coverage Model {#context-studio-ux-test-coverage-model}
 
@@ -1387,12 +1512,13 @@ Integration suites for every pipeline type (extraction, grounding, refinement, r
 
 #### Relationships
 
-| Type        | Related Element                                                        | Predicate  | Direction |
-| ----------- | ---------------------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `application.applicationservice.pipeline-selection-service`            | `covers`   | outbound  |
-| inter-layer | `application.applicationservice.source-extraction-service`             | `covers`   | outbound  |
-| inter-layer | `business.businessprocess.extract-a-source-into-a-dataset`             | `covers`   | outbound  |
-| intra-layer | `testing.testcoveragemodel.context-studio-backend-test-coverage-model` | `composes` | inbound   |
+| Type        | Related Element                                                                | Predicate  | Direction |
+| ----------- | ------------------------------------------------------------------------------ | ---------- | --------- |
+| inter-layer | `application.applicationservice.pipeline-selection-service`                    | `covers`   | outbound  |
+| inter-layer | `application.applicationservice.source-extraction-service`                     | `covers`   | outbound  |
+| inter-layer | `business.businessprocess.extract-a-source-into-a-dataset`                     | `covers`   | outbound  |
+| intra-layer | `testing.testcoveragemodel.context-studio-backend-test-coverage-model`         | `composes` | inbound   |
+| intra-layer | `testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding` | `composes` | outbound  |
 
 ### Playwright E2E Tests {#playwright-e2e-tests}
 
@@ -1411,13 +1537,14 @@ Playwright end-to-end specs over the running stack: data, design, graph, ontolog
 
 #### Relationships
 
-| Type        | Related Element                                                   | Predicate  | Direction |
-| ----------- | ----------------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `ux.view.classes-view`                                            | `covers`   | outbound  |
-| inter-layer | `ux.view.extraction-review-view`                                  | `covers`   | outbound  |
-| inter-layer | `ux.view.graph-view`                                              | `covers`   | outbound  |
-| inter-layer | `ux.view.proposals-view`                                          | `covers`   | outbound  |
-| intra-layer | `testing.testcoveragemodel.context-studio-ux-test-coverage-model` | `composes` | inbound   |
+| Type        | Related Element                                                     | Predicate  | Direction |
+| ----------- | ------------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `ux.view.classes-view`                                              | `covers`   | outbound  |
+| inter-layer | `ux.view.extraction-review-view`                                    | `covers`   | outbound  |
+| inter-layer | `ux.view.graph-view`                                                | `covers`   | outbound  |
+| inter-layer | `ux.view.proposals-view`                                            | `covers`   | outbound  |
+| intra-layer | `testing.testcoveragemodel.context-studio-ux-test-coverage-model`   | `composes` | inbound   |
+| intra-layer | `testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette` | `composes` | outbound  |
 
 ### Proposal amend withdraw and links {#proposal-amend-withdraw-and-links}
 
@@ -1627,9 +1754,10 @@ Vitest (and MSW) suites for API services, TanStack Query hooks and mutation erro
 
 #### Relationships
 
-| Type        | Related Element                                                   | Predicate  | Direction |
-| ----------- | ----------------------------------------------------------------- | ---------- | --------- |
-| intra-layer | `testing.testcoveragemodel.context-studio-ux-test-coverage-model` | `composes` | inbound   |
+| Type        | Related Element                                                            | Predicate  | Direction |
+| ----------- | -------------------------------------------------------------------------- | ---------- | --------- |
+| intra-layer | `testing.testcoveragemodel.context-studio-ux-test-coverage-model`          | `composes` | inbound   |
+| intra-layer | `testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone` | `composes` | outbound  |
 
 ### UX Component Tests {#ux-component-tests}
 
@@ -1756,4 +1884,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-03T16:31:14.242Z | Model Version: 0.1.0
+Generated: 2026-12-03T17:28:10.006Z | Model Version: 0.1.0

@@ -18,9 +18,9 @@ REST APIs, operations, endpoints, and API integrations.
 | ------------------------- | ----- |
 | Elements                  | 502   |
 | Intra-Layer Relationships | 387   |
-| Inter-Layer Relationships | 599   |
-| Inbound Relationships     | 235   |
-| Outbound Relationships    | 364   |
+| Inter-Layer Relationships | 601   |
+| Inbound Relationships     | 236   |
+| Outbound Relationships    | 365   |
 
 **Cross-Layer References**:
 
@@ -746,6 +746,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice` | `api.operation.get-property-definition`                            | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-proposal-decisions`                             | `product.feature.proposal-queue-and-detail`                                             | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-proposal-decisions`                             | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.get-proposal`                                       | `product.feature.mapping-rule-replacement-suggestions`                                  | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-proposal`                                       | `product.feature.proposal-queue-and-detail`                                             | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-proposal`                                       | `product.feature.suggested-mapping-rule-fixes`                                          | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-proposal`                                       | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
@@ -957,6 +958,7 @@ flowchart TB
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.relationship-entity`                      | `api.response.relationship-response`                                                    | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.resolution-record`                        | `api.response.resolution-record-response`                                               | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.revert-preview-result`                    | `api.response.revert-preview-response`                                                  | `api`         | `maps-to`    | many-to-many | medium   |
+| `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.rule-effect`                              | `api.response.change-proposal-response`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.subgraph`                                 | `api.response.subgraph-data-response`                                                   | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.subgraph-result`                          | `api.response.subgraph-result-response`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.suggested-fix`                            | `api.response.change-proposal-response`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
@@ -3584,12 +3586,13 @@ A proposal; each pending or failed operation says whether it is stale.
 
 #### Relationships
 
-| Type        | Related Element                                   | Predicate    | Direction |
-| ----------- | ------------------------------------------------- | ------------ | --------- |
-| inter-layer | `product.feature.proposal-queue-and-detail`       | `exposes`    | outbound  |
-| inter-layer | `product.feature.suggested-mapping-rule-fixes`    | `exposes`    | outbound  |
-| inter-layer | `application.applicationservice.proposal-service` | `references` | outbound  |
-| intra-layer | `api.responses.get-proposal-responses`            | `composes`   | outbound  |
+| Type        | Related Element                                        | Predicate    | Direction |
+| ----------- | ------------------------------------------------------ | ------------ | --------- |
+| inter-layer | `product.feature.mapping-rule-replacement-suggestions` | `exposes`    | outbound  |
+| inter-layer | `product.feature.proposal-queue-and-detail`            | `exposes`    | outbound  |
+| inter-layer | `product.feature.suggested-mapping-rule-fixes`         | `exposes`    | outbound  |
+| inter-layer | `application.applicationservice.proposal-service`      | `references` | outbound  |
+| intra-layer | `api.responses.get-proposal-responses`                 | `composes`   | outbound  |
 
 ### Get Proposal Decisions {#get-proposal-decisions}
 
@@ -7131,6 +7134,7 @@ A change proposal with its operations in seq order, status (open, done, reverted
 
 | Type        | Related Element                                   | Predicate  | Direction |
 | ----------- | ------------------------------------------------- | ---------- | --------- |
+| inter-layer | `data-model.objectschema.rule-effect`             | `maps-to`  | inbound   |
 | inter-layer | `data-model.objectschema.suggested-fix`           | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-add-proposal-individual`       | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-all-change-proposals`          | `maps-to`  | inbound   |
@@ -11206,4 +11210,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-03T16:31:14.242Z | Model Version: 0.1.0
+Generated: 2026-12-03T17:28:10.006Z | Model Version: 0.1.0
