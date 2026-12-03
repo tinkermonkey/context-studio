@@ -1,0 +1,481 @@
+- type: add
+  elementId: motivation.requirement.bundle-renames-re-import-as-updates
+  layerName: motivation
+  after:
+    id: 4c0c9ef8-a938-4a28-b9e1-454030ed2914
+    path: motivation.requirement.bundle-renames-re-import-as-updates
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Bundle Renames Re-import as Updates
+    description: "#1893: a bundle v3 class, attribute (class or edge), relationship type or predicate may list its previous_identifiers; planning matches on the current identifier first, then on a previous one in the same scope, and plans an update that sets the new identifier (and a move for a class in another scheme) instead of a delete and a create, so the entity keeps its individuals, attributes, relationships and stored values. A previous identifier that matches more than one entity, or is another entry's current identifier, refuses the bundle. Context Studio stores no previous identifiers, so exports list none."
+    attributes:
+      requirementType: functional
+      priority: medium
+    metadata:
+      created_at: 2026-12-03T18:42:07.142Z
+      updated_at: 2026-12-03T18:42:07.142Z
+      version: 1
+    accepted_gaps:
+      - direction: incoming
+        predicate: satisfies
+        other_spec_node_id: application.applicationfunction
+        reason: Bundle planning, renames and revert are modelled as application services (bundle import, ontology, proposal, revert), all wired; no application function models them.
+        decided_by: agent
+        decided_at: 2026-12-03T18:42:42.029Z
+        changeset: changeset-1796323316808-kt0zb1eem
+  timestamp: 2026-12-03T18:42:42.033Z
+  sequenceNumber: 0
+- type: add
+  elementId: motivation.requirement.bundle-import-records-its-source-revision
+  layerName: motivation
+  after:
+    id: 98a75bdf-4484-40dd-9a67-efa0b716060b
+    path: motivation.requirement.bundle-import-records-its-source-revision
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Bundle Import Records Its Source Revision
+    description: "#1893: a bundle may name the source revision it was made from (top-level revision: repo, commit, version); the import proposal, dry runs included, records it as its source revision. Exports carry none."
+    attributes:
+      requirementType: functional
+      priority: medium
+    metadata:
+      created_at: 2026-12-03T18:42:07.142Z
+      updated_at: 2026-12-03T18:42:07.142Z
+      version: 1
+    accepted_gaps:
+      - direction: incoming
+        predicate: satisfies
+        other_spec_node_id: product.feature
+        reason: Bundle import has no product feature of its own (it is the client-interchange capability, wired); the export feature carries no revision.
+        decided_by: agent
+        decided_at: 2026-12-03T18:42:36.952Z
+        changeset: changeset-1796323316808-kt0zb1eem
+      - direction: incoming
+        predicate: satisfies
+        other_spec_node_id: application.applicationfunction
+        reason: Recording the revision is the bundle import and proposal services' job, both wired; no application function models it.
+        decided_by: agent
+        decided_at: 2026-12-03T18:42:42.346Z
+        changeset: changeset-1796323316808-kt0zb1eem
+  timestamp: 2026-12-03T18:42:42.348Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: motivation.requirement.bundle-renames-re-import-as-updates::realizes::motivation.goal.ontology-workbench-for-client-projects
+  layerName: motivation
+  after:
+    source: motivation.requirement.bundle-renames-re-import-as-updates
+    target: motivation.goal.ontology-workbench-for-client-projects
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-03T18:42:07.159Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: motivation.requirement.bundle-import-records-its-source-revision::realizes::motivation.goal.ontology-workbench-for-client-projects
+  layerName: motivation
+  after:
+    source: motivation.requirement.bundle-import-records-its-source-revision
+    target: motivation.goal.ontology-workbench-for-client-projects
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-03T18:42:07.159Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: application.applicationservice.bundle-import-service::satisfies::motivation.requirement.bundle-renames-re-import-as-updates
+  layerName: application
+  after:
+    source: application.applicationservice.bundle-import-service
+    target: motivation.requirement.bundle-renames-re-import-as-updates
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-03T18:42:07.159Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: application.applicationservice.bundle-import-service::satisfies::motivation.requirement.bundle-import-records-its-source-revision
+  layerName: application
+  after:
+    source: application.applicationservice.bundle-import-service
+    target: motivation.requirement.bundle-import-records-its-source-revision
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-03T18:42:07.159Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: application.applicationservice.bundle-export-service::satisfies::motivation.requirement.bundle-renames-re-import-as-updates
+  layerName: application
+  after:
+    source: application.applicationservice.bundle-export-service
+    target: motivation.requirement.bundle-renames-re-import-as-updates
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-03T18:42:07.159Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: application.applicationservice.ontology-service::satisfies::motivation.requirement.bundle-renames-re-import-as-updates
+  layerName: application
+  after:
+    source: application.applicationservice.ontology-service
+    target: motivation.requirement.bundle-renames-re-import-as-updates
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-03T18:42:07.159Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::satisfies::motivation.requirement.bundle-renames-re-import-as-updates
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: motivation.requirement.bundle-renames-re-import-as-updates
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-03T18:42:07.159Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::satisfies::motivation.requirement.bundle-import-records-its-source-revision
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: motivation.requirement.bundle-import-records-its-source-revision
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-03T18:42:07.159Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: application.applicationservice.revert-service::satisfies::motivation.requirement.bundle-renames-re-import-as-updates
+  layerName: application
+  after:
+    source: application.applicationservice.revert-service
+    target: motivation.requirement.bundle-renames-re-import-as-updates
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-03T18:42:07.159Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: api.operation.import-bundle::satisfies::motivation.requirement.bundle-renames-re-import-as-updates
+  layerName: api
+  after:
+    source: api.operation.import-bundle
+    target: motivation.requirement.bundle-renames-re-import-as-updates
+    predicate: satisfies
+    layer: api
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-03T18:42:07.159Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: api.operation.import-bundle::satisfies::motivation.requirement.bundle-import-records-its-source-revision
+  layerName: api
+  after:
+    source: api.operation.import-bundle
+    target: motivation.requirement.bundle-import-records-its-source-revision
+    predicate: satisfies
+    layer: api
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-03T18:42:07.159Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: business.businessservice.client-interchange-service::satisfies::motivation.requirement.bundle-renames-re-import-as-updates
+  layerName: business
+  after:
+    source: business.businessservice.client-interchange-service
+    target: motivation.requirement.bundle-renames-re-import-as-updates
+    predicate: satisfies
+    layer: business
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-03T18:42:07.159Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: business.businessservice.client-interchange-service::satisfies::motivation.requirement.bundle-import-records-its-source-revision
+  layerName: business
+  after:
+    source: business.businessservice.client-interchange-service
+    target: motivation.requirement.bundle-import-records-its-source-revision
+    predicate: satisfies
+    layer: business
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-03T18:42:07.159Z
+  sequenceNumber: 14
+- type: update
+  elementId: application.applicationservice.ontology-service
+  layerName: application
+  before:
+    id: c5c3c2a2-2ed9-41df-bda5-01ab2ca3edd4
+    path: application.applicationservice.ontology-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Ontology Service
+    description: Core domain service managing the full ontology lifecycle — create/read/update/delete for taxonomies, concept schemes, classes, individuals, property definitions and predicates (a predicate's inverse and OWL characteristics included); generates embeddings and publishes domain events
+    attributes: &a1
+      serviceType: synchronous
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/domain/ontology/services.py
+          symbol: OntologyService
+    metadata: &a3
+      created_at: 2026-05-07T22:15:02.981Z
+      updated_at: 2026-05-07T22:15:02.981Z
+      version: 1
+  after:
+    id: c5c3c2a2-2ed9-41df-bda5-01ab2ca3edd4
+    path: application.applicationservice.ontology-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Ontology Service
+    description: Core domain service managing the full ontology lifecycle — create/read/update/delete for taxonomies, concept schemes, classes, individuals, property definitions and predicates (a predicate's inverse and OWL characteristics included); a class's, attribute's or predicate's identifier changes by update with the same checks as a create (an attribute's stored values on individuals or relationships follow the rename); generates embeddings and publishes domain events
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-03T18:42:22.328Z
+  sequenceNumber: 15
+- type: update
+  elementId: application.applicationservice.proposal-service
+  layerName: application
+  before:
+    id: 862e690a-a83b-423f-a827-6de22368dd4d
+    path: application.applicationservice.proposal-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Proposal Service
+    description: "Change proposals: create, decide, apply, reject (always with a reason code), reopen, land and read operations; applies them under a run with approval rules. Predicate create and update operations take the inverse (validated, clearable) and the OWL characteristics. Proposes the reversal of a landed proposal (one open reversal at a time), applies its restore creates with the snapshot's ids, and marks the original reversed when the reversal lands, recording how many of its changes were reversed."
+    attributes: &a4
+      serviceType: synchronous
+    source_reference: &a5
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/proposal_service.py
+          symbol: ProposalService
+    metadata: &a6
+      created_at: 2026-11-19T14:52:22.372Z
+      updated_at: 2026-11-19T14:52:22.372Z
+      version: 1
+  after:
+    id: 862e690a-a83b-423f-a827-6de22368dd4d
+    path: application.applicationservice.proposal-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Proposal Service
+    description: "Change proposals: create, decide, apply, reject (always with a reason code), reopen, land and read operations; applies them under a run with approval rules. Predicate create and update operations take the inverse (validated, clearable) and the OWL characteristics. Update operations may set the identifier of a class, attribute, relationship type or predicate (a predicate rename is checked against the taxonomy's catalog). A proposal records the source revision it was proposed from. Proposes the reversal of a landed proposal (one open reversal at a time), applies its restore creates with the snapshot's ids, and marks the original reversed when the reversal lands, recording how many of its changes were reversed."
+    attributes: *a4
+    source_reference: *a5
+    metadata: *a6
+  timestamp: 2026-12-03T18:42:22.342Z
+  sequenceNumber: 16
+- type: update
+  elementId: application.applicationservice.revert-service
+  layerName: application
+  before:
+    id: f0238fe8-7946-40d6-b8d2-71ff8fa399d9
+    path: application.applicationservice.revert-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Revert Service
+    description: Reverts everything a run or proposal applied, from its change events; previews the later edits an in-place revert would overwrite (fields whose current value differs from the event's new_state).
+    attributes: &a7
+      serviceType: synchronous
+    source_reference: &a8
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/revert_service.py
+          symbol: RevertService
+    metadata: &a9
+      created_at: 2026-11-19T14:52:22.372Z
+      updated_at: 2026-11-19T14:52:22.372Z
+      version: 1
+  after:
+    id: f0238fe8-7946-40d6-b8d2-71ff8fa399d9
+    path: application.applicationservice.revert-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Revert Service
+    description: Reverts everything a run or proposal applied, from its change events (a rename gets its old identifier back, an attribute's stored values with it); previews the later edits an in-place revert would overwrite (fields whose current value differs from the event's new_state).
+    attributes: *a7
+    source_reference: *a8
+    metadata: *a9
+  timestamp: 2026-12-03T18:42:22.356Z
+  sequenceNumber: 17
+- type: update
+  elementId: application.applicationservice.bundle-import-service
+  layerName: application
+  before:
+    id: d2b3f921-1b9e-45f8-89ad-64aa6f72fd81
+    path: application.applicationservice.bundle-import-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Bundle Import Service
+    description: Plans a Context Studio bundle (v3, with its mappings; v0 to v2 still import) against the workspace and proposes it as one change proposal; a re-import proposes only what changed. A predicate entry's inverse and OWL characteristics are set only when the entry carries them. A dry run validates the whole import, a new taxonomy included, and writes nothing.
+    attributes: &a10
+      serviceType: synchronous
+    source_reference: &a11
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/bundle_import.py
+          symbol: BundleImportService
+    metadata: &a12
+      created_at: 2026-11-19T14:52:22.373Z
+      updated_at: 2026-11-19T14:52:22.373Z
+      version: 1
+  after:
+    id: d2b3f921-1b9e-45f8-89ad-64aa6f72fd81
+    path: application.applicationservice.bundle-import-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Bundle Import Service
+    description: Plans a Context Studio bundle (v3, with its mappings; v0 to v2 still import) against the workspace and proposes it as one change proposal; a re-import proposes only what changed. A predicate entry's inverse and OWL characteristics are set only when the entry carries them. A class, attribute, relationship type or predicate is matched on its identifier, then on its previous_identifiers, so a rename plans an update (and a move) rather than a delete and a create. The bundle's revision is recorded on the proposal. A dry run validates the whole import, a new taxonomy included, and writes nothing.
+    attributes: *a10
+    source_reference: *a11
+    metadata: *a12
+  timestamp: 2026-12-03T18:42:22.368Z
+  sequenceNumber: 18
+- type: update
+  elementId: application.applicationservice.bundle-export-service
+  layerName: application
+  before:
+    id: c63cd2f9-a502-4fb5-9624-cf05ba254dca
+    path: application.applicationservice.bundle-export-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Bundle Export Service
+    description: Exports one taxonomy as a Context Studio bundle (v3), with the mappings it owns; each predicate entry lists its inverse and its four OWL characteristics.
+    attributes: &a13
+      serviceType: synchronous
+    source_reference: &a14
+      provenance: extracted
+      locations:
+        - file: local-server/domain/interchange/bundle.py
+          symbol: BundleExporter
+    metadata: &a15
+      created_at: 2026-11-19T14:52:22.373Z
+      updated_at: 2026-11-19T14:52:22.373Z
+      version: 1
+  after:
+    id: c63cd2f9-a502-4fb5-9624-cf05ba254dca
+    path: application.applicationservice.bundle-export-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Bundle Export Service
+    description: Exports one taxonomy as a Context Studio bundle (v3), with the mappings it owns; each predicate entry lists its inverse and its four OWL characteristics. Exports list no previous identifiers and no revision.
+    attributes: *a13
+    source_reference: *a14
+    metadata: *a15
+  timestamp: 2026-12-03T18:42:22.380Z
+  sequenceNumber: 19
+- type: update
+  elementId: api.requestbody.bundle-document
+  layerName: api
+  before:
+    id: 2bd95fa7-9654-4673-94b1-6b60a9e3b53c
+    path: api.requestbody.bundle-document
+    spec_node_id: api.requestbody
+    type: requestbody
+    layer_id: api
+    name: Bundle Document
+    description: A context-studio-bundle JSON document (v3; v0 to v2 still import), taken as a free-form object.
+    attributes: &a16
+      required: true
+    metadata: &a17
+      created_at: 2026-11-19T15:45:33.526Z
+      updated_at: 2026-11-19T15:45:33.526Z
+      version: 1
+  after:
+    id: 2bd95fa7-9654-4673-94b1-6b60a9e3b53c
+    path: api.requestbody.bundle-document
+    spec_node_id: api.requestbody
+    type: requestbody
+    layer_id: api
+    name: Bundle Document
+    description: A context-studio-bundle JSON document (v3, whose entries may list previous_identifiers and whose top level may name its source revision; v0 to v2 still import), taken as a free-form object.
+    attributes: *a16
+    metadata: *a17
+  timestamp: 2026-12-03T18:42:22.396Z
+  sequenceNumber: 20
+- type: relationship-add
+  elementId: product.softwarecapability.client-interchange::satisfies::motivation.requirement.bundle-renames-re-import-as-updates
+  layerName: product
+  after:
+    source: product.softwarecapability.client-interchange
+    target: motivation.requirement.bundle-renames-re-import-as-updates
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-03T18:42:27.939Z
+  sequenceNumber: 21
+- type: relationship-add
+  elementId: product.softwarecapability.client-interchange::satisfies::motivation.requirement.bundle-import-records-its-source-revision
+  layerName: product
+  after:
+    source: product.softwarecapability.client-interchange
+    target: motivation.requirement.bundle-import-records-its-source-revision
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-03T18:42:27.939Z
+  sequenceNumber: 22
+- type: relationship-add
+  elementId: product.feature.export-bundle::satisfies::motivation.requirement.bundle-renames-re-import-as-updates
+  layerName: product
+  after:
+    source: product.feature.export-bundle
+    target: motivation.requirement.bundle-renames-re-import-as-updates
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-03T18:42:27.939Z
+  sequenceNumber: 23
+- type: relationship-add
+  elementId: data-store.collection.proposals-table::satisfies::motivation.requirement.bundle-import-records-its-source-revision
+  layerName: data-store
+  after:
+    source: data-store.collection.proposals-table
+    target: motivation.requirement.bundle-import-records-its-source-revision
+    predicate: satisfies
+    layer: data-store
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-03T18:42:33.991Z
+  sequenceNumber: 24
+- type: relationship-add
+  elementId: data-store.collection.attribute-definitions::satisfies::motivation.requirement.bundle-renames-re-import-as-updates
+  layerName: data-store
+  after:
+    source: data-store.collection.attribute-definitions
+    target: motivation.requirement.bundle-renames-re-import-as-updates
+    predicate: satisfies
+    layer: data-store
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-03T18:42:33.991Z
+  sequenceNumber: 25

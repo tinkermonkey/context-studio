@@ -561,8 +561,10 @@ class Predicate:
     "navigates-to"). Every relationship type of the taxonomy uses one.
 
     A taxonomy holds its own catalog, so two taxonomies may both have "part_of".
-    The identifier never changes: a rename is a delete with a replacement,
-    because clients (DR) embed the predicate in their relationship ids.
+    The identifier may change by update (a bundle's rename, #1893): relationship
+    types point at the predicate by id, so they keep it and read the new verb.
+    A client that embeds the verb in its own relationship ids (DR) renames
+    those itself.
 
     Attributes:
         id: Unique identifier (UUID as string)

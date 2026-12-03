@@ -1,0 +1,244 @@
+- type: add
+  elementId: ux.subview.mapping-apply-failure
+  layerName: ux
+  after:
+    id: 2602f83c-1a26-413c-b33b-57417e24873e
+    path: ux.subview.mapping-apply-failure
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Mapping Apply Failure
+    description: "MappingApplyFailure: the failure state of an operation whose apply failed with mapping_in_use, shared by the apply results table and the review inspector. Blocked: says mapping rules name what it removes and renders BlockedChangeFixes. Fixed in this proposal: names the fixing seqs and offers Retry with its fixes (the fixes and the change in one apply). Clear: says nothing names it any more and offers Retry."
+    metadata:
+      created_at: 2026-12-03T20:09:53.892Z
+      updated_at: 2026-12-03T20:09:53.892Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/review/MappingApplyFailure.tsx
+          symbol: MappingApplyFailure
+  timestamp: 2026-12-03T20:09:53.904Z
+  sequenceNumber: 0
+- type: relationship-add
+  elementId: ux.view.proposal-detail-view::composes::ux.subview.mapping-apply-failure
+  layerName: ux
+  after:
+    source: ux.view.proposal-detail-view
+    target: ux.subview.mapping-apply-failure
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T20:09:53.904Z
+  sequenceNumber: 1
+- type: add
+  elementId: product.feature.apply-failures-point-to-the-fix
+  layerName: product
+  after:
+    id: 5e6c4ace-6d54-448d-9843-10c8afa15603
+    path: product.feature.apply-failures-point-to-the-fix
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Apply Failures Point to the Fix
+    description: "An operation whose apply failed with mapping_in_use names the mapping rules that block it and offers the fix as actions, in the apply results table and in the review inspector: for a rule this proposal can fix, the actions of Fix Blocked Rules from Review (Point at, Remove rule, Edit rule); for a rule on another taxonomy, a link to that taxonomy and to the mapping. Once nothing names the entity (read whenever the proposal is read), the failure says so and offers Retry; when every rule is fixed by a staged operation, Retry with its fixes applies those fixes and the change together, a later-seq fix running just ahead of the change (#1869)."
+    attributes:
+      priority: high
+      status: delivered
+    metadata:
+      created_at: 2026-12-03T20:10:05.109Z
+      updated_at: 2026-12-03T20:10:05.109Z
+      version: 1
+  timestamp: 2026-12-03T20:25:25.657Z
+  sequenceNumber: 2
+- type: add
+  elementId: testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry
+  layerName: testing
+  after:
+    id: 37d5c6d6-8cdf-4522-b4f3-288fe2741373
+    path: testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Mapping apply failure offers its fix and retry
+    description: "Vitest: MappingApplyFailure shows the rule fixes while a rule still names the entity, Retry with its fixes (fix ids and the change) when staged operations fix every rule, and Retry once nothing names it; a rule of another taxonomy links to that taxonomy and the mapping."
+    attributes:
+      status: automated
+      implementationFormat: automated
+    metadata:
+      created_at: 2026-12-03T20:10:05.109Z
+      updated_at: 2026-12-03T20:10:05.109Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/review/__tests__/MappingApplyFailure.test.tsx
+          symbol: MappingApplyFailure
+  timestamp: 2026-12-03T20:25:23.740Z
+  sequenceNumber: 3
+- type: add
+  elementId: testing.testcasesketch.retry-a-mapping-in-use-failure-once-its-rule-is-fixed
+  layerName: testing
+  after:
+    id: 7058aad6-f3a7-42bd-a927-0c9f28c0471b
+    path: testing.testcasesketch.retry-a-mapping-in-use-failure-once-its-rule-is-fixed
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Retry a mapping in use failure once its rule is fixed
+    description: "pytest: a delete refused with mapping_in_use carries no mapping_in_use once the rule is fixed outside the proposal, and applying it again succeeds; a fix staged at a later seq applied together with the failed change runs first."
+    attributes:
+      status: automated
+      implementationFormat: automated
+    metadata:
+      created_at: 2026-12-03T20:10:05.109Z
+      updated_at: 2026-12-03T20:10:05.109Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/tests/integration/versioning/test_mapping_in_use.py
+          symbol: TestAFailedApplyPointsToItsFixAndClears
+  timestamp: 2026-12-03T20:25:23.761Z
+  sequenceNumber: 4
+- type: add
+  elementId: testing.testcasesketch.fix-a-failed-apply-from-the-results
+  layerName: testing
+  after:
+    id: b04462fb-1bed-429d-9a3b-153ac4703a64
+    path: testing.testcasesketch.fix-a-failed-apply-from-the-results
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Fix a failed apply from the results
+    description: "Playwright: apply a delete a mapping rule names, see it fail in the apply results with the rule and its fixes, remove the rule from there, retry with its fix, and see both applied."
+    attributes:
+      status: automated
+      implementationFormat: automated
+    metadata:
+      created_at: 2026-12-03T20:10:05.109Z
+      updated_at: 2026-12-03T20:10:05.109Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/e2e/tests/proposals/apply-failure-points-to-fix.spec.ts
+          symbol: An apply failure points to the fix
+  timestamp: 2026-12-03T20:25:23.750Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: product.feature.apply-failures-point-to-the-fix::scheduled-for::product.milestone.mapping-fixes-are-guided-not-just-blocked
+  layerName: product
+  after:
+    source: product.feature.apply-failures-point-to-the-fix
+    target: product.milestone.mapping-fixes-are-guided-not-just-blocked
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T20:10:05.127Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: product.feature.apply-failures-point-to-the-fix::realizes::product.softwarecapability.proposal-review-and-apply
+  layerName: product
+  after:
+    source: product.feature.apply-failures-point-to-the-fix
+    target: product.softwarecapability.proposal-review-and-apply
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T20:10:05.127Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: product.feature.apply-failures-point-to-the-fix::serves::product.persona.ontology-curator
+  layerName: product
+  after:
+    source: product.feature.apply-failures-point-to-the-fix
+    target: product.persona.ontology-curator
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T20:10:05.127Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: ux.view.proposal-detail-view::realizes::product.feature.apply-failures-point-to-the-fix
+  layerName: ux
+  after:
+    source: ux.view.proposal-detail-view
+    target: product.feature.apply-failures-point-to-the-fix
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T20:10:05.127Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: ux.subview.mapping-apply-failure::binds-to::ux.dataconfig.use-amend-change-proposal
+  layerName: ux
+  after:
+    source: ux.subview.mapping-apply-failure
+    target: ux.dataconfig.use-amend-change-proposal
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T20:10:05.127Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry::tests::ux.subview.mapping-apply-failure
+  layerName: testing
+  after:
+    source: testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry
+    target: ux.subview.mapping-apply-failure
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T20:10:05.127Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry::tests::product.feature.apply-failures-point-to-the-fix
+  layerName: testing
+  after:
+    source: testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry
+    target: product.feature.apply-failures-point-to-the-fix
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T20:10:05.127Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: testing.testcasesketch.retry-a-mapping-in-use-failure-once-its-rule-is-fixed::tests::product.feature.apply-failures-point-to-the-fix
+  layerName: testing
+  after:
+    source: testing.testcasesketch.retry-a-mapping-in-use-failure-once-its-rule-is-fixed
+    target: product.feature.apply-failures-point-to-the-fix
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T20:10:05.127Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: testing.testcasesketch.fix-a-failed-apply-from-the-results::tests::product.feature.apply-failures-point-to-the-fix
+  layerName: testing
+  after:
+    source: testing.testcasesketch.fix-a-failed-apply-from-the-results
+    target: product.feature.apply-failures-point-to-the-fix
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T20:10:05.127Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: api.operation.apply-proposal::exposes::product.feature.apply-failures-point-to-the-fix
+  layerName: api
+  after:
+    source: api.operation.apply-proposal
+    target: product.feature.apply-failures-point-to-the-fix
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T20:10:05.127Z
+  sequenceNumber: 15

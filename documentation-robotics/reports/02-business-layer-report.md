@@ -18,9 +18,9 @@ Business processes, functions, roles, and services.
 | ------------------------- | ----- |
 | Elements                  | 39    |
 | Intra-Layer Relationships | 62    |
-| Inter-Layer Relationships | 99    |
+| Inter-Layer Relationships | 101   |
 | Inbound Relationships     | 69    |
-| Outbound Relationships    | 30    |
+| Outbound Relationships    | 32    |
 
 **Cross-Layer References**:
 
@@ -153,6 +153,8 @@ flowchart TB
 | `business.businessservice.delivers.motivation.value`                 | `business.businessservice.agent-context-service`                               | `motivation.value.knowledge-reusability`                                                  | `motivation` | `delivers`   | many-to-many | medium   |
 | `business.businessservice.realizes.motivation.goal`                  | `business.businessservice.agent-context-service`                               | `motivation.goal.agents-ground-on-the-curated-model`                                      | `motivation` | `realizes`   | many-to-many | medium   |
 | `business.businessservice.realizes.motivation.outcome`               | `business.businessservice.client-interchange-service`                          | `motivation.outcome.client-changes-land-without-hand-edited-specs`                        | `motivation` | `realizes`   | many-to-many | medium   |
+| `business.businessservice.satisfies.motivation.requirement`          | `business.businessservice.client-interchange-service`                          | `motivation.requirement.bundle-import-records-its-source-revision`                        | `motivation` | `satisfies`  | many-to-many | medium   |
+| `business.businessservice.satisfies.motivation.requirement`          | `business.businessservice.client-interchange-service`                          | `motivation.requirement.bundle-renames-re-import-as-updates`                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `business.businessservice.satisfies.motivation.requirement`          | `business.businessservice.client-interchange-service`                          | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client` | `motivation` | `satisfies`  | many-to-many | medium   |
 | `business.businessservice.satisfies.motivation.requirement`          | `business.businessservice.client-interchange-service`                          | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `business.businessservice.realizes.motivation.goal`                  | `business.businessservice.pipeline-benchmarking-service`                       | `motivation.goal.every-decision-becomes-data`                                             | `motivation` | `realizes`   | many-to-many | medium   |
@@ -849,6 +851,8 @@ Import client plans and bundles as proposals, run drift checks against a client 
 | inter-layer | `application.applicationservice.import-run-service`                                       | `realizes`  | inbound   |
 | inter-layer | `application.applicationservice.sssom-export-service`                                     | `realizes`  | inbound   |
 | inter-layer | `motivation.outcome.client-changes-land-without-hand-edited-specs`                        | `realizes`  | outbound  |
+| inter-layer | `motivation.requirement.bundle-import-records-its-source-revision`                        | `satisfies` | outbound  |
+| inter-layer | `motivation.requirement.bundle-renames-re-import-as-updates`                              | `satisfies` | outbound  |
 | inter-layer | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client` | `satisfies` | outbound  |
 | inter-layer | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                 | `satisfies` | outbound  |
 | intra-layer | `business.businessprocess.client-round-trip`                                              | `realizes`  | inbound   |
@@ -1000,4 +1004,4 @@ The versioned context-studio-proposal JSON document (version 1): a taxonomy, its
 
 ---
 
-Generated: 2026-12-03T18:36:24.063Z | Model Version: 0.1.0
+Generated: 2026-12-03T21:11:12.527Z | Model Version: 0.1.0

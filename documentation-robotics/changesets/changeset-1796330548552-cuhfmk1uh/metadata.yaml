@@ -1,0 +1,19 @@
+id: changeset-1796330548552-cuhfmk1uh
+name: asbuilt-1779-advocate-review
+description: "As-built record of #1779 advocate review pipeline, verifying the advocates plan"
+created: 2026-12-03T20:42:28.565Z
+modified: 2026-12-03T20:43:40.164Z
+status: staged
+baseSnapshot: v2:sha256:5518088eabb3aa5e5096408bfc6b47925b75c724ca66cbb2038567b9ac08481b
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1795949632658-xdevgz58s
+scope:
+  since: origin/main
+  codeCommit: 02c5a7d0b4640ac65bafa04c0a398054c12d42df
+stats:
+  additions: 7
+  modifications: 0
+  deletions: 0
+lastSequence: 6

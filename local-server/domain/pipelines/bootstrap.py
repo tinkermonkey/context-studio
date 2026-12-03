@@ -6,6 +6,7 @@ The app and the scripts that run pipelines register through here, so they
 offer the same implementations, configurations and defaults.
 """
 
+from domain.pipelines.advocate_review.bootstrap import register_advocate_review
 from domain.pipelines.claim_triage.bootstrap import register_claim_triage
 from domain.pipelines.individual_extraction.bootstrap import register_individual_extraction
 from domain.pipelines.notes_to_claims.bootstrap import register_notes_to_claims
@@ -50,6 +51,7 @@ def register_pipelines(
         register_schema_relationship_reflection,
         register_claim_triage,
         register_notes_to_claims,
+        register_advocate_review,
     ):
         register(impl_registry=impl_registry, config_registry=config_registry)
     resolver = PipelineResolver(impl_registry, config_registry)

@@ -88,7 +88,7 @@ class TestCatalog:
         with pytest.raises(DuplicateEntityError):
             ontology.create_predicate(house["taxonomy"], "part_of")
 
-    def test_an_update_keeps_the_identifier(self, ontology, house):
+    def test_an_update_without_one_keeps_the_identifier(self, ontology, house):
         updated = ontology.update_predicate(house["part_of"], description="Contained in")
 
         assert (updated.identifier, updated.description) == ("part_of", "Contained in")
@@ -360,9 +360,7 @@ class TestPredicateProposals:
             proposals.propose(house["taxonomy"], "Dup", [draft], ProposalSource.MCP)
         assert excinfo.value.errors[0].code == code
 
-    def test_an_update_changes_wording_and_metadata_not_the_identifier(
-        self, proposals, ontology, house
-    ):
+    def test_an_update_changes_wording_and_metadata(self, proposals, ontology, house):
         refs = [{"source": "documentation_robotics", "identifier": "part_of", "metadata": {}}]
         draft = OperationDraft(
             1,
@@ -377,9 +375,76 @@ class TestPredicateProposals:
         predicate = ontology.get_predicate(house["part_of"])
         assert (predicate.identifier, predicate.description) == ("part_of", "Contained in")
         assert predicate.external_references[0].source == "documentation_robotics"
-        bad = OperationDraft(1, T.UPDATE, K.PREDICATE, house["part_of"], fields={"identifier": "x"})
-        with pytest.raises(ProposalValidationError):
-            proposals.propose(house["taxonomy"], "Rename", [bad], ProposalSource.MCP)
+
+    def test_an_update_renames_it_and_its_types_keep_it(self, proposals, ontology, house):
+        prop = ontology.create_property_definition(
+            "room_part_of_place",
+            "Room part of place",
+            canonical_predicate="part_of",
+            domain_class_id=house["room"],
+        )
+        drafts = [
+            OperationDraft(
+                1, T.UPDATE, K.PREDICATE, house["part_of"], fields={"identifier": "inside"}
+            ),
+            OperationDraft(
+                2,
+                T.CREATE,
+                K.PROPERTY,
+                fields={
+                    "identifier": "place_inside_place",
+                    "title": "Place inside place",
+                    "canonical_predicate": "inside",
+                    "domain_class_id": house["place"],
+                },
+            ),
+        ]
+        proposal = proposals.propose(house["taxonomy"], "Rename", drafts, ProposalSource.MCP)
+
+        applied = apply_all(proposals, proposal).operations
+
+        assert [o.status for o in applied] == [OperationStatus.APPLIED] * 2, applied
+        assert ontology.get_predicate(house["part_of"]).identifier == "inside"
+        kept = ontology.get_property_definition(prop.id)
+        assert (kept.predicate_id, kept.canonical_predicate) == (house["part_of"], "inside")
+        made = ontology.get_property_definition(applied[1].result_entity_id)
+        assert made.predicate_id == house["part_of"]
+
+    @pytest.mark.parametrize("identifier, code", [("Part Of", "invalid"), ("next_to", "duplicate")])
+    def test_a_rename_needs_a_new_valid_verb(self, proposals, ontology, house, identifier, code):
+        ontology.create_predicate(house["taxonomy"], "next_to")
+        draft = OperationDraft(
+            1, T.UPDATE, K.PREDICATE, house["part_of"], fields={"identifier": identifier}
+        )
+        with pytest.raises(ProposalValidationError) as excinfo:
+            proposals.propose(house["taxonomy"], "Rename", [draft], ProposalSource.MCP)
+        assert excinfo.value.errors[0].code == code
+
+    def test_a_renamed_verb_is_retired_for_later_operations(self, proposals, house):
+        drafts = [
+            OperationDraft(
+                1, T.UPDATE, K.PREDICATE, house["part_of"], fields={"identifier": "inside"}
+            ),
+            OperationDraft(
+                2,
+                T.CREATE,
+                K.PROPERTY,
+                fields={
+                    "identifier": "place_part_of_place",
+                    "title": "Place part of place",
+                    "canonical_predicate": "part_of",
+                    "domain_class_id": house["place"],
+                },
+            ),
+        ]
+        with pytest.raises(ProposalValidationError) as excinfo:
+            proposals.propose(house["taxonomy"], "Rename", drafts, ProposalSource.MCP)
+        assert [(e.seq, e.code) for e in excinfo.value.errors] == [(2, "unknown_predicate")]
+
+    def test_the_service_refuses_a_verb_the_catalog_has(self, ontology, house):
+        ontology.create_predicate(house["taxonomy"], "next_to")
+        with pytest.raises(DuplicateEntityError):
+            ontology.update_predicate(house["part_of"], identifier="next_to")
 
     def test_a_delete_in_use_needs_a_replacement(self, proposals, ontology, house):
         ontology.create_property_definition(

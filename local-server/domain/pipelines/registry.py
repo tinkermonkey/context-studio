@@ -302,6 +302,45 @@ class PipelineTypeRegistry:
                 "errors": "list[str] — notes that could not be split",
             },
         ),
+        PipelineType.ADVOCATE_REVIEW: PipelineTypeDefinition(
+            pipeline_type=PipelineType.ADVOCATE_REVIEW,
+            description=(
+                "Ask advocates (personas that each speak for one constituent of a taxonomy)"
+                " for their opinion on each operation of a change proposal, and record the"
+                " opinions. Opinions are advice: they change nothing"
+            ),
+            input_contract={
+                "proposal_id": "str (required) — the change proposal to give opinions on",
+                "advocate_ids": (
+                    "list[str] (optional) — the advocates to ask; the proposal's taxonomy's"
+                    " panel by default. Each advocate is one item of the run"
+                ),
+                "seqs": (
+                    "list[int] (optional) — the operations to ask about, by seq; the"
+                    " proposal's pending operations by default"
+                ),
+                "taxonomy_id": (
+                    "str (optional) — the proposal's taxonomy; refused when it names another"
+                ),
+            },
+            output_contract={
+                "advocates": (
+                    "list[dict] — per advocate: advocate_id, name, version,"
+                    " configuration_ref, model, status (answered or failed), opinions"
+                    " (how many were recorded), opinion_ids, stances {stance: count},"
+                    " tokens_in, tokens_out, duration_ms, warnings, failure_reason"
+                ),
+                "opinions": "int — opinions recorded, on operations and on the whole proposal",
+                "failed": (
+                    "list[dict] — advocates whose call failed ({advocate_id, name,"
+                    " failure_reason}); a failed advocate records no opinion"
+                ),
+                "dropped": (
+                    "int — answers left out with a warning: about an operation the advocate"
+                    " wasn't asked about, with an unknown stance or with no rationale"
+                ),
+            },
+        ),
     }
 
     @classmethod

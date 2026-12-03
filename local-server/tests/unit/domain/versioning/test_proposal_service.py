@@ -252,7 +252,7 @@ class TestPropose:
                 service,
                 graph,
                 draft(1, T.UPDATE, K.CLASS, "missing", title="X"),
-                draft(2, T.UPDATE, K.CLASS, graph["room"], identifier="room2"),
+                draft(2, T.UPDATE, K.CLASS, graph["room"], nickname="room2"),
                 draft(3, T.CREATE, K.CLASS, title="No scheme"),
                 draft(
                     4,

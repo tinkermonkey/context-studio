@@ -54,6 +54,7 @@ class PipelineType(str, Enum):
     SCHEMA_RELATIONSHIP_REFLECTION = "schema_relationship_reflection"
     CLAIM_TRIAGE = "claim_triage"
     NOTES_TO_CLAIMS = "notes_to_claims"
+    ADVOCATE_REVIEW = "advocate_review"
 
 
 @dataclass(frozen=True)
@@ -452,6 +453,18 @@ class NotesToClaimsRun(PipelineRun):
     """
 
     pipeline_type: PipelineType = field(default=PipelineType.NOTES_TO_CLAIMS, init=False)
+
+
+@dataclass(frozen=True)
+class AdvocateReviewRun(PipelineRun):
+    """
+    Domain entity for advocate review runs: advocates' opinions on a change
+    proposal's operations, recorded as opinions (no proposal, no change).
+
+    Per-type fields: (none)
+    """
+
+    pipeline_type: PipelineType = field(default=PipelineType.ADVOCATE_REVIEW, init=False)
 
 
 @dataclass(frozen=True)

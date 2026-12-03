@@ -420,7 +420,10 @@ class ClassCreateRequest(ClassDefinitionFields):
 
 
 class ClassUpdateRequest(ClassDefinitionFields):
-    """Request to update a class. Identifier is immutable post-create."""
+    """
+    Request to update a class. This route keeps the identifier; a proposal's
+    class update may change it (#1893).
+    """
 
     title: Optional[str] = Field(default=None, description="New title", min_length=1)
     description: Optional[str] = Field(default=None, description="New description")

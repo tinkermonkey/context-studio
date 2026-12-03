@@ -1,0 +1,448 @@
+"""
+Advocate review: a taxonomy's advocates give their opinion on a change proposal.
+
+The run builds one briefing on the operations asked about (briefing.py, no
+LLM), then asks each advocate for its opinions with one JSON call
+(advice.advise), side by side up to the configuration's concurrency. Each
+advocate is one item of the run, so progress reads as N of M advocates.
+
+Every opinion kept is recorded through OpinionService with the run's id and
+the advocate's version; the entities it cites are resolved to ids in the
+taxonomy, and a name that resolves to none is left out with a warning. An
+advocate whose call fails records nothing and is listed in the run's output
+with why; the run fails only when every advocate failed. An opinion that
+can't be saved is a warning on its advocate, whose other opinions and tokens
+stand. Opinions are stamped with the advocate's persona and the operations as
+the run briefed them, so an edit or an amendment made while it ran reads as
+stale. Opinions are advice:
+the run changes nothing in the proposal or the taxonomy, so it may run on a
+mirrored taxonomy's proposal too.
+
+An advocate that names a configuration (configuration_ref) is asked with that
+configuration's model, temperature and output limit; one that names none with
+the run's.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+import time
+from collections import Counter
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, replace
+from typing import Any, Optional, Protocol, cast
+
+from domain.advocacy.entities import Advocate
+from domain.advocacy.exceptions import AdvocacyError
+from domain.advocacy.opinions import OpinionService
+from domain.advocacy.services import AdvocateService
+from domain.ontology.evidence import ContextPolicy
+from domain.ontology.exceptions import EntityNotFoundError
+from domain.ontology.ports import OntologyRepository
+from domain.pipelines.entities import PipelineRunStatus
+from domain.pipelines.exceptions import PipelineExecutionError, PipelineInputError
+from domain.pipelines.orchestration.base import (
+    PipelineOrchestrator,
+    PipelineState,
+    implementation_settings,
+    llm_parameters,
+)
+from domain.pipelines.ports import LLMProvider, PipelineRunStatusWriter
+from domain.versioning.claim_refs import EntityRefResolver
+from domain.versioning.exceptions import ChangeProposalNotFoundError
+from domain.versioning.proposals import ChangeProposal, OperationStatus, ProposedOperation
+
+from .advice import Advice, advise
+from .briefing import Briefing, BriefingBuilder
+from .configurations.default import get_default_config
+
+_logger = logging.getLogger(__name__)
+
+ANSWERED = "answered"
+FAILED = "failed"
+
+# A configuration's run parameters (model, temperature, max_tokens), by its reference
+AdvocateParameters = Callable[[str], Mapping[str, Any]]
+# (taxonomy id, ids) -> the ids an opinion on the taxonomy may cite
+InTaxonomy = Callable[[str, set[str]], set[str]]
+
+
+class ProposalReader(Protocol):
+    """Reads a proposal (ProposalService)."""
+
+    def get(self, proposal_id: str) -> ChangeProposal:
+        """
+        Raises:
+            ChangeProposalNotFoundError: If there is no such proposal
+        """
+        ...
+
+
+@dataclass
+class AdvocateReviewState(PipelineState):
+    """State for an advocate review run (the input names the proposal)."""
+
+
+class AdvocateReviewOrchestrator(PipelineOrchestrator):
+    """Asks each advocate for its opinions on a proposal and records them."""
+
+    def __init__(
+        self,
+        llm_provider: LLMProvider,
+        ontology_repo: OntologyRepository,
+        proposal_service: ProposalReader,
+        advocate_service: AdvocateService,
+        opinion_service: OpinionService,
+        advocate_parameters: Optional[AdvocateParameters] = None,
+        in_taxonomy: Optional[InTaxonomy] = None,
+        predicate_catalog: Optional[Callable[[str], Any]] = None,
+        config: Optional[dict[str, Any]] = None,
+        run_id: Optional[str] = None,
+        status_writer: Optional[PipelineRunStatusWriter] = None,
+        sleep: Callable[[float], None] = time.sleep,
+    ) -> None:
+        """
+        Args:
+            llm_provider: The LLM the advocates are asked through
+            ontology_repo: The ontology the proposal changes
+            proposal_service: Reads the proposal
+            advocate_service: Reads the advocates and the taxonomy's panel
+            opinion_service: Records the opinions
+            advocate_parameters: An advocate's configuration_ref -> that
+                configuration's run parameters; without it, an advocate that
+                names a configuration fails
+            in_taxonomy: Which cited ids belong to the taxonomy; without it any
+                id an advocate names that exists is kept
+            predicate_catalog: Taxonomy id -> predicate catalog for the evidence packs
+            config: concurrency, max_operations and context_policy (see the
+                default configuration)
+            run_id, status_writer: Where the run's status and progress go
+            sleep: Waits before an advocate's call is retried
+        """
+        super().__init__(llm_provider, run_id, status_writer)
+        self._repo = ontology_repo
+        self._proposals = proposal_service
+        self._advocates = advocate_service
+        self._opinions = opinion_service
+        self._advocate_parameters = advocate_parameters
+        self._in_taxonomy = in_taxonomy
+        self._briefings = BriefingBuilder(ontology_repo, predicate_catalog)
+        # The model is the run's (llm_parameters), never a default here
+        self._config = {**implementation_settings(get_default_config()), **(config or {})}
+        self._sleep = sleep
+
+    async def execute(self, state: PipelineState) -> PipelineState:
+        self._write_running_status()
+        started = time.monotonic()
+        proposal = self._proposal(state.input_data)
+        operations = self._operations(proposal, state.input_data.get("seqs"))
+        advocates = self._advocates_asked(proposal, state.input_data.get("advocate_ids"))
+        run_llm = llm_parameters(state.input_data, self._config, 8000)
+        try:
+            policy = ContextPolicy(self._config.get("context_policy") or "summary")
+        except ValueError as exc:
+            raise PipelineInputError(f"Unknown context_policy: {exc}") from exc
+        try:
+            briefing = self._briefings.build(proposal, operations, policy)
+        except EntityNotFoundError as exc:
+            raise PipelineInputError(str(exc)) from exc
+        resolver = EntityRefResolver(self._repo, self._cites_filter(proposal.taxonomy_id))
+        gate = asyncio.Semaphore(max(1, int(self._config.get("concurrency") or 1)))
+        total = len(advocates)
+        done = 0
+        self._report_progress(0, total)
+
+        async def ask(advocate: Advocate) -> dict[str, Any]:
+            nonlocal done
+            try:
+                async with gate:
+                    return await self._ask(
+                        advocate, proposal, briefing, run_llm, resolver, state.run_id
+                    )
+            finally:
+                done += 1
+                self._report_progress(done, total)
+
+        outcomes = await asyncio.gather(*(ask(a) for a in advocates), return_exceptions=True)
+        reports: list[dict[str, Any]] = []
+        for advocate, outcome in zip(advocates, outcomes):
+            if isinstance(outcome, asyncio.CancelledError):
+                raise outcome
+            if isinstance(outcome, BaseException) and not isinstance(outcome, Exception):
+                raise outcome
+            if isinstance(outcome, BaseException):
+                # A failure before the call (a configuration that can't be
+                # resolved): the advocate failed and recorded nothing, the
+                # others stand
+                _logger.error(
+                    "Advocate %s failed on proposal %s", advocate.id, proposal.id, exc_info=outcome
+                )
+                outcome = _report(advocate, None, None, FAILED, str(outcome) or repr(outcome))
+            reports.append(outcome)
+        failed = [r for r in reports if r["status"] == FAILED]
+        llm_metadata = _llm_metadata(reports, run_llm["model"], started)
+        if not any(r["status"] == ANSWERED for r in reports):
+            first = failed[0]
+            raise PipelineExecutionError(
+                f"No advocate could give an opinion; {first['name']}: {first['failure_reason']}",
+                llm_metadata=llm_metadata,
+            )
+        warnings = [
+            {"stage": "advise", "advocate_id": r["advocate_id"], "warning": w}
+            for r in reports
+            for w in r["warnings"]
+        ]
+        result = {
+            "status": "completed_with_warnings" if failed or warnings else "completed",
+            "proposal_id": proposal.id,
+            "taxonomy_id": proposal.taxonomy_id,
+            "seqs": list(briefing.seqs),
+            "advocates": reports,
+            "opinions": sum(r["opinions"] for r in reports),
+            "dropped": sum(r["dropped"] for r in reports),
+            "failed": [
+                {k: r[k] for k in ("advocate_id", "name", "failure_reason")} for r in failed
+            ],
+            "tokens_in": llm_metadata["tokens_in"],
+            "tokens_out": llm_metadata["tokens_out"],
+            "wall_ms": llm_metadata["wall_ms"],
+        }
+        return replace(
+            cast(AdvocateReviewState, state),
+            current_status=PipelineRunStatus.COMPLETED,
+            result=result,
+            llm_metadata=llm_metadata,
+            parse_warnings=[*state.parse_warnings, *warnings],
+        )
+
+    async def _ask(
+        self,
+        advocate: Advocate,
+        proposal: ChangeProposal,
+        briefing: Briefing,
+        run_llm: Mapping[str, Any],
+        resolver: EntityRefResolver,
+        run_id: str,
+    ) -> dict[str, Any]:
+        """One advocate's call and the opinions it records: its report for the run."""
+        parameters = self._parameters(advocate, run_llm)
+        advice = await asyncio.to_thread(
+            advise,
+            cast(LLMProvider, self._llm_provider),
+            advocate,
+            briefing,
+            model=parameters["model"],
+            temperature=parameters["temperature"],
+            max_tokens=parameters["max_tokens"],
+            sleep=self._sleep,
+        )
+        if advice.failed:
+            return _report(advocate, advice, parameters, FAILED, advice.failure_reason)
+        opinion_ids: list[str] = []
+        stances: Counter[str] = Counter()
+        for item in advice.opinions:
+            on = "the whole proposal" if item.seq is None else f"operation {item.seq}"
+            try:
+                cited = [(ref, resolver.resolve(ref)) for ref in item.cites]
+                unresolved = [ref for ref, entity_id in cited if entity_id is None]
+                if unresolved:
+                    advice.warnings.append(
+                        f"Left out cited names that match nothing in the taxonomy:"
+                        f" {', '.join(unresolved)}"
+                    )
+                # Stamped with the persona and the operations as briefed, so
+                # an edit or an amendment made while the run went on reads as
+                # stale
+                opinion = self._opinions.record(
+                    briefing.proposal_id,
+                    advocate.id,
+                    run_id,
+                    item.stance,
+                    item.rationale,
+                    seq=item.seq,
+                    cited_ids=[entity_id for _, entity_id in cited if entity_id],
+                    suggested_change=item.suggested_change,
+                    advocate_as_asked=advocate,
+                    proposal_as_asked=proposal,
+                )
+            except (AdvocacyError, ChangeProposalNotFoundError, ValueError) as exc:
+                # The proposal or the operation changed under the run
+                advice.warnings.append(f"Could not record the opinion on {on}: {exc}")
+                continue
+            except Exception:
+                # The answer was paid for and some opinions may be recorded:
+                # keep them and the tokens, and say which one was lost
+                _logger.exception(
+                    "Could not record advocate %s's opinion on %s of proposal %s",
+                    advocate.id,
+                    on,
+                    briefing.proposal_id,
+                )
+                advice.warnings.append(
+                    f"Could not record the opinion on {on}: saving it failed (see the server log)"
+                )
+                continue
+            opinion_ids.append(opinion.id)
+            stances[opinion.stance.value] += 1
+        report = _report(advocate, advice, parameters, ANSWERED, None)
+        report["opinion_ids"] = opinion_ids
+        report["opinions"] = len(opinion_ids)
+        report["stances"] = dict(stances)
+        _logger.info(
+            "Advocate %s (%s v%d) on proposal %s: %d opinions, %d dropped, model %s,"
+            " %d+%d tokens, %d ms",
+            advocate.id,
+            advocate.name,
+            advocate.version,
+            briefing.proposal_id,
+            len(opinion_ids),
+            advice.dropped,
+            report["model"],
+            report["tokens_in"],
+            report["tokens_out"],
+            report["duration_ms"],
+        )
+        return report
+
+    def _parameters(self, advocate: Advocate, run_llm: Mapping[str, Any]) -> dict[str, Any]:
+        """The model, temperature and output limit the advocate is asked with."""
+        if not advocate.configuration_ref:
+            return dict(run_llm)
+        if self._advocate_parameters is None:
+            raise PipelineExecutionError(
+                f"{advocate.name} names the configuration {advocate.configuration_ref!r},"
+                " and this run can't look configurations up"
+            )
+        named = self._advocate_parameters(advocate.configuration_ref)
+        return llm_parameters(named, None, run_llm.get("max_tokens"))
+
+    def _cites_filter(self, taxonomy_id: str) -> Callable[[set[str]], set[str]]:
+        if self._in_taxonomy is None:
+            return lambda ids: ids
+        in_taxonomy = self._in_taxonomy
+        return lambda ids: in_taxonomy(taxonomy_id, ids)
+
+    # ----------------------------------------------------------------- input
+
+    def _proposal(self, input_data: Mapping[str, Any]) -> ChangeProposal:
+        proposal_id = input_data.get("proposal_id")
+        if not isinstance(proposal_id, str) or not proposal_id:
+            raise PipelineInputError("proposal_id is required")
+        try:
+            proposal = self._proposals.get(proposal_id)
+        except ChangeProposalNotFoundError as exc:
+            raise PipelineInputError(f"No proposal {proposal_id}") from exc
+        taxonomy_id = input_data.get("taxonomy_id")
+        if taxonomy_id and taxonomy_id != proposal.taxonomy_id:
+            raise PipelineInputError(f"Proposal {proposal_id} is about another taxonomy")
+        return proposal
+
+    def _operations(self, proposal: ChangeProposal, seqs: Any) -> list[ProposedOperation]:
+        """The operations asked about: those named by seq, or the pending ones."""
+        if seqs is None:
+            operations = [o for o in proposal.operations if o.status is OperationStatus.PENDING]
+            if not operations:
+                raise PipelineInputError(
+                    f"Proposal {proposal.id} has no pending operation; name seqs to ask"
+                    " about decided ones"
+                )
+        else:
+            if not isinstance(seqs, list) or not seqs or not all(_is_int(s) for s in seqs):
+                raise PipelineInputError("seqs must be a list of operation numbers")
+            by_seq = {o.seq: o for o in proposal.operations}
+            unknown = [s for s in seqs if s not in by_seq]
+            if unknown:
+                raise PipelineInputError(
+                    f"Proposal {proposal.id} has no operation {', '.join(map(str, unknown))}"
+                )
+            withdrawn = [s for s in seqs if by_seq[s].status is OperationStatus.WITHDRAWN]
+            if withdrawn:
+                raise PipelineInputError(
+                    f"Operation {', '.join(map(str, withdrawn))} was withdrawn by its proposer"
+                )
+            operations = [by_seq[s] for s in dict.fromkeys(seqs)]
+        limit = int(self._config.get("max_operations") or 0)
+        if limit and len(operations) > limit:
+            raise PipelineInputError(
+                f"{len(operations)} operations are more than one briefing covers ({limit});"
+                " name the seqs to ask about"
+            )
+        return operations
+
+    def _advocates_asked(self, proposal: ChangeProposal, advocate_ids: Any) -> list[Advocate]:
+        """The advocates named, or the taxonomy's panel."""
+        if advocate_ids is None:
+            try:
+                panel = self._advocates.get_panel(proposal.taxonomy_id)
+            except EntityNotFoundError as exc:
+                raise PipelineInputError(str(exc)) from exc
+            if not panel:
+                raise PipelineInputError(
+                    "The taxonomy's panel has no advocates; seat some, or name advocate_ids"
+                )
+            return panel
+        if (
+            not isinstance(advocate_ids, list)
+            or not advocate_ids
+            or not all(isinstance(a, str) and a for a in advocate_ids)
+        ):
+            raise PipelineInputError("advocate_ids must be a list of advocate ids")
+        advocates = []
+        for advocate_id in dict.fromkeys(advocate_ids):
+            advocate = self._advocates.get(advocate_id)
+            if advocate is None:
+                raise PipelineInputError(f"No advocate {advocate_id}")
+            if advocate.retired:
+                raise PipelineInputError(f"Advocate {advocate.name} is retired")
+            advocates.append(advocate)
+        return advocates
+
+
+def _is_int(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _report(
+    advocate: Advocate,
+    advice: Optional[Advice],
+    parameters: Optional[Mapping[str, Any]],
+    status: str,
+    failure_reason: Optional[str],
+) -> dict[str, Any]:
+    """What the run's output says about one advocate."""
+    metadata = advice.metadata if advice else {}
+    return {
+        "advocate_id": advocate.id,
+        "name": advocate.name,
+        "version": advocate.version,
+        "configuration_ref": advocate.configuration_ref,
+        "model": metadata.get("model") or (parameters or {}).get("model"),
+        "status": status,
+        "opinions": 0,
+        "opinion_ids": [],
+        "stances": {},
+        "dropped": advice.dropped if advice else 0,
+        "warnings": list(advice.warnings) if advice else [],
+        "tokens_in": metadata.get("tokens_in", 0),
+        "tokens_out": metadata.get("tokens_out", 0),
+        "duration_ms": metadata.get("duration_ms", 0),
+        "failure_reason": failure_reason,
+    }
+
+
+def _llm_metadata(reports: list[dict[str, Any]], model: str, started: float) -> dict[str, Any]:
+    """Model, tokens and latency of the run, in all and per advocate."""
+    return {
+        "model": model,
+        "requests": len(reports),
+        "failed_requests": sum(1 for r in reports if r["status"] == FAILED),
+        "tokens_in": sum(r["tokens_in"] for r in reports),
+        "tokens_out": sum(r["tokens_out"] for r in reports),
+        "latency_ms_total": sum(r["duration_ms"] for r in reports),
+        "wall_ms": round((time.monotonic() - started) * 1000, 1),
+        "advocates": [
+            {k: r[k] for k in ("advocate_id", "model", "tokens_in", "tokens_out", "duration_ms")}
+            for r in reports
+        ],
+    }
