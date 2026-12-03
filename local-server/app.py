@@ -986,7 +986,7 @@ async def lifespan(app: FastAPI):
                         WithdrawProposalTool(proposal_service, ProposalSource.MCP),
                         DrSpecDriftTool(app.state.drift_import_service),
                         *build_interchange_tools(
-                            proposal_service, ontology_repo, ProposalSource.MCP
+                            proposal_service, ontology_repo, ProposalSource.MCP, mapping_repo
                         ),
                         *run_tools_for(RequestedVia.MCP),
                         *build_source_tools(

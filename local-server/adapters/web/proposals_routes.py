@@ -1,7 +1,8 @@
 """
 FastAPI routes for change proposals: list, get, propose, apply, reject, revert,
-the decisions export for DR reflection plans, and each taxonomy's gold (every
-recorded decision).
+the decisions export for DR reflection plans, the proposal document both ways
+(`context-studio-proposal`, see `domain.versioning.proposal_document`), and each
+taxonomy's gold (every recorded decision).
 
 A proposal is a run: everything applied from it is tagged with its id, so
 reverting it undoes them. Each route is a thin adapter over ProposalService;
@@ -11,13 +12,18 @@ service calls touch SQLite, so they run in the thread pool.
 from datetime import datetime
 from typing import Any, Literal, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
+from fastapi import APIRouter, Body, Depends, HTTPException, Query, Response, status
 from fastapi.responses import JSONResponse, StreamingResponse
 
 from adapters.interchange.dr_decisions import decisions_for
 from adapters.persistence.sqlite.transaction import TransactionAbortedError
 from adapters.serialization.views import proposal_links_many, proposal_response
-from adapters.web.dependencies import get_approval_policy_service, get_proposal_service
+from adapters.web.dependencies import (
+    get_approval_policy_service,
+    get_mapping_repo,
+    get_ontology_repo,
+    get_proposal_service,
+)
 from adapters.web.schemas.ontology import ListResponse
 from adapters.web.schemas.proposals import (
     AddIndividualRequest,
@@ -43,7 +49,9 @@ from adapters.web.schemas.proposals import (
     SplitIndividualRequest,
     proposal_summary,
 )
+from domain.mapping.ports import MappingRepository
 from domain.ontology.exceptions import EntityNotFoundError
+from domain.ontology.ports import OntologyRepository
 from domain.ontology.value_objects import SourceRevision
 from domain.versioning.approval_policy import ApprovalPolicyService
 from domain.versioning.exceptions import (
@@ -54,6 +62,12 @@ from domain.versioning.exceptions import (
     RevertRefusedError,
 )
 from domain.versioning.gold import DecisionFilter, DecisionKind
+from domain.versioning.proposal_document import (
+    PROPOSAL_DOCUMENT_FORMAT,
+    ProposalDocumentError,
+    export_document,
+    import_document,
+)
 from domain.versioning.proposal_service import ProposalService
 from domain.versioning.proposals import (
     InUseResolution,
@@ -290,6 +304,124 @@ async def get_proposal_decisions(
     except Exception as exc:
         raise _http_error(exc) from exc
     return JSONResponse(content=decisions)
+
+
+@router.get(
+    "/proposals/{proposal_id}/document",
+    response_model=None,
+    responses={
+        200: {
+            "description": (
+                f"The proposal as a {PROPOSAL_DOCUMENT_FORMAT} document: its operations by"
+                " identifier, each with its decision"
+            )
+        },
+        **_NOT_FOUND,
+        409: {"description": "The proposal's taxonomy is gone or has no identifier"},
+    },
+)
+async def get_proposal_document(
+    proposal_id: str,
+    service: ProposalService = Depends(get_proposal_service),
+    repo: OntologyRepository = Depends(get_ontology_repo),
+    mappings: MappingRepository = Depends(get_mapping_repo),
+) -> JSONResponse:
+    """
+    Any proposal as a proposal document (`context-studio-proposal`, version 1):
+    the same JSON `scripts/export_proposal_document.py` writes. Each operation
+    names its target and the entities its fields point at by identifier, and
+    carries its decision: status, reason, the reviewer's edits, what an applied
+    create made, decided_at and decided_by. Operations of a kind the document
+    doesn't carry are listed under `skipped`.
+    """
+
+    def run() -> dict[str, Any]:
+        proposal = service.get(proposal_id)
+        return export_document(proposal, repo, service.decisions_of(proposal.id), mappings)
+
+    try:
+        document = await run_sync_in_executor(run)
+    except ProposalDocumentError as exc:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
+    except Exception as exc:
+        raise _http_error(exc) from exc
+    return JSONResponse(content=document)
+
+
+@router.post(
+    "/proposals/document",
+    response_model=ChangeProposalResponse,
+    status_code=status.HTTP_201_CREATED,
+    responses={
+        200: {
+            "model": ChangeProposalResponse,
+            "description": "A dry run: the proposal as it would be stored, nothing stored",
+        },
+        422: {
+            "model": ChangeProposalValidationErrorResponse,
+            "description": (
+                "The document is malformed, names what the taxonomy doesn't hold, or its"
+                " operations are invalid; detail.errors lists every problem, and nothing"
+                " was stored"
+            ),
+        },
+    },
+)
+async def import_proposal_document(
+    response: Response,
+    document: dict[str, Any] = Body(
+        ...,
+        description=(
+            f"A {PROPOSAL_DOCUMENT_FORMAT} document (version 1): taxonomy, title, rationale,"
+            " base_revision and operations, by identifier"
+        ),
+    ),
+    source: ProposalSource = Query(
+        ProposalSource.USER, description="Who made it; bundle is refused"
+    ),
+    dry_run: bool = Query(False, description="Validate only (200); store and apply nothing"),
+    service: ProposalService = Depends(get_proposal_service),
+    repo: OntologyRepository = Depends(get_ontology_repo),
+    mappings: MappingRepository = Depends(get_mapping_repo),
+) -> ChangeProposalResponse:
+    """
+    Propose a proposal document's operations as one change proposal on the
+    taxonomy it names, as `scripts/import_proposal_document.py` does. An
+    exported document's decisions are ignored: it proposes its operations afresh.
+    """
+    if source is ProposalSource.BUNDLE:
+        message = "bundle proposals come from the bundle import route"
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail={
+                "message": message,
+                "errors": [{"seq": None, "code": "invalid_source", "message": message}],
+            },
+        )
+
+    def run() -> ChangeProposalResponse:
+        proposal = import_document(
+            document, service, repo, source, dry_run=dry_run, mappings=mappings
+        )
+        return proposal_response(service, proposal, dry_run=dry_run)
+
+    if dry_run:
+        response.status_code = status.HTTP_200_OK
+    try:
+        return await run_sync_in_executor(run)
+    except ProposalDocumentError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail={
+                "message": str(exc),
+                "errors": [
+                    {"seq": None, "code": "invalid_document", "message": problem}
+                    for problem in exc.problems
+                ],
+            },
+        ) from exc
+    except Exception as exc:
+        raise _http_error(exc) from exc
 
 
 # ==================== Propose ====================
