@@ -1,0 +1,598 @@
+- type: add
+  elementId: api.operation.get-mapping-choices
+  layerName: api
+  after:
+    id: 2f00db2b-3dba-45e1-b817-1118232c1114
+    path: api.operation.get-mapping-choices
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: get_mapping_choices
+    description: "What a rule of this mapping can name, for a rule editor's pickers: the classes, predicates, relationship types and attributes (with their owner and allowed values) of its source and of its target taxonomy. Rules change only through proposals on the source taxonomy (mapping_rul..."
+    attributes:
+      operationId: get_mapping_choices
+      summary: What each side of a mapping offers its rules
+      tags: mappings
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/mapping_routes.py
+          symbol: get_mapping_choices
+    metadata:
+      created_at: 2026-12-03T16:51:45.823Z
+      updated_at: 2026-12-03T16:51:45.823Z
+      version: 1
+  timestamp: 2026-12-03T16:51:46.831Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-0
+- type: add
+  elementId: data-model.objectschema.mapping-choices
+  layerName: data-model
+  after:
+    id: 883b68cf-f649-4bf5-afca-e01d711b9b23
+    path: data-model.objectschema.mapping-choices
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: MappingChoices
+    description: What a mapping's source and target taxonomies offer its rules.
+    attributes:
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/mapping/choices.py
+          symbol: MappingChoices
+    metadata:
+      created_at: 2026-12-03T16:51:45.823Z
+      updated_at: 2026-12-03T16:51:45.823Z
+      version: 1
+  timestamp: 2026-12-03T16:51:46.831Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:decide-card-1
+- type: add
+  elementId: application.applicationfunction.mapping-service-choices
+  layerName: application
+  after:
+    id: fcbc2045-7867-4962-86e3-2e524eff9146
+    path: application.applicationfunction.mapping-service-choices
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: MappingService.choices
+    description: "What the mapping's source and target taxonomies offer its rules: their classes, predicates, relationship types and attributes, for a person picking what a rule names."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/mapping/services.py
+          symbol: MappingService.choices
+    metadata:
+      created_at: 2026-12-03T16:51:45.823Z
+      updated_at: 2026-12-03T16:51:45.823Z
+      version: 1
+  timestamp: 2026-12-03T16:51:46.831Z
+  sequenceNumber: 2
+  origin:
+    by: agent
+    rule: project:applicationfunction-symbol-mappingservice-choices
+- type: add
+  elementId: testing.testcasesketch.test-a-settings-problem-suggests-editing-the-settings
+  layerName: testing
+  after:
+    id: 925f8c66-c27a-442b-b8e6-9cb463080552
+    path: testing.testcasesketch.test-a-settings-problem-suggests-editing-the-settings
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: test_a_settings_problem_suggests_editing_the_settings
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/tests/integration/routes/test_mapping_check_routes.py
+          symbol: test_a_settings_problem_suggests_editing_the_settings
+    metadata:
+      created_at: 2026-12-03T16:51:45.823Z
+      updated_at: 2026-12-03T16:51:45.823Z
+      version: 1
+  timestamp: 2026-12-03T16:51:46.831Z
+  sequenceNumber: 3
+  origin:
+    by: agent
+    rule: project:decide-card-9
+- type: add
+  elementId: testing.testcasesketch.test-check-problems-carry-the-fixes-to-propose
+  layerName: testing
+  after:
+    id: ab8a62c3-e7d9-4a35-b61b-42b4439bdeac
+    path: testing.testcasesketch.test-check-problems-carry-the-fixes-to-propose
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: test_check_problems_carry_the_fixes_to_propose
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/tests/integration/routes/test_mapping_check_routes.py
+          symbol: test_check_problems_carry_the_fixes_to_propose
+    metadata:
+      created_at: 2026-12-03T16:51:45.823Z
+      updated_at: 2026-12-03T16:51:45.823Z
+      version: 1
+  timestamp: 2026-12-03T16:51:46.831Z
+  sequenceNumber: 4
+  origin:
+    by: agent
+    rule: project:decide-card-8
+- type: add
+  elementId: testing.testcasesketch.test-choices-list-what-each-side-offers-a-rule
+  layerName: testing
+  after:
+    id: 71fb45d4-56ba-431e-9b8c-5eda6734f1ef
+    path: testing.testcasesketch.test-choices-list-what-each-side-offers-a-rule
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: test_choices_list_what_each_side_offers_a_rule
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/tests/integration/routes/test_mapping_check_routes.py
+          symbol: test_choices_list_what_each_side_offers_a_rule
+    metadata:
+      created_at: 2026-12-03T16:51:45.823Z
+      updated_at: 2026-12-03T16:51:45.823Z
+      version: 1
+  timestamp: 2026-12-03T16:51:46.831Z
+  sequenceNumber: 5
+  origin:
+    by: agent
+    rule: project:decide-card-10
+- type: add
+  elementId: testing.testcasesketch.propose-a-mapping-rule-change-a-classs-used-by-link-opens-the-mapping-page-on-the-rule-highlighted
+  layerName: testing
+  after:
+    id: cc72fb09-cce7-4c35-b195-946d4de3c3d7
+    path: testing.testcasesketch.propose-a-mapping-rule-change-a-classs-used-by-link-opens-the-mapping-page-on-the-rule-highlighted
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Propose a mapping rule change > a class's Used by link opens the mapping page on the rule, highlighted
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/e2e/tests/proposals/mapping-propose-change.spec.ts
+          symbol: Propose a mapping rule change > a class's Used by link opens the mapping page on the rule, highlighted
+    metadata:
+      created_at: 2026-12-03T16:51:45.823Z
+      updated_at: 2026-12-03T16:51:45.823Z
+      version: 1
+  timestamp: 2026-12-03T16:51:46.831Z
+  sequenceNumber: 6
+  origin:
+    by: agent
+    rule: project:decide-card-11
+- type: add
+  elementId: testing.testcasesketch.propose-a-mapping-rule-change-propose-a-change-then-a-settings-change-into-the-now-open-proposal
+  layerName: testing
+  after:
+    id: 62c183ba-5867-4930-9e68-cac1f5317fd4
+    path: testing.testcasesketch.propose-a-mapping-rule-change-propose-a-change-then-a-settings-change-into-the-now-open-proposal
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Propose a mapping rule change > propose a change, then a settings change into the now-open proposal
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/e2e/tests/proposals/mapping-propose-change.spec.ts
+          symbol: Propose a mapping rule change > propose a change, then a settings change into the now-open proposal
+    metadata:
+      created_at: 2026-12-03T16:51:45.823Z
+      updated_at: 2026-12-03T16:51:45.823Z
+      version: 1
+  timestamp: 2026-12-03T16:51:46.831Z
+  sequenceNumber: 7
+  origin:
+    by: agent
+    rule: project:decide-card-12
+- type: add
+  elementId: testing.testcasesketch.rule-editor-edits-the-settings-fold-depth
+  layerName: testing
+  after:
+    id: 7b04de28-ef27-4689-8e2d-f6d868914bdf
+    path: testing.testcasesketch.rule-editor-edits-the-settings-fold-depth
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: RuleEditor > edits the settings' fold depth
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/mappings/editor/__tests__/ProposeMappingChangeDrawer.test.tsx
+          symbol: RuleEditor > edits the settings' fold depth
+    metadata:
+      created_at: 2026-12-03T16:51:45.823Z
+      updated_at: 2026-12-03T16:51:45.823Z
+      version: 1
+  timestamp: 2026-12-03T16:51:46.831Z
+  sequenceNumber: 8
+  origin:
+    by: agent
+    rule: project:testcasesketch-symbol-ruleeditor-in-ux-src-components-mappin
+- type: add
+  elementId: testing.testcasesketch.rule-editor-marks-a-picked-id-the-side-doesnt-offer
+  layerName: testing
+  after:
+    id: d2f68f87-f7d8-4774-8e6f-4b71f62e7545
+    path: testing.testcasesketch.rule-editor-marks-a-picked-id-the-side-doesnt-offer
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: RuleEditor > marks a picked id the side doesn't offer
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/mappings/editor/__tests__/ProposeMappingChangeDrawer.test.tsx
+          symbol: RuleEditor > marks a picked id the side doesn't offer
+    metadata:
+      created_at: 2026-12-03T16:51:45.823Z
+      updated_at: 2026-12-03T16:51:45.823Z
+      version: 1
+  timestamp: 2026-12-03T16:51:46.831Z
+  sequenceNumber: 9
+  origin:
+    by: agent
+    rule: project:testcasesketch-symbol-ruleeditor-in-ux-src-components-mappin
+- type: add
+  elementId: testing.testcasesketch.rule-editor-picks-an-entity-from-the-right-side-of-the-mapping
+  layerName: testing
+  after:
+    id: fc840de1-005a-40ab-8a73-9885ced02d3e
+    path: testing.testcasesketch.rule-editor-picks-an-entity-from-the-right-side-of-the-mapping
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: RuleEditor > picks an entity from the right side of the mapping
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/mappings/editor/__tests__/ProposeMappingChangeDrawer.test.tsx
+          symbol: RuleEditor > picks an entity from the right side of the mapping
+    metadata:
+      created_at: 2026-12-03T16:51:45.823Z
+      updated_at: 2026-12-03T16:51:45.823Z
+      version: 1
+  timestamp: 2026-12-03T16:51:46.831Z
+  sequenceNumber: 10
+  origin:
+    by: agent
+    rule: project:testcasesketch-symbol-ruleeditor-in-ux-src-components-mappin
+- type: add
+  elementId: testing.testcasesketch.rule-editor-shows-the-fields-of-the-rules-kind
+  layerName: testing
+  after:
+    id: 0c93902c-7729-4508-990b-d4adfb4b6da7
+    path: testing.testcasesketch.rule-editor-shows-the-fields-of-the-rules-kind
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: RuleEditor > shows the fields of the rule's kind
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/mappings/editor/__tests__/ProposeMappingChangeDrawer.test.tsx
+          symbol: RuleEditor > shows the fields of the rule's kind
+    metadata:
+      created_at: 2026-12-03T16:51:45.823Z
+      updated_at: 2026-12-03T16:51:45.823Z
+      version: 1
+  timestamp: 2026-12-03T16:51:46.831Z
+  sequenceNumber: 11
+  origin:
+    by: agent
+    rule: project:testcasesketch-symbol-ruleeditor-in-ux-src-components-mappin
+- type: add
+  elementId: ux.dataconfig.use-mapping-choices
+  layerName: ux
+  after:
+    id: 1ac9ecb1-74b5-4c66-8206-5126f8818c10
+    path: ux.dataconfig.use-mapping-choices
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useMappingChoices
+    description: What each side of a mapping offers a rule editor; skipped until `enabled`.
+    attributes:
+      source: api
+      target: GET /api/mappings/{id}/choices
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/mappings/index.ts
+          symbol: useMappingChoices
+    metadata:
+      created_at: 2026-12-03T16:51:45.823Z
+      updated_at: 2026-12-03T16:51:45.823Z
+      version: 1
+  timestamp: 2026-12-03T16:51:46.831Z
+  sequenceNumber: 12
+  origin:
+    by: agent
+    rule: project:decide-card-3
+- type: add
+  elementId: ux.dataconfig.use-amend-change-proposal
+  layerName: ux
+  after:
+    id: 59d002f7-72ba-46f3-b778-a3a12638eb8f
+    path: ux.dataconfig.use-amend-change-proposal
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useAmendChangeProposal
+    description: "Add operations to an open proposal: each takes the next seq after the proposal's last, in the order given (any seq they carry is replaced). The caller shows a refusal (422 an invalid operation, 409 not open) next to its form, so the global toast is skipped."
+    attributes:
+      source: api
+      target: POST /api/proposals/{id}/amend
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/proposals/useProposalMutations.ts
+          symbol: useAmendChangeProposal
+    metadata:
+      created_at: 2026-12-03T16:51:45.823Z
+      updated_at: 2026-12-03T16:51:45.823Z
+      version: 1
+  timestamp: 2026-12-03T16:51:46.831Z
+  sequenceNumber: 13
+  origin:
+    by: agent
+    rule: project:decide-card-2
+- type: add
+  elementId: ux.dataconfig.use-create-change-proposal
+  layerName: ux
+  after:
+    id: e0bfe9f2-d27a-445c-958e-f2981caf8a16
+    path: ux.dataconfig.use-create-change-proposal
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useCreateChangeProposal
+    attributes:
+      source: api
+      target: POST /api/proposals
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/proposals/useProposalMutations.ts
+          symbol: useCreateChangeProposal
+    metadata:
+      created_at: 2026-12-03T16:51:45.823Z
+      updated_at: 2026-12-03T16:51:45.823Z
+      version: 1
+  timestamp: 2026-12-03T16:51:46.831Z
+  sequenceNumber: 14
+  origin:
+    by: agent
+    rule: project:decide-card-4
+- type: add
+  elementId: ux.view.propose-mapping-change-drawer
+  layerName: ux
+  after:
+    id: cf864e73-0145-414d-8a9f-362829f84469
+    path: ux.view.propose-mapping-change-drawer
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: ProposeMappingChangeDrawer
+    description: "Propose a change to a mapping rule, or the mapping's settings: edit it in the rule editor (or start from a suggested fix), or delete it, and add the operation to an open proposal on the mapping's source taxonomy, or start one."
+    attributes:
+      type: drawer
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/mappings/editor/ProposeMappingChangeDrawer.tsx
+          symbol: ProposeMappingChangeDrawer
+    metadata:
+      created_at: 2026-12-03T16:51:45.823Z
+      updated_at: 2026-12-03T16:51:45.823Z
+      version: 1
+  timestamp: 2026-12-03T16:51:46.831Z
+  sequenceNumber: 15
+  origin:
+    by: agent
+    rule: project:decide-card-5
+- type: add
+  elementId: ux.subview.rule-editor
+  layerName: ux
+  after:
+    id: 614acdef-09a0-4287-8627-0707d0671107
+    path: ux.subview.rule-editor
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: RuleEditor
+    description: "The editor for one mapping rule's params, by its kind, or for a mapping's settings: one entry point, the kind's fields behind it (see `RULE_FIELDS`). Each entity field picks from the side of the mapping the params name it on. Used by the mapping page's Propose a change, and by..."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/mappings/editor/RuleEditor.tsx
+          symbol: RuleEditor
+    metadata:
+      created_at: 2026-12-03T16:51:45.823Z
+      updated_at: 2026-12-03T16:51:45.823Z
+      version: 1
+  timestamp: 2026-12-03T16:51:46.831Z
+  sequenceNumber: 16
+  origin:
+    by: agent
+    rule: project:decide-card-6
+- type: relationship-add
+  elementId: application.applicationfunction.mapping-service-choices::accesses::data-model.objectschema.mapping-choices
+  layerName: application
+  after:
+    source: application.applicationfunction.mapping-service-choices
+    target: data-model.objectschema.mapping-choices
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-03T16:52:10.984Z
+  sequenceNumber: 17
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: ux.view.propose-mapping-change-drawer::composes::ux.subview.mapping-rule-line
+  layerName: ux
+  after:
+    source: ux.view.propose-mapping-change-drawer
+    target: ux.subview.mapping-rule-line
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T16:52:10.984Z
+  sequenceNumber: 18
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: ux.view.propose-mapping-change-drawer::composes::ux.subview.rule-editor
+  layerName: ux
+  after:
+    source: ux.view.propose-mapping-change-drawer
+    target: ux.subview.rule-editor
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T16:52:10.984Z
+  sequenceNumber: 19
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.rule-editor-edits-the-settings-fold-depth::tests::ux.view.propose-mapping-change-drawer
+  layerName: testing
+  after:
+    source: testing.testcasesketch.rule-editor-edits-the-settings-fold-depth
+    target: ux.view.propose-mapping-change-drawer
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T16:52:10.984Z
+  sequenceNumber: 20
+  origin:
+    by: agent
+    suggestedBy: edge:TEST_FILE_NAME
+- type: relationship-add
+  elementId: testing.testcasesketch.rule-editor-marks-a-picked-id-the-side-doesnt-offer::tests::ux.view.propose-mapping-change-drawer
+  layerName: testing
+  after:
+    source: testing.testcasesketch.rule-editor-marks-a-picked-id-the-side-doesnt-offer
+    target: ux.view.propose-mapping-change-drawer
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T16:52:10.984Z
+  sequenceNumber: 21
+  origin:
+    by: agent
+    suggestedBy: edge:TEST_FILE_NAME
+- type: relationship-add
+  elementId: testing.testcasesketch.rule-editor-picks-an-entity-from-the-right-side-of-the-mapping::tests::ux.view.propose-mapping-change-drawer
+  layerName: testing
+  after:
+    source: testing.testcasesketch.rule-editor-picks-an-entity-from-the-right-side-of-the-mapping
+    target: ux.view.propose-mapping-change-drawer
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T16:52:10.984Z
+  sequenceNumber: 22
+  origin:
+    by: agent
+    suggestedBy: edge:TEST_FILE_NAME
+- type: relationship-add
+  elementId: testing.testcasesketch.rule-editor-shows-the-fields-of-the-rules-kind::tests::ux.view.propose-mapping-change-drawer
+  layerName: testing
+  after:
+    source: testing.testcasesketch.rule-editor-shows-the-fields-of-the-rules-kind
+    target: ux.view.propose-mapping-change-drawer
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T16:52:10.984Z
+  sequenceNumber: 23
+  origin:
+    by: agent
+    suggestedBy: edge:TEST_FILE_NAME
+- type: relationship-add
+  elementId: testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through::tests::application.applicationservice.source-service
+  layerName: testing
+  after:
+    source: testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through
+    target: application.applicationservice.source-service
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T16:52:10.984Z
+  sequenceNumber: 24
+  origin:
+    by: agent
+    suggestedBy: edge:TEST_CALL_VIA_REJECTED
+- type: relationship-add
+  elementId: testing.testcasesketch.test-check-problems-carry-the-fixes-to-propose::tests::application.applicationcomponent.dr-relationship-rules
+  layerName: testing
+  after:
+    source: testing.testcasesketch.test-check-problems-carry-the-fixes-to-propose
+    target: application.applicationcomponent.dr-relationship-rules
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T16:52:10.984Z
+  sequenceNumber: 25
+  origin:
+    by: agent
+    suggestedBy: edge:TEST_CALL_VIA_REJECTED
+- type: relationship-add
+  elementId: testing.testcasesketch.test-check-problems-carry-the-fixes-to-propose::tests::application.applicationservice.source-service
+  layerName: testing
+  after:
+    source: testing.testcasesketch.test-check-problems-carry-the-fixes-to-propose
+    target: application.applicationservice.source-service
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T16:52:10.984Z
+  sequenceNumber: 26
+  origin:
+    by: agent
+    suggestedBy: edge:TEST_CALL_VIA_REJECTED

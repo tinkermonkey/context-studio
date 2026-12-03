@@ -16,11 +16,11 @@ REST APIs, operations, endpoints, and API integrations.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 507   |
+| Elements                  | 508   |
 | Intra-Layer Relationships | 391   |
-| Inter-Layer Relationships | 615   |
+| Inter-Layer Relationships | 618   |
 | Inbound Relationships     | 239   |
-| Outbound Relationships    | 376   |
+| Outbound Relationships    | 379   |
 
 **Cross-Layer References**:
 
@@ -116,6 +116,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.get-individual-inherited-properties`            | `operation`       | 1             |
 | `api.operation.get-individual-sources`                         | `operation`       | 1             |
 | `api.operation.get-mapping`                                    | `operation`       | 1             |
+| `api.operation.get-mapping-choices`                            | `operation`       | 0             |
 | `api.operation.get-mcp-connection-details`                     | `operation`       | 1             |
 | `api.operation.get-neighbors`                                  | `operation`       | 1             |
 | `api.operation.get-nlp-health`                                 | `operation`       | 1             |
@@ -601,6 +602,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice` | `api.operation.cancel-pipeline-run`                                                  | `application.applicationservice.pipeline-selection-service`                             | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.check-cycle`                                                          | `product.feature.graph-view`                                                            | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.check-cycle`                                                          | `application.applicationservice.graph-analysis-service`                                 | `application` | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.check-mapping`                                                        | `product.feature.propose-mapping-rule-changes`                                          | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.realizes.application.applicationfunction`  | `api.operation.check-mapping`                                                        | `application.applicationfunction.mapping-check`                                         | `application` | `realizes`   | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.clear-claim-verdict`                                                  | `product.feature.claims-page`                                                           | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.clear-claim-verdict`                                                  | `application.applicationservice.claim-service`                                          | `application` | `references` | many-to-many | medium   |
@@ -731,6 +733,8 @@ flowchart TB
 | `api.operation.exposes.product.feature`                   | `api.operation.get-individual-sources`                                               | `product.feature.source-citations-on-entity-pages`                                      | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-individual-sources`                                               | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.get-individual-sources`                                               | `motivation.requirement.extracted-facts-cite-their-source`                              | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.get-mapping-choices`                                                  | `product.feature.propose-mapping-rule-changes`                                          | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.realizes.application.applicationfunction`  | `api.operation.get-mapping-choices`                                                  | `application.applicationfunction.mapping-rule-choices`                                  | `application` | `realizes`   | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-mapping`                                                          | `product.feature.mapping-pages`                                                         | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-mcp-connection-details`                                           | `product.feature.mcp-integration-settings`                                              | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-mcp-connection-details`                                           | `application.applicationservice.admin-service`                                          | `application` | `references` | many-to-many | medium   |
@@ -1569,7 +1573,7 @@ POST /api/graph/cycle-check — detect if adding a directed edge would create a 
 
 **Type**: `operation`
 
-GET /api/mappings/\{mapping_id\}/check — report broken references, disallowed guard values and unreachable element rules of a mapping
+GET /api/mappings/\{mapping_id\}/check — report broken references, disallowed guard values and unreachable element rules of a mapping, each reference problem with its suggested fixes
 
 #### Attributes
 
@@ -1585,6 +1589,7 @@ GET /api/mappings/\{mapping_id\}/check — report broken references, disallowed 
 
 | Type        | Related Element                                 | Predicate  | Direction |
 | ----------- | ----------------------------------------------- | ---------- | --------- |
+| inter-layer | `product.feature.propose-mapping-rule-changes`  | `exposes`  | outbound  |
 | inter-layer | `application.applicationfunction.mapping-check` | `realizes` | outbound  |
 
 ### Clear Claim Verdict {#clear-claim-verdict}
@@ -3351,6 +3356,31 @@ GET /api/mappings/\{mapping_id\} — a mapping with its settings and rules (opti
 | ----------- | ------------------------------------- | ---------- | --------- |
 | inter-layer | `product.feature.mapping-pages`       | `exposes`  | outbound  |
 | intra-layer | `api.responses.get-mapping-responses` | `composes` | outbound  |
+
+### Get Mapping Choices {#get-mapping-choices}
+
+**ID**: `api.operation.get-mapping-choices`
+
+**Type**: `operation`
+
+GET /api/mappings/\{mapping_id\}/choices — the classes, predicates, relationship types and attributes of the mapping's source and target taxonomies, for a rule editor's pickers.
+
+#### Attributes
+
+| Name        | Value                                                     |
+| ----------- | --------------------------------------------------------- |
+| http_method | GET                                                       |
+| http_path   | /api/mappings/\{mapping_id\}/choices                      |
+| operationId | get_mapping_choices_api_mappings__mapping_id__choices_get |
+| summary     | Get Mapping Choices                                       |
+| tags        | mappings                                                  |
+
+#### Relationships
+
+| Type        | Related Element                                        | Predicate  | Direction |
+| ----------- | ------------------------------------------------------ | ---------- | --------- |
+| inter-layer | `product.feature.propose-mapping-rule-changes`         | `exposes`  | outbound  |
+| inter-layer | `application.applicationfunction.mapping-rule-choices` | `realizes` | outbound  |
 
 ### Get Mcp Connection Details {#get-mcp-connection-details}
 
@@ -11338,4 +11368,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-03T18:11:08.157Z | Model Version: 0.1.0
+Generated: 2026-12-03T18:36:24.063Z | Model Version: 0.1.0

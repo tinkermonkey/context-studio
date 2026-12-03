@@ -563,7 +563,7 @@ ux.subview.mapping-rules:
   type: subview
   layer_id: ux
   name: Mapping Rules
-  description: A mapping's rules grouped by kind and in order, each as source-to-target chips with the problems the check found marked.
+  description: A mapping's rules grouped by kind and in order, each as source-to-target chips with the problems the check found marked, the check's suggested fixes, and Propose a change / Propose delete actions; the rule named in the URL is highlighted.
   source_reference:
     provenance: manual
     locations:
@@ -597,7 +597,7 @@ ux.subview.mapping-used-by:
   type: subview
   layer_id: ux
   name: Mapping Used By
-  description: The mapping rules that name a class, attribute, predicate or relationship type, each linking to its mapping.
+  description: The mapping rules that name a class, attribute, predicate or relationship type, each linking to that rule on its mapping page (scrolled to and highlighted).
   source_reference:
     provenance: manual
     locations:
@@ -623,4 +623,23 @@ ux.subview.operation-rule:
   metadata:
     created_at: 2026-12-01T21:35:52.069Z
     updated_at: 2026-12-01T21:35:52.069Z
+    version: 1
+ux.subview.mapping-rule-editor:
+  id: a931f756-c4d3-43b3-b6e4-aa3b2af2ab96
+  path: ux.subview.mapping-rule-editor
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Mapping Rule Editor
+  description: "RuleEditor: one entry point that renders the editor for a rule kind's params (element, identity, containment, fold, relationship, derived) or the mapping's settings, each field an entity picker scoped to the side of the mapping the params name, a choice or text. Reused by the review page's 'Edit rule' (#1865)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/mappings/editor/RuleEditor.tsx
+        symbol: RuleEditor
+      - file: ux/src/components/mappings/editor/ruleFields.ts
+        symbol: RULE_FIELDS
+  metadata:
+    created_at: 2026-12-03T16:30:02.963Z
+    updated_at: 2026-12-03T16:30:02.963Z
     version: 1

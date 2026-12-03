@@ -6,6 +6,8 @@ export type ProposedOperation = components["schemas"]["ProposedOperationResponse
 /** How many of a proposal's operations share one op, kind, status and scope. */
 export type OperationCount = components["schemas"]["OperationCountResponse"];
 export type ChangeProposalCreateRequest = components["schemas"]["ChangeProposalCreateRequest"];
+export type ChangeProposalAmendRequest = components["schemas"]["ChangeProposalAmendRequest"];
+export type ProposedOperationRequest = components["schemas"]["ProposedOperationRequest"];
 export type ChangeProposalApplyRequest = components["schemas"]["ChangeProposalApplyRequest"];
 export type ChangeProposalRejectRequest = components["schemas"]["ChangeProposalRejectRequest"];
 /** Decided operations to reopen, to decide again. */
@@ -140,6 +142,11 @@ class ProposalsService extends BaseService {
 
   async createProposal(data: ChangeProposalCreateRequest): Promise<ChangeProposal> {
     return this.post<ChangeProposal>("/api/proposals", data);
+  }
+
+  /** Replace, add or remove pending operations of an open proposal, as its proposer. */
+  async amendProposal(id: string, data: ChangeProposalAmendRequest): Promise<ChangeProposal> {
+    return this.post<ChangeProposal>(`/api/proposals/${id}/amend`, data);
   }
 
   /** A bulk apply can run longer than the default 30 s timeout, so it waits up to APPLY_TIMEOUT_MS. */

@@ -3025,3 +3025,63 @@ ux.dataconfig.use-claim-categories:
     created_at: 2026-12-03T15:49:42.225Z
     updated_at: 2026-12-03T15:49:42.225Z
     version: 1
+ux.dataconfig.use-mapping-choices:
+  id: bcb8ac2f-e7f6-4ea0-86d2-ba5376b5ae00
+  path: ux.dataconfig.use-mapping-choices
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useMappingChoices
+  description: GET /api/mappings/{mapping_id}/choices.
+  attributes:
+    source: api
+    target: GET /api/mappings/{mapping_id}/choices
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/mappings/index.ts
+        symbol: useMappingChoices
+  metadata:
+    created_at: 2026-12-03T16:30:19.147Z
+    updated_at: 2026-12-03T16:30:19.147Z
+    version: 1
+ux.dataconfig.use-amend-change-proposal:
+  id: db44fa59-34d3-49a5-a4a9-a81916eb14e2
+  path: ux.dataconfig.use-amend-change-proposal
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useAmendChangeProposal
+  description: POST /api/proposals/{proposal_id}/amend.
+  attributes:
+    source: api
+    target: POST /api/proposals/{proposal_id}/amend
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/proposals/useProposalMutations.ts
+        symbol: useAmendChangeProposal
+  metadata:
+    created_at: 2026-12-03T16:30:19.147Z
+    updated_at: 2026-12-03T16:30:19.147Z
+    version: 1
+ux.dataconfig.use-create-change-proposal:
+  id: 7ab342ba-0053-466e-9bac-37a2ca0a3538
+  path: ux.dataconfig.use-create-change-proposal
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useCreateChangeProposal
+  description: POST /api/proposals.
+  attributes:
+    source: api
+    target: POST /api/proposals
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/proposals/useProposalMutations.ts
+        symbol: useCreateChangeProposal
+  metadata:
+    created_at: 2026-12-03T16:30:19.147Z
+    updated_at: 2026-12-03T16:30:19.147Z
+    version: 1
