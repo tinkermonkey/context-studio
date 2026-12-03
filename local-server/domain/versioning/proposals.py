@@ -898,6 +898,8 @@ class ProposalFilter:
             title or rationale (case-insensitive), or, when the text looks like
             an id (4 or more hex characters, dashes allowed), when its id
             starts with it, so "glossary terms" and "e03c9c04" both work
+        target_ids: Only proposals with an undecided (pending or failed)
+            operation on one of these entities (#1868)
     """
 
     taxonomy_id: str | None = None
@@ -909,6 +911,7 @@ class ProposalFilter:
     source_id: str | None = None
     pipeline_type: str | None = None
     query: str | None = None
+    target_ids: frozenset[str] | None = None
 
     def matches(self, proposal: ChangeProposal) -> bool:
         """Whether the proposal passes the filter (the rule the repository's query applies)."""
@@ -930,7 +933,12 @@ class ProposalFilter:
             )
             and (self.pipeline_type is None or origin.get("pipeline_type") == self.pipeline_type)
             and (not self.query or self._matches_query(proposal))
+            and (self.target_ids is None or self._touches_targets(proposal))
         )
+
+    def _touches_targets(self, proposal: ChangeProposal) -> bool:
+        targets = self.target_ids or frozenset()
+        return any(o.target_id in targets for o in proposal.operations if not o.decided)
 
     def _matches_query(self, proposal: ChangeProposal) -> bool:
         prefix = id_prefix_of(self.query or "")

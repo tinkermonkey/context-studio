@@ -4046,7 +4046,9 @@ export interface paths {
     put?: never;
     /**
      * Apply Proposal
-     * @description Apply the chosen operations in seq order under the proposal's run.
+     * @description Apply the chosen operations in seq order under the proposal's run. A chosen
+     *     mapping-rule fix whose seq comes after the change it unblocks
+     *     (mapping_in_use) runs just ahead of that change.
      *
      *     Each operation records its own outcome; one that fails (e.g. "target_changed")
      *     does not undo the others. Pass a stale operation in force_stale to apply it
@@ -4794,6 +4796,30 @@ export interface paths {
      *     source taxonomy (mapping_rule operations).
      */
     get: operations["get_mapping_choices_api_mappings__mapping_id__choices_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/mappings/{mapping_id}/at-risk": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Mapping Rules At Risk
+     * @description The rules of a mapping (and its settings) that an open proposal would orphan: a
+     *     pending or failed delete of what a rule names (a class's attributes with it), or an
+     *     attribute update that stops allowing a value a rule's guard tests. Each names the
+     *     proposal and operation, so the rule can be fixed there before the change is applied
+     *     (applying it is refused with mapping_in_use while a rule names what it removes).
+     */
+    get: operations["get_mapping_rules_at_risk_api_mappings__mapping_id__at_risk_get"];
     put?: never;
     post?: never;
     delete?: never;
@@ -9376,6 +9402,21 @@ export interface components {
       last_modified: string;
     };
     /**
+     * MappingRulesAtRiskResponse
+     * @description The rules of a mapping that open proposals would orphan (#1868).
+     */
+    MappingRulesAtRiskResponse: {
+      /** Mapping Id */
+      mapping_id: string;
+      /**
+       * Risks
+       * @description By proposal (newest first), then operation seq
+       */
+      risks: components["schemas"]["RuleAtRiskResponse"][];
+      /** Total */
+      total: number;
+    };
+    /**
      * MappingSummaryResponse
      * @description A mapping as a list shows it.
      */
@@ -11778,6 +11819,49 @@ export interface components {
       also_defensible?: string[] | null;
     };
     /**
+     * RuleAtRiskResponse
+     * @description A rule (or the settings) an open proposal's undecided operation would orphan.
+     */
+    RuleAtRiskResponse: {
+      /** Proposal Id */
+      proposal_id: string;
+      /** Proposal Title */
+      proposal_title: string;
+      /**
+       * Taxonomy Id
+       * @description The taxonomy the proposal is on
+       */
+      taxonomy_id: string;
+      /** Operation Id */
+      operation_id: string;
+      /** Seq */
+      seq: number;
+      /**
+       * Op
+       * @description delete, or update (an allowed-value removal)
+       */
+      op: string;
+      /**
+       * Kind
+       * @description What it changes: class, predicate, property or attribute
+       */
+      kind: string;
+      /** Target Id */
+      target_id: string;
+      /**
+       * Target Title
+       * @description The title (else identifier) of what it changes, as proposed
+       */
+      target_title?: string | null;
+      /**
+       * Status
+       * @description pending or failed
+       */
+      status: string;
+      /** @description Where the rule names it; fixed_by_seq is set when another operation of the proposal already stops the rule naming it */
+      use: components["schemas"]["MappingUseResponse"];
+    };
+    /**
      * RuleEffectResponse
      * @description What a rule would match in its source taxonomy's data once the fix is applied.
      */
@@ -12751,7 +12835,7 @@ export interface components {
       in_this_proposal: boolean;
       /**
        * Operation
-       * @description The fix as a ready operation ({seq, op, kind, target_id, fields, rationale}), to add to this proposal as it is (amend_proposal add, or the REST amend). seq is the highest free seq ahead of the change when one is free (after the create of a successor it names), else the next free one: then apply the fix on its own first. No seq for another taxonomy's rule
+       * @description The fix as a ready operation ({seq, op, kind, target_id, fields, rationale}), to add to this proposal as it is (amend_proposal add, or the REST amend). seq is the highest free seq ahead of the change when one is free (after the create of a successor it names), else the next free one: applied together, the fix still runs ahead of the change. No seq for another taxonomy's rule
        */
       operation: {
         [key: string]: unknown;
@@ -19797,6 +19881,44 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["MappingChoicesResponse"];
+        };
+      };
+      /** @description No mapping with this id */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_mapping_rules_at_risk_api_mappings__mapping_id__at_risk_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        mapping_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["MappingRulesAtRiskResponse"];
         };
       };
       /** @description No mapping with this id */

@@ -16,10 +16,10 @@ Data entities, relationships, and data structure definitions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 62    |
+| Elements                  | 63    |
 | Intra-Layer Relationships | 11    |
-| Inter-Layer Relationships | 153   |
-| Inbound Relationships     | 74    |
+| Inter-Layer Relationships | 154   |
+| Inbound Relationships     | 75    |
 | Outbound Relationships    | 79    |
 
 **Cross-Layer References**:
@@ -60,6 +60,7 @@ Data entities, relationships, and data structure definitions.
 | `data-model.objectschema.individual-entity`             | `objectschema` | 0             |
 | `data-model.objectschema.knowledge-graph`               | `objectschema` | 0             |
 | `data-model.objectschema.mapping-choices`               | `objectschema` | 0             |
+| `data-model.objectschema.mapping-rules-at-risk`         | `objectschema` | 0             |
 | `data-model.objectschema.ontology-class-entity`         | `objectschema` | 0             |
 | `data-model.objectschema.ontology-entity`               | `objectschema` | 3             |
 | `data-model.objectschema.operation-amendment`           | `objectschema` | 0             |
@@ -184,6 +185,7 @@ flowchart TB
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.mapping-rule-choices`                      | `data-model.objectschema.mapping-choices`                                            | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.mapping-rule-effect`                       | `data-model.objectschema.rule-effect`                                                | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.mapping-rule-fix-suggestions`              | `data-model.objectschema.suggested-fix`                                              | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.mapping-rules-at-risk`                     | `data-model.objectschema.mapping-rules-at-risk`                                      | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.proposal-amendment`                        | `data-model.objectschema.operation-amendment`                                        | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.proposal-linking`                          | `data-model.objectschema.proposal-link`                                              | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.reversal-planning`                         | `data-model.objectschema.change-event-entity`                                        | `data-model` | `accesses`  | many-to-many | medium   |
@@ -876,6 +878,26 @@ MappingChoicesResponse: \{source, target\}, each \{classes, predicates, relation
 | Type        | Related Element                                        | Predicate  | Direction |
 | ----------- | ------------------------------------------------------ | ---------- | --------- |
 | inter-layer | `application.applicationfunction.mapping-rule-choices` | `accesses` | inbound   |
+
+### MappingRulesAtRiskResponse {#mappingrulesatriskresponse}
+
+**ID**: `data-model.objectschema.mapping-rules-at-risk`
+
+**Type**: `objectschema`
+
+MappingRulesAtRiskResponse: \{mapping_id, risks, total\}; a risk (RuleAtRiskResponse) is \{proposal_id, proposal_title, taxonomy_id, operation_id, seq, op, kind, target_id, target_title, status, use\}, where use is a MappingUseResponse (rule_id null for the settings; fixed_by_seq set when another operation of that proposal already fixes it; suggested_fixes go in that proposal ahead of the change).
+
+#### Attributes
+
+| Name | Value  |
+| ---- | ------ |
+| type | object |
+
+#### Relationships
+
+| Type        | Related Element                                         | Predicate  | Direction |
+| ----------- | ------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationfunction.mapping-rules-at-risk` | `accesses` | inbound   |
 
 ### Ontology Class Entity {#ontology-class-entity}
 
@@ -1652,4 +1674,4 @@ String schema for entity identifiers — UUID v4 format, used as primary keys ac
 
 ---
 
-Generated: 2026-12-03T18:36:24.063Z | Model Version: 0.1.0
+Generated: 2026-12-03T19:24:27.851Z | Model Version: 0.1.0

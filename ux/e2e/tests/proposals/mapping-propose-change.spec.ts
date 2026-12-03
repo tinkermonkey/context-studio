@@ -13,7 +13,10 @@ import {
  * has "Propose a change" and "Propose delete", which open the
  * propose-mapping-change drawer; it adds a mapping_rule operation to an open
  * proposal on the source taxonomy, or starts one. A class's "Used by mapping
- * rules" link opens the mapping page on the rule, highlighted.
+ * rules" link opens the mapping page on the rule, highlighted. Picking a
+ * proposal that already changes the rule warns first and offers to edit that
+ * operation instead (#1934). A rule an open proposal's delete would orphan is
+ * flagged "At risk", links to that proposal, and its fix goes there (#1868).
  * Plan: e2e/documentation/specs/mapping-propose-change.md
  *
  * No LLM call is made. The mapping and its rule are seeded through the public
@@ -447,6 +450,127 @@ test.describe("Propose a mapping rule change", () => {
         "true",
       );
       await expect(page.getByTestId(`review-row-${changeOpId}`)).toBeVisible();
+    });
+
+    await test.step("D: a second change to the rule warns, then edits the first", async () => {
+      await page.goto(`/app/schema/mappings/${mappingId}`);
+      await page.waitForLoadState("networkidle");
+      await page.getByTestId(`mapping-rule-actions-${ruleId}-change`).click();
+      await expect(drawer).toBeVisible();
+      await expect(editor.getByTestId("rule-editor-target_class-remove")).toBeEnabled();
+
+      const choice = drawer.getByTestId("propose-mapping-change-proposal");
+      await choice.locator(".select__trigger").click();
+      await page.getByRole("option", { name: /^Add to: E2E propose change/ }).click();
+
+      const warning = drawer.getByTestId("propose-mapping-change-existing");
+      await expect(warning).toBeVisible();
+      await expect(warning).toContainText("This proposal already changes this rule");
+      await expect(warning.getByTestId("propose-mapping-change-existing-link")).toHaveText(
+        "operation #1",
+      );
+      await expect(
+        warning.getByTestId("propose-mapping-change-existing-line-target-chip"),
+      ).toHaveText("E2E Propose Agent");
+      await expect(submit).toBeDisabled();
+
+      await warning.getByTestId("propose-mapping-change-edit-existing").click();
+      await expect(warning).toHaveCount(0);
+      await expect(drawer.getByTestId("propose-mapping-change-replacing")).toContainText(
+        "Editing operation #1",
+      );
+      // The editor starts from what that operation proposes.
+      await expect(editor.getByTestId("rule-editor-target_class-picked")).toHaveAttribute(
+        "data-entity-id",
+        otherTarget.id,
+      );
+      const rationale = drawer.getByTestId("propose-mapping-change-rationale");
+      await expect(rationale).toHaveValue("E2E: personas map to agents");
+      await rationale.fill("E2E: edited in place");
+      await expect(submit).toHaveText("Replace operation #1");
+      await submit.click();
+
+      await expect(drawer.getByTestId("propose-mapping-change-done")).toContainText(
+        "Edited operation #1",
+      );
+      const proposal = await readProposal(page, changeProposalId);
+      expect(proposal.operations).toHaveLength(2);
+      const edited = proposal.operations.find((o) => o.seq === 1)!;
+      expect(edited).toMatchObject({
+        id: changeOpId,
+        kind: "mapping_rule",
+        target_id: ruleId,
+        status: "pending",
+        rationale: "E2E: edited in place",
+      });
+      expect(edited.fields).toEqual({
+        params: { source_class: sourceClass.id, target_class: otherTarget.id },
+      });
+    });
+  });
+
+  test("a rule an open proposal would orphan is flagged, with its fix there", async ({ page }) => {
+    const { sourceTaxonomy, sourceClass, mappingId, ruleId } = await seedAppliedMapping(page);
+    const drop = await apiRequest<ChangeProposal>(page, "/api/proposals", {
+      method: "POST",
+      body: {
+        taxonomy_id: sourceTaxonomy.id,
+        title: "E2E drop persona",
+        source: "user",
+        operations: [{ seq: 1, op: "delete", kind: "class", target_id: sourceClass.id }],
+      },
+    });
+    const deleteOp = drop.operations[0];
+    expect(deleteOp.status).toBe("pending");
+
+    await page.goto(`/app/schema/mappings/${mappingId}`);
+    await page.waitForLoadState("networkidle");
+    await expect(page.getByTestId("mapping-page")).toBeVisible();
+    const risk = page.getByTestId(`mapping-rule-risks-${ruleId}-${deleteOp.id}`);
+
+    await test.step("the rule is flagged and links to the proposal", async () => {
+      await expect(page.getByTestId("mapping-at-risk")).toContainText("1 rule is at risk");
+      await expect(page.getByTestId(`mapping-rule-at-risk-${ruleId}`)).toHaveText("At risk");
+      await expect(page.getByTestId(`mapping-rule-${ruleId}`)).toHaveAttribute(
+        "data-at-risk",
+        "true",
+      );
+      await expect(risk).toContainText(
+        "Deletes class E2E Propose Persona in E2E drop persona (operation #1, pending)",
+      );
+      await expect(
+        risk.getByTestId(`mapping-rule-risks-${ruleId}-${deleteOp.id}-link`),
+      ).toHaveAttribute("href", `/app/proposals/${drop.id}?selected=${deleteOp.id}`);
+    });
+
+    await test.step("Propose delete there adds the fix to that proposal, ahead of its delete", async () => {
+      await risk.getByTestId(`mapping-rule-risks-${ruleId}-${deleteOp.id}-delete`).click();
+      const drawer = page.getByTestId("propose-mapping-change");
+      await expect(drawer).toBeVisible();
+      await expect(drawer).toHaveAccessibleName(/^Propose deleting element rule #1/);
+      await expect(drawer.getByTestId("propose-mapping-change-proposal")).toContainText(
+        "E2E drop persona",
+      );
+      const submit = drawer.getByTestId("propose-mapping-change-submit");
+      await expect(submit).toHaveText("Add to the proposal");
+      await submit.click();
+      await expect(drawer.getByTestId("propose-mapping-change-done")).toContainText(
+        "operation #0 of E2E drop persona",
+      );
+
+      const proposal = await readProposal(page, drop.id);
+      const bySeq = [...proposal.operations].sort((a, b) => a.seq - b.seq);
+      expect(bySeq.map((o) => [o.seq, o.op, o.kind, o.target_id])).toEqual([
+        [0, "delete", "mapping_rule", ruleId],
+        [1, "delete", "class", sourceClass.id],
+      ]);
+
+      await drawer.getByTestId("propose-mapping-change-close").click();
+      // The proposal now fixes the rule ahead of its delete.
+      await expect(risk).toContainText("Operation #0 there already fixes this rule.");
+      await expect(
+        risk.getByTestId(`mapping-rule-risks-${ruleId}-${deleteOp.id}-delete`),
+      ).toHaveCount(0);
     });
   });
 });

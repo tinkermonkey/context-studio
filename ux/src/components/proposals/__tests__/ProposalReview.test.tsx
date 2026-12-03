@@ -838,8 +838,14 @@ describe("the review page", () => {
     );
     expect(screen.queryByTestId("operation-mapping-in-use-op-rel")).not.toBeInTheDocument();
     const callout = await screen.findByTestId("review-mapping-in-use-callout");
-    expect(callout).toHaveTextContent("element rule #2 of mapping c4 (target_class), on DR spec");
-    expect(callout).toHaveTextContent("Propose the fix on taxonomy DR spec (tax-2).");
+    expect(callout).toHaveTextContent("applying it fails until they are fixed");
+    const fixes = screen.getByTestId("review-blocked-fixes");
+    expect(fixes).toHaveTextContent("element rule #2 of mapping c4 (target_class), on DR spec");
+    // A rule of another taxonomy: only a note, its fix is proposed there (#1866)
+    expect(screen.getByTestId("review-blocked-fix-0-elsewhere")).toHaveTextContent(
+      "This rule belongs to DR spec",
+    );
+    expect(screen.queryByTestId("review-blocked-fix-0-remove")).not.toBeInTheDocument();
   });
 
   it("skips relationships that would fail at apply when accepting in bulk, and says how many", async () => {

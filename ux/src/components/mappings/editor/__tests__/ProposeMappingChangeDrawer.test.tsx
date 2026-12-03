@@ -1,7 +1,8 @@
 /**
  * Propose a change to a mapping rule or its settings (#1874): the rule editor
  * per kind, and the drawer that adds the operation to an open proposal on the
- * source taxonomy or starts one.
+ * source taxonomy or starts one. The warning when the proposal already changes
+ * the rule (#1934), and a proposal picked for a rule at risk (#1868).
  */
 import { describe, it, expect, beforeAll, afterEach, afterAll, vi } from "vitest";
 import { screen, waitFor, within } from "@testing-library/react";
@@ -101,7 +102,33 @@ const existing = createChangeProposal({
   operations: [createProposedOperation({ id: "op-1", seq: 3 })],
 });
 
-function serve({ open = [existing] } = {}) {
+/** An open proposal that already changes rule r-1 (operation #2) and deletes class Actor (#3). */
+const changesTheRule = createChangeProposal({
+  id: "prop-2",
+  taxonomy_id: "tax-1",
+  title: "Retire actors",
+  status: "open",
+  operations: [
+    createProposedOperation({
+      id: "op-rule",
+      seq: 2,
+      op: "update",
+      kind: "mapping_rule",
+      target_id: "r-1",
+      fields: { params: { source_class: "c-persona", target_class: "c-person" } },
+      rationale: "Personas are people",
+    }),
+    createProposedOperation({
+      id: "op-del",
+      seq: 3,
+      op: "delete",
+      kind: "class",
+      target_id: "c-actor",
+    }),
+  ],
+});
+
+function serve({ open = [existing], proposal = existing } = {}) {
   const sent: { amend?: unknown; create?: unknown; listed?: URLSearchParams } = {};
   server.use(
     http.get("*/api/mappings/:id/choices", () => HttpResponse.json(choices)),
@@ -109,11 +136,11 @@ function serve({ open = [existing] } = {}) {
       sent.listed = new URL(request.url).searchParams;
       return HttpResponse.json({ items: open, total: open.length });
     }),
-    http.get("*/api/proposals/:id", () => HttpResponse.json(existing)),
+    http.get("*/api/proposals/:id", () => HttpResponse.json(proposal)),
     http.post("*/api/proposals/:id/amend", async ({ request }) => {
       sent.amend = await request.json();
       const added = createProposedOperation({ id: "op-new", seq: 4, status: "pending" });
-      return HttpResponse.json({ ...existing, operations: [...existing.operations, added] });
+      return HttpResponse.json({ ...proposal, operations: [...proposal.operations, added] });
     }),
     http.post("*/api/proposals", async ({ request }) => {
       sent.create = await request.json();
@@ -219,6 +246,110 @@ function renderDrawer(draft: MappingChangeDraft) {
 }
 
 describe("ProposeMappingChangeDrawer", () => {
+  it("warns when the proposal already changes the rule, and edits that change instead", async () => {
+    const user = userEvent.setup();
+    const sent = serve({ open: [changesTheRule], proposal: changesTheRule });
+    renderDrawer({ rule, op: "update", value: { ...rule.params, target_class: "c-system" } });
+
+    const select = screen.getByTestId("propose-mapping-change-proposal");
+    await waitFor(() => expect(within(select).getAllByRole("option")).toHaveLength(2));
+    await user.selectOptions(select, "prop-2");
+
+    const warning = await screen.findByTestId("propose-mapping-change-existing");
+    expect(warning).toHaveTextContent("This proposal already changes this rule: operation #2");
+    expect(within(warning).getByTestId("propose-mapping-change-existing-line")).toHaveTextContent(
+      "Persona",
+    );
+    // Held until the person chooses
+    expect(screen.getByTestId("propose-mapping-change-submit")).toBeDisabled();
+
+    await user.click(screen.getByTestId("propose-mapping-change-edit-existing"));
+    expect(screen.queryByTestId("propose-mapping-change-existing")).not.toBeInTheDocument();
+    expect(screen.getByTestId("propose-mapping-change-replacing")).toHaveTextContent(
+      "Editing operation #2",
+    );
+    // The editor starts from what that operation proposes
+    expect(screen.getByTestId("propose-mapping-change-after")).toHaveTextContent("Persona");
+    expect(screen.getByTestId("propose-mapping-change-rationale")).toHaveValue(
+      "Personas are people",
+    );
+    const submit = screen.getByTestId("propose-mapping-change-submit");
+    expect(submit).toHaveTextContent("Replace operation #2");
+    await user.click(submit);
+
+    expect(await screen.findByTestId("propose-mapping-change-done")).toHaveTextContent(
+      "Edited operation #2 of Retire actors",
+    );
+    expect(sent.amend).toEqual({
+      replace: [
+        {
+          seq: 2,
+          op: "update",
+          kind: "mapping_rule",
+          target_id: "r-1",
+          fields: { params: { source_class: "c-persona", target_class: "c-person" } },
+          rationale: "Personas are people",
+        },
+      ],
+    });
+  });
+
+  it("picks another proposal from the warning", async () => {
+    const user = userEvent.setup();
+    serve({ open: [changesTheRule], proposal: changesTheRule });
+    renderDrawer({ rule, op: "delete" });
+
+    const select = screen.getByTestId("propose-mapping-change-proposal");
+    await waitFor(() => expect(within(select).getAllByRole("option")).toHaveLength(2));
+    await user.selectOptions(select, "prop-2");
+    await screen.findByTestId("propose-mapping-change-existing");
+
+    await user.click(screen.getByTestId("propose-mapping-change-pick-another"));
+    expect(screen.queryByTestId("propose-mapping-change-existing")).not.toBeInTheDocument();
+    expect(select).toHaveValue("__new__");
+    expect(screen.getByTestId("propose-mapping-change-submit")).toBeEnabled();
+  });
+
+  it("adds a fix to the proposal that puts the rule at risk, ahead of its delete", async () => {
+    const user = userEvent.setup();
+    const atRisk = createChangeProposal({
+      id: "prop-3",
+      taxonomy_id: "tax-1",
+      title: "Drop Actor",
+      status: "open",
+      source: "mcp",
+      operations: [
+        createProposedOperation({ id: "op-a", seq: 1, kind: "class", target_id: "c-x" }),
+        createProposedOperation({
+          id: "op-b",
+          seq: 3,
+          op: "delete",
+          kind: "class",
+          target_id: "c-actor",
+        }),
+      ],
+    });
+    const sent = serve({ open: [], proposal: atRisk });
+    renderDrawer({
+      rule,
+      op: "delete",
+      proposal: { id: "prop-3", title: "Drop Actor" },
+      before: 3,
+    });
+
+    // Picked for the person, though it isn't one of the people's own
+    const select = screen.getByTestId("propose-mapping-change-proposal");
+    expect(select).toHaveValue("prop-3");
+    expect(within(select).getByRole("option", { name: "Add to: Drop Actor" })).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByTestId("propose-mapping-change-submit")).toBeEnabled());
+    await user.click(screen.getByTestId("propose-mapping-change-submit"));
+
+    await screen.findByTestId("propose-mapping-change-done");
+    expect(sent.amend).toMatchObject({
+      add: [{ seq: 2, op: "delete", kind: "mapping_rule", target_id: "r-1" }],
+    });
+  });
+
   it("adds the change to an open proposal, with the next seq", async () => {
     const user = userEvent.setup();
     const sent = serve();

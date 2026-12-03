@@ -75,20 +75,128 @@ class TestDeletingAMappedClassOnTheMappingsOwnTaxonomy:
         assert [o.status for o in applied.values()] == [OperationStatus.APPLIED] * 2
         assert world.repo.get_class(world.persona.id) is None
 
-    def test_a_rule_fix_that_comes_after_it_does_not_let_it_through(self, world):
+    def test_a_rule_fix_that_comes_after_it_runs_first_when_applied_with_it(self, world):
+        # #1865: a fix staged with a later seq (none was free ahead) still runs first
         _, rules = world.a_mapping()
         proposal = world.propose(
             delete(1, K.CLASS, world.persona.id),
             OperationDraft(2, T.DELETE, K.MAPPING_RULE, target_id=rules[0].id),
         )
+        (uses,) = world.service.mapping_uses(proposal).values()
+        assert [u.fixed_by_seq for u in uses] == [2]
+
         applied = apply_ops(world, proposal, 1, 2)
+        assert [o.status for o in applied.values()] == [OperationStatus.APPLIED] * 2
+        assert world.repo.get_class(world.persona.id) is None
+        # Seqs never move: clients join decisions to their plans by seq
+        assert sorted(applied) == [1, 2]
+
+    def test_a_late_fix_runs_ahead_of_its_change_not_the_change_after_it(self, world):
+        # #1865 review: the fix moves, not the change, so an operation between the
+        # change and its fix still finds the change applied (deleting Role needs
+        # its subclass Analyst gone first; no rule names Role)
+        mapping, _ = world.a_mapping()
+        role = world.ontology.create_class(
+            world.persona.concept_scheme_id, "Role", identifier="role"
+        )
+        analyst = world.ontology.create_class(
+            world.persona.concept_scheme_id,
+            "Analyst",
+            identifier="analyst",
+            parent_class_id=role.id,
+        )
+        world.apply_all(
+            world.propose(
+                world.rule_draft(1, world.element(analyst.id, world.person.id), mapping=mapping.id)
+            )
+        )
+        analyst_rule = next(
+            r
+            for r in world.mapping_repo.list_rules(mapping.id)
+            if r.params.get("source_class") == analyst.id
+        )
+        proposal = world.propose(
+            delete(0, K.CLASS, analyst.id),
+            delete(1, K.CLASS, role.id),
+            OperationDraft(2, T.DELETE, K.MAPPING_RULE, target_id=analyst_rule.id),
+        )
+        (uses,) = world.service.mapping_uses(proposal).values()
+        assert [u.fixed_by_seq for u in uses] == [2]
+
+        applied = apply_ops(world, proposal, 0, 1, 2)
+        assert {s: o.status for s, o in applied.items()} == {
+            s: OperationStatus.APPLIED for s in (0, 1, 2)
+        }, {s: o.reason for s, o in applied.items()}
+        assert world.repo.get_class(role.id) is None
+
+    def test_a_fix_naming_a_later_create_runs_after_it_and_the_change_after_the_fix(self, world):
+        # The retarget names a successor this proposal creates after the delete,
+        # so the fix can't run ahead of the delete: the delete waits for the fix
+        _, rules = world.a_mapping()
+        params = dict(rules[0].params, source_class="$role")
+        proposal = world.propose(
+            delete(1, K.CLASS, world.persona.id),
+            OperationDraft(
+                2,
+                T.CREATE,
+                K.CLASS,
+                ref="role",
+                fields={"concept_scheme_id": world.persona.concept_scheme_id, "title": "Role"},
+            ),
+            update(3, K.MAPPING_RULE, rules[0].id, params=params),
+        )
+        applied = apply_ops(world, proposal, 1, 2, 3)
+        assert {s: o.status for s, o in applied.items()} == {
+            s: OperationStatus.APPLIED for s in (1, 2, 3)
+        }, {s: o.reason for s, o in applied.items()}
+        assert world.repo.get_class(world.persona.id) is None
+        rule = world.mapping_repo.get_rule(rules[0].id)
+        assert rule.params["source_class"] == applied[2].result_entity_id
+
+    def test_the_change_alone_is_still_refused_when_its_fix_is_not_chosen(self, world):
+        _, rules = world.a_mapping()
+        proposal = world.propose(
+            delete(1, K.CLASS, world.persona.id),
+            OperationDraft(2, T.DELETE, K.MAPPING_RULE, target_id=rules[0].id),
+        )
+        applied = apply_ops(world, proposal, 1)
         assert applied[1].status is OperationStatus.FAILED
         assert applied[1].reason.startswith(MAPPING_IN_USE)
-        assert applied[2].status is OperationStatus.APPLIED
 
-        # Applying the failed delete again goes through now that the rule is gone.
+        # Applying the fix, then the failed delete again, goes through.
+        apply_ops(world, world.service.get(proposal.id), 2)
         again = apply_ops(world, world.service.get(proposal.id), 1)
         assert again[1].status is OperationStatus.APPLIED
+
+    def test_a_suggested_fix_with_no_seq_free_ahead_unblocks_the_change(self, world):
+        # #1865: the delete takes seq 0, so the server suggests the next free seq;
+        # amended in as suggested, review marks the use fixed and both apply.
+        _, rules = world.a_mapping()
+        proposal = world.propose(delete(0, K.CLASS, world.persona.id))
+        (uses,) = world.service.mapping_uses(proposal).values()
+        (removal,) = [f for f in uses[0].suggested_fixes if f.kind.value == "delete_rule"]
+        assert (removal.seq, removal.before_seq) == (1, 0)
+
+        amended = world.service.amend(
+            proposal.id,
+            add=[
+                OperationDraft(
+                    removal.seq,
+                    T.DELETE,
+                    K.MAPPING_RULE,
+                    target_id=removal.target_id,
+                    rationale=removal.summary,
+                )
+            ],
+        )
+        (uses,) = world.service.mapping_uses(amended).values()
+        assert [u.fixed_by_seq for u in uses] == [1]
+        assert uses[0].suggested_fixes == ()
+
+        applied = apply_ops(world, amended, 0, 1)
+        assert [o.status for o in applied.values()] == [OperationStatus.APPLIED] * 2
+        assert world.repo.get_class(world.persona.id) is None
+        assert rules[0].id not in {r.id for r in world.mapping_repo.list_rules(rules[0].mapping_id)}
 
     def test_a_rule_update_that_still_names_the_class_is_not_a_fix(self, world):
         _, rules = world.a_mapping()

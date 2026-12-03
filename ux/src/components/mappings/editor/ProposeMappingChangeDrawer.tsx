@@ -12,15 +12,21 @@ import { ApiError } from "@/api/client/interceptors";
 import { useMappingChoices } from "@/api/hooks/mappings";
 import {
   useAmendChangeProposal,
+  useChangeProposal,
   useChangeProposals,
   useCreateChangeProposal,
 } from "@/api/hooks/proposals";
 import type { Mapping, MappingRule, RuleReference } from "@/api/services/mappings";
-import type { ChangeProposal, ProposedOperationRequest } from "@/api/services/proposals";
+import type {
+  ChangeProposal,
+  ProposedOperation,
+  ProposedOperationRequest,
+} from "@/api/services/proposals";
 import { ProposalLink } from "@/components/proposals/ProposalLink";
 import { RuleLine } from "../RuleLine";
 import { isRuleKind, ruleLine } from "../ruleModel";
 import { RuleEditor, fieldsOf, type EditedKind } from "./RuleEditor";
+import { existingRuleChange, isEditable } from "./existingChange";
 import { cleanParams, missingFields } from "./ruleFields";
 import "./ruleEditor.css";
 
@@ -35,12 +41,29 @@ export interface MappingChangeDraft {
   value?: Params;
   /** Why, to start from (a suggested fix's summary). */
   rationale?: string;
+  /**
+   * An open proposal to add it to, picked for the person: the one whose
+   * delete puts the rule at risk (#1868). Listed even when it isn't one of
+   * the people's own.
+   */
+  proposal?: { id: string; title: string };
+  /** Add it ahead of this operation of that proposal (the delete it unblocks). */
+  before?: number;
+}
+
+/** A proposal the change goes into, at a given seq (review's fix for a blocked change, #1865). */
+export interface MappingChangeTarget {
+  proposalId: string;
+  /** The seq the server suggests: ahead of the change it unblocks when one is free. */
+  seq: number;
 }
 
 interface ProposeMappingChangeDrawerProps {
   mapping: Mapping;
   /** The change to propose; the drawer is closed without one. */
   draft: MappingChangeDraft | null;
+  /** Given, the change goes into this proposal at this seq, and the drawer closes when it does. */
+  target?: MappingChangeTarget;
   onClose: () => void;
 }
 
@@ -49,13 +72,45 @@ const NEW_PROPOSAL = "__new__";
 const OPEN_PROPOSALS_LIMIT = 100;
 
 /** The 422's per-operation messages, else the error's own. */
-function errorLines(error: unknown): string[] {
+export function errorLines(error: unknown): string[] {
   if (error instanceof ApiError) {
     const errors = (error.body as { errors?: Array<{ message?: string }> } | undefined)?.errors;
     const messages = (errors ?? []).map((e) => e.message).filter((m): m is string => !!m);
     return messages.length > 0 ? messages : [error.detail];
   }
   return [error instanceof Error ? error.message : "The proposal could not be saved"];
+}
+
+/** What a proposal's operation on the rule (or the settings) does, as a person reads it. */
+function ExistingChange({
+  operation,
+  rule,
+  nameOf,
+}: {
+  operation: ProposedOperation;
+  rule: MappingRule | undefined;
+  nameOf: (id: string) => string;
+}) {
+  const fields = (operation.fields ?? {}) as Params;
+  if (operation.op === "delete") {
+    return <span>Deletes this rule.</span>;
+  }
+  if (rule) {
+    const kind = isRuleKind(rule.kind) ? rule.kind : undefined;
+    return (
+      <RuleLine
+        line={ruleLine(kind, (fields.params ?? {}) as Params)}
+        label={({ id }) => ({ text: nameOf(id) })}
+        data-testid="propose-mapping-change-existing-line"
+      />
+    );
+  }
+  const settings = (fields.settings ?? {}) as Params;
+  return Object.keys(settings).length === 0 ? (
+    <span>Clears the settings.</span>
+  ) : (
+    <code className="propose-mapping-change__settings">{JSON.stringify(settings)}</code>
+  );
 }
 
 /** Names for the ids a rule or the settings name, from what the API resolved. */
@@ -91,12 +146,27 @@ export function draftOperation(
   };
 }
 
-function Result({ proposal, onClose }: { proposal: ChangeProposal; onClose: () => void }) {
-  const added = proposal.operations.reduce((a, b) => (b.seq > a.seq ? b : a));
+function Result({
+  proposal,
+  replaced,
+  mapping,
+  rule,
+  onClose,
+}: {
+  proposal: ChangeProposal;
+  replaced: boolean;
+  mapping: Mapping;
+  rule: MappingRule | undefined;
+  onClose: () => void;
+}) {
+  // A proposal holds one operation on a rule: the one just added or edited
+  const added =
+    existingRuleChange(proposal, mapping, rule) ??
+    proposal.operations.reduce((a, b) => (b.seq > a.seq ? b : a));
   return (
     <div className="stack-lg" data-testid="propose-mapping-change-done">
       <FormCallout variant="info" icon="check">
-        Added as operation #{added.seq} of{" "}
+        {replaced ? "Edited" : "Added as"} operation #{added.seq} of{" "}
         <ProposalLink
           proposalId={proposal.id}
           operationId={added.id}
@@ -120,10 +190,12 @@ function Result({ proposal, onClose }: { proposal: ChangeProposal; onClose: () =
 function ProposeForm({
   mapping,
   draft,
+  target,
   onClose,
 }: {
   mapping: Mapping;
   draft: MappingChangeDraft;
+  target?: MappingChangeTarget;
   onClose: () => void;
 }) {
   const kind: EditedKind = draft.rule
@@ -136,22 +208,34 @@ function ProposeForm({
   const [rationale, setRationale] = useState(draft.rationale ?? "");
   // A new proposal unless the person picks an open one: adding to one is a
   // choice, and the list arriving later never changes what they picked.
-  const [chosen, setChosen] = useState<string>(NEW_PROPOSAL);
+  const [chosen, setChosen] = useState<string>(
+    target?.proposalId ?? draft.proposal?.id ?? NEW_PROPOSAL,
+  );
+  // The chosen proposal's operation on this rule that the person chose to edit instead
+  const [replacing, setReplacing] = useState<ProposedOperation | null>(null);
   const [title, setTitle] = useState(`Fix mapping ${mapping.identifier}`);
   const [missing, setMissing] = useState<string[]>([]);
-  const [done, setDone] = useState<ChangeProposal | null>(null);
+  const [done, setDone] = useState<{ proposal: ChangeProposal; replaced: boolean } | null>(null);
 
   const taxonomyId = mapping.source_taxonomy.id;
   const { data: choices } = useMappingChoices(mapping.id, draft.op === "update");
   // People's own open proposals; a client's (DR, House) or a pipeline's are
   // theirs to change, not this page's.
-  const { data: open } = useChangeProposals({
-    taxonomy_id: taxonomyId,
-    status: "open",
-    source: "user",
-    fields: "summary",
-    limit: OPEN_PROPOSALS_LIMIT,
-  });
+  const { data: open } = useChangeProposals(
+    {
+      taxonomy_id: taxonomyId,
+      status: "open",
+      source: "user",
+      fields: "summary",
+      limit: OPEN_PROPOSALS_LIMIT,
+    },
+    { enabled: !target },
+  );
+  const { data: picked } = useChangeProposal(chosen === NEW_PROPOSAL ? "" : chosen);
+  const existing =
+    chosen === NEW_PROPOSAL ? undefined : existingRuleChange(picked, mapping, draft.rule);
+  // Held until the person edits that operation instead or picks another proposal (#1934)
+  const blocked = !!existing && replacing?.id !== existing.id;
   const amend = useAmendChangeProposal();
   const create = useCreateChangeProposal({ silent: true });
   const saving = amend.isPending || create.isPending;
@@ -175,7 +259,32 @@ function ProposeForm({
   const fields = fieldsOf(kind);
   const cleaned = cleanParams(fields, value);
 
-  if (done) return <Result proposal={done} onClose={onClose} />;
+  if (done)
+    return (
+      <Result
+        proposal={done.proposal}
+        replaced={done.replaced}
+        mapping={mapping}
+        rule={draft.rule}
+        onClose={onClose}
+      />
+    );
+
+  const choose = (id: string) => {
+    setChosen(id);
+    setReplacing(null);
+  };
+
+  const editInstead = (operation: ProposedOperation) => {
+    setReplacing(operation);
+    const fields = (operation.fields ?? {}) as Params;
+    const proposed = draft.rule ? fields.params : fields.settings;
+    if (draft.op === "update" && operation.op === "update" && proposed) {
+      setValue(proposed as Params);
+      setMissing([]);
+    }
+    if (!rationale.trim() && operation.rationale) setRationale(operation.rationale);
+  };
 
   const submit = () => {
     if (draft.op === "update") {
@@ -185,8 +294,17 @@ function ProposeForm({
     }
     amend.reset();
     create.reset();
+    if (blocked) return;
     const operation = draftOperation(mapping, draft, cleaned, rationale);
-    if (chosen === NEW_PROPOSAL) {
+    // Review's fix goes back to the review, which shows it; elsewhere the drawer says what it did
+    const finish = (replaced: boolean) => (proposal: ChangeProposal) =>
+      target ? onClose() : setDone({ proposal, replaced });
+    if (target && !replacing) {
+      amend.mutate(
+        { id: target.proposalId, operations: [{ ...operation, seq: target.seq }] },
+        { onSuccess: finish(false) },
+      );
+    } else if (chosen === NEW_PROPOSAL) {
       create.mutate(
         {
           taxonomy_id: taxonomyId,
@@ -196,10 +314,16 @@ function ProposeForm({
           supersedes: [],
           operations: [{ ...operation, seq: 1 }],
         },
-        { onSuccess: setDone },
+        { onSuccess: finish(false) },
+      );
+    } else if (replacing) {
+      amend.mutate(
+        { id: chosen, replace: [{ ...operation, seq: replacing.seq }] },
+        { onSuccess: finish(true) },
       );
     } else {
-      amend.mutate({ id: chosen, operations: [operation] }, { onSuccess: setDone });
+      const before = chosen === draft.proposal?.id ? draft.before : undefined;
+      amend.mutate({ id: chosen, operations: [operation], before }, { onSuccess: finish(false) });
     }
   };
 
@@ -261,26 +385,35 @@ function ProposeForm({
           data-testid="propose-mapping-change-rationale"
         />
       </Field>
-      <Field
-        label="Proposal"
-        hint={`on ${mapping.source_taxonomy.title ?? "the source taxonomy"}`}
-        htmlFor="propose-mapping-change-proposal"
-      >
-        <Select
-          id="propose-mapping-change-proposal"
-          value={chosen}
-          onChange={setChosen}
-          data-testid="propose-mapping-change-proposal"
+      {target ? (
+        <p className="propose-mapping-change__target" data-testid="propose-mapping-change-target">
+          Adds to this proposal as operation #{target.seq}, ahead of the change it unblocks.
+        </p>
+      ) : (
+        <Field
+          label="Proposal"
+          hint={`on ${mapping.source_taxonomy.title ?? "the source taxonomy"}`}
+          htmlFor="propose-mapping-change-proposal"
         >
-          <Select.Item value={NEW_PROPOSAL}>Start a new proposal</Select.Item>
-          {(open?.items ?? []).map((proposal) => (
-            <Select.Item key={proposal.id} value={proposal.id}>
-              Add to: {proposal.title}
-            </Select.Item>
-          ))}
-        </Select>
-      </Field>
-      {chosen === NEW_PROPOSAL && (
+          <Select
+            id="propose-mapping-change-proposal"
+            value={chosen}
+            onChange={choose}
+            data-testid="propose-mapping-change-proposal"
+          >
+            <Select.Item value={NEW_PROPOSAL}>Start a new proposal</Select.Item>
+            {draft.proposal && !open?.items.some((p) => p.id === draft.proposal?.id) && (
+              <Select.Item value={draft.proposal.id}>Add to: {draft.proposal.title}</Select.Item>
+            )}
+            {(open?.items ?? []).map((proposal) => (
+              <Select.Item key={proposal.id} value={proposal.id}>
+                Add to: {proposal.title}
+              </Select.Item>
+            ))}
+          </Select>
+        </Field>
+      )}
+      {!target && chosen === NEW_PROPOSAL && (
         <Field label="Title" htmlFor="propose-mapping-change-title" required>
           <TextInput
             id="propose-mapping-change-title"
@@ -289,6 +422,55 @@ function ProposeForm({
             data-testid="propose-mapping-change-title"
           />
         </Field>
+      )}
+      {existing && blocked && (
+        <FormCallout variant="warn" icon="alert" data-testid="propose-mapping-change-existing">
+          <div className="stack-sm">
+            <span>
+              This proposal already changes {draft.rule ? "this rule" : "the settings"}:{" "}
+              <ProposalLink
+                proposalId={chosen}
+                operationId={existing.id}
+                data-testid="propose-mapping-change-existing-link"
+              >
+                operation #{existing.seq}
+              </ProposalLink>{" "}
+              ({existing.status}). A proposal holds one change to a rule.
+            </span>
+            <ExistingChange
+              operation={existing}
+              rule={draft.rule}
+              nameOf={(id) => names.get(id) ?? labels.get(id) ?? id}
+            />
+            <div className="propose-mapping-change__choices">
+              {isEditable(existing) && (
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => editInstead(existing)}
+                  data-testid="propose-mapping-change-edit-existing"
+                >
+                  Edit that change instead
+                </Button>
+              )}
+              {!target && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => choose(NEW_PROPOSAL)}
+                  data-testid="propose-mapping-change-pick-another"
+                >
+                  Start a new proposal instead
+                </Button>
+              )}
+            </div>
+          </div>
+        </FormCallout>
+      )}
+      {replacing && !blocked && (
+        <FormCallout variant="info" icon="info" data-testid="propose-mapping-change-replacing">
+          Editing operation #{replacing.seq} of this proposal: submitting replaces it.
+        </FormCallout>
       )}
       {error && (
         <FormCallout variant="error" icon="alert" data-testid="propose-mapping-change-error">
@@ -304,10 +486,14 @@ function ProposeForm({
         <Button
           variant="primary"
           onClick={submit}
-          disabled={saving}
+          disabled={saving || blocked}
           data-testid="propose-mapping-change-submit"
         >
-          {chosen === NEW_PROPOSAL ? "Start the proposal" : "Add to the proposal"}
+          {chosen === NEW_PROPOSAL
+            ? "Start the proposal"
+            : replacing && !blocked
+              ? `Replace operation #${replacing.seq}`
+              : "Add to the proposal"}
         </Button>
       </div>
     </div>
@@ -323,6 +509,7 @@ function ProposeForm({
 export function ProposeMappingChangeDrawer({
   mapping,
   draft,
+  target,
   onClose,
 }: ProposeMappingChangeDrawerProps) {
   const what = draft?.rule
@@ -343,9 +530,10 @@ export function ProposeMappingChangeDrawer({
       {draft && (
         // A new draft starts a new form (the key resets its state).
         <ProposeForm
-          key={`${draft.rule?.id ?? "settings"}-${draft.op}-${JSON.stringify(draft.value ?? null)}`}
+          key={`${draft.rule?.id ?? "settings"}-${draft.op}-${draft.proposal?.id ?? ""}-${JSON.stringify(draft.value ?? null)}`}
           mapping={mapping}
           draft={draft}
+          target={target}
           onClose={onClose}
         />
       )}

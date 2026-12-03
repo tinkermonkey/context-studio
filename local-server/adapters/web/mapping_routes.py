@@ -6,7 +6,8 @@ GET /api/mappings/{id} shows one with its rules; see
 `adapters.serialization.mapping_views`. GET /api/mappings/uses?entity_id= lists the rules that name entities, and
 GET /api/mappings/{id}/check reports what is
 wrong with one (#1753), with fixes to propose, and GET /api/mappings/{id}/choices
-lists what each side offers a rule editor (#1874). Mappings change only through change
+lists what each side offers a rule editor (#1874), and GET /api/mappings/{id}/at-risk
+lists the rules open proposals would orphan (#1868). Mappings change only through change
 proposals (kinds mapping and mapping_rule, POST /api/proposals).
 """
 
@@ -15,19 +16,22 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from adapters.serialization.mapping_views import mapping_summary, mapping_view
-from adapters.web.dependencies import get_mapping_service
+from adapters.web.dependencies import get_mapping_service, get_proposal_service
 from adapters.web.schemas.mappings import (
     MappingCheckResponse,
     MappingChoicesResponse,
     MappingListResponse,
     MappingResponse,
+    MappingRulesAtRiskResponse,
     MappingSummaryResponse,
     MappingUseResponse,
     MappingUsesResponse,
+    RuleAtRiskResponse,
 )
 from domain.mapping.exceptions import MappingNotFoundError
 from domain.mapping.services import MappingService
 from domain.mapping.value_objects import RuleKind
+from domain.versioning.proposal_service import ProposalService
 from utils.async_executor import run_sync_in_executor
 
 router = APIRouter(prefix="/api/mappings", tags=["mappings"])
@@ -142,3 +146,32 @@ async def get_mapping_choices(
     source taxonomy (mapping_rule operations).
     """
     return await run_sync_in_executor(_choices, service, mapping_id)
+
+
+def _at_risk(service: ProposalService, mapping_id: str) -> MappingRulesAtRiskResponse:
+    try:
+        risks = [
+            RuleAtRiskResponse.from_domain(r) for r in service.mapping_rules_at_risk(mapping_id)
+        ]
+    except MappingNotFoundError:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Mapping not found")
+    return MappingRulesAtRiskResponse(mapping_id=mapping_id, risks=risks, total=len(risks))
+
+
+@router.get(
+    "/{mapping_id}/at-risk",
+    response_model=MappingRulesAtRiskResponse,
+    responses={404: {"description": "No mapping with this id"}},
+)
+async def get_mapping_rules_at_risk(
+    mapping_id: str,
+    service: ProposalService = Depends(get_proposal_service),
+) -> MappingRulesAtRiskResponse:
+    """
+    The rules of a mapping (and its settings) that an open proposal would orphan: a
+    pending or failed delete of what a rule names (a class's attributes with it), or an
+    attribute update that stops allowing a value a rule's guard tests. Each names the
+    proposal and operation, so the rule can be fixed there before the change is applied
+    (applying it is refused with mapping_in_use while a rule names what it removes).
+    """
+    return await run_sync_in_executor(_at_risk, service, mapping_id)

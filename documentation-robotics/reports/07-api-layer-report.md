@@ -16,11 +16,11 @@ REST APIs, operations, endpoints, and API integrations.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 508   |
+| Elements                  | 509   |
 | Intra-Layer Relationships | 391   |
-| Inter-Layer Relationships | 618   |
-| Inbound Relationships     | 239   |
-| Outbound Relationships    | 379   |
+| Inter-Layer Relationships | 623   |
+| Inbound Relationships     | 240   |
+| Outbound Relationships    | 383   |
 
 **Cross-Layer References**:
 
@@ -117,6 +117,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.get-individual-sources`                         | `operation`       | 1             |
 | `api.operation.get-mapping`                                    | `operation`       | 1             |
 | `api.operation.get-mapping-choices`                            | `operation`       | 0             |
+| `api.operation.get-mapping-rules-at-risk`                      | `operation`       | 0             |
 | `api.operation.get-mcp-connection-details`                     | `operation`       | 1             |
 | `api.operation.get-neighbors`                                  | `operation`       | 1             |
 | `api.operation.get-nlp-health`                                 | `operation`       | 1             |
@@ -584,12 +585,14 @@ flowchart TB
 | `api.operation.exposes.product.feature`                   | `api.operation.add-source`                                                           | `product.feature.sources-page-and-extract-flow`                                         | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.add-source`                                                           | `application.applicationservice.source-service`                                         | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.security.threat`                | `api.operation.add-source`                                                           | `security.threat.server-side-request-forgery-via-url-sources`                           | `security`    | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.amend-proposal`                                                       | `product.feature.fix-blocked-rules-from-review`                                         | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.amend-proposal`                                                       | `product.feature.proposal-queue-and-detail`                                             | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.amend-proposal`                                                       | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.amend-proposal`                                                       | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.amend-proposal`                                                       | `motivation.requirement.a-proposer-amends-its-open-proposal-in-place`                   | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.analyze-text`                                                         | `application.applicationservice.extraction-service`                                     | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.apply-pipeline-run`                                                   | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.apply-proposal`                                                       | `product.feature.fix-blocked-rules-from-review`                                         | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.apply-proposal`                                                       | `product.feature.proposal-queue-and-detail`                                             | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.apply-proposal`                                                       | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.apply-proposal`                                                       | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale`     | `motivation`  | `satisfies`  | many-to-many | medium   |
@@ -736,6 +739,8 @@ flowchart TB
 | `api.operation.exposes.product.feature`                   | `api.operation.get-mapping-choices`                                                  | `product.feature.propose-mapping-rule-changes`                                          | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.realizes.application.applicationfunction`  | `api.operation.get-mapping-choices`                                                  | `application.applicationfunction.mapping-rule-choices`                                  | `application` | `realizes`   | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-mapping`                                                          | `product.feature.mapping-pages`                                                         | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.get-mapping-rules-at-risk`                                            | `product.feature.mapping-rules-at-risk`                                                 | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.realizes.application.applicationfunction`  | `api.operation.get-mapping-rules-at-risk`                                            | `application.applicationfunction.mapping-rules-at-risk`                                 | `application` | `realizes`   | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-mcp-connection-details`                                           | `product.feature.mcp-integration-settings`                                              | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-mcp-connection-details`                                           | `application.applicationservice.admin-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.security.secureresource`        | `api.operation.get-mcp-connection-details`                                           | `security.secureresource.mcp-endpoint`                                                  | `security`    | `references` | many-to-many | medium   |
@@ -992,6 +997,7 @@ flowchart TB
 | `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.an-edited-end-names-an-element-by-its-ref`                   | `api.operation.apply-proposal`                                                          | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.keep-current-rejects-an-update`                              | `api.operation.reject-proposal`                                                         | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.revert-preview-lists-a-later-edit`                           | `api.operation.preview-revert`                                                          | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.rules-at-risk-read`                                          | `api.operation.get-mapping-rules-at-risk`                                               | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.api.operation`         | `testing.testcoveragetarget.anchored-text-edits`                                     | `api.operation.amend-proposal`                                                          | `api`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.api.operation`         | `testing.testcoveragetarget.anchored-text-edits`                                     | `api.operation.apply-proposal`                                                          | `api`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.api.operation`         | `testing.testcoveragetarget.anchored-text-edits`                                     | `api.operation.create-proposal`                                                         | `api`         | `covers`     | many-to-many | medium   |
@@ -1371,6 +1377,7 @@ Replace, add or remove pending operations of an open proposal (dry_run validates
 
 | Type        | Related Element                                                          | Predicate    | Direction |
 | ----------- | ------------------------------------------------------------------------ | ------------ | --------- |
+| inter-layer | `product.feature.fix-blocked-rules-from-review`                          | `exposes`    | outbound  |
 | inter-layer | `product.feature.proposal-queue-and-detail`                              | `exposes`    | outbound  |
 | inter-layer | `application.applicationservice.proposal-service`                        | `references` | outbound  |
 | inter-layer | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits` | `satisfies`  | outbound  |
@@ -1454,6 +1461,7 @@ Apply the chosen operations in seq order under the proposal's run.
 
 | Type        | Related Element                                                                     | Predicate    | Direction |
 | ----------- | ----------------------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.fix-blocked-rules-from-review`                                     | `exposes`    | outbound  |
 | inter-layer | `product.feature.proposal-queue-and-detail`                                         | `exposes`    | outbound  |
 | inter-layer | `application.applicationservice.proposal-service`                                   | `references` | outbound  |
 | inter-layer | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale` | `satisfies`  | outbound  |
@@ -3381,6 +3389,30 @@ GET /api/mappings/\{mapping_id\}/choices — the classes, predicates, relationsh
 | ----------- | ------------------------------------------------------ | ---------- | --------- |
 | inter-layer | `product.feature.propose-mapping-rule-changes`         | `exposes`  | outbound  |
 | inter-layer | `application.applicationfunction.mapping-rule-choices` | `realizes` | outbound  |
+
+### Get Mapping Rules At Risk {#get-mapping-rules-at-risk}
+
+**ID**: `api.operation.get-mapping-rules-at-risk`
+
+**Type**: `operation`
+
+GET /api/mappings/\{mapping_id\}/at-risk — the rules (and settings) of a mapping that an open proposal's pending or failed delete or allowed-value removal would orphan, each with the proposal and operation; 404 for no such mapping.
+
+#### Attributes
+
+| Name        | Value                                                           |
+| ----------- | --------------------------------------------------------------- |
+| operationId | get_mapping_rules_at_risk_api_mappings__mapping_id__at_risk_get |
+| summary     | Get Mapping Rules At Risk                                       |
+| tags        | mappings                                                        |
+
+#### Relationships
+
+| Type        | Related Element                                         | Predicate  | Direction |
+| ----------- | ------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `product.feature.mapping-rules-at-risk`                 | `exposes`  | outbound  |
+| inter-layer | `application.applicationfunction.mapping-rules-at-risk` | `realizes` | outbound  |
+| inter-layer | `testing.testcasesketch.rules-at-risk-read`             | `tests`    | inbound   |
 
 ### Get Mcp Connection Details {#get-mcp-connection-details}
 
@@ -11368,4 +11400,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-03T18:36:24.063Z | Model Version: 0.1.0
+Generated: 2026-12-03T19:45:01.771Z | Model Version: 0.1.0
