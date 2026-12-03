@@ -59,7 +59,7 @@
     type: applicationprocess
     layer_id: application
     name: Advocate Review Pipeline
-    description: "The advocate_review pipeline type (domain/pipelines/advocate_review/): input {proposal_id, advocate_ids?, seqs?, taxonomy_id?}; one item per advocate, defaulting to the taxonomy's panel and the proposal's pending operations. A briefing is built once without an LLM (BriefingBuilder: the taxonomy summary, the proposal, and per operation its change, an evidence pack and the schema neighbourhood). Each advocate gets one JSON call through LLMProvider with no tools (advise(), a function other orchestrators can call), with its persona as the system prompt and the model from its configuration_ref or the run's configuration (default Claude Sonnet 5.5). Malformed answers are dropped with a warning; a failed call records nothing and is named in the run's output; cited names are resolved to taxonomy ids. Opinions are recorded with the run id and the advocate's version and digest, with tokens and timing per advocate in the run's llm_metadata. Taxonomy-scoped lookup tools are a later iteration (advocate-lookup-tools)."
+    description: "The advocate_review pipeline type (domain/pipelines/advocate_review/): input {proposal_id, advocate_ids?, seqs?, taxonomy_id?}; one item per advocate, defaulting to the taxonomy's panel and the proposal's pending operations. A briefing is built once without an LLM (BriefingBuilder: the taxonomy summary, the proposal, and per operation its change, an evidence pack and the schema neighbourhood). With the ChatModel port and the taxonomy's lookup tools wired (app.py) and lookup_rounds above 0, each advocate answers in a turn of the tool loop (advise_with_lookups), looking the taxonomy up for at most lookup_rounds rounds, every lookup recorded on its opinions; otherwise, or for a model no chat provider serves, with one JSON call through LLMProvider and no tools (advise(), a function other orchestrators can call). Its persona is the system prompt and the model comes from its configuration_ref or the run's configuration (default Claude Sonnet 5.5). Malformed answers are dropped with a warning; a failed advocate records nothing and is named in the run's output; cited names are resolved to taxonomy ids. Opinions are recorded with the run id and the advocate's version and digest, with tokens, timing and lookup counts per advocate in the run's llm_metadata."
     metadata:
       created_at: 2026-11-29T10:54:17.694Z
       updated_at: 2026-11-29T10:54:17.694Z
@@ -69,7 +69,7 @@
       locations:
         - file: local-server/domain/pipelines/advocate_review/orchestrator.py
           symbol: AdvocateReviewOrchestrator
-  timestamp: 2026-12-03T20:43:53.054Z
+  timestamp: 2026-12-03T23:43:10.620Z
   sequenceNumber: 3
 - type: add
   elementId: application.applicationfunction.advocate-lookup-tools
@@ -81,12 +81,17 @@
     type: applicationfunction
     layer_id: application
     name: Advocate lookup tools
-    description: "Second iteration (decided 2026-11-29): advocates call taxonomy-scoped read-only lookups (search, get entity, neighbours, relationships) through the ChatModel port, in a storage-free tool loop taken out of ChatService, with a round budget; each call is recorded on the opinion. The first iteration briefs advocates without tools."
+    description: "adapters/chat/taxonomy_tools.py (#1782): taxonomy id -> search_entities, get_entity, list_relationships and get_neighbors limited to that taxonomy (TaxonomyScopedTool over the chat's read tools, TaxonomyScope deciding membership): a call about an entity outside it is refused, one may name a scheme, class or relationship type by identifier, and list items naming an entity outside it are left out (outside_taxonomy_left_out counts them). Wired from app.py with the ChatModel port; an advocate gets lookup_rounds rounds (default 4) through the tool loop, and each call is recorded on its opinions. The tools read the taxonomy before the proposal is applied, and the briefing says so."
     metadata:
       created_at: 2026-11-29T10:54:18.392Z
       updated_at: 2026-11-29T10:54:18.392Z
       version: 1
-  timestamp: 2026-11-29T11:24:44.665Z
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/chat/taxonomy_tools.py
+          symbol: build_taxonomy_lookup_tools
+  timestamp: 2026-12-03T23:43:10.708Z
   sequenceNumber: 4
 - type: add
   elementId: data-model.objectschema.advocate
@@ -122,7 +127,7 @@
     type: objectschema
     layer_id: data-model
     name: Advocate Opinion
-    description: "{id, proposal_id, operation_id?, seq?, advocate_id, advocate_version, advocate_digest, run_id, stance (support, oppose, concern, no_view), rationale, cited_ids[], suggested_change?, operation_state, created_at}. operation_id and seq both null = an opinion on the whole proposal. operation_state is the operation's amended_at ('as-proposed' when never amended), or for the whole proposal a digest of each operation it still proposes. (advocate_id, advocate_version) names a kept persona version. Staleness is derived on read, never stored."
+    description: "{id, proposal_id, operation_id?, seq?, advocate_id, advocate_version, advocate_digest, run_id, stance (support, oppose, concern, no_view), rationale, cited_ids[], suggested_change?, tool_calls[{name, input, summary, is_error}], operation_state, created_at}. operation_id and seq both null = an opinion on the whole proposal. tool_calls are the taxonomy lookups the advocate made for the answer the opinion is part of (empty when asked without tools). operation_state is the operation's amended_at ('as-proposed' when never amended), or for the whole proposal a digest of each operation it still proposes. (advocate_id, advocate_version) names a kept persona version. Staleness is derived on read, never stored."
     attributes:
       type: object
     metadata:
@@ -134,7 +139,7 @@
       locations:
         - file: local-server/domain/advocacy/opinions.py
           symbol: AdvocateOpinion
-  timestamp: 2026-12-03T19:22:04.722Z
+  timestamp: 2026-12-03T23:43:10.838Z
   sequenceNumber: 6
 - type: add
   elementId: data-store.collection.advocates
@@ -190,7 +195,7 @@
     type: collection
     layer_id: data-store
     name: advocate_opinions
-    description: "Opinions per proposal, operation and advocate (local.db): rows go with their proposal or operation; (advocate_id, advocate_version) references advocate_versions; a check keeps operation_id and seq both set or both null, and stance in its four values. Indexed by proposal, operation and advocate."
+    description: "Opinions per proposal, operation and advocate (local.db): rows go with their proposal or operation; (advocate_id, advocate_version) references advocate_versions; a check keeps operation_id and seq both set or both null, and stance in its four values; tool_calls is a JSON list (default []) of the lookups behind the opinion. Indexed by proposal, operation and advocate."
     metadata:
       created_at: 2026-11-29T10:54:23.404Z
       updated_at: 2026-11-29T10:54:23.404Z
@@ -200,7 +205,7 @@
       locations:
         - file: local-server/adapters/persistence/sqlite/models.py
           symbol: AdvocateOpinionRecord
-  timestamp: 2026-12-03T19:22:04.777Z
+  timestamp: 2026-12-03T23:43:10.941Z
   sequenceNumber: 9
 - type: add
   elementId: data-store.collection.advocate-review-runs
@@ -404,7 +409,7 @@
     type: operation
     layer_id: api
     name: List proposal opinions
-    description: "GET /api/proposals/{proposal_id}/opinions: the opinions on the whole proposal and on each operation by seq, oldest first, each with the advocate's current name and whether it is stale and why (operation amended or withdrawn, proposal changed, advocate edited); with seq, one operation's. 404 for no such proposal or operation."
+    description: "GET /api/proposals/{proposal_id}/opinions: the opinions on the whole proposal and on each operation by seq, oldest first, each with the advocate's current name, the taxonomy lookups the advocate made for it (tool_calls: name, input, summary, is_error) and whether it is stale and why (operation amended or withdrawn, proposal changed, advocate edited); with seq, one operation's. 404 for no such proposal or operation."
     attributes:
       operationId: listProposalOpinions
       summary: List a proposal's opinions
@@ -420,7 +425,7 @@
       locations:
         - file: local-server/adapters/web/advocate_routes.py
           symbol: list_proposal_opinions
-  timestamp: 2026-12-03T22:06:39.861Z
+  timestamp: 2026-12-03T23:43:11.011Z
   sequenceNumber: 19
 - type: add
   elementId: testing.testcoveragetarget.advocates
@@ -635,17 +640,6 @@
     category: structural
   timestamp: 2026-11-29T10:55:31.154Z
   sequenceNumber: 37
-- type: relationship-add
-  elementId: application.applicationservice.chat-model::serves::application.applicationfunction.advocate-lookup-tools
-  layerName: application
-  after:
-    source: application.applicationservice.chat-model
-    target: application.applicationfunction.advocate-lookup-tools
-    predicate: serves
-    layer: application
-    category: structural
-  timestamp: 2026-11-29T10:55:33.767Z
-  sequenceNumber: 38
 - type: relationship-add
   elementId: application.applicationcomponent.sqlite-advocate-repository::realizes::application.applicationservice.advocate-service
   layerName: application
@@ -2325,3 +2319,119 @@
     category: structural
   timestamp: 2026-12-03T22:51:20.266Z
   sequenceNumber: 171
+- type: add
+  elementId: application.applicationfunction.tool-loop
+  layerName: application
+  after:
+    id: b28bce2e-8aec-435e-9490-4d48726d45ab
+    path: application.applicationfunction.tool-loop
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Tool Loop
+    description: "domain/chat/tool_loop.py: one turn of a tool-calling model over a fixed set of tools (model -> tools -> model until it answers without tools or uses up its rounds), storing nothing itself: messages go to a Transcript as they complete. Every tool call is answered, even one cut off, over the limit or interrupted, so the history stays valid. The chat assistant runs it over its stored conversation (ConversationTranscript); advocate review over an in-memory transcript (InMemoryTranscript)."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/chat/tool_loop.py
+          symbol: ToolLoop
+    metadata:
+      created_at: 2026-12-03T23:43:10.157Z
+      updated_at: 2026-12-03T23:43:10.157Z
+      version: 1
+  timestamp: 2026-12-03T23:43:10.180Z
+  sequenceNumber: 175
+- type: relationship-add
+  elementId: application.applicationservice.chat-model::serves::application.applicationfunction.tool-loop
+  layerName: application
+  after:
+    source: application.applicationservice.chat-model
+    target: application.applicationfunction.tool-loop
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T23:43:10.180Z
+  sequenceNumber: 176
+- type: relationship-add
+  elementId: application.applicationfunction.tool-loop::realizes::application.applicationservice.chat-service
+  layerName: application
+  after:
+    source: application.applicationfunction.tool-loop
+    target: application.applicationservice.chat-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T23:43:10.180Z
+  sequenceNumber: 177
+- type: relationship-add
+  elementId: application.applicationprocess.advocate-review-pipeline::depends-on::application.applicationfunction.tool-loop
+  layerName: application
+  after:
+    source: application.applicationprocess.advocate-review-pipeline
+    target: application.applicationfunction.tool-loop
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T23:43:10.180Z
+  sequenceNumber: 178
+- type: relationship-add
+  elementId: application.applicationservice.chat-tool::serves::application.applicationfunction.tool-loop
+  layerName: application
+  after:
+    source: application.applicationservice.chat-tool
+    target: application.applicationfunction.tool-loop
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T23:43:10.180Z
+  sequenceNumber: 179
+- type: relationship-add
+  elementId: application.applicationservice.chat-model::serves::application.applicationprocess.advocate-review-pipeline
+  layerName: application
+  after:
+    source: application.applicationservice.chat-model
+    target: application.applicationprocess.advocate-review-pipeline
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T23:43:10.180Z
+  sequenceNumber: 180
+- type: update
+  elementId: application.applicationservice.chat-service
+  layerName: application
+  before:
+    id: 7c070da5-d29a-4321-879d-13ce45b857fb
+    path: application.applicationservice.chat-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Chat Service
+    description: "Runs chat conversations: streams model turns, executes tool calls against the workspace, persists messages."
+    attributes: &a12
+      serviceType: asynchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/chat/services.py
+          symbol: ChatService
+    metadata: &a13
+      created_at: 2026-11-19T14:52:22.372Z
+      updated_at: 2026-11-19T14:52:22.372Z
+      version: 1
+  after:
+    id: 7c070da5-d29a-4321-879d-13ce45b857fb
+    path: application.applicationservice.chat-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Chat Service
+    description: "Runs chat conversations: each user turn is one run of the tool loop over the stored conversation (ConversationTranscript stores each message as it completes), answering tool calls a killed turn left dangling first."
+    attributes: *a12
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/chat/services.py
+          symbol: ChatService
+    metadata: *a13
+  timestamp: 2026-12-03T23:43:11.081Z
+  sequenceNumber: 186
