@@ -10,8 +10,8 @@ description: |-
 
   **Done when:** the delete hooks' descriptions say what they refresh, the sketches point at the tests that realize them, and the build verifies against this plan.
 created: 2026-12-03T14:51:24.935Z
-modified: 2026-12-03T14:54:33.623Z
-status: staged
+modified: 2026-12-03T14:56:59.617Z
+status: committed
 baseSnapshot: v2:sha256:66546e7fb351d8f9a0295a410c357846e8724ef4459857f085c9178d84dfcbd4
 origin:
   kind: plan

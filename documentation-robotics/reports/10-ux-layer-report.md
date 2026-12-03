@@ -18,8 +18,8 @@ User interface components, screens, and user experience elements.
 | ------------------------- | ----- |
 | Elements                  | 261   |
 | Intra-Layer Relationships | 499   |
-| Inter-Layer Relationships | 390   |
-| Inbound Relationships     | 81    |
+| Inter-Layer Relationships | 393   |
+| Inbound Relationships     | 84    |
 | Outbound Relationships    | 309   |
 
 **Cross-Layer References**:
@@ -367,8 +367,11 @@ flowchart TB
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.taxonomy-detail-route`                                               | `ux.view.taxonomy-detail-view`                                               | `ux`         | `maps-to`    | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.versioning-route`                                                    | `ux.view.versioning-view`                                                    | `ux`         | `maps-to`    | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.welcome-route`                                                       | `ux.view.welcome-view`                                                       | `ux`         | `maps-to`    | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                  | `testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone`             | `ux.view.class-drawer`                                                       | `ux`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                  | `testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone`             | `ux.view.property-drawer`                                                    | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.actioncomponent`       | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                 | `ux.actioncomponent.bulk-select`                                             | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                 | `ux.subview.review-elements-pane`                                            | `ux`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                  | `testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette`                    | `ux.view.command-palette`                                                    | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.actioncomponent`       | `testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends` | `ux.actioncomponent.reverse-relationship-button`                             | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends` | `ux.subview.review-inspector`                                                | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                  | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                    | `ux.view.wide-diff-overlay`                                                  | `ux`         | `tests`      | many-to-many | medium   |
@@ -1932,7 +1935,7 @@ POST /api/proposals/\{a_id\}/compare/\{b_id\}/decide.
 
 **Type**: `dataconfig`
 
-DELETE /api/classes/\{class_id\}.
+DELETE /api/classes/\{class_id\}. On success it refreshes every query under the classes root key except the deleted class's own (\[classesRoot, id, ...\]), which could only answer 404 while the drawer still shows it, and the schemes root for the scheme's class count.
 
 #### Attributes
 
@@ -2041,7 +2044,7 @@ DELETE /api/individuals/\{individual_id\}.
 
 **Type**: `dataconfig`
 
-DELETE /api/properties/\{property_id\}.
+DELETE /api/properties/\{property_id\}. On success it refreshes every query under the properties root key except the deleted property's own (its edge attributes), which could only answer 404 while the drawer still shows it, and the content counts root (property counts by domain class).
 
 #### Attributes
 
@@ -5707,27 +5710,28 @@ Create/edit a class (opened from the classes page).
 
 #### Relationships
 
-| Type        | Related Element                                | Predicate    | Direction |
-| ----------- | ---------------------------------------------- | ------------ | --------- |
-| inter-layer | `technology.systemsoftware.tan-stack-form`     | `depends-on` | outbound  |
-| inter-layer | `product.feature.inline-suggesters-in-drawers` | `realizes`   | outbound  |
-| inter-layer | `product.feature.schema-and-data-pages`        | `realizes`   | outbound  |
-| intra-layer | `ux.dataconfig.use-apply-run`                  | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-class`                      | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-class-search`               | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-classes`                    | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-classes-by-ids`             | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-create-class`               | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-delete-class`               | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-individuals`                | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-move-class`                 | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-pipeline-candidates`        | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-pipeline-run`               | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-properties-by-ids`          | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-relationships`              | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-run-pipeline`               | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-schemes`                    | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-update-class`               | `binds-to`   | outbound  |
+| Type        | Related Element                                                            | Predicate    | Direction |
+| ----------- | -------------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone` | `tests`      | inbound   |
+| inter-layer | `technology.systemsoftware.tan-stack-form`                                 | `depends-on` | outbound  |
+| inter-layer | `product.feature.inline-suggesters-in-drawers`                             | `realizes`   | outbound  |
+| inter-layer | `product.feature.schema-and-data-pages`                                    | `realizes`   | outbound  |
+| intra-layer | `ux.dataconfig.use-apply-run`                                              | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-class`                                                  | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-class-search`                                           | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-classes`                                                | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-classes-by-ids`                                         | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-create-class`                                           | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-delete-class`                                           | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-individuals`                                            | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-move-class`                                             | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-pipeline-candidates`                                    | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-pipeline-run`                                           | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-properties-by-ids`                                      | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-relationships`                                          | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-run-pipeline`                                           | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-schemes`                                                | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-update-class`                                           | `binds-to`   | outbound  |
 
 ### Classes View {#classes-view}
 
@@ -5776,9 +5780,10 @@ Command palette: navigation and actions (global).
 
 #### Relationships
 
-| Type        | Related Element                         | Predicate    | Direction |
-| ----------- | --------------------------------------- | ------------ | --------- |
-| inter-layer | `technology.systemsoftware.heimdall-ui` | `depends-on` | outbound  |
+| Type        | Related Element                                                     | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette` | `tests`      | inbound   |
+| inter-layer | `technology.systemsoftware.heimdall-ui`                             | `depends-on` | outbound  |
 
 ### Concept Scheme Detail View {#concept-scheme-detail-view}
 
@@ -6431,32 +6436,33 @@ Create/edit a property definition (properties page).
 
 #### Relationships
 
-| Type        | Related Element                                   | Predicate    | Direction |
-| ----------- | ------------------------------------------------- | ------------ | --------- |
-| inter-layer | `technology.systemsoftware.tan-stack-form`        | `depends-on` | outbound  |
-| inter-layer | `product.feature.inline-suggesters-in-drawers`    | `realizes`   | outbound  |
-| inter-layer | `product.feature.mapping-pages`                   | `realizes`   | outbound  |
-| inter-layer | `product.feature.pending-changes-on-entity-pages` | `realizes`   | outbound  |
-| inter-layer | `product.feature.schema-and-data-pages`           | `realizes`   | outbound  |
-| intra-layer | `ux.dataconfig.use-apply-run`                     | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-attribute-definitions-by-ids`  | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-change-proposals`              | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-classes-by-ids`                | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-create-property`               | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-delete-property`               | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-edge-attributes`               | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-individuals-by-ids`            | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-pipeline-candidates`           | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-pipeline-run`                  | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-predicates-by-ids`             | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-properties-by-ids`             | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-relationships`                 | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-relationships-by-ids`          | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-run-pipeline`                  | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-schemes-by-ids`                | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-taxonomies-by-ids`             | `binds-to`   | outbound  |
-| intra-layer | `ux.dataconfig.use-update-property`               | `binds-to`   | outbound  |
-| intra-layer | `ux.subview.mapping-used-by`                      | `composes`   | outbound  |
+| Type        | Related Element                                                            | Predicate    | Direction |
+| ----------- | -------------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone` | `tests`      | inbound   |
+| inter-layer | `technology.systemsoftware.tan-stack-form`                                 | `depends-on` | outbound  |
+| inter-layer | `product.feature.inline-suggesters-in-drawers`                             | `realizes`   | outbound  |
+| inter-layer | `product.feature.mapping-pages`                                            | `realizes`   | outbound  |
+| inter-layer | `product.feature.pending-changes-on-entity-pages`                          | `realizes`   | outbound  |
+| inter-layer | `product.feature.schema-and-data-pages`                                    | `realizes`   | outbound  |
+| intra-layer | `ux.dataconfig.use-apply-run`                                              | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-attribute-definitions-by-ids`                           | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-change-proposals`                                       | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-classes-by-ids`                                         | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-create-property`                                        | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-delete-property`                                        | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-edge-attributes`                                        | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-individuals-by-ids`                                     | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-pipeline-candidates`                                    | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-pipeline-run`                                           | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-predicates-by-ids`                                      | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-properties-by-ids`                                      | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-relationships`                                          | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-relationships-by-ids`                                   | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-run-pipeline`                                           | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-schemes-by-ids`                                         | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-taxonomies-by-ids`                                      | `binds-to`   | outbound  |
+| intra-layer | `ux.dataconfig.use-update-property`                                        | `binds-to`   | outbound  |
+| intra-layer | `ux.subview.mapping-used-by`                                               | `composes`   | outbound  |
 
 ### Proposal Compare View {#proposal-compare-view}
 
@@ -7101,4 +7107,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-02T10:55:28.783Z | Model Version: 0.1.0
+Generated: 2026-12-03T14:56:59.621Z | Model Version: 0.1.0

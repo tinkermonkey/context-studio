@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-03T13:48:03.118Z
+# Last updated: 2026-12-03T14:56:59.575Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -18539,4 +18539,54 @@
   target: product.milestone.extraction-you-can-trust-on-real-documents
   predicate: scheduled-for
   layer: product
+  category: structural
+- source: testing.testcoveragetarget.ux-api-client-tests
+  target: testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone
+  target: ux.view.property-drawer
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone
+  target: ux.view.class-drawer
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.playwright-e2e-tests
+  target: testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette
+  target: ux.view.command-palette
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.pipeline-integration-tests
+  target: testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding
+  target: business.businessservice.pipeline-benchmarking-service
+  predicate: tests
+  layer: testing
+  targetLayer: business
+  category: structural
+- source: testing.testcoveragemodel.context-studio-backend-test-coverage-model
+  target: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
+  target: technology.systemsoftware.sentence-transformers
+  predicate: references
+  layer: testing
+  targetLayer: technology
   category: structural
