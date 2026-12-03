@@ -1,0 +1,51 @@
+id: changeset-1796309960915-fijbhv6ft
+name: suggested-mapping-rule-fixes
+description: |-
+  When a proposal operation would orphan a mapping rule (#1753's `mapping_in_use`), each use that nothing in the proposal fixes yet carries suggested fixes: ready `mapping_rule` / `mapping` operations that would let the change through, the ones that keep most of the rule first (#1871, PR #1924).
+
+  **In scope:**
+  - `application.applicationfunction.mapping-rule-fix-suggestions`: the pure `domain/mapping/fixes.py` (`suggest_fixes`, `SuggestedFix`, `FixKind`: retarget_rule, narrow_guard, drop_parts, edit_settings, delete_rule), each fix checked with `check_params` / `check_settings`.
+  - `data-model.objectschema.suggested-fix`: the `SuggestedFix` value a fix is.
+  - `product.feature.suggested-mapping-rule-fixes`, scheduled for the milestone "Mapping fixes are guided, not just blocked".
+  - `ProposalService.mapping_uses` gives each fix its seq (ahead of the change when one is free, after the create of a successor it names); a rule of another taxonomy gets no seq and is proposed there.
+  - `MappingUseResponse.suggested_fixes` (`SuggestedFixResponse`) on the proposal read (`api.response.change-proposal-response`), also shown by the MCP `get_proposal` / `propose` tools (`application.applicationcomponent.proposal-chat-tools`).
+  - Tests: `tests/unit/domain/mapping/test_fixes.py`, `tests/unit/domain/versioning/test_proposal_mapping_fixes.py` (over the new fake `tests/fakes/fake_mapping_repository.py`), `tests/integration/routes/test_mapping_check_routes.py`.
+
+  **Done when:** a proposal read lists suggested fixes for each unfixed mapping use, and adding one through amend lets the change apply.
+created: 2026-12-03T14:59:20.924Z
+modified: 2026-12-03T15:01:42.425Z
+status: staged
+baseSnapshot: v2:sha256:66546e7fb351d8f9a0295a410c357846e8724ef4459857f085c9178d84dfcbd4
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 17
+  modifications: 2
+  deletions: 0
+lastSequence: 19
+unstaged:
+  - sequence: 0
+    removedAt: 16
+    change:
+      type: add
+      elementId: product.feature.suggested-mapping-rule-fixes
+      layerName: product
+      after:
+        id: 9ff50530-4c5c-46fb-b296-d545023c6cf5
+        path: product.feature.suggested-mapping-rule-fixes
+        spec_node_id: product.feature
+        type: feature
+        layer_id: product
+        name: Suggested Mapping-Rule Fixes
+        description: "When a proposed change would orphan a mapping rule, the proposal shows, for each rule nothing in it fixes yet, ready fixes: retarget the rule to the replacement the delete names, narrow its guard, drop the parts that name the entity, edit the mapping's settings, or delete the rule. A person or an agent adds one to the proposal (amend) and the change goes through; a rule of another taxonomy's mapping is fixed by proposing the operation there."
+        attributes:
+          priority: high
+          status: delivered
+          size: m
+        metadata:
+          created_at: 2026-12-03T14:59:35.907Z
+          updated_at: 2026-12-03T14:59:35.907Z
+          version: 1
+      timestamp: 2026-12-03T14:59:35.928Z
+    rewritten: true
