@@ -179,9 +179,10 @@ layers:
       coverageexclusion: 1
       coveragegap: 1
       coveragerequirement: 3
+      environmentfactor: 1
       inputspacepartition: 1
       outcomecategory: 2
-      testcasesketch: 22
+      testcasesketch: 25
       testcoveragemodel: 2
       testcoveragetarget: 32
 changeset_history:
@@ -325,6 +326,9 @@ changeset_history:
     action: committed
   - name: mapping-rule-replacements
     committed_at: 2026-12-03T16:46:42.768Z
+    action: committed
+  - name: fix-failing-tests
+    committed_at: 2026-12-03T14:56:59.617Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

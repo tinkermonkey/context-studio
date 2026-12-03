@@ -26,7 +26,7 @@ openai
 anthropic==1.5.0
 httpx
 certifi
-reference-api-buddy==0.5.2
+reference-api-buddy==0.5.3
 python-dotenv
 boto3
 python-multipart

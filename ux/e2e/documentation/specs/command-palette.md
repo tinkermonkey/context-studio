@@ -151,6 +151,18 @@ This test plan covers the Command Palette user flow from § 2.5 of the UX specif
 - **Selectors Used**: TBD (see Open Questions)
 - **Invariants Verified**: Empty state is rendered; message reflects the typed query
 
+### Test Case 12: Open and Close the Palette via Ctrl+K (Linux and Windows)
+
+- **Preconditions**: User is on any page (/app or subpage). No factories needed.
+- **Steps**:
+  1. Press Ctrl+K
+  2. Assert the palette overlay appears and the search input has keyboard focus
+  3. Press Ctrl+K again
+  4. Assert the palette closes
+- **Expected Result**: Ctrl+K toggles the palette as ⌘K does on the Mac
+- **Selectors Used**: `command-palette` (wrapper), `.command-palette__input`
+- **Invariants Verified**: The shortcut works with the modifier Linux and Windows use
+
 ### Test Case 12: Esc Button in Palette Input Row
 
 - **Preconditions**: Palette is open.

@@ -765,7 +765,7 @@ ux.dataconfig.use-delete-class:
   type: dataconfig
   layer_id: ux
   name: useDeleteClass
-  description: DELETE /api/classes/{class_id}.
+  description: DELETE /api/classes/{class_id}. On success it refreshes every query under the classes root key except the deleted class's own ([classesRoot, id, ...]), which could only answer 404 while the drawer still shows it, and the schemes root for the scheme's class count.
   attributes:
     source: api
     target: api.operation.delete-class
@@ -774,6 +774,8 @@ ux.dataconfig.use-delete-class:
     locations:
       - file: ux/src/api/hooks/ontology/useClasses.ts
         symbol: useDeleteClass
+      - file: ux/src/api/hooks/ontology/invalidateAfterDelete.ts
+        symbol: invalidateAfterDelete
   metadata:
     created_at: 2026-11-19T15:50:49.276Z
     updated_at: 2026-11-19T15:50:49.276Z
@@ -865,7 +867,7 @@ ux.dataconfig.use-delete-property:
   type: dataconfig
   layer_id: ux
   name: useDeleteProperty
-  description: DELETE /api/properties/{property_id}.
+  description: DELETE /api/properties/{property_id}. On success it refreshes every query under the properties root key except the deleted property's own (its edge attributes), which could only answer 404 while the drawer still shows it, and the content counts root (property counts by domain class).
   attributes:
     source: api
     target: api.operation.delete-property-definition
@@ -874,6 +876,8 @@ ux.dataconfig.use-delete-property:
     locations:
       - file: ux/src/api/hooks/ontology/useProperties.ts
         symbol: useDeleteProperty
+      - file: ux/src/api/hooks/ontology/invalidateAfterDelete.ts
+        symbol: invalidateAfterDelete
   metadata:
     created_at: 2026-11-19T15:50:49.277Z
     updated_at: 2026-11-19T15:50:49.277Z

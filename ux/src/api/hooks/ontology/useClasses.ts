@@ -4,6 +4,7 @@ import { ontologyService, type ClassListParams } from "@/api/services/ontology";
 import type { components } from "@/api/types";
 import { listQueryOptions, type ListQueryOptions } from "./listQueryOptions";
 import { listByIdChunks, loadedData, uniqueIds } from "./idChunks";
+import { invalidateAfterDelete } from "./invalidateAfterDelete";
 
 type ClassCreateRequest = components["schemas"]["ClassCreateRequest"];
 type ClassUpdateRequest = components["schemas"]["ClassUpdateRequest"];
@@ -147,8 +148,8 @@ export function useDeleteClass() {
     // The backend rejects deleting a class that still has subclasses or
     // individuals, so a successful delete only removes a leaf class. Refresh
     // the class list and the parent scheme's class count.
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.classesRoot });
+    onSuccess: (_result, id) => {
+      invalidateAfterDelete(queryClient, QUERY_KEYS.classesRoot, id);
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.schemesRoot });
     },
     // The drawer defers this delete behind an undo window and shows an
