@@ -2,8 +2,8 @@ id: changeset-1796329726227-ed9lnkqxg
 name: extract-41ad85b..4d4b1f8
 description: "As-built record of #1870 (warn before proposing a delete), extracted since origin/main, to verify the plan `warn-before-proposing-a-delete`."
 created: 2026-12-03T20:28:46.301Z
-modified: 2026-12-03T20:29:01.861Z
-status: staged
+modified: 2026-12-03T20:44:21.014Z
+status: recorded
 baseSnapshot: v2:sha256:5518088eabb3aa5e5096408bfc6b47925b75c724ca66cbb2038567b9ac08481b
 origin:
   kind: plan

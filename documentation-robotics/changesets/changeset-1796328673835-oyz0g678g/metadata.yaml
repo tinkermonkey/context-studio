@@ -11,8 +11,8 @@ description: |-
 
   **Done when:** deleting a class or relationship type that mapping rules name opens the drawer listing the rules with their fixes, and the proposal it creates holds the chosen fixes and arrives with those rules shown as fixed in review.
 created: 2026-12-03T20:11:13.844Z
-modified: 2026-12-03T20:37:40.952Z
-status: staged
+modified: 2026-12-03T20:44:20.932Z
+status: committed
 baseSnapshot: v2:sha256:5518088eabb3aa5e5096408bfc6b47925b75c724ca66cbb2038567b9ac08481b
 origin:
   kind: plan

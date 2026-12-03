@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-03T19:45:01.767Z
+updated: 2026-12-03T20:44:20.935Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -47,7 +47,7 @@ layers:
     path: documentation-robotics/model/03_product/
     enabled: true
     elements:
-      feature: 37
+      feature: 38
       milestone: 31
       persona: 2
       softwarecapability: 15
@@ -141,7 +141,7 @@ layers:
     elements:
       actioncomponent: 7
       componentinstance: 3
-      dataconfig: 154
+      dataconfig: 155
       experiencestate: 1
       librarycomponent: 10
       statepattern: 1
@@ -149,7 +149,7 @@ layers:
       uxapplication: 1
       uxlibrary: 1
       uxspec: 1
-      view: 54
+      view: 55
   navigation:
     order: 11
     name: Navigation
@@ -182,7 +182,7 @@ layers:
       environmentfactor: 1
       inputspacepartition: 1
       outcomecategory: 2
-      testcasesketch: 35
+      testcasesketch: 37
       testcoveragemodel: 2
       testcoveragetarget: 32
 changeset_history:
@@ -347,6 +347,9 @@ changeset_history:
     action: committed
   - name: fix-blocked-rules-from-review
     committed_at: 2026-12-03T19:45:01.765Z
+    action: committed
+  - name: warn-before-proposing-a-delete
+    committed_at: 2026-12-03T20:44:20.930Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code
