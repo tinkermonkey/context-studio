@@ -258,13 +258,15 @@ An opinion records the state of what it was given on: its operation's `amended_a
 
 Opinions come from the `advocate_review` pipeline (#1779, `domain/pipelines/advocate_review/`). It builds one briefing per run without an LLM: the taxonomy summary, the proposal, and per operation its change, an evidence pack and the schema neighbourhood. It then asks each advocate on the panel (or those named) in one JSON call with no tools, with the persona as the system prompt and the model from the advocate's `configuration_ref` or the run's configuration. A malformed answer is dropped with a warning. A failed call records nothing and is named in the run's output. Opinions carry the run id and the advocate's version. `advise()` is a plain function other pipelines can call.
 
+Over REST (#1780, `adapters/web/advocate_routes.py`): `/api/advocates` (DELETE retires), `/api/taxonomies/{id}/advocates` (the panel), `POST /api/proposals/{id}/opinions/runs` (starts an `advocate_review` run in the background, refused up front when there is nobody to ask) and `GET /api/proposals/{id}/opinions` (by operation, stale ones marked with why).
+
 **Domain Entities:**
 - `Advocate` — name (unique), constituent, perspective (markdown), optional `configuration_ref`, version, digest (computed), `retired_at`
 - `AdvocateVersion` — one kept version of an advocate's persona, with its digest
 - `AdvocateOpinion` — proposal, operation id and seq (both null for the whole proposal), advocate id, version and digest, run id, stance (support, oppose, concern, no view), rationale, cited ids, an optional suggested change, `operation_state`
 
 **Driving Ports:**
-- `AdvocateService` — create, edit and retire advocates (retiring takes one off every panel), and set and read a taxonomy's panel
+- `AdvocateService` — create, edit and retire advocates (retiring takes one off every panel), set and read a taxonomy's panel, and say which advocates a review asks (those named, or the panel; refused when there is nobody to ask)
 - `OpinionService` — record an advocate's opinion on an operation or a whole proposal, and read a proposal's or an operation's opinions, each with why it is stale
 
 **Driven Ports:**

@@ -13,7 +13,11 @@ from typing import TYPE_CHECKING
 from uuid import uuid4
 
 from domain.advocacy.entities import Advocate
-from domain.advocacy.exceptions import AdvocateNotFoundError, AdvocateRetiredError
+from domain.advocacy.exceptions import (
+    AdvocateNotFoundError,
+    AdvocateRetiredError,
+    EmptyPanelError,
+)
 from domain.ontology.exceptions import EntityNotFoundError
 
 if TYPE_CHECKING:
@@ -62,6 +66,30 @@ class AdvocateService:
         """
         self._taxonomy(taxonomy_id)
         return [a for a in self._advocates.get_panel(taxonomy_id) if not a.retired]
+
+    def advocates_to_ask(self, taxonomy_id: str, advocate_ids: list[str] | None) -> list[Advocate]:
+        """
+        The advocates a review of a proposal on this taxonomy asks: those named
+        (each once, in order), or the taxonomy's panel.
+
+        Raises:
+            EntityNotFoundError: if the panel is asked and there is no such taxonomy
+            EmptyPanelError: if the panel is asked and has no advocates
+            AdvocateNotFoundError: if a named advocate doesn't exist
+            AdvocateRetiredError: if a named advocate is retired
+        """
+        if advocate_ids is None:
+            panel = self.get_panel(taxonomy_id)
+            if not panel:
+                raise EmptyPanelError(taxonomy_id)
+            return panel
+        advocates = []
+        for advocate_id in dict.fromkeys(advocate_ids):
+            advocate = self._advocate(advocate_id)
+            if advocate.retired:
+                raise AdvocateRetiredError(advocate_id)
+            advocates.append(advocate)
+        return advocates
 
     # ---------------------------------------------------------------- writes
 

@@ -1,0 +1,252 @@
+- type: add
+  elementId: api.operation.list-advocates
+  layerName: api
+  after:
+    id: c998ddf8-0d97-4d80-ab0b-ce7adc1f0ced
+    path: api.operation.list-advocates
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: List Advocates
+    description: GET /api/advocates — The workspace's advocates, by name.
+    attributes:
+      operationId: listAdvocates
+      summary: The workspace's advocates, by name.
+      tags: advocates
+      http_method: GET
+      http_path: /api/advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: list_advocates
+    metadata:
+      created_at: 2026-12-03T22:08:30.004Z
+      updated_at: 2026-12-03T22:08:30.004Z
+      version: 1
+  timestamp: 2026-12-03T22:08:30.045Z
+  sequenceNumber: 0
+- type: add
+  elementId: api.operation.create-advocate
+  layerName: api
+  after:
+    id: 1c1f0b4f-c0ad-494d-b15b-78f4130eede0
+    path: api.operation.create-advocate
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Create Advocate
+    description: POST /api/advocates — Define an advocate, at version 1. It sits on no panel until one seats it.
+    attributes:
+      operationId: createAdvocate
+      summary: Define an advocate, at version 1. It sits on no panel until one seats it.
+      tags: advocates
+      http_method: POST
+      http_path: /api/advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: create_advocate
+    metadata:
+      created_at: 2026-12-03T22:08:30.004Z
+      updated_at: 2026-12-03T22:08:30.004Z
+      version: 1
+  timestamp: 2026-12-03T22:08:30.045Z
+  sequenceNumber: 1
+- type: add
+  elementId: api.operation.get-advocate
+  layerName: api
+  after:
+    id: 47fab34f-f79e-444e-ab5a-15e7d8272c0a
+    path: api.operation.get-advocate
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Get Advocate
+    description: GET /api/advocates/{advocate_id} — One advocate, retired or not.
+    attributes:
+      operationId: getAdvocate
+      summary: One advocate, retired or not.
+      tags: advocates
+      http_method: GET
+      http_path: /api/advocates/{advocate_id}
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: get_advocate
+    metadata:
+      created_at: 2026-12-03T22:08:30.004Z
+      updated_at: 2026-12-03T22:08:30.004Z
+      version: 1
+  timestamp: 2026-12-03T22:08:30.045Z
+  sequenceNumber: 2
+- type: add
+  elementId: api.operation.update-advocate
+  layerName: api
+  after:
+    id: 365c4983-dbb5-4a54-8b9b-a324996b5bff
+    path: api.operation.update-advocate
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Update Advocate
+    description: "PATCH /api/advocates/{advocate_id} — Edit an advocate's persona: only the fields sent change, and configuration_ref"
+    attributes:
+      operationId: updateAdvocate
+      summary: "Edit an advocate's persona: only the fields sent change, and configuration_ref"
+      tags: advocates
+      http_method: PATCH
+      http_path: /api/advocates/{advocate_id}
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: update_advocate
+    metadata:
+      created_at: 2026-12-03T22:08:30.004Z
+      updated_at: 2026-12-03T22:08:30.004Z
+      version: 1
+  timestamp: 2026-12-03T22:08:30.045Z
+  sequenceNumber: 3
+- type: add
+  elementId: api.operation.retire-advocate
+  layerName: api
+  after:
+    id: 5f7890a6-da9f-41f4-aaa2-967810308db8
+    path: api.operation.retire-advocate
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Retire Advocate
+    description: "DELETE /api/advocates/{advocate_id} — Retire an advocate: it leaves every panel and can't be edited or seated again."
+    attributes:
+      operationId: retireAdvocate
+      summary: "Retire an advocate: it leaves every panel and can't be edited or seated again."
+      tags: advocates
+      http_method: DELETE
+      http_path: /api/advocates/{advocate_id}
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: retire_advocate
+    metadata:
+      created_at: 2026-12-03T22:08:30.004Z
+      updated_at: 2026-12-03T22:08:30.004Z
+      version: 1
+  timestamp: 2026-12-03T22:08:30.045Z
+  sequenceNumber: 4
+- type: add
+  elementId: api.operation.get-panel
+  layerName: api
+  after:
+    id: 92b214f2-285c-40b6-993d-fd3d5de51577
+    path: api.operation.get-panel
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Get Panel
+    description: GET /api/taxonomies/{taxonomy_id}/advocates — The advocates on a taxonomy's panel, by name.
+    attributes:
+      operationId: getPanel
+      summary: The advocates on a taxonomy's panel, by name.
+      tags: advocates
+      http_method: GET
+      http_path: /api/taxonomies/{taxonomy_id}/advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: get_panel
+    metadata:
+      created_at: 2026-12-03T22:08:30.004Z
+      updated_at: 2026-12-03T22:08:30.004Z
+      version: 1
+  timestamp: 2026-12-03T22:08:30.045Z
+  sequenceNumber: 5
+- type: add
+  elementId: api.operation.set-panel
+  layerName: api
+  after:
+    id: 80fb34d6-4e21-4def-8c14-c123941a332d
+    path: api.operation.set-panel
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Set Panel
+    description: PUT /api/taxonomies/{taxonomy_id}/advocates — Replace a taxonomy's panel. An empty list clears it.
+    attributes:
+      operationId: setPanel
+      summary: Replace a taxonomy's panel. An empty list clears it.
+      tags: advocates
+      http_method: PUT
+      http_path: /api/taxonomies/{taxonomy_id}/advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: set_panel
+    metadata:
+      created_at: 2026-12-03T22:08:30.004Z
+      updated_at: 2026-12-03T22:08:30.004Z
+      version: 1
+  timestamp: 2026-12-03T22:08:30.045Z
+  sequenceNumber: 6
+- type: add
+  elementId: api.operation.ask-advocates
+  layerName: api
+  after:
+    id: b5668dc5-b6db-4dc3-b939-55749aa89e45
+    path: api.operation.ask-advocates
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Ask Advocates
+    description: "POST /api/proposals/{proposal_id}/opinions/runs — Ask advocates for their opinions on a proposal: starts an advocate_review run"
+    attributes:
+      operationId: askAdvocates
+      summary: "Ask advocates for their opinions on a proposal: starts an advocate_review run"
+      tags: advocates
+      http_method: POST
+      http_path: /api/proposals/{proposal_id}/opinions/runs
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: ask_advocates
+    metadata:
+      created_at: 2026-12-03T22:08:30.004Z
+      updated_at: 2026-12-03T22:08:30.004Z
+      version: 1
+  timestamp: 2026-12-03T22:08:30.045Z
+  sequenceNumber: 7
+- type: add
+  elementId: api.operation.list-proposal-opinions
+  layerName: api
+  after:
+    id: be4bc2ff-8d64-4fdb-a886-070f57641886
+    path: api.operation.list-proposal-opinions
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: List Proposal Opinions
+    description: "GET /api/proposals/{proposal_id}/opinions — The advocates' opinions on a proposal: those on the whole proposal, and those on"
+    attributes:
+      operationId: listProposalOpinions
+      summary: "The advocates' opinions on a proposal: those on the whole proposal, and those on"
+      tags: advocates
+      http_method: GET
+      http_path: /api/proposals/{proposal_id}/opinions
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: list_proposal_opinions
+    metadata:
+      created_at: 2026-12-03T22:08:30.004Z
+      updated_at: 2026-12-03T22:08:30.004Z
+      version: 1
+  timestamp: 2026-12-03T22:08:30.045Z
+  sequenceNumber: 8

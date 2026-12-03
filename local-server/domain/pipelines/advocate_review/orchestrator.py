@@ -339,64 +339,67 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
         return proposal
 
     def _operations(self, proposal: ChangeProposal, seqs: Any) -> list[ProposedOperation]:
-        """The operations asked about: those named by seq, or the pending ones."""
-        if seqs is None:
-            operations = [o for o in proposal.operations if o.status is OperationStatus.PENDING]
-            if not operations:
-                raise PipelineInputError(
-                    f"Proposal {proposal.id} has no pending operation; name seqs to ask"
-                    " about decided ones"
-                )
-        else:
-            if not isinstance(seqs, list) or not seqs or not all(_is_int(s) for s in seqs):
-                raise PipelineInputError("seqs must be a list of operation numbers")
-            by_seq = {o.seq: o for o in proposal.operations}
-            unknown = [s for s in seqs if s not in by_seq]
-            if unknown:
-                raise PipelineInputError(
-                    f"Proposal {proposal.id} has no operation {', '.join(map(str, unknown))}"
-                )
-            withdrawn = [s for s in seqs if by_seq[s].status is OperationStatus.WITHDRAWN]
-            if withdrawn:
-                raise PipelineInputError(
-                    f"Operation {', '.join(map(str, withdrawn))} was withdrawn by its proposer"
-                )
-            operations = [by_seq[s] for s in dict.fromkeys(seqs)]
-        limit = int(self._config.get("max_operations") or 0)
-        if limit and len(operations) > limit:
-            raise PipelineInputError(
-                f"{len(operations)} operations are more than one briefing covers ({limit});"
-                " name the seqs to ask about"
-            )
-        return operations
+        return operations_asked(proposal, seqs, int(self._config.get("max_operations") or 0))
 
     def _advocates_asked(self, proposal: ChangeProposal, advocate_ids: Any) -> list[Advocate]:
         """The advocates named, or the taxonomy's panel."""
-        if advocate_ids is None:
-            try:
-                panel = self._advocates.get_panel(proposal.taxonomy_id)
-            except EntityNotFoundError as exc:
-                raise PipelineInputError(str(exc)) from exc
-            if not panel:
-                raise PipelineInputError(
-                    "The taxonomy's panel has no advocates; seat some, or name advocate_ids"
-                )
-            return panel
-        if (
+        if advocate_ids is not None and (
             not isinstance(advocate_ids, list)
             or not advocate_ids
             or not all(isinstance(a, str) and a for a in advocate_ids)
         ):
             raise PipelineInputError("advocate_ids must be a list of advocate ids")
-        advocates = []
-        for advocate_id in dict.fromkeys(advocate_ids):
-            advocate = self._advocates.get(advocate_id)
-            if advocate is None:
-                raise PipelineInputError(f"No advocate {advocate_id}")
-            if advocate.retired:
-                raise PipelineInputError(f"Advocate {advocate.name} is retired")
-            advocates.append(advocate)
-        return advocates
+        try:
+            return self._advocates.advocates_to_ask(proposal.taxonomy_id, advocate_ids)
+        except (AdvocacyError, EntityNotFoundError) as exc:
+            raise PipelineInputError(str(exc)) from exc
+
+
+def operations_asked(
+    proposal: ChangeProposal, seqs: Any, limit: int = 0
+) -> list[ProposedOperation]:
+    """
+    The operations a run asks about: those named by seq, or the pending ones.
+    Checked before a run is started too (ask_advocates), so a mistake is told
+    at once rather than as a failed run.
+
+    Args:
+        proposal: The proposal asked about
+        seqs: The seqs named, or None for its pending operations
+        limit: The most operations one briefing covers; 0 for no limit
+
+    Raises:
+        PipelineInputError: if a seq is unknown or withdrawn, none is pending,
+            or there are more than the limit
+    """
+    if seqs is None:
+        operations = [o for o in proposal.operations if o.status is OperationStatus.PENDING]
+        if not operations:
+            raise PipelineInputError(
+                f"Proposal {proposal.id} has no pending operation; name seqs to ask"
+                " about decided ones"
+            )
+    else:
+        if not isinstance(seqs, list) or not seqs or not all(_is_int(s) for s in seqs):
+            raise PipelineInputError("seqs must be a list of operation numbers")
+        by_seq = {o.seq: o for o in proposal.operations}
+        unknown = [s for s in seqs if s not in by_seq]
+        if unknown:
+            raise PipelineInputError(
+                f"Proposal {proposal.id} has no operation {', '.join(map(str, unknown))}"
+            )
+        withdrawn = [s for s in seqs if by_seq[s].status is OperationStatus.WITHDRAWN]
+        if withdrawn:
+            raise PipelineInputError(
+                f"Operation {', '.join(map(str, withdrawn))} was withdrawn by its proposer"
+            )
+        operations = [by_seq[s] for s in dict.fromkeys(seqs)]
+    if limit and len(operations) > limit:
+        raise PipelineInputError(
+            f"{len(operations)} operations are more than one briefing covers ({limit});"
+            " name the seqs to ask about"
+        )
+    return operations
 
 
 def _is_int(value: Any) -> bool:
