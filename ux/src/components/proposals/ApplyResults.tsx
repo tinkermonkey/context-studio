@@ -119,7 +119,7 @@ export function ApplyResults({ proposal, operationIds, context, actions }: Apply
               taxonomyId={proposal.taxonomy_id}
               proposalId={openId}
               busy={actions.busy}
-              onApply={(ids) => void actions.accept(ids, { merge: true })}
+              onRetry={(fixes) => void actions.retry(row.id, { fixes })}
             />
           ) : (
             <span className="apply-result__text">{row.result}</span>

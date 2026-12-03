@@ -168,10 +168,10 @@ export interface ReviewInspectorProps {
   onAcceptEdited: (edit: Record<string, string>) => void;
   onReject: (reasonCode: RejectionReason, note: string) => void;
   /**
-   * Apply several operations at once: a failed operation mapping rules refused
-   * retries with the operations that fix them (#1869).
+   * Apply this failed operation again, after the operations that fix the
+   * mapping rules that refused it, with its last edit or resolution (#1869).
    */
-  onApply?: (operationIds: string[]) => void;
+  onRetry?: (fixIds: string[]) => void;
   /**
    * Split an element awaiting its decision into parts (#1679): absent where the
    * proposal takes no additions. Resolves with why the server refused, if it did.
@@ -516,7 +516,7 @@ export function ReviewInspector({
   onPickClass,
   onAcceptEdited,
   onReject,
-  onApply,
+  onRetry,
   onRejectRelationships,
   onSplit,
   onShowPassage,
@@ -1157,7 +1157,7 @@ export function ReviewInspector({
                   taxonomyId={taxonomyId}
                   proposalId={deciding ? proposalId : undefined}
                   busy={busy}
-                  onApply={onApply}
+                  onRetry={onRetry}
                 />
               ) : (
                 `The last apply failed: ${operation.reason ?? "no reason given"}`

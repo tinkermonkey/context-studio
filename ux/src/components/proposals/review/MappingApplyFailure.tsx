@@ -17,8 +17,11 @@ export interface MappingApplyFailureProps {
   /** The proposal, while it is open: fixes are added to it, and Retry applies. */
   proposalId?: string;
   busy?: boolean;
-  /** Apply these operations (the fixes, then this one): absent where nothing is decided. */
-  onApply?: (operationIds: string[]) => void;
+  /**
+   * Apply this operation again, after the operations that fix its rules, with
+   * its last edit or resolution: absent where nothing is decided.
+   */
+  onRetry?: (fixIds: string[]) => void;
 }
 
 /**
@@ -36,11 +39,11 @@ export function MappingApplyFailure({
   taxonomyId,
   proposalId,
   busy = false,
-  onApply,
+  onRetry,
 }: MappingApplyFailureProps) {
-  const canRetry = !!onApply && !!proposalId;
+  const canRetry = !!onRetry && !!proposalId;
   let text: string;
-  let retry: { label: string; ids: string[] } | undefined;
+  let retry: { label: string; fixIds: string[] } | undefined;
   if (failure.state === "blocked") {
     const fixableHere = (operation.mapping_in_use?.uses ?? []).some(
       (u) => u.fixed_by_seq == null && u.owner_taxonomy_id === taxonomyId,
@@ -50,11 +53,11 @@ export function MappingApplyFailure({
       : "The last apply failed: mapping rules of another taxonomy name what it removes. Once a proposal there fixes them, this offers Retry.";
   } else if (failure.state === "fixed") {
     text = `The last apply failed: mapping rules named what it removes. ${seqText(failure.fixSeqs)} of this proposal fix${failure.fixSeqs.length === 1 ? "es" : ""} them; retrying applies ${failure.fixSeqs.length === 1 ? "it" : "them"} first.`;
-    retry = { label: "Retry with its fixes", ids: [...failure.fixIds, operation.id] };
+    retry = { label: "Retry with its fixes", fixIds: failure.fixIds };
   } else {
     text =
       "The last apply failed because mapping rules named what it removes. Nothing names it any more.";
-    retry = { label: "Retry", ids: [operation.id] };
+    retry = { label: "Retry", fixIds: [] };
   }
 
   return (
@@ -81,7 +84,7 @@ export function MappingApplyFailure({
             variant="secondary"
             size="sm"
             disabled={busy}
-            onClick={() => onApply?.(retry.ids)}
+            onClick={() => onRetry?.(retry.fixIds)}
             data-testid="mapping-apply-failure-retry"
           >
             {retry.label}

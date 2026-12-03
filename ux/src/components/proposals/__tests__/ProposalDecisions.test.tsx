@@ -354,6 +354,33 @@ describe("a failed edit", () => {
     });
   });
 
+  it("retries a mapping failure with the edit once nothing names it (#1869)", async () => {
+    const user = userEvent.setup();
+    useDrSpec();
+    proposal.operations[1].stale = false;
+    failures = { "op-delete": "mapping_in_use: property realizes is named by 1 mapping rule(s)" };
+    renderPage("op-delete");
+
+    await replaceDelete(user);
+    await waitFor(() => expect(applied).toHaveLength(1));
+    // The rule was fixed elsewhere: the failure reads clear and offers Retry.
+    const result = await screen.findByTestId("apply-result-op-delete");
+    expect(await within(result).findByTestId("mapping-apply-failure")).toHaveAttribute(
+      "data-state",
+      "clear",
+    );
+
+    failures = {};
+    await user.click(within(result).getByTestId("mapping-apply-failure-retry"));
+    await waitFor(() => expect(applied).toHaveLength(2));
+    expect(applied[1]).toEqual({
+      operation_ids: ["op-delete"],
+      amended_at: unamended(["op-delete"]),
+      force_stale: [],
+      edits: { "op-delete": replacement },
+    });
+  });
+
   it("after a reload offers Apply as proposed, not a plain retry", async () => {
     Object.assign(proposal.operations[1], {
       status: "failed",

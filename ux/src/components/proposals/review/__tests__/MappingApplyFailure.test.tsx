@@ -80,7 +80,7 @@ function renderFailure(operation: ProposedOperation, operations: ProposedOperati
   const all = [operation, ...operations];
   const failure = mappingFailureOf(operation, all);
   if (!failure) throw new Error("not a mapping failure");
-  const onApply = vi.fn();
+  const onRetry = vi.fn();
   render(
     <MappingApplyFailure
       operation={operation}
@@ -88,10 +88,10 @@ function renderFailure(operation: ProposedOperation, operations: ProposedOperati
       operations={all}
       taxonomyId="tax-1"
       proposalId="p-1"
-      onApply={onApply}
+      onRetry={onRetry}
     />,
   );
-  return onApply;
+  return onRetry;
 }
 
 describe("mappingFailureOf", () => {
@@ -147,24 +147,24 @@ describe("MappingApplyFailure", () => {
   });
 
   it("retries with its fixes, the fixes first, once the proposal fixes every rule", async () => {
-    const onApply = renderFailure(failed([use({ fixed_by_seq: 3, suggested_fixes: [] })]), [fixOp]);
+    const onRetry = renderFailure(failed([use({ fixed_by_seq: 3, suggested_fixes: [] })]), [fixOp]);
     expect(screen.getByTestId("mapping-apply-failure")).toHaveAttribute("data-state", "fixed");
     expect(screen.getByTestId("mapping-apply-failure-text")).toHaveTextContent(
       "Seq 3 of this proposal fixes them",
     );
     await userEvent.click(screen.getByRole("button", { name: "Retry with its fixes" }));
-    expect(onApply).toHaveBeenCalledWith(["op-fix", "op-del"]);
+    expect(onRetry).toHaveBeenCalledWith(["op-fix"]);
   });
 
   it("offers Retry once nothing names it any more", async () => {
-    const onApply = renderFailure(failed(null));
+    const onRetry = renderFailure(failed(null));
     expect(screen.getByTestId("mapping-apply-failure")).toHaveAttribute("data-state", "clear");
     expect(screen.getByTestId("mapping-apply-failure-text")).toHaveTextContent(
       "Nothing names it any more",
     );
     expect(screen.queryByTestId("review-blocked-fixes")).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Retry" }));
-    expect(onApply).toHaveBeenCalledWith(["op-del"]);
+    expect(onRetry).toHaveBeenCalledWith([]);
   });
 
   it("offers no retry where the proposal takes no decisions", () => {
