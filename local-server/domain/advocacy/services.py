@@ -8,6 +8,7 @@ again. Its opinions are kept.
 from __future__ import annotations
 
 import logging
+from contextlib import nullcontext
 from typing import TYPE_CHECKING
 from uuid import uuid4
 
@@ -18,6 +19,7 @@ from domain.ontology.exceptions import EntityNotFoundError
 if TYPE_CHECKING:
     from domain.advocacy.ports import AdvocateRepository
     from domain.ontology.ports import OntologyRepository
+    from domain.ports import TransactionScope
 
 logger = logging.getLogger(__name__)
 
@@ -25,14 +27,22 @@ logger = logging.getLogger(__name__)
 class AdvocateService:
     """The write path for advocates and panels, and their reads."""
 
-    def __init__(self, advocates: AdvocateRepository, ontology: OntologyRepository) -> None:
+    def __init__(
+        self,
+        advocates: AdvocateRepository,
+        ontology: OntologyRepository,
+        transaction_scope: TransactionScope | None = None,
+    ) -> None:
         """
         Args:
             advocates: Stores advocates and panels
             ontology: Tells whether a panel's taxonomy exists
+            transaction_scope: Makes a retire one write (retired and off every
+                panel, or neither); without one they are two
         """
         self._advocates = advocates
         self._ontology = ontology
+        self._transaction_scope = transaction_scope
 
     # ----------------------------------------------------------------- reads
 
@@ -130,8 +140,10 @@ class AdvocateService:
         advocate = self._advocate(advocate_id)
         if not advocate.retire():
             return advocate
-        saved = self._advocates.save(advocate)
-        self._advocates.remove_from_panels(advocate_id)
+        scope = self._transaction_scope.atomic() if self._transaction_scope else nullcontext()
+        with scope:
+            saved = self._advocates.save(advocate)
+            self._advocates.remove_from_panels(advocate_id)
         logger.info("Advocate %s retired and taken off every panel", advocate_id)
         return saved
 

@@ -6,12 +6,13 @@ advocate takes it off every panel.
 """
 
 import pytest
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
 from adapters.persistence.sqlite.advocate_repo import SQLiteAdvocateRepository
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
+from adapters.persistence.sqlite.transaction import SharedSessionFactory, SqliteTransactionScope
 from domain.advocacy.entities import Advocate
 from domain.advocacy.exceptions import DuplicateAdvocateError
 from domain.advocacy.services import AdvocateService
@@ -21,14 +22,10 @@ from domain.ontology.exceptions import EntityNotFoundError
 
 @pytest.fixture
 def session_factory(tmp_path):
+    # tests/conftest.py turns foreign keys on for every engine
     engine = create_engine(f"sqlite:///{tmp_path / 'local.db'}")
-
-    @event.listens_for(engine, "connect")
-    def _foreign_keys(dbapi_connection, _):
-        dbapi_connection.execute("PRAGMA foreign_keys = ON")
-
     Base.metadata.create_all(engine)
-    return sessionmaker(bind=engine)
+    return SharedSessionFactory(sessionmaker(bind=engine))
 
 
 @pytest.fixture
@@ -45,8 +42,8 @@ def repo(session_factory, ontology):
 
 
 @pytest.fixture
-def service(repo, ontology):
-    return AdvocateService(repo, ontology)
+def service(repo, ontology, session_factory):
+    return AdvocateService(repo, ontology, SqliteTransactionScope(session_factory))
 
 
 def _advocate(id="a1", name="Senior Ontologist", **fields):
@@ -149,3 +146,18 @@ def test_the_service_refuses_a_panel_on_a_node_that_is_not_a_taxonomy(service, o
     advocate = service.create("Senior Ontologist", "the maintainers", "Boundaries.")
     with pytest.raises(EntityNotFoundError):
         service.set_panel("missing", [advocate.id])
+
+
+def test_a_retire_that_fails_leaves_the_advocate_in_service_and_seated(service, repo, monkeypatch):
+    advocate = service.create("Senior Ontologist", "the maintainers", "Boundaries.")
+    service.set_panel("dr", [advocate.id])
+
+    def fail(_):
+        raise RuntimeError("disk full")
+
+    monkeypatch.setattr(repo, "remove_from_panels", fail)
+    with pytest.raises(RuntimeError):
+        service.retire(advocate.id)
+
+    assert not service.get(advocate.id).retired
+    assert [a.id for a in service.get_panel("dr")] == [advocate.id]
