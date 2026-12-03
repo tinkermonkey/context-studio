@@ -3085,3 +3085,23 @@ ux.dataconfig.use-create-change-proposal:
     created_at: 2026-12-03T16:30:19.147Z
     updated_at: 2026-12-03T16:30:19.147Z
     version: 1
+ux.dataconfig.use-mapping-rules-at-risk:
+  id: 20897079-636a-4d73-a548-e57d9e9cfd45
+  path: ux.dataconfig.use-mapping-rules-at-risk
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useMappingRulesAtRisk
+  description: GET /api/mappings/{mapping_id}/at-risk.
+  attributes:
+    source: api
+    target: /api/mappings/{mapping_id}/at-risk
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/mappings/index.ts
+        symbol: useMappingRulesAtRisk
+  metadata:
+    created_at: 2026-12-03T19:01:39.946Z
+    updated_at: 2026-12-03T19:01:39.946Z
+    version: 1

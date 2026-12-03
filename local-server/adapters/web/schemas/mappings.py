@@ -10,6 +10,7 @@ from domain.mapping.choices import Choice, MappingChoices, SideChoices
 from domain.mapping.effect import RuleEffect
 from domain.mapping.fixes import SuggestedFix
 from domain.mapping.in_use import MappingUse, order_to_fix
+from domain.versioning.proposal_service import RuleAtRisk
 
 
 class MappingTaxonomySchema(BaseModel):
@@ -347,6 +348,57 @@ class MappingInUseResponse(BaseModel):
             uses=[MappingUseResponse.from_domain(u, proposal_taxonomy_id) for u in uses],
             order=order_to_fix(uses, proposal_taxonomy_id),
         )
+
+
+class RuleAtRiskResponse(BaseModel):
+    """A rule (or the settings) an open proposal's undecided operation would orphan."""
+
+    proposal_id: str
+    proposal_title: str
+    taxonomy_id: str = Field(..., description="The taxonomy the proposal is on")
+    operation_id: str
+    seq: int
+    op: str = Field(..., description="delete, or update (an allowed-value removal)")
+    kind: str = Field(..., description="What it changes: class, predicate, property or attribute")
+    target_id: str
+    target_title: Optional[str] = Field(
+        default=None, description="The title (else identifier) of what it changes, as proposed"
+    )
+    status: str = Field(..., description="pending or failed")
+    use: MappingUseResponse = Field(
+        ...,
+        description="Where the rule names it; fixed_by_seq is set when another operation of the "
+        "proposal already stops the rule naming it",
+    )
+
+    @classmethod
+    def from_domain(cls, risk: RuleAtRisk) -> "RuleAtRiskResponse":
+        operation, proposal = risk.operation, risk.proposal
+        base = operation.base or {}
+        title = base.get("title") or base.get("identifier")
+        return cls(
+            proposal_id=proposal.id,
+            proposal_title=proposal.title,
+            taxonomy_id=proposal.taxonomy_id,
+            operation_id=operation.id,
+            seq=operation.seq,
+            op=operation.op.value,
+            kind=operation.kind.value,
+            target_id=str(operation.target_id),
+            target_title=title if isinstance(title, str) else None,
+            status=operation.status.value,
+            use=MappingUseResponse.from_domain(risk.use, proposal.taxonomy_id),
+        )
+
+
+class MappingRulesAtRiskResponse(BaseModel):
+    """The rules of a mapping that open proposals would orphan (#1868)."""
+
+    mapping_id: str
+    risks: list[RuleAtRiskResponse] = Field(
+        ..., description="By proposal (newest first), then operation seq"
+    )
+    total: int
 
 
 class MappingUsesResponse(BaseModel):

@@ -47,41 +47,72 @@ export function useCreateChangeProposal({ silent = false }: { silent?: boolean }
 }
 
 /**
- * Add operations to an open proposal: one that carries a seq takes it (a
- * suggested mapping-rule fix, ahead of the change it unblocks, #1865); the
- * others take the next seqs after the proposal's last, in the order given. The
- * caller shows a refusal (422 an invalid operation, 409 not open) next to its
- * form, so the global toast is skipped.
+ * The seqs `count` added operations take: each the highest free seq below
+ * `before` (so it applies ahead of that operation, as a rule fix must), else
+ * the next after the proposal's last, in the order given.
+ */
+export function seqsFor(taken: number[], count: number, before?: number): number[] {
+  const used = new Set(taken);
+  const seqs: number[] = [];
+  for (let index = 0; index < count; index++) {
+    let seq: number | undefined;
+    if (before !== undefined) {
+      for (let candidate = before - 1; candidate >= 0; candidate--) {
+        if (!used.has(candidate)) {
+          seq = candidate;
+          break;
+        }
+      }
+    }
+    seq ??= Math.max(0, ...used) + 1;
+    used.add(seq);
+    seqs.push(seq);
+  }
+  // In the order given: the first added applies first
+  return before === undefined ? seqs : [...seqs].sort((a, b) => a - b);
+}
+
+/**
+ * Change an open proposal: add operations (each takes a seq from `seqsFor`:
+ * ahead of seq `before` when one is given, else after the proposal's last; a
+ * seq they carry is kept: a suggested mapping-rule fix's, ahead of the change
+ * it unblocks, #1865), or replace operations by their seq. The caller
+ * shows a refusal (422 an invalid operation, 409 not open) next to its form,
+ * so the global toast is skipped.
  */
 export function useAmendChangeProposal() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({
       id,
-      operations,
+      operations = [],
+      before,
+      replace = [],
     }: {
       id: string;
-      /** Each takes the seq given (e.g. a suggested fix's, ahead of its change), else the next. */
-      operations: Array<Omit<ProposedOperationRequest, "seq"> & { seq?: number }>;
+      /** Each takes a seq from `seqsFor`, unless it carries one (a suggested fix's). */
+      operations?: Array<Omit<ProposedOperationRequest, "seq"> & { seq?: number }>;
+      before?: number;
+      replace?: ProposedOperationRequest[];
     }) => {
-      if (operations.every((o) => o.seq != null)) {
-        return proposalsService.amendProposal(id, {
-          add: operations as ProposedOperationRequest[],
-        });
+      let add: ProposedOperationRequest[] = [];
+      const seqless = operations.filter((o) => o.seq == null);
+      if (seqless.length > 0) {
+        const proposal = await proposalsService.getProposal(id);
+        const seqs = seqsFor(
+          [...proposal.operations.map((o) => o.seq), ...operations.flatMap((o) => o.seq ?? [])],
+          seqless.length,
+          before,
+        );
+        let next = 0;
+        add = operations.map((operation) => ({ ...operation, seq: operation.seq ?? seqs[next++] }));
+      } else {
+        add = operations as ProposedOperationRequest[];
       }
-      const proposal = await proposalsService.getProposal(id);
-      // Next seqs come after the proposal's last and after any seq given here
-      let next =
-        Math.max(
-          0,
-          ...proposal.operations.map((o) => o.seq),
-          ...operations.map((o) => o.seq ?? 0),
-        ) + 1;
-      const add = operations.map((operation) => ({
-        ...operation,
-        seq: operation.seq ?? next++,
-      }));
-      return proposalsService.amendProposal(id, { add });
+      return proposalsService.amendProposal(id, {
+        ...(add.length > 0 && { add }),
+        ...(replace.length > 0 && { replace }),
+      });
     },
     meta: { skipGlobalErrorToast: true },
     onSuccess: (proposal) => {
@@ -144,6 +175,8 @@ export function useRejectChangeProposal() {
     onSuccess: (proposal) => {
       queryClient.setQueryData(QUERY_KEYS.changeProposal(proposal.id), proposal);
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.changeProposalsRoot });
+      // A rejected delete no longer puts mapping rules at risk (#1868)
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.mappingsRoot });
     },
   });
 }
@@ -219,6 +252,8 @@ export function useProposeReversal() {
     onSuccess: (reversal) => {
       queryClient.setQueryData(QUERY_KEYS.changeProposal(reversal.id), reversal);
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.changeProposalsRoot });
+      // A reversal may delete what a mapping rule names (#1868)
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.mappingsRoot });
     },
     onError: (error, id) => {
       if (error instanceof ApiError && error.status === 409) {

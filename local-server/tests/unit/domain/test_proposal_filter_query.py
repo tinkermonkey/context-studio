@@ -11,8 +11,12 @@ import pytest
 
 from domain.versioning.proposals import (
     ChangeProposal,
+    OperationKind,
+    OperationStatus,
+    OperationType,
     ProposalFilter,
     ProposalSource,
+    ProposedOperation,
     id_prefix_of,
 )
 
@@ -63,3 +67,37 @@ def test_an_id_start_matches_and_a_later_part_does_not():
 def test_no_query_matches_everything():
     assert ProposalFilter(query="").matches(_proposal())
     assert ProposalFilter().matches(_proposal())
+
+
+def _with_operation(target_id, status):
+    proposal = _proposal()
+    proposal.operations = [
+        ProposedOperation(
+            id="op-1",
+            seq=1,
+            op=OperationType.DELETE,
+            kind=OperationKind.CLASS,
+            target_id=target_id,
+            status=status,
+        )
+    ]
+    return proposal
+
+
+@pytest.mark.parametrize(
+    "status, expected",
+    [
+        (OperationStatus.PENDING, True),
+        (OperationStatus.FAILED, True),
+        (OperationStatus.APPLIED, False),
+        (OperationStatus.REJECTED, False),
+        (OperationStatus.WITHDRAWN, False),
+    ],
+)
+def test_target_ids_match_only_an_undecided_operation_on_one(status, expected):
+    """#1868: only proposals with a pending or failed operation on one of the entities."""
+    proposal = _with_operation("class-1", status)
+    assert ProposalFilter(target_ids=frozenset({"class-1", "x"})).matches(proposal) is expected
+    assert ProposalFilter(target_ids=frozenset({"other"})).matches(proposal) is False
+    assert ProposalFilter(target_ids=frozenset()).matches(proposal) is False
+    assert ProposalFilter().matches(proposal) is True

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Chip, Panel, StatGrid, StatTile, FormCallout } from "@tinkermonkey/heimdall-ui";
-import { useMapping, useMappingCheck } from "@/api/hooks/mappings";
+import { useMapping, useMappingCheck, useMappingRulesAtRisk } from "@/api/hooks/mappings";
 import { EntityLink } from "@/components/entity/EntityLink";
 import { EntityNavigator } from "@/components/entity/EntityNavigator";
 import {
@@ -16,6 +16,7 @@ import {
 import {
   MappingRules,
   ProposeActions,
+  RulesAtRisk,
   SuggestedFixes,
   uniqueFixes,
   useScrollIntoView,
@@ -26,7 +27,7 @@ import {
 } from "@/components/mappings/editor/ProposeMappingChangeDrawer";
 import { usePageBreadcrumbs } from "@/hooks/usePageBreadcrumbs";
 import { entityPath } from "@/lib/entityPaths";
-import type { Mapping, MappingProblem } from "@/api/services/mappings";
+import type { Mapping, MappingProblem, RuleAtRisk } from "@/api/services/mappings";
 
 /** `?rule=<id>` names a rule to scroll to and highlight; `?rule=settings` the settings. */
 export interface MappingSearchParams {
@@ -49,11 +50,13 @@ function TaxonomyLink({ side }: { side: Mapping["source_taxonomy"] }) {
 function Settings({
   mapping,
   problems,
+  risks,
   highlighted,
   onPropose,
 }: {
   mapping: Mapping;
   problems: MappingProblem[];
+  risks: RuleAtRisk[];
   highlighted: boolean;
   onPropose: (draft: MappingChangeDraft) => void;
 }) {
@@ -109,6 +112,13 @@ function Settings({
             onPropose={onPropose}
             testId="mapping-settings-fixes"
           />
+          <RulesAtRisk
+            risks={risks}
+            rule={undefined}
+            mapping={mapping}
+            onPropose={onPropose}
+            testId="mapping-settings-risks"
+          />
           <ProposeActions
             rule={undefined}
             onPropose={onPropose}
@@ -123,11 +133,13 @@ function Settings({
 /**
  * A mapping between two taxonomies: its rules by kind and what is wrong with
  * them. Rules change through proposals on the source taxonomy, which each rule
- * and the settings can start from here (#1874).
+ * and the settings can start from here (#1874); a rule an open proposal's delete
+ * would orphan is flagged with that proposal, and its fix offered there (#1868).
  */
 export function MappingPage({ id, highlight }: { id: string; highlight?: string }) {
   const { data: mapping, error, refetch } = useMapping(id);
   const { data: check, isPending: checking } = useMappingCheck(id);
+  const { data: risks } = useMappingRulesAtRisk(id);
   // The check's callouts and marks grow the page, so the deep-linked rule is
   // highlighted (and scrolled to) once the check is in.
   const linked = checking ? undefined : highlight;
@@ -171,6 +183,8 @@ export function MappingPage({ id, highlight }: { id: string; highlight?: string 
 
   const problems = check?.problems ?? [];
   const settingsProblems = problems.filter((p) => !p.rule_id);
+  const atRisk = risks ?? [];
+  const rulesAtRisk = new Set(atRisk.map((r) => r.use.rule_id ?? "settings")).size;
   return (
     <EntityPageLayout navigator={navigator} data-testid="mapping-page">
       <EntityHeader
@@ -221,9 +235,18 @@ export function MappingPage({ id, highlight }: { id: string; highlight?: string 
             )}
           </FormCallout>
         )}
+        {atRisk.length > 0 && (
+          <FormCallout variant="warn" icon="alert" data-testid="mapping-at-risk">
+            {rulesAtRisk === 1 ? "1 rule is" : `${rulesAtRisk} rules are`} at risk: an open proposal
+            would delete what {rulesAtRisk === 1 ? "it names" : "they name"} (or a value a guard
+            tests), and can&apos;t apply while a rule still names it. They are marked below, each
+            with its proposal and its fix.
+          </FormCallout>
+        )}
         <Settings
           mapping={mapping}
           problems={settingsProblems}
+          risks={atRisk.filter((r) => !r.use.rule_id)}
           highlighted={linked === SETTINGS}
           onPropose={setDraft}
         />
@@ -235,6 +258,7 @@ export function MappingPage({ id, highlight }: { id: string; highlight?: string 
           <MappingRules
             mapping={mapping}
             check={check}
+            risks={atRisk}
             highlightedRuleId={linked}
             onPropose={setDraft}
           />
