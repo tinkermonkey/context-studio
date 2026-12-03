@@ -12,6 +12,7 @@ import {
 } from "@/components/mappings/editor/ProposeMappingChangeDrawer";
 import { EntityLink } from "@/components/entity/EntityLink";
 import { mappingUseText } from "../decisionModel";
+import "./review.css";
 
 const BASIS_TEXT: Record<string, string> = {
   successor: "The replacement this proposal names",
@@ -55,11 +56,15 @@ interface UseFixesProps {
   use: MappingUse;
   index: number;
   proposalId: string | undefined;
+  /** Fixes are held by the caller (a delete not yet proposed, #1870), not added to a proposal. */
+  drafting: boolean;
   taxonomyId: string;
   operations: ProposedOperation[];
   busy: boolean;
   onAdd: (fix: SuggestedFix) => void;
-  onEdit: (use: MappingUse, target: MappingChangeTarget) => void;
+  onEdit: (use: MappingUse, seq: number) => void;
+  /** Take back a held fix, by its seq (drafting only). */
+  onUndo?: (seq: number) => void;
 }
 
 /** One rule (or the settings) a blocked change names, and what fixes it. */
@@ -67,12 +72,15 @@ function UseFixes({
   use,
   index,
   proposalId,
+  drafting,
   taxonomyId,
   operations,
   busy,
   onAdd,
   onEdit,
+  onUndo,
 }: UseFixesProps) {
+  const open = drafting || !!proposalId;
   const testId = `review-blocked-fix-${index}`;
   const ruleId = useId();
   const own = use.owner_taxonomy_id === taxonomyId;
@@ -81,7 +89,7 @@ function UseFixes({
   const others = fixes.filter((f) => f.in_this_proposal && f.kind in KIND_LABELS);
   const { data: choices } = useMappingChoices(
     use.mapping_id,
-    own && !!proposalId && (retargets.length > 0 || others.some((f) => !!f.replacement_id)),
+    own && open && (retargets.length > 0 || others.some((f) => !!f.replacement_id)),
   );
   // A candidate's name: an entity either side offers, or a create of this proposal ("$ref").
   const nameOf = useMemo(() => {
@@ -108,8 +116,24 @@ function UseFixes({
   let body;
   if (use.fixed_by_seq != null) {
     body = (
-      <span className="review-muted" data-testid={`${testId}-fixed`}>
-        Fixed by operation #{use.fixed_by_seq}, which applies first.
+      <span className="review-blocked-fix__fixed">
+        <span className="review-muted" data-testid={`${testId}-fixed`}>
+          {drafting
+            ? "Fixed by a change this proposal will make first."
+            : `Fixed by operation #${use.fixed_by_seq}, which applies first.`}
+        </span>
+        {drafting && onUndo && (
+          <Button
+            variant="ghost"
+            size="sm"
+            disabled={busy}
+            onClick={() => onUndo(use.fixed_by_seq as number)}
+            aria-describedby={ruleId}
+            data-testid={`${testId}-undo`}
+          >
+            Undo fix
+          </Button>
+        )}
       </span>
     );
   } else if (!own) {
@@ -134,7 +158,7 @@ function UseFixes({
         </EntityLink>
       </span>
     );
-  } else if (!proposalId) {
+  } else if (!open) {
     body = (
       <span className="review-muted" data-testid={`${testId}-closed`}>
         Only an open proposal takes a fix.
@@ -207,7 +231,7 @@ function UseFixes({
             variant="ghost"
             size="sm"
             disabled={busy}
-            onClick={() => onEdit(use, { proposalId, seq })}
+            onClick={() => onEdit(use, seq)}
             aria-describedby={ruleId}
             data-testid={`${testId}-edit`}
           >
@@ -255,6 +279,14 @@ export interface BlockedChangeFixesProps {
   taxonomyId: string;
   operations: ProposedOperation[];
   busy?: boolean;
+  /**
+   * Hold each chosen fix (its operation, at the seq the server gives) instead
+   * of adding it to a proposal: for a delete not yet proposed (#1870). The
+   * rules show as for an open proposal, and a fixed rule can be taken back.
+   */
+  onDraft?: (operation: ProposedOperationRequest) => void;
+  /** Take back a held fix by its seq (with onDraft). */
+  onUndo?: (seq: number) => void;
 }
 
 /**
@@ -263,9 +295,10 @@ export interface BlockedChangeFixesProps {
  * replacement candidate with where it comes from and what the rule would then
  * match, Remove rule, and Edit rule (the rule editor, on this proposal). Each
  * adds its operation to this proposal at the seq the server gives, so the
- * review then shows the rule as fixed. None is picked for the reviewer. A rule
- * of another taxonomy names that taxonomy and links to it and to the rule
- * (#1869): its fix needs a proposal there (starting one from here is #1866).
+ * review then shows the rule as fixed; with onDraft each goes to the caller
+ * instead (#1870). None is picked for the reviewer. A rule of another taxonomy
+ * names that taxonomy and links to it and to the rule (#1869): its fix needs a
+ * proposal there (starting one from here is #1866).
  */
 export function BlockedChangeFixes({
   operation,
@@ -273,23 +306,27 @@ export function BlockedChangeFixes({
   taxonomyId,
   operations,
   busy = false,
+  onDraft,
+  onUndo,
 }: BlockedChangeFixesProps) {
   const amend = useAmendChangeProposal();
-  const [editing, setEditing] = useState<{
-    use: MappingUse;
-    target: MappingChangeTarget;
-  } | null>(null);
+  const [editing, setEditing] = useState<{ use: MappingUse; seq: number } | null>(null);
   const uses = operation.mapping_in_use?.uses ?? [];
   if (uses.length === 0) return null;
 
   const add = (fix: SuggestedFix) => {
+    const fixOperation = fix.operation as unknown as ProposedOperationRequest;
+    if (onDraft) {
+      onDraft(fixOperation);
+      return;
+    }
     if (!proposalId) return;
     amend.reset();
-    amend.mutate({
-      id: proposalId,
-      operations: [fix.operation as unknown as ProposedOperationRequest],
-    });
+    amend.mutate({ id: proposalId, operations: [fixOperation] });
   };
+
+  const target = (seq: number): MappingChangeTarget =>
+    onDraft ? { seq, onDraft } : { proposalId: proposalId as string, seq };
 
   return (
     <div className="review-blocked-fixes" data-testid="review-blocked-fixes">
@@ -300,11 +337,13 @@ export function BlockedChangeFixes({
             use={use}
             index={index}
             proposalId={proposalId}
+            drafting={!!onDraft}
             taxonomyId={taxonomyId}
             operations={operations}
             busy={busy || amend.isPending}
             onAdd={add}
-            onEdit={(u, target) => setEditing({ use: u, target })}
+            onEdit={(u, seq) => setEditing({ use: u, seq })}
+            onUndo={onUndo}
           />
         ))}
       </ul>
@@ -316,7 +355,11 @@ export function BlockedChangeFixes({
         </FormCallout>
       )}
       {editing && (
-        <EditDrawer use={editing.use} target={editing.target} onClose={() => setEditing(null)} />
+        <EditDrawer
+          use={editing.use}
+          target={target(editing.seq)}
+          onClose={() => setEditing(null)}
+        />
       )}
     </div>
   );

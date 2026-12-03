@@ -16,10 +16,10 @@ Product features, capabilities, personas, and milestones.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 108   |
-| Intra-Layer Relationships | 167   |
-| Inter-Layer Relationships | 399   |
-| Inbound Relationships     | 311   |
+| Elements                  | 109   |
+| Intra-Layer Relationships | 170   |
+| Inter-Layer Relationships | 406   |
+| Inbound Relationships     | 318   |
 | Outbound Relationships    | 88    |
 
 **Cross-Layer References**:
@@ -70,6 +70,7 @@ Product features, capabilities, personas, and milestones.
 | `product.feature.sources-page-and-extract-flow`                     | `feature`            | 5             |
 | `product.feature.suggested-mapping-rule-fixes`                      | `feature`            | 3             |
 | `product.feature.system-health-and-background-tasks`                | `feature`            | 2             |
+| `product.feature.warn-before-proposing-a-delete`                    | `feature`            | 3             |
 | `product.milestone.advocates-review-proposals`                      | `milestone`          | 2             |
 | `product.milestone.agents-work-smoothly-in-context-studio`          | `milestone`          | 1             |
 | `product.milestone.chat-with-schema-and-data`                       | `milestone`          | 1             |
@@ -88,7 +89,7 @@ Product features, capabilities, personas, and milestones.
 | `product.milestone.extraction-you-can-trust-on-real-documents`      | `milestone`          | 4             |
 | `product.milestone.honest-ci-gates`                                 | `milestone`          | 0             |
 | `product.milestone.human-checked-benchmark-gold`                    | `milestone`          | 0             |
-| `product.milestone.mapping-fixes-are-guided-not-just-blocked`       | `milestone`          | 7             |
+| `product.milestone.mapping-fixes-are-guided-not-just-blocked`       | `milestone`          | 8             |
 | `product.milestone.navigation-and-entity-pages`                     | `milestone`          | 0             |
 | `product.milestone.notarized-public-release`                        | `milestone`          | 6             |
 | `product.milestone.ontology-mappings`                               | `milestone`          | 2             |
@@ -102,7 +103,7 @@ Product features, capabilities, personas, and milestones.
 | `product.milestone.review-workflow`                                 | `milestone`          | 3             |
 | `product.milestone.security-gaps-closed`                            | `milestone`          | 0             |
 | `product.persona.client-maintainer`                                 | `persona`            | 9             |
-| `product.persona.ontology-curator`                                  | `persona`            | 37            |
+| `product.persona.ontology-curator`                                  | `persona`            | 38            |
 | `product.softwarecapability.agent-access-over-mcp`                  | `softwarecapability` | 1             |
 | `product.softwarecapability.chat-assistant`                         | `softwarecapability` | 1             |
 | `product.softwarecapability.claims-triage`                          | `softwarecapability` | 2             |
@@ -112,7 +113,7 @@ Product features, capabilities, personas, and milestones.
 | `product.softwarecapability.extraction-benchmarking`                | `softwarecapability` | 2             |
 | `product.softwarecapability.graph-exploration`                      | `softwarecapability` | 1             |
 | `product.softwarecapability.pipeline-configuration-and-selection`   | `softwarecapability` | 3             |
-| `product.softwarecapability.proposal-review-and-apply`              | `softwarecapability` | 12            |
+| `product.softwarecapability.proposal-review-and-apply`              | `softwarecapability` | 13            |
 | `product.softwarecapability.reference-grounding`                    | `softwarecapability` | 2             |
 | `product.softwarecapability.schema-and-data-curation`               | `softwarecapability` | 3             |
 | `product.softwarecapability.source-extraction`                      | `softwarecapability` | 4             |
@@ -199,6 +200,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.create-individual`                                                   | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.create-property-definition`                                          | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.create-proposal`                                                     | `product.feature.proposal-queue-and-detail`                                                  | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.create-proposal`                                                     | `product.feature.warn-before-proposing-a-delete`                                             | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.decide-comparison-pair`                                              | `product.feature.compare-two-pipelines`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.delete-attribute-definition`                                         | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.delete-class`                                                        | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
@@ -476,6 +478,8 @@ flowchart TB
 | `product.userworkflow.realizes.business.businessprocess`             | `product.userworkflow.review-and-decide-a-proposal`                                 | `business.businessprocess.adjudicate-a-proposal`                                             | `business`   | `realizes`   | many-to-many | medium   |
 | `technology.technologyservice.realizes.product.softwarecapability`   | `technology.technologyservice.desktop-application-runtime`                          | `product.softwarecapability.desktop-application-packaging`                                   | `product`    | `realizes`   | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.blocked-change-offers-rule-fixes-in-review`                 | `product.feature.fix-blocked-rules-from-review`                                              | `product`    | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break`         | `product.feature.warn-before-proposing-a-delete`                                             | `product`    | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.fix-a-rule-before-proposing-a-delete`                       | `product.feature.warn-before-proposing-a-delete`                                             | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                    | `product.feature.mapping-rules-at-risk`                                                      | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule` | `product.feature.mapping-rule-replacement-suggestions`                                       | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.propose-a-rule-fix-from-the-mapping-page`                   | `product.feature.propose-mapping-rule-changes`                                               | `product`    | `tests`      | many-to-many | medium   |
@@ -500,6 +504,7 @@ flowchart TB
 | `ux.view.realizes.product.feature`                                   | `ux.view.class-detail-view`                                                         | `product.feature.schema-and-data-pages`                                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.class-drawer`                                                              | `product.feature.inline-suggesters-in-drawers`                                               | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.class-drawer`                                                              | `product.feature.schema-and-data-pages`                                                      | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                                   | `ux.view.class-drawer`                                                              | `product.feature.warn-before-proposing-a-delete`                                             | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.classes-view`                                                              | `product.feature.dataset-selector`                                                           | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.classes-view`                                                              | `product.feature.schema-and-data-pages`                                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.concept-scheme-detail-view`                                                | `product.feature.schema-and-data-pages`                                                      | `product`    | `realizes`   | many-to-many | medium   |
@@ -537,6 +542,7 @@ flowchart TB
 | `ux.view.realizes.product.feature`                                   | `ux.view.property-drawer`                                                           | `product.feature.mapping-pages`                                                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.property-drawer`                                                           | `product.feature.pending-changes-on-entity-pages`                                            | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.property-drawer`                                                           | `product.feature.schema-and-data-pages`                                                      | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                                   | `ux.view.property-drawer`                                                           | `product.feature.warn-before-proposing-a-delete`                                             | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.proposal-compare-view`                                                     | `product.feature.compare-two-pipelines`                                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.proposal-detail-view`                                                      | `product.feature.fix-blocked-rules-from-review`                                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.proposal-detail-view`                                                      | `product.feature.gold-mode`                                                                  | `product`    | `realizes`   | many-to-many | medium   |
@@ -544,8 +550,10 @@ flowchart TB
 | `ux.view.realizes.product.feature`                                   | `ux.view.proposal-detail-view`                                                      | `product.feature.proposal-review-page`                                                       | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.proposal-detail-view`                                                      | `product.feature.reversal-proposals`                                                         | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.proposals-view`                                                            | `product.feature.proposal-queue-and-detail`                                                  | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                                   | `ux.view.propose-delete-drawer`                                                     | `product.feature.warn-before-proposing-a-delete`                                             | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.propose-mapping-change-drawer`                                             | `product.feature.fix-blocked-rules-from-review`                                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.propose-mapping-change-drawer`                                             | `product.feature.propose-mapping-rule-changes`                                               | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                                   | `ux.view.propose-mapping-change-drawer`                                             | `product.feature.warn-before-proposing-a-delete`                                             | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.propose-reversal-dialog`                                                   | `product.feature.reversal-proposals`                                                         | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.reference-source-drawer`                                                   | `product.feature.reference-sources-and-grounding-workflows`                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.reference-sources-view`                                                    | `product.feature.reference-sources-and-grounding-workflows`                                  | `product`    | `realizes`   | many-to-many | medium   |
@@ -1757,6 +1765,36 @@ Health of the database, embedding, NLP and LLM services, usage trends and backgr
 | intra-layer | `product.softwarecapability.workspace-administration` | `realizes` | outbound  |
 | intra-layer | `product.persona.ontology-curator`                    | `serves`   | outbound  |
 
+### Warn Before Proposing a Delete {#warn-before-proposing-a-delete}
+
+**ID**: `product.feature.warn-before-proposing-a-delete`
+
+**Type**: `feature`
+
+In the class and relationship-type drawers, deleting something mapping rules name (a class's attributes included) opens a Propose delete drawer instead of deleting directly: it lists each rule with the server's suggested fixes (Point at &lt;entity&gt;, Remove rule, Edit rule and the other fix kinds, as in review), none pre-selected. Chosen fixes are held in the drawer; Propose delete creates one proposal with the delete and every chosen fix at the seq the server suggested, so the proposal arrives with those rules shown as fixed. A fix whose seq comes after the delete still runs ahead of it at apply. A rule left unfixed is fixed in review. #1870.
+
+#### Attributes
+
+| Name     | Value      |
+| -------- | ---------- |
+| priority | high       |
+| status   | developing |
+
+#### Relationships
+
+| Type        | Related Element                                                             | Predicate       | Direction |
+| ----------- | --------------------------------------------------------------------------- | --------------- | --------- |
+| inter-layer | `api.operation.create-proposal`                                             | `exposes`       | inbound   |
+| inter-layer | `testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break` | `tests`         | inbound   |
+| inter-layer | `testing.testcasesketch.fix-a-rule-before-proposing-a-delete`               | `tests`         | inbound   |
+| inter-layer | `ux.view.class-drawer`                                                      | `realizes`      | inbound   |
+| inter-layer | `ux.view.property-drawer`                                                   | `realizes`      | inbound   |
+| inter-layer | `ux.view.propose-delete-drawer`                                             | `realizes`      | inbound   |
+| inter-layer | `ux.view.propose-mapping-change-drawer`                                     | `realizes`      | inbound   |
+| intra-layer | `product.softwarecapability.proposal-review-and-apply`                      | `realizes`      | outbound  |
+| intra-layer | `product.milestone.mapping-fixes-are-guided-not-just-blocked`               | `scheduled-for` | outbound  |
+| intra-layer | `product.persona.ontology-curator`                                          | `serves`        | outbound  |
+
 ### Advocates review proposals {#advocates-review-proposals}
 
 **ID**: `product.milestone.advocates-review-proposals`
@@ -2243,6 +2281,7 @@ When a change would orphan a mapping rule, Context Studio offers the fix (sugges
 | intra-layer | `product.feature.mapping-rules-at-risk`                | `scheduled-for` | inbound   |
 | intra-layer | `product.feature.propose-mapping-rule-changes`         | `scheduled-for` | inbound   |
 | intra-layer | `product.feature.suggested-mapping-rule-fixes`         | `scheduled-for` | inbound   |
+| intra-layer | `product.feature.warn-before-proposing-a-delete`       | `scheduled-for` | inbound   |
 | intra-layer | `product.milestone.notarized-public-release`           | `precedes`      | outbound  |
 | intra-layer | `product.milestone.ontology-mappings`                  | `precedes`      | inbound   |
 
@@ -2639,6 +2678,7 @@ Expert who designs schemas, writes taxonomy visions and adjudicates proposals; w
 | intra-layer | `product.feature.sources-page-and-extract-flow`             | `serves`     | inbound   |
 | intra-layer | `product.feature.suggested-mapping-rule-fixes`              | `serves`     | inbound   |
 | intra-layer | `product.feature.system-health-and-background-tasks`        | `serves`     | inbound   |
+| intra-layer | `product.feature.warn-before-proposing-a-delete`            | `serves`     | inbound   |
 | intra-layer | `product.userworkflow.adjudicate-a-client-plan`             | `serves`     | inbound   |
 | intra-layer | `product.userworkflow.check-benchmark-gold-workflow`        | `serves`     | inbound   |
 | intra-layer | `product.userworkflow.connect-an-agent`                     | `serves`     | inbound   |
@@ -2903,6 +2943,7 @@ Tiered review, edit-then-accept, reject with reason, apply, revert and gold reco
 | intra-layer | `product.feature.propose-mapping-rule-changes`                              | `realizes`  | inbound   |
 | intra-layer | `product.feature.reversal-proposals`                                        | `realizes`  | inbound   |
 | intra-layer | `product.feature.suggested-mapping-rule-fixes`                              | `realizes`  | inbound   |
+| intra-layer | `product.feature.warn-before-proposing-a-delete`                            | `realizes`  | inbound   |
 
 ### Reference Grounding {#reference-grounding}
 
@@ -3576,4 +3617,4 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 ---
 
-Generated: 2026-12-03T19:45:01.771Z | Model Version: 0.1.0
+Generated: 2026-12-03T20:44:20.940Z | Model Version: 0.1.0

@@ -405,3 +405,62 @@ describe("effectText and fixSeq", () => {
     expect(fixSeq([fix("delete_rule")])).toBe(1);
   });
 });
+
+describe("BlockedChangeFixes holding fixes for a delete not yet proposed (#1870)", () => {
+  function renderDraft(uses: MappingUse[]) {
+    const held: unknown[] = [];
+    const undone: number[] = [];
+    const operation = { ...remove, mapping_in_use: { uses, order: [] } };
+    render(
+      <BlockedChangeFixes
+        operation={operation}
+        taxonomyId="tax-1"
+        operations={[create, operation]}
+        onDraft={(o) => held.push(o)}
+        onUndo={(seq) => undone.push(seq)}
+      />,
+    );
+    return { held, undone };
+  }
+
+  it("hands a chosen fix to the caller instead of amending a proposal", async () => {
+    const sent = serve();
+    const user = userEvent.setup();
+    const { held } = renderDraft([use()]);
+    await user.click(screen.getByTestId("review-blocked-fix-0-remove"));
+    expect(held).toEqual([expect.objectContaining({ seq: 1, kind: "mapping_rule", op: "delete" })]);
+    expect(sent.amend).toHaveLength(0);
+  });
+
+  it("hands the rule editor's change to the caller at the fix's seq", async () => {
+    const sent = serve();
+    const user = userEvent.setup();
+    const { held } = renderDraft([use()]);
+    await user.click(screen.getByTestId("review-blocked-fix-0-edit"));
+    const drawer = await screen.findByTestId("propose-mapping-change-form");
+    expect(within(drawer).getByTestId("propose-mapping-change-target")).toHaveTextContent(
+      "Goes into the delete's proposal",
+    );
+    await user.click(within(drawer).getByTestId("propose-mapping-change-submit"));
+    await waitFor(() =>
+      expect(held).toEqual([
+        expect.objectContaining({ seq: 1, kind: "mapping_rule", op: "update" }),
+      ]),
+    );
+    expect(sent.amend).toHaveLength(0);
+    await waitFor(() =>
+      expect(screen.queryByTestId("propose-mapping-change-form")).not.toBeInTheDocument(),
+    );
+  });
+
+  it("lets a held fix be taken back", async () => {
+    serve();
+    const user = userEvent.setup();
+    const { undone } = renderDraft([use({ fixed_by_seq: 0, suggested_fixes: [] })]);
+    expect(screen.getByTestId("review-blocked-fix-0-fixed")).toHaveTextContent(
+      "Fixed by a change this proposal will make first.",
+    );
+    await user.click(screen.getByTestId("review-blocked-fix-0-undo"));
+    expect(undone).toEqual([0]);
+  });
+});

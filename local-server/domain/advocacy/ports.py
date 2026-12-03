@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from typing import Protocol
 
-from domain.advocacy.entities import Advocate
+from domain.advocacy.entities import Advocate, AdvocateVersion
+from domain.advocacy.opinions import AdvocateOpinion
 
 
 class AdvocateRepository(Protocol):
@@ -13,7 +14,8 @@ class AdvocateRepository(Protocol):
     def save(self, advocate: Advocate) -> Advocate:
         """
         Create or replace an advocate, as given (the domain sets its version and
-        timestamps).
+        timestamps), and keep its persona (advocate.persona()) as that version
+        when the history doesn't have it yet. A kept version never changes.
 
         Raises:
             DuplicateAdvocateError: if another advocate has its name
@@ -22,6 +24,14 @@ class AdvocateRepository(Protocol):
 
     def get(self, advocate_id: str) -> Advocate | None:
         """The advocate, or None."""
+        ...
+
+    def get_version(self, advocate_id: str, version: int) -> AdvocateVersion | None:
+        """One version of an advocate's persona, or None."""
+        ...
+
+    def list_versions(self, advocate_id: str) -> list[AdvocateVersion]:
+        """Every version of an advocate's persona, oldest first."""
         ...
 
     def list_advocates(self, include_retired: bool = False) -> list[Advocate]:
@@ -38,4 +48,18 @@ class AdvocateRepository(Protocol):
 
     def remove_from_panels(self, advocate_id: str) -> None:
         """Take an advocate off every panel it sits on."""
+        ...
+
+
+class AdvocateOpinionRepository(Protocol):
+    """Storage for advocates' opinions on proposals."""
+
+    def save_opinion(self, opinion: AdvocateOpinion) -> AdvocateOpinion:
+        """Store a new opinion, as given."""
+        ...
+
+    def list_opinions(
+        self, proposal_id: str, operation_id: str | None = None
+    ) -> list[AdvocateOpinion]:
+        """A proposal's opinions, or one operation's, oldest first."""
         ...

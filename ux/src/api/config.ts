@@ -105,6 +105,8 @@ export const QUERY_KEYS = {
   proposalComparison: (a: string, b: string, sampleSize: number) =>
     ["change-proposals", "compare", a, b, sampleSize] as const,
   changeProposal: (id: string) => ["change-proposals", id] as const,
+  /** A proposal as it would be stored (POST /api/proposals?dry_run=true); under changeProposalsRoot. */
+  changeProposalPreview: (request: object) => ["change-proposals", "preview", request] as const,
   // Under the proposal's key, so invalidating the proposals refreshes who decided what.
   changeProposalDecisions: (id: string) => ["change-proposals", id, "decisions"] as const,
   changeProposalRevertPreview: (id: string) => ["change-proposals", id, "revert-preview"] as const,

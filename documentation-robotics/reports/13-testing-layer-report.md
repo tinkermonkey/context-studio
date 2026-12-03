@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 78    |
+| Elements                  | 80    |
 | Intra-Layer Relationships | 61    |
-| Inter-Layer Relationships | 158   |
+| Inter-Layer Relationships | 162   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 158   |
+| Outbound Relationships    | 162   |
 
 **Cross-Layer References**:
 
@@ -50,8 +50,10 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `testcasesketch`      | 1             |
 | `testing.testcasesketch.check-problems-carry-suggested-fixes`                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette`                                | `testcasesketch`      | 1             |
+| `testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break`                        | `testcasesketch`      | 0             |
 | `testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends`             | `testcasesketch`      | 0             |
 | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `testcasesketch`      | 1             |
+| `testing.testcasesketch.fix-a-rule-before-proposing-a-delete`                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                                   | `testcasesketch`      | 1             |
 | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                                       | `testcasesketch`      | 1             |
 | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `testcasesketch`      | 1             |
@@ -166,10 +168,13 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.check-problems-carry-suggested-fixes`                                      | `application.applicationfunction.mapping-check`                              | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.check-problems-carry-suggested-fixes`                                      | `application.applicationfunction.mapping-rule-choices`                       | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette`                                | `ux.view.command-palette`                                                    | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break`                        | `product.feature.warn-before-proposing-a-delete`                             | `product`     | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break`                        | `ux.view.propose-delete-drawer`                                              | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends`             | `ux.actioncomponent.reverse-relationship-button`                             | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends`             | `ux.subview.review-inspector`                                                | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `motivation.requirement.wide-side-by-side-diff`                              | `motivation`  | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `ux.view.wide-diff-overlay`                                                  | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.fix-a-rule-before-proposing-a-delete`                                      | `product.feature.warn-before-proposing-a-delete`                             | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                                   | `product.feature.mapping-rules-at-risk`                                      | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                                   | `ux.subview.mapping-rules`                                                   | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                                   | `ux.view.mapping-detail-view`                                                | `ux`          | `tests`      | many-to-many | medium   |
@@ -257,6 +262,7 @@ flowchart TB
 | `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.mapping-used-by`                                                 | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.operation-rule`                                                  | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.view.mapping-detail-view`                                                | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.view.propose-delete-drawer`                                              | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.view.propose-mapping-change-drawer`                                      | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.navigation.route`                 | `testing.testcoveragetarget.one-review-page`                                                       | `navigation.route.proposal-review-route`                                     | `navigation`  | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.one-review-page`                                                       | `product.feature.proposal-review-page`                                       | `product`     | `covers`     | many-to-many | medium   |
@@ -705,6 +711,27 @@ E2E Test Case 12 and a useKeyboardShortcut unit test: a meta shortcut also fires
 | inter-layer | `ux.view.command-palette`                         | `tests`    | outbound  |
 | intra-layer | `testing.testcoveragetarget.playwright-e2e-tests` | `composes` | inbound   |
 
+### Delete drawer lists the rules a delete would break {#delete-drawer-lists-the-rules-a-delete-would-break}
+
+**ID**: `testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break`
+
+**Type**: `testcasesketch`
+
+Vitest: the class and property drawers open the Propose delete drawer when mapping rules name the entity (direct delete otherwise); the drawer shows each rule with its fixes from the dry run, a chosen fix shows the rule fixed and can be undone, and Propose delete creates the proposal with the delete and the chosen fixes at their suggested seqs.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                  | Predicate | Direction |
+| ----------- | ------------------------------------------------ | --------- | --------- |
+| inter-layer | `product.feature.warn-before-proposing-a-delete` | `tests`   | outbound  |
+| inter-layer | `ux.view.propose-delete-drawer`                  | `tests`   | outbound  |
+
 ### End Search Finds A Pending Element And Reverse Swaps The Ends {#end-search-finds-a-pending-element-and-reverse-swaps-the-ends}
 
 **ID**: `testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends`
@@ -749,6 +776,26 @@ Open the wide diff with W, step fields with the arrows, press Esc: the overlay c
 | inter-layer | `motivation.requirement.wide-side-by-side-diff` | `satisfies` | outbound  |
 | inter-layer | `ux.view.wide-diff-overlay`                     | `tests`     | outbound  |
 | intra-layer | `testing.testcoveragetarget.wide-diff-overlay`  | `composes`  | inbound   |
+
+### Fix a rule before proposing a delete {#fix-a-rule-before-proposing-a-delete}
+
+**ID**: `testing.testcasesketch.fix-a-rule-before-proposing-a-delete`
+
+**Type**: `testcasesketch`
+
+E2E: deleting a class a mapping rule names, from its drawer, opens the Propose delete drawer; picking Remove rule and proposing creates a proposal whose review shows the rule fixed, and applying it applies the fix and the delete.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                  | Predicate | Direction |
+| ----------- | ------------------------------------------------ | --------- | --------- |
+| inter-layer | `product.feature.warn-before-proposing-a-delete` | `tests`   | outbound  |
 
 ### Flag a rule at risk on the mapping page {#flag-a-rule-at-risk-on-the-mapping-page}
 
@@ -1652,6 +1699,7 @@ The mapping page's rules by kind and flagged rules, the taxonomy page's mappings
 | inter-layer | `ux.subview.mapping-used-by`                                             | `covers`   | outbound  |
 | inter-layer | `ux.subview.operation-rule`                                              | `covers`   | outbound  |
 | inter-layer | `ux.view.mapping-detail-view`                                            | `covers`   | outbound  |
+| inter-layer | `ux.view.propose-delete-drawer`                                          | `covers`   | outbound  |
 | inter-layer | `ux.view.propose-mapping-change-drawer`                                  | `covers`   | outbound  |
 | intra-layer | `testing.testcoveragemodel.context-studio-ux-test-coverage-model`        | `composes` | inbound   |
 | intra-layer | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`         | `composes` | outbound  |
@@ -2145,4 +2193,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-03T19:45:01.771Z | Model Version: 0.1.0
+Generated: 2026-12-03T20:44:20.940Z | Model Version: 0.1.0

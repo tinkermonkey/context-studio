@@ -51,12 +51,18 @@ export interface MappingChangeDraft {
   before?: number;
 }
 
-/** A proposal the change goes into, at a given seq (review's fix for a blocked change, #1865). */
-export interface MappingChangeTarget {
-  proposalId: string;
+/**
+ * Where the change goes, at a given seq: a proposal (review's fix for a blocked
+ * change, #1865), or with onDraft back to the caller, for a delete not yet
+ * proposed (#1870).
+ */
+export type MappingChangeTarget = {
   /** The seq the server suggests: ahead of the change it unblocks when one is free. */
   seq: number;
-}
+} & (
+  | { proposalId: string; onDraft?: never }
+  | { proposalId?: never; onDraft: (operation: ProposedOperationRequest) => void }
+);
 
 interface ProposeMappingChangeDrawerProps {
   mapping: Mapping;
@@ -209,7 +215,7 @@ function ProposeForm({
   // A new proposal unless the person picks an open one: adding to one is a
   // choice, and the list arriving later never changes what they picked.
   const [chosen, setChosen] = useState<string>(
-    target?.proposalId ?? draft.proposal?.id ?? NEW_PROPOSAL,
+    target ? (target.proposalId ?? NEW_PROPOSAL) : (draft.proposal?.id ?? NEW_PROPOSAL),
   );
   // The chosen proposal's operation on this rule that the person chose to edit instead
   const [replacing, setReplacing] = useState<ProposedOperation | null>(null);
@@ -299,7 +305,10 @@ function ProposeForm({
     // Review's fix goes back to the review, which shows it; elsewhere the drawer says what it did
     const finish = (replaced: boolean) => (proposal: ChangeProposal) =>
       target ? onClose() : setDone({ proposal, replaced });
-    if (target && !replacing) {
+    if (target?.onDraft) {
+      target.onDraft({ ...operation, seq: target.seq });
+      onClose();
+    } else if (target && !replacing) {
       amend.mutate(
         { id: target.proposalId, operations: [{ ...operation, seq: target.seq }] },
         { onSuccess: finish(false) },
@@ -387,7 +396,9 @@ function ProposeForm({
       </Field>
       {target ? (
         <p className="propose-mapping-change__target" data-testid="propose-mapping-change-target">
-          Adds to this proposal as operation #{target.seq}, ahead of the change it unblocks.
+          {target.onDraft
+            ? "Goes into the delete's proposal, applied ahead of the delete."
+            : `Adds to this proposal as operation #${target.seq}, ahead of the change it unblocks.`}
         </p>
       ) : (
         <Field
@@ -489,11 +500,13 @@ function ProposeForm({
           disabled={saving || blocked}
           data-testid="propose-mapping-change-submit"
         >
-          {chosen === NEW_PROPOSAL
-            ? "Start the proposal"
-            : replacing && !blocked
-              ? `Replace operation #${replacing.seq}`
-              : "Add to the proposal"}
+          {target?.onDraft
+            ? "Use this fix"
+            : chosen === NEW_PROPOSAL
+              ? "Start the proposal"
+              : replacing && !blocked
+                ? `Replace operation #${replacing.seq}`
+                : "Add to the proposal"}
         </Button>
       </div>
     </div>
