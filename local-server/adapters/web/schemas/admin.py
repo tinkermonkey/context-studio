@@ -252,6 +252,7 @@ class DemoDatasetLoadResponse(BaseModel):
     individuals: int = Field(..., description="Number of individuals created")
     relationships: int = Field(..., description="Number of relationships created")
     external_references: int = Field(..., description="Number of external references attached")
+    advocates: int = Field(..., description="Number of starter advocates created")
 
     model_config = ConfigDict(from_attributes=True)
 

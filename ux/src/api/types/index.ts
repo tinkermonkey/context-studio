@@ -7335,6 +7335,11 @@ export interface components {
        * @description Number of external references attached
        */
       external_references: number;
+      /**
+       * Advocates
+       * @description Number of starter advocates created
+       */
+      advocates: number;
     };
     /**
      * DistinguishFromSchema

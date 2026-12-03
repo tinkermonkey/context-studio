@@ -57,7 +57,7 @@ class LoadDemoDataset:
 
         Raises:
             DemoDatasetNotFoundError: if `name` is not a registered dataset.
-            DemoDatasetAlreadyLoadedError: if the dataset is already loaded.
+            DemoDatasetAlreadyLoadedError: if the load would create nothing.
         """
         if not name or not name.strip():
             raise DemoDatasetNotFoundError(name or "")

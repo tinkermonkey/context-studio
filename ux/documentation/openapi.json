@@ -15107,6 +15107,11 @@
             "type": "integer",
             "title": "External References",
             "description": "Number of external references attached"
+          },
+          "advocates": {
+            "type": "integer",
+            "title": "Advocates",
+            "description": "Number of starter advocates created"
           }
         },
         "type": "object",
@@ -15119,7 +15124,8 @@
           "property_definitions",
           "individuals",
           "relationships",
-          "external_references"
+          "external_references",
+          "advocates"
         ],
         "title": "DemoDatasetLoadResponse",
         "description": "Counts of entities persisted by a demo dataset load."
