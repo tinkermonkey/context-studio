@@ -64,14 +64,19 @@ def read_bundle(path: Path) -> dict:
 
 
 def build_bundle_importer(
-    session_factory: sessionmaker, embedding_service: EmbeddingService
+    session_factory: sessionmaker | SharedSessionFactory, embedding_service: EmbeddingService
 ) -> BundleImportService:
     """
     A BundleImportService wired as in app.py, for a bulk import: every change is
     recorded (so a proposal can be reverted, atomically) and vector indexing is
-    deferred to one reindex afterwards.
+    deferred to one reindex afterwards. Given a SharedSessionFactory, its writes
+    join that factory's transaction scopes.
     """
-    shared = SharedSessionFactory(session_factory)
+    shared = (
+        session_factory
+        if isinstance(session_factory, SharedSessionFactory)
+        else SharedSessionFactory(session_factory)
+    )
     repo = cast(OntologyRepository, SQLiteOntologyRepository(shared))
     change_repo = SQLiteChangeRepository(shared)
     publisher = InProcessEventPublisher()

@@ -352,14 +352,19 @@
     type: applicationcomponent
     layer_id: application
     name: Advocate Chat Tools
-    description: "adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates, ask_advocates (starts an advocate_review run, returns its run id) and get_opinions (a proposal's opinions per operation, stale marked)."
+    description: "adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates (the advocates, or a taxonomy's panel), ask_advocates (checks the advocates asked with AdvocateService.advocates_to_ask and the operations with the run's own check, starts an advocate_review run and returns its run id; allowed on a mirrored taxonomy, since it changes nothing) and get_opinions (a proposal's opinions grouped per operation, stale ones marked with why). PanelSummary gives get_proposal one line per operation on each advocate's latest opinion, and get_run reports how each advocate fared. Defining advocates and setting panels stay in the app."
     attributes:
       type: internal
     metadata:
       created_at: 2026-11-29T10:54:52.585Z
       updated_at: 2026-11-29T10:54:52.585Z
       version: 1
-  timestamp: 2026-11-29T10:54:52.617Z
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/chat/advocate_tools.py
+          symbol: build_advocate_read_tools
+  timestamp: 2026-12-03T22:40:52.080Z
   sequenceNumber: 16
 - type: add
   elementId: api.operation.ask-advocates
@@ -1447,6 +1452,326 @@
     category: structural
   timestamp: 2026-12-03T22:06:36.219Z
   sequenceNumber: 116
+- type: relationship-add
+  elementId: application.applicationcomponent.advocate-chat-tools::realizes::application.applicationservice.chat-service
+  layerName: application
+  after:
+    source: application.applicationcomponent.advocate-chat-tools
+    target: application.applicationservice.chat-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T22:40:53.671Z
+  sequenceNumber: 121
+- type: relationship-add
+  elementId: application.applicationservice.advocate-service::serves::application.applicationcomponent.advocate-chat-tools
+  layerName: application
+  after:
+    source: application.applicationservice.advocate-service
+    target: application.applicationcomponent.advocate-chat-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T22:40:53.671Z
+  sequenceNumber: 122
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::serves::application.applicationcomponent.advocate-chat-tools
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: application.applicationcomponent.advocate-chat-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T22:40:53.671Z
+  sequenceNumber: 123
+- type: relationship-add
+  elementId: application.applicationservice.advocate-service::serves::application.applicationcomponent.proposal-chat-tools
+  layerName: application
+  after:
+    source: application.applicationservice.advocate-service
+    target: application.applicationcomponent.proposal-chat-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T22:40:53.671Z
+  sequenceNumber: 124
+- type: add
+  elementId: motivation.requirement.starter-advocates-ship-as-demo-data
+  layerName: motivation
+  after:
+    id: 6040a72c-198e-4a7c-8ef8-e01221a80ed7
+    path: motivation.requirement.starter-advocates-ship-as-demo-data
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Starter Advocates Ship as Demo Data
+    description: "#1786, #1938: the five starter advocates (Senior Ontologist, Software Architect, Product Manager, Software Engineer, Quality Assurance Engineer) and the DR spec taxonomy ship as demo datasets a person loads on request. Nothing is seeded on first start and Context Studio has no DR-specific code path. A dataset names the panel for each taxonomy it loads; the Senior Ontologist joins every one. Loading again changes nothing and never undoes a person's edits."
+    attributes:
+      requirementType: functional
+      priority: medium
+    metadata:
+      created_at: 2026-12-03T22:11:59.949Z
+      updated_at: 2026-12-03T22:11:59.949Z
+      version: 1
+  timestamp: 2026-12-03T22:11:59.966Z
+  sequenceNumber: 125
+- type: add
+  elementId: application.dataobject.starter-advocates
+  layerName: application
+  after:
+    id: 52907deb-baab-4395-8e35-be3770abf2f1
+    path: application.dataobject.starter-advocates
+    spec_node_id: application.dataobject
+    type: dataobject
+    layer_id: application
+    name: Starter Advocates
+    description: "datafiles/starter_advocates.json: the five starter advocates' personas (name, constituent, perspective), worded for the advocate_review briefing."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/datafiles/starter_advocates.json
+    metadata:
+      created_at: 2026-12-03T22:11:59.949Z
+      updated_at: 2026-12-03T22:11:59.949Z
+      version: 1
+  timestamp: 2026-12-03T22:11:59.966Z
+  sequenceNumber: 126
+- type: add
+  elementId: application.dataobject.dr-spec-demo-bundles
+  layerName: application
+  after:
+    id: 70007e97-3963-4aae-a20e-503c56eb1683
+    path: application.dataobject.dr-spec-demo-bundles
+    spec_node_id: application.dataobject
+    type: dataobject
+    layer_id: application
+    name: DR Spec Demo Bundles
+    description: "datafiles/c4.bundle.json and dr_spec.bundle.json: the DR spec taxonomy (and the C4 taxonomy its mapping reads it as), schema only, exported with scripts/export_bundle.py --schema-only; refreshed by the command in datafiles/README.md."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/datafiles/dr_spec.bundle.json
+    metadata:
+      created_at: 2026-12-03T22:11:59.949Z
+      updated_at: 2026-12-03T22:11:59.949Z
+      version: 1
+  timestamp: 2026-12-03T22:11:59.966Z
+  sequenceNumber: 127
+- type: relationship-add
+  elementId: motivation.requirement.starter-advocates-ship-as-demo-data::aggregates::motivation.requirement.advocates-advise-and-people-decide
+  layerName: motivation
+  after:
+    source: motivation.requirement.starter-advocates-ship-as-demo-data
+    target: motivation.requirement.advocates-advise-and-people-decide
+    predicate: aggregates
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-03T22:11:59.966Z
+  sequenceNumber: 128
+- type: relationship-add
+  elementId: application.applicationcomponent.canon-demo-dataset-loader::satisfies::motivation.requirement.starter-advocates-ship-as-demo-data
+  layerName: application
+  after:
+    source: application.applicationcomponent.canon-demo-dataset-loader
+    target: motivation.requirement.starter-advocates-ship-as-demo-data
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-03T22:11:59.966Z
+  sequenceNumber: 129
+- type: relationship-add
+  elementId: application.applicationcomponent.canon-demo-dataset-loader::accesses::application.dataobject.starter-advocates
+  layerName: application
+  after:
+    source: application.applicationcomponent.canon-demo-dataset-loader
+    target: application.dataobject.starter-advocates
+    predicate: accesses
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T22:11:59.966Z
+  sequenceNumber: 130
+- type: relationship-add
+  elementId: application.applicationcomponent.canon-demo-dataset-loader::accesses::application.dataobject.dr-spec-demo-bundles
+  layerName: application
+  after:
+    source: application.applicationcomponent.canon-demo-dataset-loader
+    target: application.dataobject.dr-spec-demo-bundles
+    predicate: accesses
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T22:11:59.966Z
+  sequenceNumber: 131
+- type: relationship-add
+  elementId: application.applicationservice.advocate-service::serves::application.applicationcomponent.canon-demo-dataset-loader
+  layerName: application
+  after:
+    source: application.applicationservice.advocate-service
+    target: application.applicationcomponent.canon-demo-dataset-loader
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T22:11:59.966Z
+  sequenceNumber: 132
+- type: relationship-add
+  elementId: application.applicationservice.bundle-import-service::serves::application.applicationcomponent.canon-demo-dataset-loader
+  layerName: application
+  after:
+    source: application.applicationservice.bundle-import-service
+    target: application.applicationcomponent.canon-demo-dataset-loader
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T22:11:59.966Z
+  sequenceNumber: 133
+- type: relationship-add
+  elementId: application.dataobject.starter-advocates::realizes::business.businessobject.advocate
+  layerName: application
+  after:
+    source: application.dataobject.starter-advocates
+    target: business.businessobject.advocate
+    predicate: realizes
+    layer: application
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-03T22:11:59.966Z
+  sequenceNumber: 134
+- type: update
+  elementId: application.applicationcomponent.canon-demo-dataset-loader
+  layerName: application
+  before:
+    id: 442e7228-0718-49d2-b38d-c1f8e95581e6
+    path: application.applicationcomponent.canon-demo-dataset-loader
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Canon Demo Dataset Loader
+    description: Loads a canon-backed demo dataset into the ontology repository (DemoDatasetLoader port).
+    attributes: &a1
+      type: service-component
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/demo/canon_loader.py
+          symbol: CanonDemoDatasetLoader
+    metadata: &a3
+      created_at: 2026-11-19T14:51:26.963Z
+      updated_at: 2026-11-19T14:51:26.963Z
+      version: 1
+  after:
+    id: 442e7228-0718-49d2-b38d-c1f8e95581e6
+    path: application.applicationcomponent.canon-demo-dataset-loader
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Canon Demo Dataset Loader
+    description: "Loads a demo dataset on request (DemoDatasetLoader port): a canon slice written through the ontology repository, or bundles imported through the bundle importer and applied whole (the dr-spec dataset: c4 then dr_spec). Creates the starter advocates the dataset names that the workspace lacks and seats the panels of the taxonomies the load created (the Senior Ontologist on every one). Existing taxonomies, advocates and panels are left alone; a load that would create nothing is refused as already loaded; with a transaction scope a load lands whole or not at all."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-03T22:12:04.277Z
+  sequenceNumber: 135
+- type: update
+  elementId: product.feature.demo-dataset-loader
+  layerName: product
+  before:
+    id: 2073d453-2f7b-4764-b8a0-db24e782bb04
+    path: product.feature.demo-dataset-loader
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Demo Dataset Loader
+    description: Load the Software Architecture demo dataset from an empty Dashboard.
+    attributes: &a4
+      priority: low
+      status: delivered
+    metadata: &a5
+      created_at: 2026-11-19T16:21:41.307Z
+      updated_at: 2026-11-19T16:21:41.307Z
+      version: 1
+  after:
+    id: 2073d453-2f7b-4764-b8a0-db24e782bb04
+    path: product.feature.demo-dataset-loader
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Demo Dataset Loader
+    description: Load a demo dataset (Software Architecture, or the Documentation Robotics spec taxonomy) from an empty Dashboard, with the starter advocates seated on the panels of the taxonomies it loads.
+    attributes: *a4
+    metadata: *a5
+  timestamp: 2026-12-03T22:12:04.357Z
+  sequenceNumber: 136
+- type: update
+  elementId: application.applicationservice.bundle-import-service
+  layerName: application
+  before:
+    id: d2b3f921-1b9e-45f8-89ad-64aa6f72fd81
+    path: application.applicationservice.bundle-import-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Bundle Import Service
+    description: Plans a Context Studio bundle (v3, with its mappings; v0 to v2 still import) against the workspace and proposes it as one change proposal; a re-import proposes only what changed. A predicate entry's inverse and OWL characteristics are set only when the entry carries them. A class, attribute, relationship type or predicate is matched on its identifier, then on its previous_identifiers, so a rename plans an update (and a move) rather than a delete and a create. The bundle's revision is recorded on the proposal. A dry run validates the whole import, a new taxonomy included, and writes nothing.
+    attributes: &a6
+      serviceType: synchronous
+    source_reference: &a7
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/bundle_import.py
+          symbol: BundleImportService
+    metadata: &a8
+      created_at: 2026-11-19T14:52:22.373Z
+      updated_at: 2026-11-19T14:52:22.373Z
+      version: 1
+  after:
+    id: d2b3f921-1b9e-45f8-89ad-64aa6f72fd81
+    path: application.applicationservice.bundle-import-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Bundle Import Service
+    description: Plans a Context Studio bundle (v3, with its mappings; v0 to v2 still import) against the workspace and proposes it as one change proposal; a re-import proposes only what changed. A predicate entry's inverse and OWL characteristics are set only when the entry carries them. A class, attribute, relationship type or predicate is matched on its identifier, then on its previous_identifiers, so a rename plans an update (and a move) rather than a delete and a create. The bundle's revision is recorded on the proposal. A dry run validates the whole import, a new taxonomy included, and writes nothing. With apply it applies every non-breaking operation; with apply_breaking too, the breaking ones (a demo dataset loading a taxonomy it creates, where a required attribute created with its class can break nothing).
+    attributes: *a6
+    source_reference: *a7
+    metadata: *a8
+  timestamp: 2026-12-03T22:12:09.606Z
+  sequenceNumber: 137
+- type: update
+  elementId: application.applicationcomponent.canon-demo-dataset-loader
+  layerName: application
+  before:
+    id: 442e7228-0718-49d2-b38d-c1f8e95581e6
+    path: application.applicationcomponent.canon-demo-dataset-loader
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Canon Demo Dataset Loader
+    description: "Loads a demo dataset on request (DemoDatasetLoader port): a canon slice written through the ontology repository, or bundles imported through the bundle importer and applied whole (the dr-spec dataset: c4 then dr_spec). Creates the starter advocates the dataset names that the workspace lacks and seats the panels of the taxonomies the load created (the Senior Ontologist on every one). Existing taxonomies, advocates and panels are left alone; a load that would create nothing is refused as already loaded; with a transaction scope a load lands whole or not at all."
+    attributes: &a9
+      type: service-component
+    source_reference: &a10
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/demo/canon_loader.py
+          symbol: CanonDemoDatasetLoader
+    metadata: &a11
+      created_at: 2026-11-19T14:51:26.963Z
+      updated_at: 2026-11-19T14:51:26.963Z
+      version: 1
+  after:
+    id: 442e7228-0718-49d2-b38d-c1f8e95581e6
+    path: application.applicationcomponent.canon-demo-dataset-loader
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Canon Demo Dataset Loader
+    description: "Loads a demo dataset on request (DemoDatasetLoader port): a canon slice written through the ontology repository, or bundles imported through the bundle importer with every operation applied, breaking ones included (the dr-spec dataset: c4 then dr_spec). Creates the starter advocates the dataset names that the workspace lacks and seats the panels of the taxonomies the load created (the Senior Ontologist on every one). Existing taxonomies, advocates and panels are left alone; a load that would create nothing is refused as already loaded. The starter advocates are read and checked before anything is written. With a transaction scope a canon load and the advocates each land whole or not at all; a bundle import is not held in one transaction (it would hold SQLite's write lock for a minute), so a bundle that doesn't apply whole stays as its proposal for a person to review, and the load is refused as malformed."
+    attributes: *a9
+    source_reference: *a10
+    metadata: *a11
+  timestamp: 2026-12-03T22:24:53.466Z
+  sequenceNumber: 138
 - type: add
   elementId: ux.dataconfig.use-advocates
   layerName: ux
@@ -1471,7 +1796,7 @@
       updated_at: 2026-12-03T22:51:02.318Z
       version: 1
   timestamp: 2026-12-03T22:51:02.338Z
-  sequenceNumber: 120
+  sequenceNumber: 139
 - type: add
   elementId: ux.dataconfig.use-panel
   layerName: ux
@@ -1496,7 +1821,7 @@
       updated_at: 2026-12-03T22:51:02.318Z
       version: 1
   timestamp: 2026-12-03T22:51:02.338Z
-  sequenceNumber: 121
+  sequenceNumber: 140
 - type: add
   elementId: ux.dataconfig.use-seats-by-advocate
   layerName: ux
@@ -1521,7 +1846,7 @@
       updated_at: 2026-12-03T22:51:02.318Z
       version: 1
   timestamp: 2026-12-03T22:51:02.338Z
-  sequenceNumber: 122
+  sequenceNumber: 141
 - type: add
   elementId: ux.dataconfig.use-create-advocate
   layerName: ux
@@ -1546,7 +1871,7 @@
       updated_at: 2026-12-03T22:51:02.318Z
       version: 1
   timestamp: 2026-12-03T22:51:02.338Z
-  sequenceNumber: 123
+  sequenceNumber: 142
 - type: add
   elementId: ux.dataconfig.use-update-advocate
   layerName: ux
@@ -1571,7 +1896,7 @@
       updated_at: 2026-12-03T22:51:02.318Z
       version: 1
   timestamp: 2026-12-03T22:51:02.338Z
-  sequenceNumber: 124
+  sequenceNumber: 143
 - type: add
   elementId: ux.dataconfig.use-retire-advocate
   layerName: ux
@@ -1596,7 +1921,7 @@
       updated_at: 2026-12-03T22:51:02.318Z
       version: 1
   timestamp: 2026-12-03T22:51:02.338Z
-  sequenceNumber: 125
+  sequenceNumber: 144
 - type: add
   elementId: ux.dataconfig.use-set-panel
   layerName: ux
@@ -1621,7 +1946,7 @@
       updated_at: 2026-12-03T22:51:02.318Z
       version: 1
   timestamp: 2026-12-03T22:51:02.338Z
-  sequenceNumber: 126
+  sequenceNumber: 145
 - type: add
   elementId: ux.view.advocates-view
   layerName: ux
@@ -1647,7 +1972,7 @@
       updated_at: 2026-12-03T22:51:02.318Z
       version: 1
   timestamp: 2026-12-03T22:51:02.338Z
-  sequenceNumber: 127
+  sequenceNumber: 146
 - type: add
   elementId: ux.subview.advocate-inspector
   layerName: ux
@@ -1671,7 +1996,7 @@
       updated_at: 2026-12-03T22:51:02.318Z
       version: 1
   timestamp: 2026-12-03T22:51:02.338Z
-  sequenceNumber: 128
+  sequenceNumber: 147
 - type: add
   elementId: ux.view.advocate-form-modal
   layerName: ux
@@ -1697,7 +2022,7 @@
       updated_at: 2026-12-03T22:51:02.318Z
       version: 1
   timestamp: 2026-12-03T22:51:02.338Z
-  sequenceNumber: 129
+  sequenceNumber: 148
 - type: add
   elementId: ux.view.retire-advocate-dialog
   layerName: ux
@@ -1723,7 +2048,7 @@
       updated_at: 2026-12-03T22:51:02.318Z
       version: 1
   timestamp: 2026-12-03T22:51:02.338Z
-  sequenceNumber: 130
+  sequenceNumber: 149
 - type: add
   elementId: ux.subview.taxonomy-panel-editor
   layerName: ux
@@ -1747,7 +2072,7 @@
       updated_at: 2026-12-03T22:51:02.318Z
       version: 1
   timestamp: 2026-12-03T22:51:02.338Z
-  sequenceNumber: 131
+  sequenceNumber: 150
 - type: add
   elementId: navigation.route.advocates-route
   layerName: navigation
@@ -1772,7 +2097,7 @@
       updated_at: 2026-12-03T22:51:02.318Z
       version: 1
   timestamp: 2026-12-03T22:51:02.338Z
-  sequenceNumber: 132
+  sequenceNumber: 151
 - type: relationship-add
   elementId: navigation.route.advocates-route::maps-to::ux.view.advocates-view
   layerName: navigation
@@ -1784,7 +2109,7 @@
     targetLayer: ux
     category: structural
   timestamp: 2026-12-03T22:51:12.095Z
-  sequenceNumber: 133
+  sequenceNumber: 152
 - type: relationship-add
   elementId: navigation.route.app-root-route::navigates-to::navigation.route.advocates-route
   layerName: navigation
@@ -1795,7 +2120,7 @@
     layer: navigation
     category: structural
   timestamp: 2026-12-03T22:51:12.095Z
-  sequenceNumber: 134
+  sequenceNumber: 153
 - type: relationship-add
   elementId: ux.view.advocates-view::realizes::product.feature.advocates-page
   layerName: ux
@@ -1807,7 +2132,7 @@
     targetLayer: product
     category: structural
   timestamp: 2026-12-03T22:51:12.095Z
-  sequenceNumber: 135
+  sequenceNumber: 154
 - type: relationship-add
   elementId: ux.view.advocates-view::binds-to::ux.dataconfig.use-advocates
   layerName: ux
@@ -1818,7 +2143,7 @@
     layer: ux
     category: structural
   timestamp: 2026-12-03T22:51:12.095Z
-  sequenceNumber: 136
+  sequenceNumber: 155
 - type: relationship-add
   elementId: ux.view.advocates-view::binds-to::ux.dataconfig.use-retire-advocate
   layerName: ux
@@ -1829,7 +2154,7 @@
     layer: ux
     category: structural
   timestamp: 2026-12-03T22:51:12.095Z
-  sequenceNumber: 137
+  sequenceNumber: 156
 - type: relationship-add
   elementId: ux.view.advocates-view::binds-to::ux.dataconfig.use-seats-by-advocate
   layerName: ux
@@ -1840,7 +2165,7 @@
     layer: ux
     category: structural
   timestamp: 2026-12-03T22:51:12.095Z
-  sequenceNumber: 138
+  sequenceNumber: 157
 - type: relationship-add
   elementId: ux.view.advocates-view::binds-to::ux.dataconfig.use-taxonomies
   layerName: ux
@@ -1851,7 +2176,7 @@
     layer: ux
     category: structural
   timestamp: 2026-12-03T22:51:12.095Z
-  sequenceNumber: 139
+  sequenceNumber: 158
 - type: relationship-add
   elementId: ux.view.advocates-view::composes::ux.subview.advocate-inspector
   layerName: ux
@@ -1862,7 +2187,7 @@
     layer: ux
     category: structural
   timestamp: 2026-12-03T22:51:12.095Z
-  sequenceNumber: 140
+  sequenceNumber: 159
 - type: relationship-add
   elementId: ux.view.advocate-form-modal::realizes::product.feature.advocates-page
   layerName: ux
@@ -1874,7 +2199,7 @@
     targetLayer: product
     category: structural
   timestamp: 2026-12-03T22:51:12.095Z
-  sequenceNumber: 141
+  sequenceNumber: 160
 - type: relationship-add
   elementId: ux.view.advocate-form-modal::binds-to::ux.dataconfig.use-create-advocate
   layerName: ux
@@ -1885,7 +2210,7 @@
     layer: ux
     category: structural
   timestamp: 2026-12-03T22:51:12.095Z
-  sequenceNumber: 142
+  sequenceNumber: 161
 - type: relationship-add
   elementId: ux.view.advocate-form-modal::binds-to::ux.dataconfig.use-update-advocate
   layerName: ux
@@ -1896,7 +2221,7 @@
     layer: ux
     category: structural
   timestamp: 2026-12-03T22:51:12.095Z
-  sequenceNumber: 143
+  sequenceNumber: 162
 - type: relationship-add
   elementId: ux.view.advocate-form-modal::binds-to::ux.dataconfig.use-pipeline-configurations
   layerName: ux
@@ -1907,7 +2232,7 @@
     layer: ux
     category: structural
   timestamp: 2026-12-03T22:51:12.095Z
-  sequenceNumber: 144
+  sequenceNumber: 163
 - type: relationship-add
   elementId: ux.view.retire-advocate-dialog::realizes::product.feature.advocates-page
   layerName: ux
@@ -1919,7 +2244,7 @@
     targetLayer: product
     category: structural
   timestamp: 2026-12-03T22:51:12.095Z
-  sequenceNumber: 145
+  sequenceNumber: 164
 - type: relationship-add
   elementId: ux.view.taxonomy-detail-view::composes::ux.subview.taxonomy-panel-editor
   layerName: ux
@@ -1930,7 +2255,7 @@
     layer: ux
     category: structural
   timestamp: 2026-12-03T22:51:12.095Z
-  sequenceNumber: 146
+  sequenceNumber: 165
 - type: relationship-add
   elementId: ux.subview.taxonomy-panel-editor::binds-to::ux.dataconfig.use-panel
   layerName: ux
@@ -1941,7 +2266,7 @@
     layer: ux
     category: structural
   timestamp: 2026-12-03T22:51:12.095Z
-  sequenceNumber: 147
+  sequenceNumber: 166
 - type: relationship-add
   elementId: ux.subview.taxonomy-panel-editor::binds-to::ux.dataconfig.use-set-panel
   layerName: ux
@@ -1952,7 +2277,7 @@
     layer: ux
     category: structural
   timestamp: 2026-12-03T22:51:12.095Z
-  sequenceNumber: 148
+  sequenceNumber: 167
 - type: relationship-add
   elementId: ux.subview.taxonomy-panel-editor::binds-to::ux.dataconfig.use-advocates
   layerName: ux
@@ -1963,7 +2288,7 @@
     layer: ux
     category: structural
   timestamp: 2026-12-03T22:51:12.095Z
-  sequenceNumber: 149
+  sequenceNumber: 168
 - type: relationship-add
   elementId: testing.testcoveragetarget.advocates::covers::ux.view.advocates-view
   layerName: testing
@@ -1975,7 +2300,7 @@
     targetLayer: ux
     category: structural
   timestamp: 2026-12-03T22:51:12.095Z
-  sequenceNumber: 150
+  sequenceNumber: 169
 - type: relationship-add
   elementId: testing.testcoveragetarget.advocates::covers::ux.subview.taxonomy-panel-editor
   layerName: testing
@@ -1987,7 +2312,7 @@
     targetLayer: ux
     category: structural
   timestamp: 2026-12-03T22:51:12.095Z
-  sequenceNumber: 151
+  sequenceNumber: 170
 - type: relationship-add
   elementId: ux.view.advocates-view::satisfies::motivation.requirement.advocates-advise-and-people-decide
   layerName: ux
@@ -1999,4 +2324,4 @@
     targetLayer: motivation
     category: structural
   timestamp: 2026-12-03T22:51:20.266Z
-  sequenceNumber: 152
+  sequenceNumber: 171

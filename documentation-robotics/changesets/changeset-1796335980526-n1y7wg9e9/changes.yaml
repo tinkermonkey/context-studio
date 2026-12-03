@@ -1,0 +1,75 @@
+- type: add
+  elementId: application.dataobject.starter-advocates
+  layerName: application
+  after:
+    id: c13b106f-cba2-4d81-bebe-752f42eefba2
+    path: application.dataobject.starter-advocates
+    spec_node_id: application.dataobject
+    type: dataobject
+    layer_id: application
+    name: Starter Advocates
+    description: "local-server/datafiles/starter_advocates.json: five advocate personas (name, constituent, perspective) the demo dataset loader reads."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/datafiles/starter_advocates.json
+    metadata:
+      created_at: 2026-12-03T22:13:19.443Z
+      updated_at: 2026-12-03T22:13:19.443Z
+      version: 1
+  timestamp: 2026-12-03T22:13:19.456Z
+  sequenceNumber: 0
+- type: add
+  elementId: application.dataobject.dr-spec-demo-bundles
+  layerName: application
+  after:
+    id: b5a011c2-a740-4a7d-9074-e272df8e7e63
+    path: application.dataobject.dr-spec-demo-bundles
+    spec_node_id: application.dataobject
+    type: dataobject
+    layer_id: application
+    name: DR Spec Demo Bundles
+    description: local-server/datafiles/c4.bundle.json and dr_spec.bundle.json, read by the demo dataset loader for the dr-spec dataset.
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/datafiles/dr_spec.bundle.json
+    metadata:
+      created_at: 2026-12-03T22:13:19.443Z
+      updated_at: 2026-12-03T22:13:19.443Z
+      version: 1
+  timestamp: 2026-12-03T22:13:19.456Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: application.applicationcomponent.canon-demo-dataset-loader::accesses::application.dataobject.starter-advocates
+  layerName: application
+  after:
+    source: application.applicationcomponent.canon-demo-dataset-loader
+    target: application.dataobject.starter-advocates
+    predicate: accesses
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T22:13:19.456Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: application.applicationcomponent.canon-demo-dataset-loader::accesses::application.dataobject.dr-spec-demo-bundles
+  layerName: application
+  after:
+    source: application.applicationcomponent.canon-demo-dataset-loader
+    target: application.dataobject.dr-spec-demo-bundles
+    predicate: accesses
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T22:13:19.456Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: application.applicationservice.bundle-import-service::serves::application.applicationcomponent.canon-demo-dataset-loader
+  layerName: application
+  after:
+    source: application.applicationservice.bundle-import-service
+    target: application.applicationcomponent.canon-demo-dataset-loader
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T22:13:19.456Z
+  sequenceNumber: 4

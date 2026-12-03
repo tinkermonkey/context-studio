@@ -11,17 +11,17 @@ description: |-
 
   **Done when** a person or an MCP agent can ask a taxonomy's panel about a proposal and read every advocate's opinion per operation, in the review surface and over MCP, with stale opinions marked.
 created: 2026-11-29T10:53:52.708Z
-modified: 2026-12-03T22:53:33.541Z
+modified: 2026-12-03T23:30:00.000Z
 status: staged
 baseSnapshot: v2:sha256:7e7fd95259ba93563a1e6dfd6e019205bfe06994e17e3a1adad56a39f041637d
 origin:
   kind: cli
 purpose: plan
 stats:
-  additions: 127
-  modifications: 0
+  additions: 141
+  modifications: 4
   deletions: 0
-lastSequence: 155
+lastSequence: 174
 unstaged:
   - sequence: 17
     removedAt: 22
@@ -523,8 +523,30 @@ unstaged:
               symbol: OpinionService
       timestamp: 2026-12-03T19:22:04.863Z
     rewritten: true
+  - sequence: 16
+    removedAt: 120
+    change:
+      type: add
+      elementId: application.applicationcomponent.advocate-chat-tools
+      layerName: application
+      after:
+        id: 7cc24c20-e800-419e-9b93-6c3f73dcbd76
+        path: application.applicationcomponent.advocate-chat-tools
+        spec_node_id: application.applicationcomponent
+        type: applicationcomponent
+        layer_id: application
+        name: Advocate Chat Tools
+        description: "adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates, ask_advocates (starts an advocate_review run, returns its run id) and get_opinions (a proposal's opinions per operation, stale marked)."
+        attributes:
+          type: internal
+        metadata:
+          created_at: 2026-11-29T10:54:52.585Z
+          updated_at: 2026-11-29T10:54:52.585Z
+          version: 1
+      timestamp: 2026-11-29T10:54:52.617Z
+    rewritten: true
   - sequence: 21
-    removedAt: 154
+    removedAt: 173
     change:
       type: add
       elementId: testing.testcoveragetarget.advocates
@@ -552,8 +574,8 @@ unstaged:
             - file: local-server/tests/integration/test_advocate_opinions.py
       timestamp: 2026-11-29T10:54:56.500Z
     rewritten: true
-  - sequence: 153
-    removedAt: 155
+  - sequence: 172
+    removedAt: 174
     change:
       type: relationship-add
       elementId: ux.view.retire-advocate-dialog::binds-to::ux.dataconfig.use-retire-advocate

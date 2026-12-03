@@ -1,0 +1,19 @@
+id: changeset-1796335611486-1vko7iyka
+name: extract-a779dfb..d59d18d
+description: "As-built record of #1781 (ask advocates from chat and MCP), verifying the advocates plan."
+created: 2026-12-03T22:06:51.503Z
+modified: 2026-12-03T22:07:19.030Z
+status: staged
+baseSnapshot: v2:sha256:33326db7170f5d643a08e0a761e453640f55c38f1424a1b4042f4531c49dcf02
+origin:
+  kind: plan
+purpose: verification
+verifies: changeset-1795949632658-xdevgz58s
+scope:
+  since: origin/main
+  codeCommit: d59d18d074ffd9955b8daf5bc169fe22134aa741
+stats:
+  additions: 1
+  modifications: 0
+  deletions: 0
+lastSequence: 0

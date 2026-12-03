@@ -30,7 +30,12 @@ export function DemoDatasetPicker({ open, onClose }: DemoDatasetPickerProps) {
         toast(
           "success",
           "Demo dataset loaded",
-          `${result.taxonomies} taxonomy · ${result.concept_schemes} schemes · ${result.classes} classes`,
+          [
+            `${result.taxonomies} taxonomy`,
+            `${result.concept_schemes} schemes`,
+            `${result.classes} classes`,
+            ...(result.advocates > 0 ? [`${result.advocates} advocates`] : []),
+          ].join(" · "),
         );
         onClose();
       },
@@ -98,8 +103,8 @@ export function DemoDatasetPicker({ open, onClose }: DemoDatasetPickerProps) {
                     className="demo-dataset-card-meta"
                     data-testid={`demo-dataset-meta-${dataset.name}`}
                   >
-                    {dataset.paper_count} papers · {dataset.taxonomy_count} taxonomy ·{" "}
-                    {dataset.class_count} classes
+                    {dataset.paper_count > 0 && `${dataset.paper_count} papers · `}
+                    {dataset.taxonomy_count} taxonomy · {dataset.class_count} classes
                   </span>
                 </header>
                 <p className="demo-dataset-card-description">{dataset.description}</p>

@@ -123,6 +123,7 @@ class BundleImportService:
         dry_run: bool = False,
         file_name: str | None = None,
         dataset: str | None = None,
+        apply_breaking: bool = False,
     ) -> BundleImportResult:
         """
         Plan a bundle and propose the plan.
@@ -134,6 +135,11 @@ class BundleImportService:
             file_name: The file the bundle came from, named in the proposal's rationale
             dataset: The dataset (identifier or id) to import the data into; else
                 the one the bundle names, else the taxonomy's only one
+            apply_breaking: With apply, apply the breaking operations too. Only
+                for an import whose taxonomy nothing depends on yet, such as a
+                demo dataset loading a taxonomy it creates: a required attribute
+                created with its class is scored breaking, though no individual
+                can yet be missing it
 
         Returns:
             The plan and the proposal (None when there is nothing to propose)
@@ -183,7 +189,11 @@ class BundleImportService:
                 dataset_id=(proposal.dataset_id if proposal is not None else None) or dataset_id,
             )
             if proposal is not None and apply:
-                chosen = [o.id for o in proposal.pending if o.scope is not ChangeScope.BREAKING]
+                chosen = [
+                    o.id
+                    for o in proposal.pending
+                    if apply_breaking or o.scope is not ChangeScope.BREAKING
+                ]
                 if chosen:
                     proposal = self._proposals.apply(
                         proposal.id, chosen, decided_by=DECIDED_BY_BUNDLE

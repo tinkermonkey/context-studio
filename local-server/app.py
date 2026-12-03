@@ -25,6 +25,11 @@ import uvicorn
 from fastapi import FastAPI
 from sqlalchemy.exc import OperationalError
 
+from adapters.chat.advocate_tools import (
+    AskAdvocatesTool,
+    PanelSummary,
+    build_advocate_read_tools,
+)
 from adapters.chat.claim_tools import build_claim_tools
 from adapters.chat.context import ConfigChatSettings, OntologyWorkspaceContext
 from adapters.chat.interchange_tools import build_interchange_tools
@@ -702,15 +707,6 @@ async def lifespan(app: FastAPI):
         app.state.extraction_examples = load_extraction_examples()
         logger.info(f"Loaded {len(app.state.extraction_examples)} extraction examples")
 
-        # Demo dataset loader (canon-backed, offline)
-        canon_root = Path(__file__).resolve().parent / "datafiles" / "canon"
-        demo_loader = CanonDemoDatasetLoader(
-            canon_root=canon_root,
-            ontology_repo=ontology_repo,
-        )
-        load_demo_dataset = LoadDemoDataset(loader=demo_loader)
-        logger.info("CanonDemoDatasetLoader and LoadDemoDataset use case created")
-
         # --- Wire event subscriptions ---
 
         event_publisher.subscribe(GraphInvalidated, graph_service.on_graph_invalidated)
@@ -855,13 +851,29 @@ async def lifespan(app: FastAPI):
         app.state.proposal_comparison_service = ProposalComparisonService(
             proposal_service, cast(OntologyRepository, ontology_repo)
         )
-        app.state.bundle_import_service = BundleImportService(
+        bundle_import_service = BundleImportService(
             proposal_service,
             ontology_service,
             cast(OntologyRepository, ontology_repo),
             mapping_repo,
             transaction_scope=SqliteTransactionScope(shared_session_factory),
         )
+        app.state.bundle_import_service = bundle_import_service
+        # Demo datasets (offline), loaded only when a person asks: canon slices,
+        # bundles, and the starter advocates they seat on their taxonomies' panels
+        datafiles = Path(__file__).resolve().parent / "datafiles"
+        load_demo_dataset = LoadDemoDataset(
+            loader=CanonDemoDatasetLoader(
+                canon_root=datafiles / "canon",
+                ontology_repo=ontology_repo,
+                bundle_root=datafiles,
+                bundle_importer=bundle_import_service,
+                advocates=advocate_service,
+                advocates_file=datafiles / "starter_advocates.json",
+                transaction_scope=SqliteTransactionScope(shared_session_factory),
+            )
+        )
+        logger.info("CanonDemoDatasetLoader and LoadDemoDataset use case created")
         app.state.drift_import_service = DriftImportService(
             proposal_service,
             ontology_service,
@@ -951,9 +963,14 @@ async def lifespan(app: FastAPI):
 
         def run_tools_for(requested_via: RequestedVia) -> Sequence[ToolBase]:
             """The run tools for one caller; its runs record where they came from."""
-            return build_run_tools(
-                app.state.run_executor, pipeline_run_repo, ontology_service, requested_via
-            )
+            return [
+                *build_run_tools(
+                    app.state.run_executor, pipeline_run_repo, ontology_service, requested_via
+                ),
+                AskAdvocatesTool(
+                    app.state.run_executor, proposal_service, advocate_service, requested_via
+                ),
+            ]
 
         # Read-only tools over the ontology and graph services, and the proposal
         # tools (propose changes; a person reviews them), shared by the chat
@@ -965,12 +982,17 @@ async def lifespan(app: FastAPI):
             schema_index=schema_vector_index,
             individual_index=individual_vector_index,
             sources_of=proposal_service.sources_of,
-        ) + build_mapping_tools(mapping_service)
+        ) + [
+            *build_mapping_tools(mapping_service),
+            *build_advocate_read_tools(advocate_service, opinion_service, proposal_service),
+        ]
+        # get_proposal's one line per operation on what the advocates think
+        panel_summary = PanelSummary(opinion_service)
         app.state.chat_service = ChatService(
             model=llm_router,
             tools=[
                 *read_tools,
-                *build_proposal_tools(proposal_service, ProposalSource.CHAT),
+                *build_proposal_tools(proposal_service, ProposalSource.CHAT, panel_summary),
                 *run_tools_for(RequestedVia.CHAT),
             ],
             repository=SqliteConversationRepository(operations_session_factory),
@@ -998,7 +1020,7 @@ async def lifespan(app: FastAPI):
                     ),
                     sssom=SssomExporter(ontology_repo, mapping_repo),
                     write_tools=[
-                        *build_proposal_tools(proposal_service, ProposalSource.MCP),
+                        *build_proposal_tools(proposal_service, ProposalSource.MCP, panel_summary),
                         MarkProposalLandedTool(proposal_service, ProposalSource.MCP),
                         AmendProposalTool(proposal_service, ProposalSource.MCP),
                         WithdrawProposalTool(proposal_service, ProposalSource.MCP),

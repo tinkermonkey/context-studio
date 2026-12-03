@@ -1,0 +1,27 @@
+- type: add
+  elementId: application.applicationcomponent.build-advocate-read-tools
+  layerName: application
+  after:
+    id: 3c851714-7930-4fe5-9967-e4d920332f5a
+    path: application.applicationcomponent.build-advocate-read-tools
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: build_advocate_read_tools
+    description: "list_advocates and get_opinions: read-only, served wherever the read tools are."
+    attributes:
+      type: internal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/chat/advocate_tools.py
+          symbol: build_advocate_read_tools
+    metadata:
+      created_at: 2026-12-03T22:07:17.519Z
+      updated_at: 2026-12-03T22:07:17.519Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:decide-card-0
+  timestamp: 2026-12-03T22:07:19.029Z
+  sequenceNumber: 0
