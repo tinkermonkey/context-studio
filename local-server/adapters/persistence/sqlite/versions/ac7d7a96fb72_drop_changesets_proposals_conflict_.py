@@ -33,7 +33,7 @@ def upgrade() -> None:
     op.drop_table("proposals")
     op.drop_table("changesets")
     op.drop_table("entity_versions")
-    op.drop_index(op.f("ix_change_events_changeset_id"), table_name="change_events")
+    op.drop_index(op.f("ix_change_events_changeset_id"), table_name="change_events", if_exists=True)
     op.drop_column("change_events", "changeset_id")
     # ### end Alembic commands ###
 
@@ -43,7 +43,11 @@ def downgrade() -> None:
     # Adjusted: referenced tables are created before the tables that reference them.
     op.add_column("change_events", sa.Column("changeset_id", sa.VARCHAR(length=36), nullable=True))
     op.create_index(
-        op.f("ix_change_events_changeset_id"), "change_events", ["changeset_id"], unique=False
+        op.f("ix_change_events_changeset_id"),
+        "change_events",
+        ["changeset_id"],
+        unique=False,
+        if_not_exists=True,
     )
     op.create_table(
         "changesets",
@@ -83,7 +87,13 @@ def downgrade() -> None:
         sa.ForeignKeyConstraint(["changeset_id"], ["changesets.id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("id", name=op.f("pk_proposals")),
     )
-    op.create_index(op.f("ix_proposals_changeset_id"), "proposals", ["changeset_id"], unique=False)
+    op.create_index(
+        op.f("ix_proposals_changeset_id"),
+        "proposals",
+        ["changeset_id"],
+        unique=False,
+        if_not_exists=True,
+    )
     op.create_table(
         "conflict_resolutions",
         sa.Column("id", sa.VARCHAR(length=36), nullable=False),
@@ -94,8 +104,20 @@ def downgrade() -> None:
         sa.ForeignKeyConstraint(["proposal_id"], ["proposals.id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("id", name=op.f("pk_conflict_resolutions")),
     )
-    op.create_index(op.f("ix_proposal_id"), "conflict_resolutions", ["proposal_id"], unique=False)
-    op.create_index(op.f("ix_entity_id"), "conflict_resolutions", ["entity_id"], unique=False)
+    op.create_index(
+        op.f("ix_proposal_id"),
+        "conflict_resolutions",
+        ["proposal_id"],
+        unique=False,
+        if_not_exists=True,
+    )
+    op.create_index(
+        op.f("ix_entity_id"),
+        "conflict_resolutions",
+        ["entity_id"],
+        unique=False,
+        if_not_exists=True,
+    )
     op.create_table(
         "changeset_events",
         sa.Column("changeset_id", sa.VARCHAR(length=36), nullable=False),
@@ -107,13 +129,18 @@ def downgrade() -> None:
         ),
     )
     op.create_index(
-        op.f("ix_changeset_events_changeset_id"), "changeset_events", ["changeset_id"], unique=False
+        op.f("ix_changeset_events_changeset_id"),
+        "changeset_events",
+        ["changeset_id"],
+        unique=False,
+        if_not_exists=True,
     )
     op.create_index(
         op.f("ix_changeset_events_change_event_id"),
         "changeset_events",
         ["change_event_id"],
         unique=False,
+        if_not_exists=True,
     )
     op.create_table(
         "entity_versions",

@@ -3396,9 +3396,10 @@ HTTP REST interface exposed by FastAPI, providing all routes for ontology manage
 
 #### Attributes
 
-| Name     | Value |
-| -------- | ----- |
-| protocol | REST  |
+| Name          | Value |
+| ------------- | ----- |
+| interfaceType | api   |
+| protocol      | HTTP  |
 
 #### Relationships
 
@@ -3414,7 +3415,7 @@ HTTP REST interface exposed by FastAPI, providing all routes for ontology manage
 
 **Type**: `applicationprocess`
 
-Database schema migration process managed by Alembic. The desktop entry point runs it before serving (adapters/persistence/sqlite/migrate.py upgrade_to_head): each database that is behind is copied to &lt;name&gt;.pre-&lt;revision&gt;.bak first (once per revision, through SQLite's backup API), then upgraded to head; a database already at head is left alone. scripts/run_migrations.py runs the same migrations by hand: it resolves both databases from the config the app loads (CONFIG_PATH, else local-server/config.json; relative paths relative to local-server/), from any working directory, unless --local-db-url or --operations-db-url is given.
+Database schema migration process managed by Alembic. The desktop entry point runs it before serving (adapters/persistence/sqlite/migrate.py upgrade_to_head): each database that is behind is copied to &lt;name&gt;.pre-&lt;revision&gt;.bak first (once per revision, through SQLite's backup API), then upgraded to head; a database already at head is left alone. Started from source (python app.py), the server never migrates: require_head checks local.db and operations.db against head and the server exits naming python scripts/run_migrations.py &lt;local\|operations&gt; upgrade head when one is missing or behind (a revision from a newer branch is let through with a warning). Every op.create_index and op.drop_index in the migrations carries if_not_exists / if_exists, so a database whose indexes got ahead of its revision still upgrades; tests/unit/test_migration_index_operations.py keeps it so. When a request hits a missing table or column, the engines note the SQLite error (schema_errors.py) and the SchemaErrorExplainer middleware answers its 500 with the cause and the upgrade commands. scripts/run_migrations.py runs the same migrations by hand: it resolves both databases from the config the app loads (CONFIG_PATH, else local-server/config.json; relative paths relative to local-server/), from any working directory, unless --local-db-url or --operations-db-url is given.
 
 #### Relationships
 
@@ -5872,4 +5873,4 @@ Hexagonal port: describes the workspace and the viewed page to the chat model.
 
 ---
 
-Generated: 2026-12-02T11:35:46.082Z | Model Version: 0.1.0
+Generated: 2026-12-03T14:51:02.660Z | Model Version: 0.1.0

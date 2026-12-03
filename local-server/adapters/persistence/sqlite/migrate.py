@@ -4,6 +4,10 @@ Run Alembic migrations for a database file from Python.
 The desktop entry point uses this to bring local.db and operations.db to the
 current schema before the server opens them. Users of the desktop app have no
 downgrade path, so an existing database is copied before it is upgraded.
+
+Started from source (`python app.py`), the server does not migrate a
+developer's database: it checks each database against head and refuses to
+start when one is behind, naming the command that upgrades it.
 """
 
 import argparse
@@ -68,6 +72,43 @@ def _current_revision(db_url: str) -> Optional[str]:
             return MigrationContext.configure(connection).get_current_revision()
     finally:
         engine.dispose()
+
+
+class DatabaseBehindError(RuntimeError):
+    """A database's schema is older than the code's migrations."""
+
+
+def upgrade_command(kind: DatabaseKind) -> str:
+    """The command, run from local-server/, that upgrades one database to head."""
+    return f"python scripts/run_migrations.py {kind.value} upgrade head"
+
+
+def require_head(kind: DatabaseKind, db_path: Path) -> None:
+    """
+    Raise DatabaseBehindError when a database is missing or behind head.
+
+    A database at a revision these migrations don't know (one migrated by a
+    newer branch) is let through with a warning: the code may still run on it,
+    and only that branch's migrations can describe it.
+    """
+    db_path = Path(db_path).expanduser().resolve()
+    db_url = f"sqlite:///{db_path}"
+    script = ScriptDirectory.from_config(_alembic_config(kind, db_url))
+    head = script.get_current_head()
+    current = _current_revision(db_url) if db_path.exists() else None
+    if current == head:
+        return
+    known = current is None or any(r.revision == current for r in script.walk_revisions())
+    if not known:
+        logger.warning(
+            f"{db_path} is at revision {current}, which this code's migrations don't include"
+            f" (head is {head}); starting anyway"
+        )
+        return
+    raise DatabaseBehindError(
+        f"{db_path} is at {current or 'no schema'}, behind the code's migrations (head {head})."
+        f" Upgrade it from local-server/ with: {upgrade_command(kind)}"
+    )
 
 
 def _copy_database(source: Path, target: Path) -> None:

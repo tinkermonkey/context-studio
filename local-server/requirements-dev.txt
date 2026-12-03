@@ -1,7 +1,6 @@
 pytest>=9.0
 pytest-asyncio>=1.0
 black==26.5.1
-ruff
 mypy==2.4.1
 typing-extensions
 types-networkx
