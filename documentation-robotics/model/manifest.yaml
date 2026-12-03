@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.9.0
 spec_version: 0.16.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-02T15:55:14.542Z
+updated: 2026-12-03T13:48:03.170Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -52,6 +52,7 @@ layers:
       softwarecapability: 15
       userworkflow: 5
       workflowstep: 18
+      milestone: 31
   security:
     order: 4
     name: Security
@@ -300,6 +301,9 @@ changeset_history:
     action: committed
   - name: drop-desktop-size-budget
     committed_at: 2026-12-02T15:55:14.541Z
+    action: committed
+  - name: house-milestones-2026-12-03
+    committed_at: 2026-12-03T13:48:03.167Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

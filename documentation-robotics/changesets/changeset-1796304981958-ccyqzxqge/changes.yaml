@@ -1,0 +1,1083 @@
+- type: add
+  elementId: product.milestone.plugged-into-claude-code
+  layerName: product
+  after:
+    id: a11ed0be-9e43-4bbb-9e7b-86e11a0d08cf
+    path: product.milestone.plugged-into-claude-code
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Plugged into Claude Code
+    description: "Context Studio is useful to Claude Code before any write path exists: taxonomies carry a vision, the chat's tools are served read-only over MCP, and House's schema and DR 0.10.0 are imported."
+    attributes:
+      status: completed
+      documentation: |-
+        Context Studio is useful to Claude Code before any write path exists: taxonomies carry a vision, the chat's tools are served read-only over MCP, and House's schema and DR 0.10.0 are imported. GitHub milestone 8.
+
+        Reached 2026-11-05.
+
+        - [x] Taxonomies have a vision field and both charters are written
+        - [x] The chat's read-only tools and the taxonomy summary are served over MCP
+        - [x] The project bundle loader imports House's schema and starter vocabulary
+        - [x] DR 0.10.0 is re-imported
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 0
+- type: add
+  elementId: product.milestone.proposals-and-shipping
+  layerName: product
+  after:
+    id: aa75ab0d-dbb8-40da-abf6-1a534c302f32
+    path: product.milestone.proposals-and-shipping
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Proposals and shipping
+    description: "Agents propose and people decide: change proposals with an approval policy, MCP and chat write tools behind a token, a review queue, bundle export and import-as-proposal, and relationship attributes."
+    attributes:
+      status: completed
+      documentation: |-
+        Agents propose and people decide: change proposals with an approval policy, MCP and chat write tools behind a token, a review queue, bundle export and import-as-proposal, and relationship attributes. GitHub milestone 9.
+
+        Reached 2026-11-05.
+
+        - [x] Change proposals apply and revert as runs, with a per-taxonomy approval policy
+        - [x] Chat and MCP propose tools work behind a bearer token
+        - [x] A review queue lists and decides proposals
+        - [x] Bundle export, and bundle import as a proposal, work for House and DR
+        - [x] Relationship attributes are first-class for House kits
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 1
+- type: add
+  elementId: product.milestone.decision-model-groundwork
+  layerName: product
+  after:
+    id: 010a9f96-3b5e-47c8-9726-c48e8d0d2269
+    path: product.milestone.decision-model-groundwork
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Decision model groundwork
+    description: "The groundwork for refinement: a DecisionModel port with Clef as one configured instance, decisions saved as gold, evidence packs and background runs."
+    attributes:
+      status: completed
+      documentation: |-
+        The groundwork for refinement: a DecisionModel port with Clef as one configured instance, decisions saved as gold, evidence packs and background runs. GitHub milestone 10.
+
+        Reached 2026-11-06.
+
+        - [x] Earlier leftovers and bugs fixed
+        - [x] A DecisionModel port exists, with Clef as one configured instance
+        - [x] Reviewer decisions are saved as gold
+        - [x] Evidence packs and background runs work
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 2
+- type: add
+  elementId: product.milestone.refinement-pipelines
+  layerName: product
+  after:
+    id: 3a131291-6527-43b5-8056-7a51dbed0589
+    path: product.milestone.refinement-pipelines
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Refinement pipelines
+    description: "DR's refinement loop runs inside Context Studio: the sorting-questions pipeline emits proposals, the review queue applies them in tiers, and change records carry the instance migration."
+    attributes:
+      status: completed
+      documentation: |-
+        DR's refinement loop runs inside Context Studio: the sorting-questions pipeline emits proposals, the review queue applies them in tiers, and change records carry the instance migration. GitHub milestone 11.
+
+        Reached 2026-11-07.
+
+        - [x] The sorting-questions refinement pipeline emits proposals
+        - [x] The review queue applies proposals in probability tiers
+        - [x] Change records carry the instance migration
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 3
+- type: add
+  elementId: product.milestone.client-round-trip
+  layerName: product
+  after:
+    id: 4dc734df-ac2d-47ba-b48e-d717f4030a2e
+    path: product.milestone.client-round-trip
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Client round trip
+    description: "The DR and House round trip is complete and drift-free: first-class predicates and relationship structure carried in bundle v1, named datasets that share one schema, operational definitions and operation notes, and client-started pipelines."
+    attributes:
+      status: completed
+      documentation: |-
+        The DR and House round trip is complete and drift-free: first-class predicates and relationship structure carried in bundle v1, named datasets that share one schema, operational definitions and operation notes, and client-started pipelines. GitHub milestone 13.
+
+        Reached 2026-11-11.
+
+        - [x] Predicates and relationship structure round-trip in bundle v1
+        - [x] Named datasets share one schema
+        - [x] Class operational definitions and operation notes round-trip to DR
+        - [x] Definition enrichment, notes to claims and triage run only when a client starts them over MCP
+        - [x] DR and House landed their side
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 4
+- type: add
+  elementId: product.milestone.extraction-you-can-trust-on-real-documents
+  layerName: product
+  after:
+    id: eaf70e67-3f31-4d04-ba7f-5bd1948266eb
+    path: product.milestone.extraction-you-can-trust-on-real-documents
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Extraction you can trust on real documents
+    description: Extraction runs on real sources from the UI and over MCP into named datasets, its pipeline is finished, and how well it extracts and how much review saves are measured on human-checked gold.
+    attributes:
+      status: active
+      documentation: |-
+        Extraction runs on real sources from the UI and over MCP into named datasets, its pipeline is finished, and how well it extracts and how much review saves are measured on human-checked gold. GitHub milestone 12.
+
+        - [x] Extraction runs on files, uploads and web pages from the UI, into a proposal with provenance (#1450)
+        - [x] Extraction and round-trip tools work over MCP (#1451)
+        - [x] Named datasets share one schema (#1452)
+        - [ ] Litmus tests and examples on schema and data are answered by a decision model (#1333)
+        - [x] edit_check gold checked by a person
+        - [ ] gitlab_architecture gold checked
+        - [ ] The holdout gold and the spurious items checked
+        - [ ] Ten or more documents with human-confirmed gold and a real holdout
+        - [ ] single_call confirmed on human-checked gold, with its noise measured over three takes
+        - [ ] Review value per pipeline and version, with a from-scratch baseline (#1616)
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 5
+- type: add
+  elementId: product.milestone.extraction-review-ux
+  layerName: product
+  after:
+    id: f5cfeea5-efc4-4735-a344-a929cb118838
+    path: product.milestone.extraction-review-ux
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Extraction review UX
+    description: A user pastes a paragraph, runs it through the schema and individual extraction pipelines, and reviews items, relationships, mapped nodes, dedup hits and source spans before accepting.
+    attributes:
+      status: completed
+      documentation: |-
+        A user pastes a paragraph, runs it through the schema and individual extraction pipelines, and reviews items, relationships, mapped nodes, dedup hits and source spans before accepting. GitHub milestone 1.
+
+        Reached 2026-10-23.
+
+        - [x] Paste text and run both pipelines
+        - [x] Review extracted items with source spans before accepting
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 6
+- type: add
+  elementId: product.milestone.dr-proof-of-concept
+  layerName: product
+  after:
+    id: bda313d2-8134-4514-977c-72eb17615d11
+    path: product.milestone.dr-proof-of-concept
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: DR proof of concept
+    description: "A proof of concept on the Documentation Robotics model: the DR model of Context Studio loaded as instance data, visualized by layer, and run through the extraction review flow."
+    attributes:
+      status: completed
+      documentation: |-
+        A proof of concept on the Documentation Robotics model: the DR model of Context Studio loaded as instance data, visualized by layer, and run through the extraction review flow. GitHub milestone 2 (PR #1282).
+
+        Reached 2026-10-24.
+
+        - [x] DR model importer (#1279)
+        - [x] Layered visualization (#1280)
+        - [x] Extraction review UX (#1230-#1232)
+        - [x] Demo end to end (#1233)
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 7
+- type: add
+  elementId: product.milestone.polish-and-seat-time
+  layerName: product
+  after:
+    id: 27b94ebe-a1eb-4ef2-9755-3df0e516bde2
+    path: product.milestone.polish-and-seat-time
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Polish and seat time
+    description: The rough edges in what was built finished, then guided seat time with the app and a friction log, with no new capabilities.
+    attributes:
+      status: completed
+      documentation: |-
+        The rough edges in what was built finished, then guided seat time with the app and a friction log, with no new capabilities. GitHub milestone 3.
+
+        Reached 2026-10-25.
+
+        - [x] Housekeeping done
+        - [x] Rough edges in shipped features fixed
+        - [x] Seat time with a friction log (#1297)
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 8
+- type: add
+  elementId: product.milestone.navigation-and-entity-pages
+  layerName: product
+  after:
+    id: 56dd6ec0-60f8-48fb-ad06-fce97ea12554
+    path: product.milestone.navigation-and-entity-pages
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Navigation and entity pages
+    description: Entity pages for taxonomies, schemes, classes and individuals, and hierarchy-tree navigation through schema and data, with global search, the graph and chat linking into them.
+    attributes:
+      status: completed
+      documentation: |-
+        Entity pages for taxonomies, schemes, classes and individuals, and hierarchy-tree navigation through schema and data, with global search, the graph and chat linking into them. GitHub milestone 4.
+
+        Reached 2026-10-25.
+
+        - [x] Entity pages for taxonomies, schemes, classes and individuals
+        - [x] Hierarchy-tree navigation through schema and data
+        - [x] Search, graph and chat link into the entity pages
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 9
+- type: add
+  elementId: product.milestone.chat-with-schema-and-data
+  layerName: product
+  after:
+    id: 30cd70e9-8b00-4c3f-9806-9e00382b76fb
+    path: product.milestone.chat-with-schema-and-data
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Chat with schema and data
+    description: App-wide chat over the schema and data with tool calling and a user-configurable model.
+    attributes:
+      status: completed
+      documentation: |-
+        App-wide chat over the schema and data with tool calling and a user-configurable model. GitHub milestone 5.
+
+        Reached 2026-10-25.
+
+        - [x] App-wide chat with tool calling over schema and data
+        - [x] The chat model is configurable
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 10
+- type: add
+  elementId: product.milestone.extraction-review-and-tuning
+  layerName: product
+  after:
+    id: 9e3407ac-5c11-4b2c-8421-dcc01f335655
+    path: product.milestone.extraction-review-and-tuning
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Extraction review and tuning
+    description: "The extraction review became a tool for testing and tuning the pipelines: example paragraphs, visible stage prompts, and corrections captured."
+    attributes:
+      status: completed
+      documentation: |-
+        The extraction review became a tool for testing and tuning the pipelines: example paragraphs, visible stage prompts, and corrections captured. GitHub milestone 6.
+
+        Reached 2026-11-09.
+
+        - [x] An example library of paragraphs (#1499)
+        - [x] Visible stage prompts (#1490)
+        - [x] No scheme picker; review fixes (#1314, #1445-#1447)
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 11
+- type: add
+  elementId: product.milestone.design-system-and-visualization
+  layerName: product
+  after:
+    id: 24f3959a-41ef-4c9b-9894-aee00b8ab3b5
+    path: product.milestone.design-system-and-visualization
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Design system and visualization
+    description: Set aside.
+    attributes:
+      status: proposed
+      documentation: |-
+        Set aside. The graph views and design system brought up to date: searchable selectors, labelled data and schema graphs linked to entity pages, Heimdall's latest graph components (including its layered-graph framework in place of the custom layout), and light-canvas fixes. GitHub milestone 7.
+
+        - [ ] Searchable Layers and Classes selectors in the graph view (#1318)
+        - [ ] A labelled data graph and an ontology (schema) graph view (#1319)
+        - [ ] Graph nodes link to their entity pages (#1320)
+        - [ ] The visualizations use Heimdall's latest graph components, including LayeredGraphExplorer (#1448)
+        - [ ] Dark- and light-canvas colour bugs fixed (#1321, #1545)
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 12
+- type: add
+  elementId: product.milestone.review-workflow
+  layerName: product
+  after:
+    id: 038bddf6-1202-4d6a-b469-2ef0e4e49aae
+    path: product.milestone.review-workflow
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Review workflow
+    description: "Extraction review as a normal workflow: review an extraction against its source on one review surface, check the benchmark gold, and compare two pipelines."
+    attributes:
+      status: completed
+      documentation: |-
+        Extraction review as a normal workflow: review an extraction against its source on one review surface, check the benchmark gold, and compare two pipelines. Measuring review value (#1616) moved to "Extraction you can trust on real documents". GitHub milestone 14.
+
+        Reached 2026-12-01.
+
+        - [x] Review against the source: add missed elements, accept with an edited class, rejection reasons, timing (#1609-#1614)
+        - [x] Gold check and write-gold work end to end
+        - [x] Compare two pipelines (#1615)
+        - [x] One review surface at /app/proposals/$id (#1635)
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 13
+- type: add
+  elementId: product.milestone.proposal-api-for-clients
+  layerName: product
+  after:
+    id: 85779c3e-c504-4648-977a-2502aec4e5e2
+    path: product.milestone.proposal-api-for-clients
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Proposal API for clients
+    description: "DR and House can drive the whole proposal lifecycle over the API and MCP: amend, withdraw and supersede with one proposal-link model, reversal proposals, export flags, and anchored edits of long text fields."
+    attributes:
+      status: completed
+      documentation: |-
+        DR and House can drive the whole proposal lifecycle over the API and MCP: amend, withdraw and supersede with one proposal-link model, reversal proposals, export flags, and anchored edits of long text fields.
+
+        Reached 2026-11-25.
+
+        - [x] Proposal API issues done: #1623, #1626, #1628, #1633, #1634
+        - [x] Amend, withdraw and supersede, with one proposal-link model (#1624)
+        - [x] Review back end: #1659, #1666, and reversal proposals (#1667)
+        - [x] Anchored edits of description and vision (#1630)
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 14
+- type: add
+  elementId: product.milestone.security-gaps-closed
+  layerName: product
+  after:
+    id: 32f8353a-bdce-440f-97ba-12e137ddfcd6
+    path: product.milestone.security-gaps-closed
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Security gaps closed
+    description: The two known security gaps, treated as requirements to fix rather than accepted risks, are closed.
+    attributes:
+      status: completed
+      documentation: |-
+        The two known security gaps, treated as requirements to fix rather than accepted risks, are closed.
+
+        Reached 2026-11-24.
+
+        - [x] No LAN exposure through the Vite dev server (#1655, PR #1686)
+        - [x] URL sources guarded against SSRF, checked at connect time and against path traversal (#1656, PR #1690)
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 15
+- type: add
+  elementId: product.milestone.honest-ci-gates
+  layerName: product
+  after:
+    id: 0f240f3e-d6fd-4060-af4c-2f4c259924aa
+    path: product.milestone.honest-ci-gates
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Honest CI gates
+    description: "The checks catch what they claim to: a real OpenAPI freshness check, gates that fail when they should, and Python 3.14 everywhere."
+    attributes:
+      status: completed
+      documentation: |-
+        The checks catch what they claim to: a real OpenAPI freshness check, gates that fail when they should, and Python 3.14 everywhere.
+
+        Reached 2026-11-24.
+
+        - [x] The pre-commit hook runs lint-staged with --no-stash (#1684)
+        - [x] The OpenAPI check is real (#1647) and gates #1649 and #1650 are honest
+        - [x] Python 3.14 in the venv, mypy, CI and the bundled runtime (#1648, PR #1701)
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 16
+- type: add
+  elementId: product.milestone.reference-proxy-on-reference-api-buddy
+  layerName: product
+  after:
+    id: 2b534727-006f-4c6c-8195-043162d2cf04
+    path: product.milestone.reference-proxy-on-reference-api-buddy
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Reference proxy on reference-api-buddy
+    description: External reference lookups (ConceptNet, DBpedia, Wikidata) go through the reference-api-buddy caching proxy, fixed upstream rather than worked around.
+    attributes:
+      status: completed
+      documentation: |-
+        External reference lookups (ConceptNet, DBpedia, Wikidata) go through the reference-api-buddy caching proxy, fixed upstream rather than worked around.
+
+        Reached 2026-11-24.
+
+        - [x] reference-api-buddy 0.5.1 and 0.5.2 released with the fixes
+        - [x] Context Studio pins 0.5.2 and drops its workarounds (#1508, PR #1716)
+        - [x] The ConceptNet upstream is reached through config.json's proxy settings
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 17
+- type: add
+  elementId: product.milestone.desktop-app-for-mac-os
+  layerName: product
+  after:
+    id: 1b973270-6fa3-4d30-83a7-eef61263b0ad
+    path: product.milestone.desktop-app-for-mac-os
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Desktop app for macOS
+    description: "Context Studio packaged as a Tauri desktop app for macOS on Apple Silicon, as scoped on #1671: a bundled Python 3.14 runtime and model, the back end serving the UI on loopback, no updater."
+    attributes:
+      status: completed
+      documentation: |-
+        Context Studio packaged as a Tauri desktop app for macOS on Apple Silicon, as scoped on #1671: a bundled Python 3.14 runtime and model, the back end serving the UI on loopback, no updater. GitHub milestone 15.
+
+        Reached 2026-12-02.
+
+        - [x] A first run with no LLM key reaches Settings (#1717)
+        - [x] The server starts from app-data paths, binds its own loopback sockets on port 8765 with fallback, and serves the built UI (#1718-#1720, #1692, #1509)
+        - [x] The desktop shell supervises the server, with a splash, an error page and a single instance (#1723)
+        - [x] Within the size and start-up budget (#1721, #1722, #1724)
+        - [x] Build and run docs written (#1726)
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 18
+- type: add
+  elementId: product.milestone.clean-developer-tooling
+  layerName: product
+  after:
+    id: 34cd0a5f-f60e-442f-a8ec-d605ace5a1e1
+    path: product.milestone.clean-developer-tooling
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Clean developer tooling
+    description: "The dev tooling stops costing agents time: no tracked DR state file, worktree scripts that leave tests runnable, formatters pinned and enforced, an index-clean migration history, and mypy clean at 3.14."
+    attributes:
+      status: completed
+      documentation: |-
+        The dev tooling stops costing agents time: no tracked DR state file, worktree scripts that leave tests runnable, formatters pinned and enforced, an index-clean migration history, and mypy clean at 3.14. GitHub milestone 16.
+
+        Reached 2026-12-01.
+
+        - [x] documentation-robotics/changesets/.active is no longer tracked (#1705)
+        - [x] dev.sh --worktree --stop keeps the venv and node_modules links (#1706)
+        - [x] The loopback test fixture is fixed and documented (#1707)
+        - [x] ORM models and Alembic history agree on indexes (#1712)
+        - [x] black pinned and enforced, with a one-time clean-up (#1729)
+        - [x] prettier and the selector registry agree (#1730)
+        - [x] mypy at 3.14 reports no errors, and CI runs it (#1761)
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 19
+- type: add
+  elementId: product.milestone.real-document-review-fixes
+  layerName: product
+  after:
+    id: 1d0d8800-9d5e-4a6a-a57a-f791168e7b32
+    path: product.milestone.real-document-review-fixes
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Real-document review fixes
+    description: "What reviewing real documents showed: relationships that will fail at apply are flagged, an element naming several things can be split, and PDFs with no headings don't defeat the boilerplate skip."
+    attributes:
+      status: completed
+      documentation: |-
+        What reviewing real documents showed: relationships that will fail at apply are flagged, an element naming several things can be split, and PDFs with no headings don't defeat the boilerplate skip. GitHub milestone 17.
+
+        Reached 2026-12-01.
+
+        - [x] The review page flags relationships that will fail at apply (#1678)
+        - [x] The review page splits an element that names several things (#1679)
+        - [x] The boilerplate skip handles a PDF with no detected headings, or says it can't (#1680)
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 20
+- type: add
+  elementId: product.milestone.dr-catalog-gaps-proposed
+  layerName: product
+  after:
+    id: 78aee43d-8a72-4282-a786-fe6c5681241e
+    path: product.milestone.dr-catalog-gaps-proposed
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: DR catalog gaps proposed
+    description: "Dropped 2026-12-01: these are DR spec gaps, so Documentation Robotics tracks them (documentation_robotics#1545-#1550)."
+    attributes:
+      status: cancelled
+      documentation: |-
+        Dropped 2026-12-01: these are DR spec gaps, so Documentation Robotics tracks them (documentation_robotics#1545-#1550). GitHub milestone 18 closed.
+
+        - [ ] Gaps from an Electron desktop app proposed (#1654)
+        - [ ] UX triggers, network types and non-HTTP API gaps proposed (#1670)
+        - [ ] Gaps from planning a cloud service proposed (#1731)
+        - [ ] Gaps from modelling toland-cad proposed (#1742)
+        - [ ] Gaps the viewer's C4 diagrams expose proposed (#1764)
+        - [ ] The proposals reviewed in Context Studio
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 21
+- type: add
+  elementId: product.milestone.extraction-benchmark
+  layerName: product
+  after:
+    id: 6734bcc0-cf12-4f1e-a671-8d771218692a
+    path: product.milestone.extraction-benchmark
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Extraction benchmark
+    description: "Gold DR extractions of three real documents (GitLab architecture, Edit check, Wikimedia Enterprise) as fixtures and workspace datasets, with the refinement loop retargeted at them (PR #1587, follow-ups #1590-#1592)."
+    attributes:
+      status: completed
+      documentation: |-
+        Gold DR extractions of three real documents (GitLab architecture, Edit check, Wikimedia Enterprise) as fixtures and workspace datasets, with the refinement loop retargeted at them (PR #1587, follow-ups #1590-#1592).
+
+        Reached 2026-11-13.
+
+        - [x] Gold extractions of three real documents, split into dev and holdout
+        - [x] Benchmark datasets in the workspace (bench-*)
+        - [x] The refinement loop scores against the benchmark
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 22
+- type: add
+  elementId: product.milestone.human-checked-benchmark-gold
+  layerName: product
+  after:
+    id: a4b5bf8f-9aca-4809-9410-de361f93c976
+    path: product.milestone.human-checked-benchmark-gold
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Human-checked benchmark gold
+    description: 'Dropped 2026-12-01: merged into "Extraction you can trust on real documents", which carries its criteria.'
+    attributes:
+      status: cancelled
+      documentation: |-
+        Dropped 2026-12-01: merged into "Extraction you can trust on real documents", which carries its criteria.
+
+        - [x] edit_check gold checked by a person
+        - [ ] gitlab_architecture gold checked
+        - [ ] The holdout gold and the spurious items checked
+        - [ ] Ten or more documents with human-confirmed gold and a real holdout
+        - [ ] single_call confirmed on human-checked gold, with its noise measured over three takes
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 23
+- type: add
+  elementId: product.milestone.ontology-mappings
+  layerName: product
+  after:
+    id: 6fd9c5ab-5e42-4c4f-8ec7-1e38065010e9
+    path: product.milestone.ontology-mappings
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Ontology mappings
+    description: Context Studio holds mappings between any two taxonomies as reviewable, typed rules (element, identity, containment, fold, relationship, derived), checks them, and imports and exports them in a standard format (custom JSON with SSSOM fields, plus SSSOM).
+    attributes:
+      status: completed
+      documentation: |-
+        Context Studio holds mappings between any two taxonomies as reviewable, typed rules (element, identity, containment, fold, relationship, derived), checks them, and imports and exports them in a standard format (custom JSON with SSSOM fields, plus SSSOM). Parent issue #1733, GitHub milestone 20.
+
+        Reached 2026-12-01.
+
+        - [x] A mapping and its rules are stored and checked, and a delete that would orphan a rule is caught (#1751, #1753)
+        - [x] Mapping rules are proposed and reviewed like any other change, over MCP and in the UI (#1752, #1754, #1758)
+        - [x] Any taxonomy's mapping imports and exports with no hand edit, as JSON and as SSSOM (#1755, #1756, #1757)
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 24
+- type: add
+  elementId: product.milestone.advocates-review-proposals
+  layerName: product
+  after:
+    id: 4e478926-b7c6-4805-b370-955bac88afcc
+    path: product.milestone.advocates-review-proposals
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Advocates review proposals
+    description: Reusable advocate personas, assigned to taxonomies as panels, give opinions on a change proposal's operations when a person or an agent asks; people still decide.
+    attributes:
+      status: active
+      documentation: |-
+        Reusable advocate personas, assigned to taxonomies as panels, give opinions on a change proposal's operations when a person or an agent asks; people still decide. Parent issue #1776, GitHub milestone 19.
+
+        - [ ] Advocates are defined and assigned to taxonomy panels, with five starter advocates (#1777, #1783, #1786)
+        - [ ] A person or an MCP agent can ask a panel about a proposal and read its opinions per operation, stale ones marked (#1778-#1781, #1784)
+        - [ ] Advocates look up the taxonomy themselves (#1782)
+        - [ ] Whether opinions help review is measured (#1785)
+    metadata:
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 25
+- type: add
+  elementId: product.milestone.agents-work-smoothly-in-context-studio
+  layerName: product
+  after:
+    id: def38d40-deb7-4858-8d13-cdcab60933d3
+    path: product.milestone.agents-work-smoothly-in-context-studio
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Agents work smoothly in Context Studio
+    description: "The fixes dogfooding turned up for agents building and using Context Studio: worktree setup shares one venv and checks disk, the review-page E2E tests run without huggingface.co, proposals show their short id, and the SQLAlchemy models are typed."
+    attributes:
+      status: completed
+      documentation: |-
+        The fixes dogfooding turned up for agents building and using Context Studio: worktree setup shares one venv and checks disk, the review-page E2E tests run without huggingface.co, proposals show their short id, and the SQLAlchemy models are typed. GitHub milestone 21.
+
+        Reached 2026-12-01.
+
+        - [x] dev.sh --worktree --setup shares one venv across worktrees and checks free disk first (#1814)
+        - [x] The review-page E2E tests run where huggingface.co is unreachable (#1808)
+        - [x] The proposal list and header show a copyable short id that search and the route accept (#1800)
+        - [x] The SQLAlchemy models use Mapped[] and the 1.4 stubs are gone (#1812)
+    metadata:
+      created_at: 2026-12-03T13:36:26.155Z
+      updated_at: 2026-12-03T13:36:26.155Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 26
+- type: add
+  elementId: product.milestone.mapping-fixes-are-guided-not-just-blocked
+  layerName: product
+  after:
+    id: d1be623d-005d-4bb6-af9f-d3086f36cf11
+    path: product.milestone.mapping-fixes-are-guided-not-just-blocked
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Mapping fixes are guided, not just blocked
+    description: When a change would orphan a mapping rule, Context Studio offers the fix (suggested rule edits, a linked proposal on the owning taxonomy, early warnings) instead of only refusing it.
+    attributes:
+      status: active
+      documentation: |-
+        When a change would orphan a mapping rule, Context Studio offers the fix (suggested rule edits, a linked proposal on the owning taxonomy, early warnings) instead of only refusing it. GitHub milestone 22.
+
+        - [ ] Each rule a change would orphan comes with suggested fixes, over REST and MCP (#1871, #1867)
+        - [ ] A person can fix own-taxonomy and cross-taxonomy blocks from the review page without hand-writing operations (#1865, #1866, #1869)
+        - [ ] Rules at risk show before a delete is proposed and on the mapping page, which can propose rule changes (#1868, #1870, #1874)
+    metadata:
+      created_at: 2026-12-03T13:36:26.155Z
+      updated_at: 2026-12-03T13:36:26.155Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 27
+- type: add
+  elementId: product.milestone.notarized-public-release
+  layerName: product
+  after:
+    id: 9f069328-b6c4-4405-9c11-fd6e4ef9af5f
+    path: product.milestone.notarized-public-release
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Notarized public release
+    description: The macOS desktop app signed with a Developer ID and notarized by Apple, so people outside the project can install it, with its payload pinned and slimmed, secrets in the keychain and clear upstream errors.
+    attributes:
+      status: active
+      documentation: |-
+        The macOS desktop app signed with a Developer ID and notarized by Apple, so people outside the project can install it, with its payload pinned and slimmed, secrets in the keychain and clear upstream errors. Waits on the Apple Developer Program decision. GitHub milestone 23.
+
+        - [ ] The release .app and DMG are signed with a Developer ID and notarized
+        - [ ] A fresh Mac installs from the DMG and launches without a Gatekeeper warning
+        - [ ] The payload's packages are pinned to the versions the tests run (#1858)
+        - [ ] Embeddings run without PyTorch, or the payload size it costs is justified (#1880)
+        - [ ] LLM keys and the MCP token live in the macOS keychain (#1727)
+        - [ ] A reference service that is down gives the user a clear error (#1877)
+    metadata:
+      created_at: 2026-12-03T13:36:26.155Z
+      updated_at: 2026-12-03T13:36:26.155Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 28
+- type: add
+  elementId: product.milestone.context-studios-own-tests-and-tooling-run-clean
+  layerName: product
+  after:
+    id: dd73e92b-a393-4681-86d2-6ffea22b2d3a
+    path: product.milestone.context-studios-own-tests-and-tooling-run-clean
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Context Studio's own tests and tooling run clean
+    description: The full test suites pass on Linux and offline, migrations hold up on real databases, and the dev tooling says what it enforces, so agents and people working on Context Studio aren't tripped by its own tooling.
+    attributes:
+      status: active
+      documentation: |-
+        The full test suites pass on Linux and offline, migrations hold up on real databases, and the dev tooling says what it enforces, so agents and people working on Context Studio aren't tripped by its own tooling. GitHub milestone 24.
+
+        - [ ] pytest, Vitest and E2E pass on Linux without reaching huggingface.co (#1822, #1823, #1824)
+        - [ ] A server run from source on a database behind the code says so and how to migrate, and migrations are idempotent (#1887, #1863)
+        - [ ] CLAUDE.md names the formatter CI enforces and the dev requirements don't fight it (#1850)
+        - [ ] import_bundle.py --dry-run validates a bundle for a new taxonomy (#1844)
+    metadata:
+      created_at: 2026-12-03T13:36:26.155Z
+      updated_at: 2026-12-03T13:36:26.155Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 29
+- type: add
+  elementId: product.milestone.context-studio-holds-nothing-dr-specific
+  layerName: product
+  after:
+    id: 0400348f-dc13-40a6-ba09-b54b94ef27af
+    path: product.milestone.context-studio-holds-nothing-dr-specific
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Context Studio holds nothing DR-specific
+    description: Context Studio offers only standard, stable interfaces and data models for exchange (its bundle, SSSOM and the like), and Documentation Robotics owns every translation to and from its spec and models.
+    attributes:
+      status: active
+      documentation: |-
+        Context Studio offers only standard, stable interfaces and data models for exchange (its bundle, SSSOM and the like), and Documentation Robotics owns every translation to and from its spec and models. Waits on the decision of what moves to DR and which standard interfaces replace it. GitHub milestone 25.
+
+        - [ ] Every DR-specific script, schema, migration, test and UI surface in Context Studio is listed with the standard interface that replaces it
+        - [ ] The translation work that leaves is tasks and issues in the Documentation Robotics project
+        - [ ] Context Studio exchanges with DR only through standard formats
+        - [ ] No DR-specific code is left in Context Studio's server, scripts or UI
+    metadata:
+      created_at: 2026-12-03T13:36:26.155Z
+      updated_at: 2026-12-03T13:36:26.155Z
+      version: 1
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 30
+- type: relationship-add
+  elementId: product.milestone.plugged-into-claude-code::precedes::product.milestone.proposals-and-shipping
+  layerName: product
+  after:
+    source: product.milestone.plugged-into-claude-code
+    target: product.milestone.proposals-and-shipping
+    predicate: precedes
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 31
+- type: relationship-add
+  elementId: product.milestone.decision-model-groundwork::precedes::product.milestone.refinement-pipelines
+  layerName: product
+  after:
+    source: product.milestone.decision-model-groundwork
+    target: product.milestone.refinement-pipelines
+    predicate: precedes
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 32
+- type: relationship-add
+  elementId: product.milestone.client-round-trip::precedes::product.milestone.extraction-you-can-trust-on-real-documents
+  layerName: product
+  after:
+    source: product.milestone.client-round-trip
+    target: product.milestone.extraction-you-can-trust-on-real-documents
+    predicate: precedes
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 33
+- type: relationship-add
+  elementId: product.milestone.advocates-review-proposals::precedes::product.milestone.extraction-you-can-trust-on-real-documents
+  layerName: product
+  after:
+    source: product.milestone.advocates-review-proposals
+    target: product.milestone.extraction-you-can-trust-on-real-documents
+    predicate: precedes
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 34
+- type: relationship-add
+  elementId: product.milestone.desktop-app-for-mac-os::precedes::product.milestone.notarized-public-release
+  layerName: product
+  after:
+    source: product.milestone.desktop-app-for-mac-os
+    target: product.milestone.notarized-public-release
+    predicate: precedes
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 35
+- type: relationship-add
+  elementId: product.milestone.context-studio-holds-nothing-dr-specific::precedes::product.milestone.notarized-public-release
+  layerName: product
+  after:
+    source: product.milestone.context-studio-holds-nothing-dr-specific
+    target: product.milestone.notarized-public-release
+    predicate: precedes
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 36
+- type: relationship-add
+  elementId: product.milestone.context-studios-own-tests-and-tooling-run-clean::precedes::product.milestone.notarized-public-release
+  layerName: product
+  after:
+    source: product.milestone.context-studios-own-tests-and-tooling-run-clean
+    target: product.milestone.notarized-public-release
+    predicate: precedes
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 37
+- type: relationship-add
+  elementId: product.milestone.mapping-fixes-are-guided-not-just-blocked::precedes::product.milestone.notarized-public-release
+  layerName: product
+  after:
+    source: product.milestone.mapping-fixes-are-guided-not-just-blocked
+    target: product.milestone.notarized-public-release
+    predicate: precedes
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 38
+- type: relationship-add
+  elementId: product.milestone.advocates-review-proposals::precedes::product.milestone.notarized-public-release
+  layerName: product
+  after:
+    source: product.milestone.advocates-review-proposals
+    target: product.milestone.notarized-public-release
+    predicate: precedes
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 39
+- type: relationship-add
+  elementId: product.milestone.extraction-you-can-trust-on-real-documents::precedes::product.milestone.notarized-public-release
+  layerName: product
+  after:
+    source: product.milestone.extraction-you-can-trust-on-real-documents
+    target: product.milestone.notarized-public-release
+    predicate: precedes
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 40
+- type: relationship-add
+  elementId: product.milestone.ontology-mappings::precedes::product.milestone.mapping-fixes-are-guided-not-just-blocked
+  layerName: product
+  after:
+    source: product.milestone.ontology-mappings
+    target: product.milestone.mapping-fixes-are-guided-not-just-blocked
+    predicate: precedes
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 41
+- type: relationship-add
+  elementId: product.milestone.agents-work-smoothly-in-context-studio::precedes::product.milestone.context-studios-own-tests-and-tooling-run-clean
+  layerName: product
+  after:
+    source: product.milestone.agents-work-smoothly-in-context-studio
+    target: product.milestone.context-studios-own-tests-and-tooling-run-clean
+    predicate: precedes
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T13:36:26.176Z
+  sequenceNumber: 42
+- type: relationship-add
+  elementId: product.feature.installable-desktop-app::scheduled-for::product.milestone.desktop-app-for-mac-os
+  layerName: product
+  after:
+    source: product.feature.installable-desktop-app
+    target: product.milestone.desktop-app-for-mac-os
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T13:36:36.490Z
+  sequenceNumber: 43
+- type: relationship-add
+  elementId: product.feature.mapping-pages::scheduled-for::product.milestone.ontology-mappings
+  layerName: product
+  after:
+    source: product.feature.mapping-pages
+    target: product.milestone.ontology-mappings
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T13:36:36.490Z
+  sequenceNumber: 44
+- type: relationship-add
+  elementId: product.feature.proposal-review-page::scheduled-for::product.milestone.review-workflow
+  layerName: product
+  after:
+    source: product.feature.proposal-review-page
+    target: product.milestone.review-workflow
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T13:36:36.490Z
+  sequenceNumber: 45
+- type: relationship-add
+  elementId: product.feature.compare-two-pipelines::scheduled-for::product.milestone.review-workflow
+  layerName: product
+  after:
+    source: product.feature.compare-two-pipelines
+    target: product.milestone.review-workflow
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T13:36:36.490Z
+  sequenceNumber: 46
+- type: relationship-add
+  elementId: product.feature.gold-mode::scheduled-for::product.milestone.review-workflow
+  layerName: product
+  after:
+    source: product.feature.gold-mode
+    target: product.milestone.review-workflow
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T13:36:36.490Z
+  sequenceNumber: 47
+- type: relationship-add
+  elementId: product.feature.reversal-proposals::scheduled-for::product.milestone.proposal-api-for-clients
+  layerName: product
+  after:
+    source: product.feature.reversal-proposals
+    target: product.milestone.proposal-api-for-clients
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T13:36:36.490Z
+  sequenceNumber: 48
+- type: relationship-add
+  elementId: product.feature.extraction-review-bench::scheduled-for::product.milestone.extraction-review-and-tuning
+  layerName: product
+  after:
+    source: product.feature.extraction-review-bench
+    target: product.milestone.extraction-review-and-tuning
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T13:36:36.490Z
+  sequenceNumber: 49
+- type: relationship-add
+  elementId: product.feature.chat-panel::scheduled-for::product.milestone.chat-with-schema-and-data
+  layerName: product
+  after:
+    source: product.feature.chat-panel
+    target: product.milestone.chat-with-schema-and-data
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T13:36:36.490Z
+  sequenceNumber: 50
+- type: relationship-add
+  elementId: product.feature.sources-page-and-extract-flow::scheduled-for::product.milestone.extraction-you-can-trust-on-real-documents
+  layerName: product
+  after:
+    source: product.feature.sources-page-and-extract-flow
+    target: product.milestone.extraction-you-can-trust-on-real-documents
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T13:36:36.490Z
+  sequenceNumber: 51
