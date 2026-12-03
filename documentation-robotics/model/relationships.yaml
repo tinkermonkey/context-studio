@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-03T21:11:12.469Z
+# Last updated: 2026-12-03T22:00:31.257Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -19841,4 +19841,87 @@
   predicate: satisfies
   layer: data-store
   targetLayer: motivation
+  category: structural
+- source: product.feature.warn-before-removing-an-attribute-or-allowed-value
+  target: product.milestone.mapping-fixes-are-guided-not-just-blocked
+  predicate: scheduled-for
+  layer: product
+  category: structural
+- source: product.feature.warn-before-removing-an-attribute-or-allowed-value
+  target: product.softwarecapability.proposal-review-and-apply
+  predicate: realizes
+  layer: product
+  category: structural
+- source: product.feature.warn-before-removing-an-attribute-or-allowed-value
+  target: product.persona.ontology-curator
+  predicate: serves
+  layer: product
+  category: structural
+- source: ux.subview.attribute-removals
+  target: ux.dataconfig.use-delete-attribute-definition
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: ux.subview.attribute-removals
+  target: ux.dataconfig.use-update-attribute-definition
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: ux.view.class-drawer
+  target: ux.subview.attribute-removals
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.property-drawer
+  target: ux.subview.attribute-removals
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.propose-delete-drawer
+  target: product.feature.warn-before-removing-an-attribute-or-allowed-value
+  predicate: realizes
+  layer: ux
+  targetLayer: product
+  category: structural
+- source: testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break
+  target: ux.subview.attribute-removals
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break
+  target: product.feature.warn-before-removing-an-attribute-or-allowed-value
+  predicate: tests
+  layer: testing
+  targetLayer: product
+  category: structural
+- source: testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value
+  target: product.feature.warn-before-removing-an-attribute-or-allowed-value
+  predicate: tests
+  layer: testing
+  targetLayer: product
+  category: structural
+- source: api.operation.create-proposal
+  target: product.feature.warn-before-removing-an-attribute-or-allowed-value
+  predicate: exposes
+  layer: api
+  targetLayer: product
+  category: structural
+- source: testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value
+  target: ux.subview.attribute-removals
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcoveragetarget.mapping-pages
+  target: ux.subview.attribute-removals
+  predicate: covers
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break
+  target: ux.view.propose-delete-drawer
+  predicate: tests
+  layer: testing
+  targetLayer: ux
   category: structural
