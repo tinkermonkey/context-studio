@@ -2260,6 +2260,11 @@ body.dark-canvas .hierarchy-row--has-individuals .hierarchy-row__meta {
   color: rgb(var(--canvas-fg-2));
 }
 
+/* The advocates picker while the advocates load. */
+.taxonomy-panel__skeleton {
+  height: 32px;
+}
+
 /* A wrapping row of chips: an advocate's panels, a taxonomy's panel. */
 .chip-row {
   display: flex;

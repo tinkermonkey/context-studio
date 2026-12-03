@@ -97,4 +97,36 @@ describe("TaxonomyPanelEditor", () => {
     await user.click(screen.getByTestId("taxonomy-panel-edit"));
     expect(screen.getByTestId("taxonomy-panel-manage")).toHaveAttribute("href", "/app/advocates");
   });
+
+  it("says the panel could not load, and keeps Edit disabled, when its request fails", async () => {
+    server.use(
+      http.get("*/api/advocates", () => HttpResponse.json({ items: [], total: 0 })),
+      http.get("*/api/taxonomies/:id/advocates", () =>
+        HttpResponse.json({ detail: "boom" }, { status: 500 }),
+      ),
+    );
+    render(<TaxonomyPanelEditor taxonomyId="tax-dr" />);
+
+    expect(await screen.findByText("The panel could not be loaded.")).toBeInTheDocument();
+    expect(screen.queryByTestId("taxonomy-panel-empty")).not.toBeInTheDocument();
+    expect(screen.getByTestId("taxonomy-panel-edit")).toBeDisabled();
+  });
+
+  it("says the advocates could not load instead of saying none are defined", async () => {
+    server.use(
+      http.get("*/api/advocates", () => HttpResponse.json({ detail: "boom" }, { status: 500 })),
+      http.get("*/api/taxonomies/:id/advocates", ({ params }) =>
+        HttpResponse.json({ taxonomy_id: params.id, advocates: [] }),
+      ),
+    );
+    const user = userEvent.setup();
+    render(<TaxonomyPanelEditor taxonomyId="tax-dr" />);
+
+    const edit = await screen.findByTestId("taxonomy-panel-edit");
+    await waitFor(() => expect(edit).toBeEnabled());
+    await user.click(edit);
+
+    expect(await screen.findByText("The advocates could not be loaded.")).toBeInTheDocument();
+    expect(screen.queryByTestId("taxonomy-panel-no-advocates")).not.toBeInTheDocument();
+  });
 });

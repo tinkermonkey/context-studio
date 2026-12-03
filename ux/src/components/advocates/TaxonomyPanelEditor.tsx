@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Button, Chip, Icon, Panel, Select } from "@tinkermonkey/heimdall-ui";
 import { ApiError } from "@/api/client/interceptors";
 import { useAdvocates, usePanel, useSetPanel } from "@/api/hooks/advocates";
+import { ErrorBanner } from "@/components/ui/ErrorBanner";
 import { useToasts } from "@/components/ui/Toast";
 import { advocatesCopy } from "./copy";
 
@@ -14,8 +15,8 @@ const copy = advocatesCopy.panel;
  */
 export function TaxonomyPanelEditor({ taxonomyId }: { taxonomyId: string }) {
   const { toast } = useToasts();
-  const { data: panel, isLoading } = usePanel(taxonomyId);
-  const { data: advocates } = useAdvocates();
+  const { data: panel, isLoading, error: panelError, refetch: refetchPanel } = usePanel(taxonomyId);
+  const { data: advocates, error: advocatesError, refetch: refetchAdvocates } = useAdvocates();
   const setPanel = useSetPanel(taxonomyId);
   const [editing, setEditing] = useState(false);
   const [picked, setPicked] = useState<string[]>([]);
@@ -69,7 +70,7 @@ export function TaxonomyPanelEditor({ taxonomyId }: { taxonomyId: string }) {
             variant="ghost"
             size="sm"
             onClick={startEditing}
-            disabled={isLoading}
+            disabled={isLoading || !!panelError}
             data-testid="taxonomy-panel-edit"
           >
             <Icon name="edit" size={13} /> {copy.edit}
@@ -78,8 +79,28 @@ export function TaxonomyPanelEditor({ taxonomyId }: { taxonomyId: string }) {
       }
       data-testid="taxonomy-panel"
     >
-      {editing ? (
-        available.length === 0 ? (
+      {panelError ? (
+        <ErrorBanner
+          error={panelError}
+          message={copy.loadFailed}
+          onRetry={() => refetchPanel()}
+          compact
+        />
+      ) : editing ? (
+        advocatesError ? (
+          <ErrorBanner
+            error={advocatesError}
+            message={copy.advocatesFailed}
+            onRetry={() => refetchAdvocates()}
+            compact
+          />
+        ) : !advocates ? (
+          <div
+            className="skeleton taxonomy-panel__skeleton"
+            aria-busy="true"
+            data-testid="taxonomy-panel-loading"
+          />
+        ) : available.length === 0 ? (
           <p className="entity-note" data-testid="taxonomy-panel-no-advocates">
             {copy.noAdvocates}{" "}
             <Link to="/app/advocates" className="entity-link" data-testid="taxonomy-panel-manage">

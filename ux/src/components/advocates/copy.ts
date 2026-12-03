@@ -96,5 +96,7 @@ export const advocatesCopy = {
     savedToast: (count: number) =>
       count === 0 ? "Panel cleared" : `Panel saved · ${count} advocate${count === 1 ? "" : "s"}`,
     failed: "The panel could not be saved.",
+    loadFailed: "The panel could not be loaded.",
+    advocatesFailed: "The advocates could not be loaded.",
   },
 };

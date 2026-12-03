@@ -844,6 +844,9 @@ selectors:
   - selector: taxonomy-panel-manage
     component: components/advocates/TaxonomyPanelEditor.tsx
     description: Link to the Advocates page from the empty picker
+  - selector: taxonomy-panel-loading
+    component: components/advocates/TaxonomyPanelEditor.tsx
+    description: Skeleton in place of the picker while the advocates load
 
   # Datasets Page (Data → Datasets)
   - selector: datasets-page
