@@ -6,6 +6,7 @@ from typing import Any, Optional
 from pydantic import BaseModel, Field
 
 from domain.mapping.check import MappingCheck, MappingProblem
+from domain.mapping.fixes import SuggestedFix
 from domain.mapping.in_use import MappingUse, order_to_fix
 
 
@@ -143,6 +144,56 @@ class MappingCheckResponse(BaseModel):
         )
 
 
+class SuggestedFixResponse(BaseModel):
+    """One edit that stops a rule (or a mapping's settings) naming what a change removes."""
+
+    kind: str = Field(
+        ...,
+        description="retarget_rule (name the successor the change gives), narrow_guard (stop "
+        "testing the removed values), drop_parts (leave out the optional parts that name it), "
+        "edit_settings (the mapping's settings), or delete_rule",
+    )
+    summary: str = Field(..., description="The fix as a person reads it")
+    taxonomy_id: str = Field(
+        ..., description="The taxonomy that owns the mapping, where the fix is proposed"
+    )
+    taxonomy_title: Optional[str] = None
+    in_this_proposal: bool = Field(
+        ...,
+        description="Whether the fix goes in this proposal. False for a rule of another "
+        "taxonomy: propose `operation` on that taxonomy and apply it first",
+    )
+    operation: dict[str, Any] = Field(
+        ...,
+        description="The fix as a ready operation ({seq, op, kind, target_id, fields, "
+        "rationale}), to add to this proposal as it is (amend_proposal add, or the REST "
+        "amend). seq is the highest free seq ahead of the change when one is free (after the "
+        "create of a successor it names), else the next free one: then apply the fix on its "
+        "own first. No seq for another taxonomy's rule",
+    )
+
+    @classmethod
+    def from_domain(cls, fix: SuggestedFix, proposal_taxonomy_id: str) -> "SuggestedFixResponse":
+        """The response for a fix ProposalService.mapping_uses suggests."""
+        operation: dict[str, Any] = {
+            "op": fix.op,
+            "kind": fix.target_kind,
+            "target_id": fix.target_id,
+            "fields": fix.fields,
+            "rationale": fix.summary,
+        }
+        if fix.seq is not None:
+            operation = {"seq": fix.seq, **operation}
+        return cls(
+            kind=fix.kind.value,
+            summary=fix.summary,
+            taxonomy_id=fix.taxonomy_id,
+            taxonomy_title=fix.taxonomy_title,
+            in_this_proposal=fix.taxonomy_id == proposal_taxonomy_id,
+            operation=operation,
+        )
+
+
 class MappingUseResponse(BaseModel):
     """A rule, or a mapping's settings, that names an entity a change would remove."""
 
@@ -173,10 +224,24 @@ class MappingUseResponse(BaseModel):
         "or the rule is on another taxonomy",
     )
 
+    suggested_fixes: list[SuggestedFixResponse] = Field(
+        default_factory=list,
+        description="On a proposal read, when no operation of the proposal fixes it yet: "
+        "the edits that would let the change through, the ones that keep most of the rule "
+        "first (retarget, narrow or drop parts, then delete). Apply one, then the change. "
+        "Empty on the /mappings/uses lookup",
+    )
+
     @classmethod
-    def from_domain(cls, use: MappingUse) -> "MappingUseResponse":
-        """The response for a use found by MappingService.uses_of."""
+    def from_domain(
+        cls, use: MappingUse, proposal_taxonomy_id: Optional[str] = None
+    ) -> "MappingUseResponse":
+        """The response for a use found by MappingService.uses_of (or a proposal's review)."""
         return cls(
+            suggested_fixes=[
+                SuggestedFixResponse.from_domain(f, proposal_taxonomy_id or use.owner_taxonomy_id)
+                for f in use.suggested_fixes
+            ],
             mapping_id=use.mapping_id,
             mapping_identifier=use.mapping_identifier,
             mapping_title=use.mapping_title,
@@ -212,7 +277,7 @@ class MappingInUseResponse(BaseModel):
     ) -> "MappingInUseResponse":
         """The response for the uses an operation of a proposal on the taxonomy runs into."""
         return cls(
-            uses=[MappingUseResponse.from_domain(u) for u in uses],
+            uses=[MappingUseResponse.from_domain(u, proposal_taxonomy_id) for u in uses],
             order=order_to_fix(uses, proposal_taxonomy_id),
         )
 
