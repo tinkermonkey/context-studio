@@ -1041,14 +1041,15 @@ app = FastAPI(lifespan=lifespan, title="Context Studio", version="1.0.0")
 # Get settings for middleware configuration from global singleton
 settings = get_settings()
 
+# A request that hits a table or column the database lacks says the schema is behind.
+# Added before the browser guards so they stay outermost and its answer keeps CORS headers.
+add_database_error_handlers(app)
+
 # Only the app's own UI may call the API from a browser
 add_browser_guards(app, settings.server)
 
 # A call that needs a model with no provider key answers 503 and says which settings to fill in
 add_llm_error_handlers(app)
-
-# A request that hits a table or column the database lacks says the schema is behind
-add_database_error_handlers(app)
 
 # Include routers (these are the FastAPI APIRouter instances)
 app.include_router(ontology_router)

@@ -58,6 +58,12 @@ def proposals_app(db_path: Path) -> FastAPI:
         except Exception:
             raise HTTPException(status_code=500, detail="An unexpected error occurred")
 
+    @app.get("/count-proposals-uncaught")
+    def count_proposals_uncaught() -> int:
+        """A route that lets the database error escape to the server."""
+        with session_factory() as session:
+            return int(session.execute(text("SELECT count(*) FROM change_proposals")).scalar_one())
+
     @app.get("/broken")
     def broken() -> None:
         raise HTTPException(status_code=500, detail="An unexpected error occurred")
@@ -90,6 +96,17 @@ def test_a_sync_route_on_the_thread_pool_is_explained_too(db_path: Path) -> None
         connection.execute("DROP TABLE change_proposals")
 
     response = client.get("/count-proposals")
+
+    assert response.status_code == 500
+    assert "no such table: change_proposals" in response.json()["detail"]
+
+
+def test_an_uncaught_schema_error_is_explained_too(db_path: Path) -> None:
+    client = TestClient(proposals_app(db_path), raise_server_exceptions=False)
+    with sqlite3.connect(db_path) as connection:
+        connection.execute("DROP TABLE change_proposals")
+
+    response = client.get("/count-proposals-uncaught")
 
     assert response.status_code == 500
     assert "no such table: change_proposals" in response.json()["detail"]

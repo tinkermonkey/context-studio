@@ -7,10 +7,9 @@ that says the database needs upgrading and how (#1887), so the cause is in the
 response and not only in the server log.
 """
 
-from collections.abc import Awaitable, Callable
-
-from fastapi import FastAPI, Request, Response, status
+from fastapi import FastAPI, status
 from fastapi.responses import JSONResponse
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from adapters.persistence.sqlite.migrate import DatabaseKind, upgrade_command
 from adapters.persistence.sqlite.schema_errors import schema_error_scope
@@ -29,24 +28,50 @@ def schema_behind_message(error: str) -> str:
     )
 
 
+class SchemaErrorExplainer:
+    """
+    ASGI middleware: a request whose database work hit a missing table or column
+    answers 500 with schema_behind_message instead of the route's own 5xx answer.
+    Any other response passes through untouched, streamed as it comes.
+    """
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        with schema_error_scope() as noted:
+            replaced = False
+
+            async def explain(request_error: str) -> None:
+                nonlocal replaced
+                replaced = True
+                message = schema_behind_message(request_error)
+                logger.error(f"{scope['method']} {scope['path']}: {message}")
+                response = JSONResponse(
+                    {"detail": message}, status_code=status.HTTP_500_INTERNAL_SERVER_ERROR
+                )
+                await response(scope, receive, send)
+
+            async def send_or_explain(message: Message) -> None:
+                if replaced:
+                    return  # the original answer's body, already replaced
+                if message["type"] == "http.response.start" and message["status"] >= 500 and noted:
+                    await explain(noted[0])
+                    return
+                await send(message)
+
+            try:
+                await self.app(scope, receive, send_or_explain)
+            except Exception:
+                if not noted or replaced:
+                    raise
+                logger.exception(f"{scope['method']} {scope['path']} failed on the schema")
+                await explain(noted[0])
+
+
 def add_database_error_handlers(app: FastAPI) -> None:
     """Answer a request that hit a missing table or column with a 500 that says so."""
-
-    @app.middleware("http")
-    async def explain_schema_errors(
-        request: Request, call_next: Callable[[Request], Awaitable[Response]]
-    ) -> Response:
-        with schema_error_scope() as noted:
-            try:
-                response = await call_next(request)
-            except Exception:
-                if not noted:
-                    raise
-                response = Response(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR)
-        if noted and response.status_code >= 500:
-            logger.error(f"{request.method} {request.url.path}: {schema_behind_message(noted[0])}")
-            return JSONResponse(
-                {"detail": schema_behind_message(noted[0])},
-                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            )
-        return response
+    app.add_middleware(SchemaErrorExplainer)
