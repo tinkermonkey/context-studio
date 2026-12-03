@@ -119,6 +119,7 @@ class LoadResult:
         individuals: Number of individuals created.
         relationships: Number of relationships created.
         external_references: Number of external references attached.
+        advocates: Number of starter advocates created.
     """
 
     dataset_name: str
@@ -130,6 +131,7 @@ class LoadResult:
     individuals: int
     relationships: int
     external_references: int
+    advocates: int = 0
 
 
 @dataclass(frozen=True)
