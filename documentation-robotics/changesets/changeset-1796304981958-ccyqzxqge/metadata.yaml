@@ -1,0 +1,24 @@
+id: changeset-1796304981958-ccyqzxqge
+name: house-milestones-2026-12-03
+description: |-
+  Mirror Context Studio's milestones into the model as `product.milestone` elements, as they stand on 2026-12-03. The model had none, so this is the first sync: every milestone is an add.
+
+  **In scope:**
+  - 31 milestones: 22 `completed` (reached; the date is in documentation), 6 `active` (the new "Context Studio's own tests and tooling run clean" and "Context Studio holds nothing DR-specific", the rescoped "Notarized public release", "Advocates review proposals" (now active), "Extraction you can trust on real documents" and "Mapping fixes are guided, not just blocked"), 1 `proposed` marked "Set aside." (Design system and visualization), 2 `cancelled` (DR catalog gaps proposed; Human-checked benchmark gold).
+  - 12 `precedes` links from the milestone order, among them: Advocates review proposals → Extraction you can trust on real documents, and Desktop app for macOS plus the five open milestones it waits on → Notarized public release.
+  - 9 `scheduled-for` links from features plainly delivered by a milestone (Installable Desktop App, Mapping Pages, Proposal Review Page, Compare Two Pipelines, Gold Mode, Reversal Proposals, Extraction Review Bench, Chat Panel, Sources Page and Extract Flow).
+  - No status changes: no milestone existed before.
+
+  **Done when:** every milestone has a matching element with the mapped status, the order is wired, and the model validates.
+created: 2026-12-03T13:36:21.969Z
+modified: 2026-12-03T13:48:03.168Z
+status: committed
+baseSnapshot: v2:sha256:71e9b24958b2fa50aa4b9229c745859029aa1e666abe03ceffdea74343ab765e
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 52
+  modifications: 0
+  deletions: 0
+lastSequence: 51

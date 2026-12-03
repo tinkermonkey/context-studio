@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-02T11:35:46.025Z
+# Last updated: 2026-12-03T13:48:03.118Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -18434,4 +18434,109 @@
   target: technology.artifact.desktop-runtime-payload
   predicate: depends-on
   layer: technology
+  category: structural
+- source: product.milestone.plugged-into-claude-code
+  target: product.milestone.proposals-and-shipping
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.decision-model-groundwork
+  target: product.milestone.refinement-pipelines
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.client-round-trip
+  target: product.milestone.extraction-you-can-trust-on-real-documents
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.advocates-review-proposals
+  target: product.milestone.extraction-you-can-trust-on-real-documents
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.desktop-app-for-mac-os
+  target: product.milestone.notarized-public-release
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.context-studio-holds-nothing-dr-specific
+  target: product.milestone.notarized-public-release
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.context-studios-own-tests-and-tooling-run-clean
+  target: product.milestone.notarized-public-release
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.mapping-fixes-are-guided-not-just-blocked
+  target: product.milestone.notarized-public-release
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.advocates-review-proposals
+  target: product.milestone.notarized-public-release
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.extraction-you-can-trust-on-real-documents
+  target: product.milestone.notarized-public-release
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.ontology-mappings
+  target: product.milestone.mapping-fixes-are-guided-not-just-blocked
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.agents-work-smoothly-in-context-studio
+  target: product.milestone.context-studios-own-tests-and-tooling-run-clean
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.feature.installable-desktop-app
+  target: product.milestone.desktop-app-for-mac-os
+  predicate: scheduled-for
+  layer: product
+  category: structural
+- source: product.feature.mapping-pages
+  target: product.milestone.ontology-mappings
+  predicate: scheduled-for
+  layer: product
+  category: structural
+- source: product.feature.proposal-review-page
+  target: product.milestone.review-workflow
+  predicate: scheduled-for
+  layer: product
+  category: structural
+- source: product.feature.compare-two-pipelines
+  target: product.milestone.review-workflow
+  predicate: scheduled-for
+  layer: product
+  category: structural
+- source: product.feature.gold-mode
+  target: product.milestone.review-workflow
+  predicate: scheduled-for
+  layer: product
+  category: structural
+- source: product.feature.reversal-proposals
+  target: product.milestone.proposal-api-for-clients
+  predicate: scheduled-for
+  layer: product
+  category: structural
+- source: product.feature.extraction-review-bench
+  target: product.milestone.extraction-review-and-tuning
+  predicate: scheduled-for
+  layer: product
+  category: structural
+- source: product.feature.chat-panel
+  target: product.milestone.chat-with-schema-and-data
+  predicate: scheduled-for
+  layer: product
+  category: structural
+- source: product.feature.sources-page-and-extract-flow
+  target: product.milestone.extraction-you-can-trust-on-real-documents
+  predicate: scheduled-for
+  layer: product
   category: structural

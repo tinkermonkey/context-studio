@@ -16,8 +16,8 @@ Product features, capabilities, personas, and milestones.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 70    |
-| Intra-Layer Relationships | 125   |
+| Elements                  | 101   |
+| Intra-Layer Relationships | 146   |
 | Inter-Layer Relationships | 364   |
 | Inbound Relationships     | 279   |
 | Outbound Relationships    | 85    |
@@ -31,78 +31,109 @@ Product features, capabilities, personas, and milestones.
 
 *This layer has >30 elements. Summary table shown instead of diagram.*
 
-| Element                                                           | Type                 | Relationships |
-| ----------------------------------------------------------------- | -------------------- | ------------- |
-| `product.feature.approval-policy`                                 | `feature`            | 2             |
-| `product.feature.change-history-and-sync`                         | `feature`            | 2             |
-| `product.feature.chat-panel`                                      | `feature`            | 2             |
-| `product.feature.check-drift`                                     | `feature`            | 4             |
-| `product.feature.claims-page`                                     | `feature`            | 3             |
-| `product.feature.compare-two-pipelines`                           | `feature`            | 3             |
-| `product.feature.configuration-settings`                          | `feature`            | 2             |
-| `product.feature.dataset-selector`                                | `feature`            | 2             |
-| `product.feature.demo-dataset-loader`                             | `feature`            | 2             |
-| `product.feature.export-bundle`                                   | `feature`            | 2             |
-| `product.feature.extraction-pre-review`                           | `feature`            | 3             |
-| `product.feature.extraction-review-bench`                         | `feature`            | 3             |
-| `product.feature.gold-mode`                                       | `feature`            | 4             |
-| `product.feature.graph-view`                                      | `feature`            | 2             |
-| `product.feature.inline-suggesters-in-drawers`                    | `feature`            | 2             |
-| `product.feature.installable-desktop-app`                         | `feature`            | 2             |
-| `product.feature.mapping-pages`                                   | `feature`            | 2             |
-| `product.feature.mcp-integration-settings`                        | `feature`            | 5             |
-| `product.feature.owl-skos-and-graph-ml-import-and-export`         | `feature`            | 2             |
-| `product.feature.pending-changes-on-entity-pages`                 | `feature`            | 2             |
-| `product.feature.pipeline-run-wizard`                             | `feature`            | 2             |
-| `product.feature.proposal-queue-and-detail`                       | `feature`            | 7             |
-| `product.feature.proposal-review-page`                            | `feature`            | 8             |
-| `product.feature.reference-sources-and-grounding-workflows`       | `feature`            | 2             |
-| `product.feature.reversal-proposals`                              | `feature`            | 5             |
-| `product.feature.runs-page`                                       | `feature`            | 2             |
-| `product.feature.schema-and-data-pages`                           | `feature`            | 2             |
-| `product.feature.source-citations-on-entity-pages`                | `feature`            | 3             |
-| `product.feature.sources-page-and-extract-flow`                   | `feature`            | 4             |
-| `product.feature.system-health-and-background-tasks`              | `feature`            | 2             |
-| `product.persona.client-maintainer`                               | `persona`            | 8             |
-| `product.persona.ontology-curator`                                | `persona`            | 32            |
-| `product.softwarecapability.agent-access-over-mcp`                | `softwarecapability` | 1             |
-| `product.softwarecapability.chat-assistant`                       | `softwarecapability` | 1             |
-| `product.softwarecapability.claims-triage`                        | `softwarecapability` | 1             |
-| `product.softwarecapability.client-interchange`                   | `softwarecapability` | 3             |
-| `product.softwarecapability.decision-models`                      | `softwarecapability` | 1             |
-| `product.softwarecapability.desktop-application-packaging`        | `softwarecapability` | 1             |
-| `product.softwarecapability.extraction-benchmarking`              | `softwarecapability` | 2             |
-| `product.softwarecapability.graph-exploration`                    | `softwarecapability` | 1             |
-| `product.softwarecapability.pipeline-configuration-and-selection` | `softwarecapability` | 3             |
-| `product.softwarecapability.proposal-review-and-apply`            | `softwarecapability` | 7             |
-| `product.softwarecapability.reference-grounding`                  | `softwarecapability` | 2             |
-| `product.softwarecapability.schema-and-data-curation`             | `softwarecapability` | 3             |
-| `product.softwarecapability.source-extraction`                    | `softwarecapability` | 4             |
-| `product.softwarecapability.workspace-administration`             | `softwarecapability` | 2             |
-| `product.softwarecapability.workspace-sync`                       | `softwarecapability` | 1             |
-| `product.userworkflow.adjudicate-a-client-plan`                   | `userworkflow`       | 6             |
-| `product.userworkflow.check-benchmark-gold-workflow`              | `userworkflow`       | 4             |
-| `product.userworkflow.connect-an-agent`                           | `userworkflow`       | 4             |
-| `product.userworkflow.extract-a-document-into-a-dataset`          | `userworkflow`       | 5             |
-| `product.userworkflow.review-and-decide-a-proposal`               | `userworkflow`       | 6             |
-| `product.workflowstep.add-a-source`                               | `workflowstep`       | 3             |
-| `product.workflowstep.apply-the-decisions`                        | `workflowstep`       | 4             |
-| `product.workflowstep.ask-the-agent-about-the-model`              | `workflowstep`       | 3             |
-| `product.workflowstep.check-drift-against-the-client-spec`        | `workflowstep`       | 4             |
-| `product.workflowstep.clear-mechanical-operations-by-threshold`   | `workflowstep`       | 4             |
-| `product.workflowstep.client-lands-the-decisions`                 | `workflowstep`       | 3             |
-| `product.workflowstep.copy-the-mcp-command`                       | `workflowstep`       | 3             |
-| `product.workflowstep.extract-into-a-dataset`                     | `workflowstep`       | 4             |
-| `product.workflowstep.judge-the-gold-candidates`                  | `workflowstep`       | 4             |
-| `product.workflowstep.judge-the-remaining-operations`             | `workflowstep`       | 4             |
-| `product.workflowstep.open-the-gold-check`                        | `workflowstep`       | 3             |
-| `product.workflowstep.open-the-proposal-from-the-queue`           | `workflowstep`       | 3             |
-| `product.workflowstep.receive-the-client-plan`                    | `workflowstep`       | 3             |
-| `product.workflowstep.revert-an-applied-proposal`                 | `workflowstep`       | 4             |
-| `product.workflowstep.review-the-client-plan`                     | `workflowstep`       | 4             |
-| `product.workflowstep.review-the-extraction-proposal`             | `workflowstep`       | 5             |
-| `product.workflowstep.see-the-citations`                          | `workflowstep`       | 3             |
-| `product.workflowstep.write-the-gold-back`                        | `workflowstep`       | 3             |
+| Element                                                             | Type                 | Relationships |
+| ------------------------------------------------------------------- | -------------------- | ------------- |
+| `product.feature.approval-policy`                                   | `feature`            | 2             |
+| `product.feature.change-history-and-sync`                           | `feature`            | 2             |
+| `product.feature.chat-panel`                                        | `feature`            | 3             |
+| `product.feature.check-drift`                                       | `feature`            | 4             |
+| `product.feature.claims-page`                                       | `feature`            | 3             |
+| `product.feature.compare-two-pipelines`                             | `feature`            | 4             |
+| `product.feature.configuration-settings`                            | `feature`            | 2             |
+| `product.feature.dataset-selector`                                  | `feature`            | 2             |
+| `product.feature.demo-dataset-loader`                               | `feature`            | 2             |
+| `product.feature.export-bundle`                                     | `feature`            | 2             |
+| `product.feature.extraction-pre-review`                             | `feature`            | 3             |
+| `product.feature.extraction-review-bench`                           | `feature`            | 4             |
+| `product.feature.gold-mode`                                         | `feature`            | 5             |
+| `product.feature.graph-view`                                        | `feature`            | 2             |
+| `product.feature.inline-suggesters-in-drawers`                      | `feature`            | 2             |
+| `product.feature.installable-desktop-app`                           | `feature`            | 3             |
+| `product.feature.mapping-pages`                                     | `feature`            | 3             |
+| `product.feature.mcp-integration-settings`                          | `feature`            | 5             |
+| `product.feature.owl-skos-and-graph-ml-import-and-export`           | `feature`            | 2             |
+| `product.feature.pending-changes-on-entity-pages`                   | `feature`            | 2             |
+| `product.feature.pipeline-run-wizard`                               | `feature`            | 2             |
+| `product.feature.proposal-queue-and-detail`                         | `feature`            | 7             |
+| `product.feature.proposal-review-page`                              | `feature`            | 9             |
+| `product.feature.reference-sources-and-grounding-workflows`         | `feature`            | 2             |
+| `product.feature.reversal-proposals`                                | `feature`            | 6             |
+| `product.feature.runs-page`                                         | `feature`            | 2             |
+| `product.feature.schema-and-data-pages`                             | `feature`            | 2             |
+| `product.feature.source-citations-on-entity-pages`                  | `feature`            | 3             |
+| `product.feature.sources-page-and-extract-flow`                     | `feature`            | 5             |
+| `product.feature.system-health-and-background-tasks`                | `feature`            | 2             |
+| `product.milestone.advocates-review-proposals`                      | `milestone`          | 2             |
+| `product.milestone.agents-work-smoothly-in-context-studio`          | `milestone`          | 1             |
+| `product.milestone.chat-with-schema-and-data`                       | `milestone`          | 1             |
+| `product.milestone.clean-developer-tooling`                         | `milestone`          | 0             |
+| `product.milestone.client-round-trip`                               | `milestone`          | 1             |
+| `product.milestone.context-studio-holds-nothing-dr-specific`        | `milestone`          | 1             |
+| `product.milestone.context-studios-own-tests-and-tooling-run-clean` | `milestone`          | 2             |
+| `product.milestone.decision-model-groundwork`                       | `milestone`          | 1             |
+| `product.milestone.design-system-and-visualization`                 | `milestone`          | 0             |
+| `product.milestone.desktop-app-for-mac-os`                          | `milestone`          | 2             |
+| `product.milestone.dr-catalog-gaps-proposed`                        | `milestone`          | 0             |
+| `product.milestone.dr-proof-of-concept`                             | `milestone`          | 0             |
+| `product.milestone.extraction-benchmark`                            | `milestone`          | 0             |
+| `product.milestone.extraction-review-and-tuning`                    | `milestone`          | 1             |
+| `product.milestone.extraction-review-ux`                            | `milestone`          | 0             |
+| `product.milestone.extraction-you-can-trust-on-real-documents`      | `milestone`          | 4             |
+| `product.milestone.honest-ci-gates`                                 | `milestone`          | 0             |
+| `product.milestone.human-checked-benchmark-gold`                    | `milestone`          | 0             |
+| `product.milestone.mapping-fixes-are-guided-not-just-blocked`       | `milestone`          | 2             |
+| `product.milestone.navigation-and-entity-pages`                     | `milestone`          | 0             |
+| `product.milestone.notarized-public-release`                        | `milestone`          | 6             |
+| `product.milestone.ontology-mappings`                               | `milestone`          | 2             |
+| `product.milestone.plugged-into-claude-code`                        | `milestone`          | 1             |
+| `product.milestone.polish-and-seat-time`                            | `milestone`          | 0             |
+| `product.milestone.proposal-api-for-clients`                        | `milestone`          | 1             |
+| `product.milestone.proposals-and-shipping`                          | `milestone`          | 1             |
+| `product.milestone.real-document-review-fixes`                      | `milestone`          | 0             |
+| `product.milestone.reference-proxy-on-reference-api-buddy`          | `milestone`          | 0             |
+| `product.milestone.refinement-pipelines`                            | `milestone`          | 1             |
+| `product.milestone.review-workflow`                                 | `milestone`          | 3             |
+| `product.milestone.security-gaps-closed`                            | `milestone`          | 0             |
+| `product.persona.client-maintainer`                                 | `persona`            | 8             |
+| `product.persona.ontology-curator`                                  | `persona`            | 32            |
+| `product.softwarecapability.agent-access-over-mcp`                  | `softwarecapability` | 1             |
+| `product.softwarecapability.chat-assistant`                         | `softwarecapability` | 1             |
+| `product.softwarecapability.claims-triage`                          | `softwarecapability` | 1             |
+| `product.softwarecapability.client-interchange`                     | `softwarecapability` | 3             |
+| `product.softwarecapability.decision-models`                        | `softwarecapability` | 1             |
+| `product.softwarecapability.desktop-application-packaging`          | `softwarecapability` | 1             |
+| `product.softwarecapability.extraction-benchmarking`                | `softwarecapability` | 2             |
+| `product.softwarecapability.graph-exploration`                      | `softwarecapability` | 1             |
+| `product.softwarecapability.pipeline-configuration-and-selection`   | `softwarecapability` | 3             |
+| `product.softwarecapability.proposal-review-and-apply`              | `softwarecapability` | 7             |
+| `product.softwarecapability.reference-grounding`                    | `softwarecapability` | 2             |
+| `product.softwarecapability.schema-and-data-curation`               | `softwarecapability` | 3             |
+| `product.softwarecapability.source-extraction`                      | `softwarecapability` | 4             |
+| `product.softwarecapability.workspace-administration`               | `softwarecapability` | 2             |
+| `product.softwarecapability.workspace-sync`                         | `softwarecapability` | 1             |
+| `product.userworkflow.adjudicate-a-client-plan`                     | `userworkflow`       | 6             |
+| `product.userworkflow.check-benchmark-gold-workflow`                | `userworkflow`       | 4             |
+| `product.userworkflow.connect-an-agent`                             | `userworkflow`       | 4             |
+| `product.userworkflow.extract-a-document-into-a-dataset`            | `userworkflow`       | 5             |
+| `product.userworkflow.review-and-decide-a-proposal`                 | `userworkflow`       | 6             |
+| `product.workflowstep.add-a-source`                                 | `workflowstep`       | 3             |
+| `product.workflowstep.apply-the-decisions`                          | `workflowstep`       | 4             |
+| `product.workflowstep.ask-the-agent-about-the-model`                | `workflowstep`       | 3             |
+| `product.workflowstep.check-drift-against-the-client-spec`          | `workflowstep`       | 4             |
+| `product.workflowstep.clear-mechanical-operations-by-threshold`     | `workflowstep`       | 4             |
+| `product.workflowstep.client-lands-the-decisions`                   | `workflowstep`       | 3             |
+| `product.workflowstep.copy-the-mcp-command`                         | `workflowstep`       | 3             |
+| `product.workflowstep.extract-into-a-dataset`                       | `workflowstep`       | 4             |
+| `product.workflowstep.judge-the-gold-candidates`                    | `workflowstep`       | 4             |
+| `product.workflowstep.judge-the-remaining-operations`               | `workflowstep`       | 4             |
+| `product.workflowstep.open-the-gold-check`                          | `workflowstep`       | 3             |
+| `product.workflowstep.open-the-proposal-from-the-queue`             | `workflowstep`       | 3             |
+| `product.workflowstep.receive-the-client-plan`                      | `workflowstep`       | 3             |
+| `product.workflowstep.revert-an-applied-proposal`                   | `workflowstep`       | 4             |
+| `product.workflowstep.review-the-client-plan`                       | `workflowstep`       | 4             |
+| `product.workflowstep.review-the-extraction-proposal`               | `workflowstep`       | 5             |
+| `product.workflowstep.see-the-citations`                            | `workflowstep`       | 3             |
+| `product.workflowstep.write-the-gold-back`                          | `workflowstep`       | 3             |
 
 ## Inter-Layer Dependencies
 
@@ -576,17 +607,18 @@ The in-app chat (Cmd-J) mounted in the app shell, so it is on every page, with '
 
 #### Relationships
 
-| Type        | Related Element                             | Predicate  | Direction |
-| ----------- | ------------------------------------------- | ---------- | --------- |
-| inter-layer | `api.operation.create-conversation`         | `exposes`  | inbound   |
-| inter-layer | `api.operation.delete-conversation`         | `exposes`  | inbound   |
-| inter-layer | `api.operation.get-chat-status`             | `exposes`  | inbound   |
-| inter-layer | `api.operation.get-conversation`            | `exposes`  | inbound   |
-| inter-layer | `api.operation.list-conversations`          | `exposes`  | inbound   |
-| inter-layer | `api.operation.send-message`                | `exposes`  | inbound   |
-| inter-layer | `ux.view.app-shell-view`                    | `realizes` | inbound   |
-| intra-layer | `product.softwarecapability.chat-assistant` | `realizes` | outbound  |
-| intra-layer | `product.persona.ontology-curator`          | `serves`   | outbound  |
+| Type        | Related Element                               | Predicate       | Direction |
+| ----------- | --------------------------------------------- | --------------- | --------- |
+| inter-layer | `api.operation.create-conversation`           | `exposes`       | inbound   |
+| inter-layer | `api.operation.delete-conversation`           | `exposes`       | inbound   |
+| inter-layer | `api.operation.get-chat-status`               | `exposes`       | inbound   |
+| inter-layer | `api.operation.get-conversation`              | `exposes`       | inbound   |
+| inter-layer | `api.operation.list-conversations`            | `exposes`       | inbound   |
+| inter-layer | `api.operation.send-message`                  | `exposes`       | inbound   |
+| inter-layer | `ux.view.app-shell-view`                      | `realizes`      | inbound   |
+| intra-layer | `product.softwarecapability.chat-assistant`   | `realizes`      | outbound  |
+| intra-layer | `product.milestone.chat-with-schema-and-data` | `scheduled-for` | outbound  |
+| intra-layer | `product.persona.ontology-curator`            | `serves`        | outbound  |
 
 ### Check Drift {#check-drift}
 
@@ -664,16 +696,17 @@ Compare the mirrored dr_spec taxonomy with the DR spec on disk and propose the d
 
 #### Relationships
 
-| Type        | Related Element                                              | Predicate  | Direction |
-| ----------- | ------------------------------------------------------------ | ---------- | --------- |
-| inter-layer | `api.operation.accept-rest-of-comparison`                    | `exposes`  | inbound   |
-| inter-layer | `api.operation.compare-proposals`                            | `exposes`  | inbound   |
-| inter-layer | `api.operation.decide-comparison-pair`                       | `exposes`  | inbound   |
-| inter-layer | `application.applicationservice.proposal-comparison-service` | `realizes` | inbound   |
-| inter-layer | `ux.view.proposal-compare-view`                              | `realizes` | inbound   |
-| intra-layer | `product.softwarecapability.extraction-benchmarking`         | `realizes` | outbound  |
-| intra-layer | `product.softwarecapability.proposal-review-and-apply`       | `realizes` | outbound  |
-| intra-layer | `product.persona.ontology-curator`                           | `serves`   | outbound  |
+| Type        | Related Element                                              | Predicate       | Direction |
+| ----------- | ------------------------------------------------------------ | --------------- | --------- |
+| inter-layer | `api.operation.accept-rest-of-comparison`                    | `exposes`       | inbound   |
+| inter-layer | `api.operation.compare-proposals`                            | `exposes`       | inbound   |
+| inter-layer | `api.operation.decide-comparison-pair`                       | `exposes`       | inbound   |
+| inter-layer | `application.applicationservice.proposal-comparison-service` | `realizes`      | inbound   |
+| inter-layer | `ux.view.proposal-compare-view`                              | `realizes`      | inbound   |
+| intra-layer | `product.softwarecapability.extraction-benchmarking`         | `realizes`      | outbound  |
+| intra-layer | `product.softwarecapability.proposal-review-and-apply`       | `realizes`      | outbound  |
+| intra-layer | `product.milestone.review-workflow`                          | `scheduled-for` | outbound  |
+| intra-layer | `product.persona.ontology-curator`                           | `serves`        | outbound  |
 
 ### Configuration Settings {#configuration-settings}
 
@@ -830,13 +863,14 @@ Paste-text tuning bench with an example library and recognition preview; applies
 
 #### Relationships
 
-| Type        | Related Element                                                     | Predicate  | Direction |
-| ----------- | ------------------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `application.applicationservice.schema-recognition-preview-service` | `realizes` | inbound   |
-| inter-layer | `ux.view.extraction-review-view`                                    | `realizes` | inbound   |
-| intra-layer | `product.softwarecapability.pipeline-configuration-and-selection`   | `realizes` | outbound  |
-| intra-layer | `product.softwarecapability.source-extraction`                      | `realizes` | outbound  |
-| intra-layer | `product.persona.ontology-curator`                                  | `serves`   | outbound  |
+| Type        | Related Element                                                     | Predicate       | Direction |
+| ----------- | ------------------------------------------------------------------- | --------------- | --------- |
+| inter-layer | `application.applicationservice.schema-recognition-preview-service` | `realizes`      | inbound   |
+| inter-layer | `ux.view.extraction-review-view`                                    | `realizes`      | inbound   |
+| intra-layer | `product.softwarecapability.pipeline-configuration-and-selection`   | `realizes`      | outbound  |
+| intra-layer | `product.softwarecapability.source-extraction`                      | `realizes`      | outbound  |
+| intra-layer | `product.milestone.extraction-review-and-tuning`                    | `scheduled-for` | outbound  |
+| intra-layer | `product.persona.ontology-curator`                                  | `serves`        | outbound  |
 
 ### Gold Mode {#gold-mode}
 
@@ -855,17 +889,18 @@ Paste-text tuning bench with an example library and recognition preview; applies
 
 #### Relationships
 
-| Type        | Related Element                                                      | Predicate   | Direction |
-| ----------- | -------------------------------------------------------------------- | ----------- | --------- |
-| inter-layer | `api.operation.export-gold`                                          | `exposes`   | inbound   |
-| inter-layer | `api.operation.list-gold`                                            | `exposes`   | inbound   |
-| inter-layer | `motivation.requirement.proposals-record-their-pipeline-and-version` | `satisfies` | outbound  |
-| inter-layer | `ux.view.benchmark-gold-view`                                        | `realizes`  | inbound   |
-| inter-layer | `ux.view.proposal-detail-view`                                       | `realizes`  | inbound   |
-| intra-layer | `product.softwarecapability.extraction-benchmarking`                 | `realizes`  | outbound  |
-| intra-layer | `product.persona.ontology-curator`                                   | `serves`    | outbound  |
-| intra-layer | `product.workflowstep.open-the-gold-check`                           | `uses`      | inbound   |
-| intra-layer | `product.workflowstep.write-the-gold-back`                           | `uses`      | inbound   |
+| Type        | Related Element                                                      | Predicate       | Direction |
+| ----------- | -------------------------------------------------------------------- | --------------- | --------- |
+| inter-layer | `api.operation.export-gold`                                          | `exposes`       | inbound   |
+| inter-layer | `api.operation.list-gold`                                            | `exposes`       | inbound   |
+| inter-layer | `motivation.requirement.proposals-record-their-pipeline-and-version` | `satisfies`     | outbound  |
+| inter-layer | `ux.view.benchmark-gold-view`                                        | `realizes`      | inbound   |
+| inter-layer | `ux.view.proposal-detail-view`                                       | `realizes`      | inbound   |
+| intra-layer | `product.softwarecapability.extraction-benchmarking`                 | `realizes`      | outbound  |
+| intra-layer | `product.milestone.review-workflow`                                  | `scheduled-for` | outbound  |
+| intra-layer | `product.persona.ontology-curator`                                   | `serves`        | outbound  |
+| intra-layer | `product.workflowstep.open-the-gold-check`                           | `uses`          | inbound   |
+| intra-layer | `product.workflowstep.write-the-gold-back`                           | `uses`          | inbound   |
 
 ### Graph View {#graph-view}
 
@@ -949,11 +984,12 @@ A Tauri desktop build of Context Studio that starts the local server from a bund
 
 #### Relationships
 
-| Type        | Related Element                                              | Predicate   | Direction |
-| ----------- | ------------------------------------------------------------ | ----------- | --------- |
-| inter-layer | `motivation.requirement.desktop-app-bundles-its-own-runtime` | `satisfies` | outbound  |
-| intra-layer | `product.softwarecapability.desktop-application-packaging`   | `realizes`  | outbound  |
-| intra-layer | `product.persona.ontology-curator`                           | `serves`    | outbound  |
+| Type        | Related Element                                              | Predicate       | Direction |
+| ----------- | ------------------------------------------------------------ | --------------- | --------- |
+| inter-layer | `motivation.requirement.desktop-app-bundles-its-own-runtime` | `satisfies`     | outbound  |
+| intra-layer | `product.softwarecapability.desktop-application-packaging`   | `realizes`      | outbound  |
+| intra-layer | `product.milestone.desktop-app-for-mac-os`                   | `scheduled-for` | outbound  |
+| intra-layer | `product.persona.ontology-curator`                           | `serves`        | outbound  |
 
 ### Mapping Pages {#mapping-pages}
 
@@ -972,16 +1008,17 @@ A read-only page for a mapping between taxonomies (rules by kind, in order, as s
 
 #### Relationships
 
-| Type        | Related Element                                        | Predicate  | Direction |
-| ----------- | ------------------------------------------------------ | ---------- | --------- |
-| inter-layer | `api.operation.list-mapping-uses`                      | `exposes`  | inbound   |
-| inter-layer | `testing.testcoveragetarget.mapping-pages`             | `covers`   | inbound   |
-| inter-layer | `ux.view.class-detail-view`                            | `realizes` | inbound   |
-| inter-layer | `ux.view.mapping-detail-view`                          | `realizes` | inbound   |
-| inter-layer | `ux.view.property-drawer`                              | `realizes` | inbound   |
-| inter-layer | `ux.view.taxonomy-detail-view`                         | `realizes` | inbound   |
-| intra-layer | `product.softwarecapability.proposal-review-and-apply` | `realizes` | outbound  |
-| intra-layer | `product.persona.ontology-curator`                     | `serves`   | outbound  |
+| Type        | Related Element                                        | Predicate       | Direction |
+| ----------- | ------------------------------------------------------ | --------------- | --------- |
+| inter-layer | `api.operation.list-mapping-uses`                      | `exposes`       | inbound   |
+| inter-layer | `testing.testcoveragetarget.mapping-pages`             | `covers`        | inbound   |
+| inter-layer | `ux.view.class-detail-view`                            | `realizes`      | inbound   |
+| inter-layer | `ux.view.mapping-detail-view`                          | `realizes`      | inbound   |
+| inter-layer | `ux.view.property-drawer`                              | `realizes`      | inbound   |
+| inter-layer | `ux.view.taxonomy-detail-view`                         | `realizes`      | inbound   |
+| intra-layer | `product.softwarecapability.proposal-review-and-apply` | `realizes`      | outbound  |
+| intra-layer | `product.milestone.ontology-mappings`                  | `scheduled-for` | outbound  |
+| intra-layer | `product.persona.ontology-curator`                     | `serves`        | outbound  |
 
 ### MCP Integration Settings {#mcp-integration-settings}
 
@@ -1160,27 +1197,28 @@ Proposal list with the needs-decision banner, status filters (reversed included)
 
 #### Relationships
 
-| Type        | Related Element                                                                     | Predicate    | Direction |
-| ----------- | ----------------------------------------------------------------------------------- | ------------ | --------- |
-| inter-layer | `api.operation.add-proposal-operations`                                             | `exposes`    | inbound   |
-| inter-layer | `api.operation.get-source-text`                                                     | `exposes`    | inbound   |
-| inter-layer | `motivation.value.reviewer-time-goes-to-judgment-calls`                             | `delivers`   | outbound  |
-| inter-layer | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale` | `satisfies`  | outbound  |
-| inter-layer | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks`        | `satisfies`  | outbound  |
-| inter-layer | `motivation.requirement.focus-by-folding-panes-to-rails`                            | `satisfies`  | outbound  |
-| inter-layer | `motivation.requirement.reason-codes-for-every-reject`                              | `satisfies`  | outbound  |
-| inter-layer | `motivation.requirement.wide-side-by-side-diff`                                     | `satisfies`  | outbound  |
-| inter-layer | `testing.testcoveragetarget.one-review-page`                                        | `covers`     | inbound   |
-| inter-layer | `ux.view.proposal-detail-view`                                                      | `realizes`   | inbound   |
-| inter-layer | `ux.view.wide-diff-overlay`                                                         | `realizes`   | inbound   |
-| intra-layer | `product.softwarecapability.proposal-review-and-apply`                              | `realizes`   | outbound  |
-| intra-layer | `product.persona.ontology-curator`                                                  | `serves`     | outbound  |
-| intra-layer | `product.feature.reversal-proposals`                                                | `depends-on` | inbound   |
-| intra-layer | `product.workflowstep.clear-mechanical-operations-by-threshold`                     | `uses`       | inbound   |
-| intra-layer | `product.workflowstep.judge-the-gold-candidates`                                    | `uses`       | inbound   |
-| intra-layer | `product.workflowstep.judge-the-remaining-operations`                               | `uses`       | inbound   |
-| intra-layer | `product.workflowstep.review-the-client-plan`                                       | `uses`       | inbound   |
-| intra-layer | `product.workflowstep.review-the-extraction-proposal`                               | `uses`       | inbound   |
+| Type        | Related Element                                                                     | Predicate       | Direction |
+| ----------- | ----------------------------------------------------------------------------------- | --------------- | --------- |
+| inter-layer | `api.operation.add-proposal-operations`                                             | `exposes`       | inbound   |
+| inter-layer | `api.operation.get-source-text`                                                     | `exposes`       | inbound   |
+| inter-layer | `motivation.value.reviewer-time-goes-to-judgment-calls`                             | `delivers`      | outbound  |
+| inter-layer | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale` | `satisfies`     | outbound  |
+| inter-layer | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks`        | `satisfies`     | outbound  |
+| inter-layer | `motivation.requirement.focus-by-folding-panes-to-rails`                            | `satisfies`     | outbound  |
+| inter-layer | `motivation.requirement.reason-codes-for-every-reject`                              | `satisfies`     | outbound  |
+| inter-layer | `motivation.requirement.wide-side-by-side-diff`                                     | `satisfies`     | outbound  |
+| inter-layer | `testing.testcoveragetarget.one-review-page`                                        | `covers`        | inbound   |
+| inter-layer | `ux.view.proposal-detail-view`                                                      | `realizes`      | inbound   |
+| inter-layer | `ux.view.wide-diff-overlay`                                                         | `realizes`      | inbound   |
+| intra-layer | `product.softwarecapability.proposal-review-and-apply`                              | `realizes`      | outbound  |
+| intra-layer | `product.milestone.review-workflow`                                                 | `scheduled-for` | outbound  |
+| intra-layer | `product.persona.ontology-curator`                                                  | `serves`        | outbound  |
+| intra-layer | `product.feature.reversal-proposals`                                                | `depends-on`    | inbound   |
+| intra-layer | `product.workflowstep.clear-mechanical-operations-by-threshold`                     | `uses`          | inbound   |
+| intra-layer | `product.workflowstep.judge-the-gold-candidates`                                    | `uses`          | inbound   |
+| intra-layer | `product.workflowstep.judge-the-remaining-operations`                               | `uses`          | inbound   |
+| intra-layer | `product.workflowstep.review-the-client-plan`                                       | `uses`          | inbound   |
+| intra-layer | `product.workflowstep.review-the-extraction-proposal`                               | `uses`          | inbound   |
 
 ### Reference Sources and Grounding Workflows {#reference-sources-and-grounding-workflows}
 
@@ -1234,22 +1272,23 @@ Undo a landed proposal by proposing its reversal: a new proposal built from the 
 
 #### Relationships
 
-| Type        | Related Element                                                             | Predicate    | Direction |
-| ----------- | --------------------------------------------------------------------------- | ------------ | --------- |
-| inter-layer | `api.operation.propose-reversal`                                            | `exposes`    | inbound   |
-| inter-layer | `application.applicationservice.proposal-service`                           | `realizes`   | inbound   |
-| inter-layer | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal` | `satisfies`  | outbound  |
-| inter-layer | `motivation.requirement.reversal-is-decided-like-any-proposal`              | `satisfies`  | outbound  |
-| inter-layer | `motivation.requirement.reversal-restores-deleted-entities-with-their-ids`  | `satisfies`  | outbound  |
-| inter-layer | `motivation.requirement.reversed-proposal-status`                           | `satisfies`  | outbound  |
-| inter-layer | `testing.testcoveragetarget.proposal-reversal`                              | `covers`     | inbound   |
-| inter-layer | `ux.view.proposal-detail-view`                                              | `realizes`   | inbound   |
-| inter-layer | `ux.view.propose-reversal-dialog`                                           | `realizes`   | inbound   |
-| intra-layer | `product.feature.proposal-review-page`                                      | `depends-on` | outbound  |
-| intra-layer | `product.softwarecapability.proposal-review-and-apply`                      | `realizes`   | outbound  |
-| intra-layer | `product.persona.client-maintainer`                                         | `serves`     | outbound  |
-| intra-layer | `product.persona.ontology-curator`                                          | `serves`     | outbound  |
-| intra-layer | `product.workflowstep.revert-an-applied-proposal`                           | `uses`       | inbound   |
+| Type        | Related Element                                                             | Predicate       | Direction |
+| ----------- | --------------------------------------------------------------------------- | --------------- | --------- |
+| inter-layer | `api.operation.propose-reversal`                                            | `exposes`       | inbound   |
+| inter-layer | `application.applicationservice.proposal-service`                           | `realizes`      | inbound   |
+| inter-layer | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal` | `satisfies`     | outbound  |
+| inter-layer | `motivation.requirement.reversal-is-decided-like-any-proposal`              | `satisfies`     | outbound  |
+| inter-layer | `motivation.requirement.reversal-restores-deleted-entities-with-their-ids`  | `satisfies`     | outbound  |
+| inter-layer | `motivation.requirement.reversed-proposal-status`                           | `satisfies`     | outbound  |
+| inter-layer | `testing.testcoveragetarget.proposal-reversal`                              | `covers`        | inbound   |
+| inter-layer | `ux.view.proposal-detail-view`                                              | `realizes`      | inbound   |
+| inter-layer | `ux.view.propose-reversal-dialog`                                           | `realizes`      | inbound   |
+| intra-layer | `product.feature.proposal-review-page`                                      | `depends-on`    | outbound  |
+| intra-layer | `product.softwarecapability.proposal-review-and-apply`                      | `realizes`      | outbound  |
+| intra-layer | `product.milestone.proposal-api-for-clients`                                | `scheduled-for` | outbound  |
+| intra-layer | `product.persona.client-maintainer`                                         | `serves`        | outbound  |
+| intra-layer | `product.persona.ontology-curator`                                          | `serves`        | outbound  |
+| intra-layer | `product.workflowstep.revert-an-applied-proposal`                           | `uses`          | inbound   |
 
 ### Runs Page {#runs-page}
 
@@ -1427,22 +1466,23 @@ Add a file, page or text as a source, pick a dataset and configuration, and foll
 
 #### Relationships
 
-| Type        | Related Element                                            | Predicate   | Direction |
-| ----------- | ---------------------------------------------------------- | ----------- | --------- |
-| inter-layer | `api.operation.add-source`                                 | `exposes`   | inbound   |
-| inter-layer | `api.operation.extract-source`                             | `exposes`   | inbound   |
-| inter-layer | `api.operation.get-source`                                 | `exposes`   | inbound   |
-| inter-layer | `api.operation.get-source-text`                            | `exposes`   | inbound   |
-| inter-layer | `api.operation.list-sources`                               | `exposes`   | inbound   |
-| inter-layer | `api.operation.remove-source`                              | `exposes`   | inbound   |
-| inter-layer | `application.applicationservice.source-service`            | `realizes`  | inbound   |
-| inter-layer | `motivation.requirement.individuals-belong-to-one-dataset` | `satisfies` | outbound  |
-| inter-layer | `ux.view.extract-source-view`                              | `realizes`  | inbound   |
-| inter-layer | `ux.view.sources-view`                                     | `realizes`  | inbound   |
-| intra-layer | `product.softwarecapability.source-extraction`             | `realizes`  | outbound  |
-| intra-layer | `product.persona.ontology-curator`                         | `serves`    | outbound  |
-| intra-layer | `product.workflowstep.add-a-source`                        | `uses`      | inbound   |
-| intra-layer | `product.workflowstep.extract-into-a-dataset`              | `uses`      | inbound   |
+| Type        | Related Element                                                | Predicate       | Direction |
+| ----------- | -------------------------------------------------------------- | --------------- | --------- |
+| inter-layer | `api.operation.add-source`                                     | `exposes`       | inbound   |
+| inter-layer | `api.operation.extract-source`                                 | `exposes`       | inbound   |
+| inter-layer | `api.operation.get-source`                                     | `exposes`       | inbound   |
+| inter-layer | `api.operation.get-source-text`                                | `exposes`       | inbound   |
+| inter-layer | `api.operation.list-sources`                                   | `exposes`       | inbound   |
+| inter-layer | `api.operation.remove-source`                                  | `exposes`       | inbound   |
+| inter-layer | `application.applicationservice.source-service`                | `realizes`      | inbound   |
+| inter-layer | `motivation.requirement.individuals-belong-to-one-dataset`     | `satisfies`     | outbound  |
+| inter-layer | `ux.view.extract-source-view`                                  | `realizes`      | inbound   |
+| inter-layer | `ux.view.sources-view`                                         | `realizes`      | inbound   |
+| intra-layer | `product.softwarecapability.source-extraction`                 | `realizes`      | outbound  |
+| intra-layer | `product.milestone.extraction-you-can-trust-on-real-documents` | `scheduled-for` | outbound  |
+| intra-layer | `product.persona.ontology-curator`                             | `serves`        | outbound  |
+| intra-layer | `product.workflowstep.add-a-source`                            | `uses`          | inbound   |
+| intra-layer | `product.workflowstep.extract-into-a-dataset`                  | `uses`          | inbound   |
 
 ### System Health and Background Tasks {#system-health-and-background-tasks}
 
@@ -1476,6 +1516,795 @@ Health of the database, embedding, NLP and LLM services, usage trends and backgr
 | inter-layer | `ux.view.dashboard-view`                              | `realizes` | inbound   |
 | intra-layer | `product.softwarecapability.workspace-administration` | `realizes` | outbound  |
 | intra-layer | `product.persona.ontology-curator`                    | `serves`   | outbound  |
+
+### Advocates review proposals {#advocates-review-proposals}
+
+**ID**: `product.milestone.advocates-review-proposals`
+
+**Type**: `milestone`
+
+Reusable advocate personas, assigned to taxonomies as panels, give opinions on a change proposal's operations when a person or an agent asks; people still decide.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | Reusable advocate personas, assigned to taxonomies as panels, give opinions on a change proposal's operations when a person or an agent asks; people still decide. Parent issue #1776, GitHub milestone 19.
+
+- \[ \] Advocates are defined and assigned to taxonomy panels, with five starter advocates (#1777, #1783, #1786)
+- \[ \] A person or an MCP agent can ask a panel about a proposal and read its opinions per operation, stale ones marked (#1778-#1781, #1784)
+- \[ \] Advocates look up the taxonomy themselves (#1782)
+- \[ \] Whether opinions help review is measured (#1785) |
+| status        | active                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+
+#### Relationships
+
+| Type        | Related Element                                                | Predicate  | Direction |
+| ----------- | -------------------------------------------------------------- | ---------- | --------- |
+| intra-layer | `product.milestone.extraction-you-can-trust-on-real-documents` | `precedes` | outbound  |
+| intra-layer | `product.milestone.notarized-public-release`                   | `precedes` | outbound  |
+
+### Agents work smoothly in Context Studio {#agents-work-smoothly-in-context-studio}
+
+**ID**: `product.milestone.agents-work-smoothly-in-context-studio`
+
+**Type**: `milestone`
+
+The fixes dogfooding turned up for agents building and using Context Studio: worktree setup shares one venv and checks disk, the review-page E2E tests run without huggingface.co, proposals show their short id, and the SQLAlchemy models are typed.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | The fixes dogfooding turned up for agents building and using Context Studio: worktree setup shares one venv and checks disk, the review-page E2E tests run without huggingface.co, proposals show their short id, and the SQLAlchemy models are typed. GitHub milestone 21.
+
+Reached 2026-12-01.
+
+- \[x\] dev.sh --worktree --setup shares one venv across worktrees and checks free disk first (#1814)
+- \[x\] The review-page E2E tests run where huggingface.co is unreachable (#1808)
+- \[x\] The proposal list and header show a copyable short id that search and the route accept (#1800)
+- \[x\] The SQLAlchemy models use Mapped\[\] and the 1.4 stubs are gone (#1812) |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+
+#### Relationships
+
+| Type        | Related Element                                                     | Predicate  | Direction |
+| ----------- | ------------------------------------------------------------------- | ---------- | --------- |
+| intra-layer | `product.milestone.context-studios-own-tests-and-tooling-run-clean` | `precedes` | outbound  |
+
+### Chat with schema and data {#chat-with-schema-and-data}
+
+**ID**: `product.milestone.chat-with-schema-and-data`
+
+**Type**: `milestone`
+
+App-wide chat over the schema and data with tool calling and a user-configurable model.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                 |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | App-wide chat over the schema and data with tool calling and a user-configurable model. GitHub milestone 5.
+
+Reached 2026-10-25.
+
+- \[x\] App-wide chat with tool calling over schema and data
+- \[x\] The chat model is configurable |
+| status        | completed                                                                                                                                                                                                                             |
+
+#### Relationships
+
+| Type        | Related Element              | Predicate       | Direction |
+| ----------- | ---------------------------- | --------------- | --------- |
+| intra-layer | `product.feature.chat-panel` | `scheduled-for` | inbound   |
+
+### Clean developer tooling {#clean-developer-tooling}
+
+**ID**: `product.milestone.clean-developer-tooling`
+
+**Type**: `milestone`
+
+The dev tooling stops costing agents time: no tracked DR state file, worktree scripts that leave tests runnable, formatters pinned and enforced, an index-clean migration history, and mypy clean at 3.14.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | The dev tooling stops costing agents time: no tracked DR state file, worktree scripts that leave tests runnable, formatters pinned and enforced, an index-clean migration history, and mypy clean at 3.14. GitHub milestone 16.
+
+Reached 2026-12-01.
+
+- \[x\] documentation-robotics/changesets/.active is no longer tracked (#1705)
+- \[x\] dev.sh --worktree --stop keeps the venv and node_modules links (#1706)
+- \[x\] The loopback test fixture is fixed and documented (#1707)
+- \[x\] ORM models and Alembic history agree on indexes (#1712)
+- \[x\] black pinned and enforced, with a one-time clean-up (#1729)
+- \[x\] prettier and the selector registry agree (#1730)
+- \[x\] mypy at 3.14 reports no errors, and CI runs it (#1761) |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+
+### Client round trip {#client-round-trip}
+
+**ID**: `product.milestone.client-round-trip`
+
+**Type**: `milestone`
+
+The DR and House round trip is complete and drift-free: first-class predicates and relationship structure carried in bundle v1, named datasets that share one schema, operational definitions and operation notes, and client-started pipelines.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | The DR and House round trip is complete and drift-free: first-class predicates and relationship structure carried in bundle v1, named datasets that share one schema, operational definitions and operation notes, and client-started pipelines. GitHub milestone 13.
+
+Reached 2026-11-11.
+
+- \[x\] Predicates and relationship structure round-trip in bundle v1
+- \[x\] Named datasets share one schema
+- \[x\] Class operational definitions and operation notes round-trip to DR
+- \[x\] Definition enrichment, notes to claims and triage run only when a client starts them over MCP
+- \[x\] DR and House landed their side |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+
+#### Relationships
+
+| Type        | Related Element                                                | Predicate  | Direction |
+| ----------- | -------------------------------------------------------------- | ---------- | --------- |
+| intra-layer | `product.milestone.extraction-you-can-trust-on-real-documents` | `precedes` | outbound  |
+
+### Context Studio holds nothing DR-specific {#context-studio-holds-nothing-dr-specific}
+
+**ID**: `product.milestone.context-studio-holds-nothing-dr-specific`
+
+**Type**: `milestone`
+
+Context Studio offers only standard, stable interfaces and data models for exchange (its bundle, SSSOM and the like), and Documentation Robotics owns every translation to and from its spec and models.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | Context Studio offers only standard, stable interfaces and data models for exchange (its bundle, SSSOM and the like), and Documentation Robotics owns every translation to and from its spec and models. Waits on the decision of what moves to DR and which standard interfaces replace it. GitHub milestone 25.
+
+- \[ \] Every DR-specific script, schema, migration, test and UI surface in Context Studio is listed with the standard interface that replaces it
+- \[ \] The translation work that leaves is tasks and issues in the Documentation Robotics project
+- \[ \] Context Studio exchanges with DR only through standard formats
+- \[ \] No DR-specific code is left in Context Studio's server, scripts or UI |
+| status        | active                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+
+#### Relationships
+
+| Type        | Related Element                              | Predicate  | Direction |
+| ----------- | -------------------------------------------- | ---------- | --------- |
+| intra-layer | `product.milestone.notarized-public-release` | `precedes` | outbound  |
+
+### Context Studio's own tests and tooling run clean {#context-studio-s-own-tests-and-tooling-run-clean}
+
+**ID**: `product.milestone.context-studios-own-tests-and-tooling-run-clean`
+
+**Type**: `milestone`
+
+The full test suites pass on Linux and offline, migrations hold up on real databases, and the dev tooling says what it enforces, so agents and people working on Context Studio aren't tripped by its own tooling.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | The full test suites pass on Linux and offline, migrations hold up on real databases, and the dev tooling says what it enforces, so agents and people working on Context Studio aren't tripped by its own tooling. GitHub milestone 24.
+
+- \[ \] pytest, Vitest and E2E pass on Linux without reaching huggingface.co (#1822, #1823, #1824)
+- \[ \] A server run from source on a database behind the code says so and how to migrate, and migrations are idempotent (#1887, #1863)
+- \[ \] CLAUDE.md names the formatter CI enforces and the dev requirements don't fight it (#1850)
+- \[ \] import_bundle.py --dry-run validates a bundle for a new taxonomy (#1844) |
+| status        | active                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+
+#### Relationships
+
+| Type        | Related Element                                            | Predicate  | Direction |
+| ----------- | ---------------------------------------------------------- | ---------- | --------- |
+| intra-layer | `product.milestone.agents-work-smoothly-in-context-studio` | `precedes` | inbound   |
+| intra-layer | `product.milestone.notarized-public-release`               | `precedes` | outbound  |
+
+### Decision model groundwork {#decision-model-groundwork}
+
+**ID**: `product.milestone.decision-model-groundwork`
+
+**Type**: `milestone`
+
+The groundwork for refinement: a DecisionModel port with Clef as one configured instance, decisions saved as gold, evidence packs and background runs.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | The groundwork for refinement: a DecisionModel port with Clef as one configured instance, decisions saved as gold, evidence packs and background runs. GitHub milestone 10.
+
+Reached 2026-11-06.
+
+- \[x\] Earlier leftovers and bugs fixed
+- \[x\] A DecisionModel port exists, with Clef as one configured instance
+- \[x\] Reviewer decisions are saved as gold
+- \[x\] Evidence packs and background runs work |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                                         |
+
+#### Relationships
+
+| Type        | Related Element                          | Predicate  | Direction |
+| ----------- | ---------------------------------------- | ---------- | --------- |
+| intra-layer | `product.milestone.refinement-pipelines` | `precedes` | outbound  |
+
+### Design system and visualization {#design-system-and-visualization}
+
+**ID**: `product.milestone.design-system-and-visualization`
+
+**Type**: `milestone`
+
+Set aside.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| documentation | Set aside. The graph views and design system brought up to date: searchable selectors, labelled data and schema graphs linked to entity pages, Heimdall's latest graph components (including its layered-graph framework in place of the custom layout), and light-canvas fixes. GitHub milestone 7.
+
+- \[ \] Searchable Layers and Classes selectors in the graph view (#1318)
+- \[ \] A labelled data graph and an ontology (schema) graph view (#1319)
+- \[ \] Graph nodes link to their entity pages (#1320)
+- \[ \] The visualizations use Heimdall's latest graph components, including LayeredGraphExplorer (#1448)
+- \[ \] Dark- and light-canvas colour bugs fixed (#1321, #1545) |
+| status        | proposed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+
+### Desktop app for macOS {#desktop-app-for-macos}
+
+**ID**: `product.milestone.desktop-app-for-mac-os`
+
+**Type**: `milestone`
+
+Context Studio packaged as a Tauri desktop app for macOS on Apple Silicon, as scoped on #1671: a bundled Python 3.14 runtime and model, the back end serving the UI on loopback, no updater.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | Context Studio packaged as a Tauri desktop app for macOS on Apple Silicon, as scoped on #1671: a bundled Python 3.14 runtime and model, the back end serving the UI on loopback, no updater. GitHub milestone 15.
+
+Reached 2026-12-02.
+
+- \[x\] A first run with no LLM key reaches Settings (#1717)
+- \[x\] The server starts from app-data paths, binds its own loopback sockets on port 8765 with fallback, and serves the built UI (#1718-#1720, #1692, #1509)
+- \[x\] The desktop shell supervises the server, with a splash, an error page and a single instance (#1723)
+- \[x\] Within the size and start-up budget (#1721, #1722, #1724)
+- \[x\] Build and run docs written (#1726) |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+
+#### Relationships
+
+| Type        | Related Element                              | Predicate       | Direction |
+| ----------- | -------------------------------------------- | --------------- | --------- |
+| intra-layer | `product.feature.installable-desktop-app`    | `scheduled-for` | inbound   |
+| intra-layer | `product.milestone.notarized-public-release` | `precedes`      | outbound  |
+
+### DR catalog gaps proposed {#dr-catalog-gaps-proposed}
+
+**ID**: `product.milestone.dr-catalog-gaps-proposed`
+
+**Type**: `milestone`
+
+Dropped 2026-12-01: these are DR spec gaps, so Documentation Robotics tracks them (documentation_robotics#1545-#1550).
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | Dropped 2026-12-01: these are DR spec gaps, so Documentation Robotics tracks them (documentation_robotics#1545-#1550). GitHub milestone 18 closed.
+
+- \[ \] Gaps from an Electron desktop app proposed (#1654)
+- \[ \] UX triggers, network types and non-HTTP API gaps proposed (#1670)
+- \[ \] Gaps from planning a cloud service proposed (#1731)
+- \[ \] Gaps from modelling toland-cad proposed (#1742)
+- \[ \] Gaps the viewer's C4 diagrams expose proposed (#1764)
+- \[ \] The proposals reviewed in Context Studio |
+| status        | cancelled                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+
+### DR proof of concept {#dr-proof-of-concept}
+
+**ID**: `product.milestone.dr-proof-of-concept`
+
+**Type**: `milestone`
+
+A proof of concept on the Documentation Robotics model: the DR model of Context Studio loaded as instance data, visualized by layer, and run through the extraction review flow.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                    |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | A proof of concept on the Documentation Robotics model: the DR model of Context Studio loaded as instance data, visualized by layer, and run through the extraction review flow. GitHub milestone 2 (PR #1282).
+
+Reached 2026-10-24.
+
+- \[x\] DR model importer (#1279)
+- \[x\] Layered visualization (#1280)
+- \[x\] Extraction review UX (#1230-#1232)
+- \[x\] Demo end to end (#1233) |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                |
+
+### Extraction benchmark {#extraction-benchmark}
+
+**ID**: `product.milestone.extraction-benchmark`
+
+**Type**: `milestone`
+
+Gold DR extractions of three real documents (GitLab architecture, Edit check, Wikimedia Enterprise) as fixtures and workspace datasets, with the refinement loop retargeted at them (PR #1587, follow-ups #1590-#1592).
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| documentation | Gold DR extractions of three real documents (GitLab architecture, Edit check, Wikimedia Enterprise) as fixtures and workspace datasets, with the refinement loop retargeted at them (PR #1587, follow-ups #1590-#1592).
+
+Reached 2026-11-13.
+
+- \[x\] Gold extractions of three real documents, split into dev and holdout
+- \[x\] Benchmark datasets in the workspace (bench-\*)
+- \[x\] The refinement loop scores against the benchmark |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+
+### Extraction review and tuning {#extraction-review-and-tuning}
+
+**ID**: `product.milestone.extraction-review-and-tuning`
+
+**Type**: `milestone`
+
+The extraction review became a tool for testing and tuning the pipelines: example paragraphs, visible stage prompts, and corrections captured.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | The extraction review became a tool for testing and tuning the pipelines: example paragraphs, visible stage prompts, and corrections captured. GitHub milestone 6.
+
+Reached 2026-11-09.
+
+- \[x\] An example library of paragraphs (#1499)
+- \[x\] Visible stage prompts (#1490)
+- \[x\] No scheme picker; review fixes (#1314, #1445-#1447) |
+| status        | completed                                                                                                                                                                                                                                                                                                                                   |
+
+#### Relationships
+
+| Type        | Related Element                           | Predicate       | Direction |
+| ----------- | ----------------------------------------- | --------------- | --------- |
+| intra-layer | `product.feature.extraction-review-bench` | `scheduled-for` | inbound   |
+
+### Extraction review UX {#extraction-review-ux}
+
+**ID**: `product.milestone.extraction-review-ux`
+
+**Type**: `milestone`
+
+A user pastes a paragraph, runs it through the schema and individual extraction pipelines, and reviews items, relationships, mapped nodes, dedup hits and source spans before accepting.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                          |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | A user pastes a paragraph, runs it through the schema and individual extraction pipelines, and reviews items, relationships, mapped nodes, dedup hits and source spans before accepting. GitHub milestone 1.
+
+Reached 2026-10-23.
+
+- \[x\] Paste text and run both pipelines
+- \[x\] Review extracted items with source spans before accepting |
+| status        | completed                                                                                                                                                                                                                                                                                                                                      |
+
+### Extraction you can trust on real documents {#extraction-you-can-trust-on-real-documents}
+
+**ID**: `product.milestone.extraction-you-can-trust-on-real-documents`
+
+**Type**: `milestone`
+
+Extraction runs on real sources from the UI and over MCP into named datasets, its pipeline is finished, and how well it extracts and how much review saves are measured on human-checked gold.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | Extraction runs on real sources from the UI and over MCP into named datasets, its pipeline is finished, and how well it extracts and how much review saves are measured on human-checked gold. GitHub milestone 12.
+
+- \[x\] Extraction runs on files, uploads and web pages from the UI, into a proposal with provenance (#1450)
+- \[x\] Extraction and round-trip tools work over MCP (#1451)
+- \[x\] Named datasets share one schema (#1452)
+- \[ \] Litmus tests and examples on schema and data are answered by a decision model (#1333)
+- \[x\] edit_check gold checked by a person
+- \[ \] gitlab_architecture gold checked
+- \[ \] The holdout gold and the spurious items checked
+- \[ \] Ten or more documents with human-confirmed gold and a real holdout
+- \[ \] single_call confirmed on human-checked gold, with its noise measured over three takes
+- \[ \] Review value per pipeline and version, with a from-scratch baseline (#1616) |
+| status        | active                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+
+#### Relationships
+
+| Type        | Related Element                                 | Predicate       | Direction |
+| ----------- | ----------------------------------------------- | --------------- | --------- |
+| intra-layer | `product.feature.sources-page-and-extract-flow` | `scheduled-for` | inbound   |
+| intra-layer | `product.milestone.advocates-review-proposals`  | `precedes`      | inbound   |
+| intra-layer | `product.milestone.client-round-trip`           | `precedes`      | inbound   |
+| intra-layer | `product.milestone.notarized-public-release`    | `precedes`      | outbound  |
+
+### Honest CI gates {#honest-ci-gates}
+
+**ID**: `product.milestone.honest-ci-gates`
+
+**Type**: `milestone`
+
+The checks catch what they claim to: a real OpenAPI freshness check, gates that fail when they should, and Python 3.14 everywhere.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                            |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| documentation | The checks catch what they claim to: a real OpenAPI freshness check, gates that fail when they should, and Python 3.14 everywhere.
+
+Reached 2026-11-24.
+
+- \[x\] The pre-commit hook runs lint-staged with --no-stash (#1684)
+- \[x\] The OpenAPI check is real (#1647) and gates #1649 and #1650 are honest
+- \[x\] Python 3.14 in the venv, mypy, CI and the bundled runtime (#1648, PR #1701) |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                        |
+
+### Human-checked benchmark gold {#human-checked-benchmark-gold}
+
+**ID**: `product.milestone.human-checked-benchmark-gold`
+
+**Type**: `milestone`
+
+Dropped 2026-12-01: merged into "Extraction you can trust on real documents", which carries its criteria.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | Dropped 2026-12-01: merged into "Extraction you can trust on real documents", which carries its criteria.
+
+- \[x\] edit_check gold checked by a person
+- \[ \] gitlab_architecture gold checked
+- \[ \] The holdout gold and the spurious items checked
+- \[ \] Ten or more documents with human-confirmed gold and a real holdout
+- \[ \] single_call confirmed on human-checked gold, with its noise measured over three takes |
+| status        | cancelled                                                                                                                                                                                                                                                                                                                                                                                                                        |
+
+### Mapping fixes are guided, not just blocked {#mapping-fixes-are-guided-not-just-blocked}
+
+**ID**: `product.milestone.mapping-fixes-are-guided-not-just-blocked`
+
+**Type**: `milestone`
+
+When a change would orphan a mapping rule, Context Studio offers the fix (suggested rule edits, a linked proposal on the owning taxonomy, early warnings) instead of only refusing it.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | When a change would orphan a mapping rule, Context Studio offers the fix (suggested rule edits, a linked proposal on the owning taxonomy, early warnings) instead of only refusing it. GitHub milestone 22.
+
+- \[ \] Each rule a change would orphan comes with suggested fixes, over REST and MCP (#1871, #1867)
+- \[ \] A person can fix own-taxonomy and cross-taxonomy blocks from the review page without hand-writing operations (#1865, #1866, #1869)
+- \[ \] Rules at risk show before a delete is proposed and on the mapping page, which can propose rule changes (#1868, #1870, #1874) |
+| status        | active                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+
+#### Relationships
+
+| Type        | Related Element                              | Predicate  | Direction |
+| ----------- | -------------------------------------------- | ---------- | --------- |
+| intra-layer | `product.milestone.notarized-public-release` | `precedes` | outbound  |
+| intra-layer | `product.milestone.ontology-mappings`        | `precedes` | inbound   |
+
+### Navigation and entity pages {#navigation-and-entity-pages}
+
+**ID**: `product.milestone.navigation-and-entity-pages`
+
+**Type**: `milestone`
+
+Entity pages for taxonomies, schemes, classes and individuals, and hierarchy-tree navigation through schema and data, with global search, the graph and chat linking into them.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | Entity pages for taxonomies, schemes, classes and individuals, and hierarchy-tree navigation through schema and data, with global search, the graph and chat linking into them. GitHub milestone 4.
+
+Reached 2026-10-25.
+
+- \[x\] Entity pages for taxonomies, schemes, classes and individuals
+- \[x\] Hierarchy-tree navigation through schema and data
+- \[x\] Search, graph and chat link into the entity pages |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                                           |
+
+### Notarized public release {#notarized-public-release}
+
+**ID**: `product.milestone.notarized-public-release`
+
+**Type**: `milestone`
+
+The macOS desktop app signed with a Developer ID and notarized by Apple, so people outside the project can install it, with its payload pinned and slimmed, secrets in the keychain and clear upstream errors.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | The macOS desktop app signed with a Developer ID and notarized by Apple, so people outside the project can install it, with its payload pinned and slimmed, secrets in the keychain and clear upstream errors. Waits on the Apple Developer Program decision. GitHub milestone 23.
+
+- \[ \] The release .app and DMG are signed with a Developer ID and notarized
+- \[ \] A fresh Mac installs from the DMG and launches without a Gatekeeper warning
+- \[ \] The payload's packages are pinned to the versions the tests run (#1858)
+- \[ \] Embeddings run without PyTorch, or the payload size it costs is justified (#1880)
+- \[ \] LLM keys and the MCP token live in the macOS keychain (#1727)
+- \[ \] A reference service that is down gives the user a clear error (#1877) |
+| status        | active                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+
+#### Relationships
+
+| Type        | Related Element                                                     | Predicate  | Direction |
+| ----------- | ------------------------------------------------------------------- | ---------- | --------- |
+| intra-layer | `product.milestone.advocates-review-proposals`                      | `precedes` | inbound   |
+| intra-layer | `product.milestone.context-studio-holds-nothing-dr-specific`        | `precedes` | inbound   |
+| intra-layer | `product.milestone.context-studios-own-tests-and-tooling-run-clean` | `precedes` | inbound   |
+| intra-layer | `product.milestone.desktop-app-for-mac-os`                          | `precedes` | inbound   |
+| intra-layer | `product.milestone.extraction-you-can-trust-on-real-documents`      | `precedes` | inbound   |
+| intra-layer | `product.milestone.mapping-fixes-are-guided-not-just-blocked`       | `precedes` | inbound   |
+
+### Ontology mappings {#ontology-mappings}
+
+**ID**: `product.milestone.ontology-mappings`
+
+**Type**: `milestone`
+
+Context Studio holds mappings between any two taxonomies as reviewable, typed rules (element, identity, containment, fold, relationship, derived), checks them, and imports and exports them in a standard format (custom JSON with SSSOM fields, plus SSSOM).
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | Context Studio holds mappings between any two taxonomies as reviewable, typed rules (element, identity, containment, fold, relationship, derived), checks them, and imports and exports them in a standard format (custom JSON with SSSOM fields, plus SSSOM). Parent issue #1733, GitHub milestone 20.
+
+Reached 2026-12-01.
+
+- \[x\] A mapping and its rules are stored and checked, and a delete that would orphan a rule is caught (#1751, #1753)
+- \[x\] Mapping rules are proposed and reviewed like any other change, over MCP and in the UI (#1752, #1754, #1758)
+- \[x\] Any taxonomy's mapping imports and exports with no hand edit, as JSON and as SSSOM (#1755, #1756, #1757) |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+
+#### Relationships
+
+| Type        | Related Element                                               | Predicate       | Direction |
+| ----------- | ------------------------------------------------------------- | --------------- | --------- |
+| intra-layer | `product.feature.mapping-pages`                               | `scheduled-for` | inbound   |
+| intra-layer | `product.milestone.mapping-fixes-are-guided-not-just-blocked` | `precedes`      | outbound  |
+
+### Plugged into Claude Code {#plugged-into-claude-code}
+
+**ID**: `product.milestone.plugged-into-claude-code`
+
+**Type**: `milestone`
+
+Context Studio is useful to Claude Code before any write path exists: taxonomies carry a vision, the chat's tools are served read-only over MCP, and House's schema and DR 0.10.0 are imported.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | Context Studio is useful to Claude Code before any write path exists: taxonomies carry a vision, the chat's tools are served read-only over MCP, and House's schema and DR 0.10.0 are imported. GitHub milestone 8.
+
+Reached 2026-11-05.
+
+- \[x\] Taxonomies have a vision field and both charters are written
+- \[x\] The chat's read-only tools and the taxonomy summary are served over MCP
+- \[x\] The project bundle loader imports House's schema and starter vocabulary
+- \[x\] DR 0.10.0 is re-imported |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+
+#### Relationships
+
+| Type        | Related Element                            | Predicate  | Direction |
+| ----------- | ------------------------------------------ | ---------- | --------- |
+| intra-layer | `product.milestone.proposals-and-shipping` | `precedes` | outbound  |
+
+### Polish and seat time {#polish-and-seat-time}
+
+**ID**: `product.milestone.polish-and-seat-time`
+
+**Type**: `milestone`
+
+The rough edges in what was built finished, then guided seat time with the app and a friction log, with no new capabilities.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                        |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | The rough edges in what was built finished, then guided seat time with the app and a friction log, with no new capabilities. GitHub milestone 3.
+
+Reached 2026-10-25.
+
+- \[x\] Housekeeping done
+- \[x\] Rough edges in shipped features fixed
+- \[x\] Seat time with a friction log (#1297) |
+| status        | completed                                                                                                                                                                                                                                                                                    |
+
+### Proposal API for clients {#proposal-api-for-clients}
+
+**ID**: `product.milestone.proposal-api-for-clients`
+
+**Type**: `milestone`
+
+DR and House can drive the whole proposal lifecycle over the API and MCP: amend, withdraw and supersede with one proposal-link model, reversal proposals, export flags, and anchored edits of long text fields.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | DR and House can drive the whole proposal lifecycle over the API and MCP: amend, withdraw and supersede with one proposal-link model, reversal proposals, export flags, and anchored edits of long text fields.
+
+Reached 2026-11-25.
+
+- \[x\] Proposal API issues done: #1623, #1626, #1628, #1633, #1634
+- \[x\] Amend, withdraw and supersede, with one proposal-link model (#1624)
+- \[x\] Review back end: #1659, #1666, and reversal proposals (#1667)
+- \[x\] Anchored edits of description and vision (#1630) |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+
+#### Relationships
+
+| Type        | Related Element                      | Predicate       | Direction |
+| ----------- | ------------------------------------ | --------------- | --------- |
+| intra-layer | `product.feature.reversal-proposals` | `scheduled-for` | inbound   |
+
+### Proposals and shipping {#proposals-and-shipping}
+
+**ID**: `product.milestone.proposals-and-shipping`
+
+**Type**: `milestone`
+
+Agents propose and people decide: change proposals with an approval policy, MCP and chat write tools behind a token, a review queue, bundle export and import-as-proposal, and relationship attributes.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| documentation | Agents propose and people decide: change proposals with an approval policy, MCP and chat write tools behind a token, a review queue, bundle export and import-as-proposal, and relationship attributes. GitHub milestone 9.
+
+Reached 2026-11-05.
+
+- \[x\] Change proposals apply and revert as runs, with a per-taxonomy approval policy
+- \[x\] Chat and MCP propose tools work behind a bearer token
+- \[x\] A review queue lists and decides proposals
+- \[x\] Bundle export, and bundle import as a proposal, work for House and DR
+- \[x\] Relationship attributes are first-class for House kits |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+
+#### Relationships
+
+| Type        | Related Element                              | Predicate  | Direction |
+| ----------- | -------------------------------------------- | ---------- | --------- |
+| intra-layer | `product.milestone.plugged-into-claude-code` | `precedes` | inbound   |
+
+### Real-document review fixes {#real-document-review-fixes}
+
+**ID**: `product.milestone.real-document-review-fixes`
+
+**Type**: `milestone`
+
+What reviewing real documents showed: relationships that will fail at apply are flagged, an element naming several things can be split, and PDFs with no headings don't defeat the boilerplate skip.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| documentation | What reviewing real documents showed: relationships that will fail at apply are flagged, an element naming several things can be split, and PDFs with no headings don't defeat the boilerplate skip. GitHub milestone 17.
+
+Reached 2026-12-01.
+
+- \[x\] The review page flags relationships that will fail at apply (#1678)
+- \[x\] The review page splits an element that names several things (#1679)
+- \[x\] The boilerplate skip handles a PDF with no detected headings, or says it can't (#1680) |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+
+### Reference proxy on reference-api-buddy {#reference-proxy-on-reference-api-buddy}
+
+**ID**: `product.milestone.reference-proxy-on-reference-api-buddy`
+
+**Type**: `milestone`
+
+External reference lookups (ConceptNet, DBpedia, Wikidata) go through the reference-api-buddy caching proxy, fixed upstream rather than worked around.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | External reference lookups (ConceptNet, DBpedia, Wikidata) go through the reference-api-buddy caching proxy, fixed upstream rather than worked around.
+
+Reached 2026-11-24.
+
+- \[x\] reference-api-buddy 0.5.1 and 0.5.2 released with the fixes
+- \[x\] Context Studio pins 0.5.2 and drops its workarounds (#1508, PR #1716)
+- \[x\] The ConceptNet upstream is reached through config.json's proxy settings |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                                      |
+
+### Refinement pipelines {#refinement-pipelines}
+
+**ID**: `product.milestone.refinement-pipelines`
+
+**Type**: `milestone`
+
+DR's refinement loop runs inside Context Studio: the sorting-questions pipeline emits proposals, the review queue applies them in tiers, and change records carry the instance migration.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | DR's refinement loop runs inside Context Studio: the sorting-questions pipeline emits proposals, the review queue applies them in tiers, and change records carry the instance migration. GitHub milestone 11.
+
+Reached 2026-11-07.
+
+- \[x\] The sorting-questions refinement pipeline emits proposals
+- \[x\] The review queue applies proposals in probability tiers
+- \[x\] Change records carry the instance migration |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                                                  |
+
+#### Relationships
+
+| Type        | Related Element                               | Predicate  | Direction |
+| ----------- | --------------------------------------------- | ---------- | --------- |
+| intra-layer | `product.milestone.decision-model-groundwork` | `precedes` | inbound   |
+
+### Review workflow {#review-workflow}
+
+**ID**: `product.milestone.review-workflow`
+
+**Type**: `milestone`
+
+Extraction review as a normal workflow: review an extraction against its source on one review surface, check the benchmark gold, and compare two pipelines.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | Extraction review as a normal workflow: review an extraction against its source on one review surface, check the benchmark gold, and compare two pipelines. Measuring review value (#1616) moved to "Extraction you can trust on real documents". GitHub milestone 14.
+
+Reached 2026-12-01.
+
+- \[x\] Review against the source: add missed elements, accept with an edited class, rejection reasons, timing (#1609-#1614)
+- \[x\] Gold check and write-gold work end to end
+- \[x\] Compare two pipelines (#1615)
+- \[x\] One review surface at /app/proposals/$id (#1635) |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+
+#### Relationships
+
+| Type        | Related Element                         | Predicate       | Direction |
+| ----------- | --------------------------------------- | --------------- | --------- |
+| intra-layer | `product.feature.compare-two-pipelines` | `scheduled-for` | inbound   |
+| intra-layer | `product.feature.gold-mode`             | `scheduled-for` | inbound   |
+| intra-layer | `product.feature.proposal-review-page`  | `scheduled-for` | inbound   |
+
+### Security gaps closed {#security-gaps-closed}
+
+**ID**: `product.milestone.security-gaps-closed`
+
+**Type**: `milestone`
+
+The two known security gaps, treated as requirements to fix rather than accepted risks, are closed.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                          |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | The two known security gaps, treated as requirements to fix rather than accepted risks, are closed.
+
+Reached 2026-11-24.
+
+- \[x\] No LAN exposure through the Vite dev server (#1655, PR #1686)
+- \[x\] URL sources guarded against SSRF, checked at connect time and against path traversal (#1656, PR #1690) |
+| status        | completed                                                                                                                                                                                                                                                                                                      |
 
 ### Client Maintainer {#client-maintainer}
 
@@ -2486,4 +3315,4 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 ---
 
-Generated: 2026-12-02T11:35:46.082Z | Model Version: 0.1.0
+Generated: 2026-12-03T13:48:03.173Z | Model Version: 0.1.0
