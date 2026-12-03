@@ -177,7 +177,6 @@ export function AttributeRemovals({
             : `Remove ${confirming.value} from the allowed values of ${confirming.attribute.identifier}?`
         }
         confirmLabel="Remove"
-        data-testid="attribute-remove-confirm"
       />
       <ProposeDeleteDrawer target={proposing} onClose={() => setProposing(null)} />
     </div>

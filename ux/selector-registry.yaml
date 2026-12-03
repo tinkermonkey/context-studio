@@ -4638,6 +4638,3 @@ selectors:
   - selector: "attribute-value-remove-*"
     component: "src/components/ontology/AttributeRemovals.tsx"
     description: "Remove one allowed value (pattern matches attribute-value-remove-{attributeId}-{index}), shown when another is left: proposed when a mapping rule names the attribute, else confirmed and saved"
-  - selector: "attribute-remove-confirm"
-    component: "src/components/ontology/AttributeRemovals.tsx"
-    description: "Confirm dialog for removing an attribute, or one of its allowed values, that no mapping rule names"
