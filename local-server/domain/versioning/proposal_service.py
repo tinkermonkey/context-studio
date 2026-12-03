@@ -5227,6 +5227,7 @@ class ProposalService:
         proposal: ChangeProposal,
         with_fixes: bool = True,
         mapping_id: str | None = None,
+        owner_proposals: dict[str, list[ChangeProposal]] | None = None,
     ) -> dict[str, list[MappingUse]]:
         """
         For each pending or failed operation that would orphan a mapping rule
@@ -5260,6 +5261,8 @@ class ProposalService:
         with_fixes False leaves the suggested fixes out, for a caller that only
         needs which operations are blocked. mapping_id keeps only the uses of
         that mapping, so the fixes of other mappings' rules are not worked out.
+        owner_proposals caches the open proposals read per owning taxonomy (for
+        fixed_elsewhere, #1866): a caller reading many proposals passes one dict.
         """
         if self._mappings is None:
             return {}
@@ -5279,7 +5282,8 @@ class ProposalService:
         gone = [e for o in proposal.pending for e in self._removed_entities(o)]
         seqs: dict[str, int] = {}
         effects: dict[str, RuleEffect | None] = {}
-        owner_proposals: dict[str, list[ChangeProposal]] = {}
+        if owner_proposals is None:
+            owner_proposals = {}
         for operation in sorted(proposal.pending, key=lambda o: o.seq):
             uses = self._operation_mapping_uses(operation, operation.fields)
             if mapping_id is not None:
@@ -5481,9 +5485,13 @@ class ProposalService:
             limit=MAX_AT_RISK_PROPOSALS,
         )
         found: list[RuleAtRisk] = []
+        # One read of each owning taxonomy's open proposals for the whole list
+        owner_proposals: dict[str, list[ChangeProposal]] = {}
         for proposal in proposals:
             by_id = {o.id: o for o in proposal.operations}
-            uses = self.mapping_uses(proposal, mapping_id=mapping_id)
+            uses = self.mapping_uses(
+                proposal, mapping_id=mapping_id, owner_proposals=owner_proposals
+            )
             summary = replace(proposal, operations=[])
             for operation in sorted(proposal.pending, key=lambda o: o.seq):
                 for use in uses.get(operation.id, []):
