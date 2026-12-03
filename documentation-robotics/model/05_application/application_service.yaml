@@ -5,7 +5,7 @@ application.applicationservice.ontology-service:
   type: applicationservice
   layer_id: application
   name: Ontology Service
-  description: Core domain service managing the full ontology lifecycle — create/read/update/delete for taxonomies, concept schemes, classes, individuals, property definitions and predicates (a predicate's inverse and OWL characteristics included); a class's, attribute's or predicate's identifier changes by update with the same checks as a create (an attribute's stored values on individuals or relationships follow the rename); generates embeddings and publishes domain events
+  description: Core domain service managing the full ontology lifecycle — create/read/update/delete for taxonomies, concept schemes, classes, individuals, property definitions and predicates (a predicate's inverse and OWL characteristics included); generates embeddings and publishes domain events
   attributes:
     serviceType: synchronous
   source_reference:
@@ -157,7 +157,7 @@ application.applicationservice.proposal-service:
   type: applicationservice
   layer_id: application
   name: Proposal Service
-  description: "Change proposals: create, decide, apply, reject (always with a reason code), reopen, land and read operations; applies them under a run with approval rules. Predicate create and update operations take the inverse (validated, clearable) and the OWL characteristics. Update operations may set the identifier of a class, attribute, relationship type or predicate (a predicate rename is checked against the taxonomy's catalog). A proposal records the source revision it was proposed from. Proposes the reversal of a landed proposal (one open reversal at a time), applies its restore creates with the snapshot's ids, and marks the original reversed when the reversal lands, recording how many of its changes were reversed."
+  description: "Change proposals: create, decide, apply, reject (always with a reason code), reopen, land and read operations; applies them under a run with approval rules. Predicate create and update operations take the inverse (validated, clearable) and the OWL characteristics. Proposes the reversal of a landed proposal (one open reversal at a time), applies its restore creates with the snapshot's ids, and marks the original reversed when the reversal lands, recording how many of its changes were reversed."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -176,7 +176,7 @@ application.applicationservice.revert-service:
   type: applicationservice
   layer_id: application
   name: Revert Service
-  description: Reverts everything a run or proposal applied, from its change events (a rename gets its old identifier back, an attribute's stored values with it); previews the later edits an in-place revert would overwrite (fields whose current value differs from the event's new_state).
+  description: Reverts everything a run or proposal applied, from its change events; previews the later edits an in-place revert would overwrite (fields whose current value differs from the event's new_state).
   attributes:
     serviceType: synchronous
   source_reference:
@@ -233,7 +233,7 @@ application.applicationservice.bundle-import-service:
   type: applicationservice
   layer_id: application
   name: Bundle Import Service
-  description: Plans a Context Studio bundle (v3, with its mappings; v0 to v2 still import) against the workspace and proposes it as one change proposal; a re-import proposes only what changed. A predicate entry's inverse and OWL characteristics are set only when the entry carries them. A class, attribute, relationship type or predicate is matched on its identifier, then on its previous_identifiers, so a rename plans an update (and a move) rather than a delete and a create. The bundle's revision is recorded on the proposal. A dry run validates the whole import, a new taxonomy included, and writes nothing.
+  description: Plans a Context Studio bundle (v3, with its mappings; v0 to v2 still import) against the workspace and proposes it as one change proposal; a re-import proposes only what changed. A predicate entry's inverse and OWL characteristics are set only when the entry carries them. A dry run validates the whole import, a new taxonomy included, and writes nothing.
   attributes:
     serviceType: synchronous
   source_reference:
@@ -271,7 +271,7 @@ application.applicationservice.bundle-export-service:
   type: applicationservice
   layer_id: application
   name: Bundle Export Service
-  description: Exports one taxonomy as a Context Studio bundle (v3), with the mappings it owns; each predicate entry lists its inverse and its four OWL characteristics. Exports list no previous identifiers and no revision.
+  description: Exports one taxonomy as a Context Studio bundle (v3), with the mappings it owns; each predicate entry lists its inverse and its four OWL characteristics.
   attributes:
     serviceType: synchronous
   source_reference:

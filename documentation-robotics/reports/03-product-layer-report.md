@@ -18,9 +18,9 @@ Product features, capabilities, personas, and milestones.
 | ------------------------- | ----- |
 | Elements                  | 109   |
 | Intra-Layer Relationships | 170   |
-| Inter-Layer Relationships | 409   |
+| Inter-Layer Relationships | 406   |
 | Inbound Relationships     | 318   |
-| Outbound Relationships    | 91    |
+| Outbound Relationships    | 88    |
 
 **Cross-Layer References**:
 
@@ -395,7 +395,6 @@ flowchart TB
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.configuration-settings`                                            | `motivation.requirement.secrets-stay-in-the-configuration-file`                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.dataset-selector`                                                  | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.delivers.motivation.value`                          | `product.feature.export-bundle`                                                     | `motivation.value.knowledge-reusability`                                                     | `motivation` | `delivers`   | many-to-many | medium   |
-| `product.feature.satisfies.motivation.requirement`                   | `product.feature.export-bundle`                                                     | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.export-bundle`                                                     | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.delivers.motivation.value`                          | `product.feature.extraction-pre-review`                                             | `motivation.value.reviewer-time-goes-to-judgment-calls`                                      | `motivation` | `delivers`   | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.extraction-pre-review`                                             | `motivation.requirement.pre-review-is-adopted-only-by-a-rule-set-in-advance`                 | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -440,8 +439,6 @@ flowchart TB
 | `product.softwarecapability.realizes.business.businessfunction`      | `product.softwarecapability.chat-assistant`                                         | `business.businessfunction.semantic-search`                                                  | `business`   | `realizes`   | many-to-many | medium   |
 | `product.softwarecapability.supports.motivation.goal`                | `product.softwarecapability.chat-assistant`                                         | `motivation.goal.agents-ground-on-the-curated-model`                                         | `motivation` | `supports`   | many-to-many | medium   |
 | `product.softwarecapability.supports.motivation.goal`                | `product.softwarecapability.claims-triage`                                          | `motivation.goal.ontology-workbench-for-client-projects`                                     | `motivation` | `supports`   | many-to-many | medium   |
-| `product.softwarecapability.satisfies.motivation.requirement`        | `product.softwarecapability.client-interchange`                                     | `motivation.requirement.bundle-import-records-its-source-revision`                           | `motivation` | `satisfies`  | many-to-many | medium   |
-| `product.softwarecapability.satisfies.motivation.requirement`        | `product.softwarecapability.client-interchange`                                     | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.softwarecapability.satisfies.motivation.requirement`        | `product.softwarecapability.client-interchange`                                     | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client`    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.softwarecapability.satisfies.motivation.requirement`        | `product.softwarecapability.client-interchange`                                     | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.softwarecapability.supports.motivation.goal`                | `product.softwarecapability.client-interchange`                                     | `motivation.goal.ontology-workbench-for-client-projects`                                     | `motivation` | `supports`   | many-to-many | medium   |
@@ -870,7 +867,6 @@ JSON snapshot of a taxonomy, optionally with a dataset or schema only, from the 
 | inter-layer | `api.operation.export-mapping-sssom`                                      | `exposes`   | inbound   |
 | inter-layer | `application.applicationservice.bundle-export-service`                    | `realizes`  | inbound   |
 | inter-layer | `motivation.value.knowledge-reusability`                                  | `delivers`  | outbound  |
-| inter-layer | `motivation.requirement.bundle-renames-re-import-as-updates`              | `satisfies` | outbound  |
 | inter-layer | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics` | `satisfies` | outbound  |
 | inter-layer | `ux.view.taxonomy-detail-view`                                            | `realizes`  | inbound   |
 | intra-layer | `product.softwarecapability.client-interchange`                           | `realizes`  | outbound  |
@@ -2783,8 +2779,6 @@ Bundle import and export, DR reflection plans, drift checks, decisions, spec cha
 | inter-layer | `application.applicationservice.bundle-import-service`                                    | `realizes`  | inbound   |
 | inter-layer | `application.applicationservice.import-run-service`                                       | `realizes`  | inbound   |
 | inter-layer | `application.applicationservice.sssom-export-service`                                     | `realizes`  | inbound   |
-| inter-layer | `motivation.requirement.bundle-import-records-its-source-revision`                        | `satisfies` | outbound  |
-| inter-layer | `motivation.requirement.bundle-renames-re-import-as-updates`                              | `satisfies` | outbound  |
 | inter-layer | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client` | `satisfies` | outbound  |
 | inter-layer | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                 | `satisfies` | outbound  |
 | inter-layer | `motivation.goal.ontology-workbench-for-client-projects`                                  | `supports`  | outbound  |
@@ -3623,4 +3617,4 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 ---
 
-Generated: 2026-12-03T21:07:09.446Z | Model Version: 0.1.0
+Generated: 2026-12-03T20:44:20.940Z | Model Version: 0.1.0

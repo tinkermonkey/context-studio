@@ -18,9 +18,9 @@ Application components, services, and interactions.
 | ------------------------- | ----- |
 | Elements                  | 220   |
 | Intra-Layer Relationships | 483   |
-| Inter-Layer Relationships | 535   |
+| Inter-Layer Relationships | 528   |
 | Inbound Relationships     | 279   |
-| Outbound Relationships    | 256   |
+| Outbound Relationships    | 249   |
 
 **Cross-Layer References**:
 
@@ -639,13 +639,10 @@ flowchart TB
 | `application.applicationservice.accesses.data-model.objectschema`      | `application.applicationservice.bundle-export-service`                               | `data-model.objectschema.predicate-entity`                                                   | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`     | `application.applicationservice.bundle-export-service`                               | `business.businessservice.client-interchange-service`                                        | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.bundle-export-service`                               | `product.feature.export-bundle`                                                              | `product`     | `realizes`   | many-to-many | medium   |
-| `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.bundle-export-service`                               | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.bundle-export-service`                               | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`      | `application.applicationservice.bundle-import-service`                               | `data-model.objectschema.predicate-entity`                                                   | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`     | `application.applicationservice.bundle-import-service`                               | `business.businessservice.client-interchange-service`                                        | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability`   | `application.applicationservice.bundle-import-service`                               | `product.softwarecapability.client-interchange`                                              | `product`     | `realizes`   | many-to-many | medium   |
-| `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.bundle-import-service`                               | `motivation.requirement.bundle-import-records-its-source-revision`                           | `motivation`  | `satisfies`  | many-to-many | medium   |
-| `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.bundle-import-service`                               | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.bundle-import-service`                               | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`      | `application.applicationservice.change-proposal-repository`                          | `data-model.objectschema.operation-count`                                                    | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`      | `application.applicationservice.change-proposal-repository`                          | `data-model.objectschema.proposal-filter`                                                    | `data-model`  | `accesses`   | many-to-many | medium   |
@@ -683,7 +680,6 @@ flowchart TB
 | `application.applicationservice.realizes.product.softwarecapability`   | `application.applicationservice.metrics-collector`                                   | `product.softwarecapability.workspace-administration`                                        | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`     | `application.applicationservice.ontology-service`                                    | `business.businessservice.agent-context-service`                                             | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability`   | `application.applicationservice.ontology-service`                                    | `product.softwarecapability.schema-and-data-curation`                                        | `product`     | `realizes`   | many-to-many | medium   |
-| `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.ontology-service`                                    | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.ontology-service`                                    | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.ontology-service`                                    | `motivation.requirement.relationships-limited-to-allowed-types`                              | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability`   | `application.applicationservice.pipeline-registry`                                   | `product.softwarecapability.pipeline-configuration-and-selection`                            | `product`     | `realizes`   | many-to-many | medium   |
@@ -706,8 +702,6 @@ flowchart TB
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.proposal-service`                                    | `motivation.requirement.a-proposer-withdraws-its-open-proposal`                              | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.proposal-service`                                    | `motivation.requirement.a-review-only-proposal-is-never-auto-applied`                        | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.proposal-service`                                    | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale`          | `motivation`  | `satisfies`  | many-to-many | medium   |
-| `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.proposal-service`                                    | `motivation.requirement.bundle-import-records-its-source-revision`                           | `motivation`  | `satisfies`  | many-to-many | medium   |
-| `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.proposal-service`                                    | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.proposal-service`                                    | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.proposal-service`                                    | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client`    | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.proposal-service`                                    | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation`  | `satisfies`  | many-to-many | medium   |
@@ -718,7 +712,6 @@ flowchart TB
 | `application.applicationservice.realizes.product.softwarecapability`   | `application.applicationservice.reference-source`                                    | `product.softwarecapability.reference-grounding`                                             | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`     | `application.applicationservice.revert-service`                                      | `business.businessservice.proposal-adjudication-service`                                     | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability`   | `application.applicationservice.revert-service`                                      | `product.softwarecapability.proposal-review-and-apply`                                       | `product`     | `realizes`   | many-to-many | medium   |
-| `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.revert-service`                                      | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.revert-service`                                      | `motivation.requirement.every-applied-proposal-is-revertible`                                | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.revert-service`                                      | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`                          | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.schema-recognition-preview-service`                  | `product.feature.extraction-review-bench`                                                    | `product`     | `realizes`   | many-to-many | medium   |
@@ -4174,7 +4167,7 @@ Hexagonal port: persists and queries batch runs (import and extraction).
 
 **Type**: `applicationservice`
 
-Exports one taxonomy as a Context Studio bundle (v3), with the mappings it owns; each predicate entry lists its inverse and its four OWL characteristics. Exports list no previous identifiers and no revision.
+Exports one taxonomy as a Context Studio bundle (v3), with the mappings it owns; each predicate entry lists its inverse and its four OWL characteristics.
 
 #### Attributes
 
@@ -4190,7 +4183,6 @@ Exports one taxonomy as a Context Studio bundle (v3), with the mappings it owns;
 | inter-layer | `data-model.objectschema.predicate-entity`                                | `accesses`   | outbound  |
 | inter-layer | `business.businessservice.client-interchange-service`                     | `realizes`   | outbound  |
 | inter-layer | `product.feature.export-bundle`                                           | `realizes`   | outbound  |
-| inter-layer | `motivation.requirement.bundle-renames-re-import-as-updates`              | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics` | `satisfies`  | outbound  |
 | intra-layer | `application.applicationservice.ontology-repository`                      | `depends-on` | outbound  |
 
@@ -4200,7 +4192,7 @@ Exports one taxonomy as a Context Studio bundle (v3), with the mappings it owns;
 
 **Type**: `applicationservice`
 
-Plans a Context Studio bundle (v3, with its mappings; v0 to v2 still import) against the workspace and proposes it as one change proposal; a re-import proposes only what changed. A predicate entry's inverse and OWL characteristics are set only when the entry carries them. A class, attribute, relationship type or predicate is matched on its identifier, then on its previous_identifiers, so a rename plans an update (and a move) rather than a delete and a create. The bundle's revision is recorded on the proposal. A dry run validates the whole import, a new taxonomy included, and writes nothing.
+Plans a Context Studio bundle (v3, with its mappings; v0 to v2 still import) against the workspace and proposes it as one change proposal; a re-import proposes only what changed. A predicate entry's inverse and OWL characteristics are set only when the entry carries them. A dry run validates the whole import, a new taxonomy included, and writes nothing.
 
 #### Attributes
 
@@ -4216,8 +4208,6 @@ Plans a Context Studio bundle (v3, with its mappings; v0 to v2 still import) aga
 | inter-layer | `data-model.objectschema.predicate-entity`                                | `accesses`   | outbound  |
 | inter-layer | `business.businessservice.client-interchange-service`                     | `realizes`   | outbound  |
 | inter-layer | `product.softwarecapability.client-interchange`                           | `realizes`   | outbound  |
-| inter-layer | `motivation.requirement.bundle-import-records-its-source-revision`        | `satisfies`  | outbound  |
-| inter-layer | `motivation.requirement.bundle-renames-re-import-as-updates`              | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics` | `satisfies`  | outbound  |
 | inter-layer | `testing.testcoveragetarget.interchange-integration-tests`                | `covers`     | inbound   |
 | intra-layer | `application.applicationservice.ontology-repository`                      | `depends-on` | outbound  |
@@ -5347,7 +5337,7 @@ Hexagonal port: exports ontology data in a format (OWL, SKOS, GraphML).
 
 **Type**: `applicationservice`
 
-Core domain service managing the full ontology lifecycle — create/read/update/delete for taxonomies, concept schemes, classes, individuals, property definitions and predicates (a predicate's inverse and OWL characteristics included); a class's, attribute's or predicate's identifier changes by update with the same checks as a create (an attribute's stored values on individuals or relationships follow the rename); generates embeddings and publishes domain events
+Core domain service managing the full ontology lifecycle — create/read/update/delete for taxonomies, concept schemes, classes, individuals, property definitions and predicates (a predicate's inverse and OWL characteristics included); generates embeddings and publishes domain events
 
 #### Attributes
 
@@ -5413,7 +5403,6 @@ Core domain service managing the full ontology lifecycle — create/read/update/
 | inter-layer | `api.operation.update-taxonomy`                                    | `references`  | inbound   |
 | inter-layer | `business.businessservice.agent-context-service`                   | `realizes`    | outbound  |
 | inter-layer | `product.softwarecapability.schema-and-data-curation`              | `realizes`    | outbound  |
-| inter-layer | `motivation.requirement.bundle-renames-re-import-as-updates`       | `satisfies`   | outbound  |
 | inter-layer | `motivation.requirement.individuals-belong-to-one-dataset`         | `satisfies`   | outbound  |
 | inter-layer | `motivation.requirement.relationships-limited-to-allowed-types`    | `satisfies`   | outbound  |
 | inter-layer | `testing.testcoveragetarget.domain-unit-tests`                     | `covers`      | inbound   |
@@ -5685,7 +5674,7 @@ Compares two pipelines' proposals for one source: pairs their individual creates
 
 **Type**: `applicationservice`
 
-Change proposals: create, decide, apply, reject (always with a reason code), reopen, land and read operations; applies them under a run with approval rules. Predicate create and update operations take the inverse (validated, clearable) and the OWL characteristics. Update operations may set the identifier of a class, attribute, relationship type or predicate (a predicate rename is checked against the taxonomy's catalog). A proposal records the source revision it was proposed from. Proposes the reversal of a landed proposal (one open reversal at a time), applies its restore creates with the snapshot's ids, and marks the original reversed when the reversal lands, recording how many of its changes were reversed.
+Change proposals: create, decide, apply, reject (always with a reason code), reopen, land and read operations; applies them under a run with approval rules. Predicate create and update operations take the inverse (validated, clearable) and the OWL characteristics. Proposes the reversal of a landed proposal (one open reversal at a time), applies its restore creates with the snapshot's ids, and marks the original reversed when the reversal lands, recording how many of its changes were reversed.
 
 #### Attributes
 
@@ -5728,8 +5717,6 @@ Change proposals: create, decide, apply, reject (always with a reason code), reo
 | inter-layer | `motivation.requirement.a-proposer-withdraws-its-open-proposal`                           | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.a-review-only-proposal-is-never-auto-applied`                     | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale`       | `satisfies`  | outbound  |
-| inter-layer | `motivation.requirement.bundle-import-records-its-source-revision`                        | `satisfies`  | outbound  |
-| inter-layer | `motivation.requirement.bundle-renames-re-import-as-updates`                              | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`               | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client` | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                 | `satisfies`  | outbound  |
@@ -5816,7 +5803,7 @@ Hexagonal port: an external reference knowledge source (search, relations, avail
 
 **Type**: `applicationservice`
 
-Reverts everything a run or proposal applied, from its change events (a rename gets its old identifier back, an attribute's stored values with it); previews the later edits an in-place revert would overwrite (fields whose current value differs from the event's new_state).
+Reverts everything a run or proposal applied, from its change events; previews the later edits an in-place revert would overwrite (fields whose current value differs from the event's new_state).
 
 #### Attributes
 
@@ -5833,7 +5820,6 @@ Reverts everything a run or proposal applied, from its change events (a rename g
 | inter-layer | `api.operation.revert-proposal`                                     | `references` | inbound   |
 | inter-layer | `business.businessservice.proposal-adjudication-service`            | `realizes`   | outbound  |
 | inter-layer | `product.softwarecapability.proposal-review-and-apply`              | `realizes`   | outbound  |
-| inter-layer | `motivation.requirement.bundle-renames-re-import-as-updates`        | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.every-applied-proposal-is-revertible`       | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.in-place-revert-warns-of-overwritten-edits` | `satisfies`  | outbound  |
 | inter-layer | `testing.testcoveragetarget.revert-preview`                         | `covers`     | inbound   |
@@ -6219,4 +6205,4 @@ Hexagonal port: describes the workspace and the viewed page to the chat model.
 
 ---
 
-Generated: 2026-12-03T21:07:09.446Z | Model Version: 0.1.0
+Generated: 2026-12-03T19:45:01.771Z | Model Version: 0.1.0

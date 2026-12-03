@@ -18,9 +18,9 @@ Databases, data stores, and persistence mechanisms.
 | ------------------------- | ----- |
 | Elements                  | 63    |
 | Intra-Layer Relationships | 92    |
-| Inter-Layer Relationships | 107   |
+| Inter-Layer Relationships | 105   |
 | Inbound Relationships     | 78    |
-| Outbound Relationships    | 29    |
+| Outbound Relationships    | 27    |
 
 **Cross-Layer References**:
 
@@ -207,7 +207,6 @@ flowchart TB
 | `data-store.accesspattern.serves.application.applicationfunction` | `data-store.accesspattern.entity-by-parent-range-scan`                      | `application.applicationfunction.sparql-query-function`                      | `application` | `serves`     | many-to-many | medium   |
 | `data-store.accesspattern.serves.application.applicationfunction` | `data-store.accesspattern.vector-similarity-search`                         | `application.applicationfunction.embedding-generation`                       | `application` | `serves`     | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`          | `data-store.collection.approval-policies`                                   | `motivation.requirement.breaking-changes-never-auto-apply`                   | `motivation`  | `satisfies`  | many-to-many | medium   |
-| `data-store.collection.satisfies.motivation.requirement`          | `data-store.collection.attribute-definitions`                               | `motivation.requirement.bundle-renames-re-import-as-updates`                 | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`          | `data-store.collection.change-events`                                       | `motivation.requirement.every-applied-proposal-is-revertible`                | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.references.security.dataclassification`    | `data-store.collection.chat-messages`                                       | `security.dataclassification.internal-knowledge-graph-data`                  | `security`    | `references` | many-to-many | medium   |
 | `data-store.collection.realizes.business.businessobject`          | `data-store.collection.claims`                                              | `business.businessobject.claim`                                              | `business`    | `realizes`   | many-to-many | medium   |
@@ -220,7 +219,6 @@ flowchart TB
 | `data-store.collection.satisfies.motivation.requirement`          | `data-store.collection.proposal-links`                                      | `motivation.requirement.proposals-link-to-each-other-through-one-link-model` | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`          | `data-store.collection.proposal-operations`                                 | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`     | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.references.security.dataclassification`    | `data-store.collection.proposals-table`                                     | `security.dataclassification.internal-knowledge-graph-data`                  | `security`    | `references` | many-to-many | medium   |
-| `data-store.collection.satisfies.motivation.requirement`          | `data-store.collection.proposals-table`                                     | `motivation.requirement.bundle-import-records-its-source-revision`           | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`          | `data-store.collection.proposals-table`                                     | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`  | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`          | `data-store.collection.proposals-table`                                     | `motivation.requirement.proposals-record-their-pipeline-and-version`         | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`          | `data-store.collection.proposals-table`                                     | `motivation.requirement.reversal-is-decided-like-any-proposal`               | `motivation`  | `satisfies`  | many-to-many | medium   |
@@ -333,7 +331,6 @@ Attribute definitions scoped to classes (local.db).
 | ----------- | ------------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `application.applicationcomponent.sqlite-ontology-repository` | `accesses`   | inbound   |
 | inter-layer | `data-model.objectschema.attribute-definition-entity`         | `maps-to`    | inbound   |
-| inter-layer | `motivation.requirement.bundle-renames-re-import-as-updates`  | `satisfies`  | outbound  |
 | intra-layer | `data-store.validationrule.uk-attribute-class-identifier`     | `composes`   | outbound  |
 | intra-layer | `data-store.validationrule.uk-attribute-property-identifier`  | `composes`   | outbound  |
 | intra-layer | `data-store.collection.ontology-entities`                     | `references` | outbound  |
@@ -980,7 +977,6 @@ Change proposals (a batch_runs subtype): taxonomy, origin, status and landing of
 | inter-layer | `data-model.objectschema.proposal-entity`                                   | `maps-to`     | inbound   |
 | inter-layer | `data-model.objectschema.proposal`                                          | `maps-to`     | inbound   |
 | inter-layer | `security.dataclassification.internal-knowledge-graph-data`                 | `references`  | outbound  |
-| inter-layer | `motivation.requirement.bundle-import-records-its-source-revision`          | `satisfies`   | outbound  |
 | inter-layer | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal` | `satisfies`   | outbound  |
 | inter-layer | `motivation.requirement.proposals-record-their-pipeline-and-version`        | `satisfies`   | outbound  |
 | inter-layer | `motivation.requirement.reversal-is-decided-like-any-proposal`              | `satisfies`   | outbound  |
@@ -1756,4 +1752,4 @@ A proposal's operations have distinct sequence numbers.
 
 ---
 
-Generated: 2026-12-03T21:07:09.446Z | Model Version: 0.1.0
+Generated: 2026-12-03T18:36:24.063Z | Model Version: 0.1.0
