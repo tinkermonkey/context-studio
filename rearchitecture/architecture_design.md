@@ -250,6 +250,25 @@ The system decomposes into the bounded contexts below. Each context owns its dom
 **Driven Ports:**
 - `MappingRepository` — mappings, rules and their references
 
+### 4.8 Advocacy
+
+**Responsibility:** Advocates (#1776): reusable personas that each speak for one constituent of a taxonomy, defined once in the workspace and seated on taxonomies' panels, one panel per taxonomy. Their opinions on a change proposal are advice only; people decide. An advocate's version goes up with every edit to its persona, and its digest is computed from the persona, so an opinion can name the persona it was given under. Each version of the persona is kept once (`advocate_versions`), so that persona can always be shown.
+
+An opinion records the state of what it was given on: its operation's `amended_at`, or for an opinion on the whole proposal a digest of every operation it still proposes. Staleness is worked out on read, never stored (#1778): an opinion is stale once its operation is amended or withdrawn, the proposal's operations change, or its advocate is edited. Stale opinions are kept. Recording an opinion writes no decision and changes no operation.
+
+**Domain Entities:**
+- `Advocate` — name (unique), constituent, perspective (markdown), optional `configuration_ref`, version, digest (computed), `retired_at`
+- `AdvocateVersion` — one kept version of an advocate's persona, with its digest
+- `AdvocateOpinion` — proposal, operation id and seq (both null for the whole proposal), advocate id, version and digest, run id, stance (support, oppose, concern, no view), rationale, cited ids, an optional suggested change, `operation_state`
+
+**Driving Ports:**
+- `AdvocateService` — create, edit and retire advocates (retiring takes one off every panel), and set and read a taxonomy's panel
+- `OpinionService` — record an advocate's opinion on an operation or a whole proposal, and read a proposal's or an operation's opinions, each with why it is stale
+
+**Driven Ports:**
+- `AdvocateRepository` — advocates, their kept persona versions (`advocate_versions`) and the `taxonomy_advocates` panel rows
+- `AdvocateOpinionRepository` — the `advocate_opinions` rows, by proposal and by operation
+
 ---
 
 ## 5. Target Directory Structure
@@ -310,6 +329,13 @@ local-server/
 │   │   ├── events.py               # Mapping*, MappingRule* events
 │   │   ├── services.py             # MappingService
 │   │   └── ports.py                # MappingRepository
+│   │
+│   ├── advocacy/                   # Bounded context: Advocates, taxonomy panels and opinions
+│   │   ├── entities.py             # Advocate, AdvocateVersion
+│   │   ├── exceptions.py           # Advocacy errors
+│   │   ├── opinions.py             # AdvocateOpinion, staleness, OpinionService
+│   │   ├── services.py             # AdvocateService
+│   │   └── ports.py                # AdvocateRepository, AdvocateOpinionRepository
 │   │
 │   └── admin/                      # Bounded context: System Administration
 │       ├── __init__.py

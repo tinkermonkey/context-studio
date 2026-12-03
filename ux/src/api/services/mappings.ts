@@ -10,6 +10,7 @@ export type MappingProblem = components["schemas"]["MappingProblemResponse"];
 export type MappingUse = components["schemas"]["MappingUseResponse"];
 export type SuggestedFix = components["schemas"]["SuggestedFixResponse"];
 export type MappingChoices = components["schemas"]["MappingChoicesResponse"];
+export type RuleAtRisk = components["schemas"]["RuleAtRiskResponse"];
 export type SideChoices = components["schemas"]["SideChoicesResponse"];
 export type Choice = components["schemas"]["ChoiceResponse"];
 
@@ -36,6 +37,14 @@ class MappingsService extends BaseService {
   /** What each side of a mapping offers a rule: classes, predicates, relationship types, attributes. */
   async getChoices(id: string): Promise<MappingChoices> {
     return this.get<MappingChoices>(`/api/mappings/${encodeURIComponent(id)}/choices`);
+  }
+
+  /** The rules (and settings) of a mapping that open proposals would orphan. */
+  async getRulesAtRisk(id: string): Promise<RuleAtRisk[]> {
+    const response = await this.get<components["schemas"]["MappingRulesAtRiskResponse"]>(
+      `/api/mappings/${encodeURIComponent(id)}/at-risk`,
+    );
+    return response.risks;
   }
 
   /** The mapping rules (and settings) that name any of these entities. */

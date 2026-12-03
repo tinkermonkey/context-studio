@@ -574,3 +574,118 @@ testing.testcasesketch.propose-a-rule-fix-from-the-mapping-page:
     created_at: 2026-12-03T16:30:02.963Z
     updated_at: 2026-12-03T16:30:02.963Z
     version: 1
+testing.testcasesketch.rules-at-risk-read:
+  id: 279286a0-3c5d-4252-af97-0a8fb5527ad1
+  path: testing.testcasesketch.rules-at-risk-read
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Rules at risk read
+  description: "pytest: a pending class delete and an allowed-value removal in open proposals flag the rules that name them, on this mapping only; a decided operation, a closed proposal and another mapping's rules are left out; a proposal that already fixes the rule marks fixed_by_seq; 404 for an unknown mapping."
+  attributes:
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/routes/test_mapping_at_risk_routes.py
+      - file: local-server/tests/unit/domain/test_proposal_filter_query.py
+  metadata:
+    created_at: 2026-12-03T19:01:39.946Z
+    updated_at: 2026-12-03T19:01:39.946Z
+    version: 1
+testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page:
+  id: 9bca6588-47e1-4108-928b-7eee71794c03
+  path: testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Flag a rule at risk on the mapping page
+  description: "E2E: a pending delete of a class a rule names flags that rule on its mapping page, links to the proposal, and Propose a change opens the drawer with that proposal picked."
+  attributes:
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/e2e/tests/proposals/mapping-propose-change.spec.ts
+      - file: ux/src/routes/app/schema/__tests__/-mappings.test.tsx
+  metadata:
+    created_at: 2026-12-03T19:01:39.946Z
+    updated_at: 2026-12-03T19:01:39.946Z
+    version: 1
+testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule:
+  id: 7c4eb587-9f98-4ec3-a8f2-cebc406a538f
+  path: testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Warn when the proposal already changes the rule
+  description: "Vitest for the check (existingRuleChange) and E2E: picking an open proposal that already changes the rule shows the warning with that change; Edit that change instead replaces its operation; Submit is held until the person chooses."
+  attributes:
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/mappings/editor/__tests__/existingChange.test.ts
+      - file: ux/src/components/mappings/editor/__tests__/ProposeMappingChangeDrawer.test.tsx
+      - file: ux/e2e/tests/proposals/mapping-propose-change.spec.ts
+  metadata:
+    created_at: 2026-12-03T19:01:39.946Z
+    updated_at: 2026-12-03T19:01:39.946Z
+    version: 1
+testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks:
+  id: ad8da969-2056-4135-82f2-f827770b2ad4
+  path: testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Staged fix applies ahead of the change it unblocks
+  description: "pytest: a delete with two blocking rules, one fix staged below it and one above (no free seq): applying all three goes through; a fix not chosen leaves the delete refused; a late fix runs ahead of its change, not after the change that follows it; a fix naming a later create runs after that create, the change after the fix."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/versioning/test_mapping_in_use.py
+        symbol: TestDeletingAMappedClassOnTheMappingsOwnTaxonomy
+  metadata:
+    created_at: 2026-12-03T19:02:58.608Z
+    updated_at: 2026-12-03T19:02:58.608Z
+    version: 1
+testing.testcasesketch.blocked-change-offers-rule-fixes-in-review:
+  id: c5b35162-637c-4d80-8d1f-593c8df24874
+  path: testing.testcasesketch.blocked-change-offers-rule-fixes-in-review
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Blocked change offers rule fixes in review
+  description: "Vitest: BlockedChangeFixes renders Remove rule, Edit rule and one Point at per retarget with basis and effect, none pre-selected; Remove amends the proposal with the fix at its seq; a fixed use shows its seq; another taxonomy's rule shows only a note."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/__tests__/BlockedChangeFixes.test.tsx
+        symbol: BlockedChangeFixes
+  metadata:
+    created_at: 2026-12-03T19:02:58.608Z
+    updated_at: 2026-12-03T19:02:58.608Z
+    version: 1
+testing.testcasesketch.unblock-a-delete-from-review:
+  id: beced7b7-21eb-47c7-9c49-21a89457cea2
+  path: testing.testcasesketch.unblock-a-delete-from-review
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Unblock a delete from review
+  description: "E2E: a proposal deletes a class a mapping rule names; on review the reviewer picks Remove rule, the use shows fixed by its seq, and applying the proposal applies the fix and the delete."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/e2e/tests/proposals/review-blocked-rule-fixes.spec.ts
+        symbol: Unblock a delete from review
+  metadata:
+    created_at: 2026-12-03T19:02:58.608Z
+    updated_at: 2026-12-03T19:02:58.608Z
+    version: 1

@@ -1,0 +1,177 @@
+- type: add
+  elementId: application.applicationfunction.mapping-rules-at-risk
+  layerName: application
+  after:
+    id: bfceb594-460f-45cd-b8f3-6280e9015251
+    path: application.applicationfunction.mapping-rules-at-risk
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: mapping_rules_at_risk
+    description: "ProposalService.mapping_rules_at_risk: lists the open proposals with an undecided operation on an entity the mapping's rules name (and the owner of a named attribute), and keeps their mapping uses on this mapping, each with its proposal and operation."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/proposal_service.py
+          symbol: ProposalService.mapping_rules_at_risk
+    metadata:
+      created_at: 2026-12-03T19:16:52.186Z
+      updated_at: 2026-12-03T19:16:52.186Z
+      version: 1
+  timestamp: 2026-12-03T19:16:53.895Z
+  sequenceNumber: 0
+- type: add
+  elementId: api.operation.get-mapping-rules-at-risk
+  layerName: api
+  after:
+    id: 55c7e3cb-8523-4c09-b8df-7bb0217246e8
+    path: api.operation.get-mapping-rules-at-risk
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: get_mapping_rules_at_risk
+    description: GET /api/mappings/{mapping_id}/at-risk; 404 for an unknown mapping.
+    attributes:
+      operationId: get_mapping_rules_at_risk_api_mappings__mapping_id__at_risk_get
+      summary: Get Mapping Rules At Risk
+      tags: mappings
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/mapping_routes.py
+          symbol: get_mapping_rules_at_risk
+    metadata:
+      created_at: 2026-12-03T19:16:52.187Z
+      updated_at: 2026-12-03T19:16:52.187Z
+      version: 1
+  timestamp: 2026-12-03T19:16:53.895Z
+  sequenceNumber: 1
+- type: add
+  elementId: data-model.objectschema.mapping-rules-at-risk-response
+  layerName: data-model
+  after:
+    id: 050e10aa-dbf0-42e3-8e1a-a758e344d50c
+    path: data-model.objectschema.mapping-rules-at-risk-response
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: MappingRulesAtRiskResponse
+    description: "{mapping_id, risks, total}, each risk a RuleAtRiskResponse."
+    attributes:
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/schemas/mappings.py
+          symbol: MappingRulesAtRiskResponse
+    metadata:
+      created_at: 2026-12-03T19:16:52.187Z
+      updated_at: 2026-12-03T19:16:52.187Z
+      version: 1
+  timestamp: 2026-12-03T19:16:53.895Z
+  sequenceNumber: 2
+- type: add
+  elementId: data-model.objectschema.rule-at-risk-response
+  layerName: data-model
+  after:
+    id: fcb07bb4-eace-4166-8274-58b39b536002
+    path: data-model.objectschema.rule-at-risk-response
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: RuleAtRiskResponse
+    description: "{proposal_id, proposal_title, taxonomy_id, operation_id, seq, op, kind, target_id, target_title, status, use}."
+    attributes:
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/schemas/mappings.py
+          symbol: RuleAtRiskResponse
+    metadata:
+      created_at: 2026-12-03T19:16:52.187Z
+      updated_at: 2026-12-03T19:16:52.187Z
+      version: 1
+  timestamp: 2026-12-03T19:16:53.895Z
+  sequenceNumber: 3
+- type: add
+  elementId: ux.dataconfig.use-mapping-rules-at-risk
+  layerName: ux
+  after:
+    id: ad571e87-ae09-496c-bd93-21ba47cad5da
+    path: ux.dataconfig.use-mapping-rules-at-risk
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useMappingRulesAtRisk
+    description: GET /api/mappings/{mapping_id}/at-risk.
+    attributes:
+      source: api
+      target: /api/mappings/{mapping_id}/at-risk
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/mappings/index.ts
+          symbol: useMappingRulesAtRisk
+    metadata:
+      created_at: 2026-12-03T19:16:52.187Z
+      updated_at: 2026-12-03T19:16:52.187Z
+      version: 1
+  timestamp: 2026-12-03T19:16:53.895Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: api.operation.get-mapping-rules-at-risk::realizes::application.applicationfunction.mapping-rules-at-risk
+  layerName: api
+  after:
+    source: api.operation.get-mapping-rules-at-risk
+    target: application.applicationfunction.mapping-rules-at-risk
+    predicate: realizes
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T19:16:53.895Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: application.applicationfunction.mapping-rules-at-risk::depends-on::application.applicationfunction.mapping-in-use-check
+  layerName: application
+  after:
+    source: application.applicationfunction.mapping-rules-at-risk
+    target: application.applicationfunction.mapping-in-use-check
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T19:16:53.895Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: application.applicationfunction.mapping-rules-at-risk::realizes::application.applicationservice.proposal-service
+  layerName: application
+  after:
+    source: application.applicationfunction.mapping-rules-at-risk
+    target: application.applicationservice.proposal-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T19:16:53.895Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: ux.view.propose-mapping-change-drawer::binds-to::ux.dataconfig.use-change-proposal
+  layerName: ux
+  after:
+    source: ux.view.propose-mapping-change-drawer
+    target: ux.dataconfig.use-change-proposal
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T19:16:53.895Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: ux.view.mapping-detail-view::binds-to::ux.dataconfig.use-mapping-rules-at-risk
+  layerName: ux
+  after:
+    source: ux.view.mapping-detail-view
+    target: ux.dataconfig.use-mapping-rules-at-risk
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T19:17:02.110Z
+  sequenceNumber: 11

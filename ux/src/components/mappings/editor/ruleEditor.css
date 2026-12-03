@@ -82,9 +82,27 @@
     text-transform: uppercase;
   }
 
+  .propose-mapping-change__target {
+    margin: 0;
+    color: rgb(var(--canvas-fg-3));
+    font-size: 12.5px;
+  }
+
   .propose-mapping-change__footer {
     display: flex;
     justify-content: flex-end;
     gap: 8px;
+  }
+
+  .propose-mapping-change__choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .propose-mapping-change__settings {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    word-break: break-all;
   }
 }

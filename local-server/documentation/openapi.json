@@ -8137,7 +8137,7 @@
           "proposals"
         ],
         "summary": "Apply Proposal",
-        "description": "Apply the chosen operations in seq order under the proposal's run.\n\nEach operation records its own outcome; one that fails (e.g. \"target_changed\")\ndoes not undo the others. Pass a stale operation in force_stale to apply it\nanyway (edited ones too).\n\nedits corrects property-definition updates and deletes before they apply:\neach replaces the operation's proposed fields, applied as an update. A field\nproblem, or a breach of the taxonomy's rules (for dr_spec: both classes are\nDR spec classes, the predicate is in its predicate catalog, and no other\nrelationship type or operation has the triple), fails only that operation\nwith \"invalid_edit: ...\"; it stays open, to apply again with a corrected\nedit or reject. For dr_spec the identifier and DR external reference follow\nfrom the triple. What was applied is returned as the operation's\napplied_fields.\n\nresolutions lets a relationship-type delete apply although relationships\nstill use the type (its blockers list them): \"move\" gives each the\nreplacement type instead (all must fit its domain and range, inheritance-\naware, and allow their attributes, or nothing moves), \"delete\" deletes them\ntoo. The relationships and the type change in one transaction tagged with\nthe proposal's run, so Revert restores them together; a failure fails only\nthat operation (\"unresolvable: ...\" for a misfit) and changes nothing.\nWithout a resolution such a delete fails as in use. A property update that\nretargets a type relationships use (another domain and range pair) needs\none the same way (its blockers list them); a retarget of an unused type\nneeds none. What was moved or deleted is returned as the operation's\nresolution.\n\nA property update that reverses the type (domain and range swapped) swaps\nthe ends of every relationship using it in place (each keeps its id), and\na rename keeps them, in one transaction with the update; Revert undoes both.\n\nedits also corrects an individual create's title and/or class_ids: the\nindividual is created with the proposed fields overridden by the edit\n(recorded as applied_fields, decided applied_with_edits). A class that\ndoesn't exist or isn't in the proposal's taxonomy, or proposed\ndata_properties the edited classes don't define, fails only that operation\nwith \"invalid_edit: ...\".\n\nedits also corrects a relationship create's type and ends: any of\nproperty_definition_id, source_id and target_id (ids of existing entities,\nnot \"$ref\"s) replaces the proposed one (recorded as applied_fields, decided\napplied_with_edits). An end that doesn't exist or is in another dataset\nfails only that operation with \"invalid_edit: ...\"; ends that don't fit\nthe type's domain and range with \"domain_range_mismatch: ...\".\n\nreview_ms records, in each applied operation's decision, the milliseconds\nthe reviewer spent on it.\n\nchosen_alternatives records, in each applied operation's decision, the\nalternative the reviewer chose over the proposal's pick (gold's\nchosen_alternative), e.g. a reflection's answers when accepted with an edit.\nFor an individual create with near matches, {\"kind\": \"existing\",\n\"entity_id\"} applies it as that existing individual: nothing is created,\nand relationships that name it by \"$ref\" point at the existing one.",
+        "description": "Apply the chosen operations in seq order under the proposal's run. A chosen\nmapping-rule fix whose seq comes after the change it unblocks\n(mapping_in_use) runs just ahead of that change.\n\nEach operation records its own outcome; one that fails (e.g. \"target_changed\")\ndoes not undo the others. Pass a stale operation in force_stale to apply it\nanyway (edited ones too).\n\nedits corrects property-definition updates and deletes before they apply:\neach replaces the operation's proposed fields, applied as an update. A field\nproblem, or a breach of the taxonomy's rules (for dr_spec: both classes are\nDR spec classes, the predicate is in its predicate catalog, and no other\nrelationship type or operation has the triple), fails only that operation\nwith \"invalid_edit: ...\"; it stays open, to apply again with a corrected\nedit or reject. For dr_spec the identifier and DR external reference follow\nfrom the triple. What was applied is returned as the operation's\napplied_fields.\n\nresolutions lets a relationship-type delete apply although relationships\nstill use the type (its blockers list them): \"move\" gives each the\nreplacement type instead (all must fit its domain and range, inheritance-\naware, and allow their attributes, or nothing moves), \"delete\" deletes them\ntoo. The relationships and the type change in one transaction tagged with\nthe proposal's run, so Revert restores them together; a failure fails only\nthat operation (\"unresolvable: ...\" for a misfit) and changes nothing.\nWithout a resolution such a delete fails as in use. A property update that\nretargets a type relationships use (another domain and range pair) needs\none the same way (its blockers list them); a retarget of an unused type\nneeds none. What was moved or deleted is returned as the operation's\nresolution.\n\nA property update that reverses the type (domain and range swapped) swaps\nthe ends of every relationship using it in place (each keeps its id), and\na rename keeps them, in one transaction with the update; Revert undoes both.\n\nedits also corrects an individual create's title and/or class_ids: the\nindividual is created with the proposed fields overridden by the edit\n(recorded as applied_fields, decided applied_with_edits). A class that\ndoesn't exist or isn't in the proposal's taxonomy, or proposed\ndata_properties the edited classes don't define, fails only that operation\nwith \"invalid_edit: ...\".\n\nedits also corrects a relationship create's type and ends: any of\nproperty_definition_id, source_id and target_id (ids of existing entities,\nnot \"$ref\"s) replaces the proposed one (recorded as applied_fields, decided\napplied_with_edits). An end that doesn't exist or is in another dataset\nfails only that operation with \"invalid_edit: ...\"; ends that don't fit\nthe type's domain and range with \"domain_range_mismatch: ...\".\n\nreview_ms records, in each applied operation's decision, the milliseconds\nthe reviewer spent on it.\n\nchosen_alternatives records, in each applied operation's decision, the\nalternative the reviewer chose over the proposal's pick (gold's\nchosen_alternative), e.g. a reflection's answers when accepted with an edit.\nFor an individual create with near matches, {\"kind\": \"existing\",\n\"entity_id\"} applies it as that existing individual: nothing is created,\nand relationships that name it by \"$ref\" point at the existing one.",
         "operationId": "apply_proposal_api_proposals__proposal_id__apply_post",
         "parameters": [
           {
@@ -10628,6 +10628,52 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/MappingChoicesResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No mapping with this id"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mappings/{mapping_id}/at-risk": {
+      "get": {
+        "tags": [
+          "mappings"
+        ],
+        "summary": "Get Mapping Rules At Risk",
+        "description": "The rules of a mapping (and its settings) that an open proposal would orphan: a\npending or failed delete of what a rule names (a class's attributes with it), or an\nattribute update that stops allowing a value a rule's guard tests. Each names the\nproposal and operation, so the rule can be fixed there before the change is applied\n(applying it is refused with mapping_in_use while a rule names what it removes).",
+        "operationId": "get_mapping_rules_at_risk_api_mappings__mapping_id__at_risk_get",
+        "parameters": [
+          {
+            "name": "mapping_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Mapping Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MappingRulesAtRiskResponse"
                 }
               }
             }
@@ -18664,6 +18710,34 @@
         "title": "MappingRuleResponse",
         "description": "One rule of a mapping."
       },
+      "MappingRulesAtRiskResponse": {
+        "properties": {
+          "mapping_id": {
+            "type": "string",
+            "title": "Mapping Id"
+          },
+          "risks": {
+            "items": {
+              "$ref": "#/components/schemas/RuleAtRiskResponse"
+            },
+            "type": "array",
+            "title": "Risks",
+            "description": "By proposal (newest first), then operation seq"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mapping_id",
+          "risks",
+          "total"
+        ],
+        "title": "MappingRulesAtRiskResponse",
+        "description": "The rules of a mapping that open proposals would orphan (#1868)."
+      },
       "MappingSummaryResponse": {
         "properties": {
           "id": {
@@ -22990,6 +23064,81 @@
         "title": "ReviewAnnotationRequest",
         "description": "What a reviewer notes for gold beside a decision."
       },
+      "RuleAtRiskResponse": {
+        "properties": {
+          "proposal_id": {
+            "type": "string",
+            "title": "Proposal Id"
+          },
+          "proposal_title": {
+            "type": "string",
+            "title": "Proposal Title"
+          },
+          "taxonomy_id": {
+            "type": "string",
+            "title": "Taxonomy Id",
+            "description": "The taxonomy the proposal is on"
+          },
+          "operation_id": {
+            "type": "string",
+            "title": "Operation Id"
+          },
+          "seq": {
+            "type": "integer",
+            "title": "Seq"
+          },
+          "op": {
+            "type": "string",
+            "title": "Op",
+            "description": "delete, or update (an allowed-value removal)"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind",
+            "description": "What it changes: class, predicate, property or attribute"
+          },
+          "target_id": {
+            "type": "string",
+            "title": "Target Id"
+          },
+          "target_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Title",
+            "description": "The title (else identifier) of what it changes, as proposed"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "pending or failed"
+          },
+          "use": {
+            "$ref": "#/components/schemas/MappingUseResponse",
+            "description": "Where the rule names it; fixed_by_seq is set when another operation of the proposal already stops the rule naming it"
+          }
+        },
+        "type": "object",
+        "required": [
+          "proposal_id",
+          "proposal_title",
+          "taxonomy_id",
+          "operation_id",
+          "seq",
+          "op",
+          "kind",
+          "target_id",
+          "status",
+          "use"
+        ],
+        "title": "RuleAtRiskResponse",
+        "description": "A rule (or the settings) an open proposal's undecided operation would orphan."
+      },
       "RuleEffectResponse": {
         "properties": {
           "matches": {
@@ -24698,7 +24847,7 @@
             "additionalProperties": true,
             "type": "object",
             "title": "Operation",
-            "description": "The fix as a ready operation ({seq, op, kind, target_id, fields, rationale}), to add to this proposal as it is (amend_proposal add, or the REST amend). seq is the highest free seq ahead of the change when one is free (after the create of a successor it names), else the next free one: then apply the fix on its own first. No seq for another taxonomy's rule"
+            "description": "The fix as a ready operation ({seq, op, kind, target_id, fields, rationale}), to add to this proposal as it is (amend_proposal add, or the REST amend). seq is the highest free seq ahead of the change when one is free (after the create of a successor it names), else the next free one: applied together, the fix still runs ahead of the change. No seq for another taxonomy's rule"
           }
         },
         "type": "object",

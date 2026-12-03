@@ -649,6 +649,19 @@ def _filtered(session: Session, filters: ProposalFilter):
             query = query.filter(column == value)
     if filters.query and filters.query.strip():
         query = query.filter(_matches_query(run, filters.query))
+    if filters.target_ids is not None:
+        undecided = (
+            session.query(ProposalOperation.id)
+            .filter(
+                ProposalOperation.proposal_id == run.id,
+                ProposalOperation.target_id.in_(sorted(filters.target_ids)),
+                ProposalOperation.status.in_(
+                    [OperationStatus.PENDING.value, OperationStatus.FAILED.value]
+                ),
+            )
+            .exists()
+        )
+        query = query.filter(undecided)
     if filters.landed is True:
         query = query.filter(run.landed.isnot(None))
     elif filters.landed is False:

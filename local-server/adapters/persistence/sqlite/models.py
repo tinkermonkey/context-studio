@@ -28,6 +28,7 @@ from sqlalchemy import (
     DateTime,
     Float,
     ForeignKey,
+    ForeignKeyConstraint,
     Index,
     Integer,
     LargeBinary,
@@ -2514,3 +2515,138 @@ class MappingRuleRefRecord(Base):
 
     def __repr__(self) -> str:
         return f"<MappingRuleRefRecord(rule={self.rule_id}, entity={self.entity_id})>"
+
+
+class AdvocateRecord(Base):
+    """
+    An advocate persona (domain.advocacy.entities.Advocate), workspace-wide.
+
+    Its digest is not stored: the domain computes it from the persona's fields.
+    updated_at is set by the domain, never by the ORM, so a save that isn't an
+    edit (a retire) doesn't read as one.
+    """
+
+    __tablename__ = "advocates"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    name: Mapped[str] = mapped_column(String(255), nullable=False, unique=True)
+    constituent: Mapped[str] = mapped_column(Text, nullable=False)
+    perspective: Mapped[str] = mapped_column(Text, nullable=False, doc="Markdown")
+    configuration_ref: Mapped[str | None] = mapped_column(
+        String(255), nullable=True, doc="The advocate_review configuration; null for the default"
+    )
+    version: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    retired_at: Mapped[datetime | None] = mapped_column(UtcDateTime(), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime(), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(UtcDateTime(), nullable=False)
+
+    __table_args__ = (CheckConstraint("version >= 1", name="check_advocate_version"),)
+
+    def __repr__(self) -> str:
+        return f"<AdvocateRecord(id={self.id}, name={self.name})>"
+
+
+class AdvocateVersionRecord(Base):
+    """
+    One version of an advocate's persona, kept once when the version is made
+    (domain.advocacy.entities.AdvocateVersion); never updated. Opinions name
+    the version they were given under.
+    """
+
+    __tablename__ = "advocate_versions"
+
+    advocate_id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("advocates.id", ondelete="CASCADE"),
+        primary_key=True,
+        nullable=False,
+    )
+    version: Mapped[int] = mapped_column(Integer, primary_key=True, nullable=False)
+    name: Mapped[str] = mapped_column(String(255), nullable=False)
+    constituent: Mapped[str] = mapped_column(Text, nullable=False)
+    perspective: Mapped[str] = mapped_column(Text, nullable=False, doc="Markdown")
+    configuration_ref: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime(), nullable=False)
+
+    def __repr__(self) -> str:
+        return f"<AdvocateVersionRecord(advocate={self.advocate_id}, version={self.version})>"
+
+
+class AdvocateOpinionRecord(Base):
+    """
+    An advocate's opinion on a proposal's operation, or on the whole proposal
+    (operation_id and seq null) (domain.advocacy.opinions.AdvocateOpinion).
+
+    Advice only: nothing here is a decision. Whether it is stale is worked out
+    on read from operation_state and advocate_version, never stored.
+    """
+
+    __tablename__ = "advocate_opinions"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    proposal_id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("change_proposals.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    operation_id: Mapped[str | None] = mapped_column(
+        String(36),
+        ForeignKey("proposal_operations.id", ondelete="CASCADE"),
+        nullable=True,
+        index=True,
+    )
+    seq: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    advocate_id: Mapped[str] = mapped_column(String(36), nullable=False, index=True)
+    advocate_version: Mapped[int] = mapped_column(Integer, nullable=False)
+    advocate_digest: Mapped[str] = mapped_column(String(32), nullable=False)
+    run_id: Mapped[str] = mapped_column(
+        String(36), nullable=False, doc="The advocate_review run (operations.db)"
+    )
+    stance: Mapped[str] = mapped_column(String(10), nullable=False)
+    rationale: Mapped[str] = mapped_column(Text, nullable=False)
+    cited_ids: Mapped[Any] = mapped_column(JSON, nullable=False, default=list)
+    suggested_change: Mapped[str | None] = mapped_column(Text, nullable=True)
+    operation_state: Mapped[str] = mapped_column(
+        String(64),
+        nullable=False,
+        doc="The operation's amended_at (or 'as-proposed'), or the whole proposal's digest",
+    )
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime(), nullable=False)
+
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["advocate_id", "advocate_version"],
+            ["advocate_versions.advocate_id", "advocate_versions.version"],
+        ),
+        CheckConstraint("(operation_id IS NULL) = (seq IS NULL)", name="check_opinion_operation"),
+        CheckConstraint(
+            "stance IN ('support', 'oppose', 'concern', 'no_view')", name="check_opinion_stance"
+        ),
+    )
+
+    def __repr__(self) -> str:
+        return f"<AdvocateOpinionRecord(id={self.id}, proposal={self.proposal_id}, seq={self.seq})>"
+
+
+class TaxonomyAdvocateRecord(Base):
+    """One advocate on a taxonomy's panel; deleted with either."""
+
+    __tablename__ = "taxonomy_advocates"
+
+    taxonomy_id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("ontology_entities.id", ondelete="CASCADE"),
+        primary_key=True,
+        nullable=False,
+    )
+    advocate_id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("advocates.id", ondelete="CASCADE"),
+        primary_key=True,
+        nullable=False,
+        index=True,
+    )
+
+    def __repr__(self) -> str:
+        return f"<TaxonomyAdvocateRecord(taxonomy={self.taxonomy_id}, advocate={self.advocate_id})>"

@@ -1,0 +1,306 @@
+import { useId, useMemo, useState } from "react";
+import { Button, FormCallout } from "@tinkermonkey/heimdall-ui";
+import { useMapping, useMappingChoices } from "@/api/hooks/mappings";
+import { useAmendChangeProposal } from "@/api/hooks/proposals";
+import type { MappingUse, SuggestedFix } from "@/api/services/mappings";
+import type { ProposedOperation, ProposedOperationRequest } from "@/api/services/proposals";
+import {
+  ProposeMappingChangeDrawer,
+  errorLines,
+  type MappingChangeDraft,
+  type MappingChangeTarget,
+} from "@/components/mappings/editor/ProposeMappingChangeDrawer";
+import { mappingUseText } from "../decisionModel";
+
+const BASIS_TEXT: Record<string, string> = {
+  successor: "The replacement this proposal names",
+  parent: "The parent class",
+  same_name: "The same name on the taxonomy",
+};
+
+/** What a rule would match once a fix applies: "Would then match 3 individuals: Ada, Bo, Cy". */
+export function effectText(fix: SuggestedFix): string | undefined {
+  const effect = fix.effect;
+  if (!effect) return undefined;
+  const what = effect.count === 1 ? effect.matches.replace(/s$/, "") : effect.matches;
+  const shown = effect.sample ?? [];
+  const sample = shown.map((m) => m.title).join(", ");
+  const more = effect.count > shown.length ? ", …" : "";
+  const named = effect.names_new
+    ? " (it names something this proposal creates, which has no data yet)"
+    : "";
+  return `Would then match ${effect.count} ${what}${sample ? `: ${sample}${more}` : ""}${named}`;
+}
+
+/** The seq a rule's fixes take in this proposal (one per rule), when they go in it. */
+export function fixSeq(fixes: SuggestedFix[]): number | undefined {
+  const seq = fixes.find((f) => f.in_this_proposal)?.operation.seq;
+  return typeof seq === "number" ? seq : undefined;
+}
+
+const KIND_LABELS: Record<string, string> = {
+  narrow_guard: "Narrow the guard",
+  drop_parts: "Drop the parts that name it",
+  edit_settings: "Edit the settings as suggested",
+};
+
+/** A fix's button label: a settings fix says what it names instead, or that it leaves it out. */
+function fixLabel(fix: SuggestedFix, nameOf: (id: string | null | undefined) => string): string {
+  if (fix.kind !== "edit_settings") return KIND_LABELS[fix.kind];
+  return fix.replacement_id ? `Name ${nameOf(fix.replacement_id)} instead` : "Leave it out";
+}
+
+interface UseFixesProps {
+  use: MappingUse;
+  index: number;
+  proposalId: string | undefined;
+  taxonomyId: string;
+  operations: ProposedOperation[];
+  busy: boolean;
+  onAdd: (fix: SuggestedFix) => void;
+  onEdit: (use: MappingUse, target: MappingChangeTarget) => void;
+}
+
+/** One rule (or the settings) a blocked change names, and what fixes it. */
+function UseFixes({
+  use,
+  index,
+  proposalId,
+  taxonomyId,
+  operations,
+  busy,
+  onAdd,
+  onEdit,
+}: UseFixesProps) {
+  const testId = `review-blocked-fix-${index}`;
+  const ruleId = useId();
+  const own = use.owner_taxonomy_id === taxonomyId;
+  const fixes = use.suggested_fixes ?? [];
+  const retargets = fixes.filter((f) => f.kind === "retarget_rule" && f.in_this_proposal);
+  const others = fixes.filter((f) => f.in_this_proposal && f.kind in KIND_LABELS);
+  const { data: choices } = useMappingChoices(
+    use.mapping_id,
+    own && !!proposalId && (retargets.length > 0 || others.some((f) => !!f.replacement_id)),
+  );
+  // A candidate's name: an entity either side offers, or a create of this proposal ("$ref").
+  const nameOf = useMemo(() => {
+    const titles = new Map<string, string>();
+    for (const side of ["source", "target"] as const) {
+      for (const of of ["classes", "predicates", "relationship_types", "attributes"] as const) {
+        for (const choice of choices?.[side][of] ?? []) titles.set(choice.id, choice.title);
+      }
+    }
+    return (id: string | null | undefined) => {
+      if (!id) return "the replacement";
+      if (id.startsWith("$")) {
+        const create = operations.find((o) => o.ref === id.slice(1));
+        const title = create?.fields?.title;
+        return typeof title === "string" ? title : id;
+      }
+      return titles.get(id) ?? id;
+    };
+  }, [choices, operations]);
+
+  const seq = fixSeq(fixes);
+  const removal = fixes.find((f) => f.kind === "delete_rule" && f.in_this_proposal);
+
+  let body;
+  if (use.fixed_by_seq != null) {
+    body = (
+      <span className="review-muted" data-testid={`${testId}-fixed`}>
+        Fixed by operation #{use.fixed_by_seq}, which applies first.
+      </span>
+    );
+  } else if (!own) {
+    body = (
+      <span className="review-muted" data-testid={`${testId}-elsewhere`}>
+        This rule belongs to {use.owner_taxonomy_title ?? "another taxonomy"}: fixing it needs a
+        proposal there, which lands first. This proposal can&apos;t change it.
+      </span>
+    );
+  } else if (!proposalId) {
+    body = (
+      <span className="review-muted" data-testid={`${testId}-closed`}>
+        Only an open proposal takes a fix.
+      </span>
+    );
+  } else if (seq === undefined) {
+    body = (
+      <span className="review-muted" data-testid={`${testId}-none`}>
+        No fix to suggest here: change the mapping on its own page, then come back.
+      </span>
+    );
+  } else {
+    body = (
+      <>
+        {retargets.length > 0 && (
+          <ul className="review-blocked-fix__options" aria-label="Point the rule at">
+            {retargets.map((fix, i) => (
+              <li key={i} className="review-blocked-fix__option">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  disabled={busy}
+                  onClick={() => onAdd(fix)}
+                  aria-describedby={`${ruleId} ${ruleId}-why-${i}`}
+                  data-testid={`${testId}-retarget-${i}`}
+                >
+                  Point at {nameOf(fix.replacement_id)}
+                </Button>
+                <span
+                  id={`${ruleId}-why-${i}`}
+                  className="review-muted"
+                  data-testid={`${testId}-retarget-${i}-why`}
+                >
+                  {[fix.basis ? (BASIS_TEXT[fix.basis] ?? fix.basis) : undefined, effectText(fix)]
+                    .filter(Boolean)
+                    .join(". ")}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+        <div className="review-blocked-fix__actions">
+          {removal && (
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={busy}
+              onClick={() => onAdd(removal)}
+              aria-describedby={ruleId}
+              data-testid={`${testId}-remove`}
+            >
+              Remove rule
+            </Button>
+          )}
+          {others.map((fix, i) => (
+            <Button
+              key={i}
+              variant="secondary"
+              size="sm"
+              disabled={busy}
+              title={fix.summary}
+              onClick={() => onAdd(fix)}
+              aria-describedby={ruleId}
+              data-testid={`${testId}-${fix.kind}-${i}`}
+            >
+              {fixLabel(fix, nameOf)}
+            </Button>
+          ))}
+          <Button
+            variant="ghost"
+            size="sm"
+            disabled={busy}
+            onClick={() => onEdit(use, { proposalId, seq })}
+            aria-describedby={ruleId}
+            data-testid={`${testId}-edit`}
+          >
+            {use.rule_id ? "Edit rule" : "Edit settings"}
+          </Button>
+        </div>
+      </>
+    );
+  }
+
+  return (
+    <li className="review-blocked-fix" data-testid={testId}>
+      <span id={ruleId} className="review-blocked-fix__rule">
+        {mappingUseText({ ...use, fixed_by_seq: null })}
+      </span>
+      {body}
+    </li>
+  );
+}
+
+/** The rule editor drawer for one use, from the rule as it is, once its mapping is read. */
+function EditDrawer({
+  use,
+  target,
+  onClose,
+}: {
+  use: MappingUse;
+  target: MappingChangeTarget;
+  onClose: () => void;
+}) {
+  const { data: mapping } = useMapping(use.mapping_id);
+  if (!mapping) return null;
+  const rule = use.rule_id ? mapping.rules.find((r) => r.id === use.rule_id) : undefined;
+  const draft: MappingChangeDraft | null = !use.rule_id || rule ? { rule, op: "update" } : null;
+  return (
+    <ProposeMappingChangeDrawer mapping={mapping} draft={draft} target={target} onClose={onClose} />
+  );
+}
+
+export interface BlockedChangeFixesProps {
+  operation: ProposedOperation;
+  /** The proposal, when it is open; without it the rules are only listed. */
+  proposalId?: string;
+  /** The proposal's taxonomy: only its own rules are fixed in it. */
+  taxonomyId: string;
+  operations: ProposedOperation[];
+  busy?: boolean;
+}
+
+/**
+ * The rules a blocked change names (#1753), each with the fixes the server
+ * suggests (#1871, #1867) as actions (#1865): Point at <entity> for each
+ * replacement candidate with where it comes from and what the rule would then
+ * match, Remove rule, and Edit rule (the rule editor, on this proposal). Each
+ * adds its operation to this proposal at the seq the server gives, so the
+ * review then shows the rule as fixed. None is picked for the reviewer. A rule
+ * of another taxonomy is only described: its fix needs a proposal there.
+ */
+export function BlockedChangeFixes({
+  operation,
+  proposalId,
+  taxonomyId,
+  operations,
+  busy = false,
+}: BlockedChangeFixesProps) {
+  const amend = useAmendChangeProposal();
+  const [editing, setEditing] = useState<{
+    use: MappingUse;
+    target: MappingChangeTarget;
+  } | null>(null);
+  const uses = operation.mapping_in_use?.uses ?? [];
+  if (uses.length === 0) return null;
+
+  const add = (fix: SuggestedFix) => {
+    if (!proposalId) return;
+    amend.reset();
+    amend.mutate({
+      id: proposalId,
+      operations: [fix.operation as unknown as ProposedOperationRequest],
+    });
+  };
+
+  return (
+    <div className="review-blocked-fixes" data-testid="review-blocked-fixes">
+      <ul className="review-blocked-fixes__list" aria-label="Mapping rules that name it">
+        {uses.map((use, index) => (
+          <UseFixes
+            key={`${use.mapping_id}-${use.rule_id ?? "settings"}-${use.role}-${use.entity_id}`}
+            use={use}
+            index={index}
+            proposalId={proposalId}
+            taxonomyId={taxonomyId}
+            operations={operations}
+            busy={busy || amend.isPending}
+            onAdd={add}
+            onEdit={(u, target) => setEditing({ use: u, target })}
+          />
+        ))}
+      </ul>
+      {amend.error && (
+        <FormCallout variant="error" icon="alert" data-testid="review-blocked-fixes-error">
+          {errorLines(amend.error).map((line, i) => (
+            <div key={i}>{line}</div>
+          ))}
+        </FormCallout>
+      )}
+      {editing && (
+        <EditDrawer use={editing.use} target={editing.target} onClose={() => setEditing(null)} />
+      )}
+    </div>
+  );
+}

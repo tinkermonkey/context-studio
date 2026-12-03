@@ -25,6 +25,7 @@ The back-end is organized into bounded contexts, each owning its domain entities
 5. **Version Control & Collaboration** — change events, change proposals (review and apply), revert, sync
 6. **System Administration** — health, background tasks, configuration
 7. **Mappings** — mappings between taxonomies: typed, ordered rules that read one taxonomy as another (stored, reviewed and checked here; run by clients)
+8. **Advocacy** — advocates (reusable personas that each speak for one constituent of a taxonomy, versioned with a digest of their persona, each version kept), the panel of advocates each taxonomy has, and their opinions on proposals (stale once the operation or the advocate changes)
 
 ## Database Files
 
