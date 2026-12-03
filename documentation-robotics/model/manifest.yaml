@@ -1,9 +1,9 @@
 version: 0.1.0
 schema: documentation-robotics-v1
-cli_version: 0.9.0
+cli_version: 0.11.0
 spec_version: 0.16.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-03T13:48:03.170Z
+updated: 2026-12-03T14:58:18.990Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -48,11 +48,11 @@ layers:
     enabled: true
     elements:
       feature: 30
+      milestone: 31
       persona: 2
       softwarecapability: 15
       userworkflow: 5
       workflowstep: 18
-      milestone: 31
   security:
     order: 4
     name: Security
@@ -304,6 +304,9 @@ changeset_history:
     action: committed
   - name: house-milestones-2026-12-03
     committed_at: 2026-12-03T13:48:03.167Z
+    action: committed
+  - name: 1844 bundle dry runs validate a new taxonomy
+    committed_at: 2026-12-03T14:58:18.989Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

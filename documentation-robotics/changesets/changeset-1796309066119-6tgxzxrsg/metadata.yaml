@@ -9,8 +9,8 @@ description: |-
 
   **Done when:** the model says the bundle import service's dry run validates a new taxonomy's import, and that the service runs in the transaction scope; the build is verified against this plan.
 created: 2026-12-03T14:44:26.129Z
-modified: 2026-12-03T14:44:33.441Z
-status: staged
+modified: 2026-12-03T14:58:18.989Z
+status: committed
 baseSnapshot: v2:sha256:66546e7fb351d8f9a0295a410c357846e8724ef4459857f085c9178d84dfcbd4
 origin:
   kind: plan

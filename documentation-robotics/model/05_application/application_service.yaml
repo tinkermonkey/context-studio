@@ -233,7 +233,7 @@ application.applicationservice.bundle-import-service:
   type: applicationservice
   layer_id: application
   name: Bundle Import Service
-  description: Plans a Context Studio bundle (v2, with its mappings) against the workspace and proposes it as one change proposal; a re-import proposes only what changed.
+  description: Plans a Context Studio bundle (v2, with its mappings) against the workspace and proposes it as one change proposal; a re-import proposes only what changed. A dry run validates the whole import, a new taxonomy included, and writes nothing.
   attributes:
     serviceType: synchronous
   source_reference:

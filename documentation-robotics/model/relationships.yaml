@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-03T13:48:03.118Z
+# Last updated: 2026-12-03T14:58:18.941Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -18539,4 +18539,9 @@
   target: product.milestone.extraction-you-can-trust-on-real-documents
   predicate: scheduled-for
   layer: product
+  category: structural
+- source: application.applicationservice.bundle-import-service
+  target: application.applicationservice.transaction-scope
+  predicate: depends-on
+  layer: application
   category: structural
