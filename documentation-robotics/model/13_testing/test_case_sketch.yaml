@@ -388,3 +388,21 @@ testing.testcasesketch.proposal-list-searches-and-copies-short-ids:
     created_at: 2026-12-01T14:41:08.714Z
     updated_at: 2026-12-01T14:41:08.714Z
     version: 1
+testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions:
+  id: f2848286-5d31-4246-92d7-30e5ba4ce21b
+  path: testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: A submitted proposal document comes back with its decisions
+  description: "tests/integration/interchange/test_proposal_document.py: a document submitted, decided and exported comes back with every operation's decision, edits and replacement; malformed documents and unresolved names are refused with every problem, nothing stored."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/interchange/test_proposal_document.py
+  metadata:
+    created_at: 2026-12-03T14:50:50.909Z
+    updated_at: 2026-12-03T14:50:50.909Z
+    version: 1

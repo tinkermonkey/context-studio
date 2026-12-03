@@ -1892,9 +1892,7 @@ api.responses.amend-proposal-responses:
   type: responses
   layer_id: api
   name: Amend Proposal Responses
-  description: "200 the amended proposal (a dry run: validated only); 404 unknown
-    proposal; 409 not open, or a named operation is decided; 422 an invalid
-    operation."
+  description: "200 the amended proposal (a dry run: validated only); 404 unknown proposal; 409 not open, or a named operation is decided; 422 an invalid operation."
   metadata:
     created_at: 2026-11-24T12:40:18.623Z
     updated_at: 2026-11-24T12:40:18.623Z
@@ -1906,9 +1904,7 @@ api.responses.withdraw-proposal-responses:
   type: responses
   layer_id: api
   name: Withdraw Proposal Responses
-  description: 200 the withdrawn proposal; 404 unknown proposal or superseded_by;
-    409 not open, or the rollback conflicts
-    (ChangeProposalRevertConflictResponse blockers).
+  description: 200 the withdrawn proposal; 404 unknown proposal or superseded_by; 409 not open, or the rollback conflicts (ChangeProposalRevertConflictResponse blockers).
   metadata:
     created_at: 2026-11-24T12:40:18.625Z
     updated_at: 2026-11-24T12:40:18.625Z
@@ -1946,4 +1942,38 @@ api.responses.preview-revert-responses:
   metadata:
     created_at: 2026-11-19T16:59:46.682Z
     updated_at: 2026-11-19T16:59:46.682Z
+    version: 1
+api.responses.import-proposal-document-responses:
+  id: ab30f164-1076-443a-a18a-adde8b5d6986
+  path: api.responses.import-proposal-document-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: import-proposal-document-responses
+  description: "201: ChangeProposalResponse; 200 on a dry run; 422: ChangeProposalValidationErrorResponse (invalid_document, invalid_source)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/proposals_routes.py
+        symbol: import_proposal_document
+  metadata:
+    created_at: 2026-12-03T14:50:28.968Z
+    updated_at: 2026-12-03T14:50:28.968Z
+    version: 1
+api.responses.get-proposal-document-responses:
+  id: ec5f9dbd-2462-4a38-b420-05f02cc09e3a
+  path: api.responses.get-proposal-document-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-proposal-document-responses
+  description: "200: the context-studio-proposal document; 404 unknown proposal; 409 the taxonomy is gone or has no identifier."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/proposals_routes.py
+        symbol: get_proposal_document
+  metadata:
+    created_at: 2026-12-03T14:50:28.968Z
+    updated_at: 2026-12-03T14:50:28.968Z
     version: 1

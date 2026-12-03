@@ -14,8 +14,8 @@ description: |-
 
   **Done when:** a proposal submitted in this format, decided and exported, comes back with every operation's decision, edits and replacement.
 created: 2026-12-03T14:50:08.606Z
-modified: 2026-12-03T14:54:13.916Z
-status: staged
+modified: 2026-12-03T15:08:25.732Z
+status: committed
 baseSnapshot: v2:sha256:66546e7fb351d8f9a0295a410c357846e8724ef4459857f085c9178d84dfcbd4
 origin:
   kind: plan

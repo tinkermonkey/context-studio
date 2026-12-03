@@ -459,3 +459,22 @@ product.feature.mapping-pages:
     created_at: 2026-12-01T21:35:52.067Z
     updated_at: 2026-12-01T21:35:52.067Z
     version: 1
+product.feature.proposal-document:
+  id: 5a60179a-d371-496c-b1b9-efd50514636f
+  path: product.feature.proposal-document
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Proposal Document
+  description: Submit a proposal as a context-studio-proposal document, and export any proposal, decided or not, as the same document with every operation's decision, edits and replacement. Over REST, the chat/MCP tools and two scripts.
+  attributes:
+    priority: high
+    status: developing
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/proposals_routes.py
+  metadata:
+    created_at: 2026-12-03T14:50:50.908Z
+    updated_at: 2026-12-03T14:50:50.908Z
+    version: 1

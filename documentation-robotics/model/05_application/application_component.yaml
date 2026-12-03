@@ -993,7 +993,7 @@ application.applicationcomponent.interchange-chat-tools:
   type: applicationcomponent
   layer_id: application
   name: Interchange Chat Tools
-  description: "Chat/MCP tools for DR clients: submit a reflection plan, read spec changes and decisions."
+  description: "Chat/MCP tools for clients: submit a proposal document and read any proposal as one (submit_proposal_document, get_proposal_document); and, until DR moves to the document, submit a DR reflection plan and read spec changes and decisions."
   attributes:
     type: internal
   source_reference:
@@ -1536,4 +1536,25 @@ application.applicationcomponent.local-server:
   metadata:
     created_at: 2026-11-24T13:56:24.128Z
     updated_at: 2026-11-24T13:56:24.128Z
+    version: 1
+application.applicationcomponent.proposal-document-scripts:
+  id: ddb4dda8-e2c4-4063-b508-80771de04ca7
+  path: application.applicationcomponent.proposal-document-scripts
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Proposal Document Scripts
+  description: "scripts/import_proposal_document.py and scripts/export_proposal_document.py: submit a proposal document from a file, and write any proposal as one, against a workspace."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/scripts/import_proposal_document.py
+        symbol: main
+      - file: local-server/scripts/export_proposal_document.py
+        symbol: main
+  metadata:
+    created_at: 2026-12-03T14:50:50.908Z
+    updated_at: 2026-12-03T14:50:50.908Z
     version: 1
