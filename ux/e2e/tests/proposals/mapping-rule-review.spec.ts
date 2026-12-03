@@ -213,7 +213,14 @@ test.describe("Mapping rule review", () => {
       await expect(rules).toContainText("Element rules");
       const ruleRow = rules.getByTestId(`mapping-rule-${ruleId}`);
       await expect(ruleRow).toBeVisible();
-      await expect(ruleRow.getByRole("button")).toHaveCount(0);
+      // The rule changes only through a proposal: its only buttons start one (#1874).
+      await expect(ruleRow.getByRole("button")).toHaveCount(2);
+      await expect(ruleRow.getByTestId(`mapping-rule-actions-${ruleId}-change`)).toHaveText(
+        "Propose a change",
+      );
+      await expect(ruleRow.getByTestId(`mapping-rule-actions-${ruleId}-delete`)).toHaveText(
+        "Propose delete",
+      );
 
       const line = page.getByTestId(`mapping-rule-line-${ruleId}`);
       const source = line.getByTestId(`mapping-rule-line-${ruleId}-source-chip`);
