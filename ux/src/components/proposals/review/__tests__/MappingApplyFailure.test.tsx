@@ -140,6 +140,9 @@ describe("MappingApplyFailure", () => {
       ]),
     );
     expect(screen.getByTestId("review-blocked-fix-0-owner-taxonomy")).toHaveTextContent("C4");
+    expect(screen.getByTestId("mapping-apply-failure-text")).toHaveTextContent(
+      "mapping rules of another taxonomy name what it removes",
+    );
     expect(screen.queryByTestId("mapping-apply-failure-retry")).not.toBeInTheDocument();
   });
 
@@ -147,7 +150,7 @@ describe("MappingApplyFailure", () => {
     const onApply = renderFailure(failed([use({ fixed_by_seq: 3, suggested_fixes: [] })]), [fixOp]);
     expect(screen.getByTestId("mapping-apply-failure")).toHaveAttribute("data-state", "fixed");
     expect(screen.getByTestId("mapping-apply-failure-text")).toHaveTextContent(
-      "seq 3 of this proposal fixes them",
+      "Seq 3 of this proposal fixes them",
     );
     await userEvent.click(screen.getByRole("button", { name: "Retry with its fixes" }));
     expect(onApply).toHaveBeenCalledWith(["op-fix", "op-del"]);

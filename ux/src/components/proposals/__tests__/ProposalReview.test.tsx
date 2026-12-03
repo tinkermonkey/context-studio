@@ -1026,6 +1026,19 @@ describe("the review page", () => {
     });
   });
 
+  it("points a mapping_in_use failure's toast at the failure state, not the long reason", async () => {
+    failApply = "mapping_in_use: class Edit Check is named by 1 mapping rule(s): ...";
+    const user = await renderPage();
+    await user.click(screen.getByTestId("review-correct"));
+    await waitFor(() =>
+      expect(screen.getByTestId("toast-error")).toHaveTextContent(
+        "Apply failed | Mapping rules name what it removes: the failure shows each rule and its fix.",
+      ),
+    );
+    // In the inspector and in the apply results
+    expect(await screen.findAllByTestId("mapping-apply-failure")).toHaveLength(2);
+  });
+
   it("says why an apply failed and stays on the element", async () => {
     failApply = "domain_range_mismatch: target is Place, not Room";
     const user = await renderPage();
