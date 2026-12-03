@@ -5,10 +5,7 @@ security.authenticationconfig.mcp-bearer-token-authentication:
   type: authenticationconfig
   layer_id: security
   name: MCP Bearer Token Authentication
-  description: "Every MCP request must carry Authorization: Bearer with the token
-    from config.json mcp.auth_token, compared with hmac.compare_digest. The
-    token is generated on first start; rotate it by clearing the value and
-    restarting. The REST API itself has no login."
+  description: "Every MCP request must carry Authorization: Bearer with the token from config.json mcp.auth_token, compared with hmac.compare_digest. The token is generated on first start; rotate it by clearing the value and restarting. The REST API itself has no login."
   attributes:
     provider: local
     sessionTimeout: 0

@@ -5,8 +5,7 @@ business.businessobject.change-proposal:
   type: businessobject
   layer_id: business
   name: Change Proposal
-  description: Pending typed operations with source, rationale, evidence,
-    probability, scope, dataset and the pipeline that produced them.
+  description: Pending typed operations with source, rationale, evidence, probability, scope, dataset and the pipeline that produced them.
   source_reference:
     provenance: manual
     locations:
@@ -22,8 +21,7 @@ business.businessobject.decision-gold:
   type: businessobject
   layer_id: business
   name: Decision (Gold)
-  description: A reviewer's or approval policy's verdict on one operation, kept as
-    benchmark gold.
+  description: A reviewer's or approval policy's verdict on one operation, kept as benchmark gold.
   source_reference:
     provenance: manual
     locations:
@@ -39,8 +37,7 @@ business.businessobject.source-document:
   type: businessobject
   layer_id: business
   name: Source Document
-  description: A document (PDF, Markdown, HTML, text or URL) that extraction
-    reads; kept for citations.
+  description: A document (PDF, Markdown, HTML, text or URL) that extraction reads; kept for citations.
   source_reference:
     provenance: manual
     locations:

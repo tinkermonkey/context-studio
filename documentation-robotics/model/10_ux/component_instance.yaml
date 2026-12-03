@@ -5,8 +5,7 @@ ux.componentinstance.source-rail:
   type: componentinstance
   layer_id: ux
   name: Source Rail
-  description: "The source pane folded ([): highlights at their positions in the
-    text in verdict colours."
+  description: "The source pane folded ([): highlights at their positions in the text in verdict colours."
   attributes:
     ref: ux.librarycomponent.pane-rail
   source_reference:
@@ -25,8 +24,7 @@ ux.componentinstance.list-rail:
   type: componentinstance
   layer_id: ux
   name: List Rail
-  description: "The list folded (]): rows in list order with the position (5 /
-    37). Only when the proposal has source text."
+  description: "The list folded (]): rows in list order with the position (5 / 37). Only when the proposal has source text."
   attributes:
     ref: ux.librarycomponent.pane-rail
   source_reference:

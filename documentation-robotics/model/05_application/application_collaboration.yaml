@@ -5,9 +5,7 @@ application.applicationcollaboration.hexagonal-port-adapter-wiring:
   type: applicationcollaboration
   layer_id: application
   name: Hexagonal Port-Adapter Wiring
-  description: "Composition root collaboration: app.py wires domain services to
-    infrastructure adapters via dependency injection at startup, implementing
-    the hexagonal architecture pattern"
+  description: "Composition root collaboration: app.py wires domain services to infrastructure adapters via dependency injection at startup, implementing the hexagonal architecture pattern"
   source_reference:
     provenance: extracted
     locations:

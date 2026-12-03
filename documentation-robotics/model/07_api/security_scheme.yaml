@@ -5,9 +5,7 @@ api.securityscheme.mcp-bearer-token:
   type: securityscheme
   layer_id: api
   name: MCP Bearer Token
-  description: "Bearer token required on the /mcp endpoint (Authorization: Bearer
-    <auth_token>); the token is shown in Settings. The REST API has no auth
-    scheme: the Request Guard refuses disallowed Origin/Host headers instead."
+  description: "Bearer token required on the /mcp endpoint (Authorization: Bearer <auth_token>); the token is shown in Settings. The REST API has no auth scheme: the Request Guard refuses disallowed Origin/Host headers instead."
   attributes:
     type: http
     scheme: bearer

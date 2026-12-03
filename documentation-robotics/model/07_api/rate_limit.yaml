@@ -5,9 +5,7 @@ api.ratelimit.external-reference-api-rate-limit:
   type: ratelimit
   layer_id: api
   name: External Reference API Rate Limit
-  description: Per-source rate limits for external knowledge base requests
-    (ConceptNet, DBpedia, Wikidata, schema.org) — configured per-source in
-    config.json reference_sources
+  description: Per-source rate limits for external knowledge base requests (ConceptNet, DBpedia, Wikidata, schema.org) — configured per-source in config.json reference_sources
   attributes:
     requests: 60
     window: PT1M

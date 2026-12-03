@@ -5,9 +5,7 @@ testing.inputspacepartition.entity-node-type-discriminator:
   type: inputspacepartition
   layer_id: testing
   name: Entity node_type Discriminator
-  description: "Input space partition for node_type discriminator: covers
-    Taxonomy, ConceptScheme, Class (valid), and invalid/empty values — maps to
-    unified ontology_entities table in local.db"
+  description: "Input space partition for node_type discriminator: covers Taxonomy, ConceptScheme, Class (valid), and invalid/empty values — maps to unified ontology_entities table in local.db"
   attributes:
     presenceRule: required
     description: node_type discriminator partition for unified ontology_entities table

@@ -5,8 +5,7 @@ testing.coveragegap.s3-sync-e2e-coverage:
   type: coveragegap
   layer_id: testing
   name: S3 Sync E2E Coverage
-  description: "Coverage gap: S3 sync operations are not covered by automated E2E
-    tests due to external AWS dependency — manual verification required"
+  description: "Coverage gap: S3 sync operations are not covered by automated E2E tests due to external AWS dependency — manual verification required"
   attributes:
     severity: medium
     affectedRequirements: s3-sync-workflow

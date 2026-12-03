@@ -5,8 +5,7 @@ apm.span.api-request-span:
   type: span
   layer_id: apm
   name: API Request Span
-  description: Trace span representing the full duration of a single HTTP API
-    request, from receipt to response in the FastAPI application
+  description: Trace span representing the full duration of a single HTTP API request, from receipt to response in the FastAPI application
   attributes:
     traceId: ""
     spanId: ""
@@ -34,8 +33,7 @@ apm.span.database-query-span:
   type: span
   layer_id: apm
   name: Database Query Span
-  description: OpenTelemetry span covering SQLAlchemy database query execution
-    across local.db and operations.db
+  description: OpenTelemetry span covering SQLAlchemy database query execution across local.db and operations.db
   attributes:
     traceId: ""
     spanId: ""
@@ -63,8 +61,7 @@ apm.span.llm-completion-span:
   type: span
   layer_id: apm
   name: LLM Completion Span
-  description: Span around each LLM completion call (llm.complete.anthropic,
-    llm.complete.openai) with model and token attributes.
+  description: Span around each LLM completion call (llm.complete.anthropic, llm.complete.openai) with model and token attributes.
   attributes:
     traceId: ""
     spanId: ""

@@ -5,9 +5,7 @@ motivation.principle.agents-propose-and-people-decide:
   type: principle
   layer_id: motivation
   name: Agents Propose and People Decide
-  description: Every agent, chat or pipeline write lands as a proposal with
-    source, rationale, evidence and probability; only a per-taxonomy approval
-    policy may auto-apply routine changes.
+  description: Every agent, chat or pipeline write lands as a proposal with source, rationale, evidence and probability; only a per-taxonomy approval policy may auto-apply routine changes.
   attributes:
     category: operational
   source_reference:
@@ -25,8 +23,7 @@ motivation.principle.one-tool-registry-for-every-face:
   type: principle
   layer_id: motivation
   name: One Tool Registry for Every Face
-  description: Chat tools and MCP tools come from one registry, so anything the
-    chat can do an agent can do.
+  description: Chat tools and MCP tools come from one registry, so anything the chat can do an agent can do.
   attributes:
     category: architecture
   source_reference:
@@ -44,8 +41,7 @@ motivation.principle.the-repo-releases-and-context-studio-refines:
   type: principle
   layer_id: motivation
   name: The Repo Releases and Context Studio Refines
-  description: Client specs ship from their own repos, gated by their own evals;
-    CS keeps claims, decisions, gold, provenance and history.
+  description: Client specs ship from their own repos, gated by their own evals; CS keeps claims, decisions, gold, provenance and history.
   attributes:
     category: integration
   source_reference:
@@ -63,8 +59,7 @@ motivation.principle.intent-travels-with-every-call:
   type: principle
   layer_id: motivation
   name: Intent Travels with Every Call
-  description: Taxonomy vision and summary, scheme scope notes and class
-    definitions go into every agent's and pipeline's context.
+  description: Taxonomy vision and summary, scheme scope notes and class definitions go into every agent's and pipeline's context.
   attributes:
     category: data
   source_reference:
@@ -82,8 +77,7 @@ motivation.principle.clients-drive-proposals:
   type: principle
   layer_id: motivation
   name: Clients Drive Proposals
-  description: CS adjudicates; it does not originate proposals or run its own
-    reflections on a client's taxonomy (catch-up after a re-import excepted).
+  description: CS adjudicates; it does not originate proposals or run its own reflections on a client's taxonomy (catch-up after a re-import excepted).
   attributes:
     category: integration
   source_reference:
@@ -101,9 +95,7 @@ motivation.principle.keep-several-implementations-and-garden-them:
   type: principle
   layer_id: motivation
   name: Keep Several Implementations and Garden Them
-  description: Each pipeline type keeps several selectable implementations; the
-    registry names the default; dead ones are removed rather than one winner
-    kept.
+  description: Each pipeline type keeps several selectable implementations; the registry names the default; dead ones are removed rather than one winner kept.
   attributes:
     category: development
   source_reference:
@@ -121,8 +113,7 @@ motivation.principle.hexagonal-domain-purity:
   type: principle
   layer_id: motivation
   name: Hexagonal Domain Purity
-  description: domain/ has no infrastructure imports; adapters implement the
-    domain's ports (checked by scripts/check_domain_imports.py).
+  description: domain/ has no infrastructure imports; adapters implement the domain's ports (checked by scripts/check_domain_imports.py).
   attributes:
     category: architecture
   source_reference:
@@ -140,10 +131,7 @@ motivation.principle.reliability-and-simplicity-first-in-review:
   type: principle
   layer_id: motivation
   name: Reliability and Simplicity First in Review
-  description: "In the review surface, reliability and simplicity come before a
-    single mechanism: revert stays two-path (exact in-place undo while unlanded,
-    a reviewed reversal proposal once landed) rather than an inverse proposal
-    for everything."
+  description: "In the review surface, reliability and simplicity come before a single mechanism: revert stays two-path (exact in-place undo while unlanded, a reviewed reversal proposal once landed) rather than an inverse proposal for everything."
   attributes:
     category: operational
     documentation: Owner decision 8 (19 Nov 2026).

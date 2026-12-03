@@ -5,9 +5,7 @@ apm.traceconfiguration.server-trace-configuration:
   type: traceconfiguration
   layer_id: apm
   name: Server Trace Configuration
-  description: "OpenTelemetry TracerProvider for local-server: resource, batch
-    span processor and OTLP exporter, set up when telemetry is enabled in
-    config.json."
+  description: "OpenTelemetry TracerProvider for local-server: resource, batch span processor and OTLP exporter, set up when telemetry is enabled in config.json."
   source_reference:
     provenance: extracted
     locations:
@@ -24,8 +22,7 @@ apm.traceconfiguration.browser-trace-configuration:
   type: traceconfiguration
   layer_id: apm
   name: Browser Trace Configuration
-  description: Web TracerProvider for the UX with an OTLP HTTP exporter
-    (VITE_OTLP_ENDPOINT, default localhost:4318).
+  description: Web TracerProvider for the UX with an OTLP HTTP exporter (VITE_OTLP_ENDPOINT, default localhost:4318).
   source_reference:
     provenance: extracted
     locations:
