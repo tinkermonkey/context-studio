@@ -4,7 +4,7 @@ changes as a change proposal, then fetch what was decided.
 
 - `submit_proposal_document`: a `context-studio-proposal` document becomes a
   proposal on the taxonomy it names, as `scripts/import_proposal_document.py`
-  makes it (`domain/interchange/proposal_document.py`).
+  makes it (`domain/versioning/proposal_document.py`).
 - `get_proposal_document`: any proposal as that document, each operation with
   its decision, as `GET /api/proposals/{id}/document` serves it.
 
