@@ -62,6 +62,9 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
           children,
           ariaLabel,
           placement: _p,
+          multiple = false,
+          values,
+          onValuesChange,
           ...props
         }: any,
         ref: any,
@@ -71,8 +74,20 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
           {
             ref,
             className: ["select", error && "select--error", className].filter(Boolean).join(" "),
-            onChange: onChange ? (e: any) => onChange(e.target.value) : undefined,
             "aria-label": ariaLabel,
+            ...(multiple
+              ? {
+                  // Multi mode: a native multiple select reporting the whole selection.
+                  multiple: true,
+                  value: values,
+                  onChange: onValuesChange
+                    ? (e: any) =>
+                        onValuesChange(
+                          Array.from(e.target.selectedOptions, (o: any) => o.value as string),
+                        )
+                    : undefined,
+                }
+              : { onChange: onChange ? (e: any) => onChange(e.target.value) : undefined }),
             ...props,
           },
           children,

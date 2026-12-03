@@ -745,6 +745,106 @@ selectors:
     component: components/ontology/IndividualDrawer.tsx
     description: Close button in individual detail drawer
 
+  # Advocates Page (Review → Advocates)
+  - selector: advocates-page
+    component: components/advocates/AdvocatesPage.tsx
+    description: Advocates page container
+  - selector: advocate-add-button
+    component: components/advocates/AdvocatesPage.tsx
+    description: Header button that opens the new advocate modal
+  - selector: advocates-filter-bar
+    component: components/advocates/AdvocatesPage.tsx
+    description: Filter bar with name/constituent search and the active/with-retired control
+  - selector: advocates-show-control
+    component: components/advocates/AdvocatesPage.tsx
+    description: "Segmented control that shows active advocates only, or with retired ones"
+  - selector: advocates-table
+    component: components/advocates/AdvocatesPage.tsx
+    description: Advocates table wrapper (aria-busy while loading)
+  - selector: advocate-row-*
+    component: components/advocates/AdvocatesPage.tsx
+    description: An advocate's name cell in its table row; click opens it in the inspector
+  - selector: advocate-inspector
+    component: components/advocates/AdvocateInspector.tsx
+    description: Inspector for the selected advocate beside the table
+  - selector: advocate-edit-button
+    component: components/advocates/AdvocateInspector.tsx
+    description: Inspector button that opens the edit advocate modal (not on a retired advocate)
+  - selector: advocate-retire-button
+    component: components/advocates/AdvocateInspector.tsx
+    description: Inspector button that asks to retire the advocate (not on a retired advocate)
+  - selector: advocate-inspector-close
+    component: components/advocates/AdvocateInspector.tsx
+    description: Inspector button that closes it
+  - selector: advocate-retired-note
+    component: components/advocates/AdvocateInspector.tsx
+    description: Note on a retired advocate that it sits on no panel and can't be edited; its opinions are kept
+  - selector: advocate-panels
+    component: components/advocates/AdvocateInspector.tsx
+    description: Chips naming the taxonomies whose panels seat the advocate
+  - selector: advocate-panels-empty
+    component: components/advocates/AdvocateInspector.tsx
+    description: Note that the advocate sits on no taxonomy's panel
+  - selector: advocate-perspective
+    component: components/advocates/AdvocateInspector.tsx
+    description: The advocate's perspective, rendered as markdown
+  - selector: advocate-form-modal
+    component: components/advocates/AdvocateFormModal.tsx
+    description: Modal that defines a new advocate or edits one's persona
+  - selector: advocate-name-input
+    component: components/advocates/AdvocateFormModal.tsx
+    description: Advocate name input
+  - selector: advocate-constituent-input
+    component: components/advocates/AdvocateFormModal.tsx
+    description: Input for who the advocate speaks for
+  - selector: advocate-perspective-input
+    component: components/advocates/AdvocateFormModal.tsx
+    description: Markdown textarea for the advocate's perspective
+  - selector: advocate-configuration-select
+    component: components/advocates/AdvocateFormModal.tsx
+    description: Advocate review configuration that runs the advocate; the default when none is picked
+  - selector: advocate-submit-button
+    component: components/advocates/AdvocateFormModal.tsx
+    description: Creates the advocate or saves the edit
+  - selector: advocate-form-error
+    component: components/advocates/AdvocateFormModal.tsx
+    description: Error from saving the advocate that belongs to no one field
+  - selector: advocate-retire-dialog
+    component: components/advocates/RetireAdvocateDialog.tsx
+    description: Confirm dialog for retiring an advocate
+
+  # Taxonomy Panel (taxonomy page)
+  - selector: taxonomy-panel
+    component: components/advocates/TaxonomyPanelEditor.tsx
+    description: Panel listing the advocates on a taxonomy's panel, on the taxonomy's page
+  - selector: taxonomy-panel-advocates
+    component: components/advocates/TaxonomyPanelEditor.tsx
+    description: List of the panel's advocates
+  - selector: taxonomy-panel-advocate-*
+    component: components/advocates/TaxonomyPanelEditor.tsx
+    description: Link to one panel advocate on the Advocates page
+  - selector: taxonomy-panel-empty
+    component: components/advocates/TaxonomyPanelEditor.tsx
+    description: Note that the taxonomy's panel is empty
+  - selector: taxonomy-panel-edit
+    component: components/advocates/TaxonomyPanelEditor.tsx
+    description: Button that starts picking the panel
+  - selector: taxonomy-panel-picker
+    component: components/advocates/TaxonomyPanelEditor.tsx
+    description: Multi-select of the workspace's active advocates for the panel
+  - selector: taxonomy-panel-save
+    component: components/advocates/TaxonomyPanelEditor.tsx
+    description: Saves the picked panel whole
+  - selector: taxonomy-panel-cancel
+    component: components/advocates/TaxonomyPanelEditor.tsx
+    description: Stops picking without saving
+  - selector: taxonomy-panel-no-advocates
+    component: components/advocates/TaxonomyPanelEditor.tsx
+    description: Note, while picking, that no advocates are defined yet
+  - selector: taxonomy-panel-manage
+    component: components/advocates/TaxonomyPanelEditor.tsx
+    description: Link to the Advocates page from the empty picker
+
   # Datasets Page (Data → Datasets)
   - selector: datasets-page
     component: components/datasets/DatasetsPage.tsx
