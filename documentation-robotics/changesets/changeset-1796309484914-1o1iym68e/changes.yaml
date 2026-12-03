@@ -1,0 +1,333 @@
+- type: update
+  elementId: ux.dataconfig.use-delete-class
+  layerName: ux
+  before:
+    id: 896c3b67-ca4f-4f75-a45d-75346de4c803
+    path: ux.dataconfig.use-delete-class
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useDeleteClass
+    description: DELETE /api/classes/{class_id}.
+    attributes: &a1
+      source: api
+      target: api.operation.delete-class
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/ontology/useClasses.ts
+          symbol: useDeleteClass
+    metadata: &a2
+      created_at: 2026-11-19T15:50:49.276Z
+      updated_at: 2026-11-19T15:50:49.276Z
+      version: 1
+  after:
+    id: 896c3b67-ca4f-4f75-a45d-75346de4c803
+    path: ux.dataconfig.use-delete-class
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useDeleteClass
+    description: DELETE /api/classes/{class_id}. On success it refreshes every query under the classes root key except the deleted class's own ([classesRoot, id, ...]), which could only answer 404 while the drawer still shows it, and the schemes root for the scheme's class count.
+    attributes: *a1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/ontology/useClasses.ts
+          symbol: useDeleteClass
+        - file: ux/src/api/hooks/ontology/invalidateAfterDelete.ts
+          symbol: invalidateAfterDelete
+    metadata: *a2
+  timestamp: 2026-12-03T14:51:45.425Z
+  sequenceNumber: 0
+- type: update
+  elementId: ux.dataconfig.use-delete-property
+  layerName: ux
+  before:
+    id: efcbee0b-2c1b-4428-b377-0170f0ddef6c
+    path: ux.dataconfig.use-delete-property
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useDeleteProperty
+    description: DELETE /api/properties/{property_id}.
+    attributes: &a3
+      source: api
+      target: api.operation.delete-property-definition
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/ontology/useProperties.ts
+          symbol: useDeleteProperty
+    metadata: &a4
+      created_at: 2026-11-19T15:50:49.277Z
+      updated_at: 2026-11-19T15:50:49.277Z
+      version: 1
+  after:
+    id: efcbee0b-2c1b-4428-b377-0170f0ddef6c
+    path: ux.dataconfig.use-delete-property
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useDeleteProperty
+    description: DELETE /api/properties/{property_id}. On success it refreshes every query under the properties root key except the deleted property's own (its edge attributes), which could only answer 404 while the drawer still shows it.
+    attributes: *a3
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/ontology/useProperties.ts
+          symbol: useDeleteProperty
+        - file: ux/src/api/hooks/ontology/invalidateAfterDelete.ts
+          symbol: invalidateAfterDelete
+    metadata: *a4
+  timestamp: 2026-12-03T14:51:45.956Z
+  sequenceNumber: 1
+- type: add
+  elementId: testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone
+  layerName: testing
+  after:
+    id: ccb98d87-f5a1-4254-a990-f1083a6c82ec
+    path: testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: A delete leaves the deleted entity's queries alone
+    description: "Regression (#1823): after a successful useDeleteProperty or useDeleteClass, the other property's edge attributes and the other class's attribute definitions are fetched again and the deleted one's are not, so a drawer still showing it logs no 404."
+    attributes:
+      status: automated
+      implementationFormat: automated
+    metadata:
+      created_at: 2026-12-03T14:51:47.614Z
+      updated_at: 2026-12-03T14:51:47.614Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/api/hooks/ontology/__tests__/useDelete.invalidation.test.tsx
+          symbol: a successful delete does not refetch the deleted entity's own queries > useDeleteProperty leaves the deleted property's attributes alone and refreshes the others
+        - file: ux/src/api/hooks/ontology/__tests__/useDelete.invalidation.test.tsx
+          symbol: a successful delete does not refetch the deleted entity's own queries > useDeleteClass leaves the deleted class's attribute definitions alone and refreshes the others
+  timestamp: 2026-12-03T14:51:47.813Z
+  sequenceNumber: 2
+- type: add
+  elementId: testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette
+  layerName: testing
+  after:
+    id: 8c167245-3c29-4d7b-a248-fac07ef9f0fb
+    path: testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Ctrl+K opens and closes the command palette
+    description: "E2E Test Case 12 and a useKeyboardShortcut unit test: a meta shortcut also fires on Ctrl, the modifier on Linux and Windows, so Ctrl+K opens the palette with its input focused and Ctrl+K again closes it."
+    attributes:
+      status: automated
+      implementationFormat: automated
+    metadata:
+      created_at: 2026-12-03T14:51:47.614Z
+      updated_at: 2026-12-03T14:51:47.614Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/e2e/tests/shell/command-palette.spec.ts
+          symbol: "Command Palette > Test Case 12: Open and Close the Palette via Ctrl+K (Linux and Windows)"
+        - file: ux/src/hooks/__tests__/useKeyboardShortcut.test.tsx
+          symbol: useKeyboardShortcut > calls a meta shortcut's handler on Ctrl too, the modifier on Linux and Windows
+  timestamp: 2026-12-03T14:54:05.464Z
+  sequenceNumber: 3
+- type: add
+  elementId: testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding
+  layerName: testing
+  after:
+    id: 3f582ded-31a3-495c-beb9-b6f5c5b3b05c
+    path: testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Benchmark replay runs offline with the fake embedding
+    description: The benchmark ontology built with embedding_model=None embeds with the hash-based fake, so the replay tests whose prompts don't depend on the schema index (find-then-type, single call, stale cassette) run with no model and no network; only the two-pass recordings need the pinned model.
+    attributes:
+      status: automated
+      implementationFormat: automated
+    metadata:
+      created_at: 2026-12-03T14:51:47.615Z
+      updated_at: 2026-12-03T14:51:47.615Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/tests/integration/pipelines/test_extraction_benchmark_replay.py
+          symbol: test_the_offline_ontology_embeds_without_the_model
+        - file: local-server/scripts/benchmark_replay.py
+          symbol: benchmark_ontology
+  timestamp: 2026-12-03T14:51:47.813Z
+  sequenceNumber: 4
+- type: add
+  elementId: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
+  layerName: testing
+  after:
+    id: a88ae403-2e15-48af-b8ee-5b67b266aa3b
+    path: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
+    spec_node_id: testing.environmentfactor
+    type: environmentfactor
+    layer_id: testing
+    name: Pinned embedding model in the Hugging Face cache
+    description: Tests marked embedding_model need the all-MiniLM-L12-v2 sentence-transformers model in the local Hugging Face cache, downloaded once with network; deselect them with -m 'not embedding_model'.
+    attributes:
+      factorType: dependency-version
+      value: all-MiniLM-L12-v2 in the local Hugging Face cache
+      testImpact: Without it the two-pass benchmark replay tests fail with a message saying how to download it; every other replay test runs offline.
+    metadata:
+      created_at: 2026-12-03T14:51:47.615Z
+      updated_at: 2026-12-03T14:51:47.615Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/pytest.ini
+          symbol: embedding_model
+  timestamp: 2026-12-03T14:54:33.619Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: testing.testcoveragetarget.ux-api-client-tests::composes::testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.ux-api-client-tests
+    target: testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-03T14:51:47.813Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone::tests::ux.view.property-drawer
+  layerName: testing
+  after:
+    source: testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone
+    target: ux.view.property-drawer
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T14:51:47.813Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone::tests::ux.view.class-drawer
+  layerName: testing
+  after:
+    source: testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone
+    target: ux.view.class-drawer
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T14:51:47.813Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: testing.testcoveragetarget.playwright-e2e-tests::composes::testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.playwright-e2e-tests
+    target: testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-03T14:51:47.813Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette::tests::ux.view.command-palette
+  layerName: testing
+  after:
+    source: testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette
+    target: ux.view.command-palette
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T14:51:47.813Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: testing.testcoveragetarget.pipeline-integration-tests::composes::testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.pipeline-integration-tests
+    target: testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-03T14:51:47.813Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding::tests::business.businessservice.pipeline-benchmarking-service
+  layerName: testing
+  after:
+    source: testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding
+    target: business.businessservice.pipeline-benchmarking-service
+    predicate: tests
+    layer: testing
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-03T14:51:47.813Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: testing.testcoveragemodel.context-studio-backend-test-coverage-model::composes::testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
+  layerName: testing
+  after:
+    source: testing.testcoveragemodel.context-studio-backend-test-coverage-model
+    target: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-03T14:51:47.813Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache::references::technology.systemsoftware.sentence-transformers
+  layerName: testing
+  after:
+    source: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
+    target: technology.systemsoftware.sentence-transformers
+    predicate: references
+    layer: testing
+    targetLayer: technology
+    category: structural
+  timestamp: 2026-12-03T14:51:47.813Z
+  sequenceNumber: 14
+- type: update
+  elementId: ux.dataconfig.use-delete-property
+  layerName: ux
+  before:
+    id: efcbee0b-2c1b-4428-b377-0170f0ddef6c
+    path: ux.dataconfig.use-delete-property
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useDeleteProperty
+    description: DELETE /api/properties/{property_id}. On success it refreshes every query under the properties root key except the deleted property's own (its edge attributes), which could only answer 404 while the drawer still shows it.
+    attributes: &a5
+      source: api
+      target: api.operation.delete-property-definition
+    source_reference: &a6
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/ontology/useProperties.ts
+          symbol: useDeleteProperty
+        - file: ux/src/api/hooks/ontology/invalidateAfterDelete.ts
+          symbol: invalidateAfterDelete
+    metadata: &a7
+      created_at: 2026-11-19T15:50:49.277Z
+      updated_at: 2026-11-19T15:50:49.277Z
+      version: 1
+  after:
+    id: efcbee0b-2c1b-4428-b377-0170f0ddef6c
+    path: ux.dataconfig.use-delete-property
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useDeleteProperty
+    description: DELETE /api/properties/{property_id}. On success it refreshes every query under the properties root key except the deleted property's own (its edge attributes), which could only answer 404 while the drawer still shows it, and the content counts root (property counts by domain class).
+    attributes: *a5
+    source_reference: *a6
+    metadata: *a7
+  timestamp: 2026-12-03T14:54:05.473Z
+  sequenceNumber: 16

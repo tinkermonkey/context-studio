@@ -20,8 +20,12 @@ so what a refusal asks for depends on where the rules live:
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
 from domain.mapping.value_objects import EntityKind, RuleKind, Side
+
+if TYPE_CHECKING:
+    from domain.mapping.fixes import SuggestedFix
 
 
 @dataclass(frozen=True)
@@ -49,6 +53,9 @@ class MappingUse:
         fixed_by_seq: Set on review: the seq of the operation of the same proposal
             that stops this rule naming the entity (None when none does, or when
             the rule is on another taxonomy, which the proposal can't change)
+        suggested_fixes: Set on review when nothing in the proposal fixes it
+            yet: the edits that would stop the rule naming the entity, each a
+            ready operation (see `domain.mapping.fixes`, #1871)
     """
 
     mapping_id: str
@@ -66,6 +73,7 @@ class MappingUse:
     entity_id: str
     detail: str | None = None
     fixed_by_seq: int | None = None
+    suggested_fixes: tuple["SuggestedFix", ...] = ()
 
     @property
     def label(self) -> str:

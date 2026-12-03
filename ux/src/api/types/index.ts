@@ -9336,6 +9336,11 @@ export interface components {
        * @description The seq of the operation of this proposal that deletes or updates the rule so it no longer names the entity; that one applies first. Null when none does or the rule is on another taxonomy
        */
       fixed_by_seq?: number | null;
+      /**
+       * Suggested Fixes
+       * @description On a proposal read, when no operation of the proposal fixes it yet: the edits that would let the change through, the ones that keep most of the rule first (retarget, narrow or drop parts, then delete). Apply one, then the change. Empty on the /mappings/uses lookup
+       */
+      suggested_fixes?: components["schemas"]["SuggestedFixResponse"][];
     };
     /**
      * MappingUsesResponse
@@ -9346,6 +9351,16 @@ export interface components {
       uses: components["schemas"]["MappingUseResponse"][];
       /** Total */
       total: number;
+    };
+    /**
+     * MatchedEntityResponse
+     * @description One individual or relationship a rule matches.
+     */
+    MatchedEntityResponse: {
+      /** Id */
+      id: string;
+      /** Title */
+      title: string;
     };
     /**
      * McpConnectionResponse
@@ -10717,7 +10732,7 @@ export interface components {
        * @description A pending or failed relationship create whose source or target doesn't fit its type's domain or range (inheritance-aware: an individual of a subclass fits): why, e.g. 'target is Place, not Room'. Applying it fails (domain_range_mismatch) and the approval policy never auto-applies it. Null otherwise, and in proposal lists (read the proposal for it)
        */
       domain_range_mismatch?: string | null;
-      /** @description A pending or failed delete of a class (or its attributes), predicate, relationship type or attribute that a mapping rule (or a mapping's settings) names, or an attribute update that stops allowing a value a rule's guard tests: the rules involved, on either taxonomy, and the order to fix them in. Applying it fails (mapping_in_use) until no rule names it; the approval policy never auto-applies it. Rules of another taxonomy are fixed by a proposal on that taxonomy first. Null otherwise, and in proposal lists (read the proposal for it) */
+      /** @description A pending or failed delete of a class (or its attributes), predicate, relationship type or attribute that a mapping rule (or a mapping's settings) names, or an attribute update that stops allowing a value a rule's guard tests: the rules involved, on either taxonomy, and the order to fix them in. Applying it fails (mapping_in_use) until no rule names it; the approval policy never auto-applies it. Rules of another taxonomy are fixed by a proposal on that taxonomy first. Each use nothing fixes yet carries suggested_fixes, each a ready operation. Null otherwise, and in proposal lists (read the proposal for it) */
       mapping_in_use?: components["schemas"]["MappingInUseResponse"] | null;
       /**
        * Proposed Replacement Id
@@ -11619,6 +11634,33 @@ export interface components {
       also_defensible?: string[] | null;
     };
     /**
+     * RuleEffectResponse
+     * @description What a rule would match in its source taxonomy's data once the fix is applied.
+     */
+    RuleEffectResponse: {
+      /**
+       * Matches
+       * @description individuals or relationships
+       */
+      matches: string;
+      /**
+       * Count
+       * @description How many it matches today
+       */
+      count: number;
+      /**
+       * Sample
+       * @description Up to 5 of them, by name
+       */
+      sample?: components["schemas"]["MatchedEntityResponse"][];
+      /**
+       * Names New
+       * @description It names an entity this proposal creates, which has no data yet: the count is what the rest of the rule matches today
+       * @default false
+       */
+      names_new: boolean;
+    };
+    /**
      * RuleKind
      * @description The six kinds of mapping rule.
      *
@@ -12501,6 +12543,53 @@ export interface components {
        * @description Maximum traversal depth from center node
        */
       depth: number;
+    };
+    /**
+     * SuggestedFixResponse
+     * @description One edit that stops a rule (or a mapping's settings) naming what a change removes.
+     */
+    SuggestedFixResponse: {
+      /**
+       * Kind
+       * @description retarget_rule (name a replacement candidate, see basis), narrow_guard (stop testing the removed values), drop_parts (leave out the optional parts that name it), edit_settings (the mapping's settings), or delete_rule
+       */
+      kind: string;
+      /**
+       * Summary
+       * @description The fix as a person reads it
+       */
+      summary: string;
+      /**
+       * Basis
+       * @description For a retarget (or a settings edit naming a replacement), where the candidate comes from: successor (the replacement the change names: a merge, rename or split), parent (the deleted class's parent), same_name (an entity of the same kind with the same identifier or title on the taxonomy, or created by this proposal). Each candidate is its own fix; none is picked for you
+       */
+      basis?: string | null;
+      /**
+       * Replacement Id
+       * @description That candidate: an id, or "$<ref>" of a create in this proposal
+       */
+      replacement_id?: string | null;
+      /** @description For a rule update: what the rule would then match in its source taxonomy's data (individuals or relationships, a count and a sample) */
+      effect?: components["schemas"]["RuleEffectResponse"] | null;
+      /**
+       * Taxonomy Id
+       * @description The taxonomy that owns the mapping, where the fix is proposed
+       */
+      taxonomy_id: string;
+      /** Taxonomy Title */
+      taxonomy_title?: string | null;
+      /**
+       * In This Proposal
+       * @description Whether the fix goes in this proposal. False for a rule of another taxonomy: propose `operation` on that taxonomy and apply it first
+       */
+      in_this_proposal: boolean;
+      /**
+       * Operation
+       * @description The fix as a ready operation ({seq, op, kind, target_id, fields, rationale}), to add to this proposal as it is (amend_proposal add, or the REST amend). seq is the highest free seq ahead of the change when one is free (after the create of a successor it names), else the next free one: then apply the fix on its own first. No seq for another taxonomy's rule
+       */
+      operation: {
+        [key: string]: unknown;
+      };
     };
     /**
      * SyncResultResponse

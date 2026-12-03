@@ -13,10 +13,12 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from adapters.chat.mapping_tools import build_mapping_tools
-from adapters.chat.proposal_tools import ProposeChangesTool
+from adapters.chat.proposal_tools import GetProposalTool, ProposeChangesTool
 from adapters.web.mapping_routes import router as mapping_router
 from adapters.web.proposals_routes import router as proposal_router
-from domain.versioning.proposals import ProposalSource
+from domain.versioning.proposals import OperationDraft, ProposalSource
+from domain.versioning.proposals import OperationKind as K
+from domain.versioning.proposals import OperationType as T
 from tests.integration.versioning.test_mapping_proposals import (  # noqa: F401 - fixtures
     World,
     session_factory,
@@ -150,3 +152,201 @@ def test_propose_changes_dry_run_says_what_it_would_refuse(world):
     assert operation["auto_apply"] is False
     assert operation["mapping_in_use"]["order"][0].startswith("Propose the fix on taxonomy")
     assert "mapping_in_use" in payload["next"]
+
+
+def _fixes(client, proposal_id):
+    """The suggested fixes of each use of the proposal's first blocked operation (#1871)."""
+    proposal = client.get(f"/api/proposals/{proposal_id}").json()
+    blocked = next(o for o in proposal["operations"] if o.get("mapping_in_use"))
+    return [u["suggested_fixes"] for u in blocked["mapping_in_use"]["uses"]]
+
+
+def _without_empty(value):
+    """A REST value as the tools give it: no None, {} or [] values."""
+    if isinstance(value, dict):
+        return {
+            k: _without_empty(v) for k, v in value.items() if v is not None and v != {} and v != []
+        }
+    if isinstance(value, list):
+        return [_without_empty(v) for v in value]
+    return value
+
+
+def _apply_all(client, proposal_id):
+    proposal = client.get(f"/api/proposals/{proposal_id}").json()
+    ids = [o["id"] for o in proposal["operations"] if o["status"] in ("pending", "failed")]
+    applied = client.post(f"/api/proposals/{proposal_id}/apply", json={"operation_ids": ids})
+    assert applied.status_code == 200, applied.text
+    return {o["seq"]: o for o in applied.json()["operations"]}
+
+
+def test_a_suggested_retarget_added_as_is_lets_the_delete_through(world, client):
+    _, rules = world.a_mapping()
+    created = client.post(
+        "/api/proposals",
+        json={
+            "taxonomy_id": world.dr.id,
+            "title": "Persona becomes Role",
+            "operations": [
+                {
+                    "seq": 1,
+                    "op": "create",
+                    "kind": "class",
+                    "ref": "role",
+                    "fields": {
+                        "concept_scheme_id": world.persona.concept_scheme_id,
+                        "title": "Role",
+                    },
+                },
+                {
+                    "seq": 3,
+                    "op": "delete",
+                    "kind": "class",
+                    "target_id": world.persona.id,
+                    "replacement": "$role",
+                },
+            ],
+        },
+    )
+    assert created.status_code == 201, created.text
+    proposal_id = created.json()["id"]
+    (fixes,) = _fixes(client, proposal_id)
+    assert [f["kind"] for f in fixes] == ["retarget_rule", "delete_rule"]
+    retarget = fixes[0]
+    assert retarget["in_this_proposal"] is True
+    assert retarget["operation"]["seq"] == 2
+    assert retarget["operation"]["fields"]["params"]["source_class"] == "$role"
+
+    amended = client.post(
+        f"/api/proposals/{proposal_id}/amend", json={"add": [retarget["operation"]]}
+    )
+    assert amended.status_code == 200, amended.text
+    applied = _apply_all(client, proposal_id)
+    assert {o["status"] for o in applied.values()} == {"applied"}, applied
+    role_id = applied[1]["result_entity_id"]
+    assert world.mapping_repo.get_rule(rules[0].id).params["source_class"] == role_id
+    assert world.repo.get_class(world.persona.id) is None
+
+
+def test_a_suggested_fix_lets_an_allowed_value_removal_through(world, client):
+    _, rules = world.a_mapping()
+    created = client.post(
+        "/api/proposals",
+        json={
+            "taxonomy_id": world.dr.id,
+            "title": "Actors are systems",
+            "operations": [
+                {
+                    "seq": 1,
+                    "op": "update",
+                    "kind": "attribute",
+                    "target_id": world.actor_type.id,
+                    "fields": {"allowed_values": ["system"]},
+                }
+            ],
+        },
+    )
+    proposal_id = created.json()["id"]
+    (fixes,) = _fixes(client, proposal_id)
+    # Its `in` guard tests only "human": nothing is left to narrow, so the rule goes.
+    assert [f["kind"] for f in fixes] == ["delete_rule"]
+    assert fixes[0]["operation"] == {
+        "seq": 0,
+        "op": "delete",
+        "kind": "mapping_rule",
+        "target_id": rules[1].id,
+        "fields": {},
+        "rationale": fixes[0]["summary"],
+    }
+    client.post(f"/api/proposals/{proposal_id}/amend", json={"add": [fixes[0]["operation"]]})
+    applied = _apply_all(client, proposal_id)
+    assert {o["status"] for o in applied.values()} == {"applied"}
+
+
+def test_fixes_for_another_taxonomys_rules_are_proposed_there_first(world, client):
+    world.a_mapping()
+    created = client.post(
+        "/api/proposals",
+        json={
+            "taxonomy_id": world.c4.id,
+            "title": "Drop Person",
+            "operations": [
+                {"seq": 1, "op": "delete", "kind": "class", "target_id": world.person.id}
+            ],
+        },
+    )
+    proposal_id = created.json()["id"]
+    per_use = _fixes(client, proposal_id)
+    assert per_use and all(per_use)
+    chosen = [fixes[0] for fixes in per_use]
+    assert all(f["in_this_proposal"] is False and "seq" not in f["operation"] for f in chosen)
+    assert {f["taxonomy_id"] for f in chosen} == {world.dr.id}
+
+    on_owner = client.post(
+        "/api/proposals",
+        json={
+            "taxonomy_id": world.dr.id,
+            "title": "Unmap Person",
+            "operations": [{"seq": n, **f["operation"]} for n, f in enumerate(chosen, 1)],
+        },
+    )
+    assert on_owner.status_code == 201, on_owner.text
+    assert {o["status"] for o in _apply_all(client, on_owner.json()["id"]).values()} == {"applied"}
+    assert _apply_all(client, proposal_id)[1]["status"] == "applied"
+
+
+def test_get_proposal_gives_an_agent_the_same_fixes(world, client):
+    world.a_mapping()
+    proposal = world.propose(OperationDraft(1, T.DELETE, K.CLASS, target_id=world.persona.id))
+    outcome = GetProposalTool(world.service, ProposalSource.MCP).run({"id": proposal.id})
+    operation = json.loads(outcome.content)["operations"][0]
+    (use,) = operation["mapping_in_use"]["uses"]
+    rest = _fixes(client, proposal.id)[0]
+    # the tools leave out empty values, such as a delete's fields or effect
+    assert use["suggested_fixes"] == _without_empty(rest)
+
+
+def test_a_merge_offers_each_candidate_with_its_effect_over_rest_and_mcp(world, client):
+    """#1867: merging Persona into Actor offers Actor (successor) and its parent, each with
+    what the rule would then match, over REST and from get_proposal alike."""
+    world.a_mapping()
+    party = world.ontology.create_class(
+        world.persona.concept_scheme_id, "Party", identifier="party"
+    )
+    world.ontology.move_class(world.persona.id, party.id)
+    for title in ("Ana", "Bob"):
+        world.ontology.create_individual(world.actor.id, title)
+    created = client.post(
+        "/api/proposals",
+        json={
+            "taxonomy_id": world.dr.id,
+            "title": "Persona merges into Actor",
+            "operations": [
+                {
+                    "seq": 1,
+                    "op": "delete",
+                    "kind": "class",
+                    "target_id": world.persona.id,
+                    "replacement": world.actor.id,
+                }
+            ],
+        },
+    )
+    assert created.status_code == 201, created.text
+    proposal_id = created.json()["id"]
+    (fixes,) = _fixes(client, proposal_id)
+    retargets = [f for f in fixes if f["kind"] == "retarget_rule"]
+    assert [(f["basis"], f["replacement_id"]) for f in retargets] == [
+        ("successor", world.actor.id),
+        ("parent", party.id),
+    ]
+    merged = retargets[0]
+    assert merged["operation"]["fields"]["params"]["source_class"] == world.actor.id
+    assert merged["effect"]["matches"] == "individuals"
+    assert merged["effect"]["count"] == 2
+    assert {m["title"] for m in merged["effect"]["sample"]} == {"Ana", "Bob"}
+    assert fixes[-1]["kind"] == "delete_rule" and fixes[-1]["effect"] is None
+
+    outcome = GetProposalTool(world.service, ProposalSource.MCP).run({"id": proposal_id})
+    (use,) = json.loads(outcome.content)["operations"][0]["mapping_in_use"]["uses"]
+    assert use["suggested_fixes"] == _without_empty(fixes)

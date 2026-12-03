@@ -16,11 +16,11 @@ Data entities, relationships, and data structure definitions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 59    |
+| Elements                  | 61    |
 | Intra-Layer Relationships | 11    |
-| Inter-Layer Relationships | 147   |
-| Inbound Relationships     | 70    |
-| Outbound Relationships    | 77    |
+| Inter-Layer Relationships | 152   |
+| Inbound Relationships     | 73    |
+| Outbound Relationships    | 79    |
 
 **Cross-Layer References**:
 
@@ -83,9 +83,11 @@ Data entities, relationships, and data structure definitions.
 | `data-model.objectschema.relationship-entity`           | `objectschema` | 0             |
 | `data-model.objectschema.resolution-record`             | `objectschema` | 0             |
 | `data-model.objectschema.revert-preview-result`         | `objectschema` | 0             |
+| `data-model.objectschema.rule-effect`                   | `objectschema` | 0             |
 | `data-model.objectschema.source-entity`                 | `objectschema` | 0             |
 | `data-model.objectschema.subgraph`                      | `objectschema` | 0             |
 | `data-model.objectschema.subgraph-result`               | `objectschema` | 0             |
+| `data-model.objectschema.suggested-fix`                 | `objectschema` | 0             |
 | `data-model.objectschema.system-health`                 | `objectschema` | 0             |
 | `data-model.objectschema.taxonomy-entity`               | `objectschema` | 0             |
 | `data-model.objectschema.text-edit`                     | `objectschema` | 0             |
@@ -178,6 +180,8 @@ flowchart TB
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.anchored-text-edits`                       | `data-model.objectschema.text-edit`                                                  | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.individual-pre-review`                     | `data-model.objectschema.pipeline-configuration-entity`                              | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.individual-pre-review`                     | `data-model.objectschema.pre-review-verdict`                                         | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.mapping-rule-effect`                       | `data-model.objectschema.rule-effect`                                                | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.mapping-rule-fix-suggestions`              | `data-model.objectschema.suggested-fix`                                              | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.proposal-amendment`                        | `data-model.objectschema.operation-amendment`                                        | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.proposal-linking`                          | `data-model.objectschema.proposal-link`                                              | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.reversal-planning`                         | `data-model.objectschema.change-event-entity`                                        | `data-model` | `accesses`  | many-to-many | medium   |
@@ -193,6 +197,7 @@ flowchart TB
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.change-proposal-repository`                 | `data-model.objectschema.proposal-filter`                                            | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.proposal-service`                           | `data-model.objectschema.operation-draft`                                            | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.proposal-service`                           | `data-model.objectschema.proposal-filter`                                            | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.proposal-service`                           | `data-model.objectschema.suggested-fix`                                              | `data-model` | `accesses`  | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.app-configuration`                                 | `api.response.app-configuration-response`                                            | `api`        | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.approval-policy-entity`                            | `data-store.collection.approval-policies`                                            | `data-store` | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.attribute-definition-entity`                       | `data-store.collection.attribute-definitions`                                        | `data-store` | `maps-to`   | many-to-many | medium   |
@@ -261,9 +266,11 @@ flowchart TB
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.relationship`                                      | `data-store.collection.relationships`                                                | `data-store` | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.resolution-record`                                 | `api.response.resolution-record-response`                                            | `api`        | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.revert-preview-result`                             | `api.response.revert-preview-response`                                               | `api`        | `maps-to`   | many-to-many | medium   |
+| `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.rule-effect`                                       | `api.response.change-proposal-response`                                              | `api`        | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.source-entity`                                     | `data-store.collection.sources`                                                      | `data-store` | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.subgraph`                                          | `api.response.subgraph-data-response`                                                | `api`        | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.subgraph-result`                                   | `api.response.subgraph-result-response`                                              | `api`        | `maps-to`   | many-to-many | medium   |
+| `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.suggested-fix`                                     | `api.response.change-proposal-response`                                              | `api`        | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.system-health`                                     | `api.response.database-health-response`                                              | `api`        | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.taxonomy-entity`                                   | `api.response.taxonomy-response`                                                     | `api`        | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.taxonomy-entity`                                   | `data-store.collection.ontology-entities`                                            | `data-store` | `maps-to`   | many-to-many | medium   |
@@ -1387,6 +1394,27 @@ Domain value: the later edits an in-place revert would overwrite, per entity and
 | inter-layer | `application.applicationfunction.revert-preview` | `accesses` | inbound   |
 | inter-layer | `api.response.revert-preview-response`           | `maps-to`  | outbound  |
 
+### Rule Effect {#rule-effect}
+
+**ID**: `data-model.objectschema.rule-effect`
+
+**Type**: `objectschema`
+
+RuleEffect (domain/mapping/effect.py): what a rule would match: matches (individuals or relationships), count, sample (up to 5 \{id, title\}) and names_new (it names an entity the proposal creates, which has no data yet). Carried on SuggestedFix.effect and returned as RuleEffectResponse.
+
+#### Attributes
+
+| Name | Value  |
+| ---- | ------ |
+| type | object |
+
+#### Relationships
+
+| Type        | Related Element                                       | Predicate  | Direction |
+| ----------- | ----------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationfunction.mapping-rule-effect` | `accesses` | inbound   |
+| inter-layer | `api.response.change-proposal-response`               | `maps-to`  | outbound  |
+
 ### Source Entity {#source-entity}
 
 **ID**: `data-model.objectschema.source-entity`
@@ -1447,6 +1475,28 @@ Result of depth-based subgraph extraction around a center node; contains center_
 | Type        | Related Element                         | Predicate | Direction |
 | ----------- | --------------------------------------- | --------- | --------- |
 | inter-layer | `api.response.subgraph-result-response` | `maps-to` | outbound  |
+
+### Suggested Fix {#suggested-fix}
+
+**ID**: `data-model.objectschema.suggested-fix`
+
+**Type**: `objectschema`
+
+SuggestedFix (domain/mapping/fixes.py): kind (FixKind: retarget_rule, narrow_guard, drop_parts, edit_settings, delete_rule), summary, op (update or delete), target_kind (mapping_rule or mapping), target_id, fields, taxonomy_id and taxonomy_title of the mapping's owner, basis (a retarget's or settings edit's source: successor, parent or same_name; None otherwise), effect (RuleEffect: what the rule would match after a rule update; None for a delete or a settings edit), seq (set on review; None for another taxonomy's rule) and before_seq (the change it unblocks). Carried on MappingUse.suggested_fixes and returned as SuggestedFixResponse on MappingUseResponse.suggested_fixes.
+
+#### Attributes
+
+| Name | Value  |
+| ---- | ------ |
+| type | object |
+
+#### Relationships
+
+| Type        | Related Element                                                | Predicate  | Direction |
+| ----------- | -------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationfunction.mapping-rule-fix-suggestions` | `accesses` | inbound   |
+| inter-layer | `application.applicationservice.proposal-service`              | `accesses` | inbound   |
+| inter-layer | `api.response.change-proposal-response`                        | `maps-to`  | outbound  |
 
 ### System Health {#system-health}
 
@@ -1580,4 +1630,4 @@ String schema for entity identifiers — UUID v4 format, used as primary keys ac
 
 ---
 
-Generated: 2026-12-03T16:21:03.326Z | Model Version: 0.1.0
+Generated: 2026-12-03T17:28:07.800Z | Model Version: 0.1.0
