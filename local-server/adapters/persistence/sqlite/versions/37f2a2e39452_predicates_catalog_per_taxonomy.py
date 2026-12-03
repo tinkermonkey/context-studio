@@ -243,7 +243,13 @@ def upgrade() -> None:
         sa.PrimaryKeyConstraint("id"),
         sa.UniqueConstraint("taxonomy_id", "identifier", name="uk_predicate_taxonomy_identifier"),
     )
-    op.create_index(op.f("ix_predicates_taxonomy_id"), "predicates", ["taxonomy_id"], unique=False)
+    op.create_index(
+        op.f("ix_predicates_taxonomy_id"),
+        "predicates",
+        ["taxonomy_id"],
+        unique=False,
+        if_not_exists=True,
+    )
     op.add_column(
         "ontology_entities", sa.Column("predicate_id", sa.String(length=36), nullable=True)
     )
@@ -328,5 +334,5 @@ def downgrade() -> None:
         batch_op.drop_index(op.f("ix_ontology_entities_predicate_id"))
         batch_op.drop_column("predicate_id")
 
-    op.drop_index(op.f("ix_predicates_taxonomy_id"), table_name="predicates")
+    op.drop_index(op.f("ix_predicates_taxonomy_id"), table_name="predicates", if_exists=True)
     op.drop_table("predicates")

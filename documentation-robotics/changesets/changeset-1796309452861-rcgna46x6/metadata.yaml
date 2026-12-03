@@ -1,0 +1,20 @@
+id: changeset-1796309452861-rcgna46x6
+name: 1887-migrations-hold-up
+description: |-
+  Migrations and dev tooling hold up (#1887, #1863, #1850): from source, the server refuses to start on a database behind head and names the upgrade command; index migrations are idempotent; a request that hits a missing table or column says the schema is behind.
+
+  **In scope:** `application.applicationprocess.alembic-migration-runner`.
+
+  **Done when** the runner's description and source references describe require_head, the idempotent index operations and the schema-error answer.
+created: 2026-12-03T14:50:52.882Z
+modified: 2026-12-03T14:51:02.653Z
+status: committed
+baseSnapshot: v2:sha256:66546e7fb351d8f9a0295a410c357846e8724ef4459857f085c9178d84dfcbd4
+origin:
+  kind: cli
+purpose: plan
+stats:
+  additions: 0
+  modifications: 2
+  deletions: 0
+lastSequence: 1

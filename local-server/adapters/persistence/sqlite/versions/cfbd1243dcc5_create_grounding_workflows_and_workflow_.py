@@ -49,7 +49,7 @@ def _create_index_if_missing(name: str, table: str, columns: list[str]) -> None:
     """Create a non-unique index unless one with this name already exists on the table."""
     existing = {index["name"] for index in sa.inspect(op.get_bind()).get_indexes(table)}
     if name not in existing:
-        op.create_index(name, table, columns, unique=False)
+        op.create_index(name, table, columns, unique=False, if_not_exists=True)
 
 
 def upgrade() -> None:
@@ -101,10 +101,10 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.drop_index("ix_workflow_runs_workflow_id", table_name="workflow_runs")
-    op.drop_index("ix_workflow_runs_timestamp", table_name="workflow_runs")
-    op.drop_index("ix_workflow_runs_status", table_name="workflow_runs")
+    op.drop_index("ix_workflow_runs_workflow_id", table_name="workflow_runs", if_exists=True)
+    op.drop_index("ix_workflow_runs_timestamp", table_name="workflow_runs", if_exists=True)
+    op.drop_index("ix_workflow_runs_status", table_name="workflow_runs", if_exists=True)
     op.drop_table("workflow_runs")
-    op.drop_index("ix_grounding_workflows_title", table_name="grounding_workflows")
-    op.drop_index("ix_grounding_workflows_status", table_name="grounding_workflows")
+    op.drop_index("ix_grounding_workflows_title", table_name="grounding_workflows", if_exists=True)
+    op.drop_index("ix_grounding_workflows_status", table_name="grounding_workflows", if_exists=True)
     op.drop_table("grounding_workflows")

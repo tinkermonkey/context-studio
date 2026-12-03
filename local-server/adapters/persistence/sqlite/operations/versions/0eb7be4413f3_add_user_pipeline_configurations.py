@@ -45,12 +45,14 @@ def upgrade() -> None:
         "pipeline_configurations",
         ["config_ref"],
         unique=False,
+        if_not_exists=True,
     )
     op.create_index(
         op.f("ix_pipeline_configurations_pipeline_type"),
         "pipeline_configurations",
         ["pipeline_type"],
         unique=False,
+        if_not_exists=True,
     )
     # ### end Alembic commands ###
 
@@ -60,10 +62,12 @@ def downgrade() -> None:
     op.drop_index(
         op.f("ix_pipeline_configurations_pipeline_type"),
         table_name="pipeline_configurations",
+        if_exists=True,
     )
     op.drop_index(
         op.f("ix_pipeline_configurations_config_ref"),
         table_name="pipeline_configurations",
+        if_exists=True,
     )
     op.drop_table("pipeline_configurations")
     # ### end Alembic commands ###

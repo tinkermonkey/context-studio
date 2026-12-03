@@ -1,4 +1,3 @@
-# ruff: noqa: E501 - the golden packs are verbatim text
 """
 Golden tests: evidence packs for DR relationship types match DR's claimEvidence.
 
