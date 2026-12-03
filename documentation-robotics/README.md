@@ -8,8 +8,8 @@
 | Total Relationships | 3318                     |
 | Populated Layers    | 13                       |
 | Last Updated        | 2026-12-03T14:56:59.618Z |
-| CLI Version         | 0.9.0                    |
-| Spec Version        | 0.16.0                   |
+| CLI Version         | 0.11.0                   |
+| Spec Version        | 0.17.0                   |
 
 ## Project Summary
 
