@@ -44,8 +44,6 @@ const KIND_LABELS: Record<string, string> = {
   edit_settings: "Edit the settings as suggested",
 };
 
-type Params = Record<string, unknown>;
-
 interface UseFixesProps {
   use: MappingUse;
   index: number;
@@ -54,7 +52,7 @@ interface UseFixesProps {
   operations: ProposedOperation[];
   busy: boolean;
   onAdd: (fix: SuggestedFix) => void;
-  onEdit: (use: MappingUse, target: MappingChangeTarget, value?: Params) => void;
+  onEdit: (use: MappingUse, target: MappingChangeTarget) => void;
 }
 
 /** One rule (or the settings) a blocked change names, and what fixes it. */
@@ -98,7 +96,6 @@ function UseFixes({
   const seq = fixSeq(fixes);
   const removal = fixes.find((f) => f.kind === "delete_rule" && f.in_this_proposal);
   const others = fixes.filter((f) => f.in_this_proposal && f.kind in KIND_LABELS);
-  const firstUpdate = fixes.find((f) => f.in_this_proposal && f.operation.op === "update");
 
   let body;
   if (use.fixed_by_seq != null) {
@@ -174,11 +171,7 @@ function UseFixes({
             variant="ghost"
             size="sm"
             disabled={busy}
-            onClick={() => {
-              const fields = (firstUpdate?.operation.fields ?? {}) as Params;
-              const value = (use.rule_id ? fields.params : fields.settings) as Params | undefined;
-              onEdit(use, { proposalId, seq }, value);
-            }}
+            onClick={() => onEdit(use, { proposalId, seq })}
             data-testid={`${testId}-edit`}
           >
             {use.rule_id ? "Edit rule" : "Edit settings"}
@@ -190,29 +183,28 @@ function UseFixes({
 
   return (
     <li className="review-blocked-fix" data-testid={testId}>
-      <span className="review-blocked-fix__rule">{mappingUseText(use)}</span>
+      <span className="review-blocked-fix__rule">
+        {mappingUseText({ ...use, fixed_by_seq: null })}
+      </span>
       {body}
     </li>
   );
 }
 
-/** The rule editor drawer for one use, once its mapping is read. */
+/** The rule editor drawer for one use, from the rule as it is, once its mapping is read. */
 function EditDrawer({
   use,
   target,
-  value,
   onClose,
 }: {
   use: MappingUse;
   target: MappingChangeTarget;
-  value?: Params;
   onClose: () => void;
 }) {
   const { data: mapping } = useMapping(use.mapping_id);
   if (!mapping) return null;
   const rule = use.rule_id ? mapping.rules.find((r) => r.id === use.rule_id) : undefined;
-  const draft: MappingChangeDraft | null =
-    !use.rule_id || rule ? { rule, op: "update", value } : null;
+  const draft: MappingChangeDraft | null = !use.rule_id || rule ? { rule, op: "update" } : null;
   return (
     <ProposeMappingChangeDrawer mapping={mapping} draft={draft} target={target} onClose={onClose} />
   );
@@ -248,7 +240,6 @@ export function BlockedChangeFixes({
   const [editing, setEditing] = useState<{
     use: MappingUse;
     target: MappingChangeTarget;
-    value?: Params;
   } | null>(null);
   const uses = operation.mapping_in_use?.uses ?? [];
   if (uses.length === 0) return null;
@@ -275,7 +266,7 @@ export function BlockedChangeFixes({
             operations={operations}
             busy={busy || amend.isPending}
             onAdd={add}
-            onEdit={(u, target, value) => setEditing({ use: u, target, value })}
+            onEdit={(u, target) => setEditing({ use: u, target })}
           />
         ))}
       </ul>
@@ -287,12 +278,7 @@ export function BlockedChangeFixes({
         </FormCallout>
       )}
       {editing && (
-        <EditDrawer
-          use={editing.use}
-          target={editing.target}
-          value={editing.value}
-          onClose={() => setEditing(null)}
-        />
+        <EditDrawer use={editing.use} target={editing.target} onClose={() => setEditing(null)} />
       )}
     </div>
   );

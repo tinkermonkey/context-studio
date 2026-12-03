@@ -247,7 +247,7 @@ describe("BlockedChangeFixes", () => {
     });
   });
 
-  it("opens the rule editor on this proposal, prefilled, adding at the fix's seq", async () => {
+  it("opens the rule editor on this proposal, from the rule as it is, at the fix's seq", async () => {
     const sent = serve();
     const user = userEvent.setup();
     renderFixes([use()]);
@@ -264,9 +264,9 @@ describe("BlockedChangeFixes", () => {
         { seq: 1, op: "update", kind: "mapping_rule", target_id: "r-1", fields: { params: {} } },
       ],
     });
-    // Prefilled with the first suggested update's params
+    // The rule's own params: no suggested fix is picked for the reviewer
     const added = (sent.amend[0] as { add: Array<{ fields: { params: object } }> }).add[0];
-    expect(added.fields.params).toMatchObject({ source_class: "c-actor" });
+    expect(added.fields.params).toEqual(params);
   });
 
   it("shows a fixed use's seq and no actions", () => {
