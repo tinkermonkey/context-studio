@@ -179,6 +179,7 @@ layers:
       coverageexclusion: 1
       coveragegap: 1
       coveragerequirement: 3
+      environmentfactor: 1
       inputspacepartition: 1
       outcomecategory: 2
       testcasesketch: 25
@@ -325,6 +326,9 @@ changeset_history:
     action: committed
   - name: mapping-rule-replacements
     committed_at: 2026-12-03T16:46:42.768Z
+    action: committed
+  - name: fix-failing-tests
+    committed_at: 2026-12-03T14:56:59.617Z
     action: committed
   - name: propose-rule-changes-from-the-mapping-page
     committed_at: 2026-12-03T17:02:50.331Z

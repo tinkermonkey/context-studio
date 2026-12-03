@@ -430,6 +430,72 @@ testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rul
     created_at: 2026-12-03T16:29:55.716Z
     updated_at: 2026-12-03T16:29:55.716Z
     version: 1
+testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone:
+  id: ccb98d87-f5a1-4254-a990-f1083a6c82ec
+  path: testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: A delete leaves the deleted entity's queries alone
+  description: "Regression (#1823): after a successful useDeleteProperty or useDeleteClass, the other property's edge attributes and the other class's attribute definitions are fetched again and the deleted one's are not, so a drawer still showing it logs no 404."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/api/hooks/ontology/__tests__/useDelete.invalidation.test.tsx
+        symbol: a successful delete does not refetch the deleted entity's own queries > useDeleteProperty leaves the deleted property's attributes alone and refreshes the others
+      - file: ux/src/api/hooks/ontology/__tests__/useDelete.invalidation.test.tsx
+        symbol: a successful delete does not refetch the deleted entity's own queries > useDeleteClass leaves the deleted class's attribute definitions alone and refreshes the others
+  metadata:
+    created_at: 2026-12-03T14:51:47.614Z
+    updated_at: 2026-12-03T14:51:47.614Z
+    version: 1
+testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette:
+  id: 8c167245-3c29-4d7b-a248-fac07ef9f0fb
+  path: testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Ctrl+K opens and closes the command palette
+  description: "E2E Test Case 12 and a useKeyboardShortcut unit test: a meta shortcut also fires on Ctrl, the modifier on Linux and Windows, so Ctrl+K opens the palette with its input focused and Ctrl+K again closes it."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/e2e/tests/shell/command-palette.spec.ts
+        symbol: "Command Palette > Test Case 12: Open and Close the Palette via Ctrl+K (Linux and Windows)"
+      - file: ux/src/hooks/__tests__/useKeyboardShortcut.test.tsx
+        symbol: useKeyboardShortcut > calls a meta shortcut's handler on Ctrl too, the modifier on Linux and Windows
+  metadata:
+    created_at: 2026-12-03T14:51:47.614Z
+    updated_at: 2026-12-03T14:51:47.614Z
+    version: 1
+testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding:
+  id: 3f582ded-31a3-495c-beb9-b6f5c5b3b05c
+  path: testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Benchmark replay runs offline with the fake embedding
+  description: The benchmark ontology built with embedding_model=None embeds with the hash-based fake, so the replay tests whose prompts don't depend on the schema index (find-then-type, single call, stale cassette) run with no model and no network; only the two-pass recordings need the pinned model.
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/pipelines/test_extraction_benchmark_replay.py
+        symbol: test_the_offline_ontology_embeds_without_the_model
+      - file: local-server/scripts/benchmark_replay.py
+        symbol: benchmark_ontology
+  metadata:
+    created_at: 2026-12-03T14:51:47.615Z
+    updated_at: 2026-12-03T14:51:47.615Z
+    version: 1
 testing.testcasesketch.check-problems-carry-suggested-fixes:
   id: a4b03ced-300c-47b4-9fac-83960fe578a1
   path: testing.testcasesketch.check-problems-carry-suggested-fixes

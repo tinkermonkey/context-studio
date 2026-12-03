@@ -38,7 +38,9 @@ export const test = base.extend<AppFixtures>({
       if (!allowedConsoleErrors.some((re) => re.test(text))) consoleErrors.push(text);
     };
     page.on("console", (msg) => {
-      if (msg.type() === "error") record(msg.text());
+      // A failed request logs only its status; its URL says which call failed.
+      const url = msg.location().url;
+      if (msg.type() === "error") record(url ? `${msg.text()} (${url})` : msg.text());
     });
     page.on("pageerror", (err) => record(`Uncaught: ${err.message}`));
 

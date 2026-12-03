@@ -89,6 +89,22 @@ describe("useKeyboardShortcut", () => {
     expect(mockHandler).toHaveBeenCalled();
   });
 
+  it("calls a meta shortcut's handler on Ctrl too, the modifier on Linux and Windows", () => {
+    const mockHandler = vi.fn();
+
+    renderHook(() =>
+      useKeyboardShortcut({
+        key: "k",
+        modifiers: ["meta"],
+        onKeydown: mockHandler,
+      }),
+    );
+
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true }));
+
+    expect(mockHandler).toHaveBeenCalledTimes(1);
+  });
+
   it("does not call handler when meta modifier is required but not pressed", () => {
     const mockHandler = vi.fn();
 

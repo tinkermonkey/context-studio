@@ -18,6 +18,7 @@ sys.path.append(
     os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 )
 
+from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
 from domain.pipelines.individual_extraction.bootstrap import register_individual_extraction
 from domain.pipelines.ports import LLMResponse
 from domain.pipelines.registry import (
@@ -27,6 +28,7 @@ from domain.pipelines.registry import (
 from scripts import benchmark_replay
 from scripts.benchmark_replay import (
     DEV_DOCUMENTS,
+    EMBEDDING_MODEL,
     HOLDOUT_DOCUMENTS,
     PIPELINE_TYPE,
     RECORDED_WITH,
@@ -122,9 +124,40 @@ class StubProvider:
         return []
 
 
+# Tests that need the pinned embedding model itself, not only the ontology: the
+# two-pass recordings answer prompts whose offered classes the schema index
+# found with that model. The model is read from the local Hugging Face cache, so
+# they need it downloaded once, with network; CI's pipeline quality workflow
+# does that before the run. Everything else here runs offline.
+needs_embedding_model = pytest.mark.embedding_model
+
+
 @pytest.fixture(scope="module")
 def ontology():
-    return benchmark_ontology()
+    """The benchmark ontology embedded with the fake: no model, no network."""
+    return benchmark_ontology(embedding_model=None)
+
+
+@pytest.fixture(scope="module")
+def model_ontology():
+    """The benchmark ontology embedded with the pinned model, as the recordings were made."""
+    try:
+        return benchmark_ontology()
+    except Exception as exc:
+        pytest.fail(
+            f"This test needs the {EMBEDDING_MODEL} embedding model, which could not be "
+            f"loaded ({exc}). Download it once with network access: python -c "
+            f'"from sentence_transformers import SentenceTransformer; '
+            f"SentenceTransformer('{EMBEDDING_MODEL}')\". Run the tests that don't need it "
+            "with -m 'not embedding_model'.",
+            pytrace=False,
+        )
+
+
+def test_the_offline_ontology_embeds_without_the_model(ontology):
+    """The fixture most tests here use never loads a model, so they run offline."""
+    assert not isinstance(ontology.embedding, SentenceTransformerEmbedding)
+    assert len(ontology.embedding.embed("Wikimedia Foundation")) > 0
 
 
 def test_split_names_real_documents():
@@ -181,7 +214,7 @@ async def test_a_document_without_a_cassette_is_not_scored(tmp_path, monkeypatch
 async def test_a_stale_cassette_is_reported_not_scored_as_zero(ontology, tmp_path, monkeypatch):
     monkeypatch.setattr("scripts.benchmark_replay.CASSETTE_DIR", tmp_path)
     (tmp_path / f"{DOCUMENT}.json").write_text("{}")
-    result = await replay_document(DOCUMENT, resolve_target(TWO_PASS))
+    result = await replay_document(DOCUMENT, resolve_target(TWO_PASS), ontology)
     assert result.status == "stale"
     assert result.score is None
     assert result.misses == result.calls > 0
@@ -562,16 +595,17 @@ COMMITTED_SCORES = {
 _REPLAYED: dict[tuple[str, str], DocumentResult] = {}
 
 
-async def replayed(implementation: str, document: str) -> DocumentResult:
+async def replayed(implementation: str, document: str, ontology) -> DocumentResult:
     """A committed recording's replay, made once for the tests below."""
     key = (implementation, document)
     if key not in _REPLAYED:
-        _REPLAYED[key] = await replay_document(document, resolve_target(implementation))
+        _REPLAYED[key] = await replay_document(document, resolve_target(implementation), ontology)
     return _REPLAYED[key]
 
 
+@needs_embedding_model
 @pytest.mark.parametrize("document", ALL_DOCUMENTS)
-async def test_default_recordings_replay(ontology, document):
+async def test_default_recordings_replay(model_ontology, document):
     """
     The recorded runs of the two-pass implementation (id `default`) answer today's prompts
     with the model of the configuration they were recorded with. A change to
@@ -579,7 +613,7 @@ async def test_default_recordings_replay(ontology, document):
     fails here until they are recorded again
     (`python scripts/benchmark_replay.py --record --spend --implementation default`).
     """
-    result = await replayed(TWO_PASS, document)
+    result = await replayed(TWO_PASS, document, model_ontology)
 
     assert result.status == "scored", result
     assert result.misses == 0
@@ -593,7 +627,7 @@ async def test_find_then_type_recordings_replay_and_keep_their_gain(ontology, do
     The recorded find-then-type runs answer today's prompts, and score well
     above the two-pass baseline's typed F1 (0.07 to 0.16 on these documents).
     """
-    result = await replayed(FIND_THEN_TYPE, document)
+    result = await replayed(FIND_THEN_TYPE, document, ontology)
 
     assert result.status == "scored", result
     assert result.misses == 0
@@ -607,22 +641,31 @@ async def test_single_call_recordings_replay(ontology, document):
     The recorded single-call runs (one take, Claude Opus 5.5) answer today's
     prompts: one find_individuals call per document and the relate calls.
     """
-    result = await replayed(SINGLE_CALL, document)
+    result = await replayed(SINGLE_CALL, document, ontology)
 
     assert result.status == "scored", result
     assert result.misses == 0
     assert result.score.metrics["typed_f1"] > 0.3
 
 
-@pytest.mark.parametrize("implementation", sorted(COMMITTED_SCORES))
-async def test_committed_recordings_score_what_the_baselines_state(ontology, implementation):
+@pytest.mark.parametrize(
+    "implementation",
+    [
+        pytest.param(i, marks=needs_embedding_model) if i == TWO_PASS else i
+        for i in sorted(COMMITTED_SCORES)
+    ],
+)
+async def test_committed_recordings_score_what_the_baselines_state(request, implementation):
     """
     A change that leaves every prompt as it was (merging, planning,
     recognition, scoring) replays without a stale cassette and can still move
     the scores. This pins them.
     """
+    ontology = request.getfixturevalue(
+        "model_ontology" if implementation == TWO_PASS else "ontology"
+    )
     target = resolve_target(implementation)
-    results = [await replayed(implementation, document) for document in ALL_DOCUMENTS]
+    results = [await replayed(implementation, document, ontology) for document in ALL_DOCUMENTS]
     summary = summarize(results, target)
 
     assert summary["status"] == "scored", summary["documents"]

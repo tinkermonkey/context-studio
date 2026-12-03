@@ -1,0 +1,76 @@
+id: changeset-1796309484914-1o1iym68e
+name: fix-failing-tests
+description: |-
+  Fix the failing tests (#1889, PR #1922): the benchmark replay test runs offline, a property or class delete no longer refetches the deleted entity's queries (which answered 404 and logged a console error, #1823), and Ctrl+K on the command palette gets a unit test and E2E Test Case 12.
+
+  **In scope:**
+  - `ux.dataconfig.use-delete-class` and `ux.dataconfig.use-delete-property`: on success they refresh their entity type's root key except the deleted entity's own queries, through the shared helper `invalidateAfterDelete` (`ux/src/api/hooks/ontology/invalidateAfterDelete.ts`).
+  - Testing: a regression sketch for the delete refresh (testing the class and property drawers), a sketch for Ctrl+K opening the command palette, a sketch for the benchmark replay test running offline with the hash-based fake embedding (`benchmark_ontology(embedding_model=None)`, `replay_document(..., ontology=)`), and the `embedding_model` pytest marker as an environment factor: the pinned all-MiniLM-L12-v2 model in the local Hugging Face cache.
+  - Test infrastructure only, no element: the E2E console-error fixture now names the failed request's URL.
+
+  **Done when:** the delete hooks' descriptions say what they refresh, the sketches point at the tests that realize them, and the build verifies against this plan.
+created: 2026-12-03T14:51:24.935Z
+modified: 2026-12-03T14:56:59.617Z
+status: committed
+baseSnapshot: v2:sha256:66546e7fb351d8f9a0295a410c357846e8724ef4459857f085c9178d84dfcbd4
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 13
+  modifications: 3
+  deletions: 0
+lastSequence: 17
+unstaged:
+  - sequence: 3
+    removedAt: 15
+    change:
+      type: add
+      elementId: testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette
+      layerName: testing
+      after:
+        id: 8c167245-3c29-4d7b-a248-fac07ef9f0fb
+        path: testing.testcasesketch.ctrlk-opens-and-closes-the-command-palette
+        spec_node_id: testing.testcasesketch
+        type: testcasesketch
+        layer_id: testing
+        name: Ctrl+K opens and closes the command palette
+        description: "E2E Test Case 12 and a useKeyboardShortcut unit test: a meta shortcut also fires on Ctrl, the modifier on Linux and Windows, so Ctrl+K opens the palette and Escape closes it."
+        attributes:
+          status: automated
+          implementationFormat: automated
+        metadata:
+          created_at: 2026-12-03T14:51:47.614Z
+          updated_at: 2026-12-03T14:51:47.614Z
+          version: 1
+      timestamp: 2026-12-03T14:51:47.813Z
+    rewritten: true
+  - sequence: 5
+    removedAt: 17
+    change:
+      type: add
+      elementId: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
+      layerName: testing
+      after:
+        id: a88ae403-2e15-48af-b8ee-5b67b266aa3b
+        path: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
+        spec_node_id: testing.environmentfactor
+        type: environmentfactor
+        layer_id: testing
+        name: Pinned embedding model in the Hugging Face cache
+        description: Tests marked embedding_model need sentence-transformers/all-MiniLM-L12-v2 in the local Hugging Face cache, downloaded once with network; deselect them with -m 'not embedding_model'.
+        attributes:
+          factorType: dependency-version
+          value: sentence-transformers/all-MiniLM-L12-v2 in the local Hugging Face cache
+          testImpact: Without it the two-pass benchmark replay tests fail with a message saying how to download it; every other replay test runs offline.
+        metadata:
+          created_at: 2026-12-03T14:51:47.615Z
+          updated_at: 2026-12-03T14:51:47.615Z
+          version: 1
+        source_reference:
+          provenance: manual
+          locations:
+            - file: local-server/pytest.ini
+              symbol: embedding_model
+      timestamp: 2026-12-03T14:51:47.813Z
+    rewritten: true

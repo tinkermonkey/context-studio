@@ -4,6 +4,7 @@ import { ontologyService, type PropertyListParams } from "@/api/services/ontolog
 import type { components } from "@/api/types";
 import { listQueryOptions, type ListQueryOptions } from "./listQueryOptions";
 import { listByIdChunks, uniqueIds } from "./idChunks";
+import { invalidateAfterDelete } from "./invalidateAfterDelete";
 
 type PropertyDefinitionCreateRequest = components["schemas"]["PropertyDefinitionCreateRequest"];
 type PropertyDefinitionUpdateRequest = components["schemas"]["PropertyDefinitionUpdateRequest"];
@@ -104,8 +105,8 @@ export function useDeleteProperty() {
   return useMutation({
     meta: { skipGlobalErrorToast: true },
     mutationFn: (id: string) => ontologyService.deleteProperty(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.properties });
+    onSuccess: (_result, id) => {
+      invalidateAfterDelete(queryClient, QUERY_KEYS.properties, id);
       // Scheme and class pages count property definitions by domain class.
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.contentCountsRoot });
     },

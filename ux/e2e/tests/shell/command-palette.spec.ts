@@ -202,7 +202,9 @@ test.describe("Command Palette", () => {
     await expect(palette).toBeVisible();
     await expect(input).toBeFocused();
     await expect(input).toHaveValue("ApplicationService");
-    await expect(page.locator(ITEM).filter({ hasText: "ApplicationService" }).first()).toBeVisible();
+    await expect(
+      page.locator(ITEM).filter({ hasText: "ApplicationService" }).first(),
+    ).toBeVisible();
     await expect(topbarSearch).toHaveValue("");
 
     // Closing leaves nothing behind in either field.
@@ -232,5 +234,19 @@ test.describe("Command Palette", () => {
     const items = page.locator(ITEM);
     expect(await items.count()).toBeGreaterThan(0);
     await expect(items.first()).toBeVisible();
+  });
+
+  test("Test Case 12: Open and Close the Palette via Ctrl+K (Linux and Windows)", async ({
+    page,
+  }) => {
+    // ⌘K is Ctrl+K off the Mac; the other cases press Meta, so this one covers Ctrl.
+    await page.keyboard.press("Control+k");
+
+    const palette = page.locator(PALETTE);
+    await expect(palette).toBeVisible();
+    await expect(page.locator(INPUT)).toBeFocused();
+
+    await page.keyboard.press("Control+k");
+    await expect(palette).not.toBeVisible();
   });
 });
