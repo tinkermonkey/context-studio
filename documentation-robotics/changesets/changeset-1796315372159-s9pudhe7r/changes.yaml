@@ -1,0 +1,315 @@
+- type: add
+  elementId: product.feature.mapping-rule-replacement-suggestions
+  layerName: product
+  after:
+    id: 17958e47-3e4a-415f-b237-bed8f8275e94
+    path: product.feature.mapping-rule-replacement-suggestions
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Mapping Rule Replacement Suggestions
+    description: "When a proposal deletes, merges, splits or renames a class, predicate or relationship type a mapping rule (or a mapping's settings) names, its suggested fixes offer each replacement candidate as its own ready retarget: the successor the proposal names (merge, rename, split), the class's parent, or a same-named entity on the taxonomy (or one the proposal creates). Each says where it came from (basis) and what the retargeted rule would then match (effect: the individuals or relationships of its source taxonomy's data, a count and a sample). Never picks for the user; the one-click edit in review is #1865."
+    attributes:
+      priority: high
+      status: delivered
+      size: m
+    metadata:
+      created_at: 2026-12-03T16:29:48.668Z
+      updated_at: 2026-12-03T16:29:48.668Z
+      version: 1
+    accepted_gaps:
+      - direction: incoming
+        predicate: realizes
+        other_spec_node_id: ux.view
+        reason: "#1867 is server side only (Austin, 2026-12-03); the review page renders the one-click edit in #1865."
+        decided_by: agent
+        decided_at: 2026-12-03T16:30:02.503Z
+        changeset: changeset-1796315372159-s9pudhe7r
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/versioning/rule_replacements.py
+  timestamp: 2026-12-03T16:38:40.623Z
+  sequenceNumber: 0
+- type: add
+  elementId: application.applicationfunction.mapping-rule-replacement-candidates
+  layerName: application
+  after:
+    id: 42eb48ca-5386-425b-814f-5811bfe41f06
+    path: application.applicationfunction.mapping-rule-replacement-candidates
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Mapping Rule Replacement Candidates
+    description: "ProposalService gathers, for each pending class, predicate or relationship-type delete a mapping rule names, the entities that could take its place: the successor it names (proposed_replacement_id, an id or a $ref), a class's parent class, and entities of the same kind on the proposal's taxonomy with the same identifier or title (existing, or created by the proposal). Each candidate substitutes the deleted entity (and, for a class, each of its attributes by the candidate's same-identifier attribute). suggest_fixes turns each into its own retarget_rule (or edit_settings) fix with its basis (successor, parent, same_name); candidates that give the same params are offered once, the first basis kept. A rule of another taxonomy gets no candidate that names a $ref."
+    metadata:
+      created_at: 2026-12-03T16:29:48.668Z
+      updated_at: 2026-12-03T16:29:48.668Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/versioning/rule_replacements.py
+          symbol: replacements_for
+        - file: local-server/domain/mapping/fixes.py
+          symbol: Replacement
+  timestamp: 2026-12-03T16:29:48.681Z
+  sequenceNumber: 1
+- type: add
+  elementId: application.applicationfunction.mapping-rule-effect
+  layerName: application
+  after:
+    id: 87bc0127-9297-4ec2-98dc-23d570643400
+    path: application.applicationfunction.mapping-rule-effect
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Mapping Rule Effect
+    description: "rule_scope (domain/mapping/effect.py, pure) reads what a rule's params match in its source taxonomy's data: an element rule the individuals of its source class that pass its guard, a derived rule the individuals of its via classes, a containment rule the relationships of its relationship type, an identity, fold or relationship rule the relationships whose type uses its predicate. ProposalService counts them and takes a sample (up to 5) for each rule update a suggested fix makes, as RuleEffect; an entity the proposal creates matches nothing yet (names_new)."
+    metadata:
+      created_at: 2026-12-03T16:29:48.668Z
+      updated_at: 2026-12-03T16:29:48.668Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/versioning/rule_replacements.py
+          symbol: rule_effect
+        - file: local-server/domain/mapping/effect.py
+          symbol: rule_scope
+  timestamp: 2026-12-03T16:29:48.681Z
+  sequenceNumber: 2
+- type: add
+  elementId: data-model.objectschema.rule-effect
+  layerName: data-model
+  after:
+    id: 9ae4118c-efa3-402a-b472-1c98adbda21d
+    path: data-model.objectschema.rule-effect
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Rule Effect
+    description: "RuleEffect (domain/mapping/effect.py): what a rule would match: matches (individuals or relationships), count, sample (up to 5 {id, title}) and names_new (it names an entity the proposal creates, which has no data yet). Carried on SuggestedFix.effect and returned as RuleEffectResponse."
+    attributes:
+      type: object
+    metadata:
+      created_at: 2026-12-03T16:29:48.668Z
+      updated_at: 2026-12-03T16:29:48.668Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/mapping/effect.py
+          symbol: RuleEffect
+  timestamp: 2026-12-03T16:29:48.681Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: product.feature.mapping-rule-replacement-suggestions::scheduled-for::product.milestone.mapping-fixes-are-guided-not-just-blocked
+  layerName: product
+  after:
+    source: product.feature.mapping-rule-replacement-suggestions
+    target: product.milestone.mapping-fixes-are-guided-not-just-blocked
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T16:29:48.681Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: product.feature.mapping-rule-replacement-suggestions::realizes::product.softwarecapability.proposal-review-and-apply
+  layerName: product
+  after:
+    source: product.feature.mapping-rule-replacement-suggestions
+    target: product.softwarecapability.proposal-review-and-apply
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T16:29:48.681Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: product.feature.mapping-rule-replacement-suggestions::serves::product.persona.ontology-curator
+  layerName: product
+  after:
+    source: product.feature.mapping-rule-replacement-suggestions
+    target: product.persona.ontology-curator
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T16:29:48.681Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: application.applicationfunction.mapping-rule-replacement-candidates::realizes::application.applicationservice.proposal-service
+  layerName: application
+  after:
+    source: application.applicationfunction.mapping-rule-replacement-candidates
+    target: application.applicationservice.proposal-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T16:29:48.681Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: application.applicationfunction.mapping-rule-replacement-candidates::depends-on::application.applicationfunction.mapping-rule-fix-suggestions
+  layerName: application
+  after:
+    source: application.applicationfunction.mapping-rule-replacement-candidates
+    target: application.applicationfunction.mapping-rule-fix-suggestions
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T16:29:48.681Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: application.applicationfunction.mapping-rule-replacement-candidates::depends-on::application.applicationfunction.mapping-rule-effect
+  layerName: application
+  after:
+    source: application.applicationfunction.mapping-rule-replacement-candidates
+    target: application.applicationfunction.mapping-rule-effect
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T16:29:48.681Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: application.applicationfunction.mapping-rule-effect::realizes::application.applicationservice.proposal-service
+  layerName: application
+  after:
+    source: application.applicationfunction.mapping-rule-effect
+    target: application.applicationservice.proposal-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T16:29:48.681Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: application.applicationfunction.mapping-rule-effect::accesses::data-model.objectschema.rule-effect
+  layerName: application
+  after:
+    source: application.applicationfunction.mapping-rule-effect
+    target: data-model.objectschema.rule-effect
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-03T16:29:48.681Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: data-model.objectschema.rule-effect::maps-to::api.response.change-proposal-response
+  layerName: data-model
+  after:
+    source: data-model.objectschema.rule-effect
+    target: api.response.change-proposal-response
+    predicate: maps-to
+    layer: data-model
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-03T16:29:48.681Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: api.operation.get-proposal::exposes::product.feature.mapping-rule-replacement-suggestions
+  layerName: api
+  after:
+    source: api.operation.get-proposal
+    target: product.feature.mapping-rule-replacement-suggestions
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T16:29:48.681Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: application.applicationcomponent.proposal-chat-tools::assigned-to::application.applicationfunction.mapping-rule-replacement-candidates
+  layerName: application
+  after:
+    source: application.applicationcomponent.proposal-chat-tools
+    target: application.applicationfunction.mapping-rule-replacement-candidates
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T16:29:48.681Z
+  sequenceNumber: 14
+- type: add
+  elementId: testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule
+  layerName: testing
+  after:
+    id: be09e3f3-42a1-42b3-bb14-1261f3d29814
+    path: testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Merge rename and split surface a replacement for each rule
+    description: "Domain: a class delete naming a successor, with a parent and a same-named class on the taxonomy, gives three retarget fixes with bases successor, parent and same_name, each with its effect (the individuals the rule would match); a delete naming nothing still offers parent and same_name; duplicate candidates are offered once. Route/MCP: the proposal read carries basis and effect on each fix."
+    attributes:
+      status: automated
+    metadata:
+      created_at: 2026-12-03T16:29:55.716Z
+      updated_at: 2026-12-03T16:29:55.716Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/tests/unit/domain/versioning/test_proposal_rule_replacements.py
+        - file: local-server/tests/unit/domain/mapping/test_fixes.py
+          symbol: TestReplacementCandidates
+        - file: local-server/tests/integration/routes/test_mapping_check_routes.py
+          symbol: test_a_merge_offers_each_candidate_with_its_effect_over_rest_and_mcp
+  timestamp: 2026-12-03T16:38:40.611Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule::tests::product.feature.mapping-rule-replacement-suggestions
+  layerName: testing
+  after:
+    source: testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule
+    target: product.feature.mapping-rule-replacement-suggestions
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T16:29:55.725Z
+  sequenceNumber: 16
+- type: relationship-add
+  elementId: testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule::tests::application.applicationfunction.mapping-rule-replacement-candidates
+  layerName: testing
+  after:
+    source: testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule
+    target: application.applicationfunction.mapping-rule-replacement-candidates
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T16:29:55.725Z
+  sequenceNumber: 17
+- type: update
+  elementId: data-model.objectschema.suggested-fix
+  layerName: data-model
+  before:
+    id: 026a347b-3959-437b-a417-0440b65c629e
+    path: data-model.objectschema.suggested-fix
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Suggested Fix
+    description: "SuggestedFix (domain/mapping/fixes.py): kind (FixKind: retarget_rule, narrow_guard, drop_parts, edit_settings, delete_rule), summary, op (update or delete), target_kind (mapping_rule or mapping), target_id, fields, taxonomy_id and taxonomy_title of the mapping's owner, seq (set on review; None for another taxonomy's rule) and before_seq (the change it unblocks). Carried on MappingUse.suggested_fixes and returned as SuggestedFixResponse on MappingUseResponse.suggested_fixes."
+    attributes: &a1
+      type: object
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: local-server/domain/mapping/fixes.py
+          symbol: SuggestedFix
+    metadata: &a3
+      created_at: 2026-12-03T14:59:42.161Z
+      updated_at: 2026-12-03T14:59:42.161Z
+      version: 1
+  after:
+    id: 026a347b-3959-437b-a417-0440b65c629e
+    path: data-model.objectschema.suggested-fix
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Suggested Fix
+    description: "SuggestedFix (domain/mapping/fixes.py): kind (FixKind: retarget_rule, narrow_guard, drop_parts, edit_settings, delete_rule), summary, op (update or delete), target_kind (mapping_rule or mapping), target_id, fields, taxonomy_id and taxonomy_title of the mapping's owner, basis (a retarget's or settings edit's source: successor, parent or same_name; None otherwise), effect (RuleEffect: what the rule would match after a rule update; None for a delete or a settings edit), seq (set on review; None for another taxonomy's rule) and before_seq (the change it unblocks). Carried on MappingUse.suggested_fixes and returned as SuggestedFixResponse on MappingUseResponse.suggested_fixes."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-03T16:29:56.036Z
+  sequenceNumber: 18
