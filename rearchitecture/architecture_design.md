@@ -250,6 +250,19 @@ The system decomposes into the bounded contexts below. Each context owns its dom
 **Driven Ports:**
 - `MappingRepository` — mappings, rules and their references
 
+### 4.8 Advocacy
+
+**Responsibility:** Advocates (#1776): reusable personas that each speak for one constituent of a taxonomy, defined once in the workspace and seated on taxonomies' panels, one panel per taxonomy. Their opinions on a change proposal are advice only; people decide. An advocate's version goes up with every edit to its persona, and its digest is computed from the persona, so an opinion can name the persona it was given under.
+
+**Domain Entities:**
+- `Advocate` — name (unique), constituent, perspective (markdown), optional `configuration_ref`, version, digest (computed), `retired_at`
+
+**Driving Ports:**
+- `AdvocateService` — create, edit and retire advocates (retiring takes one off every panel), and set and read a taxonomy's panel
+
+**Driven Ports:**
+- `AdvocateRepository` — advocates and the `taxonomy_advocates` panel rows
+
 ---
 
 ## 5. Target Directory Structure
@@ -310,6 +323,12 @@ local-server/
 │   │   ├── events.py               # Mapping*, MappingRule* events
 │   │   ├── services.py             # MappingService
 │   │   └── ports.py                # MappingRepository
+│   │
+│   ├── advocacy/                   # Bounded context: Advocates and taxonomy panels
+│   │   ├── entities.py             # Advocate
+│   │   ├── exceptions.py           # Advocacy errors
+│   │   ├── services.py             # AdvocateService
+│   │   └── ports.py                # AdvocateRepository
 │   │
 │   └── admin/                      # Bounded context: System Administration
 │       ├── __init__.py

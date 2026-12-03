@@ -93,14 +93,19 @@
     type: objectschema
     layer_id: data-model
     name: Advocate
-    description: "{id, name, constituent, perspective (markdown), configuration_ref?, version, digest, retired_at?, created_at, updated_at}"
+    description: "{id, name (unique in the workspace), constituent, perspective (markdown), configuration_ref?, version, digest, retired_at?, created_at, updated_at}. The digest is computed from name, constituent, perspective and configuration_ref, never stored; every edit to them bumps the version."
     attributes:
       type: object
     metadata:
       created_at: 2026-11-29T10:54:20.431Z
       updated_at: 2026-11-29T10:54:20.431Z
       version: 1
-  timestamp: 2026-11-29T10:54:20.459Z
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/advocacy/entities.py
+          symbol: Advocate
+  timestamp: 2026-12-03T17:39:35.865Z
   sequenceNumber: 5
 - type: add
   elementId: data-model.objectschema.advocate-opinion
@@ -131,12 +136,17 @@
     type: collection
     layer_id: data-store
     name: advocates
-    description: Advocate personas (local.db).
+    description: "Advocate personas (local.db): name unique, version, retired_at, timestamps set by the domain. The digest is computed, not stored."
     metadata:
       created_at: 2026-11-29T10:54:21.946Z
       updated_at: 2026-11-29T10:54:21.946Z
       version: 1
-  timestamp: 2026-11-29T10:54:21.980Z
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: AdvocateRecord
+  timestamp: 2026-12-03T17:39:35.899Z
   sequenceNumber: 7
 - type: add
   elementId: data-store.collection.taxonomy-advocates
@@ -148,12 +158,17 @@
     type: collection
     layer_id: data-store
     name: taxonomy_advocates
-    description: Which advocates sit on each taxonomy's panel (local.db).
+    description: Which advocates sit on each taxonomy's panel (local.db), keyed by (taxonomy_id, advocate_id); rows go with the taxonomy or the advocate.
     metadata:
       created_at: 2026-11-29T10:54:22.680Z
       updated_at: 2026-11-29T10:54:22.680Z
       version: 1
-  timestamp: 2026-11-29T10:54:22.711Z
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: TaxonomyAdvocateRecord
+  timestamp: 2026-12-03T17:39:35.928Z
   sequenceNumber: 8
 - type: add
   elementId: data-store.collection.advocate-opinions
@@ -286,6 +301,11 @@
       created_at: 2026-11-29T10:54:51.859Z
       updated_at: 2026-11-29T10:54:51.859Z
       version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/advocacy/services.py
+          symbol: AdvocateService
   timestamp: 2026-11-29T10:54:51.893Z
   sequenceNumber: 15
 - type: add
@@ -387,6 +407,11 @@
       created_at: 2026-11-29T10:54:56.463Z
       updated_at: 2026-11-29T10:54:56.463Z
       version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/tests/unit/domain/advocacy/test_advocate_service.py
+        - file: local-server/tests/integration/test_advocate_repository.py
   timestamp: 2026-11-29T10:54:56.500Z
   sequenceNumber: 21
 - type: add
@@ -406,6 +431,11 @@
       created_at: 2026-11-29T10:55:13.234Z
       updated_at: 2026-11-29T10:55:13.234Z
       version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/persistence/sqlite/advocate_repo.py
+          symbol: SQLiteAdvocateRepository
   timestamp: 2026-11-29T10:55:13.266Z
   sequenceNumber: 23
 - type: relationship-add
@@ -858,3 +888,15 @@
     category: structural
   timestamp: 2026-11-29T10:56:33.558Z
   sequenceNumber: 62
+- type: relationship-add
+  elementId: application.applicationcomponent.sqlite-advocate-repository::accesses::data-model.objectschema.advocate
+  layerName: application
+  after:
+    source: application.applicationcomponent.sqlite-advocate-repository
+    target: data-model.objectschema.advocate
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-03T17:39:34.326Z
+  sequenceNumber: 66

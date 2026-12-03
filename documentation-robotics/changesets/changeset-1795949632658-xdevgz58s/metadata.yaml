@@ -11,17 +11,17 @@ description: |-
 
   **Done when** a person or an MCP agent can ask a taxonomy's panel about a proposal and read every advocate's opinion per operation, in the review surface and over MCP, with stale opinions marked.
 created: 2026-11-29T10:53:52.708Z
-modified: 2026-11-29T11:24:44.689Z
+modified: 2026-12-03T17:39:35.939Z
 status: staged
-baseSnapshot: v2:sha256:5ca27d72da67b6b80a2a2f8aeaf6b38392027360f732260ff495456187d18c28
+baseSnapshot: v2:sha256:7e7fd95259ba93563a1e6dfd6e019205bfe06994e17e3a1adad56a39f041637d
 origin:
   kind: cli
 purpose: plan
 stats:
-  additions: 61
+  additions: 62
   modifications: 0
   deletions: 0
-lastSequence: 65
+lastSequence: 69
 unstaged:
   - sequence: 17
     removedAt: 22
@@ -106,4 +106,81 @@ unstaged:
           updated_at: 2026-11-29T10:54:18.392Z
           version: 1
       timestamp: 2026-11-29T10:54:18.421Z
+    rewritten: true
+  - sequence: 5
+    removedAt: 67
+    change:
+      type: add
+      elementId: data-model.objectschema.advocate
+      layerName: data-model
+      after:
+        id: 9a23a2eb-5234-4bc7-9684-b71b565e5628
+        path: data-model.objectschema.advocate
+        spec_node_id: data-model.objectschema
+        type: objectschema
+        layer_id: data-model
+        name: Advocate
+        description: "{id, name, constituent, perspective (markdown), configuration_ref?, version, digest, retired_at?, created_at, updated_at}"
+        attributes:
+          type: object
+        metadata:
+          created_at: 2026-11-29T10:54:20.431Z
+          updated_at: 2026-11-29T10:54:20.431Z
+          version: 1
+        source_reference:
+          provenance: extracted
+          locations:
+            - file: local-server/domain/advocacy/entities.py
+              symbol: Advocate
+      timestamp: 2026-11-29T10:54:20.459Z
+    rewritten: true
+  - sequence: 7
+    removedAt: 68
+    change:
+      type: add
+      elementId: data-store.collection.advocates
+      layerName: data-store
+      after:
+        id: b5407320-a2ce-4070-a6c2-958cc3be2f36
+        path: data-store.collection.advocates
+        spec_node_id: data-store.collection
+        type: collection
+        layer_id: data-store
+        name: advocates
+        description: Advocate personas (local.db).
+        metadata:
+          created_at: 2026-11-29T10:54:21.946Z
+          updated_at: 2026-11-29T10:54:21.946Z
+          version: 1
+        source_reference:
+          provenance: manual
+          locations:
+            - file: local-server/adapters/persistence/sqlite/models.py
+              symbol: AdvocateRecord
+      timestamp: 2026-11-29T10:54:21.980Z
+    rewritten: true
+  - sequence: 8
+    removedAt: 69
+    change:
+      type: add
+      elementId: data-store.collection.taxonomy-advocates
+      layerName: data-store
+      after:
+        id: 81fc7d3f-f6ee-4685-83c5-6c19edea9c4a
+        path: data-store.collection.taxonomy-advocates
+        spec_node_id: data-store.collection
+        type: collection
+        layer_id: data-store
+        name: taxonomy_advocates
+        description: Which advocates sit on each taxonomy's panel (local.db).
+        metadata:
+          created_at: 2026-11-29T10:54:22.680Z
+          updated_at: 2026-11-29T10:54:22.680Z
+          version: 1
+        source_reference:
+          provenance: manual
+          locations:
+            - file: local-server/adapters/persistence/sqlite/models.py
+              symbol: TaxonomyAdvocateRecord
+      timestamp: 2026-11-29T10:54:22.711Z
     rewritten: true
