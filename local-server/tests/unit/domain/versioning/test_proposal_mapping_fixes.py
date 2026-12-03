@@ -177,3 +177,49 @@ def test_a_use_the_proposal_already_fixes_gets_no_suggestion(world):
     )
     (use,) = only_uses(world, proposal)
     assert use.fixed_by_seq == 1 and use.suggested_fixes == ()
+
+
+def test_two_deletes_naming_one_setting_each_get_a_fix_that_names_neither(world):
+    system = world.ontology.create_class(
+        world.person.concept_scheme_id, "System", identifier="system"
+    )
+    mapping = world.mappings.create_mapping(
+        identifier="c4_merged",
+        title="DR spec as C4, merged",
+        source_taxonomy_id=world.dr.id,
+        target_taxonomy_id=world.c4.id,
+        settings={"merge_by_name": [world.person.id, system.id]},
+    )
+    proposal = world.propose(
+        OperationDraft(1, T.DELETE, K.CLASS, target_id=world.person.id),
+        OperationDraft(2, T.DELETE, K.CLASS, target_id=system.id),
+        taxonomy_id=world.c4.id,
+    )
+    settings = [
+        u
+        for uses in world.service.mapping_uses(proposal).values()
+        for u in uses
+        if u.rule_id is None and u.mapping_id == mapping.id
+    ]
+    assert len(settings) == 2
+    # Each fix leaves out both classes: neither puts back what the other delete removes
+    assert all(u.suggested_fixes[0].fields == {"settings": {}} for u in settings)
+
+
+def test_a_rule_two_deletes_name_gets_one_seq_ahead_of_both(world):
+    # The guarded rule names actor (its source class) and kind (its guard)
+    proposal = world.propose(
+        OperationDraft(3, T.DELETE, K.ATTRIBUTE, target_id=world.kind.id),
+        OperationDraft(6, T.DELETE, K.CLASS, target_id=world.actor.id),
+    )
+    uses = [
+        u
+        for found in world.service.mapping_uses(proposal).values()
+        for u in found
+        if u.rule_id == world.guarded_rule.id
+    ]
+    fixes = [f for u in uses for f in u.suggested_fixes]
+    assert {f.before_seq for f in fixes} == {3, 6}
+    # Dropping the guard alone would still name actor: only the delete is offered, once seq
+    assert {f.kind for f in fixes} == {FixKind.DELETE_RULE}
+    assert {f.seq for f in fixes} == {2}

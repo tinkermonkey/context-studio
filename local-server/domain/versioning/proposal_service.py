@@ -5164,9 +5164,11 @@ class ProposalService:
         A use nothing fixes yet carries suggested_fixes (#1871): the edits that
         would stop the rule naming the entity, each a ready mapping_rule or
         mapping operation (see `domain.mapping.fixes`). A fix for a rule of this
-        taxonomy has the seq it takes: the highest free seq ahead of the change
-        (and after the create of a successor it names), else the next free seq
-        after the proposal's last, applied first on its own. A rule of another
+        taxonomy has the seq it takes, one per rule: the highest free seq ahead
+        of the first change that names it (and after the create of a successor
+        it names), else the next free seq after the proposal's last, applied
+        first on its own. A fix leaves out everything the proposal's deletes
+        remove, not only what its own change removes. A rule of another
         taxonomy gets no seq: its fix is proposed on the taxonomy that owns it.
         """
         if self._mappings is None:
@@ -5181,14 +5183,17 @@ class ProposalService:
         ref_seqs = {
             f"{_REF_PREFIX}{o.ref}": o.seq for o in proposal.operations if o.ref is not None
         }
+        # Everything the proposal's deletes remove, so a fix for one delete's use
+        # doesn't still name what another delete removes (the same rule may be
+        # named by both), and one rule's fixes share one seq, ahead of the first change
+        gone = [e for o in proposal.pending for e in self._removed_entities(o)]
+        seqs: dict[str, int] = {}
         for operation in sorted(proposal.pending, key=lambda o: o.seq):
             uses = self._operation_mapping_uses(operation, operation.fields)
             if not uses:
                 continue
             removed = self._removed_values(operation, operation.fields)
             marked = [replace(u, fixed_by_seq=self._fixed_by(proposal, u, removed)) for u in uses]
-            gone = self._removed_entities(operation)
-            seqs: dict[str, int] = {}
             with_fixes: list[MappingUse] = []
             for use in marked:
                 if use.fixed_by_seq is not None:
