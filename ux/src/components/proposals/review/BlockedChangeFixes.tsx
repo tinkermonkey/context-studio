@@ -1,9 +1,13 @@
 import { useId, useMemo, useState } from "react";
 import { Button, FormCallout } from "@tinkermonkey/heimdall-ui";
 import { useMapping, useMappingChoices } from "@/api/hooks/mappings";
-import { useAmendChangeProposal } from "@/api/hooks/proposals";
+import { useAmendChangeProposal, useProposeRuleFixes } from "@/api/hooks/proposals";
 import type { MappingUse, SuggestedFix } from "@/api/services/mappings";
-import type { ProposedOperation, ProposedOperationRequest } from "@/api/services/proposals";
+import type {
+  ProposedOperation,
+  ProposedOperationRequest,
+  RuleFixOperationRequest,
+} from "@/api/services/proposals";
 import {
   ProposeMappingChangeDrawer,
   errorLines,
@@ -11,6 +15,7 @@ import {
   type MappingChangeTarget,
 } from "@/components/mappings/editor/ProposeMappingChangeDrawer";
 import { EntityLink } from "@/components/entity/EntityLink";
+import { ProposalLink } from "@/components/proposals/ProposalLink";
 import { mappingUseText } from "../decisionModel";
 import "./review.css";
 
@@ -65,6 +70,8 @@ interface UseFixesProps {
   onEdit: (use: MappingUse, seq: number) => void;
   /** Take back a held fix, by its seq (drafting only). */
   onUndo?: (seq: number) => void;
+  /** Propose a fix for a rule of another taxonomy on that taxonomy (#1866). */
+  onStartElsewhere: (fix: SuggestedFix) => void;
 }
 
 /** One rule (or the settings) a blocked change names, and what fixes it. */
@@ -79,17 +86,20 @@ function UseFixes({
   onAdd,
   onEdit,
   onUndo,
+  onStartElsewhere,
 }: UseFixesProps) {
   const open = drafting || !!proposalId;
   const testId = `review-blocked-fix-${index}`;
   const ruleId = useId();
   const own = use.owner_taxonomy_id === taxonomyId;
   const fixes = use.suggested_fixes ?? [];
-  const retargets = fixes.filter((f) => f.kind === "retarget_rule" && f.in_this_proposal);
-  const others = fixes.filter((f) => f.in_this_proposal && f.kind in KIND_LABELS);
+  // A rule of this taxonomy's fixes go in this proposal; another's go on its own taxonomy (#1866).
+  const offered = fixes.filter((f) => f.in_this_proposal === own);
+  const retargets = offered.filter((f) => f.kind === "retarget_rule");
+  const others = offered.filter((f) => f.kind in KIND_LABELS);
   const { data: choices } = useMappingChoices(
     use.mapping_id,
-    own && open && (retargets.length > 0 || others.some((f) => !!f.replacement_id)),
+    open && (retargets.length > 0 || others.some((f) => !!f.replacement_id)),
   );
   // A candidate's name: an entity either side offers, or a create of this proposal ("$ref").
   const nameOf = useMemo(() => {
@@ -111,7 +121,83 @@ function UseFixes({
   }, [choices, operations]);
 
   const seq = fixSeq(fixes);
-  const removal = fixes.find((f) => f.kind === "delete_rule" && f.in_this_proposal);
+  const removal = offered.find((f) => f.kind === "delete_rule");
+  const ownerTitle = use.owner_taxonomy_title ?? "another taxonomy";
+
+  /** The fixes as actions: each retarget with where it comes from and its effect, then the rest. */
+  const fixActions = (onPick: (fix: SuggestedFix) => void, prefix: string, edit?: () => void) => (
+    <>
+      {retargets.length > 0 && (
+        <ul className="review-blocked-fix__options" aria-label="Point the rule at">
+          {retargets.map((fix, i) => (
+            <li key={i} className="review-blocked-fix__option">
+              <Button
+                variant="secondary"
+                size="sm"
+                disabled={busy}
+                onClick={() => onPick(fix)}
+                aria-describedby={`${ruleId} ${ruleId}-why-${i}`}
+                data-testid={`${prefix}-retarget-${i}`}
+              >
+                Point at {nameOf(fix.replacement_id)}
+              </Button>
+              <span
+                id={`${ruleId}-why-${i}`}
+                className="review-muted"
+                data-testid={`${prefix}-retarget-${i}-why`}
+              >
+                {[fix.basis ? (BASIS_TEXT[fix.basis] ?? fix.basis) : undefined, effectText(fix)]
+                  .filter(Boolean)
+                  .join(". ")}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="review-blocked-fix__actions">
+        {removal && (
+          <Button
+            variant="secondary"
+            size="sm"
+            disabled={busy}
+            onClick={() => onPick(removal)}
+            aria-describedby={ruleId}
+            data-testid={`${prefix}-remove`}
+          >
+            Remove rule
+          </Button>
+        )}
+        {others.map((fix, i) => (
+          <Button
+            key={i}
+            variant="secondary"
+            size="sm"
+            disabled={busy}
+            title={fix.summary}
+            onClick={() => onPick(fix)}
+            aria-describedby={ruleId}
+            data-testid={`${prefix}-${fix.kind}-${i}`}
+          >
+            {fixLabel(fix, nameOf)}
+          </Button>
+        ))}
+        {edit && (
+          <Button
+            variant="ghost"
+            size="sm"
+            disabled={busy}
+            onClick={edit}
+            aria-describedby={ruleId}
+            data-testid={`${prefix}-edit`}
+          >
+            {use.rule_id ? "Edit rule" : "Edit settings"}
+          </Button>
+        )}
+      </div>
+    </>
+  );
+
+  const elsewhere = use.fixed_elsewhere;
 
   let body;
   if (use.fixed_by_seq != null) {
@@ -138,25 +224,61 @@ function UseFixes({
     );
   } else if (!own) {
     body = (
-      <span className="review-muted" data-testid={`${testId}-elsewhere`}>
-        This rule belongs to{" "}
-        <EntityLink
-          kind="taxonomy"
-          id={use.owner_taxonomy_id}
-          data-testid={`${testId}-owner-taxonomy`}
-        >
-          {use.owner_taxonomy_title ?? "another taxonomy"}
-        </EntityLink>
-        : fixing it needs a proposal there, which lands first. This proposal can&apos;t change it.{" "}
-        <EntityLink
-          kind="mapping"
-          id={use.mapping_id}
-          search={{ rule: use.rule_id ?? "settings" }}
-          data-testid={`${testId}-mapping`}
-        >
-          {use.rule_id ? "Open the rule" : "Open the settings"}
-        </EntityLink>
-      </span>
+      <>
+        <span className="review-muted" data-testid={`${testId}-elsewhere`}>
+          This rule belongs to{" "}
+          <EntityLink
+            kind="taxonomy"
+            id={use.owner_taxonomy_id}
+            data-testid={`${testId}-owner-taxonomy`}
+          >
+            {ownerTitle}
+          </EntityLink>
+          : fixing it needs a proposal there, which lands first. This proposal can&apos;t change it.{" "}
+          <EntityLink
+            kind="mapping"
+            id={use.mapping_id}
+            search={{ rule: use.rule_id ?? "settings" }}
+            data-testid={`${testId}-mapping`}
+          >
+            {use.rule_id ? "Open the rule" : "Open the settings"}
+          </EntityLink>
+        </span>
+        {elsewhere ? (
+          <span
+            className="review-blocked-fix__waiting"
+            data-state={elsewhere.operation_status}
+            data-testid={`${testId}-waiting`}
+          >
+            Must land first:{" "}
+            <ProposalLink
+              proposalId={elsewhere.proposal_id}
+              data-testid={`${testId}-waiting-proposal`}
+            >
+              {elsewhere.proposal_title}
+            </ProposalLink>{" "}
+            on {ownerTitle} ({elsewhere.proposal_status}; its fix, operation #{elsewhere.seq}, is{" "}
+            {elsewhere.operation_status}). Once it lands, this {drafting ? "delete" : "change"} can
+            be applied.
+          </span>
+        ) : (
+          open &&
+          offered.length > 0 && (
+            <div
+              className="review-blocked-fix__elsewhere"
+              role="group"
+              aria-label={`Start a proposal on ${ownerTitle}`}
+              data-testid={`${testId}-start`}
+            >
+              <span className="review-muted">
+                Start a proposal on {ownerTitle} with one of these fixes (added to its open proposal
+                if it has one):
+              </span>
+              {fixActions(onStartElsewhere, `${testId}-start`)}
+            </div>
+          )
+        )}
+      </>
     );
   } else if (!open) {
     body = (
@@ -171,75 +293,7 @@ function UseFixes({
       </span>
     );
   } else {
-    body = (
-      <>
-        {retargets.length > 0 && (
-          <ul className="review-blocked-fix__options" aria-label="Point the rule at">
-            {retargets.map((fix, i) => (
-              <li key={i} className="review-blocked-fix__option">
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  disabled={busy}
-                  onClick={() => onAdd(fix)}
-                  aria-describedby={`${ruleId} ${ruleId}-why-${i}`}
-                  data-testid={`${testId}-retarget-${i}`}
-                >
-                  Point at {nameOf(fix.replacement_id)}
-                </Button>
-                <span
-                  id={`${ruleId}-why-${i}`}
-                  className="review-muted"
-                  data-testid={`${testId}-retarget-${i}-why`}
-                >
-                  {[fix.basis ? (BASIS_TEXT[fix.basis] ?? fix.basis) : undefined, effectText(fix)]
-                    .filter(Boolean)
-                    .join(". ")}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-        <div className="review-blocked-fix__actions">
-          {removal && (
-            <Button
-              variant="secondary"
-              size="sm"
-              disabled={busy}
-              onClick={() => onAdd(removal)}
-              aria-describedby={ruleId}
-              data-testid={`${testId}-remove`}
-            >
-              Remove rule
-            </Button>
-          )}
-          {others.map((fix, i) => (
-            <Button
-              key={i}
-              variant="secondary"
-              size="sm"
-              disabled={busy}
-              title={fix.summary}
-              onClick={() => onAdd(fix)}
-              aria-describedby={ruleId}
-              data-testid={`${testId}-${fix.kind}-${i}`}
-            >
-              {fixLabel(fix, nameOf)}
-            </Button>
-          ))}
-          <Button
-            variant="ghost"
-            size="sm"
-            disabled={busy}
-            onClick={() => onEdit(use, seq)}
-            aria-describedby={ruleId}
-            data-testid={`${testId}-edit`}
-          >
-            {use.rule_id ? "Edit rule" : "Edit settings"}
-          </Button>
-        </div>
-      </>
-    );
+    body = fixActions(onAdd, testId, () => onEdit(use, seq));
   }
 
   return (
@@ -287,6 +341,11 @@ export interface BlockedChangeFixesProps {
   onDraft?: (operation: ProposedOperationRequest) => void;
   /** Take back a held fix by its seq (with onDraft). */
   onUndo?: (seq: number) => void;
+  /**
+   * What the change is, for a change not proposed yet (with onDraft): named in the rationale of
+   * a proposal started on another taxonomy for its rules (#1866).
+   */
+  blockedChange?: string;
 }
 
 /**
@@ -297,8 +356,11 @@ export interface BlockedChangeFixesProps {
  * adds its operation to this proposal at the seq the server gives, so the
  * review then shows the rule as fixed; with onDraft each goes to the caller
  * instead (#1870). None is picked for the reviewer. A rule of another taxonomy
- * names that taxonomy and links to it and to the rule (#1869): its fix needs a
- * proposal there (starting one from here is #1866).
+ * names that taxonomy and links to it and to the rule (#1869), and offers its
+ * fixes as Start a proposal on <taxonomy> (#1866): the chosen fix goes to that
+ * taxonomy's open proposal, else a new one naming this proposal (or the change
+ * not yet proposed). Once a proposal there fixes it, the rule names that
+ * proposal and its state: it must land first.
  */
 export function BlockedChangeFixes({
   operation,
@@ -308,8 +370,10 @@ export function BlockedChangeFixes({
   busy = false,
   onDraft,
   onUndo,
+  blockedChange,
 }: BlockedChangeFixesProps) {
   const amend = useAmendChangeProposal();
+  const startElsewhere = useProposeRuleFixes();
   const [editing, setEditing] = useState<{ use: MappingUse; seq: number } | null>(null);
   const uses = operation.mapping_in_use?.uses ?? [];
   if (uses.length === 0) return null;
@@ -324,6 +388,17 @@ export function BlockedChangeFixes({
     amend.reset();
     amend.mutate({ id: proposalId, operations: [fixOperation] });
   };
+
+  const start = (fix: SuggestedFix) => {
+    startElsewhere.reset();
+    startElsewhere.mutate({
+      taxonomy_id: fix.taxonomy_id,
+      operations: [fix.operation as unknown as RuleFixOperationRequest],
+      blocked_proposal_id: proposalId ?? null,
+      blocked_change: proposalId ? null : (blockedChange ?? null),
+    });
+  };
+  const started = startElsewhere.data;
 
   const target = (seq: number): MappingChangeTarget =>
     onDraft ? { seq, onDraft } : { proposalId: proposalId as string, seq };
@@ -340,13 +415,38 @@ export function BlockedChangeFixes({
             drafting={!!onDraft}
             taxonomyId={taxonomyId}
             operations={operations}
-            busy={busy || amend.isPending}
+            busy={busy || amend.isPending || startElsewhere.isPending}
             onAdd={add}
             onEdit={(u, seq) => setEditing({ use: u, seq })}
             onUndo={onUndo}
+            onStartElsewhere={start}
           />
         ))}
       </ul>
+      {started && (
+        <FormCallout
+          variant="info"
+          icon="check"
+          role="status"
+          data-testid="review-blocked-fixes-started"
+        >
+          {started.created ? "Started" : "Added the fix to"} proposal{" "}
+          <ProposalLink
+            proposalId={started.proposal.id}
+            data-testid="review-blocked-fixes-started-proposal"
+          >
+            {started.proposal.title}
+          </ProposalLink>
+          . It must land before this change can be applied.
+        </FormCallout>
+      )}
+      {startElsewhere.error && (
+        <FormCallout variant="error" icon="alert" data-testid="review-blocked-fixes-start-error">
+          {errorLines(startElsewhere.error).map((line, i) => (
+            <div key={i}>{line}</div>
+          ))}
+        </FormCallout>
+      )}
       {amend.error && (
         <FormCallout variant="error" icon="alert" data-testid="review-blocked-fixes-error">
           {errorLines(amend.error).map((line, i) => (

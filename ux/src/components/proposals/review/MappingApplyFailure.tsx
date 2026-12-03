@@ -50,13 +50,13 @@ export function MappingApplyFailure({
     );
     text = fixableHere
       ? "The last apply failed: mapping rules name what it removes. Fix each rule below, then retry."
-      : "The last apply failed: mapping rules of another taxonomy name what it removes. Once a proposal there fixes them, this offers Retry.";
+      : "The last apply failed: mapping rules of another taxonomy name what it removes. Once a proposal there fixes them and lands, this offers Retry.";
   } else if (failure.state === "fixed") {
     text = `The last apply failed: mapping rules named what it removes. ${seqText(failure.fixSeqs)} of this proposal fix${failure.fixSeqs.length === 1 ? "es" : ""} them; retrying applies ${failure.fixSeqs.length === 1 ? "it" : "them"} first.`;
     retry = { label: "Retry with its fixes", fixIds: failure.fixIds };
   } else {
     text =
-      "The last apply failed because mapping rules named what it removes. Nothing names it any more.";
+      "The last apply failed because mapping rules named what it removes. Nothing names it any more: it can be applied now.";
     retry = { label: "Retry", fixIds: [] };
   }
 

@@ -1838,6 +1838,24 @@
     gap: 6px;
   }
 
+  /* A rule of another taxonomy: start its fix there, or the proposal there that lands first (#1866) */
+  .review-blocked-fix__elsewhere {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .review-blocked-fix__waiting {
+    font-size: 12.5px;
+    color: rgb(var(--canvas-fg-1));
+    padding-left: 8px;
+    border-left: 2px solid rgb(var(--status-cyan));
+  }
+
+  .review-blocked-fix__waiting[data-state="failed"] {
+    border-left-color: rgb(var(--status-error));
+  }
+
   /* ============= The wide diff (#1661) ============= */
   .review-diff__field {
     display: flex;

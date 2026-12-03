@@ -295,6 +295,69 @@ def test_fixes_for_another_taxonomys_rules_are_proposed_there_first(world, clien
     assert _apply_all(client, proposal_id)[1]["status"] == "applied"
 
 
+def test_rule_fixes_start_a_proposal_on_the_owner_and_the_blocked_delete_names_it(world, client):
+    # #1866: a fix chosen for another taxonomy's rule goes to a proposal there (a new one,
+    # then the same one), and the blocked delete reads it as the one that must land first
+    world.a_mapping()
+    created = client.post(
+        "/api/proposals",
+        json={
+            "taxonomy_id": world.c4.id,
+            "title": "Drop Person",
+            "operations": [
+                {"seq": 1, "op": "delete", "kind": "class", "target_id": world.person.id}
+            ],
+        },
+    )
+    proposal_id = created.json()["id"]
+    first, second = [fixes[-1] for fixes in _fixes(client, proposal_id)]
+
+    started = client.post(
+        "/api/proposals/rule-fixes",
+        json={
+            "taxonomy_id": world.dr.id,
+            "operations": [first["operation"]],
+            "blocked_proposal_id": proposal_id,
+        },
+    )
+    assert started.status_code == 200, started.text
+    assert started.json()["created"] is True
+    owner = started.json()["proposal"]
+    assert owner["taxonomy_id"] == world.dr.id and "Drop Person" in owner["rationale"]
+
+    added = client.post(
+        "/api/proposals/rule-fixes",
+        json={
+            "taxonomy_id": world.dr.id,
+            "operations": [second["operation"]],
+            "blocked_proposal_id": proposal_id,
+        },
+    )
+    assert added.json()["created"] is False and added.json()["proposal"]["id"] == owner["id"]
+
+    blocked = client.get(f"/api/proposals/{proposal_id}").json()["operations"][0]
+    linked = [u["fixed_elsewhere"] for u in blocked["mapping_in_use"]["uses"]]
+    assert {(f["proposal_id"], f["proposal_status"]) for f in linked} == {(owner["id"], "open")}
+    assert all(u["suggested_fixes"] == [] for u in blocked["mapping_in_use"]["uses"])
+
+    assert {o["status"] for o in _apply_all(client, owner["id"]).values()} == {"applied"}
+    cleared = client.get(f"/api/proposals/{proposal_id}").json()["operations"][0]
+    assert cleared.get("mapping_in_use") is None
+    assert _apply_all(client, proposal_id)[1]["status"] == "applied"
+
+
+def test_rule_fixes_refuse_what_is_not_a_rule_fix(world, client):
+    refused = client.post(
+        "/api/proposals/rule-fixes",
+        json={
+            "taxonomy_id": world.dr.id,
+            "operations": [{"op": "delete", "kind": "class", "target_id": world.persona.id}],
+        },
+    )
+    assert refused.status_code == 422
+    assert refused.json()["detail"]["errors"][0]["code"] == "rule_fix_invalid"
+
+
 def test_get_proposal_gives_an_agent_the_same_fixes(world, client):
     world.a_mapping()
     proposal = world.propose(OperationDraft(1, T.DELETE, K.CLASS, target_id=world.persona.id))

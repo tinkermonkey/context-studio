@@ -14,7 +14,9 @@ so what a refusal asks for depends on where the rules live:
   or delete the rule, earlier in seq than the change they block);
 - rules of another taxonomy can't be fixed by this proposal: the fix is
   proposed on the taxonomy that owns them first, and the change is applied
-  again once it has landed.
+  again once it has landed. An open proposal there that fixes the rule is the
+  one that must land first (`FixElsewhere`, #1866): computed on each read,
+  never stored.
 """
 
 from __future__ import annotations
@@ -26,6 +28,28 @@ from domain.mapping.value_objects import EntityKind, RuleKind, Side
 
 if TYPE_CHECKING:
     from domain.mapping.fixes import SuggestedFix
+
+
+@dataclass(frozen=True)
+class FixElsewhere:
+    """
+    The open proposal on the taxonomy that owns a rule which fixes it (#1866):
+    the one a change blocked by the rule waits on. Computed when a proposal is
+    read, never stored; once it lands the rule no longer names the entity.
+
+    Attributes:
+        proposal_id: The proposal on the owning taxonomy
+        proposal_title: Its title
+        proposal_status: Its status (open while it has undecided operations)
+        seq: The seq of its operation that stops the rule naming the entity
+        operation_status: That operation's status (pending or failed)
+    """
+
+    proposal_id: str
+    proposal_title: str
+    proposal_status: str
+    seq: int
+    operation_status: str
 
 
 @dataclass(frozen=True)
@@ -53,9 +77,11 @@ class MappingUse:
         fixed_by_seq: Set on review: the seq of the operation of the same proposal
             that stops this rule naming the entity (None when none does, or when
             the rule is on another taxonomy, which the proposal can't change)
-        suggested_fixes: Set on review when nothing in the proposal fixes it
-            yet: the edits that would stop the rule naming the entity, each a
-            ready operation (see `domain.mapping.fixes`, #1871)
+        suggested_fixes: Set on review when nothing fixes it yet: the edits
+            that would stop the rule naming the entity, each a ready operation
+            (see `domain.mapping.fixes`, #1871)
+        fixed_elsewhere: Set on review for a rule of another taxonomy: the open
+            proposal there that fixes it, which must land first (#1866)
     """
 
     mapping_id: str
@@ -74,6 +100,7 @@ class MappingUse:
     detail: str | None = None
     fixed_by_seq: int | None = None
     suggested_fixes: tuple["SuggestedFix", ...] = ()
+    fixed_elsewhere: FixElsewhere | None = None
 
     @property
     def label(self) -> str:
@@ -101,11 +128,22 @@ def order_to_fix(uses: list[MappingUse], proposal_taxonomy_id: str) -> list[str]
             by_owner.setdefault(use.owner_taxonomy_id, []).append(use)
     for owner_id, found in by_owner.items():
         title = found[0].owner_taxonomy_title or owner_id
-        steps.append(
-            f"Propose the fix on taxonomy {title} ({owner_id}), which owns the mapping:"
-            f" update or delete {_listing(found)} so none names the entity, and apply it."
-            " A proposal covers one taxonomy, so this one can't make that change."
-        )
+        waiting = {
+            u.fixed_elsewhere.proposal_id: u.fixed_elsewhere for u in found if u.fixed_elsewhere
+        }
+        for fix in waiting.values():
+            steps.append(
+                f"Apply proposal '{fix.proposal_title}' ({fix.proposal_id}) on taxonomy"
+                f" {title}: its operation #{fix.seq} ({fix.operation_status}) fixes a rule"
+                " that names the entity, so it must land first."
+            )
+        unfixed = [u for u in found if u.fixed_elsewhere is None]
+        if unfixed:
+            steps.append(
+                f"Propose the fix on taxonomy {title} ({owner_id}), which owns the mapping:"
+                f" update or delete {_listing(unfixed)} so none names the entity, and apply it."
+                " A proposal covers one taxonomy, so this one can't make that change."
+            )
     own = [u for u in uses if u.owner_taxonomy_id == proposal_taxonomy_id]
     if own:
         steps.append(

@@ -1,0 +1,24 @@
+id: changeset-1796332485812-7oj9q5wa7
+name: fix-rules-on-the-owning-taxonomy
+description: |-
+  When the mapping rules that block a delete (or allowed-value removal) belong to a mapping on another taxonomy, the review offers to start the fix there (#1866): each suggested fix for such a rule becomes an action that starts a proposal on the owning taxonomy, or adds to its open one, with a rationale naming the blocked proposal. The blocked delete then shows which proposal must land first and its state. The link is computed, not stored: an open proposal on the owning taxonomy with an undecided operation that stops the rule naming the entity.
+
+  **In scope:**
+  - `application.applicationfunction.fix-on-the-owning-taxonomy` in `application.applicationservice.proposal-service` (computed link on `mapping_uses`, `propose_rule_fixes`)
+  - `api.operation.propose-rule-fixes` (POST /api/proposals/rule-fixes), and the computed link (`fixed_elsewhere`) on each mapping use of a proposal read
+  - `ux.subview.blocked-change-fixes` in its three places: review inspector, apply-failure state, delete drawer
+  - `product.feature.fix-rules-on-the-owning-taxonomy`, tests
+
+  **Done when:** a rule of another taxonomy offers its fixes as "Start a proposal on <taxonomy>" actions, the blocked delete names the proposal that must land first with its state, and once it lands the refusal clears and the failure says the delete can now be applied. No new table or column.
+created: 2026-12-03T21:14:45.823Z
+modified: 2026-12-03T21:15:15.959Z
+status: staged
+baseSnapshot: v2:sha256:b9f3711900f6930cff5a51aebf1eb39c60eafda539fb1f5454c2d357364e0e7c
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 24
+  modifications: 0
+  deletions: 0
+lastSequence: 23

@@ -165,6 +165,7 @@ function ProposeDeleteForm({ target, onClose }: { target: DeleteTarget; onClose:
             busy={preview.isFetching || create.isPending}
             onDraft={hold}
             onUndo={undo}
+            blockedChange={`the delete of ${KIND_LABELS[target.kind]} ${target.title}, not yet proposed`}
           />
         </section>
       )}

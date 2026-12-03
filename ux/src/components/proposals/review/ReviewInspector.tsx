@@ -699,7 +699,11 @@ export function ReviewInspector({
                     (u) => u.fixed_by_seq == null && u.owner_taxonomy_id === taxonomyId,
                   )
                 ? "Mapping rules name what this removes, so applying it fails until they are fixed. Pick a fix for each rule below: it is added to this proposal, ahead of this change."
-                : "Mapping rules name what this removes, so applying it fails until they are fixed."}
+                : operation.mapping_in_use.uses.every(
+                      (u) => u.fixed_by_seq != null || u.fixed_elsewhere,
+                    )
+                  ? "Mapping rules of another taxonomy name what this removes. A proposal there fixes them: applying this fails until it lands."
+                  : "Mapping rules name what this removes, so applying it fails until they are fixed."}
           </FormCallout>
           <BlockedChangeFixes
             operation={operation}

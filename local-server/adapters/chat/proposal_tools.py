@@ -458,7 +458,10 @@ class ProposeChangesTool(_ProposalTool):
         " entity named alike) and its effect (what the rule would then match: a count and a"
         " sample of individuals or relationships); choose with the user, never for them. Add one with amend_proposal (add: [its operation]) and apply it before the"
         " change; for another taxonomy's rule (in_this_proposal false) propose its operation"
-        " there. check_mapping lists what is wrong with a stored mapping.\n"
+        " there (a new proposal, or that taxonomy's open one). A use an open proposal on the"
+        " owning taxonomy already fixes has fixed_elsewhere instead (that proposal, its"
+        " status, and the fixing seq with its status): it must land first."
+        " check_mapping lists what is wrong with a stored mapping.\n"
         "To change part of a long description or vision, send anchored edits instead of"
         ' the whole text: "vision": {"edits": [{"after": anchor, "insert": text},'
         ' {"replace": anchor, "with": text}, {"delete": anchor}]}. They apply in order;'
