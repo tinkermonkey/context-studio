@@ -6,12 +6,12 @@ description: |-
   **In scope:**
   - `ux.subview.blocked-change-fixes`: per rule named, Remove rule, Edit rule (opens `ux.view.propose-mapping-change-drawer` prefilled, adding to this proposal), and Point at <entity> per retarget fix with its basis and effect, never pre-selected; rules on another taxonomy get a plain note (that fix is #1866)
   - `ux.view.propose-mapping-change-drawer`: can add to a given proposal at a given seq
-  - `application.applicationfunction.staged-mapping-fixes-apply-first`: when no seq is free ahead of the change, apply runs the change after the chosen fixes the proposal stages for it, so seqs (DR's join key) never move
+  - `application.applicationfunction.staged-mapping-fixes-apply-first`: when no seq is free ahead of the change, apply runs the chosen fix just ahead of the change it unblocks (unless the fix names a create made after the change), so seqs (DR's join key) never move
   - Unit, route and E2E tests
 
   **Done when:** a user can unblock a delete from review: choosing a fix amends the same proposal at the fix's seq, the use then shows `fixed_by_seq`, and applying both goes through.
 created: 2026-12-03T19:02:26.761Z
-modified: 2026-12-03T19:24:11.511Z
+modified: 2026-12-03T19:34:59.794Z
 status: staged
 baseSnapshot: v2:sha256:483db1fc8b010142a27d33bba22ff6c0a36038e33d4b5b68a3d48a22f86f7378
 origin:
@@ -21,7 +21,7 @@ stats:
   additions: 24
   modifications: 1
   deletions: 0
-lastSequence: 27
+lastSequence: 29
 unstaged:
   - sequence: 10
     removedAt: 25
@@ -103,4 +103,56 @@ unstaged:
             - file: local-server/tests/integration/versioning/test_mapping_in_use.py
               symbol: TestDeletingAMappedClassOnTheMappingsOwnTaxonomy
       timestamp: 2026-12-03T19:02:58.614Z
+    rewritten: true
+  - sequence: 1
+    removedAt: 28
+    change:
+      type: add
+      elementId: application.applicationfunction.staged-mapping-fixes-apply-first
+      layerName: application
+      after:
+        id: ce1c81b6-f6a9-4b69-b4ea-41cb13c30558
+        path: application.applicationfunction.staged-mapping-fixes-apply-first
+        spec_node_id: application.applicationfunction
+        type: applicationfunction
+        layer_id: application
+        name: Staged Mapping Fixes Apply First
+        description: "ProposalService apply ordering: operations apply in seq order, except that a change mapping rules block runs after the chosen operations of the same proposal that stop those rules naming what it removes (the fixes review marks as fixed_by_seq), when a fix has a higher seq because none was free ahead of the change. Seqs never move (clients such as DR join decisions to their plans by seq)."
+        metadata:
+          created_at: 2026-12-03T19:02:49.047Z
+          updated_at: 2026-12-03T19:02:49.047Z
+          version: 1
+        source_reference:
+          provenance: manual
+          locations:
+            - file: local-server/domain/versioning/proposal_service.py
+              symbol: ProposalService._fixes_first
+      timestamp: 2026-12-03T19:02:49.056Z
+    rewritten: true
+  - sequence: 8
+    removedAt: 29
+    change:
+      type: add
+      elementId: testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks
+      layerName: testing
+      after:
+        id: ad8da969-2056-4135-82f2-f827770b2ad4
+        path: testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks
+        spec_node_id: testing.testcasesketch
+        type: testcasesketch
+        layer_id: testing
+        name: Staged fix applies ahead of the change it unblocks
+        description: "pytest: a delete with two blocking rules, one fix staged below it and one above (no free seq): applying all three goes through, the delete last; a fix not chosen leaves the delete refused."
+        attributes:
+          status: automated
+        metadata:
+          created_at: 2026-12-03T19:02:58.608Z
+          updated_at: 2026-12-03T19:02:58.608Z
+          version: 1
+        source_reference:
+          provenance: manual
+          locations:
+            - file: local-server/tests/integration/versioning/test_mapping_in_use.py
+              symbol: TestDeletingAMappedClassOnTheMappingsOwnTaxonomy
+      timestamp: 2026-12-03T19:24:11.504Z
     rewritten: true

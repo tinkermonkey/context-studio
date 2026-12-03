@@ -32,7 +32,7 @@
     type: applicationfunction
     layer_id: application
     name: Staged Mapping Fixes Apply First
-    description: "ProposalService apply ordering: operations apply in seq order, except that a change mapping rules block runs after the chosen operations of the same proposal that stop those rules naming what it removes (the fixes review marks as fixed_by_seq), when a fix has a higher seq because none was free ahead of the change. Seqs never move (clients such as DR join decisions to their plans by seq)."
+    description: "ProposalService apply ordering: operations apply in seq order, except that a chosen mapping-rule fix whose seq comes after the change it unblocks (none was free ahead of it) runs just ahead of that change. A fix that names a create made after the change runs after that create, and the change waits just after the fix. Seqs never move (clients such as DR join decisions to their plans by seq); the change applied without its fix is still refused."
     metadata:
       created_at: 2026-12-03T19:02:49.047Z
       updated_at: 2026-12-03T19:02:49.047Z
@@ -42,7 +42,7 @@
       locations:
         - file: local-server/domain/versioning/proposal_service.py
           symbol: ProposalService._fixes_first
-  timestamp: 2026-12-03T19:02:49.056Z
+  timestamp: 2026-12-03T19:34:44.946Z
   sequenceNumber: 1
 - type: relationship-add
   elementId: ux.view.proposal-detail-view::composes::ux.subview.blocked-change-fixes
@@ -134,7 +134,7 @@
     type: testcasesketch
     layer_id: testing
     name: Staged fix applies ahead of the change it unblocks
-    description: "pytest: a delete with two blocking rules, one fix staged below it and one above (no free seq): applying all three goes through, the delete last; a fix not chosen leaves the delete refused."
+    description: "pytest: a delete with two blocking rules, one fix staged below it and one above (no free seq): applying all three goes through; a fix not chosen leaves the delete refused; a late fix runs ahead of its change, not after the change that follows it; a fix naming a later create runs after that create, the change after the fix."
     attributes:
       status: automated
     metadata:
@@ -146,7 +146,7 @@
       locations:
         - file: local-server/tests/integration/versioning/test_mapping_in_use.py
           symbol: TestDeletingAMappedClassOnTheMappingsOwnTaxonomy
-  timestamp: 2026-12-03T19:24:11.504Z
+  timestamp: 2026-12-03T19:34:44.965Z
   sequenceNumber: 8
 - type: add
   elementId: testing.testcasesketch.blocked-change-offers-rule-fixes-in-review
