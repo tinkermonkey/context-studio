@@ -347,14 +347,19 @@
     type: applicationcomponent
     layer_id: application
     name: Advocate Chat Tools
-    description: "adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates, ask_advocates (starts an advocate_review run, returns its run id) and get_opinions (a proposal's opinions per operation, stale marked)."
+    description: "adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates (the advocates, or a taxonomy's panel), ask_advocates (checks the advocates asked with AdvocateService.advocates_to_ask and the operations with the run's own check, starts an advocate_review run and returns its run id; allowed on a mirrored taxonomy, since it changes nothing) and get_opinions (a proposal's opinions grouped per operation, stale ones marked with why). PanelSummary gives get_proposal one line per operation on each advocate's latest opinion, and get_run reports how each advocate fared. Defining advocates and setting panels stay in the app."
     attributes:
       type: internal
     metadata:
       created_at: 2026-11-29T10:54:52.585Z
       updated_at: 2026-11-29T10:54:52.585Z
       version: 1
-  timestamp: 2026-11-29T10:54:52.617Z
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/chat/advocate_tools.py
+          symbol: build_advocate_read_tools
+  timestamp: 2026-12-03T22:40:52.080Z
   sequenceNumber: 16
 - type: add
   elementId: api.operation.ask-advocates
@@ -1440,3 +1445,47 @@
     category: structural
   timestamp: 2026-12-03T22:06:36.219Z
   sequenceNumber: 116
+- type: relationship-add
+  elementId: application.applicationcomponent.advocate-chat-tools::realizes::application.applicationservice.chat-service
+  layerName: application
+  after:
+    source: application.applicationcomponent.advocate-chat-tools
+    target: application.applicationservice.chat-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T22:40:53.671Z
+  sequenceNumber: 121
+- type: relationship-add
+  elementId: application.applicationservice.advocate-service::serves::application.applicationcomponent.advocate-chat-tools
+  layerName: application
+  after:
+    source: application.applicationservice.advocate-service
+    target: application.applicationcomponent.advocate-chat-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T22:40:53.671Z
+  sequenceNumber: 122
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::serves::application.applicationcomponent.advocate-chat-tools
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: application.applicationcomponent.advocate-chat-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T22:40:53.671Z
+  sequenceNumber: 123
+- type: relationship-add
+  elementId: application.applicationservice.advocate-service::serves::application.applicationcomponent.proposal-chat-tools
+  layerName: application
+  after:
+    source: application.applicationservice.advocate-service
+    target: application.applicationcomponent.proposal-chat-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T22:40:53.671Z
+  sequenceNumber: 124

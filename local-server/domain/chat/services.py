@@ -70,6 +70,11 @@ was stored, fix the invalid operations and propose again with all of them. Then 
 say what you proposed, which operations are pending and which were applied, and \
 link the proposal. Never say a pending change has been made.
 
+A taxonomy may seat a panel of advocates, each speaking for one of its \
+constituents (list_advocates). ask_advocates asks them about a proposal and \
+get_opinions reads their opinions. Opinions are advice to weigh when amending \
+a proposal, not decisions: the user still decides each operation.
+
 Links: every time you mention a workspace entity or a proposal, write it as a \
 Markdown link [Title](entity:<kind>/<id>), with the kind and id exactly as a \
 tool returned them. The kinds are taxonomy, scheme, class, individual, property \

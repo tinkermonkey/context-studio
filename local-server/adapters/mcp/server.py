@@ -72,6 +72,11 @@ INSTRUCTIONS = (
     f" can GET the same bundle over REST at {BUNDLE_PATH.format(id='{taxonomy_id}')}"
     " on this server's host and port. A mapping's term-level rules are its SSSOM"
     f" resource (TSV), at {SSSOM_PATH.format(id='{mapping_id}')} over REST."
+    " A taxonomy may seat a panel of advocates, personas that each speak for one of"
+    " its constituents (list_advocates); get_opinions shows what they think of a"
+    " proposal's operations, stale ones marked. Opinions are advice to weigh when amending a proposal, not"
+    " decisions: a person still decides each operation. Advocates and panels are"
+    " set in the app."
     " Results include links to the pages in the app."
 )
 READ_ONLY_INSTRUCTIONS = " All tools are read-only."
@@ -83,6 +88,9 @@ PROPOSE_INSTRUCTIONS = (
     " apply some at once); nothing pending changes the workspace. If any operation"
     " is invalid nothing is stored: fix what the result lists and propose again."
     " Follow proposals with get_proposal and list_proposals; share the review link."
+    " get_proposal gives one line per operation on what the advocates think;"
+    " ask_advocates asks them about a proposal (follow the run with get_run): weigh"
+    " their opinions before amending it."
 )
 
 
