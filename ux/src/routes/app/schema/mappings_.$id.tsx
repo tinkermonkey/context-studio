@@ -109,7 +109,11 @@ function Settings({
             onPropose={onPropose}
             testId="mapping-settings-fixes"
           />
-          <ProposeActions rule={undefined} onPropose={onPropose} testId="mapping-settings-actions" />
+          <ProposeActions
+            rule={undefined}
+            onPropose={onPropose}
+            testId="mapping-settings-actions"
+          />
         </div>
       </Panel>
     </div>
@@ -123,7 +127,10 @@ function Settings({
  */
 export function MappingPage({ id, highlight }: { id: string; highlight?: string }) {
   const { data: mapping, error, refetch } = useMapping(id);
-  const { data: check } = useMappingCheck(id);
+  const { data: check, isPending: checking } = useMappingCheck(id);
+  // The check's callouts and marks grow the page, so the deep-linked rule is
+  // highlighted (and scrolled to) once the check is in.
+  const linked = checking ? undefined : highlight;
   const [draft, setDraft] = useState<MappingChangeDraft | null>(null);
 
   usePageBreadcrumbs(
@@ -198,8 +205,8 @@ export function MappingPage({ id, highlight }: { id: string; highlight?: string 
       >
         <FormCallout variant="info" icon="info" data-testid="mapping-read-only">
           Rules change through a proposal on{" "}
-          {mapping.source_taxonomy.title ?? "the source taxonomy"}: propose a change to a rule
-          or the settings below, and review it there.
+          {mapping.source_taxonomy.title ?? "the source taxonomy"}: propose a change to a rule or
+          the settings below, and review it there.
         </FormCallout>
         {problems.length > 0 && (
           <FormCallout variant="warn" icon="alert" data-testid="mapping-problems">
@@ -217,7 +224,7 @@ export function MappingPage({ id, highlight }: { id: string; highlight?: string 
         <Settings
           mapping={mapping}
           problems={settingsProblems}
-          highlighted={highlight === SETTINGS}
+          highlighted={linked === SETTINGS}
           onPropose={setDraft}
         />
         {mapping.rules.length === 0 ? (
@@ -228,7 +235,7 @@ export function MappingPage({ id, highlight }: { id: string; highlight?: string 
           <MappingRules
             mapping={mapping}
             check={check}
-            highlightedRuleId={highlight}
+            highlightedRuleId={linked}
             onPropose={setDraft}
           />
         )}

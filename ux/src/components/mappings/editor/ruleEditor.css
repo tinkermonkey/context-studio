@@ -62,6 +62,13 @@
   }
 
   /* ============= The propose drawer ============= */
+  /* studio.css makes .drawer an inline, sticky panel; this one overlays the page. */
+  .drawer.propose-mapping-change__drawer {
+    position: fixed;
+    top: 0;
+    border-radius: 0;
+  }
+
   .propose-mapping-change__section {
     display: flex;
     flex-direction: column;

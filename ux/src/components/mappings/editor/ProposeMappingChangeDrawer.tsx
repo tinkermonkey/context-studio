@@ -330,7 +330,9 @@ export function ProposeMappingChangeDrawer({
       title={
         draft ? `${draft.op === "delete" ? "Propose deleting" : "Propose a change to"} ${what}` : ""
       }
+      position="right"
       width="min(520px, 100vw)"
+      className="propose-mapping-change__drawer"
       data-testid="propose-mapping-change"
     >
       {draft && (

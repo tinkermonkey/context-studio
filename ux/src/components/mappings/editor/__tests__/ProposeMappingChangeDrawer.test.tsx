@@ -153,7 +153,9 @@ describe("RuleEditor", () => {
     // Only the target taxonomy's classes are offered: not the source's Persona.
     expect(screen.queryByText("Persona")).not.toBeInTheDocument();
     await user.click(await screen.findByText("Person"));
-    expect(screen.getByRole("status", { name: "Edited value" })).toHaveTextContent('"target_class":"c-person"');
+    expect(screen.getByRole("status", { name: "Edited value" })).toHaveTextContent(
+      '"target_class":"c-person"',
+    );
   });
 
   it("marks a picked id the side doesn't offer", () => {
@@ -167,7 +169,9 @@ describe("RuleEditor", () => {
     const user = userEvent.setup();
     render(<Editor kind="settings" />);
     await user.type(screen.getByTestId("rule-editor-fold_depth"), "3");
-    expect(screen.getByRole("status", { name: "Edited value" })).toHaveTextContent('{"fold_depth":3}');
+    expect(screen.getByRole("status", { name: "Edited value" })).toHaveTextContent(
+      '{"fold_depth":3}',
+    );
   });
 });
 

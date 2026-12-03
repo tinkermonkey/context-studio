@@ -154,11 +154,15 @@ export function ProposeActions({
   );
 }
 
-/** Scrolls the element into view when `on` turns true (a deep link to it). */
+/**
+ * Scrolls the element into view when `on` turns true (a deep link to it).
+ * Instantly: a smooth scroll is cut short by any later scroll, such as the
+ * navigator bringing its selected row into view.
+ */
 export function useScrollIntoView<T extends HTMLElement>(on: boolean) {
   const ref = useRef<T>(null);
   useEffect(() => {
-    if (on) ref.current?.scrollIntoView?.({ block: "center", behavior: "smooth" });
+    if (on) ref.current?.scrollIntoView?.({ block: "center" });
   }, [on]);
   return ref;
 }
@@ -221,7 +225,11 @@ function RuleItem({
           onPropose={onPropose}
           testId={`mapping-rule-fixes-${rule.id}`}
         />
-        <ProposeActions rule={rule} onPropose={onPropose} testId={`mapping-rule-actions-${rule.id}`} />
+        <ProposeActions
+          rule={rule}
+          onPropose={onPropose}
+          testId={`mapping-rule-actions-${rule.id}`}
+        />
       </div>
     </li>
   );
