@@ -110,6 +110,8 @@ class AdvocateService:
             AdvocateRetiredError: if it is retired
             ValueError: if a new value is empty
             DuplicateAdvocateError: if another advocate has the new name
+            AdvocateEditConflictError: if another edit made the same version
+                meanwhile (nothing is stored)
         """
         advocate = self._advocate(advocate_id)
         if advocate.retired:

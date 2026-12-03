@@ -3,8 +3,9 @@ Entities of the advocacy context: the Advocate.
 
 An advocate's version and digest say which persona gave an opinion. Every edit
 that changes its persona (name, constituent, perspective or configuration)
-bumps the version, and the digest is always computed from those fields, so an
-opinion that keeps both can be traced to the persona it was given under.
+bumps the version, and the digest is always computed from those fields. Each
+version is kept once (AdvocateVersion), so an opinion, which names its
+advocate's version, can be traced to the persona it was given under.
 
 The digest covers which configuration runs the advocate, not that
 configuration's content: a run records its own origin (pipeline type,
@@ -40,6 +41,34 @@ def persona_digest(
         sort_keys=True,
     )
     return hashlib.sha256(text.encode()).hexdigest()[:DIGEST_CHARS]
+
+
+@dataclass(frozen=True)
+class AdvocateVersion:
+    """
+    One version of an advocate's persona, kept once when the version is made and
+    never changed, so the persona an opinion was given under can always be shown.
+
+    Attributes:
+        advocate_id: The advocate
+        version: Its version number (see Advocate.version)
+        name, constituent, perspective, configuration_ref: The persona as it was
+        created_at: When this version was made (the advocate's created_at for
+            version 1, the edit's time after)
+    """
+
+    advocate_id: str
+    version: int
+    name: str
+    constituent: str
+    perspective: str
+    configuration_ref: str | None
+    created_at: datetime
+
+    @property
+    def digest(self) -> str:
+        """The digest of this persona (see persona_digest)."""
+        return persona_digest(self.name, self.constituent, self.perspective, self.configuration_ref)
 
 
 @dataclass
@@ -91,6 +120,21 @@ class Advocate:
     @property
     def retired(self) -> bool:
         return self.retired_at is not None
+
+    def persona(self) -> AdvocateVersion:
+        """
+        Its current version, as its history keeps it. Read it when the version
+        is made (on create or edit): a retire moves updated_at, not the version.
+        """
+        return AdvocateVersion(
+            advocate_id=self.id,
+            version=self.version,
+            name=self.name,
+            constituent=self.constituent,
+            perspective=self.perspective,
+            configuration_ref=self.configuration_ref,
+            created_at=self.created_at if self.version == 1 else self.updated_at,
+        )
 
     def edit(
         self,

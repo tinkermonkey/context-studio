@@ -93,7 +93,7 @@
     type: objectschema
     layer_id: data-model
     name: Advocate
-    description: "{id, name (unique in the workspace), constituent, perspective (markdown), configuration_ref?, version, digest, retired_at?, created_at, updated_at}. The digest is computed from name, constituent, perspective and configuration_ref, never stored; every edit to them bumps the version."
+    description: "{id, name (unique in the workspace), constituent, perspective (markdown), configuration_ref?, version, digest, retired_at?, created_at, updated_at}. The digest is computed from name, constituent, perspective and configuration_ref, never stored; every edit to them bumps the version, and each version's persona is kept once (AdvocateVersion: advocate_id, version, the persona, created_at) so an opinion's persona can always be shown."
     attributes:
       type: object
     metadata:
@@ -105,7 +105,7 @@
       locations:
         - file: local-server/domain/advocacy/entities.py
           symbol: Advocate
-  timestamp: 2026-12-03T17:39:35.865Z
+  timestamp: 2026-12-03T19:22:04.956Z
   sequenceNumber: 5
 - type: add
   elementId: data-model.objectschema.advocate-opinion
@@ -117,14 +117,19 @@
     type: objectschema
     layer_id: data-model
     name: Advocate Opinion
-    description: "{id, proposal_id, operation_id?, seq?, advocate_id, advocate_version, advocate_digest, run_id, stance, rationale, cited_ids[], suggested_change?, operation_state (amended_at or hash), created_at}; operation_id null = an opinion on the whole proposal"
+    description: "{id, proposal_id, operation_id?, seq?, advocate_id, advocate_version, advocate_digest, run_id, stance (support, oppose, concern, no_view), rationale, cited_ids[], suggested_change?, operation_state, created_at}. operation_id and seq both null = an opinion on the whole proposal. operation_state is the operation's amended_at ('as-proposed' when never amended), or for the whole proposal a digest of each operation it still proposes. (advocate_id, advocate_version) names a kept persona version. Staleness is derived on read, never stored."
     attributes:
       type: object
     metadata:
       created_at: 2026-11-29T10:54:21.165Z
       updated_at: 2026-11-29T10:54:21.165Z
       version: 1
-  timestamp: 2026-11-29T10:54:21.193Z
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/advocacy/opinions.py
+          symbol: AdvocateOpinion
+  timestamp: 2026-12-03T19:22:04.722Z
   sequenceNumber: 6
 - type: add
   elementId: data-store.collection.advocates
@@ -180,12 +185,17 @@
     type: collection
     layer_id: data-store
     name: advocate_opinions
-    description: Opinions per proposal, operation and advocate (local.db).
+    description: "Opinions per proposal, operation and advocate (local.db): rows go with their proposal or operation; (advocate_id, advocate_version) references advocate_versions; a check keeps operation_id and seq both set or both null, and stance in its four values. Indexed by proposal, operation and advocate."
     metadata:
       created_at: 2026-11-29T10:54:23.404Z
       updated_at: 2026-11-29T10:54:23.404Z
       version: 1
-  timestamp: 2026-11-29T10:54:23.443Z
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: AdvocateOpinionRecord
+  timestamp: 2026-12-03T19:22:04.777Z
   sequenceNumber: 9
 - type: add
   elementId: data-store.collection.advocate-review-runs
@@ -234,7 +244,7 @@
     type: requirement
     layer_id: motivation
     name: An opinion goes stale when its operation changes
-    description: An opinion records the operation as it was when given (its amended_at, or a hash of fields and base). Once the operation is amended the opinion shows as stale; it is kept, never deleted.
+    description: An opinion records the operation as it was when given (its amended_at; for an opinion on the whole proposal, a digest of its operations) and the advocate's version. Once the operation is amended or withdrawn, the proposal's operations change, or the advocate's persona is edited, the opinion shows as stale with the reason; it is kept, never deleted. Staleness is worked out on read, never stored.
     attributes:
       requirementType: functional
       priority: high
@@ -242,7 +252,12 @@
       created_at: 2026-11-29T10:54:49.655Z
       updated_at: 2026-11-29T10:54:49.655Z
       version: 1
-  timestamp: 2026-11-29T10:54:49.688Z
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/advocacy/opinions.py
+          symbol: _stale_reasons
+  timestamp: 2026-12-03T19:22:04.813Z
   sequenceNumber: 12
 - type: add
   elementId: product.feature.advocates-page
@@ -294,7 +309,7 @@
     type: applicationservice
     layer_id: application
     name: Advocate Service
-    description: "domain/advocacy/: create, update and retire advocates (each edit bumps its version and digest), set a taxonomy's panel, record and read opinions, and work out which are stale against the proposal's operations."
+    description: "domain/advocacy/: AdvocateService creates, updates and retires advocates (each edit bumps its version and digest, and each version of the persona is kept) and sets a taxonomy's panel; OpinionService (opinions.py) records opinions and reads a proposal's or an operation's opinions, each with why it is stale against the proposal's operations and the advocate's current version."
     attributes:
       serviceType: synchronous
     metadata:
@@ -302,11 +317,13 @@
       updated_at: 2026-11-29T10:54:51.859Z
       version: 1
     source_reference:
-      provenance: extracted
+      provenance: manual
       locations:
         - file: local-server/domain/advocacy/services.py
           symbol: AdvocateService
-  timestamp: 2026-11-29T10:54:51.893Z
+        - file: local-server/domain/advocacy/opinions.py
+          symbol: OpinionService
+  timestamp: 2026-12-03T19:22:04.863Z
   sequenceNumber: 15
 - type: add
   elementId: application.applicationcomponent.advocate-chat-tools
@@ -412,6 +429,8 @@
       locations:
         - file: local-server/tests/unit/domain/advocacy/test_advocate_service.py
         - file: local-server/tests/integration/test_advocate_repository.py
+        - file: local-server/tests/unit/domain/advocacy/test_opinion_service.py
+        - file: local-server/tests/integration/test_advocate_opinions.py
   timestamp: 2026-11-29T10:54:56.500Z
   sequenceNumber: 21
 - type: add
@@ -424,7 +443,7 @@
     type: applicationcomponent
     layer_id: application
     name: SQLite Advocate Repository
-    description: Stores advocates, taxonomy panels and opinions in local.db (adapters/persistence/sqlite/advocate_repo.py).
+    description: "Stores advocates, their kept persona versions, taxonomy panels and opinions in local.db (adapters/persistence/sqlite/advocate_repo.py: SQLiteAdvocateRepository, SQLiteAdvocateOpinionRepository)."
     attributes:
       type: internal
     metadata:
@@ -432,11 +451,13 @@
       updated_at: 2026-11-29T10:55:13.234Z
       version: 1
     source_reference:
-      provenance: extracted
+      provenance: manual
       locations:
         - file: local-server/adapters/persistence/sqlite/advocate_repo.py
           symbol: SQLiteAdvocateRepository
-  timestamp: 2026-11-29T10:55:13.266Z
+        - file: local-server/adapters/persistence/sqlite/advocate_repo.py
+          symbol: SQLiteAdvocateOpinionRepository
+  timestamp: 2026-12-03T19:22:04.912Z
   sequenceNumber: 23
 - type: relationship-add
   elementId: motivation.requirement.advocates-advise-and-people-decide::realizes::motivation.principle.agents-propose-and-people-decide
@@ -900,3 +921,49 @@
     category: structural
   timestamp: 2026-12-03T17:39:34.326Z
   sequenceNumber: 66
+- type: add
+  elementId: data-store.collection.advocate-versions
+  layerName: data-store
+  after:
+    id: ea7c83e1-98e8-4094-989f-28e553bcf2c2
+    path: data-store.collection.advocate-versions
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: advocate_versions
+    description: Every version of each advocate's persona (local.db), keyed by (advocate_id, version), kept once when the version is made and never updated; rows go with the advocate. Opinions reference the version they were given under.
+    metadata:
+      created_at: 2026-12-03T19:22:08.492Z
+      updated_at: 2026-12-03T19:22:08.492Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: AdvocateVersionRecord
+  timestamp: 2026-12-03T19:22:09.286Z
+  sequenceNumber: 76
+- type: relationship-add
+  elementId: data-model.objectschema.advocate::maps-to::data-store.collection.advocate-versions
+  layerName: data-model
+  after:
+    source: data-model.objectschema.advocate
+    target: data-store.collection.advocate-versions
+    predicate: maps-to
+    layer: data-model
+    targetLayer: data-store
+    category: structural
+  timestamp: 2026-12-03T19:22:09.286Z
+  sequenceNumber: 77
+- type: relationship-add
+  elementId: application.applicationcomponent.sqlite-advocate-repository::accesses::data-model.objectschema.advocate-opinion
+  layerName: application
+  after:
+    source: application.applicationcomponent.sqlite-advocate-repository
+    target: data-model.objectschema.advocate-opinion
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-03T19:22:09.286Z
+  sequenceNumber: 78
