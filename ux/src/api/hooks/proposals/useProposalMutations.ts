@@ -47,25 +47,66 @@ export function useCreateChangeProposal({ silent = false }: { silent?: boolean }
 }
 
 /**
- * Add operations to an open proposal: each takes the next seq after the
- * proposal's last, in the order given (any seq they carry is replaced). The
- * caller shows a refusal (422 an invalid operation, 409 not open) next to its
- * form, so the global toast is skipped.
+ * The seqs `count` added operations take: each the highest free seq below
+ * `before` (so it applies ahead of that operation, as a rule fix must), else
+ * the next after the proposal's last, in the order given.
+ */
+export function seqsFor(taken: number[], count: number, before?: number): number[] {
+  const used = new Set(taken);
+  const seqs: number[] = [];
+  for (let index = 0; index < count; index++) {
+    let seq: number | undefined;
+    if (before !== undefined) {
+      for (let candidate = before - 1; candidate >= 0; candidate--) {
+        if (!used.has(candidate)) {
+          seq = candidate;
+          break;
+        }
+      }
+    }
+    seq ??= Math.max(0, ...used) + 1;
+    used.add(seq);
+    seqs.push(seq);
+  }
+  // In the order given: the first added applies first
+  return before === undefined ? seqs : [...seqs].sort((a, b) => a - b);
+}
+
+/**
+ * Change an open proposal: add operations (each takes a seq from `seqsFor`:
+ * ahead of seq `before` when one is given, else after the proposal's last; any
+ * seq they carry is replaced), or replace operations by their seq. The caller
+ * shows a refusal (422 an invalid operation, 409 not open) next to its form,
+ * so the global toast is skipped.
  */
 export function useAmendChangeProposal() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async ({
       id,
-      operations,
+      operations = [],
+      before,
+      replace = [],
     }: {
       id: string;
-      operations: Array<Omit<ProposedOperationRequest, "seq">>;
+      operations?: Array<Omit<ProposedOperationRequest, "seq">>;
+      before?: number;
+      replace?: ProposedOperationRequest[];
     }) => {
-      const proposal = await proposalsService.getProposal(id);
-      const last = Math.max(0, ...proposal.operations.map((o) => o.seq));
-      const add = operations.map((operation, index) => ({ ...operation, seq: last + 1 + index }));
-      return proposalsService.amendProposal(id, { add });
+      let add: ProposedOperationRequest[] = [];
+      if (operations.length > 0) {
+        const proposal = await proposalsService.getProposal(id);
+        const seqs = seqsFor(
+          proposal.operations.map((o) => o.seq),
+          operations.length,
+          before,
+        );
+        add = operations.map((operation, index) => ({ ...operation, seq: seqs[index] }));
+      }
+      return proposalsService.amendProposal(id, {
+        ...(add.length > 0 && { add }),
+        ...(replace.length > 0 && { replace }),
+      });
     },
     meta: { skipGlobalErrorToast: true },
     onSuccess: (proposal) => {
