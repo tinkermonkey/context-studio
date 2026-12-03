@@ -383,3 +383,27 @@ def test_choices_list_what_each_side_offers_a_rule(world, client):
     assert attribute["allowed_values"] == ["human", "system"]
     assert target["attributes"] == []
     assert client.get("/api/mappings/nope/choices").status_code == 404
+
+
+def test_a_guard_value_no_longer_allowed_suggests_narrowing_the_guard(world, client):
+    mapping, _ = world.a_mapping()
+    guarded = world.mappings.create_rule(
+        mapping_id=mapping.id,
+        kind="element",
+        params=world.element(
+            world.actor.id,
+            world.external.id,
+            when={"attribute": world.actor_type.id, "in": ["human", "system"]},
+        ),
+    )
+    world.ontology.update_attribute_definition(world.actor_type.id, allowed_values=["system"])
+
+    problems = client.get(f"/api/mappings/{mapping.id}/check").json()["problems"]
+    problem = next(p for p in problems if p["rule_id"] == guarded.id)
+    assert problem["kind"] == "guard_value_not_allowed"
+    narrow, delete = problem["suggested_fixes"]
+    assert (narrow["kind"], delete["kind"]) == ("narrow_guard", "delete_rule")
+    assert narrow["operation"]["fields"]["params"]["when"] == {
+        "attribute": world.actor_type.id,
+        "in": ["system"],
+    }

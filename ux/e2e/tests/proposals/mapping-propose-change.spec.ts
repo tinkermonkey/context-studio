@@ -391,11 +391,13 @@ test.describe("Propose a mapping rule change", () => {
       await expect(editor).toHaveAttribute("data-kind", "settings");
       await editor.getByTestId("rule-editor-fold_depth").fill("3");
 
-      // Until the open proposals load, the drawer falls back to a new proposal.
+      // A new proposal unless the person picks an open one: pick the one B started.
+      const choice = drawer.getByTestId("propose-mapping-change-proposal");
+      await expect(submit).toHaveText("Start the proposal");
+      await choice.locator(".select__trigger").click();
+      await page.getByRole("option", { name: /^Add to: E2E propose change/ }).click();
+      await expect(choice).toContainText("E2E propose change");
       await expect(submit).toHaveText("Add to the proposal");
-      await expect(drawer.getByTestId("propose-mapping-change-proposal")).toContainText(
-        "E2E propose change",
-      );
       await expect(drawer.getByTestId("propose-mapping-change-title")).toHaveCount(0);
       await submit.click();
 

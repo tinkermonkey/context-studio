@@ -136,12 +136,26 @@ export function cleanParams(fields: FieldSpec[], params: Params): Params {
   return out;
 }
 
-/** The labels of the required fields left empty (a leg's own fields included). */
+/**
+ * The labels of the required fields left empty: a leg's own fields, a guard
+ * with an attribute but no values, and a setter with an attribute but nothing
+ * to set it from included.
+ */
 export function missingFields(fields: FieldSpec[], params: Params): string[] {
   return fields.flatMap((field) => {
     const value = params[field.key];
     if (field.type === "leg") {
       return missingFields(LEG_FIELDS, (value as Params) ?? {}).map((l) => `${field.label}: ${l}`);
+    }
+    if (field.type === "guard" && value && typeof value === "object") {
+      const guard = value as Params;
+      return isEmpty(guard.in) && isEmpty(guard.not_in) ? [`${field.label}: values`] : [];
+    }
+    if (field.type === "setters" && Array.isArray(value)) {
+      const unset = (value as Params[]).some(
+        (s) => s.from_name !== true && isEmpty(s.value) && isEmpty(s.from),
+      );
+      return unset ? [`${field.label}: a value or where it comes from`] : [];
     }
     return field.required && isEmpty(value) ? [field.label] : [];
   });

@@ -67,6 +67,26 @@ describe("missingFields", () => {
     ).toEqual(["First link: Via its"]);
   });
 
+  it("names a guard with no values, and a setter with nothing to set", () => {
+    const params = cleanParams(RULE_FIELDS.element, {
+      source_class: "c-a",
+      target_class: "c-b",
+      when: { attribute: "s-a", in: [] },
+      set: [{ attribute: "t-a", value: "" }],
+    });
+    expect(missingFields(RULE_FIELDS.element, params)).toEqual([
+      "Only when: values",
+      "Sets: a value or where it comes from",
+    ]);
+    expect(
+      missingFields(RULE_FIELDS.element, {
+        ...params,
+        when: { attribute: "s-a", not_in: ["robot"] },
+        set: [{ attribute: "t-a", from_name: true }],
+      }),
+    ).toEqual([]);
+  });
+
   it("asks for nothing in the settings", () => {
     expect(missingFields(SETTINGS_FIELDS, {})).toEqual([]);
   });

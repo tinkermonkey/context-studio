@@ -2,7 +2,7 @@
 
 ## Overview
 
-A mapping changes only through proposals on its source taxonomy. Since #1874 the mapping page (`/app/schema/mappings/$id`) lets a person start that change where they read the rule: each rule row has "Propose a change" and "Propose delete", which open the `propose-mapping-change` drawer. "Propose a change" holds a rule editor (`rule-editor`, one field per param, entity pickers that offer only what the mapping's side has). The drawer adds a `mapping_rule` update or delete operation to an open proposal on the source taxonomy, or starts a new one, and then shows a callout linking to the proposal with the new operation selected. Class pages' "Used by mapping rules" panel links each use to its rule on the mapping page (`?rule=<ruleId>`), which highlights the rule and scrolls to it.
+A mapping changes only through proposals on its source taxonomy. Since #1874 the mapping page (`/app/schema/mappings/$id`) lets a person start that change where they read the rule: each rule row has "Propose a change" and "Propose delete", which open the `propose-mapping-change` drawer. "Propose a change" holds a rule editor (`rule-editor`, one field per param, entity pickers that offer only what the mapping's side has). The drawer starts a new proposal on the source taxonomy with a `mapping_rule` update or delete operation, or, when the person picks one, adds it to one of the people's (`source: "user"`) open proposals there, and then shows a callout linking to the proposal with the new operation selected. Class pages' "Used by mapping rules" panel links each use to its rule on the mapping page (`?rule=<ruleId>`), which highlights the rule and scrolls to it.
 
 No LLM call is made. As in `mapping-rule-review.md`, the mapping and its element rule are seeded through the public API (`POST /api/proposals`, `source: "user"`) and applied through `POST /api/proposals/{id}/apply`. That proposal is then `done`, so the source taxonomy starts with no open proposal. Every drawer submit hits the real isolated backend (:8888) and is verified through `GET /api/proposals/{id}` and `GET /api/mappings/{id}`.
 
@@ -75,7 +75,7 @@ The helper returns `{ sourceTaxonomy, sourceClass, targetClass, otherTarget, see
 - **Selectors Used**: `class-page`, `mapping-used-by`, `mapping-uses`, `mapping-use-*`, `mapping-use-link-*` (covered by `mapping-use-*`), `mapping-page`, `mapping-rule-*`, `mapping-rule-actions-*-change` (covered by `mapping-rule-*`), `propose-mapping-change`, `propose-mapping-change-cancel`
 - **Invariants Verified**: a deep link names one rule and the page highlights only it; opening a proposal drawer and cancelling changes nothing (no proposal stored).
 
-### Test Case 2: Propose a change, then propose delete on the same rule into the now-open proposal
+### Test Case 2: Propose a change, then a settings change into the now-open proposal
 
 One `test(...)` with `test.step` blocks: Step C depends on the proposal Step B opens.
 
@@ -104,20 +104,20 @@ One `test(...)` with `test.step` blocks: Step C depends on the proposal Step B o
 11. The stored rule is unchanged: `GET /api/mappings/${mappingId}` rule `ruleId` still has `params.target_class` equal to `targetClass.id` (a proposal, not an edit).
 12. Click `propose-mapping-change-close`. Assert `propose-mapping-change` has count 0. On the page, `mapping-rule-line-${ruleId}-target-chip` still reads `E2E Propose Person`.
 
-#### Step C: A settings change defaults to the open proposal
+#### Step C: A settings change, added to the open proposal by picking it
 
 A proposal holds one operation per target: the server refuses a second operation on the rule seq 1 already changes (422, "… is also changed by seq 1"). So the second change is to the mapping's settings.
 
 1. Click `mapping-settings-actions-change`. Wait for `propose-mapping-change` (accessible name `Propose a change to the settings`); `rule-editor` has `data-kind="settings"`.
 2. Fill `rule-editor-fold_depth` with `3`.
-3. Wait for the open proposal to be chosen: `propose-mapping-change-submit` has text `Add to the proposal` (until the open-proposals list loads, the drawer falls back to a new proposal, so this wait guards the race), `propose-mapping-change-proposal` contains `E2E propose change`, and `propose-mapping-change-title` has count 0.
+3. The drawer defaults to a new proposal: `propose-mapping-change-submit` has text `Start the proposal`. Click `.select__trigger` in `propose-mapping-change-proposal` and pick the option named `Add to: E2E propose change` (the select lists people's open proposals, prefixed `Add to: `). Then `propose-mapping-change-proposal` contains `E2E propose change`, `propose-mapping-change-submit` has text `Add to the proposal`, and `propose-mapping-change-title` has count 0.
 4. Click `propose-mapping-change-submit`.
 5. Wait for `propose-mapping-change-done`; it contains `operation #2`. `propose-mapping-change-proposal-link` `href` starts with `/app/proposals/${changeProposalId}?selected=`; capture `settingsOpId`.
 6. Verify through the API: `GET /api/proposals/${changeProposalId}` has two operations, both `pending`: seq 1 unchanged from Step B, and seq 2 with `id` `settingsOpId`, `op` `update`, `kind` `mapping`, `target_id` `mappingId`, `fields` `{settings: {fold_depth: 3}}`. `GET /api/proposals?taxonomy_id=${sourceTaxonomy.id}&status=open` has `total` 1 (no second proposal was started).
 7. The mapping still has its rule: `GET /api/mappings/${mappingId}` lists `ruleId`.
 8. Follow the link: click `propose-mapping-change-proposal-link`. Wait for the URL to match `/app/proposals/${changeProposalId}` with `selected=${settingsOpId}`, and for `proposal-page`. Assert `review-row-${settingsOpId}` has `aria-selected="true"` and `review-row-${changeOpId}` is visible.
 
-- **Expected Result**: the editor starts from the rule's params, refuses to submit with a required field empty, and sends exactly the edited params; a new proposal holds the update; the next proposal from the page amends that open proposal by default rather than starting another; the stored mapping does not change until review; the done link lands on the proposal page with the new operation selected.
+- **Expected Result**: the editor starts from the rule's params, refuses to submit with a required field empty, and sends exactly the edited params; a new proposal holds the update; the next proposal from the page amends that open proposal when the person picks it; the stored mapping does not change until review; the done link lands on the proposal page with the new operation selected.
 - **Selectors Used**: `mapping-page`, `mapping-rule-*` (and its `-actions-<id>-change`, `-actions-<id>-delete`), `mapping-rule-line-*` (child `-target-chip`), `propose-mapping-change`, `propose-mapping-change-*` (`-form`, `-before` with `-source-chip`/`-target-chip`, `-after` with `-source-chip`/`-target-chip`, `-delete`, `-missing`, `-rationale`, `-proposal`, `-title`, `-submit`, `-done`, `-proposal-link`, `-close`), `rule-editor`, `rule-editor-*` (`-source_class-picked`, `-target_class-picked`, `-target_class-remove`, `-target_class-input`), `proposal-page`, `review-row-*`
 - **Invariants Verified**: a mapping changes only through a proposal on its source taxonomy (stored rule unchanged after submit); an operation targets an existing rule by id (`target_id`); an amend adds at the next seq and keeps earlier operations; without an approval policy nothing auto-applies; the editor sends only non-empty params and names only entities the mapping's side offers.
 
@@ -138,7 +138,7 @@ A suggested fix appears only on a rule with a check problem (a broken reference)
 ### Edge Cases
 
 - **Required field left empty**: submit with no target class shows `propose-mapping-change-missing` and sends nothing (TC2 Step B.2).
-- **Open-proposals race**: Step C waits for the submit label `Add to the proposal` before submitting, since the drawer defaults to a new proposal until the list loads.
+- **Open-proposals list**: the drawer always defaults to a new proposal, so the list loading later never changes the choice; Step C picks the open proposal, waiting on its option by name.
 - **Cancel**: no proposal is created (TC1 step 8).
 - Concurrency (version mismatch): not covered; rule operations carry no version the drawer edits. An amended operation's `amended_at` check applies at review, out of scope.
 - Cascade deletes: not exercised; the delete is only proposed.

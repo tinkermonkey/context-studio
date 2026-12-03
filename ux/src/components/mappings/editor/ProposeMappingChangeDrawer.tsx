@@ -134,24 +134,28 @@ function ProposeForm({
   const current = (draft.rule ? draft.rule.params : mapping.settings) as Params;
   const [value, setValue] = useState<Params>(draft.value ?? current);
   const [rationale, setRationale] = useState(draft.rationale ?? "");
-  const [target, setTarget] = useState<string>("");
+  // A new proposal unless the person picks an open one: adding to one is a
+  // choice, and the list arriving later never changes what they picked.
+  const [chosen, setChosen] = useState<string>(NEW_PROPOSAL);
   const [title, setTitle] = useState(`Fix mapping ${mapping.identifier}`);
   const [missing, setMissing] = useState<string[]>([]);
   const [done, setDone] = useState<ChangeProposal | null>(null);
 
   const taxonomyId = mapping.source_taxonomy.id;
   const { data: choices } = useMappingChoices(mapping.id, draft.op === "update");
+  // People's own open proposals; a client's (DR, House) or a pipeline's are
+  // theirs to change, not this page's.
   const { data: open } = useChangeProposals({
     taxonomy_id: taxonomyId,
     status: "open",
+    source: "user",
     fields: "summary",
     limit: OPEN_PROPOSALS_LIMIT,
   });
   const amend = useAmendChangeProposal();
-  const create = useCreateChangeProposal();
+  const create = useCreateChangeProposal({ silent: true });
   const saving = amend.isPending || create.isPending;
   const error = amend.error ?? create.error;
-  const chosen = target || (open?.items.length ? open.items[0].id : NEW_PROPOSAL);
 
   const labels = useMemo(
     () => referenceLabels(draft.rule ? draft.rule.references : mapping.settings_references),
@@ -265,15 +269,15 @@ function ProposeForm({
         <Select
           id="propose-mapping-change-proposal"
           value={chosen}
-          onChange={setTarget}
+          onChange={setChosen}
           data-testid="propose-mapping-change-proposal"
         >
+          <Select.Item value={NEW_PROPOSAL}>Start a new proposal</Select.Item>
           {(open?.items ?? []).map((proposal) => (
             <Select.Item key={proposal.id} value={proposal.id}>
-              {proposal.title}
+              Add to: {proposal.title}
             </Select.Item>
           ))}
-          <Select.Item value={NEW_PROPOSAL}>Start a new proposal</Select.Item>
         </Select>
       </Field>
       {chosen === NEW_PROPOSAL && (
@@ -312,8 +316,9 @@ function ProposeForm({
 
 /**
  * Propose a change to a mapping rule, or the mapping's settings: edit it in
- * the rule editor (or start from a suggested fix), or delete it, and add the
- * operation to an open proposal on the mapping's source taxonomy, or start one.
+ * the rule editor (or start from a suggested fix), or delete it, and start a
+ * proposal on the mapping's source taxonomy, or add the operation to one of
+ * the people's open proposals there.
  */
 export function ProposeMappingChangeDrawer({
   mapping,

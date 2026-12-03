@@ -32,10 +32,15 @@ export function invalidateOntology(queryClient: QueryClient) {
   }
 }
 
-export function useCreateChangeProposal() {
+/**
+ * Start a proposal. `silent`: the caller shows a refusal next to its form, so
+ * the global error toast is skipped.
+ */
+export function useCreateChangeProposal({ silent = false }: { silent?: boolean } = {}) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (data: ChangeProposalCreateRequest) => proposalsService.createProposal(data),
+    meta: silent ? { skipGlobalErrorToast: true } : undefined,
     // The taxonomy's approval policy may apply operations as soon as they are proposed.
     onSuccess: () => invalidateOntology(queryClient),
   });

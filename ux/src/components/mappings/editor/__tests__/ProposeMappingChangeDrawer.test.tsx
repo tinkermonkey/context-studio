@@ -102,10 +102,13 @@ const existing = createChangeProposal({
 });
 
 function serve({ open = [existing] } = {}) {
-  const sent: { amend?: unknown; create?: unknown } = {};
+  const sent: { amend?: unknown; create?: unknown; listed?: URLSearchParams } = {};
   server.use(
     http.get("*/api/mappings/:id/choices", () => HttpResponse.json(choices)),
-    http.get("*/api/proposals", () => HttpResponse.json({ items: open, total: open.length })),
+    http.get("*/api/proposals", ({ request }) => {
+      sent.listed = new URL(request.url).searchParams;
+      return HttpResponse.json({ items: open, total: open.length });
+    }),
     http.get("*/api/proposals/:id", () => HttpResponse.json(existing)),
     http.post("*/api/proposals/:id/amend", async ({ request }) => {
       sent.amend = await request.json();
@@ -199,6 +202,16 @@ describe("draftOperation", () => {
   });
 });
 
+/** Pick the open proposal to add to: a new one is the default. */
+async function pickOpenProposal(user: ReturnType<typeof userEvent.setup>) {
+  const select = screen.getByTestId("propose-mapping-change-proposal");
+  await waitFor(() => expect(within(select).getAllByRole("option")).toHaveLength(2));
+  await user.selectOptions(select, "prop-1");
+  expect(screen.getByTestId("propose-mapping-change-submit")).toHaveTextContent(
+    "Add to the proposal",
+  );
+}
+
 function renderDrawer(draft: MappingChangeDraft) {
   const onClose = vi.fn();
   render(<ProposeMappingChangeDrawer mapping={mapping} draft={draft} onClose={onClose} />);
@@ -217,9 +230,12 @@ describe("ProposeMappingChangeDrawer", () => {
         "SoftwareSystem",
       ),
     );
-    await waitFor(() =>
-      expect(screen.getByTestId("propose-mapping-change-proposal")).toHaveValue("prop-1"),
+    // A new proposal unless the person picks an open one.
+    expect(screen.getByTestId("propose-mapping-change-submit")).toHaveTextContent(
+      "Start the proposal",
     );
+    await pickOpenProposal(user);
+    expect(sent.listed?.get("source")).toBe("user");
     await user.type(screen.getByTestId("propose-mapping-change-rationale"), "Systems, not people");
     await user.click(screen.getByTestId("propose-mapping-change-submit"));
 
@@ -296,9 +312,8 @@ describe("ProposeMappingChangeDrawer", () => {
     );
     renderDrawer({ rule, op: "update" });
 
-    await waitFor(() =>
-      expect(screen.getByTestId("propose-mapping-change-proposal")).toHaveValue("prop-1"),
-    );
+    await screen.findByTestId("rule-editor");
+    await pickOpenProposal(user);
     await user.click(screen.getByTestId("propose-mapping-change-submit"));
     expect(await screen.findByTestId("propose-mapping-change-error")).toHaveTextContent(
       "names class c-x, not found",
