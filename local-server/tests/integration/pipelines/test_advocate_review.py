@@ -33,7 +33,7 @@ from adapters.persistence.sqlite.pipeline_run_repo import PipelineRepository
 from adapters.persistence.sqlite.proposal_repo import SQLiteChangeProposalRepository
 from adapters.persistence.sqlite.transaction import SharedSessionFactory, SqliteTransactionScope
 from adapters.pipelines.run_executor import BackgroundRunExecutor
-from domain.advocacy.opinions import OpinionService, Stance
+from domain.advocacy.opinions import OpinionService, Stance, StaleReason
 from domain.advocacy.services import AdvocateService
 from domain.ontology.services import OntologyService
 from domain.pipelines.advocate_review import (
@@ -398,6 +398,98 @@ def test_an_advocates_configuration_that_cannot_be_looked_up_fails_that_advocate
     (failed,) = state.result["failed"]
     assert failed["advocate_id"] == world.architect.id
     assert "'missing'" in failed["failure_reason"]
+
+
+class EditingLLM(PersonaLLM):
+    """Runs `during` (an edit someone makes while the run goes on) before answering."""
+
+    def __init__(self, answers, during):
+        super().__init__(answers)
+        self.during = during
+
+    def complete(self, system_prompt, user_prompt, model, **kwargs):
+        self.during()
+        return super().complete(system_prompt, user_prompt, model, **kwargs)
+
+
+def test_an_edit_or_an_amendment_made_while_the_run_goes_on_makes_its_opinions_stale(world):
+    def during():
+        world.advocates.update(world.ontologist.id, perspective="Now cares only about names.")
+        world.proposals.amend(
+            world.proposal.id,
+            replace=[
+                OperationDraft(
+                    3,
+                    T.UPDATE,
+                    K.CLASS,
+                    target_id=world.permission.id,
+                    fields={"description": "The right to perform one action."},
+                )
+            ],
+        )
+
+    answer = {
+        "opinions": [
+            {"seq": 1, "stance": "support", "rationale": "Says what makes an actor."},
+            {"seq": 3, "stance": "oppose", "rationale": "Too short to apply."},
+        ],
+        "overall": None,
+    }
+    llm = EditingLLM({"Senior Ontologist": answer}, during)
+
+    run(world, llm, {"proposal_id": world.proposal.id, "advocate_ids": [world.ontologist.id]})
+
+    assessed = {a.opinion.seq: a for a in world.opinions.opinions(world.proposal.id)}
+    # Recorded under the persona the advocate was given, not the edited one
+    assert {a.opinion.advocate_version for a in assessed.values()} == {1}
+    assert assessed[1].stale_reasons == (StaleReason.ADVOCATE_EDITED,)
+    assert assessed[3].stale_reasons == (
+        StaleReason.OPERATION_AMENDED,
+        StaleReason.ADVOCATE_EDITED,
+    )
+
+
+class FailingOpinions:
+    """OpinionService whose nth record fails as a locked database would."""
+
+    def __init__(self, opinions, fail_on):
+        self._opinions = opinions
+        self._calls = 0
+        self._fail_on = fail_on
+
+    def record(self, *args, **kwargs):
+        self._calls += 1
+        if self._calls == self._fail_on:
+            raise RuntimeError("database is locked")
+        return self._opinions.record(*args, **kwargs)
+
+
+def test_an_opinion_that_cannot_be_saved_keeps_the_others_and_the_tokens(world):
+    llm = PersonaLLM({"Senior Ontologist": ONTOLOGIST_ANSWER})
+    orchestrator = world.orchestrator(llm, sleep=lambda s: None)
+    orchestrator._opinions = FailingOpinions(world.opinions, fail_on=2)
+    state = PipelineState(
+        run_id="run-1",
+        pipeline_type=PipelineType.ADVOCATE_REVIEW,
+        input_data={
+            "model": "claude-sonnet-5-5",
+            "proposal_id": world.proposal.id,
+            "advocate_ids": [world.ontologist.id],
+        },
+    )
+
+    result = asyncio.run(orchestrator.execute(state)).result
+
+    (report,) = result["advocates"]
+    assert report["status"] == "answered"
+    assert report["opinions"] == 2 and len(report["opinion_ids"]) == 2
+    assert report["tokens_in"] == 1000
+    assert any(
+        "Could not record the opinion on operation 2: saving it failed" in w
+        for w in report["warnings"]
+    )
+    assert "database is locked" not in json.dumps(result)
+    assert len(world.opinions.opinions(world.proposal.id)) == 2
 
 
 @pytest.mark.parametrize(

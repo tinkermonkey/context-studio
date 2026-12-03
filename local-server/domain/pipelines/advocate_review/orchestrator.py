@@ -10,7 +10,11 @@ Every opinion kept is recorded through OpinionService with the run's id and
 the advocate's version; the entities it cites are resolved to ids in the
 taxonomy, and a name that resolves to none is left out with a warning. An
 advocate whose call fails records nothing and is listed in the run's output
-with why; the run fails only when every advocate failed. Opinions are advice:
+with why; the run fails only when every advocate failed. An opinion that
+can't be saved is a warning on its advocate, whose other opinions and tokens
+stand. Opinions are stamped with the advocate's persona and the operations as
+the run briefed them, so an edit or an amendment made while it ran reads as
+stale. Opinions are advice:
 the run changes nothing in the proposal or the taxonomy, so it may run on a
 mirrored taxonomy's proposal too.
 
@@ -153,7 +157,9 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
             nonlocal done
             try:
                 async with gate:
-                    return await self._ask(advocate, briefing, run_llm, resolver, state.run_id)
+                    return await self._ask(
+                        advocate, proposal, briefing, run_llm, resolver, state.run_id
+                    )
             finally:
                 done += 1
                 self._report_progress(done, total)
@@ -163,9 +169,12 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
         for advocate, outcome in zip(advocates, outcomes):
             if isinstance(outcome, asyncio.CancelledError):
                 raise outcome
+            if isinstance(outcome, BaseException) and not isinstance(outcome, Exception):
+                raise outcome
             if isinstance(outcome, BaseException):
-                # A failure outside the call (recording, a configuration that
-                # can't be resolved): the advocate failed, the others stand
+                # A failure before the call (a configuration that can't be
+                # resolved): the advocate failed and recorded nothing, the
+                # others stand
                 _logger.error(
                     "Advocate %s failed on proposal %s", advocate.id, proposal.id, exc_info=outcome
                 )
@@ -210,6 +219,7 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
     async def _ask(
         self,
         advocate: Advocate,
+        proposal: ChangeProposal,
         briefing: Briefing,
         run_llm: Mapping[str, Any],
         resolver: EntityRefResolver,
@@ -232,14 +242,18 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
         opinion_ids: list[str] = []
         stances: Counter[str] = Counter()
         for item in advice.opinions:
-            cited = [(ref, resolver.resolve(ref)) for ref in item.cites]
-            unresolved = [ref for ref, entity_id in cited if entity_id is None]
-            if unresolved:
-                advice.warnings.append(
-                    f"Left out cited names that match nothing in the taxonomy:"
-                    f" {', '.join(unresolved)}"
-                )
+            on = "the whole proposal" if item.seq is None else f"operation {item.seq}"
             try:
+                cited = [(ref, resolver.resolve(ref)) for ref in item.cites]
+                unresolved = [ref for ref, entity_id in cited if entity_id is None]
+                if unresolved:
+                    advice.warnings.append(
+                        f"Left out cited names that match nothing in the taxonomy:"
+                        f" {', '.join(unresolved)}"
+                    )
+                # Stamped with the persona and the operations as briefed, so
+                # an edit or an amendment made while the run went on reads as
+                # stale
                 opinion = self._opinions.record(
                     briefing.proposal_id,
                     advocate.id,
@@ -249,10 +263,25 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
                     seq=item.seq,
                     cited_ids=[entity_id for _, entity_id in cited if entity_id],
                     suggested_change=item.suggested_change,
+                    advocate_as_asked=advocate,
+                    proposal_as_asked=proposal,
                 )
             except (AdvocacyError, ChangeProposalNotFoundError, ValueError) as exc:
                 # The proposal or the operation changed under the run
-                advice.warnings.append(f"Could not record the opinion on {item.seq}: {exc}")
+                advice.warnings.append(f"Could not record the opinion on {on}: {exc}")
+                continue
+            except Exception:
+                # The answer was paid for and some opinions may be recorded:
+                # keep them and the tokens, and say which one was lost
+                _logger.exception(
+                    "Could not record advocate %s's opinion on %s of proposal %s",
+                    advocate.id,
+                    on,
+                    briefing.proposal_id,
+                )
+                advice.warnings.append(
+                    f"Could not record the opinion on {on}: saving it failed (see the server log)"
+                )
                 continue
             opinion_ids.append(opinion.id)
             stances[opinion.stance.value] += 1
