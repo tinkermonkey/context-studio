@@ -9,6 +9,7 @@ import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 import { render } from "@/test/test-utils";
+import { ToastViewport, useToasts } from "@/components/ui/Toast";
 import { component, entityPageHandlers, statusAttribute } from "@/test/entityPageHandlers";
 import type { ChangeProposalCreateRequest } from "@/api/services/proposals";
 import { ClassDrawer } from "../ClassDrawer";
@@ -36,6 +37,17 @@ const attributeUse = {
   fixed_by_seq: null,
   suggested_fixes: [],
 };
+
+/** The drawer with the toasts it raises shown, as the app shell shows them. */
+function WithToasts() {
+  const { toasts, dismiss } = useToasts();
+  return (
+    <>
+      <ClassDrawer classData={component} />
+      <ToastViewport toasts={toasts} onDismiss={dismiss} />
+    </>
+  );
+}
 
 async function clickDelete(container: HTMLElement) {
   await waitFor(() =>
@@ -93,8 +105,35 @@ describe("ClassDrawer delete", () => {
 
   it("asks to type the name and deletes directly when no rule names it", async () => {
     const { container } = render(<ClassDrawer classData={component} />);
-    await clickDelete(container);
-    expect(await screen.findByTestId("type-confirm-dialog")).toBeInTheDocument();
+    await waitFor(async () => {
+      await clickDelete(container);
+      expect(screen.getByTestId("type-confirm-dialog")).toBeInTheDocument();
+    });
     expect(screen.queryByTestId("propose-delete")).not.toBeInTheDocument();
+  });
+
+  it("holds Delete until the rule lookup has answered for every attribute", async () => {
+    let release!: () => void;
+    const answered = new Promise<void>((resolve) => (release = resolve));
+    server.use(
+      http.get("*/api/classes/:id/attribute-definitions", () =>
+        HttpResponse.json({ items: [statusAttribute], total: 1, limit: 500, offset: 0 }),
+      ),
+      http.get("*/api/mappings/uses", async ({ request }) => {
+        const asked = new URL(request.url).searchParams.getAll("entity_id");
+        if (asked.includes(statusAttribute.id)) await answered;
+        return HttpResponse.json({
+          uses: asked.includes(statusAttribute.id) ? [attributeUse] : [],
+          total: 1,
+        });
+      }),
+    );
+    const { container } = render(<WithToasts />);
+    await clickDelete(container);
+    expect(
+      await screen.findByText(/Still checking which mapping rules name this class/),
+    ).toBeInTheDocument();
+    expect(screen.queryByTestId("type-confirm-dialog")).not.toBeInTheDocument();
+    release();
   });
 });

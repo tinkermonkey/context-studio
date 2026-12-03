@@ -73,10 +73,33 @@ function ProposeDeleteForm({ target, onClose }: { target: DeleteTarget; onClose:
   // Another taxonomy's rule is fixed by a proposal there, never by this one
   const elsewhere = open.length - unfixed;
 
-  // A fix for the same rule takes the same seq: the latest choice replaces the earlier one
+  // One fix per rule (or mapping's settings): a later choice replaces the
+  // earlier one, even when the earlier one left the rule open and the server
+  // then suggested another seq for it
+  const sameTarget = (a: ProposedOperationRequest, b: ProposedOperationRequest) =>
+    a.kind === b.kind && a.target_id === b.target_id;
   const hold = (operation: ProposedOperationRequest) =>
-    setHeld((current) => [...current.filter((o) => o.seq !== operation.seq), operation]);
+    setHeld((current) => [
+      ...current.filter((o) => o.seq !== operation.seq && !sameTarget(o, operation)),
+      operation,
+    ]);
   const undo = (seq: number) => setHeld((current) => current.filter((o) => o.seq !== seq));
+  // A held fix whose rule is still open (an edit that still names the entity):
+  // the dry run shows no Undo for it, so it is counted here and can be cleared
+  const ineffective = held.filter((o) =>
+    open.some((u) => u.rule_id === o.target_id || u.mapping_id === o.target_id),
+  ).length;
+  const clearHeld =
+    held.length > 0 ? (
+      <Button
+        variant="ghost"
+        size="sm"
+        onClick={() => setHeld([])}
+        data-testid="propose-delete-clear-fixes"
+      >
+        Clear chosen fixes
+      </Button>
+    ) : null;
 
   if (done) {
     const fixes = done.operations.filter((o) => o.seq !== DELETE_SEQ).length;
@@ -130,6 +153,7 @@ function ProposeDeleteForm({ target, onClose }: { target: DeleteTarget; onClose:
           {errorLines(preview.error).map((line, i) => (
             <div key={i}>{line}</div>
           ))}
+          {clearHeld}
         </FormCallout>
       )}
       {deleteOperation && preview.data && (
@@ -169,18 +193,23 @@ function ProposeDeleteForm({ target, onClose }: { target: DeleteTarget; onClose:
         </FormCallout>
       )}
       {deleteOperation && (
-        <p className="propose-delete__note" data-testid="propose-delete-summary">
-          {open.length === 0
-            ? "Every rule here is fixed: the proposal arrives unblocked."
-            : [
-                unfixed > 0 &&
-                  `${unfixed} rule${unfixed === 1 ? "" : "s"} still to fix, here or in review.`,
-                elsewhere > 0 &&
-                  `${elsewhere} rule${elsewhere === 1 ? "" : "s"} of another taxonomy must be fixed there first.`,
-              ]
-                .filter(Boolean)
-                .join(" ")}
-        </p>
+        <div className="propose-delete__summary">
+          <p className="propose-delete__note" data-testid="propose-delete-summary">
+            {open.length === 0
+              ? "Every rule here is fixed: the proposal arrives unblocked."
+              : [
+                  unfixed > 0 &&
+                    `${unfixed} rule${unfixed === 1 ? "" : "s"} still to fix, here or in review.`,
+                  elsewhere > 0 &&
+                    `${elsewhere} rule${elsewhere === 1 ? "" : "s"} of another taxonomy must be fixed there first.`,
+                  ineffective > 0 &&
+                    `${ineffective} chosen fix${ineffective === 1 ? "" : "es"} still ${ineffective === 1 ? "leaves its" : "leave their"} rule naming it.`,
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+          </p>
+          {ineffective > 0 && clearHeld}
+        </div>
       )}
       <div className="propose-delete__footer">
         <Button variant="ghost" onClick={onClose} data-testid="propose-delete-cancel">
@@ -209,12 +238,11 @@ function ProposeDeleteForm({ target, onClose }: { target: DeleteTarget; onClose:
  */
 export function ProposeDeleteDrawer({ target, onClose }: ProposeDeleteDrawerProps) {
   const ref = useRef<HTMLDivElement>(null);
-  // Every open Heimdall drawer closes on Escape. While a rule's edit drawer is
-  // open over this one, Escape is meant for that drawer alone: closing this one
-  // too would drop the fixes held so far.
+  // Every open Heimdall drawer closes on Escape (tinkermonkey/heimdall#472).
+  // While a rule's edit drawer is open inside this one, Escape is meant for
+  // that drawer alone: closing this one too would drop the fixes held so far.
   const close = () => {
-    const focused = document.activeElement?.closest('[role="dialog"]');
-    if (focused && ref.current && focused !== ref.current) return;
+    if (ref.current?.querySelector('[role="dialog"]:not([data-open="false"])')) return;
     onClose();
   };
   return (

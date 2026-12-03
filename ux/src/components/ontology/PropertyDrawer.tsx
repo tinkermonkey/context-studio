@@ -10,6 +10,7 @@ import { InlineInspector } from "@/components/ui/InlineInspector";
 import { PendingProposalOperations } from "@/components/entity/PendingProposalOperations";
 import { MappingUsedBy } from "@/components/mappings/MappingUsedBy";
 import { useMappingUses } from "@/api/hooks/mappings";
+import { mappingCheckPending } from "./mappingCheck";
 import { ProposeDeleteDrawer } from "./ProposeDeleteDrawer";
 import { EditableField } from "@/components/ui/EditableField";
 import { SuggestField } from "@/components/ontology/suggesters/SuggestField";
@@ -72,12 +73,42 @@ export function PropertyDrawer({ property }: PropertyDrawerProps) {
     { enabled: !!property?.id },
   );
   const propertyRelationships = relationshipsResponse?.items || [];
-  const { data: edgeAttributes = [] } = useEdgeAttributes(property?.id);
+  const edgeAttributesQuery = useEdgeAttributes(property?.id);
+  const edgeAttributes = edgeAttributesQuery.data ?? [];
   // Mapping rules that name the type or its edge attributes: deleting it directly
   // would break them, so Delete proposes it instead (#1870), on the taxonomy of
   // its domain class (else its range class), as the server reads it
-  const { data: mappingUses } = useMappingUses([property?.id, ...edgeAttributes.map((a) => a.id)]);
-  const { data: endClass } = useClass(property?.domain_class_id ?? property?.range_class_id ?? "");
+  const usesQuery = useMappingUses([property?.id, ...edgeAttributes.map((a) => a.id)]);
+  const endClassId = property?.domain_class_id ?? property?.range_class_id ?? null;
+  const endClassQuery = useClass(endClassId ?? "");
+  const endClass = endClassQuery.data;
+  const onDelete = () => {
+    // Until the lookup has answered for the type and its edge attributes, a
+    // direct delete could orphan rules it hasn't seen yet
+    if (!edgeAttributesQuery.isSuccess || !usesQuery.isSuccess) {
+      toast(
+        "error",
+        mappingCheckPending("relationship type", edgeAttributesQuery.error ?? usesQuery.error),
+      );
+      return;
+    }
+    if (usesQuery.data.length === 0) {
+      setShowDeleteConfirm(true);
+      return;
+    }
+    if (!endClassId) {
+      toast(
+        "error",
+        "Mapping rules name this relationship type, and with no domain or range class it has no taxonomy to propose its delete on. Fix or remove those rules first.",
+      );
+      return;
+    }
+    if (!endClass) {
+      toast("error", mappingCheckPending("relationship type", endClassQuery.error));
+      return;
+    }
+    setProposingDelete(true);
+  };
   const relationshipTotal = relationshipsResponse?.total ?? propertyRelationships.length;
   const { data: classesResponse } = useClassesByIds(
     propertyRelationships.flatMap((rel) => [rel.source_id, rel.target_id]),
@@ -159,11 +190,7 @@ export function PropertyDrawer({ property }: PropertyDrawerProps) {
         mode={mode}
         onEdit={() => setMode("edit")}
         onDone={() => setMode("view")}
-        onDelete={() =>
-          (mappingUses?.length ?? 0) > 0 && endClass
-            ? setProposingDelete(true)
-            : setShowDeleteConfirm(true)
-        }
+        onDelete={onDelete}
         onDuplicate={() => {
           void handleDuplicate();
         }}

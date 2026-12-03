@@ -33,6 +33,7 @@ import { useUndoDelete } from "@/hooks/useUndoDelete";
 import { useIndividuals } from "@/api/hooks/ontology/useIndividuals";
 import { useRelationships } from "@/api/hooks/ontology/useRelationships";
 import { useMappingUses } from "@/api/hooks/mappings";
+import { mappingCheckPending } from "./mappingCheck";
 import { usePropertiesByIds } from "@/api/hooks/ontology/useProperties";
 import { SMALL_SET_LIMIT } from "@/api/config";
 import { ApiError } from "@/api/client/interceptors";
@@ -94,11 +95,21 @@ export function ClassDrawer({ classData }: ClassDrawerProps) {
   const relationshipsError = outgoingError ?? incomingError;
   // Mapping rules that name the class or one of its attributes: deleting it
   // directly would break them, so Delete proposes it instead (#1870)
-  const { data: attributes } = useClassAttributeDefinitions(classId);
-  const { data: mappingUses } = useMappingUses([
+  const attributesQuery = useClassAttributeDefinitions(classId);
+  const usesQuery = useMappingUses([
     classId,
-    ...(attributes?.items ?? []).map((a) => a.id),
+    ...(attributesQuery.data?.items ?? []).map((a) => a.id),
   ]);
+  const onDelete = () => {
+    // Until the lookup has answered for the class and all its attributes, a
+    // direct delete could orphan rules it hasn't seen yet
+    if (!attributesQuery.isSuccess || !usesQuery.isSuccess) {
+      toast("error", mappingCheckPending("class", attributesQuery.error ?? usesQuery.error));
+      return;
+    }
+    if (usesQuery.data.length > 0) setProposingDelete(true);
+    else setShowDeleteConfirm(true);
+  };
   const refetchRelationships = () => {
     void refetchOutgoing();
     void refetchIncoming();
@@ -214,9 +225,7 @@ export function ClassDrawer({ classData }: ClassDrawerProps) {
         mode={mode}
         onEdit={() => setMode("edit")}
         onDone={() => setMode("view")}
-        onDelete={() =>
-          (mappingUses?.length ?? 0) > 0 ? setProposingDelete(true) : setShowDeleteConfirm(true)
-        }
+        onDelete={onDelete}
         onDuplicate={() => {
           void handleDuplicate();
         }}

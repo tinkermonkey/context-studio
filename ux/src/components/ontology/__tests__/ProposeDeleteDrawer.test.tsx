@@ -270,9 +270,9 @@ describe("ProposeDeleteDrawer", () => {
     const user = userEvent.setup();
     render(<ProposeDeleteDrawer target={target} onClose={onClose} />);
     await user.click(await screen.findByTestId("review-blocked-fix-0-edit"));
-    // The edit drawer's focus trap holds focus inside it
-    const inner = await screen.findByTestId("propose-mapping-change");
-    inner.querySelector<HTMLElement>("button")!.focus();
+    await screen.findByTestId("propose-mapping-change");
+    // Focus may be anywhere, even on the page, when Escape is pressed
+    (document.activeElement as HTMLElement | null)?.blur();
     await user.keyboard("{Escape}");
     await waitFor(() =>
       expect(screen.queryByTestId("propose-mapping-change")).not.toBeInTheDocument(),
@@ -283,6 +283,36 @@ describe("ProposeDeleteDrawer", () => {
     screen.getByTestId("propose-delete-title").focus();
     await user.keyboard("{Escape}");
     expect(onClose).toHaveBeenCalled();
+  });
+
+  it("can clear chosen fixes when the dry run refuses them", async () => {
+    const previews: ChangeProposalCreateRequest[] = [];
+    server.use(
+      http.post("*/api/proposals", async ({ request }) => {
+        const body = (await request.json()) as ChangeProposalCreateRequest;
+        previews.push(body);
+        return body.operations.some((o) => o.seq === 0)
+          ? HttpResponse.json(
+              {
+                detail: {
+                  message: "invalid",
+                  errors: [{ seq: 0, code: "conflict", message: "seq 0 conflicts" }],
+                },
+              },
+              { status: 422 },
+            )
+          : HttpResponse.json(dryRun(body));
+      }),
+    );
+    const user = userEvent.setup();
+    render(<ProposeDeleteDrawer target={target} onClose={vi.fn()} />);
+    await user.click(await screen.findByTestId("review-blocked-fix-0-remove"));
+    expect(await screen.findByTestId("propose-delete-preview-error")).toHaveTextContent(
+      "seq 0 conflicts",
+    );
+    await user.click(screen.getByTestId("propose-delete-clear-fixes"));
+    expect(await screen.findByTestId("review-blocked-fix-0-remove")).toBeInTheDocument();
+    expect(previews.at(-1)?.operations.map((o) => o.seq)).toEqual([1]);
   });
 
   it("renders nothing without a target", () => {

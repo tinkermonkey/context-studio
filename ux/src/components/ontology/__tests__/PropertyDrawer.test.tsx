@@ -1,9 +1,11 @@
+import type { ReactNode } from "react";
 import { describe, it, expect, beforeAll, afterEach, afterAll } from "vitest";
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 import { render } from "@/test/test-utils";
+import { ToastViewport, useToasts } from "@/components/ui/Toast";
 import { PropertyDrawer } from "../PropertyDrawer";
 import {
   createClass,
@@ -32,6 +34,17 @@ function setupDefaultHandlers() {
     http.get("*/api/relationships", () => HttpResponse.json(createListRelationships([]))),
     http.get("*/api/properties/:id/attributes", () => HttpResponse.json([])),
     http.get("*/api/mappings/uses", () => HttpResponse.json({ uses: [], total: 0 })),
+  );
+}
+
+/** The drawer with the toasts it raises shown, as the app shell shows them. */
+function WithToasts({ children }: { children: ReactNode }) {
+  const { toasts, dismiss } = useToasts();
+  return (
+    <>
+      {children}
+      <ToastViewport toasts={toasts} onDismiss={dismiss} />
+    </>
   );
 }
 
@@ -298,11 +311,55 @@ describe("PropertyDrawer - delete a relationship type mapping rules name (#1870)
     const { container } = render(
       <PropertyDrawer property={createPropertyDefinition({ id: "prop-001" })} />,
     );
+    await waitFor(async () => {
+      await user.click(container.querySelector('[data-action="delete"]')!);
+      expect(screen.getByTestId("property-delete-confirm")).toBeInTheDocument();
+    });
+    expect(screen.queryByTestId("propose-delete")).not.toBeInTheDocument();
+  });
+
+  it("refuses to delete a type rules name when it has no domain or range class", async () => {
+    const user = userEvent.setup();
+    setupDefaultHandlers();
+    server.use(http.get("*/api/mappings/uses", () => HttpResponse.json({ uses: [use], total: 1 })));
+    const { container } = render(
+      <WithToasts>
+        <PropertyDrawer
+          property={createPropertyDefinition({
+            id: "prop-001",
+            domain_class_id: null,
+            range_class_id: null,
+          })}
+        />
+      </WithToasts>,
+    );
+    await screen.findByText("Used by mapping rules");
+    await user.click(container.querySelector('[data-action="delete"]')!);
+    expect(await screen.findByText(/no taxonomy to propose its delete on/)).toBeInTheDocument();
+    expect(screen.queryByTestId("property-delete-confirm")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("propose-delete")).not.toBeInTheDocument();
+  });
+
+  it("holds Delete while the rule lookup has failed, rather than deleting directly", async () => {
+    const user = userEvent.setup();
+    setupDefaultHandlers();
+    server.use(
+      http.get("*/api/mappings/uses", () => HttpResponse.json({ detail: "boom" }, { status: 500 })),
+    );
+    const { container } = render(
+      <WithToasts>
+        <PropertyDrawer property={createPropertyDefinition({ id: "prop-001" })} />
+      </WithToasts>,
+    );
     await waitFor(() =>
       expect(container.querySelector('[data-action="delete"]')).toBeInTheDocument(),
     );
     await user.click(container.querySelector('[data-action="delete"]')!);
-    expect(await screen.findByTestId("property-delete-confirm")).toBeInTheDocument();
-    expect(screen.queryByTestId("propose-delete")).not.toBeInTheDocument();
+    expect(
+      await screen.findByText(
+        /Couldn't check which mapping rules name this relationship type|Still checking which mapping rules name this relationship type/,
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByTestId("property-delete-confirm")).not.toBeInTheDocument();
   });
 });
