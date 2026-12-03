@@ -1,0 +1,24 @@
+id: changeset-1796324546751-rjvwjjf2n
+name: fix-blocked-rules-from-review
+description: |-
+  On the proposal review page, a delete (or allowed-value removal) blocked by `mapping_in_use` offers the server's suggested fixes as actions, so a reviewer unblocks it without leaving the proposal or hand-writing operations (#1865).
+
+  **In scope:**
+  - `ux.subview.blocked-change-fixes`: per rule named, Remove rule, Edit rule (opens `ux.view.propose-mapping-change-drawer` prefilled, adding to this proposal), and Point at <entity> per retarget fix with its basis and effect, never pre-selected; rules on another taxonomy get a plain note (that fix is #1866)
+  - `ux.view.propose-mapping-change-drawer`: can add to a given proposal at a given seq
+  - `application.applicationfunction.staged-mapping-fixes-apply-first`: when no seq is free ahead of the change, apply runs the change after the chosen fixes the proposal stages for it, so seqs (DR's join key) never move
+  - Unit, route and E2E tests
+
+  **Done when:** a user can unblock a delete from review: choosing a fix amends the same proposal at the fix's seq, the use then shows `fixed_by_seq`, and applying both goes through.
+created: 2026-12-03T19:02:26.761Z
+modified: 2026-12-03T19:03:10.009Z
+status: staged
+baseSnapshot: v2:sha256:483db1fc8b010142a27d33bba22ff6c0a36038e33d4b5b68a3d48a22f86f7378
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 24
+  modifications: 1
+  deletions: 0
+lastSequence: 24

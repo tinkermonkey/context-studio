@@ -762,7 +762,9 @@ async def apply_proposal(
     service: ProposalService = Depends(get_proposal_service),
 ) -> ChangeProposalResponse:
     """
-    Apply the chosen operations in seq order under the proposal's run.
+    Apply the chosen operations in seq order under the proposal's run. A change
+    mapping rules block (mapping_in_use) runs after the chosen operations that
+    fix those rules, when their seqs are later.
 
     Each operation records its own outcome; one that fails (e.g. "target_changed")
     does not undo the others. Pass a stale operation in force_stale to apply it

@@ -47,8 +47,9 @@ export function useCreateChangeProposal({ silent = false }: { silent?: boolean }
 }
 
 /**
- * Add operations to an open proposal: each takes the next seq after the
- * proposal's last, in the order given (any seq they carry is replaced). The
+ * Add operations to an open proposal: one that carries a seq takes it (a
+ * suggested mapping-rule fix, ahead of the change it unblocks, #1865); the
+ * others take the next seqs after the proposal's last, in the order given. The
  * caller shows a refusal (422 an invalid operation, 409 not open) next to its
  * form, so the global toast is skipped.
  */
@@ -60,11 +61,20 @@ export function useAmendChangeProposal() {
       operations,
     }: {
       id: string;
-      operations: Array<Omit<ProposedOperationRequest, "seq">>;
+      /** Each takes the seq given (e.g. a suggested fix's, ahead of its change), else the next. */
+      operations: Array<Omit<ProposedOperationRequest, "seq"> & { seq?: number }>;
     }) => {
+      if (operations.every((o) => o.seq != null)) {
+        return proposalsService.amendProposal(id, {
+          add: operations as ProposedOperationRequest[],
+        });
+      }
       const proposal = await proposalsService.getProposal(id);
       const last = Math.max(0, ...proposal.operations.map((o) => o.seq));
-      const add = operations.map((operation, index) => ({ ...operation, seq: last + 1 + index }));
+      const add = operations.map((operation, index) => ({
+        ...operation,
+        seq: operation.seq ?? last + 1 + index,
+      }));
       return proposalsService.amendProposal(id, { add });
     },
     meta: { skipGlobalErrorToast: true },

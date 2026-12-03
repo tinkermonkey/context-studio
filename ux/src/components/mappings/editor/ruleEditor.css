@@ -82,6 +82,12 @@
     text-transform: uppercase;
   }
 
+  .propose-mapping-change__target {
+    margin: 0;
+    color: rgb(var(--canvas-fg-3));
+    font-size: 12.5px;
+  }
+
   .propose-mapping-change__footer {
     display: flex;
     justify-content: flex-end;

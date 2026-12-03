@@ -6,7 +6,6 @@ import {
   datasetImpactText,
   decidedRecord,
   decisionState,
-  mappingUseText,
   staleCauseText,
   type StaleCause,
 } from "../decisionModel";
@@ -23,6 +22,7 @@ import {
   type TripleSource,
 } from "../proposalModel";
 import type { OptionDefinition, Picks, ReflectionOption } from "../tieredModel";
+import { BlockedChangeFixes } from "./BlockedChangeFixes";
 import { ReplacementBlock } from "./ReplacementBlock";
 import { TypeDecision, type TypeDecisionProps } from "./TypeDecision";
 import { EvidencePack, TypeQuestions } from "./TypeQuestions";
@@ -137,6 +137,8 @@ export interface ReviewInspectorProps {
   endCandidates: EndCandidate[];
   /** The proposal's taxonomy and dataset, for a near match's question. */
   taxonomyId: string;
+  /** The proposal, while it is open: a blocked change's rule fixes are added to it (#1865). */
+  proposalId?: string;
   datasetId?: string | null;
   /** A near match's choice: an existing individual's id, or CREATE_NEW. */
   nearChoice: Choice;
@@ -492,6 +494,7 @@ export function ReviewInspector({
   endOf,
   endCandidates,
   taxonomyId,
+  proposalId,
   datasetId,
   nearChoice,
   onNearChoice,
@@ -677,23 +680,20 @@ export function ReviewInspector({
         </FormCallout>
       )}
       {operation.mapping_in_use && (
-        <FormCallout variant="warn" icon="alert" data-testid="review-mapping-in-use-callout">
-          Mapping rules name what this removes, so applying it fails until they are fixed.
-          <ul className="review-impact" aria-label="Mapping rules that name it">
-            {operation.mapping_in_use.uses.map((use) => (
-              <li
-                key={`${use.mapping_id}-${use.rule_id ?? "settings"}-${use.role}-${use.entity_id}`}
-              >
-                {mappingUseText(use)}
-              </li>
-            ))}
-          </ul>
-          <ol className="review-impact" aria-label="The order to fix them in">
-            {operation.mapping_in_use.order.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-        </FormCallout>
+        <>
+          <FormCallout variant="warn" icon="alert" data-testid="review-mapping-in-use-callout">
+            {operation.mapping_in_use.uses.every((u) => u.fixed_by_seq != null)
+              ? "Mapping rules name what this removes; this proposal fixes each of them first."
+              : "Mapping rules name what this removes, so applying it fails until they are fixed. Pick a fix for each rule below: it is added to this proposal, ahead of this change."}
+          </FormCallout>
+          <BlockedChangeFixes
+            operation={operation}
+            proposalId={proposalId}
+            taxonomyId={taxonomyId}
+            operations={operations}
+            busy={busy}
+          />
+        </>
       )}
       {!!operation.dataset_impact?.length && (
         <FormCallout variant="info" icon="info" data-testid="review-dataset-impact">

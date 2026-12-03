@@ -75,20 +75,66 @@ class TestDeletingAMappedClassOnTheMappingsOwnTaxonomy:
         assert [o.status for o in applied.values()] == [OperationStatus.APPLIED] * 2
         assert world.repo.get_class(world.persona.id) is None
 
-    def test_a_rule_fix_that_comes_after_it_does_not_let_it_through(self, world):
+    def test_a_rule_fix_that_comes_after_it_runs_first_when_applied_with_it(self, world):
+        # #1865: a fix staged with a later seq (none was free ahead) still runs first
         _, rules = world.a_mapping()
         proposal = world.propose(
             delete(1, K.CLASS, world.persona.id),
             OperationDraft(2, T.DELETE, K.MAPPING_RULE, target_id=rules[0].id),
         )
+        (uses,) = world.service.mapping_uses(proposal).values()
+        assert [u.fixed_by_seq for u in uses] == [2]
+
         applied = apply_ops(world, proposal, 1, 2)
+        assert [o.status for o in applied.values()] == [OperationStatus.APPLIED] * 2
+        assert world.repo.get_class(world.persona.id) is None
+        # Seqs never move: clients join decisions to their plans by seq
+        assert sorted(applied) == [1, 2]
+
+    def test_the_change_alone_is_still_refused_when_its_fix_is_not_chosen(self, world):
+        _, rules = world.a_mapping()
+        proposal = world.propose(
+            delete(1, K.CLASS, world.persona.id),
+            OperationDraft(2, T.DELETE, K.MAPPING_RULE, target_id=rules[0].id),
+        )
+        applied = apply_ops(world, proposal, 1)
         assert applied[1].status is OperationStatus.FAILED
         assert applied[1].reason.startswith(MAPPING_IN_USE)
-        assert applied[2].status is OperationStatus.APPLIED
 
-        # Applying the failed delete again goes through now that the rule is gone.
+        # Applying the fix, then the failed delete again, goes through.
+        apply_ops(world, world.service.get(proposal.id), 2)
         again = apply_ops(world, world.service.get(proposal.id), 1)
         assert again[1].status is OperationStatus.APPLIED
+
+    def test_a_suggested_fix_with_no_seq_free_ahead_unblocks_the_change(self, world):
+        # #1865: the delete takes seq 0, so the server suggests the next free seq;
+        # amended in as suggested, review marks the use fixed and both apply.
+        _, rules = world.a_mapping()
+        proposal = world.propose(delete(0, K.CLASS, world.persona.id))
+        (uses,) = world.service.mapping_uses(proposal).values()
+        (removal,) = [f for f in uses[0].suggested_fixes if f.kind.value == "delete_rule"]
+        assert (removal.seq, removal.before_seq) == (1, 0)
+
+        amended = world.service.amend(
+            proposal.id,
+            add=[
+                OperationDraft(
+                    removal.seq,
+                    T.DELETE,
+                    K.MAPPING_RULE,
+                    target_id=removal.target_id,
+                    rationale=removal.summary,
+                )
+            ],
+        )
+        (uses,) = world.service.mapping_uses(amended).values()
+        assert [u.fixed_by_seq for u in uses] == [1]
+        assert uses[0].suggested_fixes == ()
+
+        applied = apply_ops(world, amended, 0, 1)
+        assert [o.status for o in applied.values()] == [OperationStatus.APPLIED] * 2
+        assert world.repo.get_class(world.persona.id) is None
+        assert rules[0].id not in {r.id for r in world.mapping_repo.list_rules(rules[0].mapping_id)}
 
     def test_a_rule_update_that_still_names_the_class_is_not_a_fix(self, world):
         _, rules = world.a_mapping()

@@ -2288,6 +2288,8 @@ class ProposalService:
     ) -> ChangeProposal:
         """
         Apply the chosen operations, in seq order, under the proposal's run id.
+        One exception: a change mapping rules block runs after the chosen
+        operations that fix those rules (#1865), when their seqs are later.
 
         Each operation that applies records a decision (see `domain.versioning.gold`)
         by decided_by: applied, or applied_with_edits when edited.
@@ -2440,7 +2442,7 @@ class ProposalService:
         comparisons = comparisons or {}
         proposal = self._get(proposal_id)
         _refuse_closed(proposal)
-        chosen = self._chosen(proposal, operation_ids, "apply")
+        chosen = self._fixes_first(proposal, self._chosen(proposal, operation_ids, "apply"))
         _refuse_amended_since(chosen, amended_at)
         edits = dict(edits or {})
         self._check_edits_placed(chosen, edits)
@@ -5193,8 +5195,8 @@ class ProposalService:
         mapping operation (see `domain.mapping.fixes`). A fix for a rule of this
         taxonomy has the seq it takes, one per rule: the highest free seq ahead
         of the first change that names it (and after the create of a successor
-        it names), else the next free seq after the proposal's last, applied
-        first on its own. A fix leaves out everything the proposal's deletes
+        it names), else the next free seq after the proposal's last: applied
+        with the change, it still runs first (see `_fixes_first`). A fix leaves out everything the proposal's deletes
         remove, not only what its own change removes. A rule of another
         taxonomy gets no seq: its fix is proposed on the taxonomy that owns it.
 
@@ -5309,6 +5311,55 @@ class ProposalService:
         if operation.op is OperationType.DELETE and operation.kind in _MAPPED_KINDS:
             return [str(operation.target_id), *self._parts_of(operation)]
         return []
+
+    def _fixes_first(
+        self, proposal: ChangeProposal, chosen: list[ProposedOperation]
+    ) -> list[ProposedOperation]:
+        """
+        The chosen operations in the order they apply: seq order, except that a
+        change mapping rules block (#1753) runs after the chosen operations of
+        the proposal that stop those rules naming what it removes (#1865). A fix
+        takes a seq ahead of its change when one is free; when none is, it takes
+        a later one, and this keeps it ahead without moving any seq (clients such
+        as DR join decisions to their plans by seq). Only the blocked change
+        moves; everything else keeps its seq order.
+        """
+        if self._mappings is None or not any(
+            o.kind in (K.MAPPING, K.MAPPING_RULE) and o.op is not OperationType.CREATE
+            for o in chosen
+        ):
+            return chosen
+        runs_after: dict[str, int] = {}
+        for operation in chosen:
+            uses = [
+                u
+                for u in self._operation_mapping_uses(operation, operation.fields)
+                if u.owner_taxonomy_id == proposal.taxonomy_id
+            ]
+            if not uses:
+                continue
+            removed = self._removed_values(operation, operation.fields)
+            last = max(
+                (
+                    fix.seq
+                    for fix in chosen
+                    if fix.seq > operation.seq
+                    and any(_stops_naming(fix, use, removed) for use in uses)
+                ),
+                default=None,
+            )
+            if last is not None:
+                runs_after[operation.id] = last
+        if not runs_after:
+            return chosen
+        _logger.info(
+            "Proposal %s applies %d change(s) after the mapping-rule fixes staged for them",
+            proposal.id,
+            len(runs_after),
+        )
+        return sorted(
+            chosen, key=lambda o: (runs_after.get(o.id, o.seq), o.id in runs_after, o.seq)
+        )
 
     def _fixed_by(
         self, proposal: ChangeProposal, use: MappingUse, removed: Collection[str] | None

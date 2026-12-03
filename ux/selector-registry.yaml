@@ -4472,7 +4472,16 @@ selectors:
     description: "Chip on a review row: how many mapping rules name what the operation removes"
   - selector: "review-mapping-in-use-callout"
     component: "src/components/proposals/review/ReviewInspector.tsx"
-    description: "Callout on an operation that mapping rules name: the rules and the order to fix them in"
+    description: "Callout on an operation that mapping rules name: whether it is blocked or fixed in this proposal"
+  - selector: "review-blocked-fixes"
+    component: "src/components/proposals/review/BlockedChangeFixes.tsx"
+    description: "The rules a blocked change names, each with its suggested fixes as actions (#1865)"
+  - selector: "review-blocked-fixes-error"
+    component: "src/components/proposals/review/BlockedChangeFixes.tsx"
+    description: "Why adding a fix to the proposal was refused"
+  - selector: "review-blocked-fix-*"
+    component: "src/components/proposals/review/BlockedChangeFixes.tsx"
+    description: "One rule of a blocked change, by index, and its parts: fixed, elsewhere, closed, remove, edit, retarget-N (and -why), narrow_guard, drop_parts, edit_settings"
 
   - selector: llm-key-banner
     component: src/components/shell/LlmKeyBanner.tsx
@@ -4555,7 +4564,7 @@ selectors:
     description: "Drawer that proposes a change to a mapping rule or the settings"
   - selector: "propose-mapping-change-*"
     component: "src/components/mappings/editor/ProposeMappingChangeDrawer.tsx"
-    description: "Parts of the propose drawer: form, before, after, delete, missing, rationale, proposal, title, error, cancel, submit, done, proposal-link, close"
+    description: "Parts of the propose drawer: form, before, after, delete, missing, rationale, proposal, target, title, error, cancel, submit, done, proposal-link, close"
   - selector: "taxonomy-mappings-panel"
     component: "src/routes/app/schema/taxonomies_.$id.tsx"
     description: "Mappings from or to a taxonomy, on its page"

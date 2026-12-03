@@ -1,0 +1,320 @@
+/**
+ * Fix the mapping rules a blocked change names, from review (#1865): the
+ * server's suggested fixes as actions, each added to the same proposal at the
+ * seq the server gives.
+ */
+import { describe, it, expect, beforeAll, afterEach, afterAll, vi } from "vitest";
+import { screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { http, HttpResponse } from "msw";
+import { setupServer } from "msw/node";
+import { render } from "@/test/test-utils";
+import type { Mapping, MappingChoices, MappingUse, SuggestedFix } from "@/api/services/mappings";
+import {
+  createChangeProposal,
+  createProposedOperation,
+} from "@/api/services/__tests__/fixtures/proposals.fixtures";
+import { BlockedChangeFixes, effectText, fixSeq } from "../BlockedChangeFixes";
+
+vi.mock("@tanstack/react-router", async () => {
+  const actual = await vi.importActual("@tanstack/react-router");
+  return { ...actual, useNavigate: () => vi.fn() };
+});
+
+const server = setupServer();
+beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
+afterEach(() => server.resetHandlers());
+afterAll(() => server.close());
+
+const params = { source_class: "c-persona", target_class: "c-person" };
+
+function fix(kind: string, extra: Partial<SuggestedFix> = {}, op = {}): SuggestedFix {
+  return {
+    kind,
+    summary: `${kind} summary`,
+    basis: null,
+    replacement_id: null,
+    effect: null,
+    taxonomy_id: "tax-1",
+    taxonomy_title: "DR spec",
+    in_this_proposal: true,
+    operation: {
+      seq: 1,
+      op: kind === "delete_rule" ? "delete" : "update",
+      kind: "mapping_rule",
+      target_id: "r-1",
+      fields: kind === "delete_rule" ? {} : { params: { ...params, source_class: "c-actor" } },
+      rationale: `${kind} summary`,
+      ...op,
+    },
+    ...extra,
+  } as SuggestedFix;
+}
+
+function use(extra: Partial<MappingUse> = {}): MappingUse {
+  return {
+    mapping_id: "map-1",
+    mapping_identifier: "c4",
+    mapping_title: "DR spec as C4",
+    owner_taxonomy_id: "tax-1",
+    owner_taxonomy_title: "DR spec",
+    rule_id: "r-1",
+    rule_kind: "element",
+    rule_identifier: null,
+    rule_position: 0,
+    role: "source_class",
+    side: "source",
+    entity_kind: "class",
+    entity_id: "c-persona",
+    detail: null,
+    fixed_by_seq: null,
+    suggested_fixes: [
+      fix("retarget_rule", {
+        basis: "parent",
+        replacement_id: "c-actor",
+        effect: {
+          matches: "individuals",
+          count: 2,
+          sample: [
+            { id: "i-1", title: "Ada" },
+            { id: "i-2", title: "Bo" },
+          ],
+          names_new: false,
+        },
+      }),
+      fix(
+        "retarget_rule",
+        { basis: "successor", replacement_id: "$role" },
+        { fields: { params: { ...params, source_class: "$role" } } },
+      ),
+      fix("delete_rule"),
+    ],
+    ...extra,
+  };
+}
+
+const remove = createProposedOperation({
+  id: "op-del",
+  seq: 2,
+  op: "delete",
+  kind: "class",
+  target_id: "c-persona",
+});
+const create = createProposedOperation({
+  id: "op-role",
+  seq: 0,
+  op: "create",
+  kind: "class",
+  ref: "role",
+  fields: { title: "Role" },
+});
+
+const choices: MappingChoices = {
+  mapping_id: "map-1",
+  source: {
+    taxonomy_id: "tax-1",
+    classes: [
+      {
+        id: "c-actor",
+        title: "Actor",
+        identifier: "actor",
+        owner_id: null,
+        owner_title: null,
+        allowed_values: [],
+      },
+    ],
+    predicates: [],
+    relationship_types: [],
+    attributes: [],
+  },
+  target: {
+    taxonomy_id: "tax-c4",
+    classes: [],
+    predicates: [],
+    relationship_types: [],
+    attributes: [],
+  },
+};
+
+const mapping: Mapping = {
+  id: "map-1",
+  identifier: "c4",
+  title: "DR spec as C4",
+  description: null,
+  source_taxonomy: { id: "tax-1", identifier: "dr_spec", title: "DR spec" },
+  target_taxonomy: { id: "tax-c4", identifier: "c4", title: "C4" },
+  rule_count: 1,
+  last_modified: "2026-11-30T12:00:00Z",
+  created_at: "2026-11-28T12:00:00Z",
+  settings: {},
+  settings_references: [],
+  rules: [
+    {
+      id: "r-1",
+      kind: "element",
+      position: 0,
+      identifier: null,
+      description: null,
+      params,
+      curation: null,
+      references: [],
+      last_modified: "2026-11-30T12:00:00Z",
+    },
+  ],
+};
+
+function serve() {
+  const sent: { amend: unknown[] } = { amend: [] };
+  server.use(
+    http.get("*/api/mappings/:id/choices", () => HttpResponse.json(choices)),
+    http.get("*/api/mappings/:id", () => HttpResponse.json(mapping)),
+    http.post("*/api/proposals/:id/amend", async ({ request }) => {
+      sent.amend.push(await request.json());
+      return HttpResponse.json(createChangeProposal({ id: "prop-1", status: "open" }));
+    }),
+  );
+  return sent;
+}
+
+function renderFixes(uses: MappingUse[], proposalId: string | null = "prop-1") {
+  const operation = { ...remove, mapping_in_use: { uses, order: [] } };
+  return render(
+    <BlockedChangeFixes
+      operation={operation}
+      proposalId={proposalId ?? undefined}
+      taxonomyId="tax-1"
+      operations={[create, operation]}
+    />,
+  );
+}
+
+describe("BlockedChangeFixes", () => {
+  it("offers each retarget with its basis and effect, Remove rule and Edit rule, none picked", async () => {
+    serve();
+    renderFixes([use()]);
+    expect(screen.getByTestId("review-blocked-fixes")).toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "Mapping rules that name it" })).toBeInTheDocument();
+    // Named once the mapping's choices are read
+    await waitFor(() =>
+      expect(screen.getByTestId("review-blocked-fix-0-retarget-0")).toHaveTextContent(
+        "Point at Actor",
+      ),
+    );
+    expect(screen.getByTestId("review-blocked-fix-0-retarget-0-why")).toHaveTextContent(
+      "The parent class. Would then match 2 individuals: Ada, Bo",
+    );
+    // A successor this proposal creates is named by its create's title
+    expect(screen.getByTestId("review-blocked-fix-0-retarget-1")).toHaveTextContent(
+      "Point at Role",
+    );
+    expect(screen.getByTestId("review-blocked-fix-0-remove")).toHaveTextContent("Remove rule");
+    expect(screen.getByTestId("review-blocked-fix-0-edit")).toHaveTextContent("Edit rule");
+    // Nothing is chosen until the reviewer clicks
+    expect(screen.queryByRole("button", { pressed: true })).not.toBeInTheDocument();
+  });
+
+  it("adds Remove rule to this proposal at the seq the server gives", async () => {
+    const sent = serve();
+    const user = userEvent.setup();
+    renderFixes([use()]);
+    await user.click(screen.getByTestId("review-blocked-fix-0-remove"));
+    await waitFor(() => expect(sent.amend).toHaveLength(1));
+    expect(sent.amend[0]).toEqual({
+      add: [
+        {
+          seq: 1,
+          op: "delete",
+          kind: "mapping_rule",
+          target_id: "r-1",
+          fields: {},
+          rationale: "delete_rule summary",
+        },
+      ],
+    });
+  });
+
+  it("adds a retarget as the server wrote it", async () => {
+    const sent = serve();
+    const user = userEvent.setup();
+    renderFixes([use()]);
+    await user.click(await screen.findByTestId("review-blocked-fix-0-retarget-0"));
+    await waitFor(() => expect(sent.amend).toHaveLength(1));
+    const added = (sent.amend[0] as { add: Array<Record<string, unknown>> }).add[0];
+    expect(added).toMatchObject({
+      seq: 1,
+      op: "update",
+      fields: { params: { source_class: "c-actor" } },
+    });
+  });
+
+  it("opens the rule editor on this proposal, prefilled, adding at the fix's seq", async () => {
+    const sent = serve();
+    const user = userEvent.setup();
+    renderFixes([use()]);
+    await user.click(screen.getByTestId("review-blocked-fix-0-edit"));
+    const drawer = await screen.findByTestId("propose-mapping-change-form");
+    expect(within(drawer).getByTestId("propose-mapping-change-target")).toHaveTextContent(
+      "operation #1",
+    );
+    expect(within(drawer).queryByTestId("propose-mapping-change-proposal")).not.toBeInTheDocument();
+    await user.click(within(drawer).getByTestId("propose-mapping-change-submit"));
+    await waitFor(() => expect(sent.amend).toHaveLength(1));
+    expect(sent.amend[0]).toMatchObject({
+      add: [
+        { seq: 1, op: "update", kind: "mapping_rule", target_id: "r-1", fields: { params: {} } },
+      ],
+    });
+    // Prefilled with the first suggested update's params
+    const added = (sent.amend[0] as { add: Array<{ fields: { params: object } }> }).add[0];
+    expect(added.fields.params).toMatchObject({ source_class: "c-actor" });
+  });
+
+  it("shows a fixed use's seq and no actions", () => {
+    serve();
+    renderFixes([use({ fixed_by_seq: 1, suggested_fixes: [] })]);
+    expect(screen.getByTestId("review-blocked-fix-0-fixed")).toHaveTextContent(
+      "Fixed by operation #1",
+    );
+    expect(screen.queryByTestId("review-blocked-fix-0-remove")).not.toBeInTheDocument();
+  });
+
+  it("only notes a rule on another taxonomy", () => {
+    serve();
+    renderFixes([
+      use({
+        owner_taxonomy_id: "tax-c4",
+        owner_taxonomy_title: "C4",
+        suggested_fixes: [fix("delete_rule", { in_this_proposal: false })],
+      }),
+    ]);
+    expect(screen.getByTestId("review-blocked-fix-0-elsewhere")).toHaveTextContent(
+      "This rule belongs to C4",
+    );
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("offers no action on a proposal that is not open", () => {
+    serve();
+    renderFixes([use()], null);
+    expect(screen.getByTestId("review-blocked-fix-0-closed")).toBeInTheDocument();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+});
+
+describe("effectText and fixSeq", () => {
+  it("say one match in the singular, and note a name the proposal creates", () => {
+    expect(
+      effectText(
+        fix("retarget_rule", {
+          effect: { matches: "relationships", count: 1, sample: [], names_new: true },
+        }),
+      ),
+    ).toBe(
+      "Would then match 1 relationship (it names something this proposal creates, which has no data yet)",
+    );
+    expect(fixSeq([fix("delete_rule", { in_this_proposal: false }, { seq: undefined })])).toBe(
+      undefined,
+    );
+    expect(fixSeq([fix("delete_rule")])).toBe(1);
+  });
+});
