@@ -27,8 +27,12 @@ def upgrade() -> None:
         ),
         sa.PrimaryKeyConstraint("id"),
     )
-    op.create_index(op.f("ix_batches_created_at"), "batches", ["created_at"], unique=False)
-    op.create_index(op.f("ix_batches_status"), "batches", ["status"], unique=False)
+    op.create_index(
+        op.f("ix_batches_created_at"), "batches", ["created_at"], unique=False, if_not_exists=True
+    )
+    op.create_index(
+        op.f("ix_batches_status"), "batches", ["status"], unique=False, if_not_exists=True
+    )
 
     with op.batch_alter_table("batch_runs", schema=None) as batch_op:
         batch_op.add_column(sa.Column("batch_id", sa.String(length=36), nullable=True))
@@ -48,6 +52,6 @@ def downgrade() -> None:
         batch_op.drop_index(op.f("ix_batch_runs_batch_id"))
         batch_op.drop_column("batch_id")
 
-    op.drop_index(op.f("ix_batches_status"), table_name="batches")
-    op.drop_index(op.f("ix_batches_created_at"), table_name="batches")
+    op.drop_index(op.f("ix_batches_status"), table_name="batches", if_exists=True)
+    op.drop_index(op.f("ix_batches_created_at"), table_name="batches", if_exists=True)
     op.drop_table("batches")

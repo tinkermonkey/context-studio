@@ -169,7 +169,7 @@ RUN node --version && \
     npm --version && \
     python3 --version | grep -q "Python 3.14" && \
     pip --version && \
-    ruff --version
+    black --version
 
 # Verify Python dependencies are importable
 RUN python3 -c "import fastapi; import sqlalchemy; import alembic; import pydantic; import pytest; import pytest_asyncio; import networkx; import rdflib; import boto3; import duckdb; import pyarrow; import datasets; print('Python deps OK')"

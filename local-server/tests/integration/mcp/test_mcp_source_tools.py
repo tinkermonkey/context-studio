@@ -1,4 +1,3 @@
-# ruff: noqa: F811 - tests take the fixtures imported below by name
 """
 Integration tests for the source tools over MCP (#1451): a client adds a source
 by text, path or URL, lists and reads it, and extracts it into a proposal that

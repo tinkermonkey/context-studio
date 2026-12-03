@@ -35,7 +35,7 @@ You need Python 3.14, Node.js 24, and an API key for Anthropic, OpenAI or OpenRo
    npm install
    ```
 
-3. **Start both servers** from the repo root. `--migrate` creates or upgrades the databases.
+3. **Start both servers** from the repo root. `--migrate` creates or upgrades the databases. Without it, the back end refuses to start on a database behind the code and names the command that upgrades it.
 
    ```bash
    ./dev.sh --migrate

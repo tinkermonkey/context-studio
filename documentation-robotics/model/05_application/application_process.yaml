@@ -22,12 +22,14 @@ application.applicationprocess.alembic-migration-runner:
   type: applicationprocess
   layer_id: application
   name: Alembic Migration Runner
-  description: "Database schema migration process managed by Alembic. The desktop entry point runs it before serving (adapters/persistence/sqlite/migrate.py upgrade_to_head): each database that is behind is copied to <name>.pre-<revision>.bak first (once per revision, through SQLite's backup API), then upgraded to head; a database already at head is left alone. scripts/run_migrations.py runs the same migrations by hand: it resolves both databases from the config the app loads (CONFIG_PATH, else local-server/config.json; relative paths relative to local-server/), from any working directory, unless --local-db-url or --operations-db-url is given."
+  description: "Database schema migration process managed by Alembic. The desktop entry point runs it before serving (adapters/persistence/sqlite/migrate.py upgrade_to_head): each database that is behind is copied to <name>.pre-<revision>.bak first (once per revision, through SQLite's backup API), then upgraded to head; a database already at head is left alone. Started from source (python app.py), the server never migrates: require_head checks local.db and operations.db against head and the server exits naming python scripts/run_migrations.py <local|operations> upgrade head when one is missing or behind (a revision from a newer branch is let through with a warning). Every op.create_index and op.drop_index in the migrations carries if_not_exists / if_exists, so a database whose indexes got ahead of its revision still upgrades; tests/unit/test_migration_index_operations.py keeps it so. When a request hits a missing table or column, the engines note the SQLite error (schema_errors.py) and the SchemaErrorExplainer middleware answers its 500 with the cause and the upgrade commands. scripts/run_migrations.py runs the same migrations by hand: it resolves both databases from the config the app loads (CONFIG_PATH, else local-server/config.json; relative paths relative to local-server/), from any working directory, unless --local-db-url or --operations-db-url is given."
   source_reference:
     provenance: manual
     locations:
       - file: local-server/adapters/persistence/sqlite/migrate.py
         symbol: upgrade_to_head
+      - file: local-server/adapters/persistence/sqlite/migrate.py
+        symbol: require_head
   metadata:
     created_at: 2026-05-11T12:03:34.066Z
     updated_at: 2026-05-11T12:03:34.066Z

@@ -27,9 +27,11 @@ def upgrade() -> None:
         sa.Column("last_updated", sa.DateTime(), nullable=False),
         sa.PrimaryKeyConstraint("id"),
     )
-    op.create_index("ix_pipeline_flavors_name", "pipeline_flavors", ["name"], unique=True)
+    op.create_index(
+        "ix_pipeline_flavors_name", "pipeline_flavors", ["name"], unique=True, if_not_exists=True
+    )
 
 
 def downgrade() -> None:
-    op.drop_index("ix_pipeline_flavors_name", table_name="pipeline_flavors")
+    op.drop_index("ix_pipeline_flavors_name", table_name="pipeline_flavors", if_exists=True)
     op.drop_table("pipeline_flavors")

@@ -562,7 +562,8 @@ for _ in $(seq 1 180); do
     echo "==> Ready: http://localhost:$FRONTEND_PORT (API http://localhost:$BACKEND_PORT)"
     break
   fi
-  kill -0 "${pids[0]}" 2>/dev/null || fail "back end exited during startup"
+  kill -0 "${pids[0]}" 2>/dev/null \
+    || fail "back end exited during startup (a database behind the code? ./dev.sh --migrate upgrades both)"
   sleep 1
 done
 
