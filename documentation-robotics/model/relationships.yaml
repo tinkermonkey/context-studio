@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-03T20:44:20.881Z
+# Last updated: 2026-12-03T20:52:38.436Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -19674,4 +19674,65 @@
   predicate: covers
   layer: testing
   targetLayer: ux
+  category: structural
+- source: ux.view.proposal-detail-view
+  target: ux.subview.mapping-apply-failure
+  predicate: composes
+  layer: ux
+  category: structural
+- source: product.feature.apply-failures-point-to-the-fix
+  target: product.milestone.mapping-fixes-are-guided-not-just-blocked
+  predicate: scheduled-for
+  layer: product
+  category: structural
+- source: product.feature.apply-failures-point-to-the-fix
+  target: product.softwarecapability.proposal-review-and-apply
+  predicate: realizes
+  layer: product
+  category: structural
+- source: product.feature.apply-failures-point-to-the-fix
+  target: product.persona.ontology-curator
+  predicate: serves
+  layer: product
+  category: structural
+- source: ux.view.proposal-detail-view
+  target: product.feature.apply-failures-point-to-the-fix
+  predicate: realizes
+  layer: ux
+  targetLayer: product
+  category: structural
+- source: ux.subview.mapping-apply-failure
+  target: ux.dataconfig.use-amend-change-proposal
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry
+  target: ux.subview.mapping-apply-failure
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry
+  target: product.feature.apply-failures-point-to-the-fix
+  predicate: tests
+  layer: testing
+  targetLayer: product
+  category: structural
+- source: testing.testcasesketch.retry-a-mapping-in-use-failure-once-its-rule-is-fixed
+  target: product.feature.apply-failures-point-to-the-fix
+  predicate: tests
+  layer: testing
+  targetLayer: product
+  category: structural
+- source: testing.testcasesketch.fix-a-failed-apply-from-the-results
+  target: product.feature.apply-failures-point-to-the-fix
+  predicate: tests
+  layer: testing
+  targetLayer: product
+  category: structural
+- source: api.operation.apply-proposal
+  target: product.feature.apply-failures-point-to-the-fix
+  predicate: exposes
+  layer: api
+  targetLayer: product
   category: structural

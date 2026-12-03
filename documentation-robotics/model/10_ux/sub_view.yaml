@@ -662,3 +662,20 @@ ux.subview.blocked-change-fixes:
     created_at: 2026-12-03T19:02:49.047Z
     updated_at: 2026-12-03T19:02:49.047Z
     version: 1
+ux.subview.mapping-apply-failure:
+  id: 2602f83c-1a26-413c-b33b-57417e24873e
+  path: ux.subview.mapping-apply-failure
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Mapping Apply Failure
+  description: "MappingApplyFailure: the failure state of an operation whose apply failed with mapping_in_use, shared by the apply results table and the review inspector. Blocked: says mapping rules name what it removes and renders BlockedChangeFixes. Fixed in this proposal: names the fixing seqs and offers Retry with its fixes (the fixes and the change in one apply). Clear: says nothing names it any more and offers Retry."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/review/MappingApplyFailure.tsx
+        symbol: MappingApplyFailure
+  metadata:
+    created_at: 2026-12-03T20:09:53.892Z
+    updated_at: 2026-12-03T20:09:53.892Z
+    version: 1
