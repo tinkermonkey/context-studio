@@ -4136,6 +4136,52 @@ api.operation.list-mapping-uses:
     created_at: 2026-12-01T21:35:52.068Z
     updated_at: 2026-12-01T21:35:52.068Z
     version: 1
+api.operation.import-proposal-document:
+  id: 3022ba2d-807b-4583-968c-d0abb69a732c
+  path: api.operation.import-proposal-document
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Import Proposal Document
+  description: "POST /api/proposals/document: propose a context-studio-proposal document's operations as one change proposal on the taxonomy it names (?source, bundle refused; ?dry_run validates only, 200). 422 invalid_document lists every problem and stores nothing."
+  attributes:
+    operationId: import_proposal_document_api_proposals_document_post
+    summary: Import Proposal Document
+    tags: proposals
+    http_method: POST
+    http_path: /api/proposals/document
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/proposals_routes.py
+        symbol: import_proposal_document
+  metadata:
+    created_at: 2026-12-03T14:50:50.908Z
+    updated_at: 2026-12-03T14:50:50.908Z
+    version: 1
+api.operation.get-proposal-document:
+  id: 0927bd2f-d954-4440-bc88-634d65b03876
+  path: api.operation.get-proposal-document
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Get Proposal Document
+  description: "GET /api/proposals/{proposal_id}/document: any proposal as a context-studio-proposal document, each operation with its decision. 409 when its taxonomy is gone or a name can't be given."
+  attributes:
+    operationId: get_proposal_document_api_proposals__proposal_id__document_get
+    summary: Get Proposal Document
+    tags: proposals
+    http_method: GET
+    http_path: /api/proposals/{proposal_id}/document
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/proposals_routes.py
+        symbol: get_proposal_document
+  metadata:
+    created_at: 2026-12-03T14:50:50.908Z
+    updated_at: 2026-12-03T14:50:50.908Z
+    version: 1
 api.operation.split-individual:
   id: 1de52949-7c79-4005-9c02-0be119b966dc
   path: api.operation.split-individual

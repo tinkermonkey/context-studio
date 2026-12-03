@@ -905,4 +905,4 @@ Route for /app/taxonomies — renders Taxonomies View
 
 ---
 
-Generated: 2026-12-03T17:48:53.754Z | Model Version: 0.1.0
+Generated: 2026-12-03T18:11:14.115Z | Model Version: 0.1.0
