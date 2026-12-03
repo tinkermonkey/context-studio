@@ -4874,7 +4874,7 @@ Chat with the workspace assistant: streamed turns, tool calls and page context.
 
 **Type**: `subview`
 
-Inspector for one claim: triage answers and verdict form.
+Inspector for one claim: triage answers and verdict form. The verdict form offers the categories the claim's triage run used (from its triage probabilities) plus the neutral default categories, not a client's list.
 
 #### Relationships
 
@@ -7101,4 +7101,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-02T10:55:28.783Z | Model Version: 0.1.0
+Generated: 2026-12-03T15:49:01.939Z | Model Version: 0.1.0

@@ -16,11 +16,11 @@ REST APIs, operations, endpoints, and API integrations.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 498   |
-| Intra-Layer Relationships | 386   |
-| Inter-Layer Relationships | 596   |
-| Inbound Relationships     | 233   |
-| Outbound Relationships    | 363   |
+| Elements                  | 504   |
+| Intra-Layer Relationships | 389   |
+| Inter-Layer Relationships | 601   |
+| Inbound Relationships     | 234   |
+| Outbound Relationships    | 367   |
 
 **Cross-Layer References**:
 
@@ -114,6 +114,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.get-individual-extraction-candidates`           | `operation`       | 1             |
 | `api.operation.get-individual-inherited-properties`            | `operation`       | 1             |
 | `api.operation.get-individual-sources`                         | `operation`       | 1             |
+| `api.operation.get-mapping`                                    | `operation`       | 1             |
 | `api.operation.get-mcp-connection-details`                     | `operation`       | 1             |
 | `api.operation.get-neighbors`                                  | `operation`       | 1             |
 | `api.operation.get-nlp-health`                                 | `operation`       | 1             |
@@ -170,6 +171,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.list-import-runs`                               | `operation`       | 1             |
 | `api.operation.list-individuals`                               | `operation`       | 1             |
 | `api.operation.list-mapping-uses`                              | `operation`       | 0             |
+| `api.operation.list-mappings`                                  | `operation`       | 1             |
 | `api.operation.list-pipeline-configurations`                   | `operation`       | 1             |
 | `api.operation.list-pipeline-types`                            | `operation`       | 1             |
 | `api.operation.list-predicates-by-ids`                         | `operation`       | 1             |
@@ -205,6 +207,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.send-message`                                   | `operation`       | 1             |
 | `api.operation.set-approval-policy`                            | `operation`       | 2             |
 | `api.operation.set-claim-verdict`                              | `operation`       | 2             |
+| `api.operation.split-individual`                               | `operation`       | 1             |
 | `api.operation.submit-claims`                                  | `operation`       | 2             |
 | `api.operation.update-attribute-definition`                    | `operation`       | 2             |
 | `api.operation.update-class`                                   | `operation`       | 2             |
@@ -431,6 +434,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.responses.get-individual-inherited-properties-responses`  | `responses`       | 2             |
 | `api.responses.get-individual-responses`                       | `responses`       | 2             |
 | `api.responses.get-individual-sources-responses`               | `responses`       | 2             |
+| `api.responses.get-mapping-responses`                          | `responses`       | 1             |
 | `api.responses.get-mcp-connection-details-responses`           | `responses`       | 2             |
 | `api.responses.get-neighbors-responses`                        | `responses`       | 2             |
 | `api.responses.get-nlp-health-responses`                       | `responses`       | 2             |
@@ -486,6 +490,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.responses.list-implementations-responses`                 | `responses`       | 2             |
 | `api.responses.list-import-runs-responses`                     | `responses`       | 2             |
 | `api.responses.list-individuals-responses`                     | `responses`       | 2             |
+| `api.responses.list-mappings-responses`                        | `responses`       | 1             |
 | `api.responses.list-pipeline-configurations-responses`         | `responses`       | 2             |
 | `api.responses.list-pipeline-types-responses`                  | `responses`       | 2             |
 | `api.responses.list-predicates-by-ids-responses`               | `responses`       | 2             |
@@ -519,6 +524,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.responses.search-references-responses`                    | `responses`       | 2             |
 | `api.responses.set-approval-policy-responses`                  | `responses`       | 2             |
 | `api.responses.set-claim-verdict-responses`                    | `responses`       | 2             |
+| `api.responses.split-individual-responses`                     | `responses`       | 1             |
 | `api.responses.submit-claims-responses`                        | `responses`       | 2             |
 | `api.responses.update-attribute-definition-responses`          | `responses`       | 2             |
 | `api.responses.update-class-responses`                         | `responses`       | 2             |
@@ -718,6 +724,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                   | `api.operation.get-individual-sources`                                               | `product.feature.source-citations-on-entity-pages`                                      | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-individual-sources`                                               | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.get-individual-sources`                                               | `motivation.requirement.extracted-facts-cite-their-source`                              | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.get-mapping`                                                          | `product.feature.mapping-pages`                                                         | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-mcp-connection-details`                                           | `product.feature.mcp-integration-settings`                                              | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-mcp-connection-details`                                           | `application.applicationservice.admin-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.security.secureresource`        | `api.operation.get-mcp-connection-details`                                           | `security.secureresource.mcp-endpoint`                                                  | `security`    | `references` | many-to-many | medium   |
@@ -829,6 +836,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                   | `api.operation.list-individuals`                                                     | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.list-individuals`                                                     | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-mapping-uses`                                                    | `product.feature.mapping-pages`                                                         | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.list-mappings`                                                        | `product.feature.mapping-pages`                                                         | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.list-pipeline-configurations`                                         | `application.applicationservice.pipeline-registry`                                      | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.list-pipeline-types`                                                  | `application.applicationservice.pipeline-registry`                                      | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-predicates-by-ids`                                               | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
@@ -905,6 +913,8 @@ flowchart TB
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.set-approval-policy`                                                  | `motivation.requirement.breaking-changes-never-auto-apply`                              | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.set-claim-verdict`                                                    | `product.feature.claims-page`                                                           | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.set-claim-verdict`                                                    | `application.applicationservice.claim-service`                                          | `application` | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.split-individual`                                                     | `product.feature.proposal-review-page`                                                  | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.references.application.applicationservice` | `api.operation.split-individual`                                                     | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.submit-claims`                                                        | `product.feature.claims-page`                                                           | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.submit-claims`                                                        | `application.applicationservice.claim-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.update-attribute-definition`                                          | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
@@ -930,6 +940,7 @@ flowchart TB
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.app-configuration`                                          | `api.response.app-configuration-response`                                               | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.background-task`                                            | `api.response.background-task-response`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.change-event-entity`                                        | `api.response.change-history-response`                                                  | `api`         | `maps-to`    | many-to-many | medium   |
+| `data-model.objectschema.maps-to.api.requestbody`         | `data-model.objectschema.claims-file-claim`                                          | `api.requestbody.claims-submit-request`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.concept-scheme-entity`                                      | `api.response.concept-scheme-response`                                                  | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.extracted-entity`                                           | `api.response.extraction-result-schema`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.extraction-result`                                          | `api.response.extraction-result-schema`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
@@ -3270,6 +3281,31 @@ The source passages an individual was extracted from (its provenance).
 | inter-layer | `motivation.requirement.extracted-facts-cite-their-source` | `satisfies`  | outbound  |
 | intra-layer | `api.responses.get-individual-sources-responses`           | `composes`   | outbound  |
 
+### Get Mapping {#get-mapping}
+
+**ID**: `api.operation.get-mapping`
+
+**Type**: `operation`
+
+GET /api/mappings/\{mapping_id\} — a mapping with its settings and rules (optionally one kind), each entity named by id and title. 404 when there is no such mapping.
+
+#### Attributes
+
+| Name        | Value                                     |
+| ----------- | ----------------------------------------- |
+| http_method | GET                                       |
+| http_path   | /api/mappings/\{mapping_id\}              |
+| operationId | get_mapping_api_mappings__mapping_id__get |
+| summary     | Get Mapping                               |
+| tags        | mappings                                  |
+
+#### Relationships
+
+| Type        | Related Element                       | Predicate  | Direction |
+| ----------- | ------------------------------------- | ---------- | --------- |
+| inter-layer | `product.feature.mapping-pages`       | `exposes`  | outbound  |
+| intra-layer | `api.responses.get-mapping-responses` | `composes` | outbound  |
+
 ### Get Mcp Connection Details {#get-mcp-connection-details}
 
 **ID**: `api.operation.get-mcp-connection-details`
@@ -4728,6 +4764,31 @@ GET /api/mappings/uses — the mapping rules and settings that name any of the g
 | ----------- | ------------------------------- | --------- | --------- |
 | inter-layer | `product.feature.mapping-pages` | `exposes` | outbound  |
 
+### List Mappings {#list-mappings}
+
+**ID**: `api.operation.list-mappings`
+
+**Type**: `operation`
+
+GET /api/mappings — every mapping, or those from or to one taxonomy (taxonomy_id).
+
+#### Attributes
+
+| Name        | Value                          |
+| ----------- | ------------------------------ |
+| http_method | GET                            |
+| http_path   | /api/mappings                  |
+| operationId | list_mappings_api_mappings_get |
+| summary     | List Mappings                  |
+| tags        | mappings                       |
+
+#### Relationships
+
+| Type        | Related Element                         | Predicate  | Direction |
+| ----------- | --------------------------------------- | ---------- | --------- |
+| inter-layer | `product.feature.mapping-pages`         | `exposes`  | outbound  |
+| intra-layer | `api.responses.list-mappings-responses` | `composes` | outbound  |
+
 ### List Pipeline Configurations {#list-pipeline-configurations}
 
 **ID**: `api.operation.list-pipeline-configurations`
@@ -5665,6 +5726,32 @@ Record a person's verdict on a claim, replacing any earlier one.
 | intra-layer | `api.requestbody.claim-verdict-request`        | `composes`   | outbound  |
 | intra-layer | `api.responses.set-claim-verdict-responses`    | `composes`   | outbound  |
 
+### Split Individual {#split-individual}
+
+**ID**: `api.operation.split-individual`
+
+**Type**: `operation`
+
+POST /api/proposals/\{proposal_id\}/split — split an individual create that names several things into one individual per part (#1679); the element is rejected with reason code split, its relationship creates carried to the parts. 409 when the proposal is not an open extraction of individuals or the operation is decided; 422 for bad parts.
+
+#### Attributes
+
+| Name        | Value                                                   |
+| ----------- | ------------------------------------------------------- |
+| http_method | POST                                                    |
+| http_path   | /api/proposals/\{proposal_id\}/split                    |
+| operationId | split_individual_api_proposals__proposal_id__split_post |
+| summary     | Split Individual                                        |
+| tags        | proposals                                               |
+
+#### Relationships
+
+| Type        | Related Element                                   | Predicate    | Direction |
+| ----------- | ------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.proposal-review-page`            | `exposes`    | outbound  |
+| inter-layer | `application.applicationservice.proposal-service` | `references` | outbound  |
+| intra-layer | `api.responses.split-individual-responses`        | `composes`   | outbound  |
+
 ### Submit Claims {#submit-claims}
 
 **ID**: `api.operation.submit-claims`
@@ -6208,9 +6295,10 @@ Operations to reject (all pending or failed ones when omitted), one reason code 
 
 #### Relationships
 
-| Type        | Related Element               | Predicate  | Direction |
-| ----------- | ----------------------------- | ---------- | --------- |
-| intra-layer | `api.operation.submit-claims` | `composes` | inbound   |
+| Type        | Related Element                             | Predicate  | Direction |
+| ----------- | ------------------------------------------- | ---------- | --------- |
+| inter-layer | `data-model.objectschema.claims-file-claim` | `maps-to`  | inbound   |
+| intra-layer | `api.operation.submit-claims`               | `composes` | inbound   |
 
 ### ClassCreateRequest {#classcreaterequest}
 
@@ -9710,6 +9798,20 @@ Responses map of the get-individual operation.
 | intra-layer | `api.operation.get-individual-sources` | `composes` | inbound   |
 | intra-layer | `api.response.entity-source-response`  | `composes` | outbound  |
 
+### get-mapping-responses {#get-mapping-responses}
+
+**ID**: `api.responses.get-mapping-responses`
+
+**Type**: `responses`
+
+200: the mapping (MappingResponse); 404 no mapping with this id.
+
+#### Relationships
+
+| Type        | Related Element             | Predicate  | Direction |
+| ----------- | --------------------------- | ---------- | --------- |
+| intra-layer | `api.operation.get-mapping` | `composes` | inbound   |
+
 ### get-mcp-connection-details-responses {#get-mcp-connection-details-responses}
 
 **ID**: `api.responses.get-mcp-connection-details-responses`
@@ -10479,6 +10581,20 @@ Responses map of the list-individuals operation.
 | intra-layer | `api.operation.list-individuals`   | `composes` | inbound   |
 | intra-layer | `api.response.individual-response` | `composes` | outbound  |
 
+### list-mappings-responses {#list-mappings-responses}
+
+**ID**: `api.responses.list-mappings-responses`
+
+**Type**: `responses`
+
+200: the mappings (MappingListResponse).
+
+#### Relationships
+
+| Type        | Related Element               | Predicate  | Direction |
+| ----------- | ----------------------------- | ---------- | --------- |
+| intra-layer | `api.operation.list-mappings` | `composes` | inbound   |
+
 ### list-pipeline-configurations-responses {#list-pipeline-configurations-responses}
 
 **ID**: `api.responses.list-pipeline-configurations-responses`
@@ -10937,6 +11053,20 @@ Responses map of the search-references operation.
 | intra-layer | `api.operation.set-claim-verdict` | `composes` | inbound   |
 | intra-layer | `api.response.claim-response`     | `composes` | outbound  |
 
+### split-individual-responses {#split-individual-responses}
+
+**ID**: `api.responses.split-individual-responses`
+
+**Type**: `responses`
+
+201: the proposal after the split (ChangeProposalResponse); 404 no proposal; 409 the proposal or operation can't be split; 422 the parts or carry are invalid (ChangeProposalValidationErrorResponse).
+
+#### Relationships
+
+| Type        | Related Element                  | Predicate  | Direction |
+| ----------- | -------------------------------- | ---------- | --------- |
+| intra-layer | `api.operation.split-individual` | `composes` | inbound   |
+
 ### submit-claims-responses {#submit-claims-responses}
 
 **ID**: `api.responses.submit-claims-responses`
@@ -11120,4 +11250,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-03T15:08:25.736Z | Model Version: 0.1.0
+Generated: 2026-12-03T15:49:01.939Z | Model Version: 0.1.0

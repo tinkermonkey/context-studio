@@ -4182,3 +4182,72 @@ api.operation.get-proposal-document:
     created_at: 2026-12-03T14:50:50.908Z
     updated_at: 2026-12-03T14:50:50.908Z
     version: 1
+api.operation.split-individual:
+  id: 1de52949-7c79-4005-9c02-0be119b966dc
+  path: api.operation.split-individual
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Split Individual
+  description: POST /api/proposals/{proposal_id}/split — split an individual create that names several things into one individual per part (#1679); the element is rejected with reason code split, its relationship creates carried to the parts. 409 when the proposal is not an open extraction of individuals or the operation is decided; 422 for bad parts.
+  attributes:
+    operationId: split_individual_api_proposals__proposal_id__split_post
+    summary: Split Individual
+    tags: proposals
+    http_method: POST
+    http_path: /api/proposals/{proposal_id}/split
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/proposals_routes.py
+        symbol: split_individual
+  metadata:
+    created_at: 2026-12-03T14:53:44.170Z
+    updated_at: 2026-12-03T14:53:44.170Z
+    version: 1
+api.operation.list-mappings:
+  id: 569630bc-055a-441b-9f81-27a1c1057801
+  path: api.operation.list-mappings
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: List Mappings
+  description: GET /api/mappings — every mapping, or those from or to one taxonomy (taxonomy_id).
+  attributes:
+    operationId: list_mappings_api_mappings_get
+    summary: List Mappings
+    tags: mappings
+    http_method: GET
+    http_path: /api/mappings
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/mapping_routes.py
+        symbol: list_mappings
+  metadata:
+    created_at: 2026-12-03T14:53:44.170Z
+    updated_at: 2026-12-03T14:53:44.170Z
+    version: 1
+api.operation.get-mapping:
+  id: c8022377-34a0-49af-9849-4bdc9fcfecf8
+  path: api.operation.get-mapping
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Get Mapping
+  description: GET /api/mappings/{mapping_id} — a mapping with its settings and rules (optionally one kind), each entity named by id and title. 404 when there is no such mapping.
+  attributes:
+    operationId: get_mapping_api_mappings__mapping_id__get
+    summary: Get Mapping
+    tags: mappings
+    http_method: GET
+    http_path: /api/mappings/{mapping_id}
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/mapping_routes.py
+        symbol: get_mapping
+  metadata:
+    created_at: 2026-12-03T14:53:44.170Z
+    updated_at: 2026-12-03T14:53:44.170Z
+    version: 1

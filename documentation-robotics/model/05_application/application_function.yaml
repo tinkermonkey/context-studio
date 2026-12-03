@@ -494,3 +494,20 @@ application.applicationfunction.proposal-document-export:
     created_at: 2026-12-03T14:50:28.967Z
     updated_at: 2026-12-03T14:50:28.967Z
     version: 1
+application.applicationfunction.claim-ref-resolution:
+  id: dfc6a11f-5137-41d6-928a-57762cae336f
+  path: application.applicationfunction.claim-ref-resolution
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Claim Ref Resolution
+  description: Resolves a claim's entity names (class, scheme, taxonomy or relationship type identifier, or <class identifier>.<attribute identifier>) to entity ids in one taxonomy; names that resolve to nothing are returned as unresolved refs. Moved from notes_to_claims/context.py (EntityRefResolver) to domain/versioning/claim_refs.py so the notes-to-claims pipeline and the claims file importer share it.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/claim_refs.py
+        symbol: EntityRefResolver
+  metadata:
+    created_at: 2026-12-03T14:33:07.340Z
+    updated_at: 2026-12-03T14:33:07.340Z
+    version: 1

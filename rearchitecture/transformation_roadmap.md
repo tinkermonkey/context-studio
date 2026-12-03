@@ -73,7 +73,7 @@ Set up `requirements.txt` with:
 - `httpx` (for testing and reference API calls)
 - `pytest`
 
-Add dev dependencies (`requirements-dev.txt`): `black`, `ruff`, `mypy`.
+Add dev dependencies (`requirements-dev.txt`): `black`, `mypy`.
 
 **0.3 Configuration**
 Port the config system from the legacy server's `config.py` / `config.json` pattern. Keep configuration managed through `config.json` — no environment variable overrides for app settings.

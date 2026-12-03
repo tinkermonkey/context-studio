@@ -1,7 +1,7 @@
 version: 0.1.0
 schema: documentation-robotics-v1
 cli_version: 0.11.0
-spec_version: 0.16.0
+spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
 updated: 2026-12-03T15:08:25.734Z
 project:
@@ -40,14 +40,14 @@ layers:
       businessprocess: 6
       businessrole: 3
       businessservice: 5
-      contract: 3
+      contract: 4
   product:
     order: 3
     name: Product
     path: documentation-robotics/model/03_product/
     enabled: true
     elements:
-      feature: 31
+      feature: 32
       milestone: 31
       persona: 2
       softwarecapability: 15
@@ -74,9 +74,9 @@ layers:
     enabled: true
     elements:
       applicationcollaboration: 1
-      applicationcomponent: 82
+      applicationcomponent: 83
       applicationevent: 4
-      applicationfunction: 28
+      applicationfunction: 29
       applicationinteraction: 3
       applicationinterface: 2
       applicationprocess: 18
@@ -105,11 +105,11 @@ layers:
     elements:
       info: 1
       openapidocument: 1
-      operation: 181
+      operation: 184
       ratelimit: 1
       requestbody: 55
       response: 88
-      responses: 170
+      responses: 173
       securityscheme: 1
   data-model:
     order: 8
@@ -118,7 +118,7 @@ layers:
     enabled: true
     elements:
       arrayschema: 1
-      objectschema: 54
+      objectschema: 56
       stringschema: 2
   data-store:
     order: 9
@@ -304,6 +304,18 @@ changeset_history:
     action: committed
   - name: house-milestones-2026-12-03
     committed_at: 2026-12-03T13:48:03.167Z
+    action: committed
+  - name: 1887-migrations-hold-up
+    committed_at: 2026-12-03T14:51:02.652Z
+    action: committed
+  - name: claims-file-format
+    committed_at: 2026-12-03T14:55:44.452Z
+    action: committed
+  - name: close-model-gaps-found-reviewing-pr-1917
+    committed_at: 2026-12-03T14:55:47.009Z
+    action: committed
+  - name: reopen-contradicted-security-gaps
+    committed_at: 2026-12-03T14:56:12.356Z
     action: committed
   - name: proposal-document
     committed_at: 2026-12-03T15:08:25.731Z

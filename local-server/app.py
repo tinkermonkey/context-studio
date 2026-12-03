@@ -13,6 +13,7 @@ Architecture:
 """
 
 import logging
+import sys
 import threading
 from collections.abc import Sequence
 from contextlib import AsyncExitStack, asynccontextmanager
@@ -76,6 +77,7 @@ from adapters.persistence.sqlite.individual_vector_index import (
 )
 from adapters.persistence.sqlite.interchange_repo import SQLiteInterchangeRepository
 from adapters.persistence.sqlite.mapping_repo import SQLiteMappingRepository
+from adapters.persistence.sqlite.migrate import DatabaseBehindError, DatabaseKind, require_head
 from adapters.persistence.sqlite.models import OntologyEntity
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.persistence.sqlite.pipeline_config_repo import (
@@ -117,6 +119,7 @@ from adapters.web.extraction_examples import load_extraction_examples
 from adapters.web.extraction_routes import router as extraction_router
 from adapters.web.graph_routes import router as graph_router
 from adapters.web.interchange_routes import router as interchange_router
+from adapters.web.database_errors import add_database_error_handlers
 from adapters.web.llm_errors import add_llm_error_handlers
 from adapters.web.mapping_routes import router as mappings_router
 
@@ -1038,6 +1041,10 @@ app = FastAPI(lifespan=lifespan, title="Context Studio", version="1.0.0")
 # Get settings for middleware configuration from global singleton
 settings = get_settings()
 
+# A request that hits a table or column the database lacks says the schema is behind.
+# Added before the browser guards so they stay outermost and its answer keeps CORS headers.
+add_database_error_handlers(app)
+
 # Only the app's own UI may call the API from a browser
 add_browser_guards(app, settings.server)
 
@@ -1078,7 +1085,32 @@ if settings.server.ui_dir:
 # No custom handler is needed here.
 
 
+def require_databases_at_head() -> None:
+    """
+    Exit with the command to run when local.db or operations.db is behind the code.
+
+    Only `python app.py` (from source) checks: the desktop entry upgrades its
+    databases before it starts the server, and a developer's database is
+    upgraded only when they choose to (#1887).
+    """
+    database = settings.database
+    problems = []
+    for kind, path in (
+        (DatabaseKind.LOCAL, database.local_db_path),
+        (DatabaseKind.OPERATIONS, database.operations_db_path),
+    ):
+        try:
+            require_head(kind, Path(path))
+        except DatabaseBehindError as error:
+            problems.append(str(error))
+    if problems:
+        for problem in problems:
+            logger.error(problem)
+        sys.exit("Not starting: the database schema is behind the code.\n" + "\n".join(problems))
+
+
 if __name__ == "__main__":
+    require_databases_at_head()
     if is_loopback_host(settings.server.host):
         # Both loopback names (127.0.0.1 and ::1) on server.port, which must be free:
         # the UI's dev proxy expects this one port (#1692)

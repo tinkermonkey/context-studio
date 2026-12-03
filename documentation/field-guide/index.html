@@ -1453,6 +1453,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
 <span class="t">propose_changes</span>(…)                     <span class="c"># the fix, for review</span></pre>
       </div>
     </div>
+    <p class="small muted">A client can also hand its claims over as a file: the <code class="inline">context-studio-claims</code> JSONL format, which names entities by identifier and can carry verdicts, imported with <code class="inline">python scripts/import_claims.py PATH</code> from <code class="inline">local-server/</code>. The format is described in <a href="https://github.com/tinkermonkey/context-studio/blob/main/documentation/features/backend/claims-file-format.md">claims-file-format.md</a>. Triage categories are the run's configuration; the default set is neutral.</p>
   </section>
 
   <div class="limits">

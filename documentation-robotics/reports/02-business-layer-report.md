@@ -16,10 +16,10 @@ Business processes, functions, roles, and services.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 38    |
-| Intra-Layer Relationships | 60    |
-| Inter-Layer Relationships | 96    |
-| Inbound Relationships     | 67    |
+| Elements                  | 39    |
+| Intra-Layer Relationships | 62    |
+| Inter-Layer Relationships | 97    |
+| Inbound Relationships     | 68    |
 | Outbound Relationships    | 29    |
 
 **Cross-Layer References**:
@@ -59,16 +59,17 @@ Business processes, functions, roles, and services.
 | `business.businessprocess.client-round-trip`                     | `businessprocess`       | 10            |
 | `business.businessprocess.extract-a-source-into-a-dataset`       | `businessprocess`       | 7             |
 | `business.businessprocess.sync-workspace-changes`                | `businessprocess`       | 2             |
-| `business.businessprocess.triage-claims`                         | `businessprocess`       | 3             |
+| `business.businessprocess.triage-claims`                         | `businessprocess`       | 4             |
 | `business.businessrole.client-lander`                            | `businessrole`          | 5             |
 | `business.businessrole.proposer`                                 | `businessrole`          | 5             |
 | `business.businessrole.reviewer`                                 | `businessrole`          | 11            |
 | `business.businessservice.agent-context-service`                 | `businessservice`       | 2             |
-| `business.businessservice.client-interchange-service`            | `businessservice`       | 5             |
+| `business.businessservice.client-interchange-service`            | `businessservice`       | 6             |
 | `business.businessservice.pipeline-benchmarking-service`         | `businessservice`       | 2             |
 | `business.businessservice.proposal-adjudication-service`         | `businessservice`       | 4             |
 | `business.businessservice.source-extraction-service`             | `businessservice`       | 3             |
 | `business.contract.bundle-v1-contract`                           | `contract`              | 2             |
+| `business.contract.claims-file-v1-contract`                      | `contract`              | 2             |
 | `business.contract.dr-interchange-contract`                      | `contract`              | 2             |
 | `business.contract.proposal-document-contract`                   | `contract`              | 2             |
 
@@ -169,6 +170,7 @@ flowchart TB
 | `business.businessservice.satisfies.motivation.requirement`          | `business.businessservice.source-extraction-service`                  | `motivation.requirement.extracted-facts-cite-their-source`                                | `motivation` | `satisfies`  | many-to-many | medium   |
 | `business.businessservice.satisfies.motivation.requirement`          | `business.businessservice.source-extraction-service`                  | `motivation.requirement.relationships-limited-to-allowed-types`                           | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-model.objectschema.realizes.business.businessobject`           | `data-model.objectschema.claim-entity`                                | `business.businessobject.claim`                                                           | `business`   | `realizes`   | many-to-many | medium   |
+| `data-model.objectschema.realizes.business.businessobject`           | `data-model.objectschema.claims-file-claim`                           | `business.businessobject.claim`                                                           | `business`   | `realizes`   | many-to-many | medium   |
 | `data-store.collection.realizes.business.businessobject`             | `data-store.collection.claims`                                        | `business.businessobject.claim`                                                           | `business`   | `realizes`   | many-to-many | medium   |
 | `product.persona.references.business.businessrole`                   | `product.persona.client-maintainer`                                   | `business.businessrole.client-lander`                                                     | `business`   | `references` | many-to-many | medium   |
 | `product.persona.references.business.businessrole`                   | `product.persona.ontology-curator`                                    | `business.businessrole.reviewer`                                                          | `business`   | `references` | many-to-many | medium   |
@@ -524,6 +526,7 @@ An atomic review note with a triage result and a reviewer verdict.
 | Type        | Related Element                               | Predicate    | Direction |
 | ----------- | --------------------------------------------- | ------------ | --------- |
 | inter-layer | `data-model.objectschema.claim-entity`        | `realizes`   | inbound   |
+| inter-layer | `data-model.objectschema.claims-file-claim`   | `realizes`   | inbound   |
 | inter-layer | `data-store.collection.claims`                | `realizes`   | inbound   |
 | inter-layer | `security.secureresource.workspace-databases` | `references` | inbound   |
 | intra-layer | `business.businessprocess.triage-claims`      | `accesses`   | inbound   |
@@ -729,6 +732,7 @@ Notes become atomic claims, a decision model triages them, the reviewer gives a 
 | inter-layer | `application.applicationprocess.claim-triage-pipeline`    | `realizes`    | inbound   |
 | inter-layer | `application.applicationprocess.notes-to-claims-pipeline` | `realizes`    | inbound   |
 | intra-layer | `business.businessobject.claim`                           | `accesses`    | outbound  |
+| intra-layer | `business.contract.claims-file-v1-contract`               | `accesses`    | outbound  |
 | intra-layer | `business.businessservice.proposal-adjudication-service`  | `realizes`    | outbound  |
 | intra-layer | `business.businessrole.reviewer`                          | `assigned-to` | inbound   |
 
@@ -847,6 +851,7 @@ Import client plans and bundles as proposals, run drift checks against a client 
 | intra-layer | `business.businessprocess.client-round-trip`                                              | `realizes`  | inbound   |
 | intra-layer | `business.businessrole.client-lander`                                                     | `serves`    | outbound  |
 | intra-layer | `business.contract.bundle-v1-contract`                                                    | `governs`   | inbound   |
+| intra-layer | `business.contract.claims-file-v1-contract`                                               | `governs`   | inbound   |
 | intra-layer | `business.contract.dr-interchange-contract`                                               | `governs`   | inbound   |
 | intra-layer | `business.contract.proposal-document-contract`                                            | `governs`   | inbound   |
 
@@ -938,6 +943,27 @@ The versioned JSON taxonomy bundle (schema, optionally a dataset) that House gen
 | intra-layer | `business.businessprocess.client-round-trip`          | `accesses` | inbound   |
 | intra-layer | `business.businessservice.client-interchange-service` | `governs`  | outbound  |
 
+### Claims File v1 Contract {#claims-file-v1-contract}
+
+**ID**: `business.contract.claims-file-v1-contract`
+
+**Type**: `contract`
+
+context-studio-claims, version 1: the JSONL file a client hands Context Studio its review claims in (a header line, then one claim per line, entities named by Context Studio identifier, optional verdicts). Client-neutral: DR is one client that writes it.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                               |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | Between Context Studio and any client that reviews a taxonomy (DR first, DR#1608). Context Studio reads it; a client writes it. Unresolvable entity names are kept as unresolved refs on the claim. |
+
+#### Relationships
+
+| Type        | Related Element                                       | Predicate  | Direction |
+| ----------- | ----------------------------------------------------- | ---------- | --------- |
+| intra-layer | `business.businessprocess.triage-claims`              | `accesses` | inbound   |
+| intra-layer | `business.businessservice.client-interchange-service` | `governs`  | outbound  |
+
 ### DR Interchange Contract {#dr-interchange-contract}
 
 **ID**: `business.contract.dr-interchange-contract`
@@ -970,4 +996,4 @@ The versioned context-studio-proposal JSON document (version 1): a taxonomy, its
 
 ---
 
-Generated: 2026-12-03T15:08:25.736Z | Model Version: 0.1.0
+Generated: 2026-12-03T15:49:01.939Z | Model Version: 0.1.0
