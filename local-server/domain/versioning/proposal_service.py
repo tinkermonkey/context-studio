@@ -43,7 +43,11 @@ from uuid import uuid4
 
 from domain.interchange.services import get_current_batch_run_id, set_batch_run_context
 from domain.mapping.entities import Mapping as RuleMapping
-from domain.mapping.exceptions import InvalidMappingRuleError, MappingError
+from domain.mapping.exceptions import (
+    InvalidMappingRuleError,
+    MappingError,
+    MappingNotFoundError,
+)
 from domain.mapping.effect import RuleEffect
 from domain.mapping.fixes import Replacement, SuggestedFix, suggest_fixes
 from domain.mapping.in_use import MappingUse, refusal as mapping_refusal
@@ -337,6 +341,29 @@ _RULE_REF_KINDS: dict[EntityKind, OperationKind] = {
     EntityKind.PROPERTY: K.PROPERTY,
     EntityKind.ATTRIBUTE: K.ATTRIBUTE,
 }
+
+
+# The most open proposals the rules-at-risk read looks through (#1868)
+MAX_AT_RISK_PROPOSALS = 500
+
+
+@dataclass(frozen=True)
+class RuleAtRisk:
+    """
+    A mapping rule (or a mapping's settings) that an undecided operation of an
+    open proposal would orphan if it applied (#1868).
+
+    Attributes:
+        proposal: The open proposal, without its operations
+        operation: Its pending or failed operation that removes what the rule names
+        use: Where the rule names it; fixed_by_seq is set when another
+            operation of that proposal already stops the rule naming it, else
+            it carries the suggested fixes
+    """
+
+    proposal: ChangeProposal
+    operation: ProposedOperation
+    use: MappingUse
 
 
 @dataclass(frozen=True)
@@ -5258,6 +5285,56 @@ class ProposalService:
                 fixes = [replace(f, before_seq=operation.seq) for f in fixes]
                 suggested.append(replace(use, suggested_fixes=tuple(fixes)))
             found[operation.id] = suggested
+        return found
+
+    def mapping_rules_at_risk(self, mapping_id: str) -> list[RuleAtRisk]:
+        """
+        The rules of a mapping (and its settings) that an open proposal's
+        pending or failed operation would orphan (#1868): a delete of what a
+        rule names (a class's attributes go with it), or an attribute update
+        that stops allowing a value a rule's guard tests. Read before the
+        proposal is applied, so the mapping's owner can fix the rule first.
+        By proposal (newest first), then operation seq.
+
+        Only the open proposals with an undecided operation on an entity the
+        mapping names, or on the class or relationship type that owns an
+        attribute it names, are read (mapping_uses on each). A use nothing in
+        its proposal fixes yet carries the suggested fixes, with the seq each
+        takes in that proposal when the rule is on the proposal's taxonomy.
+
+        Raises:
+            MappingNotFoundError: if there is no such mapping
+        """
+        if self._mappings is None:
+            return []
+        mapping = self._mappings.get_mapping(mapping_id)
+        if mapping is None:
+            raise MappingNotFoundError(f"Mapping {mapping_id} not found")
+        refs = [*mapping.references]
+        for rule in self._mappings.list_rules(mapping_id):
+            refs.extend(rule.references)
+        targets = {r.entity_id for r in refs if not _is_ref(r.entity_id)}
+        for ref in refs:
+            if ref.kind is EntityKind.ATTRIBUTE:
+                attribute = self._repo.get_attribute_definition(ref.entity_id)
+                owner = attribute and (attribute.class_id or attribute.property_definition_id)
+                if owner:
+                    targets.add(owner)
+        if not targets:
+            return []
+        proposals = self._proposals.list_proposals(
+            ProposalFilter(status=ProposalStatus.OPEN, target_ids=frozenset(targets)),
+            limit=MAX_AT_RISK_PROPOSALS,
+        )
+        found: list[RuleAtRisk] = []
+        for proposal in proposals:
+            by_id = {o.id: o for o in proposal.operations}
+            uses = self.mapping_uses(proposal)
+            summary = replace(proposal, operations=[])
+            for operation in sorted(proposal.pending, key=lambda o: o.seq):
+                for use in uses.get(operation.id, []):
+                    if use.mapping_id == mapping_id:
+                        found.append(RuleAtRisk(summary, by_id[operation.id], use))
         return found
 
     def _suggested_fixes(

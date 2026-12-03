@@ -1,0 +1,522 @@
+- type: add
+  elementId: application.applicationfunction.mapping-rules-at-risk
+  layerName: application
+  after:
+    id: 4c80884b-35b2-403b-9d69-873ab56a43ff
+    path: application.applicationfunction.mapping-rules-at-risk
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Mapping Rules At Risk
+    description: "ProposalService.mapping_rules_at_risk: the open proposals whose pending or failed operations would orphan one of a mapping's rules or its settings. It takes the entities the mapping names (mapping_rule_refs, plus the class or relationship type that owns a named attribute), lists the open proposals with an undecided operation on one of them (ProposalFilter.target_ids), and keeps the mapping_uses of those proposals that are this mapping's, each with its proposal and operation and whether another operation of that proposal already fixes it."
+    metadata:
+      created_at: 2026-12-03T19:01:24.023Z
+      updated_at: 2026-12-03T19:01:24.023Z
+      version: 1
+  timestamp: 2026-12-03T19:01:24.076Z
+  sequenceNumber: 0
+- type: relationship-add
+  elementId: application.applicationfunction.mapping-rules-at-risk::depends-on::application.applicationfunction.mapping-in-use-check
+  layerName: application
+  after:
+    source: application.applicationfunction.mapping-rules-at-risk
+    target: application.applicationfunction.mapping-in-use-check
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T19:01:24.076Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: ux.view.propose-mapping-change-drawer::binds-to::ux.dataconfig.use-change-proposal
+  layerName: ux
+  after:
+    source: ux.view.propose-mapping-change-drawer
+    target: ux.dataconfig.use-change-proposal
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T19:01:24.076Z
+  sequenceNumber: 2
+- type: add
+  elementId: product.feature.mapping-rules-at-risk
+  layerName: product
+  after:
+    id: e940d4bf-7403-4436-a964-129c013ec80d
+    path: product.feature.mapping-rules-at-risk
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Mapping Rules At Risk
+    description: "On the mapping page, each rule (and the mapping's settings) that a pending or failed delete, or allowed-value removal, in an open proposal would orphan is flagged before it blocks anyone. The flag names the proposal and operation, links to it, and offers the fix there: Propose a change or Propose delete opens the drawer with that proposal picked (#1868)."
+    attributes:
+      priority: high
+      status: planned
+    metadata:
+      created_at: 2026-12-03T19:01:39.946Z
+      updated_at: 2026-12-03T19:01:39.946Z
+      version: 1
+  timestamp: 2026-12-03T19:01:39.956Z
+  sequenceNumber: 3
+- type: add
+  elementId: api.operation.get-mapping-rules-at-risk
+  layerName: api
+  after:
+    id: b72bf59a-8d32-4c23-9b2c-ad69a4bb8240
+    path: api.operation.get-mapping-rules-at-risk
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Get Mapping Rules At Risk
+    description: GET /api/mappings/{mapping_id}/at-risk — the rules (and settings) of a mapping that an open proposal's pending or failed delete or allowed-value removal would orphan, each with the proposal and operation; 404 for no such mapping.
+    attributes:
+      operationId: get_mapping_rules_at_risk_api_mappings__mapping_id__at_risk_get
+      summary: Get Mapping Rules At Risk
+      tags: mappings
+    metadata:
+      created_at: 2026-12-03T19:01:39.946Z
+      updated_at: 2026-12-03T19:01:39.946Z
+      version: 1
+  timestamp: 2026-12-03T19:01:39.956Z
+  sequenceNumber: 4
+- type: add
+  elementId: data-model.objectschema.mapping-rules-at-risk
+  layerName: data-model
+  after:
+    id: 2efdd952-0220-459a-a8bf-e1a8dc040fd8
+    path: data-model.objectschema.mapping-rules-at-risk
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Mapping Rules At Risk
+    description: "MappingRulesAtRiskResponse: {mapping_id, risks, total}; a risk is {proposal_id, proposal_title, taxonomy_id, operation_id, seq, op, kind, target_id, status, use}, where use is a MappingUseResponse (rule_id null for the settings; fixed_by_seq set when another operation of that proposal already fixes it)."
+    attributes:
+      type: object
+    metadata:
+      created_at: 2026-12-03T19:01:39.946Z
+      updated_at: 2026-12-03T19:01:39.946Z
+      version: 1
+  timestamp: 2026-12-03T19:01:39.956Z
+  sequenceNumber: 5
+- type: add
+  elementId: ux.dataconfig.use-mapping-rules-at-risk
+  layerName: ux
+  after:
+    id: 20897079-636a-4d73-a548-e57d9e9cfd45
+    path: ux.dataconfig.use-mapping-rules-at-risk
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useMappingRulesAtRisk
+    description: GET /api/mappings/{mapping_id}/at-risk.
+    attributes:
+      source: api
+      target: /api/mappings/{mapping_id}/at-risk
+    metadata:
+      created_at: 2026-12-03T19:01:39.946Z
+      updated_at: 2026-12-03T19:01:39.946Z
+      version: 1
+  timestamp: 2026-12-03T19:01:39.956Z
+  sequenceNumber: 6
+- type: add
+  elementId: testing.testcasesketch.rules-at-risk-read
+  layerName: testing
+  after:
+    id: 279286a0-3c5d-4252-af97-0a8fb5527ad1
+    path: testing.testcasesketch.rules-at-risk-read
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Rules at risk read
+    description: "pytest: a pending class delete and an allowed-value removal in open proposals flag the rules that name them, on this mapping only; a decided operation, a closed proposal and another mapping's rules are left out; a proposal that already fixes the rule marks fixed_by_seq; 404 for an unknown mapping."
+    attributes:
+      status: draft
+    metadata:
+      created_at: 2026-12-03T19:01:39.946Z
+      updated_at: 2026-12-03T19:01:39.946Z
+      version: 1
+  timestamp: 2026-12-03T19:01:39.956Z
+  sequenceNumber: 7
+- type: add
+  elementId: testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page
+  layerName: testing
+  after:
+    id: 9bca6588-47e1-4108-928b-7eee71794c03
+    path: testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Flag a rule at risk on the mapping page
+    description: "E2E: a pending delete of a class a rule names flags that rule on its mapping page, links to the proposal, and Propose a change opens the drawer with that proposal picked."
+    attributes:
+      status: draft
+    metadata:
+      created_at: 2026-12-03T19:01:39.946Z
+      updated_at: 2026-12-03T19:01:39.946Z
+      version: 1
+  timestamp: 2026-12-03T19:01:39.956Z
+  sequenceNumber: 8
+- type: add
+  elementId: testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule
+  layerName: testing
+  after:
+    id: 7c4eb587-9f98-4ec3-a8f2-cebc406a538f
+    path: testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Warn when the proposal already changes the rule
+    description: "Vitest for the check (existingRuleChange) and E2E: picking an open proposal that already changes the rule shows the warning with that change; Edit that change instead replaces its operation; Submit is held until the person chooses."
+    attributes:
+      status: draft
+    metadata:
+      created_at: 2026-12-03T19:01:39.946Z
+      updated_at: 2026-12-03T19:01:39.946Z
+      version: 1
+  timestamp: 2026-12-03T19:01:39.956Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: product.feature.mapping-rules-at-risk::scheduled-for::product.milestone.mapping-fixes-are-guided-not-just-blocked
+  layerName: product
+  after:
+    source: product.feature.mapping-rules-at-risk
+    target: product.milestone.mapping-fixes-are-guided-not-just-blocked
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T19:01:39.956Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: product.feature.mapping-rules-at-risk::realizes::product.softwarecapability.proposal-review-and-apply
+  layerName: product
+  after:
+    source: product.feature.mapping-rules-at-risk
+    target: product.softwarecapability.proposal-review-and-apply
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T19:01:39.956Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: product.feature.mapping-rules-at-risk::serves::product.persona.ontology-curator
+  layerName: product
+  after:
+    source: product.feature.mapping-rules-at-risk
+    target: product.persona.ontology-curator
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T19:01:39.956Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: application.applicationfunction.mapping-rules-at-risk::accesses::data-model.objectschema.mapping-rules-at-risk
+  layerName: application
+  after:
+    source: application.applicationfunction.mapping-rules-at-risk
+    target: data-model.objectschema.mapping-rules-at-risk
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-03T19:01:39.956Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: api.operation.get-mapping-rules-at-risk::realizes::application.applicationfunction.mapping-rules-at-risk
+  layerName: api
+  after:
+    source: api.operation.get-mapping-rules-at-risk
+    target: application.applicationfunction.mapping-rules-at-risk
+    predicate: realizes
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T19:01:39.956Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: api.operation.get-mapping-rules-at-risk::exposes::product.feature.mapping-rules-at-risk
+  layerName: api
+  after:
+    source: api.operation.get-mapping-rules-at-risk
+    target: product.feature.mapping-rules-at-risk
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T19:01:39.956Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: ux.subview.mapping-rules::binds-to::ux.dataconfig.use-mapping-rules-at-risk
+  layerName: ux
+  after:
+    source: ux.subview.mapping-rules
+    target: ux.dataconfig.use-mapping-rules-at-risk
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T19:01:39.956Z
+  sequenceNumber: 16
+- type: relationship-add
+  elementId: ux.view.mapping-detail-view::realizes::product.feature.mapping-rules-at-risk
+  layerName: ux
+  after:
+    source: ux.view.mapping-detail-view
+    target: product.feature.mapping-rules-at-risk
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T19:01:39.956Z
+  sequenceNumber: 17
+- type: relationship-add
+  elementId: testing.testcasesketch.rules-at-risk-read::tests::application.applicationfunction.mapping-rules-at-risk
+  layerName: testing
+  after:
+    source: testing.testcasesketch.rules-at-risk-read
+    target: application.applicationfunction.mapping-rules-at-risk
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T19:01:39.956Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page::tests::product.feature.mapping-rules-at-risk
+  layerName: testing
+  after:
+    source: testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page
+    target: product.feature.mapping-rules-at-risk
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T19:01:39.956Z
+  sequenceNumber: 19
+- type: relationship-add
+  elementId: testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule::tests::product.feature.propose-mapping-rule-changes
+  layerName: testing
+  after:
+    source: testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule
+    target: product.feature.propose-mapping-rule-changes
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T19:01:39.956Z
+  sequenceNumber: 20
+- type: update
+  elementId: ux.view.propose-mapping-change-drawer
+  layerName: ux
+  before:
+    id: 3bf34ae0-a161-401c-9a5d-fa30feb5b307
+    path: ux.view.propose-mapping-change-drawer
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Propose Mapping Change Drawer
+    description: "ProposeMappingChangeDrawer: proposes an update or delete of a rule or the mapping's settings (edited in the rule editor, or a suggested fix pre-filled). It starts a proposal on the mapping's source taxonomy, or adds the operation to one of the people's (source user) open proposals there when the person picks it, then links to its review."
+    attributes: &a1
+      type: drawer
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: ux/src/components/mappings/editor/ProposeMappingChangeDrawer.tsx
+          symbol: ProposeMappingChangeDrawer
+    metadata: &a3
+      created_at: 2026-12-03T16:30:19.147Z
+      updated_at: 2026-12-03T16:30:19.147Z
+      version: 1
+  after:
+    id: 3bf34ae0-a161-401c-9a5d-fa30feb5b307
+    path: ux.view.propose-mapping-change-drawer
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Propose Mapping Change Drawer
+    description: "ProposeMappingChangeDrawer: proposes an update or delete of a rule or the mapping's settings (edited in the rule editor, or a suggested fix pre-filled), into a new proposal on the source taxonomy or one of the people's open proposals there, or one a rule at risk names (picked for the person). Before submitting, when the chosen proposal already holds an operation on the same rule (or the settings), it says so, shows that change, and offers to edit that operation instead (amend replace by seq) or pick another proposal; submit is held until they choose (#1934)."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-03T19:01:46.168Z
+  sequenceNumber: 21
+- type: update
+  elementId: ux.subview.mapping-rules
+  layerName: ux
+  before:
+    id: 94f336f1-4222-4952-b9b3-b90d25328a88
+    path: ux.subview.mapping-rules
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Mapping Rules
+    description: A mapping's rules grouped by kind and in order, each as source-to-target chips with the problems the check found marked, the check's suggested fixes, and Propose a change / Propose delete actions; the rule named in the URL is highlighted.
+    source_reference: &a4
+      provenance: manual
+      locations:
+        - file: ux/src/components/mappings/MappingRules.tsx
+          symbol: MappingRules
+    metadata: &a5
+      created_at: 2026-12-01T21:35:52.068Z
+      updated_at: 2026-12-01T21:35:52.068Z
+      version: 1
+  after:
+    id: 94f336f1-4222-4952-b9b3-b90d25328a88
+    path: ux.subview.mapping-rules
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Mapping Rules
+    description: A mapping's rules grouped by kind and in order, each as source-to-target chips with the problems the check found marked, the check's suggested fixes, and Propose a change / Propose delete. A rule (or the settings) that an open proposal's pending or failed delete or allowed-value removal would orphan is flagged 'At risk', naming and linking the proposal and operation, with the fix offered into that proposal (#1868).
+    source_reference: *a4
+    metadata: *a5
+  timestamp: 2026-12-03T19:01:46.180Z
+  sequenceNumber: 22
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::realizes::product.feature.mapping-rules-at-risk
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: product.feature.mapping-rules-at-risk
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T19:01:57.753Z
+  sequenceNumber: 23
+- type: relationship-add
+  elementId: application.applicationfunction.mapping-rules-at-risk::realizes::application.applicationservice.proposal-service
+  layerName: application
+  after:
+    source: application.applicationfunction.mapping-rules-at-risk
+    target: application.applicationservice.proposal-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T19:01:57.753Z
+  sequenceNumber: 24
+- type: relationship-add
+  elementId: testing.testcasesketch.rules-at-risk-read::tests::api.operation.get-mapping-rules-at-risk
+  layerName: testing
+  after:
+    source: testing.testcasesketch.rules-at-risk-read
+    target: api.operation.get-mapping-rules-at-risk
+    predicate: tests
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-03T19:01:57.753Z
+  sequenceNumber: 25
+- type: relationship-add
+  elementId: testing.testcasesketch.rules-at-risk-read::tests::product.feature.mapping-rules-at-risk
+  layerName: testing
+  after:
+    source: testing.testcasesketch.rules-at-risk-read
+    target: product.feature.mapping-rules-at-risk
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T19:01:57.753Z
+  sequenceNumber: 26
+- type: relationship-add
+  elementId: testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page::tests::ux.subview.mapping-rules
+  layerName: testing
+  after:
+    source: testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page
+    target: ux.subview.mapping-rules
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T19:01:57.753Z
+  sequenceNumber: 27
+- type: relationship-add
+  elementId: testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page::tests::ux.view.mapping-detail-view
+  layerName: testing
+  after:
+    source: testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page
+    target: ux.view.mapping-detail-view
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T19:01:57.753Z
+  sequenceNumber: 28
+- type: relationship-add
+  elementId: testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule::tests::ux.view.propose-mapping-change-drawer
+  layerName: testing
+  after:
+    source: testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule
+    target: ux.view.propose-mapping-change-drawer
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T19:01:57.753Z
+  sequenceNumber: 29
+- type: relationship-add
+  elementId: testing.testcoveragetarget.mapping-pages::covers::product.feature.mapping-rules-at-risk
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.mapping-pages
+    target: product.feature.mapping-rules-at-risk
+    predicate: covers
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T19:01:57.753Z
+  sequenceNumber: 30
+- type: relationship-add
+  elementId: testing.testcoveragetarget.mapping-pages::covers::ux.view.propose-mapping-change-drawer
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.mapping-pages
+    target: ux.view.propose-mapping-change-drawer
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T19:01:57.753Z
+  sequenceNumber: 31
+- type: relationship-add
+  elementId: testing.testcoveragetarget.mapping-pages::composes::testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.mapping-pages
+    target: testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-03T19:01:57.753Z
+  sequenceNumber: 32
+- type: relationship-add
+  elementId: testing.testcoveragetarget.mapping-pages::composes::testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.mapping-pages
+    target: testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-03T19:01:57.753Z
+  sequenceNumber: 33
+- type: relationship-add
+  elementId: testing.testcoveragetarget.mapping-pages::composes::testing.testcasesketch.rules-at-risk-read
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.mapping-pages
+    target: testing.testcasesketch.rules-at-risk-read
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-03T19:01:57.753Z
+  sequenceNumber: 34
+- type: relationship-add
+  elementId: product.feature.mapping-rules-at-risk::depends-on::product.feature.propose-mapping-rule-changes
+  layerName: product
+  after:
+    source: product.feature.mapping-rules-at-risk
+    target: product.feature.propose-mapping-rule-changes
+    predicate: depends-on
+    layer: product
+    category: structural
+  timestamp: 2026-12-03T19:01:57.753Z
+  sequenceNumber: 35

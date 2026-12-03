@@ -1,0 +1,23 @@
+id: changeset-1796324467053-25ccfqsux
+name: mapping-rules-at-risk
+description: |-
+  A mapping owner learns a change is coming before it blocks anyone: the mapping page flags each rule (and the settings) that a pending or failed delete or allowed-value removal in an open proposal would orphan, links it to that proposal and offers the fix there (#1868). The propose-change drawer warns when the chosen proposal already changes that rule, shows that change, and offers to edit it instead or pick another proposal (#1934).
+
+  **In scope:**
+  - `application.applicationfunction.mapping-rules-at-risk` (ProposalService read over open proposals, by the entities the mapping's rules name) and its `api.operation.get-mapping-rules-at-risk` (`GET /api/mappings/{mapping_id}/at-risk`) with `data-model.objectschema.mapping-rules-at-risk`
+  - `ux.dataconfig.use-mapping-rules-at-risk`, the flag on `ux.subview.mapping-rules`, the warning in `ux.view.propose-mapping-change-drawer`
+  - `product.feature.mapping-rules-at-risk` and `product.feature.propose-mapping-rule-changes`, with their tests
+
+  **Done when:** a rule a pending proposal would orphan is flagged on its mapping and links to the proposal with the fix offered; submitting a rule change to a proposal that already changes that rule shows the warning first, with edit-instead or pick-another.
+created: 2026-12-03T19:01:07.064Z
+modified: 2026-12-03T19:01:57.755Z
+status: staged
+baseSnapshot: v2:sha256:483db1fc8b010142a27d33bba22ff6c0a36038e33d4b5b68a3d48a22f86f7378
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 34
+  modifications: 2
+  deletions: 0
+lastSequence: 35

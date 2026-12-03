@@ -4802,6 +4802,30 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/mappings/{mapping_id}/at-risk": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Mapping Rules At Risk
+     * @description The rules of a mapping (and its settings) that an open proposal would orphan: a
+     *     pending or failed delete of what a rule names (a class's attributes with it), or an
+     *     attribute update that stops allowing a value a rule's guard tests. Each names the
+     *     proposal and operation, so the rule can be fixed there before the change is applied
+     *     (applying it is refused with mapping_in_use while a rule names what it removes).
+     */
+    get: operations["get_mapping_rules_at_risk_api_mappings__mapping_id__at_risk_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -9376,6 +9400,21 @@ export interface components {
       last_modified: string;
     };
     /**
+     * MappingRulesAtRiskResponse
+     * @description The rules of a mapping that open proposals would orphan (#1868).
+     */
+    MappingRulesAtRiskResponse: {
+      /** Mapping Id */
+      mapping_id: string;
+      /**
+       * Risks
+       * @description By proposal (newest first), then operation seq
+       */
+      risks: components["schemas"]["RuleAtRiskResponse"][];
+      /** Total */
+      total: number;
+    };
+    /**
      * MappingSummaryResponse
      * @description A mapping as a list shows it.
      */
@@ -11776,6 +11815,49 @@ export interface components {
        * @description Classes of the taxonomy that would also be right for it, by id
        */
       also_defensible?: string[] | null;
+    };
+    /**
+     * RuleAtRiskResponse
+     * @description A rule (or the settings) an open proposal's undecided operation would orphan.
+     */
+    RuleAtRiskResponse: {
+      /** Proposal Id */
+      proposal_id: string;
+      /** Proposal Title */
+      proposal_title: string;
+      /**
+       * Taxonomy Id
+       * @description The taxonomy the proposal is on
+       */
+      taxonomy_id: string;
+      /** Operation Id */
+      operation_id: string;
+      /** Seq */
+      seq: number;
+      /**
+       * Op
+       * @description delete, or update (an allowed-value removal)
+       */
+      op: string;
+      /**
+       * Kind
+       * @description What it changes: class, predicate, property or attribute
+       */
+      kind: string;
+      /** Target Id */
+      target_id: string;
+      /**
+       * Target Title
+       * @description The title (else identifier) of what it changes, as proposed
+       */
+      target_title?: string | null;
+      /**
+       * Status
+       * @description pending or failed
+       */
+      status: string;
+      /** @description Where the rule names it; fixed_by_seq is set when another operation of the proposal already stops the rule naming it */
+      use: components["schemas"]["MappingUseResponse"];
     };
     /**
      * RuleEffectResponse
@@ -19797,6 +19879,44 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["MappingChoicesResponse"];
+        };
+      };
+      /** @description No mapping with this id */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_mapping_rules_at_risk_api_mappings__mapping_id__at_risk_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        mapping_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["MappingRulesAtRiskResponse"];
         };
       };
       /** @description No mapping with this id */
