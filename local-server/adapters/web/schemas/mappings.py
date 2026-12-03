@@ -233,8 +233,8 @@ class SuggestedFixResponse(BaseModel):
         description="The fix as a ready operation ({seq, op, kind, target_id, fields, "
         "rationale}), to add to this proposal as it is (amend_proposal add, or the REST "
         "amend). seq is the highest free seq ahead of the change when one is free (after the "
-        "create of a successor it names), else the next free one: then apply the fix on its "
-        "own first. No seq for another taxonomy's rule",
+        "create of a successor it names), else the next free one: applied together, the fix "
+        "still runs ahead of the change. No seq for another taxonomy's rule",
     )
 
     @classmethod

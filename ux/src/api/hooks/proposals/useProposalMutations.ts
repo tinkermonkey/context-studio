@@ -74,8 +74,9 @@ export function seqsFor(taken: number[], count: number, before?: number): number
 
 /**
  * Change an open proposal: add operations (each takes a seq from `seqsFor`:
- * ahead of seq `before` when one is given, else after the proposal's last; any
- * seq they carry is replaced), or replace operations by their seq. The caller
+ * ahead of seq `before` when one is given, else after the proposal's last; a
+ * seq they carry is kept: a suggested mapping-rule fix's, ahead of the change
+ * it unblocks, #1865), or replace operations by their seq. The caller
  * shows a refusal (422 an invalid operation, 409 not open) next to its form,
  * so the global toast is skipped.
  */
@@ -89,19 +90,24 @@ export function useAmendChangeProposal() {
       replace = [],
     }: {
       id: string;
-      operations?: Array<Omit<ProposedOperationRequest, "seq">>;
+      /** Each takes a seq from `seqsFor`, unless it carries one (a suggested fix's). */
+      operations?: Array<Omit<ProposedOperationRequest, "seq"> & { seq?: number }>;
       before?: number;
       replace?: ProposedOperationRequest[];
     }) => {
       let add: ProposedOperationRequest[] = [];
-      if (operations.length > 0) {
+      const seqless = operations.filter((o) => o.seq == null);
+      if (seqless.length > 0) {
         const proposal = await proposalsService.getProposal(id);
         const seqs = seqsFor(
-          proposal.operations.map((o) => o.seq),
-          operations.length,
+          [...proposal.operations.map((o) => o.seq), ...operations.flatMap((o) => o.seq ?? [])],
+          seqless.length,
           before,
         );
-        add = operations.map((operation, index) => ({ ...operation, seq: seqs[index] }));
+        let next = 0;
+        add = operations.map((operation) => ({ ...operation, seq: operation.seq ?? seqs[next++] }));
+      } else {
+        add = operations as ProposedOperationRequest[];
       }
       return proposalsService.amendProposal(id, {
         ...(add.length > 0 && { add }),

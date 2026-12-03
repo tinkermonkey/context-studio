@@ -623,6 +623,25 @@ def _is_ref(value: Any) -> bool:
     return isinstance(value, str) and value.startswith(_REF_PREFIX) and len(value) > 1
 
 
+def _refs_named(operation: ProposedOperation) -> set[str]:
+    """Every "$ref" an operation names, in its target or anywhere in its fields."""
+    found: set[str] = set()
+
+    def walk(value: Any) -> None:
+        if _is_ref(value):
+            found.add(value)
+        elif isinstance(value, dict):
+            for item in value.values():
+                walk(item)
+        elif isinstance(value, (list, tuple)):
+            for item in value:
+                walk(item)
+
+    walk(operation.target_id)
+    walk(operation.fields)
+    return found
+
+
 def _refuse_closed(proposal: ChangeProposal) -> None:
     """
     A reverted, withdrawn or reversed proposal takes no more decisions: nothing
@@ -2315,6 +2334,8 @@ class ProposalService:
     ) -> ChangeProposal:
         """
         Apply the chosen operations, in seq order, under the proposal's run id.
+        One exception: a chosen mapping-rule fix whose seq comes after the change
+        it unblocks runs just ahead of that change (#1865; see `_fixes_first`).
 
         Each operation that applies records a decision (see `domain.versioning.gold`)
         by decided_by: applied, or applied_with_edits when edited.
@@ -2467,7 +2488,7 @@ class ProposalService:
         comparisons = comparisons or {}
         proposal = self._get(proposal_id)
         _refuse_closed(proposal)
-        chosen = self._chosen(proposal, operation_ids, "apply")
+        chosen = self._fixes_first(proposal, self._chosen(proposal, operation_ids, "apply"))
         _refuse_amended_since(chosen, amended_at)
         edits = dict(edits or {})
         self._check_edits_placed(chosen, edits)
@@ -5223,9 +5244,9 @@ class ProposalService:
         mapping operation (see `domain.mapping.fixes`). A fix for a rule of this
         taxonomy has the seq it takes, one per rule: the highest free seq ahead
         of the first change that names it (and after the create of a successor
-        it names), else the next free seq after the proposal's last, applied
-        first on its own. A fix leaves out everything the proposal's deletes
-        remove, not only what its own change removes. A rule of another
+        it names), else the next free seq after the proposal's last: applied
+        with the change, it still runs first (see `_fixes_first`). A fix leaves
+        out everything the proposal's deletes remove, not only what its own change removes. A rule of another
         taxonomy gets no seq: its fix is proposed on the taxonomy that owns it.
 
         A class, predicate or relationship-type delete (a merge, split or
@@ -5391,6 +5412,56 @@ class ProposalService:
         if operation.op is OperationType.DELETE and operation.kind in _MAPPED_KINDS:
             return [str(operation.target_id), *self._parts_of(operation)]
         return []
+
+    def _fixes_first(
+        self, proposal: ChangeProposal, chosen: list[ProposedOperation]
+    ) -> list[ProposedOperation]:
+        """
+        The chosen operations in the order they apply: seq order, except for a
+        mapping-rule fix that comes after the change it unblocks (#1753, #1865).
+        A fix takes a seq ahead of its change when one is free; when none is, it
+        takes a later one, and here it runs just ahead of that change instead,
+        so no seq moves (clients such as DR join decisions to their plans by
+        seq) and nothing else changes place. A fix that names something the
+        proposal creates after the change can't run ahead of it: then the
+        change runs just after that fix.
+        """
+        if self._mappings is None or not any(
+            o.kind in (K.MAPPING, K.MAPPING_RULE) and o.op is not OperationType.CREATE
+            for o in chosen
+        ):
+            return chosen
+        made_at = {f"{_REF_PREFIX}{o.ref}": o.seq for o in chosen if o.ref is not None}
+        # op id -> (seq it runs at, -1 just ahead of / 1 just after that seq)
+        placed: dict[str, tuple[int, int]] = {}
+        for change in sorted(chosen, key=lambda o: o.seq):
+            uses = [
+                u
+                for u in self._operation_mapping_uses(change, change.fields)
+                if u.owner_taxonomy_id == proposal.taxonomy_id
+            ]
+            if not uses:
+                continue
+            removed = self._removed_values(change, change.fields)
+            for fix in chosen:
+                if fix.seq <= change.seq or fix.id in placed:
+                    continue
+                if not any(_stops_naming(fix, use, removed) for use in uses):
+                    continue
+                if max((made_at.get(r, -1) for r in _refs_named(fix)), default=-1) > change.seq:
+                    after = max(placed.get(change.id, (change.seq, 0))[0], fix.seq)
+                    placed[change.id] = (after, 1)
+                else:
+                    placed[fix.id] = (change.seq, -1)
+        if not placed:
+            return chosen
+        _logger.info(
+            "Proposal %s applies %d operation(s) out of seq order so mapping-rule fixes "
+            "run ahead of the changes they unblock",
+            proposal.id,
+            len(placed),
+        )
+        return sorted(chosen, key=lambda o: (*placed.get(o.id, (o.seq, 0)), o.seq))
 
     def _fixed_by(
         self, proposal: ChangeProposal, use: MappingUse, removed: Collection[str] | None

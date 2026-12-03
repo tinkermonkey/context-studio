@@ -632,3 +632,60 @@ testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule:
     created_at: 2026-12-03T19:01:39.946Z
     updated_at: 2026-12-03T19:01:39.946Z
     version: 1
+testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks:
+  id: ad8da969-2056-4135-82f2-f827770b2ad4
+  path: testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Staged fix applies ahead of the change it unblocks
+  description: "pytest: a delete with two blocking rules, one fix staged below it and one above (no free seq): applying all three goes through; a fix not chosen leaves the delete refused; a late fix runs ahead of its change, not after the change that follows it; a fix naming a later create runs after that create, the change after the fix."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/versioning/test_mapping_in_use.py
+        symbol: TestDeletingAMappedClassOnTheMappingsOwnTaxonomy
+  metadata:
+    created_at: 2026-12-03T19:02:58.608Z
+    updated_at: 2026-12-03T19:02:58.608Z
+    version: 1
+testing.testcasesketch.blocked-change-offers-rule-fixes-in-review:
+  id: c5b35162-637c-4d80-8d1f-593c8df24874
+  path: testing.testcasesketch.blocked-change-offers-rule-fixes-in-review
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Blocked change offers rule fixes in review
+  description: "Vitest: BlockedChangeFixes renders Remove rule, Edit rule and one Point at per retarget with basis and effect, none pre-selected; Remove amends the proposal with the fix at its seq; a fixed use shows its seq; another taxonomy's rule shows only a note."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/__tests__/BlockedChangeFixes.test.tsx
+        symbol: BlockedChangeFixes
+  metadata:
+    created_at: 2026-12-03T19:02:58.608Z
+    updated_at: 2026-12-03T19:02:58.608Z
+    version: 1
+testing.testcasesketch.unblock-a-delete-from-review:
+  id: beced7b7-21eb-47c7-9c49-21a89457cea2
+  path: testing.testcasesketch.unblock-a-delete-from-review
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Unblock a delete from review
+  description: "E2E: a proposal deletes a class a mapping rule names; on review the reviewer picks Remove rule, the use shows fixed by its seq, and applying the proposal applies the fix and the delete."
+  attributes:
+    status: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/e2e/tests/proposals/review-blocked-rule-fixes.spec.ts
+        symbol: Unblock a delete from review
+  metadata:
+    created_at: 2026-12-03T19:02:58.608Z
+    updated_at: 2026-12-03T19:02:58.608Z
+    version: 1

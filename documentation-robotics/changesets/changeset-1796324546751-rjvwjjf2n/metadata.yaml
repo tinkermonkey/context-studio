@@ -1,0 +1,232 @@
+id: changeset-1796324546751-rjvwjjf2n
+name: fix-blocked-rules-from-review
+description: |-
+  On the proposal review page, a delete (or allowed-value removal) blocked by `mapping_in_use` offers the server's suggested fixes as actions, so a reviewer unblocks it without leaving the proposal or hand-writing operations (#1865).
+
+  **In scope:**
+  - `ux.subview.blocked-change-fixes`: per rule named, Remove rule, Edit rule (opens `ux.view.propose-mapping-change-drawer` prefilled, adding to this proposal), and Point at <entity> per retarget fix with its basis and effect, never pre-selected; rules on another taxonomy get a plain note (that fix is #1866)
+  - `ux.view.propose-mapping-change-drawer`: can add to a given proposal at a given seq
+  - `application.applicationfunction.staged-mapping-fixes-apply-first`: when no seq is free ahead of the change, apply runs the chosen fix just ahead of the change it unblocks (unless the fix names a create made after the change), so seqs (DR's join key) never move
+  - Unit, route and E2E tests
+
+  **Done when:** a user can unblock a delete from review: choosing a fix amends the same proposal at the fix's seq, the use then shows `fixed_by_seq`, and applying both goes through.
+created: 2026-12-03T19:02:26.761Z
+modified: 2026-12-03T19:45:01.765Z
+status: committed
+baseSnapshot: v2:sha256:141e4e6d1e52474e92029474fecdc72adc6330c75c36819a5bde2fab20b4ce5c
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 24
+  modifications: 1
+  deletions: 0
+lastSequence: 32
+unstaged:
+  - sequence: 10
+    removedAt: 25
+    change:
+      type: add
+      elementId: testing.testcasesketch.unblock-a-delete-from-review
+      layerName: testing
+      after:
+        id: beced7b7-21eb-47c7-9c49-21a89457cea2
+        path: testing.testcasesketch.unblock-a-delete-from-review
+        spec_node_id: testing.testcasesketch
+        type: testcasesketch
+        layer_id: testing
+        name: Unblock a delete from review
+        description: "E2E: a proposal deletes a class a mapping rule names; on review the reviewer picks Remove rule, the use shows fixed by its seq, and applying the proposal applies the fix and the delete."
+        attributes:
+          status: draft
+        metadata:
+          created_at: 2026-12-03T19:02:58.608Z
+          updated_at: 2026-12-03T19:02:58.608Z
+          version: 1
+        source_reference:
+          provenance: manual
+          locations:
+            - file: ux/e2e/tests/proposals/review-blocked-rule-fixes.spec.ts
+              symbol: Unblock a delete from review
+      timestamp: 2026-12-03T19:02:58.614Z
+    rewritten: true
+  - sequence: 9
+    removedAt: 26
+    change:
+      type: add
+      elementId: testing.testcasesketch.blocked-change-offers-rule-fixes-in-review
+      layerName: testing
+      after:
+        id: c5b35162-637c-4d80-8d1f-593c8df24874
+        path: testing.testcasesketch.blocked-change-offers-rule-fixes-in-review
+        spec_node_id: testing.testcasesketch
+        type: testcasesketch
+        layer_id: testing
+        name: Blocked change offers rule fixes in review
+        description: "Vitest: BlockedChangeFixes renders Remove rule, Edit rule and one Point at per retarget with basis and effect, none pre-selected; Remove amends the proposal with the fix at its seq; a fixed use shows its seq; another taxonomy's rule shows only a note."
+        attributes:
+          status: draft
+        metadata:
+          created_at: 2026-12-03T19:02:58.608Z
+          updated_at: 2026-12-03T19:02:58.608Z
+          version: 1
+        source_reference:
+          provenance: manual
+          locations:
+            - file: ux/src/components/proposals/review/__tests__/BlockedChangeFixes.test.tsx
+              symbol: BlockedChangeFixes
+      timestamp: 2026-12-03T19:02:58.614Z
+    rewritten: true
+  - sequence: 8
+    removedAt: 27
+    change:
+      type: add
+      elementId: testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks
+      layerName: testing
+      after:
+        id: ad8da969-2056-4135-82f2-f827770b2ad4
+        path: testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks
+        spec_node_id: testing.testcasesketch
+        type: testcasesketch
+        layer_id: testing
+        name: Staged fix applies ahead of the change it unblocks
+        description: "pytest: a delete with two blocking rules, one fix staged below it and one above (no free seq): applying all three goes through, the delete last; a fix not chosen leaves the delete refused."
+        attributes:
+          status: draft
+        metadata:
+          created_at: 2026-12-03T19:02:58.608Z
+          updated_at: 2026-12-03T19:02:58.608Z
+          version: 1
+        source_reference:
+          provenance: manual
+          locations:
+            - file: local-server/tests/integration/versioning/test_mapping_in_use.py
+              symbol: TestDeletingAMappedClassOnTheMappingsOwnTaxonomy
+      timestamp: 2026-12-03T19:02:58.614Z
+    rewritten: true
+  - sequence: 1
+    removedAt: 28
+    change:
+      type: add
+      elementId: application.applicationfunction.staged-mapping-fixes-apply-first
+      layerName: application
+      after:
+        id: ce1c81b6-f6a9-4b69-b4ea-41cb13c30558
+        path: application.applicationfunction.staged-mapping-fixes-apply-first
+        spec_node_id: application.applicationfunction
+        type: applicationfunction
+        layer_id: application
+        name: Staged Mapping Fixes Apply First
+        description: "ProposalService apply ordering: operations apply in seq order, except that a change mapping rules block runs after the chosen operations of the same proposal that stop those rules naming what it removes (the fixes review marks as fixed_by_seq), when a fix has a higher seq because none was free ahead of the change. Seqs never move (clients such as DR join decisions to their plans by seq)."
+        metadata:
+          created_at: 2026-12-03T19:02:49.047Z
+          updated_at: 2026-12-03T19:02:49.047Z
+          version: 1
+        source_reference:
+          provenance: manual
+          locations:
+            - file: local-server/domain/versioning/proposal_service.py
+              symbol: ProposalService._fixes_first
+      timestamp: 2026-12-03T19:02:49.056Z
+    rewritten: true
+  - sequence: 8
+    removedAt: 29
+    change:
+      type: add
+      elementId: testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks
+      layerName: testing
+      after:
+        id: ad8da969-2056-4135-82f2-f827770b2ad4
+        path: testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks
+        spec_node_id: testing.testcasesketch
+        type: testcasesketch
+        layer_id: testing
+        name: Staged fix applies ahead of the change it unblocks
+        description: "pytest: a delete with two blocking rules, one fix staged below it and one above (no free seq): applying all three goes through, the delete last; a fix not chosen leaves the delete refused."
+        attributes:
+          status: automated
+        metadata:
+          created_at: 2026-12-03T19:02:58.608Z
+          updated_at: 2026-12-03T19:02:58.608Z
+          version: 1
+        source_reference:
+          provenance: manual
+          locations:
+            - file: local-server/tests/integration/versioning/test_mapping_in_use.py
+              symbol: TestDeletingAMappedClassOnTheMappingsOwnTaxonomy
+      timestamp: 2026-12-03T19:24:11.504Z
+    rewritten: true
+  - sequence: 19
+    removedAt: 31
+    change:
+      type: update
+      elementId: ux.view.propose-mapping-change-drawer
+      layerName: ux
+      before:
+        id: 3bf34ae0-a161-401c-9a5d-fa30feb5b307
+        path: ux.view.propose-mapping-change-drawer
+        spec_node_id: ux.view
+        type: view
+        layer_id: ux
+        name: Propose Mapping Change Drawer
+        description: "ProposeMappingChangeDrawer: proposes an update or delete of a rule or the mapping's settings (edited in the rule editor, or a suggested fix pre-filled). It starts a proposal on the mapping's source taxonomy, or adds the operation to one of the people's (source user) open proposals there when the person picks it, then links to its review."
+        attributes: &a1
+          type: drawer
+        source_reference: &a2
+          provenance: extracted
+          locations:
+            - file: ux/src/components/mappings/editor/ProposeMappingChangeDrawer.tsx
+              symbol: ProposeMappingChangeDrawer
+        metadata: &a3
+          created_at: 2026-12-03T16:30:19.147Z
+          updated_at: 2026-12-03T16:30:19.147Z
+          version: 1
+      after:
+        id: 3bf34ae0-a161-401c-9a5d-fa30feb5b307
+        path: ux.view.propose-mapping-change-drawer
+        spec_node_id: ux.view
+        type: view
+        layer_id: ux
+        name: Propose Mapping Change Drawer
+        description: "ProposeMappingChangeDrawer: proposes an update or delete of a rule or the mapping's settings (edited in the rule editor, or a suggested fix pre-filled). From the mapping page it starts a proposal on the mapping's source taxonomy or adds to one of the people's open ones; from review (#1865) it is given the proposal and the seq the fix takes, and adds the operation there."
+        attributes: *a1
+        source_reference: *a2
+        metadata: *a3
+      timestamp: 2026-12-03T19:03:02.508Z
+  - sequence: 30
+    removedAt: 31
+    change:
+      type: update
+      elementId: ux.view.propose-mapping-change-drawer
+      layerName: ux
+      before:
+        id: 3bf34ae0-a161-401c-9a5d-fa30feb5b307
+        path: ux.view.propose-mapping-change-drawer
+        spec_node_id: ux.view
+        type: view
+        layer_id: ux
+        name: Propose Mapping Change Drawer
+        description: "ProposeMappingChangeDrawer: proposes an update or delete of a rule or the mapping's settings (edited in the rule editor, or a suggested fix pre-filled). From the mapping page it starts a proposal on the mapping's source taxonomy or adds to one of the people's open ones; from review (#1865) it is given the proposal and the seq the fix takes, and adds the operation there."
+        attributes: &a4
+          type: drawer
+        source_reference: &a5
+          provenance: extracted
+          locations:
+            - file: ux/src/components/mappings/editor/ProposeMappingChangeDrawer.tsx
+              symbol: ProposeMappingChangeDrawer
+        metadata: &a6
+          created_at: 2026-12-03T16:30:19.147Z
+          updated_at: 2026-12-03T16:30:19.147Z
+          version: 1
+      after:
+        id: 3bf34ae0-a161-401c-9a5d-fa30feb5b307
+        path: ux.view.propose-mapping-change-drawer
+        spec_node_id: ux.view
+        type: view
+        layer_id: ux
+        name: Propose Mapping Change Drawer
+        description: "ProposeMappingChangeDrawer: proposes an update or delete of a rule or the mapping's settings (edited in the rule editor, or a suggested fix pre-filled), into a new proposal on the source taxonomy or one of the people's open proposals there, or one a rule at risk names (picked for the person). From review (#1865) it is given the proposal and the seq the fix takes, hides the proposal picker, and adds the operation there. Before submitting, when the chosen proposal already holds an operation on the same rule (or the settings), it says so, shows that change, and offers to edit that operation instead (amend replace by seq) or pick another proposal (not from review); submit is held until they choose (#1934)."
+        attributes: *a4
+        source_reference: *a5
+        metadata: *a6
+      timestamp: 2026-12-03T19:44:33.554Z

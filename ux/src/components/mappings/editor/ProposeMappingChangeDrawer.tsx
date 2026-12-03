@@ -51,10 +51,19 @@ export interface MappingChangeDraft {
   before?: number;
 }
 
+/** A proposal the change goes into, at a given seq (review's fix for a blocked change, #1865). */
+export interface MappingChangeTarget {
+  proposalId: string;
+  /** The seq the server suggests: ahead of the change it unblocks when one is free. */
+  seq: number;
+}
+
 interface ProposeMappingChangeDrawerProps {
   mapping: Mapping;
   /** The change to propose; the drawer is closed without one. */
   draft: MappingChangeDraft | null;
+  /** Given, the change goes into this proposal at this seq, and the drawer closes when it does. */
+  target?: MappingChangeTarget;
   onClose: () => void;
 }
 
@@ -63,7 +72,7 @@ const NEW_PROPOSAL = "__new__";
 const OPEN_PROPOSALS_LIMIT = 100;
 
 /** The 422's per-operation messages, else the error's own. */
-function errorLines(error: unknown): string[] {
+export function errorLines(error: unknown): string[] {
   if (error instanceof ApiError) {
     const errors = (error.body as { errors?: Array<{ message?: string }> } | undefined)?.errors;
     const messages = (errors ?? []).map((e) => e.message).filter((m): m is string => !!m);
@@ -181,10 +190,12 @@ function Result({
 function ProposeForm({
   mapping,
   draft,
+  target,
   onClose,
 }: {
   mapping: Mapping;
   draft: MappingChangeDraft;
+  target?: MappingChangeTarget;
   onClose: () => void;
 }) {
   const kind: EditedKind = draft.rule
@@ -197,7 +208,9 @@ function ProposeForm({
   const [rationale, setRationale] = useState(draft.rationale ?? "");
   // A new proposal unless the person picks an open one: adding to one is a
   // choice, and the list arriving later never changes what they picked.
-  const [chosen, setChosen] = useState<string>(draft.proposal?.id ?? NEW_PROPOSAL);
+  const [chosen, setChosen] = useState<string>(
+    target?.proposalId ?? draft.proposal?.id ?? NEW_PROPOSAL,
+  );
   // The chosen proposal's operation on this rule that the person chose to edit instead
   const [replacing, setReplacing] = useState<ProposedOperation | null>(null);
   const [title, setTitle] = useState(`Fix mapping ${mapping.identifier}`);
@@ -208,13 +221,16 @@ function ProposeForm({
   const { data: choices } = useMappingChoices(mapping.id, draft.op === "update");
   // People's own open proposals; a client's (DR, House) or a pipeline's are
   // theirs to change, not this page's.
-  const { data: open } = useChangeProposals({
-    taxonomy_id: taxonomyId,
-    status: "open",
-    source: "user",
-    fields: "summary",
-    limit: OPEN_PROPOSALS_LIMIT,
-  });
+  const { data: open } = useChangeProposals(
+    {
+      taxonomy_id: taxonomyId,
+      status: "open",
+      source: "user",
+      fields: "summary",
+      limit: OPEN_PROPOSALS_LIMIT,
+    },
+    { enabled: !target },
+  );
   const { data: picked } = useChangeProposal(chosen === NEW_PROPOSAL ? "" : chosen);
   const existing =
     chosen === NEW_PROPOSAL ? undefined : existingRuleChange(picked, mapping, draft.rule);
@@ -280,9 +296,15 @@ function ProposeForm({
     create.reset();
     if (blocked) return;
     const operation = draftOperation(mapping, draft, cleaned, rationale);
+    // Review's fix goes back to the review, which shows it; elsewhere the drawer says what it did
     const finish = (replaced: boolean) => (proposal: ChangeProposal) =>
-      setDone({ proposal, replaced });
-    if (chosen === NEW_PROPOSAL) {
+      target ? onClose() : setDone({ proposal, replaced });
+    if (target && !replacing) {
+      amend.mutate(
+        { id: target.proposalId, operations: [{ ...operation, seq: target.seq }] },
+        { onSuccess: finish(false) },
+      );
+    } else if (chosen === NEW_PROPOSAL) {
       create.mutate(
         {
           taxonomy_id: taxonomyId,
@@ -363,29 +385,35 @@ function ProposeForm({
           data-testid="propose-mapping-change-rationale"
         />
       </Field>
-      <Field
-        label="Proposal"
-        hint={`on ${mapping.source_taxonomy.title ?? "the source taxonomy"}`}
-        htmlFor="propose-mapping-change-proposal"
-      >
-        <Select
-          id="propose-mapping-change-proposal"
-          value={chosen}
-          onChange={choose}
-          data-testid="propose-mapping-change-proposal"
+      {target ? (
+        <p className="propose-mapping-change__target" data-testid="propose-mapping-change-target">
+          Adds to this proposal as operation #{target.seq}, ahead of the change it unblocks.
+        </p>
+      ) : (
+        <Field
+          label="Proposal"
+          hint={`on ${mapping.source_taxonomy.title ?? "the source taxonomy"}`}
+          htmlFor="propose-mapping-change-proposal"
         >
-          <Select.Item value={NEW_PROPOSAL}>Start a new proposal</Select.Item>
-          {draft.proposal && !open?.items.some((p) => p.id === draft.proposal?.id) && (
-            <Select.Item value={draft.proposal.id}>Add to: {draft.proposal.title}</Select.Item>
-          )}
-          {(open?.items ?? []).map((proposal) => (
-            <Select.Item key={proposal.id} value={proposal.id}>
-              Add to: {proposal.title}
-            </Select.Item>
-          ))}
-        </Select>
-      </Field>
-      {chosen === NEW_PROPOSAL && (
+          <Select
+            id="propose-mapping-change-proposal"
+            value={chosen}
+            onChange={choose}
+            data-testid="propose-mapping-change-proposal"
+          >
+            <Select.Item value={NEW_PROPOSAL}>Start a new proposal</Select.Item>
+            {draft.proposal && !open?.items.some((p) => p.id === draft.proposal?.id) && (
+              <Select.Item value={draft.proposal.id}>Add to: {draft.proposal.title}</Select.Item>
+            )}
+            {(open?.items ?? []).map((proposal) => (
+              <Select.Item key={proposal.id} value={proposal.id}>
+                Add to: {proposal.title}
+              </Select.Item>
+            ))}
+          </Select>
+        </Field>
+      )}
+      {!target && chosen === NEW_PROPOSAL && (
         <Field label="Title" htmlFor="propose-mapping-change-title" required>
           <TextInput
             id="propose-mapping-change-title"
@@ -425,14 +453,16 @@ function ProposeForm({
                   Edit that change instead
                 </Button>
               )}
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => choose(NEW_PROPOSAL)}
-                data-testid="propose-mapping-change-pick-another"
-              >
-                Start a new proposal instead
-              </Button>
+              {!target && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => choose(NEW_PROPOSAL)}
+                  data-testid="propose-mapping-change-pick-another"
+                >
+                  Start a new proposal instead
+                </Button>
+              )}
             </div>
           </div>
         </FormCallout>
@@ -479,6 +509,7 @@ function ProposeForm({
 export function ProposeMappingChangeDrawer({
   mapping,
   draft,
+  target,
   onClose,
 }: ProposeMappingChangeDrawerProps) {
   const what = draft?.rule
@@ -502,6 +533,7 @@ export function ProposeMappingChangeDrawer({
           key={`${draft.rule?.id ?? "settings"}-${draft.op}-${draft.proposal?.id ?? ""}-${JSON.stringify(draft.value ?? null)}`}
           mapping={mapping}
           draft={draft}
+          target={target}
           onClose={onClose}
         />
       )}

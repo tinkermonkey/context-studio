@@ -520,6 +520,7 @@ export function useInspectorModel(
       endOf,
       endCandidates,
       taxonomyId,
+      proposalId: proposal?.status === "open" ? proposal.id : undefined,
       datasetId: proposal?.dataset_id,
       nearChoice: nearChoiceOf(operation),
       onNearChoice: (choice) => setNearChoices((all) => ({ ...all, [operation.id]: choice })),
