@@ -16,6 +16,7 @@ so what it adds is not there yet.
 from __future__ import annotations
 
 import json
+import threading
 from typing import Any, Callable, Mapping, Optional, Sequence
 
 from domain.chat.ports import ChatTool
@@ -68,30 +69,38 @@ class TaxonomyScope:
         self._class_ids: set[str] = set()
         self._identifiers: dict[str, str] = {}
         self._individuals: dict[str, bool] = {}
+        self._lock = threading.Lock()
 
     def _load(self) -> None:
-        if self._scheme_ids is not None:
-            return
-        schemes = self._ontology.list_concept_schemes(taxonomy_id=self.taxonomy_id, limit=None)
-        self._scheme_ids = {str(s.id) for s in schemes}
-        classes = [
-            c
-            for s in schemes
-            for c in self._ontology.list_classes(concept_scheme_id=s.id, limit=None)
-        ]
-        self._class_ids = {str(c.id) for c in classes}
-        properties = [
-            p for p in self._ontology.list_property_definitions(limit=None) if self.contains(p)
-        ]
-        # Briefings name entities by identifier; a lookup may too
-        named: list[ConceptScheme | Class | PropertyDefinition] = [
-            *properties,
-            *schemes,
-            *classes,
-        ]
-        for entity in named:
-            if entity.identifier:
-                self._identifiers[entity.identifier] = str(entity.id)
+        # Advocates of one run share the scope and look things up on worker
+        # threads: one reads it, and the others wait for the whole of it
+        with self._lock:
+            if self._scheme_ids is not None:
+                return
+            schemes = self._ontology.list_concept_schemes(taxonomy_id=self.taxonomy_id, limit=None)
+            classes = [
+                c
+                for s in schemes
+                for c in self._ontology.list_classes(concept_scheme_id=s.id, limit=None)
+            ]
+            self._class_ids = {str(c.id) for c in classes}
+            properties = [
+                p
+                for p in self._ontology.list_property_definitions(limit=None)
+                if self._joins_taxonomy(p)
+            ]
+            # Briefings name entities by identifier; a lookup may too
+            named: list[ConceptScheme | Class | PropertyDefinition] = [
+                *properties,
+                *schemes,
+                *classes,
+            ]
+            self._identifiers = {str(e.identifier): str(e.id) for e in named if e.identifier}
+            self._scheme_ids = {str(s.id) for s in schemes}
+
+    def _joins_taxonomy(self, definition: PropertyDefinition) -> bool:
+        joined = [c for c in (definition.domain_class_id, definition.range_class_id) if c]
+        return not joined or any(str(c) in self._class_ids for c in joined)
 
     def by_identifier(self, identifier: str) -> Optional[str]:
         """The id of the taxonomy's scheme, class or relationship type with this identifier."""
@@ -110,8 +119,7 @@ class TaxonomyScope:
         if isinstance(entity, Individual):
             return any(str(c) in self._class_ids for c in entity.class_ids)
         if isinstance(entity, PropertyDefinition):
-            joined = [c for c in (entity.domain_class_id, entity.range_class_id) if c]
-            return not joined or any(str(c) in self._class_ids for c in joined)
+            return self._joins_taxonomy(entity)
         return False
 
     def contains_id(self, entity_id: str) -> bool:
@@ -228,6 +236,7 @@ class TaxonomyScopedTool(ToolBase):
         """The outcome without list items that name an entity outside the taxonomy."""
         payload = json.loads(outcome.content)
         left_out = 0
+        cut = False
 
         def keep(item: Any) -> bool:
             return all(self._scope.contains_ref(i, k) for i, k in _refs_in(item))
@@ -238,6 +247,7 @@ class TaxonomyScopedTool(ToolBase):
                 left_out += len(value) - len(kept)
                 if self._inner_limit is not None and len(kept) > limit:
                     kept = kept[:limit]
+                    cut = True
                 payload[key] = kept
         if not left_out and self._inner_limit is None:
             return outcome
@@ -247,6 +257,8 @@ class TaxonomyScopedTool(ToolBase):
         summary = outcome.summary
         if left_out:
             summary = f"{summary} ({left_out} outside the taxonomy left out)"
+        if cut:
+            summary = f"{summary}, first {limit} shown"
         return ToolOutcome(
             content=dumps(payload),
             summary=summary,

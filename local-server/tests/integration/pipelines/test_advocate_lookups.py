@@ -299,3 +299,19 @@ def test_the_app_wires_the_chat_model_and_the_lookups_into_a_run(world):
 
     assert orchestrator._chat_model is app_state.chat_model
     assert orchestrator._lookups(world.taxonomy.id)
+
+
+def test_a_search_cut_to_its_limit_says_so(world):
+    outcome, payload = call(world.tools()["search_entities"], query="a", limit=1)
+    assert len(payload["results"]) == 1
+    assert outcome.summary.endswith("first 1 shown")
+
+
+def test_concurrent_lookups_all_see_the_whole_taxonomy(world):
+    async def lookups():
+        tools = world.tools()
+        return await asyncio.gather(
+            *(tools["get_entity"].execute({"id": world.team.id}) for _ in range(8))
+        )
+
+    assert not any(o.is_error for o in asyncio.run(lookups()))
