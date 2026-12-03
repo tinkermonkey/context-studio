@@ -1072,6 +1072,9 @@ class GetProposalTool(_ProposalTool):
         " resolution (what happened to a delete's relationships) and reason. Empty"
         " values are left out. A large proposal leaves out base and evidence, keeps"
         " fields, and pages its operations: pass the offset its truncated note gives."
+        " When advocates gave opinions, an operation has panel, one line on each"
+        " advocate's latest opinion (e.g. 2 support, 1 concern (1 stale)), and the"
+        " proposal has panel for opinions on it as a whole; get_opinions has them in full."
     )
     input_schema = {
         "type": "object",
@@ -1086,10 +1089,31 @@ class GetProposalTool(_ProposalTool):
         "required": ["id"],
     }
 
+    def __init__(
+        self,
+        service: ProposalService,
+        source: ProposalSource,
+        panel: Optional[Callable[[str], dict[Optional[int], str]]] = None,
+    ) -> None:
+        """
+        Args:
+            panel: Proposal id -> the advocates' panel line per seq (None for
+                the whole proposal); without it there are none
+        """
+        super().__init__(service, source)
+        self._panel = panel
+
     def run(self, args: dict[str, Any]) -> ToolOutcome:
         proposal = self._service.get(required_str(args, "id"))
         offset = int_arg(args, "offset", 0, 0, len(proposal.operations))
         view = _view(self._service, proposal)
+        if self._panel is not None:
+            panel = self._panel(proposal.id)
+            if None in panel:
+                view["panel"] = panel[None]
+            for operation in view["operations"]:
+                if operation["seq"] in panel:
+                    operation["panel"] = panel[operation["seq"]]
         payload: dict[str, Any] = {
             **_proposal_summary(proposal),
             **{k: v for k, v in view.items() if k != "operations"},
@@ -1470,16 +1494,22 @@ def _source(value: Optional[str]) -> Optional[ProposalSource]:
         raise ToolArgumentError(f"'source' must be one of {choices}") from None
 
 
-def build_proposal_tools(service: ProposalService, source: ProposalSource) -> list[ToolBase]:
+def build_proposal_tools(
+    service: ProposalService,
+    source: ProposalSource,
+    panel: Optional[Callable[[str], dict[Optional[int], str]]] = None,
+) -> list[ToolBase]:
     """
     The proposal tools, in the order offered to the model: propose, then follow.
 
     Args:
         service: Makes and reads proposals
         source: Recorded on every proposal these tools make (chat or MCP)
+        panel: The advocates' panel line per operation, for get_proposal
+            (adapters.chat.advocate_tools.PanelSummary)
     """
     return [
         ProposeChangesTool(service, source),
-        GetProposalTool(service, source),
+        GetProposalTool(service, source, panel),
         ListProposalsTool(service, source),
     ]

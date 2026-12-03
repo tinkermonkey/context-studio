@@ -28,6 +28,11 @@ from sqlalchemy.exc import OperationalError
 from adapters.chat.claim_tools import build_claim_tools
 from adapters.chat.context import ConfigChatSettings, OntologyWorkspaceContext
 from adapters.chat.interchange_tools import build_interchange_tools
+from adapters.chat.advocate_tools import (
+    AskAdvocatesTool,
+    PanelSummary,
+    build_advocate_read_tools,
+)
 from adapters.chat.mapping_tools import build_mapping_tools
 from adapters.chat.proposal_tools import (
     AmendProposalTool,
@@ -950,9 +955,14 @@ async def lifespan(app: FastAPI):
 
         def run_tools_for(requested_via: RequestedVia) -> Sequence[ToolBase]:
             """The run tools for one caller; its runs record where they came from."""
-            return build_run_tools(
-                app.state.run_executor, pipeline_run_repo, ontology_service, requested_via
-            )
+            return [
+                *build_run_tools(
+                    app.state.run_executor, pipeline_run_repo, ontology_service, requested_via
+                ),
+                AskAdvocatesTool(
+                    app.state.run_executor, proposal_service, advocate_service, requested_via
+                ),
+            ]
 
         # Read-only tools over the ontology and graph services, and the proposal
         # tools (propose changes; a person reviews them), shared by the chat
@@ -964,12 +974,17 @@ async def lifespan(app: FastAPI):
             schema_index=schema_vector_index,
             individual_index=individual_vector_index,
             sources_of=proposal_service.sources_of,
-        ) + build_mapping_tools(mapping_service)
+        ) + [
+            *build_mapping_tools(mapping_service),
+            *build_advocate_read_tools(advocate_service, opinion_service, proposal_service),
+        ]
+        # get_proposal's one line per operation on what the advocates think
+        panel_summary = PanelSummary(opinion_service)
         app.state.chat_service = ChatService(
             model=llm_router,
             tools=[
                 *read_tools,
-                *build_proposal_tools(proposal_service, ProposalSource.CHAT),
+                *build_proposal_tools(proposal_service, ProposalSource.CHAT, panel_summary),
                 *run_tools_for(RequestedVia.CHAT),
             ],
             repository=SqliteConversationRepository(operations_session_factory),
@@ -997,7 +1012,7 @@ async def lifespan(app: FastAPI):
                     ),
                     sssom=SssomExporter(ontology_repo, mapping_repo),
                     write_tools=[
-                        *build_proposal_tools(proposal_service, ProposalSource.MCP),
+                        *build_proposal_tools(proposal_service, ProposalSource.MCP, panel_summary),
                         MarkProposalLandedTool(proposal_service, ProposalSource.MCP),
                         AmendProposalTool(proposal_service, ProposalSource.MCP),
                         WithdrawProposalTool(proposal_service, ProposalSource.MCP),
