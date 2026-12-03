@@ -18,9 +18,9 @@ REST APIs, operations, endpoints, and API integrations.
 | ------------------------- | ----- |
 | Elements                  | 509   |
 | Intra-Layer Relationships | 391   |
-| Inter-Layer Relationships | 625   |
+| Inter-Layer Relationships | 627   |
 | Inbound Relationships     | 240   |
-| Outbound Relationships    | 385   |
+| Outbound Relationships    | 387   |
 
 **Cross-Layer References**:
 
@@ -821,6 +821,8 @@ flowchart TB
 | `api.operation.exposes.product.feature`                   | `api.operation.get-taxonomy-scheme-counts`                                           | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-taxonomy-scheme-counts`                                           | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.import-bundle`                                                        | `application.applicationservice.bundle-import-service`                                  | `application` | `references` | many-to-many | medium   |
+| `api.operation.satisfies.motivation.requirement`          | `api.operation.import-bundle`                                                        | `motivation.requirement.bundle-import-records-its-source-revision`                      | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `api.operation.satisfies.motivation.requirement`          | `api.operation.import-bundle`                                                        | `motivation.requirement.bundle-renames-re-import-as-updates`                            | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.import-bundle`                                                        | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`               | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.import-ontology`                                                      | `product.feature.owl-skos-and-graph-ml-import-and-export`                               | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.import-ontology`                                                      | `application.applicationservice.import-run-service`                                     | `application` | `references` | many-to-many | medium   |
@@ -4384,6 +4386,8 @@ Plan a Context Studio bundle, its mappings included, and propose it.
 | Type        | Related Element                                                           | Predicate    | Direction |
 | ----------- | ------------------------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `application.applicationservice.bundle-import-service`                    | `references` | outbound  |
+| inter-layer | `motivation.requirement.bundle-import-records-its-source-revision`        | `satisfies`  | outbound  |
+| inter-layer | `motivation.requirement.bundle-renames-re-import-as-updates`              | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics` | `satisfies`  | outbound  |
 | intra-layer | `api.requestbody.bundle-document`                                         | `composes`   | outbound  |
 | intra-layer | `api.responses.import-bundle-responses`                                   | `composes`   | outbound  |
@@ -6302,7 +6306,7 @@ Request body containing text for NLP analysis including entity recognition and r
 
 **Type**: `requestbody`
 
-A context-studio-bundle JSON document (v3; v0 to v2 still import), taken as a free-form object.
+A context-studio-bundle JSON document (v3, whose entries may list previous_identifiers and whose top level may name its source revision; v0 to v2 still import), taken as a free-form object.
 
 #### Attributes
 
@@ -11404,4 +11408,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-03T20:52:38.490Z | Model Version: 0.1.0
+Generated: 2026-12-03T21:11:12.527Z | Model Version: 0.1.0

@@ -13,8 +13,8 @@ description: |-
 
   **Done when:** a v3 bundle round-trips through export and import, a renamed class re-imports as an update that keeps its individuals, and the import proposal records the bundle's revision; v0 to v2 bundles still import.
 created: 2026-12-03T18:41:56.818Z
-modified: 2026-12-03T18:42:42.356Z
-status: staged
+modified: 2026-12-03T21:11:12.520Z
+status: committed
 baseSnapshot: v2:sha256:237673000c4d836d8c9ec5c4d5b85ecdff23db9700162e58126c08edf5bc17fd
 origin:
   kind: plan
