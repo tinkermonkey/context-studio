@@ -665,43 +665,8 @@ def _fetch_and_validate_run(
 
 
 def _to_response(run: PipelineRun, include_source_text: bool = True) -> PipelineRunResponse:
-    """
-    Convert a domain PipelineRun to a response schema.
-
-    Args:
-        run: Domain PipelineRun entity
-        include_source_text: Whether to return the run's input text (left out
-            of list responses to keep pages small)
-
-    Returns:
-        PipelineRunResponse for JSON serialization
-    """
-    return PipelineRunResponse.model_validate(
-        {
-            "id": run.id,
-            "batch_run_id": run.batch_run_id,
-            "pipeline_type": run.pipeline_type.value,
-            "implementation_id": run.implementation_id,
-            "configuration_ref": run.configuration_ref,
-            "configuration_slug": run.configuration_slug,
-            "configuration_version": run.configuration_version,
-            "input_summary": run.input_summary,
-            "output_summary": run.output_summary,
-            "llm_metadata": run.llm_metadata,
-            "status": run.status.value,
-            "created_at": run.created_at,
-            "updated_at": None,
-            "started_at": run.started_at,
-            "failure_reason": run.failure_reason,
-            "source_text": run.source_text if include_source_text else None,
-            "items_done": run.items_done,
-            "items_total": run.items_total,
-            "stage": run.stage,
-            "stage_done": run.stage_done,
-            "stage_total": run.stage_total,
-            "proposal_id": run.proposal_id,
-        }
-    )
+    """A run as the API returns it (see PipelineRunResponse.from_domain)."""
+    return PipelineRunResponse.from_domain(run, include_source_text)
 
 
 # ==================== Pipeline Type Enumeration ====================
