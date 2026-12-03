@@ -23,7 +23,7 @@ interface IntentPanelProps {
  * in a new tab, and relative ones (`docs/ONTOLOGY.md`) mean nothing here, so they
  * render as plain text.
  */
-const markdownComponents: Components = {
+export const markdownComponents: Components = {
   a: ({ href, children }) =>
     href && /^(https?:|mailto:)/i.test(href) ? (
       <a href={href} target="_blank" rel="noreferrer noopener">

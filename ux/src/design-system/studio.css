@@ -2259,3 +2259,26 @@ body.dark-canvas .hierarchy-row--has-individuals .hierarchy-row__meta {
   font-size: 13px;
   color: rgb(var(--canvas-fg-2));
 }
+
+/* The advocates picker while the advocates load. */
+.taxonomy-panel__skeleton {
+  height: 32px;
+}
+
+/* A wrapping row of chips: an advocate's panels, a taxonomy's panel. */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* An advocate's name in the Advocates table, with a "retired" chip after it. */
+.advocate-name-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.advocate-name-cell__name {
+  font-weight: 500;
+}

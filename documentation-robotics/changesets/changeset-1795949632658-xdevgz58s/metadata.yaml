@@ -11,17 +11,17 @@ description: |-
 
   **Done when** a person or an MCP agent can ask a taxonomy's panel about a proposal and read every advocate's opinion per operation, in the review surface and over MCP, with stale opinions marked.
 created: 2026-11-29T10:53:52.708Z
-modified: 2026-12-03T23:05:00.000Z
+modified: 2026-12-03T23:30:00.000Z
 status: staged
 baseSnapshot: v2:sha256:7e7fd95259ba93563a1e6dfd6e019205bfe06994e17e3a1adad56a39f041637d
 origin:
   kind: cli
 purpose: plan
 stats:
-  additions: 108
+  additions: 141
   modifications: 4
   deletions: 0
-lastSequence: 138
+lastSequence: 174
 unstaged:
   - sequence: 17
     removedAt: 22
@@ -545,3 +545,45 @@ unstaged:
           version: 1
       timestamp: 2026-11-29T10:54:52.617Z
     rewritten: true
+  - sequence: 21
+    removedAt: 173
+    change:
+      type: add
+      elementId: testing.testcoveragetarget.advocates
+      layerName: testing
+      after:
+        id: 6cb0a5f2-6349-4de7-9c31-03389de1b833
+        path: testing.testcoveragetarget.advocates
+        spec_node_id: testing.testcoveragetarget
+        type: testcoveragetarget
+        layer_id: testing
+        name: Advocates
+        description: Domain unit tests with fake ports (staleness, digest, panel), the pipeline over a recorded LLM cassette, repository and route tests, MCP tool tests, UI component tests for the review surface.
+        attributes:
+          targetType: application-component
+        metadata:
+          created_at: 2026-11-29T10:54:56.463Z
+          updated_at: 2026-11-29T10:54:56.463Z
+          version: 1
+        source_reference:
+          provenance: manual
+          locations:
+            - file: local-server/tests/unit/domain/advocacy/test_advocate_service.py
+            - file: local-server/tests/integration/test_advocate_repository.py
+            - file: local-server/tests/unit/domain/advocacy/test_opinion_service.py
+            - file: local-server/tests/integration/test_advocate_opinions.py
+      timestamp: 2026-11-29T10:54:56.500Z
+    rewritten: true
+  - sequence: 172
+    removedAt: 174
+    change:
+      type: relationship-add
+      elementId: ux.view.retire-advocate-dialog::binds-to::ux.dataconfig.use-retire-advocate
+      layerName: ux
+      after:
+        source: ux.view.retire-advocate-dialog
+        target: ux.dataconfig.use-retire-advocate
+        predicate: binds-to
+        layer: ux
+        category: structural
+      timestamp: 2026-12-03T22:51:20.266Z

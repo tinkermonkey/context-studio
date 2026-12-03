@@ -8,6 +8,7 @@ export const ROUTE_LABELS: Record<string, string[]> = {
   "/app": ["Dashboard"],
   "/app/proposals": ["Proposals"],
   "/app/claims": ["Claims"],
+  "/app/advocates": ["Advocates"],
   "/app/schema/taxonomies": ["Schema", "Taxonomies"],
   "/app/schema/schemes": ["Schema", "Concept Schemes"],
   "/app/schema/classes": ["Schema", "Classes"],
@@ -31,6 +32,7 @@ export const ROUTE_LABELS: Record<string, string[]> = {
 export const ROUTE_TO_SIDEBAR_ID: Array<{ prefix: string; id: string }> = [
   { prefix: "/app/proposals", id: "proposals" },
   { prefix: "/app/claims", id: "claims" },
+  { prefix: "/app/advocates", id: "advocates" },
   { prefix: "/app/schema/taxonomies", id: "schema-taxonomies" },
   { prefix: "/app/schema/schemes", id: "schema-schemes" },
   { prefix: "/app/schema/classes", id: "schema-classes" },
@@ -65,6 +67,12 @@ export const NAV_ACTIONS = [
     label: "Claims",
     description: "Triage notes' claims and record verdicts",
     to: "/app/claims",
+  },
+  {
+    id: "nav-advocates",
+    label: "Advocates",
+    description: "Define advocates and the panels that review proposals",
+    to: "/app/advocates",
   },
   {
     id: "nav-taxonomies",
@@ -157,6 +165,7 @@ export const SIDEBAR_PATH_MAP: Record<string, string> = {
   dashboard: "/app",
   proposals: "/app/proposals",
   claims: "/app/claims",
+  advocates: "/app/advocates",
   schema: "/app/schema/taxonomies",
   "schema-taxonomies": "/app/schema/taxonomies",
   "schema-schemes": "/app/schema/schemes",
