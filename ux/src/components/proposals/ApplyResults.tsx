@@ -10,14 +10,26 @@ import {
 } from "@tinkermonkey/heimdall-ui";
 import type { ChangeProposal } from "@/api/services/proposals";
 import { OperationDiff } from "./OperationDiff";
-import { outcomeRows, type OutcomeRow } from "./decisionModel";
+import {
+  mappingFailureOf,
+  outcomeRows,
+  type MappingFailure,
+  type OutcomeRow,
+} from "./decisionModel";
+import { MappingApplyFailure } from "./review/MappingApplyFailure";
 import { OPERATION_STATUS_VARIANT, OP_VARIANT, tallyOperations } from "./proposalModel";
 import type { OperationContext } from "./useOperationContext";
 import type { ProposalActions } from "./useProposalActions";
 import "./proposals.css";
 
 /** One table row; the extra keys give each column its own key. */
-type Row = OutcomeRow & { id: string; seq: number; op: string; outcome: string };
+type Row = OutcomeRow & {
+  id: string;
+  seq: number;
+  op: string;
+  outcome: string;
+  mappingFailure?: MappingFailure;
+};
 
 function seqList(rows: Row[]): string {
   const seqs = rows.map((r) => r.operation.seq);
@@ -36,7 +48,8 @@ interface ApplyResultsProps {
  * The outcome of the last apply: a warning when some failed (applies aren't
  * atomic), the proposal's tally, and each sent operation's outcome, with the
  * relationships a resolved delete moved or deleted. A failed one can be
- * applied again or rejected from here.
+ * applied again or rejected from here; one mapping rules refused names the
+ * rules with their fixes, and offers Retry once they are fixed (#1869).
  */
 export function ApplyResults({ proposal, operationIds, context, actions }: ApplyResultsProps) {
   const rows: Row[] = outcomeRows(proposal, operationIds).map((r) => ({
@@ -45,10 +58,12 @@ export function ApplyResults({ proposal, operationIds, context, actions }: Apply
     seq: r.operation.seq,
     op: r.operation.op,
     outcome: r.operation.status,
+    mappingFailure: mappingFailureOf(r.operation, proposal.operations),
   }));
   const failed = rows.filter((r) => r.operation.status === "failed");
   const applied = rows.filter((r) => r.operation.status === "applied").length;
   const tally = tallyOperations(proposal.operations);
+  const openId = proposal.status === "open" ? proposal.id : undefined;
   const resolved = rows.some((r) => r.resolved);
   const revertNote = resolved
     ? "Revert undoes everything this proposal applied, and puts the relationships it moved or deleted back on their type."
@@ -96,7 +111,19 @@ export function ApplyResults({ proposal, operationIds, context, actions }: Apply
       width: "34%",
       render: (_, row) => (
         <div className="apply-result" data-testid={`apply-result-${row.id}`}>
-          <span className="apply-result__text">{row.result}</span>
+          {row.mappingFailure ? (
+            <MappingApplyFailure
+              operation={row.operation}
+              failure={row.mappingFailure}
+              operations={proposal.operations}
+              taxonomyId={proposal.taxonomy_id}
+              proposalId={openId}
+              busy={actions.busy}
+              onApply={(ids) => void actions.accept(ids, { merge: true })}
+            />
+          ) : (
+            <span className="apply-result__text">{row.result}</span>
+          )}
           {row.resolved && (row.operation.resolution?.edges?.length ?? 0) > 0 && (
             <ul
               className="apply-result__edges"
@@ -117,23 +144,25 @@ export function ApplyResults({ proposal, operationIds, context, actions }: Apply
           {row.operation.status === "failed" && (
             <span className="op-decision__actions">
               {/* A failed edit retries with the edit; the server kept no record of it. */}
-              {(!actions.editFailed(row.operation) || actions.lastEditOf(row.id)) && (
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  disabled={actions.busy}
-                  onClick={() => actions.retry(row.id)}
-                  data-testid={`apply-retry-${row.id}`}
-                >
-                  {actions.lastEditOf(row.id)
-                    ? "Retry edit"
-                    : actions.lastResolutionOf(row.id)
-                      ? "Retry resolution"
-                      : row.operation.stale
-                        ? "Apply anyway"
-                        : "Retry"}
-                </Button>
-              )}
+              {/* A mapping failure retries from its own state, once its rules are fixed. */}
+              {!row.mappingFailure &&
+                (!actions.editFailed(row.operation) || actions.lastEditOf(row.id)) && (
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    disabled={actions.busy}
+                    onClick={() => actions.retry(row.id)}
+                    data-testid={`apply-retry-${row.id}`}
+                  >
+                    {actions.lastEditOf(row.id)
+                      ? "Retry edit"
+                      : actions.lastResolutionOf(row.id)
+                        ? "Retry resolution"
+                        : row.operation.stale
+                          ? "Apply anyway"
+                          : "Retry"}
+                  </Button>
+                )}
               {actions.editFailed(row.operation) && (
                 <Button
                   variant="ghost"

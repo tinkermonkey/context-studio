@@ -848,6 +848,26 @@ describe("the review page", () => {
     expect(screen.queryByTestId("review-blocked-fix-0-remove")).not.toBeInTheDocument();
   });
 
+  it("shows a failed apply mapping rules refused as cleared once nothing names it, with Retry", async () => {
+    // #1869: the failure is read again on every read; here the rule was fixed elsewhere
+    Object.assign(proposal.operations.find((o) => o.id === "op-edit")!, {
+      status: "failed",
+      reason: "mapping_in_use: class Feature is named by 1 mapping rule(s): ...",
+      mapping_in_use: null,
+    });
+    const user = await renderPage();
+    await user.click(screen.getByTestId("review-row-op-edit"));
+    const failure = await screen.findByTestId("mapping-apply-failure");
+    expect(within(screen.getByTestId("review-failed")).getByTestId("mapping-apply-failure")).toBe(
+      failure,
+    );
+    expect(failure).toHaveTextContent("Nothing names it any more");
+    expect(screen.queryByTestId("review-mapping-in-use-callout")).not.toBeInTheDocument();
+    await user.click(screen.getByTestId("mapping-apply-failure-retry"));
+    await waitFor(() => expect(applies).toHaveLength(1));
+    expect(applies[0].operation_ids).toEqual(["op-edit"]);
+  });
+
   it("skips relationships that would fail at apply when accepting in bulk, and says how many", async () => {
     proposal.operations.find((o) => o.id === "op-edit")!.status = "rejected";
     const user = await renderPage();

@@ -255,6 +255,50 @@ describe("deciding one operation in the inspector", () => {
   });
 });
 
+describe("a failed apply mapping rules refused (#1869)", () => {
+  it("names the rule in the apply results, links its owning taxonomy, and holds Retry", async () => {
+    const user = userEvent.setup();
+    Object.assign(proposal.operations.find((o) => o.id === "op-rename")!, {
+      mapping_in_use: {
+        uses: [
+          {
+            mapping_id: "map-1",
+            mapping_identifier: "c4",
+            mapping_title: "C4 as DR",
+            owner_taxonomy_id: "tax-c4",
+            owner_taxonomy_title: "C4",
+            rule_id: "rule-1",
+            rule_kind: "element",
+            rule_position: 0,
+            role: "source_class",
+            side: "target",
+            entity_kind: "property",
+            entity_id: "prop-1",
+          },
+        ],
+        order: [],
+      },
+    });
+    failures = { "op-rename": "mapping_in_use: property serves is named by 1 mapping rule(s)" };
+    renderPage("op-rename");
+
+    await user.click(
+      within(await screen.findByTestId("operation-decision")).getByTestId("operation-accept"),
+    );
+    const result = await screen.findByTestId("apply-result-op-rename");
+    const failure = await within(result).findByTestId("mapping-apply-failure");
+    expect(failure).toHaveAttribute("data-state", "blocked");
+    expect(within(result).getByTestId("review-blocked-fix-0-owner-taxonomy")).toHaveAttribute(
+      "href",
+      "/app/schema/taxonomies/tax-c4",
+    );
+    // Retry waits for the rule to be fixed: nothing would let it through yet
+    expect(screen.queryByTestId("apply-retry-op-rename")).not.toBeInTheDocument();
+    expect(within(result).queryByTestId("mapping-apply-failure-retry")).not.toBeInTheDocument();
+    expect(screen.getByTestId("apply-reject-op-rename")).toBeInTheDocument();
+  });
+});
+
 describe("a failed edit", () => {
   const replacement = {
     canonical_predicate: "uses",

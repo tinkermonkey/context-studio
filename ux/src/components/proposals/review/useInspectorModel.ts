@@ -535,6 +535,8 @@ export function useInspectorModel(
       onPickClass: (classId) => void decide(operation, { kind: "class", classId }),
       onReject: (reasonCode, note) => void decide(operation, { kind: "reject", reasonCode, note }),
       onAcceptEdited: (edit) => void decide(operation, { kind: "edit", edit }),
+      // #1869: a mapping failure retries with the operations that fix its rules
+      onApply: deciding ? (ids) => void actions.accept(ids, { merge: true }) : undefined,
       onRejectRelationships: () => void rejectRelationshipsOf(operation),
       onSplit: splits ? (parts, carry) => split(operation, parts, carry) : undefined,
       gold: gold

@@ -10,6 +10,7 @@ import {
   type MappingChangeDraft,
   type MappingChangeTarget,
 } from "@/components/mappings/editor/ProposeMappingChangeDrawer";
+import { EntityLink } from "@/components/entity/EntityLink";
 import { mappingUseText } from "../decisionModel";
 
 const BASIS_TEXT: Record<string, string> = {
@@ -114,8 +115,23 @@ function UseFixes({
   } else if (!own) {
     body = (
       <span className="review-muted" data-testid={`${testId}-elsewhere`}>
-        This rule belongs to {use.owner_taxonomy_title ?? "another taxonomy"}: fixing it needs a
-        proposal there, which lands first. This proposal can&apos;t change it.
+        This rule belongs to{" "}
+        <EntityLink
+          kind="taxonomy"
+          id={use.owner_taxonomy_id}
+          data-testid={`${testId}-owner-taxonomy`}
+        >
+          {use.owner_taxonomy_title ?? "another taxonomy"}
+        </EntityLink>
+        : fixing it needs a proposal there, which lands first. This proposal can&apos;t change it.{" "}
+        <EntityLink
+          kind="mapping"
+          id={use.mapping_id}
+          search={{ rule: use.rule_id ?? "settings" }}
+          data-testid={`${testId}-mapping`}
+        >
+          {use.rule_id ? "Open the rule" : "Open the settings"}
+        </EntityLink>
       </span>
     );
   } else if (!proposalId) {
@@ -248,7 +264,8 @@ export interface BlockedChangeFixesProps {
  * match, Remove rule, and Edit rule (the rule editor, on this proposal). Each
  * adds its operation to this proposal at the seq the server gives, so the
  * review then shows the rule as fixed. None is picked for the reviewer. A rule
- * of another taxonomy is only described: its fix needs a proposal there.
+ * of another taxonomy names that taxonomy and links to it and to the rule
+ * (#1869): its fix needs a proposal there (starting one from here is #1866).
  */
 export function BlockedChangeFixes({
   operation,
