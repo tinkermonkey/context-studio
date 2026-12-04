@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-04T21:53:06.343Z
+# Last updated: 2026-12-04T22:14:44.335Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -20454,6 +20454,29 @@
   category: structural
 - source: product.milestone.agents-propose-spec-changes-without-workarounds
   target: motivation.requirement.new-classes-can-name-each-other-in-one-proposal
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: motivation.requirement.a-proposal-document-names-distinguish-from-classes-by-identifier
+  target: motivation.principle.agents-propose-and-people-decide
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: application.applicationfunction.proposal-document-import
+  target: motivation.requirement.a-proposal-document-names-distinguish-from-classes-by-identifier
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.proposal-document-export
+  target: motivation.requirement.a-proposal-document-names-distinguish-from-classes-by-identifier
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: product.milestone.agents-propose-spec-changes-without-workarounds
+  target: motivation.requirement.a-proposal-document-names-distinguish-from-classes-by-identifier
   predicate: satisfies
   layer: product
   targetLayer: motivation
