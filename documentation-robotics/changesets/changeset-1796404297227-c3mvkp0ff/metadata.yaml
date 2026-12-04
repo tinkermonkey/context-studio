@@ -1,0 +1,18 @@
+id: changeset-1796404297227-c3mvkp0ff
+name: extract-c157479..20b20fb
+description: "As-built record of #1944 (propose_changes: distinguish_from refs, standard_reference anchored edits, required attribute on a new class additive), verifying the propose-changes-without-workarounds plan."
+created: 2026-12-04T17:11:37.240Z
+modified: 2026-12-04T17:11:37.241Z
+status: staged
+baseSnapshot: v2:sha256:a909fea6bc87da34b8cc657341e8d60eeeb1adb1e724839f7e9334dfd598c64b
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796403952976-haxjmcp7u
+scope:
+  since: origin/main
+  codeCommit: 20b20fbd986ffc966351193bd1e97955d2048f34
+stats:
+  additions: 0
+  modifications: 0
+  deletions: 0

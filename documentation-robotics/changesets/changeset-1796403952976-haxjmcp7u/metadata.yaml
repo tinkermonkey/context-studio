@@ -1,0 +1,24 @@
+id: changeset-1796403952976-haxjmcp7u
+name: propose-changes-without-workarounds
+description: |-
+  Three propose_changes fixes agents hit filing DR spec proposals (#1944).
+
+  **In scope:**
+  - A class's `distinguish_from` may name a class an earlier create in the same proposal makes, by `"$ref"`, as `parent_class_id` does; it resolves when that class applies.
+  - `standard_reference` takes anchored edits like `description` and `vision` (`TEXT_EDIT_FIELDS`), and the tool description names the fields that take them.
+  - A required attribute on a class (or relationship type) the same proposal creates is scored additive, not breaking: no element of that class exists yet.
+  - `application.applicationservice.proposal-service`, `application.applicationfunction.anchored-text-edits`, `application.applicationcomponent.proposal-chat-tools`.
+
+  **Done when:** each works through the service and the MCP tool, with tests.
+created: 2026-12-04T17:05:53.019Z
+modified: 2026-12-04T17:06:08.291Z
+status: staged
+baseSnapshot: v2:sha256:a909fea6bc87da34b8cc657341e8d60eeeb1adb1e724839f7e9334dfd598c64b
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 7
+  modifications: 1
+  deletions: 0
+lastSequence: 7
