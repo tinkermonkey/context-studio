@@ -19,7 +19,7 @@ Individual extraction has four registered implementations (`local-server/domain/
 
 All implementations share what follows extraction: recognition of extracted individuals against existing ones (exact label, then a conservative vector match; when a preview or apply finds several existing individuals about equally close, a tie-break call asks the model the run's configuration names as `recognition_model`, Gemini 3 Flash in every configuration that ships), the chunk merge, and the source proposer. A run on a source with failed chunks produces a partial proposal that supersedes no other; a whole run supersedes only earlier open proposals of the same implementation (decision 3).
 
-A run on a source counts its progress in chunks (`items_done` of `items_total`). A `single_call` or `find_then_type` run counts a chunk as done only once its relationships are read, so it also reports the stage it is in and how far through it, as `stage`, `stage_done` and `stage_total` on the run: `single_call` is in `find_individuals` (sections of the text read, one for most documents), then `derive_relationships` (chunks read); `find_then_type` in `find_mentions` (chunks searched), `type_mention` (distinct mentions typed), then `derive_relationships`. The Extract page, the sources list and the MCP `get_run` tool show it. The two-pass shape reports chunks only.
+A run on a source counts its progress in chunks (`items_done` of `items_total`). A `single_call` or `find_then_type` run counts a chunk as done only once its relationships are read, so it also reports the stage it is in and how far through it, as `stage`, `stage_done` and `stage_total` on the run: `single_call` is in `find_individuals` (sections of the text read, one for most documents), then `derive_relationships` (chunks read); `find_then_type` in `find_mentions` (chunks searched), `type_mention` (distinct mentions typed), then `derive_relationships`. The Extract page, the sources list and the MCP `get_run` tool show it. A schema extraction run (the default pipeline) reports `candidate_identification` (chunks read), `definition_synthesis`, `placement`, `connection_proposal` and `disambiguation`, each as classes done of classes to do. The two-pass shape reports chunks only.
 
 Schema extraction has `default` (Gemini 3 Flash, configuration `schema-extraction-default`) and `open_v1`.
 
@@ -49,11 +49,9 @@ python scripts/benchmark_relationships.py report                 # the relations
 
 How much to trust it:
 
-- **The gold is mostly model-made.** It was drafted by Claude Fable 5.2 from the DR definitions, re-extracted blind by a second model pass and adjudicated by a model. It may favour approaches that, like the drafting, read whole documents with full definitions.
-  - **`edit_check` is the exception.** A person checked every element of its gold on 2026-11-18, using the Review page's gold mode.
-  - **`gitlab_architecture` and `wikimedia_enterprise` are not checked yet.**
-- **It is small:** three documents, 294 gold individuals, 51 of the 193 classes represented. The holdout document has been used in earlier prompt work.
-- **Noise threshold: 0.08 typed F1.** A smaller difference between two approaches is not a result. `find_then_type` typed F1 ranges 0.426-0.465 on dev and 0.393-0.481 on the holdout over three takes, and the independent review put the threshold for a real difference at about 0.08. This is the one place the threshold is stated; the [rules for recording an experiment](experiments/README.md#recording-an-experiment) refer to it.
+- **The gold was drafted by models and then checked by a person.** It was drafted by Claude Fable 5.2 from the DR definitions, re-extracted blind by a second model pass and adjudicated by a model; a person then checked every element on the Review page's gold mode (`edit_check` on 2026-11-18, `gitlab_architecture` and `wikimedia_enterprise` on 2026-12-04). The drafting may still favour approaches that, like it, read whole documents with full definitions, and the person confirmed the model's reading more often than they changed it (see below).
+- **It is small:** three documents, 293 gold individuals, 51 of the 193 classes represented. The holdout document has been used in earlier prompt work.
+- **Noise threshold: 0.08 typed F1.** A smaller difference between two approaches is not a result. `find_then_type` typed F1 ranges 0.395-0.446 on dev and 0.396-0.484 on the holdout over three takes, and the independent review put the threshold for a real difference at about 0.08. This is the one place the threshold is stated; the [rules for recording an experiment](experiments/README.md#recording-an-experiment) refer to it.
 
 To have a person check a gold file and write the verdicts back (`extraction_benchmark.py check`, review, `write-gold`, re-score), see "Checking the gold" in the [benchmark README](../../local-server/tests/integration/fixtures/pipelines/extraction_benchmark/README.md).
 
@@ -65,21 +63,22 @@ Three takes per arm, mean typed F1, from the [head-to-head](experiments/2026-11-
 
 | approach | typed F1 dev | typed F1 holdout | relationship recall dev / holdout | cost per document |
 |---|---|---|---|---|
-| `single_call`, Opus 5.5, then the relate step (the app's default; **one take**, [its page](experiments/2026-11-17-single-call-implementation.md)) | 0.576 | 0.625 | 0.321 / 0.161 | $0.7-1.5 |
-| `find_then_type`, Haiku 5.5 | 0.452 | 0.442 | 0.164 / 0.018 | $0.08-0.12 |
-| One Claude Opus 5.5 call per document, full catalog and definitions | 0.624 | 0.659 | 0.038 / 0.012 | $0.64-0.90 |
-| One Claude Sonnet 5.5 call | 0.371 | 0.445 | 0.008 / 0.006 | $0.21-0.27 |
-| One Claude Haiku 5.5 call | 0.450 | 0.439 | 0.011 / 0.018 | about $0.02 |
-| Two-pass `default`, Gemini 3 Flash (one take, [baseline](experiments/2026-11-13-two-pass-baseline-and-stronger-models.md)) | 0.114 | 0.156 | 0.018 / 0.000 | |
+| `single_call`, Opus 5.5, then the relate step (the app's default; **one take**, [its page](experiments/2026-11-17-single-call-implementation.md)) | 0.535 | 0.618 | 0.328 / 0.164 | $0.7-1.5 |
+| `find_then_type`, Haiku 5.5 | 0.427 | 0.444 | 0.167 / 0.018 | $0.08-0.12 |
+| One Claude Opus 5.5 call per document, full catalog and definitions | 0.581 | 0.659 | 0.039 / 0.012 | $0.64-0.90 |
+| One Claude Sonnet 5.5 call | 0.358 | 0.449 | 0.008 / 0.006 | $0.21-0.27 |
+| One Claude Haiku 5.5 call | 0.396 | 0.442 | 0.008 / 0.018 | about $0.02 |
+| Two-pass `default`, Gemini 3 Flash (one take, [baseline](experiments/2026-11-13-two-pass-baseline-and-stronger-models.md)) | 0.101 | 0.157 | 0.018 / 0.000 | |
 
-**`edit_check` against the human-checked gold.** The table above was scored against the model-made gold. Its `edit_check` share has not been recomputed for the head-to-head's three takes.
+All three documents' gold is now person-checked, so every number above is scored against it.
 
-**What the check changed:**
-- 7 of 76 individuals got another class: six risks went from `motivation.assessment` to `motivation.driver`, and one principle became `motivation.goal`.
-- 3 individuals were excluded, along with the 8 relationships that used them.
-- The gold now holds 73 individuals and 45 relationships.
+**What the checks changed:**
+- `edit_check` (2026-11-18): 7 of 76 individuals got another class (six risks from `motivation.assessment` to `motivation.driver`, one principle to `motivation.goal`), 3 were excluded with the 8 relationships that used them. It now holds 73 individuals and 45 relationships.
+- `gitlab_architecture` (2026-12-04): all 205 elements confirmed; one individual (the CI artifact) got another class (`technology.artifact`, not `business.businessobject`). 122 individuals, 83 relationships.
+- `wikimedia_enterprise` (2026-12-04): 3 individuals excluded (the Chief Product and Technology Officer, a combined "LLC reports and official documents" item, and the October 2021 launch), 2 added (the LLC reports and the official documents, now two), and 1 relationship dropped with the excluded items. 98 individuals, 55 relationships.
+- So the person mostly confirmed the model's reading: on the two documents checked on 2026-12-04 they changed 6 of those documents' 221 individuals. The scores moved by about 0.01 typed F1 at most (the typing change on `edit_check` is the large one: `single_call` 0.467 to 0.384 there).
 
-Re-scoring each implementation's saved recordings costs nothing; each is **one take**, on `edit_check` only:
+Re-scoring each implementation's saved recordings costs nothing. `edit_check` only, one take each, before and after its check:
 
 | implementation | typed F1, model-made gold | typed F1, checked gold | type accuracy | relationship recall |
 |---|---|---|---|---|
@@ -87,31 +86,31 @@ Re-scoring each implementation's saved recordings costs nothing; each is **one t
 | `find_then_type` | 0.389 | 0.350 | 0.897 → 0.838 | 0.094 → 0.111 |
 | two-pass `default` | 0.068 | 0.042 | 0.263 → 0.176 | 0.000 → 0.000 |
 
-- **Typing is what changed.** The pipelines type risks the way the model-made gold did.
-- **Recall and the ranking hardly move.**
+- **Typing is what changed on `edit_check`.** The pipelines type risks the way the model-made gold did.
+- **Recall and the ranking hardly move**, here or on the other two documents.
 
-Replay with `python scripts/benchmark_replay.py --all --document edit_check` from `local-server/`.
+Replay with `python scripts/benchmark_replay.py --all` from `local-server/`.
 
-In user terms, in its one take `single_call` finds about 65% of what the gold holds (88% of core items on dev), about 40% of what it proposes on dev matches nothing in gold, and it finds about a third of the gold relationships on dev and a sixth on the holdout. `find_then_type` finds about 56-58% (81-84% of core items on dev), about half of what it proposes matches nothing in gold, and it proposes almost no correct relationships on the holdout.
+In user terms, in its one take `single_call` finds about 65% of what the gold holds (87% of core items on dev), about 44% of what it proposes on dev matches nothing in gold, and it finds about a third of the gold relationships on dev and a sixth on the holdout. `find_then_type` finds about 56% on dev and 49% on the holdout (82% of core items on dev), about half of what it proposes matches nothing in gold, and it proposes almost no correct relationships on the holdout.
 
 **Relationships**, from the [relationship experiment](experiments/2026-11-17-relationships.md) (three takes, every arm limited to the allowed relationship types; precision against gold is a lower bound):
 
 | approach | rel. recall dev / holdout | rel. precision dev / holdout | invalid types listed | cost per document |
 |---|---|---|---|---|
-| `find_then_type` as shipped (relate per chunk over its own individuals) | 0.164 / 0.018 | 0.31 / 0.05 | 0% | $0.08-0.12 |
-| Opus single call for individuals, then the per-chunk relate stage on Haiku 5.5 (R0; `single_call` ships it on Opus, one take above) | 0.159 / **0.149** | 0.33 / 0.30 | 0% | $0.33-0.60 |
-| One Opus call for individuals and relationships, given the allowed types (R1) | **0.315** / 0.113 | 0.37 / 0.20 | 0% (0 of 466) | $0.29-0.60 |
-| Opus single call for individuals, then one Opus relate call over the whole document (R2-opus) | 0.300 / 0.131 | 0.28 / 0.28 | 0% | $0.48-0.90 |
+| `find_then_type` as shipped (relate per chunk over its own individuals) | 0.167 / 0.018 | 0.31 / 0.05 | 0% | $0.08-0.12 |
+| Opus single call for individuals, then the per-chunk relate stage on Haiku 5.5 (R0; `single_call` ships it on Opus, one take above) | 0.164 / **0.152** | 0.33 / 0.30 | 0% | $0.33-0.60 |
+| One Opus call for individuals and relationships, given the allowed types (R1) | **0.316** / 0.115 | 0.35 / 0.20 | 0% (0 of 466) | $0.29-0.60 |
+| Opus single call for individuals, then one Opus relate call over the whole document (R2-opus) | 0.299 / 0.134 | 0.27 / 0.28 | 0% | $0.48-0.90 |
 | The same with Haiku as the relate call (R2-haiku) | 0.045 / 0.107 | 0.31 / 0.34 | 0% | $0.33-0.59 |
 | One Opus call given the predicates only ([head-to-head](experiments/2026-11-15-head-to-head.md) arm B) | 0.038 / 0.012 | 0.03 / 0.01 | 92-95% | $0.32-0.58 |
 
 ## What we know
 
 - **The pipeline's shape mattered more than the model.** A stronger model in the two-pass shape did not help (typed F1 0.09-0.18); finding first and then typing against the whole catalog did (0.47). Embedding shortlists hold the right class for only about half of gold individuals.
-- **For individuals, one strong-model call beats our pipeline.** Opus 5.5 in one call leads `find_then_type` by +0.17 (dev) and +0.22 (holdout) typed F1, every take ahead by at least 0.155, at 5-8 times the cost. Sonnet and Haiku in one call do not beat it; decomposition is what gives Haiku its recall.
+- **For individuals, one strong-model call beats our pipeline.** Opus 5.5 in one call leads `find_then_type` by +0.15 (dev) and +0.22 (holdout) typed F1, every take ahead by at least 0.13, at 5-8 times the cost. Sonnet and Haiku in one call do not beat it; decomposition is what gives Haiku its recall.
 - **As an implementation, the single call holds up** (one take): through the app's path it scored within noise of the head-to-head's single call and above every `find_then_type` take. It listed more individuals than the head-to-head's call did, trading precision for recall; why is not established.
-- **Relationships are unsolved, but the relate step after the single call is the best yet.** A single call proposes 92% schema-invalid relationships when it is not told which class pairs each predicate allows, though it links the right pairs more often than the pipeline. The schema-constrained relate step on Opus after the single call reached relationship recall 0.32 dev and 0.16 holdout in one take, against near zero for every approach before; how much of that is Opus in the relate step is not separated. The [relationship experiment](experiments/2026-11-17-relationships.md) separates part of it: the same per-chunk step on Haiku over Opus's individuals scored 0.159 dev (three takes), so Opus in the relate step roughly doubles dev recall.
-- **Relationships follow the individuals, and a model given the allowed types keeps to them.** The per-chunk relate stage scores holdout recall 0.018 over `find_then_type`'s individuals and 0.149 over Opus's. A single call given only the predicates proposes 92% invalid relationships; given the allowed (source class, predicate, target class) types it proposed none in 466, and dev recall rose from 0.04 to 0.32. Given the gold individuals, a whole-document Opus call recovers 0.65-0.77 of gold relationships, the per-chunk Haiku stage 0.31-0.61: what limits relationships now is mostly the individuals.
+- **Relationships are unsolved, but the relate step after the single call is the best yet.** A single call proposes 92% schema-invalid relationships when it is not told which class pairs each predicate allows, though it links the right pairs more often than the pipeline. The schema-constrained relate step on Opus after the single call reached relationship recall 0.32 dev and 0.16 holdout in one take, against near zero for every approach before; how much of that is Opus in the relate step is not separated. The [relationship experiment](experiments/2026-11-17-relationships.md) separates part of it: the same per-chunk step on Haiku over Opus's individuals scored 0.164 dev (three takes), so Opus in the relate step roughly doubles dev recall.
+- **Relationships follow the individuals, and a model given the allowed types keeps to them.** The per-chunk relate stage scores holdout recall 0.018 over `find_then_type`'s individuals and 0.152 over Opus's. A single call given only the predicates proposes 92% invalid relationships; given the allowed (source class, predicate, target class) types it proposed none in 466, and dev recall rose from 0.04 to 0.32. Given the gold individuals, a whole-document Opus call recovers 0.65-0.77 of gold relationships, the per-chunk Haiku stage 0.31-0.61: what limits relationships now is mostly the individuals.
 - **Typing says "none" too often** for about a quarter of gold-named mentions, partly because each mention is typed from its first occurrence only. Rewording the rule trades misses for mistypes. Whole definitions did not help.
 - **Decision models (Clef)** type worse than Haiku against the full catalog and did not help as a final chooser. Agreement between two models identifies a subset (63-70% of mentions) that is about 90% right; this gating has not been built.
 - **Local NLP mention finding** (spaCy, GLiNER2) finds many candidates at low precision and cannot type; [parse, shortlist, pick](experiments/2026-11-14-parse-shortlist-pick.md) scored 0.13.
@@ -130,17 +129,17 @@ None yet.
 
 ## Open decisions
 
-1. **Decided 2026-11-17: one Opus 5.5 call finds and types individuals.** The user adopted it as the default (`single_call`) on the head-to-head's evidence (it won by the rule set in advance), at about $0.7-1.5 a document with its relate step against about $0.10 for `find_then_type`. The review's caution stands as a check on the decision, not a block: the gold is model-made and may favour single calls, and human-checked gold (next step 1) is what would confirm it.
-2. **Relationships:** decided by the user (2026-11-17): the pipeline keeps a step that limits relationships to the allowed relationship types, and `single_call` runs it on Opus 5.5 (cost accepted), because a Haiku relate step roughly halved relationship recall in the [relationship experiment](experiments/2026-11-17-relationships.md). That experiment also found that one Opus call extracting individuals and relationships together, given the allowed types (R1), keeps to them completely and doubles dev recall over the Haiku relate step (0.315 against 0.159, every take), but does not beat it on the holdout (0.113 against 0.149). Still open: whether R1 beats the Opus relate step that `single_call` ships with; `single_call`'s one take (0.321 / 0.161) is close to R1 on dev and above it on the holdout.
+1. **Decided 2026-11-17: one Opus 5.5 call finds and types individuals.** The user adopted it as the default (`single_call`) on the head-to-head's evidence (it won by the rule set in advance), at about $0.7-1.5 a document with its relate step against about $0.10 for `find_then_type`. The review's caution stands as a check on the decision, not a block: the gold was drafted by models and may favour single calls. Person-checked gold (2026-12-04) moved the scores by at most 0.01 on two of the three documents, which does not support that worry.
+2. **Relationships:** decided by the user (2026-11-17): the pipeline keeps a step that limits relationships to the allowed relationship types, and `single_call` runs it on Opus 5.5 (cost accepted), because a Haiku relate step roughly halved relationship recall in the [relationship experiment](experiments/2026-11-17-relationships.md). That experiment also found that one Opus call extracting individuals and relationships together, given the allowed types (R1), keeps to them completely and doubles dev recall over the Haiku relate step (0.316 against 0.164, every take), but does not beat it on the holdout (0.115 against 0.152). Still open: whether R1 beats the Opus relate step that `single_call` ships with; `single_call`'s one take (0.328 / 0.164) is close to R1 on dev and above it on the holdout.
 3. **Proposals across implementations:** decided 2026-11-17, each implementation is its own pipeline. Every proposal a pipeline run makes (source extraction, schema extraction and refinement runs alike) records its origin: pipeline type, implementation, configuration, configuration version, and a digest of what that version made the run do (settings, the stage prompts the implementation resolved, defaults included, and the model, temperature and output limit it ran with). The digest exists because a built-in configuration stays at version 1 when its JSON file or a default prompt changes in code. It does not cover the implementation's own code, prompts that live in code included (all of the refinements' prompts). The origin is kept in the proposal's `client_metadata.origin`, returned as `origin` by the proposals API, and shown as a chip in the review queue, on the proposal page and on the source's Extract page. A whole run on a source supersedes only the open proposals of the same implementation, so proposals of different implementations stay open side by side for comparison. A proposal from before this change is treated as its run's implementation, and is left alone when its run is gone. Code: `PipelineSelection.origin` (`selection.py`), recorded for every implementation by `create_selected_run` through `ProposalService.recording`; the supersession rule is in `source_proposals.py`.
 
 ## Recommended next steps
 
 From the [direction review](experiments/2026-11-14-direction-review.md), the [head-to-head](experiments/2026-11-15-head-to-head.md) and the [relationship experiment](experiments/2026-11-17-relationships.md), in order. The core's adoption (step 3, in part) and a first relationship measurement are done.
 
-1. **Human-check the gold:** `edit_check` was checked on 2026-11-18. Still to check are `gitlab_architecture`, the holdout gold and the "spurious" items. Then the benchmark grows to 10 or more documents with human-confirmed gold and a real holdout nobody prompts against. Relationship gold needs it most: the measured gain is on dev only.
+1. **Grow the benchmark:** the gold of all three documents is person-checked (2026-12-04). Next the benchmark grows to 10 or more documents with human-confirmed gold and a real holdout nobody prompts against. Relationship gold needs it most: the measured gain is on dev only.
 2. **Relationships in `single_call`:** measure R1 (one call given the allowed types, its relationships validated) against `single_call`'s Opus relate step, three takes each; R1 has only beaten a Haiku relate step. Switch only if R1 wins by the noise threshold, since it would also save the relate step's cost. A whole-document Opus relate call (R2-opus) is the other candidate; a whole-document Haiku call is not.
-3. **The extraction core:** `single_call` was adopted on 2026-11-17 (decision 1). Still to do: confirm it on human-checked gold, measure its whole-take noise (three takes), and delete what loses, including `open_v1`.
+3. **The extraction core:** `single_call` was adopted on 2026-11-17 (decision 1). Still to do: confirm it on three takes against the checked gold, measure its whole-take noise (three takes), and delete what loses, including `open_v1`.
 4. **Measure value to a reviewer**, not only F1: time and acceptance when reviewing a proposal against modelling from scratch.
 5. **An optional LLM review stage before the person:** it reviews the extraction before a person does, and reasons through two questions: is this extraction one item or several, and is this class the best fit for this node compared with the others? Gate D's [review of two real documents](experiments/2026-11-21-gate-d-real-documents.md) turned on these questions in 15 of the 29 changes the person made (4 splits, 11 retypes) (2026-11-22, the user's direction). [Assessed on 2026-11-22](experiments/2026-11-22-pre-review-stage.md): inconclusive. It catches seeded errors but cut none of the real edits, because the stage shares the extractor's reading of the class definitions behind the real mistypes. It stays an optional configuration (`pre_review`), off by default.
 
@@ -151,7 +150,7 @@ Stop doing: drawing conclusions from single recordings or differences under the 
 Found in [Gate D](experiments/2026-11-21-gate-d-real-documents.md) (2026-11-21):
 
 - **A PDF with no detected headings defeats the boilerplate skip.** The refrigerator manual came in with none, so its French and Spanish copies and its warranty would have been extracted; a page range chosen by hand worked around it. A run now warns when a long source (20,000 characters or more) has fewer than 3 detected headings: the warning is in the run's `warnings` (schema extraction: `text_ingestion` parse warnings) and in the log (#1680). The skip itself still can't see those sections; detecting the language of a page or paragraph block is #1791.
-- **A run doesn't record its cost.** It keeps one total token count with no split into input, cache and output, so spend can only be bounded. This is the run-cost item of #1573.
+- **Run cost.** An individual extraction run (`single_call`, `find_then_type`, the default pipeline's chunked runs) and a schema extraction run record in `llm_metadata` the tokens of every model call, split into input, cache reads and output (`tokens_in`, `tokens_cached`, `tokens_out`, with `tokens_used` their sum) and `cost_usd` when the model has a price (`domain/pipelines/pricing.py`; configurations list that price, which the Extract page's estimate uses). Tokens written to the prompt cache count as input, so a run that writes the cache is priced a little under its bill. Runs recorded before #1573 have no split, and the definition and connection refinement runs and the open pipelines do not record one yet. The Extract page's estimate reads the configuration's `price` (input and output only, so it ignores caching and reads a little high); the `price_per_mtok_in` and `price_per_mtok_out` configuration parameters it used before are gone.
 
 ## Where things live
 

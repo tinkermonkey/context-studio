@@ -1046,3 +1046,131 @@ class TestSkipBoilerplate:
                     input_data={"documents": [_FRENCH], "source_id": "src-1", "model": "m"},
                 )
             )
+
+
+class _RecordingWriter:
+    """A status writer that keeps the progress a run reports."""
+
+    def __init__(self):
+        self.progress = []
+
+    def update_running_status(self, run_id, started_at):
+        pass
+
+    def update_progress(self, run_id, items_done, items_total, stage=None):
+        self.progress.append((items_done, items_total, stage and (stage.stage, stage.done)))
+        return True
+
+
+class _CachedTokensLLM(_MockLLM):
+    """Reports that two thirds of every call's input came from the prompt cache."""
+
+    def complete(self, *args, **kwargs):
+        response = super().complete(*args, **kwargs)
+        return LLMResponse(
+            content=response.content,
+            tokens_in=30,
+            tokens_out=10,
+            duration_ms=1,
+            finish_reason="stop",
+            model=response.model,
+            tokens_cached=20,
+        )
+
+
+class TestRunCostAndProgress:
+    """A run records what its model calls cost and reports the stage it is in (#1573)."""
+
+    _TEXT = "The Microservice calls the Gateway."
+
+    def _state(self):
+        return SchemaExtractionState(
+            run_id="test-run",
+            pipeline_type=PipelineType.SCHEMA_EXTRACTION,
+            input_data={"documents": [self._TEXT], "model": "m"},
+        )
+
+    @pytest.mark.asyncio
+    async def test_the_run_records_the_tokens_of_every_call_split_three_ways(self):
+        orchestrator = SchemaExtractionOrchestrator(
+            llm_provider=_CachedTokensLLM(), ontology_repo=None, run_id="r", status_writer=None
+        )
+
+        state = await orchestrator.execute(self._state())
+
+        # candidate identification, definition synthesis, placement,
+        # connection proposal and disambiguation: five calls of 30 + 10 tokens
+        assert state.llm_metadata == {
+            "tokens_used": 200,
+            "tokens_in": 50,
+            "tokens_cached": 100,
+            "tokens_out": 50,
+        }
+
+    @pytest.mark.asyncio
+    async def test_a_failed_run_carries_what_its_calls_cost(self):
+        from domain.pipelines.exceptions import PipelineExecutionError
+
+        class _FailsAtPlacement(_CachedTokensLLM):
+            def complete(self, system_prompt, *args, **kwargs):
+                if "placement" in system_prompt.lower() or "hierarchy" in system_prompt.lower():
+                    raise RuntimeError("the model is down")
+                return super().complete(system_prompt, *args, **kwargs)
+
+        orchestrator = SchemaExtractionOrchestrator(
+            llm_provider=_FailsAtPlacement(), ontology_repo=None, run_id="r", status_writer=None
+        )
+
+        with pytest.raises(PipelineExecutionError) as raised:
+            await orchestrator.execute(self._state())
+
+        assert raised.value.llm_metadata["tokens_used"] >= 80
+        assert raised.value.llm_metadata["tokens_cached"] >= 40
+
+    @pytest.mark.asyncio
+    async def test_the_run_reports_each_later_stage_not_only_candidate_identification(self):
+        writer = _RecordingWriter()
+        orchestrator = SchemaExtractionOrchestrator(
+            llm_provider=_MockLLM(), ontology_repo=None, run_id="r", status_writer=writer
+        )
+
+        await orchestrator.execute(self._state())
+
+        stages = []
+        for _, _, stage in writer.progress:
+            if stage and (not stages or stages[-1] != stage[0]):
+                stages.append(stage[0])
+        assert stages == [
+            "candidate_identification",
+            "definition_synthesis",
+            "placement",
+            "connection_proposal",
+            "disambiguation",
+        ]
+        # Each later stage is one call: reported at 0 of 1 before it and 1 of 1 after
+        placement = [stage for _, _, stage in writer.progress if stage and stage[0] == "placement"]
+        assert placement == [("placement", 0), ("placement", 1)]
+
+    @pytest.mark.asyncio
+    async def test_candidate_identification_counts_its_chunks_as_items_read_so_far(self):
+        writer = _RecordingWriter()
+        orchestrator = SchemaExtractionOrchestrator(
+            llm_provider=_MockLLM(), ontology_repo=None, run_id="r", status_writer=writer
+        )
+
+        await orchestrator.execute(self._state())
+
+        candidate = [
+            (items_done, items_total, stage[1])
+            for items_done, items_total, stage in writer.progress
+            if stage and stage[0] == "candidate_identification"
+        ]
+        # Items follow the chunks read: 0 of 1 before the one chunk, 1 of 1 after
+        assert candidate == [(0, 1, 0), (1, 1, 1)]
+        # The stages after it leave the items at all the chunks
+        later = {
+            (items_done, items_total)
+            for items_done, items_total, stage in writer.progress
+            if stage and stage[0] == "placement"
+        }
+        assert later == {(1, 1)}

@@ -705,3 +705,23 @@ product.feature.advocate-opinions-in-review:
     created_at: 2026-11-29T10:54:51.104Z
     updated_at: 2026-11-29T10:54:51.104Z
     version: 1
+product.feature.run-cost-and-stage-progress:
+  id: 944b9aba-b045-4ae1-8909-16f1a8dc274c
+  path: product.feature.run-cost-and-stage-progress
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Run Cost and Stage Progress
+  description: A run records its token split and cost; configurations of priced models show a price so the Extract page estimates one; schema runs report every stage.
+  attributes:
+    priority: medium
+    status: delivered
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/pipelines/pricing.py
+        symbol: run_cost_usd
+  metadata:
+    created_at: 2026-12-04T17:39:11.651Z
+    updated_at: 2026-12-04T17:39:11.651Z
+    version: 1

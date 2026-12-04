@@ -175,6 +175,8 @@ only prints what it would record) if `open_v1`'s numbers matter.
 
 The other two documents are unchanged.
 
+**Re-scored 2026-12-04 against the person-checked `gitlab_architecture` and `wikimedia_enterprise` gold, from the same recordings:** `gitlab_architecture` is unchanged; `wikimedia_enterprise` (holdout) is found F1 0.329, typed F1 0.157, recall 0.235 (core 0.289), precision 0.548, type accuracy 0.478, relationship recall 0.000.
+
 Triple-corpus guard for the same recordings: dev strict-F1 0.932, soft-F1 0.943.
 
 Type accuracy counts a found individual as typed correctly only when every class the run gave it
@@ -221,6 +223,8 @@ dev typed F1 0.446.
 | **dev mean** | **0.527** | **0.446** | 0.557 (0.816) | 0.511 | 0.845 | 0.188 |
 
 The other two documents are unchanged. The failure counts below are from the model-made gold.
+
+**Re-scored 2026-12-04 against the person-checked `gitlab_architecture` and `wikimedia_enterprise` gold, from the same recordings:** `gitlab_architecture` is unchanged; `wikimedia_enterprise` (holdout) is found F1 0.516, typed F1 0.484, recall 0.490 (core 0.658), precision 0.545, type accuracy 0.938, relationship recall 0.036.
 
 Dev failure counts: 18 core and 67 supporting individuals missed, 15 mistyped, 93 spurious, 9
 known distractors extracted, 109 relationships missed. Against the baseline above, the gain is in

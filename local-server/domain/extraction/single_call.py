@@ -133,7 +133,7 @@ def find_individuals(
         warnings=warnings,
         metadata={
             "model": model,
-            "tokens_used": spent.total,
+            **spent.usage(),
             "duration_ms": int((time.time() - started) * 1000),
         },
         **failed,

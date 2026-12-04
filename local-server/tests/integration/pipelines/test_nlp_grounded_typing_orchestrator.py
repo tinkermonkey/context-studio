@@ -110,6 +110,7 @@ class TestNLPGroundedTypingIntegration:
                 content='{"class": "technology.concept"}',
                 tokens_in=10,
                 tokens_out=20,
+                tokens_cached=0,
             )
         )
 

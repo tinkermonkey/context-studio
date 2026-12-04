@@ -353,6 +353,6 @@ def _brief(text: str | None) -> str:
 def _spent(model: str, spent: TokenTally, started: float) -> dict[str, int | str]:
     return {
         "model": model,
-        "tokens_used": spent.total,
+        **spent.usage(),
         "duration_ms": int((time.time() - started) * 1000),
     }
