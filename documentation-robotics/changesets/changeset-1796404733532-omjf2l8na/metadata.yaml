@@ -1,0 +1,18 @@
+id: changeset-1796404733532-omjf2l8na
+name: extract-c157479..a81746a
+description: "As-built record of #1962 (propose_changes refuses unknown operation keys; mapping rule position on create), verifying the mapping-rule-position-on-create plan."
+created: 2026-12-04T17:18:53.543Z
+modified: 2026-12-04T17:18:53.545Z
+status: staged
+baseSnapshot: v2:sha256:a909fea6bc87da34b8cc657341e8d60eeeb1adb1e724839f7e9334dfd598c64b
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796404382090-wviguvwxd
+scope:
+  since: origin/main
+  codeCommit: a81746a938c0dc5e86a8b3483ba7b57a48bfb882
+stats:
+  additions: 0
+  modifications: 0
+  deletions: 0
