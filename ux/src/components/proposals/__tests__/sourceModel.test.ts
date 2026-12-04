@@ -257,6 +257,32 @@ describe("what a bulk accept leaves for a near-match choice", () => {
   });
 });
 
+describe("what names a class the proposal creates (#1983)", () => {
+  const classCreate = (id: string, ref: string, extra: Record<string, unknown> = {}) =>
+    createProposedOperation({
+      id,
+      op: "create",
+      kind: "class",
+      target_id: null,
+      ref,
+      fields: { title: ref, concept_scheme_id: "scheme-1", ...extra },
+      no_passage: id === "op-a",
+    });
+  const a = classCreate("op-a", "a");
+  const b = classCreate("op-b", "b", { distinguish_from: [{ class_id: "$a", when: "x" }] });
+  const back = createProposedOperation({
+    id: "op-back",
+    op: "update",
+    kind: "class",
+    target_id: "$a",
+    fields: { distinguish_from: [{ class_id: "$b", when: "y" }] },
+  });
+
+  it("holds a class naming it in distinguish_from, and an update that targets it", () => {
+    expect([...noPassageHeldIds([a, b, back])].sort()).toEqual(["op-a", "op-b", "op-back"]);
+  });
+});
+
 describe("what a bulk accept holds back for want of a passage (#1575)", () => {
   const unplaced = { ...filter, no_passage: true };
 
