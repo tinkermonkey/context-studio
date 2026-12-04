@@ -1,0 +1,22 @@
+id: changeset-1796400838561-hpj6sr7ql
+name: house-milestones-2026-12-04
+description: |-
+  Record that the milestone "Mapping fixes are guided, not just blocked" was reached on 2026-12-04.
+
+  **In scope:** `product.milestone.mapping-fixes-are-guided-not-just-blocked`
+  - Mapping fixes are guided, not just blocked: active → completed
+  - documentation: criteria marked met, "Reached 2026-12-04." added
+
+  **Done when:** the milestone is `completed` and its documentation says when it was reached. Its `precedes` links (Ontology mappings precedes it; it precedes Notarized public release) already exist and are unchanged.
+created: 2026-12-04T16:13:58.574Z
+modified: 2026-12-04T16:14:09.689Z
+status: committed
+baseSnapshot: v2:sha256:0e7f1cd2a6a93a3484ec73545c4d656b15b8dcf85d4a6fc1eabe2cb206cd2d6e
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 0
+  modifications: 1
+  deletions: 0
+lastSequence: 0

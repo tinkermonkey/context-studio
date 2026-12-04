@@ -1,0 +1,44 @@
+- type: update
+  elementId: product.milestone.mapping-fixes-are-guided-not-just-blocked
+  layerName: product
+  before:
+    id: d1be623d-005d-4bb6-af9f-d3086f36cf11
+    path: product.milestone.mapping-fixes-are-guided-not-just-blocked
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Mapping fixes are guided, not just blocked
+    description: When a change would orphan a mapping rule, Context Studio offers the fix (suggested rule edits, a linked proposal on the owning taxonomy, early warnings) instead of only refusing it.
+    attributes:
+      status: active
+      documentation: |-
+        When a change would orphan a mapping rule, Context Studio offers the fix (suggested rule edits, a linked proposal on the owning taxonomy, early warnings) instead of only refusing it. GitHub milestone 22.
+
+        - [ ] Each rule a change would orphan comes with suggested fixes, over REST and MCP (#1871, #1867)
+        - [ ] A person can fix own-taxonomy and cross-taxonomy blocks from the review page without hand-writing operations (#1865, #1866, #1869)
+        - [ ] Rules at risk show before a delete is proposed and on the mapping page, which can propose rule changes (#1868, #1870, #1874)
+    metadata: &a1
+      created_at: 2026-12-03T13:36:26.155Z
+      updated_at: 2026-12-03T13:36:26.155Z
+      version: 1
+  after:
+    id: d1be623d-005d-4bb6-af9f-d3086f36cf11
+    path: product.milestone.mapping-fixes-are-guided-not-just-blocked
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Mapping fixes are guided, not just blocked
+    description: When a change would orphan a mapping rule, Context Studio offers the fix (suggested rule edits, a linked proposal on the owning taxonomy, early warnings) instead of only refusing it.
+    attributes:
+      status: completed
+      documentation: |-
+        When a change would orphan a mapping rule, Context Studio offers the fix (suggested rule edits, a linked proposal on the owning taxonomy, early warnings) instead of only refusing it. GitHub milestone 22.
+
+        - [x] Each rule a change would orphan comes with suggested fixes, over REST and MCP (#1871, #1867)
+        - [x] A person can fix own-taxonomy and cross-taxonomy blocks from the review page without hand-writing operations (#1865, #1866, #1869)
+        - [x] Rules at risk show before a delete is proposed and on the mapping page, which can propose rule changes (#1868, #1870, #1874)
+
+        Reached 2026-12-04.
+    metadata: *a1
+  timestamp: 2026-12-04T16:14:02.373Z
+  sequenceNumber: 0

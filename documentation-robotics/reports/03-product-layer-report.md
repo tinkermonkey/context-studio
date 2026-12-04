@@ -2446,14 +2446,16 @@ When a change would orphan a mapping rule, Context Studio offers the fix (sugges
 
 #### Attributes
 
-| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | documentation | When a change would orphan a mapping rule, Context Studio offers the fix (suggested rule edits, a linked proposal on the owning taxonomy, early warnings) instead of only refusing it. GitHub milestone 22.
 
-- \[ \] Each rule a change would orphan comes with suggested fixes, over REST and MCP (#1871, #1867)
-- \[ \] A person can fix own-taxonomy and cross-taxonomy blocks from the review page without hand-writing operations (#1865, #1866, #1869)
-- \[ \] Rules at risk show before a delete is proposed and on the mapping page, which can propose rule changes (#1868, #1870, #1874) |
-| status        | active                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+- \[x\] Each rule a change would orphan comes with suggested fixes, over REST and MCP (#1871, #1867)
+- \[x\] A person can fix own-taxonomy and cross-taxonomy blocks from the review page without hand-writing operations (#1865, #1866, #1869)
+- \[x\] Rules at risk show before a delete is proposed and on the mapping page, which can propose rule changes (#1868, #1870, #1874)
+
+Reached 2026-12-04. |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 
 #### Relationships
 
@@ -3814,4 +3816,4 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 ---
 
-Generated: 2026-12-04T15:17:57.479Z | Model Version: 0.1.0
+Generated: 2026-12-04T16:14:09.693Z | Model Version: 0.1.0
