@@ -1,0 +1,191 @@
+- type: add
+  elementId: data-store.collection.advocate-record
+  layerName: data-store
+  after:
+    id: bcc69cd5-59ed-4f84-954e-5ad79bc6c4f9
+    path: data-store.collection.advocate-record
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: AdvocateRecord
+    description: An advocate persona (domain.advocacy.entities.Advocate), workspace-wide.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: AdvocateRecord
+    metadata:
+      created_at: 2026-12-04T14:46:42.373Z
+      updated_at: 2026-12-04T14:46:42.373Z
+      version: 1
+  timestamp: 2026-12-04T14:46:43.411Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-4
+- type: add
+  elementId: data-store.collection.advocate-version-record
+  layerName: data-store
+  after:
+    id: d702ab36-a272-48fd-ade5-84401012e0c1
+    path: data-store.collection.advocate-version-record
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: AdvocateVersionRecord
+    description: One version of an advocate's persona, kept once when the version is made (domain.advocacy.entities.AdvocateVersion); never updated. Opinions name the version they were given under.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: AdvocateVersionRecord
+    metadata:
+      created_at: 2026-12-04T14:46:42.373Z
+      updated_at: 2026-12-04T14:46:42.373Z
+      version: 1
+  timestamp: 2026-12-04T14:46:43.411Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:decide-card-5
+- type: add
+  elementId: data-model.objectschema.advocate
+  layerName: data-model
+  after:
+    id: 2ca43d58-f143-4027-b323-0cfddff8a5b5
+    path: data-model.objectschema.advocate
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Advocate
+    description: A reusable persona that speaks for one constituent of a taxonomy.
+    attributes:
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/advocacy/entities.py
+          symbol: Advocate
+    metadata:
+      created_at: 2026-12-04T14:46:42.373Z
+      updated_at: 2026-12-04T14:46:42.373Z
+      version: 1
+  timestamp: 2026-12-04T14:46:43.411Z
+  sequenceNumber: 2
+  origin:
+    by: agent
+    rule: project:decide-card-6
+- type: add
+  elementId: ux.view.advocate-form-modal
+  layerName: ux
+  after:
+    id: e4ce97b8-60f4-4885-a63d-be72b3533375
+    path: ux.view.advocate-form-modal
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: AdvocateFormModal
+    description: "Define an advocate, or edit one's persona: name, who it speaks for, its perspective, its optional stated bar for oppose, and its configuration."
+    attributes:
+      type: modal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/advocates/AdvocateFormModal.tsx
+          symbol: AdvocateFormModal
+    metadata:
+      created_at: 2026-12-04T14:46:42.373Z
+      updated_at: 2026-12-04T14:46:42.373Z
+      version: 1
+  timestamp: 2026-12-04T14:46:43.411Z
+  sequenceNumber: 3
+  origin:
+    by: agent
+    rule: project:decide-card-2
+- type: add
+  elementId: ux.subview.advocate-inspector
+  layerName: ux
+  after:
+    id: 93a0ef75-99c6-467d-a5c4-3beff15b5852
+    path: ux.subview.advocate-inspector
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: AdvocateInspector
+    description: "One advocate: who it speaks for, its perspective, its stated bar for oppose when it has one, its configuration and the panels it sits on."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/advocates/AdvocateInspector.tsx
+          symbol: AdvocateInspector
+    metadata:
+      created_at: 2026-12-04T14:46:42.373Z
+      updated_at: 2026-12-04T14:46:42.373Z
+      version: 1
+  timestamp: 2026-12-04T14:46:43.411Z
+  sequenceNumber: 4
+  origin:
+    by: agent
+    rule: project:decide-card-3
+- type: add
+  elementId: api.operation.create-advocate
+  layerName: api
+  after:
+    id: 63e73897-86e8-4ccc-82e0-2d93d8e767b1
+    path: api.operation.create-advocate
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: create_advocate
+    description: Define an advocate, at version 1. It sits on no panel until one seats it.
+    attributes:
+      operationId: createAdvocate
+      summary: Define an advocate
+      tags: advocates
+      http_method: POST
+      http_path: /api/advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: create_advocate
+    metadata:
+      created_at: 2026-12-04T14:47:08.123Z
+      updated_at: 2026-12-04T14:47:08.123Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:decide-card-0
+  timestamp: 2026-12-04T14:47:09.152Z
+  sequenceNumber: 5
+- type: add
+  elementId: api.operation.update-advocate
+  layerName: api
+  after:
+    id: 573a6520-9f95-44cd-9e16-af4a7f502bc5
+    path: api.operation.update-advocate
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: update_advocate
+    description: "Edit an advocate's persona: only the fields sent change, configuration_ref sent as null goes back to the type's default, and stated_bar sent as null (or empty) takes its bar away. A change bumps its version and digest, so its earlier opinions read as stale; an edit that change..."
+    attributes:
+      operationId: updateAdvocate
+      summary: Edit an advocate's persona
+      tags: advocates
+      http_method: PATCH
+      http_path: /api/advocates/{advocate_id}
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: update_advocate
+    metadata:
+      created_at: 2026-12-04T14:47:08.123Z
+      updated_at: 2026-12-04T14:47:08.123Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:decide-card-1
+  timestamp: 2026-12-04T14:47:09.152Z
+  sequenceNumber: 6
