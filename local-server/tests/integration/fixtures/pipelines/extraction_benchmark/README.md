@@ -2,9 +2,9 @@
 
 > **Current state of the extraction pipelines:** [`documentation/extraction/README.md`](../../../../../../documentation/extraction/README.md). Experiments and results: [`documentation/extraction/experiments/`](../../../../../../documentation/extraction/experiments/README.md).
 
-Model-made extractions of three prose documents against the Documentation Robotics (DR) schema,
-drafted and checked by models (see "How they were made"). A person checked `edit_check` on
-2026-11-18 through the Review page's gold mode; the other two have not been checked by a person.
+Extractions of three prose documents against the Documentation Robotics (DR) schema, drafted and
+checked by models (see "How they were made") and then checked by a person on the Review page's gold
+mode: `edit_check` on 2026-11-18, `gitlab_architecture` and `wikimedia_enterprise` on 2026-12-04.
 They are the baseline the individual-extraction pipelines are scored against: each `gold.json`
 holds every individual a careful modeller finds in its `source.md`, typed against DR, with the
 passages that evidence it.
@@ -21,7 +21,7 @@ reach the review queue.
 |---|---|---|---|---|
 | `gitlab_architecture` | engineering | [GitLab architecture overview](https://docs.gitlab.com/development/architecture/) | 122 (63) | 83 |
 | `edit_check` | product | [Edit check](https://www.mediawiki.org/wiki/Edit_check), MediaWiki.org | 73 (39) | 45 |
-| `wikimedia_enterprise` | platform | [Wikimedia Enterprise](https://meta.wikimedia.org/wiki/Wikimedia_Enterprise), Meta-Wiki | 99 (38) | 56 |
+| `wikimedia_enterprise` | platform | [Wikimedia Enterprise](https://meta.wikimedia.org/wiki/Wikimedia_Enterprise), Meta-Wiki | 98 (38) | 55 |
 
 All three are CC BY-SA 4.0; each `gold.json` records the revision, the retrieval date and the
 attribution under `document`. The `source.md` files are adaptations: GitLab's is the upstream
@@ -102,6 +102,12 @@ what the first pass missed. No pipeline output was used to decide what is an ind
 is typed. After the first baseline run, seven aliases were added to `gitlab_architecture` for names
 the document itself uses and the run had picked ("Community Edition (CE)", "GitLab self-monitoring:
 Grafana"), so that a run is not marked wrong for using the document's wording.
+
+A person then checked every element of each file in the Review page's gold mode and the verdicts
+were written back (see "Checking the gold"): `edit_check` on 2026-11-18, the other two on 2026-12-04.
+The person changed little. In `gitlab_architecture` one individual got another class; in
+`wikimedia_enterprise` three individuals were excluded, one item was split in two and a relationship
+went with the excluded ones. Every individual and relationship now carries a `checked` mark.
 
 They are a careful reading, not a ruling: where a run's "spurious" prediction turns out to be
 something the document does say, fix the gold file (and note it in the commit) rather than tune a
