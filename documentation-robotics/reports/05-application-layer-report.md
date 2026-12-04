@@ -16,11 +16,11 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 229   |
-| Intra-Layer Relationships | 509   |
-| Inter-Layer Relationships | 560   |
-| Inbound Relationships     | 289   |
-| Outbound Relationships    | 271   |
+| Elements                  | 230   |
+| Intra-Layer Relationships | 510   |
+| Inter-Layer Relationships | 562   |
+| Inbound Relationships     | 290   |
+| Outbound Relationships    | 272   |
 
 **Cross-Layer References**:
 
@@ -125,6 +125,7 @@ Application components, services, and interactions.
 | `application.applicationevent.sync-completed-event`                         | `applicationevent`         | 1             |
 | `application.applicationfunction.advocate-lookup-tools`                     | `applicationfunction`      | 2             |
 | `application.applicationfunction.anchored-text-edits`                       | `applicationfunction`      | 2             |
+| `application.applicationfunction.boilerplate-section-skip`                  | `applicationfunction`      | 1             |
 | `application.applicationfunction.claim-ref-resolution`                      | `applicationfunction`      | 4             |
 | `application.applicationfunction.definition-enrichment`                     | `applicationfunction`      | 4             |
 | `application.applicationfunction.domain-import-check`                       | `applicationfunction`      | 0             |
@@ -249,7 +250,7 @@ Application components, services, and interactions.
 | `application.applicationservice.revert-service`                             | `applicationservice`       | 6             |
 | `application.applicationservice.schema-vector-index`                        | `applicationservice`       | 6             |
 | `application.applicationservice.semantic-query-engine`                      | `applicationservice`       | 2             |
-| `application.applicationservice.source-extraction-service`                  | `applicationservice`       | 14            |
+| `application.applicationservice.source-extraction-service`                  | `applicationservice`       | 15            |
 | `application.applicationservice.source-file-store`                          | `applicationservice`       | 2             |
 | `application.applicationservice.source-reader`                              | `applicationservice`       | 5             |
 | `application.applicationservice.source-repository`                          | `applicationservice`       | 4             |
@@ -607,6 +608,7 @@ flowchart TB
 | `application.applicationfunction.accesses.data-model.objectschema`     | `application.applicationfunction.anchored-text-edits`                                 | `data-model.objectschema.text-edit`                                                          | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`     | `application.applicationfunction.anchored-text-edits`                                 | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                     | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`     | `application.applicationfunction.anchored-text-edits`                                 | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale`          | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `application.applicationfunction.satisfies.motivation.requirement`     | `application.applicationfunction.boilerplate-section-skip`                            | `motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support`           | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.realizes.business.businessfunction`   | `application.applicationfunction.definition-enrichment`                               | `business.businessfunction.schema-refinement`                                                | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`     | `application.applicationfunction.domain-import-check`                                 | `motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts`         | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.realizes.business.businessfunction`   | `application.applicationfunction.embedding-generation`                                | `business.businessfunction.semantic-search`                                                  | `business`    | `realizes`   | many-to-many | medium   |
@@ -814,6 +816,7 @@ flowchart TB
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.uvicorn`                                                   | `application.applicationcomponent.local-server`                                              | `application` | `serves`     | many-to-many | medium   |
 | `technology.technologyservice.serves.application.applicationcomponent` | `technology.technologyservice.desktop-application-runtime`                            | `application.applicationcomponent.desktop-shell`                                             | `application` | `serves`     | many-to-many | medium   |
 | `technology.technologyservice.serves.application.applicationcomponent` | `technology.technologyservice.desktop-application-runtime`                            | `application.applicationcomponent.local-server`                                              | `application` | `serves`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`         | `testing.testcasesketch.a-non-english-source-is-reported-not-skipped`                 | `application.applicationfunction.boilerplate-section-skip`                                   | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`         | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions`  | `application.applicationfunction.proposal-document-export`                                   | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`         | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions`  | `application.applicationfunction.proposal-document-import`                                   | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`         | `testing.testcasesketch.check-problems-carry-suggested-fixes`                         | `application.applicationfunction.mapping-check`                                              | `application` | `tests`      | many-to-many | medium   |
@@ -3078,6 +3081,22 @@ apply_text_edits (domain/versioning/text_edits.py) applies an ordered list of an
 | inter-layer | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale` | `satisfies` | outbound  |
 | intra-layer | `application.applicationservice.proposal-service`                                   | `realizes`  | outbound  |
 | intra-layer | `application.applicationservice.proposal-service`                                   | `serves`    | inbound   |
+
+### Boilerplate Section Skip {#boilerplate-section-skip}
+
+**ID**: `application.applicationfunction.boilerplate-section-skip`
+
+**Type**: `applicationfunction`
+
+Finds the sections of a source text extraction leaves out: other-language copies and warranty, safety, legal and contact sections. Before it judges any section it checks the whole source is English by its share of English stopwords; a source that isn't is skipped by nothing, and its runs warn that the skip doesn't support its language. It also warns when a long source has too few headings for the skip to see its sections.
+
+#### Relationships
+
+| Type        | Related Element                                                                    | Predicate   | Direction |
+| ----------- | ---------------------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support` | `satisfies` | outbound  |
+| inter-layer | `testing.testcasesketch.a-non-english-source-is-reported-not-skipped`              | `tests`     | inbound   |
+| intra-layer | `application.applicationservice.source-extraction-service`                         | `realizes`  | outbound  |
 
 ### Claim Ref Resolution {#claim-ref-resolution}
 
@@ -6153,6 +6172,7 @@ Extracts a ready source into proposals in the background, and reports each sourc
 | inter-layer | `motivation.requirement.proposals-record-their-pipeline-and-version`  | `satisfies`  | outbound  |
 | inter-layer | `testing.testcoveragetarget.pipeline-integration-tests`               | `covers`     | inbound   |
 | intra-layer | `application.applicationcomponent.cascade-individual-recognizer`      | `realizes`   | inbound   |
+| intra-layer | `application.applicationfunction.boilerplate-section-skip`            | `realizes`   | inbound   |
 | intra-layer | `application.applicationfunction.individual-pre-review`               | `realizes`   | inbound   |
 | intra-layer | `application.applicationprocess.find-then-type-individual-extraction` | `realizes`   | inbound   |
 | intra-layer | `application.applicationprocess.individual-extraction-pipeline`       | `realizes`   | inbound   |
@@ -6460,4 +6480,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-04T19:40:15.015Z | Model Version: 0.1.0
+Generated: 2026-12-04T22:06:10.688Z | Model Version: 0.1.0

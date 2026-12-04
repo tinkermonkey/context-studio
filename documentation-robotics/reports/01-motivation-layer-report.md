@@ -16,10 +16,10 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 97    |
-| Intra-Layer Relationships | 125   |
-| Inter-Layer Relationships | 309   |
-| Inbound Relationships     | 309   |
+| Elements                  | 98    |
+| Intra-Layer Relationships | 126   |
+| Inter-Layer Relationships | 311   |
+| Inbound Relationships     | 311   |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -54,7 +54,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.goal.ontology-workbench-for-client-projects`                                     | `goal`        | 15            |
 | `motivation.goal.packaged-desktop-application`                                               | `goal`        | 5             |
 | `motivation.goal.safe-local-first-workspace`                                                 | `goal`        | 7             |
-| `motivation.goal.trustworthy-extraction-into-datasets`                                       | `goal`        | 8             |
+| `motivation.goal.trustworthy-extraction-into-datasets`                                       | `goal`        | 9             |
 | `motivation.meaning.knowledge-as-infrastructure`                                             | `meaning`     | 3             |
 | `motivation.outcome.agents-use-the-curated-vocabulary`                                       | `outcome`     | 3             |
 | `motivation.outcome.client-changes-land-without-hand-edited-specs`                           | `outcome`     | 5             |
@@ -115,6 +115,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.requirement.reversed-proposal-status`                                            | `requirement` | 2             |
 | `motivation.requirement.secrets-stay-in-the-configuration-file`                              | `requirement` | 2             |
 | `motivation.requirement.starter-advocates-ship-as-demo-data`                                 | `requirement` | 1             |
+| `motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support`           | `requirement` | 1             |
 | `motivation.requirement.the-proposals-list-filters-in-the-query-and-has-a-summary-form`      | `requirement` | 0             |
 | `motivation.requirement.unlanded-lists-only-proposals-with-something-to-land`                | `requirement` | 1             |
 | `motivation.requirement.url-sources-refuse-private-network-addresses`                        | `requirement` | 2             |
@@ -200,6 +201,7 @@ flowchart TB
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.proposal-chat-tools`                                             | `motivation.requirement.a-proposal-operation-never-drops-a-key-silently`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.anchored-text-edits`                                              | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.anchored-text-edits`                                              | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale`          | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.boilerplate-section-skip`                                         | `motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support`           | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.domain-import-check`                                              | `motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts`         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.in-use-inspection`                                                | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.individual-extraction-apply`                                      | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -441,6 +443,7 @@ flowchart TB
 | `technology.technologyprocess.satisfies.motivation.requirement`     | `technology.technologyprocess.build-desktop-release`                                               | `motivation.requirement.desktop-size-and-start-up-budget`                                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `technology.technologyservice.realizes.motivation.goal`             | `technology.technologyservice.desktop-application-runtime`                                         | `motivation.goal.packaged-desktop-application`                                               | `motivation` | `realizes`   | many-to-many | medium   |
 | `technology.technologyservice.satisfies.motivation.requirement`     | `technology.technologyservice.desktop-application-runtime`                                         | `motivation.requirement.desktop-size-and-start-up-budget`                                    | `motivation` | `satisfies`  | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.a-non-english-source-is-reported-not-skipped`                              | `motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support`           | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.a-second-open-reversal-is-refused`                                         | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks`                 | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `motivation.requirement.wide-side-by-side-diff`                                              | `motivation` | `satisfies`  | many-to-many | high     |
@@ -1042,20 +1045,21 @@ Turn documents into cited individuals and relationships, typed by one schema, go
 
 #### Relationships
 
-| Type        | Related Element                                                     | Predicate   | Direction |
-| ----------- | ------------------------------------------------------------------- | ----------- | --------- |
-| inter-layer | `business.businessservice.source-extraction-service`                | `realizes`  | inbound   |
-| inter-layer | `product.softwarecapability.decision-models`                        | `supports`  | inbound   |
-| inter-layer | `product.softwarecapability.pipeline-configuration-and-selection`   | `supports`  | inbound   |
-| inter-layer | `product.softwarecapability.source-extraction`                      | `supports`  | inbound   |
-| intra-layer | `motivation.constraint.external-llm-provider-required`              | `influence` | inbound   |
-| intra-layer | `motivation.driver.review-is-the-normal-workflow`                   | `influence` | inbound   |
-| intra-layer | `motivation.goal.every-decision-becomes-data`                       | `influence` | inbound   |
-| intra-layer | `motivation.outcome.extraction-proposals-worth-a-reviewers-time`    | `realizes`  | inbound   |
-| intra-layer | `motivation.principle.keep-several-implementations-and-garden-them` | `influence` | inbound   |
-| intra-layer | `motivation.requirement.extracted-facts-cite-their-source`          | `realizes`  | inbound   |
-| intra-layer | `motivation.requirement.individuals-belong-to-one-dataset`          | `realizes`  | inbound   |
-| intra-layer | `motivation.requirement.relationships-limited-to-allowed-types`     | `realizes`  | inbound   |
+| Type        | Related Element                                                                    | Predicate   | Direction |
+| ----------- | ---------------------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `business.businessservice.source-extraction-service`                               | `realizes`  | inbound   |
+| inter-layer | `product.softwarecapability.decision-models`                                       | `supports`  | inbound   |
+| inter-layer | `product.softwarecapability.pipeline-configuration-and-selection`                  | `supports`  | inbound   |
+| inter-layer | `product.softwarecapability.source-extraction`                                     | `supports`  | inbound   |
+| intra-layer | `motivation.constraint.external-llm-provider-required`                             | `influence` | inbound   |
+| intra-layer | `motivation.driver.review-is-the-normal-workflow`                                  | `influence` | inbound   |
+| intra-layer | `motivation.goal.every-decision-becomes-data`                                      | `influence` | inbound   |
+| intra-layer | `motivation.outcome.extraction-proposals-worth-a-reviewers-time`                   | `realizes`  | inbound   |
+| intra-layer | `motivation.principle.keep-several-implementations-and-garden-them`                | `influence` | inbound   |
+| intra-layer | `motivation.requirement.extracted-facts-cite-their-source`                         | `realizes`  | inbound   |
+| intra-layer | `motivation.requirement.individuals-belong-to-one-dataset`                         | `realizes`  | inbound   |
+| intra-layer | `motivation.requirement.relationships-limited-to-allowed-types`                    | `realizes`  | inbound   |
+| intra-layer | `motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support` | `realizes`  | inbound   |
 
 ### Knowledge as Infrastructure {#knowledge-as-infrastructure}
 
@@ -2608,6 +2612,29 @@ API keys and tokens live only in the untracked config.json; keys read from the e
 | inter-layer | `application.applicationcomponent.canon-demo-dataset-loader` | `satisfies`  | inbound   |
 | intra-layer | `motivation.requirement.advocates-advise-and-people-decide`  | `aggregates` | outbound  |
 
+### The boilerplate skip reports a language it doesn't support {#the-boilerplate-skip-reports-a-language-it-doesn-t-support}
+
+**ID**: `motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support`
+
+**Type**: `requirement`
+
+#1791: the boilerplate skip's patterns are English only. A source that isn't English (judged by its share of English stopwords, no new dependency) has none of its sections skipped, and the extraction says plainly that the skip doesn't support its language. It never passes silently.
+
+#### Attributes
+
+| Name            | Value      |
+| --------------- | ---------- |
+| priority        | medium     |
+| requirementType | functional |
+
+#### Relationships
+
+| Type        | Related Element                                                       | Predicate   | Direction |
+| ----------- | --------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `application.applicationfunction.boilerplate-section-skip`            | `satisfies` | inbound   |
+| inter-layer | `testing.testcasesketch.a-non-english-source-is-reported-not-skipped` | `satisfies` | inbound   |
+| intra-layer | `motivation.goal.trustworthy-extraction-into-datasets`                | `realizes`  | outbound  |
+
 ### The proposals list filters in the query and has a summary form {#the-proposals-list-filters-in-the-query-and-has-a-summary-form}
 
 **ID**: `motivation.requirement.the-proposals-list-filters-in-the-query-and-has-a-summary-form`
@@ -2941,4 +2968,4 @@ Mechanical changes clear in bulk by threshold, so the reviewer's time goes to th
 
 ---
 
-Generated: 2026-12-04T19:40:15.015Z | Model Version: 0.1.0
+Generated: 2026-12-04T22:06:10.688Z | Model Version: 0.1.0
