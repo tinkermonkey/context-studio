@@ -60,8 +60,7 @@ export const advocatesCopy = {
     perspectiveHint:
       "Markdown: what it cares about, what it would object to, how it weighs a change.",
     statedBarLabel: "Stated bar",
-    statedBarHint:
-      "Optional. Markdown, in the advocate's words: when it should oppose an operation, and when a doubt is only a concern. Leave empty for no bar.",
+    statedBarHint: "Optional: when it opposes, and when a doubt is only a concern.",
     statedBarPlaceholder:
       "e.g. I oppose a change that introduces overlap; a vague boundary is a concern.",
     configurationLabel: "Configuration",
