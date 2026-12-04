@@ -19681,6 +19681,33 @@
         ],
         "title": "MessageStartEvent"
       },
+      "ModelPriceView": {
+        "properties": {
+          "input": {
+            "type": "number",
+            "title": "Input",
+            "description": "Input tokens read at full price"
+          },
+          "cache_read": {
+            "type": "number",
+            "title": "Cache Read",
+            "description": "Input tokens read from the prompt cache"
+          },
+          "output": {
+            "type": "number",
+            "title": "Output",
+            "description": "Output tokens"
+          }
+        },
+        "type": "object",
+        "required": [
+          "input",
+          "cache_read",
+          "output"
+        ],
+        "title": "ModelPriceView",
+        "description": "What a configuration's model costs, in USD per million tokens."
+      },
       "NeighborsResponse": {
         "properties": {
           "node_id": {
@@ -20681,6 +20708,17 @@
             ],
             "title": "Model",
             "description": "Model identifier"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModelPriceView"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the configuration's model costs per million tokens; null when the model has no listed price, and what its runs cost is then not known"
           },
           "stage_prompts": {
             "anyOf": [

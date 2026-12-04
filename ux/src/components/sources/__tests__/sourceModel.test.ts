@@ -113,7 +113,7 @@ describe("sourceModel", () => {
   it("estimates a cost only when the configuration carries a price", () => {
     expect(configurationPrice(createConfiguration())).toBeUndefined();
     const priced = createConfiguration({
-      parameters: { price_per_mtok_in: 3, price_per_mtok_out: 15 } as never,
+      price: { input: 3, cache_read: 0.3, output: 15 },
     });
     const price = configurationPrice(priced)!;
     expect(price).toEqual({ input: 3, output: 15 });
@@ -124,6 +124,27 @@ describe("sourceModel", () => {
     expect(estimateCost(8000, 2, 1, price)).toBeCloseTo(0.039);
     expect(formatUsd(0.0225)).toBe("$0.02");
     expect(formatUsd(0.004)).toBe("under $0.01");
+  });
+
+  it("follows a schema run through its later stages, one call each", () => {
+    const placing = runProgress({
+      items_done: 3,
+      items_total: 3,
+      stage: "placement",
+      stage_done: 0,
+      stage_total: 1,
+    });
+    // The chunks are all read, yet the run says what it is doing now
+    expect(placing).toMatchObject({ stage: "placement", done: 0, total: 1, percent: 0 });
+    expect(stageSequence("placement", "default")).toEqual(STAGE_SEQUENCES.default);
+    expect(STAGE_SEQUENCES.default[0]).toBe("candidate_identification");
+    expect(stageSteps("connection_proposal", "default").map((step) => step.state)).toEqual([
+      "done",
+      "done",
+      "done",
+      "current",
+      "waiting",
+    ]);
   });
 
   it("labels page ranges", () => {

@@ -864,7 +864,7 @@ SQLite table: pipeline_configurations — stores LLM pipeline definitions (provi
 
 **Type**: `collection`
 
-Pipeline runs (a batch_runs subtype): type, implementation, configuration version, input, candidates and LLM metadata; specialized by one table per pipeline type.
+Pipeline runs (a batch_runs subtype): type, implementation, configuration version, input, candidates and LLM metadata (token split and cost); an expression index on input_summary.source_id finds a source's runs; specialized by one table per pipeline type.
 
 #### Attributes
 
@@ -1829,4 +1829,4 @@ A proposal's operations have distinct sequence numbers.
 
 ---
 
-Generated: 2026-12-04T18:53:53.117Z | Model Version: 0.1.0
+Generated: 2026-12-04T20:45:19.619Z | Model Version: 0.1.0

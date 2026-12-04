@@ -286,7 +286,7 @@ data-store.collection.pipeline-runs:
   type: collection
   layer_id: data-store
   name: pipeline_runs
-  description: "Pipeline runs (a batch_runs subtype): type, implementation, configuration version, input, candidates and LLM metadata; specialized by one table per pipeline type."
+  description: "Pipeline runs (a batch_runs subtype): type, implementation, configuration version, input, candidates and LLM metadata (token split and cost); an expression index on input_summary.source_id finds a source's runs; specialized by one table per pipeline type."
   attributes:
     collectionType: TABLE
   source_reference:

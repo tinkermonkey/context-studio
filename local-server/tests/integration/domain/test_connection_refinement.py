@@ -290,7 +290,7 @@ class _RecordingLLM:
 
     async def complete_async(self, system_prompt, user_prompt, model, **kwargs):
         self.calls.append((model, kwargs["temperature"], kwargs["max_tokens"]))
-        return Mock(content="[]", tokens_in=1, tokens_out=1, duration_ms=1.0)
+        return Mock(content="[]", tokens_in=1, tokens_out=1, tokens_cached=0, duration_ms=1.0)
 
 
 class TestRunParameters:

@@ -24,6 +24,7 @@ Error handling translates domain exceptions to appropriate HTTP responses.
 
 import asyncio
 from collections.abc import Mapping
+from dataclasses import asdict
 from datetime import datetime, timezone
 from typing import Any, Optional
 
@@ -60,6 +61,7 @@ from adapters.web.schemas.pipelines import (
     GroundingCandidate,
     ImplementationResponse,
     NodeReference,
+    ModelPriceView,
     PipelineConfigurationCreateRequest,
     PipelineConfigurationParameters,
     PipelineConfigurationParameterValues,
@@ -115,6 +117,7 @@ from domain.pipelines.exceptions import (
     RunParameterError,
 )
 from domain.pipelines.orchestration.base import PipelineOrchestrator, PipelineState
+from domain.pipelines.pricing import price_for
 from domain.pipelines.registry import (
     PipelineConfigurationRegistry,
     PipelineImplementationRegistry,
@@ -782,6 +785,12 @@ def _parameter_views(
     )
 
 
+def _price_view(model: str | None) -> ModelPriceView | None:
+    """What a configuration's model costs, as a response shows it; None when it has no price."""
+    price = price_for(model)
+    return None if price is None else ModelPriceView(**asdict(price))
+
+
 def _system_config_to_response(
     request: Request,
     pipeline_type: PipelineType,
@@ -806,6 +815,7 @@ def _system_config_to_response(
         description=cfg.get("description"),
         provider=provider,
         model=cfg.get("model"),
+        price=_price_view(cfg.get("model")),
         stage_prompts=_stage_prompt_views(stages, cfg.get("stage_prompts")),
         parameters=params,
         parameter_settings=settings,
@@ -856,6 +866,7 @@ def _db_config_to_response(
         description=record.description,
         provider=record.provider,
         model=record.model,
+        price=_price_view(record.model),
         stage_prompts=_stage_prompt_views(stages, record.stage_prompts),
         parameters=params,
         parameter_settings=settings,

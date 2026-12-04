@@ -52,7 +52,7 @@ from domain.extraction.section_filter import (
 )
 from domain.extraction.span_resolution import find_all_spans, resolve_span
 from domain.extraction.value_objects import SourceSpan
-from domain.pipelines.entities import PipelineRunStatus
+from domain.pipelines.entities import PipelineRunStatus, StageProgress
 from domain.pipelines.exceptions import PipelineExecutionError, PipelineInputError
 from domain.pipelines.llm_json import extract_json
 from domain.pipelines.orchestration.base import (
@@ -626,8 +626,10 @@ class SchemaExtractionOrchestrator(PipelineOrchestrator):
         except PipelineInputError:
             schema_state = replace(schema_state, current_status=PipelineRunStatus.FAILED)
             raise
-        except PipelineExecutionError:
+        except PipelineExecutionError as exc:
             schema_state = replace(schema_state, current_status=PipelineRunStatus.FAILED)
+            # What the calls made before the failure cost is recorded with it
+            exc.llm_metadata = exc.llm_metadata or self.spent_metadata()
             raise
         except Exception as exc:
             _logger.error(f"Unexpected error during schema extraction: {exc}", exc_info=True)
@@ -637,10 +639,11 @@ class SchemaExtractionOrchestrator(PipelineOrchestrator):
                 result={"error": "Schema extraction encountered an unexpected error"},
             )
             raise PipelineExecutionError(
-                "Schema extraction encountered an unexpected error"
+                "Schema extraction encountered an unexpected error",
+                llm_metadata=self.spent_metadata(),
             ) from exc
 
-        return schema_state
+        return replace(schema_state, llm_metadata=self.spent_metadata())
 
     def _propose(self, state: SchemaExtractionState) -> SchemaExtractionState:
         """Propose the run's candidates; the result gains the proposal's id and counts."""
@@ -664,6 +667,19 @@ class SchemaExtractionOrchestrator(PipelineOrchestrator):
     # ------------------------------------------------------------------
     # Stage helpers
     # ------------------------------------------------------------------
+
+    def _report_stage(
+        self, state: SchemaExtractionState, stage: str, done: int, total: int
+    ) -> None:
+        """
+        Record the stage the run is in and how far through it (``stage`` is a key
+        of STAGE_PROMPTS). Candidate identification reads the chunks, so its items
+        are the chunks read so far; the stages after it are one model call each,
+        so the run's items stay at all the chunks while they work.
+        """
+        chunks = len(state.text_chunks)
+        items_done = done if stage == "candidate_identification" else chunks
+        self._report_progress(items_done, chunks, StageProgress(stage, done, total))
 
     def _chunk_text(self, text: str, max_chars: int = MAX_CHUNK_CHARS) -> list[str]:
         """
@@ -760,7 +776,7 @@ class SchemaExtractionOrchestrator(PipelineOrchestrator):
         seen: set[str] = set()
         all_candidates: list[str] = []
         total = len(state.text_chunks)
-        self._report_progress(0, total)
+        self._report_stage(state, "candidate_identification", 0, total)
 
         for done, chunk in enumerate(state.text_chunks, start=1):
             user_prompt = render(prompt.user, {"chunk": chunk})
@@ -794,7 +810,7 @@ class SchemaExtractionOrchestrator(PipelineOrchestrator):
                 if key not in seen:
                     seen.add(key)
                     all_candidates.append(candidate)
-            self._report_progress(done, total)
+            self._report_stage(state, "candidate_identification", done, total)
 
         return replace(
             state,
@@ -846,12 +862,14 @@ class SchemaExtractionOrchestrator(PipelineOrchestrator):
             {"labels": label_list, "context": state.normalized_text[:3000], "example": example},
         )
 
+        self._report_stage(state, "definition_synthesis", 0, 1)
         response = await self._call_llm(
             system_prompt=system_prompt,
             user_prompt=user_prompt,
             **llm_parameters(state.input_data, self._config, 3000),
             response_format="json",
         )
+        self._report_stage(state, "definition_synthesis", 1, 1)
 
         definitions_dict: dict[str, str] = {}
         try:
@@ -958,12 +976,14 @@ class SchemaExtractionOrchestrator(PipelineOrchestrator):
                 "value_types": ", ".join(ATTRIBUTE_VALUE_TYPES),
             },
         )
+        self._report_stage(state, "placement", 0, 1)
         response = await self._call_llm(
             system_prompt=prompt.system,
             user_prompt=user_prompt,
             **llm_parameters(state.input_data, self._config, 4000),
             response_format="json",
         )
+        self._report_stage(state, "placement", 1, 1)
         state = replace(state, existing_classes=existing)
 
         entries: dict[str, dict[str, Any]] = {}
@@ -1096,12 +1116,14 @@ class SchemaExtractionOrchestrator(PipelineOrchestrator):
             {"classes": ", ".join(labels), "context": state.normalized_text[:3000]},
         )
 
+        self._report_stage(state, "connection_proposal", 0, 1)
         response = await self._call_llm(
             system_prompt=system_prompt,
             user_prompt=user_prompt,
             **llm_parameters(state.input_data, self._config, 4000),
             response_format="json",
         )
+        self._report_stage(state, "connection_proposal", 1, 1)
         if response.finish_reason == "length":
             warning = {
                 "stage": "connection_proposal",
@@ -1216,12 +1238,14 @@ class SchemaExtractionOrchestrator(PipelineOrchestrator):
             {"terms": ", ".join(labels), "context": state.normalized_text[:3000]},
         )
 
+        self._report_stage(state, "disambiguation", 0, 1)
         response = await self._call_llm(
             system_prompt=system_prompt,
             user_prompt=user_prompt,
             **llm_parameters(state.input_data, self._config, 2000),
             response_format="json",
         )
+        self._report_stage(state, "disambiguation", 1, 1)
 
         disambiguated = list(state.candidate_classes)
         try:

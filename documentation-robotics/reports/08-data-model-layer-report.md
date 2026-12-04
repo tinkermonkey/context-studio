@@ -16,11 +16,11 @@ Data entities, relationships, and data structure definitions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 65    |
+| Elements                  | 66    |
 | Intra-Layer Relationships | 11    |
-| Inter-Layer Relationships | 163   |
+| Inter-Layer Relationships | 164   |
 | Inbound Relationships     | 79    |
-| Outbound Relationships    | 84    |
+| Outbound Relationships    | 85    |
 
 **Cross-Layer References**:
 
@@ -63,6 +63,7 @@ Data entities, relationships, and data structure definitions.
 | `data-model.objectschema.knowledge-graph`               | `objectschema` | 0             |
 | `data-model.objectschema.mapping-choices`               | `objectschema` | 0             |
 | `data-model.objectschema.mapping-rules-at-risk`         | `objectschema` | 0             |
+| `data-model.objectschema.model-price`                   | `objectschema` | 0             |
 | `data-model.objectschema.ontology-class-entity`         | `objectschema` | 0             |
 | `data-model.objectschema.ontology-entity`               | `objectschema` | 3             |
 | `data-model.objectschema.operation-amendment`           | `objectschema` | 0             |
@@ -246,6 +247,7 @@ flowchart TB
 | `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.individual-entity`                                 | `api.response.individual-response`                                                   | `api`        | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.individual-entity`                                 | `data-store.collection.ontology-entities`                                            | `data-store` | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.knowledge-graph`                                   | `api.response.knowledge-graph-response`                                              | `api`        | `maps-to`   | many-to-many | medium   |
+| `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.model-price`                                       | `api.response.model-price-view`                                                      | `api`        | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.ontology-class-entity`                             | `api.response.class-response`                                                        | `api`        | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.ontology-class-entity`                             | `data-store.collection.ontology-entities`                                            | `data-store` | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.ontology-entity`                                   | `data-store.collection.ontology-entities`                                            | `data-store` | `maps-to`   | many-to-many | medium   |
@@ -957,6 +959,26 @@ MappingRulesAtRiskResponse: \{mapping_id, risks, total\}; a risk (RuleAtRiskResp
 | ----------- | ------------------------------------------------------- | ---------- | --------- |
 | inter-layer | `application.applicationfunction.mapping-rules-at-risk` | `accesses` | inbound   |
 
+### Model Price {#model-price}
+
+**ID**: `data-model.objectschema.model-price`
+
+**Type**: `objectschema`
+
+Domain value: USD per million tokens for a model's input, cache reads and output; looked up by model id, so a configuration is priced by its model.
+
+#### Attributes
+
+| Name | Value  |
+| ---- | ------ |
+| type | object |
+
+#### Relationships
+
+| Type        | Related Element                 | Predicate | Direction |
+| ----------- | ------------------------------- | --------- | --------- |
+| inter-layer | `api.response.model-price-view` | `maps-to` | outbound  |
+
 ### Ontology Class Entity {#ontology-class-entity}
 
 **ID**: `data-model.objectschema.ontology-class-entity`
@@ -1141,7 +1163,7 @@ Domain value: one version of a pipeline implementation's configuration (built-in
 
 **Type**: `objectschema`
 
-Domain entity: one run of a pipeline (type, implementation, configuration version, status, stage progress), specialized per pipeline type.
+Domain entity: one run of a pipeline (type, implementation, configuration version, status, stage progress, and in llm_metadata what its model calls cost: tokens split into input, cache and output, and cost_usd when the model has a price), specialized per pipeline type.
 
 #### Attributes
 
@@ -1732,4 +1754,4 @@ String schema for entity identifiers — UUID v4 format, used as primary keys ac
 
 ---
 
-Generated: 2026-12-04T19:02:28.232Z | Model Version: 0.1.0
+Generated: 2026-12-04T20:45:19.619Z | Model Version: 0.1.0
