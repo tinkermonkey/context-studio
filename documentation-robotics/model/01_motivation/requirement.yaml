@@ -628,7 +628,7 @@ motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits:
   type: requirement
   layer_id: motivation
   name: A long text field is proposed as anchored edits
-  description: "#1630: a client changes part of a description or a taxonomy vision by edits anchored on the existing text (insert after an anchor, replace an anchor, delete an anchor), applied in order, instead of resending the whole value. The proposal is refused if an anchor is missing or appears more than once. Adding one bullet to a 7,000-character vision takes one short edit."
+  description: "#1630: a client changes part of a description, a taxonomy vision or a class's standard_reference (#1944) by edits anchored on the existing text (insert after an anchor, replace an anchor, delete an anchor), applied in order, instead of resending the whole value. The proposal is refused if an anchor is missing or appears more than once. Adding one bullet to a 7,000-character vision takes one short edit. The propose_changes tool description names the fields that take anchored edits."
   attributes:
     requirementType: functional
     priority: high
@@ -837,4 +837,34 @@ motivation.requirement.an-advocate-can-state-its-bar-for-oppose:
   metadata:
     created_at: 2026-12-04T14:39:44.509Z
     updated_at: 2026-12-04T14:39:44.509Z
+    version: 1
+motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal:
+  id: 40b1f36e-f908-403a-80f8-0f0788663e94
+  path: motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: New classes can distinguish from each other in one proposal
+  description: '#1944: a class''s distinguish_from may name, by "$ref", a class an earlier create in the same proposal makes, as parent_class_id can; the ref resolves to the class''s id when it applies, and the operation fails unresolved_ref if that create did not apply. Two sibling classes point at each other in one proposal: the second create names the first, and an update of the first (after the second) names the second.'
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-04T17:06:05.284Z
+    updated_at: 2026-12-04T17:06:05.284Z
+    version: 1
+motivation.requirement.a-required-attribute-on-a-new-class-is-additive:
+  id: 7f9f3da5-dfc7-4232-93c9-c4146861d2e6
+  path: motivation.requirement.a-required-attribute-on-a-new-class-is-additive
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A required attribute on a new class is additive
+  description: '#1944: an attribute create with is_required true is breaking because every existing element of its owner lacks the value; when its owner (class_id or property_id) is a "$ref" to a create in the same proposal, nothing of that owner exists yet, so the create is scored additive. A claimed scope can still make it stricter.'
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-04T17:06:05.284Z
+    updated_at: 2026-12-04T17:06:05.284Z
     version: 1
