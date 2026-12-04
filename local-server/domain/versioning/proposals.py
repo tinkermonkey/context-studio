@@ -182,6 +182,11 @@ class OperationKind(str, Enum):
     # changes are proposed there
     MAPPING = "mapping"
     MAPPING_RULE = "mapping_rule"
+    # A litmus test in the proposal's taxonomy's library, where it is attached,
+    # and one of its examples (domain.litmus, #1993)
+    LITMUS_TEST = "litmus_test"
+    LITMUS_ATTACHMENT = "litmus_attachment"
+    LITMUS_EXAMPLE = "litmus_example"
 
 
 class ResolutionStrategy(str, Enum):
@@ -270,6 +275,8 @@ EDITORIAL_FIELDS = frozenset(
         "standard_reference",
         # Who made a mapping rule and how sure they are: it changes nothing mapped
         "curation",
+        # Why a litmus example has its answer: it changes nothing asked or expected
+        "reason",
     }
 )
 # List fields where a superset of the current value only adds.

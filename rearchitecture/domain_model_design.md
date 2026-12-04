@@ -780,18 +780,24 @@ Each bounded context is a package under `local-server/domain/`. The arrows are t
           │                                events, snapshots)
           ├────────────► Interchange      (bundles; the batch-run correlation context)
           ├────────────► Extraction       (SourceRepository port, to read passages)
-          └────────────► Mapping          (MappingService to apply, entities, rules,
-                                           value objects, events)
+          ├────────────► Mapping          (MappingService to apply, entities, rules,
+          │                                value objects, events)
+          └────────────► Litmus           (LitmusService to apply, entities, value
+                                           objects, exceptions, events)
 
   Mapping ─────────────► Ontology         (OntologyRepository port, to check what a
                                            rule names; snapshots, which its
+                                           entities register with)
+
+  Litmus ──────────────► Ontology         (OntologyRepository port, to check what a
+                                           test is attached to; snapshots, which its
                                            entities register with)
 
   Interchange ─────────► Ontology, Versioning (proposal value objects)
 
   Shared kernel (domain/ports.py, domain/events.py): EventPublisher, DomainEvent,
   ChangeRecordPort. OntologyRepository is read by Extraction, Pipelines,
-  Versioning, Interchange and Mapping; LLMProvider by Extraction and Pipelines.
+  Versioning, Interchange, Mapping and Litmus; LLMProvider by Extraction and Pipelines.
 ```
 
 **The rule.** A context may depend on another context's ports, entities, value objects, exceptions, public functions, and its application service's public methods. The application service is always injected at the composition root, never constructed. **Reading another context's repository ports is allowed** (Graph, Extraction, Pipelines, Versioning and Interchange read ontology data through `OntologyRepository`); a context changes another context's data only through that context's application service (pipelines propose through `ProposalService` and apply through `OntologyService`, so validation and the approval policy stay in one place). **Forbidden, and checked:** touching another context's repository implementations or adapters, or its private (`_`) names or modules. A context never shares state through ambient globals (one known exception, below).

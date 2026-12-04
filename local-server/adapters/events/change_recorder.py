@@ -15,6 +15,7 @@ from typing import Any, Optional
 
 from domain.extraction.events import ExtractionCompleted
 from domain.interchange.services import get_current_batch_run_id
+from domain.litmus.events import LitmusEntityCreated, LitmusEntityDeleted, LitmusEntityUpdated
 from domain.mapping.events import (
     MappingCreated,
     MappingDeleted,
@@ -109,6 +110,7 @@ class ChangeEventRecorder:
             (RelationshipUpdated, self.on_relationship_updated),
             (RelationshipDeleted, self.on_relationship_deleted),
             *self.mapping_handlers(),
+            *self.litmus_handlers(),
         ):
             publisher.subscribe(event, handler)
 
@@ -121,6 +123,14 @@ class ChangeEventRecorder:
             (MappingRuleCreated, self.on_mapping_rule_created),
             (MappingRuleUpdated, self.on_mapping_rule_updated),
             (MappingRuleDeleted, self.on_mapping_rule_deleted),
+        ]
+
+    def litmus_handlers(self) -> list[tuple[type, Any]]:
+        """The litmus context's events and the handler recording each (#1993)."""
+        return [
+            (LitmusEntityCreated, self.on_litmus_created),
+            (LitmusEntityUpdated, self.on_litmus_updated),
+            (LitmusEntityDeleted, self.on_litmus_deleted),
         ]
 
     def on_extraction_completed(self, event: ExtractionCompleted) -> None:
@@ -577,6 +587,46 @@ class ChangeEventRecorder:
             new_state=event.new_values,
             previous_state=event.old_values,
             change_reason=f"Mapping rule updated: {', '.join(event.new_values)}",
+        )
+
+    # --- Litmus Event Handlers ---
+
+    @staticmethod
+    def _litmus_label(entity_type: str) -> str:
+        """'litmus_attachment' -> 'Litmus attachment'."""
+        return entity_type.replace("_", " ").capitalize()
+
+    def on_litmus_created(self, event: LitmusEntityCreated) -> None:
+        """Handle LitmusEntityCreated events (a test, attachment or example)."""
+        self._record(
+            entity_id=event.entity_id,
+            entity_type=event.entity_type,
+            operation=ChangeOperation.CREATE,
+            new_state=event.snapshot,
+            change_reason=f"{self._litmus_label(event.entity_type)} created",
+        )
+
+    def on_litmus_updated(self, event: LitmusEntityUpdated) -> None:
+        """Handle LitmusEntityUpdated events."""
+        self._record(
+            entity_id=event.entity_id,
+            entity_type=event.entity_type,
+            operation=ChangeOperation.UPDATE,
+            new_state=event.new_values,
+            previous_state=event.old_values,
+            change_reason=(
+                f"{self._litmus_label(event.entity_type)} updated: {', '.join(event.new_values)}"
+            ),
+        )
+
+    def on_litmus_deleted(self, event: LitmusEntityDeleted) -> None:
+        """Handle LitmusEntityDeleted events."""
+        self._record(
+            entity_id=event.entity_id,
+            entity_type=event.entity_type,
+            operation=ChangeOperation.DELETE,
+            previous_state=event.snapshot,
+            change_reason=f"{self._litmus_label(event.entity_type)} deleted",
         )
 
     def on_mapping_rule_deleted(self, event: MappingRuleDeleted) -> None:

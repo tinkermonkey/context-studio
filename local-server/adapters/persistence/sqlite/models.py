@@ -2698,3 +2698,122 @@ class TaxonomyAdvocateRecord(Base):
 
     def __repr__(self) -> str:
         return f"<TaxonomyAdvocateRecord(taxonomy={self.taxonomy_id}, advocate={self.advocate_id})>"
+
+
+class LitmusTestRecord(Base):
+    """A litmus test in a taxonomy's library (domain.litmus.entities.LitmusTest)."""
+
+    __tablename__ = "litmus_tests"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    taxonomy_id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("ontology_entities.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    identifier: Mapped[str] = mapped_column(
+        String(255), nullable=False, doc="Slug, unique in the taxonomy"
+    )
+    question: Mapped[str] = mapped_column(Text, nullable=False)
+    state: Mapped[str] = mapped_column(String(20), nullable=False, default="draft")
+    measured_agreement: Mapped[float | None] = mapped_column(
+        Float, nullable=True, doc="Agreement with the examples' answers, 0..1, when measured"
+    )
+    measured_examples: Mapped[int | None] = mapped_column(
+        Integer, nullable=True, doc="How many examples the agreement was measured on"
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        UtcDateTime(), nullable=False, default=lambda: datetime.now(timezone.utc)
+    )
+    last_modified: Mapped[datetime] = mapped_column(
+        UtcDateTime(),
+        nullable=False,
+        default=lambda: datetime.now(timezone.utc),
+        onupdate=lambda: datetime.now(timezone.utc),
+    )
+
+    __table_args__ = (
+        UniqueConstraint("taxonomy_id", "identifier", name="uk_litmus_test_identifier"),
+        CheckConstraint("state IN ('draft', 'kept', 'retired')", name="check_litmus_test_state"),
+    )
+
+    def __repr__(self) -> str:
+        return f"<LitmusTestRecord(id={self.id}, identifier={self.identifier})>"
+
+
+class LitmusAttachmentRecord(Base):
+    """
+    One node a litmus test sits on. entity_id has no foreign key: it may name a
+    class, a predicate, an individual or a relationship, each in its own table.
+    """
+
+    __tablename__ = "litmus_attachments"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    test_id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("litmus_tests.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    entity_kind: Mapped[str] = mapped_column(String(20), nullable=False)
+    entity_id: Mapped[str] = mapped_column(String(36), nullable=False, index=True)
+    polarity: Mapped[str] = mapped_column(String(10), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        UtcDateTime(), nullable=False, default=lambda: datetime.now(timezone.utc)
+    )
+    last_modified: Mapped[datetime] = mapped_column(
+        UtcDateTime(),
+        nullable=False,
+        default=lambda: datetime.now(timezone.utc),
+        onupdate=lambda: datetime.now(timezone.utc),
+    )
+
+    __table_args__ = (
+        UniqueConstraint("test_id", "entity_id", name="uk_litmus_attachment_entity"),
+        CheckConstraint(
+            "entity_kind IN ('class', 'predicate', 'individual', 'relationship')",
+            name="check_litmus_attachment_entity_kind",
+        ),
+        CheckConstraint("polarity IN ('toward', 'away')", name="check_litmus_attachment_polarity"),
+    )
+
+    def __repr__(self) -> str:
+        return f"<LitmusAttachmentRecord(test={self.test_id}, entity={self.entity_id})>"
+
+
+class LitmusExampleRecord(Base):
+    """A litmus test's example: a passage and the answer the test should give on it."""
+
+    __tablename__ = "litmus_examples"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, nullable=False)
+    test_id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("litmus_tests.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    snippet: Mapped[str] = mapped_column(Text, nullable=False)
+    expected_answer: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    reason: Mapped[str] = mapped_column(Text, nullable=False)
+    origin: Mapped[str] = mapped_column(String(20), nullable=False, default="draft")
+    created_at: Mapped[datetime] = mapped_column(
+        UtcDateTime(), nullable=False, default=lambda: datetime.now(timezone.utc)
+    )
+    last_modified: Mapped[datetime] = mapped_column(
+        UtcDateTime(),
+        nullable=False,
+        default=lambda: datetime.now(timezone.utc),
+        onupdate=lambda: datetime.now(timezone.utc),
+    )
+
+    __table_args__ = (
+        CheckConstraint(
+            "origin IN ('gold', 'reviewer', 'draft')", name="check_litmus_example_origin"
+        ),
+    )
+
+    def __repr__(self) -> str:
+        return f"<LitmusExampleRecord(id={self.id}, test={self.test_id})>"

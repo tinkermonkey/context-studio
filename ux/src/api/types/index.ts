@@ -4807,6 +4807,46 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/litmus-tests": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * List Litmus Tests
+     * @description Litmus tests, by identifier: every one, a taxonomy's, or those attached to an entity.
+     */
+    get: operations["list_litmus_tests_api_litmus_tests_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/litmus-tests/{test_id}": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Litmus Test
+     * @description A litmus test with its attachments (each node named) and its examples.
+     */
+    get: operations["get_litmus_test_api_litmus_tests__test_id__get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/advocates": {
     parameters: {
       query?: never;
@@ -9388,6 +9428,182 @@ export interface components {
       offset: number;
     };
     /**
+     * LitmusAttachmentResponse
+     * @description One node a litmus test sits on.
+     */
+    LitmusAttachmentResponse: {
+      /**
+       * Id
+       * @description The attachment's id
+       */
+      id: string;
+      /**
+       * Entity Kind
+       * @description class, predicate, individual or relationship
+       */
+      entity_kind: string;
+      /**
+       * Entity Id
+       * @description The node
+       */
+      entity_id: string;
+      /**
+       * Polarity
+       * @description toward (a yes pulls toward the node) or away (a yes pushes away)
+       */
+      polarity: string;
+      /**
+       * Found
+       * @description False when the node no longer exists
+       */
+      found: boolean;
+      /**
+       * Title
+       * @description The node's title (None if gone)
+       */
+      title?: string | null;
+      /**
+       * Identifier
+       * @description Its identifier, for a class or predicate
+       */
+      identifier?: string | null;
+    };
+    /**
+     * LitmusExampleResponse
+     * @description A passage and the answer the test should give on it.
+     */
+    LitmusExampleResponse: {
+      /** Id */
+      id: string;
+      /** Snippet */
+      snippet: string;
+      /**
+       * Expected Answer
+       * @description True for yes, False for no
+       */
+      expected_answer: boolean;
+      /**
+       * Reason
+       * @description Why that is the answer
+       */
+      reason: string;
+      /**
+       * Origin
+       * @description gold, reviewer or draft
+       */
+      origin: string;
+    };
+    /**
+     * LitmusTestListResponse
+     * @description Litmus tests, by identifier.
+     */
+    LitmusTestListResponse: {
+      /** Items */
+      items: components["schemas"]["LitmusTestSummaryResponse"][];
+      /** Total */
+      total: number;
+    };
+    /**
+     * LitmusTestResponse
+     * @description A litmus test with its attachments and examples.
+     */
+    LitmusTestResponse: {
+      /** Id */
+      id: string;
+      /** Taxonomy Id */
+      taxonomy_id: string;
+      /**
+       * Identifier
+       * @description Its name, unique in the taxonomy
+       */
+      identifier: string;
+      /**
+       * Question
+       * @description The yes/no question a decision model answers
+       */
+      question: string;
+      /**
+       * State
+       * @description draft, kept or retired
+       */
+      state: string;
+      /**
+       * Measured Agreement
+       * @description How often the decision model gave the examples' answers, 0 to 1 (None: never measured)
+       */
+      measured_agreement?: number | null;
+      /**
+       * Measured Examples
+       * @description How many examples that was measured on
+       */
+      measured_examples?: number | null;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /**
+       * Last Modified
+       * Format: date-time
+       */
+      last_modified: string;
+      /** Attachments */
+      attachments: components["schemas"]["LitmusAttachmentResponse"][];
+      /** Example Count */
+      example_count: number;
+      /** Examples */
+      examples: components["schemas"]["LitmusExampleResponse"][];
+    };
+    /**
+     * LitmusTestSummaryResponse
+     * @description A litmus test with its attachments and how many examples it has.
+     */
+    LitmusTestSummaryResponse: {
+      /** Id */
+      id: string;
+      /** Taxonomy Id */
+      taxonomy_id: string;
+      /**
+       * Identifier
+       * @description Its name, unique in the taxonomy
+       */
+      identifier: string;
+      /**
+       * Question
+       * @description The yes/no question a decision model answers
+       */
+      question: string;
+      /**
+       * State
+       * @description draft, kept or retired
+       */
+      state: string;
+      /**
+       * Measured Agreement
+       * @description How often the decision model gave the examples' answers, 0 to 1 (None: never measured)
+       */
+      measured_agreement?: number | null;
+      /**
+       * Measured Examples
+       * @description How many examples that was measured on
+       */
+      measured_examples?: number | null;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /**
+       * Last Modified
+       * Format: date-time
+       */
+      last_modified: string;
+      /** Attachments */
+      attachments: components["schemas"]["LitmusAttachmentResponse"][];
+      /** Example Count */
+      example_count: number;
+    };
+    /**
      * MappingCheckResponse
      * @description What is wrong with a mapping that proposals didn't catch.
      */
@@ -9926,7 +10142,10 @@ export interface components {
       | "relationship"
       | "predicate"
       | "mapping"
-      | "mapping_rule";
+      | "mapping_rule"
+      | "litmus_test"
+      | "litmus_attachment"
+      | "litmus_example";
     /**
      * OperationOpinionsResponse
      * @description The opinions on one operation, oldest first.
@@ -20195,6 +20414,78 @@ export interface operations {
         };
       };
       /** @description No mapping with this id */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  list_litmus_tests_api_litmus_tests_get: {
+    parameters: {
+      query?: {
+        /** @description Only this taxonomy's tests */
+        taxonomy_id?: string | null;
+        /** @description Only the tests attached to this entity */
+        entity_id?: string | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["LitmusTestListResponse"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_litmus_test_api_litmus_tests__test_id__get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        test_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["LitmusTestResponse"];
+        };
+      };
+      /** @description No litmus test with this id */
       404: {
         headers: {
           [name: string]: unknown;

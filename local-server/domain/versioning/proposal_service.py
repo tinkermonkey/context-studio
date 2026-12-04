@@ -42,6 +42,8 @@ from typing import TYPE_CHECKING, Any, Callable, Collection, Iterable, Mapping, 
 from uuid import uuid4
 
 from domain.interchange.services import get_current_batch_run_id, set_batch_run_context
+from domain.litmus.exceptions import LitmusError
+from domain.litmus.value_objects import AttachedKind, LitmusState
 from domain.mapping.entities import Mapping as RuleMapping
 from domain.mapping.exceptions import (
     InvalidMappingRuleError,
@@ -166,6 +168,7 @@ from domain.versioning.yielding import (
 
 if TYPE_CHECKING:
     from domain.extraction.ports import SourceRepository
+    from domain.litmus.services import LitmusService
     from domain.mapping.services import MappingService
     from domain.ontology.entities import AttributeDefinition
     from domain.ontology.ports import OntologyRepository
@@ -240,6 +243,19 @@ _ENTITY_TYPES: dict[OperationKind, str] = {
     K.RELATIONSHIP: "relationship",
     K.MAPPING: "mapping",
     K.MAPPING_RULE: "mapping_rule",
+    K.LITMUS_TEST: "litmus_test",
+    K.LITMUS_ATTACHMENT: "litmus_attachment",
+    K.LITMUS_EXAMPLE: "litmus_example",
+}
+
+# The litmus kinds (domain.litmus, #1993)
+_LITMUS_KINDS = frozenset({K.LITMUS_TEST, K.LITMUS_ATTACHMENT, K.LITMUS_EXAMPLE})
+# The operation kind of each kind of node a litmus test can sit on, for "$ref" ids
+_ATTACHED_REF_KINDS: dict[AttachedKind, OperationKind] = {
+    AttachedKind.CLASS: K.CLASS,
+    AttachedKind.PREDICATE: K.PREDICATE,
+    AttachedKind.INDIVIDUAL: K.INDIVIDUAL,
+    AttachedKind.RELATIONSHIP: K.RELATIONSHIP,
 }
 
 # Fields that follow another entity rather than being set on this one: a class's
@@ -270,10 +286,27 @@ _TEXT_FIELDS = frozenset(
         "default_value",
         # A mapping rule's kind (domain.mapping.value_objects.RuleKind)
         "kind",
+        # A litmus test, its attachments and examples (domain.litmus)
+        "question",
+        "state",
+        "entity_kind",
+        "entity_id",
+        "polarity",
+        "snippet",
+        "reason",
+        "origin",
     }
 )
 _BOOL_FIELDS = frozenset(
-    {"is_required", "is_relevant", "derived", "hierarchy", *PREDICATE_CHARACTERISTICS}
+    {
+        "is_required",
+        "is_relevant",
+        "derived",
+        "hierarchy",
+        *PREDICATE_CHARACTERISTICS,
+        # A litmus example's answer: true for yes
+        "expected_answer",
+    }
 )
 _INT_FIELDS = frozenset(
     {"sort_order", "min_per_source", "max_per_source", "max_per_target", "position"}
@@ -337,6 +370,7 @@ ID_FIELDS: dict[str, tuple[OperationKind, ...]] = {
     "target_id": (K.CLASS, K.INDIVIDUAL),
     "target_taxonomy_id": (K.TAXONOMY,),
     "mapping_id": (K.MAPPING,),
+    "test_id": (K.LITMUS_TEST,),
 }
 
 # The operation kind of each entity kind a mapping rule names, for "$ref" ids
@@ -534,6 +568,25 @@ OPERATION_FIELDS: dict[OperationKind, OperationFields] = {
         update=frozenset({"params", "identifier", "description", "curation"}),
         clearable=frozenset({"identifier", "description", "curation"}),
     ),
+    # A litmus test is in the proposal's taxonomy's library (domain.litmus,
+    # #1993). It starts as a draft; an update can make it draft or retired,
+    # never kept (only measuring it does)
+    K.LITMUS_TEST: OperationFields(
+        create=frozenset({"identifier", "question"}),
+        required=frozenset({"identifier", "question"}),
+        update=frozenset({"identifier", "question", "state"}),
+    ),
+    # Where a test sits; to move it, delete it and attach again
+    K.LITMUS_ATTACHMENT: OperationFields(
+        create=frozenset({"test_id", "entity_kind", "entity_id", "polarity"}),
+        required=frozenset({"test_id", "entity_kind", "entity_id", "polarity"}),
+        update=frozenset({"polarity"}),
+    ),
+    K.LITMUS_EXAMPLE: OperationFields(
+        create=frozenset({"test_id", "snippet", "expected_answer", "reason", "origin"}),
+        required=frozenset({"test_id", "snippet", "expected_answer", "reason"}),
+        update=frozenset({"snippet", "expected_answer", "reason", "origin"}),
+    ),
 }
 
 
@@ -593,6 +646,15 @@ def _free_seq(taken: Collection[int], after: int, before: int) -> int:
         if seq not in taken:
             return seq
     return max([*taken, after]) + 1
+
+
+@dataclass
+class _LitmusPlan:
+    """What a proposal's earlier litmus operations add, as its checks go."""
+
+    # Identifiers of the tests it creates, and (test, entity) pairs it attaches
+    identifiers: set[str] = dataclass_field(default_factory=set)
+    attached: set[tuple[str, str]] = dataclass_field(default_factory=set)
 
 
 @dataclass
@@ -879,6 +941,7 @@ class ProposalService:
         entity_sources: EntitySourceRepository | None = None,
         source_repo: SourceRepository | None = None,
         mapping_service: MappingService | None = None,
+        litmus_service: LitmusService | None = None,
     ) -> None:
         """
         Args:
@@ -905,6 +968,8 @@ class ProposalService:
                 passage's shape is checked
             mapping_service: The write path for mappings and their rules
                 (#1752); without it mapping operations are refused
+            litmus_service: The write path for litmus tests, their attachments
+                and examples (#1993); without it litmus operations are refused
         """
         self._proposals = proposals
         self._ontology = ontology_service
@@ -917,6 +982,7 @@ class ProposalService:
         self._sources = entity_sources
         self._source_repo = source_repo
         self._mappings = mapping_service
+        self._litmus = litmus_service
         # One lock per proposal: a desktop app runs one process, so two requests
         # deciding on the same proposal are serialized here.
         self._locks: dict[str, threading.Lock] = {}
@@ -1053,6 +1119,7 @@ class ProposalService:
         planned: dict[str, str | None] = {}
         # Mappings and rule identifiers earlier operations in the proposal add
         mapping_plan = _MappingPlan()
+        litmus_plan = _LitmusPlan()
         for draft in sorted(operations, key=lambda d: d.seq):
             try:
                 seq = draft.seq
@@ -1067,6 +1134,7 @@ class ProposalService:
                 self._check_predicate(operation, taxonomy_id, planned)
                 self._check_predicate_op(operation, taxonomy_id, planned, deleted)
                 self._check_mapping_op(operation, taxonomy_id, refs, mapping_plan)
+                self._check_litmus_op(operation, taxonomy_id, refs, litmus_plan)
                 self._check_conflicts(operation, touched, deleted)
                 built.append(operation)
                 if operation.ref and operation.op is OperationType.CREATE:
@@ -1530,6 +1598,10 @@ class ProposalService:
                 return {entity.source_taxonomy_id}  # a mapping belongs to its source
             if kind is K.MAPPING_RULE:
                 return self._taxonomies((K.MAPPING,), entity.mapping_id)
+            if kind is K.LITMUS_TEST:
+                return {entity.taxonomy_id}
+            if kind in (K.LITMUS_ATTACHMENT, K.LITMUS_EXAMPLE):
+                return self._taxonomies((K.LITMUS_TEST,), entity.test_id)
             if kind is K.INDIVIDUAL:
                 found: set[str] = set()
                 for class_id in entity.class_ids:
@@ -2193,6 +2265,117 @@ class ProposalService:
         )
         if operation.ref:
             plan.targets[operation.ref] = mapping.target_taxonomy_id
+
+    def _check_litmus_op(
+        self,
+        operation: ProposedOperation,
+        taxonomy_id: str,
+        refs: Mapping[str, OperationKind],
+        plan: _LitmusPlan,
+    ) -> None:
+        """
+        A litmus operation acts on the proposal's taxonomy's library: an
+        existing test (or one it attaches to, or gives an example of) must be
+        in that taxonomy. A test's identifier is unique in the taxonomy, and a
+        change can't make a test kept (only measuring it does). An attachment
+        names an entity of its kind in the taxonomy, or by "$ref" one an
+        earlier create of that kind makes, and a test sits on an entity once.
+        """
+        if operation.kind not in _LITMUS_KINDS:
+            return
+        if self._litmus is None:
+            raise _Invalid("invalid", "This server has no litmus tests to change")
+        fields = operation.fields
+        current = (
+            self._load(operation.kind, operation.target_id)
+            if operation.op is not OperationType.CREATE and not _is_ref(operation.target_id)
+            else None
+        )
+        test_id = fields.get("test_id") or getattr(current, "test_id", None)
+        if operation.kind is K.LITMUS_TEST and current is not None:
+            test_id = current.id
+        if test_id and not _is_ref(test_id):
+            test = self._litmus.get_test(test_id)
+            if test is not None and test.taxonomy_id != taxonomy_id:
+                raise _Invalid(
+                    "invalid",
+                    f"litmus test {test_id} is in taxonomy {test.taxonomy_id}; propose its"
+                    " changes there",
+                )
+        if operation.kind is K.LITMUS_TEST:
+            if fields.get("state") == LitmusState.KEPT.value:
+                raise _Invalid(
+                    "invalid",
+                    "A litmus test is kept only by measuring it against its examples;"
+                    " a change can make it draft or retired",
+                )
+            identifier = fields.get("identifier")
+            if isinstance(identifier, str):
+                try:
+                    identifier = validate_identifier(identifier)
+                except ValueError as exc:
+                    raise _Invalid("invalid", str(exc)) from exc
+                taken = next(
+                    (
+                        t
+                        for t in self._litmus.list_tests(taxonomy_id)
+                        if t.identifier == identifier and t.id != getattr(current, "id", None)
+                    ),
+                    None,
+                )
+                if taken is not None:
+                    raise _Invalid(
+                        "duplicate",
+                        f"taxonomy {taxonomy_id} already has a litmus test '{identifier}'"
+                        f" ({taken.id})",
+                    )
+                if identifier in plan.identifiers:
+                    raise _Invalid(
+                        "duplicate",
+                        f"an earlier operation already gives a litmus test '{identifier}'",
+                    )
+                plan.identifiers.add(identifier)
+        if operation.kind is K.LITMUS_ATTACHMENT and operation.op is OperationType.CREATE:
+            self._check_attached_entity(operation, taxonomy_id, refs, plan)
+
+    def _check_attached_entity(
+        self,
+        operation: ProposedOperation,
+        taxonomy_id: str,
+        refs: Mapping[str, OperationKind],
+        plan: _LitmusPlan,
+    ) -> None:
+        """An attachment's entity: of its kind, in the taxonomy, attached to its test once."""
+        assert self._litmus is not None
+        fields = operation.fields
+        kind = AttachedKind(fields["entity_kind"])  # checked by _check_values
+        entity_id, test_id = fields["entity_id"], fields["test_id"]
+        if _is_ref(entity_id):
+            ref_kind = refs.get(entity_id[1:])
+            if ref_kind is None:
+                raise _Invalid(
+                    "unknown_ref", f"entity_id {entity_id} names no create earlier in the proposal"
+                )
+            if ref_kind is not _ATTACHED_REF_KINDS[kind]:
+                raise _Invalid(
+                    "endpoint_not_found",
+                    f"entity_id {entity_id} is a {ref_kind.value}, not a {kind.value}",
+                )
+        else:
+            problem = self._litmus.entity_problem(taxonomy_id, kind, entity_id)
+            if problem:
+                raise _Invalid("endpoint_not_found", problem)
+            if not _is_ref(test_id) and any(
+                a.entity_id == entity_id for a in self._litmus.list_attachments(test_id)
+            ):
+                raise _Invalid(
+                    "duplicate", f"litmus test {test_id} already sits on {kind.value} {entity_id}"
+                )
+        if (test_id, entity_id) in plan.attached:
+            raise _Invalid(
+                "duplicate", f"an earlier operation already attaches {test_id} to {entity_id}"
+            )
+        plan.attached.add((test_id, entity_id))
 
     @staticmethod
     def _check_mapping_owner(mapping: Any, taxonomy_id: str) -> None:
@@ -3838,6 +4021,8 @@ class ProposalService:
                 for name, value in operation.fields.items()
             }
             self._resolve_mapping_ids(operation, fields, refs)
+            if operation.kind is K.LITMUS_ATTACHMENT and "entity_id" in fields:
+                fields["entity_id"] = self._resolved(fields["entity_id"], refs)
             if fields.get("distinguish_from"):
                 fields["distinguish_from"] = [
                     {**entry, "class_id": self._resolved(entry["class_id"], refs)}
@@ -6261,6 +6446,9 @@ class ProposalService:
             K.PREDICATE: self._repo.get_predicate,
             K.MAPPING: self._mappings.get_mapping if self._mappings else _nothing,
             K.MAPPING_RULE: self._mappings.get_rule if self._mappings else _nothing,
+            K.LITMUS_TEST: self._litmus.get_test if self._litmus else _nothing,
+            K.LITMUS_ATTACHMENT: self._litmus.get_attachment if self._litmus else _nothing,
+            K.LITMUS_EXAMPLE: self._litmus.get_example if self._litmus else _nothing,
         }[kind]
         if not isinstance(entity_id, str):
             return None
@@ -6293,6 +6481,8 @@ class ProposalService:
 
         if kind in (K.MAPPING, K.MAPPING_RULE):
             return self._dispatch_mapping(kind, op, target, values, proposal)
+        if kind in _LITMUS_KINDS:
+            return self._dispatch_litmus(kind, op, target, values, proposal)
 
         if op is OperationType.DELETE:
             delete = {
@@ -6358,6 +6548,42 @@ class ProposalService:
                 return mappings.move_rule(target, values["position"]).id  # type: ignore[arg-type]
             return mappings.update_rule(target, **values).id  # type: ignore[arg-type]
         except MappingError as exc:
+            raise ValueError(str(exc)) from exc
+
+    def _dispatch_litmus(
+        self,
+        kind: OperationKind,
+        op: OperationType,
+        target: str | None,
+        values: dict[str, Any],
+        proposal: ChangeProposal,
+    ) -> str:
+        """Make a litmus test, attachment or example change through LitmusService."""
+        litmus = self._litmus
+        if litmus is None:
+            raise ValueError("This server has no litmus tests to change")
+        try:
+            if kind is K.LITMUS_TEST:
+                if op is OperationType.CREATE:
+                    return litmus.create_test(taxonomy_id=proposal.taxonomy_id, **values).id
+                if op is OperationType.DELETE:
+                    litmus.delete_test(target)  # type: ignore[arg-type]
+                    return target  # type: ignore[return-value]
+                return litmus.update_test(target, **values).id  # type: ignore[arg-type]
+            if kind is K.LITMUS_ATTACHMENT:
+                if op is OperationType.CREATE:
+                    return litmus.create_attachment(**values).id
+                if op is OperationType.DELETE:
+                    litmus.delete_attachment(target)  # type: ignore[arg-type]
+                    return target  # type: ignore[return-value]
+                return litmus.update_attachment(target, **values).id  # type: ignore[arg-type]
+            if op is OperationType.CREATE:
+                return litmus.create_example(**values).id
+            if op is OperationType.DELETE:
+                litmus.delete_example(target)  # type: ignore[arg-type]
+                return target  # type: ignore[return-value]
+            return litmus.update_example(target, **values).id  # type: ignore[arg-type]
+        except LitmusError as exc:
             raise ValueError(str(exc)) from exc
 
     def _create(

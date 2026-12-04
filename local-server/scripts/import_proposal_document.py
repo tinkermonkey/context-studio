@@ -27,10 +27,12 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from adapters.events.in_process import InProcessEventPublisher
 from adapters.persistence.sqlite.change_repo import SQLiteChangeRepository
 from adapters.persistence.sqlite.connection import DatabaseManager
+from adapters.persistence.sqlite.litmus_repo import SQLiteLitmusRepository
 from adapters.persistence.sqlite.mapping_repo import SQLiteMappingRepository
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.persistence.sqlite.proposal_repo import SQLiteChangeProposalRepository
 from config import get_config_manager
+from domain.litmus.services import LitmusService
 from domain.mapping.services import MappingService
 from domain.ontology.ports import EmbeddingService, OntologyRepository
 from domain.ontology.services import OntologyService
@@ -67,14 +69,21 @@ def main() -> int:
     session_factory = db_manager.get_local_session_factory()
     repo = cast(OntologyRepository, SQLiteOntologyRepository(session_factory))
     mappings = SQLiteMappingRepository(session_factory)
+    litmus = SQLiteLitmusRepository(session_factory)
     publisher = InProcessEventPublisher()
     # Proposing only reads the ontology; no embedding model is needed.
     service = ProposalService(
         SQLiteChangeProposalRepository(session_factory),
         OntologyService(repo, cast(EmbeddingService, None), publisher),
         repo,
-        RevertService(SQLiteChangeRepository(session_factory), repo, mapping_repo=mappings),
+        RevertService(
+            SQLiteChangeRepository(session_factory),
+            repo,
+            mapping_repo=mappings,
+            litmus_repo=litmus,
+        ),
         mapping_service=MappingService(mappings, repo, publisher),
+        litmus_service=LitmusService(litmus, repo, publisher),
     )
 
     try:
