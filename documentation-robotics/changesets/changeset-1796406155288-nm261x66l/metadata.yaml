@@ -1,0 +1,18 @@
+id: changeset-1796406155288-nm261x66l
+name: extract-c157479..662704f
+description: "As-built record of #1945 (get_entity attributes_only; list result cap fits MAX_LIMIT items), verifying the attribute-ids-and-list-limits plan."
+created: 2026-12-04T17:42:35.300Z
+modified: 2026-12-04T17:42:46.366Z
+status: staged
+baseSnapshot: v2:sha256:a909fea6bc87da34b8cc657341e8d60eeeb1adb1e724839f7e9334dfd598c64b
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796404868581-f0lrohemq
+scope:
+  since: origin/main
+  codeCommit: 662704fa65c7c8a58bb9f53d7035189324c6b578
+stats:
+  additions: 0
+  modifications: 0
+  deletions: 0
