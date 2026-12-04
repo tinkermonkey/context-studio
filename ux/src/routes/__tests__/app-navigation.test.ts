@@ -76,15 +76,10 @@ describe("app navigation — pipelines", () => {
     expect(action).toMatchObject({ label: "Benchmark gold", to: "/app/pipelines/gold" });
   });
 
-  it("wires the extraction review route into sidebar, palette and breadcrumbs", () => {
-    expect(SIDEBAR_PATH_MAP["pipelines-review"]).toBe("/app/pipelines/review");
-    expect(getActiveItemId("/app/pipelines/review")).toBe("pipelines-review");
-    expect(getBreadcrumbLabels("/app/pipelines/review")).toEqual([
-      "Pipelines",
-      "Extraction review",
-    ]);
-    const action = NAV_ACTIONS.find((a) => a.id === "nav-extraction-review");
-    expect(action).toMatchObject({ label: "Extraction review", to: "/app/pipelines/review" });
+  it("has no Extraction review route (retired: extractions are reviewed as proposals)", () => {
+    expect(SIDEBAR_PATH_MAP["pipelines-review"]).toBeUndefined();
+    expect(NAV_ACTIONS.find((a) => (a.id as string) === "nav-extraction-review")).toBeUndefined();
+    expect(getActiveItemId("/app/pipelines/review")).not.toBe("pipelines-review");
   });
 
   it("labels the graph view breadcrumb", () => {

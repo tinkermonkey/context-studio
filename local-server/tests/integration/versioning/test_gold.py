@@ -32,7 +32,8 @@ from domain.versioning.bundle_import import SUPERSEDED_REASON
 from domain.versioning.gold import DecisionFilter, DecisionKind
 from domain.versioning.proposal_service import ProposalService
 from domain.versioning.proposals import OperationDraft, OperationKind as K
-from domain.versioning.proposals import OperationStatus, ProposalSource, RejectionReason
+from domain.versioning.proposals import ORIGIN, OperationStatus, ProposalOrigin, ProposalSource
+from domain.versioning.proposals import RejectionReason
 from domain.versioning.proposals import OperationType as T
 from domain.versioning.revert_service import RevertService
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
@@ -487,3 +488,57 @@ def test_review_annotations_round_trip(parts, house):
     with session_factory() as session:
         row = session.query(ProposalDecisionRecord).filter_by(operation_id=ops[1].id).one()
         assert row.annotations == note
+
+
+def test_a_decision_records_the_origin_of_its_pipeline_proposal(parts, house):
+    """#1763: gold says which pipeline, version and model produced the operation."""
+    _, _, _, service, session_factory = parts
+    origin = ProposalOrigin(
+        "individual_extraction", "single_call", "extraction-single-call", 3, "0123456789ab", "opus"
+    )
+    pipeline = service.propose(
+        house["taxonomy"],
+        "Kits",
+        [
+            OperationDraft(
+                1, T.CREATE, K.CLASS, fields={"concept_scheme_id": house["vocab"], "title": "Kit"}
+            ),
+            OperationDraft(2, T.UPDATE, K.CLASS, house["room"], fields={"description": "Any"}),
+        ],
+        ProposalSource.PIPELINE,
+        client_metadata={ORIGIN: origin.to_json()},
+    )
+    ops = {o.seq: o for o in pipeline.operations}
+    service.apply(pipeline.id, [ops[1].id])
+    service.reject(pipeline.id, [ops[2].id])
+
+    decisions = {d.seq: d for d in gold(service, house)}
+    assert decisions[1].origin == origin.to_json()
+    assert decisions[2].origin == origin.to_json()
+    assert decisions[1].origin["model"] == "opus"
+    with session_factory() as session:
+        row = session.query(ProposalDecisionRecord).filter_by(operation_id=ops[1].id).one()
+        assert row.origin == origin.to_json()
+
+
+def test_a_decision_on_a_proposal_no_pipeline_made_has_no_origin(parts, house):
+    service = parts[3]
+    proposal = propose(service, house)
+    ops = {o.seq: o for o in proposal.operations}
+
+    service.apply(proposal.id, [ops[1].id])
+
+    [decision] = gold(service, house)
+    assert decision.origin is None
+
+
+def test_an_origin_recorded_without_a_model_reads_back_without_one():
+    older = {
+        "pipeline_type": "individual_extraction",
+        "implementation_id": "default",
+        "configuration_ref": "extraction-default",
+        "configuration_version": 1,
+        "digest": "0123456789ab",
+    }
+
+    assert ProposalOrigin.from_json(older).model is None

@@ -412,6 +412,27 @@ describe("outcomeRows", () => {
       ["d", false, "target_missing: property p"],
     ]);
   });
+
+  it("reports a matched create as the individual it used, not as a creation", () => {
+    const proposal = createChangeProposal({
+      operations: [
+        op({
+          id: "m",
+          seq: 1,
+          op: "create",
+          kind: "individual",
+          status: "applied",
+          matched: true,
+          result_entity_id: "ind-1",
+          fields: { title: "Whirlpool" },
+          alternatives: [{ kind: "existing", entity_id: "ind-1", title: "Kitchen refrigerator" }],
+        }),
+      ],
+    });
+    expect(outcomeRows(proposal, ["m"]).map((r) => r.result)).toEqual([
+      "used existing Kitchen refrigerator",
+    ]);
+  });
 });
 
 describe("revert", () => {

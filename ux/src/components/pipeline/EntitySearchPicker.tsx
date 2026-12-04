@@ -47,7 +47,11 @@ export function EntitySearchPicker({
   const wantedIds = multiSelect ? selectedIds : selectedId ? [selectedId] : [];
   const selectionQuery = useEntitiesById(entityType, wantedIds);
 
-  const failed = currentQuery.isError ? currentQuery : selectionQuery.isError ? selectionQuery : null;
+  const failed = currentQuery.isError
+    ? currentQuery
+    : selectionQuery.isError
+      ? selectionQuery
+      : null;
   const errorMessage = failed
     ? failed.error instanceof Error
       ? failed.error.message

@@ -1,0 +1,861 @@
+- type: update
+  elementId: data-model.objectschema.proposal-decision-entity
+  layerName: data-model
+  before:
+    id: 794411bf-cebf-46b1-99eb-70bf4d8c7b68
+    path: data-model.objectschema.proposal-decision-entity
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Proposal Decision Entity
+    description: "Domain entity: a reviewer's or policy's decision on a proposal operation, with reason code (one set for every operation kind: not_in_text, mentioned_only, too_generic, duplicate, out_of_scope, incorrect, keep_current, outdated, other) and timing (the gold record)."
+    attributes: &a1
+      type: object
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/gold.py
+          symbol: ProposalDecision
+    metadata: &a3
+      created_at: 2026-11-19T14:54:15.821Z
+      updated_at: 2026-11-19T14:54:15.821Z
+      version: 1
+  after:
+    id: 794411bf-cebf-46b1-99eb-70bf4d8c7b68
+    path: data-model.objectschema.proposal-decision-entity
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Proposal Decision Entity
+    description: "Domain entity: a reviewer's or policy's decision on a proposal operation, with reason code (one set for every operation kind: not_in_text, mentioned_only…), timing, and the origin (pipeline, implementation, configuration version, model) of the proposal it decides; null for decisions recorded before origins were kept."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-04T17:25:37.594Z
+  sequenceNumber: 0
+- type: update
+  elementId: data-store.collection.proposal-decisions
+  layerName: data-store
+  before:
+    id: 7c3d40f9-5f6d-4b02-b1e1-480b42eb8584
+    path: data-store.collection.proposal-decisions
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: proposal_decisions
+    description: "Reviewer and policy decisions on proposal operations, with reason codes and timing: the gold record (local.db)."
+    attributes: &a4
+      collectionType: TABLE
+    source_reference: &a5
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: ProposalDecisionRecord
+    metadata: &a6
+      created_at: 2026-11-19T14:55:18.999Z
+      updated_at: 2026-11-19T14:55:18.999Z
+      version: 1
+  after:
+    id: 7c3d40f9-5f6d-4b02-b1e1-480b42eb8584
+    path: data-store.collection.proposal-decisions
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: proposal_decisions
+    description: "Reviewer and policy decisions on proposal operations, with reason codes, timing and the proposal's origin (pipeline, version, model; JSON, null on older rows): the gold record (local.db)."
+    attributes: *a4
+    source_reference: *a5
+    metadata: *a6
+  timestamp: 2026-12-04T17:25:38.350Z
+  sequenceNumber: 1
+- type: update
+  elementId: api.response.gold-decision-response
+  layerName: api
+  before:
+    id: 0f1e23c6-0895-43ea-83fd-e4636e345fe3
+    path: api.response.gold-decision-response
+    spec_node_id: api.response
+    type: response
+    layer_id: api
+    name: GoldDecisionResponse
+    description: One reviewer or policy decision on a proposal operation (gold), returned in a paged list.
+    attributes: &a7
+      description: One reviewer or policy decision on a proposal operation (gold)
+    source_reference: &a8
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/schemas/proposals.py
+          symbol: GoldDecisionResponse
+    metadata: &a9
+      created_at: 2026-11-19T15:45:33.526Z
+      updated_at: 2026-11-19T15:45:33.526Z
+      version: 1
+  after:
+    id: 0f1e23c6-0895-43ea-83fd-e4636e345fe3
+    path: api.response.gold-decision-response
+    spec_node_id: api.response
+    type: response
+    layer_id: api
+    name: GoldDecisionResponse
+    description: One reviewer or policy decision on a proposal operation (gold), returned in a paged list and the JSONL export; carries the origin (pipeline, version, model) of the proposal it decides.
+    attributes: *a7
+    source_reference: *a8
+    metadata: *a9
+  timestamp: 2026-12-04T17:25:39.076Z
+  sequenceNumber: 2
+- type: add
+  elementId: ux.dataconfig.use-export-gold
+  layerName: ux
+  after:
+    id: 3156ecae-63e2-439a-9d6f-201c67ff7e62
+    path: ux.dataconfig.use-export-gold
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useExportGold
+    description: "GET /api/taxonomies/{taxonomy_id}/gold/export: downloads the taxonomy's gold as JSONL."
+    attributes:
+      source: api
+      target: api.operation.export-gold
+    metadata:
+      created_at: 2026-12-04T17:25:57.906Z
+      updated_at: 2026-12-04T17:25:57.906Z
+      version: 1
+  timestamp: 2026-12-04T17:25:57.920Z
+  sequenceNumber: 3
+- type: add
+  elementId: ux.subview.export-gold-button
+  layerName: ux
+  after:
+    id: c658d257-b660-433e-a41f-430d4c369c5d
+    path: ux.subview.export-gold-button
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Export Gold Button
+    description: "The taxonomy page's Export gold button: downloads the taxonomy's gold (every decision, with its pipeline, version and model) as a JSONL file."
+    attributes:
+      title: Export gold
+    metadata:
+      created_at: 2026-12-04T17:25:57.907Z
+      updated_at: 2026-12-04T17:25:57.907Z
+      version: 1
+  timestamp: 2026-12-04T17:25:57.920Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: ux.subview.export-gold-button::binds-to::ux.dataconfig.use-export-gold
+  layerName: ux
+  after:
+    source: ux.subview.export-gold-button
+    target: ux.dataconfig.use-export-gold
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-04T17:25:57.920Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: ux.view.taxonomy-detail-view::composes::ux.subview.export-gold-button
+  layerName: ux
+  after:
+    source: ux.view.taxonomy-detail-view
+    target: ux.subview.export-gold-button
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-04T17:25:57.920Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: ux.dataconfig.use-export-gold::maps-to::api.response.gold-decision-response
+  layerName: ux
+  after:
+    source: ux.dataconfig.use-export-gold
+    target: api.response.gold-decision-response
+    predicate: maps-to
+    layer: ux
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-04T17:26:02.834Z
+  sequenceNumber: 7
+- type: delete
+  elementId: navigation.route.extraction-review-route
+  layerName: navigation
+  before:
+    id: 91936042-687d-4a1d-ba5e-e0044736b3ab
+    path: navigation.route.extraction-review-route
+    spec_node_id: navigation.route
+    type: route
+    layer_id: navigation
+    name: Extraction Review Route
+    attributes:
+      type: public
+      title: /app/pipelines/review
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/routes/app/pipelines/review.tsx
+          symbol: Route
+    metadata:
+      created_at: 2026-11-19T14:59:11.248Z
+      updated_at: 2026-11-19T14:59:11.248Z
+      version: 1
+  timestamp: 2026-12-04T17:26:14.108Z
+  sequenceNumber: 8
+- type: relationship-delete
+  elementId: navigation.route.extraction-review-route::maps-to::ux.view.extraction-review-view
+  layerName: navigation
+  before:
+    source: navigation.route.extraction-review-route
+    target: ux.view.extraction-review-view
+    predicate: maps-to
+    layer: navigation
+    targetLayer: ux
+  timestamp: 2026-12-04T17:26:14.124Z
+  sequenceNumber: 9
+- type: delete
+  elementId: ux.view.extraction-review-view
+  layerName: ux
+  before:
+    id: 4cf104e2-51bd-4036-864c-cb5b9b2bb75b
+    path: ux.view.extraction-review-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Extraction Review View
+    description: Paste text, run extraction and review the result before accepting.
+    attributes:
+      type: page
+      routable: true
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/routes/app/pipelines/review.tsx
+          symbol: ExtractionReviewRoute
+    metadata:
+      created_at: 2026-11-19T14:59:11.248Z
+      updated_at: 2026-11-19T14:59:11.248Z
+      version: 1
+  timestamp: 2026-12-04T17:26:14.627Z
+  sequenceNumber: 10
+- type: relationship-delete
+  elementId: ux.view.extraction-review-view::composes::ux.subview.individual-candidate-review
+  layerName: ux
+  before:
+    source: ux.view.extraction-review-view
+    target: ux.subview.individual-candidate-review
+    predicate: composes
+    layer: ux
+  timestamp: 2026-12-04T17:26:14.632Z
+  sequenceNumber: 11
+- type: relationship-delete
+  elementId: ux.view.extraction-review-view::composes::ux.subview.schema-candidate-review
+  layerName: ux
+  before:
+    source: ux.view.extraction-review-view
+    target: ux.subview.schema-candidate-review
+    predicate: composes
+    layer: ux
+  timestamp: 2026-12-04T17:26:14.636Z
+  sequenceNumber: 12
+- type: relationship-delete
+  elementId: testing.testcoveragetarget.playwright-e2e-tests::covers::ux.view.extraction-review-view
+  layerName: testing
+  before:
+    source: testing.testcoveragetarget.playwright-e2e-tests
+    target: ux.view.extraction-review-view
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+  timestamp: 2026-12-04T17:26:14.641Z
+  sequenceNumber: 13
+- type: relationship-delete
+  elementId: ux.view.extraction-review-view::binds-to::ux.dataconfig.use-datasets
+  layerName: ux
+  before:
+    source: ux.view.extraction-review-view
+    target: ux.dataconfig.use-datasets
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:14.646Z
+  sequenceNumber: 14
+- type: relationship-delete
+  elementId: ux.view.extraction-review-view::binds-to::ux.dataconfig.use-extraction-examples
+  layerName: ux
+  before:
+    source: ux.view.extraction-review-view
+    target: ux.dataconfig.use-extraction-examples
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:14.651Z
+  sequenceNumber: 15
+- type: relationship-delete
+  elementId: ux.view.extraction-review-view::binds-to::ux.dataconfig.use-extraction-review-runs
+  layerName: ux
+  before:
+    source: ux.view.extraction-review-view
+    target: ux.dataconfig.use-extraction-review-runs
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:14.655Z
+  sequenceNumber: 16
+- type: relationship-delete
+  elementId: ux.view.extraction-review-view::binds-to::ux.dataconfig.use-individual-extraction-candidates
+  layerName: ux
+  before:
+    source: ux.view.extraction-review-view
+    target: ux.dataconfig.use-individual-extraction-candidates
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:14.660Z
+  sequenceNumber: 17
+- type: relationship-delete
+  elementId: ux.view.extraction-review-view::binds-to::ux.dataconfig.use-pipeline-configurations
+  layerName: ux
+  before:
+    source: ux.view.extraction-review-view
+    target: ux.dataconfig.use-pipeline-configurations
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:14.666Z
+  sequenceNumber: 18
+- type: relationship-delete
+  elementId: ux.view.extraction-review-view::binds-to::ux.dataconfig.use-pipeline-implementations
+  layerName: ux
+  before:
+    source: ux.view.extraction-review-view
+    target: ux.dataconfig.use-pipeline-implementations
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:14.671Z
+  sequenceNumber: 19
+- type: relationship-delete
+  elementId: ux.view.extraction-review-view::binds-to::ux.dataconfig.use-pipeline-run
+  layerName: ux
+  before:
+    source: ux.view.extraction-review-view
+    target: ux.dataconfig.use-pipeline-run
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:14.676Z
+  sequenceNumber: 20
+- type: relationship-delete
+  elementId: ux.view.extraction-review-view::binds-to::ux.dataconfig.use-pipeline-runs
+  layerName: ux
+  before:
+    source: ux.view.extraction-review-view
+    target: ux.dataconfig.use-pipeline-runs
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:14.681Z
+  sequenceNumber: 21
+- type: relationship-delete
+  elementId: ux.view.extraction-review-view::binds-to::ux.dataconfig.use-schema-extraction-candidates
+  layerName: ux
+  before:
+    source: ux.view.extraction-review-view
+    target: ux.dataconfig.use-schema-extraction-candidates
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:14.688Z
+  sequenceNumber: 22
+- type: relationship-delete
+  elementId: ux.view.extraction-review-view::binds-to::ux.dataconfig.use-taxonomies
+  layerName: ux
+  before:
+    source: ux.view.extraction-review-view
+    target: ux.dataconfig.use-taxonomies
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:14.694Z
+  sequenceNumber: 23
+- type: relationship-delete
+  elementId: ux.view.extraction-review-view::realizes::product.feature.extraction-review-bench
+  layerName: ux
+  before:
+    source: ux.view.extraction-review-view
+    target: product.feature.extraction-review-bench
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+  timestamp: 2026-12-04T17:26:14.700Z
+  sequenceNumber: 24
+- type: delete
+  elementId: ux.subview.individual-candidate-review
+  layerName: ux
+  before:
+    id: 9c4f8862-d463-44a1-bd29-a791b11a6d57
+    path: ux.subview.individual-candidate-review
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Individual Candidate Review
+    description: Review individual-extraction candidates before accepting.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/pipeline/extraction-review/IndividualCandidateReview.tsx
+          symbol: IndividualCandidateReview
+        - file: ux/src/components/pipeline/extraction-review/IndividualCandidateReview.tsx
+          symbol: ux.src.components.pipeline.extraction-review.IndividualCandidateReview
+    metadata:
+      created_at: 2026-11-19T15:02:28.474Z
+      updated_at: 2026-11-19T15:02:28.474Z
+      version: 1
+  timestamp: 2026-12-04T17:26:15.135Z
+  sequenceNumber: 25
+- type: relationship-delete
+  elementId: ux.subview.individual-candidate-review::binds-to::ux.dataconfig.use-apply-reviewed-run
+  layerName: ux
+  before:
+    source: ux.subview.individual-candidate-review
+    target: ux.dataconfig.use-apply-reviewed-run
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.160Z
+  sequenceNumber: 26
+- type: relationship-delete
+  elementId: ux.subview.individual-candidate-review::binds-to::ux.dataconfig.use-class
+  layerName: ux
+  before:
+    source: ux.subview.individual-candidate-review
+    target: ux.dataconfig.use-class
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.169Z
+  sequenceNumber: 27
+- type: relationship-delete
+  elementId: ux.subview.individual-candidate-review::binds-to::ux.dataconfig.use-datasets
+  layerName: ux
+  before:
+    source: ux.subview.individual-candidate-review
+    target: ux.dataconfig.use-datasets
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.176Z
+  sequenceNumber: 28
+- type: relationship-delete
+  elementId: ux.subview.individual-candidate-review::binds-to::ux.dataconfig.use-extraction-examples
+  layerName: ux
+  before:
+    source: ux.subview.individual-candidate-review
+    target: ux.dataconfig.use-extraction-examples
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.184Z
+  sequenceNumber: 29
+- type: relationship-delete
+  elementId: ux.subview.individual-candidate-review::binds-to::ux.dataconfig.use-extraction-review-runs
+  layerName: ux
+  before:
+    source: ux.subview.individual-candidate-review
+    target: ux.dataconfig.use-extraction-review-runs
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.194Z
+  sequenceNumber: 30
+- type: relationship-delete
+  elementId: ux.subview.individual-candidate-review::binds-to::ux.dataconfig.use-individual-extraction-candidates
+  layerName: ux
+  before:
+    source: ux.subview.individual-candidate-review
+    target: ux.dataconfig.use-individual-extraction-candidates
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.210Z
+  sequenceNumber: 31
+- type: relationship-delete
+  elementId: ux.subview.individual-candidate-review::binds-to::ux.dataconfig.use-pipeline-configurations
+  layerName: ux
+  before:
+    source: ux.subview.individual-candidate-review
+    target: ux.dataconfig.use-pipeline-configurations
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.222Z
+  sequenceNumber: 32
+- type: relationship-delete
+  elementId: ux.subview.individual-candidate-review::binds-to::ux.dataconfig.use-pipeline-implementations
+  layerName: ux
+  before:
+    source: ux.subview.individual-candidate-review
+    target: ux.dataconfig.use-pipeline-implementations
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.231Z
+  sequenceNumber: 33
+- type: relationship-delete
+  elementId: ux.subview.individual-candidate-review::binds-to::ux.dataconfig.use-pipeline-run
+  layerName: ux
+  before:
+    source: ux.subview.individual-candidate-review
+    target: ux.dataconfig.use-pipeline-run
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.241Z
+  sequenceNumber: 34
+- type: relationship-delete
+  elementId: ux.subview.individual-candidate-review::binds-to::ux.dataconfig.use-pipeline-runs
+  layerName: ux
+  before:
+    source: ux.subview.individual-candidate-review
+    target: ux.dataconfig.use-pipeline-runs
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.251Z
+  sequenceNumber: 35
+- type: relationship-delete
+  elementId: ux.subview.individual-candidate-review::binds-to::ux.dataconfig.use-recognition-preview
+  layerName: ux
+  before:
+    source: ux.subview.individual-candidate-review
+    target: ux.dataconfig.use-recognition-preview
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.260Z
+  sequenceNumber: 36
+- type: relationship-delete
+  elementId: ux.subview.individual-candidate-review::binds-to::ux.dataconfig.use-revert-run
+  layerName: ux
+  before:
+    source: ux.subview.individual-candidate-review
+    target: ux.dataconfig.use-revert-run
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.268Z
+  sequenceNumber: 37
+- type: relationship-delete
+  elementId: ux.subview.individual-candidate-review::binds-to::ux.dataconfig.use-schema-extraction-candidates
+  layerName: ux
+  before:
+    source: ux.subview.individual-candidate-review
+    target: ux.dataconfig.use-schema-extraction-candidates
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.277Z
+  sequenceNumber: 38
+- type: relationship-delete
+  elementId: ux.subview.individual-candidate-review::binds-to::ux.dataconfig.use-taxonomies
+  layerName: ux
+  before:
+    source: ux.subview.individual-candidate-review
+    target: ux.dataconfig.use-taxonomies
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.286Z
+  sequenceNumber: 39
+- type: delete
+  elementId: ux.subview.schema-candidate-review
+  layerName: ux
+  before:
+    id: 03ce9856-d679-4617-95bf-b6926d16a23c
+    path: ux.subview.schema-candidate-review
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Schema Candidate Review
+    description: Review schema-extraction candidates before accepting.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
+          symbol: SchemaCandidateReview
+        - file: ux/src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
+          symbol: ux.src.components.pipeline.extraction-review.SchemaCandidateReview
+    metadata:
+      created_at: 2026-11-19T15:02:28.474Z
+      updated_at: 2026-11-19T15:02:28.474Z
+      version: 1
+  timestamp: 2026-12-04T17:26:15.809Z
+  sequenceNumber: 40
+- type: relationship-delete
+  elementId: ux.subview.schema-candidate-review::binds-to::ux.dataconfig.use-apply-reviewed-run
+  layerName: ux
+  before:
+    source: ux.subview.schema-candidate-review
+    target: ux.dataconfig.use-apply-reviewed-run
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.820Z
+  sequenceNumber: 41
+- type: relationship-delete
+  elementId: ux.subview.schema-candidate-review::binds-to::ux.dataconfig.use-class
+  layerName: ux
+  before:
+    source: ux.subview.schema-candidate-review
+    target: ux.dataconfig.use-class
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.831Z
+  sequenceNumber: 42
+- type: relationship-delete
+  elementId: ux.subview.schema-candidate-review::binds-to::ux.dataconfig.use-datasets
+  layerName: ux
+  before:
+    source: ux.subview.schema-candidate-review
+    target: ux.dataconfig.use-datasets
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.843Z
+  sequenceNumber: 43
+- type: relationship-delete
+  elementId: ux.subview.schema-candidate-review::binds-to::ux.dataconfig.use-extraction-examples
+  layerName: ux
+  before:
+    source: ux.subview.schema-candidate-review
+    target: ux.dataconfig.use-extraction-examples
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.855Z
+  sequenceNumber: 44
+- type: relationship-delete
+  elementId: ux.subview.schema-candidate-review::binds-to::ux.dataconfig.use-extraction-review-runs
+  layerName: ux
+  before:
+    source: ux.subview.schema-candidate-review
+    target: ux.dataconfig.use-extraction-review-runs
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.865Z
+  sequenceNumber: 45
+- type: relationship-delete
+  elementId: ux.subview.schema-candidate-review::binds-to::ux.dataconfig.use-individual-extraction-candidates
+  layerName: ux
+  before:
+    source: ux.subview.schema-candidate-review
+    target: ux.dataconfig.use-individual-extraction-candidates
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.874Z
+  sequenceNumber: 46
+- type: relationship-delete
+  elementId: ux.subview.schema-candidate-review::binds-to::ux.dataconfig.use-pipeline-configurations
+  layerName: ux
+  before:
+    source: ux.subview.schema-candidate-review
+    target: ux.dataconfig.use-pipeline-configurations
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.889Z
+  sequenceNumber: 47
+- type: relationship-delete
+  elementId: ux.subview.schema-candidate-review::binds-to::ux.dataconfig.use-pipeline-implementations
+  layerName: ux
+  before:
+    source: ux.subview.schema-candidate-review
+    target: ux.dataconfig.use-pipeline-implementations
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.900Z
+  sequenceNumber: 48
+- type: relationship-delete
+  elementId: ux.subview.schema-candidate-review::binds-to::ux.dataconfig.use-pipeline-run
+  layerName: ux
+  before:
+    source: ux.subview.schema-candidate-review
+    target: ux.dataconfig.use-pipeline-run
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.911Z
+  sequenceNumber: 49
+- type: relationship-delete
+  elementId: ux.subview.schema-candidate-review::binds-to::ux.dataconfig.use-pipeline-runs
+  layerName: ux
+  before:
+    source: ux.subview.schema-candidate-review
+    target: ux.dataconfig.use-pipeline-runs
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.973Z
+  sequenceNumber: 50
+- type: relationship-delete
+  elementId: ux.subview.schema-candidate-review::binds-to::ux.dataconfig.use-recognition-preview
+  layerName: ux
+  before:
+    source: ux.subview.schema-candidate-review
+    target: ux.dataconfig.use-recognition-preview
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.985Z
+  sequenceNumber: 51
+- type: relationship-delete
+  elementId: ux.subview.schema-candidate-review::binds-to::ux.dataconfig.use-revert-run
+  layerName: ux
+  before:
+    source: ux.subview.schema-candidate-review
+    target: ux.dataconfig.use-revert-run
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:15.998Z
+  sequenceNumber: 52
+- type: relationship-delete
+  elementId: ux.subview.schema-candidate-review::binds-to::ux.dataconfig.use-schema-extraction-candidates
+  layerName: ux
+  before:
+    source: ux.subview.schema-candidate-review
+    target: ux.dataconfig.use-schema-extraction-candidates
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:16.009Z
+  sequenceNumber: 53
+- type: relationship-delete
+  elementId: ux.subview.schema-candidate-review::binds-to::ux.dataconfig.use-schemes
+  layerName: ux
+  before:
+    source: ux.subview.schema-candidate-review
+    target: ux.dataconfig.use-schemes
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:16.020Z
+  sequenceNumber: 54
+- type: relationship-delete
+  elementId: ux.subview.schema-candidate-review::binds-to::ux.dataconfig.use-taxonomies
+  layerName: ux
+  before:
+    source: ux.subview.schema-candidate-review
+    target: ux.dataconfig.use-taxonomies
+    predicate: binds-to
+    layer: ux
+  timestamp: 2026-12-04T17:26:16.035Z
+  sequenceNumber: 55
+- type: delete
+  elementId: ux.dataconfig.use-apply-reviewed-run
+  layerName: ux
+  before:
+    id: 654ea64d-d9bf-4160-8029-844d02923b7e
+    path: ux.dataconfig.use-apply-reviewed-run
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useApplyReviewedRun
+    description: POST /api/pipelines/runs/{run_id}/apply.
+    attributes:
+      source: api
+      target: api.operation.apply-pipeline-run
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/pipeline/useApplyReviewedRun.ts
+          symbol: useApplyReviewedRun
+    metadata:
+      created_at: 2026-11-19T15:50:49.276Z
+      updated_at: 2026-11-19T15:50:49.276Z
+      version: 1
+  timestamp: 2026-12-04T17:26:16.466Z
+  sequenceNumber: 56
+- type: relationship-delete
+  elementId: ux.dataconfig.use-apply-reviewed-run::maps-to::api.response.apply-run-response
+  layerName: ux
+  before:
+    source: ux.dataconfig.use-apply-reviewed-run
+    target: api.response.apply-run-response
+    predicate: maps-to
+    layer: ux
+    targetLayer: api
+  timestamp: 2026-12-04T17:26:16.481Z
+  sequenceNumber: 57
+- type: delete
+  elementId: ux.dataconfig.use-extraction-review-runs
+  layerName: ux
+  before:
+    id: b7560ca2-657a-4a93-9234-686fd2ec4b45
+    path: ux.dataconfig.use-extraction-review-runs
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useExtractionReviewRuns
+    description: POST /api/pipelines/{pipeline_type}/run, GET /api/pipelines/runs/{run_id}.
+    attributes:
+      source: api
+      target: api.operation.execute-pipeline
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/pipeline/useExtractionReviewRuns.ts
+          symbol: useExtractionReviewRuns
+    metadata:
+      created_at: 2026-11-19T15:50:49.277Z
+      updated_at: 2026-11-19T15:50:49.277Z
+      version: 1
+  timestamp: 2026-12-04T17:26:17.030Z
+  sequenceNumber: 58
+- type: relationship-delete
+  elementId: ux.dataconfig.use-extraction-review-runs::maps-to::api.response.pipeline-run-response
+  layerName: ux
+  before:
+    source: ux.dataconfig.use-extraction-review-runs
+    target: api.response.pipeline-run-response
+    predicate: maps-to
+    layer: ux
+    targetLayer: api
+  timestamp: 2026-12-04T17:26:17.046Z
+  sequenceNumber: 59
+- type: delete
+  elementId: product.feature.extraction-review-bench
+  layerName: product
+  before:
+    id: 0486da63-c01c-4760-bfac-91878bdc9bf8
+    path: product.feature.extraction-review-bench
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Extraction Review Bench
+    description: Paste-text tuning bench with an example library and recognition preview; applies reviewed candidates directly (not through a proposal).
+    attributes:
+      priority: medium
+      status: delivered
+    metadata:
+      created_at: 2026-11-19T16:21:41.307Z
+      updated_at: 2026-11-19T16:21:41.307Z
+      version: 1
+  timestamp: 2026-12-04T17:26:17.506Z
+  sequenceNumber: 60
+- type: relationship-delete
+  elementId: product.feature.extraction-review-bench::realizes::product.softwarecapability.source-extraction
+  layerName: product
+  before:
+    source: product.feature.extraction-review-bench
+    target: product.softwarecapability.source-extraction
+    predicate: realizes
+    layer: product
+  timestamp: 2026-12-04T17:26:17.519Z
+  sequenceNumber: 61
+- type: relationship-delete
+  elementId: product.feature.extraction-review-bench::realizes::product.softwarecapability.pipeline-configuration-and-selection
+  layerName: product
+  before:
+    source: product.feature.extraction-review-bench
+    target: product.softwarecapability.pipeline-configuration-and-selection
+    predicate: realizes
+    layer: product
+  timestamp: 2026-12-04T17:26:17.532Z
+  sequenceNumber: 62
+- type: relationship-delete
+  elementId: product.feature.extraction-review-bench::serves::product.persona.ontology-curator
+  layerName: product
+  before:
+    source: product.feature.extraction-review-bench
+    target: product.persona.ontology-curator
+    predicate: serves
+    layer: product
+  timestamp: 2026-12-04T17:26:17.544Z
+  sequenceNumber: 63
+- type: relationship-delete
+  elementId: application.applicationservice.schema-recognition-preview-service::realizes::product.feature.extraction-review-bench
+  layerName: application
+  before:
+    source: application.applicationservice.schema-recognition-preview-service
+    target: product.feature.extraction-review-bench
+    predicate: realizes
+    layer: application
+    targetLayer: product
+  timestamp: 2026-12-04T17:26:17.559Z
+  sequenceNumber: 64
+- type: relationship-delete
+  elementId: product.feature.extraction-review-bench::scheduled-for::product.milestone.extraction-review-and-tuning
+  layerName: product
+  before:
+    source: product.feature.extraction-review-bench
+    target: product.milestone.extraction-review-and-tuning
+    predicate: scheduled-for
+    layer: product
+  timestamp: 2026-12-04T17:26:17.573Z
+  sequenceNumber: 65

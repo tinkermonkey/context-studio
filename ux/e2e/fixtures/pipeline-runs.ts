@@ -7,7 +7,7 @@ import { TEST_DB_URLS } from "./test-db";
 /**
  * Pipeline-run seeding for E2E — completed extraction runs WITHOUT live LLM calls.
  *
- * The extraction review page starts runs with `POST /api/pipelines/{type}/run`,
+ * The Sources page starts runs with `POST /api/pipelines/{type}/run`,
  * which executes the LLM pipeline synchronously. E2E must never do that, so
  * `routeRunsToSeededOutput` intercepts those two POSTs and, for each request the
  * UI really sends, writes a COMPLETED run with a fixed `output_summary` into the
