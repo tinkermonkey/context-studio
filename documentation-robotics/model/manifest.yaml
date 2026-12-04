@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-04T19:19:53.667Z
+updated: 2026-12-04T19:40:15.011Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -23,7 +23,7 @@ layers:
       meaning: 1
       outcome: 4
       principle: 8
-      requirement: 49
+      requirement: 51
       stakeholder: 6
       value: 4
   business:
@@ -387,6 +387,9 @@ changeset_history:
     action: committed
   - name: mapping-rule-position-on-create
     committed_at: 2026-12-04T19:19:53.666Z
+    action: committed
+  - name: attribute-ids-and-list-limits
+    committed_at: 2026-12-04T19:40:15.010Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

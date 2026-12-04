@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-04T19:19:53.617Z
+# Last updated: 2026-12-04T19:40:14.955Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -20364,6 +20364,28 @@
   category: structural
 - source: application.applicationcomponent.proposal-chat-tools
   target: motivation.requirement.a-proposal-operation-never-drops-a-key-silently
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class
+  target: motivation.principle.agents-propose-and-people-decide
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum
+  target: motivation.principle.one-tool-registry-for-every-face
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: application.applicationcomponent.ontology-chat-tools
+  target: motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationcomponent.ontology-chat-tools
+  target: motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum
   predicate: satisfies
   layer: application
   targetLayer: motivation

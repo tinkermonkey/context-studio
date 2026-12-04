@@ -16,10 +16,10 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 95    |
-| Intra-Layer Relationships | 123   |
-| Inter-Layer Relationships | 307   |
-| Inbound Relationships     | 307   |
+| Elements                  | 97    |
+| Intra-Layer Relationships | 125   |
+| Inter-Layer Relationships | 309   |
+| Inbound Relationships     | 309   |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -60,12 +60,12 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.outcome.client-changes-land-without-hand-edited-specs`                           | `outcome`     | 5             |
 | `motivation.outcome.curated-domain-ontology`                                                 | `outcome`     | 3             |
 | `motivation.outcome.extraction-proposals-worth-a-reviewers-time`                             | `outcome`     | 6             |
-| `motivation.principle.agents-propose-and-people-decide`                                      | `principle`   | 17            |
+| `motivation.principle.agents-propose-and-people-decide`                                      | `principle`   | 18            |
 | `motivation.principle.clients-drive-proposals`                                               | `principle`   | 2             |
 | `motivation.principle.hexagonal-domain-purity`                                               | `principle`   | 3             |
 | `motivation.principle.intent-travels-with-every-call`                                        | `principle`   | 1             |
 | `motivation.principle.keep-several-implementations-and-garden-them`                          | `principle`   | 3             |
-| `motivation.principle.one-tool-registry-for-every-face`                                      | `principle`   | 1             |
+| `motivation.principle.one-tool-registry-for-every-face`                                      | `principle`   | 2             |
 | `motivation.principle.reliability-and-simplicity-first-in-review`                            | `principle`   | 3             |
 | `motivation.principle.the-repo-releases-and-context-studio-refines`                          | `principle`   | 1             |
 | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                     | `requirement` | 2             |
@@ -78,6 +78,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.requirement.advocates-advise-and-people-decide`                                  | `requirement` | 4             |
 | `motivation.requirement.agent-file-sources-limited-to-allowed-roots`                         | `requirement` | 1             |
 | `motivation.requirement.an-advocate-can-state-its-bar-for-oppose`                            | `requirement` | 1             |
+| `motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class`       | `requirement` | 1             |
 | `motivation.requirement.an-amended-operation-shows-what-it-replaced`                         | `requirement` | 1             |
 | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale`          | `requirement` | 1             |
 | `motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule` | `requirement` | 1             |
@@ -96,6 +97,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`                          | `requirement` | 3             |
 | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `requirement` | 1             |
 | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `requirement` | 7             |
+| `motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum`              | `requirement` | 1             |
 | `motivation.requirement.local-api-refuses-foreign-origins`                                   | `requirement` | 1             |
 | `motivation.requirement.mcp-requires-a-bearer-token-on-loopback`                             | `requirement` | 2             |
 | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client`    | `requirement` | 2             |
@@ -192,6 +194,8 @@ flowchart TB
 | `api.securityscheme.satisfies.motivation.requirement`               | `api.securityscheme.mcp-bearer-token`                                                              | `motivation.requirement.mcp-requires-a-bearer-token-on-loopback`                             | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.canon-demo-dataset-loader`                                       | `motivation.requirement.starter-advocates-ship-as-demo-data`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.dr-spec-changes-exporter`                                        | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`         | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.ontology-chat-tools`                                             | `motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class`       | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.ontology-chat-tools`                                             | `motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum`              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.owl-interchange-adapter`                                         | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.proposal-chat-tools`                                             | `motivation.requirement.a-proposal-operation-never-drops-a-key-silently`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.anchored-text-edits`                                              | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                     | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -1198,6 +1202,7 @@ Every agent, chat or pipeline write lands as a proposal with source, rationale, 
 | intra-layer | `motivation.requirement.a-required-attribute-on-a-new-class-is-additive`                     | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.a-review-only-proposal-is-never-auto-applied`                        | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.advocates-advise-and-people-decide`                                  | `realizes`        | inbound   |
+| intra-layer | `motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class`       | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule` | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.every-applied-proposal-is-revertible`                                | `realizes`        | inbound   |
@@ -1307,9 +1312,10 @@ Chat tools and MCP tools come from one registry, so anything the chat can do an 
 
 #### Relationships
 
-| Type        | Related Element                                      | Predicate   | Direction |
-| ----------- | ---------------------------------------------------- | ----------- | --------- |
-| intra-layer | `motivation.goal.agents-ground-on-the-curated-model` | `influence` | outbound  |
+| Type        | Related Element                                                                 | Predicate   | Direction |
+| ----------- | ------------------------------------------------------------------------------- | ----------- | --------- |
+| intra-layer | `motivation.goal.agents-ground-on-the-curated-model`                            | `influence` | outbound  |
+| intra-layer | `motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum` | `realizes`  | inbound   |
 
 ### Reliability and Simplicity First in Review {#reliability-and-simplicity-first-in-review}
 
@@ -1604,6 +1610,28 @@ An advocate's persona may carry a stated bar: in its own words, when it should o
 | inter-layer | `application.applicationprocess.advocate-review-pipeline`   | `satisfies`  | inbound   |
 | inter-layer | `product.feature.advocates-page`                            | `satisfies`  | inbound   |
 | intra-layer | `motivation.requirement.advocates-advise-and-people-decide` | `aggregates` | inbound   |
+
+### An agent reads a class's attribute ids without the whole class {#an-agent-reads-a-class-s-attribute-ids-without-the-whole-class}
+
+**ID**: `motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class`
+
+**Type**: `requirement`
+
+#1945: get_entity with attributes_only on a class returns only its id, title, attribute definitions (with their ids) and attribute count, so an agent updating or deleting an attribute doesn't pay for the whole class; any other kind is refused.
+
+#### Attributes
+
+| Name            | Value      |
+| --------------- | ---------- |
+| priority        | medium     |
+| requirementType | functional |
+
+#### Relationships
+
+| Type        | Related Element                                         | Predicate   | Direction |
+| ----------- | ------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `application.applicationcomponent.ontology-chat-tools`  | `satisfies` | inbound   |
+| intra-layer | `motivation.principle.agents-propose-and-people-decide` | `realizes`  | outbound  |
 
 ### An amended operation shows what it replaced {#an-amended-operation-shows-what-it-replaced}
 
@@ -2096,6 +2124,28 @@ A landed proposal cannot be reverted in place; the Revert control offers 'Propos
 | intra-layer | `motivation.requirement.reversed-proposal-status`                          | `aggregates` | outbound  |
 | intra-layer | `motivation.goal.one-review-surface`                                       | `realizes`   | outbound  |
 | intra-layer | `motivation.principle.agents-propose-and-people-decide`                    | `realizes`   | outbound  |
+
+### List tools honour limit up to their documented maximum {#list-tools-honour-limit-up-to-their-documented-maximum}
+
+**ID**: `motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum`
+
+**Type**: `requirement`
+
+#1945: an MCP list tool asked for up to its maximum (50) items of normal size returns them all; the size cap that cuts a list stays only as a safety net for unusually large items, and says so when it cuts.
+
+#### Attributes
+
+| Name            | Value      |
+| --------------- | ---------- |
+| priority        | medium     |
+| requirementType | functional |
+
+#### Relationships
+
+| Type        | Related Element                                         | Predicate   | Direction |
+| ----------- | ------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `application.applicationcomponent.ontology-chat-tools`  | `satisfies` | inbound   |
+| intra-layer | `motivation.principle.one-tool-registry-for-every-face` | `realizes`  | outbound  |
 
 ### Local API Refuses Foreign Origins {#local-api-refuses-foreign-origins}
 
@@ -2891,4 +2941,4 @@ Mechanical changes clear in bulk by threshold, so the reviewer's time goes to th
 
 ---
 
-Generated: 2026-12-04T19:19:53.671Z | Model Version: 0.1.0
+Generated: 2026-12-04T19:40:15.015Z | Model Version: 0.1.0

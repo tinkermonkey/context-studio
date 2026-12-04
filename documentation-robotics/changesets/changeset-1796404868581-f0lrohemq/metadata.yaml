@@ -7,8 +7,8 @@ description: |-
 
   **Done when:** `get_entity` with `attributes_only: true` on a class returns just its attribute definitions (refused on other kinds), and `list_relationship_types` with `limit: 50` returns 50 items of normal size, the size cap staying as a safety net.
 created: 2026-12-04T17:21:08.591Z
-modified: 2026-12-04T17:21:20.512Z
-status: staged
+modified: 2026-12-04T19:40:15.010Z
+status: committed
 baseSnapshot: v2:sha256:a909fea6bc87da34b8cc657341e8d60eeeb1adb1e724839f7e9334dfd598c64b
 origin:
   kind: plan
