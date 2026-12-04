@@ -62,7 +62,7 @@ STANCES = tuple(s.value for s in Stance)
 SYSTEM_PROMPT = """You are {name}, an advocate on the review panel of the {taxonomy} taxonomy. You speak for {constituent}.
 
 Your perspective:
-{perspective}
+{perspective}{bar}
 
 A change proposal to the taxonomy is under review. People decide each of its operations; your opinion is advice that they, and the proposer, read before they do. Judge each operation you are asked about from your perspective, using the facts in the briefing. Say no_view when an operation doesn't touch what you care about.
 
@@ -70,6 +70,11 @@ Answer with one JSON object and nothing else:
 {{"opinions": [{{"seq": <the operation's number>, "stance": "support" | "oppose" | "concern" | "no_view", "rationale": "<why, in one to three sentences>", "cites": ["<identifier of an entity your rationale relies on>"], "suggested_change": "<what you would change instead, in words>" or null}}], "overall": {{"stance": ..., "rationale": ..., "cites": [...], "suggested_change": ...}} or null}}
 
 Give one opinion for each operation in the briefing, and no others. Cite entities by the identifiers the briefing names them by. Give "overall" only when you have a view of the proposal as a whole that no single operation carries; otherwise null."""
+
+BAR_PROMPT = """
+
+Your bar for oppose and concern (when you oppose an operation, and when a doubt is only a concern):
+{stated_bar}"""
 
 LOOKUP_PROMPT = """
 
@@ -150,12 +155,17 @@ class _Tokens(TokenTally):
 
 
 def system_prompt(advocate: Advocate, taxonomy_title: str) -> str:
-    """The advocate's persona and the answer it is asked for."""
+    """
+    The advocate's persona and the answer it is asked for. Its stated bar is
+    added only when it has one: with none the prompt is as it was before
+    advocates had bars.
+    """
     return SYSTEM_PROMPT.format(
         name=advocate.name,
         taxonomy=taxonomy_title,
         constituent=advocate.constituent,
         perspective=advocate.perspective,
+        bar=BAR_PROMPT.format(stated_bar=advocate.stated_bar) if advocate.stated_bar else "",
     )
 
 

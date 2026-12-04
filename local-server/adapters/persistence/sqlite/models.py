@@ -2559,6 +2559,9 @@ class AdvocateRecord(Base):
     name: Mapped[str] = mapped_column(String(255), nullable=False, unique=True)
     constituent: Mapped[str] = mapped_column(Text, nullable=False)
     perspective: Mapped[str] = mapped_column(Text, nullable=False, doc="Markdown")
+    stated_bar: Mapped[str | None] = mapped_column(
+        Text, nullable=True, doc="Markdown: when it opposes and when a doubt is a concern"
+    )
     configuration_ref: Mapped[str | None] = mapped_column(
         String(255), nullable=True, doc="The advocate_review configuration; null for the default"
     )
@@ -2592,6 +2595,7 @@ class AdvocateVersionRecord(Base):
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     constituent: Mapped[str] = mapped_column(Text, nullable=False)
     perspective: Mapped[str] = mapped_column(Text, nullable=False, doc="Markdown")
+    stated_bar: Mapped[str | None] = mapped_column(Text, nullable=True, doc="Markdown")
     configuration_ref: Mapped[str | None] = mapped_column(String(255), nullable=True)
     created_at: Mapped[datetime] = mapped_column(UtcDateTime(), nullable=False)
 

@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-04T15:04:07.094Z
+# Last updated: 2026-12-04T15:17:57.426Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -20604,4 +20604,21 @@
   predicate: covers
   layer: testing
   targetLayer: ux
+  category: structural
+- source: motivation.requirement.advocates-advise-and-people-decide
+  target: motivation.requirement.an-advocate-can-state-its-bar-for-oppose
+  predicate: aggregates
+  layer: motivation
+  category: structural
+- source: application.applicationprocess.advocate-review-pipeline
+  target: motivation.requirement.an-advocate-can-state-its-bar-for-oppose
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: product.feature.advocates-page
+  target: motivation.requirement.an-advocate-can-state-its-bar-for-oppose
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
   category: structural

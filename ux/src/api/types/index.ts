@@ -4904,8 +4904,9 @@ export interface paths {
     head?: never;
     /**
      * Update Advocate
-     * @description Edit an advocate's persona: only the fields sent change, and configuration_ref
-     *     sent as null goes back to the type's default. A change bumps its version and
+     * @description Edit an advocate's persona: only the fields sent change, configuration_ref
+     *     sent as null goes back to the type's default, and stated_bar sent as null
+     *     (or empty) takes its bar away. A change bumps its version and
      *     digest, so its earlier opinions read as stale; an edit that changes nothing
      *     stores nothing. A retired advocate can't be edited (409).
      */
@@ -5087,6 +5088,11 @@ export interface components {
        */
       perspective: string;
       /**
+       * Stated Bar
+       * @description Markdown, in the advocate's own words: when it should oppose an operation and when a doubt is only a concern. Absent or empty for no bar
+       */
+      stated_bar?: string | null;
+      /**
        * Configuration Ref
        * @description The advocate_review configuration that runs it; the type's default when absent
        */
@@ -5115,6 +5121,11 @@ export interface components {
       constituent: string;
       /** Perspective */
       perspective: string;
+      /**
+       * Stated Bar
+       * @description When it opposes and when a doubt is a concern; null for no bar
+       */
+      stated_bar?: string | null;
       /** Configuration Ref */
       configuration_ref?: string | null;
       /**
@@ -5145,7 +5156,8 @@ export interface components {
     /**
      * AdvocateUpdateRequest
      * @description An edit to an advocate's persona: only the fields sent change. Sending
-     *     configuration_ref as null goes back to the type's default configuration.
+     *     configuration_ref as null goes back to the type's default configuration;
+     *     sending stated_bar as null or empty takes the advocate's bar away.
      *     A change bumps the version; an edit that changes nothing stores nothing.
      */
     AdvocateUpdateRequest: {
@@ -5155,6 +5167,8 @@ export interface components {
       constituent?: string | null;
       /** Perspective */
       perspective?: string | null;
+      /** Stated Bar */
+      stated_bar?: string | null;
       /** Configuration Ref */
       configuration_ref?: string | null;
     };

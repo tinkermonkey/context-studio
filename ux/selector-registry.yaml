@@ -849,6 +849,9 @@ selectors:
   - selector: advocate-perspective
     component: components/advocates/AdvocateInspector.tsx
     description: The advocate's perspective, rendered as markdown
+  - selector: advocate-stated-bar
+    component: components/advocates/AdvocateInspector.tsx
+    description: The advocate's stated bar for oppose, rendered as markdown; only when it has one
   - selector: advocate-form-modal
     component: components/advocates/AdvocateFormModal.tsx
     description: Modal that defines a new advocate or edits one's persona
@@ -861,6 +864,9 @@ selectors:
   - selector: advocate-perspective-input
     component: components/advocates/AdvocateFormModal.tsx
     description: Markdown textarea for the advocate's perspective
+  - selector: advocate-stated-bar-input
+    component: components/advocates/AdvocateFormModal.tsx
+    description: Optional markdown textarea for the advocate's stated bar for oppose; empty clears it
   - selector: advocate-configuration-select
     component: components/advocates/AdvocateFormModal.tsx
     description: Advocate review configuration that runs the advocate; the default when none is picked

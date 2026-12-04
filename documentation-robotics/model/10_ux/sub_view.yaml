@@ -705,7 +705,7 @@ ux.subview.advocate-inspector:
   type: subview
   layer_id: ux
   name: Advocate Inspector
-  description: "The selected advocate beside the Advocates table: who it speaks for, its configuration, digest, the panels that seat it and its perspective as markdown, with edit and retire actions (none on a retired advocate)."
+  description: "The selected advocate: who it speaks for, its perspective, its stated bar for oppose when it has one, its configuration, version and digest, the panels it sits on, and edit and retire actions."
   attributes:
     title: Advocate
   source_reference:

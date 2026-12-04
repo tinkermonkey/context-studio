@@ -92,6 +92,7 @@ def advocate_view(advocate: Advocate) -> dict[str, Any]:
         "name": advocate.name,
         "constituent": advocate.constituent,
         "perspective": advocate.perspective,
+        "stated_bar": advocate.stated_bar,
         "configuration_ref": advocate.configuration_ref,
         "version": advocate.version,
         "digest": advocate.digest,
@@ -151,7 +152,8 @@ class ListAdvocatesTool(ToolBase):
     description = (
         "List the advocates: reusable personas that each speak for one constituent of a"
         " taxonomy (name, constituent, perspective: what it cares about and would object"
-        " to), with their version (bumped by every edit of the persona). Pass taxonomy_id"
+        " to, and stated_bar when it has one: when it opposes and when a doubt is only a"
+        " concern), with their version (bumped by every edit of the persona). Pass taxonomy_id"
         " for that taxonomy's panel, the advocates ask_advocates asks by default."
         " include_retired lists retired advocates too (not with taxonomy_id: a panel"
         " seats none). Advocates and panels are set in the app, not here."

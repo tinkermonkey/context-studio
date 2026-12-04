@@ -10881,7 +10881,7 @@
           "advocates"
         ],
         "summary": "Update Advocate",
-        "description": "Edit an advocate's persona: only the fields sent change, and configuration_ref\nsent as null goes back to the type's default. A change bumps its version and\ndigest, so its earlier opinions read as stale; an edit that changes nothing\nstores nothing. A retired advocate can't be edited (409).",
+        "description": "Edit an advocate's persona: only the fields sent change, configuration_ref\nsent as null goes back to the type's default, and stated_bar sent as null\n(or empty) takes its bar away. A change bumps its version and\ndigest, so its earlier opinions read as stale; an edit that changes nothing\nstores nothing. A retired advocate can't be edited (409).",
         "operationId": "update_advocate_api_advocates__advocate_id__patch",
         "parameters": [
           {
@@ -11363,6 +11363,18 @@
             "title": "Perspective",
             "description": "Markdown: what it cares about, what it would object to, how it weighs a change"
           },
+          "stated_bar": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stated Bar",
+            "description": "Markdown, in the advocate's own words: when it should oppose an operation and when a doubt is only a concern. Absent or empty for no bar"
+          },
           "configuration_ref": {
             "anyOf": [
               {
@@ -11424,6 +11436,18 @@
           "perspective": {
             "type": "string",
             "title": "Perspective"
+          },
+          "stated_bar": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stated Bar",
+            "description": "When it opposes and when a doubt is a concern; null for no bar"
           },
           "configuration_ref": {
             "anyOf": [
@@ -11527,6 +11551,17 @@
             ],
             "title": "Perspective"
           },
+          "stated_bar": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stated Bar"
+          },
           "configuration_ref": {
             "anyOf": [
               {
@@ -11541,7 +11576,7 @@
         },
         "type": "object",
         "title": "AdvocateUpdateRequest",
-        "description": "An edit to an advocate's persona: only the fields sent change. Sending\nconfiguration_ref as null goes back to the type's default configuration.\nA change bumps the version; an edit that changes nothing stores nothing."
+        "description": "An edit to an advocate's persona: only the fields sent change. Sending\nconfiguration_ref as null goes back to the type's default configuration;\nsending stated_bar as null or empty takes the advocate's bar away.\nA change bumps the version; an edit that changes nothing stores nothing."
       },
       "AlternativeRequest": {
         "properties": {

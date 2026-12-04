@@ -16,10 +16,10 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 91    |
-| Intra-Layer Relationships | 119   |
-| Inter-Layer Relationships | 298   |
-| Inbound Relationships     | 298   |
+| Elements                  | 92    |
+| Intra-Layer Relationships | 120   |
+| Inter-Layer Relationships | 300   |
+| Inbound Relationships     | 300   |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -73,8 +73,9 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.requirement.a-proposer-amends-its-open-proposal-in-place`                        | `requirement` | 2             |
 | `motivation.requirement.a-proposer-withdraws-its-open-proposal`                              | `requirement` | 2             |
 | `motivation.requirement.a-review-only-proposal-is-never-auto-applied`                        | `requirement` | 1             |
-| `motivation.requirement.advocates-advise-and-people-decide`                                  | `requirement` | 3             |
+| `motivation.requirement.advocates-advise-and-people-decide`                                  | `requirement` | 4             |
 | `motivation.requirement.agent-file-sources-limited-to-allowed-roots`                         | `requirement` | 1             |
+| `motivation.requirement.an-advocate-can-state-its-bar-for-oppose`                            | `requirement` | 1             |
 | `motivation.requirement.an-amended-operation-shows-what-it-replaced`                         | `requirement` | 1             |
 | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale`          | `requirement` | 1             |
 | `motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule` | `requirement` | 1             |
@@ -201,6 +202,7 @@ flowchart TB
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.revert-preview`                                                   | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`                          | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.spec-changes-for-a-proposal`                                      | `motivation.requirement.one-unexportable-operation-never-blocks-a-dr-spec-export`            | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationprocess.satisfies.motivation.requirement`   | `application.applicationprocess.advocate-review-pipeline`                                          | `motivation.requirement.advocates-advise-and-people-decide`                                  | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationprocess.satisfies.motivation.requirement`   | `application.applicationprocess.advocate-review-pipeline`                                          | `motivation.requirement.an-advocate-can-state-its-bar-for-oppose`                            | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.advocate-service`                                                  | `motivation.requirement.an-opinion-goes-stale-when-its-operation-changes`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.approval-policy-service`                                           | `motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule` | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.approval-policy-service`                                           | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -310,6 +312,7 @@ flowchart TB
 | `navigation.route.satisfies.motivation.requirement`                 | `navigation.route.proposal-detail-route`                                                           | `motivation.requirement.wide-side-by-side-diff`                                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.advocate-opinions-in-review`                                                      | `motivation.requirement.an-opinion-goes-stale-when-its-operation-changes`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.advocates-page`                                                                   | `motivation.requirement.advocates-advise-and-people-decide`                                  | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                  | `product.feature.advocates-page`                                                                   | `motivation.requirement.an-advocate-can-state-its-bar-for-oppose`                            | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.approval-policy`                                                                  | `motivation.requirement.a-review-only-proposal-is-never-auto-applied`                        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.approval-policy`                                                                  | `motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule` | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.approval-policy`                                                                  | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -1494,6 +1497,7 @@ An advocate's opinion changes nothing: it is not a decision, the approval policy
 | inter-layer | `application.applicationprocess.advocate-review-pipeline`                 | `satisfies`  | inbound   |
 | inter-layer | `product.feature.advocates-page`                                          | `satisfies`  | inbound   |
 | inter-layer | `ux.view.advocates-view`                                                  | `satisfies`  | inbound   |
+| intra-layer | `motivation.requirement.an-advocate-can-state-its-bar-for-oppose`         | `aggregates` | outbound  |
 | intra-layer | `motivation.requirement.an-opinion-goes-stale-when-its-operation-changes` | `aggregates` | outbound  |
 | intra-layer | `motivation.principle.agents-propose-and-people-decide`                   | `realizes`   | outbound  |
 | intra-layer | `motivation.requirement.starter-advocates-ship-as-demo-data`              | `aggregates` | inbound   |
@@ -1519,6 +1523,29 @@ An agent may add a local file as a source only from under the configured absolut
 | ----------- | ----------------------------------------------- | ----------- | --------- |
 | inter-layer | `security.countermeasure.source-path-allowlist` | `satisfies` | inbound   |
 | intra-layer | `motivation.goal.safe-local-first-workspace`    | `realizes`  | outbound  |
+
+### An advocate can state its bar for oppose {#an-advocate-can-state-its-bar-for-oppose}
+
+**ID**: `motivation.requirement.an-advocate-can-state-its-bar-for-oppose`
+
+**Type**: `requirement`
+
+An advocate's persona may carry a stated bar: in its own words, when it should oppose an operation and when a doubt is only a concern. Optional; with no bar the advocate is briefed exactly as before. The starter advocates ship with no bar (decided 2026-12-04): bars are set from experience with real proposals, not by hypothesis. Measured need: documentation/extraction/experiments/2026-12-03-advocate-opinions.md (oppose precise but rare).
+
+#### Attributes
+
+| Name            | Value      |
+| --------------- | ---------- |
+| priority        | medium     |
+| requirementType | functional |
+
+#### Relationships
+
+| Type        | Related Element                                             | Predicate    | Direction |
+| ----------- | ----------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `application.applicationprocess.advocate-review-pipeline`   | `satisfies`  | inbound   |
+| inter-layer | `product.feature.advocates-page`                            | `satisfies`  | inbound   |
+| intra-layer | `motivation.requirement.advocates-advise-and-people-decide` | `aggregates` | inbound   |
 
 ### An amended operation shows what it replaced {#an-amended-operation-shows-what-it-replaced}
 
@@ -2781,4 +2808,4 @@ Mechanical changes clear in bulk by threshold, so the reviewer's time goes to th
 
 ---
 
-Generated: 2026-12-04T15:04:07.154Z | Model Version: 0.1.0
+Generated: 2026-12-04T15:17:57.479Z | Model Version: 0.1.0

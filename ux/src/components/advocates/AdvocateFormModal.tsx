@@ -29,7 +29,10 @@ interface AdvocateFormModalProps {
   onSaved: (advocate: Advocate, changed: boolean) => void;
 }
 
-/** Define an advocate, or edit one's persona: name, who it speaks for, its perspective and configuration. */
+/**
+ * Define an advocate, or edit one's persona: name, who it speaks for, its perspective, its
+ * optional stated bar for oppose, and its configuration.
+ */
 export function AdvocateFormModal({ isOpen, onClose, advocate, onSaved }: AdvocateFormModalProps) {
   const createAdvocate = useCreateAdvocate();
   const updateAdvocate = useUpdateAdvocate();
@@ -40,6 +43,7 @@ export function AdvocateFormModal({ isOpen, onClose, advocate, onSaved }: Advoca
   const [name, setName] = useState("");
   const [constituent, setConstituent] = useState("");
   const [perspective, setPerspective] = useState("");
+  const [statedBar, setStatedBar] = useState("");
   const [configuration, setConfiguration] = useState(DEFAULT_CONFIGURATION);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitError, setSubmitError] = useState<string>();
@@ -51,6 +55,7 @@ export function AdvocateFormModal({ isOpen, onClose, advocate, onSaved }: Advoca
     setName(advocate?.name ?? "");
     setConstituent(advocate?.constituent ?? "");
     setPerspective(advocate?.perspective ?? "");
+    setStatedBar(advocate?.stated_bar ?? "");
     setConfiguration(advocate?.configuration_ref ?? DEFAULT_CONFIGURATION);
     setErrors({});
     setSubmitError(undefined);
@@ -67,6 +72,8 @@ export function AdvocateFormModal({ isOpen, onClose, advocate, onSaved }: Advoca
   };
 
   const configurationRef = configuration === DEFAULT_CONFIGURATION ? null : configuration;
+  /** An empty stated bar is no bar: on an edit, it clears the advocate's. */
+  const statedBarValue = statedBar.trim() || null;
 
   /** Only the fields that changed: an edit that changes nothing stores nothing. */
   const changes = (current: Advocate): AdvocateUpdate => {
@@ -74,6 +81,7 @@ export function AdvocateFormModal({ isOpen, onClose, advocate, onSaved }: Advoca
     if (name.trim() !== current.name) update.name = name.trim();
     if (constituent.trim() !== current.constituent) update.constituent = constituent.trim();
     if (perspective.trim() !== current.perspective) update.perspective = perspective.trim();
+    if (statedBarValue !== (current.stated_bar ?? null)) update.stated_bar = statedBarValue;
     if (configurationRef !== (current.configuration_ref ?? null)) {
       update.configuration_ref = configurationRef;
     }
@@ -99,6 +107,7 @@ export function AdvocateFormModal({ isOpen, onClose, advocate, onSaved }: Advoca
           name: name.trim(),
           constituent: constituent.trim(),
           perspective: perspective.trim(),
+          stated_bar: statedBarValue,
           configuration_ref: configurationRef,
         });
         onSaved(created, true);
@@ -199,6 +208,17 @@ export function AdvocateFormModal({ isOpen, onClose, advocate, onSaved }: Advoca
             error={!!errors.perspective}
             aria-invalid={!!errors.perspective}
             data-testid="advocate-perspective-input"
+          />
+        </Field>
+        <Field label={copy.statedBarLabel} htmlFor="advocate-stated-bar" hint={copy.statedBarHint}>
+          <TextArea
+            id="advocate-stated-bar"
+            value={statedBar}
+            rows={4}
+            mono
+            placeholder={copy.statedBarPlaceholder}
+            onChange={(e) => setStatedBar(e.target.value)}
+            data-testid="advocate-stated-bar-input"
           />
         </Field>
         <Field

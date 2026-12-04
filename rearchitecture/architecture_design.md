@@ -261,7 +261,7 @@ Opinions come from the `advocate_review` pipeline (#1779, `domain/pipelines/advo
 Over REST (#1780, `adapters/web/advocate_routes.py`): `/api/advocates` (DELETE retires), `/api/taxonomies/{id}/advocates` (the panel), `POST /api/proposals/{id}/opinions/runs` (starts an `advocate_review` run in the background, refused up front when there is nobody to ask) and `GET /api/proposals/{id}/opinions` (by operation, stale ones marked with why).
 
 **Domain Entities:**
-- `Advocate` — name (unique), constituent, perspective (markdown), optional `configuration_ref`, version, digest (computed), `retired_at`
+- `Advocate` — name (unique), constituent, perspective (markdown), optional `stated_bar` (markdown: when it opposes and when a doubt is only a concern; in the digest only when set, and in the `advocate_review` prompt only when set), optional `configuration_ref`, version, digest (computed), `retired_at`
 - `AdvocateVersion` — one kept version of an advocate's persona, with its digest
 - `AdvocateOpinion` — proposal, operation id and seq (both null for the whole proposal), advocate id, version and digest, run id, stance (support, oppose, concern, no view), rationale, cited ids, an optional suggested change, the taxonomy lookups made for it (`tool_calls`), `operation_state`
 

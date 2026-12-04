@@ -104,6 +104,8 @@ def test_starter_advocates_file_has_the_five_personas():
     assert sorted(a["name"] for a in data["advocates"]) == list(STARTERS)
     for advocate in data["advocates"]:
         assert advocate["constituent"].strip() and advocate["perspective"].strip()
+        # Bars are set from experience, not shipped (#1960)
+        assert "stated_bar" not in advocate
 
 
 def test_dr_spec_dataset_is_listed_with_its_bundles(world):
@@ -135,6 +137,7 @@ def test_loading_dr_spec_imports_the_taxonomy_whole_and_seats_the_starters(world
     # The panels the dataset names; the Ontologist joins every taxonomy it loads
     assert world.panel("dr_spec") == list(STARTERS)
     assert world.panel("c4") == ["Senior Ontologist"]
+    assert all(a.stated_bar is None for a in world.advocates.list_advocates())
     # Loading it again plans nothing for an import: the same taxonomy an import makes
     for file in ("c4.bundle.json", "dr_spec.bundle.json"):
         bundle = json.loads((DATAFILES / file).read_text())
@@ -231,6 +234,38 @@ def test_a_missing_starter_is_found_before_anything_is_written(tmp_path):
         assert world.proposals.list_proposals(ProposalFilter()) == []
         # A dataset that doesn't seat the missing one still loads
         world.service.execute("software-architecture")
+    finally:
+        world.factory.kw["bind"].dispose()
+
+
+def test_a_starter_advocate_may_carry_a_stated_bar(tmp_path):
+    datafiles = _datafiles(tmp_path)
+
+    def give_bar(data):
+        data["advocates"][0]["stated_bar"] = "Oppose an is-a that isn't."
+
+    _edit(datafiles / "starter_advocates.json", give_bar)
+    name = json.loads((datafiles / "starter_advocates.json").read_text())["advocates"][0]["name"]
+    world = World(tmp_path / "local.db", datafiles)
+    try:
+        world.service.execute("dr-spec")
+        assert world.advocate(name).stated_bar == "Oppose an is-a that isn't."
+        others = [a for a in world.advocates.list_advocates() if a.name != name]
+        assert others and all(a.stated_bar is None for a in others)
+    finally:
+        world.factory.kw["bind"].dispose()
+
+
+def test_a_stated_bar_that_is_not_text_is_malformed(tmp_path):
+    datafiles = _datafiles(tmp_path)
+    _edit(
+        datafiles / "starter_advocates.json",
+        lambda d: d["advocates"][0].update(stated_bar=["not", "text"]),
+    )
+    world = World(tmp_path / "local.db", datafiles)
+    try:
+        with pytest.raises(DemoDatasetMalformedError, match="stated_bar"):
+            world.service.execute("dr-spec")
     finally:
         world.factory.kw["bind"].dispose()
 

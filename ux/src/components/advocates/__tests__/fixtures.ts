@@ -7,6 +7,7 @@ export function createAdvocate(overrides: Partial<Advocate> = {}): Advocate {
     name: "Senior Ontologist",
     constituent: "the people who curate this taxonomy",
     perspective: "Cares about **clear definitions** and consistent hierarchies.",
+    stated_bar: null,
     configuration_ref: null,
     version: 1,
     digest: "0123456789abcdef0123",

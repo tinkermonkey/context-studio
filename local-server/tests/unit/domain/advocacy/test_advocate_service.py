@@ -5,6 +5,8 @@ every panel and freezes it; a panel belongs to a taxonomy and seats each
 advocate once.
 """
 
+import hashlib
+import json
 from dataclasses import replace
 
 import pytest
@@ -109,6 +111,7 @@ def test_a_blank_configuration_ref_means_the_default():
         {"constituent": "someone else"},
         {"perspective": "Another view."},
         {"configuration_ref": "strict"},
+        {"stated_bar": "Oppose only an is-a that isn't."},
     ],
 )
 def test_every_edit_to_the_persona_bumps_the_version_and_digest(change):
@@ -143,6 +146,68 @@ def test_the_digest_follows_the_persona_back():
     advocate.edit(perspective="p")
     assert advocate.version == 3
     assert advocate.digest == first
+
+
+# ------------------------------------------------------------- stated bar (#1960)
+
+
+def test_an_advocate_has_no_stated_bar_unless_given_one():
+    assert Advocate(id="a", name="n", constituent="c", perspective="p").stated_bar is None
+    blank = Advocate(id="a", name="n", constituent="c", perspective="p", stated_bar="  ")
+    assert blank.stated_bar is None
+    barred = Advocate(id="a", name="n", constituent="c", perspective="p", stated_bar=" Oppose X. ")
+    assert barred.stated_bar == "Oppose X."
+
+
+def test_a_persona_with_no_bar_keeps_the_digest_it_had_before_bars():
+    # The digest as it was computed before advocates had a stated bar
+    before_bars = hashlib.sha256(
+        json.dumps(
+            {"name": "n", "constituent": "c", "perspective": "p", "configuration_ref": None},
+            sort_keys=True,
+        ).encode()
+    ).hexdigest()[:12]
+    advocate = Advocate(id="a", name="n", constituent="c", perspective="p")
+    assert advocate.digest == before_bars
+    assert advocate.persona().digest == before_bars
+
+
+def test_the_stated_bar_is_part_of_the_persona():
+    advocate = Advocate(id="a", name="n", constituent="c", perspective="p")
+    no_bar = advocate.digest
+    assert advocate.edit(stated_bar="Oppose a duplicate class.") is True
+    assert advocate.version == 2
+    assert advocate.digest != no_bar
+    persona = advocate.persona()
+    assert persona.stated_bar == "Oppose a duplicate class."
+    assert persona.digest == advocate.digest
+
+
+def test_clearing_the_stated_bar_is_an_edit_back_to_the_no_bar_digest():
+    advocate = Advocate(id="a", name="n", constituent="c", perspective="p")
+    no_bar = advocate.digest
+    advocate.edit(stated_bar="Oppose a duplicate class.")
+    assert advocate.edit(clear_stated_bar=True) is True
+    assert (advocate.stated_bar, advocate.version, advocate.digest) == (None, 3, no_bar)
+    assert advocate.edit(clear_stated_bar=True) is False
+    with pytest.raises(ValueError):
+        advocate.edit(stated_bar="x", clear_stated_bar=True)
+
+
+def test_an_empty_stated_bar_on_edit_clears_it():
+    advocate = Advocate(id="a", name="n", constituent="c", perspective="p", stated_bar="x")
+    assert advocate.edit(stated_bar="  ") is True
+    assert advocate.stated_bar is None
+
+
+def test_the_service_creates_and_edits_the_stated_bar(service, repo):
+    advocate = service.create("Critic", "readers", "Be terse.", stated_bar="Oppose jargon.")
+    assert repo.get(advocate.id).stated_bar == "Oppose jargon."
+    edited = service.update(advocate.id, stated_bar="Oppose undefined jargon.")
+    assert (edited.stated_bar, edited.version) == ("Oppose undefined jargon.", 2)
+    cleared = service.update(advocate.id, clear_stated_bar=True)
+    assert (cleared.stated_bar, cleared.version) == (None, 3)
+    assert service.update(advocate.id, name="Critic").version == 3
 
 
 # ----------------------------------------------------------------- service

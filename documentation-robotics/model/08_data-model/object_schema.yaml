@@ -1238,7 +1238,7 @@ data-model.objectschema.advocate:
   type: objectschema
   layer_id: data-model
   name: Advocate
-  description: "{id, name (unique in the workspace), constituent, perspective (markdown), configuration_ref?, version, digest, retired_at?, created_at, updated_at}. The digest is computed from name, constituent, perspective and configuration_ref, never stored; every edit to them bumps the version, and each version's persona is kept once (AdvocateVersion: advocate_id, version, the persona, created_at) so an opinion's persona can always be shown."
+  description: "{id, name (unique in the workspace), constituent, perspective (markdown), stated_bar? (markdown: when it should oppose and when a doubt is only a concern), configuration_ref?, version, digest, retired_at?, created_at, updated_at}. The digest is computed from name, constituent, perspective, configuration_ref and, only when set, stated_bar (so a persona with no bar keeps the digest it had before the field existed), never stored; every edit to them bumps the version, and each version's persona is kept once (AdvocateVersion: advocate_id, version, the persona, created_at) so an opinion's persona can always be shown."
   attributes:
     type: object
   source_reference:

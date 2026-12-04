@@ -76,6 +76,7 @@ def test_create_get_and_list_an_advocate(client, world):
     assert created["version"] == 1
     assert created["retired"] is False
     assert created["configuration_ref"] is None
+    assert created["stated_bar"] is None
     assert len(created["digest"]) == 12
 
     assert client.get(f"/api/advocates/{created['id']}").json() == created
@@ -113,6 +114,36 @@ def test_an_edit_bumps_the_version_and_only_changes_what_is_sent(client, world):
     assert cleared.json()["configuration_ref"] is None
     assert cleared.json()["version"] == 3
     assert [v.version for v in world.advocate_repo.list_versions(advocate_id)] == [1, 2, 3]
+
+
+def test_a_stated_bar_is_given_edited_and_cleared(client, world):
+    bar = "Oppose a definition that is circular; a vague one is a concern."
+    created = client.post("/api/advocates", json={**NEWCOMER, "stated_bar": bar}).json()
+    assert created["stated_bar"] == bar
+    assert client.get(f"/api/advocates/{created['id']}").json()["stated_bar"] == bar
+    url = f"/api/advocates/{created['id']}"
+
+    # Leaving it out of an edit keeps it
+    renamed = client.patch(url, json={"constituent": "a first-time reader"}).json()
+    assert (renamed["stated_bar"], renamed["version"]) == (bar, 2)
+    edited = client.patch(url, json={"stated_bar": "Oppose jargon."}).json()
+    assert (edited["stated_bar"], edited["version"]) == ("Oppose jargon.", 3)
+    assert edited["digest"] != renamed["digest"]
+
+    # Sent as null, or empty, it is cleared
+    cleared = client.patch(url, json={"stated_bar": None}).json()
+    assert (cleared["stated_bar"], cleared["version"]) == (None, 4)
+    client.patch(url, json={"stated_bar": "Oppose jargon."})
+    emptied = client.patch(url, json={"stated_bar": ""}).json()
+    assert (emptied["stated_bar"], emptied["version"]) == (None, 6)
+    assert [v.stated_bar for v in world.advocate_repo.list_versions(created["id"])] == [
+        bar,
+        bar,
+        "Oppose jargon.",
+        None,
+        "Oppose jargon.",
+        None,
+    ]
 
 
 def test_retire_takes_an_advocate_off_every_panel_and_keeps_it(client, world):

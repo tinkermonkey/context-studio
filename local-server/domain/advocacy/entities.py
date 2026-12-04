@@ -2,8 +2,8 @@
 Entities of the advocacy context: the Advocate.
 
 An advocate's version and digest say which persona gave an opinion. Every edit
-that changes its persona (name, constituent, perspective or configuration)
-bumps the version, and the digest is always computed from those fields. Each
+that changes its persona (name, constituent, perspective, stated bar or
+configuration) bumps the version, and the digest is always computed from those fields. Each
 version is kept once (AdvocateVersion), so an opinion, which names its
 advocate's version, can be traced to the persona it was given under.
 
@@ -28,18 +28,26 @@ def _now() -> datetime:
 
 
 def persona_digest(
-    name: str, constituent: str, perspective: str, configuration_ref: str | None
+    name: str,
+    constituent: str,
+    perspective: str,
+    configuration_ref: str | None,
+    stated_bar: str | None = None,
 ) -> str:
-    """The digest of a persona's content."""
-    text = json.dumps(
-        {
-            "name": name,
-            "constituent": constituent,
-            "perspective": perspective,
-            "configuration_ref": configuration_ref,
-        },
-        sort_keys=True,
-    )
+    """
+    The digest of a persona's content. The stated bar is in it only when set,
+    so a persona with no bar keeps the digest it had before advocates had bars
+    and its opinions still match their version.
+    """
+    content = {
+        "name": name,
+        "constituent": constituent,
+        "perspective": perspective,
+        "configuration_ref": configuration_ref,
+    }
+    if stated_bar is not None:
+        content["stated_bar"] = stated_bar
+    text = json.dumps(content, sort_keys=True)
     return hashlib.sha256(text.encode()).hexdigest()[:DIGEST_CHARS]
 
 
@@ -52,7 +60,8 @@ class AdvocateVersion:
     Attributes:
         advocate_id: The advocate
         version: Its version number (see Advocate.version)
-        name, constituent, perspective, configuration_ref: The persona as it was
+        name, constituent, perspective, configuration_ref, stated_bar: The
+            persona as it was
         created_at: When this version was made (the advocate's created_at for
             version 1, the edit's time after)
     """
@@ -64,11 +73,14 @@ class AdvocateVersion:
     perspective: str
     configuration_ref: str | None
     created_at: datetime
+    stated_bar: str | None = None
 
     @property
     def digest(self) -> str:
         """The digest of this persona (see persona_digest)."""
-        return persona_digest(self.name, self.constituent, self.perspective, self.configuration_ref)
+        return persona_digest(
+            self.name, self.constituent, self.perspective, self.configuration_ref, self.stated_bar
+        )
 
 
 @dataclass
@@ -85,6 +97,8 @@ class Advocate:
         constituent: Who it speaks for (e.g. "a newcomer reading the taxonomy")
         perspective: Markdown: what it cares about, what it would object to,
             how it weighs a change
+        stated_bar: Markdown, in its own words: when it should oppose an
+            operation and when a doubt is only a concern; None for no bar
         configuration_ref: The advocate_review pipeline configuration that runs
             it; None for the type's default. Not checked here: it is resolved
             when the advocate runs
@@ -99,6 +113,7 @@ class Advocate:
     constituent: str
     perspective: str
     configuration_ref: str | None = None
+    stated_bar: str | None = None
     version: int = 1
     retired_at: datetime | None = None
     created_at: datetime = field(default_factory=_now)
@@ -109,13 +124,16 @@ class Advocate:
         self.constituent = _required(self.constituent, "constituent")
         self.perspective = _required(self.perspective, "perspective")
         self.configuration_ref = _optional(self.configuration_ref)
+        self.stated_bar = _optional(self.stated_bar)
         if not isinstance(self.version, int) or isinstance(self.version, bool) or self.version < 1:
             raise ValueError("An advocate's version must be a positive integer")
 
     @property
     def digest(self) -> str:
         """The digest of its persona (see persona_digest)."""
-        return persona_digest(self.name, self.constituent, self.perspective, self.configuration_ref)
+        return persona_digest(
+            self.name, self.constituent, self.perspective, self.configuration_ref, self.stated_bar
+        )
 
     @property
     def retired(self) -> bool:
@@ -133,6 +151,7 @@ class Advocate:
             constituent=self.constituent,
             perspective=self.perspective,
             configuration_ref=self.configuration_ref,
+            stated_bar=self.stated_bar,
             created_at=self.created_at if self.version == 1 else self.updated_at,
         )
 
@@ -144,6 +163,8 @@ class Advocate:
         perspective: str | None = None,
         configuration_ref: str | None = None,
         clear_configuration_ref: bool = False,
+        stated_bar: str | None = None,
+        clear_stated_bar: bool = False,
     ) -> bool:
         """
         Change its persona. When anything changes, the version goes up by one and
@@ -153,16 +174,21 @@ class Advocate:
             name, constituent, perspective, configuration_ref: New values; None
                 keeps the current one
             clear_configuration_ref: Go back to the type's default configuration
+            stated_bar: A new stated bar; None keeps the current one, and an
+                empty one clears it
+            clear_stated_bar: Take its stated bar away
 
         Returns:
             Whether anything changed
 
         Raises:
-            ValueError: if a new value is empty, or a configuration is both
-                given and cleared
+            ValueError: if a new value is empty, or a configuration or stated
+                bar is both given and cleared
         """
         if clear_configuration_ref and configuration_ref is not None:
             raise ValueError("Give a configuration or clear it, not both")
+        if clear_stated_bar and stated_bar is not None:
+            raise ValueError("Give a stated bar or clear it, not both")
         new = {
             "name": self.name if name is None else _required(name, "name"),
             "constituent": (
@@ -179,6 +205,11 @@ class Advocate:
                     if configuration_ref is None
                     else _optional(configuration_ref)
                 )
+            ),
+            "stated_bar": (
+                None
+                if clear_stated_bar
+                else self.stated_bar if stated_bar is None else _optional(stated_bar)
             ),
         }
         if all(getattr(self, key) == value for key, value in new.items()):

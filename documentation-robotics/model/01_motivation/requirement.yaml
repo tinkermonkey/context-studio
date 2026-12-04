@@ -823,3 +823,18 @@ motivation.requirement.starter-advocates-ship-as-demo-data:
     created_at: 2026-12-03T22:11:59.949Z
     updated_at: 2026-12-03T22:11:59.949Z
     version: 1
+motivation.requirement.an-advocate-can-state-its-bar-for-oppose:
+  id: 993d0b1c-4e28-4f39-ac05-2b0f917b7e2e
+  path: motivation.requirement.an-advocate-can-state-its-bar-for-oppose
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: An advocate can state its bar for oppose
+  description: "An advocate's persona may carry a stated bar: in its own words, when it should oppose an operation and when a doubt is only a concern. Optional; with no bar the advocate is briefed exactly as before. The starter advocates ship with no bar (decided 2026-12-04): bars are set from experience with real proposals, not by hypothesis. Measured need: documentation/extraction/experiments/2026-12-03-advocate-opinions.md (oppose precise but rare)."
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-04T14:39:44.509Z
+    updated_at: 2026-12-04T14:39:44.509Z
+    version: 1

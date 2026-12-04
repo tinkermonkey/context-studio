@@ -4425,9 +4425,9 @@ api.operation.create-advocate:
   type: operation
   layer_id: api
   name: Create Advocate
-  description: POST /api/advocates — define an advocate at version 1 (201); 409 when another advocate has the name, 422 for an empty name, constituent or perspective.
+  description: POST /api/advocates — define an advocate at version 1 (201), with an optional stated_bar; 409 when another advocate has the name, 422 for an empty name, constituent or perspective.
   attributes:
-    operationId: create_advocate
+    operationId: createAdvocate
     summary: Define an advocate
     tags: advocates
     http_method: POST
@@ -4471,9 +4471,9 @@ api.operation.update-advocate:
   type: operation
   layer_id: api
   name: Update Advocate
-  description: "PATCH /api/advocates/{advocate_id} — edit the persona: only the fields sent change, configuration_ref sent as null goes back to the type's default, and a change bumps the version and digest (its earlier opinions read as stale). 409 for a retired advocate, a taken name or a concurrent edit."
+  description: "PATCH /api/advocates/{advocate_id} — edit the persona: only the fields sent change; configuration_ref sent as null goes back to the type's default, and stated_bar sent as null (or empty) takes the bar away. A change bumps the version and digest (its earlier opinions read as stale); an edit that changes nothing stores nothing. 404 unknown, 409 for a retired advocate, a taken name or a concurrent edit, 422 for an empty value."
   attributes:
-    operationId: update_advocate
+    operationId: updateAdvocate
     summary: Edit an advocate's persona
     tags: advocates
     http_method: PATCH

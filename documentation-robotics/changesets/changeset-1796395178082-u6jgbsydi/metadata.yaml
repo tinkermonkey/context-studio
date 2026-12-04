@@ -1,0 +1,42 @@
+id: changeset-1796395178082-u6jgbsydi
+name: advocate-stated-bar
+description: |-
+  An advocate's persona gets an optional **stated bar** (markdown): in the advocate's own words, when it should oppose an operation and when a doubt is only a concern (#1960). The 2026-12-03 advocate-opinions measurement found oppose precise but rare; advocates lacked a bar for when a doubt is an oppose.
+
+  **In scope:**
+  - `Advocate` / `AdvocateVersion` gain `stated_bar` (None = no bar). Part of the persona: an edit bumps the version, and it is in the digest only when set, so a no-bar persona keeps its digest
+  - `advocates` and `advocate_versions` get a nullable `stated_bar` column (Alembic)
+  - The `advocate_review` system prompt carries the bar when set; with no bar the prompt is unchanged
+  - REST create / update (clearable with null) / read, OpenAPI and generated types; MCP `list_advocates` shows it
+  - `AdvocateFormModal` gets an optional "Stated bar" field; the advocate inspector shows it when set
+  - The demo loader accepts an optional `stated_bar` per starter advocate; the shipped starter advocates set none (decided 2026-12-04: bars are set from experience, not hypothesis)
+
+  **Done when** an advocate can be given a stated bar, edited and cleared through the API and UI, the pipeline prompts with it, tests show each, and the starter advocates load with no bar.
+created: 2026-12-04T14:39:38.092Z
+modified: 2026-12-04T15:17:57.473Z
+status: committed
+baseSnapshot: v2:sha256:2ce07affa39182975f829f6abbd05a35cadaaaa8fcc35fd1166458827b40bd7e
+origin:
+  kind: plan
+purpose: plan
+dependsOn:
+  - changeset-1795949632658-xdevgz58s
+stats:
+  additions: 4
+  modifications: 12
+  deletions: 0
+lastSequence: 17
+unstaged:
+  - sequence: 1
+    removedAt: 2
+    change:
+      type: relationship-add
+      elementId: motivation.requirement.an-advocate-can-state-its-bar-for-oppose::aggregates::motivation.requirement.advocates-advise-and-people-decide
+      layerName: motivation
+      after:
+        source: motivation.requirement.an-advocate-can-state-its-bar-for-oppose
+        target: motivation.requirement.advocates-advise-and-people-decide
+        predicate: aggregates
+        layer: motivation
+        category: structural
+      timestamp: 2026-12-04T14:39:45.221Z

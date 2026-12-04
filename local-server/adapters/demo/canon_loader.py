@@ -417,6 +417,7 @@ class CanonDemoDatasetLoader:
                 name=advocate_name,
                 constituent=persona["constituent"],
                 perspective=persona["perspective"],
+                stated_bar=persona.get("stated_bar"),
             )
             made += 1
         for identifier, taxonomy_id in created.items():
@@ -432,7 +433,8 @@ class CanonDemoDatasetLoader:
         when the loader seats no advocates.
 
         Raises:
-            ValueError: if the file lacks one of them, or one is incomplete
+            ValueError: if the file lacks one of them, or one is incomplete or
+                has a stated_bar that isn't text
         """
         if self._advocates is None or self._advocates_file is None:
             return {}
@@ -444,6 +446,9 @@ class CanonDemoDatasetLoader:
                 raise ValueError(
                     f"A starter advocate needs a name, constituent and perspective: {entry}"
                 )
+            bar = entry.get("stated_bar")
+            if bar is not None and not isinstance(bar, str):
+                raise ValueError(f"A starter advocate's stated_bar must be text: {entry}")
             personas[entry["name"]] = entry
         missing = [n for n in self._wanted_advocates(meta) if n not in personas]
         if missing:

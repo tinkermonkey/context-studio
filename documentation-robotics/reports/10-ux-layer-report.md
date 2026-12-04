@@ -5305,7 +5305,7 @@ Add a file, web page or text as a source.
 
 **Type**: `subview`
 
-The selected advocate beside the Advocates table: who it speaks for, its configuration, digest, the panels that seat it and its perspective as markdown, with edit and retire actions (none on a retired advocate).
+The selected advocate: who it speaks for, its perspective, its stated bar for oppose when it has one, its configuration, version and digest, the panels it sits on, and edit and retire actions.
 
 #### Attributes
 
@@ -6149,7 +6149,7 @@ UX specification for the Ontology Editor experience within Context Studio SPA. C
 
 **Type**: `view`
 
-Define an advocate, or edit one's persona (name, who it speaks for, perspective, advocate_review configuration); an edit sends only what changed.
+Define an advocate, or edit one's persona (name, who it speaks for, perspective, an optional stated bar for oppose, advocate_review configuration); an edit sends only what changed, and emptying the stated bar clears it.
 
 #### Attributes
 
@@ -7897,4 +7897,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-04T15:04:07.154Z | Model Version: 0.1.0
+Generated: 2026-12-04T15:17:57.479Z | Model Version: 0.1.0
