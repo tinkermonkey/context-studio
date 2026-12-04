@@ -4510,6 +4510,28 @@ api.operation.set-panel:
     created_at: 2026-12-03T22:06:36.116Z
     updated_at: 2026-12-03T22:06:36.116Z
     version: 1
+api.operation.get-class-sources:
+  id: 324d8f5c-26d4-40a4-ab21-639bc42ff7c6
+  path: api.operation.get-class-sources
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Get Class Sources
+  description: The source passages a class was proposed from (its provenance), oldest first.
+  attributes:
+    operationId: get_class_sources_api_classes__class_id__sources_get
+    summary: Get Class Sources
+    tags: ontology
+    http_method: GET
+    http_path: /api/classes/{class_id}/sources
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/ontology_routes.py
+        symbol: get_class_sources
+  metadata:
+    created_at: 2026-12-04T21:42:00.182Z
+    updated_at: 2026-12-04T21:42:00.182Z
 api.operation.get-review-value:
   id: 0867862b-566e-4b3c-b035-42a6d974909d
   path: api.operation.get-review-value

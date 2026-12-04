@@ -93,6 +93,7 @@ def house(ontology):
     whirlpool = ontology.create_individual(business.id, "Whirlpool Corporation")
     return {
         "taxonomy": taxonomy.id,
+        "scheme": scheme.id,
         "appliance": appliance.id,
         "made_by": made_by.id,
         "fridge": fridge.id,
@@ -232,7 +233,43 @@ def test_an_individual_without_provenance_has_no_sources(client, house):
     assert (response.status_code, response.json()) == (200, [])
 
 
-@pytest.mark.parametrize("path", ["individuals", "relationships"])
+def test_a_class_applied_from_a_proposal_reads_its_provenance(client, house):
+    """#1966: a class created from a passage shows it, until the proposal is reverted."""
+    proposal = client.post(
+        "/api/proposals",
+        json={
+            "taxonomy_id": house["taxonomy"],
+            "title": "Schema from the manual",
+            "source": "pipeline",
+            "operations": [
+                {
+                    "seq": 1,
+                    "op": "create",
+                    "kind": "class",
+                    "fields": {"concept_scheme_id": house["scheme"], "title": "Refrigerator"},
+                    "evidence": [PASSAGE],
+                }
+            ],
+        },
+    ).json()
+
+    response = client.post(
+        f"/api/proposals/{proposal['id']}/apply",
+        json={"operation_ids": [proposal["operations"][0]["id"]]},
+    )
+
+    assert response.status_code == 200, response.text
+    class_id = response.json()["operations"][0]["result_entity_id"]
+    [row] = client.get(f"/api/classes/{class_id}/sources").json()
+    assert {k: row[k] for k in ("source_id", "page", "start", "end", "quote")} == PASSAGE
+    assert (row["entity_kind"], row["proposal_id"], row["op_seq"]) == ("class", proposal["id"], 1)
+    assert client.get(f"/api/classes/{house['appliance']}/sources").json() == []
+
+    assert client.post(f"/api/proposals/{proposal['id']}/revert").status_code == 200
+    assert client.get(f"/api/classes/{class_id}/sources").status_code == 404
+
+
+@pytest.mark.parametrize("path", ["individuals", "relationships", "classes"])
 def test_sources_of_an_unknown_entity_are_404(client, path):
     assert client.get(f"/api/{path}/missing/sources").status_code == 404
 

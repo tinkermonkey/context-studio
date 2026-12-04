@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-04T22:03:05.783Z
+updated: 2026-12-04T22:14:44.435Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -23,7 +23,7 @@ layers:
       meaning: 1
       outcome: 4
       principle: 8
-      requirement: 52
+      requirement: 54
       stakeholder: 6
       value: 4
   business:
@@ -396,6 +396,18 @@ changeset_history:
     action: committed
   - name: list-predicates-query
     committed_at: 2026-12-04T21:36:40.702Z
+    action: committed
+  - name: new-classes-name-each-other
+    committed_at: 2026-12-04T21:53:06.510Z
+    action: committed
+  - name: document-classes-name-each-other
+    committed_at: 2026-12-04T22:14:44.433Z
+    action: committed
+  - name: class-provenance-and-phase-d-fixes
+    committed_at: 2026-12-04T21:47:40.579Z
+    action: committed
+  - name: milestone-reached-agents-propose-spec-changes
+    committed_at: 2026-12-04T22:29:13.122Z
     action: committed
   - name: review-value-by-pipeline
     committed_at: 2026-12-04T22:03:05.781Z

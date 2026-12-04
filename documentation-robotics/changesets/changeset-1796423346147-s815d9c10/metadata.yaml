@@ -1,0 +1,15 @@
+id: changeset-1796423346147-s815d9c10
+name: milestone-reached-agents-propose-spec-changes
+description: Mark product.milestone.agents-propose-spec-changes-without-workarounds reached, as it is in House and on GitHub (milestone 26 closed).
+created: 2026-12-04T22:29:06.159Z
+modified: 2026-12-04T22:29:13.122Z
+status: committed
+baseSnapshot: v2:sha256:64a749ea9639a06d1053cee12f8ecb04e4c4b03088ce09b084404ca48a77f611
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 0
+  modifications: 1
+  deletions: 0
+lastSequence: 0

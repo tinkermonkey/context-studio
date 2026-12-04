@@ -285,7 +285,11 @@ def auto_apply_ids(
     for operation in sorted(operations, key=lambda o: o.seq):
         if operation.alternatives or not policy.allows(operation, classes(operation), source):
             continue
-        if not _refs(operation.fields, id_fields) <= applied_refs:
+        named = _refs(operation.fields, id_fields)
+        target = operation.target_id
+        if isinstance(target, str) and target.startswith(_REF_PREFIX) and len(target) > 1:
+            named.add(target[1:])  # an update of a class the proposal creates (#1983)
+        if not named <= applied_refs:
             continue
         if not inside_taxonomy(operation):
             continue

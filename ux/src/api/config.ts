@@ -77,6 +77,7 @@ export const QUERY_KEYS = {
   // Provenance: under each entity's root, so proposal applies and reverts refresh it.
   individualSources: (id: string) => ["individuals", id, "sources"] as const,
   relationshipSources: (id: string) => ["relationships", "by-id", id, "sources"] as const,
+  classSources: (id: string) => ["classes", id, "sources"] as const,
   // Sources (/api/sources): files, web pages and text extracted from.
   sourcesRoot: ["sources"] as const,
   // A taxonomy's list (Data › Sources); "list" keeps it apart from a source's id.

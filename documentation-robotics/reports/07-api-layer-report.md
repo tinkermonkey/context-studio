@@ -16,11 +16,11 @@ REST APIs, operations, endpoints, and API integrations.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 520   |
+| Elements                  | 519   |
 | Intra-Layer Relationships | 389   |
 | Inter-Layer Relationships | 657   |
-| Inbound Relationships     | 246   |
-| Outbound Relationships    | 411   |
+| Inbound Relationships     | 245   |
+| Outbound Relationships    | 412   |
 
 **Cross-Layer References**:
 
@@ -103,6 +103,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.get-claim`                                      | `operation`       | 1             |
 | `api.operation.get-claim-categories`                           | `operation`       | 1             |
 | `api.operation.get-class`                                      | `operation`       | 1             |
+| `api.operation.get-class-sources`                              | `operation`       | 1             |
 | `api.operation.get-communities`                                | `operation`       | 1             |
 | `api.operation.get-concept-scheme`                             | `operation`       | 1             |
 | `api.operation.get-configuration`                              | `operation`       | 1             |
@@ -141,7 +142,6 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.get-reference-status`                           | `operation`       | 1             |
 | `api.operation.get-relationship`                               | `operation`       | 1             |
 | `api.operation.get-relationship-sources`                       | `operation`       | 1             |
-| `api.operation.get-review-value`                               | `operation`       | 1             |
 | `api.operation.get-run-change-events`                          | `operation`       | 1             |
 | `api.operation.get-schema-extraction-candidates`               | `operation`       | 1             |
 | `api.operation.get-schema-grounding-candidates`                | `operation`       | 1             |
@@ -324,7 +324,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.response.dr-decision-response`                            | `response`        | 1             |
 | `api.response.drift-response`                                  | `response`        | 1             |
 | `api.response.enqueue-batch-runs-response`                     | `response`        | 1             |
-| `api.response.entity-source-response`                          | `response`        | 2             |
+| `api.response.entity-source-response`                          | `response`        | 3             |
 | `api.response.extraction-result-schema`                        | `response`        | 3             |
 | `api.response.gold-decision-response`                          | `response`        | 1             |
 | `api.response.graph-metrics-response`                          | `response`        | 1             |
@@ -359,7 +359,6 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.response.resume-batch-response`                           | `response`        | 1             |
 | `api.response.revert-preview-response`                         | `response`        | 1             |
 | `api.response.revert-run-response`                             | `response`        | 1             |
-| `api.response.review-value-response`                           | `response`        | 1             |
 | `api.response.scheme-counts-response`                          | `response`        | 1             |
 | `api.response.service-metrics-response`                        | `response`        | 1             |
 | `api.response.source-extract-response`                         | `response`        | 1             |
@@ -434,6 +433,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.responses.get-claim-categories-responses`                 | `responses`       | 2             |
 | `api.responses.get-claim-responses`                            | `responses`       | 2             |
 | `api.responses.get-class-responses`                            | `responses`       | 2             |
+| `api.responses.get-class-sources-responses`                    | `responses`       | 2             |
 | `api.responses.get-communities-responses`                      | `responses`       | 2             |
 | `api.responses.get-concept-scheme-responses`                   | `responses`       | 2             |
 | `api.responses.get-configuration-responses`                    | `responses`       | 2             |
@@ -469,7 +469,6 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.responses.get-reference-status-responses`                 | `responses`       | 2             |
 | `api.responses.get-relationship-responses`                     | `responses`       | 2             |
 | `api.responses.get-relationship-sources-responses`             | `responses`       | 2             |
-| `api.responses.get-review-value-responses`                     | `responses`       | 2             |
 | `api.responses.get-run-change-events-responses`                | `responses`       | 2             |
 | `api.responses.get-schema-extraction-candidates-responses`     | `responses`       | 2             |
 | `api.responses.get-schema-grounding-candidates-responses`      | `responses`       | 2             |
@@ -726,6 +725,9 @@ flowchart TB
 | `api.operation.references.application.applicationservice` | `api.operation.get-claim`                                                            | `application.applicationservice.claim-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-class`                                                            | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-class`                                                            | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.get-class-sources`                                                    | `product.feature.source-citations-on-entity-pages`                                      | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.references.application.applicationservice` | `api.operation.get-class-sources`                                                    | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
+| `api.operation.satisfies.motivation.requirement`          | `api.operation.get-class-sources`                                                    | `motivation.requirement.extracted-facts-cite-their-source`                              | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-communities`                                                      | `product.feature.graph-view`                                                            | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-communities`                                                      | `application.applicationservice.graph-analysis-service`                                 | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-concept-scheme`                                                   | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
@@ -807,8 +809,6 @@ flowchart TB
 | `api.operation.references.application.applicationservice` | `api.operation.get-relationship`                                                     | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-relationship-sources`                                             | `product.feature.source-citations-on-entity-pages`                                      | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-relationship-sources`                                             | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
-| `api.operation.exposes.product.feature`                   | `api.operation.get-review-value`                                                     | `product.feature.review-value`                                                          | `product`     | `exposes`    | many-to-many | medium   |
-| `api.operation.references.application.applicationservice` | `api.operation.get-review-value`                                                     | `application.applicationservice.review-value-service`                                   | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-run-change-events`                                                | `product.feature.owl-skos-and-graph-ml-import-and-export`                               | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-run-change-events`                                                | `application.applicationservice.import-run-service`                                     | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-schema-extraction-candidates`                                     | `product.feature.runs-page`                                                             | `product`     | `exposes`    | many-to-many | medium   |
@@ -1199,7 +1199,6 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-revert-change-proposal`                                           | `api.response.change-proposal-revert-response`                                          | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-revert-preview`                                                   | `api.response.revert-preview-response`                                                  | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-revert-run`                                                       | `api.response.revert-run-response`                                                      | `api`         | `maps-to`    | many-to-many | medium   |
-| `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-review-value`                                                     | `api.response.review-value-response`                                                    | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-run-grounding-workflow`                                           | `api.response.workflow-run-response`                                                    | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.requestbody`                   | `ux.dataconfig.use-run-pipeline`                                                     | `api.requestbody.pipeline-run-request`                                                  | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-run-pipeline`                                                     | `api.response.pipeline-run-response`                                                    | `api`         | `maps-to`    | many-to-many | medium   |
@@ -3078,6 +3077,33 @@ GET /api/classes/\{class_id\} — retrieve a single ontology class by ID
 | inter-layer | `application.applicationservice.ontology-service` | `references` | outbound  |
 | intra-layer | `api.responses.get-class-responses`               | `composes`   | outbound  |
 
+### Get Class Sources {#get-class-sources}
+
+**ID**: `api.operation.get-class-sources`
+
+**Type**: `operation`
+
+The source passages a class was proposed from (its provenance), oldest first.
+
+#### Attributes
+
+| Name        | Value                                                |
+| ----------- | ---------------------------------------------------- |
+| http_method | GET                                                  |
+| http_path   | /api/classes/\{class_id\}/sources                    |
+| operationId | get_class_sources_api_classes__class_id__sources_get |
+| summary     | Get Class Sources                                    |
+| tags        | ontology                                             |
+
+#### Relationships
+
+| Type        | Related Element                                            | Predicate    | Direction |
+| ----------- | ---------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.source-citations-on-entity-pages`         | `exposes`    | outbound  |
+| inter-layer | `application.applicationservice.ontology-service`          | `references` | outbound  |
+| inter-layer | `motivation.requirement.extracted-facts-cite-their-source` | `satisfies`  | outbound  |
+| intra-layer | `api.responses.get-class-sources-responses`                | `composes`   | outbound  |
+
 ### Get Communities {#get-communities}
 
 **ID**: `api.operation.get-communities`
@@ -4067,32 +4093,6 @@ The source passages a relationship was extracted from (its provenance).
 | inter-layer | `product.feature.source-citations-on-entity-pages` | `exposes`    | outbound  |
 | inter-layer | `application.applicationservice.ontology-service`  | `references` | outbound  |
 | intra-layer | `api.responses.get-relationship-sources-responses` | `composes`   | outbound  |
-
-### Get Review Value {#get-review-value}
-
-**ID**: `api.operation.get-review-value`
-
-**Type**: `operation`
-
-The review value of each extraction pipeline and version, over the last N days or all time.
-
-#### Attributes
-
-| Name        | Value                                 |
-| ----------- | ------------------------------------- |
-| http_method | GET                                   |
-| http_path   | /api/review-value                     |
-| operationId | get_review_value_api_review_value_get |
-| summary     | Get Review Value                      |
-| tags        | proposals                             |
-
-#### Relationships
-
-| Type        | Related Element                                       | Predicate    | Direction |
-| ----------- | ----------------------------------------------------- | ------------ | --------- |
-| inter-layer | `product.feature.review-value`                        | `exposes`    | outbound  |
-| inter-layer | `application.applicationservice.review-value-service` | `references` | outbound  |
-| intra-layer | `api.responses.get-review-value-responses`            | `composes`   | outbound  |
 
 ### Get Run Change Events {#get-run-change-events}
 
@@ -8098,6 +8098,7 @@ Response containing the degree distribution histogram of the knowledge graph
 | Type        | Related Element                                    | Predicate  | Direction |
 | ----------- | -------------------------------------------------- | ---------- | --------- |
 | inter-layer | `ux.dataconfig.use-entity-sources`                 | `maps-to`  | inbound   |
+| intra-layer | `api.responses.get-class-sources-responses`        | `composes` | inbound   |
 | intra-layer | `api.responses.get-individual-sources-responses`   | `composes` | inbound   |
 | intra-layer | `api.responses.get-relationship-sources-responses` | `composes` | inbound   |
 
@@ -8851,27 +8852,6 @@ Fields an in-place revert would overwrite: entity id, kind and label, field, app
 | ----------- | --------------------------------------------- | ---------- | --------- |
 | inter-layer | `ux.dataconfig.use-revert-run`                | `maps-to`  | inbound   |
 | intra-layer | `api.responses.revert-pipeline-run-responses` | `composes` | inbound   |
-
-### ReviewValueResponse {#reviewvalueresponse}
-
-**ID**: `api.response.review-value-response`
-
-**Type**: `response`
-
-Totals over every reviewed extraction, a row per pipeline origin, and the rejection reasons with counts.
-
-#### Attributes
-
-| Name        | Value                                                                                                    |
-| ----------- | -------------------------------------------------------------------------------------------------------- |
-| description | Totals over every reviewed extraction, a row per pipeline origin, and the rejection reasons with counts. |
-
-#### Relationships
-
-| Type        | Related Element                            | Predicate  | Direction |
-| ----------- | ------------------------------------------ | ---------- | --------- |
-| inter-layer | `ux.dataconfig.use-review-value`           | `maps-to`  | inbound   |
-| intra-layer | `api.responses.get-review-value-responses` | `composes` | inbound   |
 
 ### SchemeCountsResponse {#schemecountsresponse}
 
@@ -10032,6 +10012,19 @@ Responses map of the get-class operation.
 | intra-layer | `api.operation.get-class`     | `composes` | inbound   |
 | intra-layer | `api.response.class-response` | `composes` | outbound  |
 
+### get-class-sources-responses {#get-class-sources-responses}
+
+**ID**: `api.responses.get-class-sources-responses`
+
+**Type**: `responses`
+
+#### Relationships
+
+| Type        | Related Element                       | Predicate  | Direction |
+| ----------- | ------------------------------------- | ---------- | --------- |
+| intra-layer | `api.operation.get-class-sources`     | `composes` | inbound   |
+| intra-layer | `api.response.entity-source-response` | `composes` | outbound  |
+
 ### get-communities-responses {#get-communities-responses}
 
 **ID**: `api.responses.get-communities-responses`
@@ -10530,19 +10523,6 @@ Responses map of the get-relationship operation.
 | ----------- | ---------------------------------------- | ---------- | --------- |
 | intra-layer | `api.operation.get-relationship-sources` | `composes` | inbound   |
 | intra-layer | `api.response.entity-source-response`    | `composes` | outbound  |
-
-### get-review-value-responses {#get-review-value-responses}
-
-**ID**: `api.responses.get-review-value-responses`
-
-**Type**: `responses`
-
-#### Relationships
-
-| Type        | Related Element                      | Predicate  | Direction |
-| ----------- | ------------------------------------ | ---------- | --------- |
-| intra-layer | `api.operation.get-review-value`     | `composes` | inbound   |
-| intra-layer | `api.response.review-value-response` | `composes` | outbound  |
 
 ### get-run-change-events-responses {#get-run-change-events-responses}
 
@@ -11704,4 +11684,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-04T22:03:05.787Z | Model Version: 0.1.0
+Generated: 2026-12-04T21:47:40.597Z | Model Version: 0.1.0

@@ -128,6 +128,7 @@ export const entityPageHandlers = [
   // No provenance: nothing here was applied from a source.
   http.get("*/api/individuals/:id/sources", () => HttpResponse.json([])),
   http.get("*/api/relationships/:id/sources", () => HttpResponse.json([])),
+  http.get("*/api/classes/:id/sources", () => HttpResponse.json([])),
   // No open proposals; tests of the pending-changes callout use proposalHandlers.
   http.get("*/api/proposals", () => list([])),
   // No mappings, and no mapping rule names anything; tests of mappings use mappingHandlers.

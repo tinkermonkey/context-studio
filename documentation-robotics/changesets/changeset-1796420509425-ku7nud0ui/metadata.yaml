@@ -1,0 +1,15 @@
+id: changeset-1796420509425-ku7nud0ui
+name: class-provenance-and-phase-d-fixes
+description: "#1966: a class applied from a proposal shows its source passages on its page (GET /api/classes/{class_id}/sources and a Sources panel on the class page); adding a source refreshes datasets so the Sources page's default-dataset hint clears; nothing opens the reference cache outside the configured path."
+created: 2026-12-04T21:41:49.442Z
+modified: 2026-12-04T21:47:40.581Z
+status: committed
+baseSnapshot: v2:sha256:bee4140ab399dd87ad616812975c2dd087e7c412ef56b9bd4951a71e55d59c53
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 8
+  modifications: 2
+  deletions: 0
+lastSequence: 9
