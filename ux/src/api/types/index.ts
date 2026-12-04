@@ -12645,7 +12645,7 @@ export interface components {
       runs: components["schemas"]["SourceExtractRun"][];
       /**
        * Warnings
-       * @description What to know before the runs finish: the boilerplate skip could not see the source's sections (a long source with no or few headings)
+       * @description What to know before the runs finish: the boilerplate skip doesn't support the source's language (it isn't English, so nothing was skipped), or could not see its sections (a long source with no or few headings)
        */
       warnings?: string[];
     };

@@ -547,7 +547,8 @@ class TestExtractSource:
     async def test_a_long_source_without_headings_returns_the_sections_unseen_warning(
         self, setup, house
     ):
-        long_text = "word " * 4000  # the shortest text the skip warns about, within MAX_BYTES
+        # The shortest English text the skip warns about, within MAX_BYTES
+        long_text = "the word " * 2222 + "an"
         async with mcp_client(setup.workspace, write_tools=setup.tools()) as client:
             _, source, _ = await call(client, "add_source", add_text(house, text=long_text))
             _, started, _ = await call(client, "extract_source", {"source_id": source["id"]})

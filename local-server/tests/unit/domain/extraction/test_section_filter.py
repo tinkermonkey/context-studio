@@ -14,11 +14,13 @@ from domain.extraction.section_filter import (
     OTHER_LANGUAGE,
     SAFETY,
     WARRANTY,
+    is_english,
     skip_note,
     sections_unseen_note,
     skip_summary,
     skipped_by_reason,
     skipped_sections,
+    unsupported_language_note,
 )
 
 # An install sheet laid out like the Moen one in #1575: English steps with a
@@ -150,11 +152,14 @@ class TestSkippedSections:
         assert skipped_sections(text) == []
 
     def test_short_lines_inside_a_skipped_copy_go_with_it(self):
-        text = FRENCH_STEPS + "\n\n2\n\n" + FRENCH_STEPS
+        english = ENGLISH_STEPS + "\n\n"
+        text = english + FRENCH_STEPS + "\n\n2\n\n" + FRENCH_STEPS
 
         skipped = skipped_sections(text)
 
-        assert [(s.start, s.end, s.reason) for s in skipped] == [(0, len(text), OTHER_LANGUAGE)]
+        assert [(s.start, s.end, s.reason) for s in skipped] == [
+            (len(english), len(text), OTHER_LANGUAGE)
+        ]
 
     def test_source_heading_names_the_topic(self):
         body = (
@@ -323,3 +328,84 @@ class TestSectionsUnseenNote:
 
     def test_short_text_with_no_headings_is_not_warned_about(self):
         assert sections_unseen_note("A short sheet.", 0) is None
+
+
+# The same architecture paragraph in five languages, and in Japanese
+ARCHITECTURE = {
+    "fr": (
+        "Le présent document décrit l'architecture du système. Les données sont stockées"
+        " dans une base de données relationnelle et les services communiquent par des files de"
+        " messages. Chaque service est déployé dans un conteneur et peut être mis à l'échelle de"
+        " manière indépendante selon la charge."
+    ),
+    "es": (
+        "Este documento describe la arquitectura del sistema. Los datos se almacenan en una"
+        " base de datos relacional y los servicios se comunican mediante colas de mensajes. Cada"
+        " servicio se despliega en un contenedor y puede escalarse de forma independiente según"
+        " la carga."
+    ),
+    "de": (
+        "Dieses Dokument beschreibt die Architektur des Systems. Die Daten werden in einer"
+        " relationalen Datenbank gespeichert und die Dienste kommunizieren über"
+        " Nachrichtenwarteschlangen. Jeder Dienst wird in einem Container bereitgestellt und kann"
+        " je nach Last unabhängig skaliert werden."
+    ),
+    "it": (
+        "Questo documento descrive l'architettura del sistema. I dati sono memorizzati in un"
+        " database relazionale e i servizi comunicano tramite code di messaggi. Ogni servizio"
+        " viene distribuito in un contenitore e può essere scalato in modo indipendente in base"
+        " al carico."
+    ),
+    "ja": (
+        "この文書はシステムのアーキテクチャを説明します。データはリレーショナルデータベースに"
+        "保存され、サービスはメッセージキューを介して通信します。各サービスはコンテナにデプロイされ、"
+        "負荷に応じて個別にスケールできます。" * 3
+    ),
+}
+
+BENCHMARK = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))),
+    "integration",
+    "fixtures",
+    "pipelines",
+    "extraction_benchmark",
+)
+
+
+class TestEnglishCheck:
+    """The skip only supports English, and says so of a source that isn't (#1791)."""
+
+    def test_the_benchmark_documents_are_english(self):
+        for name in ("edit_check", "gitlab_architecture", "wikimedia_enterprise"):
+            with open(os.path.join(BENCHMARK, name, "source.md"), encoding="utf-8") as f:
+                assert is_english(f.read()), name
+
+    def test_a_trilingual_install_sheet_is_english(self):
+        text, _ = _sheet()
+
+        assert is_english(text)
+        assert unsupported_language_note(text) is None
+
+    def test_other_languages_are_not_english(self):
+        for language, paragraph in ARCHITECTURE.items():
+            assert not is_english(paragraph * 2), language
+
+    def test_a_short_text_is_too_short_to_judge(self):
+        assert is_english("Le produit est garanti.")
+
+    def test_a_french_source_has_nothing_skipped_and_is_reported(self):
+        text, starts = _pages(
+            "\n".join([ARCHITECTURE["fr"], FRENCH_STEPS]),
+            FRENCH_WARRANTY + "\n" + "Garantie limitée : le fabricant n'est pas responsable.",
+        )
+
+        assert skipped_sections(text, page_starts=starts) == []
+        note = unsupported_language_note(text)
+        assert note is not None
+        assert "doesn't look like English" in note
+        assert "nothing in it was skipped" in note
+
+    def test_an_english_source_is_skipped_as_before(self):
+        text, starts = _sheet()
+
+        assert skipped_sections(text, page_starts=starts)
