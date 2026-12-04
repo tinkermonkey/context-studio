@@ -4,21 +4,21 @@ description: |-
   Three propose_changes fixes agents hit filing DR spec proposals (#1944).
 
   **In scope:**
-  - A class's `distinguish_from` may name a class an earlier create in the same proposal makes, by `"$ref"`, as `parent_class_id` does; it resolves when that class applies.
-  - `standard_reference` takes anchored edits like `description` and `vision` (`TEXT_EDIT_FIELDS`), and the tool description names the fields that take them.
-  - A required attribute on a class (or relationship type) the same proposal creates is scored additive, not breaking: no element of that class exists yet.
-  - `application.applicationservice.proposal-service`, `application.applicationfunction.anchored-text-edits`, `application.applicationcomponent.proposal-chat-tools`.
+  - A class's `distinguish_from` may name a class an earlier create in the same proposal makes, by `"$ref"`, as `parent_class_id` does (`motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`).
+  - `standard_reference` takes anchored edits like `description` and `vision`, and the tools say which fields do (`motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`).
+  - A required attribute created on a class the same proposal creates scores additive (`motivation.requirement.a-required-attribute-on-a-new-class-is-additive`).
+  - Adds the milestone `product.milestone.agents-propose-spec-changes-without-workarounds` (status active; *Agents work smoothly in Context Studio* precedes it; it satisfies the two new requirements), mirroring House and GitHub milestone 26.
 
-  **Done when:** each works through the service and the MCP tool, with tests.
+  **Done when:** each holds in proposal_service and the chat tools, with tests.
 created: 2026-12-04T17:05:53.019Z
-modified: 2026-12-04T17:06:08.291Z
+modified: 2026-12-04T17:35:01.718Z
 status: staged
 baseSnapshot: v2:sha256:a909fea6bc87da34b8cc657341e8d60eeeb1adb1e724839f7e9334dfd598c64b
 origin:
   kind: plan
 purpose: plan
 stats:
-  additions: 7
+  additions: 11
   modifications: 1
   deletions: 0
-lastSequence: 7
+lastSequence: 11
