@@ -101,6 +101,8 @@ export const QUERY_KEYS = {
   changesRoot: ["changes"] as const,
   changeProposalsRoot: ["change-proposals"] as const,
   changeProposals: (params?: object) => ["change-proposals", "list", params] as const,
+  /** A proposal's advocate opinions; under changeProposalsRoot, so a proposal's changes refresh the stale marks. */
+  proposalOpinions: (proposalId: string) => ["change-proposals", "opinions", proposalId] as const,
   /** Two proposals compared (/api/proposals/{a}/compare/{b}); under changeProposalsRoot. */
   proposalComparison: (a: string, b: string, sampleSize: number) =>
     ["change-proposals", "compare", a, b, sampleSize] as const,

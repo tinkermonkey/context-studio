@@ -773,6 +773,67 @@ selectors:
   - selector: advocate-retire-button
     component: components/advocates/AdvocateInspector.tsx
     description: Inspector button that asks to retire the advocate (not on a retired advocate)
+  # Advocate opinions in the proposal review (#1784)
+  - selector: advocate-panel
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "Panel above the review: ask the advocates, run progress, the tally of their stances, opinions on the whole proposal"
+  - selector: ask-advocates
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "Button that starts an advocate_review run asking the taxonomy's panel (disabled while asking or with an empty panel)"
+  - selector: advocate-panel-seated
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "Names of the advocates on the taxonomy's panel"
+  - selector: advocate-panel-empty
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "Note that the panel is empty, with a link to the Advocates page"
+  - selector: advocate-panel-running
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "Progress line while the advocate_review run is going (role=status)"
+  - selector: advocate-panel-failure
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "Why asking failed or the run failed (role=alert)"
+  - selector: advocate-panel-summary
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "Tally of the opinions: advocates heard from, current ones by stance, stale ones"
+  - selector: advocate-panel-count-*
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "One stance's count (support, concern, oppose, no_view) or stale, in the tally"
+  - selector: advocate-panel-proposal-opinions
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "List of opinions on the whole proposal"
+  - selector: opinion-chips-*
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "A review row's stance chips, suffixed by the operation id"
+  - selector: opinion-chip-*
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "One advocate's stance chip on a row, suffixed by operation id and advocate id; data-stance, data-stale"
+  - selector: review-advocates
+    component: components/proposals/review/ReviewInspector.tsx
+    description: "Inspector block with the selected operation's advocate opinions"
+  - selector: review-advocate-opinions
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "List of the selected operation's opinions, newest first"
+  - selector: opinion-stance-*
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "An opinion's stance chip in full, suffixed by the opinion id"
+  - selector: opinion-stale-*
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "Note that an opinion is stale and why (e.g. given before the last amendment)"
+  - selector: opinion-rationale-*
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "An opinion's rationale"
+  - selector: opinion-cites-*
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "The ids an opinion cites"
+  - selector: opinion-suggestion-*
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "The change an opinion suggests"
+  - selector: opinion-lookups-*
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "The lookups the advocate made, in a disclosure"
+  - selector: opinion-*
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "One advocate opinion card (data-stale when stale), suffixed by the opinion id"
   - selector: advocate-inspector-close
     component: components/advocates/AdvocateInspector.tsx
     description: Inspector button that closes it

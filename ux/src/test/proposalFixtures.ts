@@ -152,6 +152,13 @@ export const proposalHandlers = [
     const proposal = PROPOSALS.find((p) => p.id === proposalId);
     return HttpResponse.json(goldPage(proposal?.operations ?? []));
   }),
+  // No panel and no opinions, unless a test says otherwise.
+  http.get("*/api/taxonomies/:id/advocates", ({ params }) =>
+    HttpResponse.json({ taxonomy_id: params.id, advocates: [] }),
+  ),
+  http.get("*/api/proposals/:id/opinions", ({ params }) =>
+    HttpResponse.json({ proposal_id: params.id, proposal: [], operations: [], total: 0, stale: 0 }),
+  ),
   // Nothing edited since the apply, unless a test says otherwise.
   http.get("*/api/proposals/:id/revert/preview", () => HttpResponse.json({ overwritten: [] })),
   http.get("*/api/proposals/:id", ({ params }) => {

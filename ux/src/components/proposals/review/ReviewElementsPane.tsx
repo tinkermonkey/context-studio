@@ -24,6 +24,8 @@ export interface ElementRow {
   amended?: boolean;
   /** Beside the status: stale, near match, no passage, in use and the like. */
   flags?: ReactNode;
+  /** The advocates' stance chips on this row (advice: they change no control). */
+  opinions?: ReactNode;
 }
 
 /** Bulk selection: a checkbox on each row it can take. */
@@ -126,6 +128,7 @@ export function ReviewElementsPane({
             </span>
           )}
           {row.flags}
+          {row.opinions}
           <span className="review-row__p">{row.probability}</span>
           <Chip variant={row.variant}>{row.label}</Chip>
         </span>
