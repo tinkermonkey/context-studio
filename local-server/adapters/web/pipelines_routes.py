@@ -1836,15 +1836,9 @@ async def list_pipeline_runs(
     return ListResponse(items=responses, total=total, limit=limit, offset=offset)
 
 
-# The pipeline types whose runs are applied from the run (a node's suggestions); an
-# extraction's output goes through a proposal instead.
-_RUN_APPLY_TYPES = frozenset(
-    {
-        PipelineType.SCHEMA_NODE_GROUNDING,
-        PipelineType.SCHEMA_NODE_DEFINITION_REFINEMENT,
-        PipelineType.SCHEMA_NODE_CONNECTION_REFINEMENT,
-        PipelineType.NO_OP,
-    }
+# The extraction types: their output goes through a proposal, not an apply from the run.
+_PROPOSAL_RUN_TYPES = frozenset(
+    {PipelineType.SCHEMA_EXTRACTION, PipelineType.INDIVIDUAL_EXTRACTION}
 )
 
 
@@ -1917,7 +1911,7 @@ async def apply_pipeline_run(
 
     ptype = run.pipeline_type
 
-    if ptype not in _RUN_APPLY_TYPES:
+    if ptype in _PROPOSAL_RUN_TYPES:
         raise HTTPException(
             status_code=http_status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail=(

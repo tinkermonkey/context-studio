@@ -167,8 +167,6 @@ class PipelineService extends BaseService {
     return this.post<PipelineRunResponse>(`/api/pipelines/runs/${runId}/cancel`, undefined);
   }
 
-  /** The library of example paragraphs for trying extraction. */
-
   async listRuns(params?: RunListParams): Promise<ListPipelineRuns> {
     return this.get<ListPipelineRuns>(
       "/api/pipelines/runs",
