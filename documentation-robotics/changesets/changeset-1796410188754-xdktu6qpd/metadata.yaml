@@ -9,8 +9,8 @@ description: |-
 
   **Done when:** one proposal of create A, create B (distinguishing A) and update `$A` (distinguishing B) applies, waits or fails cleanly when a create isn't applied, auto-applies only once its create does, and exports; a `$ref`-target update setting anything but `distinguish_from` is refused; tests cover these.
 created: 2026-12-04T18:49:48.766Z
-modified: 2026-12-04T18:56:56.036Z
-status: staged
+modified: 2026-12-04T21:53:06.514Z
+status: committed
 baseSnapshot: v2:sha256:a909fea6bc87da34b8cc657341e8d60eeeb1adb1e724839f7e9334dfd598c64b
 origin:
   kind: plan

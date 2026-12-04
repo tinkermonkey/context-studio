@@ -928,3 +928,18 @@ motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition:
     created_at: 2026-12-04T18:10:10.570Z
     updated_at: 2026-12-04T18:10:10.570Z
     version: 1
+motivation.requirement.new-classes-can-name-each-other-in-one-proposal:
+  id: 43be9771-d9f9-427a-8326-c5b3b5215eb2
+  path: motivation.requirement.new-classes-can-name-each-other-in-one-proposal
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: New classes can name each other in one proposal
+  description: '#1983: two classes created in one proposal can each list the other in distinguish_from. A class update may target, by "$ref", a class an earlier create in the proposal makes, setting only distinguish_from; it waits for that create and for the classes it names, and takes its base from the class when it applies.'
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-04T18:50:01.495Z
+    updated_at: 2026-12-04T18:50:01.495Z
+    version: 1
