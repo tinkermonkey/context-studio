@@ -16,10 +16,10 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 97    |
-| Intra-Layer Relationships | 125   |
-| Inter-Layer Relationships | 310   |
-| Inbound Relationships     | 310   |
+| Elements                  | 98    |
+| Intra-Layer Relationships | 126   |
+| Inter-Layer Relationships | 311   |
+| Inbound Relationships     | 311   |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -60,7 +60,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.outcome.client-changes-land-without-hand-edited-specs`                           | `outcome`     | 5             |
 | `motivation.outcome.curated-domain-ontology`                                                 | `outcome`     | 3             |
 | `motivation.outcome.extraction-proposals-worth-a-reviewers-time`                             | `outcome`     | 6             |
-| `motivation.principle.agents-propose-and-people-decide`                                      | `principle`   | 18            |
+| `motivation.principle.agents-propose-and-people-decide`                                      | `principle`   | 19            |
 | `motivation.principle.clients-drive-proposals`                                               | `principle`   | 2             |
 | `motivation.principle.hexagonal-domain-purity`                                               | `principle`   | 3             |
 | `motivation.principle.intent-travels-with-every-call`                                        | `principle`   | 1             |
@@ -78,6 +78,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.requirement.advocates-advise-and-people-decide`                                  | `requirement` | 4             |
 | `motivation.requirement.agent-file-sources-limited-to-allowed-roots`                         | `requirement` | 1             |
 | `motivation.requirement.an-advocate-can-state-its-bar-for-oppose`                            | `requirement` | 1             |
+| `motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition`                    | `requirement` | 1             |
 | `motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class`       | `requirement` | 1             |
 | `motivation.requirement.an-amended-operation-shows-what-it-replaced`                         | `requirement` | 1             |
 | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale`          | `requirement` | 1             |
@@ -174,7 +175,6 @@ flowchart TB
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.create-proposal`                                                                    | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.export-bundle`                                                                      | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.export-ontology`                                                                    | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
-| `api.operation.satisfies.motivation.requirement`                    | `api.operation.get-class-sources`                                                                  | `motivation.requirement.extracted-facts-cite-their-source`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.get-individual-sources`                                                             | `motivation.requirement.extracted-facts-cite-their-source`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.import-bundle`                                                                      | `motivation.requirement.bundle-import-records-its-source-revision`                           | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.import-bundle`                                                                      | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -195,6 +195,7 @@ flowchart TB
 | `api.securityscheme.satisfies.motivation.requirement`               | `api.securityscheme.mcp-bearer-token`                                                              | `motivation.requirement.mcp-requires-a-bearer-token-on-loopback`                             | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.canon-demo-dataset-loader`                                       | `motivation.requirement.starter-advocates-ship-as-demo-data`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.dr-spec-changes-exporter`                                        | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`         | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.ontology-chat-tools`                                             | `motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.ontology-chat-tools`                                             | `motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class`       | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.ontology-chat-tools`                                             | `motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum`              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.owl-interchange-adapter`                                         | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -367,6 +368,7 @@ flowchart TB
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.source-citations-on-entity-pages`                                                 | `motivation.requirement.extracted-facts-cite-their-source`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.sources-page-and-extract-flow`                                                    | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.milestone.satisfies.motivation.requirement`                | `product.milestone.agents-propose-spec-changes-without-workarounds`                                | `motivation.requirement.a-required-attribute-on-a-new-class-is-additive`                     | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.milestone.satisfies.motivation.requirement`                | `product.milestone.agents-propose-spec-changes-without-workarounds`                                | `motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.milestone.satisfies.motivation.requirement`                | `product.milestone.agents-propose-spec-changes-without-workarounds`                                | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.persona.references.motivation.stakeholder`                 | `product.persona.client-maintainer`                                                                | `motivation.stakeholder.documentation-robotics-project`                                      | `motivation` | `references` | many-to-many | medium   |
 | `product.persona.references.motivation.stakeholder`                 | `product.persona.client-maintainer`                                                                | `motivation.stakeholder.house-project`                                                       | `motivation` | `references` | many-to-many | medium   |
@@ -1203,6 +1205,7 @@ Every agent, chat or pipeline write lands as a proposal with source, rationale, 
 | intra-layer | `motivation.requirement.a-required-attribute-on-a-new-class-is-additive`                     | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.a-review-only-proposal-is-never-auto-applied`                        | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.advocates-advise-and-people-decide`                                  | `realizes`        | inbound   |
+| intra-layer | `motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition`                    | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class`       | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule` | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `realizes`        | inbound   |
@@ -1612,6 +1615,29 @@ An advocate's persona may carry a stated bar: in its own words, when it should o
 | inter-layer | `product.feature.advocates-page`                            | `satisfies`  | inbound   |
 | intra-layer | `motivation.requirement.advocates-advise-and-people-decide` | `aggregates` | inbound   |
 
+### An agent finds a predicate by name or definition {#an-agent-finds-a-predicate-by-name-or-definition}
+
+**ID**: `motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition`
+
+**Type**: `requirement`
+
+list_predicates takes an optional query, matched case-insensitively against each predicate's identifier, title and description, so an agent checks whether a taxonomy has a relation verb without paging its whole predicate catalog (#1979).
+
+#### Attributes
+
+| Name            | Value      |
+| --------------- | ---------- |
+| priority        | medium     |
+| requirementType | functional |
+
+#### Relationships
+
+| Type        | Related Element                                                     | Predicate   | Direction |
+| ----------- | ------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `application.applicationcomponent.ontology-chat-tools`              | `satisfies` | inbound   |
+| inter-layer | `product.milestone.agents-propose-spec-changes-without-workarounds` | `satisfies` | inbound   |
+| intra-layer | `motivation.principle.agents-propose-and-people-decide`             | `realizes`  | outbound  |
+
 ### An agent reads a class's attribute ids without the whole class {#an-agent-reads-a-class-s-attribute-ids-without-the-whole-class}
 
 **ID**: `motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class`
@@ -1991,7 +2017,6 @@ Each extracted individual and relationship keeps source, page and quote; citatio
 
 | Type        | Related Element                                            | Predicate         | Direction |
 | ----------- | ---------------------------------------------------------- | ----------------- | --------- |
-| inter-layer | `api.operation.get-class-sources`                          | `satisfies`       | inbound   |
 | inter-layer | `api.operation.get-individual-sources`                     | `satisfies`       | inbound   |
 | inter-layer | `application.applicationservice.source-extraction-service` | `satisfies`       | inbound   |
 | inter-layer | `application.applicationservice.source-file-store`         | `satisfies`       | inbound   |
@@ -2943,4 +2968,4 @@ Mechanical changes clear in bulk by threshold, so the reviewer's time goes to th
 
 ---
 
-Generated: 2026-12-04T21:47:40.597Z | Model Version: 0.1.0
+Generated: 2026-12-04T21:36:40.713Z | Model Version: 0.1.0

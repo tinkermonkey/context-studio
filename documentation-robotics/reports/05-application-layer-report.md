@@ -19,8 +19,8 @@ Application components, services, and interactions.
 | Elements                  | 229   |
 | Intra-Layer Relationships | 509   |
 | Inter-Layer Relationships | 561   |
-| Inbound Relationships     | 290   |
-| Outbound Relationships    | 271   |
+| Inbound Relationships     | 289   |
+| Outbound Relationships    | 272   |
 
 **Cross-Layer References**:
 
@@ -367,7 +367,6 @@ flowchart TB
 | `api.operation.references.application.applicationservice`              | `api.operation.get-claim-categories`                                                  | `application.applicationservice.claim-triage-categories`                                     | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-claim`                                                             | `application.applicationservice.claim-service`                                               | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-class`                                                             | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`              | `api.operation.get-class-sources`                                                     | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-communities`                                                       | `application.applicationservice.graph-analysis-service`                                      | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-concept-scheme`                                                    | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-configuration`                                                     | `application.applicationservice.admin-service`                                               | `application` | `references` | many-to-many | medium   |
@@ -518,6 +517,7 @@ flowchart TB
 | `application.applicationcomponent.realizes.security.countermeasure`    | `application.applicationcomponent.mcp-server`                                         | `security.countermeasure.loopback-only-mcp-startup`                                          | `security`    | `realizes`   | many-to-many | medium   |
 | `application.applicationcomponent.realizes.security.countermeasure`    | `application.applicationcomponent.mcp-server`                                         | `security.countermeasure.mcp-bearer-token-check`                                             | `security`    | `realizes`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.network-x-graph-engine-adapter`                     | `data-model.objectschema.graph-view`                                                         | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationcomponent.satisfies.motivation.requirement`    | `application.applicationcomponent.ontology-chat-tools`                                | `motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition`                    | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement`    | `application.applicationcomponent.ontology-chat-tools`                                | `motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class`       | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement`    | `application.applicationcomponent.ontology-chat-tools`                                | `motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum`              | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.owl-interchange-adapter`                            | `data-model.objectschema.concept-scheme-entity`                                              | `data-model`  | `accesses`   | many-to-many | medium   |
@@ -1905,6 +1905,7 @@ Read tools over the ontology for chat and MCP: taxonomies, datasets, search, ent
 
 | Type        | Related Element                                                                        | Predicate   | Direction |
 | ----------- | -------------------------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition`              | `satisfies` | outbound  |
 | inter-layer | `motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class` | `satisfies` | outbound  |
 | inter-layer | `motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum`        | `satisfies` | outbound  |
 | intra-layer | `application.applicationcomponent.mcp-server`                                          | `uses`      | inbound   |
@@ -5594,7 +5595,6 @@ Core domain service managing the full ontology lifecycle — create/read/update/
 | inter-layer | `api.operation.delete-taxonomy`                                    | `references`  | inbound   |
 | inter-layer | `api.operation.get-attribute-definition`                           | `references`  | inbound   |
 | inter-layer | `api.operation.get-class`                                          | `references`  | inbound   |
-| inter-layer | `api.operation.get-class-sources`                                  | `references`  | inbound   |
 | inter-layer | `api.operation.get-concept-scheme`                                 | `references`  | inbound   |
 | inter-layer | `api.operation.get-individual-inherited-properties`                | `references`  | inbound   |
 | inter-layer | `api.operation.get-individual`                                     | `references`  | inbound   |
@@ -6462,4 +6462,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-04T21:47:40.597Z | Model Version: 0.1.0
+Generated: 2026-12-04T21:36:40.713Z | Model Version: 0.1.0
