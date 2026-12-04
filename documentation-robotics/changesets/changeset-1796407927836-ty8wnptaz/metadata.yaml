@@ -2,8 +2,8 @@ id: changeset-1796407927836-ty8wnptaz
 name: extract-80aeff4..e49798d
 description: "As-built record of #1979 (list_predicates query), verifying the list-predicates-query plan."
 created: 2026-12-04T18:12:07.847Z
-modified: 2026-12-04T18:12:07.848Z
-status: staged
+modified: 2026-12-04T21:36:40.791Z
+status: recorded
 baseSnapshot: v2:sha256:58fb677396a1eeca8ccef7b2625ecd414def92542d1529c6fb1d7fbe9b4d44cf
 origin:
   kind: extract
