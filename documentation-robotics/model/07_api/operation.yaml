@@ -4555,3 +4555,45 @@ api.operation.get-review-value:
     created_at: 2026-12-04T21:40:57.735Z
     updated_at: 2026-12-04T21:40:57.735Z
     version: 1
+api.operation.list-litmus-tests:
+  id: 92bad2b2-b5c1-44ac-aa16-aa4eedceb98a
+  path: api.operation.list-litmus-tests
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: List Litmus Tests
+  description: "GET /api/litmus-tests: a taxonomy's litmus tests (taxonomy_id), or those attached to an entity (entity_id), each with its attachments (entity named by title and kind, found false when gone) and example count."
+  attributes:
+    operationId: list_litmus_tests
+    summary: GET /api/litmus-tests
+    tags: litmus-tests
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/litmus_routes.py
+        symbol: list_litmus_tests
+  metadata:
+    created_at: 2026-12-04T23:01:48.297Z
+    updated_at: 2026-12-04T23:01:48.297Z
+    version: 1
+api.operation.get-litmus-test:
+  id: 0cae3aa0-e79c-4edb-9e7b-ae97c89eab73
+  path: api.operation.get-litmus-test
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Get Litmus Test
+  description: "GET /api/litmus-tests/{test_id}: one litmus test with its attachments and examples; 404 when there is none."
+  attributes:
+    operationId: get_litmus_test
+    summary: GET /api/litmus-tests/{test_id}
+    tags: litmus-tests
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/litmus_routes.py
+        symbol: get_litmus_test
+  metadata:
+    created_at: 2026-12-04T23:01:48.297Z
+    updated_at: 2026-12-04T23:01:48.297Z
+    version: 1

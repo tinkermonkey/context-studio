@@ -1621,3 +1621,41 @@ application.applicationcomponent.sqlite-advocate-repository:
     created_at: 2026-11-29T10:55:13.234Z
     updated_at: 2026-11-29T10:55:13.234Z
     version: 1
+application.applicationcomponent.sqlite-litmus-repository:
+  id: 15a29151-d7e6-4cdc-82ff-cb37b9bd3c69
+  path: application.applicationcomponent.sqlite-litmus-repository
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: SQLite Litmus Repository
+  description: Stores litmus tests, attachments and examples in local.db (adapters/persistence/sqlite/litmus_repo.py), sharing the ontology's sessions so a proposal apply or a revert changes them in the same transaction.
+  attributes:
+    type: internal
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/persistence/sqlite/litmus_repo.py
+        symbol: SQLiteLitmusRepository
+  metadata:
+    created_at: 2026-12-04T23:01:48.297Z
+    updated_at: 2026-12-04T23:01:48.297Z
+    version: 1
+application.applicationcomponent.litmus-chat-tools:
+  id: 41d28110-d115-445b-a1a6-a5357eb855e5
+  path: application.applicationcomponent.litmus-chat-tools
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Litmus Chat Tools
+  description: "adapters/chat/litmus_tools.py, served in the chat and over MCP: list_litmus_tests (a taxonomy's tests, or those attached to one entity) and get_litmus_test (one test with its attachments, each entity named, and its examples). They return what the REST reads return; tests change through propose_changes."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/chat/litmus_tools.py
+        symbol: build_litmus_tools
+  metadata:
+    created_at: 2026-12-04T23:01:48.297Z
+    updated_at: 2026-12-04T23:01:48.297Z
+    version: 1
