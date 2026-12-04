@@ -1,6 +1,6 @@
 # Extraction pipelines: current state
 
-**As of 2026-11-22.** This is the single place that says what the extraction pipelines are, how good they are, and what is undecided. Experiments and their results are in [experiments/](experiments/README.md). When something here changes, update this page in the same pull request.
+**As of 2026-12-04.** This is the single place that says what the extraction pipelines are, how good they are, and what is undecided. Experiments and their results are in [experiments/](experiments/README.md). When something here changes, update this page in the same pull request.
 
 ## The task
 
@@ -54,6 +54,8 @@ How much to trust it:
 - **Noise threshold: 0.08 typed F1.** A smaller difference between two approaches is not a result. `find_then_type` typed F1 ranges 0.395-0.446 on dev and 0.396-0.484 on the holdout over three takes, and the independent review put the threshold for a real difference at about 0.08. This is the one place the threshold is stated; the [rules for recording an experiment](experiments/README.md#recording-an-experiment) refer to it.
 
 To have a person check a gold file and write the verdicts back (`extraction_benchmark.py check`, review, `write-gold`, re-score), see "Checking the gold" in the [benchmark README](../../local-server/tests/integration/fixtures/pipelines/extraction_benchmark/README.md).
+
+**Review value** (the Pipelines › Review value page, `GET /api/review-value`, #1616) measures what normal reviews say instead of a benchmark: for each implementation, configuration version and model, the share of proposed individuals a person kept, retyped or rejected, the individuals they added, minutes of review per kept element (over reviews that recorded time), what a run cost (over runs that recorded a cost) and the rejection reasons, for the last 30 days or all time. It counts a person's decisions on individual creates only, and totals only, so a holdout document never shows element by element. Decisions recorded before they copied their proposal's origin count under the proposal's. Gold checks show as their own `gold_check` row. The from-scratch baseline it compares against is #1974.
 
 An older corpus of short test passages (`fixtures/pipelines/individual_extraction/`) is still used as a guard for the two-pass implementation; it does not represent real documents (see [Before the benchmark](experiments/2026-05-to-09-before-the-benchmark.md)).
 
@@ -140,7 +142,7 @@ From the [direction review](experiments/2026-11-14-direction-review.md), the [he
 1. **Grow the benchmark:** the gold of all three documents is person-checked (2026-12-04). Next the benchmark grows to 10 or more documents with human-confirmed gold and a real holdout nobody prompts against. Relationship gold needs it most: the measured gain is on dev only.
 2. **Relationships in `single_call`:** measure R1 (one call given the allowed types, its relationships validated) against `single_call`'s Opus relate step, three takes each; R1 has only beaten a Haiku relate step. Switch only if R1 wins by the noise threshold, since it would also save the relate step's cost. A whole-document Opus relate call (R2-opus) is the other candidate; a whole-document Haiku call is not.
 3. **The extraction core:** `single_call` was adopted on 2026-11-17 (decision 1). Still to do: confirm it on three takes against the checked gold, measure its whole-take noise (three takes), and delete what loses, including `open_v1`.
-4. **Measure value to a reviewer**, not only F1: time and acceptance when reviewing a proposal against modelling from scratch.
+4. **Measure value to a reviewer**, not only F1: time and acceptance when reviewing a proposal against modelling from scratch. The Review value page measures the proposals' side (#1616); the from-scratch baseline row is #1974.
 5. **An optional LLM review stage before the person:** it reviews the extraction before a person does, and reasons through two questions: is this extraction one item or several, and is this class the best fit for this node compared with the others? Gate D's [review of two real documents](experiments/2026-11-21-gate-d-real-documents.md) turned on these questions in 15 of the 29 changes the person made (4 splits, 11 retypes) (2026-11-22, the user's direction). [Assessed on 2026-11-22](experiments/2026-11-22-pre-review-stage.md): inconclusive. It catches seeded errors but cut none of the real edits, because the stage shares the extractor's reading of the class definitions behind the real mistypes. It stays an optional configuration (`pre_review`), off by default.
 
 Stop doing: drawing conclusions from single recordings or differences under the noise threshold; scoring prompt experiments on the holdout; building more variants and tournament machinery before the measurement is trustworthy.
@@ -161,6 +163,7 @@ Found in [Gate D](experiments/2026-11-21-gate-d-real-documents.md) (2026-11-21):
 | Selection | `local-server/domain/pipelines/selection.py`, `registry.py` |
 | Benchmark and scorer | `local-server/tests/integration/fixtures/pipelines/extraction_benchmark/`, `local-server/tests/integration/pipelines/_harness/benchmark.py` |
 | Recordings | `local-server/tests/integration/fixtures/cassettes/extraction_benchmark*/`, `local-server/tests/integration/fixtures/pipelines/extraction_benchmark_external/` |
+| Review value | `local-server/domain/pipelines/review_value.py`, `ux/src/components/proposals/value/` |
 | Benchmark scripts | `local-server/scripts/benchmark_replay.py`, `benchmark_external.py`, `benchmark_relationships.py`, `quality_tournament.py` |
 | Refinement loop | `.claude/workflows/karpathy-loop.js`, `documentation/karpathy_loop_design.md`, `local-server/experiments/` |
 | Experiments | [experiments/](experiments/README.md) |

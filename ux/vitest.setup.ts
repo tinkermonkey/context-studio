@@ -656,7 +656,19 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
       ),
   ),
   StatTile: React.forwardRef(
-    ({ label, value, delta, color = "cyan", className = "", ...props }: any, ref: any) =>
+    (
+      {
+        label,
+        value,
+        delta,
+        meta,
+        metaIcon: _metaIcon,
+        color = "cyan",
+        className = "",
+        ...props
+      }: any,
+      ref: any,
+    ) =>
       React.createElement(
         "div",
         {
@@ -679,6 +691,8 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
             delta.label &&
               React.createElement("span", { className: "stat-tile__label-secondary" }, delta.label),
           ),
+        // As the real tile: its meta line in the footer
+        meta && React.createElement("span", { className: "stat-tile__meta-text" }, meta),
       ),
   ),
   TabBar: React.forwardRef(

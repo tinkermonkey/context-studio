@@ -3273,3 +3273,23 @@ ux.dataconfig.use-export-gold:
     created_at: 2026-12-04T17:25:57.906Z
     updated_at: 2026-12-04T17:25:57.906Z
     version: 1
+ux.dataconfig.use-review-value:
+  id: b6fb8a63-5794-4f08-9897-77a635f32937
+  path: ux.dataconfig.use-review-value
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useReviewValue
+  description: GET /api/review-value.
+  attributes:
+    source: api
+    target: api.operation.get-review-value
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/proposals/useReviewValue.ts
+        symbol: useReviewValue
+  metadata:
+    created_at: 2026-12-04T21:40:57.736Z
+    updated_at: 2026-12-04T21:40:57.736Z
+    version: 1

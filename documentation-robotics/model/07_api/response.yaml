@@ -1649,3 +1649,22 @@ api.response.model-price-view:
     created_at: 2026-12-04T17:39:20.020Z
     updated_at: 2026-12-04T17:39:20.020Z
     version: 1
+api.response.review-value-response:
+  id: 1945732f-d4de-47a3-bdaf-ed225225e79e
+  path: api.response.review-value-response
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: ReviewValueResponse
+  description: Totals over every reviewed extraction, a row per pipeline origin, and the rejection reasons with counts.
+  attributes:
+    description: Totals over every reviewed extraction, a row per pipeline origin, and the rejection reasons with counts.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/schemas/review_value.py
+        symbol: ReviewValueResponse
+  metadata:
+    created_at: 2026-12-04T21:41:06.739Z
+    updated_at: 2026-12-04T21:41:06.739Z
+    version: 1

@@ -1425,3 +1425,22 @@ application.applicationservice.opinion-service:
     created_at: 2026-12-04T15:03:17.924Z
     updated_at: 2026-12-04T15:03:17.924Z
     version: 1
+application.applicationservice.review-value-service:
+  id: 9ef0c04e-2c79-4a6c-a3ea-f9da567b293b
+  path: application.applicationservice.review-value-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Review Value Service
+  description: "Aggregates people's decisions on individual extraction proposals by origin (implementation, configuration, version, model): reviews, kept, class changed, rejected, added, review time per kept element, run cost per document, rejection reasons. Totals only."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/review_value.py
+        symbol: ReviewValueService
+  metadata:
+    created_at: 2026-12-04T21:41:06.739Z
+    updated_at: 2026-12-04T21:41:06.739Z
+    version: 1
