@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-04T20:45:19.562Z
+# Last updated: 2026-12-04T22:03:05.727Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -20416,5 +20416,87 @@
   target: product.feature.run-cost-and-stage-progress
   predicate: exposes
   layer: api
+  targetLayer: product
+  category: structural
+- source: api.operation.get-review-value
+  target: api.responses.get-review-value-responses
+  predicate: composes
+  layer: api
+  category: structural
+- source: ux.view.review-value-view
+  target: ux.dataconfig.use-review-value
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: navigation.route.review-value-route
+  target: ux.view.review-value-view
+  predicate: maps-to
+  layer: navigation
+  targetLayer: ux
+  category: structural
+- source: product.feature.review-value
+  target: product.softwarecapability.extraction-benchmarking
+  predicate: realizes
+  layer: product
+  category: structural
+- source: product.feature.review-value
+  target: product.persona.ontology-curator
+  predicate: serves
+  layer: product
+  category: structural
+- source: product.feature.review-value
+  target: product.milestone.extraction-you-can-trust-on-real-documents
+  predicate: scheduled-for
+  layer: product
+  category: structural
+- source: application.applicationservice.review-value-service
+  target: product.feature.review-value
+  predicate: realizes
+  layer: application
+  targetLayer: product
+  category: structural
+- source: application.applicationservice.review-value-service
+  target: business.businessservice.pipeline-benchmarking-service
+  predicate: realizes
+  layer: application
+  targetLayer: business
+  category: structural
+- source: application.applicationservice.review-value-service
+  target: application.applicationservice.proposal-service
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.review-value-service
+  target: application.applicationservice.pipeline-run-repository
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: api.operation.get-review-value
+  target: application.applicationservice.review-value-service
+  predicate: references
+  layer: api
+  targetLayer: application
+  category: structural
+- source: api.operation.get-review-value
+  target: product.feature.review-value
+  predicate: exposes
+  layer: api
+  targetLayer: product
+  category: structural
+- source: api.responses.get-review-value-responses
+  target: api.response.review-value-response
+  predicate: composes
+  layer: api
+  category: structural
+- source: ux.dataconfig.use-review-value
+  target: api.response.review-value-response
+  predicate: maps-to
+  layer: ux
+  targetLayer: api
+  category: structural
+- source: ux.view.review-value-view
+  target: product.feature.review-value
+  predicate: realizes
+  layer: ux
   targetLayer: product
   category: structural

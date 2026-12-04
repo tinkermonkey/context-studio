@@ -4510,3 +4510,26 @@ api.operation.set-panel:
     created_at: 2026-12-03T22:06:36.116Z
     updated_at: 2026-12-03T22:06:36.116Z
     version: 1
+api.operation.get-review-value:
+  id: 0867862b-566e-4b3c-b035-42a6d974909d
+  path: api.operation.get-review-value
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Get Review Value
+  description: The review value of each extraction pipeline and version, over the last N days or all time.
+  attributes:
+    operationId: get_review_value_api_review_value_get
+    summary: Get Review Value
+    tags: proposals
+    http_method: GET
+    http_path: /api/review-value
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/review_value_routes.py
+        symbol: GET /review-value
+  metadata:
+    created_at: 2026-12-04T21:40:57.735Z
+    updated_at: 2026-12-04T21:40:57.735Z
+    version: 1

@@ -725,3 +725,18 @@ product.feature.run-cost-and-stage-progress:
     created_at: 2026-12-04T17:39:11.651Z
     updated_at: 2026-12-04T17:39:11.651Z
     version: 1
+product.feature.review-value:
+  id: 551fe637-8f0c-4fa3-9235-155c36ae8f37
+  path: product.feature.review-value
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Review Value
+  description: "/app/pipelines/review-value: what each extraction pipeline and version saves the person reviewing it, from normal reviews: kept as proposed, class changed, rejected, added per document, minutes per kept element, cost per document and why elements are rejected."
+  attributes:
+    priority: high
+    status: developing
+  metadata:
+    created_at: 2026-12-04T21:41:06.738Z
+    updated_at: 2026-12-04T21:41:06.738Z
+    version: 1
