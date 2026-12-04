@@ -611,7 +611,8 @@ class GetEntityTool(_Tool):
         " ({source_id, page, start, end, quote, proposal_id, op_seq}), written when a"
         " proposal applied. Lists longer than"
         f" {MAX_ENTITY_LIST_ITEMS} are cut, with <name>_total giving the full count."
-        " To get only a class's attribute ids (to update or delete one), pass"
+        " To get only a class's attribute definitions and their ids (to propose an"
+        " attribute update or delete by id), pass"
         " attributes_only: true: just the class's id, title, attribute_definitions"
         " and counts.attributes."
     )
@@ -653,7 +654,7 @@ class GetEntityTool(_Tool):
 
     def run(self, args: dict[str, Any]) -> ToolOutcome:
         entity_id = required_str(args, "id")
-        attributes_only = args.get("attributes_only", False)
+        attributes_only = args.get("attributes_only") or False
         if not isinstance(attributes_only, bool):
             raise ToolArgumentError("'attributes_only' must be true or false")
         try:
