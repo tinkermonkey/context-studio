@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, beforeEach, afterEach, afterAll, vi } from "vitest";
-import { screen, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
@@ -460,7 +460,9 @@ describe("ClassPage", () => {
           page_starts: [],
           headings: [],
           status: "ready",
-          removed_at: null,
+          // Removed, so its title is text: this file renders the real router Link,
+          // which needs a router (the individual page test covers the link).
+          removed_at: "2026-12-01T00:00:00Z",
         }),
       ),
     );
@@ -473,6 +475,12 @@ describe("ClassPage", () => {
     const row = within(panel).getByTestId("entity-source-row-es-1");
     expect(row).toHaveTextContent("Each component is deployed on its own");
     expect(row).toHaveTextContent("p. 3");
+    await waitFor(() =>
+      expect(within(row).getByTestId("entity-source-title-es-1")).toHaveTextContent(
+        "Architecture overview",
+      ),
+    );
+    expect(within(row).getByText("removed source")).toBeInTheDocument();
     expect(within(row).getByTestId("entity-source-proposal-es-1")).toHaveAttribute(
       "href",
       "/app/proposals/4f2c91d0-1111",
