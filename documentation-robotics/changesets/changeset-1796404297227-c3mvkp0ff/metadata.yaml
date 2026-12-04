@@ -2,8 +2,8 @@ id: changeset-1796404297227-c3mvkp0ff
 name: extract-c157479..20b20fb
 description: "As-built record of #1944 (propose_changes: distinguish_from refs, standard_reference anchored edits, required attribute on a new class additive), verifying the propose-changes-without-workarounds plan."
 created: 2026-12-04T17:11:37.240Z
-modified: 2026-12-04T17:11:37.241Z
-status: staged
+modified: 2026-12-04T19:02:28.281Z
+status: recorded
 baseSnapshot: v2:sha256:a909fea6bc87da34b8cc657341e8d60eeeb1adb1e724839f7e9334dfd598c64b
 origin:
   kind: extract

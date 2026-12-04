@@ -23,18 +23,18 @@ Follows `ux/e2e/tests/proposals/mapping-propose-change.spec.ts` and `mapping-rul
 
 A local helper in the spec, `seedBlockedDelete(page, deleteSeq)`, run at the start of each test. Titles are prefixed `E2E Blocked`.
 
-| Ref               | How                                                                                    | Notes                                                     |
-| ----------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| `sourceTaxonomy`  | `createTaxonomy(page, { title: "E2E Blocked Source" })`                                | both proposals are on it                                  |
-| `sourceScheme`    | `createConceptScheme(page, sourceTaxonomy.id, { title: "E2E Blocked Source Layer" })`  |                                                           |
-| `parentClass`     | `createClass(page, sourceScheme.id, { title: "E2E Blocked Analyst" })`                 | Persona's parent: the server's `parent` retarget candidate; Test Case 3 points the rule at it |
-| `sourceClass`     | `createClass(page, sourceScheme.id, { title: "E2E Blocked Persona", parent_class_id: parentClass.id })` | the rule's `source_class`; the class the proposal deletes |
-| `otherSource`     | `createClass(page, sourceScheme.id, { title: "E2E Blocked Auditor" })`                 | Test Case 2 points the rule at it (not a suggested candidate, so the edit is not the retarget by another route) |
-| `targetTaxonomy`  | `createTaxonomy(page, { title: "E2E Blocked Target" })`                                | the mapping's `target_taxonomy_id`                        |
-| `targetScheme`    | `createConceptScheme(page, targetTaxonomy.id, { title: "E2E Blocked Target Layer" })`  |                                                           |
-| `targetClass`     | `createClass(page, targetScheme.id, { title: "E2E Blocked Person" })`                  | the rule's `target_class`                                 |
-| `seedProposal`    | `POST /api/proposals` (body below), then `POST /api/proposals/{id}/apply`              | `{ operation_ids: [mappingOp.id, ruleOp.id] }`, one call  |
-| `blockedProposal` | `POST /api/proposals` (body below)                                                     | one class delete at `deleteSeq`                           |
+| Ref               | How                                                                                                     | Notes                                                                                                           |
+| ----------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `sourceTaxonomy`  | `createTaxonomy(page, { title: "E2E Blocked Source" })`                                                 | both proposals are on it                                                                                        |
+| `sourceScheme`    | `createConceptScheme(page, sourceTaxonomy.id, { title: "E2E Blocked Source Layer" })`                   |                                                                                                                 |
+| `parentClass`     | `createClass(page, sourceScheme.id, { title: "E2E Blocked Analyst" })`                                  | Persona's parent: the server's `parent` retarget candidate; Test Case 3 points the rule at it                   |
+| `sourceClass`     | `createClass(page, sourceScheme.id, { title: "E2E Blocked Persona", parent_class_id: parentClass.id })` | the rule's `source_class`; the class the proposal deletes                                                       |
+| `otherSource`     | `createClass(page, sourceScheme.id, { title: "E2E Blocked Auditor" })`                                  | Test Case 2 points the rule at it (not a suggested candidate, so the edit is not the retarget by another route) |
+| `targetTaxonomy`  | `createTaxonomy(page, { title: "E2E Blocked Target" })`                                                 | the mapping's `target_taxonomy_id`                                                                              |
+| `targetScheme`    | `createConceptScheme(page, targetTaxonomy.id, { title: "E2E Blocked Target Layer" })`                   |                                                                                                                 |
+| `targetClass`     | `createClass(page, targetScheme.id, { title: "E2E Blocked Person" })`                                   | the rule's `target_class`                                                                                       |
+| `seedProposal`    | `POST /api/proposals` (body below), then `POST /api/proposals/{id}/apply`                               | `{ operation_ids: [mappingOp.id, ruleOp.id] }`, one call                                                        |
+| `blockedProposal` | `POST /api/proposals` (body below)                                                                      | one class delete at `deleteSeq`                                                                                 |
 
 Seed body (ids from the factories, never typed in), the shape of `mapping-propose-change.md`:
 

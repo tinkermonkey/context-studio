@@ -2571,29 +2571,6 @@ api.operation.get-pipeline-run-change-events:
     created_at: 2026-11-19T14:45:28.698Z
     updated_at: 2026-11-19T14:45:28.698Z
     version: 1
-api.operation.list-extraction-examples:
-  id: 69221fa4-9239-4680-b426-b315916c847b
-  path: api.operation.list-extraction-examples
-  spec_node_id: api.operation
-  type: operation
-  layer_id: api
-  name: List Extraction Examples
-  description: The library of example paragraphs for trying the extraction pipelines.
-  attributes:
-    operationId: list_extraction_examples_api_pipelines_extraction_examples_get
-    summary: List Extraction Examples
-    tags: pipelines
-    http_method: GET
-    http_path: /api/pipelines/extraction-examples
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/pipelines_routes.py
-        symbol: list_extraction_examples
-  metadata:
-    created_at: 2026-11-19T14:45:28.698Z
-    updated_at: 2026-11-19T14:45:28.698Z
-    version: 1
 api.operation.apply-pipeline-run:
   id: 1ec26000-5e40-4f78-b900-7fa95ef129a2
   path: api.operation.apply-pipeline-run
@@ -2613,29 +2590,6 @@ api.operation.apply-pipeline-run:
     locations:
       - file: local-server/adapters/web/pipelines_routes.py
         symbol: apply_pipeline_run
-  metadata:
-    created_at: 2026-11-19T14:45:28.698Z
-    updated_at: 2026-11-19T14:45:28.698Z
-    version: 1
-api.operation.preview-recognition:
-  id: ccd7c267-5f24-4251-b153-e29ee174e783
-  path: api.operation.preview-recognition
-  spec_node_id: api.operation
-  type: operation
-  layer_id: api
-  name: Preview Recognition
-  description: Preview which extracted candidates would match existing ontology entities.
-  attributes:
-    operationId: preview_recognition_api_pipelines_runs__run_id__recognition_preview_post
-    summary: Preview Recognition
-    tags: pipelines
-    http_method: POST
-    http_path: /api/pipelines/runs/{run_id}/recognition-preview
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/pipelines_routes.py
-        symbol: preview_recognition
   metadata:
     created_at: 2026-11-19T14:45:28.698Z
     updated_at: 2026-11-19T14:45:28.698Z

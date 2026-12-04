@@ -345,7 +345,10 @@ OPERATION_SCHEMA: dict[str, Any] = {
         },
     },
     "required": ["seq", "op", "kind"],
+    "additionalProperties": False,
 }
+# The keys an operation takes; anything else is refused, never dropped (#1962).
+OPERATION_KEYS = frozenset(OPERATION_SCHEMA["properties"])
 
 
 class _ProposalTool(ToolBase):
@@ -434,9 +437,9 @@ class ProposeChangesTool(_ProposalTool):
         " (target_taxonomy_id, e.g. the DR spec as C4); settings are"
         ' {"merge_by_name": [target class ids], "fold_depth": n}. Kind mapping_rule is one'
         " rule of a mapping: kind is element, identity, containment, fold, relationship or"
-        " derived (fixed once created), position its place among the mapping's rules of"
-        " that kind (element rules apply first match wins; omit it to add at the end; a"
-        " move changes only position), and params by kind, every id an existing id of"
+        " derived (fixed once created), position (in fields, like every field) its place from 0 among the mapping's"
+        " rules of that kind (element rules apply first match wins: give it to put a rule"
+        " ahead of another; omit it to add at the end; a move changes only position), and params by kind, every id an existing id of"
         " the side named (source: the proposal's taxonomy; target: the mapping's) or a"
         ' "$<ref>": element {source_class, target_class, when?: {attribute, in | not_in:'
         " [values its allowed_values hold]}, set?: [{attribute (target), value | from"
@@ -826,6 +829,18 @@ def _drafts(raw: Sequence[Any]) -> tuple[list[OperationDraft], list[OperationErr
         if isinstance(seq, bool) or not isinstance(seq, int):
             errors.append(
                 OperationError(None, "invalid", f"operations[{index}] needs an integer seq")
+            )
+            continue
+        unknown = sorted(set(item) - OPERATION_KEYS)
+        if unknown:
+            errors.append(
+                OperationError(
+                    seq,
+                    "invalid",
+                    f"operations[{index}] has keys an operation doesn't take: {unknown};"
+                    f" an operation's keys are {sorted(OPERATION_KEYS)}, and what the"
+                    " entity gets (a rule's position included) goes in fields",
+                )
             )
             continue
         bad_text = [

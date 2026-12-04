@@ -93,7 +93,7 @@ Embeddings are stored as BLOB columns and searched in numpy; no SQLite extension
 
 ### Setup & Running
 
-- Set up a Python virtual environment: `python -m venv .venv`
+- Set up a Python virtual environment with the version pinned in `.python-version` (3.14): `uv venv --seed --python 3.14 .venv` or `python3.14 -m venv .venv`
 - Activate the environment: `source .venv/bin/activate`
 - Install dependencies: `pip install -r requirements.txt -r requirements-dev.txt`
 - Run the server: `python app.py`

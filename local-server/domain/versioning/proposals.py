@@ -80,6 +80,9 @@ class ProposalOrigin:
             these does without a new configuration version: a built-in
             configuration or a default prompt changed in code, or a run that
             named its own model
+        model: The model the run executed with (the configuration's, or the
+            one the run's input named); None when it named none, and on
+            origins recorded before runs kept it
     """
 
     pipeline_type: str
@@ -87,6 +90,7 @@ class ProposalOrigin:
     configuration_ref: str
     configuration_version: int
     digest: str
+    model: str | None = None
 
     def to_json(self) -> dict[str, Any]:
         """The origin as client_metadata keeps it."""
@@ -96,6 +100,7 @@ class ProposalOrigin:
             "configuration_ref": self.configuration_ref,
             "configuration_version": self.configuration_version,
             "digest": self.digest,
+            "model": self.model,
         }
 
     @classmethod
@@ -117,7 +122,15 @@ class ProposalOrigin:
             and not isinstance(version, bool)
         ):
             return None
-        return cls(pipeline_type, implementation_id, configuration_ref, version, digest)
+        model = data.get("model")
+        return cls(
+            pipeline_type,
+            implementation_id,
+            configuration_ref,
+            version,
+            digest,
+            model if isinstance(model, str) and model else None,
+        )
 
 
 class ProposalSource(str, Enum):

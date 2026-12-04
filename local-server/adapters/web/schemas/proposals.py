@@ -908,6 +908,11 @@ class ProposalOriginResponse(BaseModel):
         "model, temperature and output-token limit the run executed with. It does not cover "
         "the implementation's own code, prompts that live in code included",
     )
+    model: Optional[str] = Field(
+        default=None,
+        description="The model the run executed with; null when it named none, and on "
+        "proposals made before runs recorded it",
+    )
 
     @classmethod
     def from_domain(cls, origin: Optional[ProposalOrigin]) -> Optional["ProposalOriginResponse"]:
@@ -1364,6 +1369,13 @@ class GoldDecisionResponse(BaseModel):
     probability: Optional[float] = None
     model: Optional[str] = Field(
         default=None, description="The decision model that produced the probability, if one did"
+    )
+    origin: Optional[dict[str, Any]] = Field(
+        default=None,
+        description="The pipeline that made the proposal, as {pipeline_type, implementation_id, "
+        "configuration_ref, configuration_version, digest, model}: which pipeline, which version "
+        "of it and which model produced the operation this decides. Null for a proposal no "
+        "pipeline run made and for decisions recorded before origins were kept",
     )
     superseded_at: Optional[datetime] = None
     superseded_by: Optional[str] = None

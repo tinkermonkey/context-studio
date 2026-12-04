@@ -23,7 +23,10 @@
 #                                           only link the venv, .env and node_modules
 #                                           (enough for tests and the E2E harness).
 #                                           With no venv in the main checkout, builds it
-#                                           there once and links it; checks free disk
+#                                           there once with the Python pinned in
+#                                           local-server/.python-version (uv, else
+#                                           python<version> on PATH) and links it; a
+#                                           venv on another version stops it; checks free disk
 #                                           before each install; --backend-only skips
 #                                           node_modules and npm ci
 #   ./dev.sh --worktree --restart-backend   re-migrate the copies, restart the back end
@@ -55,7 +58,6 @@ require_tools() {
       lsof) hints+=("lsof: apt install lsof | brew install lsof") ;;
       curl) hints+=("curl: apt install curl | brew install curl") ;;
       git) hints+=("git: apt install git | brew install git") ;;
-      python3) hints+=("python3: apt install python3 python3-venv | brew install python") ;;
       npm) hints+=("npm: install Node.js from https://nodejs.org or brew install node") ;;
       *) hints+=("$tool") ;;
     esac
@@ -170,12 +172,49 @@ require_free_disk() {
   fi
 }
 
+# The major.minor Python version pinned in $1/.python-version (e.g. 3.14).
+pinned_python() {
+  local version
+  version="$(tr -d '[:space:]' <"$1/.python-version" 2>/dev/null)" || true
+  [[ "$version" =~ ^[0-9]+\.[0-9]+ ]] || fail "no Python version in $1/.python-version"
+  echo "${BASH_REMATCH[0]}"
+}
+
+# Create a venv at $1 with Python $2: through uv when it is installed (it can
+# fetch the interpreter), else with python$2 from PATH.
+create_venv() {
+  local venv="$1" version="$2" install="uv python install $version (https://docs.astral.sh/uv/), or brew install python@$version"
+  if command -v uv >/dev/null 2>&1; then
+    echo "    creating local-server/.venv with Python $version (uv)"
+    uv venv -q --seed --python "$version" "$venv" \
+      || fail "uv found no Python $version for local-server/.venv; install it with: $install"
+  elif command -v "python$version" >/dev/null 2>&1; then
+    echo "    creating local-server/.venv with Python $version ($(command -v "python$version"))"
+    "python$version" -m venv "$venv"
+  else
+    fail "local-server/.python-version pins Python $version, and neither uv nor python$version is installed; install one with: $install"
+  fi
+}
+
+# Stop when the venv at $1 does not run the Python pinned in $2/.python-version
+# (or does not run at all, e.g. its interpreter was uninstalled).
+check_venv_python() {
+  local venv="$1" pinned actual
+  pinned="$(pinned_python "$2")"
+  actual="$("$venv/bin/python" -c 'import sys; print("%d.%d" % sys.version_info[:2])' 2>/dev/null)" || actual=""
+  [[ "$actual" == "$pinned" ]] && return 0
+  [[ -n "$actual" ]] && actual="Python $actual" || actual="no working Python"
+  venv="$(cd "$venv" 2>/dev/null && pwd -P)" || venv="$1"  # name the venv, not a link to it
+  fail "$venv runs $actual, but local-server/.python-version pins $pinned; remove it (rm -rf $venv) and rebuild it: ./dev.sh --worktree --setup from a worktree, or see the README"
+}
+
 # Build the main checkout's venv once; every worktree links it. A failed
 # install removes the partial venv, so the next run starts clean.
 build_main_venv() {
-  local main_venv="$MAIN/local-server/.venv"
+  local main_venv="$MAIN/local-server/.venv" version
+  version="$(pinned_python "$MAIN/local-server")"
   require_free_disk "$MAIN" "$MIN_FREE_GB_VENV"
-  python3 -m venv "$main_venv"
+  create_venv "$main_venv" "$version"
   if ! "$main_venv/bin/pip" install -q -r "$MAIN/local-server/requirements.txt" -r "$MAIN/local-server/requirements-dev.txt"; then
     rm -rf "$main_venv"
     fail "pip install failed; removed the partial venv in the main checkout"
@@ -191,6 +230,7 @@ setup_links() {
     build_main_venv
   fi
   link_from_main local-server/.venv
+  check_venv_python "$SERVER_DIR/.venv" "$MAIN/local-server"
   if [[ -L "$SERVER_DIR/.venv" ]]; then
     # Only lines this worktree adds can be missing from the shared venv; a line
     # only the main checkout has is extra there and harmless.
@@ -503,8 +543,8 @@ if $worktree; then
   esac
   case "$action" in
     start|setup)
-      # The tools setup_links falls back on when the main checkout has nothing to link.
-      [[ -e "$SERVER_DIR/.venv" || -e "$MAIN/local-server/.venv" ]] || require_tools python3
+      # The tools setup_links falls back on when the main checkout has nothing to
+      # link (create_venv names what to install when no pinned Python is found).
       if ! $backend_only && [[ ! -e "$UX_DIR/node_modules" ]] \
         && ! { [[ -d "$MAIN/ux/node_modules" ]] && cmp -s "$UX_DIR/package-lock.json" "$MAIN/ux/package-lock.json"; }; then
         require_tools npm
@@ -527,7 +567,8 @@ fi
 # ---------------------------------------------------------------------------
 
 require_tools curl lsof
-[[ -x "$SERVER_DIR/.venv/bin/python" ]] || fail "missing local-server/.venv — run: cd local-server && python -m venv .venv && .venv/bin/pip install -r requirements.txt"
+[[ -e "$SERVER_DIR/.venv" ]] || fail "missing local-server/.venv — see the README's Quick start (it needs Python $(pinned_python "$SERVER_DIR"), from local-server/.python-version)"
+check_venv_python "$SERVER_DIR/.venv" "$SERVER_DIR"
 [[ -f "$SERVER_DIR/config.json" ]] || fail "missing local-server/config.json"
 [[ -x "$UX_DIR/node_modules/.bin/vite" ]] || fail "missing ux/node_modules — run: cd ux && npm install"
 

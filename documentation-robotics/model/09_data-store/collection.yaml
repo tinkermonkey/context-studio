@@ -495,7 +495,7 @@ data-store.collection.proposal-decisions:
   type: collection
   layer_id: data-store
   name: proposal_decisions
-  description: "Reviewer and policy decisions on proposal operations, with reason codes and timing: the gold record (local.db)."
+  description: "Reviewer and policy decisions on proposal operations, with reason codes, timing and the proposal's origin (pipeline, version, model; JSON, null on older rows): the gold record (local.db)."
   attributes:
     collectionType: TABLE
   source_reference:

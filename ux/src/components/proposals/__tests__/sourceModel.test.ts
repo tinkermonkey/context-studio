@@ -325,7 +325,10 @@ describe("what a bulk accept holds back for want of a passage (#1575)", () => {
     });
 
   it("holds what names it as a relationship type's domain or range", () => {
-    const byDomain = relationshipType("op-domain", { domain_class_id: "$c1", range_class_id: "c9" });
+    const byDomain = relationshipType("op-domain", {
+      domain_class_id: "$c1",
+      range_class_id: "c9",
+    });
     const byRange = relationshipType("op-range", { domain_class_id: "c9", range_class_id: "$c1" });
     const other = relationshipType("op-other", { domain_class_id: "c9", range_class_id: "c8" });
     expect([...noPassageHeldIds([unplacedClass, byDomain, byRange, other])].sort()).toEqual(
