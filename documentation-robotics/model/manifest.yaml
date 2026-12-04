@@ -23,7 +23,7 @@ layers:
       meaning: 1
       outcome: 4
       principle: 8
-      requirement: 51
+      requirement: 52
       stakeholder: 6
       value: 4
   business:
@@ -393,6 +393,9 @@ changeset_history:
     action: committed
   - name: run-cost-and-progress
     committed_at: 2026-12-04T20:45:19.613Z
+    action: committed
+  - name: list-predicates-query
+    committed_at: 2026-12-04T21:36:40.702Z
     action: committed
   - name: review-value-by-pipeline
     committed_at: 2026-12-04T22:03:05.781Z

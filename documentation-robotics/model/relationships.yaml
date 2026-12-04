@@ -20418,6 +20418,22 @@
   layer: api
   targetLayer: product
   category: structural
+- source: application.applicationcomponent.ontology-chat-tools
+  target: motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition
+  target: motivation.principle.agents-propose-and-people-decide
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: product.milestone.agents-propose-spec-changes-without-workarounds
+  target: motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
 - source: api.operation.get-review-value
   target: api.responses.get-review-value-responses
   predicate: composes
