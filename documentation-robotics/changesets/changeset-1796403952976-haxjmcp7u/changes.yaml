@@ -185,3 +185,15 @@
     category: structural
   timestamp: 2026-12-04T17:34:45.911Z
   sequenceNumber: 11
+- type: relationship-add
+  elementId: application.applicationcomponent.dr-spec-changes-exporter::satisfies::motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+  layerName: application
+  after:
+    source: application.applicationcomponent.dr-spec-changes-exporter
+    target: motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-04T17:46:15.437Z
+  sequenceNumber: 12

@@ -1,0 +1,18 @@
+id: changeset-1796406355770-d6moojnao
+name: extract-c157479..63e981b
+description: "As-built record of #1944 after review fixes (distinguish_from refs in the DR spec export and auto-apply), verifying the propose-changes-without-workarounds plan."
+created: 2026-12-04T17:45:55.789Z
+modified: 2026-12-04T17:45:55.791Z
+status: staged
+baseSnapshot: v2:sha256:a909fea6bc87da34b8cc657341e8d60eeeb1adb1e724839f7e9334dfd598c64b
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796403952976-haxjmcp7u
+scope:
+  since: origin/main
+  codeCommit: 63e981b7bbc4a889dc61b858b797dd753f7b703d
+stats:
+  additions: 0
+  modifications: 0
+  deletions: 0
