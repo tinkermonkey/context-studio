@@ -197,3 +197,38 @@
     category: structural
   timestamp: 2026-12-04T17:46:15.437Z
   sequenceNumber: 12
+- type: update
+  elementId: data-model.objectschema.proposed-operation
+  layerName: data-model
+  before:
+    id: 066a86b3-e78a-438c-a0ad-5e94092bb955
+    path: data-model.objectschema.proposed-operation
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Proposed Operation
+    description: "ProposedOperation: one proposed change (create, update or delete of an entity), with its status and decision. Status pending, applied, rejected, failed, or withdrawn (removed by its proposer, or its proposal withdrawn: not a decision). amended_at and amendments record changes its proposer made while it was pending. A restore create names a free target id (the deleted entity's snapshot id), so a reversal recreates it with its old id; a rejection carries a RejectionReason code (incorrect, keep_current and outdated added). An update may carry text_edits (anchored edits of description or vision, by field): fields then holds the text they resolved to and base the text they were resolved against, both rewritten to what was applied when accepted."
+    attributes: &a3
+      type: object
+    source_reference: &a4
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/proposals.py
+          symbol: ProposedOperation
+    metadata: &a5
+      created_at: 2026-11-19T14:54:15.821Z
+      updated_at: 2026-11-19T14:54:15.821Z
+      version: 1
+  after:
+    id: 066a86b3-e78a-438c-a0ad-5e94092bb955
+    path: data-model.objectschema.proposed-operation
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Proposed Operation
+    description: "ProposedOperation: one proposed change (create, update or delete of an entity), with its status and decision. Status pending, applied, rejected, failed, or withdrawn (removed by its proposer, or its proposal withdrawn: not a decision). amended_at and amendments record changes its proposer made while it was pending. A restore create names a free target id (the deleted entity's snapshot id), so a reversal recreates it with its old id; a rejection carries a RejectionReason code (incorrect, keep_current and outdated added). An update may carry text_edits (anchored edits of description, vision or standard_reference, by field): fields then holds the text they resolved to and base the text they were resolved against, both rewritten to what was applied when accepted."
+    attributes: *a3
+    source_reference: *a4
+    metadata: *a5
+  timestamp: 2026-12-04T17:48:26.040Z
+  sequenceNumber: 13
