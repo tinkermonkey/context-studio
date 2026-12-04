@@ -6,7 +6,7 @@
  */
 import type { ChangeProposal, ProposedOperation, RejectionReason } from "@/api/services/proposals";
 import type { components } from "@/api/types";
-import type { KeyedSpan } from "@/components/pipeline/extraction-review/reviewUtils";
+import type { KeyedSpan } from "./sourceSpans";
 import { DR_SOURCE } from "../decisionModel";
 import { isAwaiting, type ChipVariant } from "../proposalModel";
 import { relationshipEnds, sourcePassagesOf, type RelationshipEnd } from "../sourceModel";

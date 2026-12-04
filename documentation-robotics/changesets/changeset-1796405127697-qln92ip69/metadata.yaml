@@ -1,0 +1,20 @@
+id: changeset-1796405127697-qln92ip69
+name: gold-records-the-model
+description: |-
+  Gold rows record the origin (pipeline, version, model) of the operation they decide; the Taxonomy page offers "Export gold"; and the Extraction review page and the extraction-type run apply are retired (extractions are reviewed and applied as proposals; node suggester/refinement applies stay on `POST /api/pipelines/runs/{run_id}/apply`).
+
+  **In scope:** `data-model.objectschema.proposal-decision-entity`, `data-store.collection.proposal-decisions`, `api.response.gold-decision-response`, `ux.dataconfig.use-export-gold`, `ux.subview.export-gold-button`; removed: the extraction review route/view/subviews, `ux.dataconfig.use-apply-reviewed-run`, `ux.dataconfig.use-extraction-review-runs`, `product.feature.extraction-review-bench`.
+
+  **Done when:** gold decisions carry `origin` (nullable JSON, existing rows null), the button downloads `gold-<taxonomy id>.jsonl`, and no route, hook or selector for the retired page remains.
+created: 2026-12-04T17:25:27.713Z
+modified: 2026-12-04T17:48:44.212Z
+status: staged
+baseSnapshot: v2:sha256:a909fea6bc87da34b8cc657341e8d60eeeb1adb1e724839f7e9334dfd598c64b
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 5
+  modifications: 3
+  deletions: 79
+lastSequence: 86

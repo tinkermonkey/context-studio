@@ -30,7 +30,6 @@ import { Route as AppReferenceWorkflowsRouteImport } from './routes/app/referenc
 import { Route as AppReferenceSourcesRouteImport } from './routes/app/reference/sources'
 import { Route as AppProposalsProposalIdRouteImport } from './routes/app/proposals_.$proposalId'
 import { Route as AppPipelinesRunsRouteImport } from './routes/app/pipelines/runs'
-import { Route as AppPipelinesReviewRouteImport } from './routes/app/pipelines/review'
 import { Route as AppPipelinesGoldRouteImport } from './routes/app/pipelines/gold'
 import { Route as AppDataSourcesRouteImport } from './routes/app/data/sources'
 import { Route as AppDataIndividualsRouteImport } from './routes/app/data/individuals'
@@ -152,11 +151,6 @@ const AppPipelinesRunsRoute = AppPipelinesRunsRouteImport.update({
   path: '/pipelines/runs',
   getParentRoute: () => AppRoute,
 } as any)
-const AppPipelinesReviewRoute = AppPipelinesReviewRouteImport.update({
-  id: '/pipelines/review',
-  path: '/pipelines/review',
-  getParentRoute: () => AppRoute,
-} as any)
 const AppPipelinesGoldRoute = AppPipelinesGoldRouteImport.update({
   id: '/pipelines/gold',
   path: '/pipelines/gold',
@@ -253,7 +247,6 @@ export interface FileRoutesByFullPath {
   '/app/data/individuals': typeof AppDataIndividualsRoute
   '/app/data/sources': typeof AppDataSourcesRoute
   '/app/pipelines/gold': typeof AppPipelinesGoldRoute
-  '/app/pipelines/review': typeof AppPipelinesReviewRoute
   '/app/pipelines/runs': typeof AppPipelinesRunsRoute
   '/app/proposals/$proposalId': typeof AppProposalsProposalIdRoute
   '/app/reference/sources': typeof AppReferenceSourcesRoute
@@ -291,7 +284,6 @@ export interface FileRoutesByTo {
   '/app/data/individuals': typeof AppDataIndividualsRoute
   '/app/data/sources': typeof AppDataSourcesRoute
   '/app/pipelines/gold': typeof AppPipelinesGoldRoute
-  '/app/pipelines/review': typeof AppPipelinesReviewRoute
   '/app/pipelines/runs': typeof AppPipelinesRunsRoute
   '/app/proposals/$proposalId': typeof AppProposalsProposalIdRoute
   '/app/reference/sources': typeof AppReferenceSourcesRoute
@@ -330,7 +322,6 @@ export interface FileRoutesById {
   '/app/data/individuals': typeof AppDataIndividualsRoute
   '/app/data/sources': typeof AppDataSourcesRoute
   '/app/pipelines/gold': typeof AppPipelinesGoldRoute
-  '/app/pipelines/review': typeof AppPipelinesReviewRoute
   '/app/pipelines/runs': typeof AppPipelinesRunsRoute
   '/app/proposals_/$proposalId': typeof AppProposalsProposalIdRoute
   '/app/reference/sources': typeof AppReferenceSourcesRoute
@@ -371,7 +362,6 @@ export interface FileRouteTypes {
     | '/app/data/individuals'
     | '/app/data/sources'
     | '/app/pipelines/gold'
-    | '/app/pipelines/review'
     | '/app/pipelines/runs'
     | '/app/proposals/$proposalId'
     | '/app/reference/sources'
@@ -409,7 +399,6 @@ export interface FileRouteTypes {
     | '/app/data/individuals'
     | '/app/data/sources'
     | '/app/pipelines/gold'
-    | '/app/pipelines/review'
     | '/app/pipelines/runs'
     | '/app/proposals/$proposalId'
     | '/app/reference/sources'
@@ -447,7 +436,6 @@ export interface FileRouteTypes {
     | '/app/data/individuals'
     | '/app/data/sources'
     | '/app/pipelines/gold'
-    | '/app/pipelines/review'
     | '/app/pipelines/runs'
     | '/app/proposals_/$proposalId'
     | '/app/reference/sources'
@@ -627,13 +615,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppPipelinesRunsRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/pipelines/review': {
-      id: '/app/pipelines/review'
-      path: '/pipelines/review'
-      fullPath: '/app/pipelines/review'
-      preLoaderRoute: typeof AppPipelinesReviewRouteImport
-      parentRoute: typeof AppRoute
-    }
     '/app/pipelines/gold': {
       id: '/app/pipelines/gold'
       path: '/pipelines/gold'
@@ -765,7 +746,6 @@ interface AppRouteChildren {
   AppDataIndividualsRoute: typeof AppDataIndividualsRoute
   AppDataSourcesRoute: typeof AppDataSourcesRoute
   AppPipelinesGoldRoute: typeof AppPipelinesGoldRoute
-  AppPipelinesReviewRoute: typeof AppPipelinesReviewRoute
   AppPipelinesRunsRoute: typeof AppPipelinesRunsRoute
   AppProposalsProposalIdRoute: typeof AppProposalsProposalIdRoute
   AppReferenceSourcesRoute: typeof AppReferenceSourcesRoute
@@ -801,7 +781,6 @@ const AppRouteChildren: AppRouteChildren = {
   AppDataIndividualsRoute: AppDataIndividualsRoute,
   AppDataSourcesRoute: AppDataSourcesRoute,
   AppPipelinesGoldRoute: AppPipelinesGoldRoute,
-  AppPipelinesReviewRoute: AppPipelinesReviewRoute,
   AppPipelinesRunsRoute: AppPipelinesRunsRoute,
   AppProposalsProposalIdRoute: AppProposalsProposalIdRoute,
   AppReferenceSourcesRoute: AppReferenceSourcesRoute,
