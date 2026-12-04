@@ -1,0 +1,180 @@
+- type: add
+  elementId: api.requestbody.source-from-scratch-request
+  layerName: api
+  after:
+    id: faff9acc-9d52-489e-9c70-4f0b975f6a07
+    path: api.requestbody.source-from-scratch-request
+    spec_node_id: api.requestbody
+    type: requestbody
+    layer_id: api
+    name: SourceFromScratchRequest
+    description: "Start a from-scratch review of a source: no pipeline, every element added by hand."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/schemas/sources.py
+          symbol: SourceFromScratchRequest
+    metadata:
+      created_at: 2026-12-04T23:47:22.869Z
+      updated_at: 2026-12-04T23:47:22.869Z
+      version: 1
+  timestamp: 2026-12-04T23:47:23.902Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-1
+- type: add
+  elementId: application.applicationservice.from-scratch-review-service
+  layerName: application
+  after:
+    id: 83e814a4-6898-4dcb-9130-a71d0549cc0a
+    path: application.applicationservice.from-scratch-review-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: FromScratchReviewService
+    description: Starts from-scratch reviews of sources.
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/from_scratch.py
+          symbol: FromScratchReviewService
+    metadata:
+      created_at: 2026-12-04T23:47:22.869Z
+      updated_at: 2026-12-04T23:47:22.869Z
+      version: 1
+  timestamp: 2026-12-04T23:47:23.902Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:decide-card-2
+- type: add
+  elementId: api.operation.start-from-scratch-review
+  layerName: api
+  after:
+    id: 0d89491b-14aa-4e40-99f3-3cadb375902c
+    path: api.operation.start-from-scratch-review
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: start_from_scratch_review
+    description: "Start a from-scratch review of a ready source in a dataset: an individual-extraction proposal with no operations and no pipeline (origin implementation `from_scratch`), for a person to add every element of the source's text by hand (POST /api/proposals/{proposal_id}/operations..."
+    attributes:
+      operationId: start_from_scratch_review
+      summary: Start a from-scratch review of a source
+      tags: sources
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/sources_routes.py
+          symbol: start_from_scratch_review
+    metadata:
+      created_at: 2026-12-04T23:47:46.951Z
+      updated_at: 2026-12-04T23:47:46.951Z
+      version: 1
+  timestamp: 2026-12-04T23:47:47.980Z
+  sequenceNumber: 2
+  origin:
+    by: agent
+    rule: project:decide-card-0
+- type: add
+  elementId: ux.dataconfig.use-start-from-scratch-review
+  layerName: ux
+  after:
+    id: fdab0502-b6a0-416b-b3b4-b8a1f2236bdf
+    path: ux.dataconfig.use-start-from-scratch-review
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useStartFromScratchReview
+    description: "Start a from-scratch review of a source: no pipeline proposes anything, the reviewer adds every element from its text. The server resumes the open one of the same source and dataset instead of starting another."
+    attributes:
+      source: api
+      target: /api/sources/{source_id}/from-scratch
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/sources/useStartFromScratchReview.ts
+          symbol: useStartFromScratchReview
+    metadata:
+      created_at: 2026-12-04T23:47:46.951Z
+      updated_at: 2026-12-04T23:47:46.951Z
+      version: 1
+  timestamp: 2026-12-04T23:47:47.980Z
+  sequenceNumber: 3
+  origin:
+    by: agent
+    rule: project:decide-card-1
+- type: relationship-add
+  elementId: application.applicationservice.from-scratch-review-service::accesses::data-model.objectschema.entity-source-entity
+  layerName: application
+  after:
+    source: application.applicationservice.from-scratch-review-service
+    target: data-model.objectschema.entity-source-entity
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T23:47:47.980Z
+  sequenceNumber: 4
+  origin:
+    by: agent
+    suggestedBy: edge:USAGE
+- type: relationship-add
+  elementId: application.applicationservice.from-scratch-review-service::depends-on::application.applicationservice.ontology-repository
+  layerName: application
+  after:
+    source: application.applicationservice.from-scratch-review-service
+    target: application.applicationservice.ontology-repository
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T23:47:47.980Z
+  sequenceNumber: 5
+  origin:
+    by: agent
+    suggestedBy: edge:IMPORTS
+- type: relationship-add
+  elementId: application.applicationservice.from-scratch-review-service::depends-on::application.applicationservice.proposal-service
+  layerName: application
+  after:
+    source: application.applicationservice.from-scratch-review-service
+    target: application.applicationservice.proposal-service
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T23:47:47.980Z
+  sequenceNumber: 6
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.from-scratch-review-service::depends-on::application.applicationservice.source-extraction-service
+  layerName: application
+  after:
+    source: application.applicationservice.from-scratch-review-service
+    target: application.applicationservice.source-extraction-service
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T23:47:47.980Z
+  sequenceNumber: 7
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.from-scratch-review-service::depends-on::application.applicationservice.source-repository
+  layerName: application
+  after:
+    source: application.applicationservice.from-scratch-review-service
+    target: application.applicationservice.source-repository
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T23:47:47.980Z
+  sequenceNumber: 8
+  origin:
+    by: agent
+    suggestedBy: edge:IMPORTS

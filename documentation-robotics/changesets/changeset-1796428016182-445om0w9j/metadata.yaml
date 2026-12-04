@@ -1,0 +1,19 @@
+id: changeset-1796428016182-445om0w9j
+name: extract-from-scratch-asbuilt
+description: "As-built record of #1974 (from-scratch baseline review), verifying plan from-scratch-baseline-review"
+created: 2026-12-04T23:46:56.193Z
+modified: 2026-12-04T23:48:14.846Z
+status: recorded
+baseSnapshot: v2:sha256:d95011b94816dd09a2d6814e753c57c3814a86298a82631fa6637604bb064c1b
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796427255084-7x182f29z
+scope:
+  since: bdefed63
+  codeCommit: 115614f2b97b6592b12fed19fd2807e92fa5affc
+stats:
+  additions: 9
+  modifications: 0
+  deletions: 0
+lastSequence: 8

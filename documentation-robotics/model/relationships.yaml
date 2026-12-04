@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-04T22:14:44.335Z
+# Last updated: 2026-12-04T23:48:14.738Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -20594,4 +20594,108 @@
   target: ux.dataconfig.use-entity-sources
   predicate: binds-to
   layer: ux
+  category: structural
+- source: api.responses.start-from-scratch-review-responses
+  target: api.response.change-proposal-response
+  predicate: composes
+  layer: api
+  category: structural
+- source: ux.dataconfig.use-start-from-scratch-review
+  target: api.requestbody.source-from-scratch-request
+  predicate: maps-to
+  layer: ux
+  targetLayer: api
+  category: structural
+- source: ux.dataconfig.use-start-from-scratch-review
+  target: api.response.change-proposal-response
+  predicate: maps-to
+  layer: ux
+  targetLayer: api
+  category: structural
+- source: ux.view.extract-source-view
+  target: ux.dataconfig.use-start-from-scratch-review
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: product.feature.from-scratch-baseline-review
+  target: product.softwarecapability.extraction-benchmarking
+  predicate: realizes
+  layer: product
+  category: structural
+- source: product.feature.from-scratch-baseline-review
+  target: product.persona.ontology-curator
+  predicate: serves
+  layer: product
+  category: structural
+- source: product.feature.from-scratch-baseline-review
+  target: product.milestone.extraction-you-can-trust-on-real-documents
+  predicate: scheduled-for
+  layer: product
+  category: structural
+- source: application.applicationservice.from-scratch-review-service
+  target: product.feature.from-scratch-baseline-review
+  predicate: realizes
+  layer: application
+  targetLayer: product
+  category: structural
+- source: application.applicationservice.from-scratch-review-service
+  target: application.applicationservice.proposal-service
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: api.operation.start-from-scratch-review
+  target: application.applicationservice.from-scratch-review-service
+  predicate: references
+  layer: api
+  targetLayer: application
+  category: structural
+- source: api.operation.start-from-scratch-review
+  target: product.feature.from-scratch-baseline-review
+  predicate: exposes
+  layer: api
+  targetLayer: product
+  category: structural
+- source: api.operation.start-from-scratch-review
+  target: api.requestbody.source-from-scratch-request
+  predicate: composes
+  layer: api
+  category: structural
+- source: api.operation.start-from-scratch-review
+  target: api.responses.start-from-scratch-review-responses
+  predicate: composes
+  layer: api
+  category: structural
+- source: ux.view.extract-source-view
+  target: product.feature.from-scratch-baseline-review
+  predicate: realizes
+  layer: ux
+  targetLayer: product
+  category: structural
+- source: application.applicationservice.review-value-service
+  target: product.feature.from-scratch-baseline-review
+  predicate: realizes
+  layer: application
+  targetLayer: product
+  category: structural
+- source: ux.view.review-value-view
+  target: product.feature.from-scratch-baseline-review
+  predicate: realizes
+  layer: ux
+  targetLayer: product
+  category: structural
+- source: application.applicationservice.from-scratch-review-service
+  target: business.businessservice.pipeline-benchmarking-service
+  predicate: realizes
+  layer: application
+  targetLayer: business
+  category: structural
+- source: application.applicationservice.from-scratch-review-service
+  target: application.applicationservice.ontology-repository
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.from-scratch-review-service
+  target: application.applicationservice.source-repository
+  predicate: depends-on
+  layer: application
   category: structural

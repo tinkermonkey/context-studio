@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-04T22:14:44.435Z
+updated: 2026-12-04T23:48:14.787Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -47,7 +47,7 @@ layers:
     path: documentation-robotics/model/03_product/
     enabled: true
     elements:
-      feature: 44
+      feature: 45
       milestone: 32
       persona: 2
       softwarecapability: 15
@@ -80,7 +80,7 @@ layers:
       applicationinteraction: 3
       applicationinterface: 2
       applicationprocess: 19
-      applicationservice: 76
+      applicationservice: 77
       dataobject: 2
   technology:
     order: 6
@@ -106,11 +106,11 @@ layers:
     elements:
       info: 1
       openapidocument: 1
-      operation: 197
+      operation: 198
       ratelimit: 1
-      requestbody: 55
+      requestbody: 56
       response: 90
-      responses: 176
+      responses: 177
       securityscheme: 1
   data-model:
     order: 8
@@ -142,7 +142,7 @@ layers:
     elements:
       actioncomponent: 7
       componentinstance: 3
-      dataconfig: 163
+      dataconfig: 164
       experiencestate: 1
       librarycomponent: 10
       statepattern: 1
@@ -411,6 +411,9 @@ changeset_history:
     action: committed
   - name: review-value-by-pipeline
     committed_at: 2026-12-04T22:03:05.781Z
+    action: committed
+  - name: from-scratch-baseline-review
+    committed_at: 2026-12-04T23:48:14.785Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

@@ -16,11 +16,11 @@ REST APIs, operations, endpoints, and API integrations.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 519   |
-| Intra-Layer Relationships | 389   |
-| Inter-Layer Relationships | 657   |
-| Inbound Relationships     | 245   |
-| Outbound Relationships    | 412   |
+| Elements                  | 525   |
+| Intra-Layer Relationships | 394   |
+| Inter-Layer Relationships | 664   |
+| Inbound Relationships     | 248   |
+| Outbound Relationships    | 416   |
 
 **Cross-Layer References**:
 
@@ -142,6 +142,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.get-reference-status`                           | `operation`       | 1             |
 | `api.operation.get-relationship`                               | `operation`       | 1             |
 | `api.operation.get-relationship-sources`                       | `operation`       | 1             |
+| `api.operation.get-review-value`                               | `operation`       | 1             |
 | `api.operation.get-run-change-events`                          | `operation`       | 1             |
 | `api.operation.get-schema-extraction-candidates`               | `operation`       | 1             |
 | `api.operation.get-schema-grounding-candidates`                | `operation`       | 1             |
@@ -219,6 +220,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.set-claim-verdict`                              | `operation`       | 2             |
 | `api.operation.set-panel`                                      | `operation`       | 0             |
 | `api.operation.split-individual`                               | `operation`       | 1             |
+| `api.operation.start-from-scratch-review`                      | `operation`       | 2             |
 | `api.operation.submit-claims`                                  | `operation`       | 2             |
 | `api.operation.update-advocate`                                | `operation`       | 0             |
 | `api.operation.update-attribute-definition`                    | `operation`       | 2             |
@@ -283,6 +285,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.requestbody.relationship-create-request`                  | `requestbody`     | 1             |
 | `api.requestbody.send-message-request`                         | `requestbody`     | 1             |
 | `api.requestbody.source-extract-request`                       | `requestbody`     | 1             |
+| `api.requestbody.source-from-scratch-request`                  | `requestbody`     | 1             |
 | `api.requestbody.sparqlrequest`                                | `requestbody`     | 1             |
 | `api.requestbody.taxonomy-create-request`                      | `requestbody`     | 1             |
 | `api.requestbody.taxonomy-publish-request`                     | `requestbody`     | 1             |
@@ -300,7 +303,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.response.candidate-item`                                  | `response`        | 5             |
 | `api.response.centrality-response`                             | `response`        | 1             |
 | `api.response.change-history-response`                         | `response`        | 2             |
-| `api.response.change-proposal-response`                        | `response`        | 11            |
+| `api.response.change-proposal-response`                        | `response`        | 12            |
 | `api.response.change-proposal-revert-response`                 | `response`        | 1             |
 | `api.response.chat-status-response`                            | `response`        | 1             |
 | `api.response.claim-categories-response`                       | `response`        | 1             |
@@ -359,6 +362,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.response.resume-batch-response`                           | `response`        | 1             |
 | `api.response.revert-preview-response`                         | `response`        | 1             |
 | `api.response.revert-run-response`                             | `response`        | 1             |
+| `api.response.review-value-response`                           | `response`        | 1             |
 | `api.response.scheme-counts-response`                          | `response`        | 1             |
 | `api.response.service-metrics-response`                        | `response`        | 1             |
 | `api.response.source-extract-response`                         | `response`        | 1             |
@@ -469,6 +473,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.responses.get-reference-status-responses`                 | `responses`       | 2             |
 | `api.responses.get-relationship-responses`                     | `responses`       | 2             |
 | `api.responses.get-relationship-sources-responses`             | `responses`       | 2             |
+| `api.responses.get-review-value-responses`                     | `responses`       | 2             |
 | `api.responses.get-run-change-events-responses`                | `responses`       | 2             |
 | `api.responses.get-schema-extraction-candidates-responses`     | `responses`       | 2             |
 | `api.responses.get-schema-grounding-candidates-responses`      | `responses`       | 2             |
@@ -540,6 +545,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.responses.set-approval-policy-responses`                  | `responses`       | 2             |
 | `api.responses.set-claim-verdict-responses`                    | `responses`       | 2             |
 | `api.responses.split-individual-responses`                     | `responses`       | 1             |
+| `api.responses.start-from-scratch-review-responses`            | `responses`       | 2             |
 | `api.responses.submit-claims-responses`                        | `responses`       | 2             |
 | `api.responses.update-attribute-definition-responses`          | `responses`       | 2             |
 | `api.responses.update-class-responses`                         | `responses`       | 2             |
@@ -809,6 +815,8 @@ flowchart TB
 | `api.operation.references.application.applicationservice` | `api.operation.get-relationship`                                                     | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-relationship-sources`                                             | `product.feature.source-citations-on-entity-pages`                                      | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-relationship-sources`                                             | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.get-review-value`                                                     | `product.feature.review-value`                                                          | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.references.application.applicationservice` | `api.operation.get-review-value`                                                     | `application.applicationservice.review-value-service`                                   | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-run-change-events`                                                | `product.feature.owl-skos-and-graph-ml-import-and-export`                               | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-run-change-events`                                                | `application.applicationservice.import-run-service`                                     | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-schema-extraction-candidates`                                     | `product.feature.runs-page`                                                             | `product`     | `exposes`    | many-to-many | medium   |
@@ -973,6 +981,8 @@ flowchart TB
 | `api.operation.references.application.applicationservice` | `api.operation.set-panel`                                                            | `application.applicationservice.advocate-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.split-individual`                                                     | `product.feature.proposal-review-page`                                                  | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.split-individual`                                                     | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.start-from-scratch-review`                                            | `product.feature.from-scratch-baseline-review`                                          | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.references.application.applicationservice` | `api.operation.start-from-scratch-review`                                            | `application.applicationservice.from-scratch-review-service`                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.submit-claims`                                                        | `product.feature.claims-page`                                                           | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.submit-claims`                                                        | `application.applicationservice.claim-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.update-advocate`                                                      | `product.feature.advocates-page`                                                        | `product`     | `exposes`    | many-to-many | medium   |
@@ -1199,6 +1209,7 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-revert-change-proposal`                                           | `api.response.change-proposal-revert-response`                                          | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-revert-preview`                                                   | `api.response.revert-preview-response`                                                  | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-revert-run`                                                       | `api.response.revert-run-response`                                                      | `api`         | `maps-to`    | many-to-many | medium   |
+| `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-review-value`                                                     | `api.response.review-value-response`                                                    | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-run-grounding-workflow`                                           | `api.response.workflow-run-response`                                                    | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.requestbody`                   | `ux.dataconfig.use-run-pipeline`                                                     | `api.requestbody.pipeline-run-request`                                                  | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-run-pipeline`                                                     | `api.response.pipeline-run-response`                                                    | `api`         | `maps-to`    | many-to-many | medium   |
@@ -1219,6 +1230,8 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-sources`                                                          | `api.response.source-response`                                                          | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.requestbody`                   | `ux.dataconfig.use-sparql-query`                                                     | `api.requestbody.sparqlrequest`                                                         | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-sparql-query`                                                     | `api.response.sparqlresponse`                                                           | `api`         | `maps-to`    | many-to-many | medium   |
+| `ux.dataconfig.maps-to.api.requestbody`                   | `ux.dataconfig.use-start-from-scratch-review`                                        | `api.requestbody.source-from-scratch-request`                                           | `api`         | `maps-to`    | many-to-many | medium   |
+| `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-start-from-scratch-review`                                        | `api.response.change-proposal-response`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-stats-trends`                                                     | `api.response.stats-trends-response`                                                    | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-sync-status`                                                      | `api.response.sync-status-response`                                                     | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-taxonomies-by-ids`                                                | `api.response.taxonomy-response`                                                        | `api`         | `maps-to`    | many-to-many | medium   |
@@ -4094,6 +4107,32 @@ The source passages a relationship was extracted from (its provenance).
 | inter-layer | `application.applicationservice.ontology-service`  | `references` | outbound  |
 | intra-layer | `api.responses.get-relationship-sources-responses` | `composes`   | outbound  |
 
+### Get Review Value {#get-review-value}
+
+**ID**: `api.operation.get-review-value`
+
+**Type**: `operation`
+
+The review value of each extraction pipeline and version, over the last N days or all time.
+
+#### Attributes
+
+| Name        | Value                                 |
+| ----------- | ------------------------------------- |
+| http_method | GET                                   |
+| http_path   | /api/review-value                     |
+| operationId | get_review_value_api_review_value_get |
+| summary     | Get Review Value                      |
+| tags        | proposals                             |
+
+#### Relationships
+
+| Type        | Related Element                                       | Predicate    | Direction |
+| ----------- | ----------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.review-value`                        | `exposes`    | outbound  |
+| inter-layer | `application.applicationservice.review-value-service` | `references` | outbound  |
+| intra-layer | `api.responses.get-review-value-responses`            | `composes`   | outbound  |
+
 ### Get Run Change Events {#get-run-change-events}
 
 **ID**: `api.operation.get-run-change-events`
@@ -6126,6 +6165,33 @@ POST /api/proposals/\{proposal_id\}/split — split an individual create that na
 | inter-layer | `application.applicationservice.proposal-service` | `references` | outbound  |
 | intra-layer | `api.responses.split-individual-responses`        | `composes`   | outbound  |
 
+### Start From Scratch Review {#start-from-scratch-review}
+
+**ID**: `api.operation.start-from-scratch-review`
+
+**Type**: `operation`
+
+Start (or resume) a from-scratch review of a source in a dataset; answers with the proposal to review.
+
+#### Attributes
+
+| Name        | Value                                                               |
+| ----------- | ------------------------------------------------------------------- |
+| http_method | POST                                                                |
+| http_path   | /api/sources/\{source_id\}/from-scratch                             |
+| operationId | start_from_scratch_review_api_sources__source_id__from_scratch_post |
+| summary     | Start From Scratch Review                                           |
+| tags        | sources                                                             |
+
+#### Relationships
+
+| Type        | Related Element                                              | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------ | ------------ | --------- |
+| inter-layer | `product.feature.from-scratch-baseline-review`               | `exposes`    | outbound  |
+| inter-layer | `application.applicationservice.from-scratch-review-service` | `references` | outbound  |
+| intra-layer | `api.requestbody.source-from-scratch-request`                | `composes`   | outbound  |
+| intra-layer | `api.responses.start-from-scratch-review-responses`          | `composes`   | outbound  |
+
 ### Submit Claims {#submit-claims}
 
 **ID**: `api.operation.submit-claims`
@@ -7219,6 +7285,21 @@ Request body to create a directed typed relationship between two ontology entiti
 | inter-layer | `ux.dataconfig.use-extract-source` | `maps-to`  | inbound   |
 | intra-layer | `api.operation.extract-source`     | `composes` | inbound   |
 
+### SourceFromScratchRequest {#sourcefromscratchrequest}
+
+**ID**: `api.requestbody.source-from-scratch-request`
+
+**Type**: `requestbody`
+
+The dataset the review adds its elements to.
+
+#### Relationships
+
+| Type        | Related Element                               | Predicate  | Direction |
+| ----------- | --------------------------------------------- | ---------- | --------- |
+| inter-layer | `ux.dataconfig.use-start-from-scratch-review` | `maps-to`  | inbound   |
+| intra-layer | `api.operation.start-from-scratch-review`     | `composes` | inbound   |
+
 ### SPARQLRequest {#sparqlrequest}
 
 **ID**: `api.requestbody.sparqlrequest`
@@ -7567,30 +7648,32 @@ A change proposal with its operations in seq order, status (open, done, reverted
 
 #### Relationships
 
-| Type        | Related Element                                    | Predicate  | Direction |
-| ----------- | -------------------------------------------------- | ---------- | --------- |
-| inter-layer | `data-model.objectschema.rule-effect`              | `maps-to`  | inbound   |
-| inter-layer | `data-model.objectschema.suggested-fix`            | `maps-to`  | inbound   |
-| inter-layer | `ux.dataconfig.use-add-proposal-individual`        | `maps-to`  | inbound   |
-| inter-layer | `ux.dataconfig.use-all-change-proposals`           | `maps-to`  | inbound   |
-| inter-layer | `ux.dataconfig.use-apply-change-proposal`          | `maps-to`  | inbound   |
-| inter-layer | `ux.dataconfig.use-change-proposal`                | `maps-to`  | inbound   |
-| inter-layer | `ux.dataconfig.use-change-proposals`               | `maps-to`  | inbound   |
-| inter-layer | `ux.dataconfig.use-inspector-model`                | `maps-to`  | inbound   |
-| inter-layer | `ux.dataconfig.use-propose-reversal`               | `maps-to`  | inbound   |
-| inter-layer | `ux.dataconfig.use-reject-change-proposal`         | `maps-to`  | inbound   |
-| inter-layer | `ux.dataconfig.use-reopen-proposal-operations`     | `maps-to`  | inbound   |
-| intra-layer | `api.responses.add-proposal-operations-responses`  | `composes` | inbound   |
-| intra-layer | `api.responses.apply-proposal-responses`           | `composes` | inbound   |
-| intra-layer | `api.responses.clear-proposal-landed-responses`    | `composes` | inbound   |
-| intra-layer | `api.responses.create-proposal-responses`          | `composes` | inbound   |
-| intra-layer | `api.responses.get-proposal-responses`             | `composes` | inbound   |
-| intra-layer | `api.responses.import-proposal-document-responses` | `composes` | inbound   |
-| intra-layer | `api.responses.list-proposals-responses`           | `composes` | inbound   |
-| intra-layer | `api.responses.mark-proposal-landed-responses`     | `composes` | inbound   |
-| intra-layer | `api.responses.propose-reversal-responses`         | `composes` | inbound   |
-| intra-layer | `api.responses.reject-proposal-responses`          | `composes` | inbound   |
-| intra-layer | `api.responses.reopen-operations-responses`        | `composes` | inbound   |
+| Type        | Related Element                                     | Predicate  | Direction |
+| ----------- | --------------------------------------------------- | ---------- | --------- |
+| inter-layer | `data-model.objectschema.rule-effect`               | `maps-to`  | inbound   |
+| inter-layer | `data-model.objectschema.suggested-fix`             | `maps-to`  | inbound   |
+| inter-layer | `ux.dataconfig.use-add-proposal-individual`         | `maps-to`  | inbound   |
+| inter-layer | `ux.dataconfig.use-all-change-proposals`            | `maps-to`  | inbound   |
+| inter-layer | `ux.dataconfig.use-apply-change-proposal`           | `maps-to`  | inbound   |
+| inter-layer | `ux.dataconfig.use-change-proposal`                 | `maps-to`  | inbound   |
+| inter-layer | `ux.dataconfig.use-change-proposals`                | `maps-to`  | inbound   |
+| inter-layer | `ux.dataconfig.use-inspector-model`                 | `maps-to`  | inbound   |
+| inter-layer | `ux.dataconfig.use-propose-reversal`                | `maps-to`  | inbound   |
+| inter-layer | `ux.dataconfig.use-reject-change-proposal`          | `maps-to`  | inbound   |
+| inter-layer | `ux.dataconfig.use-reopen-proposal-operations`      | `maps-to`  | inbound   |
+| inter-layer | `ux.dataconfig.use-start-from-scratch-review`       | `maps-to`  | inbound   |
+| intra-layer | `api.responses.add-proposal-operations-responses`   | `composes` | inbound   |
+| intra-layer | `api.responses.apply-proposal-responses`            | `composes` | inbound   |
+| intra-layer | `api.responses.clear-proposal-landed-responses`     | `composes` | inbound   |
+| intra-layer | `api.responses.create-proposal-responses`           | `composes` | inbound   |
+| intra-layer | `api.responses.get-proposal-responses`              | `composes` | inbound   |
+| intra-layer | `api.responses.import-proposal-document-responses`  | `composes` | inbound   |
+| intra-layer | `api.responses.list-proposals-responses`            | `composes` | inbound   |
+| intra-layer | `api.responses.mark-proposal-landed-responses`      | `composes` | inbound   |
+| intra-layer | `api.responses.propose-reversal-responses`          | `composes` | inbound   |
+| intra-layer | `api.responses.reject-proposal-responses`           | `composes` | inbound   |
+| intra-layer | `api.responses.reopen-operations-responses`         | `composes` | inbound   |
+| intra-layer | `api.responses.start-from-scratch-review-responses` | `composes` | inbound   |
 
 ### ChangeProposalRevertResponse {#changeproposalrevertresponse}
 
@@ -8852,6 +8935,27 @@ Fields an in-place revert would overwrite: entity id, kind and label, field, app
 | ----------- | --------------------------------------------- | ---------- | --------- |
 | inter-layer | `ux.dataconfig.use-revert-run`                | `maps-to`  | inbound   |
 | intra-layer | `api.responses.revert-pipeline-run-responses` | `composes` | inbound   |
+
+### ReviewValueResponse {#reviewvalueresponse}
+
+**ID**: `api.response.review-value-response`
+
+**Type**: `response`
+
+Totals over every reviewed extraction, a row per pipeline origin, and the rejection reasons with counts.
+
+#### Attributes
+
+| Name        | Value                                                                                                    |
+| ----------- | -------------------------------------------------------------------------------------------------------- |
+| description | Totals over every reviewed extraction, a row per pipeline origin, and the rejection reasons with counts. |
+
+#### Relationships
+
+| Type        | Related Element                            | Predicate  | Direction |
+| ----------- | ------------------------------------------ | ---------- | --------- |
+| inter-layer | `ux.dataconfig.use-review-value`           | `maps-to`  | inbound   |
+| intra-layer | `api.responses.get-review-value-responses` | `composes` | inbound   |
 
 ### SchemeCountsResponse {#schemecountsresponse}
 
@@ -10524,6 +10628,19 @@ Responses map of the get-relationship operation.
 | intra-layer | `api.operation.get-relationship-sources` | `composes` | inbound   |
 | intra-layer | `api.response.entity-source-response`    | `composes` | outbound  |
 
+### get-review-value-responses {#get-review-value-responses}
+
+**ID**: `api.responses.get-review-value-responses`
+
+**Type**: `responses`
+
+#### Relationships
+
+| Type        | Related Element                      | Predicate  | Direction |
+| ----------- | ------------------------------------ | ---------- | --------- |
+| intra-layer | `api.operation.get-review-value`     | `composes` | inbound   |
+| intra-layer | `api.response.review-value-response` | `composes` | outbound  |
+
 ### get-run-change-events-responses {#get-run-change-events-responses}
 
 **ID**: `api.responses.get-run-change-events-responses`
@@ -11501,6 +11618,19 @@ Responses map of the search-references operation.
 | ----------- | -------------------------------- | ---------- | --------- |
 | intra-layer | `api.operation.split-individual` | `composes` | inbound   |
 
+### start-from-scratch-review-responses {#start-from-scratch-review-responses}
+
+**ID**: `api.responses.start-from-scratch-review-responses`
+
+**Type**: `responses`
+
+#### Relationships
+
+| Type        | Related Element                           | Predicate  | Direction |
+| ----------- | ----------------------------------------- | ---------- | --------- |
+| intra-layer | `api.operation.start-from-scratch-review` | `composes` | inbound   |
+| intra-layer | `api.response.change-proposal-response`   | `composes` | outbound  |
+
 ### submit-claims-responses {#submit-claims-responses}
 
 **ID**: `api.responses.submit-claims-responses`
@@ -11684,4 +11814,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-04T21:47:40.597Z | Model Version: 0.1.0
+Generated: 2026-12-04T23:48:14.790Z | Model Version: 0.1.0
