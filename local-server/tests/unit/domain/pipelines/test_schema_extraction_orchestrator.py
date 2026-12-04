@@ -1150,3 +1150,27 @@ class TestRunCostAndProgress:
         # Each later stage is one call: reported at 0 of 1 before it and 1 of 1 after
         placement = [stage for _, _, stage in writer.progress if stage and stage[0] == "placement"]
         assert placement == [("placement", 0), ("placement", 1)]
+
+    @pytest.mark.asyncio
+    async def test_candidate_identification_counts_its_chunks_as_items_read_so_far(self):
+        writer = _RecordingWriter()
+        orchestrator = SchemaExtractionOrchestrator(
+            llm_provider=_MockLLM(), ontology_repo=None, run_id="r", status_writer=writer
+        )
+
+        await orchestrator.execute(self._state())
+
+        candidate = [
+            (items_done, items_total, stage[1])
+            for items_done, items_total, stage in writer.progress
+            if stage and stage[0] == "candidate_identification"
+        ]
+        # Items follow the chunks read: 0 of 1 before the one chunk, 1 of 1 after
+        assert candidate == [(0, 1, 0), (1, 1, 1)]
+        # The stages after it leave the items at all the chunks
+        later = {
+            (items_done, items_total)
+            for items_done, items_total, stage in writer.progress
+            if stage and stage[0] == "placement"
+        }
+        assert later == {(1, 1)}

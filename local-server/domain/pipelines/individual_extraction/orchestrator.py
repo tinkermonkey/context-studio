@@ -42,6 +42,7 @@ from typing import TYPE_CHECKING, Any
 
 from domain.extraction.chunking import Chunk, Heading, chunk_text
 from domain.extraction.exceptions import InvalidInputError
+from domain.extraction.llm_calls import USAGE_KEYS
 from domain.extraction.prompts import INDIVIDUAL_EXTRACTION_STAGES
 from domain.extraction.section_filter import (
     NOTHING_LEFT,
@@ -493,17 +494,14 @@ def _reason_is_for_caller(result: Any) -> bool:
 
 
 # The keys of a run's metadata that say what its model calls cost
-_SPENT_KEYS = ("model", "tokens_used", "tokens_in", "tokens_cached", "tokens_out", "duration_ms")
+_SPENT_KEYS = ("model", *USAGE_KEYS, "duration_ms")
 
 
 def _spent(model: str, results: list[Any]) -> dict[str, Any]:
     """What the extractions' model calls cost, those of failed extractions too."""
     return {
         "model": model,
-        **{
-            key: sum(int(r.metadata.get(key) or 0) for r in results)
-            for key in ("tokens_used", "tokens_in", "tokens_cached", "tokens_out")
-        },
+        **{key: sum(int(r.metadata.get(key) or 0) for r in results) for key in USAGE_KEYS},
         "duration_ms": sum(int(r.metadata.get("duration_ms") or 0) for r in results),
     }
 

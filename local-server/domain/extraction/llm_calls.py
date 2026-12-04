@@ -37,6 +37,10 @@ FIRST_RETRY_WAIT_SECONDS = 1.0
 _T = TypeVar("_T")
 
 
+# The keys of TokenTally.usage, which a run records and sums across extractions
+USAGE_KEYS = ("tokens_used", "tokens_in", "tokens_cached", "tokens_out")
+
+
 class TokenTally:
     """
     The tokens of every LLM response received, whether or not it could be used.

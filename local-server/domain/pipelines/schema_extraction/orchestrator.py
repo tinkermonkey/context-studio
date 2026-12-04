@@ -673,12 +673,13 @@ class SchemaExtractionOrchestrator(PipelineOrchestrator):
     ) -> None:
         """
         Record the stage the run is in and how far through it (``stage`` is a key
-        of STAGE_PROMPTS). The run's items stay the chunks of its text, so a run
-        in the stages after candidate identification, each one model call, no
-        longer sits at "N of N chunks" while it works.
+        of STAGE_PROMPTS). Candidate identification reads the chunks, so its items
+        are the chunks read so far; the stages after it are one model call each,
+        so the run's items stay at all the chunks while they work.
         """
         chunks = len(state.text_chunks)
-        self._report_progress(chunks, chunks, StageProgress(stage, done, total))
+        items_done = done if stage == "candidate_identification" else chunks
+        self._report_progress(items_done, chunks, StageProgress(stage, done, total))
 
     def _chunk_text(self, text: str, max_chars: int = MAX_CHUNK_CHARS) -> list[str]:
         """

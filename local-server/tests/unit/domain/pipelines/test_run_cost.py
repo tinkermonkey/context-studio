@@ -64,6 +64,10 @@ class TestPricing:
     def test_a_run_that_recorded_no_token_counts_has_no_cost(self):
         assert run_cost_usd({}, "claude-haiku-5-5") is None
 
+    def test_usage_that_does_not_split_out_cache_reads_has_no_cost(self):
+        # tokens_in with cache reads included would be charged them at full price
+        assert run_cost_usd({"tokens_in": 1000, "tokens_out": 10}, "claude-haiku-5-5") is None
+
     def test_the_cache_is_cheaper_than_input_for_every_priced_model(self):
         for price in MODEL_PRICES.values():
             assert price.cache_read < price.input < price.output
