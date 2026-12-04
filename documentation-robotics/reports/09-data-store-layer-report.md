@@ -16,10 +16,10 @@ Databases, data stores, and persistence mechanisms.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 63    |
+| Elements                  | 68    |
 | Intra-Layer Relationships | 92    |
-| Inter-Layer Relationships | 107   |
-| Inbound Relationships     | 78    |
+| Inter-Layer Relationships | 111   |
+| Inbound Relationships     | 82    |
 | Outbound Relationships    | 29    |
 
 **Cross-Layer References**:
@@ -35,6 +35,10 @@ Databases, data stores, and persistence mechanisms.
 | ---------------------------------------------------------------- | ----------------- | ------------- |
 | `data-store.accesspattern.entity-by-parent-range-scan`           | `accesspattern`   | 1             |
 | `data-store.accesspattern.vector-similarity-search`              | `accesspattern`   | 1             |
+| `data-store.collection.advocate-opinions`                        | `collection`      | 0             |
+| `data-store.collection.advocate-review-runs`                     | `collection`      | 0             |
+| `data-store.collection.advocate-versions`                        | `collection`      | 0             |
+| `data-store.collection.advocates`                                | `collection`      | 0             |
 | `data-store.collection.approval-policies`                        | `collection`      | 2             |
 | `data-store.collection.attribute-definitions`                    | `collection`      | 4             |
 | `data-store.collection.batch-runs`                               | `collection`      | 7             |
@@ -72,6 +76,7 @@ Databases, data stores, and persistence mechanisms.
 | `data-store.collection.schema-node-grounding-runs`               | `collection`      | 2             |
 | `data-store.collection.schema-relationship-reflection-runs`      | `collection`      | 2             |
 | `data-store.collection.sources`                                  | `collection`      | 3             |
+| `data-store.collection.taxonomy-advocates`                       | `collection`      | 0             |
 | `data-store.collection.workflow-runs`                            | `collection`      | 2             |
 | `data-store.database.localdb`                                    | `database`        | 32            |
 | `data-store.database.operationsdb`                               | `database`        | 3             |
@@ -169,6 +174,10 @@ flowchart TB
 | `application.applicationfunction.accesses.data-store.collection`  | `application.applicationfunction.reversal-planning`                         | `data-store.collection.change-events`                                        | `data-store`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-store.collection`  | `application.applicationfunction.reversal-planning`                         | `data-store.collection.proposals-table`                                      | `data-store`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-store.collection`  | `application.applicationfunction.revert-preview`                            | `data-store.collection.change-events`                                        | `data-store`  | `accesses`   | many-to-many | medium   |
+| `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.advocate`                                          | `data-store.collection.advocate-versions`                                    | `data-store`  | `maps-to`    | many-to-many | medium   |
+| `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.advocate`                                          | `data-store.collection.advocates`                                            | `data-store`  | `maps-to`    | many-to-many | medium   |
+| `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.advocate`                                          | `data-store.collection.taxonomy-advocates`                                   | `data-store`  | `maps-to`    | many-to-many | medium   |
+| `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.advocate-opinion`                                  | `data-store.collection.advocate-opinions`                                    | `data-store`  | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.approval-policy-entity`                            | `data-store.collection.approval-policies`                                    | `data-store`  | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.attribute-definition-entity`                       | `data-store.collection.attribute-definitions`                                | `data-store`  | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.batch-entity`                                      | `data-store.collection.batches`                                              | `data-store`  | `maps-to`    | many-to-many | medium   |
@@ -288,6 +297,56 @@ Vector similarity search over ontology_entities: brute-force cosine (numpy) over
 | ----------- | ------------------------------------------------------ | ---------- | --------- |
 | inter-layer | `application.applicationfunction.embedding-generation` | `serves`   | outbound  |
 | intra-layer | `data-store.collection.ontology-entities`              | `accesses` | outbound  |
+
+### advocate_opinions {#advocate-opinions}
+
+**ID**: `data-store.collection.advocate-opinions`
+
+**Type**: `collection`
+
+Opinions per proposal, operation and advocate (local.db): rows go with their proposal or operation; (advocate_id, advocate_version) references advocate_versions; a check keeps operation_id and seq both set or both null, and stance in its four values; tool_calls is a JSON list (default \[\]) of the lookups behind the opinion. Indexed by proposal, operation and advocate.
+
+#### Relationships
+
+| Type        | Related Element                            | Predicate | Direction |
+| ----------- | ------------------------------------------ | --------- | --------- |
+| inter-layer | `data-model.objectschema.advocate-opinion` | `maps-to` | inbound   |
+
+### advocate_review_runs {#advocate-review-runs}
+
+**ID**: `data-store.collection.advocate-review-runs`
+
+**Type**: `collection`
+
+The advocate_review run subclass table (pipeline_runs family, joined on id with ON DELETE CASCADE); the run's opinions live in advocate_opinions, keyed by run id. Created by migration ab203410b586.
+
+### advocate_versions {#advocate-versions}
+
+**ID**: `data-store.collection.advocate-versions`
+
+**Type**: `collection`
+
+Every version of each advocate's persona (local.db), keyed by (advocate_id, version), kept once when the version is made and never updated; rows go with the advocate. Opinions reference the version they were given under.
+
+#### Relationships
+
+| Type        | Related Element                    | Predicate | Direction |
+| ----------- | ---------------------------------- | --------- | --------- |
+| inter-layer | `data-model.objectschema.advocate` | `maps-to` | inbound   |
+
+### advocates {#advocates}
+
+**ID**: `data-store.collection.advocates`
+
+**Type**: `collection`
+
+Advocate personas (local.db): name unique, version, retired_at, timestamps set by the domain. The digest is computed, not stored.
+
+#### Relationships
+
+| Type        | Related Element                    | Predicate | Direction |
+| ----------- | ---------------------------------- | --------- | --------- |
+| inter-layer | `data-model.objectschema.advocate` | `maps-to` | inbound   |
 
 ### approval_policies {#approval-policies}
 
@@ -1195,6 +1254,20 @@ Source documents of a taxonomy's dataset: kind, status, text and pages (local.db
 | intra-layer | `data-store.collection.ontology-entities`                   | `references` | outbound  |
 | intra-layer | `data-store.database.localdb`                               | `composes`   | inbound   |
 
+### taxonomy_advocates {#taxonomy-advocates}
+
+**ID**: `data-store.collection.taxonomy-advocates`
+
+**Type**: `collection`
+
+Which advocates sit on each taxonomy's panel (local.db), keyed by (taxonomy_id, advocate_id); rows go with the taxonomy or the advocate.
+
+#### Relationships
+
+| Type        | Related Element                    | Predicate | Direction |
+| ----------- | ---------------------------------- | --------- | --------- |
+| inter-layer | `data-model.objectschema.advocate` | `maps-to` | inbound   |
+
 ### workflow_runs {#workflow-runs}
 
 **ID**: `data-store.collection.workflow-runs`
@@ -1756,4 +1829,4 @@ A proposal's operations have distinct sequence numbers.
 
 ---
 
-Generated: 2026-12-03T21:11:12.527Z | Model Version: 0.1.0
+Generated: 2026-12-04T15:04:07.154Z | Model Version: 0.1.0

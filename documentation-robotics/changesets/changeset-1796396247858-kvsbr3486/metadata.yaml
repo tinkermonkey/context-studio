@@ -1,0 +1,19 @@
+id: changeset-1796396247858-kvsbr3486
+name: extract-34c0751..f74f06c
+description: "As-built record of the advocates work (#1777-#1786, #1938) and its opinions UI (#1784), verifying the advocates plan."
+created: 2026-12-04T14:57:27.867Z
+modified: 2026-12-04T15:04:07.250Z
+status: recorded
+baseSnapshot: v2:sha256:6b223ed99f9e74afeb112ba925ac4b2158c09a3696d5a51af792b0b2682ba844
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1795949632658-xdevgz58s
+scope:
+  since: 34c07513
+  codeCommit: f74f06cc87f6b9131ca6c9c57039e58b15094a25
+stats:
+  additions: 121
+  modifications: 0
+  deletions: 0
+lastSequence: 120

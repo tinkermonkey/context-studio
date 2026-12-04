@@ -698,3 +698,92 @@ ux.subview.attribute-removals:
     created_at: 2026-12-03T20:54:00.690Z
     updated_at: 2026-12-03T20:54:00.690Z
     version: 1
+ux.subview.advocate-inspector:
+  id: 0b40e104-8b48-4a5a-8d82-f228ea223949
+  path: ux.subview.advocate-inspector
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Advocate Inspector
+  description: "The selected advocate beside the Advocates table: who it speaks for, its configuration, digest, the panels that seat it and its perspective as markdown, with edit and retire actions (none on a retired advocate)."
+  attributes:
+    title: Advocate
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/advocates/AdvocateInspector.tsx
+        symbol: AdvocateInspector
+  metadata:
+    created_at: 2026-12-03T22:51:02.318Z
+    updated_at: 2026-12-03T22:51:02.318Z
+    version: 1
+ux.subview.taxonomy-panel-editor:
+  id: 02454183-4e08-45c8-ab65-6d5e3f05f798
+  path: ux.subview.taxonomy-panel-editor
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Taxonomy Panel Editor
+  description: "The Advocates panel on a taxonomy's page: the advocates on its panel, each linking to the Advocates page, and a picker of the workspace's active advocates that saves the panel whole."
+  attributes:
+    title: Advocates
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/advocates/TaxonomyPanelEditor.tsx
+        symbol: TaxonomyPanelEditor
+  metadata:
+    created_at: 2026-12-03T22:51:02.318Z
+    updated_at: 2026-12-03T22:51:02.318Z
+    version: 1
+ux.subview.advocate-panel:
+  id: ad6d24bc-2b57-485e-b4f8-bb465afaacaa
+  path: ux.subview.advocate-panel
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Advocate panel
+  description: "The panel above a proposal review: Ask the advocates, the run's progress, the tally of what the advocates think by stance, and their opinions on the whole proposal. Advice only: it never blocks or changes a decision."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/review/AdvocateOpinions.tsx
+        symbol: AdvocatePanel
+  metadata:
+    created_at: 2026-12-04T15:00:41.177Z
+    updated_at: 2026-12-04T15:00:41.177Z
+    version: 1
+ux.subview.opinion-chips:
+  id: 6e19f0a0-81b8-4173-8cbe-2bbf2c6ad7a7
+  path: ux.subview.opinion-chips
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Opinion chips
+  description: A stance chip per advocate on each review row (supports, opposes, concerned, no view), dimmed when the opinion is stale.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/review/AdvocateOpinions.tsx
+        symbol: OpinionChips
+  metadata:
+    created_at: 2026-12-04T15:00:41.177Z
+    updated_at: 2026-12-04T15:00:41.177Z
+    version: 1
+ux.subview.opinion-list:
+  id: 29ba601c-5a11-423b-ac3b-8dc465ea52d7
+  path: ux.subview.opinion-list
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Opinion list
+  description: "The inspector's block of the selected operation's opinions: rationale, citations, suggested change and the advocate's lookups; stale ones dimmed with why."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/review/AdvocateOpinions.tsx
+        symbol: OpinionList
+  metadata:
+    created_at: 2026-12-04T15:00:41.177Z
+    updated_at: 2026-12-04T15:00:41.177Z
+    version: 1

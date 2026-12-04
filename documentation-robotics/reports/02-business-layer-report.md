@@ -16,10 +16,10 @@ Business processes, functions, roles, and services.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 39    |
-| Intra-Layer Relationships | 62    |
-| Inter-Layer Relationships | 101   |
-| Inbound Relationships     | 69    |
+| Elements                  | 42    |
+| Intra-Layer Relationships | 65    |
+| Inter-Layer Relationships | 103   |
+| Inbound Relationships     | 71    |
 | Outbound Relationships    | 32    |
 
 **Cross-Layer References**:
@@ -48,13 +48,16 @@ Business processes, functions, roles, and services.
 | `business.businessevent.sync-completed-event`                    | `businessevent`         | 1             |
 | `business.businessfunction.schema-refinement`                    | `businessfunction`      | 3             |
 | `business.businessfunction.semantic-search`                      | `businessfunction`      | 1             |
-| `business.businessobject.change-proposal`                        | `businessobject`        | 4             |
+| `business.businessobject.advocate`                               | `businessobject`        | 1             |
+| `business.businessobject.advocate-opinion`                       | `businessobject`        | 1             |
+| `business.businessobject.change-proposal`                        | `businessobject`        | 5             |
 | `business.businessobject.claim`                                  | `businessobject`        | 1             |
 | `business.businessobject.dataset`                                | `businessobject`        | 1             |
 | `business.businessobject.decision-gold`                          | `businessobject`        | 3             |
 | `business.businessobject.source-document`                        | `businessobject`        | 1             |
 | `business.businessobject.taxonomy-charter`                       | `businessobject`        | 1             |
 | `business.businessprocess.adjudicate-a-proposal`                 | `businessprocess`       | 15            |
+| `business.businessprocess.ask-the-advocates`                     | `businessprocess`       | 3             |
 | `business.businessprocess.check-benchmark-gold`                  | `businessprocess`       | 4             |
 | `business.businessprocess.client-round-trip`                     | `businessprocess`       | 10            |
 | `business.businessprocess.extract-a-source-into-a-dataset`       | `businessprocess`       | 7             |
@@ -115,6 +118,7 @@ flowchart TB
 | `application.applicationfunction.realizes.business.businessfunction` | `application.applicationfunction.schema-extraction-apply`                      | `business.businessfunction.schema-refinement`                                             | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationfunction.realizes.business.businessfunction` | `application.applicationfunction.schema-grounding-apply`                       | `business.businessfunction.schema-refinement`                                             | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationfunction.realizes.business.businessfunction` | `application.applicationfunction.schema-neighborhood-traversal`                | `business.businessfunction.schema-refinement`                                             | `business`   | `realizes`   | many-to-many | medium   |
+| `application.applicationprocess.realizes.business.businessprocess`   | `application.applicationprocess.advocate-review-pipeline`                      | `business.businessprocess.ask-the-advocates`                                              | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationprocess.realizes.business.businessprocess`   | `application.applicationprocess.claim-triage-pipeline`                         | `business.businessprocess.triage-claims`                                                  | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationprocess.realizes.business.businessprocess`   | `application.applicationprocess.find-then-type-individual-extraction`          | `business.businessprocess.extract-a-source-into-a-dataset`                                | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationprocess.realizes.business.businessprocess`   | `application.applicationprocess.individual-extraction-pipeline`                | `business.businessprocess.extract-a-source-into-a-dataset`                                | `business`   | `realizes`   | many-to-many | medium   |
@@ -140,6 +144,7 @@ flowchart TB
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.source-service`                                | `business.businessservice.source-extraction-service`                                      | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.sssom-export-service`                          | `business.businessservice.client-interchange-service`                                     | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.serves.business.businessprocess`     | `application.applicationservice.versioning-service`                            | `business.businessprocess.sync-workspace-changes`                                         | `business`   | `serves`     | many-to-many | medium   |
+| `application.dataobject.realizes.business.businessobject`            | `application.dataobject.starter-advocates`                                     | `business.businessobject.advocate`                                                        | `business`   | `realizes`   | many-to-many | medium   |
 | `business.businessactor.references.motivation.stakeholder`           | `business.businessactor.documentation-robotics-project`                        | `motivation.stakeholder.documentation-robotics-project`                                   | `motivation` | `references` | many-to-many | medium   |
 | `business.businessactor.references.motivation.stakeholder`           | `business.businessactor.house-project`                                         | `motivation.stakeholder.house-project`                                                    | `motivation` | `references` | many-to-many | medium   |
 | `business.businessactor.references.motivation.stakeholder`           | `business.businessactor.ontology-maintainer`                                   | `motivation.stakeholder.ontology-owner-and-reviewer`                                      | `motivation` | `references` | many-to-many | medium   |
@@ -499,6 +504,35 @@ Semantic and name search over schema and individuals (MCP and chat search_entiti
 | inter-layer | `product.softwarecapability.chat-assistant`            | `realizes` | inbound   |
 | intra-layer | `business.businessservice.agent-context-service`       | `realizes` | outbound  |
 
+### Advocate {#advocate}
+
+**ID**: `business.businessobject.advocate`
+
+**Type**: `businessobject`
+
+A reusable persona that speaks for one constituent of a taxonomy: its name, the constituent, its perspective (what it cares about and would object to) and how it runs. Defined once in the workspace and assigned to taxonomies, one panel per taxonomy. Five starter advocates ship in code and are copied into the workspace on first start: Senior Ontologist (default on every panel), and Senior Software Architect, Senior Product Manager, Senior Software Engineer and Senior Quality Assurance Engineer (default on a taxonomy imported from the DR spec).
+
+#### Relationships
+
+| Type        | Related Element                              | Predicate  | Direction |
+| ----------- | -------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.dataobject.starter-advocates`   | `realizes` | inbound   |
+| intra-layer | `business.businessprocess.ask-the-advocates` | `accesses` | inbound   |
+
+### Advocate Opinion {#advocate-opinion}
+
+**ID**: `business.businessobject.advocate-opinion`
+
+**Type**: `businessobject`
+
+One advocate's view of one proposal operation: a stance (support, oppose, concern, no view), its rationale, the entities it cites and, optionally, a suggested change in words. Advice that changes nothing.
+
+#### Relationships
+
+| Type        | Related Element                              | Predicate  | Direction |
+| ----------- | -------------------------------------------- | ---------- | --------- |
+| intra-layer | `business.businessprocess.ask-the-advocates` | `accesses` | inbound   |
+
 ### Change Proposal {#change-proposal}
 
 **ID**: `business.businessobject.change-proposal`
@@ -513,6 +547,7 @@ Pending typed operations with source, rationale, evidence, probability, scope, d
 | ----------- | ---------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `security.secureresource.workspace-databases`              | `references` | inbound   |
 | intra-layer | `business.businessprocess.adjudicate-a-proposal`           | `accesses`   | inbound   |
+| intra-layer | `business.businessprocess.ask-the-advocates`               | `accesses`   | inbound   |
 | intra-layer | `business.businessprocess.client-round-trip`               | `accesses`   | inbound   |
 | intra-layer | `business.businessprocess.extract-a-source-into-a-dataset` | `accesses`   | inbound   |
 | intra-layer | `business.businessservice.source-extraction-service`       | `delivers`   | inbound   |
@@ -628,6 +663,23 @@ Proposed, then classified (editorial, additive, breaking), decided per operation
 | intra-layer | `business.businessprocess.check-benchmark-gold`              | `flows-to`    | inbound   |
 | intra-layer | `business.businessprocess.extract-a-source-into-a-dataset`   | `flows-to`    | inbound   |
 | intra-layer | `business.businessrole.reviewer`                             | `assigned-to` | inbound   |
+
+### Ask the advocates {#ask-the-advocates}
+
+**ID**: `business.businessprocess.ask-the-advocates`
+
+**Type**: `businessprocess`
+
+A person in the review surface, or an agent over MCP, asks a taxonomy's panel (or chosen advocates) about a proposal; each advocate reads a briefing on every operation and gives its opinion; people and agents read the opinions to refine the proposal before it is decided.
+
+#### Relationships
+
+| Type        | Related Element                                           | Predicate  | Direction |
+| ----------- | --------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationprocess.advocate-review-pipeline` | `realizes` | inbound   |
+| intra-layer | `business.businessobject.advocate`                        | `accesses` | outbound  |
+| intra-layer | `business.businessobject.advocate-opinion`                | `accesses` | outbound  |
+| intra-layer | `business.businessobject.change-proposal`                 | `accesses` | outbound  |
 
 ### Check Benchmark Gold {#check-benchmark-gold}
 
@@ -1004,4 +1056,4 @@ The versioned context-studio-proposal JSON document (version 1): a taxonomy, its
 
 ---
 
-Generated: 2026-12-03T21:11:12.527Z | Model Version: 0.1.0
+Generated: 2026-12-04T15:04:07.154Z | Model Version: 0.1.0

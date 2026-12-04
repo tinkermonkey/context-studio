@@ -166,11 +166,11 @@
     layer: application
     targetLayer: data-model
     category: structural
+  timestamp: 2026-12-03T19:24:59.672Z
+  sequenceNumber: 6
   origin:
     by: agent
     suggestedBy: edge:CALLS
-  timestamp: 2026-12-03T19:24:59.672Z
-  sequenceNumber: 6
 - type: relationship-add
   elementId: application.applicationcomponent.sqlite-advocate-repository::accesses::data-model.objectschema.advocate-opinion
   layerName: application
@@ -181,11 +181,11 @@
     layer: application
     targetLayer: data-model
     category: structural
+  timestamp: 2026-12-03T19:24:59.672Z
+  sequenceNumber: 7
   origin:
     by: agent
     suggestedBy: edge:CALLS
-  timestamp: 2026-12-03T19:24:59.672Z
-  sequenceNumber: 7
 - type: relationship-add
   elementId: application.applicationcomponent.sqlite-advocate-repository::accesses::data-store.collection.advocate-opinion-record
   layerName: application
@@ -196,11 +196,11 @@
     layer: application
     targetLayer: data-store
     category: structural
+  timestamp: 2026-12-03T19:24:59.672Z
+  sequenceNumber: 8
   origin:
     by: agent
     suggestedBy: edge:CALLS
-  timestamp: 2026-12-03T19:24:59.672Z
-  sequenceNumber: 8
 - type: relationship-add
   elementId: application.applicationcomponent.sqlite-advocate-repository::accesses::data-store.collection.advocate-version-record
   layerName: application
@@ -211,11 +211,11 @@
     layer: application
     targetLayer: data-store
     category: structural
+  timestamp: 2026-12-03T19:24:59.672Z
+  sequenceNumber: 9
   origin:
     by: agent
     suggestedBy: edge:CALLS
-  timestamp: 2026-12-03T19:24:59.672Z
-  sequenceNumber: 9
 - type: relationship-add
   elementId: application.applicationservice.opinion-service::accesses::data-model.objectschema.advocate-opinion
   layerName: application
@@ -226,8 +226,8 @@
     layer: application
     targetLayer: data-model
     category: structural
+  timestamp: 2026-12-03T19:24:59.672Z
+  sequenceNumber: 10
   origin:
     by: agent
     suggestedBy: edge:CALLS
-  timestamp: 2026-12-03T19:24:59.672Z
-  sequenceNumber: 10

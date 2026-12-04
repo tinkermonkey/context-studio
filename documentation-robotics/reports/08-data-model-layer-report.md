@@ -16,11 +16,11 @@ Data entities, relationships, and data structure definitions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 63    |
+| Elements                  | 65    |
 | Intra-Layer Relationships | 11    |
-| Inter-Layer Relationships | 154   |
-| Inbound Relationships     | 75    |
-| Outbound Relationships    | 79    |
+| Inter-Layer Relationships | 163   |
+| Inbound Relationships     | 79    |
+| Outbound Relationships    | 84    |
 
 **Cross-Layer References**:
 
@@ -34,6 +34,8 @@ Data entities, relationships, and data structure definitions.
 | Element                                                 | Type           | Relationships |
 | ------------------------------------------------------- | -------------- | ------------- |
 | `data-model.arrayschema.external-references-list`       | `arrayschema`  | 3             |
+| `data-model.objectschema.advocate`                      | `objectschema` | 0             |
+| `data-model.objectschema.advocate-opinion`              | `objectschema` | 0             |
 | `data-model.objectschema.app-configuration`             | `objectschema` | 0             |
 | `data-model.objectschema.approval-policy-entity`        | `objectschema` | 0             |
 | `data-model.objectschema.attribute-definition-entity`   | `objectschema` | 0             |
@@ -144,6 +146,8 @@ flowchart TB
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.rdflib-query-engine-adapter`              | `data-model.objectschema.taxonomy-entity`                                            | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.s3-sync-adapter`                          | `data-model.objectschema.change-event-entity`                                        | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.skos-interchange-adapter`                 | `data-model.objectschema.concept-scheme-entity`                                      | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-advocate-repository`               | `data-model.objectschema.advocate`                                                   | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-advocate-repository`               | `data-model.objectschema.advocate-opinion`                                           | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-approval-policy-repository`        | `data-model.objectschema.approval-policy-entity`                                     | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-batch-repository`                  | `data-model.objectschema.batch-entity`                                               | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-change-proposal-repository`        | `data-model.objectschema.proposal`                                                   | `data-model` | `accesses`  | many-to-many | medium   |
@@ -195,6 +199,8 @@ flowchart TB
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.revert-preview`                            | `data-model.objectschema.revert-preview-result`                                      | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationprocess.accesses.data-model.objectschema`   | `application.applicationprocess.notes-to-claims-pipeline`                   | `data-model.objectschema.claim-entity`                                               | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationprocess.accesses.data-model.objectschema`   | `application.applicationprocess.notes-to-claims-pipeline`                   | `data-model.objectschema.proposal-decision-entity`                                   | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.advocate-service`                           | `data-model.objectschema.advocate`                                                   | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.advocate-service`                           | `data-model.objectschema.advocate-opinion`                                           | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.bundle-export-service`                      | `data-model.objectschema.predicate-entity`                                           | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.bundle-import-service`                      | `data-model.objectschema.predicate-entity`                                           | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.change-proposal-repository`                 | `data-model.objectschema.operation-count`                                            | `data-model` | `accesses`  | many-to-many | medium   |
@@ -202,6 +208,11 @@ flowchart TB
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.proposal-service`                           | `data-model.objectschema.operation-draft`                                            | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.proposal-service`                           | `data-model.objectschema.proposal-filter`                                            | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.proposal-service`                           | `data-model.objectschema.suggested-fix`                                              | `data-model` | `accesses`  | many-to-many | medium   |
+| `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.advocate`                                          | `data-store.collection.advocate-versions`                                            | `data-store` | `maps-to`   | many-to-many | medium   |
+| `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.advocate`                                          | `data-store.collection.advocates`                                                    | `data-store` | `maps-to`   | many-to-many | medium   |
+| `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.advocate`                                          | `data-store.collection.taxonomy-advocates`                                           | `data-store` | `maps-to`   | many-to-many | medium   |
+| `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.advocate-opinion`                                  | `data-store.collection.advocate-opinions`                                            | `data-store` | `maps-to`   | many-to-many | medium   |
+| `data-model.objectschema.satisfies.motivation.requirement`          | `data-model.objectschema.advocate-opinion`                                  | `motivation.requirement.an-opinion-goes-stale-when-its-operation-changes`            | `motivation` | `satisfies` | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.app-configuration`                                 | `api.response.app-configuration-response`                                            | `api`        | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.approval-policy-entity`                            | `data-store.collection.approval-policies`                                            | `data-store` | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.attribute-definition-entity`                       | `data-store.collection.attribute-definitions`                                        | `data-store` | `maps-to`   | many-to-many | medium   |
@@ -308,6 +319,53 @@ Array schema for the external_references list on the Class entity — holds enri
 | intra-layer | `data-model.objectschema.ontology-entity`   | `composes` | outbound  |
 | intra-layer | `data-model.stringschema.iso-8601-datetime` | `composes` | outbound  |
 | intra-layer | `data-model.stringschema.uuid-string`       | `composes` | outbound  |
+
+### Advocate {#advocate}
+
+**ID**: `data-model.objectschema.advocate`
+
+**Type**: `objectschema`
+
+\{id, name (unique in the workspace), constituent, perspective (markdown), configuration_ref?, version, digest, retired_at?, created_at, updated_at\}. The digest is computed from name, constituent, perspective and configuration_ref, never stored; every edit to them bumps the version, and each version's persona is kept once (AdvocateVersion: advocate_id, version, the persona, created_at) so an opinion's persona can always be shown.
+
+#### Attributes
+
+| Name | Value  |
+| ---- | ------ |
+| type | object |
+
+#### Relationships
+
+| Type        | Related Element                                               | Predicate  | Direction |
+| ----------- | ------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationcomponent.sqlite-advocate-repository` | `accesses` | inbound   |
+| inter-layer | `application.applicationservice.advocate-service`             | `accesses` | inbound   |
+| inter-layer | `data-store.collection.advocate-versions`                     | `maps-to`  | outbound  |
+| inter-layer | `data-store.collection.advocates`                             | `maps-to`  | outbound  |
+| inter-layer | `data-store.collection.taxonomy-advocates`                    | `maps-to`  | outbound  |
+
+### Advocate Opinion {#advocate-opinion}
+
+**ID**: `data-model.objectschema.advocate-opinion`
+
+**Type**: `objectschema`
+
+\{id, proposal_id, operation_id?, seq?, advocate_id, advocate_version, advocate_digest, run_id, stance (support, oppose, concern, no_view), rationale, cited_ids\[\], suggested_change?, tool_calls\[\{name, input, summary, is_error\}\], operation_state, created_at\}. operation_id and seq both null = an opinion on the whole proposal. tool_calls are the taxonomy lookups the advocate made for the answer the opinion is part of (empty when asked without tools). operation_state is the operation's amended_at ('as-proposed' when never amended), or for the whole proposal a digest of each operation it still proposes. (advocate_id, advocate_version) names a kept persona version. Staleness is derived on read, never stored.
+
+#### Attributes
+
+| Name | Value  |
+| ---- | ------ |
+| type | object |
+
+#### Relationships
+
+| Type        | Related Element                                                           | Predicate   | Direction |
+| ----------- | ------------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `application.applicationcomponent.sqlite-advocate-repository`             | `accesses`  | inbound   |
+| inter-layer | `application.applicationservice.advocate-service`                         | `accesses`  | inbound   |
+| inter-layer | `data-store.collection.advocate-opinions`                                 | `maps-to`   | outbound  |
+| inter-layer | `motivation.requirement.an-opinion-goes-stale-when-its-operation-changes` | `satisfies` | outbound  |
 
 ### App Configuration {#app-configuration}
 
@@ -1674,4 +1732,4 @@ String schema for entity identifiers — UUID v4 format, used as primary keys ac
 
 ---
 
-Generated: 2026-12-03T19:24:27.851Z | Model Version: 0.1.0
+Generated: 2026-12-04T15:04:07.154Z | Model Version: 0.1.0

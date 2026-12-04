@@ -3193,3 +3193,183 @@ ux.dataconfig.use-propose-rule-fixes:
     created_at: 2026-12-03T21:15:15.950Z
     updated_at: 2026-12-03T21:15:15.950Z
     version: 1
+ux.dataconfig.use-advocates:
+  id: aa602108-2604-4633-8e38-0e8fcfb17e56
+  path: ux.dataconfig.use-advocates
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useAdvocates
+  description: GET /api/advocates (include_retired when asked).
+  attributes:
+    source: api
+    target: api.operation.list-advocates
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/advocates/index.ts
+        symbol: useAdvocates
+  metadata:
+    created_at: 2026-12-03T22:51:02.318Z
+    updated_at: 2026-12-03T22:51:02.318Z
+    version: 1
+ux.dataconfig.use-panel:
+  id: 1392a2d3-a169-437c-965d-2dbd4d34e106
+  path: ux.dataconfig.use-panel
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: usePanel
+  description: GET /api/taxonomies/{taxonomy_id}/advocates.
+  attributes:
+    source: api
+    target: api.operation.get-panel
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/advocates/index.ts
+        symbol: usePanel
+  metadata:
+    created_at: 2026-12-03T22:51:02.318Z
+    updated_at: 2026-12-03T22:51:02.318Z
+    version: 1
+ux.dataconfig.use-seats-by-advocate:
+  id: 11e82a1b-31dc-4b84-92f0-4f011fad8285
+  path: ux.dataconfig.use-seats-by-advocate
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useSeatsByAdvocate
+  description: GET /api/taxonomies/{taxonomy_id}/advocates for each taxonomy, combined into the taxonomies that seat each advocate.
+  attributes:
+    source: api
+    target: api.operation.get-panel
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/advocates/index.ts
+        symbol: useSeatsByAdvocate
+  metadata:
+    created_at: 2026-12-03T22:51:02.318Z
+    updated_at: 2026-12-03T22:51:02.318Z
+    version: 1
+ux.dataconfig.use-create-advocate:
+  id: e1cd90f7-f7f9-4c5e-bd3d-1f5ce5f3c9a6
+  path: ux.dataconfig.use-create-advocate
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useCreateAdvocate
+  description: POST /api/advocates.
+  attributes:
+    source: api
+    target: api.operation.create-advocate
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/advocates/index.ts
+        symbol: useCreateAdvocate
+  metadata:
+    created_at: 2026-12-03T22:51:02.318Z
+    updated_at: 2026-12-03T22:51:02.318Z
+    version: 1
+ux.dataconfig.use-update-advocate:
+  id: d0483061-0ffd-4957-8630-21f333f716cc
+  path: ux.dataconfig.use-update-advocate
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useUpdateAdvocate
+  description: PATCH /api/advocates/{advocate_id}.
+  attributes:
+    source: api
+    target: api.operation.update-advocate
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/advocates/index.ts
+        symbol: useUpdateAdvocate
+  metadata:
+    created_at: 2026-12-03T22:51:02.318Z
+    updated_at: 2026-12-03T22:51:02.318Z
+    version: 1
+ux.dataconfig.use-retire-advocate:
+  id: 747ca3cf-10bb-4fd6-b4c1-b96080652020
+  path: ux.dataconfig.use-retire-advocate
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useRetireAdvocate
+  description: DELETE /api/advocates/{advocate_id}.
+  attributes:
+    source: api
+    target: api.operation.retire-advocate
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/advocates/index.ts
+        symbol: useRetireAdvocate
+  metadata:
+    created_at: 2026-12-03T22:51:02.318Z
+    updated_at: 2026-12-03T22:51:02.318Z
+    version: 1
+ux.dataconfig.use-set-panel:
+  id: da1fa6d1-ccfc-4ed2-ab0d-c136014430fe
+  path: ux.dataconfig.use-set-panel
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useSetPanel
+  description: PUT /api/taxonomies/{taxonomy_id}/advocates.
+  attributes:
+    source: api
+    target: api.operation.set-panel
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/advocates/index.ts
+        symbol: useSetPanel
+  metadata:
+    created_at: 2026-12-03T22:51:02.318Z
+    updated_at: 2026-12-03T22:51:02.318Z
+    version: 1
+ux.dataconfig.use-proposal-opinions:
+  id: 9ae973b3-c0be-4192-8ec5-e486563f91f5
+  path: ux.dataconfig.use-proposal-opinions
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useProposalOpinions
+  description: Reads a proposal's opinions, re-reading every two seconds while a run asks.
+  attributes:
+    source: api
+    target: api.operation.list-proposal-opinions
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/advocates/index.ts
+        symbol: useProposalOpinions
+  metadata:
+    created_at: 2026-12-04T15:00:41.177Z
+    updated_at: 2026-12-04T15:00:41.177Z
+    version: 1
+ux.dataconfig.use-ask-advocates:
+  id: b6690bcf-5eb0-41c9-bd11-7b42bb0adb55
+  path: ux.dataconfig.use-ask-advocates
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useAskAdvocates
+  description: Starts an advocate_review run on a proposal.
+  attributes:
+    source: api
+    target: api.operation.ask-advocates
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/advocates/index.ts
+        symbol: useAskAdvocates
+  metadata:
+    created_at: 2026-12-04T15:00:41.177Z
+    updated_at: 2026-12-04T15:00:41.177Z
+    version: 1

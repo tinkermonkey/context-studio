@@ -773,3 +773,53 @@ motivation.requirement.bundle-import-records-its-source-revision:
     created_at: 2026-12-03T18:42:07.142Z
     updated_at: 2026-12-03T18:42:07.142Z
     version: 1
+motivation.requirement.advocates-advise-and-people-decide:
+  id: 92442117-96e3-401e-bd0a-be660e14d2fa
+  path: motivation.requirement.advocates-advise-and-people-decide
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Advocates advise and people decide
+  description: "An advocate's opinion changes nothing: it is not a decision, the approval policy does not read it (decided 2026-11-29: not in v1), and only a person accepts or rejects an operation. Agents read opinions to amend their proposals. The panel runs only when asked."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-11-29T10:54:48.783Z
+    updated_at: 2026-11-29T10:54:48.783Z
+    version: 1
+motivation.requirement.an-opinion-goes-stale-when-its-operation-changes:
+  id: 57067c83-7a9f-4a5f-99a0-e60a0bcebb90
+  path: motivation.requirement.an-opinion-goes-stale-when-its-operation-changes
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: An opinion goes stale when its operation changes
+  description: An opinion records the operation as it was when given (its amended_at; for an opinion on the whole proposal, a digest of its operations) and the advocate's version. Once the operation is amended or withdrawn, the proposal's operations change, or the advocate's persona is edited, the opinion shows as stale with the reason; it is kept, never deleted. Staleness is worked out on read, never stored.
+  attributes:
+    requirementType: functional
+    priority: high
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/advocacy/opinions.py
+        symbol: _stale_reasons
+  metadata:
+    created_at: 2026-11-29T10:54:49.655Z
+    updated_at: 2026-11-29T10:54:49.655Z
+    version: 1
+motivation.requirement.starter-advocates-ship-as-demo-data:
+  id: 6040a72c-198e-4a7c-8ef8-e01221a80ed7
+  path: motivation.requirement.starter-advocates-ship-as-demo-data
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Starter Advocates Ship as Demo Data
+  description: "#1786, #1938: the five starter advocates (Senior Ontologist, Software Architect, Product Manager, Software Engineer, Quality Assurance Engineer) and the DR spec taxonomy ship as demo datasets a person loads on request. Nothing is seeded on first start and Context Studio has no DR-specific code path. A dataset names the panel for each taxonomy it loads; the Senior Ontologist joins every one. Loading again changes nothing and never undoes a person's edits."
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-03T22:11:59.949Z
+    updated_at: 2026-12-03T22:11:59.949Z
+    version: 1

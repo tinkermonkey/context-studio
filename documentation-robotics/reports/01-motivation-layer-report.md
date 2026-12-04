@@ -16,10 +16,10 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 88    |
-| Intra-Layer Relationships | 116   |
-| Inter-Layer Relationships | 291   |
-| Inbound Relationships     | 291   |
+| Elements                  | 91    |
+| Intra-Layer Relationships | 119   |
+| Inter-Layer Relationships | 298   |
+| Inbound Relationships     | 298   |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -60,7 +60,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.outcome.client-changes-land-without-hand-edited-specs`                           | `outcome`     | 5             |
 | `motivation.outcome.curated-domain-ontology`                                                 | `outcome`     | 3             |
 | `motivation.outcome.extraction-proposals-worth-a-reviewers-time`                             | `outcome`     | 6             |
-| `motivation.principle.agents-propose-and-people-decide`                                      | `principle`   | 13            |
+| `motivation.principle.agents-propose-and-people-decide`                                      | `principle`   | 14            |
 | `motivation.principle.clients-drive-proposals`                                               | `principle`   | 2             |
 | `motivation.principle.hexagonal-domain-purity`                                               | `principle`   | 3             |
 | `motivation.principle.intent-travels-with-every-call`                                        | `principle`   | 1             |
@@ -73,10 +73,12 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.requirement.a-proposer-amends-its-open-proposal-in-place`                        | `requirement` | 2             |
 | `motivation.requirement.a-proposer-withdraws-its-open-proposal`                              | `requirement` | 2             |
 | `motivation.requirement.a-review-only-proposal-is-never-auto-applied`                        | `requirement` | 1             |
+| `motivation.requirement.advocates-advise-and-people-decide`                                  | `requirement` | 3             |
 | `motivation.requirement.agent-file-sources-limited-to-allowed-roots`                         | `requirement` | 1             |
 | `motivation.requirement.an-amended-operation-shows-what-it-replaced`                         | `requirement` | 1             |
 | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale`          | `requirement` | 1             |
 | `motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule` | `requirement` | 1             |
+| `motivation.requirement.an-opinion-goes-stale-when-its-operation-changes`                    | `requirement` | 1             |
 | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `requirement` | 1             |
 | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks`                 | `requirement` | 1             |
 | `motivation.requirement.bundle-import-records-its-source-revision`                           | `requirement` | 1             |
@@ -106,6 +108,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.requirement.reversal-restores-deleted-entities-with-their-ids`                   | `requirement` | 2             |
 | `motivation.requirement.reversed-proposal-status`                                            | `requirement` | 2             |
 | `motivation.requirement.secrets-stay-in-the-configuration-file`                              | `requirement` | 2             |
+| `motivation.requirement.starter-advocates-ship-as-demo-data`                                 | `requirement` | 1             |
 | `motivation.requirement.the-proposals-list-filters-in-the-query-and-has-a-summary-form`      | `requirement` | 0             |
 | `motivation.requirement.unlanded-lists-only-proposals-with-something-to-land`                | `requirement` | 1             |
 | `motivation.requirement.url-sources-refuse-private-network-addresses`                        | `requirement` | 2             |
@@ -182,6 +185,7 @@ flowchart TB
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.withdraw-proposal`                                                                  | `motivation.requirement.a-proposer-withdraws-its-open-proposal`                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.ratelimit.satisfies.motivation.constraint`                     | `api.ratelimit.external-reference-api-rate-limit`                                                  | `motivation.constraint.external-reference-source-rate-limits`                                | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.securityscheme.satisfies.motivation.requirement`               | `api.securityscheme.mcp-bearer-token`                                                              | `motivation.requirement.mcp-requires-a-bearer-token-on-loopback`                             | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.canon-demo-dataset-loader`                                       | `motivation.requirement.starter-advocates-ship-as-demo-data`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.owl-interchange-adapter`                                         | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.anchored-text-edits`                                              | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.anchored-text-edits`                                              | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale`          | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -196,6 +200,8 @@ flowchart TB
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.reversal-planning`                                                | `motivation.requirement.reversal-restores-deleted-entities-with-their-ids`                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.revert-preview`                                                   | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`                          | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.spec-changes-for-a-proposal`                                      | `motivation.requirement.one-unexportable-operation-never-blocks-a-dr-spec-export`            | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationprocess.satisfies.motivation.requirement`   | `application.applicationprocess.advocate-review-pipeline`                                          | `motivation.requirement.advocates-advise-and-people-decide`                                  | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.advocate-service`                                                  | `motivation.requirement.an-opinion-goes-stale-when-its-operation-changes`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.approval-policy-service`                                           | `motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule` | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.approval-policy-service`                                           | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.bundle-export-service`                                             | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -268,6 +274,7 @@ flowchart TB
 | `business.businessservice.realizes.motivation.goal`                 | `business.businessservice.source-extraction-service`                                               | `motivation.goal.trustworthy-extraction-into-datasets`                                       | `motivation` | `realizes`   | many-to-many | medium   |
 | `business.businessservice.satisfies.motivation.requirement`         | `business.businessservice.source-extraction-service`                                               | `motivation.requirement.extracted-facts-cite-their-source`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `business.businessservice.satisfies.motivation.requirement`         | `business.businessservice.source-extraction-service`                                               | `motivation.requirement.relationships-limited-to-allowed-types`                              | `motivation` | `satisfies`  | many-to-many | medium   |
+| `data-model.objectschema.satisfies.motivation.requirement`          | `data-model.objectschema.advocate-opinion`                                                         | `motivation.requirement.an-opinion-goes-stale-when-its-operation-changes`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-model.objectschema.satisfies.motivation.requirement`          | `data-model.objectschema.operation-amendment`                                                      | `motivation.requirement.an-amended-operation-shows-what-it-replaced`                         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-model.objectschema.satisfies.motivation.requirement`          | `data-model.objectschema.operation-draft`                                                          | `motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts`         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-model.objectschema.satisfies.motivation.requirement`          | `data-model.objectschema.predicate-entity`                                                         | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -301,6 +308,8 @@ flowchart TB
 | `data-store.validationrule.satisfies.motivation.requirement`        | `data-store.validationrule.uk-relationship-triple`                                                 | `motivation.requirement.relationships-limited-to-allowed-types`                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `navigation.route.satisfies.motivation.requirement`                 | `navigation.route.proposal-detail-route`                                                           | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `navigation.route.satisfies.motivation.requirement`                 | `navigation.route.proposal-detail-route`                                                           | `motivation.requirement.wide-side-by-side-diff`                                              | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                  | `product.feature.advocate-opinions-in-review`                                                      | `motivation.requirement.an-opinion-goes-stale-when-its-operation-changes`                    | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                  | `product.feature.advocates-page`                                                                   | `motivation.requirement.advocates-advise-and-people-decide`                                  | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.approval-policy`                                                                  | `motivation.requirement.a-review-only-proposal-is-never-auto-applied`                        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.approval-policy`                                                                  | `motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule` | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.approval-policy`                                                                  | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -437,6 +446,7 @@ flowchart TB
 | `ux.actioncomponent.satisfies.motivation.requirement`               | `ux.actioncomponent.wide-diff-button`                                                              | `motivation.requirement.wide-side-by-side-diff`                                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.librarycomponent.satisfies.motivation.requirement`              | `ux.librarycomponent.pane-rail`                                                                    | `motivation.requirement.focus-by-folding-panes-to-rails`                                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.librarycomponent.satisfies.motivation.requirement`              | `ux.librarycomponent.side-by-side-diff`                                                            | `motivation.requirement.wide-side-by-side-diff`                                              | `motivation` | `satisfies`  | many-to-many | medium   |
+| `ux.view.satisfies.motivation.requirement`                          | `ux.view.advocates-view`                                                                           | `motivation.requirement.advocates-advise-and-people-decide`                                  | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`                          | `ux.view.proposal-detail-view`                                                                     | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks`                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`                          | `ux.view.proposal-detail-view`                                                                     | `motivation.requirement.focus-by-folding-panes-to-rails`                                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`                          | `ux.view.proposal-detail-view`                                                                     | `motivation.requirement.reason-codes-for-every-reject`                                       | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -1172,6 +1182,7 @@ Every agent, chat or pipeline write lands as a proposal with source, rationale, 
 | intra-layer | `motivation.requirement.a-proposer-amends-its-open-proposal-in-place`                        | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.a-proposer-withdraws-its-open-proposal`                              | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.a-review-only-proposal-is-never-auto-applied`                        | `realizes`        | inbound   |
+| intra-layer | `motivation.requirement.advocates-advise-and-people-decide`                                  | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule` | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.every-applied-proposal-is-revertible`                                | `realizes`        | inbound   |
@@ -1461,6 +1472,32 @@ Client specs ship from their own repos, gated by their own evals; CS keeps claim
 | inter-layer | `product.feature.approval-policy`                       | `satisfies` | inbound   |
 | intra-layer | `motivation.principle.agents-propose-and-people-decide` | `realizes`  | outbound  |
 
+### Advocates advise and people decide {#advocates-advise-and-people-decide}
+
+**ID**: `motivation.requirement.advocates-advise-and-people-decide`
+
+**Type**: `requirement`
+
+An advocate's opinion changes nothing: it is not a decision, the approval policy does not read it (decided 2026-11-29: not in v1), and only a person accepts or rejects an operation. Agents read opinions to amend their proposals. The panel runs only when asked.
+
+#### Attributes
+
+| Name            | Value      |
+| --------------- | ---------- |
+| priority        | high       |
+| requirementType | functional |
+
+#### Relationships
+
+| Type        | Related Element                                                           | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `application.applicationprocess.advocate-review-pipeline`                 | `satisfies`  | inbound   |
+| inter-layer | `product.feature.advocates-page`                                          | `satisfies`  | inbound   |
+| inter-layer | `ux.view.advocates-view`                                                  | `satisfies`  | inbound   |
+| intra-layer | `motivation.requirement.an-opinion-goes-stale-when-its-operation-changes` | `aggregates` | outbound  |
+| intra-layer | `motivation.principle.agents-propose-and-people-decide`                   | `realizes`   | outbound  |
+| intra-layer | `motivation.requirement.starter-advocates-ship-as-demo-data`              | `aggregates` | inbound   |
+
 ### Agent File Sources Limited to Allowed Roots {#agent-file-sources-limited-to-allowed-roots}
 
 **ID**: `motivation.requirement.agent-file-sources-limited-to-allowed-roots`
@@ -1553,6 +1590,30 @@ An agent may add a local file as a source only from under the configured absolut
 | inter-layer | `application.applicationservice.approval-policy-service` | `satisfies` | inbound   |
 | inter-layer | `product.feature.approval-policy`                        | `satisfies` | inbound   |
 | intra-layer | `motivation.principle.agents-propose-and-people-decide`  | `realizes`  | outbound  |
+
+### An opinion goes stale when its operation changes {#an-opinion-goes-stale-when-its-operation-changes}
+
+**ID**: `motivation.requirement.an-opinion-goes-stale-when-its-operation-changes`
+
+**Type**: `requirement`
+
+An opinion records the operation as it was when given (its amended_at; for an opinion on the whole proposal, a digest of its operations) and the advocate's version. Once the operation is amended or withdrawn, the proposal's operations change, or the advocate's persona is edited, the opinion shows as stale with the reason; it is kept, never deleted. Staleness is worked out on read, never stored.
+
+#### Attributes
+
+| Name            | Value      |
+| --------------- | ---------- |
+| priority        | high       |
+| requirementType | functional |
+
+#### Relationships
+
+| Type        | Related Element                                             | Predicate    | Direction |
+| ----------- | ----------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `application.applicationservice.advocate-service`           | `satisfies`  | inbound   |
+| inter-layer | `data-model.objectschema.advocate-opinion`                  | `satisfies`  | inbound   |
+| inter-layer | `product.feature.advocate-opinions-in-review`               | `satisfies`  | inbound   |
+| intra-layer | `motivation.requirement.advocates-advise-and-people-decide` | `aggregates` | inbound   |
 
 ### Breaking Changes Never Auto-Apply {#breaking-changes-never-auto-apply}
 
@@ -2365,6 +2426,28 @@ API keys and tokens live only in the untracked config.json; keys read from the e
 | intra-layer | `motivation.constraint.configuration-only-through-the-config-file` | `constrains` | inbound   |
 | intra-layer | `motivation.goal.safe-local-first-workspace`                       | `realizes`   | outbound  |
 
+### Starter Advocates Ship as Demo Data {#starter-advocates-ship-as-demo-data}
+
+**ID**: `motivation.requirement.starter-advocates-ship-as-demo-data`
+
+**Type**: `requirement`
+
+#1786, #1938: the five starter advocates (Senior Ontologist, Software Architect, Product Manager, Software Engineer, Quality Assurance Engineer) and the DR spec taxonomy ship as demo datasets a person loads on request. Nothing is seeded on first start and Context Studio has no DR-specific code path. A dataset names the panel for each taxonomy it loads; the Senior Ontologist joins every one. Loading again changes nothing and never undoes a person's edits.
+
+#### Attributes
+
+| Name            | Value      |
+| --------------- | ---------- |
+| priority        | medium     |
+| requirementType | functional |
+
+#### Relationships
+
+| Type        | Related Element                                              | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------ | ------------ | --------- |
+| inter-layer | `application.applicationcomponent.canon-demo-dataset-loader` | `satisfies`  | inbound   |
+| intra-layer | `motivation.requirement.advocates-advise-and-people-decide`  | `aggregates` | outbound  |
+
 ### The proposals list filters in the query and has a summary form {#the-proposals-list-filters-in-the-query-and-has-a-summary-form}
 
 **ID**: `motivation.requirement.the-proposals-list-filters-in-the-query-and-has-a-summary-form`
@@ -2698,4 +2781,4 @@ Mechanical changes clear in bulk by threshold, so the reviewer's time goes to th
 
 ---
 
-Generated: 2026-12-03T21:11:12.527Z | Model Version: 0.1.0
+Generated: 2026-12-04T15:04:07.154Z | Model Version: 0.1.0

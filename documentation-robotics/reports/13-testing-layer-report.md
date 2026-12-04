@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 88    |
+| Elements                  | 89    |
 | Intra-Layer Relationships | 61    |
-| Inter-Layer Relationships | 177   |
+| Inter-Layer Relationships | 193   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 177   |
+| Outbound Relationships    | 193   |
 
 **Cross-Layer References**:
 
@@ -91,6 +91,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcoveragetarget.adapter-integration-tests`                                             | `testcoveragetarget`  | 1             |
 | `testing.testcoveragetarget.adapter-unit-tests`                                                    | `testcoveragetarget`  | 1             |
 | `testing.testcoveragetarget.admin-health`                                                          | `testcoveragetarget`  | 1             |
+| `testing.testcoveragetarget.advocates`                                                             | `testcoveragetarget`  | 0             |
 | `testing.testcoveragetarget.anchored-text-edits`                                                   | `testcoveragetarget`  | 0             |
 | `testing.testcoveragetarget.chat-and-mcp-integration-tests`                                        | `testcoveragetarget`  | 1             |
 | `testing.testcoveragetarget.domain-unit-tests`                                                     | `testcoveragetarget`  | 2             |
@@ -252,6 +253,22 @@ flowchart TB
 | `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.adapter-integration-tests`                                             | `application.applicationcomponent.sqlite-pipeline-repository`                | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.adapter-unit-tests`                                                    | `application.applicationcomponent.spa-cy-nlp-processor`                      | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.admin-health`                                                          | `ux.view.settings-view`                                                      | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.advocates`                                                             | `api.operation.ask-advocates`                                                | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.advocates`                                                             | `api.operation.create-advocate`                                              | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.advocates`                                                             | `api.operation.get-advocate`                                                 | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.advocates`                                                             | `api.operation.get-panel`                                                    | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.advocates`                                                             | `api.operation.list-advocates`                                               | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.advocates`                                                             | `api.operation.list-proposal-opinions`                                       | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.advocates`                                                             | `api.operation.retire-advocate`                                              | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.advocates`                                                             | `api.operation.set-panel`                                                    | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.advocates`                                                             | `api.operation.update-advocate`                                              | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.advocates`                                                             | `application.applicationcomponent.advocate-chat-tools`                       | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.advocates`                                                             | `ux.subview.advocate-panel`                                                  | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.advocates`                                                             | `ux.subview.opinion-chips`                                                   | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.advocates`                                                             | `ux.subview.opinion-list`                                                    | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.advocates`                                                             | `ux.subview.review-inspector`                                                | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.advocates`                                                             | `ux.subview.taxonomy-panel-editor`                                           | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.advocates`                                                             | `ux.view.advocates-view`                                                     | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.anchored-text-edits`                                                   | `api.operation.amend-proposal`                                               | `api`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.anchored-text-edits`                                                   | `api.operation.apply-proposal`                                               | `api`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.anchored-text-edits`                                                   | `api.operation.create-proposal`                                              | `api`         | `covers`     | many-to-many | medium   |
@@ -1667,6 +1684,41 @@ Coverage target for health checks, background task management, and configuration
 | inter-layer | `ux.view.settings-view`                                                | `covers`   | outbound  |
 | intra-layer | `testing.testcoveragemodel.context-studio-backend-test-coverage-model` | `composes` | inbound   |
 
+### Advocates {#advocates}
+
+**ID**: `testing.testcoveragetarget.advocates`
+
+**Type**: `testcoveragetarget`
+
+Domain unit tests with fake ports (staleness, digest, panel), the pipeline over a recorded LLM cassette, repository and route tests, MCP tool tests, UI component tests for the Advocates page and a taxonomy's panel (AdvocatesPage, TaxonomyPanelEditor) and for the review surface.
+
+#### Attributes
+
+| Name       | Value                 |
+| ---------- | --------------------- |
+| targetType | application-component |
+
+#### Relationships
+
+| Type        | Related Element                                        | Predicate | Direction |
+| ----------- | ------------------------------------------------------ | --------- | --------- |
+| inter-layer | `api.operation.ask-advocates`                          | `covers`  | outbound  |
+| inter-layer | `api.operation.create-advocate`                        | `covers`  | outbound  |
+| inter-layer | `api.operation.get-advocate`                           | `covers`  | outbound  |
+| inter-layer | `api.operation.get-panel`                              | `covers`  | outbound  |
+| inter-layer | `api.operation.list-advocates`                         | `covers`  | outbound  |
+| inter-layer | `api.operation.list-proposal-opinions`                 | `covers`  | outbound  |
+| inter-layer | `api.operation.retire-advocate`                        | `covers`  | outbound  |
+| inter-layer | `api.operation.set-panel`                              | `covers`  | outbound  |
+| inter-layer | `api.operation.update-advocate`                        | `covers`  | outbound  |
+| inter-layer | `application.applicationcomponent.advocate-chat-tools` | `covers`  | outbound  |
+| inter-layer | `ux.subview.advocate-panel`                            | `covers`  | outbound  |
+| inter-layer | `ux.subview.opinion-chips`                             | `covers`  | outbound  |
+| inter-layer | `ux.subview.opinion-list`                              | `covers`  | outbound  |
+| inter-layer | `ux.subview.review-inspector`                          | `covers`  | outbound  |
+| inter-layer | `ux.subview.taxonomy-panel-editor`                     | `covers`  | outbound  |
+| inter-layer | `ux.view.advocates-view`                               | `covers`  | outbound  |
+
 ### Anchored text edits {#anchored-text-edits}
 
 **ID**: `testing.testcoveragetarget.anchored-text-edits`
@@ -2389,4 +2441,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-04T14:35:43.803Z | Model Version: 0.1.0
+Generated: 2026-12-04T15:04:07.154Z | Model Version: 0.1.0

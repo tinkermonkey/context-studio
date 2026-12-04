@@ -1231,3 +1231,41 @@ data-model.objectschema.mapping-rules-at-risk:
     created_at: 2026-12-03T19:01:39.946Z
     updated_at: 2026-12-03T19:01:39.946Z
     version: 1
+data-model.objectschema.advocate:
+  id: 9a23a2eb-5234-4bc7-9684-b71b565e5628
+  path: data-model.objectschema.advocate
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Advocate
+  description: "{id, name (unique in the workspace), constituent, perspective (markdown), configuration_ref?, version, digest, retired_at?, created_at, updated_at}. The digest is computed from name, constituent, perspective and configuration_ref, never stored; every edit to them bumps the version, and each version's persona is kept once (AdvocateVersion: advocate_id, version, the persona, created_at) so an opinion's persona can always be shown."
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/advocacy/entities.py
+        symbol: Advocate
+  metadata:
+    created_at: 2026-11-29T10:54:20.431Z
+    updated_at: 2026-11-29T10:54:20.431Z
+    version: 1
+data-model.objectschema.advocate-opinion:
+  id: e7db2c1b-5015-4988-9c3b-ff4b4d1c78dc
+  path: data-model.objectschema.advocate-opinion
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Advocate Opinion
+  description: "{id, proposal_id, operation_id?, seq?, advocate_id, advocate_version, advocate_digest, run_id, stance (support, oppose, concern, no_view), rationale, cited_ids[], suggested_change?, tool_calls[{name, input, summary, is_error}], operation_state, created_at}. operation_id and seq both null = an opinion on the whole proposal. tool_calls are the taxonomy lookups the advocate made for the answer the opinion is part of (empty when asked without tools). operation_state is the operation's amended_at ('as-proposed' when never amended), or for the whole proposal a digest of each operation it still proposes. (advocate_id, advocate_version) names a kept persona version. Staleness is derived on read, never stored."
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/advocacy/opinions.py
+        symbol: AdvocateOpinion
+  metadata:
+    created_at: 2026-11-29T10:54:21.165Z
+    updated_at: 2026-11-29T10:54:21.165Z
+    version: 1
