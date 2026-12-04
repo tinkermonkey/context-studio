@@ -687,6 +687,15 @@ class TestARunRecordsItsOrigin:
         ) == ("individual_extraction", "find_then_type", "find-then-type", 1)
         assert len(origin.digest) == 12
 
+    def test_the_origin_names_the_model_the_run_executes_with(self, resolver):
+        selection = resolver.resolve(EXTRACTION, "find_then_type")
+
+        configured = selection.origin(selection.run_input({}))
+        own_model = selection.origin(selection.run_input({"model": "opus"}))
+
+        assert configured.model == selection.parameters["model"]
+        assert own_model.model == "opus"
+
     def test_the_same_selection_and_parameters_give_the_same_origin(self, resolver):
         one = resolver.resolve(EXTRACTION, "find_then_type")
         two = resolver.resolve(EXTRACTION, "find_then_type")

@@ -289,6 +289,30 @@ class TestMatching:
         )
         assert chosen == [plain.id]
 
+    def test_a_class_distinguished_from_a_new_class_qualifies_only_if_its_create_does(self):
+        # Only what is under p1 counts as inside here, so $a (under p2) waits
+        policy = ApprovalPolicy("tax", (AutoApplyRule(op=T.CREATE, kind=K.CLASS),))
+        waits = op(1, T.CREATE, K.CLASS, S.ADDITIVE, ref="a", title="A", parent_class_id="p2")
+        names_it = op(
+            2,
+            T.CREATE,
+            K.CLASS,
+            S.ADDITIVE,
+            ref="b",
+            title="B",
+            parent_class_id="p1",
+            distinguish_from=[{"class_id": "$a", "when": "use A when ..."}],
+        )
+        chosen = auto_apply_ids(
+            policy,
+            [waits, names_it],
+            lambda o: [],
+            lambda o: o.fields.get("parent_class_id") == "p1",
+            id_fields=ID_NAMES,
+            source=MCP,
+        )
+        assert chosen == []
+
     def test_text_that_starts_with_a_dollar_is_not_a_ref(self):
         policy = ApprovalPolicy("tax", (AutoApplyRule(scope=S.EDITORIAL),))
         priced = op(1, T.UPDATE, K.INDIVIDUAL, S.EDITORIAL, "i1", title="$5 attic")

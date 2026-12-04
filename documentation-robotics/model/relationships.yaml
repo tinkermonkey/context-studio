@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-04T15:17:57.426Z
+# Last updated: 2026-12-04T19:19:53.617Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -3023,12 +3023,6 @@
   layer: navigation
   targetLayer: ux
   category: structural
-- source: navigation.route.extraction-review-route
-  target: ux.view.extraction-review-view
-  predicate: maps-to
-  layer: navigation
-  targetLayer: ux
-  category: structural
 - source: navigation.route.pipeline-runs-route
   target: ux.view.pipeline-runs-view
   predicate: maps-to
@@ -3250,16 +3244,6 @@
   category: structural
 - source: ux.view.dashboard-view
   target: ux.subview.hierarchy-tree
-  predicate: composes
-  layer: ux
-  category: structural
-- source: ux.view.extraction-review-view
-  target: ux.subview.individual-candidate-review
-  predicate: composes
-  layer: ux
-  category: structural
-- source: ux.view.extraction-review-view
-  target: ux.subview.schema-candidate-review
   predicate: composes
   layer: ux
   category: structural
@@ -3538,12 +3522,6 @@
   layer: api
   targetLayer: application
   category: structural
-- source: api.operation.list-extraction-examples
-  target: application.applicationservice.pipeline-registry
-  predicate: references
-  layer: api
-  targetLayer: application
-  category: structural
 - source: api.operation.get-pipeline-executions
   target: application.applicationservice.pipeline-selection-service
   predicate: references
@@ -3552,12 +3530,6 @@
   category: structural
 - source: api.operation.apply-pipeline-run
   target: application.applicationservice.proposal-service
-  predicate: references
-  layer: api
-  targetLayer: application
-  category: structural
-- source: api.operation.preview-recognition
-  target: application.applicationservice.schema-recognition-preview-service
   predicate: references
   layer: api
   targetLayer: application
@@ -5345,12 +5317,6 @@
   targetLayer: ux
   category: structural
 - source: testing.testcoveragetarget.playwright-e2e-tests
-  target: ux.view.extraction-review-view
-  predicate: covers
-  layer: testing
-  targetLayer: ux
-  category: structural
-- source: testing.testcoveragetarget.playwright-e2e-tests
   target: ux.view.classes-view
   predicate: covers
   layer: testing
@@ -5768,16 +5734,6 @@
   predicate: composes
   layer: api
   category: structural
-- source: api.operation.list-extraction-examples
-  target: api.responses.list-extraction-examples-responses
-  predicate: composes
-  layer: api
-  category: structural
-- source: api.responses.list-extraction-examples-responses
-  target: api.response.extraction-example-response
-  predicate: composes
-  layer: api
-  category: structural
 - source: api.operation.apply-pipeline-run
   target: api.responses.apply-pipeline-run-responses
   predicate: composes
@@ -5793,18 +5749,8 @@
   predicate: composes
   layer: api
   category: structural
-- source: api.operation.preview-recognition
-  target: api.responses.preview-recognition-responses
-  predicate: composes
-  layer: api
-  category: structural
 - source: api.responses.preview-recognition-responses
   target: api.response.recognition-preview-response
-  predicate: composes
-  layer: api
-  category: structural
-- source: api.operation.preview-recognition
-  target: api.requestbody.recognition-preview-request
   predicate: composes
   layer: api
   category: structural
@@ -6927,12 +6873,6 @@
   layer: ux
   targetLayer: api
   category: structural
-- source: ux.dataconfig.use-apply-reviewed-run
-  target: api.response.apply-run-response
-  predicate: maps-to
-  layer: ux
-  targetLayer: api
-  category: structural
 - source: ux.dataconfig.use-apply-run
   target: api.requestbody.apply-run-request
   predicate: maps-to
@@ -7347,18 +7287,6 @@
   layer: ux
   targetLayer: api
   category: structural
-- source: ux.dataconfig.use-extraction-examples
-  target: api.response.extraction-example-response
-  predicate: maps-to
-  layer: ux
-  targetLayer: api
-  category: structural
-- source: ux.dataconfig.use-extraction-review-runs
-  target: api.response.pipeline-run-response
-  predicate: maps-to
-  layer: ux
-  targetLayer: api
-  category: structural
 - source: ux.dataconfig.use-extraction-run
   target: api.response.pipeline-run-response
   predicate: maps-to
@@ -7403,12 +7331,6 @@
   category: structural
 - source: ux.dataconfig.use-individual
   target: api.response.individual-response
-  predicate: maps-to
-  layer: ux
-  targetLayer: api
-  category: structural
-- source: ux.dataconfig.use-individual-extraction-candidates
-  target: api.response.candidate-item
   predicate: maps-to
   layer: ux
   targetLayer: api
@@ -7581,12 +7503,6 @@
   layer: ux
   targetLayer: api
   category: structural
-- source: ux.dataconfig.use-recognition-preview
-  target: api.response.recognition-preview-response
-  predicate: maps-to
-  layer: ux
-  targetLayer: api
-  category: structural
 - source: ux.dataconfig.use-reference-status
   target: api.response.reference-status-response-schema
   predicate: maps-to
@@ -7691,12 +7607,6 @@
   category: structural
 - source: ux.dataconfig.use-run-wizard
   target: api.response.pipeline-run-response
-  predicate: maps-to
-  layer: ux
-  targetLayer: api
-  category: structural
-- source: ux.dataconfig.use-schema-extraction-candidates
-  target: api.response.candidate-item
   predicate: maps-to
   layer: ux
   targetLayer: api
@@ -8380,56 +8290,6 @@
   predicate: binds-to
   layer: ux
   category: structural
-- source: ux.view.extraction-review-view
-  target: ux.dataconfig.use-datasets
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.view.extraction-review-view
-  target: ux.dataconfig.use-extraction-examples
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.view.extraction-review-view
-  target: ux.dataconfig.use-extraction-review-runs
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.view.extraction-review-view
-  target: ux.dataconfig.use-individual-extraction-candidates
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.view.extraction-review-view
-  target: ux.dataconfig.use-pipeline-configurations
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.view.extraction-review-view
-  target: ux.dataconfig.use-pipeline-implementations
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.view.extraction-review-view
-  target: ux.dataconfig.use-pipeline-run
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.view.extraction-review-view
-  target: ux.dataconfig.use-pipeline-runs
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.view.extraction-review-view
-  target: ux.dataconfig.use-schema-extraction-candidates
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.view.extraction-review-view
-  target: ux.dataconfig.use-taxonomies
-  predicate: binds-to
-  layer: ux
-  category: structural
 - source: ux.view.pipeline-runs-view
   target: ux.dataconfig.use-pipeline-implementations
   predicate: binds-to
@@ -9057,151 +8917,6 @@
   category: structural
 - source: ux.subview.hierarchy-tree
   target: ux.dataconfig.use-scheme-counts-for-taxonomies
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.individual-candidate-review
-  target: ux.dataconfig.use-apply-reviewed-run
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.individual-candidate-review
-  target: ux.dataconfig.use-class
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.individual-candidate-review
-  target: ux.dataconfig.use-datasets
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.individual-candidate-review
-  target: ux.dataconfig.use-extraction-examples
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.individual-candidate-review
-  target: ux.dataconfig.use-extraction-review-runs
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.individual-candidate-review
-  target: ux.dataconfig.use-individual-extraction-candidates
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.individual-candidate-review
-  target: ux.dataconfig.use-pipeline-configurations
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.individual-candidate-review
-  target: ux.dataconfig.use-pipeline-implementations
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.individual-candidate-review
-  target: ux.dataconfig.use-pipeline-run
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.individual-candidate-review
-  target: ux.dataconfig.use-pipeline-runs
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.individual-candidate-review
-  target: ux.dataconfig.use-recognition-preview
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.individual-candidate-review
-  target: ux.dataconfig.use-revert-run
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.individual-candidate-review
-  target: ux.dataconfig.use-schema-extraction-candidates
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.individual-candidate-review
-  target: ux.dataconfig.use-taxonomies
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.schema-candidate-review
-  target: ux.dataconfig.use-apply-reviewed-run
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.schema-candidate-review
-  target: ux.dataconfig.use-class
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.schema-candidate-review
-  target: ux.dataconfig.use-datasets
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.schema-candidate-review
-  target: ux.dataconfig.use-extraction-examples
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.schema-candidate-review
-  target: ux.dataconfig.use-extraction-review-runs
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.schema-candidate-review
-  target: ux.dataconfig.use-individual-extraction-candidates
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.schema-candidate-review
-  target: ux.dataconfig.use-pipeline-configurations
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.schema-candidate-review
-  target: ux.dataconfig.use-pipeline-implementations
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.schema-candidate-review
-  target: ux.dataconfig.use-pipeline-run
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.schema-candidate-review
-  target: ux.dataconfig.use-pipeline-runs
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.schema-candidate-review
-  target: ux.dataconfig.use-recognition-preview
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.schema-candidate-review
-  target: ux.dataconfig.use-revert-run
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.schema-candidate-review
-  target: ux.dataconfig.use-schema-extraction-candidates
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.schema-candidate-review
-  target: ux.dataconfig.use-schemes
-  predicate: binds-to
-  layer: ux
-  category: structural
-- source: ux.subview.schema-candidate-review
-  target: ux.dataconfig.use-taxonomies
   predicate: binds-to
   layer: ux
   category: structural
@@ -11636,16 +11351,6 @@
   predicate: realizes
   layer: product
   category: structural
-- source: product.feature.extraction-review-bench
-  target: product.softwarecapability.source-extraction
-  predicate: realizes
-  layer: product
-  category: structural
-- source: product.feature.extraction-review-bench
-  target: product.softwarecapability.pipeline-configuration-and-selection
-  predicate: realizes
-  layer: product
-  category: structural
 - source: product.feature.approval-policy
   target: product.softwarecapability.proposal-review-and-apply
   predicate: realizes
@@ -11762,11 +11467,6 @@
   layer: product
   category: structural
 - source: product.feature.sources-page-and-extract-flow
-  target: product.persona.ontology-curator
-  predicate: serves
-  layer: product
-  category: structural
-- source: product.feature.extraction-review-bench
   target: product.persona.ontology-curator
   predicate: serves
   layer: product
@@ -12303,12 +12003,6 @@
   category: structural
 - source: ux.view.extract-source-view
   target: product.feature.sources-page-and-extract-flow
-  predicate: realizes
-  layer: ux
-  targetLayer: product
-  category: structural
-- source: ux.view.extraction-review-view
-  target: product.feature.extraction-review-bench
   predicate: realizes
   layer: ux
   targetLayer: product
@@ -12873,12 +12567,6 @@
   category: structural
 - source: application.applicationservice.versioning-service
   target: product.softwarecapability.workspace-sync
-  predicate: realizes
-  layer: application
-  targetLayer: product
-  category: structural
-- source: application.applicationservice.schema-recognition-preview-service
-  target: product.feature.extraction-review-bench
   predicate: realizes
   layer: application
   targetLayer: product
@@ -13807,11 +13495,6 @@
   predicate: depends-on
   layer: application
   category: structural
-- source: application.applicationservice.schema-recognition-preview-service
-  target: application.applicationservice.ontology-repository
-  predicate: depends-on
-  layer: application
-  category: structural
 - source: application.applicationservice.approval-policy-service
   target: application.applicationservice.ontology-repository
   predicate: depends-on
@@ -13852,22 +13535,12 @@
   predicate: depends-on
   layer: application
   category: structural
-- source: application.applicationservice.schema-recognition-preview-service
-  target: application.applicationservice.embedding-service
-  predicate: depends-on
-  layer: application
-  category: structural
 - source: application.applicationservice.extraction-service
   target: application.applicationservice.schema-vector-index
   predicate: depends-on
   layer: application
   category: structural
 - source: application.applicationservice.ontology-service
-  target: application.applicationservice.schema-vector-index
-  predicate: depends-on
-  layer: application
-  category: structural
-- source: application.applicationservice.schema-recognition-preview-service
   target: application.applicationservice.schema-vector-index
   predicate: depends-on
   layer: application
@@ -18525,11 +18198,6 @@
   predicate: scheduled-for
   layer: product
   category: structural
-- source: product.feature.extraction-review-bench
-  target: product.milestone.extraction-review-and-tuning
-  predicate: scheduled-for
-  layer: product
-  category: structural
 - source: product.feature.chat-panel
   target: product.milestone.chat-with-schema-and-data
   predicate: scheduled-for
@@ -20620,5 +20288,83 @@
   target: motivation.requirement.an-advocate-can-state-its-bar-for-oppose
   predicate: satisfies
   layer: product
+  targetLayer: motivation
+  category: structural
+- source: ux.subview.export-gold-button
+  target: ux.dataconfig.use-export-gold
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: ux.view.taxonomy-detail-view
+  target: ux.subview.export-gold-button
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.dataconfig.use-export-gold
+  target: api.response.gold-decision-response
+  predicate: maps-to
+  layer: ux
+  targetLayer: api
+  category: structural
+- source: motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+  target: motivation.principle.agents-propose-and-people-decide
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: motivation.requirement.a-required-attribute-on-a-new-class-is-additive
+  target: motivation.principle.agents-propose-and-people-decide
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: application.applicationservice.proposal-service
+  target: motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationservice.proposal-service
+  target: motivation.requirement.a-required-attribute-on-a-new-class-is-additive
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: api.operation.create-proposal
+  target: motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+  predicate: satisfies
+  layer: api
+  targetLayer: motivation
+  category: structural
+- source: product.milestone.agents-work-smoothly-in-context-studio
+  target: product.milestone.agents-propose-spec-changes-without-workarounds
+  predicate: precedes
+  layer: product
+  category: structural
+- source: product.milestone.agents-propose-spec-changes-without-workarounds
+  target: motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.milestone.agents-propose-spec-changes-without-workarounds
+  target: motivation.requirement.a-required-attribute-on-a-new-class-is-additive
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: application.applicationcomponent.dr-spec-changes-exporter
+  target: motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: motivation.requirement.a-proposal-operation-never-drops-a-key-silently
+  target: motivation.principle.agents-propose-and-people-decide
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: application.applicationcomponent.proposal-chat-tools
+  target: motivation.requirement.a-proposal-operation-never-drops-a-key-silently
+  predicate: satisfies
+  layer: application
   targetLayer: motivation
   category: structural

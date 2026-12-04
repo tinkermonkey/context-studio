@@ -14,8 +14,8 @@ import { Route } from "../welcome";
 
 describe("welcome page", () => {
   it("wraps the workspace picker in the welcome-page scope that draws the logo in its header", () => {
-    const WelcomePage = (Route as unknown as { options: { component: () => React.ReactElement } }).options
-      .component;
+    const WelcomePage = (Route as unknown as { options: { component: () => React.ReactElement } })
+      .options.component;
     const { getByTestId } = render(<WelcomePage />);
     const page = getByTestId("welcome-page");
     expect(page).toHaveClass("welcome-page");

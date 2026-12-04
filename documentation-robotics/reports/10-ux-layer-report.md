@@ -16,11 +16,11 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 293   |
-| Intra-Layer Relationships | 538   |
-| Inter-Layer Relationships | 431   |
-| Inbound Relationships     | 104   |
-| Outbound Relationships    | 327   |
+| Elements                  | 286   |
+| Intra-Layer Relationships | 499   |
+| Inter-Layer Relationships | 423   |
+| Inbound Relationships     | 102   |
+| Outbound Relationships    | 321   |
 
 **Cross-Layer References**:
 
@@ -31,301 +31,294 @@ User interface components, screens, and user experience elements.
 
 *This layer has >30 elements. Summary table shown instead of diagram.*
 
-| Element                                              | Type                | Relationships |
-| ---------------------------------------------------- | ------------------- | ------------- |
-| `ux.actioncomponent.bulk-select`                     | `actioncomponent`   | 3             |
-| `ux.actioncomponent.not-an-element-button`           | `actioncomponent`   | 1             |
-| `ux.actioncomponent.proposal-short-id`               | `actioncomponent`   | 1             |
-| `ux.actioncomponent.reject-reason-picker`            | `actioncomponent`   | 2             |
-| `ux.actioncomponent.reverse-relationship-button`     | `actioncomponent`   | 1             |
-| `ux.actioncomponent.revert-control`                  | `actioncomponent`   | 4             |
-| `ux.actioncomponent.wide-diff-button`                | `actioncomponent`   | 3             |
-| `ux.componentinstance.list-rail`                     | `componentinstance` | 3             |
-| `ux.componentinstance.source-rail`                   | `componentinstance` | 3             |
-| `ux.componentinstance.wide-field-diff`               | `componentinstance` | 2             |
-| `ux.dataconfig.pane-rail-preference`                 | `dataconfig`        | 3             |
-| `ux.dataconfig.use-accept-rest`                      | `dataconfig`        | 1             |
-| `ux.dataconfig.use-add-class-to-individual`          | `dataconfig`        | 1             |
-| `ux.dataconfig.use-add-proposal-individual`          | `dataconfig`        | 1             |
-| `ux.dataconfig.use-add-source`                       | `dataconfig`        | 1             |
-| `ux.dataconfig.use-advocates`                        | `dataconfig`        | 2             |
-| `ux.dataconfig.use-all-change-proposals`             | `dataconfig`        | 1             |
-| `ux.dataconfig.use-amend-change-proposal`            | `dataconfig`        | 3             |
-| `ux.dataconfig.use-apply-change-proposal`            | `dataconfig`        | 2             |
-| `ux.dataconfig.use-apply-reviewed-run`               | `dataconfig`        | 2             |
-| `ux.dataconfig.use-apply-run`                        | `dataconfig`        | 6             |
-| `ux.dataconfig.use-ask-advocates`                    | `dataconfig`        | 1             |
-| `ux.dataconfig.use-attribute-definitions-by-ids`     | `dataconfig`        | 5             |
-| `ux.dataconfig.use-build-graph`                      | `dataconfig`        | 1             |
-| `ux.dataconfig.use-cancel-extraction-run`            | `dataconfig`        | 1             |
-| `ux.dataconfig.use-change-proposal`                  | `dataconfig`        | 7             |
-| `ux.dataconfig.use-change-proposals`                 | `dataconfig`        | 8             |
-| `ux.dataconfig.use-changes`                          | `dataconfig`        | 2             |
-| `ux.dataconfig.use-chat-session`                     | `dataconfig`        | 1             |
-| `ux.dataconfig.use-chat-status`                      | `dataconfig`        | 2             |
-| `ux.dataconfig.use-claim`                            | `dataconfig`        | 1             |
-| `ux.dataconfig.use-claim-categories`                 | `dataconfig`        | 2             |
-| `ux.dataconfig.use-claims`                           | `dataconfig`        | 1             |
-| `ux.dataconfig.use-class`                            | `dataconfig`        | 6             |
-| `ux.dataconfig.use-class-attribute-definitions`      | `dataconfig`        | 1             |
-| `ux.dataconfig.use-class-counts`                     | `dataconfig`        | 3             |
-| `ux.dataconfig.use-class-counts-by-scheme`           | `dataconfig`        | 2             |
-| `ux.dataconfig.use-class-search`                     | `dataconfig`        | 7             |
-| `ux.dataconfig.use-classes`                          | `dataconfig`        | 8             |
-| `ux.dataconfig.use-classes-by-ids`                   | `dataconfig`        | 16            |
-| `ux.dataconfig.use-clear-claim-verdict`              | `dataconfig`        | 1             |
-| `ux.dataconfig.use-config`                           | `dataconfig`        | 4             |
-| `ux.dataconfig.use-create-advocate`                  | `dataconfig`        | 1             |
-| `ux.dataconfig.use-create-change-proposal`           | `dataconfig`        | 2             |
-| `ux.dataconfig.use-create-class`                     | `dataconfig`        | 2             |
-| `ux.dataconfig.use-create-configuration`             | `dataconfig`        | 1             |
-| `ux.dataconfig.use-create-dataset`                   | `dataconfig`        | 1             |
-| `ux.dataconfig.use-create-grounding-workflow`        | `dataconfig`        | 1             |
-| `ux.dataconfig.use-create-individual`                | `dataconfig`        | 2             |
-| `ux.dataconfig.use-create-property`                  | `dataconfig`        | 2             |
-| `ux.dataconfig.use-create-relationship`              | `dataconfig`        | 2             |
-| `ux.dataconfig.use-create-scheme`                    | `dataconfig`        | 2             |
-| `ux.dataconfig.use-create-taxonomy`                  | `dataconfig`        | 2             |
-| `ux.dataconfig.use-datasets`                         | `dataconfig`        | 19            |
-| `ux.dataconfig.use-decide-pair`                      | `dataconfig`        | 1             |
-| `ux.dataconfig.use-delete-attribute-definition`      | `dataconfig`        | 1             |
-| `ux.dataconfig.use-delete-class`                     | `dataconfig`        | 2             |
-| `ux.dataconfig.use-delete-configuration`             | `dataconfig`        | 1             |
-| `ux.dataconfig.use-delete-dataset`                   | `dataconfig`        | 1             |
-| `ux.dataconfig.use-delete-grounding-workflow`        | `dataconfig`        | 2             |
-| `ux.dataconfig.use-delete-individual`                | `dataconfig`        | 2             |
-| `ux.dataconfig.use-delete-property`                  | `dataconfig`        | 2             |
-| `ux.dataconfig.use-delete-relationship`              | `dataconfig`        | 2             |
-| `ux.dataconfig.use-delete-scheme`                    | `dataconfig`        | 2             |
-| `ux.dataconfig.use-delete-taxonomy`                  | `dataconfig`        | 2             |
-| `ux.dataconfig.use-demo-datasets`                    | `dataconfig`        | 1             |
-| `ux.dataconfig.use-dr-spec-drift`                    | `dataconfig`        | 1             |
-| `ux.dataconfig.use-edge-attributes`                  | `dataconfig`        | 1             |
-| `ux.dataconfig.use-enqueue-batch-runs`               | `dataconfig`        | 1             |
-| `ux.dataconfig.use-entities-by-id`                   | `dataconfig`        | 6             |
-| `ux.dataconfig.use-entity-counts`                    | `dataconfig`        | 6             |
-| `ux.dataconfig.use-entity-sources`                   | `dataconfig`        | 2             |
-| `ux.dataconfig.use-entity-type-query`                | `dataconfig`        | 6             |
-| `ux.dataconfig.use-export-bundle`                    | `dataconfig`        | 1             |
-| `ux.dataconfig.use-export-claims`                    | `dataconfig`        | 1             |
-| `ux.dataconfig.use-export-proposal-decisions`        | `dataconfig`        | 1             |
-| `ux.dataconfig.use-extract-source`                   | `dataconfig`        | 1             |
-| `ux.dataconfig.use-extraction-examples`              | `dataconfig`        | 3             |
-| `ux.dataconfig.use-extraction-review-runs`           | `dataconfig`        | 3             |
-| `ux.dataconfig.use-extraction-run`                   | `dataconfig`        | 2             |
-| `ux.dataconfig.use-graph-metrics`                    | `dataconfig`        | 1             |
-| `ux.dataconfig.use-graph-view`                       | `dataconfig`        | 1             |
-| `ux.dataconfig.use-grounding-workflow`               | `dataconfig`        | 1             |
-| `ux.dataconfig.use-grounding-workflow-runs`          | `dataconfig`        | 1             |
-| `ux.dataconfig.use-grounding-workflows`              | `dataconfig`        | 1             |
-| `ux.dataconfig.use-health`                           | `dataconfig`        | 4             |
-| `ux.dataconfig.use-individual`                       | `dataconfig`        | 2             |
-| `ux.dataconfig.use-individual-extraction-candidates` | `dataconfig`        | 3             |
-| `ux.dataconfig.use-individual-inherited-properties`  | `dataconfig`        | 1             |
-| `ux.dataconfig.use-individual-search`                | `dataconfig`        | 1             |
-| `ux.dataconfig.use-individuals`                      | `dataconfig`        | 8             |
-| `ux.dataconfig.use-individuals-by-ids`               | `dataconfig`        | 5             |
-| `ux.dataconfig.use-individuals-in-classes`           | `dataconfig`        | 1             |
-| `ux.dataconfig.use-inspector-model`                  | `dataconfig`        | 5             |
-| `ux.dataconfig.use-load-demo-dataset`                | `dataconfig`        | 1             |
-| `ux.dataconfig.use-mapping`                          | `dataconfig`        | 3             |
-| `ux.dataconfig.use-mapping-check`                    | `dataconfig`        | 1             |
-| `ux.dataconfig.use-mapping-choices`                  | `dataconfig`        | 1             |
-| `ux.dataconfig.use-mapping-rules-at-risk`            | `dataconfig`        | 1             |
-| `ux.dataconfig.use-mapping-uses`                     | `dataconfig`        | 3             |
-| `ux.dataconfig.use-mappings`                         | `dataconfig`        | 1             |
-| `ux.dataconfig.use-mcp-connection`                   | `dataconfig`        | 1             |
-| `ux.dataconfig.use-move-class`                       | `dataconfig`        | 2             |
-| `ux.dataconfig.use-move-scheme`                      | `dataconfig`        | 1             |
-| `ux.dataconfig.use-panel`                            | `dataconfig`        | 1             |
-| `ux.dataconfig.use-parameter-bounds`                 | `dataconfig`        | 1             |
-| `ux.dataconfig.use-pipeline-candidates`              | `dataconfig`        | 5             |
-| `ux.dataconfig.use-pipeline-configurations`          | `dataconfig`        | 11            |
-| `ux.dataconfig.use-pipeline-implementations`         | `dataconfig`        | 11            |
-| `ux.dataconfig.use-pipeline-run`                     | `dataconfig`        | 9             |
-| `ux.dataconfig.use-pipeline-run-change-events`       | `dataconfig`        | 1             |
-| `ux.dataconfig.use-pipeline-runs`                    | `dataconfig`        | 4             |
-| `ux.dataconfig.use-pipeline-types`                   | `dataconfig`        | 2             |
-| `ux.dataconfig.use-predicates-by-ids`                | `dataconfig`        | 5             |
-| `ux.dataconfig.use-preview-change-proposal`          | `dataconfig`        | 1             |
-| `ux.dataconfig.use-properties`                       | `dataconfig`        | 6             |
-| `ux.dataconfig.use-properties-by-ids`                | `dataconfig`        | 12            |
-| `ux.dataconfig.use-proposal-comparison`              | `dataconfig`        | 1             |
-| `ux.dataconfig.use-proposal-decisions`               | `dataconfig`        | 1             |
-| `ux.dataconfig.use-proposal-opinions`                | `dataconfig`        | 1             |
-| `ux.dataconfig.use-propose-reversal`                 | `dataconfig`        | 1             |
-| `ux.dataconfig.use-propose-rule-fixes`               | `dataconfig`        | 1             |
-| `ux.dataconfig.use-publish-diff-stats`               | `dataconfig`        | 1             |
-| `ux.dataconfig.use-publish-taxonomy`                 | `dataconfig`        | 1             |
-| `ux.dataconfig.use-pull-sync`                        | `dataconfig`        | 1             |
-| `ux.dataconfig.use-push-sync`                        | `dataconfig`        | 1             |
-| `ux.dataconfig.use-recognition-preview`              | `dataconfig`        | 2             |
-| `ux.dataconfig.use-reference-status`                 | `dataconfig`        | 4             |
-| `ux.dataconfig.use-registered-models`                | `dataconfig`        | 1             |
-| `ux.dataconfig.use-reject-change-proposal`           | `dataconfig`        | 3             |
-| `ux.dataconfig.use-relationships`                    | `dataconfig`        | 4             |
-| `ux.dataconfig.use-relationships-by-ids`             | `dataconfig`        | 5             |
-| `ux.dataconfig.use-relationships-touching`           | `dataconfig`        | 1             |
-| `ux.dataconfig.use-remove-class-from-individual`     | `dataconfig`        | 1             |
-| `ux.dataconfig.use-remove-source`                    | `dataconfig`        | 1             |
-| `ux.dataconfig.use-reopen-proposal-operations`       | `dataconfig`        | 1             |
-| `ux.dataconfig.use-reorder-individual-classes`       | `dataconfig`        | 1             |
-| `ux.dataconfig.use-retire-advocate`                  | `dataconfig`        | 1             |
-| `ux.dataconfig.use-revert-change-proposal`           | `dataconfig`        | 2             |
-| `ux.dataconfig.use-revert-preview`                   | `dataconfig`        | 1             |
-| `ux.dataconfig.use-revert-run`                       | `dataconfig`        | 3             |
-| `ux.dataconfig.use-run-grounding-workflow`           | `dataconfig`        | 2             |
-| `ux.dataconfig.use-run-pipeline`                     | `dataconfig`        | 5             |
-| `ux.dataconfig.use-run-wizard`                       | `dataconfig`        | 5             |
-| `ux.dataconfig.use-schema-extraction-candidates`     | `dataconfig`        | 3             |
-| `ux.dataconfig.use-scheme`                           | `dataconfig`        | 3             |
-| `ux.dataconfig.use-scheme-counts`                    | `dataconfig`        | 2             |
-| `ux.dataconfig.use-scheme-counts-for-taxonomies`     | `dataconfig`        | 1             |
-| `ux.dataconfig.use-schemes`                          | `dataconfig`        | 13            |
-| `ux.dataconfig.use-schemes-by-ids`                   | `dataconfig`        | 7             |
-| `ux.dataconfig.use-seats-by-advocate`                | `dataconfig`        | 1             |
-| `ux.dataconfig.use-set-claim-verdict`                | `dataconfig`        | 1             |
-| `ux.dataconfig.use-set-panel`                        | `dataconfig`        | 1             |
-| `ux.dataconfig.use-set-property-relevance`           | `dataconfig`        | 1             |
-| `ux.dataconfig.use-shortest-path`                    | `dataconfig`        | 1             |
-| `ux.dataconfig.use-source`                           | `dataconfig`        | 4             |
-| `ux.dataconfig.use-source-text`                      | `dataconfig`        | 2             |
-| `ux.dataconfig.use-sources`                          | `dataconfig`        | 1             |
-| `ux.dataconfig.use-sources-by-ids`                   | `dataconfig`        | 2             |
-| `ux.dataconfig.use-sparql-query`                     | `dataconfig`        | 1             |
-| `ux.dataconfig.use-stats-trends`                     | `dataconfig`        | 1             |
-| `ux.dataconfig.use-sync-status`                      | `dataconfig`        | 2             |
-| `ux.dataconfig.use-taxonomies`                       | `dataconfig`        | 16            |
-| `ux.dataconfig.use-taxonomies-by-ids`                | `dataconfig`        | 5             |
-| `ux.dataconfig.use-taxonomy`                         | `dataconfig`        | 7             |
-| `ux.dataconfig.use-taxonomy-classes`                 | `dataconfig`        | 2             |
-| `ux.dataconfig.use-taxonomy-predicates`              | `dataconfig`        | 2             |
-| `ux.dataconfig.use-update-advocate`                  | `dataconfig`        | 1             |
-| `ux.dataconfig.use-update-attribute-definition`      | `dataconfig`        | 1             |
-| `ux.dataconfig.use-update-class`                     | `dataconfig`        | 2             |
-| `ux.dataconfig.use-update-config`                    | `dataconfig`        | 1             |
-| `ux.dataconfig.use-update-configuration`             | `dataconfig`        | 1             |
-| `ux.dataconfig.use-update-grounding-workflow`        | `dataconfig`        | 1             |
-| `ux.dataconfig.use-update-individual`                | `dataconfig`        | 1             |
-| `ux.dataconfig.use-update-property`                  | `dataconfig`        | 1             |
-| `ux.dataconfig.use-update-scheme`                    | `dataconfig`        | 2             |
-| `ux.dataconfig.use-update-taxonomy`                  | `dataconfig`        | 2             |
-| `ux.experiencestate.entity-crud-state`               | `experiencestate`   | 1             |
-| `ux.librarycomponent.app-ui-primitives`              | `librarycomponent`  | 7             |
-| `ux.librarycomponent.editable-field`                 | `librarycomponent`  | 1             |
-| `ux.librarycomponent.empty-state`                    | `librarycomponent`  | 1             |
-| `ux.librarycomponent.error-banner`                   | `librarycomponent`  | 1             |
-| `ux.librarycomponent.error-boundary`                 | `librarycomponent`  | 1             |
-| `ux.librarycomponent.inline-inspector`               | `librarycomponent`  | 1             |
-| `ux.librarycomponent.pane-rail`                      | `librarycomponent`  | 3             |
-| `ux.librarycomponent.side-by-side-diff`              | `librarycomponent`  | 2             |
-| `ux.librarycomponent.toast`                          | `librarycomponent`  | 1             |
-| `ux.librarycomponent.type-to-confirm-dialog`         | `librarycomponent`  | 1             |
-| `ux.statepattern.crud-entity-pattern`                | `statepattern`      | 1             |
-| `ux.subview.add-source-panel`                        | `subview`           | 2             |
-| `ux.subview.advocate-inspector`                      | `subview`           | 1             |
-| `ux.subview.advocate-panel`                          | `subview`           | 3             |
-| `ux.subview.attribute-removals`                      | `subview`           | 4             |
-| `ux.subview.blocked-change-fixes`                    | `subview`           | 5             |
-| `ux.subview.change-history-list`                     | `subview`           | 2             |
-| `ux.subview.chat-panel`                              | `subview`           | 5             |
-| `ux.subview.claim-inspector`                         | `subview`           | 7             |
-| `ux.subview.connection-refinement-review`            | `subview`           | 1             |
-| `ux.subview.connection-refinement-wizard`            | `subview`           | 7             |
-| `ux.subview.definition-refinement-review`            | `subview`           | 1             |
-| `ux.subview.definition-refinement-wizard`            | `subview`           | 7             |
-| `ux.subview.entity-navigator`                        | `subview`           | 15            |
-| `ux.subview.extract-run-panel`                       | `subview`           | 2             |
-| `ux.subview.graph-canvas`                            | `subview`           | 1             |
-| `ux.subview.graph-node-inspector`                    | `subview`           | 1             |
-| `ux.subview.grounding-review`                        | `subview`           | 1             |
-| `ux.subview.hierarchy-tree`                          | `subview`           | 8             |
-| `ux.subview.in-use-resolver`                         | `subview`           | 1             |
-| `ux.subview.individual-candidate-review`             | `subview`           | 15            |
-| `ux.subview.individual-extraction-wizard`            | `subview`           | 7             |
-| `ux.subview.llm-key-banner`                          | `subview`           | 2             |
-| `ux.subview.mapping-apply-failure`                   | `subview`           | 2             |
-| `ux.subview.mapping-rule-editor`                     | `subview`           | 2             |
-| `ux.subview.mapping-rule-line`                       | `subview`           | 2             |
-| `ux.subview.mapping-rules`                           | `subview`           | 1             |
-| `ux.subview.mapping-used-by`                         | `subview`           | 3             |
-| `ux.subview.mcp-connection-panel`                    | `subview`           | 2             |
-| `ux.subview.metrics-panel`                           | `subview`           | 2             |
-| `ux.subview.operation-rule`                          | `subview`           | 2             |
-| `ux.subview.opinion-chips`                           | `subview`           | 0             |
-| `ux.subview.opinion-list`                            | `subview`           | 0             |
-| `ux.subview.path-finder`                             | `subview`           | 3             |
-| `ux.subview.proposal-id-resolver`                    | `subview`           | 2             |
-| `ux.subview.review-elements-pane`                    | `subview`           | 3             |
-| `ux.subview.review-inspector`                        | `subview`           | 13            |
-| `ux.subview.schema-candidate-review`                 | `subview`           | 16            |
-| `ux.subview.schema-extraction-wizard`                | `subview`           | 6             |
-| `ux.subview.schema-grounding-wizard`                 | `subview`           | 8             |
-| `ux.subview.sparql-editor`                           | `subview`           | 2             |
-| `ux.subview.status-bar-sync`                         | `subview`           | 2             |
-| `ux.subview.sync-status`                             | `subview`           | 5             |
-| `ux.subview.taxonomy-panel-editor`                   | `subview`           | 4             |
-| `ux.uxapplication.context-studio-spa`                | `uxapplication`     | 1             |
-| `ux.uxlibrary.heimdall-ui-library`                   | `uxlibrary`         | 3             |
-| `ux.uxspec.ontology-editor-ux-spec`                  | `uxspec`            | 2             |
-| `ux.view.advocate-form-modal`                        | `view`              | 3             |
-| `ux.view.advocates-view`                             | `view`              | 5             |
-| `ux.view.app-shell-view`                             | `view`              | 11            |
-| `ux.view.batch-detail-view`                          | `view`              | 0             |
-| `ux.view.benchmark-gold-view`                        | `view`              | 1             |
-| `ux.view.cascade-delete-dialog`                      | `view`              | 0             |
-| `ux.view.claims-view`                                | `view`              | 11            |
-| `ux.view.class-detail-view`                          | `view`              | 21            |
-| `ux.view.class-drawer`                               | `view`              | 18            |
-| `ux.view.classes-view`                               | `view`              | 7             |
-| `ux.view.command-palette`                            | `view`              | 0             |
-| `ux.view.concept-scheme-detail-view`                 | `view`              | 8             |
-| `ux.view.concept-schemes-index-view`                 | `view`              | 6             |
-| `ux.view.concept-schemes-view`                       | `view`              | 0             |
-| `ux.view.contact-sheet-view`                         | `view`              | 0             |
-| `ux.view.create-dataset-modal`                       | `view`              | 1             |
-| `ux.view.create-drawer`                              | `view`              | 17            |
-| `ux.view.dashboard-view`                             | `view`              | 9             |
-| `ux.view.datasets-view`                              | `view`              | 3             |
-| `ux.view.delete-dataset-dialog`                      | `view`              | 0             |
-| `ux.view.dr-spec-drift-dialog`                       | `view`              | 1             |
-| `ux.view.extract-source-view`                        | `view`              | 9             |
-| `ux.view.extraction-review-view`                     | `view`              | 12            |
-| `ux.view.graph-view`                                 | `view`              | 9             |
-| `ux.view.grounding-workflow-drawer`                  | `view`              | 5             |
-| `ux.view.grounding-workflows-view`                   | `view`              | 7             |
-| `ux.view.individual-detail-view`                     | `view`              | 11            |
-| `ux.view.individual-drawer`                          | `view`              | 13            |
-| `ux.view.individuals-view`                           | `view`              | 5             |
-| `ux.view.mapping-detail-view`                        | `view`              | 6             |
-| `ux.view.pipeline-runs-view`                         | `view`              | 3             |
-| `ux.view.pipelines-view`                             | `view`              | 9             |
-| `ux.view.properties-view`                            | `view`              | 4             |
-| `ux.view.property-drawer`                            | `view`              | 21            |
-| `ux.view.proposal-compare-view`                      | `view`              | 9             |
-| `ux.view.proposal-detail-view`                       | `view`              | 45            |
-| `ux.view.proposals-view`                             | `view`              | 3             |
-| `ux.view.propose-delete-drawer`                      | `view`              | 3             |
-| `ux.view.propose-mapping-change-drawer`              | `view`              | 5             |
-| `ux.view.propose-reversal-dialog`                    | `view`              | 2             |
-| `ux.view.reference-source-drawer`                    | `view`              | 1             |
-| `ux.view.reference-sources-view`                     | `view`              | 1             |
-| `ux.view.relationship-drawer`                        | `view`              | 7             |
-| `ux.view.relationships-view`                         | `view`              | 7             |
-| `ux.view.retire-advocate-dialog`                     | `view`              | 0             |
-| `ux.view.revert-proposal-dialog`                     | `view`              | 3             |
-| `ux.view.run-detail-drawer`                          | `view`              | 7             |
-| `ux.view.run-wizard-view`                            | `view`              | 5             |
-| `ux.view.scheme-drawer`                              | `view`              | 8             |
-| `ux.view.settings-view`                              | `view`              | 4             |
-| `ux.view.sources-view`                               | `view`              | 6             |
-| `ux.view.taxonomies-view`                            | `view`              | 4             |
-| `ux.view.taxonomy-detail-view`                       | `view`              | 18            |
-| `ux.view.taxonomy-drawer`                            | `view`              | 9             |
-| `ux.view.taxonomy-publish-dialog`                    | `view`              | 2             |
-| `ux.view.versioning-view`                            | `view`              | 2             |
-| `ux.view.welcome-view`                               | `view`              | 1             |
-| `ux.view.wide-diff-overlay`                          | `view`              | 3             |
+| Element                                             | Type                | Relationships |
+| --------------------------------------------------- | ------------------- | ------------- |
+| `ux.actioncomponent.bulk-select`                    | `actioncomponent`   | 3             |
+| `ux.actioncomponent.not-an-element-button`          | `actioncomponent`   | 1             |
+| `ux.actioncomponent.proposal-short-id`              | `actioncomponent`   | 1             |
+| `ux.actioncomponent.reject-reason-picker`           | `actioncomponent`   | 2             |
+| `ux.actioncomponent.reverse-relationship-button`    | `actioncomponent`   | 1             |
+| `ux.actioncomponent.revert-control`                 | `actioncomponent`   | 4             |
+| `ux.actioncomponent.wide-diff-button`               | `actioncomponent`   | 3             |
+| `ux.componentinstance.list-rail`                    | `componentinstance` | 3             |
+| `ux.componentinstance.source-rail`                  | `componentinstance` | 3             |
+| `ux.componentinstance.wide-field-diff`              | `componentinstance` | 2             |
+| `ux.dataconfig.pane-rail-preference`                | `dataconfig`        | 3             |
+| `ux.dataconfig.use-accept-rest`                     | `dataconfig`        | 1             |
+| `ux.dataconfig.use-add-class-to-individual`         | `dataconfig`        | 1             |
+| `ux.dataconfig.use-add-proposal-individual`         | `dataconfig`        | 1             |
+| `ux.dataconfig.use-add-source`                      | `dataconfig`        | 1             |
+| `ux.dataconfig.use-advocates`                       | `dataconfig`        | 2             |
+| `ux.dataconfig.use-all-change-proposals`            | `dataconfig`        | 1             |
+| `ux.dataconfig.use-amend-change-proposal`           | `dataconfig`        | 3             |
+| `ux.dataconfig.use-apply-change-proposal`           | `dataconfig`        | 2             |
+| `ux.dataconfig.use-apply-run`                       | `dataconfig`        | 6             |
+| `ux.dataconfig.use-ask-advocates`                   | `dataconfig`        | 1             |
+| `ux.dataconfig.use-attribute-definitions-by-ids`    | `dataconfig`        | 5             |
+| `ux.dataconfig.use-build-graph`                     | `dataconfig`        | 1             |
+| `ux.dataconfig.use-cancel-extraction-run`           | `dataconfig`        | 1             |
+| `ux.dataconfig.use-change-proposal`                 | `dataconfig`        | 7             |
+| `ux.dataconfig.use-change-proposals`                | `dataconfig`        | 8             |
+| `ux.dataconfig.use-changes`                         | `dataconfig`        | 2             |
+| `ux.dataconfig.use-chat-session`                    | `dataconfig`        | 1             |
+| `ux.dataconfig.use-chat-status`                     | `dataconfig`        | 2             |
+| `ux.dataconfig.use-claim`                           | `dataconfig`        | 1             |
+| `ux.dataconfig.use-claim-categories`                | `dataconfig`        | 2             |
+| `ux.dataconfig.use-claims`                          | `dataconfig`        | 1             |
+| `ux.dataconfig.use-class`                           | `dataconfig`        | 4             |
+| `ux.dataconfig.use-class-attribute-definitions`     | `dataconfig`        | 1             |
+| `ux.dataconfig.use-class-counts`                    | `dataconfig`        | 3             |
+| `ux.dataconfig.use-class-counts-by-scheme`          | `dataconfig`        | 2             |
+| `ux.dataconfig.use-class-search`                    | `dataconfig`        | 7             |
+| `ux.dataconfig.use-classes`                         | `dataconfig`        | 8             |
+| `ux.dataconfig.use-classes-by-ids`                  | `dataconfig`        | 16            |
+| `ux.dataconfig.use-clear-claim-verdict`             | `dataconfig`        | 1             |
+| `ux.dataconfig.use-config`                          | `dataconfig`        | 4             |
+| `ux.dataconfig.use-create-advocate`                 | `dataconfig`        | 1             |
+| `ux.dataconfig.use-create-change-proposal`          | `dataconfig`        | 2             |
+| `ux.dataconfig.use-create-class`                    | `dataconfig`        | 2             |
+| `ux.dataconfig.use-create-configuration`            | `dataconfig`        | 1             |
+| `ux.dataconfig.use-create-dataset`                  | `dataconfig`        | 1             |
+| `ux.dataconfig.use-create-grounding-workflow`       | `dataconfig`        | 1             |
+| `ux.dataconfig.use-create-individual`               | `dataconfig`        | 2             |
+| `ux.dataconfig.use-create-property`                 | `dataconfig`        | 2             |
+| `ux.dataconfig.use-create-relationship`             | `dataconfig`        | 2             |
+| `ux.dataconfig.use-create-scheme`                   | `dataconfig`        | 2             |
+| `ux.dataconfig.use-create-taxonomy`                 | `dataconfig`        | 2             |
+| `ux.dataconfig.use-datasets`                        | `dataconfig`        | 16            |
+| `ux.dataconfig.use-decide-pair`                     | `dataconfig`        | 1             |
+| `ux.dataconfig.use-delete-attribute-definition`     | `dataconfig`        | 1             |
+| `ux.dataconfig.use-delete-class`                    | `dataconfig`        | 2             |
+| `ux.dataconfig.use-delete-configuration`            | `dataconfig`        | 1             |
+| `ux.dataconfig.use-delete-dataset`                  | `dataconfig`        | 1             |
+| `ux.dataconfig.use-delete-grounding-workflow`       | `dataconfig`        | 2             |
+| `ux.dataconfig.use-delete-individual`               | `dataconfig`        | 2             |
+| `ux.dataconfig.use-delete-property`                 | `dataconfig`        | 2             |
+| `ux.dataconfig.use-delete-relationship`             | `dataconfig`        | 2             |
+| `ux.dataconfig.use-delete-scheme`                   | `dataconfig`        | 2             |
+| `ux.dataconfig.use-delete-taxonomy`                 | `dataconfig`        | 2             |
+| `ux.dataconfig.use-demo-datasets`                   | `dataconfig`        | 1             |
+| `ux.dataconfig.use-dr-spec-drift`                   | `dataconfig`        | 1             |
+| `ux.dataconfig.use-edge-attributes`                 | `dataconfig`        | 1             |
+| `ux.dataconfig.use-enqueue-batch-runs`              | `dataconfig`        | 1             |
+| `ux.dataconfig.use-entities-by-id`                  | `dataconfig`        | 6             |
+| `ux.dataconfig.use-entity-counts`                   | `dataconfig`        | 6             |
+| `ux.dataconfig.use-entity-sources`                  | `dataconfig`        | 2             |
+| `ux.dataconfig.use-entity-type-query`               | `dataconfig`        | 6             |
+| `ux.dataconfig.use-export-bundle`                   | `dataconfig`        | 1             |
+| `ux.dataconfig.use-export-claims`                   | `dataconfig`        | 1             |
+| `ux.dataconfig.use-export-gold`                     | `dataconfig`        | 1             |
+| `ux.dataconfig.use-export-proposal-decisions`       | `dataconfig`        | 1             |
+| `ux.dataconfig.use-extract-source`                  | `dataconfig`        | 1             |
+| `ux.dataconfig.use-extraction-run`                  | `dataconfig`        | 2             |
+| `ux.dataconfig.use-graph-metrics`                   | `dataconfig`        | 1             |
+| `ux.dataconfig.use-graph-view`                      | `dataconfig`        | 1             |
+| `ux.dataconfig.use-grounding-workflow`              | `dataconfig`        | 1             |
+| `ux.dataconfig.use-grounding-workflow-runs`         | `dataconfig`        | 1             |
+| `ux.dataconfig.use-grounding-workflows`             | `dataconfig`        | 1             |
+| `ux.dataconfig.use-health`                          | `dataconfig`        | 4             |
+| `ux.dataconfig.use-individual`                      | `dataconfig`        | 2             |
+| `ux.dataconfig.use-individual-inherited-properties` | `dataconfig`        | 1             |
+| `ux.dataconfig.use-individual-search`               | `dataconfig`        | 1             |
+| `ux.dataconfig.use-individuals`                     | `dataconfig`        | 8             |
+| `ux.dataconfig.use-individuals-by-ids`              | `dataconfig`        | 5             |
+| `ux.dataconfig.use-individuals-in-classes`          | `dataconfig`        | 1             |
+| `ux.dataconfig.use-inspector-model`                 | `dataconfig`        | 5             |
+| `ux.dataconfig.use-load-demo-dataset`               | `dataconfig`        | 1             |
+| `ux.dataconfig.use-mapping`                         | `dataconfig`        | 3             |
+| `ux.dataconfig.use-mapping-check`                   | `dataconfig`        | 1             |
+| `ux.dataconfig.use-mapping-choices`                 | `dataconfig`        | 1             |
+| `ux.dataconfig.use-mapping-rules-at-risk`           | `dataconfig`        | 1             |
+| `ux.dataconfig.use-mapping-uses`                    | `dataconfig`        | 3             |
+| `ux.dataconfig.use-mappings`                        | `dataconfig`        | 1             |
+| `ux.dataconfig.use-mcp-connection`                  | `dataconfig`        | 1             |
+| `ux.dataconfig.use-move-class`                      | `dataconfig`        | 2             |
+| `ux.dataconfig.use-move-scheme`                     | `dataconfig`        | 1             |
+| `ux.dataconfig.use-panel`                           | `dataconfig`        | 1             |
+| `ux.dataconfig.use-parameter-bounds`                | `dataconfig`        | 1             |
+| `ux.dataconfig.use-pipeline-candidates`             | `dataconfig`        | 5             |
+| `ux.dataconfig.use-pipeline-configurations`         | `dataconfig`        | 8             |
+| `ux.dataconfig.use-pipeline-implementations`        | `dataconfig`        | 8             |
+| `ux.dataconfig.use-pipeline-run`                    | `dataconfig`        | 6             |
+| `ux.dataconfig.use-pipeline-run-change-events`      | `dataconfig`        | 1             |
+| `ux.dataconfig.use-pipeline-runs`                   | `dataconfig`        | 1             |
+| `ux.dataconfig.use-pipeline-types`                  | `dataconfig`        | 2             |
+| `ux.dataconfig.use-predicates-by-ids`               | `dataconfig`        | 5             |
+| `ux.dataconfig.use-preview-change-proposal`         | `dataconfig`        | 1             |
+| `ux.dataconfig.use-properties`                      | `dataconfig`        | 6             |
+| `ux.dataconfig.use-properties-by-ids`               | `dataconfig`        | 12            |
+| `ux.dataconfig.use-proposal-comparison`             | `dataconfig`        | 1             |
+| `ux.dataconfig.use-proposal-decisions`              | `dataconfig`        | 1             |
+| `ux.dataconfig.use-proposal-opinions`               | `dataconfig`        | 1             |
+| `ux.dataconfig.use-propose-reversal`                | `dataconfig`        | 1             |
+| `ux.dataconfig.use-propose-rule-fixes`              | `dataconfig`        | 1             |
+| `ux.dataconfig.use-publish-diff-stats`              | `dataconfig`        | 1             |
+| `ux.dataconfig.use-publish-taxonomy`                | `dataconfig`        | 1             |
+| `ux.dataconfig.use-pull-sync`                       | `dataconfig`        | 1             |
+| `ux.dataconfig.use-push-sync`                       | `dataconfig`        | 1             |
+| `ux.dataconfig.use-reference-status`                | `dataconfig`        | 4             |
+| `ux.dataconfig.use-registered-models`               | `dataconfig`        | 1             |
+| `ux.dataconfig.use-reject-change-proposal`          | `dataconfig`        | 3             |
+| `ux.dataconfig.use-relationships`                   | `dataconfig`        | 4             |
+| `ux.dataconfig.use-relationships-by-ids`            | `dataconfig`        | 5             |
+| `ux.dataconfig.use-relationships-touching`          | `dataconfig`        | 1             |
+| `ux.dataconfig.use-remove-class-from-individual`    | `dataconfig`        | 1             |
+| `ux.dataconfig.use-remove-source`                   | `dataconfig`        | 1             |
+| `ux.dataconfig.use-reopen-proposal-operations`      | `dataconfig`        | 1             |
+| `ux.dataconfig.use-reorder-individual-classes`      | `dataconfig`        | 1             |
+| `ux.dataconfig.use-retire-advocate`                 | `dataconfig`        | 1             |
+| `ux.dataconfig.use-revert-change-proposal`          | `dataconfig`        | 2             |
+| `ux.dataconfig.use-revert-preview`                  | `dataconfig`        | 1             |
+| `ux.dataconfig.use-revert-run`                      | `dataconfig`        | 1             |
+| `ux.dataconfig.use-run-grounding-workflow`          | `dataconfig`        | 2             |
+| `ux.dataconfig.use-run-pipeline`                    | `dataconfig`        | 5             |
+| `ux.dataconfig.use-run-wizard`                      | `dataconfig`        | 5             |
+| `ux.dataconfig.use-scheme`                          | `dataconfig`        | 3             |
+| `ux.dataconfig.use-scheme-counts`                   | `dataconfig`        | 2             |
+| `ux.dataconfig.use-scheme-counts-for-taxonomies`    | `dataconfig`        | 1             |
+| `ux.dataconfig.use-schemes`                         | `dataconfig`        | 12            |
+| `ux.dataconfig.use-schemes-by-ids`                  | `dataconfig`        | 7             |
+| `ux.dataconfig.use-seats-by-advocate`               | `dataconfig`        | 1             |
+| `ux.dataconfig.use-set-claim-verdict`               | `dataconfig`        | 1             |
+| `ux.dataconfig.use-set-panel`                       | `dataconfig`        | 1             |
+| `ux.dataconfig.use-set-property-relevance`          | `dataconfig`        | 1             |
+| `ux.dataconfig.use-shortest-path`                   | `dataconfig`        | 1             |
+| `ux.dataconfig.use-source`                          | `dataconfig`        | 4             |
+| `ux.dataconfig.use-source-text`                     | `dataconfig`        | 2             |
+| `ux.dataconfig.use-sources`                         | `dataconfig`        | 1             |
+| `ux.dataconfig.use-sources-by-ids`                  | `dataconfig`        | 2             |
+| `ux.dataconfig.use-sparql-query`                    | `dataconfig`        | 1             |
+| `ux.dataconfig.use-stats-trends`                    | `dataconfig`        | 1             |
+| `ux.dataconfig.use-sync-status`                     | `dataconfig`        | 2             |
+| `ux.dataconfig.use-taxonomies`                      | `dataconfig`        | 13            |
+| `ux.dataconfig.use-taxonomies-by-ids`               | `dataconfig`        | 5             |
+| `ux.dataconfig.use-taxonomy`                        | `dataconfig`        | 7             |
+| `ux.dataconfig.use-taxonomy-classes`                | `dataconfig`        | 2             |
+| `ux.dataconfig.use-taxonomy-predicates`             | `dataconfig`        | 2             |
+| `ux.dataconfig.use-update-advocate`                 | `dataconfig`        | 1             |
+| `ux.dataconfig.use-update-attribute-definition`     | `dataconfig`        | 1             |
+| `ux.dataconfig.use-update-class`                    | `dataconfig`        | 2             |
+| `ux.dataconfig.use-update-config`                   | `dataconfig`        | 1             |
+| `ux.dataconfig.use-update-configuration`            | `dataconfig`        | 1             |
+| `ux.dataconfig.use-update-grounding-workflow`       | `dataconfig`        | 1             |
+| `ux.dataconfig.use-update-individual`               | `dataconfig`        | 1             |
+| `ux.dataconfig.use-update-property`                 | `dataconfig`        | 1             |
+| `ux.dataconfig.use-update-scheme`                   | `dataconfig`        | 2             |
+| `ux.dataconfig.use-update-taxonomy`                 | `dataconfig`        | 2             |
+| `ux.experiencestate.entity-crud-state`              | `experiencestate`   | 1             |
+| `ux.librarycomponent.app-ui-primitives`             | `librarycomponent`  | 7             |
+| `ux.librarycomponent.editable-field`                | `librarycomponent`  | 1             |
+| `ux.librarycomponent.empty-state`                   | `librarycomponent`  | 1             |
+| `ux.librarycomponent.error-banner`                  | `librarycomponent`  | 1             |
+| `ux.librarycomponent.error-boundary`                | `librarycomponent`  | 1             |
+| `ux.librarycomponent.inline-inspector`              | `librarycomponent`  | 1             |
+| `ux.librarycomponent.pane-rail`                     | `librarycomponent`  | 3             |
+| `ux.librarycomponent.side-by-side-diff`             | `librarycomponent`  | 2             |
+| `ux.librarycomponent.toast`                         | `librarycomponent`  | 1             |
+| `ux.librarycomponent.type-to-confirm-dialog`        | `librarycomponent`  | 1             |
+| `ux.statepattern.crud-entity-pattern`               | `statepattern`      | 1             |
+| `ux.subview.add-source-panel`                       | `subview`           | 2             |
+| `ux.subview.advocate-inspector`                     | `subview`           | 1             |
+| `ux.subview.advocate-panel`                         | `subview`           | 3             |
+| `ux.subview.attribute-removals`                     | `subview`           | 4             |
+| `ux.subview.blocked-change-fixes`                   | `subview`           | 5             |
+| `ux.subview.change-history-list`                    | `subview`           | 2             |
+| `ux.subview.chat-panel`                             | `subview`           | 5             |
+| `ux.subview.claim-inspector`                        | `subview`           | 7             |
+| `ux.subview.connection-refinement-review`           | `subview`           | 1             |
+| `ux.subview.connection-refinement-wizard`           | `subview`           | 7             |
+| `ux.subview.definition-refinement-review`           | `subview`           | 1             |
+| `ux.subview.definition-refinement-wizard`           | `subview`           | 7             |
+| `ux.subview.entity-navigator`                       | `subview`           | 15            |
+| `ux.subview.export-gold-button`                     | `subview`           | 2             |
+| `ux.subview.extract-run-panel`                      | `subview`           | 2             |
+| `ux.subview.graph-canvas`                           | `subview`           | 1             |
+| `ux.subview.graph-node-inspector`                   | `subview`           | 1             |
+| `ux.subview.grounding-review`                       | `subview`           | 1             |
+| `ux.subview.hierarchy-tree`                         | `subview`           | 8             |
+| `ux.subview.in-use-resolver`                        | `subview`           | 1             |
+| `ux.subview.individual-extraction-wizard`           | `subview`           | 7             |
+| `ux.subview.llm-key-banner`                         | `subview`           | 2             |
+| `ux.subview.mapping-apply-failure`                  | `subview`           | 2             |
+| `ux.subview.mapping-rule-editor`                    | `subview`           | 2             |
+| `ux.subview.mapping-rule-line`                      | `subview`           | 2             |
+| `ux.subview.mapping-rules`                          | `subview`           | 1             |
+| `ux.subview.mapping-used-by`                        | `subview`           | 3             |
+| `ux.subview.mcp-connection-panel`                   | `subview`           | 2             |
+| `ux.subview.metrics-panel`                          | `subview`           | 2             |
+| `ux.subview.operation-rule`                         | `subview`           | 2             |
+| `ux.subview.opinion-chips`                          | `subview`           | 0             |
+| `ux.subview.opinion-list`                           | `subview`           | 0             |
+| `ux.subview.path-finder`                            | `subview`           | 3             |
+| `ux.subview.proposal-id-resolver`                   | `subview`           | 2             |
+| `ux.subview.review-elements-pane`                   | `subview`           | 3             |
+| `ux.subview.review-inspector`                       | `subview`           | 13            |
+| `ux.subview.schema-extraction-wizard`               | `subview`           | 6             |
+| `ux.subview.schema-grounding-wizard`                | `subview`           | 8             |
+| `ux.subview.sparql-editor`                          | `subview`           | 2             |
+| `ux.subview.status-bar-sync`                        | `subview`           | 2             |
+| `ux.subview.sync-status`                            | `subview`           | 5             |
+| `ux.subview.taxonomy-panel-editor`                  | `subview`           | 4             |
+| `ux.uxapplication.context-studio-spa`               | `uxapplication`     | 1             |
+| `ux.uxlibrary.heimdall-ui-library`                  | `uxlibrary`         | 3             |
+| `ux.uxspec.ontology-editor-ux-spec`                 | `uxspec`            | 2             |
+| `ux.view.advocate-form-modal`                       | `view`              | 3             |
+| `ux.view.advocates-view`                            | `view`              | 5             |
+| `ux.view.app-shell-view`                            | `view`              | 11            |
+| `ux.view.batch-detail-view`                         | `view`              | 0             |
+| `ux.view.benchmark-gold-view`                       | `view`              | 1             |
+| `ux.view.cascade-delete-dialog`                     | `view`              | 0             |
+| `ux.view.claims-view`                               | `view`              | 11            |
+| `ux.view.class-detail-view`                         | `view`              | 21            |
+| `ux.view.class-drawer`                              | `view`              | 18            |
+| `ux.view.classes-view`                              | `view`              | 7             |
+| `ux.view.command-palette`                           | `view`              | 0             |
+| `ux.view.concept-scheme-detail-view`                | `view`              | 8             |
+| `ux.view.concept-schemes-index-view`                | `view`              | 6             |
+| `ux.view.concept-schemes-view`                      | `view`              | 0             |
+| `ux.view.contact-sheet-view`                        | `view`              | 0             |
+| `ux.view.create-dataset-modal`                      | `view`              | 1             |
+| `ux.view.create-drawer`                             | `view`              | 17            |
+| `ux.view.dashboard-view`                            | `view`              | 9             |
+| `ux.view.datasets-view`                             | `view`              | 3             |
+| `ux.view.delete-dataset-dialog`                     | `view`              | 0             |
+| `ux.view.dr-spec-drift-dialog`                      | `view`              | 1             |
+| `ux.view.extract-source-view`                       | `view`              | 9             |
+| `ux.view.graph-view`                                | `view`              | 9             |
+| `ux.view.grounding-workflow-drawer`                 | `view`              | 5             |
+| `ux.view.grounding-workflows-view`                  | `view`              | 7             |
+| `ux.view.individual-detail-view`                    | `view`              | 11            |
+| `ux.view.individual-drawer`                         | `view`              | 13            |
+| `ux.view.individuals-view`                          | `view`              | 5             |
+| `ux.view.mapping-detail-view`                       | `view`              | 6             |
+| `ux.view.pipeline-runs-view`                        | `view`              | 3             |
+| `ux.view.pipelines-view`                            | `view`              | 9             |
+| `ux.view.properties-view`                           | `view`              | 4             |
+| `ux.view.property-drawer`                           | `view`              | 21            |
+| `ux.view.proposal-compare-view`                     | `view`              | 9             |
+| `ux.view.proposal-detail-view`                      | `view`              | 45            |
+| `ux.view.proposals-view`                            | `view`              | 3             |
+| `ux.view.propose-delete-drawer`                     | `view`              | 3             |
+| `ux.view.propose-mapping-change-drawer`             | `view`              | 5             |
+| `ux.view.propose-reversal-dialog`                   | `view`              | 2             |
+| `ux.view.reference-source-drawer`                   | `view`              | 1             |
+| `ux.view.reference-sources-view`                    | `view`              | 1             |
+| `ux.view.relationship-drawer`                       | `view`              | 7             |
+| `ux.view.relationships-view`                        | `view`              | 7             |
+| `ux.view.retire-advocate-dialog`                    | `view`              | 0             |
+| `ux.view.revert-proposal-dialog`                    | `view`              | 3             |
+| `ux.view.run-detail-drawer`                         | `view`              | 7             |
+| `ux.view.run-wizard-view`                           | `view`              | 5             |
+| `ux.view.scheme-drawer`                             | `view`              | 8             |
+| `ux.view.settings-view`                             | `view`              | 4             |
+| `ux.view.sources-view`                              | `view`              | 6             |
+| `ux.view.taxonomies-view`                           | `view`              | 4             |
+| `ux.view.taxonomy-detail-view`                      | `view`              | 19            |
+| `ux.view.taxonomy-drawer`                           | `view`              | 9             |
+| `ux.view.taxonomy-publish-dialog`                   | `view`              | 2             |
+| `ux.view.versioning-view`                           | `view`              | 2             |
+| `ux.view.welcome-view`                              | `view`              | 1             |
+| `ux.view.wide-diff-overlay`                         | `view`              | 3             |
 
 ## Inter-Layer Dependencies
 
@@ -379,7 +372,6 @@ flowchart TB
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.dashboard-route`                                                     | `ux.view.dashboard-view`                                                     | `ux`         | `maps-to`    | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.datasets-route`                                                      | `ux.view.datasets-view`                                                      | `ux`         | `maps-to`    | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.extract-source-route`                                                | `ux.view.extract-source-view`                                                | `ux`         | `maps-to`    | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                      | `navigation.route.extraction-review-route`                                             | `ux.view.extraction-review-view`                                             | `ux`         | `maps-to`    | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.graph-route`                                                         | `ux.view.graph-view`                                                         | `ux`         | `maps-to`    | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.grounding-workflows-route`                                           | `ux.view.grounding-workflows-view`                                           | `ux`         | `maps-to`    | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.individual-detail-route`                                             | `ux.view.individual-detail-view`                                             | `ux`         | `maps-to`    | many-to-many | medium   |
@@ -451,7 +443,6 @@ flowchart TB
 | `testing.testcoveragetarget.covers.ux.librarycomponent` | `testing.testcoveragetarget.pane-rails`                                                | `ux.librarycomponent.pane-rail`                                              | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.pane-rails`                                                | `ux.view.proposal-detail-view`                                               | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.playwright-e2e-tests`                                      | `ux.view.classes-view`                                                       | `ux`         | `covers`     | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.playwright-e2e-tests`                                      | `ux.view.extraction-review-view`                                             | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.playwright-e2e-tests`                                      | `ux.view.graph-view`                                                         | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.playwright-e2e-tests`                                      | `ux.view.proposals-view`                                                     | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.revert-and-reversal-ui`                                    | `ux.view.propose-reversal-dialog`                                            | `ux`         | `covers`     | many-to-many | medium   |
@@ -486,7 +477,6 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-all-change-proposals`                                               | `api.response.change-proposal-response`                                      | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.requestbody`                 | `ux.dataconfig.use-apply-change-proposal`                                              | `api.requestbody.change-proposal-apply-request`                              | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-apply-change-proposal`                                              | `api.response.change-proposal-response`                                      | `api`        | `maps-to`    | many-to-many | medium   |
-| `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-apply-reviewed-run`                                                 | `api.response.apply-run-response`                                            | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.requestbody`                 | `ux.dataconfig.use-apply-run`                                                          | `api.requestbody.apply-run-request`                                          | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-apply-run`                                                          | `api.response.apply-run-response`                                            | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-attribute-definitions-by-ids`                                       | `api.response.attribute-definition-response`                                 | `api`        | `maps-to`    | many-to-many | medium   |
@@ -556,11 +546,10 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-entity-type-query`                                                  | `api.response.individual-response`                                           | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-entity-type-query`                                                  | `api.response.property-definition-response`                                  | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-entity-type-query`                                                  | `api.response.taxonomy-response`                                             | `api`        | `maps-to`    | many-to-many | medium   |
+| `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-export-gold`                                                        | `api.response.gold-decision-response`                                        | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-export-proposal-decisions`                                          | `api.response.dr-decision-response`                                          | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.requestbody`                 | `ux.dataconfig.use-extract-source`                                                     | `api.requestbody.source-extract-request`                                     | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-extract-source`                                                     | `api.response.source-extract-response`                                       | `api`        | `maps-to`    | many-to-many | medium   |
-| `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-extraction-examples`                                                | `api.response.extraction-example-response`                                   | `api`        | `maps-to`    | many-to-many | medium   |
-| `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-extraction-review-runs`                                             | `api.response.pipeline-run-response`                                         | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-extraction-run`                                                     | `api.response.pipeline-run-response`                                         | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-graph-metrics`                                                      | `api.response.graph-metrics-response`                                        | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-graph-view`                                                         | `api.response.graph-view-response`                                           | `api`        | `maps-to`    | many-to-many | medium   |
@@ -568,7 +557,6 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-grounding-workflow-runs`                                            | `api.response.workflow-run-response`                                         | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-grounding-workflows`                                                | `api.response.grounding-workflow-response`                                   | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-health`                                                             | `api.response.system-health-response`                                        | `api`        | `maps-to`    | many-to-many | medium   |
-| `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-individual-extraction-candidates`                                   | `api.response.candidate-item`                                                | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-individual-inherited-properties`                                    | `api.response.data-property-value-response`                                  | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-individual`                                                         | `api.response.individual-response`                                           | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-individual-search`                                                  | `api.response.individual-response`                                           | `api`        | `maps-to`    | many-to-many | medium   |
@@ -600,7 +588,6 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-publish-taxonomy`                                                   | `api.response.taxonomy-response`                                             | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-pull-sync`                                                          | `api.response.sync-result-response`                                          | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-push-sync`                                                          | `api.response.sync-result-response`                                          | `api`        | `maps-to`    | many-to-many | medium   |
-| `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-recognition-preview`                                                | `api.response.recognition-preview-response`                                  | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-reference-status`                                                   | `api.response.reference-status-response-schema`                              | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-registered-models`                                                  | `api.response.pipeline-configuration-response`                               | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.requestbody`                 | `ux.dataconfig.use-reject-change-proposal`                                             | `api.requestbody.change-proposal-reject-request`                             | `api`        | `maps-to`    | many-to-many | medium   |
@@ -620,7 +607,6 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.requestbody`                 | `ux.dataconfig.use-run-pipeline`                                                       | `api.requestbody.pipeline-run-request`                                       | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-run-pipeline`                                                       | `api.response.pipeline-run-response`                                         | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-run-wizard`                                                         | `api.response.pipeline-run-response`                                         | `api`        | `maps-to`    | many-to-many | medium   |
-| `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-schema-extraction-candidates`                                       | `api.response.candidate-item`                                                | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-scheme-counts-for-taxonomies`                                       | `api.response.scheme-counts-response`                                        | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-scheme-counts`                                                      | `api.response.scheme-counts-response`                                        | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-scheme`                                                             | `api.response.concept-scheme-response`                                       | `api`        | `maps-to`    | many-to-many | medium   |
@@ -702,7 +688,6 @@ flowchart TB
 | `ux.view.realizes.product.feature`                      | `ux.view.delete-dataset-dialog`                                                        | `product.feature.schema-and-data-pages`                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.dr-spec-drift-dialog`                                                         | `product.feature.check-drift`                                                | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.extract-source-view`                                                          | `product.feature.sources-page-and-extract-flow`                              | `product`    | `realizes`   | many-to-many | medium   |
-| `ux.view.realizes.product.feature`                      | `ux.view.extraction-review-view`                                                       | `product.feature.extraction-review-bench`                                    | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.graph-view`                                                                   | `product.feature.dataset-selector`                                           | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.graph-view`                                                                   | `product.feature.graph-view`                                                 | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.depends-on.technology.systemsoftware`          | `ux.view.grounding-workflow-drawer`                                                    | `technology.systemsoftware.tan-stack-form`                                   | `technology` | `depends-on` | many-to-many | medium   |
@@ -1241,29 +1226,6 @@ POST /api/proposals/\{proposal_id\}/apply.
 | intra-layer | `ux.actioncomponent.bulk-select`                | `binds-to` | inbound   |
 | intra-layer | `ux.view.proposal-detail-view`                  | `binds-to` | inbound   |
 
-### useApplyReviewedRun {#useapplyreviewedrun}
-
-**ID**: `ux.dataconfig.use-apply-reviewed-run`
-
-**Type**: `dataconfig`
-
-POST /api/pipelines/runs/\{run_id\}/apply.
-
-#### Attributes
-
-| Name   | Value                            |
-| ------ | -------------------------------- |
-| source | api                              |
-| target | api.operation.apply-pipeline-run |
-
-#### Relationships
-
-| Type        | Related Element                          | Predicate  | Direction |
-| ----------- | ---------------------------------------- | ---------- | --------- |
-| inter-layer | `api.response.apply-run-response`        | `maps-to`  | outbound  |
-| intra-layer | `ux.subview.individual-candidate-review` | `binds-to` | inbound   |
-| intra-layer | `ux.subview.schema-candidate-review`     | `binds-to` | inbound   |
-
 ### useApplyRun {#useapplyrun}
 
 **ID**: `ux.dataconfig.use-apply-run`
@@ -1599,8 +1561,6 @@ GET /api/classes/\{class_id\}.
 | inter-layer | `api.response.class-response`             | `maps-to`  | outbound  |
 | intra-layer | `ux.subview.connection-refinement-wizard` | `binds-to` | inbound   |
 | intra-layer | `ux.subview.definition-refinement-wizard` | `binds-to` | inbound   |
-| intra-layer | `ux.subview.individual-candidate-review`  | `binds-to` | inbound   |
-| intra-layer | `ux.subview.schema-candidate-review`      | `binds-to` | inbound   |
 | intra-layer | `ux.view.class-detail-view`               | `binds-to` | inbound   |
 | intra-layer | `ux.view.class-drawer`                    | `binds-to` | inbound   |
 
@@ -2091,17 +2051,14 @@ GET /api/datasets.
 | ----------- | ----------------------------------------- | ---------- | --------- |
 | inter-layer | `api.response.dataset-response`           | `maps-to`  | outbound  |
 | intra-layer | `ux.subview.entity-navigator`             | `binds-to` | inbound   |
-| intra-layer | `ux.subview.individual-candidate-review`  | `binds-to` | inbound   |
 | intra-layer | `ux.subview.individual-extraction-wizard` | `binds-to` | inbound   |
 | intra-layer | `ux.subview.review-inspector`             | `binds-to` | inbound   |
-| intra-layer | `ux.subview.schema-candidate-review`      | `binds-to` | inbound   |
 | intra-layer | `ux.view.class-detail-view`               | `binds-to` | inbound   |
 | intra-layer | `ux.view.concept-scheme-detail-view`      | `binds-to` | inbound   |
 | intra-layer | `ux.view.create-drawer`                   | `binds-to` | inbound   |
 | intra-layer | `ux.view.dashboard-view`                  | `binds-to` | inbound   |
 | intra-layer | `ux.view.datasets-view`                   | `binds-to` | inbound   |
 | intra-layer | `ux.view.extract-source-view`             | `binds-to` | inbound   |
-| intra-layer | `ux.view.extraction-review-view`          | `binds-to` | inbound   |
 | intra-layer | `ux.view.graph-view`                      | `binds-to` | inbound   |
 | intra-layer | `ux.view.individual-detail-view`          | `binds-to` | inbound   |
 | intra-layer | `ux.view.individuals-view`                | `binds-to` | inbound   |
@@ -2600,6 +2557,28 @@ GET /api/taxonomies/\{taxonomy_id\}/claims/export.
 | ----------- | --------------------- | ---------- | --------- |
 | intra-layer | `ux.view.claims-view` | `binds-to` | inbound   |
 
+### useExportGold {#useexportgold}
+
+**ID**: `ux.dataconfig.use-export-gold`
+
+**Type**: `dataconfig`
+
+GET /api/taxonomies/\{taxonomy_id\}/gold/export: downloads the taxonomy's gold as JSONL.
+
+#### Attributes
+
+| Name   | Value                     |
+| ------ | ------------------------- |
+| source | api                       |
+| target | api.operation.export-gold |
+
+#### Relationships
+
+| Type        | Related Element                       | Predicate  | Direction |
+| ----------- | ------------------------------------- | ---------- | --------- |
+| inter-layer | `api.response.gold-decision-response` | `maps-to`  | outbound  |
+| intra-layer | `ux.subview.export-gold-button`       | `binds-to` | inbound   |
+
 ### useExportProposalDecisions {#useexportproposaldecisions}
 
 **ID**: `ux.dataconfig.use-export-proposal-decisions`
@@ -2644,54 +2623,6 @@ POST /api/sources/\{source_id\}/extract.
 | inter-layer | `api.requestbody.source-extract-request` | `maps-to`  | outbound  |
 | inter-layer | `api.response.source-extract-response`   | `maps-to`  | outbound  |
 | intra-layer | `ux.view.extract-source-view`            | `binds-to` | inbound   |
-
-### useExtractionExamples {#useextractionexamples}
-
-**ID**: `ux.dataconfig.use-extraction-examples`
-
-**Type**: `dataconfig`
-
-GET /api/pipelines/extraction-examples.
-
-#### Attributes
-
-| Name   | Value                                  |
-| ------ | -------------------------------------- |
-| source | api                                    |
-| target | api.operation.list-extraction-examples |
-
-#### Relationships
-
-| Type        | Related Element                            | Predicate  | Direction |
-| ----------- | ------------------------------------------ | ---------- | --------- |
-| inter-layer | `api.response.extraction-example-response` | `maps-to`  | outbound  |
-| intra-layer | `ux.subview.individual-candidate-review`   | `binds-to` | inbound   |
-| intra-layer | `ux.subview.schema-candidate-review`       | `binds-to` | inbound   |
-| intra-layer | `ux.view.extraction-review-view`           | `binds-to` | inbound   |
-
-### useExtractionReviewRuns {#useextractionreviewruns}
-
-**ID**: `ux.dataconfig.use-extraction-review-runs`
-
-**Type**: `dataconfig`
-
-POST /api/pipelines/\{pipeline_type\}/run, GET /api/pipelines/runs/\{run_id\}.
-
-#### Attributes
-
-| Name   | Value                          |
-| ------ | ------------------------------ |
-| source | api                            |
-| target | api.operation.execute-pipeline |
-
-#### Relationships
-
-| Type        | Related Element                          | Predicate  | Direction |
-| ----------- | ---------------------------------------- | ---------- | --------- |
-| inter-layer | `api.response.pipeline-run-response`     | `maps-to`  | outbound  |
-| intra-layer | `ux.subview.individual-candidate-review` | `binds-to` | inbound   |
-| intra-layer | `ux.subview.schema-candidate-review`     | `binds-to` | inbound   |
-| intra-layer | `ux.view.extraction-review-view`         | `binds-to` | inbound   |
 
 ### useExtractionRun {#useextractionrun}
 
@@ -2873,30 +2804,6 @@ GET /api/individuals/\{individual_id\}.
 | inter-layer | `api.response.individual-response` | `maps-to`  | outbound  |
 | intra-layer | `ux.view.individual-detail-view`   | `binds-to` | inbound   |
 | intra-layer | `ux.view.individual-drawer`        | `binds-to` | inbound   |
-
-### useIndividualExtractionCandidates {#useindividualextractioncandidates}
-
-**ID**: `ux.dataconfig.use-individual-extraction-candidates`
-
-**Type**: `dataconfig`
-
-GET /api/pipelines/runs/\{run_id\}/individual-extraction-candidates.
-
-#### Attributes
-
-| Name   | Value                                              |
-| ------ | -------------------------------------------------- |
-| source | api                                                |
-| target | api.operation.get-individual-extraction-candidates |
-
-#### Relationships
-
-| Type        | Related Element                          | Predicate  | Direction |
-| ----------- | ---------------------------------------- | ---------- | --------- |
-| inter-layer | `api.response.candidate-item`            | `maps-to`  | outbound  |
-| intra-layer | `ux.subview.individual-candidate-review` | `binds-to` | inbound   |
-| intra-layer | `ux.subview.schema-candidate-review`     | `binds-to` | inbound   |
-| intra-layer | `ux.view.extraction-review-view`         | `binds-to` | inbound   |
 
 ### useIndividualInheritedProperties {#useindividualinheritedproperties}
 
@@ -3356,14 +3263,11 @@ GET /api/pipelines/types/\{pipeline_type\}/implementations/\{impl_id\}/configura
 | inter-layer | `api.response.pipeline-configuration-response` | `maps-to`  | outbound  |
 | intra-layer | `ux.subview.connection-refinement-wizard`      | `binds-to` | inbound   |
 | intra-layer | `ux.subview.definition-refinement-wizard`      | `binds-to` | inbound   |
-| intra-layer | `ux.subview.individual-candidate-review`       | `binds-to` | inbound   |
 | intra-layer | `ux.subview.individual-extraction-wizard`      | `binds-to` | inbound   |
-| intra-layer | `ux.subview.schema-candidate-review`           | `binds-to` | inbound   |
 | intra-layer | `ux.subview.schema-extraction-wizard`          | `binds-to` | inbound   |
 | intra-layer | `ux.subview.schema-grounding-wizard`           | `binds-to` | inbound   |
 | intra-layer | `ux.view.advocate-form-modal`                  | `binds-to` | inbound   |
 | intra-layer | `ux.view.extract-source-view`                  | `binds-to` | inbound   |
-| intra-layer | `ux.view.extraction-review-view`               | `binds-to` | inbound   |
 | intra-layer | `ux.view.pipelines-view`                       | `binds-to` | inbound   |
 
 ### usePipelineImplementations {#usepipelineimplementations}
@@ -3388,13 +3292,10 @@ GET /api/pipelines/types/\{pipeline_type\}/implementations.
 | inter-layer | `api.response.implementation-response`    | `maps-to`  | outbound  |
 | intra-layer | `ux.subview.connection-refinement-wizard` | `binds-to` | inbound   |
 | intra-layer | `ux.subview.definition-refinement-wizard` | `binds-to` | inbound   |
-| intra-layer | `ux.subview.individual-candidate-review`  | `binds-to` | inbound   |
 | intra-layer | `ux.subview.individual-extraction-wizard` | `binds-to` | inbound   |
-| intra-layer | `ux.subview.schema-candidate-review`      | `binds-to` | inbound   |
 | intra-layer | `ux.subview.schema-extraction-wizard`     | `binds-to` | inbound   |
 | intra-layer | `ux.subview.schema-grounding-wizard`      | `binds-to` | inbound   |
 | intra-layer | `ux.view.extract-source-view`             | `binds-to` | inbound   |
-| intra-layer | `ux.view.extraction-review-view`          | `binds-to` | inbound   |
 | intra-layer | `ux.view.pipeline-runs-view`              | `binds-to` | inbound   |
 | intra-layer | `ux.view.pipelines-view`                  | `binds-to` | inbound   |
 
@@ -3415,18 +3316,15 @@ GET /api/pipelines/runs/\{run_id\}.
 
 #### Relationships
 
-| Type        | Related Element                          | Predicate  | Direction |
-| ----------- | ---------------------------------------- | ---------- | --------- |
-| inter-layer | `api.response.pipeline-run-response`     | `maps-to`  | outbound  |
-| intra-layer | `ux.subview.individual-candidate-review` | `binds-to` | inbound   |
-| intra-layer | `ux.subview.schema-candidate-review`     | `binds-to` | inbound   |
-| intra-layer | `ux.view.class-drawer`                   | `binds-to` | inbound   |
-| intra-layer | `ux.view.create-drawer`                  | `binds-to` | inbound   |
-| intra-layer | `ux.view.extraction-review-view`         | `binds-to` | inbound   |
-| intra-layer | `ux.view.property-drawer`                | `binds-to` | inbound   |
-| intra-layer | `ux.view.run-detail-drawer`              | `binds-to` | inbound   |
-| intra-layer | `ux.view.scheme-drawer`                  | `binds-to` | inbound   |
-| intra-layer | `ux.view.taxonomy-drawer`                | `binds-to` | inbound   |
+| Type        | Related Element                      | Predicate  | Direction |
+| ----------- | ------------------------------------ | ---------- | --------- |
+| inter-layer | `api.response.pipeline-run-response` | `maps-to`  | outbound  |
+| intra-layer | `ux.view.class-drawer`               | `binds-to` | inbound   |
+| intra-layer | `ux.view.create-drawer`              | `binds-to` | inbound   |
+| intra-layer | `ux.view.property-drawer`            | `binds-to` | inbound   |
+| intra-layer | `ux.view.run-detail-drawer`          | `binds-to` | inbound   |
+| intra-layer | `ux.view.scheme-drawer`              | `binds-to` | inbound   |
+| intra-layer | `ux.view.taxonomy-drawer`            | `binds-to` | inbound   |
 
 ### usePipelineRunChangeEvents {#usepipelinerunchangeevents}
 
@@ -3467,13 +3365,10 @@ GET /api/pipelines/runs.
 
 #### Relationships
 
-| Type        | Related Element                          | Predicate  | Direction |
-| ----------- | ---------------------------------------- | ---------- | --------- |
-| inter-layer | `api.response.pipeline-run-response`     | `maps-to`  | outbound  |
-| intra-layer | `ux.subview.individual-candidate-review` | `binds-to` | inbound   |
-| intra-layer | `ux.subview.schema-candidate-review`     | `binds-to` | inbound   |
-| intra-layer | `ux.view.extraction-review-view`         | `binds-to` | inbound   |
-| intra-layer | `ux.view.pipeline-runs-view`             | `binds-to` | inbound   |
+| Type        | Related Element                      | Predicate  | Direction |
+| ----------- | ------------------------------------ | ---------- | --------- |
+| inter-layer | `api.response.pipeline-run-response` | `maps-to`  | outbound  |
+| intra-layer | `ux.view.pipeline-runs-view`         | `binds-to` | inbound   |
 
 ### usePipelineTypes {#usepipelinetypes}
 
@@ -3802,29 +3697,6 @@ POST /api/v1/versioning/sync/push.
 | inter-layer | `api.response.sync-result-response` | `maps-to`  | outbound  |
 | intra-layer | `ux.subview.sync-status`            | `binds-to` | inbound   |
 
-### useRecognitionPreview {#userecognitionpreview}
-
-**ID**: `ux.dataconfig.use-recognition-preview`
-
-**Type**: `dataconfig`
-
-POST /api/pipelines/runs/\{run_id\}/recognition-preview.
-
-#### Attributes
-
-| Name   | Value                             |
-| ------ | --------------------------------- |
-| source | api                               |
-| target | api.operation.preview-recognition |
-
-#### Relationships
-
-| Type        | Related Element                             | Predicate  | Direction |
-| ----------- | ------------------------------------------- | ---------- | --------- |
-| inter-layer | `api.response.recognition-preview-response` | `maps-to`  | outbound  |
-| intra-layer | `ux.subview.individual-candidate-review`    | `binds-to` | inbound   |
-| intra-layer | `ux.subview.schema-candidate-review`        | `binds-to` | inbound   |
-
 ### useReferenceStatus {#usereferencestatus}
 
 **ID**: `ux.dataconfig.use-reference-status`
@@ -4142,12 +4014,10 @@ POST /api/pipelines/runs/\{run_id\}/revert.
 
 #### Relationships
 
-| Type        | Related Element                          | Predicate  | Direction |
-| ----------- | ---------------------------------------- | ---------- | --------- |
-| inter-layer | `api.response.revert-run-response`       | `maps-to`  | outbound  |
-| intra-layer | `ux.subview.individual-candidate-review` | `binds-to` | inbound   |
-| intra-layer | `ux.subview.schema-candidate-review`     | `binds-to` | inbound   |
-| intra-layer | `ux.view.run-detail-drawer`              | `binds-to` | inbound   |
+| Type        | Related Element                    | Predicate  | Direction |
+| ----------- | ---------------------------------- | ---------- | --------- |
+| inter-layer | `api.response.revert-run-response` | `maps-to`  | outbound  |
+| intra-layer | `ux.view.run-detail-drawer`        | `binds-to` | inbound   |
 
 ### useRunGroundingWorkflow {#userungroundingworkflow}
 
@@ -4224,30 +4094,6 @@ POST /api/pipelines/\{pipeline_type\}/run.
 | intra-layer | `ux.subview.individual-extraction-wizard` | `binds-to` | inbound   |
 | intra-layer | `ux.subview.schema-extraction-wizard`     | `binds-to` | inbound   |
 | intra-layer | `ux.subview.schema-grounding-wizard`      | `binds-to` | inbound   |
-
-### useSchemaExtractionCandidates {#useschemaextractioncandidates}
-
-**ID**: `ux.dataconfig.use-schema-extraction-candidates`
-
-**Type**: `dataconfig`
-
-GET /api/pipelines/runs/\{run_id\}/schema-extraction-candidates.
-
-#### Attributes
-
-| Name   | Value                                          |
-| ------ | ---------------------------------------------- |
-| source | api                                            |
-| target | api.operation.get-schema-extraction-candidates |
-
-#### Relationships
-
-| Type        | Related Element                          | Predicate  | Direction |
-| ----------- | ---------------------------------------- | ---------- | --------- |
-| inter-layer | `api.response.candidate-item`            | `maps-to`  | outbound  |
-| intra-layer | `ux.subview.individual-candidate-review` | `binds-to` | inbound   |
-| intra-layer | `ux.subview.schema-candidate-review`     | `binds-to` | inbound   |
-| intra-layer | `ux.view.extraction-review-view`         | `binds-to` | inbound   |
 
 ### useScheme {#usescheme}
 
@@ -4339,7 +4185,6 @@ GET /api/schemes.
 | ----------- | -------------------------------------- | ---------- | --------- |
 | inter-layer | `api.response.concept-scheme-response` | `maps-to`  | outbound  |
 | intra-layer | `ux.subview.entity-navigator`          | `binds-to` | inbound   |
-| intra-layer | `ux.subview.schema-candidate-review`   | `binds-to` | inbound   |
 | intra-layer | `ux.view.app-shell-view`               | `binds-to` | inbound   |
 | intra-layer | `ux.view.class-detail-view`            | `binds-to` | inbound   |
 | intra-layer | `ux.view.class-drawer`                 | `binds-to` | inbound   |
@@ -4668,25 +4513,22 @@ GET /api/taxonomies.
 
 #### Relationships
 
-| Type        | Related Element                          | Predicate  | Direction |
-| ----------- | ---------------------------------------- | ---------- | --------- |
-| inter-layer | `api.response.taxonomy-response`         | `maps-to`  | outbound  |
-| intra-layer | `ux.subview.entity-navigator`            | `binds-to` | inbound   |
-| intra-layer | `ux.subview.individual-candidate-review` | `binds-to` | inbound   |
-| intra-layer | `ux.subview.schema-candidate-review`     | `binds-to` | inbound   |
-| intra-layer | `ux.view.advocates-view`                 | `binds-to` | inbound   |
-| intra-layer | `ux.view.app-shell-view`                 | `binds-to` | inbound   |
-| intra-layer | `ux.view.claims-view`                    | `binds-to` | inbound   |
-| intra-layer | `ux.view.concept-schemes-index-view`     | `binds-to` | inbound   |
-| intra-layer | `ux.view.create-drawer`                  | `binds-to` | inbound   |
-| intra-layer | `ux.view.dashboard-view`                 | `binds-to` | inbound   |
-| intra-layer | `ux.view.datasets-view`                  | `binds-to` | inbound   |
-| intra-layer | `ux.view.extraction-review-view`         | `binds-to` | inbound   |
-| intra-layer | `ux.view.graph-view`                     | `binds-to` | inbound   |
-| intra-layer | `ux.view.proposals-view`                 | `binds-to` | inbound   |
-| intra-layer | `ux.view.relationships-view`             | `binds-to` | inbound   |
-| intra-layer | `ux.view.sources-view`                   | `binds-to` | inbound   |
-| intra-layer | `ux.view.taxonomies-view`                | `binds-to` | inbound   |
+| Type        | Related Element                      | Predicate  | Direction |
+| ----------- | ------------------------------------ | ---------- | --------- |
+| inter-layer | `api.response.taxonomy-response`     | `maps-to`  | outbound  |
+| intra-layer | `ux.subview.entity-navigator`        | `binds-to` | inbound   |
+| intra-layer | `ux.view.advocates-view`             | `binds-to` | inbound   |
+| intra-layer | `ux.view.app-shell-view`             | `binds-to` | inbound   |
+| intra-layer | `ux.view.claims-view`                | `binds-to` | inbound   |
+| intra-layer | `ux.view.concept-schemes-index-view` | `binds-to` | inbound   |
+| intra-layer | `ux.view.create-drawer`              | `binds-to` | inbound   |
+| intra-layer | `ux.view.dashboard-view`             | `binds-to` | inbound   |
+| intra-layer | `ux.view.datasets-view`              | `binds-to` | inbound   |
+| intra-layer | `ux.view.graph-view`                 | `binds-to` | inbound   |
+| intra-layer | `ux.view.proposals-view`             | `binds-to` | inbound   |
+| intra-layer | `ux.view.relationships-view`         | `binds-to` | inbound   |
+| intra-layer | `ux.view.sources-view`               | `binds-to` | inbound   |
+| intra-layer | `ux.view.taxonomies-view`            | `binds-to` | inbound   |
 
 ### useTaxonomiesByIds {#usetaxonomiesbyids}
 
@@ -5537,6 +5379,27 @@ Left-hand navigator over taxonomies, schemes, classes and individuals.
 | intra-layer | `ux.view.taxonomies-view`            | `composes` | inbound   |
 | intra-layer | `ux.view.taxonomy-detail-view`       | `composes` | inbound   |
 
+### Export Gold Button {#export-gold-button}
+
+**ID**: `ux.subview.export-gold-button`
+
+**Type**: `subview`
+
+The taxonomy page's Export gold button: downloads the taxonomy's gold (every decision, with its pipeline, version and model) as a JSONL file.
+
+#### Attributes
+
+| Name  | Value       |
+| ----- | ----------- |
+| title | Export gold |
+
+#### Relationships
+
+| Type        | Related Element                 | Predicate  | Direction |
+| ----------- | ------------------------------- | ---------- | --------- |
+| intra-layer | `ux.dataconfig.use-export-gold` | `binds-to` | outbound  |
+| intra-layer | `ux.view.taxonomy-detail-view`  | `composes` | inbound   |
+
 ### Extract Run Panel {#extract-run-panel}
 
 **ID**: `ux.subview.extract-run-panel`
@@ -5628,34 +5491,6 @@ Resolves in-use blockers before a delete or retype operation is applied.
 | Type        | Related Element                | Predicate  | Direction |
 | ----------- | ------------------------------ | ---------- | --------- |
 | intra-layer | `ux.view.proposal-detail-view` | `composes` | inbound   |
-
-### Individual Candidate Review {#individual-candidate-review}
-
-**ID**: `ux.subview.individual-candidate-review`
-
-**Type**: `subview`
-
-Review individual-extraction candidates before accepting.
-
-#### Relationships
-
-| Type        | Related Element                                      | Predicate  | Direction |
-| ----------- | ---------------------------------------------------- | ---------- | --------- |
-| intra-layer | `ux.dataconfig.use-apply-reviewed-run`               | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-class`                            | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-datasets`                         | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-extraction-examples`              | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-extraction-review-runs`           | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-individual-extraction-candidates` | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-pipeline-configurations`          | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-pipeline-implementations`         | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-pipeline-run`                     | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-pipeline-runs`                    | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-recognition-preview`              | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-revert-run`                       | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-schema-extraction-candidates`     | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-taxonomies`                       | `binds-to` | outbound  |
-| intra-layer | `ux.view.extraction-review-view`                     | `composes` | inbound   |
 
 ### Individual Extraction Wizard {#individual-extraction-wizard}
 
@@ -5933,35 +5768,6 @@ Inspector for one operation of any kind (the #1631 inspector, extended): pills a
 | intra-layer | `ux.dataconfig.use-source-text`                                                        | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-taxonomies-by-ids`                                                  | `binds-to` | outbound  |
 | intra-layer | `ux.view.proposal-detail-view`                                                         | `composes` | inbound   |
-
-### Schema Candidate Review {#schema-candidate-review}
-
-**ID**: `ux.subview.schema-candidate-review`
-
-**Type**: `subview`
-
-Review schema-extraction candidates before accepting.
-
-#### Relationships
-
-| Type        | Related Element                                      | Predicate  | Direction |
-| ----------- | ---------------------------------------------------- | ---------- | --------- |
-| intra-layer | `ux.dataconfig.use-apply-reviewed-run`               | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-class`                            | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-datasets`                         | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-extraction-examples`              | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-extraction-review-runs`           | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-individual-extraction-candidates` | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-pipeline-configurations`          | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-pipeline-implementations`         | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-pipeline-run`                     | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-pipeline-runs`                    | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-recognition-preview`              | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-revert-run`                       | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-schema-extraction-candidates`     | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-schemes`                          | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-taxonomies`                       | `binds-to` | outbound  |
-| intra-layer | `ux.view.extraction-review-view`                     | `composes` | inbound   |
 
 ### Schema Extraction Wizard {#schema-extraction-wizard}
 
@@ -6777,41 +6583,6 @@ Choose a pipeline and extract one source into proposals.
 | intra-layer | `ux.dataconfig.use-source`                      | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-taxonomy`                    | `binds-to` | outbound  |
 | intra-layer | `ux.subview.extract-run-panel`                  | `composes` | outbound  |
-
-### Extraction Review View {#extraction-review-view}
-
-**ID**: `ux.view.extraction-review-view`
-
-**Type**: `view`
-
-Paste text, run extraction and review the result before accepting.
-
-#### Attributes
-
-| Name     | Value |
-| -------- | ----- |
-| routable | true  |
-| type     | page  |
-
-#### Relationships
-
-| Type        | Related Element                                      | Predicate  | Direction |
-| ----------- | ---------------------------------------------------- | ---------- | --------- |
-| inter-layer | `navigation.route.extraction-review-route`           | `maps-to`  | inbound   |
-| inter-layer | `testing.testcoveragetarget.playwright-e2e-tests`    | `covers`   | inbound   |
-| inter-layer | `product.feature.extraction-review-bench`            | `realizes` | outbound  |
-| intra-layer | `ux.dataconfig.use-datasets`                         | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-extraction-examples`              | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-extraction-review-runs`           | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-individual-extraction-candidates` | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-pipeline-configurations`          | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-pipeline-implementations`         | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-pipeline-run`                     | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-pipeline-runs`                    | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-schema-extraction-candidates`     | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-taxonomies`                       | `binds-to` | outbound  |
-| intra-layer | `ux.subview.individual-candidate-review`             | `composes` | outbound  |
-| intra-layer | `ux.subview.schema-candidate-review`                 | `composes` | outbound  |
 
 ### Graph View {#graph-view}
 
@@ -7762,6 +7533,7 @@ One taxonomy with schemes, predicates, publish diff and approval policy.
 | intra-layer | `ux.dataconfig.use-taxonomy`                      | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-update-taxonomy`               | `binds-to` | outbound  |
 | intra-layer | `ux.subview.entity-navigator`                     | `composes` | outbound  |
+| intra-layer | `ux.subview.export-gold-button`                   | `composes` | outbound  |
 | intra-layer | `ux.subview.taxonomy-panel-editor`                | `composes` | outbound  |
 
 ### Taxonomy Drawer {#taxonomy-drawer}
@@ -7897,4 +7669,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-04T15:17:57.479Z | Model Version: 0.1.0
+Generated: 2026-12-04T18:53:53.117Z | Model Version: 0.1.0

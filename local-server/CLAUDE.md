@@ -137,19 +137,19 @@ All Python work — virtual environment, dependency installation, running the se
 
 ```bash
 cd local-server
-python -m venv .venv
+uv venv --seed --python 3.14 .venv   # or: python3.14 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt -r requirements-dev.txt
 python app.py
 ```
 
-- The `.venv` directory lives at `local-server/.venv` and is gitignored
+- The `.venv` directory lives at `local-server/.venv` and is gitignored. It must run the Python pinned in `local-server/.python-version` (3.14), not whatever `python3` is installed; `./dev.sh` refuses a venv on another version
 - `requirements-dev.txt` holds `pytest`, `pytest-asyncio`, `black` and `mypy`; the tests need it
 - Format with `black` (the version pinned in `requirements-dev.txt`; settings in `pyproject.toml`) from `local-server/`, on the files you touched: `black <files>`. CI runs `black --check .` and fails on any file black would change. The repo uses no other formatter or linter: don't run `ruff format` or another tool, which rewrites unrelated files
 - Type-check with `mypy` from `local-server/` (venv active). `mypy.ini` sets `files = .`, so it checks the whole tree (`domain/`, `adapters/`, `experiments/`, `scripts/`, `tests/`) in about two minutes; CI runs the same command and fails on any error. Fix the type; where a `# type: ignore[code]` is unavoidable, add a one-line reason
 - Server logs are at `local-server/logs/context_studio.log`
 
-**From a git worktree**, don't hand-link the venv, copy databases or edit config. Run a QA instance of the branch with `./dev.sh --worktree --from-workspace` from the worktree root. It prints the UI and API URLs (ports 8000+N and 3100+N; pick N with `--port-offset N`). After a back-end change run `./dev.sh --worktree --restart-backend`, and when done with the instance `./dev.sh --worktree --stop`, which removes the database copies and the generated config but keeps the venv, `.env` and `node_modules` links, so tests still run. `./dev.sh --worktree --teardown` also removes the links; use it when the worktree is finished. `./dev.sh --worktree --setup` only links the venv, `.env` and `node_modules`, which is enough for the tests and the E2E harness. When the main checkout has no venv it builds it there once and links it (one venv for all worktrees), after checking free disk; `--setup --backend-only` skips `node_modules` and `npm ci`. The command refuses to run in the main checkout and only reads the workspace databases. See the README's "A QA instance from a git worktree".
+**From a git worktree**, don't hand-link the venv, copy databases or edit config. Run a QA instance of the branch with `./dev.sh --worktree --from-workspace` from the worktree root. It prints the UI and API URLs (ports 8000+N and 3100+N; pick N with `--port-offset N`). After a back-end change run `./dev.sh --worktree --restart-backend`, and when done with the instance `./dev.sh --worktree --stop`, which removes the database copies and the generated config but keeps the venv, `.env` and `node_modules` links, so tests still run. `./dev.sh --worktree --teardown` also removes the links; use it when the worktree is finished. `./dev.sh --worktree --setup` only links the venv, `.env` and `node_modules`, which is enough for the tests and the E2E harness. When the main checkout has no venv it builds it there once, from the pinned Python (`uv`, else `python3.14` on `PATH`), and links it (one venv for all worktrees), after checking free disk; `--setup --backend-only` skips `node_modules` and `npm ci`. The command refuses to run in the main checkout and only reads the workspace databases. See the README's "A QA instance from a git worktree".
 
 ## Dependency Rule
 

@@ -1192,24 +1192,6 @@ api.response.entity-source-response:
     created_at: 2026-11-19T15:15:02.501Z
     updated_at: 2026-11-19T15:15:02.501Z
     version: 1
-api.response.extraction-example-response:
-  id: 89e14c21-770a-4e50-9ecc-9312110a3402
-  path: api.response.extraction-example-response
-  spec_node_id: api.response
-  type: response
-  layer_id: api
-  name: ExtractionExampleResponse
-  attributes:
-    description: ExtractionExampleResponse
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/web/schemas/pipelines.py
-        symbol: ExtractionExampleResponse
-  metadata:
-    created_at: 2026-11-19T15:15:02.501Z
-    updated_at: 2026-11-19T15:15:02.501Z
-    version: 1
 api.response.graph-view-response:
   id: 93be7c32-2310-4967-a3ea-c9547045a2ef
   path: api.response.graph-view-response
@@ -1542,7 +1524,7 @@ api.response.gold-decision-response:
   type: response
   layer_id: api
   name: GoldDecisionResponse
-  description: One reviewer or policy decision on a proposal operation (gold), returned in a paged list.
+  description: One reviewer or policy decision on a proposal operation (gold), returned in a paged list and the JSONL export; carries the origin (pipeline, version, model) of the proposal it decides.
   attributes:
     description: One reviewer or policy decision on a proposal operation (gold)
   source_reference:

@@ -5,7 +5,7 @@ technology.systemsoftware.python:
   type: systemsoftware
   layer_id: technology
   name: Python
-  description: "Backend runtime for local-server: Python 3.14 (#1648). In development a Homebrew interpreter with local-server/.venv; in the desktop app a standalone CPython 3.14 bundled in the app, run isolated (python -I)."
+  description: "Backend runtime for local-server: Python 3.14 (#1648), the version pinned in local-server/.python-version. In development local-server/.venv is built from that pinned interpreter (dev.sh uses uv, else python3.14 on PATH, and refuses a venv on another version, #1926); in the desktop app a standalone CPython 3.14 bundled in the app, run isolated (python -I)."
   attributes:
     softwareType: middleware
   source_reference:

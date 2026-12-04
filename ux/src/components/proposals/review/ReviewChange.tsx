@@ -12,7 +12,7 @@ import {
   planKind,
   type ChangeRow,
 } from "../proposalModel";
-import { plainEvidenceOf } from "../sourceModel";
+import { matchedAlternative, plainEvidenceOf } from "../sourceModel";
 import { showsAsTextDiff, wordDiff, type WordSegment } from "../textDiff";
 import type { OperationContext } from "../useOperationContext";
 import { ClassPill } from "./ReviewPills";
@@ -81,11 +81,22 @@ interface ValueProps {
   schema: ReviewSchema;
 }
 
-/** A "$ref" to a create of this proposal: "#seq title (new in this proposal)". */
+/**
+ * A "$ref" to a create of this proposal: "#seq title (new in this proposal)",
+ * or, once it is applied, what it came to: created by this proposal, or the
+ * existing individual a reviewer chose over it.
+ */
 export function newInProposal(id: string, operations: ProposedOperation[]): string | undefined {
   if (!id.startsWith("$")) return undefined;
   const create = operations.find((o) => o.op === "create" && o.ref && `$${o.ref}` === id);
-  return create ? `#${create.seq} ${operationSubject(create)} (new in this proposal)` : undefined;
+  if (!create) return undefined;
+  const subject = `#${create.seq} ${operationSubject(create)}`;
+  if (create.status === "applied" && create.matched) {
+    const title = matchedAlternative(create)?.title;
+    return `${subject} (used the existing ${title ?? "individual"})`;
+  }
+  if (create.status === "applied") return `${subject} (created by this proposal)`;
+  return `${subject} (new in this proposal)`;
 }
 
 /**

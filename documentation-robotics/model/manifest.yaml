@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-04T16:14:09.690Z
+updated: 2026-12-04T19:19:53.667Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -23,7 +23,7 @@ layers:
       meaning: 1
       outcome: 4
       principle: 8
-      requirement: 46
+      requirement: 49
       stakeholder: 6
       value: 4
   business:
@@ -47,8 +47,8 @@ layers:
     path: documentation-robotics/model/03_product/
     enabled: true
     elements:
-      feature: 43
-      milestone: 31
+      feature: 42
+      milestone: 32
       persona: 2
       softwarecapability: 15
       userworkflow: 5
@@ -80,7 +80,7 @@ layers:
       applicationinteraction: 3
       applicationinterface: 2
       applicationprocess: 19
-      applicationservice: 76
+      applicationservice: 75
       dataobject: 2
   technology:
     order: 6
@@ -106,10 +106,10 @@ layers:
     elements:
       info: 1
       openapidocument: 1
-      operation: 197
+      operation: 195
       ratelimit: 1
       requestbody: 55
-      response: 89
+      response: 88
       responses: 174
       securityscheme: 1
   data-model:
@@ -142,15 +142,15 @@ layers:
     elements:
       actioncomponent: 7
       componentinstance: 3
-      dataconfig: 167
+      dataconfig: 162
       experiencestate: 1
       librarycomponent: 10
       statepattern: 1
-      subview: 43
+      subview: 42
       uxapplication: 1
       uxlibrary: 1
       uxspec: 1
-      view: 58
+      view: 57
   navigation:
     order: 11
     name: Navigation
@@ -158,7 +158,7 @@ layers:
     enabled: true
     elements:
       navigationflow: 1
-      route: 38
+      route: 37
   apm:
     order: 12
     name: Apm
@@ -372,6 +372,21 @@ changeset_history:
     action: committed
   - name: house-milestones-2026-12-04
     committed_at: 2026-12-04T16:14:09.689Z
+    action: committed
+  - name: dev-sh-pinned-python
+    committed_at: 2026-12-04T17:04:21.968Z
+    action: committed
+  - name: house-milestones-2026-12-04-tests-and-tooling
+    committed_at: 2026-12-04T17:26:59.024Z
+    action: committed
+  - name: gold-records-the-model
+    committed_at: 2026-12-04T18:53:53.107Z
+    action: committed
+  - name: propose-changes-without-workarounds
+    committed_at: 2026-12-04T19:02:28.227Z
+    action: committed
+  - name: mapping-rule-position-on-create
+    committed_at: 2026-12-04T19:19:53.666Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

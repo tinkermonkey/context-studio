@@ -74,6 +74,10 @@ class ProposalDecision:
         chosen_alternative: The alternative the reviewer chose, when there is one
         probability: The operation's probability, if it had one
         model: The decision model that produced the probability, if one did
+        origin: The pipeline that made the proposal and which version of it, with
+            the model it ran (ProposalOrigin.to_json()), copied from the proposal
+            when the decision was recorded; None for a proposal no pipeline run
+            made and for decisions recorded before origins were kept
         superseded_at, superseded_by: Set when a revert undid the (applied) decision
         added: The operation was added by the reviewer (an element the
             extraction missed), not proposed
@@ -108,6 +112,7 @@ class ProposalDecision:
     chosen_alternative: dict[str, Any] | None = None
     probability: float | None = None
     model: str | None = None
+    origin: dict[str, Any] | None = None
     superseded_at: datetime | None = None
     superseded_by: str | None = None
     added: bool = False
@@ -185,6 +190,7 @@ def decision_of(
             applied = {}
     else:
         raise ValueError(f"seq {operation.seq} is {operation.status.value}, not decided")
+    origin = proposal.origin
     return ProposalDecision(
         operation_id=operation.id,
         proposal_id=proposal.id,
@@ -212,6 +218,7 @@ def decision_of(
         resolution=operation.resolution.to_json() if operation.resolution else None,
         chosen_alternative=dict(chosen_alternative) if chosen_alternative is not None else None,
         probability=operation.probability,
+        origin=origin.to_json() if origin else None,
         added=operation.added_by_reviewer,
         annotations=dict(annotations) if annotations else None,
         comparison=dict(comparison) if comparison else None,

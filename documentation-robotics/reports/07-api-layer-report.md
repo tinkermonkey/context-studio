@@ -16,11 +16,11 @@ REST APIs, operations, endpoints, and API integrations.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 519   |
-| Intra-Layer Relationships | 391   |
-| Inter-Layer Relationships | 658   |
-| Inbound Relationships     | 249   |
-| Outbound Relationships    | 409   |
+| Elements                  | 516   |
+| Intra-Layer Relationships | 387   |
+| Inter-Layer Relationships | 652   |
+| Inbound Relationships     | 244   |
+| Outbound Relationships    | 408   |
 
 **Cross-Layer References**:
 
@@ -172,7 +172,6 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.list-decision-models`                           | `operation`       | 1             |
 | `api.operation.list-demo-datasets`                             | `operation`       | 1             |
 | `api.operation.list-edge-attributes`                           | `operation`       | 1             |
-| `api.operation.list-extraction-examples`                       | `operation`       | 1             |
 | `api.operation.list-gold`                                      | `operation`       | 1             |
 | `api.operation.list-grounding-workflows`                       | `operation`       | 1             |
 | `api.operation.list-implementations`                           | `operation`       | 1             |
@@ -196,7 +195,6 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.mark-proposal-landed`                           | `operation`       | 2             |
 | `api.operation.mcp-endpoint`                                   | `operation`       | 1             |
 | `api.operation.move-class`                                     | `operation`       | 2             |
-| `api.operation.preview-recognition`                            | `operation`       | 2             |
 | `api.operation.preview-revert`                                 | `operation`       | 1             |
 | `api.operation.propose-reversal`                               | `operation`       | 1             |
 | `api.operation.propose-rule-fixes`                             | `operation`       | 0             |
@@ -278,7 +276,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.requestbody.proposal-amend-request`                       | `requestbody`     | 1             |
 | `api.requestbody.proposal-document`                            | `requestbody`     | 1             |
 | `api.requestbody.proposal-withdraw-request`                    | `requestbody`     | 1             |
-| `api.requestbody.recognition-preview-request`                  | `requestbody`     | 1             |
+| `api.requestbody.recognition-preview-request`                  | `requestbody`     | 0             |
 | `api.requestbody.reference-relations-request`                  | `requestbody`     | 1             |
 | `api.requestbody.reference-search-request`                     | `requestbody`     | 1             |
 | `api.requestbody.relationship-create-request`                  | `requestbody`     | 1             |
@@ -326,7 +324,6 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.response.drift-response`                                  | `response`        | 1             |
 | `api.response.enqueue-batch-runs-response`                     | `response`        | 1             |
 | `api.response.entity-source-response`                          | `response`        | 2             |
-| `api.response.extraction-example-response`                     | `response`        | 1             |
 | `api.response.extraction-result-schema`                        | `response`        | 3             |
 | `api.response.gold-decision-response`                          | `response`        | 1             |
 | `api.response.graph-metrics-response`                          | `response`        | 1             |
@@ -499,7 +496,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.responses.list-decision-models-responses`                 | `responses`       | 2             |
 | `api.responses.list-demo-datasets-responses`                   | `responses`       | 2             |
 | `api.responses.list-edge-attributes-responses`                 | `responses`       | 2             |
-| `api.responses.list-extraction-examples-responses`             | `responses`       | 2             |
+| `api.responses.list-extraction-examples-responses`             | `responses`       | 0             |
 | `api.responses.list-gold-responses`                            | `responses`       | 2             |
 | `api.responses.list-grounding-workflows-responses`             | `responses`       | 2             |
 | `api.responses.list-implementations-responses`                 | `responses`       | 2             |
@@ -520,7 +517,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.responses.load-demo-dataset-responses`                    | `responses`       | 2             |
 | `api.responses.mark-proposal-landed-responses`                 | `responses`       | 2             |
 | `api.responses.move-class-responses`                           | `responses`       | 2             |
-| `api.responses.preview-recognition-responses`                  | `responses`       | 2             |
+| `api.responses.preview-recognition-responses`                  | `responses`       | 1             |
 | `api.responses.preview-revert-responses`                       | `responses`       | 2             |
 | `api.responses.propose-reversal-responses`                     | `responses`       | 2             |
 | `api.responses.publish-taxonomy-responses`                     | `responses`       | 2             |
@@ -650,6 +647,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                   | `api.operation.create-proposal`                                                      | `product.feature.warn-before-removing-an-attribute-or-allowed-value`                    | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.create-proposal`                                                      | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.create-proposal`                                                      | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `api.operation.satisfies.motivation.requirement`          | `api.operation.create-proposal`                                                      | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`    | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.create-relationship`                                                  | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.create-taxonomy`                                                      | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.decide-comparison-pair`                                               | `product.feature.compare-two-pipelines`                                                 | `product`     | `exposes`    | many-to-many | medium   |
@@ -870,7 +868,6 @@ flowchart TB
 | `api.operation.references.application.applicationservice` | `api.operation.list-demo-datasets`                                                   | `application.applicationservice.demo-dataset-service`                                   | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-edge-attributes`                                                 | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.list-edge-attributes`                                                 | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
-| `api.operation.references.application.applicationservice` | `api.operation.list-extraction-examples`                                             | `application.applicationservice.pipeline-registry`                                      | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-gold`                                                            | `product.feature.gold-mode`                                                             | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.list-gold`                                                            | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-grounding-workflows`                                             | `product.feature.reference-sources-and-grounding-workflows`                             | `product`     | `exposes`    | many-to-many | medium   |
@@ -917,7 +914,6 @@ flowchart TB
 | `api.operation.references.security.secureresource`        | `api.operation.mcp-endpoint`                                                         | `security.secureresource.mcp-endpoint`                                                  | `security`    | `references` | many-to-many | medium   |
 | `api.operation.uses.application.applicationinterface`     | `api.operation.mcp-endpoint`                                                         | `application.applicationinterface.mcp-interface`                                        | `application` | `uses`       | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.move-class`                                                           | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
-| `api.operation.references.application.applicationservice` | `api.operation.preview-recognition`                                                  | `application.applicationservice.schema-recognition-preview-service`                     | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.preview-revert`                                                       | `product.feature.proposal-queue-and-detail`                                             | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.realizes.application.applicationfunction`  | `api.operation.preview-revert`                                                       | `application.applicationfunction.revert-preview`                                        | `application` | `realizes`   | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.preview-revert`                                                       | `application.applicationservice.revert-service`                                         | `application` | `references` | many-to-many | medium   |
@@ -1069,7 +1065,6 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-all-change-proposals`                                             | `api.response.change-proposal-response`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.requestbody`                   | `ux.dataconfig.use-apply-change-proposal`                                            | `api.requestbody.change-proposal-apply-request`                                         | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-apply-change-proposal`                                            | `api.response.change-proposal-response`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
-| `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-apply-reviewed-run`                                               | `api.response.apply-run-response`                                                       | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.requestbody`                   | `ux.dataconfig.use-apply-run`                                                        | `api.requestbody.apply-run-request`                                                     | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-apply-run`                                                        | `api.response.apply-run-response`                                                       | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-attribute-definitions-by-ids`                                     | `api.response.attribute-definition-response`                                            | `api`         | `maps-to`    | many-to-many | medium   |
@@ -1139,11 +1134,10 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-entity-type-query`                                                | `api.response.individual-response`                                                      | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-entity-type-query`                                                | `api.response.property-definition-response`                                             | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-entity-type-query`                                                | `api.response.taxonomy-response`                                                        | `api`         | `maps-to`    | many-to-many | medium   |
+| `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-export-gold`                                                      | `api.response.gold-decision-response`                                                   | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-export-proposal-decisions`                                        | `api.response.dr-decision-response`                                                     | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.requestbody`                   | `ux.dataconfig.use-extract-source`                                                   | `api.requestbody.source-extract-request`                                                | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-extract-source`                                                   | `api.response.source-extract-response`                                                  | `api`         | `maps-to`    | many-to-many | medium   |
-| `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-extraction-examples`                                              | `api.response.extraction-example-response`                                              | `api`         | `maps-to`    | many-to-many | medium   |
-| `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-extraction-review-runs`                                           | `api.response.pipeline-run-response`                                                    | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-extraction-run`                                                   | `api.response.pipeline-run-response`                                                    | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-graph-metrics`                                                    | `api.response.graph-metrics-response`                                                   | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-graph-view`                                                       | `api.response.graph-view-response`                                                      | `api`         | `maps-to`    | many-to-many | medium   |
@@ -1151,7 +1145,6 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-grounding-workflow-runs`                                          | `api.response.workflow-run-response`                                                    | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-grounding-workflows`                                              | `api.response.grounding-workflow-response`                                              | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-health`                                                           | `api.response.system-health-response`                                                   | `api`         | `maps-to`    | many-to-many | medium   |
-| `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-individual-extraction-candidates`                                 | `api.response.candidate-item`                                                           | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-individual-inherited-properties`                                  | `api.response.data-property-value-response`                                             | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-individual`                                                       | `api.response.individual-response`                                                      | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-individual-search`                                                | `api.response.individual-response`                                                      | `api`         | `maps-to`    | many-to-many | medium   |
@@ -1183,7 +1176,6 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-publish-taxonomy`                                                 | `api.response.taxonomy-response`                                                        | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-pull-sync`                                                        | `api.response.sync-result-response`                                                     | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-push-sync`                                                        | `api.response.sync-result-response`                                                     | `api`         | `maps-to`    | many-to-many | medium   |
-| `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-recognition-preview`                                              | `api.response.recognition-preview-response`                                             | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-reference-status`                                                 | `api.response.reference-status-response-schema`                                         | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-registered-models`                                                | `api.response.pipeline-configuration-response`                                          | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.requestbody`                   | `ux.dataconfig.use-reject-change-proposal`                                           | `api.requestbody.change-proposal-reject-request`                                        | `api`         | `maps-to`    | many-to-many | medium   |
@@ -1203,7 +1195,6 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.requestbody`                   | `ux.dataconfig.use-run-pipeline`                                                     | `api.requestbody.pipeline-run-request`                                                  | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-run-pipeline`                                                     | `api.response.pipeline-run-response`                                                    | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-run-wizard`                                                       | `api.response.pipeline-run-response`                                                    | `api`         | `maps-to`    | many-to-many | medium   |
-| `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-schema-extraction-candidates`                                     | `api.response.candidate-item`                                                           | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-scheme-counts-for-taxonomies`                                     | `api.response.scheme-counts-response`                                                   | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-scheme-counts`                                                    | `api.response.scheme-counts-response`                                                   | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-scheme`                                                           | `api.response.concept-scheme-response`                                                  | `api`         | `maps-to`    | many-to-many | medium   |
@@ -2055,16 +2046,17 @@ Propose changes to a taxonomy; every operation starts pending.
 
 #### Relationships
 
-| Type        | Related Element                                                          | Predicate    | Direction |
-| ----------- | ------------------------------------------------------------------------ | ------------ | --------- |
-| inter-layer | `product.feature.proposal-queue-and-detail`                              | `exposes`    | outbound  |
-| inter-layer | `product.feature.warn-before-proposing-a-delete`                         | `exposes`    | outbound  |
-| inter-layer | `product.feature.warn-before-removing-an-attribute-or-allowed-value`     | `exposes`    | outbound  |
-| inter-layer | `application.applicationservice.proposal-service`                        | `references` | outbound  |
-| inter-layer | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits` | `satisfies`  | outbound  |
-| inter-layer | `testing.testcoveragetarget.anchored-text-edits`                         | `covers`     | inbound   |
-| intra-layer | `api.requestbody.change-proposal-create-request`                         | `composes`   | outbound  |
-| intra-layer | `api.responses.create-proposal-responses`                                | `composes`   | outbound  |
+| Type        | Related Element                                                                      | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------------------------------ | ------------ | --------- |
+| inter-layer | `product.feature.proposal-queue-and-detail`                                          | `exposes`    | outbound  |
+| inter-layer | `product.feature.warn-before-proposing-a-delete`                                     | `exposes`    | outbound  |
+| inter-layer | `product.feature.warn-before-removing-an-attribute-or-allowed-value`                 | `exposes`    | outbound  |
+| inter-layer | `application.applicationservice.proposal-service`                                    | `references` | outbound  |
+| inter-layer | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`             | `satisfies`  | outbound  |
+| inter-layer | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal` | `satisfies`  | outbound  |
+| inter-layer | `testing.testcoveragetarget.anchored-text-edits`                                     | `covers`     | inbound   |
+| intra-layer | `api.requestbody.change-proposal-create-request`                                     | `composes`   | outbound  |
+| intra-layer | `api.responses.create-proposal-responses`                                            | `composes`   | outbound  |
 
 ### Create Relationship {#create-relationship}
 
@@ -4880,31 +4872,6 @@ The relationship type's edge attributes: the values its relationships may carry.
 | inter-layer | `application.applicationservice.ontology-service` | `references` | outbound  |
 | intra-layer | `api.responses.list-edge-attributes-responses`    | `composes`   | outbound  |
 
-### List Extraction Examples {#list-extraction-examples}
-
-**ID**: `api.operation.list-extraction-examples`
-
-**Type**: `operation`
-
-The library of example paragraphs for trying the extraction pipelines.
-
-#### Attributes
-
-| Name        | Value                                                          |
-| ----------- | -------------------------------------------------------------- |
-| http_method | GET                                                            |
-| http_path   | /api/pipelines/extraction-examples                             |
-| operationId | list_extraction_examples_api_pipelines_extraction_examples_get |
-| summary     | List Extraction Examples                                       |
-| tags        | pipelines                                                      |
-
-#### Relationships
-
-| Type        | Related Element                                    | Predicate    | Direction |
-| ----------- | -------------------------------------------------- | ------------ | --------- |
-| inter-layer | `application.applicationservice.pipeline-registry` | `references` | outbound  |
-| intra-layer | `api.responses.list-extraction-examples-responses` | `composes`   | outbound  |
-
 ### List Gold {#list-gold}
 
 **ID**: `api.operation.list-gold`
@@ -5502,32 +5469,6 @@ POST /api/classes/\{class_id\}/move — move a class to a different parent withi
 | inter-layer | `application.applicationservice.ontology-service` | `references` | outbound  |
 | intra-layer | `api.requestbody.class-move-request`              | `composes`   | outbound  |
 | intra-layer | `api.responses.move-class-responses`              | `composes`   | outbound  |
-
-### Preview Recognition {#preview-recognition}
-
-**ID**: `api.operation.preview-recognition`
-
-**Type**: `operation`
-
-Preview which extracted candidates would match existing ontology entities.
-
-#### Attributes
-
-| Name        | Value                                                                    |
-| ----------- | ------------------------------------------------------------------------ |
-| http_method | POST                                                                     |
-| http_path   | /api/pipelines/runs/\{run_id\}/recognition-preview                       |
-| operationId | preview_recognition_api_pipelines_runs__run_id__recognition_preview_post |
-| summary     | Preview Recognition                                                      |
-| tags        | pipelines                                                                |
-
-#### Relationships
-
-| Type        | Related Element                                                     | Predicate    | Direction |
-| ----------- | ------------------------------------------------------------------- | ------------ | --------- |
-| inter-layer | `application.applicationservice.schema-recognition-preview-service` | `references` | outbound  |
-| intra-layer | `api.requestbody.recognition-preview-request`                       | `composes`   | outbound  |
-| intra-layer | `api.responses.preview-recognition-responses`                       | `composes`   | outbound  |
 
 ### Preview Revert {#preview-revert}
 
@@ -7174,12 +7115,6 @@ A context-studio-proposal JSON document (version 1): taxonomy, title, rationale,
 
 **Type**: `requestbody`
 
-#### Relationships
-
-| Type        | Related Element                     | Predicate  | Direction |
-| ----------- | ----------------------------------- | ---------- | --------- |
-| intra-layer | `api.operation.preview-recognition` | `composes` | inbound   |
-
 ### ReferenceRelationsRequest {#referencerelationsrequest}
 
 **ID**: `api.requestbody.reference-relations-request`
@@ -7368,7 +7303,6 @@ Response containing the full application configuration with all sections and cur
 
 | Type        | Related Element                              | Predicate  | Direction |
 | ----------- | -------------------------------------------- | ---------- | --------- |
-| inter-layer | `ux.dataconfig.use-apply-reviewed-run`       | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-apply-run`                | `maps-to`  | inbound   |
 | intra-layer | `api.responses.apply-pipeline-run-responses` | `composes` | inbound   |
 
@@ -7531,9 +7465,7 @@ A pipeline run's candidate, discriminated by candidate_type: schema class, prope
 
 | Type        | Related Element                                                | Predicate  | Direction |
 | ----------- | -------------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `ux.dataconfig.use-individual-extraction-candidates`           | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-pipeline-candidates`                        | `maps-to`  | inbound   |
-| inter-layer | `ux.dataconfig.use-schema-extraction-candidates`               | `maps-to`  | inbound   |
 | intra-layer | `api.responses.get-individual-extraction-candidates-responses` | `composes` | inbound   |
 | intra-layer | `api.responses.get-pipeline-candidates-generic-responses`      | `composes` | inbound   |
 | intra-layer | `api.responses.get-schema-extraction-candidates-responses`     | `composes` | inbound   |
@@ -8133,25 +8065,6 @@ Response containing the degree distribution histogram of the knowledge graph
 | intra-layer | `api.responses.get-individual-sources-responses`   | `composes` | inbound   |
 | intra-layer | `api.responses.get-relationship-sources-responses` | `composes` | inbound   |
 
-### ExtractionExampleResponse {#extractionexampleresponse}
-
-**ID**: `api.response.extraction-example-response`
-
-**Type**: `response`
-
-#### Attributes
-
-| Name        | Value                     |
-| ----------- | ------------------------- |
-| description | ExtractionExampleResponse |
-
-#### Relationships
-
-| Type        | Related Element                                    | Predicate  | Direction |
-| ----------- | -------------------------------------------------- | ---------- | --------- |
-| inter-layer | `ux.dataconfig.use-extraction-examples`            | `maps-to`  | inbound   |
-| intra-layer | `api.responses.list-extraction-examples-responses` | `composes` | inbound   |
-
 ### ExtractionResultSchema {#extractionresultschema}
 
 **ID**: `api.response.extraction-result-schema`
@@ -8183,7 +8096,7 @@ Response containing extraction results organized by layer with extracted entitie
 
 **Type**: `response`
 
-One reviewer or policy decision on a proposal operation (gold), returned in a paged list.
+One reviewer or policy decision on a proposal operation (gold), returned in a paged list and the JSONL export; carries the origin (pipeline, version, model) of the proposal it decides.
 
 #### Attributes
 
@@ -8195,6 +8108,7 @@ One reviewer or policy decision on a proposal operation (gold), returned in a pa
 
 | Type        | Related Element                        | Predicate  | Direction |
 | ----------- | -------------------------------------- | ---------- | --------- |
+| inter-layer | `ux.dataconfig.use-export-gold`        | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-proposal-decisions` | `maps-to`  | inbound   |
 | intra-layer | `api.responses.list-gold-responses`    | `composes` | inbound   |
 
@@ -8551,7 +8465,6 @@ Response containing a pipeline configuration with ID, name, provider, model, and
 | Type        | Related Element                                   | Predicate  | Direction |
 | ----------- | ------------------------------------------------- | ---------- | --------- |
 | inter-layer | `ux.dataconfig.use-cancel-extraction-run`         | `maps-to`  | inbound   |
-| inter-layer | `ux.dataconfig.use-extraction-review-runs`        | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-extraction-run`                | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-pipeline-run`                  | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-pipeline-runs`                 | `maps-to`  | inbound   |
@@ -8713,7 +8626,6 @@ Statistics about differences between draft and published taxonomy state: added, 
 
 | Type        | Related Element                               | Predicate  | Direction |
 | ----------- | --------------------------------------------- | ---------- | --------- |
-| inter-layer | `ux.dataconfig.use-recognition-preview`       | `maps-to`  | inbound   |
 | intra-layer | `api.responses.preview-recognition-responses` | `composes` | inbound   |
 
 ### ReferenceRelationsResponseSchema {#referencerelationsresponseschema}
@@ -10965,13 +10877,6 @@ Responses map of the list-concept-schemes operation.
 
 **Type**: `responses`
 
-#### Relationships
-
-| Type        | Related Element                            | Predicate  | Direction |
-| ----------- | ------------------------------------------ | ---------- | --------- |
-| intra-layer | `api.operation.list-extraction-examples`   | `composes` | inbound   |
-| intra-layer | `api.response.extraction-example-response` | `composes` | outbound  |
-
 ### list-gold-responses {#list-gold-responses}
 
 **ID**: `api.responses.list-gold-responses`
@@ -11257,7 +11162,6 @@ Responses map of the move-class operation.
 
 | Type        | Related Element                             | Predicate  | Direction |
 | ----------- | ------------------------------------------- | ---------- | --------- |
-| intra-layer | `api.operation.preview-recognition`         | `composes` | inbound   |
 | intra-layer | `api.response.recognition-preview-response` | `composes` | outbound  |
 
 ### preview-revert-responses {#preview-revert-responses}
@@ -11710,4 +11614,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-04T15:17:57.479Z | Model Version: 0.1.0
+Generated: 2026-12-04T19:02:28.232Z | Model Version: 0.1.0

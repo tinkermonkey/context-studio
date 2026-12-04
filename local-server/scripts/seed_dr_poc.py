@@ -21,7 +21,7 @@ move the Karpathy-loop baselines.
 Optionally writes a config.json for the app pointing at the seeded DBs
 (`--write-config`), copying every other setting (LLM keys, models) from
 `--base-config`, so the demo is: seed, then
-`CONFIG_PATH=<that config> python app.py`, then open /app/pipelines/review.
+`CONFIG_PATH=<that config> python app.py`, then open /app/proposals.
 
 Usage (from local-server/, venv active):
     python scripts/seed_dr_poc.py --db-dir /tmp/dr-poc \
