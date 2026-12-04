@@ -1988,15 +1988,17 @@ Reusable advocate personas, assigned to taxonomies as panels, give opinions on a
 
 #### Attributes
 
-| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | documentation | Reusable advocate personas, assigned to taxonomies as panels, give opinions on a change proposal's operations when a person or an agent asks; people still decide. Parent issue #1776, GitHub milestone 19.
 
-- \[ \] Advocates are defined and assigned to taxonomy panels, with five starter advocates (#1777, #1783, #1786)
-- \[ \] A person or an MCP agent can ask a panel about a proposal and read its opinions per operation, stale ones marked (#1778-#1781, #1784)
-- \[ \] Advocates look up the taxonomy themselves (#1782)
-- \[ \] Whether opinions help review is measured (#1785) |
-| status        | active                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+- \[x\] Advocates are defined and assigned to taxonomy panels, with five starter advocates (#1777, #1783, #1786)
+- \[x\] A person or an MCP agent can ask a panel about a proposal and read its opinions per operation, stale ones marked (#1778-#1781, #1784)
+- \[x\] Advocates look up the taxonomy themselves (#1782)
+- \[x\] Whether opinions help review is measured (#1785)
+
+Reached 2026-12-04. |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
 #### Relationships
 
@@ -2151,15 +2153,17 @@ The full test suites pass on Linux and offline, migrations hold up on real datab
 
 #### Attributes
 
-| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | documentation | The full test suites pass on Linux and offline, migrations hold up on real databases, and the dev tooling says what it enforces, so agents and people working on Context Studio aren't tripped by its own tooling. GitHub milestone 24.
 
-- \[ \] pytest, Vitest and E2E pass on Linux without reaching huggingface.co (#1822, #1823, #1824)
-- \[ \] A server run from source on a database behind the code says so and how to migrate, and migrations are idempotent (#1887, #1863)
-- \[ \] CLAUDE.md names the formatter CI enforces and the dev requirements don't fight it (#1850)
-- \[ \] import_bundle.py --dry-run validates a bundle for a new taxonomy (#1844) |
-| status        | active                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+- \[x\] pytest, Vitest and E2E pass on Linux without reaching huggingface.co (#1822, #1823, #1824)
+- \[x\] A server run from source on a database behind the code says so and how to migrate, and migrations are idempotent (#1887, #1863)
+- \[x\] CLAUDE.md names the formatter CI enforces and the dev requirements don't fight it (#1850)
+- \[x\] import_bundle.py --dry-run validates a bundle for a new taxonomy (#1844)
+
+Reached 2026-12-04. |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 #### Relationships
 
@@ -3816,4 +3820,4 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 ---
 
-Generated: 2026-12-04T16:14:09.693Z | Model Version: 0.1.0
+Generated: 2026-12-04T17:26:59.031Z | Model Version: 0.1.0
