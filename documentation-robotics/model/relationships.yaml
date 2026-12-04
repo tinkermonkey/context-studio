@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-04T19:40:14.955Z
+# Last updated: 2026-12-04T22:14:44.335Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -20388,5 +20388,96 @@
   target: motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum
   predicate: satisfies
   layer: application
+  targetLayer: motivation
+  category: structural
+- source: data-model.objectschema.model-price
+  target: api.response.model-price-view
+  predicate: maps-to
+  layer: data-model
+  targetLayer: api
+  category: structural
+- source: product.feature.run-cost-and-stage-progress
+  target: product.softwarecapability.pipeline-configuration-and-selection
+  predicate: realizes
+  layer: product
+  category: structural
+- source: product.feature.run-cost-and-stage-progress
+  target: product.persona.ontology-curator
+  predicate: serves
+  layer: product
+  category: structural
+- source: ux.view.extract-source-view
+  target: product.feature.run-cost-and-stage-progress
+  predicate: realizes
+  layer: ux
+  targetLayer: product
+  category: structural
+- source: api.operation.list-pipeline-configurations
+  target: product.feature.run-cost-and-stage-progress
+  predicate: exposes
+  layer: api
+  targetLayer: product
+  category: structural
+- source: application.applicationcomponent.ontology-chat-tools
+  target: motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition
+  target: motivation.principle.agents-propose-and-people-decide
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: product.milestone.agents-propose-spec-changes-without-workarounds
+  target: motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: motivation.requirement.new-classes-can-name-each-other-in-one-proposal
+  target: motivation.principle.agents-propose-and-people-decide
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: application.applicationservice.proposal-service
+  target: motivation.requirement.new-classes-can-name-each-other-in-one-proposal
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationcomponent.dr-spec-changes-exporter
+  target: motivation.requirement.new-classes-can-name-each-other-in-one-proposal
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: product.milestone.agents-propose-spec-changes-without-workarounds
+  target: motivation.requirement.new-classes-can-name-each-other-in-one-proposal
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: motivation.requirement.a-proposal-document-names-distinguish-from-classes-by-identifier
+  target: motivation.principle.agents-propose-and-people-decide
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: application.applicationfunction.proposal-document-import
+  target: motivation.requirement.a-proposal-document-names-distinguish-from-classes-by-identifier
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationfunction.proposal-document-export
+  target: motivation.requirement.a-proposal-document-names-distinguish-from-classes-by-identifier
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: product.milestone.agents-propose-spec-changes-without-workarounds
+  target: motivation.requirement.a-proposal-document-names-distinguish-from-classes-by-identifier
+  predicate: satisfies
+  layer: product
   targetLayer: motivation
   category: structural

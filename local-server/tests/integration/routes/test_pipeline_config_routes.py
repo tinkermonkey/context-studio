@@ -331,3 +331,21 @@ class TestStagePrompts:
         response = client.post(_SCHEMA_CONFIGS, json=body)
         assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
         assert "{term}" in response.json()["detail"]
+
+
+class TestConfigurationPrice:
+    """A configuration is priced by its model, so the Extract page's estimate can show a cost."""
+
+    def test_a_configuration_of_a_priced_model_lists_its_price(self, client):
+        body = {**_CREATE_BODY, "model": "claude-haiku-5-5"}
+        created = client.post(
+            "/api/pipelines/types/individual_extraction/implementations/default/configurations",
+            json=body,
+        ).json()
+
+        assert created["price"] == {"input": 0.10, "cache_read": 0.01, "output": 0.50}
+
+    def test_a_configuration_of_an_unpriced_model_lists_none(self, client):
+        created = _create_config(client).json()
+
+        assert created["price"] is None

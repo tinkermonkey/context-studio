@@ -153,17 +153,13 @@ export interface ModelPrice {
   output: number;
 }
 
-const asPrice = (v: unknown) => (typeof v === "number" && v >= 0 ? v : undefined);
-
 /**
- * A configuration's model price, when its parameters carry one
- * (`price_per_mtok_in`, optionally `price_per_mtok_out`); undefined otherwise.
+ * A configuration's model price, from the `price` the server lists it with;
+ * undefined for a model with no listed price.
  */
 export function configurationPrice(config?: PipelineConfiguration): ModelPrice | undefined {
-  const params = (config?.parameters ?? {}) as Record<string, unknown>;
-  const input = asPrice(params.price_per_mtok_in);
-  if (input === undefined) return undefined;
-  return { input, output: asPrice(params.price_per_mtok_out) ?? input };
+  const price = config?.price;
+  return price ? { input: price.input, output: price.output } : undefined;
 }
 
 /** A rough USD cost for extracting this much text, in this many chunks, in this many runs. */
@@ -198,6 +194,15 @@ export function formatUsd(usd: number): string {
 export const STAGE_SEQUENCES = {
   find_then_type: ["find_mentions", "type_mention", "derive_relationships"],
   single_call: ["find_individuals", "derive_relationships"],
+  // The LLM-only schema extraction: candidates are listed chunk by chunk, then
+  // each later stage is one model call over the whole run
+  default: [
+    "candidate_identification",
+    "definition_synthesis",
+    "placement",
+    "connection_proposal",
+    "disambiguation",
+  ],
 } as const;
 
 /** Every stage this page knows, whichever implementation reports it. */
@@ -206,6 +211,11 @@ export const RUN_STAGES = [
   "find_mentions",
   "type_mention",
   "derive_relationships",
+  "candidate_identification",
+  "definition_synthesis",
+  "placement",
+  "connection_proposal",
+  "disambiguation",
 ] as const;
 
 export type RunStage = (typeof RUN_STAGES)[number];
@@ -292,7 +302,7 @@ export function chunkStates(progress: RunProgress, running: boolean): ChunkState
   const { stage, done, chunks, chunksRead } = progress;
   return Array.from({ length: chunks }, (_, i): ChunkState => {
     if (stage === "find_individuals") return running ? "finding" : "waiting";
-    if (stage === "find_mentions") {
+    if (stage === "find_mentions" || stage === "candidate_identification") {
       return i < done ? "searched" : running && i === done ? "finding" : "waiting";
     }
     if (stage === "type_mention") return "searched";

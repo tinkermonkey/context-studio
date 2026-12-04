@@ -356,6 +356,106 @@ def test_a_target_created_earlier_in_the_document_says_so(house, repo):  # noqa:
         read_document(_document(DOCUMENT["operations"][1], move), repo)
 
 
+def _class(seq, identifier, distinguish_from=None):
+    fields = {"identifier": identifier, "scheme": "house_kinds", "title": identifier}
+    if distinguish_from is not None:
+        fields["distinguish_from"] = distinguish_from
+    return {"seq": seq, "op": "create", "kind": "class", "fields": fields}
+
+
+SIBLINGS = (
+    _class(1, "house_shed"),
+    _class(2, "house_barn", [{"class": "house_shed", "when": "it holds tools"}]),
+    {
+        "seq": 3,
+        "op": "update",
+        "kind": "class",
+        "target": "house_shed",
+        "fields": {"distinguish_from": [{"class": "house_barn", "when": "it holds animals"}]},
+    },
+)
+
+
+def test_two_new_classes_name_each_other_and_export_by_identifier(house, repo):  # noqa: F811
+    """#1989: create, create naming the first, update the first naming the second."""
+    proposal = _apply_all(house, _document(*SIBLINGS), repo)
+
+    assert {o.status for o in proposal.operations} == {OperationStatus.APPLIED}
+    shed = repo.get_by_identifier("house_shed")
+    barn = repo.get_by_identifier("house_barn")
+    assert shed.distinguish_from == [{"class_id": barn.id, "when": "it holds animals"}]
+    assert barn.distinguish_from == [{"class_id": shed.id, "when": "it holds tools"}]
+
+    exported = export_document(proposal, repo, house.decisions_of(proposal.id))
+
+    assert exported["skipped"] == []
+    by_seq = _by_seq(exported)
+    assert by_seq[2]["fields"]["distinguish_from"] == [
+        {"class": "house_shed", "when": "it holds tools"}
+    ]
+    assert by_seq[3]["target"] == "house_shed"
+    assert by_seq[3]["fields"]["distinguish_from"] == [
+        {"class": "house_barn", "when": "it holds animals"}
+    ]
+
+
+def test_an_exported_pair_imports_again(house, repo):  # noqa: F811
+    proposal = import_document(_document(*SIBLINGS), house, repo, ProposalSource.MCP)
+    exported = export_document(proposal, repo, house.decisions_of(proposal.id))
+
+    _, drafts, _ = read_document(exported, repo)
+
+    assert [(d.op, d.target_id, d.fields) for d in drafts] == [
+        (o.op, o.target_id, o.fields) for o in proposal.operations
+    ]
+
+
+def test_an_entry_naming_a_class_deleted_since_still_exports(house, repo):  # noqa: F811
+    """A deleted class has no name: its entry says class null, the operation still exports."""
+    entry = {"class": "house_room", "when": "it is indoors"}
+    created = _apply_all(house, _document(_class(1, "house_yard", [entry])), repo)
+    _apply_all(
+        house, _document({"seq": 1, "op": "delete", "kind": "class", "target": "house_room"}), repo
+    )
+
+    exported = export_document(created, repo, house.decisions_of(created.id))
+
+    assert exported["skipped"] == []
+    assert _by_seq(exported)[1]["fields"]["distinguish_from"] == [
+        {"class": None, "when": "it is indoors"}
+    ]
+
+
+def test_distinguish_from_names_a_class_of_the_taxonomy(house, repo):  # noqa: F811
+    entry = {"class": "house_room", "when": "it is indoors"}
+
+    _, drafts, _ = read_document(_document(_class(1, "house_yard", [entry])), repo)
+
+    room = repo.get_by_identifier("house_room")
+    assert drafts[0].fields["distinguish_from"] == [{"class_id": room.id, "when": "it is indoors"}]
+
+
+@pytest.mark.parametrize(
+    "entries, message",
+    [
+        ([{"class": "house_nowhere", "when": "never"}], "'house_nowhere' is no class"),
+        ([{"class_id": "house_room", "when": "x"}], 'list of {"class", "when"}'),
+        ({"class": "house_room"}, 'list of {"class", "when"}'),
+    ],
+)
+def test_distinguish_from_entries_are_checked(house, repo, entries, message):  # noqa: F811
+    with pytest.raises(ProposalDocumentError, match=message):
+        read_document(_document(_class(1, "house_yard", entries)), repo)
+
+
+def test_an_update_of_a_new_class_changes_only_distinguish_from(house, repo):  # noqa: F811
+    update = {"seq": 2, "op": "update", "kind": "class", "target": "house_shed"}
+    update["fields"] = {"title": "Shed"}
+
+    with pytest.raises(ProposalValidationError):
+        import_document(_document(SIBLINGS[0], update), house, repo, ProposalSource.MCP)
+
+
 def test_cardinality_is_checked_like_any_field(house, repo):  # noqa: F811
     move = {
         "seq": 1,

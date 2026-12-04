@@ -301,7 +301,11 @@ export function referencedClassIds(operation: ProposedOperation, refs?: RefMap):
       if (id && !id.startsWith("$")) ids.push(id);
     }
   }
-  if (operation.kind === "class" && operation.target_id) ids.push(operation.target_id);
+  if (operation.kind === "class" && operation.target_id) {
+    // A target may be a class this proposal creates (#1983): once made, its id.
+    const id = resolveRef(operation.target_id, refs);
+    if (!id.startsWith("$")) ids.push(id);
+  }
   // The classes a class's distinguish_from names, before and after.
   if (operation.kind === "class") {
     for (const values of [operation.fields ?? {}, operation.base ?? {}]) {

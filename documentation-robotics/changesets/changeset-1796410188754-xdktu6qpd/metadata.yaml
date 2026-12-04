@@ -1,0 +1,24 @@
+id: changeset-1796410188754-xdktu6qpd
+name: new-classes-name-each-other
+description: |-
+  Two classes created in one proposal can name each other in `distinguish_from` (#1983, follow-up to #1944).
+
+  A class update may target, by `"$ref"`, a class an earlier create in the same proposal makes, setting only `distinguish_from`: create A, create B naming `$A`, then update `$A` naming `$B`. The update waits for A's create (and B's) like anything that names a `$ref`; its base is taken from the class as it stands when it applies.
+
+  **In scope:** `application.applicationservice.proposal-service` validation and apply; auto-apply counts a `$ref` target; `application.applicationcomponent.dr-spec-changes-exporter` resolves a `$ref` target; the propose_changes tool says how; the review UI counts a `$ref` target and `distinguish_from` refs among what an operation names. The proposal document format is unchanged: its `distinguish_from` entries don't resolve names, so it can't name a class the document creates either way.
+
+  **Done when:** one proposal of create A, create B (distinguishing A) and update `$A` (distinguishing B) applies, waits or fails cleanly when a create isn't applied, auto-applies only once its create does, and exports; a `$ref`-target update setting anything but `distinguish_from` is refused; tests cover these.
+created: 2026-12-04T18:49:48.766Z
+modified: 2026-12-04T21:53:06.514Z
+status: committed
+baseSnapshot: v2:sha256:a909fea6bc87da34b8cc657341e8d60eeeb1adb1e724839f7e9334dfd598c64b
+origin:
+  kind: plan
+purpose: plan
+dependsOn:
+  - changeset-1796403952976-haxjmcp7u
+stats:
+  additions: 5
+  modifications: 0
+  deletions: 0
+lastSequence: 4

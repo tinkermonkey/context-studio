@@ -298,6 +298,120 @@ def test_a_distinguish_from_ref_must_name_a_class_create(world):
     assert "is a scheme, not a class" in caught.value.errors[0].message
 
 
+def _siblings(world):
+    """#1983: two new classes that name each other: create A, create B naming A, update $A."""
+    scheme_id = world["scheme"].id
+    document = _class_create(scheme_id, "Document", "document")
+    channel = _class_create(
+        scheme_id, "Channel", "channel", [{"class_id": "$document", "when": "it is the content"}]
+    )
+    back = OperationDraft(
+        3,
+        T.UPDATE,
+        K.CLASS,
+        "$document",
+        fields={"distinguish_from": [{"class_id": "$channel", "when": "it carries the content"}]},
+    )
+    document.seq, channel.seq = 1, 2
+    return world["proposals"].propose(
+        world["taxonomy"].id, "Siblings", [document, channel, back], ProposalSource.MCP
+    )
+
+
+def test_two_new_classes_distinguish_each_other_in_one_proposal(world):
+    proposals, repo = world["proposals"], world["repo"]
+    proposal = _siblings(world)
+    assert proposal.operations[2].target_id == "$document"
+    # Its base is read when it applies, so the review never flags it stale
+    assert proposals.stale_operation_ids(proposal) == set()
+    assert proposal.operations[2].scope is ChangeScope.EDITORIAL  # as on an existing class
+
+    applied = proposals.apply(proposal.id, [o.id for o in proposal.operations])
+
+    assert [o.status for o in applied.operations] == [OperationStatus.APPLIED] * 3, [
+        o.reason for o in applied.operations
+    ]
+    document_id, channel_id, updated_id = (o.result_entity_id for o in applied.operations)
+    assert updated_id == document_id
+    assert repo.get_class(document_id).distinguish_from == [
+        {"class_id": channel_id, "when": "it carries the content"}
+    ]
+    assert repo.get_class(channel_id).distinguish_from == [
+        {"class_id": document_id, "when": "it is the content"}
+    ]
+    assert applied.operations[2].target_id == "$document"
+    assert applied.operations[2].base == {"distinguish_from": []}
+
+
+def test_an_update_of_a_new_class_waits_for_its_create(world):
+    proposal = _siblings(world)
+
+    proposals = world["proposals"]
+    created = proposals.apply(proposal.id, [proposal.operations[0].id])
+    assert proposals.stale_operation_ids(created) == set()
+
+    result = proposals.apply(proposal.id, [proposal.operations[2].id])
+
+    assert result.operations[2].status is OperationStatus.FAILED
+    assert result.operations[2].reason.startswith("unresolved_ref")
+
+
+def test_an_update_of_a_new_class_naming_a_rejected_create_fails(world):
+    proposals = world["proposals"]
+    proposal = _siblings(world)
+    document, channel, back = proposal.operations
+    proposals.reject(proposal.id, [channel.id])
+
+    result = proposals.apply(proposal.id, [document.id, back.id])
+
+    assert result.operations[0].status is OperationStatus.APPLIED
+    assert result.operations[2].status is OperationStatus.FAILED
+    assert result.operations[2].reason.startswith("unresolved_ref")
+
+
+@pytest.mark.parametrize(
+    ("draft", "message"),
+    [
+        (
+            OperationDraft(2, T.UPDATE, K.CLASS, "$document", fields={"title": "Doc"}),
+            "sets only distinguish_from",
+        ),
+        (
+            OperationDraft(2, T.DELETE, K.CLASS, "$document"),
+            "Only a class update can target $document",
+        ),
+        (
+            OperationDraft(
+                2,
+                T.UPDATE,
+                K.CLASS,
+                "$later",
+                fields={"distinguish_from": [{"class_id": "$document", "when": "x"}]},
+            ),
+            "names no create earlier in the proposal",
+        ),
+        (
+            OperationDraft(
+                2,
+                T.UPDATE,
+                K.CLASS,
+                "$document",
+                fields={"distinguish_from": [{"class_id": "$document", "when": "x"}]},
+            ),
+            "can't distinguish itself",
+        ),
+    ],
+)
+def test_an_update_of_a_new_class_is_refused_beyond_distinguish_from(world, draft, message):
+    document = _class_create(world["scheme"].id, "Document", "document")
+    document.seq = 1
+    with pytest.raises(ProposalValidationError) as caught:
+        world["proposals"].propose(
+            world["taxonomy"].id, "Bad", [document, draft], ProposalSource.MCP
+        )
+    assert message in caught.value.errors[0].message
+
+
 def test_standard_reference_takes_anchored_edits(world):
     """#1944: standard_reference is a long text field, edited by anchors like a description."""
     ontology, proposals, repo = world["ontology"], world["proposals"], world["repo"]

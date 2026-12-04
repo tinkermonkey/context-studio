@@ -1,0 +1,27 @@
+id: changeset-1796414636756-lrv249k4e
+name: document-classes-name-each-other
+description: |-
+  A proposal document can carry two new classes that name each other in `distinguish_from`, as `propose_changes` can since #1983 (#1989).
+
+  Today a document's `distinguish_from` entries pass through as `{class_id, when}` with internal ids, both ways, so a client can't name a class by identifier there, and can't name one the same document creates.
+
+  **In scope:**
+  - `application.applicationfunction.proposal-document-import`: entries are `{"class": "<class identifier>", "when"}`; the class is resolved like `parent` (the taxonomy's, or created earlier in the document). An update's `target` may name a class created earlier in the document, for `distinguish_from` only (ProposalService's `$ref`-target rule), so two new siblings are: create A, create B naming A, update A naming B.
+  - `application.applicationfunction.proposal-document-export`: writes entries by identifier, and an update of a class the proposal creates names its target by the create's identifier.
+  - `business.contract.proposal-document-contract`: its docstring says so.
+
+  **Done when:** a document with two new sibling classes that name each other imports, applies, and exports back by identifier, with tests.
+created: 2026-12-04T20:03:56.767Z
+modified: 2026-12-04T22:14:44.434Z
+status: committed
+baseSnapshot: v2:sha256:2b6a28d92fd6940db771be6623aa850f5f45b8997940f1d020cb537ddf73cd1b
+origin:
+  kind: plan
+purpose: plan
+dependsOn:
+  - changeset-1796410188754-xdktu6qpd
+stats:
+  additions: 5
+  modifications: 0
+  deletions: 0
+lastSequence: 4

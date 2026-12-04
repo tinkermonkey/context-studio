@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Literal
 
+from domain.extraction.llm_calls import TokenTally
 from domain.pipelines.entities import PipelineRunStatus, PipelineType, StageProgress
 from domain.pipelines.exceptions import PipelineInputError
 from domain.pipelines.ports import LLMProvider, LLMResponse, PipelineRunStatusWriter
@@ -155,6 +156,12 @@ class PipelineOrchestrator(ABC):
         self._llm_provider = llm_provider
         self._run_id = run_id
         self._status_writer = status_writer
+        # The tokens of every response _call_llm received, for a run to record
+        self._token_tally = TokenTally()
+
+    def spent_metadata(self) -> dict[str, int]:
+        """What the model calls made through _call_llm cost so far (TokenTally.usage)."""
+        return self._token_tally.usage()
 
     def build_graph(self) -> None:
         """
@@ -246,7 +253,7 @@ class PipelineOrchestrator(ABC):
         """
         if not self._llm_provider:
             raise RuntimeError("LLM provider not initialized")
-        return await self._llm_provider.complete_async(
+        response = await self._llm_provider.complete_async(
             system_prompt=system_prompt,
             user_prompt=user_prompt,
             model=model,
@@ -254,3 +261,5 @@ class PipelineOrchestrator(ABC):
             max_tokens=max_tokens,
             response_format=response_format,
         )
+        self._token_tally.add(response)
+        return response

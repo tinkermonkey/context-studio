@@ -183,7 +183,7 @@ def review_individuals(
         result.warnings = [f"Pre-review failed: {failed['failure_reason']}"]
     result.metadata = {
         "model": model,
-        "tokens_used": spent.total,
+        **spent.usage(),
         "duration_ms": int((time.time() - started) * 1000),
     }
     return result

@@ -12,7 +12,7 @@ from uuid import uuid4
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Any, Callable, TypeVar, cast
 
-from sqlalchemy import func
+from sqlalchemy import ColumnElement, func, literal_column
 from sqlalchemy.exc import IntegrityError, OperationalError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
@@ -949,7 +949,11 @@ class PipelineRepository:
         """
         if not source_ids:
             return []
-        source_id = func.json_extract(PipelineRun.input_summary, "$.source_id")
+        # Spelled as the idx_pipeline_runs_source_id index spells it, so the
+        # query uses the index instead of reading every run
+        source_id: ColumnElement[Any] = literal_column(
+            "json_extract(pipeline_runs.input_summary, '$.source_id')"
+        )
         session = self._get_session()
         try:
             rows = (

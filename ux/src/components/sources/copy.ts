@@ -70,6 +70,12 @@ export const sourcesCopy = {
       type_mention: (done: number, total: number) => `typing mentions, ${done} of ${total}`,
       derive_relationships: (done: number, total: number) =>
         `reading relationships, chunk ${Math.min(done + 1, total)} of ${total}`,
+      candidate_identification: (done: number, total: number) =>
+        `listing candidates, chunk ${Math.min(done + 1, total)} of ${total}`,
+      definition_synthesis: () => "writing definitions",
+      placement: () => "placing candidates",
+      connection_proposal: () => "proposing connections",
+      disambiguation: () => "separating senses",
     },
     runStarting: "starting",
     followRun: "Extracting…",
@@ -168,6 +174,32 @@ export const sourcesCopy = {
         headline: (done: number, total: number) =>
           `Reading relationships: chunk ${Math.min(done + 1, total)} of ${total}`,
         percentLabel: (percent: number) => `${percent}% of chunks read`,
+      },
+      candidate_identification: {
+        label: "List candidates",
+        headline: (done: number, total: number) =>
+          `Listing candidates: chunk ${Math.min(done + 1, total)} of ${total}`,
+        percentLabel: (percent: number) => `${percent}% of chunks searched for candidates`,
+      },
+      definition_synthesis: {
+        label: "Write definitions",
+        headline: () => "Writing definitions for the candidates",
+        percentLabel: (percent: number) => `${percent}% of the definitions written`,
+      },
+      placement: {
+        label: "Place candidates",
+        headline: () => "Placing the candidates in the taxonomy",
+        percentLabel: (percent: number) => `${percent}% of the candidates placed`,
+      },
+      connection_proposal: {
+        label: "Propose connections",
+        headline: () => "Proposing connections between the candidates",
+        percentLabel: (percent: number) => `${percent}% of the connections proposed`,
+      },
+      disambiguation: {
+        label: "Separate senses",
+        headline: () => "Separating the senses of ambiguous terms",
+        percentLabel: (percent: number) => `${percent}% of the senses separated`,
       },
     },
     stagesLabel: "Stages of the run",
