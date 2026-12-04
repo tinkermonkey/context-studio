@@ -24,7 +24,7 @@ from domain.ontology.services import OntologyService
 from domain.versioning.exceptions import ProposalValidationError
 from domain.versioning.proposal_service import ProposalService
 from domain.versioning.proposals import OperationDraft, OperationKind as K
-from domain.versioning.proposals import OperationStatus, ProposalSource
+from domain.versioning.proposals import ChangeScope, OperationStatus, ProposalSource
 from domain.versioning.proposals import OperationType as T
 from domain.versioning.revert_service import RevertService
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
@@ -192,7 +192,7 @@ def test_a_proposal_naming_another_taxonomys_class_fails_that_operation(world):
         ([{"class_id": "x", "when": "y", "type": "z"}], "{class_id, when}"),
         ([{"class_id": "ENDPOINT", "when": " "}], "needs a when"),
         ([{"class_id": "nope", "when": "the path"}], "not an existing class"),
-        ([{"class_id": "$callback", "when": "the path"}], "a class this proposal creates"),
+        ([{"class_id": "$nope", "when": "the path"}], "names no create earlier"),
     ],
 )
 def test_a_bad_definition_is_refused_when_proposed(world, value, message):
@@ -224,6 +224,107 @@ def test_a_bad_definition_is_refused_when_proposed(world, value, message):
             ProposalSource.MCP,
         )
     assert message in str(caught.value.errors[0].message)
+
+
+def _class_create(scheme_id, title, ref, distinguish_from=None):
+    fields = {"concept_scheme_id": scheme_id, "title": title}
+    if distinguish_from is not None:
+        fields["distinguish_from"] = distinguish_from
+    return OperationDraft(0, T.CREATE, K.CLASS, ref=ref, fields=fields)
+
+
+def test_a_new_class_distinguishes_from_one_created_before_it(world):
+    """#1944: distinguish_from names a class an earlier create makes, by "$ref"."""
+    proposals, repo, scheme_id = world["proposals"], world["repo"], world["scheme"].id
+    document = _class_create(scheme_id, "Document", "document")
+    channel = _class_create(
+        scheme_id, "Channel", "channel", [{"class_id": "$document", "when": "it is the content"}]
+    )
+    document.seq, channel.seq = 1, 2
+    proposal = proposals.propose(
+        world["taxonomy"].id, "Siblings", [document, channel], ProposalSource.MCP
+    )
+    assert proposal.operations[1].fields["distinguish_from"][0]["class_id"] == "$document"
+
+    applied = proposals.apply(proposal.id, [o.id for o in proposal.operations])
+    assert [o.status for o in applied.operations] == [OperationStatus.APPLIED] * 2, [
+        o.reason for o in applied.operations
+    ]
+    document_id, channel_id = (o.result_entity_id for o in applied.operations)
+    assert repo.get_class(channel_id).distinguish_from == [
+        {"class_id": document_id, "when": "it is the content"}
+    ]
+
+
+def test_a_distinguish_from_ref_to_a_create_not_applied_fails(world):
+    proposals, scheme_id = world["proposals"], world["scheme"].id
+    document = _class_create(scheme_id, "Document", "document")
+    channel = _class_create(
+        scheme_id, "Channel", "channel", [{"class_id": "$document", "when": "it is the content"}]
+    )
+    document.seq, channel.seq = 1, 2
+    proposal = proposals.propose(
+        world["taxonomy"].id, "Siblings", [document, channel], ProposalSource.MCP
+    )
+
+    result = proposals.apply(proposal.id, [proposal.operations[1].id])
+    assert result.operations[1].status is OperationStatus.FAILED
+    assert result.operations[1].reason.startswith("unresolved_ref")
+
+
+def test_a_distinguish_from_ref_must_name_a_class_create(world):
+    with pytest.raises(ProposalValidationError) as caught:
+        world["proposals"].propose(
+            world["taxonomy"].id,
+            "Bad",
+            [
+                OperationDraft(
+                    1,
+                    T.CREATE,
+                    K.SCHEME,
+                    ref="other",
+                    fields={"taxonomy_id": world["taxonomy"].id, "title": "Other"},
+                ),
+                OperationDraft(
+                    2,
+                    T.UPDATE,
+                    K.CLASS,
+                    world["operation"].id,
+                    fields={"distinguish_from": [{"class_id": "$other", "when": "x"}]},
+                ),
+            ],
+            ProposalSource.MCP,
+        )
+    assert "is a scheme, not a class" in caught.value.errors[0].message
+
+
+def test_standard_reference_takes_anchored_edits(world):
+    """#1944: standard_reference is a long text field, edited by anchors like a description."""
+    ontology, proposals, repo = world["ontology"], world["proposals"], world["repo"]
+    operation = world["operation"]
+    ontology.update_class(operation.id, standard_reference="OpenAPI 3.0 Operation Object")
+
+    proposal = proposals.propose(
+        world["taxonomy"].id,
+        "Newer OpenAPI",
+        [
+            OperationDraft(
+                1,
+                T.UPDATE,
+                K.CLASS,
+                operation.id,
+                fields={"standard_reference": {"edits": [{"replace": "3.0", "with": "3.1"}]}},
+            )
+        ],
+        ProposalSource.MCP,
+    )
+    stored = proposal.operations[0]
+    assert stored.fields["standard_reference"] == "OpenAPI 3.1 Operation Object"
+    assert stored.text_edits == {"standard_reference": [{"replace": "3.0", "with": "3.1"}]}
+
+    applied = proposals.apply(proposal.id, [stored.id])
+    assert applied.operations[0].status is OperationStatus.APPLIED, applied.operations[0].reason
+    assert repo.get_class(operation.id).standard_reference == "OpenAPI 3.1 Operation Object"
 
 
 def test_a_proposal_can_keep_a_class_deleted_since(world):
@@ -299,3 +400,40 @@ def test_rest_reads_and_writes_the_definition(world):
         json={"distinguish_from": [{"class_id": "nope", "when": "x"}]},
     )
     assert bad.status_code == 400, bad.text
+
+
+def _required_attribute(seq, class_id):
+    return OperationDraft(
+        seq,
+        T.CREATE,
+        K.ATTRIBUTE,
+        fields={
+            "class_id": class_id,
+            "identifier": "method",
+            "title": "Method",
+            "datatype": "string",
+            "is_required": True,
+        },
+    )
+
+
+def test_a_required_attribute_on_a_class_the_proposal_creates_is_additive(world):
+    """#1944: no element of a class the proposal creates exists, so nothing breaks."""
+    proposals, scheme_id = world["proposals"], world["scheme"].id
+    callback = _class_create(scheme_id, "Callback", "callback")
+    callback.seq = 1
+    proposal = proposals.propose(
+        world["taxonomy"].id,
+        "New class",
+        [callback, _required_attribute(2, "$callback")],
+        ProposalSource.MCP,
+    )
+    assert proposal.operations[1].scope is ChangeScope.ADDITIVE
+
+    existing = proposals.propose(
+        world["taxonomy"].id,
+        "Existing class",
+        [_required_attribute(1, world["operation"].id)],
+        ProposalSource.MCP,
+    )
+    assert existing.operations[0].scope is ChangeScope.BREAKING

@@ -967,6 +967,10 @@ export function outcomeRows(proposal: ChangeProposal, operationIds: string[]): O
         result = resolved;
       } else if (operation.status === "failed" || operation.status === "rejected") {
         result = operation.reason ?? operation.status;
+      } else if (operation.status === "applied" && operation.matched) {
+        // A matched create made nothing: its result is the individual it used.
+        const title = matchedAlternative(operation)?.title;
+        result = `used existing ${title ?? operation.result_entity_id ?? "individual"}`;
       } else if (operation.status === "applied") {
         result =
           operation.op === "delete" && !edited

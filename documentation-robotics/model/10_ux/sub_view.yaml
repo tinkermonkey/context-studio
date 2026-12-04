@@ -243,44 +243,6 @@ ux.subview.hierarchy-tree:
     created_at: 2026-11-19T15:02:28.474Z
     updated_at: 2026-11-19T15:02:28.474Z
     version: 1
-ux.subview.individual-candidate-review:
-  id: 9c4f8862-d463-44a1-bd29-a791b11a6d57
-  path: ux.subview.individual-candidate-review
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Individual Candidate Review
-  description: Review individual-extraction candidates before accepting.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/pipeline/extraction-review/IndividualCandidateReview.tsx
-        symbol: IndividualCandidateReview
-      - file: ux/src/components/pipeline/extraction-review/IndividualCandidateReview.tsx
-        symbol: ux.src.components.pipeline.extraction-review.IndividualCandidateReview
-  metadata:
-    created_at: 2026-11-19T15:02:28.474Z
-    updated_at: 2026-11-19T15:02:28.474Z
-    version: 1
-ux.subview.schema-candidate-review:
-  id: 03ce9856-d679-4617-95bf-b6926d16a23c
-  path: ux.subview.schema-candidate-review
-  spec_node_id: ux.subview
-  type: subview
-  layer_id: ux
-  name: Schema Candidate Review
-  description: Review schema-extraction candidates before accepting.
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
-        symbol: SchemaCandidateReview
-      - file: ux/src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
-        symbol: ux.src.components.pipeline.extraction-review.SchemaCandidateReview
-  metadata:
-    created_at: 2026-11-19T15:02:28.474Z
-    updated_at: 2026-11-19T15:02:28.474Z
-    version: 1
 ux.subview.individual-extraction-wizard:
   id: 53dd4e7b-04e9-4ed1-b4ec-403ebda6b55a
   path: ux.subview.individual-extraction-wizard
@@ -786,4 +748,23 @@ ux.subview.opinion-list:
   metadata:
     created_at: 2026-12-04T15:00:41.177Z
     updated_at: 2026-12-04T15:00:41.177Z
+    version: 1
+ux.subview.export-gold-button:
+  id: c658d257-b660-433e-a41f-430d4c369c5d
+  path: ux.subview.export-gold-button
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Export Gold Button
+  description: "The taxonomy page's Export gold button: downloads the taxonomy's gold (every decision, with its pipeline, version and model) as a JSONL file."
+  attributes:
+    title: Export gold
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/routes/app/schema/taxonomies_.$id.tsx
+        symbol: TaxonomyPage
+  metadata:
+    created_at: 2026-12-04T17:25:57.907Z
+    updated_at: 2026-12-04T17:25:57.907Z
     version: 1

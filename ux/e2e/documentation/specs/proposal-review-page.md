@@ -33,18 +33,18 @@ Source title: `E2E Review Notes`. Each quote (`Billing Service`, `Mail Gateway`,
 
 ### Seed (`seedReviewProposal(page)`, a local helper inside the spec, not a new factory)
 
-| Ref | How | Data |
-|---|---|---|
-| `taxonomy` | `createTaxonomy(page, { title: "E2E Review Taxonomy" })` | |
-| `scheme` | `createConceptScheme(page, taxonomy.id, { title: "E2E Review Layer" })` | the only layer, so one element group, `review-group-{scheme.id}` (rows first render under `review-group-loading` and move there once classes and schemes load, which remounts them: wait for it before clicking rows) |
-| `appService` | `createClass(page, scheme.id, { title: "E2E Review Application Service", description: "A service an application exposes to its users." })` | the proposed class of all three elements |
-| `techNode` | `createClass(page, scheme.id, { title: "E2E Review Technology Node", description: "A piece of infrastructure that runs or carries software." })` | the better class picked for element 2 |
-| `actor` | `createClass(page, scheme.id, { title: "E2E Review Business Actor", description: "A person or organisation that takes part in the business." })` | a distractor, so the picker has more than one other class |
-| `property` | `createPropertyDefinition(page, { identifier: "e2e_review_serves", title: "E2E Review Serves" })` | no domain or range, so no domain/range mismatch; the predicate shows as its identifier |
-| `dataset` | `apiRequest(page, "/api/datasets", { method: "POST", body: { taxonomy_id, identifier: "e2e-review", title: "E2E Review" } })` | named in the source and the proposal |
-| `source` | `apiRequest(page, "/api/sources", { method: "POST", body: { taxonomy_id, dataset: "e2e-review", title: "E2E Review Notes", text: TEXT } })` | assert `status === "ready"` before going on |
-| `sourceText` | `apiRequest(page, \`/api/sources/${source.id}/text\`)` | **compute every passage's offsets from `sourceText.text` (plus `sourceText.start`)**, not from `TEXT`: the reader may normalise the pasted text |
-| `proposal` | `apiRequest(page, "/api/proposals", { method: "POST", body })` (below) | returns 201 with every operation `pending` |
+| Ref          | How                                                                                                                                              | Data                                                                                                                                                                                                                  |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `taxonomy`   | `createTaxonomy(page, { title: "E2E Review Taxonomy" })`                                                                                         |                                                                                                                                                                                                                       |
+| `scheme`     | `createConceptScheme(page, taxonomy.id, { title: "E2E Review Layer" })`                                                                          | the only layer, so one element group, `review-group-{scheme.id}` (rows first render under `review-group-loading` and move there once classes and schemes load, which remounts them: wait for it before clicking rows) |
+| `appService` | `createClass(page, scheme.id, { title: "E2E Review Application Service", description: "A service an application exposes to its users." })`       | the proposed class of all three elements                                                                                                                                                                              |
+| `techNode`   | `createClass(page, scheme.id, { title: "E2E Review Technology Node", description: "A piece of infrastructure that runs or carries software." })` | the better class picked for element 2                                                                                                                                                                                 |
+| `actor`      | `createClass(page, scheme.id, { title: "E2E Review Business Actor", description: "A person or organisation that takes part in the business." })` | a distractor, so the picker has more than one other class                                                                                                                                                             |
+| `property`   | `createPropertyDefinition(page, { identifier: "e2e_review_serves", title: "E2E Review Serves" })`                                                | no domain or range, so no domain/range mismatch; the predicate shows as its identifier                                                                                                                                |
+| `dataset`    | `apiRequest(page, "/api/datasets", { method: "POST", body: { taxonomy_id, identifier: "e2e-review", title: "E2E Review" } })`                    | named in the source and the proposal                                                                                                                                                                                  |
+| `source`     | `apiRequest(page, "/api/sources", { method: "POST", body: { taxonomy_id, dataset: "e2e-review", title: "E2E Review Notes", text: TEXT } })`      | assert `status === "ready"` before going on                                                                                                                                                                           |
+| `sourceText` | `apiRequest(page, \`/api/sources/${source.id}/text\`)`                                                                                           | **compute every passage's offsets from `sourceText.text` (plus `sourceText.start`)**, not from `TEXT`: the reader may normalise the pasted text                                                                       |
+| `proposal`   | `apiRequest(page, "/api/proposals", { method: "POST", body })` (below)                                                                           | returns 201 with every operation `pending`                                                                                                                                                                            |
 
 Proposal body:
 
@@ -181,7 +181,7 @@ The default approval policy has no auto-apply rules, so all four operations stay
 ### Cleanup
 
 - `fixtures/app-test` runs `clearTestData(page)` before each test. Also call `clearTestData(page)` in `afterEach`. It drains individuals (including those the apply created), properties, classes, schemes and taxonomies. Deleting the taxonomy cascades to its datasets and sources (`ondelete="CASCADE"`).
-- Change proposals have no taxonomy foreign key and no delete route, so the seeded proposal stays in the isolated DB until the next `global-setup` reset. It is harmless because tests address it by id (same as pipeline runs in `extraction-review.md`).
+- Change proposals have no taxonomy foreign key and no delete route, so the seeded proposal stays in the isolated DB until the next `global-setup` reset. It is harmless because tests address it by id.
 
 ## Open Questions
 
@@ -205,6 +205,6 @@ From `ux/e2e/fixtures/factories.ts` (via `fixtures/test-helpers.ts`):
 
 From `ux/e2e/fixtures/api-client.ts`:
 
-- `apiRequest`: dataset, source, source text, proposal, and the verification reads. There are no factories for datasets, sources or proposals. The spec keeps them in one local `seedReviewProposal(page)` helper, not new shared factories, as `extraction-review.spec.ts` does with `seedDrScope`.
+- `apiRequest`: dataset, source, source text, proposal, and the verification reads. There are no factories for datasets, sources or proposals. The spec keeps them in one local `seedReviewProposal(page)` helper, not new shared factories.
 
 Test fixture: `import { test, expect } from "../../fixtures/app-test"`. Proposed file: `ux/e2e/tests/proposals/proposal-review-page.spec.ts`.

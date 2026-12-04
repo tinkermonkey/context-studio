@@ -126,7 +126,6 @@ from adapters.web.chat_routes import router as chat_router
 from adapters.web.claims_routes import router as claims_router
 from adapters.web.decision_routes import router as decision_router
 from adapters.web.drift_routes import router as drift_router
-from adapters.web.extraction_examples import load_extraction_examples
 from adapters.web.extraction_routes import router as extraction_router
 from adapters.web.graph_routes import router as graph_router
 from adapters.web.interchange_routes import router as interchange_router
@@ -195,9 +194,6 @@ from domain.ontology.ports import OntologyRepository
 from domain.ontology.services import OntologyService
 from domain.pipelines.bootstrap import register_pipelines
 from domain.pipelines.claim_triage.categories import ClaimTriageCategories
-from domain.pipelines.individual_extraction.apply_service import (
-    IndividualExtractionApplyService,
-)
 from domain.pipelines.proposal_comparison import ProposalComparisonService
 from domain.pipelines.registry import (
     PipelineConfigurationRegistry,
@@ -205,12 +201,6 @@ from domain.pipelines.registry import (
     PipelineTypeRegistry,
 )
 from domain.pipelines.requested_via import RequestedVia
-from domain.pipelines.schema_extraction.apply_service import (
-    SchemaExtractionApplyService,
-)
-from domain.pipelines.schema_extraction.recognition_preview import (
-    SchemaRecognitionPreviewService,
-)
 from domain.pipelines.schema_node_connection_refinement.apply_service import (
     SchemaConnectionRefinementApplyService,
 )
@@ -704,10 +694,6 @@ async def lifespan(app: FastAPI):
             "AdminService created and wired with metrics, config store, and dataset" " repository"
         )
 
-        # Example paragraphs for the extraction review page (read-only, ships with the app)
-        app.state.extraction_examples = load_extraction_examples()
-        logger.info(f"Loaded {len(app.state.extraction_examples)} extraction examples")
-
         # --- Wire event subscriptions ---
 
         event_publisher.subscribe(GraphInvalidated, graph_service.on_graph_invalidated)
@@ -907,16 +893,7 @@ async def lifespan(app: FastAPI):
         app.state.type_registry = type_registry
         app.state.pipeline_config_repo = pipeline_config_repo
 
-        # Pipeline apply services — materialize pipeline output into ontology entities
-        app.state.schema_extraction_apply_svc = SchemaExtractionApplyService(
-            ontology_service, ontology_repo
-        )
-        app.state.schema_recognition_preview_svc = SchemaRecognitionPreviewService(
-            ontology_repo, schema_index=schema_vector_index, embedding_service=embedding_service
-        )
-        app.state.individual_extraction_apply_svc = IndividualExtractionApplyService(
-            ontology_service, ontology_repo, individual_recognizer=individual_recognizer
-        )
+        # Pipeline apply services — apply a node suggestion run (grounding, refinements) to the ontology
         app.state.schema_grounding_apply_svc = SchemaGroundingApplyService(
             ontology_service, ontology_repo
         )

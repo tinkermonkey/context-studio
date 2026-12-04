@@ -23,15 +23,15 @@ Follows `ux/e2e/tests/proposals/review-blocked-rule-fixes.spec.ts`: fixtures fro
 
 A local helper `seedMappedClass(page)` run at the start of Test Cases 1 to 3 (Test Case 4 seeds its own, see there). Titles prefixed `E2E Propose Delete`.
 
-| Ref              | How                                                                                       | Notes |
-| ---------------- | ----------------------------------------------------------------------------------------- | ----- |
-| `sourceTaxonomy` | `createTaxonomy(page, { title: "E2E Propose Delete Source" })`                            | the class's taxonomy; the created proposal is on it |
-| `sourceScheme`   | `createConceptScheme(page, sourceTaxonomy.id, { title: "E2E Propose Delete Layer" })`     |       |
-| `sourceClass`    | `createClass(page, sourceScheme.id, { title: "E2E Propose Delete Persona" })`             | root class (no parent), so no `parent` retarget is suggested; the class the drawer deletes |
-| `targetTaxonomy` | `createTaxonomy(page, { title: "E2E Propose Delete Target" })`                            | the mapping's `target_taxonomy_id` |
-| `targetScheme`   | `createConceptScheme(page, targetTaxonomy.id, { title: "E2E Propose Delete Target Layer" })` |    |
-| `targetClass`    | `createClass(page, targetScheme.id, { title: "E2E Propose Delete Person" })`              | the rule's `target_class` |
-| `seedProposal`   | `POST /api/proposals` (body below), then `POST /api/proposals/{id}/apply` with `{ operation_ids: [mappingOp.id, ruleOp.id] }` | |
+| Ref              | How                                                                                                                           | Notes                                                                                      |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `sourceTaxonomy` | `createTaxonomy(page, { title: "E2E Propose Delete Source" })`                                                                | the class's taxonomy; the created proposal is on it                                        |
+| `sourceScheme`   | `createConceptScheme(page, sourceTaxonomy.id, { title: "E2E Propose Delete Layer" })`                                         |                                                                                            |
+| `sourceClass`    | `createClass(page, sourceScheme.id, { title: "E2E Propose Delete Persona" })`                                                 | root class (no parent), so no `parent` retarget is suggested; the class the drawer deletes |
+| `targetTaxonomy` | `createTaxonomy(page, { title: "E2E Propose Delete Target" })`                                                                | the mapping's `target_taxonomy_id`                                                         |
+| `targetScheme`   | `createConceptScheme(page, targetTaxonomy.id, { title: "E2E Propose Delete Target Layer" })`                                  |                                                                                            |
+| `targetClass`    | `createClass(page, targetScheme.id, { title: "E2E Propose Delete Person" })`                                                  | the rule's `target_class`                                                                  |
+| `seedProposal`   | `POST /api/proposals` (body below), then `POST /api/proposals/{id}/apply` with `{ operation_ids: [mappingOp.id, ruleOp.id] }` |                                                                                            |
 
 Seed body (ids from the factories, never typed in), the shape used by `review-blocked-rule-fixes.spec.ts`:
 

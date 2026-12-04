@@ -321,25 +321,6 @@ application.applicationservice.source-extraction-service:
     created_at: 2026-11-19T14:52:22.373Z
     updated_at: 2026-11-19T14:52:22.373Z
     version: 1
-application.applicationservice.schema-recognition-preview-service:
-  id: 86d9dd2a-fe2f-49e7-bb1d-044467cfc100
-  path: application.applicationservice.schema-recognition-preview-service
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: Schema Recognition Preview Service
-  description: Previews which extracted schema candidates would match existing ontology entities.
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/pipelines/schema_extraction/recognition_preview.py
-        symbol: SchemaRecognitionPreviewService
-  metadata:
-    created_at: 2026-11-19T14:52:22.373Z
-    updated_at: 2026-11-19T14:52:22.373Z
-    version: 1
 application.applicationservice.pipeline-registry:
   id: 4659b4bb-de69-4096-ae39-44722643c27b
   path: application.applicationservice.pipeline-registry

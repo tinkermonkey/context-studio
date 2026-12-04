@@ -1,0 +1,234 @@
+- type: add
+  elementId: motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+  layerName: motivation
+  after:
+    id: 40b1f36e-f908-403a-80f8-0f0788663e94
+    path: motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: New classes can distinguish from each other in one proposal
+    description: '#1944: a class''s distinguish_from may name, by "$ref", a class an earlier create in the same proposal makes, as parent_class_id can; the ref resolves to the class''s id when it applies, and the operation fails unresolved_ref if that create did not apply. Two sibling classes point at each other in one proposal: the second create names the first, and an update of the first (after the second) names the second.'
+    attributes:
+      requirementType: functional
+      priority: medium
+    metadata:
+      created_at: 2026-12-04T17:06:05.284Z
+      updated_at: 2026-12-04T17:06:05.284Z
+      version: 1
+  timestamp: 2026-12-04T17:06:05.296Z
+  sequenceNumber: 0
+- type: add
+  elementId: motivation.requirement.a-required-attribute-on-a-new-class-is-additive
+  layerName: motivation
+  after:
+    id: 7f9f3da5-dfc7-4232-93c9-c4146861d2e6
+    path: motivation.requirement.a-required-attribute-on-a-new-class-is-additive
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: A required attribute on a new class is additive
+    description: '#1944: an attribute create with is_required true is breaking because every existing element of its owner lacks the value; when its owner (class_id or property_id) is a "$ref" to a create in the same proposal, nothing of that owner exists yet, so the create is scored additive. A claimed scope can still make it stricter.'
+    attributes:
+      requirementType: functional
+      priority: medium
+    metadata:
+      created_at: 2026-12-04T17:06:05.284Z
+      updated_at: 2026-12-04T17:06:05.284Z
+      version: 1
+  timestamp: 2026-12-04T17:06:05.296Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal::realizes::motivation.principle.agents-propose-and-people-decide
+  layerName: motivation
+  after:
+    source: motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+    target: motivation.principle.agents-propose-and-people-decide
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-04T17:06:05.296Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: motivation.requirement.a-required-attribute-on-a-new-class-is-additive::realizes::motivation.principle.agents-propose-and-people-decide
+  layerName: motivation
+  after:
+    source: motivation.requirement.a-required-attribute-on-a-new-class-is-additive
+    target: motivation.principle.agents-propose-and-people-decide
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-04T17:06:05.296Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::satisfies::motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-04T17:06:05.296Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::satisfies::motivation.requirement.a-required-attribute-on-a-new-class-is-additive
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: motivation.requirement.a-required-attribute-on-a-new-class-is-additive
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-04T17:06:05.296Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: api.operation.create-proposal::satisfies::motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+  layerName: api
+  after:
+    source: api.operation.create-proposal
+    target: motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+    predicate: satisfies
+    layer: api
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-04T17:06:05.296Z
+  sequenceNumber: 6
+- type: update
+  elementId: motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits
+  layerName: motivation
+  before:
+    id: db319609-d4b0-4b80-bc58-25ddd8df3732
+    path: motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: A long text field is proposed as anchored edits
+    description: "#1630: a client changes part of a description or a taxonomy vision by edits anchored on the existing text (insert after an anchor, replace an anchor, delete an anchor), applied in order, instead of resending the whole value. The proposal is refused if an anchor is missing or appears more than once. Adding one bullet to a 7,000-character vision takes one short edit."
+    attributes: &a1
+      requirementType: functional
+      priority: high
+    metadata: &a2
+      created_at: 2026-11-25T02:12:36.072Z
+      updated_at: 2026-11-25T02:12:36.072Z
+      version: 1
+  after:
+    id: db319609-d4b0-4b80-bc58-25ddd8df3732
+    path: motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: A long text field is proposed as anchored edits
+    description: "#1630: a client changes part of a description, a taxonomy vision or a class's standard_reference (#1944) by edits anchored on the existing text (insert after an anchor, replace an anchor, delete an anchor), applied in order, instead of resending the whole value. The proposal is refused if an anchor is missing or appears more than once. Adding one bullet to a 7,000-character vision takes one short edit. The propose_changes tool description names the fields that take anchored edits."
+    attributes: *a1
+    metadata: *a2
+  timestamp: 2026-12-04T17:06:08.289Z
+  sequenceNumber: 7
+- type: add
+  elementId: product.milestone.agents-propose-spec-changes-without-workarounds
+  layerName: product
+  after:
+    id: 905c7acc-0862-4ec4-bb13-777cb5f33d74
+    path: product.milestone.agents-propose-spec-changes-without-workarounds
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Agents propose spec changes without workarounds
+    description: The propose_changes and read tools do what agents filing DR spec proposals expect, so a proposal session needs no follow-up proposals or hand-reading of the compiled spec.
+    attributes:
+      status: active
+      documentation: |-
+        Criteria:
+        - A proposal's new classes can name each other in distinguish_from, the tool says which fields take anchored edits, and a new class's required attributes score additive (#1944)
+        - An agent can read a class's attribute ids without the whole class, and list limits are honoured up to the documented max (#1945)
+        - A mapping_rule create lands at the position given (#1962)
+    metadata:
+      created_at: 2026-12-04T17:34:37.545Z
+      updated_at: 2026-12-04T17:34:37.545Z
+      version: 1
+  timestamp: 2026-12-04T17:34:37.612Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: product.milestone.agents-work-smoothly-in-context-studio::precedes::product.milestone.agents-propose-spec-changes-without-workarounds
+  layerName: product
+  after:
+    source: product.milestone.agents-work-smoothly-in-context-studio
+    target: product.milestone.agents-propose-spec-changes-without-workarounds
+    predicate: precedes
+    layer: product
+    category: structural
+  timestamp: 2026-12-04T17:34:37.612Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: product.milestone.agents-propose-spec-changes-without-workarounds::satisfies::motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+  layerName: product
+  after:
+    source: product.milestone.agents-propose-spec-changes-without-workarounds
+    target: motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-04T17:34:45.911Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: product.milestone.agents-propose-spec-changes-without-workarounds::satisfies::motivation.requirement.a-required-attribute-on-a-new-class-is-additive
+  layerName: product
+  after:
+    source: product.milestone.agents-propose-spec-changes-without-workarounds
+    target: motivation.requirement.a-required-attribute-on-a-new-class-is-additive
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-04T17:34:45.911Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: application.applicationcomponent.dr-spec-changes-exporter::satisfies::motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+  layerName: application
+  after:
+    source: application.applicationcomponent.dr-spec-changes-exporter
+    target: motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-04T17:46:15.437Z
+  sequenceNumber: 12
+- type: update
+  elementId: data-model.objectschema.proposed-operation
+  layerName: data-model
+  before:
+    id: 066a86b3-e78a-438c-a0ad-5e94092bb955
+    path: data-model.objectschema.proposed-operation
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Proposed Operation
+    description: "ProposedOperation: one proposed change (create, update or delete of an entity), with its status and decision. Status pending, applied, rejected, failed, or withdrawn (removed by its proposer, or its proposal withdrawn: not a decision). amended_at and amendments record changes its proposer made while it was pending. A restore create names a free target id (the deleted entity's snapshot id), so a reversal recreates it with its old id; a rejection carries a RejectionReason code (incorrect, keep_current and outdated added). An update may carry text_edits (anchored edits of description or vision, by field): fields then holds the text they resolved to and base the text they were resolved against, both rewritten to what was applied when accepted."
+    attributes: &a3
+      type: object
+    source_reference: &a4
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/proposals.py
+          symbol: ProposedOperation
+    metadata: &a5
+      created_at: 2026-11-19T14:54:15.821Z
+      updated_at: 2026-11-19T14:54:15.821Z
+      version: 1
+  after:
+    id: 066a86b3-e78a-438c-a0ad-5e94092bb955
+    path: data-model.objectschema.proposed-operation
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Proposed Operation
+    description: "ProposedOperation: one proposed change (create, update or delete of an entity), with its status and decision. Status pending, applied, rejected, failed, or withdrawn (removed by its proposer, or its proposal withdrawn: not a decision). amended_at and amendments record changes its proposer made while it was pending. A restore create names a free target id (the deleted entity's snapshot id), so a reversal recreates it with its old id; a rejection carries a RejectionReason code (incorrect, keep_current and outdated added). An update may carry text_edits (anchored edits of description, vision or standard_reference, by field): fields then holds the text they resolved to and base the text they were resolved against, both rewritten to what was applied when accepted."
+    attributes: *a3
+    source_reference: *a4
+    metadata: *a5
+  timestamp: 2026-12-04T17:48:26.040Z
+  sequenceNumber: 13

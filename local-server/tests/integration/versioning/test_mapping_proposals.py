@@ -5,6 +5,7 @@ source taxonomy, checked against both taxonomies when proposed, applied
 through MappingService under the proposal's run, and undone by reverting it.
 """
 
+import json
 import tempfile
 import time
 from pathlib import Path
@@ -12,6 +13,7 @@ from pathlib import Path
 import pytest
 from sqlalchemy.orm import sessionmaker
 
+from adapters.chat.proposal_tools import build_proposal_tools
 from adapters.events.in_process import InProcessEventPublisher
 from adapters.persistence.sqlite.change_repo import SQLiteChangeRepository
 from adapters.persistence.sqlite.connection import create_local_db_engine
@@ -281,6 +283,46 @@ def test_a_rule_added_at_a_position_moves_the_rest_down(world):
     assert [(r.id, r.position) for r in world.mapping_repo.list_rules(mapping.id)] == [
         (rules[0].id, 0),
         (rules[1].id, 1),
+    ]
+
+
+async def test_a_rule_proposed_over_mcp_lands_at_its_position(world):
+    """#1962: element rules are first match wins, so a guarded rule goes ahead by position."""
+    mapping, rules = world.a_mapping()
+    tool = next(
+        t
+        for t in build_proposal_tools(world.service, ProposalSource.MCP)
+        if t.spec.name == "propose_changes"
+    )
+    outcome = await tool.execute(
+        {
+            "taxonomy_id": world.dr.id,
+            "title": "Guarded rule first",
+            "operations": [
+                {
+                    "seq": 1,
+                    "op": "create",
+                    "kind": "mapping_rule",
+                    "fields": {
+                        "mapping_id": mapping.id,
+                        "kind": "element",
+                        "params": world.element(world.actor.id, world.external.id),
+                        "position": 1,
+                    },
+                }
+            ],
+        }
+    )
+    stored = json.loads(outcome.content)
+    assert stored["stored"] is True, stored
+    proposal = world.service.get(stored["id"])
+    assert proposal.operations[0].fields["position"] == 1
+
+    new_id = world.apply_all(proposal).operations[0].result_entity_id
+    assert [r.id for r in world.mapping_repo.list_rules(mapping.id)] == [
+        rules[0].id,
+        new_id,
+        rules[1].id,
     ]
 
 

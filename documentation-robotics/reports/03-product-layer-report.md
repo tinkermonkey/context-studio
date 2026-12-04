@@ -17,10 +17,10 @@ Product features, capabilities, personas, and milestones.
 | Metric                    | Count |
 | ------------------------- | ----- |
 | Elements                  | 114   |
-| Intra-Layer Relationships | 182   |
+| Intra-Layer Relationships | 179   |
 | Inter-Layer Relationships | 440   |
-| Inbound Relationships     | 346   |
-| Outbound Relationships    | 94    |
+| Inbound Relationships     | 344   |
+| Outbound Relationships    | 96    |
 
 **Cross-Layer References**:
 
@@ -47,7 +47,6 @@ Product features, capabilities, personas, and milestones.
 | `product.feature.demo-dataset-loader`                                | `feature`            | 2             |
 | `product.feature.export-bundle`                                      | `feature`            | 2             |
 | `product.feature.extraction-pre-review`                              | `feature`            | 3             |
-| `product.feature.extraction-review-bench`                            | `feature`            | 4             |
 | `product.feature.fix-blocked-rules-from-review`                      | `feature`            | 3             |
 | `product.feature.fix-rules-on-the-owning-taxonomy`                   | `feature`            | 3             |
 | `product.feature.gold-mode`                                          | `feature`            | 5             |
@@ -77,7 +76,8 @@ Product features, capabilities, personas, and milestones.
 | `product.feature.warn-before-proposing-a-delete`                     | `feature`            | 3             |
 | `product.feature.warn-before-removing-an-attribute-or-allowed-value` | `feature`            | 3             |
 | `product.milestone.advocates-review-proposals`                       | `milestone`          | 2             |
-| `product.milestone.agents-work-smoothly-in-context-studio`           | `milestone`          | 1             |
+| `product.milestone.agents-propose-spec-changes-without-workarounds`  | `milestone`          | 1             |
+| `product.milestone.agents-work-smoothly-in-context-studio`           | `milestone`          | 2             |
 | `product.milestone.chat-with-schema-and-data`                        | `milestone`          | 1             |
 | `product.milestone.clean-developer-tooling`                          | `milestone`          | 0             |
 | `product.milestone.client-round-trip`                                | `milestone`          | 1             |
@@ -89,7 +89,7 @@ Product features, capabilities, personas, and milestones.
 | `product.milestone.dr-catalog-gaps-proposed`                         | `milestone`          | 0             |
 | `product.milestone.dr-proof-of-concept`                              | `milestone`          | 0             |
 | `product.milestone.extraction-benchmark`                             | `milestone`          | 0             |
-| `product.milestone.extraction-review-and-tuning`                     | `milestone`          | 1             |
+| `product.milestone.extraction-review-and-tuning`                     | `milestone`          | 0             |
 | `product.milestone.extraction-review-ux`                             | `milestone`          | 0             |
 | `product.milestone.extraction-you-can-trust-on-real-documents`       | `milestone`          | 4             |
 | `product.milestone.honest-ci-gates`                                  | `milestone`          | 0             |
@@ -108,7 +108,7 @@ Product features, capabilities, personas, and milestones.
 | `product.milestone.review-workflow`                                  | `milestone`          | 3             |
 | `product.milestone.security-gaps-closed`                             | `milestone`          | 0             |
 | `product.persona.client-maintainer`                                  | `persona`            | 9             |
-| `product.persona.ontology-curator`                                   | `persona`            | 43            |
+| `product.persona.ontology-curator`                                   | `persona`            | 42            |
 | `product.softwarecapability.agent-access-over-mcp`                   | `softwarecapability` | 1             |
 | `product.softwarecapability.chat-assistant`                          | `softwarecapability` | 1             |
 | `product.softwarecapability.claims-triage`                           | `softwarecapability` | 2             |
@@ -117,11 +117,11 @@ Product features, capabilities, personas, and milestones.
 | `product.softwarecapability.desktop-application-packaging`           | `softwarecapability` | 1             |
 | `product.softwarecapability.extraction-benchmarking`                 | `softwarecapability` | 2             |
 | `product.softwarecapability.graph-exploration`                       | `softwarecapability` | 1             |
-| `product.softwarecapability.pipeline-configuration-and-selection`    | `softwarecapability` | 3             |
+| `product.softwarecapability.pipeline-configuration-and-selection`    | `softwarecapability` | 2             |
 | `product.softwarecapability.proposal-review-and-apply`               | `softwarecapability` | 17            |
 | `product.softwarecapability.reference-grounding`                     | `softwarecapability` | 2             |
 | `product.softwarecapability.schema-and-data-curation`                | `softwarecapability` | 3             |
-| `product.softwarecapability.source-extraction`                       | `softwarecapability` | 4             |
+| `product.softwarecapability.source-extraction`                       | `softwarecapability` | 3             |
 | `product.softwarecapability.workspace-administration`                | `softwarecapability` | 2             |
 | `product.softwarecapability.workspace-sync`                          | `softwarecapability` | 1             |
 | `product.userworkflow.adjudicate-a-client-plan`                      | `userworkflow`       | 6             |
@@ -395,7 +395,6 @@ flowchart TB
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.proposal-service`                                     | `product.softwarecapability.proposal-review-and-apply`                                       | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.reference-source`                                     | `product.softwarecapability.reference-grounding`                                             | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.revert-service`                                       | `product.softwarecapability.proposal-review-and-apply`                                       | `product`    | `realizes`   | many-to-many | medium   |
-| `application.applicationservice.realizes.product.feature`            | `application.applicationservice.schema-recognition-preview-service`                   | `product.feature.extraction-review-bench`                                                    | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.source-extraction-service`                            | `product.feature.extraction-pre-review`                                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.source-extraction-service`                            | `product.softwarecapability.source-extraction`                                               | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.source-file-store`                                    | `product.softwarecapability.source-extraction`                                               | `product`    | `realizes`   | many-to-many | medium   |
@@ -449,6 +448,8 @@ flowchart TB
 | `product.feature.delivers.motivation.value`                          | `product.feature.source-citations-on-entity-pages`                                    | `motivation.value.every-fact-is-traceable`                                                   | `motivation` | `delivers`   | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.source-citations-on-entity-pages`                                    | `motivation.requirement.extracted-facts-cite-their-source`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.sources-page-and-extract-flow`                                       | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.milestone.satisfies.motivation.requirement`                 | `product.milestone.agents-propose-spec-changes-without-workarounds`                   | `motivation.requirement.a-required-attribute-on-a-new-class-is-additive`                     | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.milestone.satisfies.motivation.requirement`                 | `product.milestone.agents-propose-spec-changes-without-workarounds`                   | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.persona.references.business.businessrole`                   | `product.persona.client-maintainer`                                                   | `business.businessrole.client-lander`                                                        | `business`   | `references` | many-to-many | medium   |
 | `product.persona.references.motivation.stakeholder`                  | `product.persona.client-maintainer`                                                   | `motivation.stakeholder.documentation-robotics-project`                                      | `motivation` | `references` | many-to-many | medium   |
 | `product.persona.references.motivation.stakeholder`                  | `product.persona.client-maintainer`                                                   | `motivation.stakeholder.house-project`                                                       | `motivation` | `references` | many-to-many | medium   |
@@ -555,7 +556,6 @@ flowchart TB
 | `ux.view.realizes.product.feature`                                   | `ux.view.delete-dataset-dialog`                                                       | `product.feature.schema-and-data-pages`                                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.dr-spec-drift-dialog`                                                        | `product.feature.check-drift`                                                                | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.extract-source-view`                                                         | `product.feature.sources-page-and-extract-flow`                                              | `product`    | `realizes`   | many-to-many | medium   |
-| `ux.view.realizes.product.feature`                                   | `ux.view.extraction-review-view`                                                      | `product.feature.extraction-review-bench`                                                    | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.graph-view`                                                                  | `product.feature.dataset-selector`                                                           | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.graph-view`                                                                  | `product.feature.graph-view`                                                                 | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.grounding-workflow-drawer`                                                   | `product.feature.reference-sources-and-grounding-workflows`                                  | `product`    | `realizes`   | many-to-many | medium   |
@@ -1024,32 +1024,6 @@ An optional stage of individual extraction that reviews each extracted element b
 | intra-layer | `product.softwarecapability.source-extraction`                               | `realizes`  | outbound  |
 | intra-layer | `product.persona.ontology-curator`                                           | `serves`    | outbound  |
 | intra-layer | `product.workflowstep.review-the-extraction-proposal`                        | `uses`      | inbound   |
-
-### Extraction Review Bench {#extraction-review-bench}
-
-**ID**: `product.feature.extraction-review-bench`
-
-**Type**: `feature`
-
-Paste-text tuning bench with an example library and recognition preview; applies reviewed candidates directly (not through a proposal).
-
-#### Attributes
-
-| Name     | Value     |
-| -------- | --------- |
-| priority | medium    |
-| status   | delivered |
-
-#### Relationships
-
-| Type        | Related Element                                                     | Predicate       | Direction |
-| ----------- | ------------------------------------------------------------------- | --------------- | --------- |
-| inter-layer | `application.applicationservice.schema-recognition-preview-service` | `realizes`      | inbound   |
-| inter-layer | `ux.view.extraction-review-view`                                    | `realizes`      | inbound   |
-| intra-layer | `product.softwarecapability.pipeline-configuration-and-selection`   | `realizes`      | outbound  |
-| intra-layer | `product.softwarecapability.source-extraction`                      | `realizes`      | outbound  |
-| intra-layer | `product.milestone.extraction-review-and-tuning`                    | `scheduled-for` | outbound  |
-| intra-layer | `product.persona.ontology-curator`                                  | `serves`        | outbound  |
 
 ### Fix Blocked Rules from Review {#fix-blocked-rules-from-review}
 
@@ -1988,15 +1962,17 @@ Reusable advocate personas, assigned to taxonomies as panels, give opinions on a
 
 #### Attributes
 
-| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | documentation | Reusable advocate personas, assigned to taxonomies as panels, give opinions on a change proposal's operations when a person or an agent asks; people still decide. Parent issue #1776, GitHub milestone 19.
 
-- \[ \] Advocates are defined and assigned to taxonomy panels, with five starter advocates (#1777, #1783, #1786)
-- \[ \] A person or an MCP agent can ask a panel about a proposal and read its opinions per operation, stale ones marked (#1778-#1781, #1784)
-- \[ \] Advocates look up the taxonomy themselves (#1782)
-- \[ \] Whether opinions help review is measured (#1785) |
-| status        | active                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+- \[x\] Advocates are defined and assigned to taxonomy panels, with five starter advocates (#1777, #1783, #1786)
+- \[x\] A person or an MCP agent can ask a panel about a proposal and read its opinions per operation, stale ones marked (#1778-#1781, #1784)
+- \[x\] Advocates look up the taxonomy themselves (#1782)
+- \[x\] Whether opinions help review is measured (#1785)
+
+Reached 2026-12-04. |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
 #### Relationships
 
@@ -2004,6 +1980,32 @@ Reusable advocate personas, assigned to taxonomies as panels, give opinions on a
 | ----------- | -------------------------------------------------------------- | ---------- | --------- |
 | intra-layer | `product.milestone.extraction-you-can-trust-on-real-documents` | `precedes` | outbound  |
 | intra-layer | `product.milestone.notarized-public-release`                   | `precedes` | outbound  |
+
+### Agents propose spec changes without workarounds {#agents-propose-spec-changes-without-workarounds}
+
+**ID**: `product.milestone.agents-propose-spec-changes-without-workarounds`
+
+**Type**: `milestone`
+
+The propose_changes and read tools do what agents filing DR spec proposals expect, so a proposal session needs no follow-up proposals or hand-reading of the compiled spec.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | Criteria:
+- A proposal's new classes can name each other in distinguish_from, the tool says which fields take anchored edits, and a new class's required attributes score additive (#1944)
+- An agent can read a class's attribute ids without the whole class, and list limits are honoured up to the documented max (#1945)
+- A mapping_rule create lands at the position given (#1962) |
+| status        | active                                                                                                                                                                                                                                                                                                                                                                                    |
+
+#### Relationships
+
+| Type        | Related Element                                                                      | Predicate   | Direction |
+| ----------- | ------------------------------------------------------------------------------------ | ----------- | --------- |
+| inter-layer | `motivation.requirement.a-required-attribute-on-a-new-class-is-additive`             | `satisfies` | outbound  |
+| inter-layer | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal` | `satisfies` | outbound  |
+| intra-layer | `product.milestone.agents-work-smoothly-in-context-studio`                           | `precedes`  | inbound   |
 
 ### Agents work smoothly in Context Studio {#agents-work-smoothly-in-context-studio}
 
@@ -2031,6 +2033,7 @@ Reached 2026-12-01.
 
 | Type        | Related Element                                                     | Predicate  | Direction |
 | ----------- | ------------------------------------------------------------------- | ---------- | --------- |
+| intra-layer | `product.milestone.agents-propose-spec-changes-without-workarounds` | `precedes` | outbound  |
 | intra-layer | `product.milestone.context-studios-own-tests-and-tooling-run-clean` | `precedes` | outbound  |
 
 ### Chat with schema and data {#chat-with-schema-and-data}
@@ -2151,15 +2154,17 @@ The full test suites pass on Linux and offline, migrations hold up on real datab
 
 #### Attributes
 
-| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | documentation | The full test suites pass on Linux and offline, migrations hold up on real databases, and the dev tooling says what it enforces, so agents and people working on Context Studio aren't tripped by its own tooling. GitHub milestone 24.
 
-- \[ \] pytest, Vitest and E2E pass on Linux without reaching huggingface.co (#1822, #1823, #1824)
-- \[ \] A server run from source on a database behind the code says so and how to migrate, and migrations are idempotent (#1887, #1863)
-- \[ \] CLAUDE.md names the formatter CI enforces and the dev requirements don't fight it (#1850)
-- \[ \] import_bundle.py --dry-run validates a bundle for a new taxonomy (#1844) |
-| status        | active                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+- \[x\] pytest, Vitest and E2E pass on Linux without reaching huggingface.co (#1822, #1823, #1824)
+- \[x\] A server run from source on a database behind the code says so and how to migrate, and migrations are idempotent (#1887, #1863)
+- \[x\] CLAUDE.md names the formatter CI enforces and the dev requirements don't fight it (#1850)
+- \[x\] import_bundle.py --dry-run validates a bundle for a new taxonomy (#1844)
+
+Reached 2026-12-04. |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 #### Relationships
 
@@ -2332,12 +2337,6 @@ Reached 2026-11-09.
 - \[x\] Visible stage prompts (#1490)
 - \[x\] No scheme picker; review fixes (#1314, #1445-#1447) |
 | status        | completed                                                                                                                                                                                                                                                                                                                                   |
-
-#### Relationships
-
-| Type        | Related Element                           | Predicate       | Direction |
-| ----------- | ----------------------------------------- | --------------- | --------- |
-| intra-layer | `product.feature.extraction-review-bench` | `scheduled-for` | inbound   |
 
 ### Extraction review UX {#extraction-review-ux}
 
@@ -2846,7 +2845,6 @@ Expert who designs schemas, writes taxonomy visions and adjudicates proposals; w
 | intra-layer | `product.feature.dataset-selector`                                   | `serves`     | inbound   |
 | intra-layer | `product.feature.demo-dataset-loader`                                | `serves`     | inbound   |
 | intra-layer | `product.feature.extraction-pre-review`                              | `serves`     | inbound   |
-| intra-layer | `product.feature.extraction-review-bench`                            | `serves`     | inbound   |
 | intra-layer | `product.feature.fix-blocked-rules-from-review`                      | `serves`     | inbound   |
 | intra-layer | `product.feature.fix-rules-on-the-owning-taxonomy`                   | `serves`     | inbound   |
 | intra-layer | `product.feature.gold-mode`                                          | `serves`     | inbound   |
@@ -3094,7 +3092,6 @@ Pipeline types, implementations and configurations; registry defaults; runs and 
 | inter-layer | `application.applicationservice.pipeline-selection-service` | `realizes`  | inbound   |
 | inter-layer | `motivation.requirement.one-way-to-select-a-pipeline`       | `satisfies` | outbound  |
 | inter-layer | `motivation.goal.trustworthy-extraction-into-datasets`      | `supports`  | outbound  |
-| intra-layer | `product.feature.extraction-review-bench`                   | `realizes`  | inbound   |
 | intra-layer | `product.feature.pipeline-run-wizard`                       | `realizes`  | inbound   |
 | intra-layer | `product.feature.runs-page`                                 | `realizes`  | inbound   |
 
@@ -3223,7 +3220,6 @@ Files, web pages and text turned into proposals of cited individuals and relatio
 | inter-layer | `motivation.requirement.relationships-limited-to-allowed-types` | `satisfies` | outbound  |
 | inter-layer | `motivation.goal.trustworthy-extraction-into-datasets`          | `supports`  | outbound  |
 | intra-layer | `product.feature.extraction-pre-review`                         | `realizes`  | inbound   |
-| intra-layer | `product.feature.extraction-review-bench`                       | `realizes`  | inbound   |
 | intra-layer | `product.feature.source-citations-on-entity-pages`              | `realizes`  | inbound   |
 | intra-layer | `product.feature.sources-page-and-extract-flow`                 | `realizes`  | inbound   |
 
@@ -3816,4 +3812,4 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 ---
 
-Generated: 2026-12-04T16:14:09.693Z | Model Version: 0.1.0
+Generated: 2026-12-04T19:02:28.232Z | Model Version: 0.1.0

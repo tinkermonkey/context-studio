@@ -85,8 +85,8 @@ class ProposedOperationRequest(BaseModel):
     fields: dict[str, Any] = Field(
         default_factory=dict,
         description="For a create, every field; for an update, only the changed ones; "
-        "for a move, the new parent, scheme or taxonomy. An update may give description or "
-        'vision as anchored edits instead of a whole value: {"edits": [{"after": anchor, '
+        "for a move, the new parent, scheme or taxonomy. An update may give description, "
+        'vision or standard_reference as anchored edits instead of a whole value: {"edits": [{"after": anchor, '
         '"insert": text} | {"replace": anchor, "with": text} | {"delete": anchor}, ...]}, '
         "applied in order; each anchor must appear exactly once in the current text. An "
         "operation read back has the text they made in fields and the edits in text_edits: "
@@ -877,7 +877,7 @@ class ProposedOperationResponse(BaseModel):
     text_edits: dict[str, list[dict[str, str]]] = Field(
         default_factory=dict,
         description="An update only: the anchored edits it was proposed with, by field "
-        "(description or vision). fields holds the text they make and base the text they "
+        "(description, vision or standard_reference). fields holds the text they make and base the text they "
         "were applied to; applying it applies them again to the text as it is then, and "
         "it is stale only when an anchor no longer matches. Empty otherwise",
     )
@@ -907,6 +907,11 @@ class ProposalOriginResponse(BaseModel):
         "settings, the stage prompts the implementation resolved (defaults included) and the "
         "model, temperature and output-token limit the run executed with. It does not cover "
         "the implementation's own code, prompts that live in code included",
+    )
+    model: Optional[str] = Field(
+        default=None,
+        description="The model the run executed with; null when it named none, and on "
+        "proposals made before runs recorded it",
     )
 
     @classmethod
@@ -1364,6 +1369,13 @@ class GoldDecisionResponse(BaseModel):
     probability: Optional[float] = None
     model: Optional[str] = Field(
         default=None, description="The decision model that produced the probability, if one did"
+    )
+    origin: Optional[dict[str, Any]] = Field(
+        default=None,
+        description="The pipeline that made the proposal, as {pipeline_type, implementation_id, "
+        "configuration_ref, configuration_version, digest, model}: which pipeline, which version "
+        "of it and which model produced the operation this decides. Null for a proposal no "
+        "pipeline run made and for decisions recorded before origins were kept",
     )
     superseded_at: Optional[datetime] = None
     superseded_by: Optional[str] = None

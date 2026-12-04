@@ -2,6 +2,7 @@
 
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -9,9 +10,12 @@ import pytest
 DEV_SH = Path(__file__).resolve().parents[3] / "dev.sh"
 
 pytestmark = pytest.mark.skipif(
-    not all(shutil.which(tool) for tool in ("bash", "git", "curl", "python3")),
-    reason="dev.sh needs bash, git, curl and python3",
+    not all(shutil.which(tool) for tool in ("bash", "git", "curl")),
+    reason="dev.sh needs bash, git and curl",
 )
+
+# The version this test runs on: dev.sh can find it (through uv or on PATH).
+RUNNING_PYTHON = f"{sys.version_info.major}.{sys.version_info.minor}"
 
 
 def run(
@@ -21,14 +25,14 @@ def run(
     return subprocess.run(args, cwd=cwd, capture_output=True, text=True, env=env)
 
 
-@pytest.fixture
-def repos(tmp_path: Path) -> tuple[Path, Path]:
-    """A scratch main checkout with no venv and a worktree of it."""
+def make_repos(tmp_path: Path, pinned: str) -> tuple[Path, Path]:
+    """A scratch main checkout pinning Python `pinned`, with no venv, and a worktree of it."""
     main = tmp_path / "main"
     (main / "local-server").mkdir(parents=True)
     (main / "ux").mkdir()
     for name in ("requirements.txt", "requirements-dev.txt"):
         (main / "local-server" / name).write_text("")
+    (main / "local-server" / ".python-version").write_text(f"{pinned}\n")
     (main / "ux" / "package-lock.json").write_text("{}")
     shutil.copy(DEV_SH, main / "dev.sh")
     run("git", "init", "-q", "-b", "main", cwd=main)
@@ -40,6 +44,23 @@ def repos(tmp_path: Path) -> tuple[Path, Path]:
     return main, worktree
 
 
+@pytest.fixture
+def repos(tmp_path: Path) -> tuple[Path, Path]:
+    """A scratch main checkout pinning the running Python, and a worktree of it."""
+    return make_repos(tmp_path, RUNNING_PYTHON)
+
+
+def venv_python_version(venv: Path) -> str:
+    """The major.minor version the venv's interpreter runs."""
+    result = run(
+        str(venv / "bin" / "python"),
+        "-c",
+        'import sys; print("%d.%d" % sys.version_info[:2])',
+        cwd=venv,
+    )
+    return result.stdout.strip()
+
+
 def test_setup_builds_the_venv_once_in_main_and_links_it(repos):
     main, worktree = repos
     result = run("./dev.sh", "--worktree", "--setup", "--backend-only", cwd=worktree)
@@ -47,7 +68,44 @@ def test_setup_builds_the_venv_once_in_main_and_links_it(repos):
     link = worktree / "local-server" / ".venv"
     assert link.is_symlink()
     assert link.resolve() == (main / "local-server" / ".venv").resolve()
-    assert (main / "local-server" / ".venv" / "bin" / "python").exists()
+    assert venv_python_version(main / "local-server" / ".venv") == RUNNING_PYTHON
+
+
+def test_setup_names_what_to_install_when_the_pinned_python_is_missing(tmp_path):
+    main, worktree = make_repos(tmp_path, "3.99")
+    env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path)}
+    result = run("./dev.sh", "--worktree", "--setup", "--backend-only", cwd=worktree, env=env)
+    assert result.returncode != 0
+    assert "Python 3.99" in result.stderr
+    assert "uv python install 3.99" in result.stderr
+    assert not (main / "local-server" / ".venv").exists()
+
+
+def fake_venv(venv: Path, script: str) -> None:
+    """A venv whose bin/python is a shell script."""
+    (venv / "bin").mkdir(parents=True)
+    python = venv / "bin" / "python"
+    python.write_text(f"#!/bin/sh\n{script}\n")
+    python.chmod(0o755)
+
+
+def test_setup_refuses_a_venv_on_another_python(repos):
+    main, worktree = repos
+    fake_venv(main / "local-server" / ".venv", "echo 3.1")
+    result = run("./dev.sh", "--worktree", "--setup", "--backend-only", cwd=worktree)
+    assert result.returncode != 0
+    assert (
+        f"runs Python 3.1, but local-server/.python-version pins {RUNNING_PYTHON}" in result.stderr
+    )
+    assert str((main / "local-server" / ".venv").resolve()) in result.stderr
+
+
+def test_setup_refuses_a_venv_whose_python_is_gone(repos):
+    main, worktree = repos
+    fake_venv(main / "local-server" / ".venv", "exit 1")
+    result = run("./dev.sh", "--worktree", "--setup", "--backend-only", cwd=worktree)
+    assert result.returncode != 0
+    assert "no working Python" in result.stderr
 
 
 def test_backend_only_skips_node_modules(repos):

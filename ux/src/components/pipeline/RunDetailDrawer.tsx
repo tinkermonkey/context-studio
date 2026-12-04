@@ -23,14 +23,14 @@ type RevertRunResponse = components["schemas"]["RevertRunResponse"];
 interface RunDetailDrawerProps {
   runId: string;
   onClose?: () => void;
-  /** Opens the Extraction review page for a schema/individual extraction run. */
-  onOpenExtractionReview?: (runId: string) => void;
+  /** Opens a proposal: where an extraction run's output is reviewed and applied. */
+  onOpenProposal?: (proposalId: string) => void;
 }
 
-/** Pipeline types reviewed and applied per candidate on the Extraction review page. */
-const EXTRACTION_REVIEW_TYPES = new Set(["schema_extraction", "individual_extraction"]);
+/** Pipeline types whose output is a proposal, reviewed and applied there, not from the run. */
+const PROPOSAL_TYPES = new Set(["schema_extraction", "individual_extraction"]);
 
-export function RunDetailDrawer({ runId, onClose, onOpenExtractionReview }: RunDetailDrawerProps) {
+export function RunDetailDrawer({ runId, onClose, onOpenProposal }: RunDetailDrawerProps) {
   const queryClient = useQueryClient();
 
   const { data: run, isLoading, error } = usePipelineRun(runId);
@@ -248,20 +248,24 @@ export function RunDetailDrawer({ runId, onClose, onOpenExtractionReview }: RunD
 
       {hasRunStatus(run.status, "completed") && (
         <>
-          {EXTRACTION_REVIEW_TYPES.has(run.pipeline_type) ? (
+          {PROPOSAL_TYPES.has(run.pipeline_type) ? (
             <InspectorPanel.Section title="Results">
               <div className="run-detail-results-section" data-testid="run-completed-section">
                 <p className="run-detail-review-hint">
-                  Review each candidate against its source text and apply what you accept.
+                  {run.proposal_id
+                    ? "This run's output is a proposal: review it against its source and apply what you accept there."
+                    : "This run made no proposal: it found nothing to propose."}
                 </p>
-                <Button
-                  variant="primary"
-                  onClick={() => onOpenExtractionReview?.(run.id)}
-                  disabled={!onOpenExtractionReview}
-                  data-testid="run-open-extraction-review"
-                >
-                  Review in Extraction review
-                </Button>
+                {run.proposal_id && (
+                  <Button
+                    variant="primary"
+                    onClick={() => onOpenProposal?.(run.proposal_id as string)}
+                    disabled={!onOpenProposal}
+                    data-testid="run-open-proposal"
+                  >
+                    Open the proposal
+                  </Button>
+                )}
               </div>
             </InspectorPanel.Section>
           ) : (
