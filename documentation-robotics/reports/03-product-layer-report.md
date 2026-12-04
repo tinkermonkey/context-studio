@@ -18,8 +18,8 @@ Product features, capabilities, personas, and milestones.
 | ------------------------- | ----- |
 | Elements                  | 115   |
 | Intra-Layer Relationships | 181   |
-| Inter-Layer Relationships | 443   |
-| Inbound Relationships     | 346   |
+| Inter-Layer Relationships | 444   |
+| Inbound Relationships     | 347   |
 | Outbound Relationships    | 97    |
 
 **Cross-Layer References**:
@@ -244,6 +244,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.get-claim-categories`                                                  | `product.feature.claims-page`                                                                | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-claim`                                                             | `product.feature.claims-page`                                                                | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-class`                                                             | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.get-class-sources`                                                     | `product.feature.source-citations-on-entity-pages`                                           | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-communities`                                                       | `product.feature.graph-view`                                                                 | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-concept-scheme`                                                    | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-configuration`                                                     | `product.feature.configuration-settings`                                                     | `product`    | `exposes`    | many-to-many | medium   |
@@ -1819,6 +1820,7 @@ EntitySources on individual pages and the relationship drawer: the source, page 
 
 | Type        | Related Element                                            | Predicate   | Direction |
 | ----------- | ---------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `api.operation.get-class-sources`                          | `exposes`   | inbound   |
 | inter-layer | `api.operation.get-individual-sources`                     | `exposes`   | inbound   |
 | inter-layer | `api.operation.get-relationship-sources`                   | `exposes`   | inbound   |
 | inter-layer | `motivation.value.every-fact-is-traceable`                 | `delivers`  | outbound  |
@@ -2025,7 +2027,7 @@ The propose_changes and read tools do what agents filing DR spec proposals expec
 - A proposal's new classes can name each other in distinguish_from, the tool says which fields take anchored edits, and a new class's required attributes score additive (#1944)
 - An agent can read a class's attribute ids without the whole class, and list limits are honoured up to the documented max (#1945)
 - A mapping_rule create lands at the position given (#1962) |
-| status        | active                                                                                                                                                                                                                                                                                                                                                                                    |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                 |
 
 #### Relationships
 
@@ -3843,4 +3845,4 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 ---
 
-Generated: 2026-12-04T21:36:40.713Z | Model Version: 0.1.0
+Generated: 2026-12-04T22:29:13.127Z | Model Version: 0.1.0

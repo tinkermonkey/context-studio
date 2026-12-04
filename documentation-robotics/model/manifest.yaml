@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-04T21:47:40.585Z
+updated: 2026-12-04T22:29:13.123Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -399,6 +399,9 @@ changeset_history:
     action: committed
   - name: class-provenance-and-phase-d-fixes
     committed_at: 2026-12-04T21:47:40.579Z
+    action: committed
+  - name: milestone-reached-agents-propose-spec-changes
+    committed_at: 2026-12-04T22:29:13.122Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

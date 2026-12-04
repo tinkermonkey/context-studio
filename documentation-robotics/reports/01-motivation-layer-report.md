@@ -18,8 +18,8 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | ------------------------- | ----- |
 | Elements                  | 98    |
 | Intra-Layer Relationships | 126   |
-| Inter-Layer Relationships | 311   |
-| Inbound Relationships     | 311   |
+| Inter-Layer Relationships | 312   |
+| Inbound Relationships     | 312   |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -175,6 +175,7 @@ flowchart TB
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.create-proposal`                                                                    | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.export-bundle`                                                                      | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.export-ontology`                                                                    | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
+| `api.operation.satisfies.motivation.requirement`                    | `api.operation.get-class-sources`                                                                  | `motivation.requirement.extracted-facts-cite-their-source`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.get-individual-sources`                                                             | `motivation.requirement.extracted-facts-cite-their-source`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.import-bundle`                                                                      | `motivation.requirement.bundle-import-records-its-source-revision`                           | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.import-bundle`                                                                      | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -2017,6 +2018,7 @@ Each extracted individual and relationship keeps source, page and quote; citatio
 
 | Type        | Related Element                                            | Predicate         | Direction |
 | ----------- | ---------------------------------------------------------- | ----------------- | --------- |
+| inter-layer | `api.operation.get-class-sources`                          | `satisfies`       | inbound   |
 | inter-layer | `api.operation.get-individual-sources`                     | `satisfies`       | inbound   |
 | inter-layer | `application.applicationservice.source-extraction-service` | `satisfies`       | inbound   |
 | inter-layer | `application.applicationservice.source-file-store`         | `satisfies`       | inbound   |
@@ -2968,4 +2970,4 @@ Mechanical changes clear in bulk by threshold, so the reviewer's time goes to th
 
 ---
 
-Generated: 2026-12-04T21:36:40.713Z | Model Version: 0.1.0
+Generated: 2026-12-04T22:29:13.127Z | Model Version: 0.1.0
