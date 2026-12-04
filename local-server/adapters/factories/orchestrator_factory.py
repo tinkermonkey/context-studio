@@ -43,6 +43,7 @@ from domain.pipelines.orchestration.noop import (
     NoOpPipelineState,
 )
 from domain.pipelines.ports import LLMProvider, PipelineRunStatusWriter
+from domain.pipelines.pricing import run_cost_usd
 from domain.pipelines.refinement.neighborhood import SchemaNeighborhoodTraversal
 from domain.pipelines.schema_extraction.open_orchestrator import (
     OpenSchemaExtractionOrchestrator,
@@ -572,11 +573,7 @@ def run_llm_metadata(state: PipelineState, result_state: PipelineState) -> dict[
         state: The state the run was executed with (create_selected_run)
         result_state: The state its orchestrator returned
     """
-    metadata = dict(result_state.llm_metadata or {})
-    model = state.input_data.get("model")
-    if model and not metadata.get("model"):
-        metadata["model"] = model
-    return metadata
+    return _with_model_and_cost(dict(result_state.llm_metadata or {}), state)
 
 
 def failed_run_llm_metadata(state: PipelineState, error: BaseException) -> dict[str, Any]:
@@ -590,10 +587,22 @@ def failed_run_llm_metadata(state: PipelineState, error: BaseException) -> dict[
         state: The state the run was executed with (create_selected_run)
         error: What its orchestrator raised
     """
-    metadata = dict(getattr(error, "llm_metadata", None) or {})
+    return _with_model_and_cost(dict(getattr(error, "llm_metadata", None) or {}), state)
+
+
+def _with_model_and_cost(metadata: dict[str, Any], state: PipelineState) -> dict[str, Any]:
+    """
+    The metadata with the model the run executed with, and what its calls cost
+    in USD when the model has a price (domain/pipelines/pricing.py) and the
+    metadata does not already say.
+    """
     model = state.input_data.get("model")
     if model and not metadata.get("model"):
         metadata["model"] = model
+    if metadata.get("cost_usd") is None:
+        cost = run_cost_usd(metadata, metadata.get("model"))
+        if cost is not None:
+            metadata["cost_usd"] = cost
     return metadata
 
 

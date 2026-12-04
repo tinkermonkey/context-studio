@@ -576,7 +576,14 @@ class TestFailedParts:
             await _run(extraction)
 
         assert str(raised.value) == f"Extraction failed for every chunk (3): {INCOMPLETE}"
-        assert raised.value.llm_metadata == {"model": "m", "tokens_used": 120, "duration_ms": 3}
+        assert raised.value.llm_metadata == {
+            "model": "m",
+            "tokens_used": 120,
+            "tokens_in": 0,
+            "tokens_cached": 0,
+            "tokens_out": 0,
+            "duration_ms": 3,
+        }
         assert extraction.typed == []
 
     async def test_a_reason_not_written_for_the_caller_is_not_shown(self):

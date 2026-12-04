@@ -37,6 +37,10 @@ FIRST_RETRY_WAIT_SECONDS = 1.0
 _T = TypeVar("_T")
 
 
+# The keys of TokenTally.usage, which a run records and sums across extractions
+USAGE_KEYS = ("tokens_used", "tokens_in", "tokens_cached", "tokens_out")
+
+
 class TokenTally:
     """
     The tokens of every LLM response received, whether or not it could be used.
@@ -47,9 +51,26 @@ class TokenTally:
 
     def __init__(self) -> None:
         self.total = 0
+        self.cached = 0
+        self.output = 0
 
     def add(self, response: LLMResponse) -> None:
         self.total += response.tokens_in + response.tokens_out
+        self.cached += response.tokens_cached
+        self.output += response.tokens_out
+
+    def usage(self) -> dict[str, int]:
+        """
+        What the responses cost, as a run records it: ``tokens_used`` (all of
+        them), ``tokens_in`` (input read at full price), ``tokens_cached``
+        (input read from the provider's prompt cache) and ``tokens_out``.
+        """
+        return {
+            "tokens_used": self.total,
+            "tokens_in": self.total - self.cached - self.output,
+            "tokens_cached": self.cached,
+            "tokens_out": self.output,
+        }
 
 
 def no_whole_answer(

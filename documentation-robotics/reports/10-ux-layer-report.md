@@ -18,9 +18,9 @@ User interface components, screens, and user experience elements.
 | ------------------------- | ----- |
 | Elements                  | 286   |
 | Intra-Layer Relationships | 499   |
-| Inter-Layer Relationships | 423   |
+| Inter-Layer Relationships | 424   |
 | Inbound Relationships     | 102   |
-| Outbound Relationships    | 321   |
+| Outbound Relationships    | 322   |
 
 **Cross-Layer References**:
 
@@ -687,6 +687,7 @@ flowchart TB
 | `ux.view.realizes.product.feature`                      | `ux.view.datasets-view`                                                                | `product.feature.schema-and-data-pages`                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.delete-dataset-dialog`                                                        | `product.feature.schema-and-data-pages`                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.dr-spec-drift-dialog`                                                         | `product.feature.check-drift`                                                | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                      | `ux.view.extract-source-view`                                                          | `product.feature.run-cost-and-stage-progress`                                | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.extract-source-view`                                                          | `product.feature.sources-page-and-extract-flow`                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.graph-view`                                                                   | `product.feature.dataset-selector`                                           | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.graph-view`                                                                   | `product.feature.graph-view`                                                 | `product`    | `realizes`   | many-to-many | medium   |
@@ -6573,6 +6574,7 @@ Choose a pipeline and extract one source into proposals.
 | Type        | Related Element                                 | Predicate  | Direction |
 | ----------- | ----------------------------------------------- | ---------- | --------- |
 | inter-layer | `navigation.route.extract-source-route`         | `maps-to`  | inbound   |
+| inter-layer | `product.feature.run-cost-and-stage-progress`   | `realizes` | outbound  |
 | inter-layer | `product.feature.sources-page-and-extract-flow` | `realizes` | outbound  |
 | intra-layer | `ux.dataconfig.use-cancel-extraction-run`       | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-datasets`                    | `binds-to` | outbound  |
@@ -7669,4 +7671,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-04T18:53:53.117Z | Model Version: 0.1.0
+Generated: 2026-12-04T20:45:19.619Z | Model Version: 0.1.0

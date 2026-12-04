@@ -1428,7 +1428,13 @@ class PipelineRun(BatchRun):
     __mapper_args__: Dict[str, Any] = {
         "polymorphic_abstract": True,
     }
-    __table_args__: Tuple[Any, ...] = (Index("idx_pipeline_impl_id", "implementation_id"),)
+    __table_args__: Tuple[Any, ...] = (
+        Index("idx_pipeline_impl_id", "implementation_id"),
+        # The runs on a source (list_source_runs): SQLite uses an expression
+        # index only for a query that spells the expression the same, with the
+        # path a literal (list_source_runs in pipeline_run_repo.py)
+        Index("idx_pipeline_runs_source_id", text("json_extract(input_summary, '$.source_id')")),
+    )
 
     def __repr__(self) -> str:
         return f"<PipelineRun(id={self.id}, type={self.pipeline_type}, status={self.status})>"

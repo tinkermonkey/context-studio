@@ -16,11 +16,11 @@ Product features, capabilities, personas, and milestones.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 114   |
-| Intra-Layer Relationships | 179   |
-| Inter-Layer Relationships | 440   |
-| Inbound Relationships     | 344   |
-| Outbound Relationships    | 96    |
+| Elements                  | 115   |
+| Intra-Layer Relationships | 181   |
+| Inter-Layer Relationships | 444   |
+| Inbound Relationships     | 346   |
+| Outbound Relationships    | 98    |
 
 **Cross-Layer References**:
 
@@ -67,6 +67,7 @@ Product features, capabilities, personas, and milestones.
 | `product.feature.propose-mapping-rule-changes`                       | `feature`            | 4             |
 | `product.feature.reference-sources-and-grounding-workflows`          | `feature`            | 2             |
 | `product.feature.reversal-proposals`                                 | `feature`            | 6             |
+| `product.feature.run-cost-and-stage-progress`                        | `feature`            | 2             |
 | `product.feature.runs-page`                                          | `feature`            | 2             |
 | `product.feature.schema-and-data-pages`                              | `feature`            | 2             |
 | `product.feature.source-citations-on-entity-pages`                   | `feature`            | 3             |
@@ -108,7 +109,7 @@ Product features, capabilities, personas, and milestones.
 | `product.milestone.review-workflow`                                  | `milestone`          | 3             |
 | `product.milestone.security-gaps-closed`                             | `milestone`          | 0             |
 | `product.persona.client-maintainer`                                  | `persona`            | 9             |
-| `product.persona.ontology-curator`                                   | `persona`            | 42            |
+| `product.persona.ontology-curator`                                   | `persona`            | 43            |
 | `product.softwarecapability.agent-access-over-mcp`                   | `softwarecapability` | 1             |
 | `product.softwarecapability.chat-assistant`                          | `softwarecapability` | 1             |
 | `product.softwarecapability.claims-triage`                           | `softwarecapability` | 2             |
@@ -117,7 +118,7 @@ Product features, capabilities, personas, and milestones.
 | `product.softwarecapability.desktop-application-packaging`           | `softwarecapability` | 1             |
 | `product.softwarecapability.extraction-benchmarking`                 | `softwarecapability` | 2             |
 | `product.softwarecapability.graph-exploration`                       | `softwarecapability` | 1             |
-| `product.softwarecapability.pipeline-configuration-and-selection`    | `softwarecapability` | 2             |
+| `product.softwarecapability.pipeline-configuration-and-selection`    | `softwarecapability` | 3             |
 | `product.softwarecapability.proposal-review-and-apply`               | `softwarecapability` | 17            |
 | `product.softwarecapability.reference-grounding`                     | `softwarecapability` | 2             |
 | `product.softwarecapability.schema-and-data-curation`                | `softwarecapability` | 3             |
@@ -320,6 +321,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.list-individuals`                                                      | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-mapping-uses`                                                     | `product.feature.mapping-pages`                                                              | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-mappings`                                                         | `product.feature.mapping-pages`                                                              | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.list-pipeline-configurations`                                          | `product.feature.run-cost-and-stage-progress`                                                | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-predicates-by-ids`                                                | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-property-definitions`                                             | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-proposal-opinions`                                                | `product.feature.advocate-opinions-in-review`                                                | `product`    | `exposes`    | many-to-many | medium   |
@@ -449,7 +451,9 @@ flowchart TB
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.source-citations-on-entity-pages`                                    | `motivation.requirement.extracted-facts-cite-their-source`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.sources-page-and-extract-flow`                                       | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.milestone.satisfies.motivation.requirement`                 | `product.milestone.agents-propose-spec-changes-without-workarounds`                   | `motivation.requirement.a-required-attribute-on-a-new-class-is-additive`                     | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.milestone.satisfies.motivation.requirement`                 | `product.milestone.agents-propose-spec-changes-without-workarounds`                   | `motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.milestone.satisfies.motivation.requirement`                 | `product.milestone.agents-propose-spec-changes-without-workarounds`                   | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`         | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.milestone.satisfies.motivation.requirement`                 | `product.milestone.agents-propose-spec-changes-without-workarounds`                   | `motivation.requirement.new-classes-can-name-each-other-in-one-proposal`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.persona.references.business.businessrole`                   | `product.persona.client-maintainer`                                                   | `business.businessrole.client-lander`                                                        | `business`   | `references` | many-to-many | medium   |
 | `product.persona.references.motivation.stakeholder`                  | `product.persona.client-maintainer`                                                   | `motivation.stakeholder.documentation-robotics-project`                                      | `motivation` | `references` | many-to-many | medium   |
 | `product.persona.references.motivation.stakeholder`                  | `product.persona.client-maintainer`                                                   | `motivation.stakeholder.house-project`                                                       | `motivation` | `references` | many-to-many | medium   |
@@ -555,6 +559,7 @@ flowchart TB
 | `ux.view.realizes.product.feature`                                   | `ux.view.datasets-view`                                                               | `product.feature.schema-and-data-pages`                                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.delete-dataset-dialog`                                                       | `product.feature.schema-and-data-pages`                                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.dr-spec-drift-dialog`                                                        | `product.feature.check-drift`                                                                | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                                   | `ux.view.extract-source-view`                                                         | `product.feature.run-cost-and-stage-progress`                                                | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.extract-source-view`                                                         | `product.feature.sources-page-and-extract-flow`                                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.graph-view`                                                                  | `product.feature.dataset-selector`                                                           | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.graph-view`                                                                  | `product.feature.graph-view`                                                                 | `product`    | `realizes`   | many-to-many | medium   |
@@ -1642,6 +1647,30 @@ Undo a landed proposal by proposing its reversal: a new proposal built from the 
 | intra-layer | `product.persona.ontology-curator`                                          | `serves`        | outbound  |
 | intra-layer | `product.workflowstep.revert-an-applied-proposal`                           | `uses`          | inbound   |
 
+### Run Cost and Stage Progress {#run-cost-and-stage-progress}
+
+**ID**: `product.feature.run-cost-and-stage-progress`
+
+**Type**: `feature`
+
+A run records its token split and cost; configurations of priced models show a price so the Extract page estimates one; schema runs report every stage.
+
+#### Attributes
+
+| Name     | Value     |
+| -------- | --------- |
+| priority | medium    |
+| status   | delivered |
+
+#### Relationships
+
+| Type        | Related Element                                                   | Predicate  | Direction |
+| ----------- | ----------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `api.operation.list-pipeline-configurations`                      | `exposes`  | inbound   |
+| inter-layer | `ux.view.extract-source-view`                                     | `realizes` | inbound   |
+| intra-layer | `product.softwarecapability.pipeline-configuration-and-selection` | `realizes` | outbound  |
+| intra-layer | `product.persona.ontology-curator`                                | `serves`   | outbound  |
+
 ### Runs Page {#runs-page}
 
 **ID**: `product.feature.runs-page`
@@ -2004,7 +2033,9 @@ The propose_changes and read tools do what agents filing DR spec proposals expec
 | Type        | Related Element                                                                      | Predicate   | Direction |
 | ----------- | ------------------------------------------------------------------------------------ | ----------- | --------- |
 | inter-layer | `motivation.requirement.a-required-attribute-on-a-new-class-is-additive`             | `satisfies` | outbound  |
+| inter-layer | `motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition`            | `satisfies` | outbound  |
 | inter-layer | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal` | `satisfies` | outbound  |
+| inter-layer | `motivation.requirement.new-classes-can-name-each-other-in-one-proposal`             | `satisfies` | outbound  |
 | intra-layer | `product.milestone.agents-work-smoothly-in-context-studio`                           | `precedes`  | inbound   |
 
 ### Agents work smoothly in Context Studio {#agents-work-smoothly-in-context-studio}
@@ -2862,6 +2893,7 @@ Expert who designs schemas, writes taxonomy visions and adjudicates proposals; w
 | intra-layer | `product.feature.propose-mapping-rule-changes`                       | `serves`     | inbound   |
 | intra-layer | `product.feature.reference-sources-and-grounding-workflows`          | `serves`     | inbound   |
 | intra-layer | `product.feature.reversal-proposals`                                 | `serves`     | inbound   |
+| intra-layer | `product.feature.run-cost-and-stage-progress`                        | `serves`     | inbound   |
 | intra-layer | `product.feature.runs-page`                                          | `serves`     | inbound   |
 | intra-layer | `product.feature.schema-and-data-pages`                              | `serves`     | inbound   |
 | intra-layer | `product.feature.source-citations-on-entity-pages`                   | `serves`     | inbound   |
@@ -3093,6 +3125,7 @@ Pipeline types, implementations and configurations; registry defaults; runs and 
 | inter-layer | `motivation.requirement.one-way-to-select-a-pipeline`       | `satisfies` | outbound  |
 | inter-layer | `motivation.goal.trustworthy-extraction-into-datasets`      | `supports`  | outbound  |
 | intra-layer | `product.feature.pipeline-run-wizard`                       | `realizes`  | inbound   |
+| intra-layer | `product.feature.run-cost-and-stage-progress`               | `realizes`  | inbound   |
 | intra-layer | `product.feature.runs-page`                                 | `realizes`  | inbound   |
 
 ### Proposal Review and Apply {#proposal-review-and-apply}
@@ -3812,4 +3845,4 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 ---
 
-Generated: 2026-12-04T19:02:28.232Z | Model Version: 0.1.0
+Generated: 2026-12-04T21:53:06.529Z | Model Version: 0.1.0

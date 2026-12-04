@@ -45,7 +45,12 @@
      "start": 259,
      "end": 360
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:05:56.367813Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "paid-access",
@@ -69,7 +74,12 @@
      "start": 9825,
      "end": 10003
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:07:29.654976Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "free-access",
@@ -92,7 +102,12 @@
      "start": 10212,
      "end": 10314
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:07:34.646138Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "exceptional-access",
@@ -109,7 +124,12 @@
      "start": 11018,
      "end": 11103
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:07:47.575465Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "customer-support",
@@ -131,7 +151,12 @@
      "start": 9976,
      "end": 10002
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:07:53.013251Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "sla",
@@ -155,7 +180,12 @@
      "start": 9931,
      "end": 9971
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:07:55.744360Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "terms-of-use",
@@ -172,7 +202,12 @@
      "start": 12319,
      "end": 12368
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:07:57.454461Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "api-usage-guidelines",
@@ -189,7 +224,12 @@
      "start": 12156,
      "end": 12237
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:08:03.274450Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "wikimedia-foundation",
@@ -215,7 +255,12 @@
      "start": 178,
      "end": 218
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:08:06.304058Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "wikimedia-enterprise-llc",
@@ -235,7 +280,12 @@
      "start": 21207,
      "end": 21304
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:08:08.846166Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "commercial-partnerships",
@@ -254,7 +304,12 @@
      "start": 20098,
      "end": 20258
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:08:18.278950Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "advancement-department",
@@ -268,7 +323,12 @@
      "start": 20186,
      "end": 20257
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:08:22.499183Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "technical-partnerships-team",
@@ -282,7 +342,12 @@
      "start": 21130,
      "end": 21189
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:08:27.797354Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "wikimedia-api-team",
@@ -296,7 +361,12 @@
      "start": 4023,
      "end": 4119
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:08:35.508748Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "wikimedia-deutschland",
@@ -310,7 +380,12 @@
      "start": 11463,
      "end": 11547
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:08:37.663289Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "board-of-trustees",
@@ -331,7 +406,12 @@
      "start": 21556,
      "end": 21638
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:08:39.312980Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "llc-board",
@@ -351,7 +431,12 @@
      "start": 21207,
      "end": 21358
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:08:43.837270Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "chief-advancement-officer",
@@ -365,7 +450,12 @@
      "start": 21373,
      "end": 21402
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:08:49.103700Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "general-counsel",
@@ -379,21 +469,12 @@
      "start": 21417,
      "end": 21432
     }
-   ]
-  },
-  {
-   "key": "cpto",
-   "title": "Chief Product and Technology Officer",
-   "class": "business.businessrole",
-   "tier": "supporting",
-   "description": "A Wikimedia Foundation leadership role that sits on the LLC board.",
-   "evidence": [
-    {
-     "quote": "Chief Product and Technology Officer",
-     "start": 21450,
-     "end": 21486
-    }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:08:50.624548Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "llc-president",
@@ -407,7 +488,12 @@
      "start": 21521,
      "end": 21554
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:17:37.402309Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "partnerhero",
@@ -421,7 +507,12 @@
      "start": 20550,
      "end": 20599
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:17:44.272359Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "vuurr",
@@ -435,7 +526,12 @@
      "start": 20601,
      "end": 20642
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:17:49.268272Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "super-natural-design",
@@ -449,7 +545,12 @@
      "start": 20648,
      "end": 20713
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:18:09.782105Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "speed-and-function",
@@ -463,7 +564,12 @@
      "start": 20896,
      "end": 20972
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:18:14.988262Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "commercial-reuser",
@@ -496,7 +602,12 @@
      "start": 3226,
      "end": 3322
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:18:30.973367Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "exceptional-access-requester",
@@ -517,7 +628,12 @@
      "start": 11583,
      "end": 11656
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:18:36.563720Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "wikimedia-movement",
@@ -543,7 +659,12 @@
      "start": 8190,
      "end": 8276
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:10:43.000921Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "wikimedia-community",
@@ -568,7 +689,12 @@
      "start": 2171,
      "end": 2272
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:10:58.551176Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "researchers-and-archivists",
@@ -586,7 +712,12 @@
      "start": 3092,
      "end": 3210
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:11:01.576381Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "readers",
@@ -603,7 +734,12 @@
      "start": 784,
      "end": 858
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:11:05.143954Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "exceptional-access-review",
@@ -617,7 +753,12 @@
      "start": 11242,
      "end": 11396
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:18:41.074211Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "human-rights-assessment",
@@ -634,7 +775,12 @@
      "start": 15244,
      "end": 15353
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:18:48.495764Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "sales",
@@ -654,7 +800,12 @@
      "start": 20601,
      "end": 20642
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:18:53.896398Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "community-consultation",
@@ -671,7 +822,12 @@
      "start": 9685,
      "end": 9812
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:18:57.182808Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "wikimedia-content",
@@ -699,7 +855,12 @@
      "start": 1292,
      "end": 1355
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:18:59.963055Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "exceptional-access-request",
@@ -713,24 +874,12 @@
      "start": 11141,
      "end": 11239
     }
-   ]
-  },
-  {
-   "key": "llc-reports",
-   "title": "LLC reports and official documents",
-   "class": "business.businessobject",
-   "tier": "supporting",
-   "description": "The LLC's reports and official documents, published on the Foundation's governance site.",
-   "aliases": [
-    "annual reports"
    ],
-   "evidence": [
-    {
-     "quote": "All reports and official documents of the LLC are published on a dedicated Wikimedia Enterprise page",
-     "start": 21722,
-     "end": 21822
-    }
-   ]
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:19:02.412207Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "snapshot-api",
@@ -756,7 +905,12 @@
      "start": 17567,
      "end": 17670
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:20:44.684504Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "on-demand-api",
@@ -782,7 +936,12 @@
      "start": 18480,
      "end": 18608
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:20:46.849153Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "realtime-api",
@@ -809,7 +968,12 @@
      "start": 19385,
      "end": 19494
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:20:48.474037Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "enterprise-apis",
@@ -838,7 +1002,12 @@
      "start": 9851,
      "end": 9879
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:20:50.917175Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "realtime-streaming",
@@ -858,7 +1027,12 @@
      "start": 19498,
      "end": 19588
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:20:54.021035Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "realtime-batch",
@@ -878,7 +1052,12 @@
      "start": 19591,
      "end": 19675
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:20:56.157784Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "event-filtering",
@@ -895,7 +1074,12 @@
      "start": 19807,
      "end": 19859
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:20:58.582637Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "structured-contents",
@@ -915,7 +1099,12 @@
      "start": 10722,
      "end": 10802
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:21:09.300496Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "article-payload",
@@ -943,7 +1132,12 @@
      "start": 16968,
      "end": 17101
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:21:12.858610Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "snapshot-dump-file",
@@ -967,7 +1161,12 @@
      "start": 17674,
      "end": 17764
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:21:16.774041Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "free-account-thresholds",
@@ -984,7 +1183,12 @@
      "start": 12796,
      "end": 12899
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:21:20.563797Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "wikimedia-dumps",
@@ -1005,7 +1209,12 @@
      "start": 17298,
      "end": 17390
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:21:25.943657Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "eventstream",
@@ -1032,7 +1241,12 @@
      "start": 18126,
      "end": 18196
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:21:29.186197Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "restbase",
@@ -1049,7 +1263,12 @@
      "start": 18197,
      "end": 18306
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:21:31.350463Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "enterprise-website",
@@ -1076,7 +1295,12 @@
      "start": 10212,
      "end": 10259
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:10:23.482722Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "api-authorization",
@@ -1093,7 +1317,12 @@
      "start": 10677,
      "end": 10716
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:21:36.268029Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "wikimedia-cloud-services",
@@ -1113,7 +1342,12 @@
      "start": 10392,
      "end": 10515
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:21:39.609970Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "paws",
@@ -1133,7 +1367,12 @@
      "start": 10516,
      "end": 10567
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:21:42.909882Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "cloud-vps",
@@ -1153,7 +1392,12 @@
      "start": 10516,
      "end": 10567
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:21:44.783577Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "toolforge",
@@ -1173,24 +1417,12 @@
      "start": 10516,
      "end": 10567
     }
-   ]
-  },
-  {
-   "key": "launch",
-   "title": "Launch (October 2021)",
-   "class": "product.milestone",
-   "tier": "supporting",
-   "description": "The service launched.",
-   "data": {
-    "status": "completed"
-   },
-   "evidence": [
-    {
-     "quote": "and launched in October 2021",
-     "start": 427,
-     "end": 455
-    }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:21:47.166161Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "goal-serve-commercial-reusers",
@@ -1204,7 +1436,12 @@
      "start": 259,
      "end": 360
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:11:11.126206Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "goal-reader-experience",
@@ -1218,7 +1455,12 @@
      "start": 784,
      "end": 858
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:11:18.487120Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "goal-reach",
@@ -1232,7 +1474,12 @@
      "start": 860,
      "end": 913
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:11:21.082319Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "goal-attribution",
@@ -1246,7 +1493,12 @@
      "start": 919,
      "end": 1042
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:11:24.194536Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "goal-content",
@@ -1263,7 +1515,12 @@
      "start": 4415,
      "end": 4564
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:11:36.575280Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "goal-resource-load",
@@ -1280,7 +1537,12 @@
      "start": 4567,
      "end": 4734
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:11:40.920811Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "goal-fundraising",
@@ -1297,7 +1559,12 @@
      "start": 4737,
      "end": 4870
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:11:42.433883Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "goal-democratize-data",
@@ -1314,7 +1581,12 @@
      "start": 2747,
      "end": 2871
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:11:44.476703Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "driver-movement-strategy",
@@ -1346,7 +1618,12 @@
      "start": 1704,
      "end": 1734
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:11:47.762806Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "driver-companies-do-not-reinvest",
@@ -1371,7 +1648,12 @@
      "start": 2230,
      "end": 2328
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:11:55.081313Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "assessment-barrier-to-entry",
@@ -1391,7 +1673,12 @@
      "start": 1075,
      "end": 1193
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:12:01.751825Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "driver-scraping-load",
@@ -1411,7 +1698,12 @@
      "start": 4606,
      "end": 4733
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:12:13.722474Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "principle-access-for-all",
@@ -1425,7 +1717,12 @@
      "start": 10022,
      "end": 10084
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:12:18.081269Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "principle-non-exclusivity",
@@ -1439,7 +1736,12 @@
      "start": 13831,
      "end": 14001
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:12:26.814589Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "principle-libre",
@@ -1456,7 +1758,12 @@
      "start": 5625,
      "end": 5698
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:12:31.935688Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "principle-gratis",
@@ -1473,7 +1780,12 @@
      "start": 6047,
      "end": 6130
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:12:34.790522Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "principle-revenue-supports-mission",
@@ -1494,7 +1806,12 @@
      "start": 8190,
      "end": 8276
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:15:08.075729Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "principle-avoid-revenue-dependency",
@@ -1511,7 +1828,12 @@
      "start": 7245,
      "end": 7354
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:15:15.016573Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "principle-self-funding",
@@ -1534,7 +1856,12 @@
      "start": 3970,
      "end": 4022
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:15:35.702597Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "constraint-copyright-licenses",
@@ -1554,7 +1881,12 @@
      "start": 12014,
      "end": 12155
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:15:39.873137Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "constraint-commercial-sales-policy",
@@ -1575,7 +1907,12 @@
      "start": 21639,
      "end": 21719
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:15:42.196046Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "constraint-human-rights-policy",
@@ -1596,7 +1933,12 @@
      "start": 15401,
      "end": 15485
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:15:44.522154Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "user-agent-policy",
@@ -1614,7 +1956,12 @@
      "start": 12347,
      "end": 12368
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:10:26.046326Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "constraint-wmf-decides",
@@ -1634,7 +1981,12 @@
      "start": 9107,
      "end": 9211
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:15:46.704629Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "constraint-community-tools-out-of-scope",
@@ -1655,7 +2007,12 @@
      "start": 4174,
      "end": 4273
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:15:48.480264Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "value-better-data-services",
@@ -1676,7 +2033,12 @@
      "start": 643,
      "end": 753
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:16:02.031300Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "req-frequency",
@@ -1696,7 +2058,12 @@
      "start": 3811,
      "end": 3873
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:16:06.022104Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "req-reliability",
@@ -1716,7 +2083,12 @@
      "start": 3876,
      "end": 3930
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:16:10.056784Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "req-quality",
@@ -1736,7 +2108,12 @@
      "start": 3933,
      "end": 3968
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:16:33.772120Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "req-filter-changes",
@@ -1750,7 +2127,12 @@
      "start": 19139,
      "end": 19230
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:16:41.752079Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "req-stable-connections",
@@ -1764,7 +2146,12 @@
      "start": 19232,
      "end": 19288
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:16:46.337662Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "req-useful-schema",
@@ -1778,7 +2165,12 @@
      "start": 19294,
      "end": 19382
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:16:50.564022Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "req-reliable-article-retrieval",
@@ -1792,7 +2184,12 @@
      "start": 18308,
      "end": 18418
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:23:14.639188Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "req-exceptional-access-criteria",
@@ -1819,7 +2216,12 @@
      "start": 11188,
      "end": 11239
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:24:16.739703Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "criterion-who",
@@ -1839,7 +2241,12 @@
      "start": 11583,
      "end": 11656
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:25:54.483300Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "criterion-what",
@@ -1859,7 +2266,12 @@
      "start": 11781,
      "end": 11812
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:25:55.909818Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "criterion-need",
@@ -1879,7 +2291,12 @@
      "start": 12371,
      "end": 12467
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:25:57.341526Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "criterion-obligation",
@@ -1899,7 +2316,12 @@
      "start": 13009,
      "end": 13106
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:25:58.924849Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "criterion-mission-alignment",
@@ -1919,7 +2341,12 @@
      "start": 14136,
      "end": 14269
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:26:01.274174Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "key": "criterion-values-alignment",
@@ -1939,7 +2366,50 @@
      "start": 15029,
      "end": 15144
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:26:02.512342Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
+  },
+  {
+   "key": "llc-reports-2",
+   "title": "LLC reports",
+   "class": "business.businessobject",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "All reports and official documents of the LLC are published on a dedicated Wikimedia Enterprise page",
+     "start": 21722,
+     "end": 21822
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:19:30.032945Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
+  },
+  {
+   "key": "official-documents",
+   "title": "Official Documents",
+   "class": "business.businessobject",
+   "tier": "supporting",
+   "description": "",
+   "evidence": [
+    {
+     "quote": "All reports and official documents of the LLC are published on a dedicated Wikimedia Enterprise page",
+     "start": 21722,
+     "end": 21822
+    }
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:19:30.064167Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   }
  ],
  "relationships": [
@@ -1954,7 +2424,12 @@
      "start": 9825,
      "end": 9929
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:26:13.474871Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "wikimedia-enterprise",
@@ -1967,7 +2442,12 @@
      "start": 10086,
      "end": 10162
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:26:15.701059Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "wikimedia-enterprise",
@@ -1980,7 +2460,12 @@
      "start": 11018,
      "end": 11103
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:26:17.415943Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "wikimedia-enterprise",
@@ -1993,7 +2478,12 @@
      "start": 9976,
      "end": 10002
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:26:19.667191Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "wikimedia-enterprise",
@@ -2006,7 +2496,12 @@
      "start": 9931,
      "end": 9971
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:26:21.992362Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "sla",
@@ -2019,7 +2514,12 @@
      "start": 19926,
      "end": 19999
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:26:27.509590Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "paid-access",
@@ -2032,7 +2532,12 @@
      "start": 9883,
      "end": 9929
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:26:32.267944Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "exceptional-access",
@@ -2045,7 +2550,12 @@
      "start": 11626,
      "end": 11655
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:26:34.317246Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "exceptional-access-review",
@@ -2058,7 +2568,12 @@
      "start": 11242,
      "end": 11341
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:26:38.242940Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "exceptional-access-review",
@@ -2071,7 +2586,12 @@
      "start": 11242,
      "end": 11299
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:26:40.285923Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "exceptional-access-review",
@@ -2084,7 +2604,12 @@
      "start": 11300,
      "end": 11341
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:26:49.235907Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "llc-board",
@@ -2097,7 +2622,12 @@
      "start": 21359,
      "end": 21402
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:26:55.562140Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "llc-board",
@@ -2110,20 +2640,12 @@
      "start": 21417,
      "end": 21432
     }
-   ]
-  },
-  {
-   "source": "llc-board",
-   "predicate": "aggregates",
-   "target": "cpto",
-   "tier": "supporting",
-   "evidence": [
-    {
-     "quote": "Chief Product and Technology Officer",
-     "start": 21450,
-     "end": 21486
-    }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:26:58.088766Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "llc-board",
@@ -2136,7 +2658,12 @@
      "start": 21521,
      "end": 21554
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:27:18.591242Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "snapshot-api",
@@ -2149,7 +2676,12 @@
      "start": 18007,
      "end": 18069
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:27:21.840128Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "snapshot-api",
@@ -2162,7 +2694,12 @@
      "start": 16820,
      "end": 16860
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:27:23.957394Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "on-demand-api",
@@ -2175,7 +2712,12 @@
      "start": 18007,
      "end": 18069
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:27:26.266487Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "on-demand-api",
@@ -2188,7 +2730,12 @@
      "start": 16863,
      "end": 16910
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:27:27.908996Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "realtime-api",
@@ -2201,7 +2748,12 @@
      "start": 18007,
      "end": 18069
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:27:29.776561Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "realtime-api",
@@ -2214,7 +2766,12 @@
      "start": 16913,
      "end": 16966
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:27:31.707872Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "snapshot-api",
@@ -2227,7 +2784,12 @@
      "start": 17933,
      "end": 18004
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:27:33.240141Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "realtime-api",
@@ -2240,7 +2802,12 @@
      "start": 19498,
      "end": 19588
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:27:34.868223Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "realtime-api",
@@ -2253,7 +2820,12 @@
      "start": 19591,
      "end": 19675
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:27:37.669691Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "realtime-api",
@@ -2266,7 +2838,12 @@
      "start": 19807,
      "end": 19859
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:27:40.087285Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "snapshot-api",
@@ -2279,7 +2856,12 @@
      "start": 17810,
      "end": 17841
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:27:45.365208Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "realtime-api",
@@ -2292,7 +2874,12 @@
      "start": 19807,
      "end": 19859
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:27:49.564981Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "realtime-api",
@@ -2305,7 +2892,12 @@
      "start": 19232,
      "end": 19288
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:27:51.367096Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "realtime-api",
@@ -2318,7 +2910,12 @@
      "start": 19294,
      "end": 19382
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:27:53.551216Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "on-demand-api",
@@ -2331,7 +2928,12 @@
      "start": 18308,
      "end": 18379
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:27:55.380843Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "driver-movement-strategy",
@@ -2344,7 +2946,12 @@
      "start": 1704,
      "end": 1734
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:27:57.297531Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "driver-movement-strategy",
@@ -2357,7 +2964,12 @@
      "start": 1864,
      "end": 1946
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:27:59.351629Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "driver-companies-do-not-reinvest",
@@ -2370,7 +2982,12 @@
      "start": 2371,
      "end": 2462
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:28:04.730476Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "driver-scraping-load",
@@ -2383,7 +3000,12 @@
      "start": 4586,
      "end": 4634
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:28:09.264824Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "assessment-barrier-to-entry",
@@ -2396,7 +3018,12 @@
      "start": 1270,
      "end": 1355
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:28:11.849180Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "assessment-barrier-to-entry",
@@ -2409,7 +3036,12 @@
      "start": 1194,
      "end": 1268
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:28:13.597658Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "wikimedia-community",
@@ -2422,7 +3054,12 @@
      "start": 2171,
      "end": 2272
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:28:15.030317Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "principle-non-exclusivity",
@@ -2435,7 +3072,12 @@
      "start": 13831,
      "end": 13921
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:28:16.570140Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "req-exceptional-access-criteria",
@@ -2448,7 +3090,12 @@
      "start": 11583,
      "end": 11593
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:28:21.414888Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "req-exceptional-access-criteria",
@@ -2461,7 +3108,12 @@
      "start": 11781,
      "end": 11792
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:28:26.928008Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "req-exceptional-access-criteria",
@@ -2474,7 +3126,12 @@
      "start": 12371,
      "end": 12382
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:28:28.456323Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "req-exceptional-access-criteria",
@@ -2487,7 +3144,12 @@
      "start": 13009,
      "end": 13027
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:28:29.761730Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "req-exceptional-access-criteria",
@@ -2500,7 +3162,12 @@
      "start": 14136,
      "end": 14160
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:28:30.961831Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "req-exceptional-access-criteria",
@@ -2513,7 +3180,12 @@
      "start": 15029,
      "end": 15052
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:28:32.282308Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "driver-movement-strategy",
@@ -2526,7 +3198,12 @@
      "start": 14162,
      "end": 14269
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:28:46.141963Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "wikimedia-movement",
@@ -2539,7 +3216,12 @@
      "start": 7079,
      "end": 7150
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:28:58.629047Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "terms-of-use",
@@ -2552,7 +3234,12 @@
      "start": 12242,
      "end": 12345
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:29:08.470598Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "api-usage-guidelines",
@@ -2565,7 +3252,12 @@
      "start": 12156,
      "end": 12237
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:29:13.120681Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "driver-movement-strategy",
@@ -2578,7 +3270,12 @@
      "start": 7685,
      "end": 7773
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:29:21.900270Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "driver-movement-strategy",
@@ -2591,7 +3288,12 @@
      "start": 7615,
      "end": 7683
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:29:33.867059Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "driver-movement-strategy",
@@ -2604,7 +3306,12 @@
      "start": 7245,
      "end": 7354
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:31:03.306987Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "sla",
@@ -2617,7 +3324,12 @@
      "start": 19926,
      "end": 19999
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:31:10.190283Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "customer-support",
@@ -2630,7 +3342,12 @@
      "start": 9931,
      "end": 10002
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:31:17.476427Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "event-filtering",
@@ -2643,7 +3360,12 @@
      "start": 19807,
      "end": 19859
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:31:27.646917Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "wikimedia-movement",
@@ -2656,7 +3378,12 @@
      "start": 5817,
      "end": 5848
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:31:29.331163Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   },
   {
    "source": "enterprise-website",
@@ -2669,7 +3396,12 @@
      "start": 10212,
      "end": 10259
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:31:31.394515Z",
+    "proposal": "cdc1c121-45e2-4c24-9ac5-c683172a5ad5"
+   }
   }
  ],
  "excluded": [
@@ -2732,6 +3464,18 @@
   {
    "label": "Legal, Engineering, Partnerships, Design, Communications teams",
    "reason": "A list of contributing teams given in passing."
+  },
+  {
+   "label": "Chief Product and Technology Officer",
+   "reason": "This is two different roles: Chief Product Office and Chief Technology Officer"
+  },
+  {
+   "label": "LLC reports and official documents",
+   "reason": "split into LLC reports; Official Documents"
+  },
+  {
+   "label": "Launch (October 2021)",
+   "reason": "This is most accurately an attribute, the launch date, of the product more than a milestone."
   }
  ]
 }

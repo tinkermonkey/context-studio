@@ -9756,6 +9756,27 @@ export interface components {
       conversation_id: string;
     };
     /**
+     * ModelPriceView
+     * @description What a configuration's model costs, in USD per million tokens.
+     */
+    ModelPriceView: {
+      /**
+       * Input
+       * @description Input tokens read at full price
+       */
+      input: number;
+      /**
+       * Cache Read
+       * @description Input tokens read from the prompt cache
+       */
+      cache_read: number;
+      /**
+       * Output
+       * @description Output tokens
+       */
+      output: number;
+    };
+    /**
      * NeighborsResponse
      * @description Response containing neighbor nodes.
      */
@@ -10285,6 +10306,8 @@ export interface components {
        * @description Model identifier
        */
       model?: string | null;
+      /** @description What the configuration's model costs per million tokens; null when the model has no listed price, and what its runs cost is then not known */
+      price?: components["schemas"]["ModelPriceView"] | null;
       /**
        * Stage Prompts
        * @description The prompts sent at each LLM stage; null when the implementation has none

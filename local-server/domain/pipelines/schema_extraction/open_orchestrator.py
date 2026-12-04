@@ -158,15 +158,24 @@ class OpenSchemaExtractionOrchestrator(PipelineOrchestrator):
                 classes, connections = await self._enrich_with_conceptnet(classes, connections)
 
             result = self._finalize(classes, properties, connections)
-        except (PipelineInputError, PipelineExecutionError):
+        except PipelineInputError:
+            raise
+        except PipelineExecutionError as exc:
+            exc.llm_metadata = exc.llm_metadata or self.spent_metadata()
             raise
         except Exception as exc:  # noqa: BLE001 - re-wrapped as a pipeline error
             _logger.error("Open schema extraction failed: %s", exc, exc_info=True)
             raise PipelineExecutionError(
-                "Open schema extraction encountered an unexpected error"
+                "Open schema extraction encountered an unexpected error",
+                llm_metadata=self.spent_metadata(),
             ) from exc
 
-        return replace(state, result=result, current_status=PipelineRunStatus.COMPLETED)
+        return replace(
+            state,
+            result=result,
+            llm_metadata=self.spent_metadata(),
+            current_status=PipelineRunStatus.COMPLETED,
+        )
 
     # ------------------------------------------------------------------
     # Stages
