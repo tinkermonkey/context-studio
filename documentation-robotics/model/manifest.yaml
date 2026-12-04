@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-04T19:40:15.011Z
+updated: 2026-12-04T20:45:19.615Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -47,7 +47,7 @@ layers:
     path: documentation-robotics/model/03_product/
     enabled: true
     elements:
-      feature: 42
+      feature: 43
       milestone: 32
       persona: 2
       softwarecapability: 15
@@ -109,7 +109,7 @@ layers:
       operation: 195
       ratelimit: 1
       requestbody: 55
-      response: 88
+      response: 89
       responses: 174
       securityscheme: 1
   data-model:
@@ -119,7 +119,7 @@ layers:
     enabled: true
     elements:
       arrayschema: 1
-      objectschema: 62
+      objectschema: 63
       stringschema: 2
   data-store:
     order: 9
@@ -390,6 +390,9 @@ changeset_history:
     action: committed
   - name: attribute-ids-and-list-limits
     committed_at: 2026-12-04T19:40:15.010Z
+    action: committed
+  - name: run-cost-and-progress
+    committed_at: 2026-12-04T20:45:19.613Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

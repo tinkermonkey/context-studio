@@ -7,8 +7,8 @@ description: |-
 
   **Done when:** a finished or failed individual or schema run lists its token split and cost, the Extract page shows a cost for priced configurations, schema runs name the stage they are in, and `list_source_runs` uses the index.
 created: 2026-12-04T17:39:02.031Z
-modified: 2026-12-04T17:46:25.021Z
-status: staged
+modified: 2026-12-04T20:45:19.613Z
+status: committed
 baseSnapshot: v2:sha256:a909fea6bc87da34b8cc657341e8d60eeeb1adb1e724839f7e9334dfd598c64b
 origin:
   kind: plan
