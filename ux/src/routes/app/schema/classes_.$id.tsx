@@ -26,6 +26,7 @@ import { SMALL_SET_LIMIT } from "@/api/config";
 import { useToasts } from "@/components/ui/Toast";
 import { EntityNavigator } from "@/components/entity/EntityNavigator";
 import { EntityLink } from "@/components/entity/EntityLink";
+import { EntitySources } from "@/components/entity/EntitySources";
 import { PendingProposalOperations } from "@/components/entity/PendingProposalOperations";
 import { MappingUsedBy } from "@/components/mappings/MappingUsedBy";
 import {
@@ -482,6 +483,10 @@ export function ClassPage({ id }: { id: string }) {
               <TableEmpty loaded={!!attributesResponse}>No attribute definitions.</TableEmpty>
             }
           />
+        </Panel>
+
+        <Panel title="Sources" data-testid="class-sources-panel">
+          <EntitySources kind="class" id={id} />
         </Panel>
       </EntityBody>
     </EntityPageLayout>

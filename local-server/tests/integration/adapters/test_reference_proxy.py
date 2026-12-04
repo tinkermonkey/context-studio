@@ -147,6 +147,25 @@ def test_repeated_search_is_served_from_the_cache(make_proxy, upstream):
     assert len(upstream.requests) == 3
 
 
+def test_the_cache_is_only_opened_at_the_configured_path(tmp_path, upstream, monkeypatch):
+    """#1966: nothing writes a reference cache in the working folder, the default's folder."""
+    working = tmp_path / "working"
+    working.mkdir()
+    monkeypatch.chdir(working)
+    config = _proxy_config(tmp_path, upstream.url)
+    reference_proxy = ReferenceProxy(config)
+    reference_proxy.start()
+    try:
+        for source in _sources(reference_proxy):
+            assert source.search("water", limit=5)
+    finally:
+        reference_proxy.stop()
+
+    assert len(upstream.requests) == 3
+    assert (tmp_path / "cache" / "reference_api_cache.db").is_file()
+    assert list(working.iterdir()) == []
+
+
 def test_repeated_search_route_makes_no_upstream_requests(make_proxy, upstream):
     """The search route's second ask is all cache hits: no availability probes (#1506)."""
     app = FastAPI()

@@ -18,7 +18,7 @@ export function passagesSummary(passages: number, sources: number): string {
 }
 
 /**
- * Where an individual or relationship came from: each source passage a
+ * Where an individual, relationship or class came from: each source passage a
  * proposal applied it from, with its source, page, quote and the proposal.
  */
 export function EntitySources({ kind, id }: EntitySourcesProps) {

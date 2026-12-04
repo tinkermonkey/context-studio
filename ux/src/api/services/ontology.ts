@@ -351,6 +351,10 @@ class OntologyService extends BaseService {
   async listRelationshipSources(id: string): Promise<EntitySource[]> {
     return this.get<EntitySource[]>(`/api/relationships/${id}/sources`);
   }
+
+  async listClassSources(id: string): Promise<EntitySource[]> {
+    return this.get<EntitySource[]>(`/api/classes/${id}/sources`);
+  }
 }
 
 export const ontologyService = new OntologyService();

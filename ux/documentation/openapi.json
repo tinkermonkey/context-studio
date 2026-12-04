@@ -1318,6 +1318,53 @@
         }
       }
     },
+    "/api/classes/{class_id}/sources": {
+      "get": {
+        "tags": [
+          "ontology"
+        ],
+        "summary": "Get Class Sources",
+        "description": "The source passages a class was proposed from (its provenance), oldest\nfirst: one per passage of each applied proposal operation that created or\nchanged it, written when it applied.\n\nRaises:\n    HTTPException: 404 if the class does not exist",
+        "operationId": "get_class_sources_api_classes__class_id__sources_get",
+        "parameters": [
+          {
+            "name": "class_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Class Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EntitySourceResponse"
+                  },
+                  "title": "Response Get Class Sources Api Classes  Class Id  Sources Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/classes/{class_id}/move": {
       "post": {
         "tags": [

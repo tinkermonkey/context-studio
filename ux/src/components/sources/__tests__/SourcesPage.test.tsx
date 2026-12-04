@@ -536,6 +536,30 @@ describe("SourcesPage", () => {
     expect(screen.queryByTestId("add-source-dataset")).not.toBeInTheDocument();
   });
 
+  it("drops the default-dataset note once the first source has made the dataset", async () => {
+    const datasets: ReturnType<typeof createDataset>[] = [];
+    const { posts } = serve({ sources: [], datasets });
+    const user = userEvent.setup();
+    render(<SourcesPage onTaxonomyChange={vi.fn()} />);
+    await screen.findByTestId("add-source-default-dataset");
+
+    await user.click(
+      within(screen.getByTestId("add-source-mode")).getByRole("radio", { name: "Text" }),
+    );
+    await user.type(screen.getByTestId("add-source-title-input"), "Water heater notes");
+    await user.type(screen.getByTestId("add-source-text-input"), "Flush the tank yearly.");
+    // Adding the source makes the taxonomy's "default" dataset on the server
+    datasets.push(
+      createDataset({ id: "ds-default", taxonomy_id: "tax-house", identifier: "default" }),
+    );
+    await user.click(screen.getByTestId("add-source-submit"));
+
+    await waitFor(() => expect(posts).toHaveLength(1));
+    await waitFor(() =>
+      expect(screen.queryByTestId("add-source-default-dataset")).not.toBeInTheDocument(),
+    );
+  });
+
   it("doesn't mention a default dataset once the taxonomy has one", async () => {
     serve({ datasets: [home] });
     render(<SourcesPage onTaxonomyChange={vi.fn()} />);
