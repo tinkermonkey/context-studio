@@ -19,8 +19,6 @@ export type ApplyRunResponse = components["schemas"]["ApplyRunResponse"];
 /** Why apply skipped a candidate (values of ApplyRunResponse.skip_reasons). */
 export type SkipReason = NonNullable<ApplyRunResponse["skip_reasons"]>[string];
 export type ApplyRunRequest = components["schemas"]["ApplyRunRequest"];
-export type RecognitionDecision = components["schemas"]["RecognitionDecisionSchema"];
-export type MergedMention = components["schemas"]["MergedMentionSchema"];
 type RevertRunResponse = components["schemas"]["RevertRunResponse"];
 type BatchResponse = components["schemas"]["BatchResponse"];
 type EnqueueBatchRunsResponse = components["schemas"]["EnqueueBatchRunsResponse"];
@@ -40,10 +38,6 @@ export type SchemaExtractionCandidate =
   | SchemaPropertyCandidate
   | SchemaAttributeCandidate
   | SchemaConnectionCandidate;
-export type RecognitionPreviewRequest = components["schemas"]["RecognitionPreviewRequest"];
-export type RecognitionPreviewResponse = components["schemas"]["RecognitionPreviewResponse"];
-export type RecognitionPreviewHit = components["schemas"]["RecognitionPreviewHitSchema"];
-export type SchemaRecognitionHit = components["schemas"]["SchemaRecognitionHitSchema"];
 /** Discriminated union returned by every /runs/{id}/*candidates endpoint. */
 export type CandidateItem =
   | SchemaExtractionCandidate
@@ -65,13 +59,6 @@ interface SchemaProperty extends NumberBounds {
   anyOf?: NumberBounds[];
 }
 
-const SCHEMA_CANDIDATE_TYPES = new Set([
-  "schema_class",
-  "schema_property",
-  "schema_attribute",
-  "schema_connection",
-]);
-
 export interface RunListParams {
   limit?: number;
   offset?: number;
@@ -85,16 +72,10 @@ export interface RunListParams {
   example_id?: string;
 }
 
-export type ExtractionExample = components["schemas"]["ExtractionExampleResponse"];
-
 export interface ApplyParams {
   /** Ignored by the server when the body carries accepted_candidate_ids. */
   confidence_threshold?: number;
-  /** schema_extraction: where new classes go; needed only when apply creates a class. */
-  concept_scheme_id?: string;
-  taxonomy_id?: string;
   node_id?: string;
-  recognition_threshold?: number;
 }
 
 class PipelineService extends BaseService {
@@ -186,11 +167,6 @@ class PipelineService extends BaseService {
     return this.post<PipelineRunResponse>(`/api/pipelines/runs/${runId}/cancel`, undefined);
   }
 
-  /** The library of example paragraphs for trying extraction. */
-  async listExtractionExamples(): Promise<ExtractionExample[]> {
-    return this.get<ExtractionExample[]>("/api/pipelines/extraction-examples");
-  }
-
   async listRuns(params?: RunListParams): Promise<ListPipelineRuns> {
     return this.get<ListPipelineRuns>(
       "/api/pipelines/runs",
@@ -200,39 +176,6 @@ class PipelineService extends BaseService {
 
   async getCandidates(runId: string): Promise<CandidateItem[]> {
     return this.get<CandidateItem[]>(`/api/pipelines/runs/${runId}/candidates`);
-  }
-
-  /** Typed schema_extraction candidates (classes, properties, attributes, connections) with provenance. */
-  async getSchemaExtractionCandidates(runId: string): Promise<SchemaExtractionCandidate[]> {
-    const items = await this.get<CandidateItem[]>(
-      `/api/pipelines/runs/${runId}/schema-extraction-candidates`,
-    );
-    return items.filter((c): c is SchemaExtractionCandidate =>
-      SCHEMA_CANDIDATE_TYPES.has(c.candidate_type),
-    );
-  }
-
-  /** Typed individual_extraction triple candidates with provenance. */
-  async getIndividualExtractionCandidates(runId: string): Promise<TripleCandidate[]> {
-    const items = await this.get<CandidateItem[]>(
-      `/api/pipelines/runs/${runId}/individual-extraction-candidates`,
-    );
-    return items.filter((c): c is TripleCandidate => c.candidate_type === "triple");
-  }
-
-  /**
-   * Zero-write preview of which candidates already exist: individual mentions that
-   * resolve to existing individuals (`hits`), or schema candidates that match
-   * existing classes / properties / relationships in `taxonomy_id` (`schema_hits`).
-   */
-  async previewRecognition(
-    runId: string,
-    body: Partial<RecognitionPreviewRequest>,
-  ): Promise<RecognitionPreviewResponse> {
-    return this.post<RecognitionPreviewResponse>(
-      `/api/pipelines/runs/${runId}/recognition-preview`,
-      body,
-    );
   }
 
   async getRunChangeEvents(
@@ -248,8 +191,8 @@ class PipelineService extends BaseService {
 
   // Materialization
   /**
-   * Apply a run. Query params carry scope/thresholds; the optional body carries
-   * explicit selections (accepted candidate ids, per-mention recognition decisions).
+   * Apply a node suggestion run (grounding or refinement). Query params carry the node
+   * and threshold; the optional body carries the accepted candidate ids.
    */
   async applyRun(
     runId: string,

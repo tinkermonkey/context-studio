@@ -905,7 +905,7 @@ PDF text extraction for PDF sources.
 
 **Type**: `systemsoftware`
 
-Backend runtime for local-server: Python 3.14 (#1648). In development a Homebrew interpreter with local-server/.venv; in the desktop app a standalone CPython 3.14 bundled in the app, run isolated (python -I).
+Backend runtime for local-server: Python 3.14 (#1648), the version pinned in local-server/.python-version. In development local-server/.venv is built from that pinned interpreter (dev.sh uses uv, else python3.14 on PATH, and refuses a venv on another version, #1926); in the desktop app a standalone CPython 3.14 bundled in the app, run isolated (python -I).
 
 #### Attributes
 
@@ -1517,4 +1517,4 @@ What the installed app offers the workstation: one process tree (the Tauri shell
 
 ---
 
-Generated: 2026-12-03T18:36:24.063Z | Model Version: 0.1.0
+Generated: 2026-12-04T17:04:21.976Z | Model Version: 0.1.0

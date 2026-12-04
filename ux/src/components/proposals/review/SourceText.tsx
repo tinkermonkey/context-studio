@@ -1,6 +1,5 @@
 import { useEffect, useRef, type KeyboardEvent } from "react";
-import { segmentText, type KeyedSpan } from "./reviewUtils";
-import "./ExtractionReview.css";
+import { segmentText, type KeyedSpan } from "./sourceSpans";
 
 export interface SourceTextProps {
   text: string;
@@ -8,24 +7,14 @@ export interface SourceTextProps {
   activeKey?: string | null;
   onSelectKey: (key: string) => void;
   "data-testid"?: string;
-  /** The container's class; defaults to the extraction review's. */
-  className?: string;
-  /** A highlight's classes, from the keys it covers; defaults to the extraction review's. */
-  markClassName?: (keys: string[], active: boolean) => string;
-  /** A highlight's accessible name; defaults to naming how many items an overlap links to. */
-  markLabel?: (keys: string[], chunk: string) => string | undefined;
+  /** The container's class. */
+  className: string;
+  /** A highlight's classes, from the keys it covers. */
+  markClassName: (keys: string[], active: boolean) => string;
+  /** A highlight's accessible name. */
+  markLabel: (keys: string[], chunk: string) => string | undefined;
   /** Each highlight's data-testid. */
-  markTestId?: string;
-}
-
-function defaultMarkClassName(keys: string[], active: boolean): string {
-  return ["xr-span", active ? "xr-span--active" : "", keys.length > 1 ? "xr-span--overlap" : ""]
-    .filter(Boolean)
-    .join(" ");
-}
-
-function defaultMarkLabel(keys: string[], chunk: string): string | undefined {
-  return keys.length > 1 ? `${chunk} (linked to ${keys.length} items)` : undefined;
+  markTestId: string;
 }
 
 /**
@@ -40,10 +29,10 @@ export function SourceText({
   activeKey,
   onSelectKey,
   "data-testid": testId,
-  className = "xr-source-text",
-  markClassName = defaultMarkClassName,
-  markLabel = defaultMarkLabel,
-  markTestId = "extraction-review-span",
+  className,
+  markClassName,
+  markLabel,
+  markTestId,
 }: SourceTextProps) {
   const segments = segmentText(text, spans);
   const containerRef = useRef<HTMLParagraphElement>(null);

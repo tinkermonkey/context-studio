@@ -18,9 +18,9 @@ Test strategies, test cases, test data, and test coverage.
 | ------------------------- | ----- |
 | Elements                  | 89    |
 | Intra-Layer Relationships | 61    |
-| Inter-Layer Relationships | 193   |
+| Inter-Layer Relationships | 192   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 193   |
+| Outbound Relationships    | 192   |
 
 **Cross-Layer References**:
 
@@ -316,7 +316,6 @@ flowchart TB
 | `testing.testcoveragetarget.covers.application.applicationservice`   | `testing.testcoveragetarget.pipeline-integration-tests`                                            | `application.applicationservice.source-extraction-service`                   | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.business.businessprocess`         | `testing.testcoveragetarget.pipeline-integration-tests`                                            | `business.businessprocess.extract-a-source-into-a-dataset`                   | `business`    | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.playwright-e2e-tests`                                                  | `ux.view.classes-view`                                                       | `ux`          | `covers`     | many-to-many | medium   |
-| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.playwright-e2e-tests`                                                  | `ux.view.extraction-review-view`                                             | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.playwright-e2e-tests`                                                  | `ux.view.graph-view`                                                         | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.playwright-e2e-tests`                                                  | `ux.view.proposals-view`                                                     | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.proposal-amend-withdraw-and-links`                                     | `api.operation.amend-proposal`                                               | `api`         | `covers`     | many-to-many | medium   |
@@ -2097,7 +2096,6 @@ Playwright end-to-end specs over the running stack: data, design, graph, ontolog
 | Type        | Related Element                                                     | Predicate  | Direction |
 | ----------- | ------------------------------------------------------------------- | ---------- | --------- |
 | inter-layer | `ux.view.classes-view`                                              | `covers`   | outbound  |
-| inter-layer | `ux.view.extraction-review-view`                                    | `covers`   | outbound  |
 | inter-layer | `ux.view.graph-view`                                                | `covers`   | outbound  |
 | inter-layer | `ux.view.proposals-view`                                            | `covers`   | outbound  |
 | intra-layer | `testing.testcoveragemodel.context-studio-ux-test-coverage-model`   | `composes` | inbound   |
@@ -2441,4 +2439,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-04T15:04:07.154Z | Model Version: 0.1.0
+Generated: 2026-12-04T18:53:53.117Z | Model Version: 0.1.0

@@ -24,17 +24,17 @@ Follows `ux/e2e/tests/proposals/propose-delete-with-rule-fixes.spec.ts` (fixture
 
 A local helper `seedGuardedAttribute(page)` run at the start of every test case. Titles prefixed `E2E Attribute Removal`.
 
-| Ref              | How | Notes |
-| ---------------- | --- | ----- |
-| `sourceTaxonomy` | `createTaxonomy(page, { title: "E2E Attribute Removal Source" })` | the proposal's taxonomy |
-| `sourceScheme`   | `createConceptScheme(page, sourceTaxonomy.id, { title: "E2E Attribute Removal Layer" })` | |
-| `sourceClass`    | `createClass(page, sourceScheme.id, { title: "E2E Attribute Removal Ticket" })` | the class whose drawer is opened |
-| `statusAttr`     | `apiRequest` POST to `/api/classes/<sourceClass.id>/attribute-definitions`, body `{ identifier: "e2e_status", title: "E2E Status", datatype: "string", is_required: false, allowed_values: ["open", "done", "archived"] }` | the attribute the guard names |
-| `noteAttr`       | same route, body `{ identifier: "e2e_note", title: "E2E Note", datatype: "string", is_required: false }` | no rule names it (Test Case 3) |
-| `targetTaxonomy` | `createTaxonomy(page, { title: "E2E Attribute Removal Target" })` | the mapping's `target_taxonomy_id` |
-| `targetScheme`   | `createConceptScheme(page, targetTaxonomy.id, { title: "E2E Attribute Removal Target Layer" })` | |
-| `targetClass`    | `createClass(page, targetScheme.id, { title: "E2E Attribute Removal Issue" })` | the rule's `target_class` |
-| `seedProposal`   | `POST /api/proposals` (body below), then `POST /api/proposals/{id}/apply` with `{ operation_ids: [mappingOp.id, ruleOp.id] }` | |
+| Ref              | How                                                                                                                                                                                                                        | Notes                              |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `sourceTaxonomy` | `createTaxonomy(page, { title: "E2E Attribute Removal Source" })`                                                                                                                                                          | the proposal's taxonomy            |
+| `sourceScheme`   | `createConceptScheme(page, sourceTaxonomy.id, { title: "E2E Attribute Removal Layer" })`                                                                                                                                   |                                    |
+| `sourceClass`    | `createClass(page, sourceScheme.id, { title: "E2E Attribute Removal Ticket" })`                                                                                                                                            | the class whose drawer is opened   |
+| `statusAttr`     | `apiRequest` POST to `/api/classes/<sourceClass.id>/attribute-definitions`, body `{ identifier: "e2e_status", title: "E2E Status", datatype: "string", is_required: false, allowed_values: ["open", "done", "archived"] }` | the attribute the guard names      |
+| `noteAttr`       | same route, body `{ identifier: "e2e_note", title: "E2E Note", datatype: "string", is_required: false }`                                                                                                                   | no rule names it (Test Case 3)     |
+| `targetTaxonomy` | `createTaxonomy(page, { title: "E2E Attribute Removal Target" })`                                                                                                                                                          | the mapping's `target_taxonomy_id` |
+| `targetScheme`   | `createConceptScheme(page, targetTaxonomy.id, { title: "E2E Attribute Removal Target Layer" })`                                                                                                                            |                                    |
+| `targetClass`    | `createClass(page, targetScheme.id, { title: "E2E Attribute Removal Issue" })`                                                                                                                                             | the rule's `target_class`          |
+| `seedProposal`   | `POST /api/proposals` (body below), then `POST /api/proposals/{id}/apply` with `{ operation_ids: [mappingOp.id, ruleOp.id] }`                                                                                              |                                    |
 
 Seed body (ids from the factories and the attribute response, never typed in):
 

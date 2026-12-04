@@ -7,7 +7,6 @@ Data that ships with the back end. Nothing here is loaded on first start: the de
 | `canon/software_architecture/` | The `software-architecture` demo dataset: a curated slice of software-architecture concepts |
 | `c4.bundle.json`, `dr_spec.bundle.json` | The `dr-spec` demo dataset: the Documentation Robotics spec taxonomy as Context Studio bundles, schema only. `c4` loads first because the `dr_spec` bundle's mapping reads it as C4 |
 | `starter_advocates.json` | The five starter advocates. A demo dataset seats the Senior Ontologist on the panel of every taxonomy it loads, and the `dr-spec` dataset seats all five on `dr_spec` |
-| `extraction_examples.json` | Example paragraphs for the extraction review page |
 | `validation/` | Validation sources (arXiv papers, dictionary entries) |
 
 Loading a dataset leaves alone any taxonomy or advocate the workspace already has, and seats panels only on the taxonomies it creates, so loading it again changes nothing.

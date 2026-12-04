@@ -16,11 +16,11 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 230   |
-| Intra-Layer Relationships | 512   |
-| Inter-Layer Relationships | 557   |
-| Inbound Relationships     | 291   |
-| Outbound Relationships    | 266   |
+| Elements                  | 229   |
+| Intra-Layer Relationships | 509   |
+| Inter-Layer Relationships | 554   |
+| Inbound Relationships     | 289   |
+| Outbound Relationships    | 265   |
 
 **Cross-Layer References**:
 
@@ -212,7 +212,7 @@ Application components, services, and interactions.
 | `application.applicationservice.demo-dataset-service`                       | `applicationservice`       | 2             |
 | `application.applicationservice.drift-import-service`                       | `applicationservice`       | 4             |
 | `application.applicationservice.drift-planner`                              | `applicationservice`       | 2             |
-| `application.applicationservice.embedding-service`                          | `applicationservice`       | 12            |
+| `application.applicationservice.embedding-service`                          | `applicationservice`       | 11            |
 | `application.applicationservice.entity-source-repository`                   | `applicationservice`       | 2             |
 | `application.applicationservice.extraction-port`                            | `applicationservice`       | 4             |
 | `application.applicationservice.extraction-repository`                      | `applicationservice`       | 2             |
@@ -232,7 +232,7 @@ Application components, services, and interactions.
 | `application.applicationservice.metrics-collector`                          | `applicationservice`       | 3             |
 | `application.applicationservice.nlpprocessor`                               | `applicationservice`       | 4             |
 | `application.applicationservice.ontology-deserializer`                      | `applicationservice`       | 3             |
-| `application.applicationservice.ontology-repository`                        | `applicationservice`       | 45            |
+| `application.applicationservice.ontology-repository`                        | `applicationservice`       | 44            |
 | `application.applicationservice.ontology-serializer`                        | `applicationservice`       | 3             |
 | `application.applicationservice.ontology-service`                           | `applicationservice`       | 25            |
 | `application.applicationservice.opinion-service`                            | `applicationservice`       | 0             |
@@ -247,8 +247,7 @@ Application components, services, and interactions.
 | `application.applicationservice.proposal-service`                           | `applicationservice`       | 46            |
 | `application.applicationservice.reference-source`                           | `applicationservice`       | 6             |
 | `application.applicationservice.revert-service`                             | `applicationservice`       | 6             |
-| `application.applicationservice.schema-recognition-preview-service`         | `applicationservice`       | 3             |
-| `application.applicationservice.schema-vector-index`                        | `applicationservice`       | 7             |
+| `application.applicationservice.schema-vector-index`                        | `applicationservice`       | 6             |
 | `application.applicationservice.semantic-query-engine`                      | `applicationservice`       | 2             |
 | `application.applicationservice.source-extraction-service`                  | `applicationservice`       | 14            |
 | `application.applicationservice.source-file-store`                          | `applicationservice`       | 2             |
@@ -437,7 +436,6 @@ flowchart TB
 | `api.operation.references.application.applicationservice`              | `api.operation.list-datasets`                                                         | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.list-demo-datasets`                                                    | `application.applicationservice.demo-dataset-service`                                        | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.list-edge-attributes`                                                  | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`              | `api.operation.list-extraction-examples`                                              | `application.applicationservice.pipeline-registry`                                           | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.list-gold`                                                             | `application.applicationservice.proposal-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.list-grounding-workflows`                                              | `application.applicationservice.extraction-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.list-implementations`                                                  | `application.applicationservice.pipeline-registry`                                           | `application` | `references` | many-to-many | medium   |
@@ -459,7 +457,6 @@ flowchart TB
 | `api.operation.references.application.applicationservice`              | `api.operation.mark-proposal-landed`                                                  | `application.applicationservice.proposal-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.uses.application.applicationinterface`                  | `api.operation.mcp-endpoint`                                                          | `application.applicationinterface.mcp-interface`                                             | `application` | `uses`       | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.move-class`                                                            | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`              | `api.operation.preview-recognition`                                                   | `application.applicationservice.schema-recognition-preview-service`                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.realizes.application.applicationfunction`               | `api.operation.preview-revert`                                                        | `application.applicationfunction.revert-preview`                                             | `application` | `realizes`   | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.preview-revert`                                                        | `application.applicationservice.revert-service`                                              | `application` | `references` | many-to-many | medium   |
 | `api.operation.realizes.application.applicationfunction`               | `api.operation.propose-reversal`                                                      | `application.applicationfunction.reversal-planning`                                          | `application` | `realizes`   | many-to-many | medium   |
@@ -750,7 +747,6 @@ flowchart TB
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.revert-service`                                       | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.revert-service`                                       | `motivation.requirement.every-applied-proposal-is-revertible`                                | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.revert-service`                                       | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`                          | `motivation`  | `satisfies`  | many-to-many | medium   |
-| `application.applicationservice.realizes.product.feature`              | `application.applicationservice.schema-recognition-preview-service`                   | `product.feature.extraction-review-bench`                                                    | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`     | `application.applicationservice.source-extraction-service`                            | `business.businessservice.source-extraction-service`                                         | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.source-extraction-service`                            | `product.feature.extraction-pre-review`                                                      | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability`   | `application.applicationservice.source-extraction-service`                            | `product.softwarecapability.source-extraction`                                               | `product`     | `realizes`   | many-to-many | medium   |
@@ -4943,7 +4939,6 @@ Hexagonal port: embeds text into vector space.
 | intra-layer | `application.applicationprocess.open-schema-extraction`                   | `serves`     | outbound  |
 | intra-layer | `application.applicationservice.extraction-service`                       | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.ontology-service`                         | `depends-on` | inbound   |
-| intra-layer | `application.applicationservice.schema-recognition-preview-service`       | `depends-on` | inbound   |
 
 ### EntitySourceRepository {#entitysourcerepository}
 
@@ -5525,7 +5520,6 @@ Hexagonal port: persists and retrieves ontology entities (taxonomies, schemes, c
 | intra-layer | `application.applicationservice.proposal-comparison-service`             | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.proposal-service`                        | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.revert-service`                          | `depends-on` | inbound   |
-| intra-layer | `application.applicationservice.schema-recognition-preview-service`      | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.source-extraction-service`               | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.source-service`                          | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.sssom-export-service`                    | `depends-on` | inbound   |
@@ -5710,7 +5704,6 @@ Registered pipeline types, their implementations and configuration versions; own
 | inter-layer | `api.operation.create-pipeline-configuration`                               | `references` | inbound   |
 | inter-layer | `api.operation.delete-pipeline-configuration`                               | `references` | inbound   |
 | inter-layer | `api.operation.get-pipeline-configuration`                                  | `references` | inbound   |
-| inter-layer | `api.operation.list-extraction-examples`                                    | `references` | inbound   |
 | inter-layer | `api.operation.list-implementations`                                        | `references` | inbound   |
 | inter-layer | `api.operation.list-pipeline-configurations`                                | `references` | inbound   |
 | inter-layer | `api.operation.list-pipeline-types`                                         | `references` | inbound   |
@@ -6076,30 +6069,6 @@ Reverts everything a run or proposal applied, from its change events (a rename g
 | intra-layer | `application.applicationservice.schema-vector-index`                | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.transaction-scope`                  | `depends-on` | outbound  |
 
-### Schema Recognition Preview Service {#schema-recognition-preview-service}
-
-**ID**: `application.applicationservice.schema-recognition-preview-service`
-
-**Type**: `applicationservice`
-
-Previews which extracted schema candidates would match existing ontology entities.
-
-#### Attributes
-
-| Name        | Value       |
-| ----------- | ----------- |
-| serviceType | synchronous |
-
-#### Relationships
-
-| Type        | Related Element                                      | Predicate    | Direction |
-| ----------- | ---------------------------------------------------- | ------------ | --------- |
-| inter-layer | `api.operation.preview-recognition`                  | `references` | inbound   |
-| inter-layer | `product.feature.extraction-review-bench`            | `realizes`   | outbound  |
-| intra-layer | `application.applicationservice.embedding-service`   | `depends-on` | outbound  |
-| intra-layer | `application.applicationservice.ontology-repository` | `depends-on` | outbound  |
-| intra-layer | `application.applicationservice.schema-vector-index` | `depends-on` | outbound  |
-
 ### SchemaVectorIndex {#schemavectorindex}
 
 **ID**: `application.applicationservice.schema-vector-index`
@@ -6116,15 +6085,14 @@ Hexagonal port: semantic vector search over existing schema entities.
 
 #### Relationships
 
-| Type        | Related Element                                                     | Predicate    | Direction |
-| ----------- | ------------------------------------------------------------------- | ------------ | --------- |
-| intra-layer | `application.applicationcomponent.sqlite-schema-vector-index`       | `realizes`   | inbound   |
-| intra-layer | `application.applicationservice.extraction-service`                 | `depends-on` | inbound   |
-| intra-layer | `application.applicationservice.ontology-service`                   | `depends-on` | inbound   |
-| intra-layer | `application.applicationservice.revert-service`                     | `depends-on` | inbound   |
-| intra-layer | `application.applicationservice.schema-recognition-preview-service` | `depends-on` | inbound   |
-| intra-layer | `application.applicationcomponent.ontology-chat-tools`              | `serves`     | outbound  |
-| intra-layer | `application.applicationprocess.open-individual-extraction`         | `serves`     | outbound  |
+| Type        | Related Element                                               | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------- | ------------ | --------- |
+| intra-layer | `application.applicationcomponent.sqlite-schema-vector-index` | `realizes`   | inbound   |
+| intra-layer | `application.applicationservice.extraction-service`           | `depends-on` | inbound   |
+| intra-layer | `application.applicationservice.ontology-service`             | `depends-on` | inbound   |
+| intra-layer | `application.applicationservice.revert-service`               | `depends-on` | inbound   |
+| intra-layer | `application.applicationcomponent.ontology-chat-tools`        | `serves`     | outbound  |
+| intra-layer | `application.applicationprocess.open-individual-extraction`   | `serves`     | outbound  |
 
 ### SemanticQueryEngine {#semanticqueryengine}
 
@@ -6480,4 +6448,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-04T15:17:57.479Z | Model Version: 0.1.0
+Generated: 2026-12-04T18:53:53.117Z | Model Version: 0.1.0

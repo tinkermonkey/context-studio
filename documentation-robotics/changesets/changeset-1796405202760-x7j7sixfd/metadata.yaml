@@ -1,0 +1,23 @@
+id: changeset-1796405202760-x7j7sixfd
+name: house-milestones-2026-12-04-tests-and-tooling
+description: |-
+  Record two milestones House marks reached on 2026-12-04.
+
+  **In scope:**
+  - `product.milestone.context-studios-own-tests-and-tooling-run-clean` — Context Studio's own tests and tooling run clean: active → completed
+  - `product.milestone.advocates-review-proposals` — Advocates review proposals: active → completed (a plain status mismatch with House)
+  - documentation of both: criteria marked met, "Reached 2026-12-04." added
+
+  **Done when:** both milestones are `completed` and their documentation says when they were reached. Their `precedes` links are unchanged.
+created: 2026-12-04T17:26:42.777Z
+modified: 2026-12-04T17:26:59.025Z
+status: committed
+baseSnapshot: v2:sha256:adc1dbfe94d966322e5d041bff80b40d308d5982c1067434a8a467404ef3d5b8
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 0
+  modifications: 2
+  deletions: 0
+lastSequence: 1

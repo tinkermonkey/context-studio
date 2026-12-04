@@ -2242,32 +2242,6 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/api/pipelines/extraction-examples": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    /**
-     * List Extraction Examples
-     * @description The library of example paragraphs for trying the extraction pipelines.
-     *
-     *     Curated examples ship with the app; a run started from one records its id
-     *     (``example_id``), so runs on the same example can be listed and compared.
-     *
-     *     Returns:
-     *         The examples, in library order
-     */
-    get: operations["list_extraction_examples_api_pipelines_extraction_examples_get"];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
   "/api/pipelines/runs": {
     parameters: {
       query?: never;
@@ -2319,15 +2293,17 @@ export interface paths {
     put?: never;
     /**
      * Apply Pipeline Run
-     * @description Apply a completed pipeline run's output to the ontology.
+     * @description Apply a completed grounding or refinement run's output to the ontology.
      *
-     *     Materializes pipeline candidates into DRAFT ontology entities:
-     *     - schema_extraction: creates Class, PropertyDefinition, and Relationship entities
-     *     - individual_extraction: creates Individual and Relationship entities
+     *     Materializes the run's candidates into the ontology:
      *     - schema_node_grounding: adds ExternalReference entries to an existing Class
      *     - schema_node_definition_refinement: updates the description of an existing Class
      *       or PropertyDefinition
      *     - schema_node_connection_refinement: adds or removes Relationship entities
+     *
+     *     Extraction runs (schema_extraction, individual_extraction) are not applied here: they
+     *     make a proposal, and a person's decisions on its operations are recorded as gold
+     *     (``/api/proposals/{id}/apply``). A run of either type answers 422.
      *
      *     All created entities are stamped with Status.DRAFT and source_run_id set to the run ID
      *     for full traceability. The operation is idempotent — applying the same run twice
@@ -2335,16 +2311,10 @@ export interface paths {
      *
      *     Args:
      *         run_id: ID of the completed pipeline run to apply
-     *         concept_scheme_id: Required for schema_extraction — target concept scheme
-     *         taxonomy_id: Required for schema_extraction — parent taxonomy
      *         node_id: Required for schema_node_grounding — class to apply groundings to
      *         confidence_threshold: Minimum confidence score (0.0–1.0) for candidates to include
-     *         recognition_threshold: Minimum similarity (0.0–1.0) for individual_extraction's
-     *             recognition stage; defaults to the recognizer's configured value
-     *         body: Optional explicit selections. ``accepted_candidate_ids`` (extraction,
-     *             grounding and refinement runs) is the full selection when present and overrides
-     *             confidence_threshold; ``recognition_decisions`` (individual_extraction only)
-     *             sets merge/separate per mention. Unknown ids, mentions, or merge targets → 422.
+     *         body: Optional explicit selections. ``accepted_candidate_ids`` is the full selection
+     *             when present and overrides confidence_threshold. Unknown ids → 422.
      *
      *     Returns:
      *         ApplyRunResponse with counts of created and skipped entities
@@ -2353,50 +2323,6 @@ export interface paths {
      *         HTTPException: 404 if run not found, 422 if run is not completed, 400 for missing params
      */
     post: operations["apply_pipeline_run_api_pipelines_runs__run_id__apply_post"];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  "/api/pipelines/runs/{run_id}/recognition-preview": {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    /**
-     * Preview Recognition
-     * @description Preview which extracted candidates would match existing ontology entities.
-     *
-     *     Computes at request time against current ontology state, with zero writes.
-     *     For an individual_extraction run, reports (in ``hits``) which extracted
-     *     individual mentions would resolve to existing ontology individuals if the run
-     *     were applied, and which would be created as new. For a schema_extraction run,
-     *     reports (in ``schema_hits``) which class, property and connection candidates
-     *     already exist in ``concept_scheme_id`` — exact matches are reused by apply;
-     *     vector matches (classes only) are advisory "similar to" hints.
-     *
-     *     This endpoint:
-     *     - Returns 404 if the run does not exist
-     *     - Returns 400 for a schema_extraction run without a valid concept_scheme_id
-     *     - Returns 200 with empty results for unsupported pipeline types
-     *     - Produces zero writes to ontology data, pipeline run data, or change events
-     *
-     *     Args:
-     *         run_id: ID of the completed pipeline run to preview
-     *         request_body: Preview parameters including confidence thresholds
-     *
-     *     Returns:
-     *         RecognitionPreviewResponse with recognition results per mention
-     *
-     *     Raises:
-     *         HTTPException: 404 if run not found, 422 if run is not completed
-     */
-    post: operations["preview_recognition_api_pipelines_runs__run_id__recognition_preview_post"];
     delete?: never;
     options?: never;
     head?: never;
@@ -5260,14 +5186,9 @@ export interface components {
     ApplyRunRequest: {
       /**
        * Accepted Candidate Ids
-       * @description candidate_ids to apply (extraction, grounding and refinement runs). When present this is the full selection: every other candidate is skipped and confidence_threshold is ignored. Unknown ids are rejected with 422.
+       * @description candidate_ids to apply (grounding and refinement runs). When present this is the full selection: every other candidate is skipped and confidence_threshold is ignored. Unknown ids are rejected with 422.
        */
       accepted_candidate_ids?: string[] | null;
-      /**
-       * Recognition Decisions
-       * @description Per-mention merge/separate decisions (individual_extraction only; 422 for other pipeline types). Mentions without a decision use recognition as usual.
-       */
-      recognition_decisions?: components["schemas"]["RecognitionDecisionSchema"][] | null;
     };
     /**
      * ApplyRunResponse
@@ -5357,24 +5278,6 @@ export interface components {
        */
       relationships_skipped: number;
       /**
-       * Individuals Created
-       * @description Individual entities created
-       * @default 0
-       */
-      individuals_created: number;
-      /**
-       * Individuals Skipped
-       * @description Selected triples that could not be applied (invalid subject, missing class). Unselected or below-threshold triples are not counted; they appear in skip_reasons as not_selected / below_threshold.
-       * @default 0
-       */
-      individuals_skipped: number;
-      /**
-       * Individuals Recognized
-       * @description Individual candidates resolved to an existing graph node by recognition
-       * @default 0
-       */
-      individuals_recognized: number;
-      /**
        * External References Created
        * @description External references added to classes
        * @default 0
@@ -5391,11 +5294,6 @@ export interface components {
        * @description IDs of created classes
        */
       created_class_ids?: string[];
-      /**
-       * Created Individual Ids
-       * @description IDs of created individuals
-       */
-      created_individual_ids?: string[];
       /**
        * Created Relationship Ids
        * @description IDs of created relationships
@@ -5417,13 +5315,8 @@ export interface components {
        */
       created_external_reference_ids?: string[];
       /**
-       * Recognized Individual Ids
-       * @description IDs of individuals resolved to an existing graph node by recognition
-       */
-      recognized_individual_ids?: string[];
-      /**
        * Applied Candidate Ids
-       * @description candidate_ids that were selected and materialized (created, or already present). Populated for schema_extraction and individual_extraction.
+       * @description candidate_ids that were selected and materialized (created, or already present)
        */
       applied_candidate_ids?: string[];
       /**
@@ -5433,7 +5326,7 @@ export interface components {
       skipped_candidate_ids?: string[];
       /**
        * Skip Reasons
-       * @description Why each skipped_candidate_id was skipped (one entry per id). not_selected / below_threshold: never selected for apply. Every other reason means the candidate was selected but could not be applied: invalid (malformed candidate), unresolved_endpoint (a relationship endpoint is neither accepted nor in the graph), unresolved_predicate (the property definition does not exist), title_conflict (an existing entity owns the title), identifier_taken (a class, scheme or taxonomy already has a new relationship type's identifier), missing_class (no existing class to type an individual), self_loop (source and target are the same entity), derived_type (its class or relationship type is derived: the client computes those, so none is created), domain_range_mismatch (a relationship's ends don't fit its type's domain or range), no_class (an attribute's class is neither accepted nor in the taxonomy). Populated for schema_extraction and individual_extraction.
+       * @description Why each skipped_candidate_id was skipped (one entry per id). not_selected / below_threshold: never selected for apply. Every other reason means the candidate was selected but could not be applied: invalid (malformed candidate), unresolved_endpoint (a relationship endpoint is neither accepted nor in the graph), unresolved_predicate (the property definition does not exist), title_conflict (an existing entity owns the title), identifier_taken (a class, scheme or taxonomy already has a new relationship type's identifier), missing_class (no existing class to type an individual), self_loop (source and target are the same entity), derived_type (its class or relationship type is derived: the client computes those, so none is created), domain_range_mismatch (a relationship's ends don't fit its type's domain or range), no_class (an attribute's class is neither accepted nor in the taxonomy)
        */
       skip_reasons?: {
         [key: string]:
@@ -5452,14 +5345,9 @@ export interface components {
       };
       /**
        * Existing Candidate Ids
-       * @description Subset of applied_candidate_ids satisfied by an entity that already existed (class title in scheme, property identifier, or relationship triple). Nothing was created for these, so revert will not remove them. Populated by schema_extraction; individual_extraction reports these via merged_mentions.
+       * @description Subset of applied_candidate_ids satisfied by an entity that already existed (class title in scheme, property identifier, or relationship triple). Nothing was created for these, so revert will not remove them
        */
       existing_candidate_ids?: string[];
-      /**
-       * Merged Mentions
-       * @description Extracted mentions merged into an individual that already existed (individual_extraction only; one entry per mention)
-       */
-      merged_mentions?: components["schemas"]["MergedMentionSchema"][];
     };
     /**
      * ApprovalPolicyRequest
@@ -8028,42 +7916,6 @@ export interface components {
       };
     };
     /**
-     * ExtractionExampleResponse
-     * @description An example paragraph from the library for trying the extraction pipelines.
-     */
-    ExtractionExampleResponse: {
-      /**
-       * Id
-       * @description Stable example id; runs started from it record it
-       */
-      id: string;
-      /**
-       * Title
-       * @description Short name
-       */
-      title: string;
-      /**
-       * Description
-       * @description What the example exercises
-       */
-      description: string;
-      /**
-       * Pipelines
-       * @description Pipeline types the example is written for
-       */
-      pipelines: string[];
-      /**
-       * Taxonomy Hint
-       * @description Identifier of the taxonomy the example suits (e.g. dr_spec), if any
-       */
-      taxonomy_hint?: string | null;
-      /**
-       * Text
-       * @description The paragraph
-       */
-      text: string;
-    };
-    /**
      * ExtractionLayerResultSchema
      * @description Response containing execution metadata for a single extraction layer.
      */
@@ -8241,6 +8093,13 @@ export interface components {
        * @description The decision model that produced the probability, if one did
        */
       model?: string | null;
+      /**
+       * Origin
+       * @description The pipeline that made the proposal, as {pipeline_type, implementation_id, configuration_ref, configuration_version, digest, model}: which pipeline, which version of it and which model produced the operation this decides. Null for a proposal no pipeline run made and for decisions recorded before origins were kept
+       */
+      origin?: {
+        [key: string]: unknown;
+      } | null;
       /** Superseded At */
       superseded_at?: string | null;
       /** Superseded By */
@@ -9869,28 +9728,6 @@ export interface components {
        */
       auth_token: string;
     };
-    /**
-     * MergedMentionSchema
-     * @description An extracted mention that apply merged into a pre-existing individual.
-     */
-    MergedMentionSchema: {
-      /**
-       * Mention Label
-       * @description Extracted mention surface text
-       */
-      mention_label: string;
-      /**
-       * Individual Id
-       * @description Pre-existing individual it was merged into
-       */
-      individual_id: string;
-      /**
-       * Source
-       * @description decision: reviewer chose merge; recognition: the recognizer matched it; existing_title: an individual with the same title already exists in the class
-       * @enum {string}
-       */
-      source: "decision" | "recognition" | "existing_title";
-    };
     /** MessageEndEvent */
     MessageEndEvent: {
       /**
@@ -11158,6 +10995,11 @@ export interface components {
        * @description A short hash of what that configuration version made the run do: its settings, the stage prompts the implementation resolved (defaults included) and the model, temperature and output-token limit the run executed with. It does not cover the implementation's own code, prompts that live in code included
        */
       digest: string;
+      /**
+       * Model
+       * @description The model the run executed with; null when it named none, and on proposals made before runs recorded it
+       */
+      model?: string | null;
     };
     /**
      * ProposalSource
@@ -11408,128 +11250,6 @@ export interface components {
        * @description Number of classes that will be removed
        */
       removed: number;
-    };
-    /**
-     * RecognitionDecisionSchema
-     * @description A reviewer's per-mention recognition decision for individual_extraction apply.
-     */
-    RecognitionDecisionSchema: {
-      /**
-       * Mention Label
-       * @description Extracted mention, matched case-insensitively after trimming — use RecognitionPreviewHitSchema.mention_label
-       */
-      mention_label: string;
-      /**
-       * Decision
-       * @description merge: adopt individual_id (an existing individual of any class) instead of creating a node; separate: skip recognition and create a new individual (an existing individual with the same title in the same class still wins)
-       * @enum {string}
-       */
-      decision: "merge" | "separate";
-      /**
-       * Individual Id
-       * @description Merge target individual id; required when decision is merge
-       */
-      individual_id?: string | null;
-    };
-    /**
-     * RecognitionPreviewHitSchema
-     * @description Preview of recognition result for a single extracted mention.
-     */
-    RecognitionPreviewHitSchema: {
-      /**
-       * Mention Label
-       * @description The extracted mention's surface text
-       */
-      mention_label: string;
-      /**
-       * Resolved Individual Id
-       * @description ID of the matched existing individual, or None if no match
-       */
-      resolved_individual_id?: string | null;
-      /**
-       * Resolved Individual Title
-       * @description Canonical title of the matched individual, or None if no match
-       */
-      resolved_individual_title?: string | null;
-      /**
-       * Match Method
-       * @description Match method when resolved: "exact", "vector", or "llm", or None
-       */
-      match_method?: string | null;
-      /**
-       * Match Score
-       * @description Confidence of the match (0.0–1.0), or None if no match
-       */
-      match_score?: number | null;
-      /**
-       * Will Match Existing
-       * @description True if the mention would match an existing individual, False if it would be created as new
-       */
-      will_match_existing: boolean;
-      /**
-       * Candidate Class Ids
-       * @description List of class IDs that drove this recognition match decision
-       */
-      candidate_class_ids?: string[];
-    };
-    /**
-     * RecognitionPreviewRequest
-     * @description Request to preview recognition results for a pipeline run.
-     */
-    RecognitionPreviewRequest: {
-      /**
-       * Confidence Threshold
-       * @description Minimum confidence threshold for extracted mentions (0.0–1.0). Mentions below this threshold are skipped.
-       * @default 0.5
-       */
-      confidence_threshold: number;
-      /**
-       * Recognition Threshold
-       * @description Minimum confidence threshold for individual recognition matches (0.0–1.0). Matches below this threshold are not reported.
-       * @default 0.9
-       */
-      recognition_threshold: number;
-      /**
-       * Taxonomy Id
-       * @description Taxonomy the run would be applied to. Required for schema_extraction runs, whose candidates are matched against every class in it; ignored for individual_extraction runs.
-       */
-      taxonomy_id?: string | null;
-    };
-    /**
-     * RecognitionPreviewResponse
-     * @description Response from recognition preview endpoint.
-     */
-    RecognitionPreviewResponse: {
-      /**
-       * Hits
-       * @description Preview results for each distinct extracted individual mention (individual_extraction runs)
-       */
-      hits?: components["schemas"]["RecognitionPreviewHitSchema"][];
-      /**
-       * Schema Hits
-       * @description Preview results for each class, property and connection candidate (schema_extraction runs)
-       */
-      schema_hits?: components["schemas"]["SchemaRecognitionHitSchema"][];
-      /**
-       * Total Mentions
-       * @description Total number of individual mentions or schema candidates previewed
-       */
-      total_mentions: number;
-      /**
-       * Matched Count
-       * @description Number of mentions or candidates that would match an existing entity
-       */
-      matched_count: number;
-      /**
-       * Unmatched Count
-       * @description Number of mentions or candidates that would be created as new
-       */
-      unmatched_count: number;
-      /**
-       * Skipped Count
-       * @description Number of mentions skipped due to being below the confidence threshold
-       */
-      skipped_count: number;
     };
     /**
      * ReferenceRelationSchema
@@ -12716,53 +12436,6 @@ export interface components {
        * @description Proposed range (object class) for this property
        */
       proposed_range?: string | null;
-    };
-    /**
-     * SchemaRecognitionHitSchema
-     * @description Whether one schema extraction candidate matches an existing schema entity.
-     */
-    SchemaRecognitionHitSchema: {
-      /**
-       * Candidate Id
-       * @description Candidate id (class-{i}, property-{i}, connection-{i})
-       */
-      candidate_id: string;
-      /**
-       * Candidate Type
-       * @description Kind of schema candidate
-       * @enum {string}
-       */
-      candidate_type: "schema_class" | "schema_property" | "schema_connection";
-      /**
-       * Label
-       * @description Candidate label; 'subject → predicate → object' for connections
-       */
-      label: string;
-      /**
-       * Will Match Existing
-       * @description True if apply reuses the existing entity instead of creating one (exact matches only)
-       */
-      will_match_existing: boolean;
-      /**
-       * Existing Entity Id
-       * @description ID of the matched class, property definition or relationship, or None
-       */
-      existing_entity_id?: string | null;
-      /**
-       * Existing Entity Title
-       * @description Title of the matched entity, or None
-       */
-      existing_entity_title?: string | null;
-      /**
-       * Match Method
-       * @description "exact": same rule apply uses to deduplicate; "vector" (classes only): advisory — the label is close to an existing class title, but apply still creates a new class
-       */
-      match_method?: ("exact" | "vector") | null;
-      /**
-       * Match Score
-       * @description Similarity of the match (1.0 for exact), or None
-       */
-      match_score?: number | null;
     };
     /**
      * SchemeCountsResponse
@@ -16753,26 +16426,6 @@ export interface operations {
       };
     };
   };
-  list_extraction_examples_api_pipelines_extraction_examples_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["ExtractionExampleResponse"][];
-        };
-      };
-    };
-  };
   list_pipeline_runs_api_pipelines_runs_get: {
     parameters: {
       query?: {
@@ -16824,16 +16477,10 @@ export interface operations {
   apply_pipeline_run_api_pipelines_runs__run_id__apply_post: {
     parameters: {
       query?: {
-        /** @description schema_extraction: the concept scheme new classes go to; required only when the selection creates a class */
-        concept_scheme_id?: string | null;
-        /** @description Parent taxonomy (required for schema_extraction) */
-        taxonomy_id?: string | null;
         /** @description Target class node ID (required for schema_node_grounding) */
         node_id?: string | null;
         /** @description Minimum candidate confidence */
         confidence_threshold?: number;
-        /** @description Minimum similarity for individual_extraction's recognition stage to resolve a mention to an existing individual. Defaults to the recognizer's configured value when omitted. */
-        recognition_threshold?: number | null;
       };
       header?: never;
       path: {
@@ -16854,41 +16501,6 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["ApplyRunResponse"];
-        };
-      };
-      /** @description Validation Error */
-      422: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["HTTPValidationError"];
-        };
-      };
-    };
-  };
-  preview_recognition_api_pipelines_runs__run_id__recognition_preview_post: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        run_id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: {
-      content: {
-        "application/json": components["schemas"]["RecognitionPreviewRequest"];
-      };
-    };
-    responses: {
-      /** @description Successful Response */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          "application/json": components["schemas"]["RecognitionPreviewResponse"];
         };
       };
       /** @description Validation Error */
