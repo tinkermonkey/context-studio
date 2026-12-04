@@ -10241,6 +10241,65 @@
         }
       }
     },
+    "/api/sources/{source_id}/from-scratch": {
+      "post": {
+        "tags": [
+          "sources"
+        ],
+        "summary": "Start From Scratch Review",
+        "description": "Start a from-scratch review of a ready source in a dataset: an\nindividual-extraction proposal with no operations and no pipeline (origin\nimplementation `from_scratch`), for a person to add every element of the\nsource's text by hand (POST /api/proposals/{proposal_id}/operations). Each addition\nis timed and recorded like any review's, and GET /api/review-value shows\nthese reviews as the baseline row. While one is open for the same source\nand dataset, that one is returned instead of a new one.",
+        "operationId": "start_from_scratch_review_api_sources__source_id__from_scratch_post",
+        "parameters": [
+          {
+            "name": "source_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Source Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SourceFromScratchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangeProposalResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Source or dataset not found"
+          },
+          "409": {
+            "description": "The source is fetching, failed or removed"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/interchange/bundles": {
       "post": {
         "tags": [
@@ -23984,7 +24043,8 @@
             "description": "Decisions taken from this time on are counted; null for all time"
           },
           "total": {
-            "$ref": "#/components/schemas/ReviewValueFigures"
+            "$ref": "#/components/schemas/ReviewValueFigures",
+            "description": "Over every pipeline's reviews; the from-scratch baseline is left out"
           },
           "rows": {
             "items": {
@@ -23992,7 +24052,7 @@
             },
             "type": "array",
             "title": "Rows",
-            "description": "One row per origin, the most reviewed first"
+            "description": "One row per origin: the from-scratch baseline first, then the most reviewed"
           }
         },
         "type": "object",
@@ -24009,6 +24069,12 @@
           },
           "figures": {
             "$ref": "#/components/schemas/ReviewValueFigures"
+          },
+          "baseline": {
+            "type": "boolean",
+            "title": "Baseline",
+            "description": "The from-scratch reviews' row (origin implementation from_scratch): elements a person added with no pipeline, the baseline every pipeline is measured against",
+            "default": false
           }
         },
         "type": "object",
@@ -25171,6 +25237,23 @@
         ],
         "title": "SourceFailure",
         "description": "Why a source failed."
+      },
+      "SourceFromScratchRequest": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Dataset",
+            "description": "The dataset the reviewer's elements go into (identifier or id)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dataset"
+        ],
+        "title": "SourceFromScratchRequest",
+        "description": "Start a from-scratch review of a source: no pipeline, every element added by hand."
       },
       "SourceHeadingSchema": {
         "properties": {

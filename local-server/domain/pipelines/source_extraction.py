@@ -176,11 +176,11 @@ class SourceExtractionService:
             PipelineInputError: If `schema` is asked of a taxonomy that mirrors
                 an external source, other than by its client over MCP
         """
-        source = self._ready_source(source_id)
+        source = ready_source(self._sources, source_id)
         taxonomy = self._repo.get_taxonomy(source.taxonomy_id)
         if taxonomy is None:
             raise EntityNotFoundError("Taxonomy", source.taxonomy_id)
-        dataset_id = self._dataset_id(source.taxonomy_id, dataset)
+        dataset_id = dataset_of(self._repo, source.taxonomy_id, dataset)
         pages = self._checked_pages(source, pages)
         if skip_boilerplate:
             self._check_text_left(source, pages)
@@ -323,23 +323,6 @@ class SourceExtractionService:
             )
         return self._resolver.resolve(pipeline_type, implementation_id, configuration_ref)
 
-    def _ready_source(self, source_id: str) -> Source:
-        source = self._sources.get(source_id)
-        if source is None:
-            raise EntityNotFoundError("Source", source_id)
-        if source.removed_at is not None:
-            raise SourceNotReadyError(source.id, "removed")
-        if source.status is not SourceStatus.READY:
-            raise SourceNotReadyError(source.id, source.status.value)
-        return source
-
-    def _dataset_id(self, taxonomy_id: str, dataset: str) -> str:
-        """A dataset of the taxonomy, named by id or identifier."""
-        for candidate in self._repo.list_datasets(taxonomy_id=taxonomy_id):
-            if dataset in (candidate.id, candidate.identifier):
-                return candidate.id
-        raise EntityNotFoundError("Dataset", dataset)
-
     @staticmethod
     def _check_text_left(source: Source, pages: str | None) -> None:
         """
@@ -374,6 +357,37 @@ class SourceExtractionService:
         if not chunk_text(source.text, page_starts=source.page_starts, pages=pages):
             raise ValueError(f"Pages {pages} hold no text")
         return normalized_pages(pages)
+
+
+def ready_source(sources: SourceRepository, source_id: str) -> Source:
+    """
+    A source that can be extracted or reviewed.
+
+    Raises:
+        EntityNotFoundError: If there is no such source
+        SourceNotReadyError: If it is fetching, failed or removed
+    """
+    source = sources.get(source_id)
+    if source is None:
+        raise EntityNotFoundError("Source", source_id)
+    if source.removed_at is not None:
+        raise SourceNotReadyError(source.id, "removed")
+    if source.status is not SourceStatus.READY:
+        raise SourceNotReadyError(source.id, source.status.value)
+    return source
+
+
+def dataset_of(repo: OntologyRepository, taxonomy_id: str, dataset: str) -> str:
+    """
+    The id of a dataset of the taxonomy, named by id or identifier.
+
+    Raises:
+        EntityNotFoundError: If the taxonomy has no such dataset
+    """
+    for candidate in repo.list_datasets(taxonomy_id=taxonomy_id):
+        if dataset in (candidate.id, candidate.identifier):
+            return candidate.id
+    raise EntityNotFoundError("Dataset", dataset)
 
 
 def normalized_pages(pages: str) -> str:

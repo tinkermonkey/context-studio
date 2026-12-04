@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from domain.pipelines.from_scratch import FROM_SCRATCH_ORIGIN
 from domain.pipelines.review_value import (
     ElementVerdict,
     ReviewedProposal,
@@ -243,6 +244,47 @@ class TestReviewValue:
         assert value.costed_runs == 2
         assert value.cost_per_review_usd == pytest.approx(0.75)
         assert value.added_per_review == 0
+
+
+class TestFromScratchBaseline:
+    """#1974: from-scratch reviews are the baseline row, apart from the pipelines' total."""
+
+    def _decisions(self) -> list[ProposalDecision]:
+        return [
+            _decision("p1", review_ms=60_000),
+            _decision("p2", origin=FIND),
+            _decision("p2", origin=FIND),
+            _decision("s1", origin=FROM_SCRATCH_ORIGIN, added=True, review_ms=120_000),
+            _decision("s1", origin=FROM_SCRATCH_ORIGIN, added=True, review_ms=60_000),
+        ]
+
+    def test_it_is_a_row_of_its_own_flagged_as_the_baseline_and_first(self) -> None:
+        report = review_value(self._decisions(), {})
+
+        first, *rest = report.by_origin
+        assert first.baseline and first.origin == FROM_SCRATCH_ORIGIN
+        assert not any(row.baseline for row in rest)
+        assert (first.value.reviews, first.value.added, first.value.proposed) == (1, 2, 0)
+        # Three minutes over the two elements the reviewer added
+        assert first.value.minutes_per_kept_element == 1.5
+
+    def test_it_comes_first_even_when_reviewed_least(self) -> None:
+        decisions = [_decision(f"p{i}") for i in range(3)] + [
+            _decision("s1", origin=FROM_SCRATCH_ORIGIN, added=True)
+        ]
+
+        assert review_value(decisions, {}).by_origin[0].baseline
+
+    def test_the_total_is_over_the_pipelines_alone(self) -> None:
+        total = review_value(self._decisions(), {}).total
+
+        assert (total.reviews, total.kept, total.added) == (2, 3, 0)
+        assert total.timed_reviews == 1
+
+    def test_a_baseline_alone_leaves_an_empty_total(self) -> None:
+        report = review_value([_decision("s1", origin=FROM_SCRATCH_ORIGIN, added=True)], {})
+
+        assert report.total.reviews == 0 and [r.baseline for r in report.by_origin] == [True]
 
 
 class TestSpentOnRun:

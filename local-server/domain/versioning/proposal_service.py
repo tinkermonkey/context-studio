@@ -1104,6 +1104,60 @@ class ProposalService:
             return proposal
         return self._auto_apply(self._proposals.create(proposal))
 
+    def open_for_review(
+        self,
+        taxonomy_id: str,
+        title: str,
+        dataset_id: str,
+        client_metadata: Mapping[str, Any],
+        rationale: str | None = None,
+        source_detail: str | None = None,
+    ) -> ChangeProposal:
+        """
+        Store an extraction proposal with no operations, for a reviewer to add
+        every element of its source by hand (`add_individual`): a from-scratch
+        review (#1974). It is a pipeline proposal of the source its
+        client_metadata names, in the dataset given, kept from the approval
+        policy (a person decides all of it), and stays open while it is empty.
+
+        Raises:
+            ProposalValidationError: If the taxonomy or dataset isn't found, the
+                client_metadata names no source of the taxonomy or is invalid;
+                nothing is stored (a title past MAX_TITLE_CHARS is cut)
+        """
+        errors: list[OperationError] = []
+        if self._repo.get_taxonomy(taxonomy_id) is None:
+            errors.append(OperationError(None, "taxonomy_not_found", f"No taxonomy {taxonomy_id}"))
+        if not client_metadata.get(SOURCE_ID):
+            errors.append(
+                OperationError(None, "invalid", "A review of a source needs its source_id")
+            )
+        errors += self._client_metadata_errors(taxonomy_id, client_metadata)
+        resolved: str | None = None
+        try:
+            resolved = self._proposal_dataset(taxonomy_id, dataset_id, False)
+        except _Invalid as exc:
+            errors.append(OperationError(None, exc.code, exc.message))
+        try:
+            proposal = ChangeProposal(
+                id=str(uuid4()),
+                taxonomy_id=taxonomy_id,
+                title=title[:MAX_TITLE_CHARS],
+                rationale=rationale,
+                source=ProposalSource.PIPELINE,
+                source_detail=source_detail,
+                created_at=datetime.now(timezone.utc),
+                operations=[],
+                client_metadata={**client_metadata, **self._recorded_metadata},
+                dataset_id=resolved,
+                review_only=True,
+            )
+        except ValueError as exc:
+            errors.append(OperationError(None, "invalid", str(exc)))
+        if errors:
+            raise ProposalValidationError(errors)
+        return self._proposals.create(proposal)
+
     def _propose_superseding(
         self,
         taxonomy_id: str,

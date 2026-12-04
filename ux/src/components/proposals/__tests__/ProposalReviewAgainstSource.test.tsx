@@ -108,6 +108,28 @@ describe("one review page", () => {
     expect(await screen.findByTestId("review-source", {}, { timeout: 10000 })).toBeInTheDocument();
   });
 
+  it("opens a from-scratch review on the source, asking for its first element", async () => {
+    serve(
+      createChangeProposal({
+        source: "pipeline",
+        client_metadata: { source_id: "src-1", pipeline: "individual_extraction" },
+        origin: {
+          pipeline_type: "individual_extraction",
+          implementation_id: "from_scratch",
+          configuration_ref: "from_scratch",
+          configuration_version: 1,
+          digest: "from_scratch",
+        },
+        operations: [],
+      }),
+    );
+    render(<ProposalDetailPage id="proposal-1" onSelectOperation={vi.fn()} />);
+    expect(await screen.findByTestId("review-source", {}, { timeout: 10000 })).toBeInTheDocument();
+    expect(screen.getByTestId("review-elements-empty")).toHaveTextContent(
+      "Nothing added yet. Select an element's text in the source to add it.",
+    );
+  });
+
   it("shows no source pane for a proposal no source backs", async () => {
     serve(createChangeProposal());
     render(<ProposalDetailPage id="proposal-1" onSelectOperation={vi.fn()} />);

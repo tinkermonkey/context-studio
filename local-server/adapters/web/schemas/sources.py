@@ -126,6 +126,17 @@ class LastExtractionSchema(BaseModel):
         )
 
 
+class SourceFromScratchRequest(BaseModel):
+    """Start a from-scratch review of a source: no pipeline, every element added by hand."""
+
+    dataset: str = Field(
+        ...,
+        min_length=1,
+        max_length=255,
+        description="The dataset the reviewer's elements go into (identifier or id)",
+    )
+
+
 class SourceExtractRequest(BaseModel):
     """Extract a source into proposals."""
 

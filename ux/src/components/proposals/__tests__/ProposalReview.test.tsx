@@ -1151,7 +1151,7 @@ describe("adding an element from selected text", () => {
   it("opens the add form on a selection, and closes it with Escape or Cancel", async () => {
     const user = await renderPage();
     expect(screen.getByTestId("review-source-hint")).toHaveTextContent(
-      "Select any text to add an element the pipeline missed. Click a highlight to open it.",
+      "Select any text to add an element. Click a highlight to open it.",
     );
     expect(screen.queryByTestId("review-add-unavailable")).not.toBeInTheDocument();
     selectText("feel safe");

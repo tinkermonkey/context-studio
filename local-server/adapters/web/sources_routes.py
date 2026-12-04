@@ -7,6 +7,7 @@ FastAPI routes for sources: the files, web pages and text extraction reads (#155
 - GET    /api/sources/{source_id}/text One page's text, or all of it
 - DELETE /api/sources/{source_id}      Remove one; provenance that names it stays
 - POST   /api/sources/{source_id}/extract  Extract it into proposals, in the background (#1552)
+- POST   /api/sources/{source_id}/from-scratch  Start (or resume) a review with no pipeline (#1974)
 
 A web page is fetched after the response: the source comes back `fetching`
 and turns `ready` or `failed`. A source lists and reads with its
@@ -22,13 +23,20 @@ from pydantic import ValidationError
 from starlette.datastructures import UploadFile
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from adapters.web.dependencies import get_source_service
+from adapters.serialization.views import proposal_response
+from adapters.web.dependencies import (
+    get_from_scratch_review_service,
+    get_proposal_service,
+    get_source_service,
+)
 from adapters.web.schemas.ontology import ListResponse
+from adapters.web.schemas.proposals import ChangeProposalResponse
 from adapters.web.schemas.sources import (
     SourceCreateRequest,
     SourceExtractRequest,
     SourceExtractResponse,
     SourceExtractRun,
+    SourceFromScratchRequest,
     SourceResponse,
     SourceTextResponse,
     SourceUploadForm,
@@ -41,8 +49,11 @@ from domain.ontology.exceptions import (
     EntityNotFoundError,
 )
 from domain.pipelines.exceptions import PipelineInputError
+from domain.pipelines.from_scratch import FromScratchReviewService
 from domain.pipelines.requested_via import RequestedVia
 from domain.pipelines.source_extraction import SourceExtractionService
+from domain.versioning.exceptions import ProposalValidationError
+from domain.versioning.proposal_service import ProposalService
 from utils.async_executor import run_sync_in_executor
 from utils.logger import get_logger
 
@@ -74,7 +85,9 @@ def _http_error(exc: Exception) -> HTTPException:
         return HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc))
     if isinstance(exc, (SourceNotReadyError, PipelineInputError)):
         return HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc))
-    if isinstance(exc, (DatasetRequiredError, DatasetMismatchError, ValueError)):
+    if isinstance(exc, (DatasetRequiredError, DatasetMismatchError, ValueError)) or isinstance(
+        exc, ProposalValidationError
+    ):
         return HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc))
     logger.exception("Sources request failed")
     return HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(exc))
@@ -317,3 +330,36 @@ async def extract_source(
         ],
         warnings=started.warnings,
     )
+
+
+@router.post(
+    "/sources/{source_id}/from-scratch",
+    response_model=ChangeProposalResponse,
+    responses={
+        404: {"description": "Source or dataset not found"},
+        409: {"description": "The source is fetching, failed or removed"},
+    },
+)
+async def start_from_scratch_review(
+    source_id: str,
+    body: SourceFromScratchRequest,
+    service: FromScratchReviewService = Depends(get_from_scratch_review_service),
+    proposals: ProposalService = Depends(get_proposal_service),
+) -> ChangeProposalResponse:
+    """
+    Start a from-scratch review of a ready source in a dataset: an
+    individual-extraction proposal with no operations and no pipeline (origin
+    implementation `from_scratch`), for a person to add every element of the
+    source's text by hand (POST /api/proposals/{proposal_id}/operations). Each addition
+    is timed and recorded like any review's, and GET /api/review-value shows
+    these reviews as the baseline row. While one is open for the same source
+    and dataset, that one is returned instead of a new one.
+    """
+
+    def run() -> ChangeProposalResponse:
+        return proposal_response(proposals, service.start(source_id, body.dataset))
+
+    try:
+        return await run_sync_in_executor(run)
+    except Exception as exc:
+        raise _http_error(exc) from exc

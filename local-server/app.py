@@ -196,6 +196,7 @@ from domain.ontology.services import OntologyService
 from domain.pipelines.bootstrap import register_pipelines
 from domain.pipelines.claim_triage.categories import ClaimTriageCategories
 from domain.pipelines.proposal_comparison import ProposalComparisonService
+from domain.pipelines.from_scratch import FromScratchReviewService
 from domain.pipelines.review_value import ReviewValueService
 from domain.pipelines.registry import (
     PipelineConfigurationRegistry,
@@ -841,6 +842,11 @@ async def lifespan(app: FastAPI):
             proposal_service, cast(OntologyRepository, ontology_repo)
         )
         app.state.review_value_service = ReviewValueService(proposal_service, pipeline_run_repo)
+        app.state.from_scratch_review_service = FromScratchReviewService(
+            SQLiteSourceRepository(local_session_factory),
+            cast(OntologyRepository, ontology_repo),
+            proposal_service,
+        )
         bundle_import_service = BundleImportService(
             proposal_service,
             ontology_service,

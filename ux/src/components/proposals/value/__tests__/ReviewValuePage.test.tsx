@@ -77,6 +77,7 @@ const REPORT: ReviewValue = {
         model: "claude-opus-5-5",
       },
       figures: SINGLE,
+      baseline: false,
     },
     {
       origin: {
@@ -88,6 +89,7 @@ const REPORT: ReviewValue = {
         model: null,
       },
       figures: figures({ reviews: 1 }),
+      baseline: false,
     },
   ],
 };
@@ -146,6 +148,71 @@ describe("ReviewValuePage", () => {
     expect(
       within(reasons).getByRole("progressbar", { name: "No reason given: 2" }),
     ).toHaveAttribute("aria-valuenow", "50");
+  });
+
+  it("shows from-scratch reviews as the baseline row, first", async () => {
+    const baseline = {
+      origin: {
+        pipeline_type: "individual_extraction",
+        implementation_id: "from_scratch",
+        configuration_ref: "from_scratch",
+        configuration_version: 1,
+        digest: "from_scratch",
+        model: null,
+      },
+      figures: figures({
+        reviews: 1,
+        added: 12,
+        added_per_review: 12,
+        minutes_per_kept_element: 1.8,
+        timed_reviews: 1,
+      }),
+      baseline: true,
+    };
+    serve(() => ({ ...REPORT, rows: [baseline, ...(REPORT.rows ?? [])] }));
+    render(<ReviewValuePage />);
+
+    const table = await screen.findByRole("region", { name: "By pipeline and version" });
+    const rows = within(table).getAllByRole("row").slice(1);
+    expect(rows).toHaveLength(3);
+    expect(rows[0]).toHaveTextContent("From scratch");
+    expect(rows[0]).toHaveTextContent("no pipeline: every element added by hand");
+    expect(rows[0]).toHaveTextContent("1.8");
+    expect(within(rows[0]).getByTestId("value-baseline")).toHaveTextContent("baseline");
+    expect(within(rows[0]).getByTestId("value-row-from_scratch:from_scratch:1:")).toHaveClass(
+      "value-pipeline",
+      "value-pipeline--baseline",
+    );
+    expect(within(rows[1]).queryByTestId("value-baseline")).not.toBeInTheDocument();
+    // The totals stay the pipelines'
+    expect(screen.getByTestId("value-kept")).toHaveTextContent("70%");
+  });
+
+  it("shows the table when only from-scratch reviews were made", async () => {
+    serve(() => ({
+      days: 30,
+      decided_from: "2026-11-04T12:00:00Z",
+      total: figures(),
+      rows: [
+        {
+          origin: {
+            pipeline_type: "individual_extraction",
+            implementation_id: "from_scratch",
+            configuration_ref: "from_scratch",
+            configuration_version: 1,
+            digest: "from_scratch",
+            model: null,
+          },
+          figures: figures({ reviews: 1, added: 4, added_per_review: 4 }),
+          baseline: true,
+        },
+      ],
+    }));
+    render(<ReviewValuePage />);
+
+    const table = await screen.findByRole("region", { name: "By pipeline and version" });
+    expect(within(table).getByTestId("value-baseline")).toBeInTheDocument();
+    expect(screen.queryByText("No reviews in the last 30 days")).not.toBeInTheDocument();
   });
 
   it("switches between the last 30 days and all time", async () => {
