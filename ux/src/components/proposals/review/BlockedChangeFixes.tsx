@@ -79,7 +79,11 @@ interface UseFixesProps {
 }
 
 /** Where a fix for another taxonomy's rule goes: an open proposal there, or a new one. */
-export type RuleFixInto = { into_proposal_id: string } | { new_proposal: true };
+export type RuleFixInto =
+  | { into_proposal_id: string }
+  | { new_proposal: true }
+  /** None open when the list was read: the server starts one, or joins the one opened since. */
+  | Record<string, never>;
 
 /** The value of the "a new proposal" choice. */
 const NEW_PROPOSAL = "new";
@@ -145,8 +149,8 @@ function UseFixes({
   const [into, setInto] = useState("");
   const startInto = (fix: SuggestedFix) => {
     if (openThere.length === 1) onStartElsewhere(fix, { into_proposal_id: openThere[0].id });
-    else if (openThere.length === 0 || into === NEW_PROPOSAL)
-      onStartElsewhere(fix, { new_proposal: true });
+    else if (openThere.length === 0) onStartElsewhere(fix, {});
+    else if (into === NEW_PROPOSAL) onStartElsewhere(fix, { new_proposal: true });
     else onStartElsewhere(fix, { into_proposal_id: into });
   };
   const choosing = openThere.length > 1;
@@ -303,6 +307,11 @@ function UseFixes({
             >
               {ownerOpen.isPending ? (
                 <span className="review-muted">Finding the open proposals on {ownerTitle}…</span>
+              ) : ownerOpen.isError ? (
+                <span className="review-muted" data-testid={`${testId}-start-unknown`}>
+                  Couldn&apos;t read the open proposals on {ownerTitle}, so the fix can&apos;t say
+                  which one it joins. Reload to try again.
+                </span>
               ) : openThere.length === 1 ? (
                 <span className="review-muted" data-testid={`${testId}-start-into`}>
                   Add one of these fixes to{" "}
@@ -350,7 +359,7 @@ function UseFixes({
                 startInto,
                 `${testId}-start`,
                 undefined,
-                ownerOpen.isPending || (choosing && !into),
+                ownerOpen.isPending || ownerOpen.isError || (choosing && !into),
               )}
             </div>
           )

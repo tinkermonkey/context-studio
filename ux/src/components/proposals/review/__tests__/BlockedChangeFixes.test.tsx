@@ -416,8 +416,9 @@ describe("BlockedChangeFixes", () => {
       ],
       blocked_proposal_id: "prop-1",
       blocked_change: null,
+      // None open when read: the server starts one (or joins one opened since)
       into_proposal_id: null,
-      new_proposal: true,
+      new_proposal: false,
     });
     const started = await screen.findByTestId("review-blocked-fixes-started");
     expect(started).toHaveTextContent("Started proposal Fix mapping rules");
@@ -467,6 +468,22 @@ describe("BlockedChangeFixes", () => {
     await user.click(remove);
     await waitFor(() => expect(sent).toHaveLength(2));
     expect(sent[1]).toMatchObject({ into_proposal_id: null, new_proposal: true });
+  });
+
+  it("offers no fix when the open proposals there can't be read (#1866)", async () => {
+    serve();
+    server.use(http.get("*/api/proposals", () => new HttpResponse(null, { status: 500 })));
+    renderFixes([
+      use({
+        owner_taxonomy_id: "tax-c4",
+        owner_taxonomy_title: "C4",
+        suggested_fixes: [fix("delete_rule", { in_this_proposal: false }, { seq: undefined })],
+      }),
+    ]);
+    expect(await screen.findByTestId("review-blocked-fix-0-start-unknown")).toHaveTextContent(
+      "Couldn't read the open proposals on C4",
+    );
+    expect(screen.getByTestId("review-blocked-fix-0-start-remove")).toBeDisabled();
   });
 
   it("names the proposal on the owning taxonomy that must land first, with its state", () => {
