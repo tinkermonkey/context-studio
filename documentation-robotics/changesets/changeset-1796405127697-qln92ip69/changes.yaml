@@ -121,6 +121,11 @@
       created_at: 2026-12-04T17:25:57.906Z
       updated_at: 2026-12-04T17:25:57.906Z
       version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/proposals/useExportGold.ts
+          symbol: useExportGold
   timestamp: 2026-12-04T17:25:57.920Z
   sequenceNumber: 3
 - type: add
@@ -140,6 +145,11 @@
       created_at: 2026-12-04T17:25:57.907Z
       updated_at: 2026-12-04T17:25:57.907Z
       version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/routes/app/schema/taxonomies_.$id.tsx
+          symbol: TaxonomyPage
   timestamp: 2026-12-04T17:25:57.920Z
   sequenceNumber: 4
 - type: relationship-add
@@ -859,3 +869,342 @@
     layer: product
   timestamp: 2026-12-04T17:26:17.573Z
   sequenceNumber: 65
+- type: delete
+  elementId: api.operation.list-extraction-examples
+  layerName: api
+  before:
+    id: 69221fa4-9239-4680-b426-b315916c847b
+    path: api.operation.list-extraction-examples
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: List Extraction Examples
+    description: The library of example paragraphs for trying the extraction pipelines.
+    attributes:
+      operationId: list_extraction_examples_api_pipelines_extraction_examples_get
+      summary: List Extraction Examples
+      tags: pipelines
+      http_method: GET
+      http_path: /api/pipelines/extraction-examples
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/pipelines_routes.py
+          symbol: list_extraction_examples
+    metadata:
+      created_at: 2026-11-19T14:45:28.698Z
+      updated_at: 2026-11-19T14:45:28.698Z
+      version: 1
+  timestamp: 2026-12-04T17:48:36.715Z
+  sequenceNumber: 66
+- type: relationship-delete
+  elementId: api.operation.list-extraction-examples::references::application.applicationservice.pipeline-registry
+  layerName: api
+  before:
+    source: api.operation.list-extraction-examples
+    target: application.applicationservice.pipeline-registry
+    predicate: references
+    layer: api
+    targetLayer: application
+  timestamp: 2026-12-04T17:48:36.752Z
+  sequenceNumber: 67
+- type: relationship-delete
+  elementId: api.operation.list-extraction-examples::composes::api.responses.list-extraction-examples-responses
+  layerName: api
+  before:
+    source: api.operation.list-extraction-examples
+    target: api.responses.list-extraction-examples-responses
+    predicate: composes
+    layer: api
+  timestamp: 2026-12-04T17:48:36.779Z
+  sequenceNumber: 68
+- type: delete
+  elementId: api.operation.preview-recognition
+  layerName: api
+  before:
+    id: ccd7c267-5f24-4251-b153-e29ee174e783
+    path: api.operation.preview-recognition
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Preview Recognition
+    description: Preview which extracted candidates would match existing ontology entities.
+    attributes:
+      operationId: preview_recognition_api_pipelines_runs__run_id__recognition_preview_post
+      summary: Preview Recognition
+      tags: pipelines
+      http_method: POST
+      http_path: /api/pipelines/runs/{run_id}/recognition-preview
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/pipelines_routes.py
+          symbol: preview_recognition
+    metadata:
+      created_at: 2026-11-19T14:45:28.698Z
+      updated_at: 2026-11-19T14:45:28.698Z
+      version: 1
+  timestamp: 2026-12-04T17:48:37.578Z
+  sequenceNumber: 69
+- type: relationship-delete
+  elementId: api.operation.preview-recognition::references::application.applicationservice.schema-recognition-preview-service
+  layerName: api
+  before:
+    source: api.operation.preview-recognition
+    target: application.applicationservice.schema-recognition-preview-service
+    predicate: references
+    layer: api
+    targetLayer: application
+  timestamp: 2026-12-04T17:48:37.603Z
+  sequenceNumber: 70
+- type: relationship-delete
+  elementId: api.operation.preview-recognition::composes::api.responses.preview-recognition-responses
+  layerName: api
+  before:
+    source: api.operation.preview-recognition
+    target: api.responses.preview-recognition-responses
+    predicate: composes
+    layer: api
+  timestamp: 2026-12-04T17:48:37.626Z
+  sequenceNumber: 71
+- type: relationship-delete
+  elementId: api.operation.preview-recognition::composes::api.requestbody.recognition-preview-request
+  layerName: api
+  before:
+    source: api.operation.preview-recognition
+    target: api.requestbody.recognition-preview-request
+    predicate: composes
+    layer: api
+  timestamp: 2026-12-04T17:48:37.648Z
+  sequenceNumber: 72
+- type: delete
+  elementId: api.response.extraction-example-response
+  layerName: api
+  before:
+    id: 89e14c21-770a-4e50-9ecc-9312110a3402
+    path: api.response.extraction-example-response
+    spec_node_id: api.response
+    type: response
+    layer_id: api
+    name: ExtractionExampleResponse
+    attributes:
+      description: ExtractionExampleResponse
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/schemas/pipelines.py
+          symbol: ExtractionExampleResponse
+    metadata:
+      created_at: 2026-11-19T15:15:02.501Z
+      updated_at: 2026-11-19T15:15:02.501Z
+      version: 1
+  timestamp: 2026-12-04T17:48:38.356Z
+  sequenceNumber: 73
+- type: relationship-delete
+  elementId: api.responses.list-extraction-examples-responses::composes::api.response.extraction-example-response
+  layerName: api
+  before:
+    source: api.responses.list-extraction-examples-responses
+    target: api.response.extraction-example-response
+    predicate: composes
+    layer: api
+  timestamp: 2026-12-04T17:48:38.392Z
+  sequenceNumber: 74
+- type: relationship-delete
+  elementId: ux.dataconfig.use-extraction-examples::maps-to::api.response.extraction-example-response
+  layerName: ux
+  before:
+    source: ux.dataconfig.use-extraction-examples
+    target: api.response.extraction-example-response
+    predicate: maps-to
+    layer: ux
+    targetLayer: api
+  timestamp: 2026-12-04T17:48:38.421Z
+  sequenceNumber: 75
+- type: delete
+  elementId: application.applicationservice.schema-recognition-preview-service
+  layerName: application
+  before:
+    id: 86d9dd2a-fe2f-49e7-bb1d-044467cfc100
+    path: application.applicationservice.schema-recognition-preview-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Schema Recognition Preview Service
+    description: Previews which extracted schema candidates would match existing ontology entities.
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/schema_extraction/recognition_preview.py
+          symbol: SchemaRecognitionPreviewService
+    metadata:
+      created_at: 2026-11-19T14:52:22.373Z
+      updated_at: 2026-11-19T14:52:22.373Z
+      version: 1
+  timestamp: 2026-12-04T17:48:39.224Z
+  sequenceNumber: 76
+- type: relationship-delete
+  elementId: application.applicationservice.schema-recognition-preview-service::depends-on::application.applicationservice.ontology-repository
+  layerName: application
+  before:
+    source: application.applicationservice.schema-recognition-preview-service
+    target: application.applicationservice.ontology-repository
+    predicate: depends-on
+    layer: application
+  timestamp: 2026-12-04T17:48:39.254Z
+  sequenceNumber: 77
+- type: relationship-delete
+  elementId: application.applicationservice.schema-recognition-preview-service::depends-on::application.applicationservice.embedding-service
+  layerName: application
+  before:
+    source: application.applicationservice.schema-recognition-preview-service
+    target: application.applicationservice.embedding-service
+    predicate: depends-on
+    layer: application
+  timestamp: 2026-12-04T17:48:39.283Z
+  sequenceNumber: 78
+- type: relationship-delete
+  elementId: application.applicationservice.schema-recognition-preview-service::depends-on::application.applicationservice.schema-vector-index
+  layerName: application
+  before:
+    source: application.applicationservice.schema-recognition-preview-service
+    target: application.applicationservice.schema-vector-index
+    predicate: depends-on
+    layer: application
+  timestamp: 2026-12-04T17:48:39.309Z
+  sequenceNumber: 79
+- type: delete
+  elementId: ux.dataconfig.use-extraction-examples
+  layerName: ux
+  before:
+    id: b2acfec0-23ff-44e3-82c5-5e052118c4ff
+    path: ux.dataconfig.use-extraction-examples
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useExtractionExamples
+    description: GET /api/pipelines/extraction-examples.
+    attributes:
+      source: api
+      target: api.operation.list-extraction-examples
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/pipeline/useExtractionExamples.ts
+          symbol: useExtractionExamples
+    metadata:
+      created_at: 2026-11-19T15:50:49.277Z
+      updated_at: 2026-11-19T15:50:49.277Z
+      version: 1
+  timestamp: 2026-12-04T17:48:41.035Z
+  sequenceNumber: 80
+- type: delete
+  elementId: ux.dataconfig.use-individual-extraction-candidates
+  layerName: ux
+  before:
+    id: 83cc29c8-145c-4bf7-b3ff-f8b4674a3aac
+    path: ux.dataconfig.use-individual-extraction-candidates
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useIndividualExtractionCandidates
+    description: GET /api/pipelines/runs/{run_id}/individual-extraction-candidates.
+    attributes:
+      source: api
+      target: api.operation.get-individual-extraction-candidates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/pipeline/useExtractionCandidates.ts
+          symbol: useIndividualExtractionCandidates
+    metadata:
+      created_at: 2026-11-19T15:50:49.277Z
+      updated_at: 2026-11-19T15:50:49.277Z
+      version: 1
+  timestamp: 2026-12-04T17:48:42.154Z
+  sequenceNumber: 81
+- type: relationship-delete
+  elementId: ux.dataconfig.use-individual-extraction-candidates::maps-to::api.response.candidate-item
+  layerName: ux
+  before:
+    source: ux.dataconfig.use-individual-extraction-candidates
+    target: api.response.candidate-item
+    predicate: maps-to
+    layer: ux
+    targetLayer: api
+  timestamp: 2026-12-04T17:48:42.199Z
+  sequenceNumber: 82
+- type: delete
+  elementId: ux.dataconfig.use-recognition-preview
+  layerName: ux
+  before:
+    id: 64bb9b63-0300-4705-82dd-5a8f41c7821a
+    path: ux.dataconfig.use-recognition-preview
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useRecognitionPreview
+    description: POST /api/pipelines/runs/{run_id}/recognition-preview.
+    attributes:
+      source: api
+      target: api.operation.preview-recognition
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/pipeline/useExtractionCandidates.ts
+          symbol: useRecognitionPreview
+    metadata:
+      created_at: 2026-11-19T15:52:25.263Z
+      updated_at: 2026-11-19T15:52:25.263Z
+      version: 1
+  timestamp: 2026-12-04T17:48:43.194Z
+  sequenceNumber: 83
+- type: relationship-delete
+  elementId: ux.dataconfig.use-recognition-preview::maps-to::api.response.recognition-preview-response
+  layerName: ux
+  before:
+    source: ux.dataconfig.use-recognition-preview
+    target: api.response.recognition-preview-response
+    predicate: maps-to
+    layer: ux
+    targetLayer: api
+  timestamp: 2026-12-04T17:48:43.222Z
+  sequenceNumber: 84
+- type: delete
+  elementId: ux.dataconfig.use-schema-extraction-candidates
+  layerName: ux
+  before:
+    id: 1a77041b-b217-4ac7-a150-4e89626a1cec
+    path: ux.dataconfig.use-schema-extraction-candidates
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useSchemaExtractionCandidates
+    description: GET /api/pipelines/runs/{run_id}/schema-extraction-candidates.
+    attributes:
+      source: api
+      target: api.operation.get-schema-extraction-candidates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/pipeline/useExtractionCandidates.ts
+          symbol: useSchemaExtractionCandidates
+    metadata:
+      created_at: 2026-11-19T15:52:25.263Z
+      updated_at: 2026-11-19T15:52:25.263Z
+      version: 1
+  timestamp: 2026-12-04T17:48:44.139Z
+  sequenceNumber: 85
+- type: relationship-delete
+  elementId: ux.dataconfig.use-schema-extraction-candidates::maps-to::api.response.candidate-item
+  layerName: ux
+  before:
+    source: ux.dataconfig.use-schema-extraction-candidates
+    target: api.response.candidate-item
+    predicate: maps-to
+    layer: ux
+    targetLayer: api
+  timestamp: 2026-12-04T17:48:44.184Z
+  sequenceNumber: 86

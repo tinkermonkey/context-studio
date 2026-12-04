@@ -1,0 +1,420 @@
+- type: delete
+  elementId: api.operation.list-extraction-examples
+  layerName: api
+  before:
+    id: 69221fa4-9239-4680-b426-b315916c847b
+    path: api.operation.list-extraction-examples
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: List Extraction Examples
+    description: The library of example paragraphs for trying the extraction pipelines.
+    attributes:
+      operationId: list_extraction_examples_api_pipelines_extraction_examples_get
+      summary: List Extraction Examples
+      tags: pipelines
+      http_method: GET
+      http_path: /api/pipelines/extraction-examples
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/pipelines_routes.py
+          symbol: list_extraction_examples
+    metadata:
+      created_at: 2026-11-19T14:45:28.698Z
+      updated_at: 2026-11-19T14:45:28.698Z
+      version: 1
+  timestamp: 2026-12-04T17:49:37.918Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:symbol-missing
+- type: delete
+  elementId: api.operation.preview-recognition
+  layerName: api
+  before:
+    id: ccd7c267-5f24-4251-b153-e29ee174e783
+    path: api.operation.preview-recognition
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Preview Recognition
+    description: Preview which extracted candidates would match existing ontology entities.
+    attributes:
+      operationId: preview_recognition_api_pipelines_runs__run_id__recognition_preview_post
+      summary: Preview Recognition
+      tags: pipelines
+      http_method: POST
+      http_path: /api/pipelines/runs/{run_id}/recognition-preview
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/pipelines_routes.py
+          symbol: preview_recognition
+    metadata:
+      created_at: 2026-11-19T14:45:28.698Z
+      updated_at: 2026-11-19T14:45:28.698Z
+      version: 1
+  timestamp: 2026-12-04T17:49:37.918Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:symbol-missing
+- type: delete
+  elementId: api.response.extraction-example-response
+  layerName: api
+  before:
+    id: 89e14c21-770a-4e50-9ecc-9312110a3402
+    path: api.response.extraction-example-response
+    spec_node_id: api.response
+    type: response
+    layer_id: api
+    name: ExtractionExampleResponse
+    attributes:
+      description: ExtractionExampleResponse
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/schemas/pipelines.py
+          symbol: ExtractionExampleResponse
+    metadata:
+      created_at: 2026-11-19T15:15:02.501Z
+      updated_at: 2026-11-19T15:15:02.501Z
+      version: 1
+  timestamp: 2026-12-04T17:49:37.918Z
+  sequenceNumber: 2
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:symbol-missing
+- type: delete
+  elementId: application.applicationservice.schema-recognition-preview-service
+  layerName: application
+  before:
+    id: 86d9dd2a-fe2f-49e7-bb1d-044467cfc100
+    path: application.applicationservice.schema-recognition-preview-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Schema Recognition Preview Service
+    description: Previews which extracted schema candidates would match existing ontology entities.
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/schema_extraction/recognition_preview.py
+          symbol: SchemaRecognitionPreviewService
+    metadata:
+      created_at: 2026-11-19T14:52:22.373Z
+      updated_at: 2026-11-19T14:52:22.373Z
+      version: 1
+  timestamp: 2026-12-04T17:49:37.918Z
+  sequenceNumber: 3
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:file-deleted
+- type: delete
+  elementId: navigation.route.extraction-review-route
+  layerName: navigation
+  before:
+    id: 91936042-687d-4a1d-ba5e-e0044736b3ab
+    path: navigation.route.extraction-review-route
+    spec_node_id: navigation.route
+    type: route
+    layer_id: navigation
+    name: Extraction Review Route
+    attributes:
+      type: public
+      title: /app/pipelines/review
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/routes/app/pipelines/review.tsx
+          symbol: Route
+    metadata:
+      created_at: 2026-11-19T14:59:11.248Z
+      updated_at: 2026-11-19T14:59:11.248Z
+      version: 1
+  timestamp: 2026-12-04T17:49:37.918Z
+  sequenceNumber: 4
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:file-deleted
+- type: delete
+  elementId: ux.dataconfig.use-apply-reviewed-run
+  layerName: ux
+  before:
+    id: 654ea64d-d9bf-4160-8029-844d02923b7e
+    path: ux.dataconfig.use-apply-reviewed-run
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useApplyReviewedRun
+    description: POST /api/pipelines/runs/{run_id}/apply.
+    attributes:
+      source: api
+      target: api.operation.apply-pipeline-run
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/pipeline/useApplyReviewedRun.ts
+          symbol: useApplyReviewedRun
+    metadata:
+      created_at: 2026-11-19T15:50:49.276Z
+      updated_at: 2026-11-19T15:50:49.276Z
+      version: 1
+  timestamp: 2026-12-04T17:49:37.918Z
+  sequenceNumber: 5
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:file-deleted
+- type: delete
+  elementId: ux.dataconfig.use-extraction-examples
+  layerName: ux
+  before:
+    id: b2acfec0-23ff-44e3-82c5-5e052118c4ff
+    path: ux.dataconfig.use-extraction-examples
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useExtractionExamples
+    description: GET /api/pipelines/extraction-examples.
+    attributes:
+      source: api
+      target: api.operation.list-extraction-examples
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/pipeline/useExtractionExamples.ts
+          symbol: useExtractionExamples
+    metadata:
+      created_at: 2026-11-19T15:50:49.277Z
+      updated_at: 2026-11-19T15:50:49.277Z
+      version: 1
+  timestamp: 2026-12-04T17:49:37.918Z
+  sequenceNumber: 6
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:file-deleted
+- type: delete
+  elementId: ux.dataconfig.use-extraction-review-runs
+  layerName: ux
+  before:
+    id: b7560ca2-657a-4a93-9234-686fd2ec4b45
+    path: ux.dataconfig.use-extraction-review-runs
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useExtractionReviewRuns
+    description: POST /api/pipelines/{pipeline_type}/run, GET /api/pipelines/runs/{run_id}.
+    attributes:
+      source: api
+      target: api.operation.execute-pipeline
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/pipeline/useExtractionReviewRuns.ts
+          symbol: useExtractionReviewRuns
+    metadata:
+      created_at: 2026-11-19T15:50:49.277Z
+      updated_at: 2026-11-19T15:50:49.277Z
+      version: 1
+  timestamp: 2026-12-04T17:49:37.918Z
+  sequenceNumber: 7
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:file-deleted
+- type: delete
+  elementId: ux.dataconfig.use-individual-extraction-candidates
+  layerName: ux
+  before:
+    id: 83cc29c8-145c-4bf7-b3ff-f8b4674a3aac
+    path: ux.dataconfig.use-individual-extraction-candidates
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useIndividualExtractionCandidates
+    description: GET /api/pipelines/runs/{run_id}/individual-extraction-candidates.
+    attributes:
+      source: api
+      target: api.operation.get-individual-extraction-candidates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/pipeline/useExtractionCandidates.ts
+          symbol: useIndividualExtractionCandidates
+    metadata:
+      created_at: 2026-11-19T15:50:49.277Z
+      updated_at: 2026-11-19T15:50:49.277Z
+      version: 1
+  timestamp: 2026-12-04T17:49:37.918Z
+  sequenceNumber: 8
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:file-deleted
+- type: delete
+  elementId: ux.dataconfig.use-recognition-preview
+  layerName: ux
+  before:
+    id: 64bb9b63-0300-4705-82dd-5a8f41c7821a
+    path: ux.dataconfig.use-recognition-preview
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useRecognitionPreview
+    description: POST /api/pipelines/runs/{run_id}/recognition-preview.
+    attributes:
+      source: api
+      target: api.operation.preview-recognition
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/pipeline/useExtractionCandidates.ts
+          symbol: useRecognitionPreview
+    metadata:
+      created_at: 2026-11-19T15:52:25.263Z
+      updated_at: 2026-11-19T15:52:25.263Z
+      version: 1
+  timestamp: 2026-12-04T17:49:37.918Z
+  sequenceNumber: 9
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:file-deleted
+- type: delete
+  elementId: ux.dataconfig.use-schema-extraction-candidates
+  layerName: ux
+  before:
+    id: 1a77041b-b217-4ac7-a150-4e89626a1cec
+    path: ux.dataconfig.use-schema-extraction-candidates
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useSchemaExtractionCandidates
+    description: GET /api/pipelines/runs/{run_id}/schema-extraction-candidates.
+    attributes:
+      source: api
+      target: api.operation.get-schema-extraction-candidates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/pipeline/useExtractionCandidates.ts
+          symbol: useSchemaExtractionCandidates
+    metadata:
+      created_at: 2026-11-19T15:52:25.263Z
+      updated_at: 2026-11-19T15:52:25.263Z
+      version: 1
+  timestamp: 2026-12-04T17:49:37.918Z
+  sequenceNumber: 10
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:file-deleted
+- type: delete
+  elementId: ux.subview.individual-candidate-review
+  layerName: ux
+  before:
+    id: 9c4f8862-d463-44a1-bd29-a791b11a6d57
+    path: ux.subview.individual-candidate-review
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Individual Candidate Review
+    description: Review individual-extraction candidates before accepting.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/pipeline/extraction-review/IndividualCandidateReview.tsx
+          symbol: IndividualCandidateReview
+        - file: ux/src/components/pipeline/extraction-review/IndividualCandidateReview.tsx
+          symbol: ux.src.components.pipeline.extraction-review.IndividualCandidateReview
+    metadata:
+      created_at: 2026-11-19T15:02:28.474Z
+      updated_at: 2026-11-19T15:02:28.474Z
+      version: 1
+  timestamp: 2026-12-04T17:49:37.918Z
+  sequenceNumber: 11
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:file-deleted
+- type: delete
+  elementId: ux.subview.schema-candidate-review
+  layerName: ux
+  before:
+    id: 03ce9856-d679-4617-95bf-b6926d16a23c
+    path: ux.subview.schema-candidate-review
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Schema Candidate Review
+    description: Review schema-extraction candidates before accepting.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
+          symbol: SchemaCandidateReview
+        - file: ux/src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
+          symbol: ux.src.components.pipeline.extraction-review.SchemaCandidateReview
+    metadata:
+      created_at: 2026-11-19T15:02:28.474Z
+      updated_at: 2026-11-19T15:02:28.474Z
+      version: 1
+  timestamp: 2026-12-04T17:49:37.918Z
+  sequenceNumber: 12
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:file-deleted
+- type: delete
+  elementId: ux.view.extraction-review-view
+  layerName: ux
+  before:
+    id: 4cf104e2-51bd-4036-864c-cb5b9b2bb75b
+    path: ux.view.extraction-review-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Extraction Review View
+    description: Paste text, run extraction and review the result before accepting.
+    attributes:
+      type: page
+      routable: true
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/routes/app/pipelines/review.tsx
+          symbol: ExtractionReviewRoute
+    metadata:
+      created_at: 2026-11-19T14:59:11.248Z
+      updated_at: 2026-11-19T14:59:11.248Z
+      version: 1
+  timestamp: 2026-12-04T17:49:37.918Z
+  sequenceNumber: 13
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:file-deleted
+- type: add
+  elementId: ux.dataconfig.use-export-gold
+  layerName: ux
+  after:
+    id: 707374aa-1c4a-470f-863f-38569065daeb
+    path: ux.dataconfig.use-export-gold
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useExportGold
+    description: Export a taxonomy's gold (the standing decisions on its proposals) and download it as `gold-<taxonomy id>.jsonl`. The hook shows its own titled error toast, so the global one is skipped.
+    attributes:
+      source: api
+      target: api.operation.export-gold
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/proposals/useExportGold.ts
+          symbol: useExportGold
+    metadata:
+      created_at: 2026-12-04T17:50:54.588Z
+      updated_at: 2026-12-04T17:50:54.588Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:decide-card-0
+  timestamp: 2026-12-04T17:50:58.656Z
+  sequenceNumber: 14
