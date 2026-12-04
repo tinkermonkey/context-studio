@@ -606,8 +606,8 @@ class GetEntityTool(_Tool):
         " statement: what it is for, what its classes and relationships model, and how"
         " changes are judged. A relationship"
         " (kind relationship) has its source, target and type; an attribute definition"
-        " (kind attribute) has its class, datatype and constraints. An individual or"
-        " relationship lists its sources: the source passages it was extracted from"
+        " (kind attribute) has its class, datatype and constraints. An individual,"
+        " relationship or class lists its sources: the source passages it was extracted from"
         " ({source_id, page, start, end, quote, proposal_id, op_seq}), written when a"
         " proposal applied. Lists longer than"
         f" {MAX_ENTITY_LIST_ITEMS} are cut, with <name>_total giving the full count."
@@ -644,7 +644,7 @@ class GetEntityTool(_Tool):
         self._sources_of = sources_of
 
     def _add_sources(self, result: dict[str, Any], entity_id: str) -> None:
-        """An individual's or relationship's source passages, capped like other lists."""
+        """An individual's, relationship's or class's source passages, capped like other lists."""
         if self._sources_of is None:
             return
         sources = [_source_summary(s) for s in self._sources_of(entity_id)]
@@ -695,6 +695,7 @@ class GetEntityTool(_Tool):
                 }
             counts["attributes"] = self._ontology.count_attribute_definitions(class_id=entity.id)
             result["attribute_definitions"] = self._attribute_summaries(entity.id)
+            self._add_sources(result, entity.id)
         elif isinstance(entity, Individual):
             link("classes", list(entity.class_ids))
             if entity.dataset_id:
