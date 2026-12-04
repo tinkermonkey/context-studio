@@ -1,0 +1,20 @@
+id: changeset-1796425279764-8d78xvatp
+name: litmus-test-library
+description: |-
+  A litmus test library for each taxonomy (#1993, first build issue of #1333): polarizing yes/no questions that separate near-neighbours, attached with a polarity to the classes, predicates, individuals and relationships they separate, each with examples (snippet, expected answer, reason, origin). Tests, attachments and examples change only through change proposals (new operation kinds `litmus_test`, `litmus_attachment`, `litmus_example`) under the taxonomy's approval policy, are recorded as change events and revert with their run. Read over REST and MCP. In v1 tests are advisory and nothing here retypes anything.
+
+  **In scope:** `domain/litmus/` (entities, events, ports, `LitmusService`), the three `local.db` tables and their migration, `SQLiteLitmusRepository`, the proposal kinds in `ProposalService`, the change recorder and revert service, `GET /api/litmus-tests` and `GET /api/litmus-tests/{id}`, the `list_litmus_tests` and `get_litmus_test` tools.
+
+  **Done when:** a test with attachments and examples can be proposed, applied and read back over the API; unit, repository and route tests pass.
+created: 2026-12-04T23:01:19.776Z
+modified: 2026-12-04T23:17:55.845Z
+status: staged
+baseSnapshot: v2:sha256:d1b3a30048b861214e33c873d744a89e2288dd3f82d48c84b8256cc09b8753b2
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 36
+  modifications: 0
+  deletions: 0
+lastSequence: 35

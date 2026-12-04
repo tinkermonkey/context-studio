@@ -1,0 +1,571 @@
+- type: add
+  elementId: business.businessobject.litmus-test
+  layerName: business
+  after:
+    id: 9c461600-274b-4dfa-88b5-dcbfb313d9b1
+    path: business.businessobject.litmus-test
+    spec_node_id: business.businessobject
+    type: businessobject
+    layer_id: business
+    name: Litmus Test
+    description: "A polarizing yes/no question that a decision model answers against a passage to separate near-neighbours in a taxonomy: its question, its state (draft, kept, retired), its measured agreement and how many examples that was measured on, the nodes it is attached to with a polarity each, and its examples."
+    metadata:
+      created_at: 2026-12-04T23:01:43.192Z
+      updated_at: 2026-12-04T23:01:43.192Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/litmus/entities.py
+          symbol: LitmusTest
+  timestamp: 2026-12-04T23:01:43.203Z
+  sequenceNumber: 0
+- type: add
+  elementId: data-store.collection.litmus-tests
+  layerName: data-store
+  after:
+    id: 72528343-1cab-4270-b7ff-a7b3f3f34c60
+    path: data-store.collection.litmus-tests
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: litmus_tests
+    description: "Litmus tests (local.db): taxonomy_id (rows go with the taxonomy), identifier unique per taxonomy, question, state, measured_agreement and measured_examples (nullable), timestamps set by the domain."
+    metadata:
+      created_at: 2026-12-04T23:01:43.193Z
+      updated_at: 2026-12-04T23:01:43.193Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: LitmusTestRecord
+  timestamp: 2026-12-04T23:01:43.203Z
+  sequenceNumber: 1
+- type: add
+  elementId: data-store.collection.litmus-attachments
+  layerName: data-store
+  after:
+    id: f686ce64-8937-4c9f-bbc4-76ec40189111
+    path: data-store.collection.litmus-attachments
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: litmus_attachments
+    description: "Where each litmus test sits (local.db): test_id (rows go with the test), entity_kind, entity_id (no foreign key: it names one of four kinds), polarity; one attachment per test and entity."
+    metadata:
+      created_at: 2026-12-04T23:01:43.193Z
+      updated_at: 2026-12-04T23:01:43.193Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: LitmusAttachmentRecord
+  timestamp: 2026-12-04T23:01:43.203Z
+  sequenceNumber: 2
+- type: add
+  elementId: data-store.collection.litmus-examples
+  layerName: data-store
+  after:
+    id: 66ef5caa-e3fe-46f2-94b0-6379bd792a6e
+    path: data-store.collection.litmus-examples
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: litmus_examples
+    description: "A litmus test's examples (local.db): test_id (rows go with the test), snippet, expected_answer, reason, origin."
+    metadata:
+      created_at: 2026-12-04T23:01:43.193Z
+      updated_at: 2026-12-04T23:01:43.193Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: LitmusExampleRecord
+  timestamp: 2026-12-04T23:01:43.203Z
+  sequenceNumber: 3
+- type: add
+  elementId: product.feature.litmus-test-library
+  layerName: product
+  after:
+    id: 5b540ffd-c463-4422-8585-8524e0fdb16b
+    path: product.feature.litmus-test-library
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Litmus Test Library
+    description: 'Each taxonomy has a library of litmus tests: polarizing yes/no questions ("Is this part of the application being modeled?") that separate near-neighbours, each attached with a polarity (a yes pulls toward the node, or pushes away) to the classes, predicates, individuals and relationships it separates, with examples (a snippet, the expected answer, a one-line reason, and where it came from: gold, reviewer or draft). Tests change only through proposals and are read over REST and MCP. In v1 they are advisory: nothing retypes on its own (#1993, design #1333).'
+    attributes:
+      priority: high
+      status: developing
+    metadata:
+      created_at: 2026-12-04T23:01:48.296Z
+      updated_at: 2026-12-04T23:01:48.296Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/litmus/services.py
+          symbol: LitmusService
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 4
+- type: add
+  elementId: motivation.requirement.litmus-tests-change-only-through-proposals
+  layerName: motivation
+  after:
+    id: 7d2f6af3-2575-476a-af9b-0041f484dbbd
+    path: motivation.requirement.litmus-tests-change-only-through-proposals
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Litmus tests change only through proposals
+    description: Litmus tests, their attachments and examples are created, changed and deleted only by applying change proposal operations (kinds litmus_test, litmus_attachment, litmus_example) on the test's taxonomy, under its approval policy; each change is recorded under the proposal's run and reverts with it.
+    attributes:
+      requirementType: functional
+      priority: high
+    metadata:
+      created_at: 2026-12-04T23:01:48.296Z
+      updated_at: 2026-12-04T23:01:48.296Z
+      version: 1
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 5
+- type: add
+  elementId: motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable
+  layerName: motivation
+  after:
+    id: d584cec6-a86c-4f40-a502-db2ddf2a5188
+    path: motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: A litmus test is kept only when measured reliable
+    description: "A test's state is draft, kept or retired. A proposal can make a test draft or retired but never kept: kept is set by measuring the test against its examples with the configured decision model (85% agreement on at least 10 examples to start, #1994). A new test starts as a draft with no measurement."
+    attributes:
+      requirementType: functional
+      priority: high
+    metadata:
+      created_at: 2026-12-04T23:01:48.296Z
+      updated_at: 2026-12-04T23:01:48.296Z
+      version: 1
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 6
+- type: add
+  elementId: application.applicationservice.litmus-service
+  layerName: application
+  after:
+    id: eef447ca-76e9-4117-950a-b01be02a7293
+    path: application.applicationservice.litmus-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Litmus Service
+    description: "domain/litmus/: LitmusService creates, updates and deletes litmus tests, their attachments and examples (a test's delete takes its attachments and examples first, each recorded), checks that a test's taxonomy exists and an attachment's entity is of its kind and in that taxonomy (a class or predicate of it, an individual or relationship of its data), and publishes an event per write for the change recorder. Proposals apply litmus operations through it; reads list a taxonomy's tests or those attached to an entity."
+    attributes:
+      serviceType: synchronous
+    metadata:
+      created_at: 2026-12-04T23:01:48.297Z
+      updated_at: 2026-12-04T23:01:48.297Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/litmus/services.py
+          symbol: LitmusService
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 7
+- type: add
+  elementId: application.applicationcomponent.sqlite-litmus-repository
+  layerName: application
+  after:
+    id: 15a29151-d7e6-4cdc-82ff-cb37b9bd3c69
+    path: application.applicationcomponent.sqlite-litmus-repository
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: SQLite Litmus Repository
+    description: Stores litmus tests, attachments and examples in local.db (adapters/persistence/sqlite/litmus_repo.py), sharing the ontology's sessions so a proposal apply or a revert changes them in the same transaction.
+    attributes:
+      type: internal
+    metadata:
+      created_at: 2026-12-04T23:01:48.297Z
+      updated_at: 2026-12-04T23:01:48.297Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/persistence/sqlite/litmus_repo.py
+          symbol: SQLiteLitmusRepository
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 8
+- type: add
+  elementId: application.applicationcomponent.litmus-chat-tools
+  layerName: application
+  after:
+    id: 41d28110-d115-445b-a1a6-a5357eb855e5
+    path: application.applicationcomponent.litmus-chat-tools
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Litmus Chat Tools
+    description: "adapters/chat/litmus_tools.py, served in the chat and over MCP: list_litmus_tests (a taxonomy's tests, or those attached to one entity) and get_litmus_test (one test with its attachments, each entity named, and its examples). They return what the REST reads return; tests change through propose_changes."
+    attributes:
+      type: internal
+    metadata:
+      created_at: 2026-12-04T23:01:48.297Z
+      updated_at: 2026-12-04T23:01:48.297Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/chat/litmus_tools.py
+          symbol: build_litmus_tools
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 9
+- type: add
+  elementId: data-model.objectschema.litmus-test
+  layerName: data-model
+  after:
+    id: f5c2b0c7-6a68-4f18-a2ad-abf8f783eae8
+    path: data-model.objectschema.litmus-test
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Litmus Test
+    description: "{id, taxonomy_id, identifier (unique in the taxonomy), question, state (draft, kept, retired), measured_agreement?, measured_examples?, created_at, last_modified}; attachments {id, test_id, entity_kind (class, predicate, individual, relationship), entity_id, polarity (toward, away)}; examples {id, test_id, snippet, expected_answer (bool), reason, origin (gold, reviewer, draft)}."
+    attributes:
+      type: object
+    metadata:
+      created_at: 2026-12-04T23:01:48.297Z
+      updated_at: 2026-12-04T23:01:48.297Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/litmus/entities.py
+          symbol: LitmusTest
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 10
+- type: add
+  elementId: api.operation.list-litmus-tests
+  layerName: api
+  after:
+    id: 92bad2b2-b5c1-44ac-aa16-aa4eedceb98a
+    path: api.operation.list-litmus-tests
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: List Litmus Tests
+    description: "GET /api/litmus-tests: a taxonomy's litmus tests (taxonomy_id), or those attached to an entity (entity_id), each with its attachments (entity named by title and kind, found false when gone) and example count."
+    attributes:
+      operationId: list_litmus_tests
+      summary: GET /api/litmus-tests
+      tags: litmus-tests
+    metadata:
+      created_at: 2026-12-04T23:01:48.297Z
+      updated_at: 2026-12-04T23:01:48.297Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/litmus_routes.py
+          symbol: list_litmus_tests
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 11
+- type: add
+  elementId: api.operation.get-litmus-test
+  layerName: api
+  after:
+    id: 0cae3aa0-e79c-4edb-9e7b-ae97c89eab73
+    path: api.operation.get-litmus-test
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Get Litmus Test
+    description: "GET /api/litmus-tests/{test_id}: one litmus test with its attachments and examples; 404 when there is none."
+    attributes:
+      operationId: get_litmus_test
+      summary: GET /api/litmus-tests/{test_id}
+      tags: litmus-tests
+    metadata:
+      created_at: 2026-12-04T23:01:48.297Z
+      updated_at: 2026-12-04T23:01:48.297Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/litmus_routes.py
+          symbol: get_litmus_test
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: product.feature.litmus-test-library::scheduled-for::product.milestone.extraction-you-can-trust-on-real-documents
+  layerName: product
+  after:
+    source: product.feature.litmus-test-library
+    target: product.milestone.extraction-you-can-trust-on-real-documents
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: application.applicationservice.litmus-service::realizes::product.feature.litmus-test-library
+  layerName: application
+  after:
+    source: application.applicationservice.litmus-service
+    target: product.feature.litmus-test-library
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: application.applicationservice.litmus-service::satisfies::motivation.requirement.litmus-tests-change-only-through-proposals
+  layerName: application
+  after:
+    source: application.applicationservice.litmus-service
+    target: motivation.requirement.litmus-tests-change-only-through-proposals
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: application.applicationservice.litmus-service::satisfies::motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable
+  layerName: application
+  after:
+    source: application.applicationservice.litmus-service
+    target: motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 16
+- type: relationship-add
+  elementId: application.applicationservice.litmus-service::accesses::data-model.objectschema.litmus-test
+  layerName: application
+  after:
+    source: application.applicationservice.litmus-service
+    target: data-model.objectschema.litmus-test
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 17
+- type: relationship-add
+  elementId: application.applicationservice.litmus-service::serves::application.applicationcomponent.litmus-chat-tools
+  layerName: application
+  after:
+    source: application.applicationservice.litmus-service
+    target: application.applicationcomponent.litmus-chat-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::depends-on::application.applicationservice.litmus-service
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: application.applicationservice.litmus-service
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 19
+- type: relationship-add
+  elementId: application.applicationcomponent.sqlite-litmus-repository::realizes::application.applicationservice.litmus-service
+  layerName: application
+  after:
+    source: application.applicationcomponent.sqlite-litmus-repository
+    target: application.applicationservice.litmus-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 20
+- type: relationship-add
+  elementId: application.applicationcomponent.sqlite-litmus-repository::accesses::data-model.objectschema.litmus-test
+  layerName: application
+  after:
+    source: application.applicationcomponent.sqlite-litmus-repository
+    target: data-model.objectschema.litmus-test
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 21
+- type: relationship-add
+  elementId: application.applicationcomponent.litmus-chat-tools::realizes::application.applicationservice.chat-tool
+  layerName: application
+  after:
+    source: application.applicationcomponent.litmus-chat-tools
+    target: application.applicationservice.chat-tool
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 22
+- type: relationship-add
+  elementId: application.applicationcomponent.mcp-server::uses::application.applicationcomponent.litmus-chat-tools
+  layerName: application
+  after:
+    source: application.applicationcomponent.mcp-server
+    target: application.applicationcomponent.litmus-chat-tools
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 23
+- type: relationship-add
+  elementId: data-model.objectschema.litmus-test::maps-to::data-store.collection.litmus-tests
+  layerName: data-model
+  after:
+    source: data-model.objectschema.litmus-test
+    target: data-store.collection.litmus-tests
+    predicate: maps-to
+    layer: data-model
+    targetLayer: data-store
+    category: structural
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 24
+- type: relationship-add
+  elementId: data-model.objectschema.litmus-test::maps-to::data-store.collection.litmus-attachments
+  layerName: data-model
+  after:
+    source: data-model.objectschema.litmus-test
+    target: data-store.collection.litmus-attachments
+    predicate: maps-to
+    layer: data-model
+    targetLayer: data-store
+    category: structural
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 25
+- type: relationship-add
+  elementId: data-model.objectschema.litmus-test::maps-to::data-store.collection.litmus-examples
+  layerName: data-model
+  after:
+    source: data-model.objectschema.litmus-test
+    target: data-store.collection.litmus-examples
+    predicate: maps-to
+    layer: data-model
+    targetLayer: data-store
+    category: structural
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 26
+- type: relationship-add
+  elementId: api.operation.list-litmus-tests::references::application.applicationservice.litmus-service
+  layerName: api
+  after:
+    source: api.operation.list-litmus-tests
+    target: application.applicationservice.litmus-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 27
+- type: relationship-add
+  elementId: api.operation.get-litmus-test::references::application.applicationservice.litmus-service
+  layerName: api
+  after:
+    source: api.operation.get-litmus-test
+    target: application.applicationservice.litmus-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 28
+- type: relationship-add
+  elementId: api.operation.list-litmus-tests::exposes::product.feature.litmus-test-library
+  layerName: api
+  after:
+    source: api.operation.list-litmus-tests
+    target: product.feature.litmus-test-library
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 29
+- type: relationship-add
+  elementId: api.operation.get-litmus-test::exposes::product.feature.litmus-test-library
+  layerName: api
+  after:
+    source: api.operation.get-litmus-test
+    target: product.feature.litmus-test-library
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-04T23:01:48.302Z
+  sequenceNumber: 30
+- type: relationship-add
+  elementId: application.applicationservice.litmus-service::accesses::business.businessobject.litmus-test
+  layerName: application
+  after:
+    source: application.applicationservice.litmus-service
+    target: business.businessobject.litmus-test
+    predicate: accesses
+    layer: application
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-04T23:01:51.150Z
+  sequenceNumber: 31
+- type: relationship-add
+  elementId: data-model.objectschema.litmus-test::realizes::business.businessobject.litmus-test
+  layerName: data-model
+  after:
+    source: data-model.objectschema.litmus-test
+    target: business.businessobject.litmus-test
+    predicate: realizes
+    layer: data-model
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-04T23:01:53.978Z
+  sequenceNumber: 32
+- type: relationship-add
+  elementId: application.applicationcomponent.sqlite-litmus-repository::accesses::data-store.collection.litmus-tests
+  layerName: application
+  after:
+    source: application.applicationcomponent.sqlite-litmus-repository
+    target: data-store.collection.litmus-tests
+    predicate: accesses
+    layer: application
+    targetLayer: data-store
+    category: structural
+  timestamp: 2026-12-04T23:17:55.840Z
+  sequenceNumber: 33
+- type: relationship-add
+  elementId: application.applicationcomponent.sqlite-litmus-repository::accesses::data-store.collection.litmus-attachments
+  layerName: application
+  after:
+    source: application.applicationcomponent.sqlite-litmus-repository
+    target: data-store.collection.litmus-attachments
+    predicate: accesses
+    layer: application
+    targetLayer: data-store
+    category: structural
+  timestamp: 2026-12-04T23:17:55.840Z
+  sequenceNumber: 34
+- type: relationship-add
+  elementId: application.applicationcomponent.sqlite-litmus-repository::accesses::data-store.collection.litmus-examples
+  layerName: application
+  after:
+    source: application.applicationcomponent.sqlite-litmus-repository
+    target: data-store.collection.litmus-examples
+    predicate: accesses
+    layer: application
+    targetLayer: data-store
+    category: structural
+  timestamp: 2026-12-04T23:17:55.840Z
+  sequenceNumber: 35
