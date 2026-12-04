@@ -621,7 +621,7 @@ class ProposedOperation:
             otherwise
         text_edits: An update only: the anchored edits (see
             `domain.versioning.text_edits`) it was proposed with, by field
-            (description or vision). `fields` holds the text they resolved to
+            (description, vision or standard_reference). `fields` holds the text they resolved to
             and `base` the text they were resolved against; applying it applies
             the edits again to the field's text as it is then, and records that
             text and the result in `base` and `fields` (#1630)
@@ -661,7 +661,9 @@ class ProposedOperation:
             if self.op is not OperationType.UPDATE:
                 raise ValueError("Only an update can carry text edits")
             if not set(self.text_edits) <= TEXT_EDIT_FIELDS & set(self.fields):
-                raise ValueError("Text edits apply only to an update's description or vision")
+                raise ValueError(
+                    "Text edits apply only to an update's description, vision or standard_reference"
+                )
         if self.alternatives and (
             self.op is not OperationType.CREATE or self.kind is not OperationKind.INDIVIDUAL
         ):

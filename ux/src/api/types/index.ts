@@ -11378,7 +11378,7 @@ export interface components {
       }[];
       /**
        * Text Edits
-       * @description An update only: the anchored edits it was proposed with, by field (description or vision). fields holds the text they make and base the text they were applied to; applying it applies them again to the text as it is then, and it is stale only when an anchor no longer matches. Empty otherwise
+       * @description An update only: the anchored edits it was proposed with, by field (description, vision or standard_reference). fields holds the text they make and base the text they were applied to; applying it applies them again to the text as it is then, and it is stale only when an anchor no longer matches. Empty otherwise
        */
       text_edits?: {
         [key: string]: {
