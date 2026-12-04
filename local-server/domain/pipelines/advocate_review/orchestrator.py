@@ -21,6 +21,12 @@ mirrored taxonomy's proposal too.
 An advocate that names a configuration (configuration_ref) is asked with that
 configuration's model, temperature and output limit; one that names none with
 the run's.
+
+With a chat model and lookup tools (wired from app.py) and a configuration
+whose lookup_rounds is above 0, each advocate may look the proposal's taxonomy
+up before it answers (advice.advise_with_lookups), up to lookup_rounds rounds;
+every lookup is recorded on its opinions. Without them, or for a model no chat
+provider serves, it is asked with one call and no tools (advice.advise).
 """
 
 from __future__ import annotations
@@ -29,7 +35,7 @@ import asyncio
 import logging
 import time
 from collections import Counter
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from typing import Any, Optional, Protocol, cast
 
@@ -37,6 +43,7 @@ from domain.advocacy.entities import Advocate
 from domain.advocacy.exceptions import AdvocacyError
 from domain.advocacy.opinions import OpinionService
 from domain.advocacy.services import AdvocateService
+from domain.chat.ports import ChatModel, ChatTool
 from domain.ontology.evidence import ContextPolicy
 from domain.ontology.exceptions import EntityNotFoundError
 from domain.ontology.ports import OntologyRepository
@@ -53,7 +60,7 @@ from domain.versioning.claim_refs import EntityRefResolver
 from domain.versioning.exceptions import ChangeProposalNotFoundError
 from domain.versioning.proposals import ChangeProposal, OperationStatus, ProposedOperation
 
-from .advice import Advice, advise
+from .advice import Advice, advise, advise_with_lookups
 from .briefing import Briefing, BriefingBuilder
 from .configurations.default import get_default_config
 
@@ -66,6 +73,8 @@ FAILED = "failed"
 AdvocateParameters = Callable[[str], Mapping[str, Any]]
 # (taxonomy id, ids) -> the ids an opinion on the taxonomy may cite
 InTaxonomy = Callable[[str, set[str]], set[str]]
+# Taxonomy id -> read-only lookup tools on that taxonomy
+LookupTools = Callable[[str], Sequence[ChatTool]]
 
 
 class ProposalReader(Protocol):
@@ -97,6 +106,8 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
         advocate_parameters: Optional[AdvocateParameters] = None,
         in_taxonomy: Optional[InTaxonomy] = None,
         predicate_catalog: Optional[Callable[[str], Any]] = None,
+        chat_model: Optional[ChatModel] = None,
+        lookup_tools: Optional[LookupTools] = None,
         config: Optional[dict[str, Any]] = None,
         run_id: Optional[str] = None,
         status_writer: Optional[PipelineRunStatusWriter] = None,
@@ -115,8 +126,11 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
             in_taxonomy: Which cited ids belong to the taxonomy; without it any
                 id an advocate names that exists is kept
             predicate_catalog: Taxonomy id -> predicate catalog for the evidence packs
-            config: concurrency, max_operations and context_policy (see the
-                default configuration)
+            chat_model, lookup_tools: The tool-calling model and the taxonomy's
+                lookups an advocate may use before answering; without both,
+                advocates are asked without tools
+            config: concurrency, max_operations, context_policy and
+                lookup_rounds (see the default configuration)
             run_id, status_writer: Where the run's status and progress go
             sleep: Waits before an advocate's call is retried
         """
@@ -127,6 +141,8 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
         self._opinions = opinion_service
         self._advocate_parameters = advocate_parameters
         self._in_taxonomy = in_taxonomy
+        self._chat_model = chat_model
+        self._lookup_tools = lookup_tools
         self._briefings = BriefingBuilder(ontology_repo, predicate_catalog)
         # The model is the run's (llm_parameters), never a default here
         self._config = {**implementation_settings(get_default_config()), **(config or {})}
@@ -148,6 +164,7 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
         except EntityNotFoundError as exc:
             raise PipelineInputError(str(exc)) from exc
         resolver = EntityRefResolver(self._repo, self._cites_filter(proposal.taxonomy_id))
+        lookups = self._lookups(proposal.taxonomy_id)
         gate = asyncio.Semaphore(max(1, int(self._config.get("concurrency") or 1)))
         total = len(advocates)
         done = 0
@@ -158,7 +175,7 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
             try:
                 async with gate:
                     return await self._ask(
-                        advocate, proposal, briefing, run_llm, resolver, state.run_id
+                        advocate, proposal, briefing, run_llm, resolver, state.run_id, lookups
                     )
             finally:
                 done += 1
@@ -200,6 +217,7 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
             "seqs": list(briefing.seqs),
             "advocates": reports,
             "opinions": sum(r["opinions"] for r in reports),
+            "tool_calls": sum(r["tool_calls"] for r in reports),
             "dropped": sum(r["dropped"] for r in reports),
             "failed": [
                 {k: r[k] for k in ("advocate_id", "name", "failure_reason")} for r in failed
@@ -224,9 +242,26 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
         run_llm: Mapping[str, Any],
         resolver: EntityRefResolver,
         run_id: str,
+        lookups: Sequence[ChatTool] = (),
     ) -> dict[str, Any]:
         """One advocate's call and the opinions it records: its report for the run."""
         parameters = self._parameters(advocate, run_llm)
+        unserved = None
+        if lookups and self._chat_model is not None:
+            if self._chat_model.supports_model(parameters["model"]):
+                advice = await advise_with_lookups(
+                    self._chat_model,
+                    lookups,
+                    advocate,
+                    briefing,
+                    model=parameters["model"],
+                    max_tokens=parameters["max_tokens"],
+                    max_rounds=self._lookup_rounds(),
+                )
+                return self._record(
+                    advocate, proposal, briefing, resolver, run_id, advice, parameters
+                )
+            unserved = f"Asked without lookups: no chat provider serves {parameters['model']}"
         advice = await asyncio.to_thread(
             advise,
             cast(LLMProvider, self._llm_provider),
@@ -237,6 +272,21 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
             max_tokens=parameters["max_tokens"],
             sleep=self._sleep,
         )
+        if unserved:
+            advice.warnings.insert(0, unserved)
+        return self._record(advocate, proposal, briefing, resolver, run_id, advice, parameters)
+
+    def _record(
+        self,
+        advocate: Advocate,
+        proposal: ChangeProposal,
+        briefing: Briefing,
+        resolver: EntityRefResolver,
+        run_id: str,
+        advice: Advice,
+        parameters: Mapping[str, Any],
+    ) -> dict[str, Any]:
+        """Record an advocate's opinions: its report for the run."""
         if advice.failed:
             return _report(advocate, advice, parameters, FAILED, advice.failure_reason)
         opinion_ids: list[str] = []
@@ -263,6 +313,7 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
                     seq=item.seq,
                     cited_ids=[entity_id for _, entity_id in cited if entity_id],
                     suggested_change=item.suggested_change,
+                    tool_calls=advice.tool_calls,
                     advocate_as_asked=advocate,
                     proposal_as_asked=proposal,
                 )
@@ -290,14 +341,15 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
         report["opinions"] = len(opinion_ids)
         report["stances"] = dict(stances)
         _logger.info(
-            "Advocate %s (%s v%d) on proposal %s: %d opinions, %d dropped, model %s,"
-            " %d+%d tokens, %d ms",
+            "Advocate %s (%s v%d) on proposal %s: %d opinions, %d dropped, %d lookups,"
+            " model %s, %d+%d tokens, %d ms",
             advocate.id,
             advocate.name,
             advocate.version,
             briefing.proposal_id,
             len(opinion_ids),
             advice.dropped,
+            len(advice.tool_calls),
             report["model"],
             report["tokens_in"],
             report["tokens_out"],
@@ -316,6 +368,15 @@ class AdvocateReviewOrchestrator(PipelineOrchestrator):
             )
         named = self._advocate_parameters(advocate.configuration_ref)
         return llm_parameters(named, None, run_llm.get("max_tokens"))
+
+    def _lookup_rounds(self) -> int:
+        return max(0, int(self._config.get("lookup_rounds") or 0))
+
+    def _lookups(self, taxonomy_id: str) -> Sequence[ChatTool]:
+        """The lookups advocates get on the taxonomy; none when they are off."""
+        if self._chat_model is None or self._lookup_tools is None or not self._lookup_rounds():
+            return ()
+        return self._lookup_tools(taxonomy_id)
 
     def _cites_filter(self, taxonomy_id: str) -> Callable[[set[str]], set[str]]:
         if self._in_taxonomy is None:
@@ -426,6 +487,7 @@ def _report(
         "opinion_ids": [],
         "stances": {},
         "dropped": advice.dropped if advice else 0,
+        "tool_calls": len(advice.tool_calls) if advice else 0,
         "warnings": list(advice.warnings) if advice else [],
         "tokens_in": metadata.get("tokens_in", 0),
         "tokens_out": metadata.get("tokens_out", 0),
@@ -445,7 +507,17 @@ def _llm_metadata(reports: list[dict[str, Any]], model: str, started: float) -> 
         "latency_ms_total": sum(r["duration_ms"] for r in reports),
         "wall_ms": round((time.monotonic() - started) * 1000, 1),
         "advocates": [
-            {k: r[k] for k in ("advocate_id", "model", "tokens_in", "tokens_out", "duration_ms")}
+            {
+                k: r[k]
+                for k in (
+                    "advocate_id",
+                    "model",
+                    "tokens_in",
+                    "tokens_out",
+                    "duration_ms",
+                    "tool_calls",
+                )
+            }
             for r in reports
         ],
     }

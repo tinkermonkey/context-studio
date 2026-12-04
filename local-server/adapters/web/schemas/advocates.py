@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Optional
+from typing import Any, Optional
 
 from pydantic import BaseModel, Field
 
@@ -109,6 +109,15 @@ class AskAdvocatesRequest(BaseModel):
     seqs: Optional[list[int]] = Field(default=None, min_length=1)
 
 
+class ToolCallResponse(BaseModel):
+    """One lookup an advocate made while forming its opinions."""
+
+    name: str = Field(..., description="The tool it called (search_entities, get_entity, ...)")
+    input: dict[str, Any] = Field(default_factory=dict, description="Its arguments")
+    summary: str = Field("", description="What the tool answered, in one line")
+    is_error: bool = False
+
+
 class OpinionResponse(BaseModel):
     """One advocate's opinion, marked stale when what it was given on has changed."""
 
@@ -126,6 +135,13 @@ class OpinionResponse(BaseModel):
     rationale: str
     cited_ids: list[str]
     suggested_change: Optional[str] = None
+    tool_calls: list[ToolCallResponse] = Field(
+        default_factory=list,
+        description=(
+            "The lookups the advocate made for the answer this opinion is part of, in order;"
+            " empty when it was asked without tools"
+        ),
+    )
     created_at: datetime
     stale: bool
     stale_reasons: list[StaleReason] = Field(
@@ -150,6 +166,7 @@ class OpinionResponse(BaseModel):
             rationale=opinion.rationale,
             cited_ids=list(opinion.cited_ids),
             suggested_change=opinion.suggested_change,
+            tool_calls=[ToolCallResponse(**c.to_dict()) for c in opinion.tool_calls],
             created_at=opinion.created_at,
             stale=assessed.stale,
             stale_reasons=list(assessed.stale_reasons),

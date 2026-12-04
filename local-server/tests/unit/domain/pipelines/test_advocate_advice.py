@@ -6,6 +6,7 @@ kept; an answer that isn't the JSON asked for is asked again, and a call that
 never gets one records no opinion and reports why.
 """
 
+import asyncio
 import json
 
 import pytest
@@ -13,7 +14,20 @@ import pytest
 from domain.advocacy.entities import Advocate
 from domain.advocacy.opinions import Stance
 from domain.extraction.exceptions import IncompleteLLMResponseError
-from domain.pipelines.advocate_review.advice import advise, parse_advice, system_prompt
+from domain.chat.value_objects import (
+    ModelTurnEnded,
+    StopReason,
+    TextBlock,
+    ToolOutcome,
+    ToolSpec,
+    ToolUseBlock,
+)
+from domain.pipelines.advocate_review.advice import (
+    advise,
+    advise_with_lookups,
+    parse_advice,
+    system_prompt,
+)
 from domain.pipelines.advocate_review.briefing import Briefing
 from domain.pipelines.exceptions import LLMRequestRefusedError
 from domain.pipelines.ports import LLMResponse
@@ -157,3 +171,115 @@ def test_a_refused_request_fails_at_once():
     assert advice.failed and advice.provider_refused
     assert advice.failure_reason == "The key was rejected"
     assert len(llm.requests) == 1
+
+
+# ------------------------------------------------- with lookups (#1782)
+
+
+class ScriptedChatModel:
+    """A tool-calling chat model that replays scripted turns and keeps each request."""
+
+    def __init__(self, *turns):
+        self.turns = list(turns)
+        self.requests = []
+
+    def supports_model(self, model):
+        return True
+
+    def list_models(self):
+        return []
+
+    async def stream_chat(self, *, system, messages, tools, model, max_tokens=16000):
+        self.requests.append({"system": system, "messages": list(messages), "tools": tools})
+        turn = self.turns.pop(0)
+        if isinstance(turn, Exception):
+            raise turn
+        yield ModelTurnEnded(
+            stop_reason=StopReason.TOOL_USE if isinstance(turn, tuple) else StopReason.END_TURN,
+            tokens_in=50,
+            tokens_out=10,
+            blocks=turn if isinstance(turn, tuple) else (TextBlock(turn),),
+        )
+
+
+class LookupTool:
+    def __init__(self):
+        self.calls = []
+
+    @property
+    def spec(self):
+        return ToolSpec(name="search_entities", description="d", input_schema={"type": "object"})
+
+    async def execute(self, args):
+        self.calls.append(dict(args))
+        return ToolOutcome(content='{"results":[]}', summary=f"Found 0 for “{args['query']}”")
+
+
+def search(call_id, query):
+    return (ToolUseBlock(id=call_id, name="search_entities", input={"query": query}),)
+
+
+ANSWER = json.dumps({"opinions": [opinion(1), opinion(2, "concern")]})
+
+
+def ask(model, tool, max_rounds=3):
+    return asyncio.run(
+        advise_with_lookups(model, [tool], ADVOCATE, BRIEFING, model="m", max_rounds=max_rounds)
+    )
+
+
+def test_an_advocate_looks_the_taxonomy_up_and_each_lookup_is_kept():
+    model = ScriptedChatModel(search("c1", "group"), ANSWER)
+    tool = LookupTool()
+
+    advice = ask(model, tool)
+
+    assert not advice.failed
+    assert [(o.seq, o.stance) for o in advice.opinions] == [
+        (1, Stance.SUPPORT),
+        (2, Stance.CONCERN),
+    ]
+    assert tool.calls == [{"query": "group"}]
+    assert [c.to_dict() for c in advice.tool_calls] == [
+        {
+            "name": "search_entities",
+            "input": {"query": "group"},
+            "summary": "Found 0 for “group”",
+            "is_error": False,
+        }
+    ]
+    assert (advice.metadata["tokens_in"], advice.metadata["tool_calls"]) == (100, 1)
+    # The briefing says the tools read the taxonomy before the proposal is applied
+    briefing_sent = model.requests[0]["messages"][0].blocks[0].text
+    assert briefing_sent.startswith(BRIEFING.text)
+    assert "before this proposal is applied" in briefing_sent
+    assert "3 rounds of lookups" in model.requests[0]["system"]
+
+
+def test_lookups_are_capped_by_the_round_budget():
+    model = ScriptedChatModel(search("c1", "a"), search("c2", "b"), search("c3", "c"))
+    tool = LookupTool()
+
+    advice = ask(model, tool, max_rounds=2)
+
+    assert advice.failed and not advice.provider_failed
+    assert "used all 2 rounds of lookups" in advice.failure_reason
+    assert len(tool.calls) == 2 and len(advice.tool_calls) == 2
+    assert advice.opinions == []
+    # The last round's results told it to answer
+    assert "Lookup limit reached" in model.requests[2]["messages"][-1].blocks[-1].text
+
+
+def test_an_answer_that_is_not_the_json_asked_for_fails_the_advocate():
+    advice = ask(ScriptedChatModel("I support it."), LookupTool())
+
+    assert advice.failed and advice.incomplete_response
+    assert advice.opinions == []
+
+
+def test_a_model_failure_fails_the_advocate_and_keeps_its_lookups():
+    advice = ask(ScriptedChatModel(search("c1", "a"), RuntimeError("reset")), LookupTool())
+
+    assert advice.failed and advice.provider_failed
+    assert len(advice.tool_calls) == 1
+    assert advice.metadata["tokens_in"] == 50

@@ -20172,6 +20172,14 @@
             ],
             "title": "Suggested Change"
           },
+          "tool_calls": {
+            "items": {
+              "$ref": "#/components/schemas/ToolCallResponse"
+            },
+            "type": "array",
+            "title": "Tool Calls",
+            "description": "The lookups the advocate made for the answer this opinion is part of, in order; empty when it was asked without tools"
+          },
           "created_at": {
             "type": "string",
             "format": "date-time",
@@ -26296,6 +26304,38 @@
           "text"
         ],
         "title": "TextDeltaEvent"
+      },
+      "ToolCallResponse": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "The tool it called (search_entities, get_entity, ...)"
+          },
+          "input": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Input",
+            "description": "Its arguments"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "description": "What the tool answered, in one line",
+            "default": ""
+          },
+          "is_error": {
+            "type": "boolean",
+            "title": "Is Error",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "ToolCallResponse",
+        "description": "One lookup an advocate made while forming its opinions."
       },
       "ToolEndEvent": {
         "properties": {

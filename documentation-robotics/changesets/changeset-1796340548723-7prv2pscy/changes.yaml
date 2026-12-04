@@ -1,0 +1,223 @@
+- type: add
+  elementId: application.applicationfunction.build-taxonomy-lookup-tools
+  layerName: application
+  after:
+    id: e794b993-c7c2-484b-acea-ea261ce0b52f
+    path: application.applicationfunction.build-taxonomy-lookup-tools
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: build_taxonomy_lookup_tools
+    description: "Taxonomy id -> the read-only lookups an advocate gets on that taxonomy: search_entities, get_entity, list_relationships and get_neighbors."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/chat/taxonomy_tools.py
+          symbol: build_taxonomy_lookup_tools
+    metadata:
+      created_at: 2026-12-03T23:29:37.381Z
+      updated_at: 2026-12-03T23:29:37.381Z
+      version: 1
+  timestamp: 2026-12-03T23:29:38.607Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-4
+- type: add
+  elementId: application.applicationfunction.tool-loop
+  layerName: application
+  after:
+    id: 52003b02-54be-4924-9c60-cd2b6a76a70d
+    path: application.applicationfunction.tool-loop
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: ToolLoop
+    description: Runs one turn of a tool-calling model over a fixed set of tools.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/chat/tool_loop.py
+          symbol: ToolLoop
+    metadata:
+      created_at: 2026-12-03T23:29:37.381Z
+      updated_at: 2026-12-03T23:29:37.381Z
+      version: 1
+  timestamp: 2026-12-03T23:29:38.607Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:decide-card-2
+- type: add
+  elementId: application.applicationprocess.advocate-review-orchestrator
+  layerName: application
+  after:
+    id: 176989da-9732-4da6-b76d-295ff8dd8c2d
+    path: application.applicationprocess.advocate-review-orchestrator
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: AdvocateReviewOrchestrator
+    description: Asks each advocate for its opinions on a proposal and records them.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/advocate_review/orchestrator.py
+          symbol: AdvocateReviewOrchestrator
+    metadata:
+      created_at: 2026-12-03T23:29:37.381Z
+      updated_at: 2026-12-03T23:29:37.381Z
+      version: 1
+  timestamp: 2026-12-03T23:29:38.607Z
+  sequenceNumber: 2
+  origin:
+    by: agent
+    rule: project:decide-card-3
+- type: add
+  elementId: data-store.collection.advocate-opinion-record
+  layerName: data-store
+  after:
+    id: 75c7d174-4662-464c-9868-dacac8472987
+    path: data-store.collection.advocate-opinion-record
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: AdvocateOpinionRecord
+    description: An advocate's opinion on a proposal's operation, or on the whole proposal (operation_id and seq null) (domain.advocacy.opinions.AdvocateOpinion).
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: AdvocateOpinionRecord
+    metadata:
+      created_at: 2026-12-03T23:29:37.381Z
+      updated_at: 2026-12-03T23:29:37.381Z
+      version: 1
+  timestamp: 2026-12-03T23:29:38.607Z
+  sequenceNumber: 3
+  origin:
+    by: agent
+    rule: project:decide-card-0
+- type: add
+  elementId: data-model.objectschema.advocate-opinion
+  layerName: data-model
+  after:
+    id: 3c5962d4-8c52-4253-afd6-c2eee19846ac
+    path: data-model.objectschema.advocate-opinion
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: AdvocateOpinion
+    description: One advocate's opinion on one operation of a proposal, or on the whole proposal (operation_id and seq both None).
+    attributes:
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/advocacy/opinions.py
+          symbol: AdvocateOpinion
+    metadata:
+      created_at: 2026-12-03T23:29:37.381Z
+      updated_at: 2026-12-03T23:29:37.381Z
+      version: 1
+  timestamp: 2026-12-03T23:29:38.607Z
+  sequenceNumber: 4
+  origin:
+    by: agent
+    rule: project:decide-card-1
+- type: relationship-add
+  elementId: application.applicationfunction.tool-loop::realizes::application.applicationservice.chat-service
+  layerName: application
+  after:
+    source: application.applicationfunction.tool-loop
+    target: application.applicationservice.chat-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T23:31:29.987Z
+  sequenceNumber: 5
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.chat-model::serves::application.applicationfunction.tool-loop
+  layerName: application
+  after:
+    source: application.applicationservice.chat-model
+    target: application.applicationfunction.tool-loop
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T23:31:29.987Z
+  sequenceNumber: 6
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.chat-tool::serves::application.applicationfunction.tool-loop
+  layerName: application
+  after:
+    source: application.applicationservice.chat-tool
+    target: application.applicationfunction.tool-loop
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T23:31:29.987Z
+  sequenceNumber: 7
+  origin:
+    by: agent
+    suggestedBy: edge:IMPORTS
+- type: add
+  elementId: application.applicationcomponent.sqlite-advocate-opinion-repository
+  layerName: application
+  after:
+    id: e1ec87b3-a14d-4135-8582-d0fc22bfc462
+    path: application.applicationcomponent.sqlite-advocate-opinion-repository
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: SQLiteAdvocateOpinionRepository
+    description: AdvocateOpinionRepository over local.db.
+    attributes:
+      type: internal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/persistence/sqlite/advocate_repo.py
+          symbol: SQLiteAdvocateOpinionRepository
+    metadata:
+      created_at: 2026-12-03T23:31:55.601Z
+      updated_at: 2026-12-03T23:31:55.601Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:decide-card-0
+  timestamp: 2026-12-03T23:31:56.608Z
+  sequenceNumber: 8
+- type: add
+  elementId: application.applicationservice.opinion-service
+  layerName: application
+  after:
+    id: 709f3133-5114-4a35-82ac-41785360bc72
+    path: application.applicationservice.opinion-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: OpinionService
+    description: Records advocates' opinions on proposals and reads them, stale ones marked.
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/advocacy/opinions.py
+          symbol: OpinionService
+    metadata:
+      created_at: 2026-12-03T23:31:55.601Z
+      updated_at: 2026-12-03T23:31:55.601Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:decide-card-1
+  timestamp: 2026-12-03T23:31:56.608Z
+  sequenceNumber: 9

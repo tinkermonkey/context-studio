@@ -43,6 +43,7 @@ from adapters.chat.proposal_tools import (
 )
 from adapters.chat.run_tools import build_run_tools
 from adapters.chat.source_tools import build_source_tools
+from adapters.chat.taxonomy_tools import build_taxonomy_lookup_tools
 from adapters.chat.tools import ToolBase, build_chat_tools
 from adapters.clustering.sklearn_clusterer import SklearnClusterer
 
@@ -986,6 +987,16 @@ async def lifespan(app: FastAPI):
             *build_mapping_tools(mapping_service),
             *build_advocate_read_tools(advocate_service, opinion_service, proposal_service),
         ]
+        # What advocates look the proposal's taxonomy up with, through the chat
+        # model's tool calling (advocate_review runs, #1782)
+        app.state.chat_model = llm_router
+        app.state.advocate_lookup_tools = build_taxonomy_lookup_tools(
+            ontology_service,
+            graph_service,
+            embedding=embedding_service,
+            schema_index=schema_vector_index,
+            individual_index=individual_vector_index,
+        )
         # get_proposal's one line per operation on what the advocates think
         panel_summary = PanelSummary(opinion_service)
         app.state.chat_service = ChatService(

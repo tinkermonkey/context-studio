@@ -1,0 +1,19 @@
+id: changeset-1796340548723-7prv2pscy
+name: asbuilt-1782-advocate-lookups
+description: "As-built record of #1782 (advocates look up the taxonomy), verifying the advocates plan."
+created: 2026-12-03T23:29:08.734Z
+modified: 2026-12-03T23:31:56.609Z
+status: staged
+baseSnapshot: v2:sha256:2ce07affa39182975f829f6abbd05a35cadaaaa8fcc35fd1166458827b40bd7e
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1795949632658-xdevgz58s
+scope:
+  since: origin/main
+  codeCommit: abe04792367520b8dd54f65e4a62da3cd52ab027
+stats:
+  additions: 10
+  modifications: 0
+  deletions: 0
+lastSequence: 9
