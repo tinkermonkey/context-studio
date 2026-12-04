@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-04T18:53:53.112Z
+updated: 2026-12-04T19:02:28.229Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -23,7 +23,7 @@ layers:
       meaning: 1
       outcome: 4
       principle: 8
-      requirement: 46
+      requirement: 48
       stakeholder: 6
       value: 4
   business:
@@ -48,7 +48,7 @@ layers:
     enabled: true
     elements:
       feature: 42
-      milestone: 31
+      milestone: 32
       persona: 2
       softwarecapability: 15
       userworkflow: 5
@@ -381,6 +381,9 @@ changeset_history:
     action: committed
   - name: gold-records-the-model
     committed_at: 2026-12-04T18:53:53.107Z
+    action: committed
+  - name: propose-changes-without-workarounds
+    committed_at: 2026-12-04T19:02:28.227Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code
