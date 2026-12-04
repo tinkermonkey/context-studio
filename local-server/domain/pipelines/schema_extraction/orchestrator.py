@@ -48,6 +48,7 @@ from domain.extraction.section_filter import (
     skip_note,
     skip_summary,
     sections_unseen_note,
+    unsupported_language_note,
     skipped_sections,
 )
 from domain.extraction.span_resolution import find_all_spans, resolve_span
@@ -338,13 +339,16 @@ def _readable_text(text: str, input_data: dict[str, Any]) -> tuple[str, list[Ski
 
 
 def _sections_unseen(text: str, input_data: dict[str, Any]) -> str | None:
-    """The warning that the skip can't see a source's sections, when it applies."""
+    """
+    The warning that the skip doesn't support a source's language or can't
+    see its sections, when one applies.
+    """
     if input_data.get(SKIP_INPUT, True) is not True:
         return None
     if not any(input_data.get(key) is not None for key in _SOURCE_KEYS):
         return None
     headings = [h for h in input_data.get("headings") or [] if isinstance(h, dict)]
-    return sections_unseen_note(text, len(headings))
+    return unsupported_language_note(text) or sections_unseen_note(text, len(headings))
 
 
 @dataclass

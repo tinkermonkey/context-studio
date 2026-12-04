@@ -9200,6 +9200,60 @@
         }
       }
     },
+    "/api/review-value": {
+      "get": {
+        "tags": [
+          "proposals"
+        ],
+        "summary": "Get Review Value",
+        "description": "The review value of each extraction pipeline and version: people's\ndecisions on individual extraction proposals, grouped by the pipeline\norigin that proposed them.",
+        "operationId": "get_review_value_api_review_value_get",
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 3660,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Count the decisions of the last this many days; omit for all time",
+              "title": "Days"
+            },
+            "description": "Count the decisions of the last this many days; omit for all time"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewValueResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/taxonomies/{taxonomy_id}/claims": {
       "get": {
         "tags": [
@@ -23595,6 +23649,26 @@
         "title": "RejectionReason",
         "description": "Why a reviewer rejected an operation, as a code (beside the free-text note).\n\nOne set for every operation kind. Which codes a reviewer is offered for which\noperation is a matter for the client; the server accepts any of them on any\nrejection. System rejections (a conflict, a reverted proposal) carry no code."
       },
+      "RejectionReasonCount": {
+        "properties": {
+          "reason_code": {
+            "type": "string",
+            "title": "Reason Code",
+            "description": "The rejection reason code (see RejectionReason), or 'none' for a rejection that gave no code"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason_code",
+          "count"
+        ],
+        "title": "RejectionReasonCount",
+        "description": "How many rejected individuals gave one reason."
+      },
       "RelationshipCreateRequest": {
         "properties": {
           "source_id": {
@@ -24165,6 +24239,206 @@
         "type": "object",
         "title": "ReviewAnnotationRequest",
         "description": "What a reviewer notes for gold beside a decision."
+      },
+      "ReviewValueFigures": {
+        "properties": {
+          "reviews": {
+            "type": "integer",
+            "title": "Reviews",
+            "description": "Proposals a person decided at least one individual of"
+          },
+          "proposed": {
+            "type": "integer",
+            "title": "Proposed",
+            "description": "Proposed individuals decided: kept + class_changed + rejected"
+          },
+          "kept": {
+            "type": "integer",
+            "title": "Kept",
+            "description": "Applied with the classes proposed (or matched)"
+          },
+          "class_changed": {
+            "type": "integer",
+            "title": "Class Changed",
+            "description": "Applied with other classes"
+          },
+          "rejected": {
+            "type": "integer",
+            "title": "Rejected",
+            "description": "Rejected as not an element"
+          },
+          "added": {
+            "type": "integer",
+            "title": "Added",
+            "description": "Added by the reviewer: missed, or split out"
+          },
+          "kept_share": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kept Share",
+            "description": "kept / proposed; null when nothing proposed was decided"
+          },
+          "class_changed_share": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Class Changed Share",
+            "description": "class_changed / proposed"
+          },
+          "rejected_share": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rejected Share",
+            "description": "rejected / proposed"
+          },
+          "added_per_review": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Added Per Review",
+            "description": "added / reviews"
+          },
+          "minutes_per_kept_element": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minutes Per Kept Element",
+            "description": "Review minutes per individual kept, class changed or added, over the reviews that recorded time; null when none did"
+          },
+          "timed_reviews": {
+            "type": "integer",
+            "title": "Timed Reviews",
+            "description": "Reviews that recorded time"
+          },
+          "cost_per_review_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Per Review Usd",
+            "description": "What a run cost on average (every attempt), over the runs that recorded a cost; null when none did"
+          },
+          "costed_runs": {
+            "type": "integer",
+            "title": "Costed Runs",
+            "description": "Runs that recorded a cost"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/RejectionReasonCount"
+            },
+            "type": "array",
+            "title": "Reasons",
+            "description": "Rejection reasons, the most given first"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reviews",
+          "proposed",
+          "kept",
+          "class_changed",
+          "rejected",
+          "added",
+          "timed_reviews",
+          "costed_runs"
+        ],
+        "title": "ReviewValueFigures",
+        "description": "What reviews of one pipeline origin, or of all of them, came to."
+      },
+      "ReviewValueResponse": {
+        "properties": {
+          "days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days",
+            "description": "The period in days; null for all time"
+          },
+          "decided_from": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided From",
+            "description": "Decisions taken from this time on are counted; null for all time"
+          },
+          "total": {
+            "$ref": "#/components/schemas/ReviewValueFigures"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewValueRow"
+            },
+            "type": "array",
+            "title": "Rows",
+            "description": "One row per origin, the most reviewed first"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total"
+        ],
+        "title": "ReviewValueResponse",
+        "description": "The review value of each extraction pipeline and version, from people's\ndecisions on individual extraction proposals. Totals only: no element is\nlisted, so holdout benchmark documents count in aggregate only."
+      },
+      "ReviewValueRow": {
+        "properties": {
+          "origin": {
+            "$ref": "#/components/schemas/ProposalOriginResponse"
+          },
+          "figures": {
+            "$ref": "#/components/schemas/ReviewValueFigures"
+          }
+        },
+        "type": "object",
+        "required": [
+          "origin",
+          "figures"
+        ],
+        "title": "ReviewValueRow",
+        "description": "The review value of one pipeline origin: an implementation at one configuration version."
       },
       "RuleAtRiskResponse": {
         "properties": {
@@ -25275,7 +25549,7 @@
             },
             "type": "array",
             "title": "Warnings",
-            "description": "What to know before the runs finish: the boilerplate skip could not see the source's sections (a long source with no or few headings)"
+            "description": "What to know before the runs finish: the boilerplate skip doesn't support the source's language (it isn't English, so nothing was skipped), or could not see its sections (a long source with no or few headings)"
           }
         },
         "type": "object",

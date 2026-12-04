@@ -141,6 +141,7 @@ from adapters.web.ontology_routes import router as ontology_router
 from adapters.web.pipelines_routes import config_router as pipeline_config_router
 from adapters.web.pipelines_routes import router as pipelines_router
 from adapters.web.proposal_comparison_routes import router as proposal_comparison_router
+from adapters.web.review_value_routes import router as review_value_router
 from adapters.web.proposals_routes import router as proposals_router
 from adapters.web.reference_routes import router as reference_router
 from adapters.web.request_guard import add_browser_guards
@@ -199,6 +200,7 @@ from domain.ontology.services import OntologyService
 from domain.pipelines.bootstrap import register_pipelines
 from domain.pipelines.claim_triage.categories import ClaimTriageCategories
 from domain.pipelines.proposal_comparison import ProposalComparisonService
+from domain.pipelines.review_value import ReviewValueService
 from domain.pipelines.registry import (
     PipelineConfigurationRegistry,
     PipelineImplementationRegistry,
@@ -854,6 +856,7 @@ async def lifespan(app: FastAPI):
         app.state.proposal_comparison_service = ProposalComparisonService(
             proposal_service, cast(OntologyRepository, ontology_repo)
         )
+        app.state.review_value_service = ReviewValueService(proposal_service, pipeline_run_repo)
         bundle_import_service = BundleImportService(
             proposal_service,
             ontology_service,
@@ -1114,6 +1117,7 @@ app.include_router(interchange_router)
 app.include_router(chat_router)
 app.include_router(proposals_router)
 app.include_router(proposal_comparison_router)
+app.include_router(review_value_router)
 app.include_router(claims_router)
 app.include_router(sources_router)
 app.include_router(bundle_router)

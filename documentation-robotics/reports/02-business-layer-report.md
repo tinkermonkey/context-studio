@@ -18,8 +18,8 @@ Business processes, functions, roles, and services.
 | ------------------------- | ----- |
 | Elements                  | 42    |
 | Intra-Layer Relationships | 65    |
-| Inter-Layer Relationships | 103   |
-| Inbound Relationships     | 71    |
+| Inter-Layer Relationships | 104   |
+| Inbound Relationships     | 72    |
 | Outbound Relationships    | 32    |
 
 **Cross-Layer References**:
@@ -140,6 +140,7 @@ flowchart TB
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.proposal-comparison-service`                   | `business.businessservice.pipeline-benchmarking-service`                                  | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.proposal-service`                              | `business.businessservice.proposal-adjudication-service`                                  | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.revert-service`                                | `business.businessservice.proposal-adjudication-service`                                  | `business`   | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.review-value-service`                          | `business.businessservice.pipeline-benchmarking-service`                                  | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.source-extraction-service`                     | `business.businessservice.source-extraction-service`                                      | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.source-service`                                | `business.businessservice.source-extraction-service`                                      | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.sssom-export-service`                          | `business.businessservice.client-interchange-service`                                     | `business`   | `realizes`   | many-to-many | medium   |
@@ -927,6 +928,7 @@ Score pipeline implementations on the extraction benchmark against human-checked
 | Type        | Related Element                                                                | Predicate  | Direction |
 | ----------- | ------------------------------------------------------------------------------ | ---------- | --------- |
 | inter-layer | `application.applicationservice.proposal-comparison-service`                   | `realizes` | inbound   |
+| inter-layer | `application.applicationservice.review-value-service`                          | `realizes` | inbound   |
 | inter-layer | `motivation.goal.every-decision-becomes-data`                                  | `realizes` | outbound  |
 | inter-layer | `testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding` | `tests`    | inbound   |
 | intra-layer | `business.businessprocess.check-benchmark-gold`                                | `realizes` | inbound   |
@@ -1056,4 +1058,4 @@ The versioned context-studio-proposal JSON document (version 1): a taxonomy, its
 
 ---
 
-Generated: 2026-12-04T15:17:57.479Z | Model Version: 0.1.0
+Generated: 2026-12-04T23:32:25.726Z | Model Version: 0.1.0

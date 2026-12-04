@@ -68,6 +68,17 @@ describe("app navigation — pipelines", () => {
     expect(getBreadcrumbLabels(path)).toEqual(labels);
   });
 
+  it("wires the review value route into sidebar, palette and breadcrumbs", () => {
+    expect(SIDEBAR_PATH_MAP["pipelines-review-value"]).toBe("/app/pipelines/review-value");
+    expect(getActiveItemId("/app/pipelines/review-value")).toBe("pipelines-review-value");
+    expect(getBreadcrumbLabels("/app/pipelines/review-value")).toEqual([
+      "Pipelines",
+      "Review value",
+    ]);
+    const action = NAV_ACTIONS.find((a) => a.id === "nav-review-value");
+    expect(action).toMatchObject({ label: "Review value", to: "/app/pipelines/review-value" });
+  });
+
   it("wires the benchmark gold route into sidebar, palette and breadcrumbs", () => {
     expect(SIDEBAR_PATH_MAP["pipelines-gold"]).toBe("/app/pipelines/gold");
     expect(getActiveItemId("/app/pipelines/gold")).toBe("pipelines-gold");

@@ -4401,6 +4401,28 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/review-value": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get Review Value
+     * @description The review value of each extraction pipeline and version: people's
+     *     decisions on individual extraction proposals, grouped by the pipeline
+     *     origin that proposed them.
+     */
+    get: operations["get_review_value_api_review_value_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/taxonomies/{taxonomy_id}/claims": {
     parameters: {
       query?: never;
@@ -11887,6 +11909,19 @@ export interface components {
       | "split"
       | "other";
     /**
+     * RejectionReasonCount
+     * @description How many rejected individuals gave one reason.
+     */
+    RejectionReasonCount: {
+      /**
+       * Reason Code
+       * @description The rejection reason code (see RejectionReason), or 'none' for a rejection that gave no code
+       */
+      reason_code: string;
+      /** Count */
+      count: number;
+    };
+    /**
      * RelationshipCreateRequest
      * @description Request to create a new relationship.
      */
@@ -12220,6 +12255,119 @@ export interface components {
        * @description Classes of the taxonomy that would also be right for it, by id
        */
       also_defensible?: string[] | null;
+    };
+    /**
+     * ReviewValueFigures
+     * @description What reviews of one pipeline origin, or of all of them, came to.
+     */
+    ReviewValueFigures: {
+      /**
+       * Reviews
+       * @description Proposals a person decided at least one individual of
+       */
+      reviews: number;
+      /**
+       * Proposed
+       * @description Proposed individuals decided: kept + class_changed + rejected
+       */
+      proposed: number;
+      /**
+       * Kept
+       * @description Applied with the classes proposed (or matched)
+       */
+      kept: number;
+      /**
+       * Class Changed
+       * @description Applied with other classes
+       */
+      class_changed: number;
+      /**
+       * Rejected
+       * @description Rejected as not an element
+       */
+      rejected: number;
+      /**
+       * Added
+       * @description Added by the reviewer: missed, or split out
+       */
+      added: number;
+      /**
+       * Kept Share
+       * @description kept / proposed; null when nothing proposed was decided
+       */
+      kept_share?: number | null;
+      /**
+       * Class Changed Share
+       * @description class_changed / proposed
+       */
+      class_changed_share?: number | null;
+      /**
+       * Rejected Share
+       * @description rejected / proposed
+       */
+      rejected_share?: number | null;
+      /**
+       * Added Per Review
+       * @description added / reviews
+       */
+      added_per_review?: number | null;
+      /**
+       * Minutes Per Kept Element
+       * @description Review minutes per individual kept, class changed or added, over the reviews that recorded time; null when none did
+       */
+      minutes_per_kept_element?: number | null;
+      /**
+       * Timed Reviews
+       * @description Reviews that recorded time
+       */
+      timed_reviews: number;
+      /**
+       * Cost Per Review Usd
+       * @description What a run cost on average (every attempt), over the runs that recorded a cost; null when none did
+       */
+      cost_per_review_usd?: number | null;
+      /**
+       * Costed Runs
+       * @description Runs that recorded a cost
+       */
+      costed_runs: number;
+      /**
+       * Reasons
+       * @description Rejection reasons, the most given first
+       */
+      reasons?: components["schemas"]["RejectionReasonCount"][];
+    };
+    /**
+     * ReviewValueResponse
+     * @description The review value of each extraction pipeline and version, from people's
+     *     decisions on individual extraction proposals. Totals only: no element is
+     *     listed, so holdout benchmark documents count in aggregate only.
+     */
+    ReviewValueResponse: {
+      /**
+       * Days
+       * @description The period in days; null for all time
+       */
+      days?: number | null;
+      /**
+       * Decided From
+       * @description Decisions taken from this time on are counted; null for all time
+       */
+      decided_from?: string | null;
+      total: components["schemas"]["ReviewValueFigures"];
+      /**
+       * Rows
+       * @description One row per origin, the most reviewed first
+       */
+      rows?: components["schemas"]["ReviewValueRow"][];
+    };
+    /**
+     * ReviewValueRow
+     * @description The review value of one pipeline origin: an implementation at one configuration version.
+     */
+    ReviewValueRow: {
+      origin: components["schemas"]["ProposalOriginResponse"];
+      figures: components["schemas"]["ReviewValueFigures"];
     };
     /**
      * RuleAtRiskResponse
@@ -12889,7 +13037,7 @@ export interface components {
       runs: components["schemas"]["SourceExtractRun"][];
       /**
        * Warnings
-       * @description What to know before the runs finish: the boilerplate skip could not see the source's sections (a long source with no or few headings)
+       * @description What to know before the runs finish: the boilerplate skip doesn't support the source's language (it isn't English, so nothing was skipped), or could not see its sections (a long source with no or few headings)
        */
       warnings?: string[];
     };
@@ -19510,6 +19658,38 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+    };
+  };
+  get_review_value_api_review_value_get: {
+    parameters: {
+      query?: {
+        /** @description Count the decisions of the last this many days; omit for all time */
+        days?: number | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ReviewValueResponse"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
       };
     };
   };

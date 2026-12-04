@@ -16,11 +16,11 @@ Application routing, navigation flows, and page structures.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 38    |
+| Elements                  | 39    |
 | Intra-Layer Relationships | 6     |
-| Inter-Layer Relationships | 41    |
+| Inter-Layer Relationships | 42    |
 | Inbound Relationships     | 5     |
-| Outbound Relationships    | 36    |
+| Outbound Relationships    | 37    |
 
 **Cross-Layer References**:
 
@@ -64,6 +64,7 @@ Application routing, navigation flows, and page structures.
 | `navigation.route.proposals-route`                  | `route`          | 0             |
 | `navigation.route.reference-sources-route`          | `route`          | 0             |
 | `navigation.route.relationships-route`              | `route`          | 0             |
+| `navigation.route.review-value-route`               | `route`          | 0             |
 | `navigation.route.run-wizard-route`                 | `route`          | 0             |
 | `navigation.route.settings-route`                   | `route`          | 0             |
 | `navigation.route.sources-route`                    | `route`          | 0             |
@@ -131,6 +132,7 @@ flowchart TB
 | `navigation.route.maps-to.ux.view`                   | `navigation.route.proposals-route`                                      | `ux.view.proposals-view`                                                | `ux`         | `maps-to`   | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                   | `navigation.route.reference-sources-route`                              | `ux.view.reference-sources-view`                                        | `ux`         | `maps-to`   | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                   | `navigation.route.relationships-route`                                  | `ux.view.relationships-view`                                            | `ux`         | `maps-to`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.review-value-route`                                   | `ux.view.review-value-view`                                             | `ux`         | `maps-to`   | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                   | `navigation.route.run-wizard-route`                                     | `ux.view.run-wizard-view`                                               | `ux`         | `maps-to`   | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                   | `navigation.route.settings-route`                                       | `ux.view.settings-view`                                                 | `ux`         | `maps-to`   | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                   | `navigation.route.sources-route`                                        | `ux.view.sources-view`                                                  | `ux`         | `maps-to`   | many-to-many | medium   |
@@ -771,6 +773,25 @@ Route for /app/relationships — renders Relationships View
 | ----------- | ---------------------------- | --------- | --------- |
 | inter-layer | `ux.view.relationships-view` | `maps-to` | outbound  |
 
+### Review Value Route {#review-value-route}
+
+**ID**: `navigation.route.review-value-route`
+
+**Type**: `route`
+
+#### Attributes
+
+| Name  | Value                       |
+| ----- | --------------------------- |
+| title | /app/pipelines/review-value |
+| type  | public                      |
+
+#### Relationships
+
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `ux.view.review-value-view` | `maps-to` | outbound  |
+
 ### Run Wizard Route {#run-wizard-route}
 
 **ID**: `navigation.route.run-wizard-route`
@@ -909,4 +930,4 @@ Route for /app/taxonomies — renders Taxonomies View
 
 ---
 
-Generated: 2026-12-04T18:53:53.117Z | Model Version: 0.1.0
+Generated: 2026-12-04T23:32:25.726Z | Model Version: 0.1.0
