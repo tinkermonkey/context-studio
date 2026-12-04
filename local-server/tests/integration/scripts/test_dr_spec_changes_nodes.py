@@ -487,6 +487,35 @@ def test_a_distinguish_naming_a_class_the_proposal_creates_exports_its_node_id(p
     assert change["set"]["distinguish"] == {"api.webhook": "the API calls it back"}
 
 
+def test_two_new_node_types_distinguishing_each_other_export(parts):
+    """#1983: the update of a class the proposal creates exports on its node."""
+    _, repo, proposals = parts
+    webhook = create(repo, 1, "api", "webhook", ref="webhook")
+    hook = create(
+        repo,
+        2,
+        "api",
+        "hook",
+        ref="hook",
+        distinguish_from=[{"class_id": "$webhook", "when": "the API calls it back"}],
+    )
+    back = OperationDraft(
+        seq=3,
+        op="update",
+        kind="class",
+        target_id="$webhook",
+        fields={"distinguish_from": [{"class_id": "$hook", "when": "the client registers it"}]},
+    )
+    proposal = apply_all(proposals, propose(repo, proposals, webhook, hook, back))
+
+    created_webhook, created_hook, update = spec_changes_for(proposal, repo)["node_changes"]
+
+    assert (created_webhook["op"], created_hook["op"]) == ("create", "create")
+    assert update["op"] == "update"
+    assert update["spec_node_id"] == "api.webhook"
+    assert update["set"] == {"distinguish": {"api.hook": "the client registers it"}}
+
+
 def test_an_update_exports_only_the_node_fields_it_changed(parts):
     _, repo, proposals = parts
     define(

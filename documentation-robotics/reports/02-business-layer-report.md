@@ -1056,4 +1056,4 @@ The versioned context-studio-proposal JSON document (version 1): a taxonomy, its
 
 ---
 
-Generated: 2026-12-04T15:17:57.479Z | Model Version: 0.1.0
+Generated: 2026-12-04T22:27:39.984Z | Model Version: 0.1.0

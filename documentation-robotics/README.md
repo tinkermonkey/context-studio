@@ -4,10 +4,10 @@
 
 | Metric              | Value                    |
 | ------------------- | ------------------------ |
-| Total Elements      | 1658                     |
-| Total Relationships | 3648                     |
+| Total Elements      | 1660                     |
+| Total Relationships | 3655                     |
 | Populated Layers    | 13                       |
-| Last Updated        | 2026-12-04T22:06:10.684Z |
+| Last Updated        | 2026-12-04T21:53:06.516Z |
 | CLI Version         | 0.11.0                   |
 | Spec Version        | 0.17.0                   |
 
@@ -57,7 +57,7 @@ Each layer is independently managed but interconnected, allowing elements in hig
 
 | Layer       | Elements | Report                                                                     |
 | ----------- | -------- | -------------------------------------------------------------------------- |
-| Motivation  | 98       | [01-motivation-layer-report.md](./reports/01-motivation-layer-report.md)   |
+| Motivation  | 100      | [01-motivation-layer-report.md](./reports/01-motivation-layer-report.md)   |
 | Business    | 42       | [02-business-layer-report.md](./reports/02-business-layer-report.md)       |
 | Product     | 115      | [03-product-layer-report.md](./reports/03-product-layer-report.md)         |
 | Security    | 32       | [04-security-layer-report.md](./reports/04-security-layer-report.md)       |
@@ -73,4 +73,4 @@ Each layer is independently managed but interconnected, allowing elements in hig
 
 ---
 
-Generated: 2026-12-04T22:06:10.688Z | Model Version: 0.1.0
+Generated: 2026-12-04T22:27:39.984Z | Model Version: 0.1.0

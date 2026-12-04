@@ -1003,7 +1003,8 @@ def _node_update(
     label: str,
 ) -> dict[str, Any] | str | None:
     fields, base = operation.fields, operation.base
-    cls = repo.get_class(operation.target_id or "")
+    # A "$ref" target is a class the proposal's own create made (#1983).
+    cls = repo.get_class(_resolve_ref(operation.target_id, refs, label) or "")
     if cls is None:
         raise ValueError(f"{label}: its class no longer exists")
     node_id = dr_relationship_id(cls.external_references)

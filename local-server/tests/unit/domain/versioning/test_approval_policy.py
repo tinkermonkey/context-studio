@@ -313,6 +313,29 @@ class TestMatching:
         )
         assert chosen == []
 
+    def test_an_update_of_a_class_the_proposal_creates_waits_for_its_create(self):
+        """#1983: an update that targets "$a" qualifies only if a's create does."""
+        policy = ApprovalPolicy("tax", (AutoApplyRule(kind=K.CLASS),))
+        waits = op(1, T.CREATE, K.CLASS, S.ADDITIVE, ref="a", title="A", parent_class_id="p2")
+        goes = op(2, T.CREATE, K.CLASS, S.ADDITIVE, ref="b", title="B", parent_class_id="p1")
+        back = op(
+            3,
+            T.UPDATE,
+            K.CLASS,
+            S.ADDITIVE,
+            "$a",
+            distinguish_from=[{"class_id": "$b", "when": "use B when ..."}],
+        )
+        chosen = auto_apply_ids(
+            policy,
+            [waits, goes, back],
+            lambda o: [],
+            lambda o: o.fields.get("parent_class_id") != "p2",
+            id_fields=ID_NAMES,
+            source=MCP,
+        )
+        assert chosen == [goes.id]
+
     def test_text_that_starts_with_a_dollar_is_not_a_ref(self):
         policy = ApprovalPolicy("tax", (AutoApplyRule(scope=S.EDITORIAL),))
         priced = op(1, T.UPDATE, K.INDIVIDUAL, S.EDITORIAL, "i1", title="$5 attic")

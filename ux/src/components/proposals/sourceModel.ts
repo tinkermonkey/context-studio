@@ -231,9 +231,17 @@ const ID_FIELDS = [
 
 /** The "$ref"s an operation names: in its id fields (a value or a list) and its replacement. */
 function refsNamed(operation: ProposedOperation): string[] {
+  const distinguishFrom = operation.fields?.distinguish_from;
   const values: unknown[] = [
     ...ID_FIELDS.map((name) => operation.fields?.[name]),
     operation.proposed_replacement_id,
+    // A class update may target a class the proposal creates (#1983)
+    operation.target_id,
+    ...(Array.isArray(distinguishFrom)
+      ? distinguishFrom.map((entry: unknown) =>
+          entry && typeof entry === "object" ? (entry as { class_id?: unknown }).class_id : undefined,
+        )
+      : []),
   ].flat();
   return values.filter((v): v is string => typeof v === "string" && v.startsWith("$"));
 }
