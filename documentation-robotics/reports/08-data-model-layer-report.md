@@ -1298,7 +1298,7 @@ ORM model for change proposals (change_proposals, a batch_runs subtype): taxonom
 
 **Type**: `objectschema`
 
-Domain entity: a reviewer's or policy's decision on a proposal operation, with reason code (one set for every operation kind: not_in_text, mentioned_only, too_generic, duplicate, out_of_scope, incorrect, keep_current, outdated, other) and timing (the gold record).
+Domain entity: a reviewer's or policy's decision on a proposal operation, with reason code (one set for every operation kind: not_in_text, mentioned_only…), timing, and the origin (pipeline, implementation, configuration version, model) of the proposal it decides; null for decisions recorded before origins were kept.
 
 #### Attributes
 
@@ -1732,4 +1732,4 @@ String schema for entity identifiers — UUID v4 format, used as primary keys ac
 
 ---
 
-Generated: 2026-12-04T15:17:57.479Z | Model Version: 0.1.0
+Generated: 2026-12-04T18:53:53.117Z | Model Version: 0.1.0

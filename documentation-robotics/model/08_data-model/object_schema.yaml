@@ -689,7 +689,7 @@ data-model.objectschema.proposal-decision-entity:
   type: objectschema
   layer_id: data-model
   name: Proposal Decision Entity
-  description: "Domain entity: a reviewer's or policy's decision on a proposal operation, with reason code (one set for every operation kind: not_in_text, mentioned_only, too_generic, duplicate, out_of_scope, incorrect, keep_current, outdated, other) and timing (the gold record)."
+  description: "Domain entity: a reviewer's or policy's decision on a proposal operation, with reason code (one set for every operation kind: not_in_text, mentioned_only…), timing, and the origin (pipeline, implementation, configuration version, model) of the proposal it decides; null for decisions recorded before origins were kept."
   attributes:
     type: object
   source_reference:

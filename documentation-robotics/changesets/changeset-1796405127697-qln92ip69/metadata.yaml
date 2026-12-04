@@ -7,8 +7,8 @@ description: |-
 
   **Done when:** gold decisions carry `origin` (nullable JSON, existing rows null), the button downloads `gold-<taxonomy id>.jsonl`, and no route, hook or selector for the retired page remains.
 created: 2026-12-04T17:25:27.713Z
-modified: 2026-12-04T17:48:44.212Z
-status: staged
+modified: 2026-12-04T18:53:53.107Z
+status: committed
 baseSnapshot: v2:sha256:a909fea6bc87da34b8cc657341e8d60eeeb1adb1e724839f7e9334dfd598c64b
 origin:
   kind: plan
