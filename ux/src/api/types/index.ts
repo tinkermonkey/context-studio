@@ -4654,8 +4654,9 @@ export interface paths {
      *     implementation `from_scratch`), for a person to add every element of the
      *     source's text by hand (POST /api/proposals/{proposal_id}/operations). Each addition
      *     is timed and recorded like any review's, and GET /api/review-value shows
-     *     these reviews as the baseline row. While one is open for the same source
-     *     and dataset, that one is returned instead of a new one.
+     *     these reviews as the baseline row. When the same source and dataset
+     *     already have one, open or done (not reverted or withdrawn), that one is
+     *     returned instead of a new one.
      */
     post: operations["start_from_scratch_review_api_sources__source_id__from_scratch_post"];
     delete?: never;

@@ -41,6 +41,8 @@ FROM_SCRATCH_ORIGIN = ProposalOrigin(
     digest=FROM_SCRATCH,
 )
 MAX_TITLE_SOURCE_CHARS = 400
+# The reviews start resumes: one still open, else one whose additions are all applied
+RESUMABLE = (ProposalStatus.OPEN, ProposalStatus.DONE)
 
 
 def is_from_scratch(origin: ProposalOrigin | None) -> bool:
@@ -64,7 +66,8 @@ class FromScratchReviewService:
     def start(self, source_id: str, dataset: str) -> ChangeProposal:
         """
         Start a from-scratch review of a ready source in a dataset of its
-        taxonomy, or resume the open one of the same source and dataset.
+        taxonomy, or resume the one of the same source and dataset that is
+        open, else done (a reverted or withdrawn one is not resumed).
 
         Args:
             source_id: The source; it must be ready and not removed
@@ -80,17 +83,20 @@ class FromScratchReviewService:
         """
         source = ready_source(self._sources, source_id)
         dataset_id = dataset_of(self._repo, source.taxonomy_id, dataset)
-        open_reviews = self._proposals.list_proposals(
-            taxonomy_id=source.taxonomy_id,
-            status=ProposalStatus.OPEN,
-            source=ProposalSource.PIPELINE,
-            implementation_id=FROM_SCRATCH,
-            dataset_id=dataset_id,
-            source_id=source.id,
-            limit=1,
-        )
-        if open_reviews:
-            return self._proposals.get(open_reviews[0].id)
+        # A review is done once every element added so far is applied, which is
+        # after each addition, so a done one is resumed as well as an open one.
+        for status in RESUMABLE:
+            reviews = self._proposals.list_proposals(
+                taxonomy_id=source.taxonomy_id,
+                status=status,
+                source=ProposalSource.PIPELINE,
+                implementation_id=FROM_SCRATCH,
+                dataset_id=dataset_id,
+                source_id=source.id,
+                limit=1,
+            )
+            if reviews:
+                return self._proposals.get(reviews[0].id)
         return self._proposals.open_for_review(
             taxonomy_id=source.taxonomy_id,
             title=f"From scratch: {source.title[:MAX_TITLE_SOURCE_CHARS]}",

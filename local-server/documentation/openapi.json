@@ -10247,7 +10247,7 @@
           "sources"
         ],
         "summary": "Start From Scratch Review",
-        "description": "Start a from-scratch review of a ready source in a dataset: an\nindividual-extraction proposal with no operations and no pipeline (origin\nimplementation `from_scratch`), for a person to add every element of the\nsource's text by hand (POST /api/proposals/{proposal_id}/operations). Each addition\nis timed and recorded like any review's, and GET /api/review-value shows\nthese reviews as the baseline row. While one is open for the same source\nand dataset, that one is returned instead of a new one.",
+        "description": "Start a from-scratch review of a ready source in a dataset: an\nindividual-extraction proposal with no operations and no pipeline (origin\nimplementation `from_scratch`), for a person to add every element of the\nsource's text by hand (POST /api/proposals/{proposal_id}/operations). Each addition\nis timed and recorded like any review's, and GET /api/review-value shows\nthese reviews as the baseline row. When the same source and dataset\nalready have one, open or done (not reverted or withdrawn), that one is\nreturned instead of a new one.",
         "operationId": "start_from_scratch_review_api_sources__source_id__from_scratch_post",
         "parameters": [
           {

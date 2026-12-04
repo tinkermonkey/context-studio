@@ -118,6 +118,23 @@ def test_starting_again_resumes_the_open_review(client, app):
     assert start(client, house.source.id, house.dataset.id).json()["id"] == first["id"]
 
 
+def test_starting_again_after_adding_resumes_the_same_review(client, app):
+    house = app.state.house
+    first = start(client, house.source.id, house.dataset.id).json()
+    begin = TEXT.index("Study")
+    app.state.proposal_service.add_individual(
+        first["id"],
+        "Study",
+        [house.room],
+        {"source_id": house.source.id, "start": begin, "end": begin + 5, "quote": "Study"},
+    )
+
+    again = start(client, house.source.id, house.dataset.id).json()
+
+    assert again["id"] == first["id"]
+    assert len(again["operations"]) == 1
+
+
 def test_an_unknown_source_or_dataset_is_not_found(client, app):
     house = app.state.house
 

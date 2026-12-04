@@ -119,9 +119,20 @@ class TestStart:
 
         assert reviews.start(source.id, other.id).id != first.id
 
-    def test_a_finished_review_is_not_resumed(self, reviews, source, dataset, proposals):
+    def test_a_review_with_elements_added_is_resumed(
+        self, reviews, service, source, dataset, graph
+    ):
         first = reviews.start(source.id, dataset.id)
-        proposals.set_status(first.id, ProposalStatus.DONE)
+        service.add_individual(first.id, "Pantry", [graph["room"]], passage("Pantry", source))
+
+        assert reviews.start(source.id, dataset.id).id == first.id
+
+    @pytest.mark.parametrize("status", [ProposalStatus.REVERTED, ProposalStatus.WITHDRAWN])
+    def test_a_reverted_or_withdrawn_review_is_not_resumed(
+        self, reviews, source, dataset, proposals, status
+    ):
+        first = reviews.start(source.id, dataset.id)
+        proposals.set_status(first.id, status)
 
         assert reviews.start(source.id, dataset.id).id != first.id
 
