@@ -6,12 +6,12 @@ A reviewer opens an open proposal on `/app/proposals/$proposalId` whose taxonomy
 
 ### How opinions are produced without an LLM (decision)
 
-Opinions exist only as the output of an `advocate_review` run, which calls an LLM. The e2e backend has no LLM key, and neither `fixtures/pipeline-runs.ts` nor `seed_pipeline_run.py` can seed an `advocate_review` run or opinion rows (they only support `schema_extraction` / `individual_extraction`, and `seed_pipeline_run.py` would need a new opinion-writing path, which is application-adjacent and out of scope for a plan). So:
+Opinions exist only as the output of an `advocate_review` run, which calls an LLM. The e2e backend has no LLM key, and no fixture seeds an `advocate_review` run or opinion rows (a new opinion-writing seed path would be application-adjacent and out of scope for a plan). So:
 
 - **Real backend, through the public API**: taxonomy, scheme, class, advocates (`POST /api/advocates`), the panel (`PUT /api/taxonomies/{id}/advocates`) and the proposal (`POST /api/proposals`). The panel read (`GET /api/taxonomies/{id}/advocates`), the proposal read and every decision (`POST /api/proposals/{id}/apply`, `/reject`) hit the real isolated backend (:8888).
 - **Mocked with `page.route` (three endpoints only)**: `POST **/api/proposals/{id}/opinions/runs` (fulfil 202 with a run `{ id, status: "pending" }`), `GET **/api/pipelines/runs/{runId}` (the run the mocked POST returned: `running` until the test releases it, then `completed`), `GET **/api/proposals/{id}/opinions` (a `ProposalOpinions` body the test controls: empty before the run completes, populated after). Routes are scoped to the seeded proposal id and run id so no other request is intercepted. Seeding through `apiRequest` uses `page.request`, which `page.route` does not intercept, so seeding is unaffected.
 - The mocked bodies are typed with `Opinion`, `ProposalOpinions` and `PipelineRun` from `src/api/services/advocates.ts` (generated types), and the operation ids and advocate ids inside them come from the real seed responses, never literals. Opinion ids (`opn-*`) are test-local labels for mocked rows, not entity UUIDs.
-- This is the same pattern `tests/pipelines/extraction-review.spec.ts` uses for runs and `tests/shell/chat-panel.spec.ts` uses for `page.route`. Because the mock hides the real run and opinions routes, the contract between `useAskAdvocates` and the backend is covered by the backend tests, not by this spec.
+- This is the same pattern `tests/shell/chat-panel.spec.ts` uses for `page.route`. Because the mock hides the real run and opinions routes, the contract between `useAskAdvocates` and the backend is covered by the backend tests, not by this spec.
 
 ## Scope
 
@@ -28,32 +28,33 @@ Opinions exist only as the output of an `advocate_review` run, which calls an LL
 
 `seedAdvocateReview(page)`: a local helper in the spec, not a new factory.
 
-| Ref | How | Notes |
-|---|---|---|
-| `taxonomy` | `createTaxonomy(page, { title: "E2E Advocates Taxonomy" })` | |
-| `scheme` | `createConceptScheme(page, taxonomy.id, { title: "E2E Advocates Layer" })` | |
-| `appService` | `createClass(page, scheme.id, { title: "E2E Advocates Application Service", description: "A service an application exposes to its users." })` | class of both elements |
-| `ontologist`, `architect` | `apiRequest(page, "/api/advocates", { method: "POST", body: { name, constituent, perspective } })` | two advocates; `name` has a unique suffix |
-| `panel` | `apiRequest(page, \`/api/taxonomies/${taxonomy.id}/advocates\`, { method: "PUT", body: { advocate_ids: [ontologist.id, architect.id] } })` | |
-| `proposal` | `apiRequest(page, "/api/proposals", { method: "POST", body })` | `source: "pipeline"`, `title: "E2E advocate review"`, two `create` / `individual` operations (`seq` 1 "E2E Billing Service", `seq` 2 "E2E Mail Gateway", `fields: { title, class_ids: [appService.id] }`), `probability` set. Assert both operations are `pending` in the helper. |
-| `ops` | by `seq` from `proposal.operations` | `billing`, `gateway`: the `ProposedOperationResponse.id` values; every locator is built from these |
+| Ref                       | How                                                                                                                                           | Notes                                                                                                                                                                                                                                                                             |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `taxonomy`                | `createTaxonomy(page, { title: "E2E Advocates Taxonomy" })`                                                                                   |                                                                                                                                                                                                                                                                                   |
+| `scheme`                  | `createConceptScheme(page, taxonomy.id, { title: "E2E Advocates Layer" })`                                                                    |                                                                                                                                                                                                                                                                                   |
+| `appService`              | `createClass(page, scheme.id, { title: "E2E Advocates Application Service", description: "A service an application exposes to its users." })` | class of both elements                                                                                                                                                                                                                                                            |
+| `ontologist`, `architect` | `apiRequest(page, "/api/advocates", { method: "POST", body: { name, constituent, perspective } })`                                            | two advocates; `name` has a unique suffix                                                                                                                                                                                                                                         |
+| `panel`                   | `apiRequest(page, \`/api/taxonomies/${taxonomy.id}/advocates\`, { method: "PUT", body: { advocate_ids: [ontologist.id, architect.id] } })`    |                                                                                                                                                                                                                                                                                   |
+| `proposal`                | `apiRequest(page, "/api/proposals", { method: "POST", body })`                                                                                | `source: "pipeline"`, `title: "E2E advocate review"`, two `create` / `individual` operations (`seq` 1 "E2E Billing Service", `seq` 2 "E2E Mail Gateway", `fields: { title, class_ids: [appService.id] }`), `probability` set. Assert both operations are `pending` in the helper. |
+| `ops`                     | by `seq` from `proposal.operations`                                                                                                           | `billing`, `gateway`: the `ProposedOperationResponse.id` values; every locator is built from these                                                                                                                                                                                |
 
 Whether a pipeline proposal without evidence or a `dataset_id` renders the review rows is not verified here; if the generator finds it does not, it must copy the seed shape from `specs/proposal-review-page.md` (dataset plus source), not invent a different one.
 
 Mocked opinions (`opinionsAfterRun`), shaped as `ProposalOpinions` (`proposal_id`, `proposal`, `operations: [{ operation_id, seq, opinions }]`, `total`, `stale`) with `Opinion` rows (`id`, `advocate_id`, `advocate_name`, `advocate_version`, `advocate_digest`, `run_id`, `operation_id`, `seq`, `stance`, `rationale`, `cited_ids`, `suggested_change`, `tool_calls`, `created_at`, `stale`, `stale_reasons`):
 
-| Opinion | advocate | on | stance | stale | other |
-|---|---|---|---|---|---|
-| `opn-1` | `ontologist` | `ops.billing` | `support` | no | rationale text, `cited_ids: [appService.id]`, `suggested_change: "Add a definition."`, one `tool_calls` entry (`name: "search_entities"`, `input`, `summary: "3 matches"`, `is_error: false`) |
-| `opn-2` | `architect` | `ops.billing` | `oppose` | no | rationale text |
-| `opn-3` | `ontologist` | `ops.gateway` | `concern` | yes, `stale_reasons: ["operation_amended"]` | rationale text |
-| `opn-4` | `architect` | whole proposal (`operation_id: null`, `seq: null`) | `concern` | no | rationale "Too much at once." |
+| Opinion | advocate     | on                                                 | stance    | stale                                       | other                                                                                                                                                                                         |
+| ------- | ------------ | -------------------------------------------------- | --------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `opn-1` | `ontologist` | `ops.billing`                                      | `support` | no                                          | rationale text, `cited_ids: [appService.id]`, `suggested_change: "Add a definition."`, one `tool_calls` entry (`name: "search_entities"`, `input`, `summary: "3 matches"`, `is_error: false`) |
+| `opn-2` | `architect`  | `ops.billing`                                      | `oppose`  | no                                          | rationale text                                                                                                                                                                                |
+| `opn-3` | `ontologist` | `ops.gateway`                                      | `concern` | yes, `stale_reasons: ["operation_amended"]` | rationale text                                                                                                                                                                                |
+| `opn-4` | `architect`  | whole proposal (`operation_id: null`, `seq: null`) | `concern` | no                                          | rationale "Too much at once."                                                                                                                                                                 |
 
 Expected tally: 2 advocates; current ones 1 support, 1 oppose, 1 concern (the proposal-level one); 1 stale. The generator derives the expected counts from how `summarize()` in `opinionModel.ts` counts (it treats stale ones separately); confirm against `opinionModel.test.ts` rather than guessing.
 
 ## Test Cases
 
 ### Test Case 1: Ask the advocates, follow the run, see opinions on rows
+
 - **Preconditions**: `seedAdvocateReview`; the opinions GET mock returns empty (`proposal: []`, `operations: []`, `total: 0`, `stale: 0`) until released; the runs POST mock records its call and fulfils 202 with a run id derived from the test (not a literal UUID); the run GET mock returns `running` until released, then `completed`.
 - **Steps**:
   1. Open `/app/proposals/${proposal.id}`.
@@ -68,6 +69,7 @@ Expected tally: 2 advocates; current ones 1 support, 1 oppose, 1 concern (the pr
 - **Invariants Verified**: advice appears only after a run; chips carry `data-stance` and `data-stale` rather than being identified by text.
 
 ### Test Case 2: The inspector shows rationale, citations, suggested change and lookups
+
 - **Preconditions**: as Test Case 1, opinions already populated (mock returns `opinionsAfterRun` from the start); open `/app/proposals/${proposal.id}?selected=${ops.billing}`.
 - **Steps**:
   1. Wait for `review-advocates` to be visible.
@@ -79,6 +81,7 @@ Expected tally: 2 advocates; current ones 1 support, 1 oppose, 1 concern (the pr
 - **Invariants Verified**: the inspector shows only the selected operation's opinions.
 
 ### Test Case 3: A stale opinion is dimmed and says why
+
 - **Preconditions**: as Test Case 2, opening the gateway operation (`?selected=${ops.gateway}`).
 - **Steps**: wait for `review-advocates`; read `opinion-chip-<ops.gateway>-<ontologist.id>`, `opinion-opn-3`, `opinion-stale-opn-3`.
 - **Expected Result**: the chip and the card both have `data-stale="true"`; `opinion-stale-opn-3` contains "given before the last amendment"; the current opinion `opn-1` on the billing operation has no `data-stale` attribute (assert with `not.toHaveAttribute`). `advocate-panel-count-stale` shows 1.
@@ -87,6 +90,7 @@ Expected tally: 2 advocates; current ones 1 support, 1 oppose, 1 concern (the pr
 - **Note**: the staleness comes from the mocked body. A real amendment is not exercised here (it would need an LLM-made opinion to go stale).
 
 ### Test Case 4: Opinions never disable or change a decision
+
 - **Preconditions**: opinions populated, including `oppose` on `ops.billing`; open `?selected=${ops.billing}`.
 - **Steps**:
   1. Wait for `opinion-chip-<ops.billing>-<architect.id>` (data-stance `oppose`).
@@ -98,6 +102,7 @@ Expected tally: 2 advocates; current ones 1 support, 1 oppose, 1 concern (the pr
 - **Invariants Verified**: advice is not a control; decisions go through the real apply route.
 
 ### Test Case 5: Empty panel offers nothing to ask
+
 - **Preconditions**: the seed but with no `PUT` panel call (taxonomy has no advocates seated); no opinion mocks beyond an empty opinions body.
 - **Steps**: open the proposal page; wait for `advocate-panel-empty`.
 - **Expected Result**: `advocate-panel-empty` is visible and contains a link to `/app/advocates`; `ask-advocates` is disabled; `advocate-panel-seated` is absent; no runs POST was made. Optionally click the link and assert the URL path is `/app/advocates`.
@@ -105,6 +110,7 @@ Expected tally: 2 advocates; current ones 1 support, 1 oppose, 1 concern (the pr
 - **Invariants Verified**: nothing to ask means nothing is sent.
 
 ### Test Case 6: Asking fails, and the page says why
+
 - **Preconditions**: the seed with a panel; the runs POST mock fulfils `503` with `{ detail: "Background pipeline runs are not available" }`. Add `test.use({ allowedConsoleErrors: [...] })` for the browser's logged failed-resource message if it appears (the fixture fails the test on console errors; confirm the exact message when generating, do not guess).
 - **Steps**: open the proposal; wait for `ask-advocates` enabled; click it.
 - **Expected Result**: `advocate-panel-failure` (role alert) contains the detail text; `advocate-panel-running` is absent; `ask-advocates` is enabled again.
@@ -112,6 +118,7 @@ Expected tally: 2 advocates; current ones 1 support, 1 oppose, 1 concern (the pr
 - **Invariants Verified**: a failed ask does not leave the panel busy.
 
 ### Test Case 7 (optional): A failed run reports its reason
+
 - **Preconditions**: the runs POST returns 202; the run GET returns `status: "failed"` with a `failure_reason`.
 - **Expected Result**: `advocate-panel-failure` contains the failure reason, `advocate-panel-running` goes away.
 - **Selectors Used**: `ask-advocates`, `advocate-panel-failure`, `advocate-panel-running`
@@ -119,12 +126,14 @@ Expected tally: 2 advocates; current ones 1 support, 1 oppose, 1 concern (the pr
 ## Coverage Analysis
 
 ### CRUD Coverage
-- **Create**: Advocate, Panel (set) and ChangeProposal are created through the real API in the seed; the opinion run is *started* from the UI (Test Case 1), with the run itself mocked. Opinions are never created by the test directly (mocked response only).
+
+- **Create**: Advocate, Panel (set) and ChangeProposal are created through the real API in the seed; the opinion run is _started_ from the UI (Test Case 1), with the run itself mocked. Opinions are never created by the test directly (mocked response only).
 - **Read**: panel (real), proposal (real), opinions and the run (mocked): Test Cases 1-3.
 - **Update**: a decision on an operation (Test Case 4, real). Advocate and panel edits belong to the Advocates page, out of scope here.
 - **Delete**: nothing is deleted by the UI under test. Cleanup only (see below).
 
 ### Edge Cases
+
 - Concurrency (version mismatch): not applicable (no `version` field is sent from this panel; the opinions endpoint is read-only). Stale opinions (`stale_reasons`) are the equivalent: Test Case 3. Only `operation_amended` is covered; `operation_withdrawn`, `proposal_changed` and `advocate_edited` are exercised by the unit tests and the generator may add one row per reason only if `staleText()` gives each its own text (check `opinionModel.ts` first).
 - Cascade deletes: none involved.
 - Orphaned relationships: none. A mocked opinion naming an operation not on the page is not planned (the unit tests do not cover it either).
@@ -133,10 +142,12 @@ Expected tally: 2 advocates; current ones 1 support, 1 oppose, 1 concern (the pr
 - Not covered here: `advocate_review` run correctness and opinion persistence (backend tests); real LLM answers.
 
 ### Cleanup
+
 - `afterEach`: `clearTestData(page)` (taxonomies, schemes, classes, properties). Retire each advocate the test created with `DELETE /api/advocates/{id}` (best-effort, `apiRequest` in a try/catch, ids from the seed). Remove the `page.route` handlers with `page.unroute` where a test replaces them (the page fixture is per test, so routes do not leak). Proposals cannot be deleted and are addressed only by their seeded id.
 - Because advocate names stay reserved after retirement, the unique-per-run suffix on the name is required.
 
 ### Anti-Pattern Validations
+
 - ✓ No fixed timeouts without conditions: the 2s run poll is waited out with `expect(...).toBeHidden({ timeout })` on `advocate-panel-running`, never `waitForTimeout`.
 - ✓ No hardcoded UUIDs (factory and API-response IDs only; `opn-*` labels are mock-only, run ids are test-generated).
 - ✓ No invented selectors: every one below is in `ux/selector-registry.yaml` (Advocate opinions section, plus `review-row-*`, `review-correct`, `review-inspector`, `proposal-tally`).

@@ -44,22 +44,30 @@ function serveRun(run: PipelineRunResponse) {
 
 describe("RunDetailDrawer", () => {
   it.each(["schema_extraction", "individual_extraction"])(
-    "sends a completed %s run to the Extraction review page instead of applying in place",
+    "sends a completed %s run to its proposal instead of applying in place",
     async (pipelineType) => {
-      serveRun(makeRun({ pipeline_type: pipelineType }));
+      serveRun(makeRun({ pipeline_type: pipelineType, proposal_id: "prop-1" }));
       const onOpen = vi.fn();
-      render(<RunDetailDrawer runId="run-1" onOpenExtractionReview={onOpen} />);
+      render(<RunDetailDrawer runId="run-1" onOpenProposal={onOpen} />);
 
-      const button = await screen.findByTestId("run-open-extraction-review");
-      expect(button).toHaveAccessibleName("Review in Extraction review");
+      const button = await screen.findByTestId("run-open-proposal");
+      expect(button).toHaveAccessibleName("Open the proposal");
       expect(screen.getByTestId("run-completed-section")).toBeInTheDocument();
       expect(screen.queryByTestId("run-apply-section")).not.toBeInTheDocument();
       expect(screen.queryByTestId("run-apply-button")).not.toBeInTheDocument();
 
       await userEvent.click(button);
-      expect(onOpen).toHaveBeenCalledWith("run-1");
+      expect(onOpen).toHaveBeenCalledWith("prop-1");
     },
   );
+
+  it("offers no proposal button for an extraction run that made no proposal", async () => {
+    serveRun(makeRun({ pipeline_type: "schema_extraction", proposal_id: null }));
+    render(<RunDetailDrawer runId="run-1" onOpenProposal={vi.fn()} />);
+
+    expect(await screen.findByTestId("run-completed-section")).toHaveTextContent("no proposal");
+    expect(screen.queryByTestId("run-open-proposal")).not.toBeInTheDocument();
+  });
 
   it("keeps the in-drawer review and threshold apply for node-scoped pipelines", async () => {
     serveRun(
@@ -69,12 +77,12 @@ describe("RunDetailDrawer", () => {
         output_summary: { candidates: [] },
       }),
     );
-    render(<RunDetailDrawer runId="run-1" onOpenExtractionReview={vi.fn()} />);
+    render(<RunDetailDrawer runId="run-1" onOpenProposal={vi.fn()} />);
 
     expect(await screen.findByTestId("run-apply-section")).toBeInTheDocument();
     expect(screen.getByTestId("run-apply-button")).toBeDisabled();
     expect(screen.getByTestId("grounding-empty")).toBeInTheDocument();
-    expect(screen.queryByTestId("run-open-extraction-review")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("run-open-proposal")).not.toBeInTheDocument();
   });
 
   it("shows the run's implementation and its configuration, each under its own label", async () => {

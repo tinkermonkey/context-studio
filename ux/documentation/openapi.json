@@ -4838,32 +4838,6 @@
         }
       }
     },
-    "/api/pipelines/extraction-examples": {
-      "get": {
-        "tags": [
-          "pipelines"
-        ],
-        "summary": "List Extraction Examples",
-        "description": "The library of example paragraphs for trying the extraction pipelines.\n\nCurated examples ship with the app; a run started from one records its id\n(``example_id``), so runs on the same example can be listed and compared.\n\nReturns:\n    The examples, in library order",
-        "operationId": "list_extraction_examples_api_pipelines_extraction_examples_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/ExtractionExampleResponse"
-                  },
-                  "type": "array",
-                  "title": "Response List Extraction Examples Api Pipelines Extraction Examples Get"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/pipelines/runs": {
       "get": {
         "tags": [
@@ -5057,7 +5031,7 @@
           "pipelines"
         ],
         "summary": "Apply Pipeline Run",
-        "description": "Apply a completed pipeline run's output to the ontology.\n\nMaterializes pipeline candidates into DRAFT ontology entities:\n- schema_extraction: creates Class, PropertyDefinition, and Relationship entities\n- individual_extraction: creates Individual and Relationship entities\n- schema_node_grounding: adds ExternalReference entries to an existing Class\n- schema_node_definition_refinement: updates the description of an existing Class\n  or PropertyDefinition\n- schema_node_connection_refinement: adds or removes Relationship entities\n\nAll created entities are stamped with Status.DRAFT and source_run_id set to the run ID\nfor full traceability. The operation is idempotent \u2014 applying the same run twice\nproduces no duplicates.\n\nArgs:\n    run_id: ID of the completed pipeline run to apply\n    concept_scheme_id: Required for schema_extraction \u2014 target concept scheme\n    taxonomy_id: Required for schema_extraction \u2014 parent taxonomy\n    node_id: Required for schema_node_grounding \u2014 class to apply groundings to\n    confidence_threshold: Minimum confidence score (0.0\u20131.0) for candidates to include\n    recognition_threshold: Minimum similarity (0.0\u20131.0) for individual_extraction's\n        recognition stage; defaults to the recognizer's configured value\n    body: Optional explicit selections. ``accepted_candidate_ids`` (extraction,\n        grounding and refinement runs) is the full selection when present and overrides\n        confidence_threshold; ``recognition_decisions`` (individual_extraction only)\n        sets merge/separate per mention. Unknown ids, mentions, or merge targets \u2192 422.\n\nReturns:\n    ApplyRunResponse with counts of created and skipped entities\n\nRaises:\n    HTTPException: 404 if run not found, 422 if run is not completed, 400 for missing params",
+        "description": "Apply a completed grounding or refinement run's output to the ontology.\n\nMaterializes the run's candidates into the ontology:\n- schema_node_grounding: adds ExternalReference entries to an existing Class\n- schema_node_definition_refinement: updates the description of an existing Class\n  or PropertyDefinition\n- schema_node_connection_refinement: adds or removes Relationship entities\n\nExtraction runs (schema_extraction, individual_extraction) are not applied here: they\nmake a proposal, and a person's decisions on its operations are recorded as gold\n(``/api/proposals/{id}/apply``). A run of either type answers 422.\n\nAll created entities are stamped with Status.DRAFT and source_run_id set to the run ID\nfor full traceability. The operation is idempotent \u2014 applying the same run twice\nproduces no duplicates.\n\nArgs:\n    run_id: ID of the completed pipeline run to apply\n    node_id: Required for schema_node_grounding \u2014 class to apply groundings to\n    confidence_threshold: Minimum confidence score (0.0\u20131.0) for candidates to include\n    body: Optional explicit selections. ``accepted_candidate_ids`` is the full selection\n        when present and overrides confidence_threshold. Unknown ids \u2192 422.\n\nReturns:\n    ApplyRunResponse with counts of created and skipped entities\n\nRaises:\n    HTTPException: 404 if run not found, 422 if run is not completed, 400 for missing params",
         "operationId": "apply_pipeline_run_api_pipelines_runs__run_id__apply_post",
         "parameters": [
           {
@@ -5068,42 +5042,6 @@
               "type": "string",
               "title": "Run Id"
             }
-          },
-          {
-            "name": "concept_scheme_id",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "schema_extraction: the concept scheme new classes go to; required only when the selection creates a class",
-              "title": "Concept Scheme Id"
-            },
-            "description": "schema_extraction: the concept scheme new classes go to; required only when the selection creates a class"
-          },
-          {
-            "name": "taxonomy_id",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Parent taxonomy (required for schema_extraction)",
-              "title": "Taxonomy Id"
-            },
-            "description": "Parent taxonomy (required for schema_extraction)"
           },
           {
             "name": "node_id",
@@ -5136,26 +5074,6 @@
               "title": "Confidence Threshold"
             },
             "description": "Minimum candidate confidence"
-          },
-          {
-            "name": "recognition_threshold",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "number",
-                  "maximum": 1.0,
-                  "minimum": 0.0
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Minimum similarity for individual_extraction's recognition stage to resolve a mention to an existing individual. Defaults to the recognizer's configured value when omitted.",
-              "title": "Recognition Threshold"
-            },
-            "description": "Minimum similarity for individual_extraction's recognition stage to resolve a mention to an existing individual. Defaults to the recognizer's configured value when omitted."
           }
         ],
         "requestBody": {
@@ -5183,62 +5101,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApplyRunResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/pipelines/runs/{run_id}/recognition-preview": {
-      "post": {
-        "tags": [
-          "pipelines"
-        ],
-        "summary": "Preview Recognition",
-        "description": "Preview which extracted candidates would match existing ontology entities.\n\nComputes at request time against current ontology state, with zero writes.\nFor an individual_extraction run, reports (in ``hits``) which extracted\nindividual mentions would resolve to existing ontology individuals if the run\nwere applied, and which would be created as new. For a schema_extraction run,\nreports (in ``schema_hits``) which class, property and connection candidates\nalready exist in ``concept_scheme_id`` \u2014 exact matches are reused by apply;\nvector matches (classes only) are advisory \"similar to\" hints.\n\nThis endpoint:\n- Returns 404 if the run does not exist\n- Returns 400 for a schema_extraction run without a valid concept_scheme_id\n- Returns 200 with empty results for unsupported pipeline types\n- Produces zero writes to ontology data, pipeline run data, or change events\n\nArgs:\n    run_id: ID of the completed pipeline run to preview\n    request_body: Preview parameters including confidence thresholds\n\nReturns:\n    RecognitionPreviewResponse with recognition results per mention\n\nRaises:\n    HTTPException: 404 if run not found, 422 if run is not completed",
-        "operationId": "preview_recognition_api_pipelines_runs__run_id__recognition_preview_post",
-        "parameters": [
-          {
-            "name": "run_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Run Id"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RecognitionPreviewRequest",
-                "default": {
-                  "confidence_threshold": 0.5,
-                  "recognition_threshold": 0.9
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RecognitionPreviewResponse"
                 }
               }
             }
@@ -11709,22 +11571,7 @@
               }
             ],
             "title": "Accepted Candidate Ids",
-            "description": "candidate_ids to apply (extraction, grounding and refinement runs). When present this is the full selection: every other candidate is skipped and confidence_threshold is ignored. Unknown ids are rejected with 422."
-          },
-          "recognition_decisions": {
-            "anyOf": [
-              {
-                "items": {
-                  "$ref": "#/components/schemas/RecognitionDecisionSchema"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Recognition Decisions",
-            "description": "Per-mention merge/separate decisions (individual_extraction only; 422 for other pipeline types). Mentions without a decision use recognition as usual."
+            "description": "candidate_ids to apply (grounding and refinement runs). When present this is the full selection: every other candidate is skipped and confidence_threshold is ignored. Unknown ids are rejected with 422."
           }
         },
         "type": "object",
@@ -11815,24 +11662,6 @@
             "description": "Relationship candidates skipped (already exist or unresolvable)",
             "default": 0
           },
-          "individuals_created": {
-            "type": "integer",
-            "title": "Individuals Created",
-            "description": "Individual entities created",
-            "default": 0
-          },
-          "individuals_skipped": {
-            "type": "integer",
-            "title": "Individuals Skipped",
-            "description": "Selected triples that could not be applied (invalid subject, missing class). Unselected or below-threshold triples are not counted; they appear in skip_reasons as not_selected / below_threshold.",
-            "default": 0
-          },
-          "individuals_recognized": {
-            "type": "integer",
-            "title": "Individuals Recognized",
-            "description": "Individual candidates resolved to an existing graph node by recognition",
-            "default": 0
-          },
           "external_references_created": {
             "type": "integer",
             "title": "External References Created",
@@ -11852,14 +11681,6 @@
             "type": "array",
             "title": "Created Class Ids",
             "description": "IDs of created classes"
-          },
-          "created_individual_ids": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Created Individual Ids",
-            "description": "IDs of created individuals"
           },
           "created_relationship_ids": {
             "items": {
@@ -11893,21 +11714,13 @@
             "title": "Created External Reference Ids",
             "description": "URIs of created external references"
           },
-          "recognized_individual_ids": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Recognized Individual Ids",
-            "description": "IDs of individuals resolved to an existing graph node by recognition"
-          },
           "applied_candidate_ids": {
             "items": {
               "type": "string"
             },
             "type": "array",
             "title": "Applied Candidate Ids",
-            "description": "candidate_ids that were selected and materialized (created, or already present). Populated for schema_extraction and individual_extraction."
+            "description": "candidate_ids that were selected and materialized (created, or already present)"
           },
           "skipped_candidate_ids": {
             "items": {
@@ -11937,7 +11750,7 @@
             },
             "type": "object",
             "title": "Skip Reasons",
-            "description": "Why each skipped_candidate_id was skipped (one entry per id). not_selected / below_threshold: never selected for apply. Every other reason means the candidate was selected but could not be applied: invalid (malformed candidate), unresolved_endpoint (a relationship endpoint is neither accepted nor in the graph), unresolved_predicate (the property definition does not exist), title_conflict (an existing entity owns the title), identifier_taken (a class, scheme or taxonomy already has a new relationship type's identifier), missing_class (no existing class to type an individual), self_loop (source and target are the same entity), derived_type (its class or relationship type is derived: the client computes those, so none is created), domain_range_mismatch (a relationship's ends don't fit its type's domain or range), no_class (an attribute's class is neither accepted nor in the taxonomy). Populated for schema_extraction and individual_extraction."
+            "description": "Why each skipped_candidate_id was skipped (one entry per id). not_selected / below_threshold: never selected for apply. Every other reason means the candidate was selected but could not be applied: invalid (malformed candidate), unresolved_endpoint (a relationship endpoint is neither accepted nor in the graph), unresolved_predicate (the property definition does not exist), title_conflict (an existing entity owns the title), identifier_taken (a class, scheme or taxonomy already has a new relationship type's identifier), missing_class (no existing class to type an individual), self_loop (source and target are the same entity), derived_type (its class or relationship type is derived: the client computes those, so none is created), domain_range_mismatch (a relationship's ends don't fit its type's domain or range), no_class (an attribute's class is neither accepted nor in the taxonomy)"
           },
           "existing_candidate_ids": {
             "items": {
@@ -11945,15 +11758,7 @@
             },
             "type": "array",
             "title": "Existing Candidate Ids",
-            "description": "Subset of applied_candidate_ids satisfied by an entity that already existed (class title in scheme, property identifier, or relationship triple). Nothing was created for these, so revert will not remove them. Populated by schema_extraction; individual_extraction reports these via merged_mentions."
-          },
-          "merged_mentions": {
-            "items": {
-              "$ref": "#/components/schemas/MergedMentionSchema"
-            },
-            "type": "array",
-            "title": "Merged Mentions",
-            "description": "Extracted mentions merged into an individual that already existed (individual_extraction only; one entry per mention)"
+            "description": "Subset of applied_candidate_ids satisfied by an entity that already existed (class title in scheme, property identifier, or relationship triple). Nothing was created for these, so revert will not remove them"
           }
         },
         "type": "object",
@@ -16625,65 +16430,6 @@
         "title": "ExtractedEntitySchema",
         "description": "Response containing extracted entity data."
       },
-      "ExtractionExampleResponse": {
-        "properties": {
-          "id": {
-            "type": "string",
-            "minLength": 1,
-            "title": "Id",
-            "description": "Stable example id; runs started from it record it"
-          },
-          "title": {
-            "type": "string",
-            "minLength": 1,
-            "title": "Title",
-            "description": "Short name"
-          },
-          "description": {
-            "type": "string",
-            "minLength": 1,
-            "title": "Description",
-            "description": "What the example exercises"
-          },
-          "pipelines": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "minItems": 1,
-            "title": "Pipelines",
-            "description": "Pipeline types the example is written for"
-          },
-          "taxonomy_hint": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Taxonomy Hint",
-            "description": "Identifier of the taxonomy the example suits (e.g. dr_spec), if any"
-          },
-          "text": {
-            "type": "string",
-            "minLength": 1,
-            "title": "Text",
-            "description": "The paragraph"
-          }
-        },
-        "type": "object",
-        "required": [
-          "id",
-          "title",
-          "description",
-          "pipelines",
-          "text"
-        ],
-        "title": "ExtractionExampleResponse",
-        "description": "An example paragraph from the library for trying the extraction pipelines."
-      },
       "ExtractionLayerResultSchema": {
         "properties": {
           "layer_number": {
@@ -16976,6 +16722,19 @@
             ],
             "title": "Model",
             "description": "The decision model that produced the probability, if one did"
+          },
+          "origin": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin",
+            "description": "The pipeline that made the proposal, as {pipeline_type, implementation_id, configuration_ref, configuration_version, digest, model}: which pipeline, which version of it and which model produced the operation this decides. Null for a proposal no pipeline run made and for decisions recorded before origins were kept"
           },
           "superseded_at": {
             "anyOf": [
@@ -19867,38 +19626,6 @@
         "title": "McpConnectionResponse",
         "description": "What an MCP client such as Claude Code needs to connect to /mcp."
       },
-      "MergedMentionSchema": {
-        "properties": {
-          "mention_label": {
-            "type": "string",
-            "title": "Mention Label",
-            "description": "Extracted mention surface text"
-          },
-          "individual_id": {
-            "type": "string",
-            "title": "Individual Id",
-            "description": "Pre-existing individual it was merged into"
-          },
-          "source": {
-            "type": "string",
-            "enum": [
-              "decision",
-              "recognition",
-              "existing_title"
-            ],
-            "title": "Source",
-            "description": "decision: reviewer chose merge; recognition: the recognizer matched it; existing_title: an individual with the same title already exists in the class"
-          }
-        },
-        "type": "object",
-        "required": [
-          "mention_label",
-          "individual_id",
-          "source"
-        ],
-        "title": "MergedMentionSchema",
-        "description": "An extracted mention that apply merged into a pre-existing individual."
-      },
       "MessageEndEvent": {
         "properties": {
           "type": {
@@ -22285,6 +22012,18 @@
             "type": "string",
             "title": "Digest",
             "description": "A short hash of what that configuration version made the run do: its settings, the stage prompts the implementation resolved (defaults included) and the model, temperature and output-token limit the run executed with. It does not cover the implementation's own code, prompts that live in code included"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model",
+            "description": "The model the run executed with; null when it named none, and on proposals made before runs recorded it"
           }
         },
         "type": "object",
@@ -22830,211 +22569,6 @@
         ],
         "title": "PublishDiffStats",
         "description": "Response containing diff statistics for publishing."
-      },
-      "RecognitionDecisionSchema": {
-        "properties": {
-          "mention_label": {
-            "type": "string",
-            "minLength": 1,
-            "title": "Mention Label",
-            "description": "Extracted mention, matched case-insensitively after trimming \u2014 use RecognitionPreviewHitSchema.mention_label"
-          },
-          "decision": {
-            "type": "string",
-            "enum": [
-              "merge",
-              "separate"
-            ],
-            "title": "Decision",
-            "description": "merge: adopt individual_id (an existing individual of any class) instead of creating a node; separate: skip recognition and create a new individual (an existing individual with the same title in the same class still wins)"
-          },
-          "individual_id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Individual Id",
-            "description": "Merge target individual id; required when decision is merge"
-          }
-        },
-        "type": "object",
-        "required": [
-          "mention_label",
-          "decision"
-        ],
-        "title": "RecognitionDecisionSchema",
-        "description": "A reviewer's per-mention recognition decision for individual_extraction apply."
-      },
-      "RecognitionPreviewHitSchema": {
-        "properties": {
-          "mention_label": {
-            "type": "string",
-            "title": "Mention Label",
-            "description": "The extracted mention's surface text"
-          },
-          "resolved_individual_id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Resolved Individual Id",
-            "description": "ID of the matched existing individual, or None if no match"
-          },
-          "resolved_individual_title": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Resolved Individual Title",
-            "description": "Canonical title of the matched individual, or None if no match"
-          },
-          "match_method": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Match Method",
-            "description": "Match method when resolved: \"exact\", \"vector\", or \"llm\", or None"
-          },
-          "match_score": {
-            "anyOf": [
-              {
-                "type": "number",
-                "maximum": 1.0,
-                "minimum": 0.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Match Score",
-            "description": "Confidence of the match (0.0\u20131.0), or None if no match"
-          },
-          "will_match_existing": {
-            "type": "boolean",
-            "title": "Will Match Existing",
-            "description": "True if the mention would match an existing individual, False if it would be created as new"
-          },
-          "candidate_class_ids": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Candidate Class Ids",
-            "description": "List of class IDs that drove this recognition match decision"
-          }
-        },
-        "type": "object",
-        "required": [
-          "mention_label",
-          "will_match_existing"
-        ],
-        "title": "RecognitionPreviewHitSchema",
-        "description": "Preview of recognition result for a single extracted mention."
-      },
-      "RecognitionPreviewRequest": {
-        "properties": {
-          "confidence_threshold": {
-            "type": "number",
-            "maximum": 1.0,
-            "minimum": 0.0,
-            "title": "Confidence Threshold",
-            "description": "Minimum confidence threshold for extracted mentions (0.0\u20131.0). Mentions below this threshold are skipped.",
-            "default": 0.5
-          },
-          "recognition_threshold": {
-            "type": "number",
-            "maximum": 1.0,
-            "minimum": 0.0,
-            "title": "Recognition Threshold",
-            "description": "Minimum confidence threshold for individual recognition matches (0.0\u20131.0). Matches below this threshold are not reported.",
-            "default": 0.9
-          },
-          "taxonomy_id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Taxonomy Id",
-            "description": "Taxonomy the run would be applied to. Required for schema_extraction runs, whose candidates are matched against every class in it; ignored for individual_extraction runs."
-          }
-        },
-        "type": "object",
-        "title": "RecognitionPreviewRequest",
-        "description": "Request to preview recognition results for a pipeline run."
-      },
-      "RecognitionPreviewResponse": {
-        "properties": {
-          "hits": {
-            "items": {
-              "$ref": "#/components/schemas/RecognitionPreviewHitSchema"
-            },
-            "type": "array",
-            "title": "Hits",
-            "description": "Preview results for each distinct extracted individual mention (individual_extraction runs)"
-          },
-          "schema_hits": {
-            "items": {
-              "$ref": "#/components/schemas/SchemaRecognitionHitSchema"
-            },
-            "type": "array",
-            "title": "Schema Hits",
-            "description": "Preview results for each class, property and connection candidate (schema_extraction runs)"
-          },
-          "total_mentions": {
-            "type": "integer",
-            "minimum": 0.0,
-            "title": "Total Mentions",
-            "description": "Total number of individual mentions or schema candidates previewed"
-          },
-          "matched_count": {
-            "type": "integer",
-            "minimum": 0.0,
-            "title": "Matched Count",
-            "description": "Number of mentions or candidates that would match an existing entity"
-          },
-          "unmatched_count": {
-            "type": "integer",
-            "minimum": 0.0,
-            "title": "Unmatched Count",
-            "description": "Number of mentions or candidates that would be created as new"
-          },
-          "skipped_count": {
-            "type": "integer",
-            "minimum": 0.0,
-            "title": "Skipped Count",
-            "description": "Number of mentions skipped due to being below the confidence threshold"
-          }
-        },
-        "type": "object",
-        "required": [
-          "total_mentions",
-          "matched_count",
-          "unmatched_count",
-          "skipped_count"
-        ],
-        "title": "RecognitionPreviewResponse",
-        "description": "Response from recognition preview endpoint."
       },
       "ReferenceRelationSchema": {
         "properties": {
@@ -24906,98 +24440,6 @@
         ],
         "title": "SchemaPropertyCandidate",
         "description": "Candidate property definition from schema extraction.\n\nRepresents a proposed property/relationship type."
-      },
-      "SchemaRecognitionHitSchema": {
-        "properties": {
-          "candidate_id": {
-            "type": "string",
-            "title": "Candidate Id",
-            "description": "Candidate id (class-{i}, property-{i}, connection-{i})"
-          },
-          "candidate_type": {
-            "type": "string",
-            "enum": [
-              "schema_class",
-              "schema_property",
-              "schema_connection"
-            ],
-            "title": "Candidate Type",
-            "description": "Kind of schema candidate"
-          },
-          "label": {
-            "type": "string",
-            "title": "Label",
-            "description": "Candidate label; 'subject \u2192 predicate \u2192 object' for connections"
-          },
-          "will_match_existing": {
-            "type": "boolean",
-            "title": "Will Match Existing",
-            "description": "True if apply reuses the existing entity instead of creating one (exact matches only)"
-          },
-          "existing_entity_id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Existing Entity Id",
-            "description": "ID of the matched class, property definition or relationship, or None"
-          },
-          "existing_entity_title": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Existing Entity Title",
-            "description": "Title of the matched entity, or None"
-          },
-          "match_method": {
-            "anyOf": [
-              {
-                "type": "string",
-                "enum": [
-                  "exact",
-                  "vector"
-                ]
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Match Method",
-            "description": "\"exact\": same rule apply uses to deduplicate; \"vector\" (classes only): advisory \u2014 the label is close to an existing class title, but apply still creates a new class"
-          },
-          "match_score": {
-            "anyOf": [
-              {
-                "type": "number",
-                "maximum": 1.0,
-                "minimum": 0.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Match Score",
-            "description": "Similarity of the match (1.0 for exact), or None"
-          }
-        },
-        "type": "object",
-        "required": [
-          "candidate_id",
-          "candidate_type",
-          "label",
-          "will_match_existing"
-        ],
-        "title": "SchemaRecognitionHitSchema",
-        "description": "Whether one schema extraction candidate matches an existing schema entity."
       },
       "SchemeCountsResponse": {
         "properties": {

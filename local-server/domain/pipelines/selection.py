@@ -167,6 +167,7 @@ class PipelineSelection:
             configuration_ref=self.configuration_ref,
             configuration_version=self.configuration.version,
             digest=hashlib.sha256(text.encode()).hexdigest()[:DIGEST_CHARS],
+            model=executed["parameters"]["model"] or None,
         )
 
 

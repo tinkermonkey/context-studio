@@ -41,7 +41,7 @@ These schemas handle serialization/deserialization between HTTP and domain model
 from datetime import datetime
 from typing import Annotated, Any, Literal, Optional, Union
 
-from pydantic import BaseModel, ConfigDict, Discriminator, Field, Tag, model_validator
+from pydantic import BaseModel, ConfigDict, Discriminator, Field, Tag
 
 from adapters.web.schemas.extraction import SourceSpanSchema
 from domain.pipelines.apply_result import SkipReason
@@ -314,26 +314,6 @@ class PipelineConfigurationResponse(BaseModel):
     updated_at: Optional[datetime] = Field(default=None, description="Last update timestamp")
 
 
-class ExtractionExampleResponse(BaseModel):
-    """An example paragraph from the library for trying the extraction pipelines."""
-
-    model_config = ConfigDict(extra="ignore")
-
-    id: str = Field(
-        ..., min_length=1, description="Stable example id; runs started from it record it"
-    )
-    title: str = Field(..., min_length=1, description="Short name")
-    description: str = Field(..., min_length=1, description="What the example exercises")
-    pipelines: list[str] = Field(
-        ..., min_length=1, description="Pipeline types the example is written for"
-    )
-    taxonomy_hint: Optional[str] = Field(
-        default=None,
-        description="Identifier of the taxonomy the example suits (e.g. dr_spec), if any",
-    )
-    text: str = Field(..., min_length=1, description="The paragraph")
-
-
 class PipelineRunRequest(BaseModel):
     """Base request to invoke a pipeline (polymorphic)."""
 
@@ -574,19 +554,6 @@ class ApplyRunResponse(BaseModel):
         default=0,
         description="Relationship candidates skipped (already exist or unresolvable)",
     )
-    individuals_created: int = Field(default=0, description="Individual entities created")
-    individuals_skipped: int = Field(
-        default=0,
-        description=(
-            "Selected triples that could not be applied (invalid subject, missing "
-            "class). Unselected or below-threshold triples are not counted; they "
-            "appear in skip_reasons as not_selected / below_threshold."
-        ),
-    )
-    individuals_recognized: int = Field(
-        default=0,
-        description="Individual candidates resolved to an existing graph node by recognition",
-    )
     external_references_created: int = Field(
         default=0, description="External references added to classes"
     )
@@ -594,9 +561,6 @@ class ApplyRunResponse(BaseModel):
         default=0, description="External references skipped (already exist)"
     )
     created_class_ids: list[str] = Field(default_factory=list, description="IDs of created classes")
-    created_individual_ids: list[str] = Field(
-        default_factory=list, description="IDs of created individuals"
-    )
     created_relationship_ids: list[str] = Field(
         default_factory=list, description="IDs of created relationships"
     )
@@ -609,15 +573,10 @@ class ApplyRunResponse(BaseModel):
     created_external_reference_ids: list[str] = Field(
         default_factory=list, description="URIs of created external references"
     )
-    recognized_individual_ids: list[str] = Field(
-        default_factory=list,
-        description="IDs of individuals resolved to an existing graph node by recognition",
-    )
     applied_candidate_ids: list[str] = Field(
         default_factory=list,
         description=(
-            "candidate_ids that were selected and materialized (created, or already "
-            "present). Populated for schema_extraction and individual_extraction."
+            "candidate_ids that were selected and materialized (created, or already " "present)"
         ),
     )
     skipped_candidate_ids: list[str] = Field(
@@ -643,8 +602,7 @@ class ApplyRunResponse(BaseModel):
             "derived_type (its class or relationship type is derived: the client "
             "computes those, so none is created), domain_range_mismatch (a "
             "relationship's ends don't fit its type's domain or range), no_class (an "
-            "attribute's class is neither accepted nor in the taxonomy). "
-            "Populated for schema_extraction and individual_extraction."
+            "attribute's class is neither accepted nor in the taxonomy)"
         ),
     )
     existing_candidate_ids: list[str] = Field(
@@ -652,48 +610,9 @@ class ApplyRunResponse(BaseModel):
         description=(
             "Subset of applied_candidate_ids satisfied by an entity that already "
             "existed (class title in scheme, property identifier, or relationship "
-            "triple). Nothing was created for these, so revert will not remove them. "
-            "Populated by schema_extraction; individual_extraction reports these via "
-            "merged_mentions."
+            "triple). Nothing was created for these, so revert will not remove them"
         ),
     )
-    merged_mentions: list["MergedMentionSchema"] = Field(
-        default_factory=list,
-        description=(
-            "Extracted mentions merged into an individual that already existed "
-            "(individual_extraction only; one entry per mention)"
-        ),
-    )
-
-
-class RecognitionDecisionSchema(BaseModel):
-    """A reviewer's per-mention recognition decision for individual_extraction apply."""
-
-    mention_label: str = Field(
-        ...,
-        min_length=1,
-        description=(
-            "Extracted mention, matched case-insensitively after trimming — use "
-            "RecognitionPreviewHitSchema.mention_label"
-        ),
-    )
-    decision: Literal["merge", "separate"] = Field(
-        ...,
-        description=(
-            "merge: adopt individual_id (an existing individual of any class) instead of "
-            "creating a node; separate: skip recognition and create a new individual "
-            "(an existing individual with the same title in the same class still wins)"
-        ),
-    )
-    individual_id: Optional[str] = Field(
-        default=None, description="Merge target individual id; required when decision is merge"
-    )
-
-    @model_validator(mode="after")
-    def _merge_needs_target(self) -> "RecognitionDecisionSchema":
-        if self.decision == "merge" and not self.individual_id:
-            raise ValueError("individual_id is required when decision is 'merge'")
-        return self
 
 
 class ApplyRunRequest(BaseModel):
@@ -705,32 +624,9 @@ class ApplyRunRequest(BaseModel):
     accepted_candidate_ids: Optional[list[str]] = Field(
         default=None,
         description=(
-            "candidate_ids to apply (extraction, grounding and refinement runs). When "
+            "candidate_ids to apply (grounding and refinement runs). When "
             "present this is the full selection: every other candidate is skipped and "
             "confidence_threshold is ignored. Unknown ids are rejected with 422."
-        ),
-    )
-    recognition_decisions: Optional[list[RecognitionDecisionSchema]] = Field(
-        default=None,
-        description=(
-            "Per-mention merge/separate decisions (individual_extraction only; 422 for "
-            "other pipeline types). Mentions without a decision use recognition as usual."
-        ),
-    )
-
-
-class MergedMentionSchema(BaseModel):
-    """An extracted mention that apply merged into a pre-existing individual."""
-
-    model_config = ConfigDict(from_attributes=True)
-
-    mention_label: str = Field(..., description="Extracted mention surface text")
-    individual_id: str = Field(..., description="Pre-existing individual it was merged into")
-    source: Literal["decision", "recognition", "existing_title"] = Field(
-        ...,
-        description=(
-            "decision: reviewer chose merge; recognition: the recognizer matched it; "
-            "existing_title: an individual with the same title already exists in the class"
         ),
     )
 

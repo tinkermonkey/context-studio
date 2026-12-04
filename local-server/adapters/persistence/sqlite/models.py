@@ -1975,6 +1975,9 @@ class ProposalDecisionRecord(Base):
         chosen_alternative: JSON of the alternative the reviewer chose, if any
         probability: The operation's probability, if any
         model: The decision model that produced the probability, if any
+        origin: JSON of the proposal's origin (pipeline, implementation, configuration
+            version, digest, model) when a pipeline run made it; null otherwise and on
+            rows recorded before origins were kept
         superseded_at, superseded_by: Set when a revert undid the decision
         added: The operation was added by the reviewer, not proposed
         annotations: JSON {tier?, also_defensible?} the reviewer noted for gold; null if none
@@ -2014,6 +2017,7 @@ class ProposalDecisionRecord(Base):
     chosen_alternative: Mapped[Any | None] = mapped_column(JSON, nullable=True)
     probability: Mapped[float | None] = mapped_column(Float, nullable=True)
     model: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    origin: Mapped[Any | None] = mapped_column(JSON, nullable=True)
     superseded_at: Mapped[datetime | None] = mapped_column(UtcDateTime(), nullable=True)
     superseded_by: Mapped[str | None] = mapped_column(String(50), nullable=True)
     added: Mapped[bool] = mapped_column(

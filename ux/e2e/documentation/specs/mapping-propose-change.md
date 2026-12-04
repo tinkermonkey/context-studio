@@ -23,16 +23,16 @@ Follows the pattern of `ux/e2e/tests/proposals/mapping-rule-review.spec.ts` (fix
 
 A local helper in the spec, `seedAppliedMapping(page)`, run at the start of each test. Titles are prefixed `E2E Propose`.
 
-| Ref              | How                                                                                      | Notes                                                   |
-| ---------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| `sourceTaxonomy` | `createTaxonomy(page, { title: "E2E Propose Source" })`                                  | proposals are made on it                                |
-| `sourceScheme`   | `createConceptScheme(page, sourceTaxonomy.id, { title: "E2E Propose Source Layer" })`    |                                                         |
-| `sourceClass`    | `createClass(page, sourceScheme.id, { title: "E2E Propose Persona" })`                   | the rule's `source_class`                               |
-| `targetTaxonomy` | `createTaxonomy(page, { title: "E2E Propose Target" })`                                  | the mapping's `target_taxonomy_id`                      |
-| `targetScheme`   | `createConceptScheme(page, targetTaxonomy.id, { title: "E2E Propose Target Layer" })`    |                                                         |
-| `targetClass`    | `createClass(page, targetScheme.id, { title: "E2E Propose Person" })`                    | the rule's `target_class` as seeded                     |
-| `otherTarget`    | `createClass(page, targetScheme.id, { title: "E2E Propose Agent" })`                     | the class Test Case 2 changes the rule to               |
-| `seedProposal`   | `POST /api/proposals` (body below), then `POST /api/proposals/{id}/apply`                | `{ operation_ids: [mappingOp.id, ruleOp.id] }`, one call |
+| Ref              | How                                                                                   | Notes                                                    |
+| ---------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `sourceTaxonomy` | `createTaxonomy(page, { title: "E2E Propose Source" })`                               | proposals are made on it                                 |
+| `sourceScheme`   | `createConceptScheme(page, sourceTaxonomy.id, { title: "E2E Propose Source Layer" })` |                                                          |
+| `sourceClass`    | `createClass(page, sourceScheme.id, { title: "E2E Propose Persona" })`                | the rule's `source_class`                                |
+| `targetTaxonomy` | `createTaxonomy(page, { title: "E2E Propose Target" })`                               | the mapping's `target_taxonomy_id`                       |
+| `targetScheme`   | `createConceptScheme(page, targetTaxonomy.id, { title: "E2E Propose Target Layer" })` |                                                          |
+| `targetClass`    | `createClass(page, targetScheme.id, { title: "E2E Propose Person" })`                 | the rule's `target_class` as seeded                      |
+| `otherTarget`    | `createClass(page, targetScheme.id, { title: "E2E Propose Agent" })`                  | the class Test Case 2 changes the rule to                |
+| `seedProposal`   | `POST /api/proposals` (body below), then `POST /api/proposals/{id}/apply`             | `{ operation_ids: [mappingOp.id, ruleOp.id] }`, one call |
 
 Seed body (ids from the factories, never typed in), the same shape as `mapping-rule-review.md`:
 

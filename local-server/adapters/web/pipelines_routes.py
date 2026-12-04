@@ -10,8 +10,7 @@ This module implements HTTP endpoints for generic pipeline execution:
 - GET /api/pipelines/runs/{run_id}/candidates → Get pipeline run candidates
 - GET /api/pipelines/runs/{run_id}/change-events → Get change events produced by a run
 - GET /api/pipelines/runs → List PipelineRuns with filters
-- POST /api/pipelines/runs/{run_id}/apply → Materialize run output into ontology
-- POST /api/pipelines/runs/{run_id}/recognition-preview → Preview recognition results
+- POST /api/pipelines/runs/{run_id}/apply → Apply a grounding or refinement run's selected candidates
 
 Each endpoint is a thin adapter that:
 1. Receives HTTP request + parsed Pydantic schema
@@ -48,10 +47,6 @@ from adapters.persistence.sqlite.pipeline_config_repo import (
 from adapters.pipelines.run_executor import BackgroundRunExecutor
 from adapters.web.dependencies import get_versioning_service
 from adapters.web.schemas.extraction import (
-    RecognitionPreviewHitSchema,
-    RecognitionPreviewRequest,
-    RecognitionPreviewResponse,
-    SchemaRecognitionHitSchema,
     SourceSpanSchema,
 )
 from adapters.web.schemas.ontology import ListResponse
@@ -63,10 +58,8 @@ from adapters.web.schemas.pipelines import (
     CandidateItem,
     EnqueueBatchRunsRequest,
     EnqueueBatchRunsResponse,
-    ExtractionExampleResponse,
     GroundingCandidate,
     ImplementationResponse,
-    MergedMentionSchema,
     NodeReference,
     ModelPriceView,
     PipelineConfigurationCreateRequest,
@@ -99,7 +92,6 @@ from domain.ontology.exceptions import (
     EntityNotFoundError,
 )
 from domain.pipelines.apply_result import ApplyResult
-from domain.pipelines.apply_selection import RecognitionDecision
 from domain.pipelines.candidate_ids import (
     enumerate_items,
     enumerate_schema_candidates,
@@ -169,41 +161,6 @@ def _resolver(request: Request) -> PipelineResolver:
     return PipelineResolver(
         request.app.state.implementation_registry, request.app.state.config_registry
     )
-
-
-def _recognition_model(request: Request, run: Any) -> str | None:
-    """
-    The model that settles the recognition ties of a run's results: the
-    recognition_model of the configuration version the run was pinned to
-    (PipelineSelection.recognition_model). When that version is no longer
-    registered (a user configuration edited or removed since the run), the
-    implementation's default configuration's. None, with a warning, when
-    neither names one: recognition then makes no tiebreak call and a tie goes
-    to the top-scoring candidate.
-    """
-    resolver = _resolver(request)
-    selection = resolver.pinned(
-        run.pipeline_type,
-        run.implementation_id,
-        run.configuration_slug,
-        run.configuration_version,
-    )
-    if selection is None:
-        try:
-            selection = resolver.resolve(run.pipeline_type, run.implementation_id)
-        except PipelineSelectionError:
-            selection = None
-    model = selection.recognition_model if selection is not None else None
-    if model is None:
-        _logger.warning(
-            "Run %s: neither its configuration %s v%s nor its implementation %r's default"
-            " names a recognition model; recognition ties go to the top-scoring candidate",
-            run.id,
-            run.configuration_slug,
-            run.configuration_version,
-            run.implementation_id,
-        )
-    return model
 
 
 def _selection_http_error(exc: PipelineSelectionError) -> HTTPException:
@@ -1775,20 +1732,6 @@ async def get_pipeline_run_change_events(
     )
 
 
-@router.get("/extraction-examples", response_model=list[ExtractionExampleResponse])
-async def list_extraction_examples(request: Request) -> list[ExtractionExampleResponse]:
-    """
-    The library of example paragraphs for trying the extraction pipelines.
-
-    Curated examples ship with the app; a run started from one records its id
-    (``example_id``), so runs on the same example can be listed and compared.
-
-    Returns:
-        The examples, in library order
-    """
-    return list(getattr(request.app.state, "extraction_examples", []))
-
-
 @router.get("/runs", response_model=ListResponse[PipelineRunResponse])
 async def list_pipeline_runs(
     request: Request,
@@ -1904,6 +1847,12 @@ async def list_pipeline_runs(
     return ListResponse(items=responses, total=total, limit=limit, offset=offset)
 
 
+# The extraction types: their output goes through a proposal, not an apply from the run.
+_PROPOSAL_RUN_TYPES = frozenset(
+    {PipelineType.SCHEMA_EXTRACTION, PipelineType.INDIVIDUAL_EXTRACTION}
+)
+
+
 @router.post(
     "/runs/{run_id}/apply",
     response_model=ApplyRunResponse,
@@ -1912,16 +1861,6 @@ async def list_pipeline_runs(
 async def apply_pipeline_run(
     run_id: str,
     request: Request,
-    concept_scheme_id: Optional[str] = Query(
-        None,
-        description=(
-            "schema_extraction: the concept scheme new classes go to; required only "
-            "when the selection creates a class"
-        ),
-    ),
-    taxonomy_id: Optional[str] = Query(
-        None, description="Parent taxonomy (required for schema_extraction)"
-    ),
     node_id: Optional[str] = Query(
         None,
         description="Target class node ID (required for schema_node_grounding)",
@@ -1932,31 +1871,23 @@ async def apply_pipeline_run(
         le=1.0,
         description="Minimum candidate confidence",
     ),
-    recognition_threshold: Optional[float] = Query(
-        None,
-        ge=0.0,
-        le=1.0,
-        description=(
-            "Minimum similarity for individual_extraction's recognition stage to "
-            "resolve a mention to an existing individual. Defaults to the "
-            "recognizer's configured value when omitted."
-        ),
-    ),
     body: Optional[ApplyRunRequest] = Body(
         None,
         description=("Optional explicit reviewer selections. Omit for threshold-only apply."),
     ),
 ) -> ApplyRunResponse:
     """
-    Apply a completed pipeline run's output to the ontology.
+    Apply a completed grounding or refinement run's output to the ontology.
 
-    Materializes pipeline candidates into DRAFT ontology entities:
-    - schema_extraction: creates Class, PropertyDefinition, and Relationship entities
-    - individual_extraction: creates Individual and Relationship entities
+    Materializes the run's candidates into the ontology:
     - schema_node_grounding: adds ExternalReference entries to an existing Class
     - schema_node_definition_refinement: updates the description of an existing Class
       or PropertyDefinition
     - schema_node_connection_refinement: adds or removes Relationship entities
+
+    Extraction runs (schema_extraction, individual_extraction) are not applied here: they
+    make a proposal, and a person's decisions on its operations are recorded as gold
+    (``/api/proposals/{id}/apply``). A run of either type answers 422.
 
     All created entities are stamped with Status.DRAFT and source_run_id set to the run ID
     for full traceability. The operation is idempotent — applying the same run twice
@@ -1964,16 +1895,10 @@ async def apply_pipeline_run(
 
     Args:
         run_id: ID of the completed pipeline run to apply
-        concept_scheme_id: Required for schema_extraction — target concept scheme
-        taxonomy_id: Required for schema_extraction — parent taxonomy
         node_id: Required for schema_node_grounding — class to apply groundings to
         confidence_threshold: Minimum confidence score (0.0–1.0) for candidates to include
-        recognition_threshold: Minimum similarity (0.0–1.0) for individual_extraction's
-            recognition stage; defaults to the recognizer's configured value
-        body: Optional explicit selections. ``accepted_candidate_ids`` (extraction,
-            grounding and refinement runs) is the full selection when present and overrides
-            confidence_threshold; ``recognition_decisions`` (individual_extraction only)
-            sets merge/separate per mention. Unknown ids, mentions, or merge targets → 422.
+        body: Optional explicit selections. ``accepted_candidate_ids`` is the full selection
+            when present and overrides confidence_threshold. Unknown ids → 422.
 
     Returns:
         ApplyRunResponse with counts of created and skipped entities
@@ -1997,86 +1922,21 @@ async def apply_pipeline_run(
 
     ptype = run.pipeline_type
 
+    if ptype in _PROPOSAL_RUN_TYPES:
+        raise HTTPException(
+            status_code=http_status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=(
+                f"A {ptype.value} run is not applied from the run: it makes a proposal, "
+                "which is reviewed and applied as a proposal"
+            ),
+        )
     accepted_candidate_ids = body.accepted_candidate_ids if body else None
-    recognition_decisions = (
-        [
-            RecognitionDecision(
-                mention_label=d.mention_label,
-                decision=d.decision,
-                individual_id=d.individual_id,
-            )
-            for d in body.recognition_decisions
-        ]
-        if body and body.recognition_decisions is not None
-        else None
-    )
-    if accepted_candidate_ids is not None and ptype not in (
-        PipelineType.SCHEMA_EXTRACTION,
-        PipelineType.INDIVIDUAL_EXTRACTION,
-        PipelineType.SCHEMA_NODE_GROUNDING,
-        PipelineType.SCHEMA_NODE_DEFINITION_REFINEMENT,
-        PipelineType.SCHEMA_NODE_CONNECTION_REFINEMENT,
-    ):
-        raise HTTPException(
-            status_code=http_status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=f"accepted_candidate_ids is not supported for {ptype.value} apply",
-        )
-    if recognition_decisions is not None and ptype != PipelineType.INDIVIDUAL_EXTRACTION:
-        raise HTTPException(
-            status_code=http_status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail="recognition_decisions are only supported for individual_extraction apply",
-        )
 
     # Tag change events with this run's id (a batch_runs row), not its batch's id.
     set_batch_run_context(run.id)
     try:
         try:
-            if ptype == PipelineType.SCHEMA_EXTRACTION:
-                if not taxonomy_id:
-                    raise HTTPException(
-                        status_code=http_status.HTTP_400_BAD_REQUEST,
-                        detail="taxonomy_id is required for schema_extraction apply",
-                    )
-                svc = request.app.state.schema_extraction_apply_svc
-                apply_result = svc.apply(
-                    run=run,
-                    concept_scheme_id=concept_scheme_id,
-                    taxonomy_id=taxonomy_id,
-                    confidence_threshold=confidence_threshold,
-                    accepted_candidate_ids=accepted_candidate_ids,
-                )
-
-            elif ptype == PipelineType.INDIVIDUAL_EXTRACTION:
-                svc = request.app.state.individual_extraction_apply_svc
-                apply_result = svc.apply(
-                    run=run,
-                    confidence_threshold=confidence_threshold,
-                    recognition_threshold=recognition_threshold,
-                    accepted_candidate_ids=accepted_candidate_ids,
-                    recognition_decisions=recognition_decisions,
-                    recognition_model=_recognition_model(request, run),
-                )
-                # Recognition sync (#1142): apply writes individuals directly via
-                # the repo (bypassing OntologyService), so index the newly created
-                # ones here. Best-effort — a failure must not fail the apply, and
-                # the startup backfill catches any that slip through. Targeted to
-                # created ids, so cost scales with the apply, not the whole graph.
-                _index = getattr(request.app.state, "individual_vector_index", None)
-                _repo = getattr(request.app.state, "ontology_repo", None)
-                if _index is not None and _repo is not None:
-                    for _iid in apply_result.created_individual_ids:
-                        try:
-                            _ind = _repo.get_individual(_iid)
-                            if _ind is not None:
-                                _index.index_individual(_ind.id, _ind.title, _ind.description)
-                        except Exception:  # noqa: BLE001 - index sync must not fail the apply
-                            _logger.error(
-                                "Individual index sync failed for %s post-apply",
-                                _iid,
-                                exc_info=True,
-                            )
-
-            elif ptype == PipelineType.SCHEMA_NODE_GROUNDING:
+            if ptype == PipelineType.SCHEMA_NODE_GROUNDING:
                 if not node_id:
                     raise HTTPException(
                         status_code=http_status.HTTP_400_BAD_REQUEST,
@@ -2107,7 +1967,6 @@ async def apply_pipeline_run(
                 )
 
             else:
-                # NO_OP and any future types return empty result
                 apply_result = ApplyResult()
 
         except ApplySelectionError as exc:
@@ -2148,143 +2007,17 @@ async def apply_pipeline_run(
         relationships_removed=apply_result.relationships_removed,
         relationships_modified=apply_result.relationships_modified,
         relationships_skipped=apply_result.relationships_skipped,
-        individuals_created=apply_result.individuals_created,
-        individuals_skipped=apply_result.individuals_skipped,
-        individuals_recognized=apply_result.individuals_recognized,
         external_references_created=apply_result.external_references_created,
         external_references_skipped=apply_result.external_references_skipped,
         created_class_ids=apply_result.created_class_ids,
-        created_individual_ids=apply_result.created_individual_ids,
         created_relationship_ids=apply_result.created_relationship_ids,
         created_property_definition_ids=apply_result.created_property_definition_ids,
         created_attribute_definition_ids=apply_result.created_attribute_definition_ids,
         created_external_reference_ids=apply_result.created_external_reference_ids,
-        recognized_individual_ids=apply_result.recognized_individual_ids,
         applied_candidate_ids=apply_result.applied_candidate_ids,
         skipped_candidate_ids=apply_result.skipped_candidate_ids,
         skip_reasons=apply_result.skip_reasons,
         existing_candidate_ids=apply_result.existing_candidate_ids,
-        merged_mentions=[
-            MergedMentionSchema(
-                mention_label=m.mention_label,
-                individual_id=m.individual_id,
-                source=m.source,
-            )
-            for m in apply_result.merged_mentions
-        ],
-    )
-
-
-@router.post(
-    "/runs/{run_id}/recognition-preview",
-    response_model=RecognitionPreviewResponse,
-    status_code=http_status.HTTP_200_OK,
-)
-async def preview_recognition(
-    run_id: str,
-    request: Request,
-    request_body: RecognitionPreviewRequest = Body(default=RecognitionPreviewRequest()),
-) -> RecognitionPreviewResponse:
-    """
-    Preview which extracted candidates would match existing ontology entities.
-
-    Computes at request time against current ontology state, with zero writes.
-    For an individual_extraction run, reports (in ``hits``) which extracted
-    individual mentions would resolve to existing ontology individuals if the run
-    were applied, and which would be created as new. For a schema_extraction run,
-    reports (in ``schema_hits``) which class, property and connection candidates
-    already exist in ``concept_scheme_id`` — exact matches are reused by apply;
-    vector matches (classes only) are advisory "similar to" hints.
-
-    This endpoint:
-    - Returns 404 if the run does not exist
-    - Returns 400 for a schema_extraction run without a valid concept_scheme_id
-    - Returns 200 with empty results for unsupported pipeline types
-    - Produces zero writes to ontology data, pipeline run data, or change events
-
-    Args:
-        run_id: ID of the completed pipeline run to preview
-        request_body: Preview parameters including confidence thresholds
-
-    Returns:
-        RecognitionPreviewResponse with recognition results per mention
-
-    Raises:
-        HTTPException: 404 if run not found, 422 if run is not completed
-    """
-    repo = request.app.state.pipeline_run_repo
-    run = repo.get(run_id)
-    if run is None:
-        raise HTTPException(
-            status_code=http_status.HTTP_404_NOT_FOUND,
-            detail=f"Pipeline run {run_id} not found",
-        )
-
-    if run.status != PipelineRunStatus.COMPLETED:
-        raise HTTPException(
-            status_code=http_status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=f"Pipeline run {run_id} is not completed (status: {run.status.value})",
-        )
-
-    ptype = run.pipeline_type
-
-    triples = (run.output_summary or {}).get("triples", [])
-
-    hits = []
-    schema_hits = []
-    skipped_count = 0
-    matched_count = 0
-    unmatched_count = 0
-
-    if ptype == PipelineType.INDIVIDUAL_EXTRACTION:
-        svc = request.app.state.extraction_service
-        try:
-            result = svc.preview_recognition(
-                triples=triples,
-                confidence_threshold=request_body.confidence_threshold,
-                recognition_threshold=request_body.recognition_threshold,
-                dataset_id=(run.input_summary or {}).get("dataset_id"),
-                recognition_model=_recognition_model(request, run),
-            )
-            hits = result.hits
-            skipped_count = result.skipped_count
-            matched_count = sum(1 for hit in hits if hit.will_match_existing)
-            unmatched_count = sum(1 for hit in hits if not hit.will_match_existing)
-        except Exception as exc:
-            status_code, message = _handle_domain_error(exc)
-            raise HTTPException(status_code=status_code, detail=message) from exc
-    elif ptype == PipelineType.SCHEMA_EXTRACTION:
-        svc = request.app.state.schema_recognition_preview_svc
-        try:
-            schema_hits = svc.preview(
-                run.output_summary, taxonomy_id=request_body.taxonomy_id or ""
-            )
-        except Exception as exc:
-            status_code, message = _handle_domain_error(exc)
-            raise HTTPException(status_code=status_code, detail=message) from exc
-        matched_count = sum(1 for hit in schema_hits if hit.will_match_existing)
-        unmatched_count = len(schema_hits) - matched_count
-
-    hit_schemas = [
-        RecognitionPreviewHitSchema(
-            mention_label=hit.mention_label,
-            resolved_individual_id=hit.resolved_individual_id,
-            resolved_individual_title=hit.resolved_individual_title,
-            match_method=hit.match_method,
-            match_score=hit.match_score,
-            will_match_existing=hit.will_match_existing,
-            candidate_class_ids=hit.candidate_class_ids,
-        )
-        for hit in hits
-    ]
-
-    return RecognitionPreviewResponse(
-        hits=hit_schemas,
-        schema_hits=[SchemaRecognitionHitSchema.model_validate(h) for h in schema_hits],
-        total_mentions=len(hits) + len(schema_hits),
-        matched_count=matched_count,
-        unmatched_count=unmatched_count,
-        skipped_count=skipped_count,
     )
 
 

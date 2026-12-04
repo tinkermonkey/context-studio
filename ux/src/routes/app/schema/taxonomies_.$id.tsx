@@ -13,6 +13,7 @@ import { useTaxonomy, useUpdateTaxonomy } from "@/api/hooks/ontology/useTaxonomi
 import { useSchemes } from "@/api/hooks/ontology/useSchemes";
 import { useSchemeCounts } from "@/api/hooks/ontology/useContentCounts";
 import { useExportBundle } from "@/api/hooks/interchange";
+import { useExportGold } from "@/api/hooks/proposals";
 import { SMALL_SET_LIMIT } from "@/api/config";
 import { useMappings } from "@/api/hooks/mappings";
 import { TaxonomyPanelEditor } from "@/components/advocates/TaxonomyPanelEditor";
@@ -149,6 +150,7 @@ export function TaxonomyPage({ id }: { id: string }) {
   const { data: counts } = useSchemeCounts(id, selectedDatasetId);
   const updateTaxonomy = useUpdateTaxonomy();
   const exportBundle = useExportBundle();
+  const exportGold = useExportGold();
   const [driftOpen, setDriftOpen] = useState(false);
 
   const schemes = useMemo(() => schemesResponse?.items ?? [], [schemesResponse]);
@@ -218,6 +220,16 @@ export function TaxonomyPage({ id }: { id: string }) {
               data-testid="taxonomy-export-bundle"
             >
               <Icon name="download" size={13} /> {taxonomiesCopy.exportBundle.buttonLabel}
+            </Button>
+            <Button
+              variant="ghost"
+              onClick={() => exportGold.mutate(id)}
+              disabled={exportGold.isPending}
+              aria-busy={exportGold.isPending}
+              title={taxonomiesCopy.exportGold.hint(id)}
+              data-testid="taxonomy-export-gold"
+            >
+              <Icon name="download" size={13} /> {taxonomiesCopy.exportGold.buttonLabel}
             </Button>
             {taxonomy.identifier === DR_TAXONOMY_IDENTIFIER && (
               <Button
