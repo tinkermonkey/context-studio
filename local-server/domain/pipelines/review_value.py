@@ -204,14 +204,20 @@ def _extraction_origin(
     return origin if origin is not None and origin.pipeline_type == INDIVIDUAL_EXTRACTION else None
 
 
-def _origin_key(origin: ProposalOrigin) -> tuple[str, str, int]:
+def _origin_key(origin: ProposalOrigin) -> tuple[str, str, int, str]:
     """
-    A row's key: the implementation and its configuration version. Not the
-    digest: a configuration's version changes with its content, and a gold
+    A row's key: the implementation, its configuration version and the model
+    (a run may name its own model without a new configuration version). Not
+    the digest: a configuration's version changes with its content, and a gold
     check's digest is its document's, so keying on it would give each
     benchmark document (holdout ones too) a row of its own.
     """
-    return (origin.implementation_id, origin.configuration_ref, origin.configuration_version)
+    return (
+        origin.implementation_id,
+        origin.configuration_ref,
+        origin.configuration_version,
+        origin.model or "",
+    )
 
 
 def review_value(
@@ -229,8 +235,8 @@ def review_value(
         proposals: Proposal id -> its run and cost, for the reviewed proposals
         decided_from: The start of the period the decisions were listed from
     """
-    by_key: dict[tuple[str, str, int], list[ProposalDecision]] = {}
-    origins: dict[tuple[str, str, int], ProposalOrigin] = {}
+    by_key: dict[tuple[str, str, int, str], list[ProposalDecision]] = {}
+    origins: dict[tuple[str, str, int, str], ProposalOrigin] = {}
     counted: list[ProposalDecision] = []
     for decision in by_operation(list(decisions)).values():
         origin = _extraction_origin(decision, proposals)

@@ -63,10 +63,10 @@ export function reasonBars(figures: ReviewValueFigures): ReasonBar[] {
   }));
 }
 
-/** A row's stable key: its origin's implementation, configuration and version (the server's grouping). */
+/** A row's stable key: its origin's implementation, configuration, version and model (the server's grouping). */
 export function rowKey(row: ReviewValueRow): string {
   const o = row.origin;
-  return `${o.implementation_id}:${o.configuration_ref}:${o.configuration_version}`;
+  return `${o.implementation_id}:${o.configuration_ref}:${o.configuration_version}:${o.model ?? ""}`;
 }
 
 /** The version line under a row's pipeline: its configuration, version and model. */

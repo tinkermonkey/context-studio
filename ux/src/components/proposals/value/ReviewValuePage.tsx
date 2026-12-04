@@ -209,7 +209,7 @@ export function ReviewValuePage() {
               <ul className="value-notes">
                 <li>
                   A person&apos;s decisions on the individuals an extraction proposed, each by the
-                  pipeline and configuration version that proposed it (a version names its model).
+                  pipeline, configuration version and model that proposed it.
                 </li>
                 <li>
                   Minutes per kept element count only reviews that recorded time, and every

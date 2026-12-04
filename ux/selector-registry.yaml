@@ -4692,4 +4692,4 @@ selectors:
     description: "One rejection reason bar (pattern matches value-reason-{reasonCode}, 'none' for no code)"
   - selector: "value-row-*"
     component: "src/components/proposals/value/ReviewValuePage.tsx"
-    description: "Pipeline name cell of one row (pattern matches value-row-{implementationId}:{configurationRef}:{configurationVersion})"
+    description: "Pipeline name cell of one row (pattern matches value-row-{implementationId}:{configurationRef}:{configurationVersion}:{model})"

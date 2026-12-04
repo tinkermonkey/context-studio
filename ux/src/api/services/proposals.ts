@@ -105,12 +105,12 @@ class ProposalsService extends BaseService {
     }
   }
 
-  /** Pair two individual extractions of one source (422 not_comparable otherwise). */
   /** The review value of each extraction pipeline and version, over the last `days` days or all time. */
   async getReviewValue(days: number | null): Promise<ReviewValue> {
     return this.get<ReviewValue>("/api/review-value", days === null ? undefined : { days });
   }
 
+  /** Pair two individual extractions of one source (422 not_comparable otherwise). */
   async compareProposals(
     a: string,
     b: string,

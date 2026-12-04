@@ -188,6 +188,19 @@ class TestReviewValue:
         (row,) = report.by_origin
         assert row.value.reviews == 2
 
+    def test_a_run_that_named_another_model_is_its_own_row(self):
+        haiku = ProposalOrigin(
+            SINGLE.pipeline_type,
+            SINGLE.implementation_id,
+            SINGLE.configuration_ref,
+            SINGLE.configuration_version,
+            SINGLE.digest,
+            "claude-haiku-5-5",
+        )
+        report = review_value([_decision("p1"), _decision("p2", origin=haiku)], {})
+
+        assert {r.origin.model for r in report.by_origin} == {SINGLE.model, "claude-haiku-5-5"}
+
     def test_a_new_configuration_version_is_its_own_row(self):
         newer = ProposalOrigin(
             SINGLE.pipeline_type, SINGLE.implementation_id, SINGLE.configuration_ref, 3, "d9"
