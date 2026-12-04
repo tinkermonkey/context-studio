@@ -18,7 +18,7 @@ simple, explainable heuristics, so the chunker can leave them out:
   workspace's language is English: no setting names another.
 - **English only.** The patterns are English, so the skip first checks that
   the whole source is English: English stopwords make up at least
-  ``MIN_ENGLISH_SHARE`` of its words (English prose: 0.19-0.33; French,
+  ``MIN_ENGLISH_SHARE`` of its words (English documents: 0.19-0.30; French,
   Spanish, German, Italian and Portuguese: under 0.03). A source with fewer
   than ``MIN_ENGLISH_LETTERS`` letters is too short to judge and counts as
   English. A source that isn't English has no section skipped, and its runs
