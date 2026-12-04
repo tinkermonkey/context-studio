@@ -163,8 +163,21 @@ const mapping: Mapping = {
   ],
 };
 
-function serve() {
+/** The open proposals on another taxonomy a rule fix can join (#1866). */
+function serveOpenThere(titles: string[]) {
+  const items = titles.map((title, i) =>
+    createChangeProposal({ id: `open-${i}`, title, status: "open", operations: [] }),
+  );
+  server.use(
+    http.get("*/api/proposals", () =>
+      HttpResponse.json({ items, total: items.length, limit: 50, offset: 0 }),
+    ),
+  );
+}
+
+function serve(openThere: string[] = []) {
   const sent: { amend: unknown[] } = { amend: [] };
+  serveOpenThere(openThere);
   server.use(
     http.get("*/api/mappings/:id/choices", () => HttpResponse.json(choices)),
     http.get("*/api/mappings/:id", () => HttpResponse.json(mapping)),
@@ -394,7 +407,7 @@ describe("BlockedChangeFixes", () => {
     const group = screen.getByRole("group", { name: "Start a proposal on C4" });
     expect(group).toHaveAttribute("data-testid", "review-blocked-fix-0-start");
     expect(group).toHaveClass("review-blocked-fix__elsewhere");
-    await user.click(within(group).getByTestId("review-blocked-fix-0-start-remove"));
+    await user.click(await within(group).findByText("Remove rule", { selector: "button:enabled" }));
     await waitFor(() => expect(sent).toHaveLength(1));
     expect(sent[0]).toEqual({
       taxonomy_id: "tax-c4",
@@ -403,6 +416,8 @@ describe("BlockedChangeFixes", () => {
       ],
       blocked_proposal_id: "prop-1",
       blocked_change: null,
+      into_proposal_id: null,
+      new_proposal: true,
     });
     const started = await screen.findByTestId("review-blocked-fixes-started");
     expect(started).toHaveTextContent("Started proposal Fix mapping rules");
@@ -410,6 +425,48 @@ describe("BlockedChangeFixes", () => {
       "href",
       "/app/proposals/prop-c4",
     );
+  });
+
+  it("asks which open proposal the fix joins when there are several (#1866)", async () => {
+    serve(["C4 cleanup", "C4 naming"]);
+    const sent: Array<Record<string, unknown>> = [];
+    server.use(
+      http.post("*/api/proposals/rule-fixes", async ({ request }) => {
+        sent.push((await request.json()) as Record<string, unknown>);
+        return HttpResponse.json({
+          created: false,
+          proposal: createChangeProposal({ id: "open-1", title: "C4 naming" }),
+        });
+      }),
+    );
+    const user = userEvent.setup();
+    renderFixes([
+      use({
+        owner_taxonomy_id: "tax-c4",
+        owner_taxonomy_title: "C4",
+        suggested_fixes: [fix("delete_rule", { in_this_proposal: false }, { seq: undefined })],
+      }),
+    ]);
+    const choose = await screen.findByTestId("review-blocked-fix-0-start-choose");
+    expect(choose).toHaveTextContent("C4 has 2 open proposals. Choose the one the fix joins");
+    const remove = screen.getByTestId("review-blocked-fix-0-start-remove");
+    // Nothing is picked for the user: no fix until a proposal is chosen
+    expect(remove).toBeDisabled();
+    expect(
+      within(choose)
+        .getAllByRole("radio")
+        .map((r) => r.closest("label")?.textContent),
+    ).toEqual(["C4 cleanup", "C4 naming", "A new proposal"]);
+    await user.click(screen.getByRole("radio", { name: "C4 naming" }));
+    expect(remove).toBeEnabled();
+    await user.click(remove);
+    await waitFor(() => expect(sent).toHaveLength(1));
+    expect(sent[0]).toMatchObject({ into_proposal_id: "open-1", new_proposal: false });
+
+    await user.click(screen.getByTestId("review-blocked-fix-0-start-choose-new"));
+    await user.click(remove);
+    await waitFor(() => expect(sent).toHaveLength(2));
+    expect(sent[1]).toMatchObject({ into_proposal_id: null, new_proposal: true });
   });
 
   it("names the proposal on the owning taxonomy that must land first, with its state", () => {
@@ -532,7 +589,7 @@ describe("BlockedChangeFixes holding fixes for a delete not yet proposed (#1870)
   });
 
   it("names the delete not yet proposed when it starts a proposal on another taxonomy", async () => {
-    serve();
+    serve(["C4 cleanup"]);
     const sent: Array<Record<string, unknown>> = [];
     server.use(
       http.post("*/api/proposals/rule-fixes", async ({ request }) => {
@@ -566,8 +623,14 @@ describe("BlockedChangeFixes holding fixes for a delete not yet proposed (#1870)
         blockedChange="the delete of class Persona, not yet proposed"
       />,
     );
+    // The one open proposal there is named, and the fix joins it
+    expect(await screen.findByTestId("review-blocked-fix-0-start-into")).toHaveTextContent(
+      "Add one of these fixes to C4 cleanup, the open proposal on C4:",
+    );
     await user.click(screen.getByTestId("review-blocked-fix-0-start-remove"));
     await waitFor(() => expect(sent).toHaveLength(1));
+    expect(sent[0].into_proposal_id).toBe("open-0");
+    expect(sent[0].new_proposal).toBe(false);
     expect(sent[0].blocked_proposal_id).toBeNull();
     expect(sent[0].blocked_change).toBe("the delete of class Persona, not yet proposed");
     expect(await screen.findByTestId("review-blocked-fixes-started")).toHaveTextContent(

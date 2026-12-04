@@ -1,7 +1,11 @@
 import { useId, useMemo, useState } from "react";
 import { Button, FormCallout } from "@tinkermonkey/heimdall-ui";
 import { useMapping, useMappingChoices } from "@/api/hooks/mappings";
-import { useAmendChangeProposal, useProposeRuleFixes } from "@/api/hooks/proposals";
+import {
+  useAmendChangeProposal,
+  useChangeProposals,
+  useProposeRuleFixes,
+} from "@/api/hooks/proposals";
 import type { MappingUse, SuggestedFix } from "@/api/services/mappings";
 import type {
   ProposedOperation,
@@ -70,9 +74,15 @@ interface UseFixesProps {
   onEdit: (use: MappingUse, seq: number) => void;
   /** Take back a held fix, by its seq (drafting only). */
   onUndo?: (seq: number) => void;
-  /** Propose a fix for a rule of another taxonomy on that taxonomy (#1866). */
-  onStartElsewhere: (fix: SuggestedFix) => void;
+  /** Propose a fix for a rule of another taxonomy on that taxonomy (#1866), where the user chose. */
+  onStartElsewhere: (fix: SuggestedFix, into: RuleFixInto) => void;
 }
+
+/** Where a fix for another taxonomy's rule goes: an open proposal there, or a new one. */
+export type RuleFixInto = { into_proposal_id: string } | { new_proposal: true };
+
+/** The value of the "a new proposal" choice. */
+const NEW_PROPOSAL = "new";
 
 /** One rule (or the settings) a blocked change names, and what fixes it. */
 function UseFixes({
@@ -124,8 +134,30 @@ function UseFixes({
   const removal = offered.find((f) => f.kind === "delete_rule");
   const ownerTitle = use.owner_taxonomy_title ?? "another taxonomy";
 
+  // Another taxonomy's rule: its open proposals, so the user picks the one the fix joins
+  // when there are several (#1866); with one it joins that, with none a new one starts
+  const startable = open && !own && !use.fixed_elsewhere && offered.length > 0;
+  const ownerOpen = useChangeProposals(
+    { taxonomy_id: use.owner_taxonomy_id, status: "open", fields: "summary", limit: 50 },
+    { enabled: startable },
+  );
+  const openThere = ownerOpen.data?.items ?? [];
+  const [into, setInto] = useState("");
+  const startInto = (fix: SuggestedFix) => {
+    if (openThere.length === 1) onStartElsewhere(fix, { into_proposal_id: openThere[0].id });
+    else if (openThere.length === 0 || into === NEW_PROPOSAL)
+      onStartElsewhere(fix, { new_proposal: true });
+    else onStartElsewhere(fix, { into_proposal_id: into });
+  };
+  const choosing = openThere.length > 1;
+
   /** The fixes as actions: each retarget with where it comes from and its effect, then the rest. */
-  const fixActions = (onPick: (fix: SuggestedFix) => void, prefix: string, edit?: () => void) => (
+  const fixActions = (
+    onPick: (fix: SuggestedFix) => void,
+    prefix: string,
+    edit?: () => void,
+    locked = false,
+  ) => (
     <>
       {retargets.length > 0 && (
         <ul className="review-blocked-fix__options" aria-label="Point the rule at">
@@ -134,7 +166,7 @@ function UseFixes({
               <Button
                 variant="secondary"
                 size="sm"
-                disabled={busy}
+                disabled={busy || locked}
                 onClick={() => onPick(fix)}
                 aria-describedby={`${ruleId} ${ruleId}-why-${i}`}
                 data-testid={`${prefix}-retarget-${i}`}
@@ -159,7 +191,7 @@ function UseFixes({
           <Button
             variant="secondary"
             size="sm"
-            disabled={busy}
+            disabled={busy || locked}
             onClick={() => onPick(removal)}
             aria-describedby={ruleId}
             data-testid={`${prefix}-remove`}
@@ -172,7 +204,7 @@ function UseFixes({
             key={i}
             variant="secondary"
             size="sm"
-            disabled={busy}
+            disabled={busy || locked}
             title={fix.summary}
             onClick={() => onPick(fix)}
             aria-describedby={ruleId}
@@ -185,7 +217,7 @@ function UseFixes({
           <Button
             variant="ghost"
             size="sm"
-            disabled={busy}
+            disabled={busy || locked}
             onClick={edit}
             aria-describedby={ruleId}
             data-testid={`${prefix}-edit`}
@@ -262,19 +294,64 @@ function UseFixes({
             be applied.
           </span>
         ) : (
-          open &&
-          offered.length > 0 && (
+          startable && (
             <div
               className="review-blocked-fix__elsewhere"
               role="group"
               aria-label={`Start a proposal on ${ownerTitle}`}
               data-testid={`${testId}-start`}
             >
-              <span className="review-muted">
-                Start a proposal on {ownerTitle} with one of these fixes (added to its open proposal
-                if it has one):
-              </span>
-              {fixActions(onStartElsewhere, `${testId}-start`)}
+              {ownerOpen.isPending ? (
+                <span className="review-muted">Finding the open proposals on {ownerTitle}…</span>
+              ) : openThere.length === 1 ? (
+                <span className="review-muted" data-testid={`${testId}-start-into`}>
+                  Add one of these fixes to{" "}
+                  <ProposalLink
+                    proposalId={openThere[0].id}
+                    data-testid={`${testId}-start-into-proposal`}
+                  >
+                    {openThere[0].title}
+                  </ProposalLink>
+                  , the open proposal on {ownerTitle}:
+                </span>
+              ) : choosing ? (
+                <fieldset
+                  className="review-blocked-fix__choose"
+                  data-testid={`${testId}-start-choose`}
+                >
+                  <legend className="review-muted">
+                    {ownerTitle} has {openThere.length} open proposals. Choose the one the fix
+                    joins, then a fix:
+                  </legend>
+                  {[...openThere.map((p) => ({ id: p.id, title: p.title })), null].map((p) => {
+                    const value = p ? p.id : NEW_PROPOSAL;
+                    return (
+                      <label key={value} className="review-blocked-fix__choice">
+                        <input
+                          type="radio"
+                          name={`${ruleId}-into`}
+                          value={value}
+                          checked={into === value}
+                          disabled={busy}
+                          onChange={() => setInto(value)}
+                          data-testid={`${testId}-start-choose-${p ? p.id : NEW_PROPOSAL}`}
+                        />
+                        {p ? p.title : "A new proposal"}
+                      </label>
+                    );
+                  })}
+                </fieldset>
+              ) : (
+                <span className="review-muted">
+                  Start a proposal on {ownerTitle} with one of these fixes:
+                </span>
+              )}
+              {fixActions(
+                startInto,
+                `${testId}-start`,
+                undefined,
+                ownerOpen.isPending || (choosing && !into),
+              )}
             </div>
           )
         )}
@@ -358,8 +435,9 @@ export interface BlockedChangeFixesProps {
  * instead (#1870). None is picked for the reviewer. A rule of another taxonomy
  * names that taxonomy and links to it and to the rule (#1869), and offers its
  * fixes as Start a proposal on <taxonomy> (#1866): the chosen fix goes to that
- * taxonomy's open proposal, else a new one naming this proposal (or the change
- * not yet proposed). Once a proposal there fixes it, the rule names that
+ * taxonomy's one open proposal; with several the user picks one (or a new
+ * proposal) first; with none it starts a new one naming this proposal (or the
+ * change not yet proposed). Once a proposal there fixes it, the rule names that
  * proposal and its state: it must land first.
  */
 export function BlockedChangeFixes({
@@ -389,9 +467,11 @@ export function BlockedChangeFixes({
     amend.mutate({ id: proposalId, operations: [fixOperation] });
   };
 
-  const start = (fix: SuggestedFix) => {
+  const start = (fix: SuggestedFix, into: RuleFixInto) => {
     startElsewhere.reset();
     startElsewhere.mutate({
+      into_proposal_id: "into_proposal_id" in into ? into.into_proposal_id : null,
+      new_proposal: "new_proposal" in into,
       taxonomy_id: fix.taxonomy_id,
       operations: [fix.operation as unknown as RuleFixOperationRequest],
       blocked_proposal_id: proposalId ?? null,

@@ -3938,9 +3938,10 @@ export interface paths {
     /**
      * Propose Rule Fixes
      * @description Propose fixes to the mapping rules of a taxonomy that block a change on another
-     *     (#1866): a mapping use's suggested_fixes[].operation, sent as it is. They are added
-     *     to the taxonomy's newest open proposal, else proposed as a new proposal whose
-     *     rationale names the blocked proposal (or blocked_change). Nothing stores the link:
+     *     (#1866): a mapping use's suggested_fixes[].operation, sent as it is. They join the
+     *     open proposal into_proposal_id names, or the taxonomy's one open proposal; with none
+     *     open (or new_proposal) they are proposed as a new proposal whose rationale names the
+     *     blocked proposal (or blocked_change). With several open the request must say which. Nothing stores the link:
      *     reading the blocked proposal then shows this one as fixed_elsewhere on each rule it
      *     fixes, the proposal that must land first.
      */
@@ -11990,6 +11991,17 @@ export interface components {
        * @description For a change not proposed yet: what it is (e.g. 'the delete of class Person on taxonomy People'), named in the new proposal's rationale
        */
       blocked_change?: string | null;
+      /**
+       * Into Proposal Id
+       * @description The open proposal on the taxonomy the fixes join. Needed (or new_proposal) when several are open; with one open they join it, with none a new proposal is made
+       */
+      into_proposal_id?: string | null;
+      /**
+       * New Proposal
+       * @description Start a new proposal even though some are open
+       * @default false
+       */
+      new_proposal: boolean;
     };
     /**
      * RuleFixesResponse
@@ -18269,7 +18281,7 @@ export interface operations {
           "application/json": components["schemas"]["RuleFixesResponse"];
         };
       };
-      /** @description No proposal with the blocked_proposal_id */
+      /** @description No proposal with the blocked_proposal_id or into_proposal_id */
       404: {
         headers: {
           [name: string]: unknown;
@@ -18283,7 +18295,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description An operation is not an update or delete of a mapping or mapping rule, the blocked proposal is on the same taxonomy, or a fix is invalid; nothing changed */
+      /** @description An operation is not an update or delete of a mapping or mapping rule, the blocked proposal is on the same taxonomy, into_proposal_id is not open there, several proposals are open and the request doesn't say which (rule_fix_choose_proposal), or a fix is invalid; nothing changed */
       422: {
         headers: {
           [name: string]: unknown;

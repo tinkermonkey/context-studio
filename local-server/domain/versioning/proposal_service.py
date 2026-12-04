@@ -195,6 +195,8 @@ DOMAIN_RANGE_MISMATCH = "domain_range_mismatch"
 MAPPING_IN_USE = "mapping_in_use"
 # A rule fix proposed on the owning taxonomy that isn't one (#1866)
 RULE_FIX_INVALID = "rule_fix_invalid"
+# Several proposals are open on the owning taxonomy: the caller says which one a rule fix joins
+RULE_FIX_CHOOSE_PROPOSAL = "rule_fix_choose_proposal"
 
 REVERTED_REASON = "proposal reverted"
 # Why an operation is withdrawn (#1624): its proposer removed it, or withdrew the proposal
@@ -5365,12 +5367,18 @@ class ProposalService:
         operations: Sequence[OperationDraft],
         blocked_proposal_id: str | None = None,
         blocked_change: str | None = None,
+        into_proposal_id: str | None = None,
+        new_proposal: bool = False,
     ) -> tuple[ChangeProposal, bool]:
         """
         Propose fixes to mapping rules on the taxonomy that owns them, for a
-        change on another taxonomy they block (#1866): added to the taxonomy's
-        newest open proposal (at the next free seqs), else a new proposal whose
-        rationale names the blocked proposal (or, for a change not yet proposed,
+        change on another taxonomy they block (#1866). Where they go: the open
+        proposal into_proposal_id names (on that taxonomy), or a new proposal
+        when new_proposal is set; otherwise the taxonomy's one open proposal, or
+        a new proposal when it has none. With several open and neither given,
+        the caller is asked to choose (rule_fix_choose_proposal). Fixes added
+        to an open proposal take its next free seqs. A new proposal's rationale
+        names the blocked proposal (or, for a change not yet proposed,
         blocked_change). Nothing links the two: a blocked change reads the
         proposal that fixes its rule from the open proposals on the owning
         taxonomy (see `mapping_uses`). The seqs the drafts carry are ignored.
@@ -5380,8 +5388,12 @@ class ProposalService:
 
         Raises:
             ProposalValidationError: When an operation is not an update or
-                delete of a mapping or mapping rule, or fails validation
-            ChangeProposalNotFoundError: If blocked_proposal_id names no proposal
+                delete of a mapping or mapping rule, or fails validation;
+                into_proposal_id names a proposal that is not open on the
+                taxonomy; or several are open and neither into_proposal_id nor
+                new_proposal says which (rule_fix_choose_proposal)
+            ChangeProposalNotFoundError: If blocked_proposal_id or
+                into_proposal_id names no proposal
         """
         if not operations:
             raise ProposalValidationError(
@@ -5406,13 +5418,43 @@ class ProposalService:
                     "The blocked proposal is on this taxonomy: add the fixes to it instead",
                 )
             )
+        target: ChangeProposal | None = None
+        if into_proposal_id is not None and new_proposal:
+            problems.append(
+                OperationError(
+                    None, RULE_FIX_INVALID, "Give into_proposal_id or new_proposal, not both"
+                )
+            )
+        elif into_proposal_id is not None:
+            target = self._get(into_proposal_id)
+            if target.taxonomy_id != taxonomy_id or target.status is not ProposalStatus.OPEN:
+                problems.append(
+                    OperationError(
+                        None,
+                        RULE_FIX_INVALID,
+                        f"Proposal {into_proposal_id} is not open on taxonomy {taxonomy_id}",
+                    )
+                )
         if problems:
             raise ProposalValidationError(problems)
-        open_ones = self._proposals.list_proposals(
-            ProposalFilter(taxonomy_id=taxonomy_id, status=ProposalStatus.OPEN), limit=1
-        )
-        if open_ones:
-            target = open_ones[0]
+        if target is None and not new_proposal:
+            open_ones = self._proposals.list_proposals(
+                ProposalFilter(taxonomy_id=taxonomy_id, status=ProposalStatus.OPEN), limit=2
+            )
+            if len(open_ones) > 1:
+                raise ProposalValidationError(
+                    [
+                        OperationError(
+                            None,
+                            RULE_FIX_CHOOSE_PROPOSAL,
+                            f"Several proposals are open on taxonomy {taxonomy_id}: say which"
+                            " one the fixes join (into_proposal_id), or start a new one"
+                            " (new_proposal)",
+                        )
+                    ]
+                )
+            target = open_ones[0] if open_ones else None
+        if target is not None:
             start = max((o.seq for o in target.operations), default=-1) + 1
             drafts = [replace(o, seq=start + i) for i, o in enumerate(operations)]
             _logger.info(

@@ -441,6 +441,38 @@ class TestFixOnTheOwningTaxonomy:
         )
         assert created and "the delete of class Person on C4" in fix.rationale
 
+    def test_with_several_open_the_caller_picks_which_one_the_fix_joins(self, world):
+        proposal, rules = self.blocked(world)
+        first, created = world.service.propose_rule_fixes(
+            world.dr.id, [delete(0, K.MAPPING_RULE, rules[0].id)], new_proposal=True
+        )
+        second, created_too = world.service.propose_rule_fixes(
+            world.dr.id, [delete(0, K.MAPPING_RULE, rules[1].id)], new_proposal=True
+        )
+        assert created and created_too and first.id != second.id
+
+        with pytest.raises(ProposalValidationError, match="Several proposals are open") as exc:
+            world.service.propose_rule_fixes(world.dr.id, [delete(0, K.MAPPING_RULE, rules[1].id)])
+        assert exc.value.errors[0].code == "rule_fix_choose_proposal"
+
+        joined, created = world.service.propose_rule_fixes(
+            world.dr.id, [delete(0, K.MAPPING_RULE, rules[1].id)], into_proposal_id=first.id
+        )
+        assert not created and joined.id == first.id
+        assert [o.seq for o in joined.operations] == [0, 1]
+
+        with pytest.raises(ProposalValidationError, match="is not open on taxonomy"):
+            world.service.propose_rule_fixes(
+                world.dr.id, [delete(0, K.MAPPING_RULE, rules[1].id)], into_proposal_id=proposal.id
+            )
+        with pytest.raises(ProposalValidationError, match="not both"):
+            world.service.propose_rule_fixes(
+                world.dr.id,
+                [delete(0, K.MAPPING_RULE, rules[1].id)],
+                into_proposal_id=first.id,
+                new_proposal=True,
+            )
+
     def test_only_mapping_and_rule_changes_of_another_taxonomy_are_taken(self, world):
         proposal, rules = self.blocked(world)
         with pytest.raises(ProposalValidationError, match="Only an update or delete"):

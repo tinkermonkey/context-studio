@@ -351,6 +351,15 @@ class RuleFixesRequest(BaseModel):
         description="For a change not proposed yet: what it is (e.g. 'the delete of class "
         "Person on taxonomy People'), named in the new proposal's rationale",
     )
+    into_proposal_id: Optional[str] = Field(
+        default=None,
+        description="The open proposal on the taxonomy the fixes join. Needed (or "
+        "new_proposal) when several are open; with one open they join it, with none a new "
+        "proposal is made",
+    )
+    new_proposal: bool = Field(
+        default=False, description="Start a new proposal even though some are open"
+    )
 
 
 class ChangeProposalWithdrawRequest(BaseModel):

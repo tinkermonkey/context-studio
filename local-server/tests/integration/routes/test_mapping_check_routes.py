@@ -358,6 +358,43 @@ def test_rule_fixes_refuse_what_is_not_a_rule_fix(world, client):
     assert refused.json()["detail"]["errors"][0]["code"] == "rule_fix_invalid"
 
 
+def test_rule_fixes_with_several_open_ask_which_one_they_join(world, client):
+    # #1866: with two open proposals on the owner, a fix names the one it joins
+    world.a_mapping()
+    created = client.post(
+        "/api/proposals",
+        json={
+            "taxonomy_id": world.c4.id,
+            "title": "Drop Person",
+            "operations": [
+                {"seq": 1, "op": "delete", "kind": "class", "target_id": world.person.id}
+            ],
+        },
+    )
+    proposal_id = created.json()["id"]
+    first, second = [fixes[-1] for fixes in _fixes(client, proposal_id)]
+
+    def post(operation, **choice):
+        return client.post(
+            "/api/proposals/rule-fixes",
+            json={"taxonomy_id": world.dr.id, "operations": [operation], **choice},
+        )
+
+    a = post(first["operation"], new_proposal=True).json()["proposal"]
+    b = post(second["operation"], new_proposal=True).json()["proposal"]
+    assert a["id"] != b["id"]
+
+    asked = post(second["operation"])
+    assert asked.status_code == 422
+    assert asked.json()["detail"]["errors"][0]["code"] == "rule_fix_choose_proposal"
+
+    joined = post(second["operation"], into_proposal_id=a["id"])
+    assert joined.status_code == 200, joined.text
+    assert joined.json()["created"] is False and joined.json()["proposal"]["id"] == a["id"]
+
+    assert post(second["operation"], into_proposal_id="no-such-proposal").status_code == 404
+
+
 def test_get_proposal_gives_an_agent_the_same_fixes(world, client):
     world.a_mapping()
     proposal = world.propose(OperationDraft(1, T.DELETE, K.CLASS, target_id=world.persona.id))

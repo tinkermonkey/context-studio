@@ -515,6 +515,11 @@ test.describe("Start the fix on the owning taxonomy", () => {
         const start = failure.getByTestId("review-blocked-fix-0-start");
         await expect(start).toBeVisible();
         await expect(start).toHaveAttribute("aria-label", "Start a proposal on E2E Blocked Source");
+        // The owner's one open proposal is named: the fix joins it
+        await expect(start.getByTestId("review-blocked-fix-0-start-into")).toContainText(
+          "Add one of these fixes to E2E owner open work, the open proposal on E2E Blocked Source:",
+        );
+        await expect(start.getByTestId("review-blocked-fix-0-start-choose")).toHaveCount(0);
         await expect(start.getByTestId("review-blocked-fix-0-start-remove")).toBeEnabled();
         await expect(failure.getByTestId("review-blocked-fix-0-remove")).toHaveCount(0);
         await expect(failure.getByTestId("mapping-apply-failure-retry")).toHaveCount(0);
@@ -617,6 +622,87 @@ test.describe("Start the fix on the owning taxonomy", () => {
       const inspector = page.getByTestId("review-inspector");
       await expect(inspector).toBeVisible();
       await expect(inspector.getByTestId("review-failed")).toHaveCount(0);
+    });
+  });
+  test("With several open proposals on the owner, the reviewer picks the one the fix joins", async ({
+    page,
+  }) => {
+    const seeded = await seedBlockedDelete(page);
+    const { sourceTaxonomy, parentClass, ruleId, deleteOpId } = seeded;
+    const proposalId = seeded.blockedProposalId;
+    const inspector = page.getByTestId("review-inspector");
+
+    // Two open proposals on the owner, neither fixing the rule
+    const open: ChangeProposal[] = [];
+    for (const title of ["E2E owner work A", "E2E owner work B"]) {
+      open.push(
+        await apiRequest<ChangeProposal>(page, "/api/proposals", {
+          method: "POST",
+          body: {
+            taxonomy_id: sourceTaxonomy.id,
+            title,
+            source: "user",
+            operations: [
+              {
+                seq: 0,
+                op: "update",
+                kind: "class",
+                target_id: parentClass.id,
+                fields: { title: `${title} rename` },
+              },
+            ],
+          },
+        }),
+      );
+    }
+    const [first, second] = open;
+
+    await test.step("A: the start group asks which open proposal the fix joins", async () => {
+      await openDelete(page, proposalId, deleteOpId);
+      const start = inspector.getByTestId("review-blocked-fix-0-start");
+      const choose = start.getByTestId("review-blocked-fix-0-start-choose");
+      await expect(choose).toContainText(
+        "E2E Blocked Source has 2 open proposals. Choose the one the fix joins, then a fix:",
+      );
+      await expect(choose.getByRole("radio")).toHaveCount(3);
+      await expect(
+        start.getByTestId(`review-blocked-fix-0-start-choose-${first.id}`),
+      ).not.toBeChecked();
+      await expect(
+        start.getByTestId(`review-blocked-fix-0-start-choose-${second.id}`),
+      ).not.toBeChecked();
+      await expect(start.getByTestId("review-blocked-fix-0-start-choose-new")).not.toBeChecked();
+      // Nothing is picked for the reviewer
+      await expect(start.getByTestId("review-blocked-fix-0-start-remove")).toBeDisabled();
+    });
+
+    await test.step("B: picking the second and Remove rule adds the fix to it", async () => {
+      const start = inspector.getByTestId("review-blocked-fix-0-start");
+      await start.getByRole("radio", { name: "E2E owner work B" }).check();
+      await start.getByTestId("review-blocked-fix-0-start-remove").click();
+
+      const started = inspector.getByTestId("review-blocked-fixes-started");
+      await expect(started).toContainText("Added the fix to proposal");
+      await expect(started.getByTestId("review-blocked-fixes-started-proposal")).toHaveAttribute(
+        "href",
+        `/app/proposals/${second.id}`,
+      );
+
+      const ops = bySeq(await readProposal(page, second.id));
+      expect(ops).toHaveLength(2);
+      expect(ops[1]).toMatchObject({
+        seq: 1,
+        op: "delete",
+        kind: "mapping_rule",
+        target_id: ruleId,
+      });
+      expect((await readProposal(page, first.id)).operations).toHaveLength(1);
+      await expect
+        .poll(async () => (await readUse(page, proposalId))?.fixed_elsewhere?.proposal_id)
+        .toBe(second.id);
+      await expect(inspector.getByTestId("review-blocked-fix-0-waiting-proposal")).toHaveText(
+        "E2E owner work B",
+      );
     });
   });
 });

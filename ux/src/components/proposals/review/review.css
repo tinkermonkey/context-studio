@@ -1845,6 +1845,33 @@
     gap: 6px;
   }
 
+  .review-blocked-fix__choose {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .review-blocked-fix__choose legend {
+    padding: 0;
+    margin-bottom: 2px;
+  }
+
+  .review-blocked-fix__choice {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: rgb(var(--canvas-fg-1));
+    cursor: pointer;
+  }
+
+  .review-blocked-fix__choice input {
+    accent-color: rgb(var(--status-cyan));
+  }
+
   .review-blocked-fix__waiting {
     font-size: 12.5px;
     color: rgb(var(--canvas-fg-1));
