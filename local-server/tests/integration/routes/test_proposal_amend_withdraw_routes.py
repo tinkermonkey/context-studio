@@ -288,6 +288,20 @@ class TestReviewOf1728:
         assert client.get(f"/api/proposals/{by_a_person['id']}").json()["status"] == "open"
         assert client.get("/api/proposals").json()["total"] == 1
 
+    def test_mcp_amend_refuses_a_key_an_operation_does_not_take(self, client, house):
+        """#1962: a key beside fields is refused with its name, never dropped."""
+        proposal = _propose(client, house, _describe(1, house["attic"], "Dusty"))
+        service = client.app.state.proposal_service
+
+        outcome = AmendProposalTool(service, ProposalSource.MCP).run(
+            {"id": proposal["id"], "replace": [{"seq": 1, "description": "Damp"}]}
+        )
+
+        assert "['description']" in outcome.content
+        assert "goes in fields" in outcome.content
+        shown = client.get(f"/api/proposals/{proposal['id']}").json()
+        assert shown["operations"][0]["fields"]["description"] == "Dusty"
+
     def test_mcp_amend_merges_fields_and_leaves_one_proposal(self, client, house):
         proposal = _propose(
             client,
