@@ -42,4 +42,24 @@ describe("opinionModel", () => {
     expect(summary).toMatchObject({ advocates: 2, stale: 1, total: 3 });
     expect(opinionsByOperation(undefined).size).toBe(0);
   });
+
+  it("counts an advocate once per row when it was asked again", () => {
+    const summary = summarize({
+      proposal_id: "p",
+      proposal: [],
+      operations: [
+        {
+          operation_id: "op-rename",
+          seq: 1,
+          opinions: [
+            createOpinion({ id: "first", stance: "concern" }),
+            createOpinion({ id: "second", stance: "support" }),
+          ],
+        },
+      ],
+      total: 2,
+      stale: 0,
+    });
+    expect(summary.byStance).toEqual({ support: 1, concern: 0, oppose: 0, no_view: 0 });
+  });
 });

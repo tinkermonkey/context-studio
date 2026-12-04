@@ -63,7 +63,11 @@ export interface PanelSummary {
 
 /** The tally of a proposal's opinions: current ones by stance, stale ones apart. */
 export function summarize(data: ProposalOpinions | undefined): PanelSummary {
-  const all = [...(data?.proposal ?? []), ...(data?.operations ?? []).flatMap((g) => g.opinions)];
+  // Each advocate counts once per row: its latest answer. Earlier ones are history.
+  const all = [
+    ...latestPerAdvocate(data?.proposal ?? []),
+    ...(data?.operations ?? []).flatMap((g) => latestPerAdvocate(g.opinions)),
+  ];
   const byStance: Record<Stance, number> = { support: 0, concern: 0, oppose: 0, no_view: 0 };
   for (const opinion of all) if (!opinion.stale) byStance[opinion.stance] += 1;
   return {

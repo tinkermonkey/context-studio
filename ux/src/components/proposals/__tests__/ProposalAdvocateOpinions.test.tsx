@@ -226,6 +226,27 @@ describe("advocate opinions in the proposal review", () => {
     );
   });
 
+  it("is not left busy when the run cannot be read", async () => {
+    const user = userEvent.setup();
+    serve(opinionsOf());
+    server.use(
+      http.post("*/api/proposals/proposal-1/opinions/runs", () =>
+        HttpResponse.json({ id: "run-9", status: "pending" }, { status: 202 }),
+      ),
+      http.get("*/api/pipelines/runs/run-9", () =>
+        HttpResponse.json({ detail: "gone" }, { status: 404 }),
+      ),
+    );
+    renderPage();
+
+    const ask = await screen.findByTestId("ask-advocates");
+    await waitFor(() => expect(ask).toBeEnabled());
+    await user.click(ask);
+    expect(await screen.findByRole("alert")).toHaveTextContent("The run could not be read");
+    expect(screen.queryByTestId("advocate-panel-running")).not.toBeInTheDocument();
+    expect(screen.getByTestId("ask-advocates")).toBeEnabled();
+  });
+
   it("offers nothing to ask when the panel is empty", async () => {
     serve(opinionsOf(), []);
     renderPage();

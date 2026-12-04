@@ -15,7 +15,8 @@ export function useAdvocateReview(proposalId: string, taxonomyId: string | undef
   const queryClient = useQueryClient();
   const [runId, setRunId] = useState<string>();
   const run = usePipelineRun(runId ?? "");
-  const asking = !!runId && (!run.data || hasRunStatus(run.data.status, "pending", "running"));
+  const asking =
+    !!runId && !run.isError && (!run.data || hasRunStatus(run.data.status, "pending", "running"));
   const opinions = useProposalOpinions(proposalId, asking);
   const panel = usePanel(taxonomyId);
   const ask = useAskAdvocates(proposalId);
@@ -30,6 +31,9 @@ export function useAdvocateReview(proposalId: string, taxonomyId: string | undef
 
   const failure =
     ask.error?.message ??
+    (runId && run.isError
+      ? `The run could not be read: ${run.error?.message ?? "unknown error"}`
+      : undefined) ??
     (run.data && hasRunStatus(run.data.status, "failed", "cancelled")
       ? (run.data.failure_reason ?? `The run ${run.data.status}.`)
       : undefined);
