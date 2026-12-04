@@ -7,14 +7,28 @@ description: |-
 
   **Done when:** a finished or failed individual or schema run lists its token split and cost, the Extract page shows a cost for priced configurations, schema runs name the stage they are in, and `list_source_runs` uses the index.
 created: 2026-12-04T17:39:02.031Z
-modified: 2026-12-04T17:39:20.071Z
+modified: 2026-12-04T17:46:25.021Z
 status: staged
 baseSnapshot: v2:sha256:a909fea6bc87da34b8cc657341e8d60eeeb1adb1e724839f7e9334dfd598c64b
 origin:
   kind: plan
 purpose: plan
 stats:
-  additions: 9
+  additions: 8
   modifications: 2
   deletions: 0
-lastSequence: 10
+lastSequence: 11
+unstaged:
+  - sequence: 2
+    removedAt: 11
+    change:
+      type: relationship-add
+      elementId: data-model.objectschema.pipeline-configuration-entity::references::data-model.objectschema.model-price
+      layerName: data-model
+      after:
+        source: data-model.objectschema.pipeline-configuration-entity
+        target: data-model.objectschema.model-price
+        predicate: references
+        layer: data-model
+        category: structural
+      timestamp: 2026-12-04T17:39:11.993Z

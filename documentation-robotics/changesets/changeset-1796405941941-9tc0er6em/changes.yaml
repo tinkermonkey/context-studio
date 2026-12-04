@@ -15,6 +15,11 @@
       created_at: 2026-12-04T17:39:11.648Z
       updated_at: 2026-12-04T17:39:11.648Z
       version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/pricing.py
+          symbol: ModelPrice
   timestamp: 2026-12-04T17:39:11.993Z
   sequenceNumber: 0
 - type: add
@@ -35,19 +40,13 @@
       created_at: 2026-12-04T17:39:11.651Z
       updated_at: 2026-12-04T17:39:11.651Z
       version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/pipelines/pricing.py
+          symbol: run_cost_usd
   timestamp: 2026-12-04T17:39:11.993Z
   sequenceNumber: 1
-- type: relationship-add
-  elementId: data-model.objectschema.pipeline-configuration-entity::references::data-model.objectschema.model-price
-  layerName: data-model
-  after:
-    source: data-model.objectschema.pipeline-configuration-entity
-    target: data-model.objectschema.model-price
-    predicate: references
-    layer: data-model
-    category: structural
-  timestamp: 2026-12-04T17:39:11.993Z
-  sequenceNumber: 2
 - type: update
   elementId: data-model.objectschema.pipeline-run-entity
   layerName: data-model

@@ -1,0 +1,19 @@
+id: changeset-1796406150626-lil4epqd5
+name: run-cost-and-progress-as-built
+description: "As-built record of #1573 (run cost, configuration price, schema stage progress, source-run index), verifying the run-cost-and-progress plan."
+created: 2026-12-04T17:42:30.672Z
+modified: 2026-12-04T17:45:55.418Z
+status: staged
+baseSnapshot: v2:sha256:a909fea6bc87da34b8cc657341e8d60eeeb1adb1e724839f7e9334dfd598c64b
+origin:
+  kind: plan
+purpose: verification
+verifies: changeset-1796405941941-9tc0er6em
+scope:
+  since: origin/main
+  codeCommit: dbd6777a30a09af14bed8b58cee3476da2dcdcfa
+stats:
+  additions: 2
+  modifications: 0
+  deletions: 0
+lastSequence: 1
