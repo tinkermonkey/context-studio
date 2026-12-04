@@ -1,0 +1,92 @@
+- type: update
+  elementId: product.milestone.context-studios-own-tests-and-tooling-run-clean
+  layerName: product
+  before:
+    id: dd73e92b-a393-4681-86d2-6ffea22b2d3a
+    path: product.milestone.context-studios-own-tests-and-tooling-run-clean
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Context Studio's own tests and tooling run clean
+    description: The full test suites pass on Linux and offline, migrations hold up on real databases, and the dev tooling says what it enforces, so agents and people working on Context Studio aren't tripped by its own tooling.
+    attributes:
+      status: active
+      documentation: |-
+        The full test suites pass on Linux and offline, migrations hold up on real databases, and the dev tooling says what it enforces, so agents and people working on Context Studio aren't tripped by its own tooling. GitHub milestone 24.
+
+        - [ ] pytest, Vitest and E2E pass on Linux without reaching huggingface.co (#1822, #1823, #1824)
+        - [ ] A server run from source on a database behind the code says so and how to migrate, and migrations are idempotent (#1887, #1863)
+        - [ ] CLAUDE.md names the formatter CI enforces and the dev requirements don't fight it (#1850)
+        - [ ] import_bundle.py --dry-run validates a bundle for a new taxonomy (#1844)
+    metadata: &a1
+      created_at: 2026-12-03T13:36:26.155Z
+      updated_at: 2026-12-03T13:36:26.155Z
+      version: 1
+  after:
+    id: dd73e92b-a393-4681-86d2-6ffea22b2d3a
+    path: product.milestone.context-studios-own-tests-and-tooling-run-clean
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Context Studio's own tests and tooling run clean
+    description: The full test suites pass on Linux and offline, migrations hold up on real databases, and the dev tooling says what it enforces, so agents and people working on Context Studio aren't tripped by its own tooling.
+    attributes:
+      status: completed
+      documentation: |-
+        The full test suites pass on Linux and offline, migrations hold up on real databases, and the dev tooling says what it enforces, so agents and people working on Context Studio aren't tripped by its own tooling. GitHub milestone 24.
+
+        - [x] pytest, Vitest and E2E pass on Linux without reaching huggingface.co (#1822, #1823, #1824)
+        - [x] A server run from source on a database behind the code says so and how to migrate, and migrations are idempotent (#1887, #1863)
+        - [x] CLAUDE.md names the formatter CI enforces and the dev requirements don't fight it (#1850)
+        - [x] import_bundle.py --dry-run validates a bundle for a new taxonomy (#1844)
+
+        Reached 2026-12-04.
+    metadata: *a1
+  timestamp: 2026-12-04T17:26:48.715Z
+  sequenceNumber: 0
+- type: update
+  elementId: product.milestone.advocates-review-proposals
+  layerName: product
+  before:
+    id: 4e478926-b7c6-4805-b370-955bac88afcc
+    path: product.milestone.advocates-review-proposals
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Advocates review proposals
+    description: Reusable advocate personas, assigned to taxonomies as panels, give opinions on a change proposal's operations when a person or an agent asks; people still decide.
+    attributes:
+      status: active
+      documentation: |-
+        Reusable advocate personas, assigned to taxonomies as panels, give opinions on a change proposal's operations when a person or an agent asks; people still decide. Parent issue #1776, GitHub milestone 19.
+
+        - [ ] Advocates are defined and assigned to taxonomy panels, with five starter advocates (#1777, #1783, #1786)
+        - [ ] A person or an MCP agent can ask a panel about a proposal and read its opinions per operation, stale ones marked (#1778-#1781, #1784)
+        - [ ] Advocates look up the taxonomy themselves (#1782)
+        - [ ] Whether opinions help review is measured (#1785)
+    metadata: &a2
+      created_at: 2026-12-03T13:36:26.154Z
+      updated_at: 2026-12-03T13:36:26.154Z
+      version: 1
+  after:
+    id: 4e478926-b7c6-4805-b370-955bac88afcc
+    path: product.milestone.advocates-review-proposals
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Advocates review proposals
+    description: Reusable advocate personas, assigned to taxonomies as panels, give opinions on a change proposal's operations when a person or an agent asks; people still decide.
+    attributes:
+      status: completed
+      documentation: |-
+        Reusable advocate personas, assigned to taxonomies as panels, give opinions on a change proposal's operations when a person or an agent asks; people still decide. Parent issue #1776, GitHub milestone 19.
+
+        - [x] Advocates are defined and assigned to taxonomy panels, with five starter advocates (#1777, #1783, #1786)
+        - [x] A person or an MCP agent can ask a panel about a proposal and read its opinions per operation, stale ones marked (#1778-#1781, #1784)
+        - [x] Advocates look up the taxonomy themselves (#1782)
+        - [x] Whether opinions help review is measured (#1785)
+
+        Reached 2026-12-04.
+    metadata: *a2
+  timestamp: 2026-12-04T17:26:48.718Z
+  sequenceNumber: 1
