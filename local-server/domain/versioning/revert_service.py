@@ -564,6 +564,11 @@ class RevertService:
         problems = []
         for event in pending:  # the order the inverses run
             entity_type = self._normalize_entity_type(event.entity_type)
+            if entity_type in ("litmus_test", "litmus_attachment"):
+                problem = self._litmus_slot_problem(event, entity_type)
+                if problem:
+                    problems.append(problem)
+                continue
             if entity_type in _OWN_NAMESPACE_TYPES:
                 # Their identifiers are unique within their owner, not in the
                 # ontology's namespace: a mapping "c4" may sit beside a taxonomy "c4".
@@ -596,6 +601,62 @@ class RevertService:
             holder_of[identifier] = event.entity_id
             identifier_of[event.entity_id] = identifier
         return problems
+
+    def _litmus_slot_problem(self, event: Any, entity_type: str) -> str | None:
+        """
+        A litmus test's identifier, given back by reverting its rename or
+        restoring it after its delete, must be free among its taxonomy's tests;
+        a restored attachment's entity must not carry the test again (as they
+        stand: another change the same revert undoes isn't followed).
+        """
+        repo = self._litmus_repo
+        if repo is None:
+            return None
+        if event.operation == ChangeOperation.DELETE:
+            scope = self._deleted_state(event)
+        elif event.operation == ChangeOperation.UPDATE and entity_type == "litmus_test":
+            current = repo.get_test(event.entity_id)
+            scope = {
+                **(entity_snapshot(current) if current is not None else {}),
+                **(event.previous_state or {}),
+            }
+        else:
+            return None
+        if entity_type == "litmus_test":
+            identifier, taxonomy_id = scope.get("identifier"), scope.get("taxonomy_id")
+            if not identifier or not taxonomy_id:
+                return None
+            held_by = next(
+                (
+                    t.id
+                    for t in repo.list_tests(taxonomy_id=taxonomy_id)
+                    if t.identifier == identifier and t.id != event.entity_id
+                ),
+                None,
+            )
+            if held_by is None:
+                return None
+            return (
+                f"{event.entity_id}: litmus test identifier '{identifier}' is held by"
+                f" {held_by} when the revert would give it back"
+            )
+        test_id, entity_id = scope.get("test_id"), scope.get("entity_id")
+        if not test_id or not entity_id:
+            return None
+        again = next(
+            (
+                a.id
+                for a in repo.list_attachments(test_id)
+                if a.entity_id == entity_id and a.id != event.entity_id
+            ),
+            None,
+        )
+        if again is None:
+            return None
+        return (
+            f"{event.entity_id}: litmus test {test_id} sits on {entity_id} again"
+            f" ({again}) when the revert would restore this attachment"
+        )
 
     def _scoped_identifier_problem(self, event: Any, entity_type: str) -> str | None:
         """

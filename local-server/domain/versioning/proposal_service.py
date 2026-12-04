@@ -290,7 +290,6 @@ _TEXT_FIELDS = frozenset(
         "question",
         "state",
         "entity_kind",
-        "entity_id",
         "polarity",
         "snippet",
         "reason",
@@ -371,6 +370,8 @@ ID_FIELDS: dict[str, tuple[OperationKind, ...]] = {
     "target_taxonomy_id": (K.TAXONOMY,),
     "mapping_id": (K.MAPPING,),
     "test_id": (K.LITMUS_TEST,),
+    # A litmus attachment's entity; _check_attached_entity checks it is the kind named
+    "entity_id": (K.CLASS, K.PREDICATE, K.INDIVIDUAL, K.RELATIONSHIP),
 }
 
 # The operation kind of each entity kind a mapping rule names, for "$ref" ids
@@ -4021,8 +4022,6 @@ class ProposalService:
                 for name, value in operation.fields.items()
             }
             self._resolve_mapping_ids(operation, fields, refs)
-            if operation.kind is K.LITMUS_ATTACHMENT and "entity_id" in fields:
-                fields["entity_id"] = self._resolved(fields["entity_id"], refs)
             if fields.get("distinguish_from"):
                 fields["distinguish_from"] = [
                     {**entry, "class_id": self._resolved(entry["class_id"], refs)}

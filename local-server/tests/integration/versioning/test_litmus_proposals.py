@@ -22,7 +22,12 @@ from adapters.persistence.sqlite.transaction import SharedSessionFactory, Sqlite
 from domain.litmus.services import LitmusService
 from domain.litmus.value_objects import LitmusState
 from domain.ontology.services import OntologyService
-from domain.versioning.exceptions import ProposalValidationError, RevertConflictError
+from domain.versioning.approval_policy import ApprovalPolicy, AutoApplyRule
+from domain.versioning.exceptions import (
+    ProposalValidationError,
+    RevertConflictError,
+    RevertRefusedError,
+)
 from domain.versioning.proposal_service import ProposalService
 from domain.versioning.proposals import (
     ChangeScope,
@@ -34,6 +39,7 @@ from domain.versioning.proposals import (
 from domain.versioning.proposals import OperationKind as K
 from domain.versioning.proposals import OperationType as T
 from domain.versioning.revert_service import RevertService
+from tests.fakes.fake_approval_policy_repository import FakeApprovalPolicyRepository
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.utils.change_recording import wire_change_recorder
 
@@ -59,6 +65,7 @@ class World:
         self.ontology = OntologyService(self.repo, FakeEmbeddingService(), publisher)
         self.litmus_repo = SQLiteLitmusRepository(shared)
         self.litmus = LitmusService(self.litmus_repo, self.repo, publisher)
+        self.policies = FakeApprovalPolicyRepository()
         self.service = ProposalService(
             SQLiteChangeProposalRepository(shared),
             self.ontology,
@@ -70,6 +77,7 @@ class World:
                 litmus_repo=self.litmus_repo,
             ),
             transaction_scope=SqliteTransactionScope(shared),
+            approval_policies=self.policies,
             litmus_service=self.litmus,
         )
         o = self.ontology
@@ -361,3 +369,49 @@ def test_examples_need_their_fields(world):
             ),
         )
     assert {seq for seq, _ in errors_of(excinfo)} == {2}
+
+
+def test_reverting_a_delete_whose_identifier_was_taken_again_is_refused(world):
+    test = world.a_test()
+    deleting = world.propose(OperationDraft(1, T.DELETE, K.LITMUS_TEST, test.id))
+    world.apply_all(deleting)
+    world.apply_all(world.propose(world.test_draft()))
+    with pytest.raises(RevertRefusedError, match="names_a_possible_harm"):
+        world.service.revert(deleting.id)
+
+
+def test_reverting_an_attachment_delete_after_attaching_again_is_refused(world):
+    test = world.a_test()
+    risk = next(
+        a for a in world.litmus_repo.list_attachments(test.id) if a.entity_id == world.risk.id
+    )
+    deleting = world.propose(OperationDraft(1, T.DELETE, K.LITMUS_ATTACHMENT, risk.id))
+    world.apply_all(deleting)
+    world.apply_all(world.propose(world.attachment_draft(1, world.risk.id, test=test.id)))
+    with pytest.raises(RevertRefusedError, match="again"):
+        world.service.revert(deleting.id)
+
+
+def test_an_attachment_waits_for_the_class_it_names_by_ref(world):
+    world.policies.save(
+        ApprovalPolicy(
+            world.dr.id,
+            (AutoApplyRule(kind=K.LITMUS_TEST), AutoApplyRule(kind=K.LITMUS_ATTACHMENT)),
+        )
+    )
+    drafts = [
+        OperationDraft(
+            1,
+            T.CREATE,
+            K.CLASS,
+            ref="threat",
+            fields={"concept_scheme_id": world.scheme.id, "title": "Threat"},
+            probability=1.0,
+        ),
+        world.test_draft(2),
+        world.attachment_draft(3, "$threat"),
+    ]
+    drafts[1].probability = drafts[2].probability = 1.0
+    proposal = world.propose(*drafts)
+    statuses = [o.status for o in world.service.get(proposal.id).operations]
+    assert statuses == [OperationStatus.PENDING, OperationStatus.APPLIED, OperationStatus.PENDING]
