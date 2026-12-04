@@ -999,17 +999,35 @@ class ListPredicatesTool(_Tool):
         " characteristics (transitive, symmetric, reflexive, functional) and client"
         " metadata (DR's category and archimate_alignment, in its"
         " documentation_robotics reference). A relationship type's"
-        " canonical_predicate in a proposal must be one of them."
+        " canonical_predicate in a proposal must be one of them. Pass query to list only"
+        " the predicates whose identifier, title or description contains a text."
     )
     input_schema = {
         "type": "object",
-        "properties": {"taxonomy_id": {"type": "string", "description": "The taxonomy"}},
+        "properties": {
+            "taxonomy_id": {"type": "string", "description": "The taxonomy"},
+            "query": {
+                "type": "string",
+                "description": "Text the identifier, title or description contains (any case)",
+            },
+        },
         "required": ["taxonomy_id"],
     }
 
     def run(self, args: dict[str, Any]) -> ToolOutcome:
         taxonomy = self._ontology.get_taxonomy(required_str(args, "taxonomy_id"))
+        query = optional_str(args, "query")
         predicates = self._ontology.list_predicates(taxonomy.id)
+        if query:
+            needle = query.casefold()
+            predicates = [
+                p
+                for p in predicates
+                if any(
+                    needle in (text or "").casefold()
+                    for text in (p.identifier, p.title, p.description)
+                )
+            ]
         items = [
             {
                 "id": p.id,
@@ -1025,7 +1043,8 @@ class ListPredicatesTool(_Tool):
         return _outcome(
             {"taxonomy_id": taxonomy.id, "items": items, "total": len(items)},
             "items",
-            f"{len(items)} predicates of {taxonomy.title}",
+            f"{len(items)} predicates of {taxonomy.title}"
+            + (f" matching “{query}”" if query else ""),
             [],
         )
 
