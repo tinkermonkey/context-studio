@@ -1,0 +1,129 @@
+- type: add
+  elementId: motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support
+  layerName: motivation
+  after:
+    id: 293fb103-f205-41d9-8f82-85a2b570b8e9
+    path: motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: The boilerplate skip reports a language it doesn't support
+    description: "#1791: the boilerplate skip's patterns are English only. A source that isn't English (judged by its share of English stopwords, no new dependency) has none of its sections skipped, and the extraction says plainly that the skip doesn't support its language. It never passes silently."
+    attributes:
+      requirementType: functional
+      priority: medium
+    metadata:
+      created_at: 2026-12-04T21:39:34.246Z
+      updated_at: 2026-12-04T21:39:34.246Z
+      version: 1
+  timestamp: 2026-12-04T21:39:35.302Z
+  sequenceNumber: 0
+- type: add
+  elementId: application.applicationfunction.boilerplate-section-skip
+  layerName: application
+  after:
+    id: ae1fab7d-b976-4a3f-a2da-3a9fb654d209
+    path: application.applicationfunction.boilerplate-section-skip
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Boilerplate Section Skip
+    description: "Finds the sections of a source text extraction leaves out: other-language copies and warranty, safety, legal and contact sections. Before it judges any section it checks the whole source is English by its share of English stopwords; a source that isn't is skipped by nothing, and its runs warn that the skip doesn't support its language. It also warns when a long source has too few headings for the skip to see its sections."
+    metadata:
+      created_at: 2026-12-04T21:39:34.246Z
+      updated_at: 2026-12-04T21:39:34.246Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/extraction/section_filter.py
+          symbol: skipped_sections
+        - file: local-server/domain/extraction/section_filter.py
+          symbol: is_english
+        - file: local-server/domain/extraction/section_filter.py
+          symbol: unsupported_language_note
+  timestamp: 2026-12-04T21:39:35.302Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: application.applicationfunction.boilerplate-section-skip::realizes::application.applicationservice.source-extraction-service
+  layerName: application
+  after:
+    source: application.applicationfunction.boilerplate-section-skip
+    target: application.applicationservice.source-extraction-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T21:39:35.302Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: application.applicationfunction.boilerplate-section-skip::satisfies::motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support
+  layerName: application
+  after:
+    source: application.applicationfunction.boilerplate-section-skip
+    target: motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-04T21:39:35.302Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support::realizes::motivation.goal.trustworthy-extraction-into-datasets
+  layerName: motivation
+  after:
+    source: motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support
+    target: motivation.goal.trustworthy-extraction-into-datasets
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-04T21:39:35.302Z
+  sequenceNumber: 4
+- type: add
+  elementId: testing.testcasesketch.a-non-english-source-is-reported-not-skipped
+  layerName: testing
+  after:
+    id: b4c58b5e-aa33-40c9-b66b-6828d2f0d31f
+    path: testing.testcasesketch.a-non-english-source-is-reported-not-skipped
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: A non-English source is reported, not skipped
+    description: "Regression case for #1791: a French, Spanish, German, Italian or Japanese source skips no sections and gets the unsupported-language warning; the English benchmark documents and a trilingual install sheet are still judged English and skipped as before."
+    attributes:
+      status: automated
+      implementationFormat: automated
+    metadata:
+      created_at: 2026-12-04T21:39:43.447Z
+      updated_at: 2026-12-04T21:39:43.447Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/tests/unit/domain/extraction/test_section_filter.py
+          symbol: TestEnglishCheck
+  timestamp: 2026-12-04T21:39:44.349Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: testing.testcasesketch.a-non-english-source-is-reported-not-skipped::tests::application.applicationfunction.boilerplate-section-skip
+  layerName: testing
+  after:
+    source: testing.testcasesketch.a-non-english-source-is-reported-not-skipped
+    target: application.applicationfunction.boilerplate-section-skip
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T21:39:44.349Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: testing.testcasesketch.a-non-english-source-is-reported-not-skipped::satisfies::motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support
+  layerName: testing
+  after:
+    source: testing.testcasesketch.a-non-english-source-is-reported-not-skipped
+    target: motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support
+    predicate: satisfies
+    layer: testing
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-04T21:39:44.349Z
+  sequenceNumber: 7

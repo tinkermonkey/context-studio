@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-04T20:45:19.615Z
+updated: 2026-12-04T22:06:10.684Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -23,7 +23,7 @@ layers:
       meaning: 1
       outcome: 4
       principle: 8
-      requirement: 51
+      requirement: 52
       stakeholder: 6
       value: 4
   business:
@@ -76,7 +76,7 @@ layers:
       applicationcollaboration: 1
       applicationcomponent: 85
       applicationevent: 4
-      applicationfunction: 38
+      applicationfunction: 39
       applicationinteraction: 3
       applicationinterface: 2
       applicationprocess: 19
@@ -183,7 +183,7 @@ layers:
       environmentfactor: 1
       inputspacepartition: 1
       outcomecategory: 2
-      testcasesketch: 45
+      testcasesketch: 46
       testcoveragemodel: 2
       testcoveragetarget: 33
 changeset_history:
@@ -393,6 +393,9 @@ changeset_history:
     action: committed
   - name: run-cost-and-progress
     committed_at: 2026-12-04T20:45:19.613Z
+    action: committed
+  - name: english-check-before-boilerplate-skip
+    committed_at: 2026-12-04T22:06:10.683Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code
