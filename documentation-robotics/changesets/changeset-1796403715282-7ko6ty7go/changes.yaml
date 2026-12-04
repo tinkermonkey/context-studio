@@ -1,0 +1,34 @@
+- type: update
+  elementId: technology.systemsoftware.python
+  layerName: technology
+  before:
+    id: d3a2f657-63bd-400d-a680-0210c78741d1
+    path: technology.systemsoftware.python
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: Python
+    description: "Backend runtime for local-server: Python 3.14 (#1648). In development a Homebrew interpreter with local-server/.venv; in the desktop app a standalone CPython 3.14 bundled in the app, run isolated (python -I)."
+    attributes: &a1
+      softwareType: middleware
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/requirements.txt
+    metadata: &a3
+      created_at: 2026-05-07T22:14:21.881Z
+      updated_at: 2026-05-07T22:14:21.882Z
+      version: 1
+  after:
+    id: d3a2f657-63bd-400d-a680-0210c78741d1
+    path: technology.systemsoftware.python
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: Python
+    description: "Backend runtime for local-server: Python 3.14 (#1648), the version pinned in local-server/.python-version. In development local-server/.venv is built from that pinned interpreter (dev.sh uses uv, else python3.14 on PATH, and refuses a venv on another version, #1926); in the desktop app a standalone CPython 3.14 bundled in the app, run isolated (python -I)."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-04T17:01:55.680Z
+  sequenceNumber: 0
