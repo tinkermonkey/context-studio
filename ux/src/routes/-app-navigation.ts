@@ -23,6 +23,7 @@ export const ROUTE_LABELS: Record<string, string[]> = {
   "/app/pipelines": ["Pipelines", "Pipeline Types"],
   "/app/pipelines/runs": ["Pipelines", "Runs"],
   "/app/pipelines/gold": ["Pipelines", "Benchmark gold"],
+  "/app/pipelines/review-value": ["Pipelines", "Review value"],
   "/app/versioning": ["Versioning"],
   "/app/settings": ["Settings"],
   "/app/contact-sheet": ["Developer", "Contact Sheet"],
@@ -46,6 +47,7 @@ export const ROUTE_TO_SIDEBAR_ID: Array<{ prefix: string; id: string }> = [
   { prefix: "/app/pipelines/runs", id: "pipelines-runs" },
   { prefix: "/app/pipelines/batches", id: "pipelines-runs" },
   { prefix: "/app/pipelines/gold", id: "pipelines-gold" },
+  { prefix: "/app/pipelines/review-value", id: "pipelines-review-value" },
   { prefix: "/app/pipelines", id: "pipelines-types" },
   { prefix: "/app/graph", id: "graph" },
   { prefix: "/app/settings", id: "settings" },
@@ -146,6 +148,13 @@ export const NAV_ACTIONS = [
     to: "/app/pipelines/gold",
   },
   {
+    id: "nav-review-value",
+    label: "Review value",
+    description:
+      "Pipelines → Review value: what each extraction pipeline saves the person reviewing it",
+    to: "/app/pipelines/review-value",
+  },
+  {
     id: "nav-settings",
     label: "Configuration",
     description: "Go to settings",
@@ -173,6 +182,7 @@ export const SIDEBAR_PATH_MAP: Record<string, string> = {
   "pipelines-types": "/app/pipelines",
   "pipelines-runs": "/app/pipelines/runs",
   "pipelines-gold": "/app/pipelines/gold",
+  "pipelines-review-value": "/app/pipelines/review-value",
   graph: "/app/graph",
   settings: "/app/settings",
 };

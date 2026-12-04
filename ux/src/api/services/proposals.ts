@@ -40,6 +40,9 @@ type ChangeProposalList = components["schemas"]["ListResponse_ChangeProposalResp
 
 /** Two pipelines' proposals for one source, their individual creates paired. */
 export type ProposalComparison = components["schemas"]["ProposalComparisonResponse"];
+export type ReviewValue = components["schemas"]["ReviewValueResponse"];
+export type ReviewValueFigures = components["schemas"]["ReviewValueFigures"];
+export type ReviewValueRow = components["schemas"]["ReviewValueRow"];
 export type ComparisonPair = components["schemas"]["PairResponse"];
 export type ComparedOperation = components["schemas"]["ComparedOperationResponse"];
 export type ComparedProposal = components["schemas"]["ComparedProposalResponse"];
@@ -103,6 +106,11 @@ class ProposalsService extends BaseService {
   }
 
   /** Pair two individual extractions of one source (422 not_comparable otherwise). */
+  /** The review value of each extraction pipeline and version, over the last `days` days or all time. */
+  async getReviewValue(days: number | null): Promise<ReviewValue> {
+    return this.get<ReviewValue>("/api/review-value", days === null ? undefined : { days });
+  }
+
   async compareProposals(
     a: string,
     b: string,
