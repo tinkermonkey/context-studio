@@ -470,6 +470,23 @@ def test_a_create_exports_the_node_fields_it_gives(parts):
     }
 
 
+def test_a_distinguish_naming_a_class_the_proposal_creates_exports_its_node_id(parts):
+    _, repo, proposals = parts
+    webhook = create(repo, 1, "api", "webhook", ref="webhook")
+    hook = create(
+        repo,
+        2,
+        "api",
+        "hook",
+        distinguish_from=[{"class_id": "$webhook", "when": "the API calls it back"}],
+    )
+    proposal = apply_all(proposals, propose(repo, proposals, webhook, hook))
+
+    _, change = spec_changes_for(proposal, repo)["node_changes"]
+
+    assert change["set"]["distinguish"] == {"api.webhook": "the API calls it back"}
+
+
 def test_an_update_exports_only_the_node_fields_it_changed(parts):
     _, repo, proposals = parts
     define(

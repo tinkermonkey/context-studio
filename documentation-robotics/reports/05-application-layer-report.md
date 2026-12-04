@@ -18,9 +18,9 @@ Application components, services, and interactions.
 | ------------------------- | ----- |
 | Elements                  | 229   |
 | Intra-Layer Relationships | 509   |
-| Inter-Layer Relationships | 554   |
+| Inter-Layer Relationships | 560   |
 | Inbound Relationships     | 289   |
-| Outbound Relationships    | 265   |
+| Outbound Relationships    | 271   |
 
 **Cross-Layer References**:
 
@@ -508,6 +508,7 @@ flowchart TB
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.claims-file-importer`                               | `data-model.objectschema.claims-file-claim`                                                  | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.claims-file-importer`                               | `data-model.objectschema.claims-file-header`                                                 | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.realizes.security.countermeasure`    | `application.applicationcomponent.database-manager`                                   | `security.countermeasure.parameterized-queries-via-orm`                                      | `security`    | `realizes`   | many-to-many | medium   |
+| `application.applicationcomponent.satisfies.motivation.requirement`    | `application.applicationcomponent.dr-spec-changes-exporter`                           | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`         | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.duck-db-sync-adapter`                               | `data-model.objectschema.change-event-entity`                                                | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.realizes.security.countermeasure`    | `application.applicationcomponent.http-page-fetcher`                                  | `security.countermeasure.connect-time-address-check-for-url-sources`                         | `security`    | `realizes`   | many-to-many | medium   |
 | `application.applicationcomponent.realizes.security.countermeasure`    | `application.applicationcomponent.http-page-fetcher`                                  | `security.countermeasure.source-size-limit`                                                  | `security`    | `realizes`   | many-to-many | medium   |
@@ -516,9 +517,12 @@ flowchart TB
 | `application.applicationcomponent.realizes.security.countermeasure`    | `application.applicationcomponent.mcp-server`                                         | `security.countermeasure.loopback-only-mcp-startup`                                          | `security`    | `realizes`   | many-to-many | medium   |
 | `application.applicationcomponent.realizes.security.countermeasure`    | `application.applicationcomponent.mcp-server`                                         | `security.countermeasure.mcp-bearer-token-check`                                             | `security`    | `realizes`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.network-x-graph-engine-adapter`                     | `data-model.objectschema.graph-view`                                                         | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationcomponent.satisfies.motivation.requirement`    | `application.applicationcomponent.ontology-chat-tools`                                | `motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class`       | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `application.applicationcomponent.satisfies.motivation.requirement`    | `application.applicationcomponent.ontology-chat-tools`                                | `motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum`              | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.owl-interchange-adapter`                            | `data-model.objectschema.concept-scheme-entity`                                              | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.owl-interchange-adapter`                            | `data-model.objectschema.predicate-entity`                                                   | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement`    | `application.applicationcomponent.owl-interchange-adapter`                            | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `application.applicationcomponent.satisfies.motivation.requirement`    | `application.applicationcomponent.proposal-chat-tools`                                | `motivation.requirement.a-proposal-operation-never-drops-a-key-silently`                     | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.rdflib-query-engine-adapter`                        | `data-model.objectschema.concept-scheme-entity`                                              | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.rdflib-query-engine-adapter`                        | `data-model.objectschema.ontology-class-entity`                                              | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.rdflib-query-engine-adapter`                        | `data-model.objectschema.taxonomy-entity`                                                    | `data-model`  | `accesses`   | many-to-many | medium   |
@@ -730,12 +734,14 @@ flowchart TB
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.proposal-service`                                     | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                     | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.proposal-service`                                     | `motivation.requirement.a-proposer-amends-its-open-proposal-in-place`                        | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.proposal-service`                                     | `motivation.requirement.a-proposer-withdraws-its-open-proposal`                              | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.proposal-service`                                     | `motivation.requirement.a-required-attribute-on-a-new-class-is-additive`                     | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.proposal-service`                                     | `motivation.requirement.a-review-only-proposal-is-never-auto-applied`                        | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.proposal-service`                                     | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale`          | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.proposal-service`                                     | `motivation.requirement.bundle-import-records-its-source-revision`                           | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.proposal-service`                                     | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.proposal-service`                                     | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.proposal-service`                                     | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client`    | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.proposal-service`                                     | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`         | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.proposal-service`                                     | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.proposal-service`                                     | `motivation.requirement.proposals-link-to-each-other-through-one-link-model`                 | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.proposal-service`                                     | `motivation.requirement.reason-codes-for-every-reject`                                       | `motivation`  | `satisfies`  | many-to-many | medium   |
@@ -1404,12 +1410,13 @@ Exports a decided proposal's applied DR spec changes in the cs-dr-spec-changes/1
 
 #### Relationships
 
-| Type        | Related Element                                               | Predicate     | Direction |
-| ----------- | ------------------------------------------------------------- | ------------- | --------- |
-| intra-layer | `application.applicationfunction.spec-changes-for-a-proposal` | `assigned-to` | outbound  |
-| intra-layer | `application.applicationservice.proposal-service`             | `realizes`    | outbound  |
-| intra-layer | `application.applicationcomponent.interchange-chat-tools`     | `uses`        | inbound   |
-| intra-layer | `application.applicationservice.ontology-repository`          | `serves`      | inbound   |
+| Type        | Related Element                                                                      | Predicate     | Direction |
+| ----------- | ------------------------------------------------------------------------------------ | ------------- | --------- |
+| inter-layer | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal` | `satisfies`   | outbound  |
+| intra-layer | `application.applicationfunction.spec-changes-for-a-proposal`                        | `assigned-to` | outbound  |
+| intra-layer | `application.applicationservice.proposal-service`                                    | `realizes`    | outbound  |
+| intra-layer | `application.applicationcomponent.interchange-chat-tools`                            | `uses`        | inbound   |
+| intra-layer | `application.applicationservice.ontology-repository`                                 | `serves`      | inbound   |
 
 ### DR Spec Drift Planner {#dr-spec-drift-planner}
 
@@ -1895,14 +1902,16 @@ Read tools over the ontology for chat and MCP: taxonomies, datasets, search, ent
 
 #### Relationships
 
-| Type        | Related Element                                          | Predicate  | Direction |
-| ----------- | -------------------------------------------------------- | ---------- | --------- |
-| intra-layer | `application.applicationcomponent.mcp-server`            | `uses`     | inbound   |
-| intra-layer | `application.applicationservice.chat-service`            | `realizes` | outbound  |
-| intra-layer | `application.applicationservice.chat-tool`               | `realizes` | outbound  |
-| intra-layer | `application.applicationservice.embedding-service`       | `serves`   | inbound   |
-| intra-layer | `application.applicationservice.individual-vector-index` | `serves`   | inbound   |
-| intra-layer | `application.applicationservice.schema-vector-index`     | `serves`   | inbound   |
+| Type        | Related Element                                                                        | Predicate   | Direction |
+| ----------- | -------------------------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class` | `satisfies` | outbound  |
+| inter-layer | `motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum`        | `satisfies` | outbound  |
+| intra-layer | `application.applicationcomponent.mcp-server`                                          | `uses`      | inbound   |
+| intra-layer | `application.applicationservice.chat-service`                                          | `realizes`  | outbound  |
+| intra-layer | `application.applicationservice.chat-tool`                                             | `realizes`  | outbound  |
+| intra-layer | `application.applicationservice.embedding-service`                                     | `serves`    | inbound   |
+| intra-layer | `application.applicationservice.individual-vector-index`                               | `serves`    | inbound   |
+| intra-layer | `application.applicationservice.schema-vector-index`                                   | `serves`    | inbound   |
 
 ### Ontology Workspace Context {#ontology-workspace-context}
 
@@ -2107,17 +2116,18 @@ Chat/MCP tools to list, read, propose, land proposals and report DR spec drift.
 
 #### Relationships
 
-| Type        | Related Element                                                         | Predicate     | Direction |
-| ----------- | ----------------------------------------------------------------------- | ------------- | --------- |
-| inter-layer | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through` | `tests`       | inbound   |
-| intra-layer | `application.applicationcomponent.mcp-server`                           | `uses`        | inbound   |
-| intra-layer | `application.applicationfunction.mapping-check`                         | `assigned-to` | outbound  |
-| intra-layer | `application.applicationfunction.mapping-in-use-check`                  | `assigned-to` | outbound  |
-| intra-layer | `application.applicationfunction.mapping-rule-fix-suggestions`          | `assigned-to` | outbound  |
-| intra-layer | `application.applicationfunction.mapping-rule-replacement-candidates`   | `assigned-to` | outbound  |
-| intra-layer | `application.applicationservice.chat-service`                           | `realizes`    | outbound  |
-| intra-layer | `application.applicationservice.chat-tool`                              | `realizes`    | outbound  |
-| intra-layer | `application.applicationservice.advocate-service`                       | `serves`      | inbound   |
+| Type        | Related Element                                                          | Predicate     | Direction |
+| ----------- | ------------------------------------------------------------------------ | ------------- | --------- |
+| inter-layer | `motivation.requirement.a-proposal-operation-never-drops-a-key-silently` | `satisfies`   | outbound  |
+| inter-layer | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`  | `tests`       | inbound   |
+| intra-layer | `application.applicationcomponent.mcp-server`                            | `uses`        | inbound   |
+| intra-layer | `application.applicationfunction.mapping-check`                          | `assigned-to` | outbound  |
+| intra-layer | `application.applicationfunction.mapping-in-use-check`                   | `assigned-to` | outbound  |
+| intra-layer | `application.applicationfunction.mapping-rule-fix-suggestions`           | `assigned-to` | outbound  |
+| intra-layer | `application.applicationfunction.mapping-rule-replacement-candidates`    | `assigned-to` | outbound  |
+| intra-layer | `application.applicationservice.chat-service`                            | `realizes`    | outbound  |
+| intra-layer | `application.applicationservice.chat-tool`                               | `realizes`    | outbound  |
+| intra-layer | `application.applicationservice.advocate-service`                        | `serves`      | inbound   |
 
 ### Proposal Document Scripts {#proposal-document-scripts}
 
@@ -5947,12 +5957,14 @@ Change proposals: create, decide, apply, reject (always with a reason code), reo
 | inter-layer | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                  | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.a-proposer-amends-its-open-proposal-in-place`                     | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.a-proposer-withdraws-its-open-proposal`                           | `satisfies`  | outbound  |
+| inter-layer | `motivation.requirement.a-required-attribute-on-a-new-class-is-additive`                  | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.a-review-only-proposal-is-never-auto-applied`                     | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale`       | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.bundle-import-records-its-source-revision`                        | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.bundle-renames-re-import-as-updates`                              | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`               | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client` | `satisfies`  | outbound  |
+| inter-layer | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`      | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                 | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.proposals-link-to-each-other-through-one-link-model`              | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.reason-codes-for-every-reject`                                    | `satisfies`  | outbound  |
@@ -6448,4 +6460,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-04T18:53:53.117Z | Model Version: 0.1.0
+Generated: 2026-12-04T19:40:15.015Z | Model Version: 0.1.0

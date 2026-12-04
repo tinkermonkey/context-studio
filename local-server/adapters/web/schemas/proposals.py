@@ -85,8 +85,8 @@ class ProposedOperationRequest(BaseModel):
     fields: dict[str, Any] = Field(
         default_factory=dict,
         description="For a create, every field; for an update, only the changed ones; "
-        "for a move, the new parent, scheme or taxonomy. An update may give description or "
-        'vision as anchored edits instead of a whole value: {"edits": [{"after": anchor, '
+        "for a move, the new parent, scheme or taxonomy. An update may give description, "
+        'vision or standard_reference as anchored edits instead of a whole value: {"edits": [{"after": anchor, '
         '"insert": text} | {"replace": anchor, "with": text} | {"delete": anchor}, ...]}, '
         "applied in order; each anchor must appear exactly once in the current text. An "
         "operation read back has the text they made in fields and the edits in text_edits: "
@@ -877,7 +877,7 @@ class ProposedOperationResponse(BaseModel):
     text_edits: dict[str, list[dict[str, str]]] = Field(
         default_factory=dict,
         description="An update only: the anchored edits it was proposed with, by field "
-        "(description or vision). fields holds the text they make and base the text they "
+        "(description, vision or standard_reference). fields holds the text they make and base the text they "
         "were applied to; applying it applies them again to the text as it is then, and "
         "it is stale only when an anchor no longer matches. Empty otherwise",
     )

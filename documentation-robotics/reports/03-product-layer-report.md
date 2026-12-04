@@ -16,11 +16,11 @@ Product features, capabilities, personas, and milestones.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 113   |
-| Intra-Layer Relationships | 178   |
-| Inter-Layer Relationships | 438   |
+| Elements                  | 114   |
+| Intra-Layer Relationships | 179   |
+| Inter-Layer Relationships | 440   |
 | Inbound Relationships     | 344   |
-| Outbound Relationships    | 94    |
+| Outbound Relationships    | 96    |
 
 **Cross-Layer References**:
 
@@ -76,7 +76,8 @@ Product features, capabilities, personas, and milestones.
 | `product.feature.warn-before-proposing-a-delete`                     | `feature`            | 3             |
 | `product.feature.warn-before-removing-an-attribute-or-allowed-value` | `feature`            | 3             |
 | `product.milestone.advocates-review-proposals`                       | `milestone`          | 2             |
-| `product.milestone.agents-work-smoothly-in-context-studio`           | `milestone`          | 1             |
+| `product.milestone.agents-propose-spec-changes-without-workarounds`  | `milestone`          | 1             |
+| `product.milestone.agents-work-smoothly-in-context-studio`           | `milestone`          | 2             |
 | `product.milestone.chat-with-schema-and-data`                        | `milestone`          | 1             |
 | `product.milestone.clean-developer-tooling`                          | `milestone`          | 0             |
 | `product.milestone.client-round-trip`                                | `milestone`          | 1             |
@@ -447,6 +448,8 @@ flowchart TB
 | `product.feature.delivers.motivation.value`                          | `product.feature.source-citations-on-entity-pages`                                    | `motivation.value.every-fact-is-traceable`                                                   | `motivation` | `delivers`   | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.source-citations-on-entity-pages`                                    | `motivation.requirement.extracted-facts-cite-their-source`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.sources-page-and-extract-flow`                                       | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.milestone.satisfies.motivation.requirement`                 | `product.milestone.agents-propose-spec-changes-without-workarounds`                   | `motivation.requirement.a-required-attribute-on-a-new-class-is-additive`                     | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.milestone.satisfies.motivation.requirement`                 | `product.milestone.agents-propose-spec-changes-without-workarounds`                   | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.persona.references.business.businessrole`                   | `product.persona.client-maintainer`                                                   | `business.businessrole.client-lander`                                                        | `business`   | `references` | many-to-many | medium   |
 | `product.persona.references.motivation.stakeholder`                  | `product.persona.client-maintainer`                                                   | `motivation.stakeholder.documentation-robotics-project`                                      | `motivation` | `references` | many-to-many | medium   |
 | `product.persona.references.motivation.stakeholder`                  | `product.persona.client-maintainer`                                                   | `motivation.stakeholder.house-project`                                                       | `motivation` | `references` | many-to-many | medium   |
@@ -1978,6 +1981,32 @@ Reached 2026-12-04. |
 | intra-layer | `product.milestone.extraction-you-can-trust-on-real-documents` | `precedes` | outbound  |
 | intra-layer | `product.milestone.notarized-public-release`                   | `precedes` | outbound  |
 
+### Agents propose spec changes without workarounds {#agents-propose-spec-changes-without-workarounds}
+
+**ID**: `product.milestone.agents-propose-spec-changes-without-workarounds`
+
+**Type**: `milestone`
+
+The propose_changes and read tools do what agents filing DR spec proposals expect, so a proposal session needs no follow-up proposals or hand-reading of the compiled spec.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | Criteria:
+- A proposal's new classes can name each other in distinguish_from, the tool says which fields take anchored edits, and a new class's required attributes score additive (#1944)
+- An agent can read a class's attribute ids without the whole class, and list limits are honoured up to the documented max (#1945)
+- A mapping_rule create lands at the position given (#1962) |
+| status        | active                                                                                                                                                                                                                                                                                                                                                                                    |
+
+#### Relationships
+
+| Type        | Related Element                                                                      | Predicate   | Direction |
+| ----------- | ------------------------------------------------------------------------------------ | ----------- | --------- |
+| inter-layer | `motivation.requirement.a-required-attribute-on-a-new-class-is-additive`             | `satisfies` | outbound  |
+| inter-layer | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal` | `satisfies` | outbound  |
+| intra-layer | `product.milestone.agents-work-smoothly-in-context-studio`                           | `precedes`  | inbound   |
+
 ### Agents work smoothly in Context Studio {#agents-work-smoothly-in-context-studio}
 
 **ID**: `product.milestone.agents-work-smoothly-in-context-studio`
@@ -2004,6 +2033,7 @@ Reached 2026-12-01.
 
 | Type        | Related Element                                                     | Predicate  | Direction |
 | ----------- | ------------------------------------------------------------------- | ---------- | --------- |
+| intra-layer | `product.milestone.agents-propose-spec-changes-without-workarounds` | `precedes` | outbound  |
 | intra-layer | `product.milestone.context-studios-own-tests-and-tooling-run-clean` | `precedes` | outbound  |
 
 ### Chat with schema and data {#chat-with-schema-and-data}
@@ -3782,4 +3812,4 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 ---
 
-Generated: 2026-12-04T18:53:53.117Z | Model Version: 0.1.0
+Generated: 2026-12-04T19:02:28.232Z | Model Version: 0.1.0

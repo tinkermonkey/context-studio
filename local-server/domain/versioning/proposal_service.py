@@ -1618,6 +1618,10 @@ class ProposalService:
                     key: current.get(key) for key in operation.fields[DATA_FIELD]
                 }
         others = {name: value for name, value in operation.fields.items() if name != DATA_FIELD}
+        if kind is K.ATTRIBUTE and op is OperationType.CREATE and _owner_is_new(others):
+            # Nothing of an owner this proposal creates exists yet, so a required
+            # attribute on it breaks nothing (#1944).
+            others.pop("is_required", None)
         operation.scope = classify_scope(op, others, operation.base, claimed)
         if kind is K.INDIVIDUAL and DATA_FIELD in operation.fields:
             attributes = self._check_data_proposed(operation, target)
@@ -1628,7 +1632,7 @@ class ProposalService:
 
     def _resolve_text_edits(self, operation: ProposedOperation) -> None:
         """
-        Turn an update's anchored edits of description or vision (#1630) into
+        Turn an update's anchored edits of a long text field (#1630) into
         the text they make of the target's current value, kept in `fields`,
         with the edits kept in `text_edits`. The usual checks then see a plain
         update; `base` is captured from the same text later in _validated.
@@ -2236,7 +2240,7 @@ class ProposalService:
         self, operation: ProposedOperation, refs: dict[str, OperationKind]
     ) -> None:
         """Each id field names an existing entity of an allowed kind, or an earlier ref."""
-        self._check_distinguish_from(operation)
+        self._check_distinguish_from(operation, refs)
         for name, value in operation.fields.items():
             kinds = ID_FIELDS.get(name)
             if kinds is None or value is None:
@@ -2262,11 +2266,14 @@ class ProposalService:
                         f"{name} {item} is not an existing {' or '.join(k.value for k in kinds)}",
                     )
 
-    def _check_distinguish_from(self, operation: ProposedOperation) -> None:
+    def _check_distinguish_from(
+        self, operation: ProposedOperation, refs: Mapping[str, OperationKind]
+    ) -> None:
         """
         A class's distinguish_from names existing classes (of the class's taxonomy,
-        checked when it applies). A class the proposal creates can't be named yet;
-        one the class already names is kept even if it has since been deleted.
+        checked when it applies), or by "$ref" a class an earlier create in the
+        proposal makes (#1944). One the class already names is kept even if it
+        has since been deleted.
         """
         entries = operation.fields.get("distinguish_from")
         if operation.kind is not K.CLASS or not entries:
@@ -2280,11 +2287,18 @@ class ProposalService:
         for entry in normalize_distinguish_from(entries):
             class_id = entry["class_id"]
             if _is_ref(class_id):
-                raise _Invalid(
-                    "invalid",
-                    f"distinguish_from can't name {class_id}, a class this proposal"
-                    " creates; name it in a later proposal",
-                )
+                ref_kind = refs.get(class_id[1:])
+                if ref_kind is None:
+                    raise _Invalid(
+                        "unknown_ref",
+                        f"distinguish_from {class_id} names no create earlier in the proposal",
+                    )
+                if ref_kind is not K.CLASS:
+                    raise _Invalid(
+                        "endpoint_not_found",
+                        f"distinguish_from {class_id} is a {ref_kind.value}, not a class",
+                    )
+                continue
             if class_id not in kept and self._load(K.CLASS, class_id) is None:
                 raise _Invalid(
                     "endpoint_not_found",
@@ -3799,6 +3813,11 @@ class ProposalService:
                 for name, value in operation.fields.items()
             }
             self._resolve_mapping_ids(operation, fields, refs)
+            if fields.get("distinguish_from"):
+                fields["distinguish_from"] = [
+                    {**entry, "class_id": self._resolved(entry["class_id"], refs)}
+                    for entry in normalize_distinguish_from(fields["distinguish_from"])
+                ]
             if operation.restore:
                 return self._restore(operation, fields, run_id)
             if operation.op is not OperationType.CREATE:
@@ -6547,6 +6566,11 @@ def _free_ref(stem: str, used: set[str]) -> str:
     ref = f"{stem}_{n}"
     used.add(ref)
     return ref
+
+
+def _owner_is_new(fields: Mapping[str, Any]) -> bool:
+    """Whether an attribute create's owner (class or relationship type) is a "$ref"."""
+    return _is_ref(fields.get("class_id")) or _is_ref(fields.get("property_definition_id"))
 
 
 def _with_dependents(

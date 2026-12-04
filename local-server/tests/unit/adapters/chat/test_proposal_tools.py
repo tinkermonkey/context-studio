@@ -457,6 +457,28 @@ class TestProposeChanges:
         assert result["unchecked_seqs"] == [1]
         assert "valid_seqs" not in result
 
+    async def test_an_operation_key_it_does_not_take_is_refused_not_dropped(self):
+        """#1962: a rule's position beside fields was ignored, so the rule landed last."""
+        service = FakeProposalService(proposal=make_proposal([make_operation(1)]))
+        rule = {
+            "seq": 1,
+            "op": "create",
+            "kind": "mapping_rule",
+            "position": 7,
+            "fields": {"mapping_id": "map-1", "kind": "element", "params": {}},
+        }
+
+        outcome, result = await call(
+            service, "propose_changes", taxonomy_id=TAXONOMY, title="t", operations=[rule]
+        )
+
+        assert service.calls == []
+        assert result["stored"] is False
+        [problem] = result["operations"]
+        assert problem["seq"] == 1
+        assert "['position']" in problem["message"]
+        assert "goes in fields" in problem["message"]
+
     @pytest.mark.parametrize(
         "args",
         [
