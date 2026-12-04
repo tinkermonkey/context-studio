@@ -4318,3 +4318,34 @@ api.operation.get-mapping-rules-at-risk:
     created_at: 2026-12-03T19:01:39.946Z
     updated_at: 2026-12-03T19:01:39.946Z
     version: 1
+api.operation.propose-rule-fixes:
+  id: b66581bd-42f8-457d-aa51-a2df791c1948
+  path: api.operation.propose-rule-fixes
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Propose Rule Fixes
+  description: "POST /api/proposals/rule-fixes: propose fixes to mapping rules on the taxonomy that owns them (mapping and mapping_rule operations, no seq). They join the open proposal into_proposal_id names, or the taxonomy's one open proposal; with none open (or new_proposal) a new proposal whose rationale names the blocked proposal. Returns the proposal and whether it was created. 422 when an operation is not a mapping or mapping-rule change of that taxonomy, into_proposal_id is not open there, several are open and the request doesn't say which (rule_fix_choose_proposal), or a fix fails validation."
+  attributes:
+    operationId: propose_rule_fixes_api_proposals_rule_fixes_post
+    summary: Propose Rule Fixes
+    tags: proposals
+    http_method: POST
+    http_path: /api/proposals/rule-fixes
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/proposals_routes.py
+        symbol: propose_rule_fixes
+  accepted_gaps:
+    - direction: outgoing
+      predicate: composes
+      other_spec_node_id: api.responses
+      reason: Its response (created + the proposal) is modelled by the operation's summary and the get-proposal response it reuses; a separate api.responses element would only restate ChangeProposalResponse.
+      decided_by: agent
+      decided_at: 2026-12-03T21:30:21.143Z
+      changeset: changeset-1796332485812-7oj9q5wa7
+  metadata:
+    created_at: 2026-12-03T21:15:07.311Z
+    updated_at: 2026-12-03T21:15:07.311Z
+    version: 1

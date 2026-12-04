@@ -90,11 +90,11 @@
     layer: application
     targetLayer: data-model
     category: structural
+  timestamp: 2026-12-03T21:29:58.102Z
+  sequenceNumber: 3
   origin:
     by: agent
     suggestedBy: edge:CALLS
-  timestamp: 2026-12-03T21:29:58.102Z
-  sequenceNumber: 3
 - type: relationship-add
   elementId: application.applicationfunction.proposal-service-propose-rule-fixes::depends-on::application.applicationfunction.proposal-amendment
   layerName: application
@@ -104,8 +104,8 @@
     predicate: depends-on
     layer: application
     category: structural
+  timestamp: 2026-12-03T21:29:58.102Z
+  sequenceNumber: 4
   origin:
     by: agent
     suggestedBy: edge:CALLS
-  timestamp: 2026-12-03T21:29:58.102Z
-  sequenceNumber: 4

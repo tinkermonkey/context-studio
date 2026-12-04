@@ -16,11 +16,11 @@ REST APIs, operations, endpoints, and API integrations.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 509   |
+| Elements                  | 510   |
 | Intra-Layer Relationships | 391   |
-| Inter-Layer Relationships | 628   |
+| Inter-Layer Relationships | 631   |
 | Inbound Relationships     | 240   |
-| Outbound Relationships    | 388   |
+| Outbound Relationships    | 391   |
 
 **Cross-Layer References**:
 
@@ -193,6 +193,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.preview-recognition`                            | `operation`       | 2             |
 | `api.operation.preview-revert`                                 | `operation`       | 1             |
 | `api.operation.propose-reversal`                               | `operation`       | 1             |
+| `api.operation.propose-rule-fixes`                             | `operation`       | 0             |
 | `api.operation.publish-taxonomy`                               | `operation`       | 2             |
 | `api.operation.pull-changes`                                   | `operation`       | 1             |
 | `api.operation.push-changes`                                   | `operation`       | 1             |
@@ -768,6 +769,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                   | `api.operation.get-proposal-document`                                                | `product.feature.proposal-document`                                                     | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.realizes.application.applicationfunction`  | `api.operation.get-proposal-document`                                                | `application.applicationfunction.proposal-document-export`                              | `application` | `realizes`   | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-proposal-document`                                                | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.get-proposal`                                                         | `product.feature.fix-rules-on-the-owning-taxonomy`                                      | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-proposal`                                                         | `product.feature.mapping-rule-replacement-suggestions`                                  | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-proposal`                                                         | `product.feature.proposal-queue-and-detail`                                             | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-proposal`                                                         | `product.feature.suggested-mapping-rule-fixes`                                          | `product`     | `exposes`    | many-to-many | medium   |
@@ -903,6 +905,8 @@ flowchart TB
 | `api.operation.realizes.application.applicationfunction`  | `api.operation.propose-reversal`                                                     | `application.applicationfunction.reversal-planning`                                     | `application` | `realizes`   | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.propose-reversal`                                                     | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.propose-reversal`                                                     | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`             | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.propose-rule-fixes`                                                   | `product.feature.fix-rules-on-the-owning-taxonomy`                                      | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.references.application.applicationservice` | `api.operation.propose-rule-fixes`                                                   | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.publish-taxonomy`                                                     | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.publish-taxonomy`                                                     | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.pull-changes`                                                         | `product.feature.change-history-and-sync`                                               | `product`     | `exposes`    | many-to-many | medium   |
@@ -3679,6 +3683,7 @@ A proposal; each pending or failed operation says whether it is stale.
 
 | Type        | Related Element                                        | Predicate    | Direction |
 | ----------- | ------------------------------------------------------ | ------------ | --------- |
+| inter-layer | `product.feature.fix-rules-on-the-owning-taxonomy`     | `exposes`    | outbound  |
 | inter-layer | `product.feature.mapping-rule-replacement-suggestions` | `exposes`    | outbound  |
 | inter-layer | `product.feature.proposal-queue-and-detail`            | `exposes`    | outbound  |
 | inter-layer | `product.feature.suggested-mapping-rule-fixes`         | `exposes`    | outbound  |
@@ -5392,6 +5397,31 @@ Propose the reversal of a landed proposal: a new proposal built from its run's c
 | inter-layer | `testing.testcoveragetarget.proposal-reversal`                              | `covers`     | inbound   |
 | inter-layer | `ux.actioncomponent.revert-control`                                         | `triggers`   | inbound   |
 | intra-layer | `api.responses.propose-reversal-responses`                                  | `composes`   | outbound  |
+
+### Propose Rule Fixes {#propose-rule-fixes}
+
+**ID**: `api.operation.propose-rule-fixes`
+
+**Type**: `operation`
+
+POST /api/proposals/rule-fixes: propose fixes to mapping rules on the taxonomy that owns them (mapping and mapping_rule operations, no seq). They join the open proposal into_proposal_id names, or the taxonomy's one open proposal; with none open (or new_proposal) a new proposal whose rationale names the blocked proposal. Returns the proposal and whether it was created. 422 when an operation is not a mapping or mapping-rule change of that taxonomy, into_proposal_id is not open there, several are open and the request doesn't say which (rule_fix_choose_proposal), or a fix fails validation.
+
+#### Attributes
+
+| Name        | Value                                            |
+| ----------- | ------------------------------------------------ |
+| http_method | POST                                             |
+| http_path   | /api/proposals/rule-fixes                        |
+| operationId | propose_rule_fixes_api_proposals_rule_fixes_post |
+| summary     | Propose Rule Fixes                               |
+| tags        | proposals                                        |
+
+#### Relationships
+
+| Type        | Related Element                                    | Predicate    | Direction |
+| ----------- | -------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.fix-rules-on-the-owning-taxonomy` | `exposes`    | outbound  |
+| inter-layer | `application.applicationservice.proposal-service`  | `references` | outbound  |
 
 ### Publish Taxonomy {#publish-taxonomy}
 
@@ -11410,4 +11440,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-03T22:00:31.310Z | Model Version: 0.1.0
+Generated: 2026-12-04T14:35:43.803Z | Model Version: 0.1.0

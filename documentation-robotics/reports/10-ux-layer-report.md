@@ -16,11 +16,11 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 275   |
-| Intra-Layer Relationships | 522   |
-| Inter-Layer Relationships | 417   |
-| Inbound Relationships     | 96    |
-| Outbound Relationships    | 321   |
+| Elements                  | 276   |
+| Intra-Layer Relationships | 523   |
+| Inter-Layer Relationships | 420   |
+| Inbound Relationships     | 97    |
+| Outbound Relationships    | 323   |
 
 **Cross-Layer References**:
 
@@ -149,6 +149,7 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-proposal-comparison`              | `dataconfig`        | 1             |
 | `ux.dataconfig.use-proposal-decisions`               | `dataconfig`        | 1             |
 | `ux.dataconfig.use-propose-reversal`                 | `dataconfig`        | 1             |
+| `ux.dataconfig.use-propose-rule-fixes`               | `dataconfig`        | 1             |
 | `ux.dataconfig.use-publish-diff-stats`               | `dataconfig`        | 1             |
 | `ux.dataconfig.use-publish-taxonomy`                 | `dataconfig`        | 1             |
 | `ux.dataconfig.use-pull-sync`                        | `dataconfig`        | 1             |
@@ -214,7 +215,7 @@ User interface components, screens, and user experience elements.
 | `ux.statepattern.crud-entity-pattern`                | `statepattern`      | 1             |
 | `ux.subview.add-source-panel`                        | `subview`           | 2             |
 | `ux.subview.attribute-removals`                      | `subview`           | 4             |
-| `ux.subview.blocked-change-fixes`                    | `subview`           | 4             |
+| `ux.subview.blocked-change-fixes`                    | `subview`           | 5             |
 | `ux.subview.change-history-list`                     | `subview`           | 2             |
 | `ux.subview.chat-panel`                              | `subview`           | 5             |
 | `ux.subview.claim-inspector`                         | `subview`           | 7             |
@@ -403,6 +404,7 @@ flowchart TB
 | `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.not-an-element-opens-the-reason-step`                          | `ux.subview.review-inspector`                                                | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.actioncomponent`       | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                   | `ux.actioncomponent.proposal-short-id`                                       | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                  | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                   | `ux.view.proposals-view`                                                     | `ux`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.rule-of-another-taxonomy-offers-a-proposal-there`              | `ux.subview.blocked-change-fixes`                                            | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                | `ux.subview.proposal-id-resolver`                                            | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                  | `testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule`               | `ux.view.propose-mapping-change-drawer`                                      | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcoveragemodel.covers.ux.uxapplication`     | `testing.testcoveragemodel.context-studio-ux-test-coverage-model`                      | `ux.uxapplication.context-studio-spa`                                        | `ux`         | `covers`     | many-to-many | medium   |
@@ -702,6 +704,7 @@ flowchart TB
 | `ux.view.realizes.product.feature`                      | `ux.view.proposal-compare-view`                                                        | `product.feature.compare-two-pipelines`                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.proposal-detail-view`                                                         | `product.feature.apply-failures-point-to-the-fix`                            | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.proposal-detail-view`                                                         | `product.feature.fix-blocked-rules-from-review`                              | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                      | `ux.view.proposal-detail-view`                                                         | `product.feature.fix-rules-on-the-owning-taxonomy`                           | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.proposal-detail-view`                                                         | `product.feature.gold-mode`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.proposal-detail-view`                                                         | `product.feature.proposal-queue-and-detail`                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.proposal-detail-view`                                                         | `product.feature.proposal-review-page`                                       | `product`    | `realizes`   | many-to-many | medium   |
@@ -717,6 +720,7 @@ flowchart TB
 | `ux.view.satisfies.motivation.requirement`              | `ux.view.proposals-view`                                                               | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`              | `ux.view.proposals-view`                                                               | `motivation.requirement.reversed-proposal-status`                            | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.serves.business.businessrole`                  | `ux.view.proposals-view`                                                               | `business.businessrole.reviewer`                                             | `business`   | `serves`     | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                      | `ux.view.propose-delete-drawer`                                                        | `product.feature.fix-rules-on-the-owning-taxonomy`                           | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.propose-delete-drawer`                                                        | `product.feature.warn-before-proposing-a-delete`                             | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.propose-delete-drawer`                                                        | `product.feature.warn-before-removing-an-attribute-or-allowed-value`         | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.propose-mapping-change-drawer`                                                | `product.feature.fix-blocked-rules-from-review`                              | `product`    | `realizes`   | many-to-many | medium   |
@@ -3553,6 +3557,27 @@ POST /api/proposals/\{proposal_id\}/reversal.
 | inter-layer | `api.response.change-proposal-response` | `maps-to`  | outbound  |
 | intra-layer | `ux.view.propose-reversal-dialog`       | `binds-to` | inbound   |
 
+### Use Propose Rule Fixes {#use-propose-rule-fixes}
+
+**ID**: `ux.dataconfig.use-propose-rule-fixes`
+
+**Type**: `dataconfig`
+
+useProposeRuleFixes: the mutation behind Start a proposal on &lt;taxonomy&gt; (POST /api/proposals/rule-fixes); invalidates the proposal queries so the blocked change shows the proposal that must land first.
+
+#### Attributes
+
+| Name   | Value                     |
+| ------ | ------------------------- |
+| source | api                       |
+| target | /api/proposals/rule-fixes |
+
+#### Relationships
+
+| Type        | Related Element                   | Predicate  | Direction |
+| ----------- | --------------------------------- | ---------- | --------- |
+| intra-layer | `ux.subview.blocked-change-fixes` | `binds-to` | inbound   |
+
 ### usePublishDiffStats {#usepublishdiffstats}
 
 **ID**: `ux.dataconfig.use-publish-diff-stats`
@@ -5096,13 +5121,15 @@ BlockedChangeFixes: in the review inspector's Decide block, under a mapping_in_u
 
 #### Relationships
 
-| Type        | Related Element                                                     | Predicate  | Direction |
-| ----------- | ------------------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `testing.testcasesketch.blocked-change-offers-rule-fixes-in-review` | `tests`    | inbound   |
-| intra-layer | `ux.dataconfig.use-amend-change-proposal`                           | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-mapping`                                         | `binds-to` | outbound  |
-| intra-layer | `ux.view.proposal-detail-view`                                      | `composes` | inbound   |
-| intra-layer | `ux.view.propose-delete-drawer`                                     | `composes` | inbound   |
+| Type        | Related Element                                                           | Predicate  | Direction |
+| ----------- | ------------------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `testing.testcasesketch.blocked-change-offers-rule-fixes-in-review`       | `tests`    | inbound   |
+| inter-layer | `testing.testcasesketch.rule-of-another-taxonomy-offers-a-proposal-there` | `tests`    | inbound   |
+| intra-layer | `ux.dataconfig.use-amend-change-proposal`                                 | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-mapping`                                               | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-propose-rule-fixes`                                    | `binds-to` | outbound  |
+| intra-layer | `ux.view.proposal-detail-view`                                            | `composes` | inbound   |
+| intra-layer | `ux.view.propose-delete-drawer`                                           | `composes` | inbound   |
 
 ### Change History List {#change-history-list}
 
@@ -6830,6 +6857,7 @@ The one review surface for a proposal (ProposalDetailPage): header (its id chip 
 | inter-layer | `testing.testcoveragetarget.ux-component-tests`                              | `covers`    | inbound   |
 | inter-layer | `product.feature.apply-failures-point-to-the-fix`                            | `realizes`  | outbound  |
 | inter-layer | `product.feature.fix-blocked-rules-from-review`                              | `realizes`  | outbound  |
+| inter-layer | `product.feature.fix-rules-on-the-owning-taxonomy`                           | `realizes`  | outbound  |
 | inter-layer | `product.feature.gold-mode`                                                  | `realizes`  | outbound  |
 | inter-layer | `product.feature.proposal-queue-and-detail`                                  | `realizes`  | outbound  |
 | inter-layer | `product.feature.proposal-review-page`                                       | `realizes`  | outbound  |
@@ -6939,6 +6967,7 @@ ProposeDeleteDrawer: opened from the class or property drawer when mapping rules
 | inter-layer | `testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break`   | `tests`    | inbound   |
 | inter-layer | `testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break` | `tests`    | inbound   |
 | inter-layer | `testing.testcoveragetarget.mapping-pages`                                  | `covers`   | inbound   |
+| inter-layer | `product.feature.fix-rules-on-the-owning-taxonomy`                          | `realizes` | outbound  |
 | inter-layer | `product.feature.warn-before-proposing-a-delete`                            | `realizes` | outbound  |
 | inter-layer | `product.feature.warn-before-removing-an-attribute-or-allowed-value`        | `realizes` | outbound  |
 | intra-layer | `ux.dataconfig.use-create-change-proposal`                                  | `binds-to` | outbound  |
@@ -7479,4 +7508,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-03T22:00:31.310Z | Model Version: 0.1.0
+Generated: 2026-12-04T14:35:43.803Z | Model Version: 0.1.0
