@@ -321,6 +321,47 @@ class ChangeProposalAmendRequest(BaseModel):
     )
 
 
+class RuleFixOperationRequest(BaseModel):
+    """One suggested rule fix, as a mapping use's suggested_fixes[].operation gives it."""
+
+    op: OperationType = Field(..., description="update or delete")
+    kind: OperationKind = Field(..., description="mapping_rule, or mapping for its settings")
+    target_id: str = Field(..., description="The rule, or the mapping")
+    fields: dict[str, Any] = Field(
+        default_factory=dict, description='An update\'s {"params": ...} or {"settings": ...}'
+    )
+    rationale: Optional[str] = None
+
+
+class RuleFixesRequest(BaseModel):
+    """
+    Fixes for mapping rules of another taxonomy that block a change (#1866),
+    proposed on the taxonomy that owns them.
+    """
+
+    taxonomy_id: str = Field(..., description="The taxonomy that owns the rules")
+    operations: list[RuleFixOperationRequest] = Field(
+        ..., description="The fixes; each takes the next free seq of the proposal they go to"
+    )
+    blocked_proposal_id: Optional[str] = Field(
+        default=None, description="The proposal (on another taxonomy) the rules block"
+    )
+    blocked_change: Optional[str] = Field(
+        default=None,
+        description="For a change not proposed yet: what it is (e.g. 'the delete of class "
+        "Person on taxonomy People'), named in the new proposal's rationale",
+    )
+    into_proposal_id: Optional[str] = Field(
+        default=None,
+        description="The open proposal on the taxonomy the fixes join. Needed (or "
+        "new_proposal) when several are open; with one open they join it, with none a new "
+        "proposal is made",
+    )
+    new_proposal: bool = Field(
+        default=False, description="Start a new proposal even though some are open"
+    )
+
+
 class ChangeProposalWithdrawRequest(BaseModel):
     """Withdraw an open proposal, as its proposer (#1624)."""
 
@@ -1420,3 +1461,13 @@ class ApprovalPolicyResponse(BaseModel):
             auto_apply=[AutoApplyRuleSchema.model_validate(r) for r in rules["auto_apply"]],
             min_probability=rules["min_probability"],
         )
+
+
+class RuleFixesResponse(BaseModel):
+    """Where proposed rule fixes went (#1866)."""
+
+    created: bool = Field(
+        ...,
+        description="True: a new proposal on the taxonomy; false: added to its open proposal",
+    )
+    proposal: ChangeProposalResponse

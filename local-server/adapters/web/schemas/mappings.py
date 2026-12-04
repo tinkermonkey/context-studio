@@ -9,7 +9,7 @@ from domain.mapping.check import MappingCheck, MappingProblem
 from domain.mapping.choices import Choice, MappingChoices, SideChoices
 from domain.mapping.effect import RuleEffect
 from domain.mapping.fixes import SuggestedFix
-from domain.mapping.in_use import MappingUse, order_to_fix
+from domain.mapping.in_use import FixElsewhere, MappingUse, order_to_fix
 from domain.versioning.proposal_service import RuleAtRisk
 
 
@@ -262,6 +262,26 @@ class SuggestedFixResponse(BaseModel):
         )
 
 
+class FixElsewhereResponse(BaseModel):
+    """The open proposal on the taxonomy that owns a rule which fixes it, and must land first."""
+
+    proposal_id: str
+    proposal_title: str
+    proposal_status: str = Field(..., description="open while it has undecided operations")
+    seq: int = Field(..., description="Its operation that stops the rule naming the entity")
+    operation_status: str = Field(..., description="That operation's status: pending or failed")
+
+    @classmethod
+    def from_domain(cls, fix: FixElsewhere) -> "FixElsewhereResponse":
+        return cls(
+            proposal_id=fix.proposal_id,
+            proposal_title=fix.proposal_title,
+            proposal_status=fix.proposal_status,
+            seq=fix.seq,
+            operation_status=fix.operation_status,
+        )
+
+
 class MappingUseResponse(BaseModel):
     """A rule, or a mapping's settings, that names an entity a change would remove."""
 
@@ -291,10 +311,15 @@ class MappingUseResponse(BaseModel):
         "rule so it no longer names the entity; that one applies first. Null when none does "
         "or the rule is on another taxonomy",
     )
-
+    fixed_elsewhere: Optional[FixElsewhereResponse] = Field(
+        default=None,
+        description="On a proposal read, for a rule of another taxonomy: the open proposal "
+        "there with an undecided operation that fixes it, which must land first (computed on "
+        "each read, never stored). Once it lands nothing names the entity and the use is gone",
+    )
     suggested_fixes: list[SuggestedFixResponse] = Field(
         default_factory=list,
-        description="On a proposal read, when no operation of the proposal fixes it yet: "
+        description="On a proposal read, when nothing fixes it yet (here or elsewhere): "
         "the edits that would let the change through, the ones that keep most of the rule "
         "first (retarget, narrow or drop parts, then delete). Apply one, then the change. "
         "Empty on the /mappings/uses lookup",
@@ -325,6 +350,11 @@ class MappingUseResponse(BaseModel):
             entity_id=use.entity_id,
             detail=use.detail,
             fixed_by_seq=use.fixed_by_seq,
+            fixed_elsewhere=(
+                FixElsewhereResponse.from_domain(use.fixed_elsewhere)
+                if use.fixed_elsewhere
+                else None
+            ),
         )
 
 

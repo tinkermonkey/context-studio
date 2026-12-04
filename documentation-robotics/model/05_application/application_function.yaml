@@ -617,3 +617,24 @@ application.applicationfunction.staged-mapping-fixes-apply-first:
     created_at: 2026-12-03T19:02:49.047Z
     updated_at: 2026-12-03T19:02:49.047Z
     version: 1
+application.applicationfunction.fix-on-the-owning-taxonomy:
+  id: 5aa4e608-9787-42bf-9114-efc6fb93af47
+  path: application.applicationfunction.fix-on-the-owning-taxonomy
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Fix on the Owning Taxonomy
+  description: "ProposalService: for each mapping use on another taxonomy, the open proposal on that taxonomy with an undecided operation that stops the rule (or the settings) naming the entity is the one that must land first (fixed_elsewhere: proposal id, title, status, the fixing seq and its status), computed on every read, no table or column; such a use carries no suggested fixes. propose_rule_fixes takes mapping and mapping_rule fixes for one taxonomy and adds them to the open proposal into_proposal_id names, or the taxonomy's one open proposal (next free seqs); proposes a new one (rationale naming the blocked proposal) when none is open or new_proposal is set; with several open and no choice it refuses with rule_fix_choose_proposal."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService.propose_rule_fixes
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService._fixed_elsewhere
+      - file: local-server/domain/mapping/in_use.py
+        symbol: FixElsewhere
+  metadata:
+    created_at: 2026-12-03T21:15:07.311Z
+    updated_at: 2026-12-03T21:15:07.311Z
+    version: 1

@@ -9,6 +9,7 @@ import {
   type ChangeProposalRejectRequest,
   type ChangeProposalReopenRequest,
   type ProposedOperationRequest,
+  type RuleFixesRequest,
   type SplitIndividualRequest,
 } from "@/api/services/proposals";
 
@@ -120,6 +121,20 @@ export function useAmendChangeProposal() {
       // The taxonomy's approval policy may apply what was added.
       invalidateOntology(queryClient);
     },
+  });
+}
+
+/**
+ * Start (or add to) a proposal on the taxonomy that owns mapping rules blocking a change on
+ * another (#1866). Refreshes the proposals, so the blocked change reads the proposal that must
+ * land first.
+ */
+export function useProposeRuleFixes() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: RuleFixesRequest) => proposalsService.proposeRuleFixes(data),
+    meta: { skipGlobalErrorToast: true },
+    onSuccess: () => invalidateOntology(queryClient),
   });
 }
 

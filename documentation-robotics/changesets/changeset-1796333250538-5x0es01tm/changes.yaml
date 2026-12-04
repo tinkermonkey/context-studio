@@ -1,0 +1,111 @@
+- type: add
+  elementId: api.operation.propose-rule-fixes
+  layerName: api
+  after:
+    id: 6bd36d3f-be48-401c-a3f2-09d16b790370
+    path: api.operation.propose-rule-fixes
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: propose_rule_fixes
+    description: "Propose fixes to the mapping rules of a taxonomy that block a change on another (#1866): a mapping use's suggested_fixes[].operation, sent as it is. They are added to the taxonomy's newest open proposal, else proposed as a new proposal whose rationale names the blocked proposa..."
+    attributes:
+      operationId: propose_rule_fixes_api_proposals_rule_fixes_post
+      summary: Propose fixes to another taxonomy's mapping rules that block a change
+      tags: proposals
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/proposals_routes.py
+          symbol: propose_rule_fixes
+    metadata:
+      created_at: 2026-12-03T21:29:20.743Z
+      updated_at: 2026-12-03T21:29:20.743Z
+      version: 1
+  timestamp: 2026-12-03T21:29:21.728Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-0
+- type: add
+  elementId: application.applicationfunction.proposal-service-propose-rule-fixes
+  layerName: application
+  after:
+    id: 3f0c6290-6183-4f09-9692-cd42f778f3a1
+    path: application.applicationfunction.proposal-service-propose-rule-fixes
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: ProposalService.propose_rule_fixes
+    description: "Propose fixes to mapping rules on the taxonomy that owns them, for a change on another taxonomy they block (#1866): added to the taxonomy's newest open proposal (at the next free seqs), else a new proposal whose rationale names the blocked proposal (or, for a change not yet pr..."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/proposal_service.py
+          symbol: ProposalService.propose_rule_fixes
+    metadata:
+      created_at: 2026-12-03T21:29:20.743Z
+      updated_at: 2026-12-03T21:29:20.743Z
+      version: 1
+  timestamp: 2026-12-03T21:29:21.728Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:decide-card-2
+- type: add
+  elementId: ux.dataconfig.use-propose-rule-fixes
+  layerName: ux
+  after:
+    id: 11f8d583-8178-4863-b2c5-65949cfa4bab
+    path: ux.dataconfig.use-propose-rule-fixes
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useProposeRuleFixes
+    description: Start (or add to) a proposal on the taxonomy that owns mapping rules blocking a change on another (#1866). Refreshes the proposals, so the blocked change reads the proposal that must land first.
+    attributes:
+      source: api
+      target: POST /api/proposals/rule-fixes
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/proposals/useProposalMutations.ts
+          symbol: useProposeRuleFixes
+    metadata:
+      created_at: 2026-12-03T21:29:20.743Z
+      updated_at: 2026-12-03T21:29:20.743Z
+      version: 1
+  timestamp: 2026-12-03T21:29:21.728Z
+  sequenceNumber: 2
+  origin:
+    by: agent
+    rule: project:decide-card-1
+- type: relationship-add
+  elementId: application.applicationfunction.proposal-service-propose-rule-fixes::accesses::data-model.objectschema.proposal-filter
+  layerName: application
+  after:
+    source: application.applicationfunction.proposal-service-propose-rule-fixes
+    target: data-model.objectschema.proposal-filter
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-03T21:29:58.102Z
+  sequenceNumber: 3
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationfunction.proposal-service-propose-rule-fixes::depends-on::application.applicationfunction.proposal-amendment
+  layerName: application
+  after:
+    source: application.applicationfunction.proposal-service-propose-rule-fixes
+    target: application.applicationfunction.proposal-amendment
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T21:29:58.102Z
+  sequenceNumber: 4
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS

@@ -8,6 +8,9 @@ export type OperationCount = components["schemas"]["OperationCountResponse"];
 export type ChangeProposalCreateRequest = components["schemas"]["ChangeProposalCreateRequest"];
 export type ChangeProposalAmendRequest = components["schemas"]["ChangeProposalAmendRequest"];
 export type ProposedOperationRequest = components["schemas"]["ProposedOperationRequest"];
+export type RuleFixOperationRequest = components["schemas"]["RuleFixOperationRequest"];
+export type RuleFixesRequest = components["schemas"]["RuleFixesRequest"];
+export type RuleFixesResponse = components["schemas"]["RuleFixesResponse"];
 export type ChangeProposalApplyRequest = components["schemas"]["ChangeProposalApplyRequest"];
 export type ChangeProposalRejectRequest = components["schemas"]["ChangeProposalRejectRequest"];
 /** Decided operations to reopen, to decide again. */
@@ -147,6 +150,14 @@ class ProposalsService extends BaseService {
   /** The proposal as it would be stored (blockers, mapping rules in use with their fixes); nothing stored. */
   async previewProposal(data: ChangeProposalCreateRequest): Promise<ChangeProposal> {
     return this.post<ChangeProposal>("/api/proposals", data, { dry_run: true });
+  }
+
+  /**
+   * Propose fixes to mapping rules on the taxonomy that owns them (#1866): added to its newest
+   * open proposal, else a new one whose rationale names the blocked proposal.
+   */
+  async proposeRuleFixes(data: RuleFixesRequest): Promise<RuleFixesResponse> {
+    return this.post<RuleFixesResponse>("/api/proposals/rule-fixes", data);
   }
 
   /** Replace, add or remove pending operations of an open proposal, as its proposer. */

@@ -163,8 +163,21 @@ const mapping: Mapping = {
   ],
 };
 
-function serve() {
+/** The open proposals on another taxonomy a rule fix can join (#1866). */
+function serveOpenThere(titles: string[]) {
+  const items = titles.map((title, i) =>
+    createChangeProposal({ id: `open-${i}`, title, status: "open", operations: [] }),
+  );
+  server.use(
+    http.get("*/api/proposals", () =>
+      HttpResponse.json({ items, total: items.length, limit: 50, offset: 0 }),
+    ),
+  );
+}
+
+function serve(openThere: string[] = []) {
   const sent: { amend: unknown[] } = { amend: [] };
+  serveOpenThere(openThere);
   server.use(
     http.get("*/api/mappings/:id/choices", () => HttpResponse.json(choices)),
     http.get("*/api/mappings/:id", () => HttpResponse.json(mapping)),
@@ -340,7 +353,7 @@ describe("BlockedChangeFixes", () => {
     expect(screen.queryByTestId("review-blocked-fix-0-remove")).not.toBeInTheDocument();
   });
 
-  it("names the taxonomy that owns a rule on another taxonomy, with links and no fix", () => {
+  it("names the taxonomy that owns a rule on another taxonomy, with links", () => {
     serve();
     renderFixes([
       use({
@@ -352,7 +365,7 @@ describe("BlockedChangeFixes", () => {
     expect(screen.getByTestId("review-blocked-fix-0-elsewhere")).toHaveTextContent(
       "This rule belongs to C4",
     );
-    // #1869: the owning taxonomy and the rule are links; starting a proposal there is #1866
+    // #1869: the owning taxonomy and the rule are links
     const owner = screen.getByTestId("review-blocked-fix-0-owner-taxonomy");
     expect(owner).toHaveTextContent("C4");
     expect(owner).toHaveAttribute("href", "/app/schema/taxonomies/tax-c4");
@@ -360,7 +373,146 @@ describe("BlockedChangeFixes", () => {
       "href",
       "/app/schema/mappings/map-1?rule=r-1",
     );
-    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    // Its fixes are not added to this proposal: no Edit rule here
+    expect(screen.queryByTestId("review-blocked-fix-0-remove")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("review-blocked-fix-0-edit")).not.toBeInTheDocument();
+  });
+
+  it("starts a proposal on the owning taxonomy with the chosen fix (#1866)", async () => {
+    serve();
+    const sent: unknown[] = [];
+    server.use(
+      http.post("*/api/proposals/rule-fixes", async ({ request }) => {
+        sent.push(await request.json());
+        return HttpResponse.json({
+          created: true,
+          proposal: createChangeProposal({ id: "prop-c4", title: "Fix mapping rules" }),
+        });
+      }),
+    );
+    const user = userEvent.setup();
+    renderFixes([
+      use({
+        owner_taxonomy_id: "tax-c4",
+        owner_taxonomy_title: "C4",
+        suggested_fixes: [
+          fix(
+            "delete_rule",
+            { in_this_proposal: false, taxonomy_id: "tax-c4", taxonomy_title: "C4" },
+            { seq: undefined },
+          ),
+        ],
+      }),
+    ]);
+    const group = screen.getByRole("group", { name: "Start a proposal on C4" });
+    expect(group).toHaveAttribute("data-testid", "review-blocked-fix-0-start");
+    expect(group).toHaveClass("review-blocked-fix__elsewhere");
+    await user.click(await within(group).findByText("Remove rule", { selector: "button:enabled" }));
+    await waitFor(() => expect(sent).toHaveLength(1));
+    expect(sent[0]).toEqual({
+      taxonomy_id: "tax-c4",
+      operations: [
+        expect.objectContaining({ op: "delete", kind: "mapping_rule", target_id: "r-1" }),
+      ],
+      blocked_proposal_id: "prop-1",
+      blocked_change: null,
+      // None open when read: the server starts one (or joins one opened since)
+      into_proposal_id: null,
+      new_proposal: false,
+    });
+    const started = await screen.findByTestId("review-blocked-fixes-started");
+    expect(started).toHaveTextContent("Started proposal Fix mapping rules");
+    expect(screen.getByTestId("review-blocked-fixes-started-proposal")).toHaveAttribute(
+      "href",
+      "/app/proposals/prop-c4",
+    );
+  });
+
+  it("asks which open proposal the fix joins when there are several (#1866)", async () => {
+    serve(["C4 cleanup", "C4 naming"]);
+    const sent: Array<Record<string, unknown>> = [];
+    server.use(
+      http.post("*/api/proposals/rule-fixes", async ({ request }) => {
+        sent.push((await request.json()) as Record<string, unknown>);
+        return HttpResponse.json({
+          created: false,
+          proposal: createChangeProposal({ id: "open-1", title: "C4 naming" }),
+        });
+      }),
+    );
+    const user = userEvent.setup();
+    renderFixes([
+      use({
+        owner_taxonomy_id: "tax-c4",
+        owner_taxonomy_title: "C4",
+        suggested_fixes: [fix("delete_rule", { in_this_proposal: false }, { seq: undefined })],
+      }),
+    ]);
+    const choose = await screen.findByTestId("review-blocked-fix-0-start-choose");
+    expect(choose).toHaveTextContent("C4 has 2 open proposals. Choose the one the fix joins");
+    const remove = screen.getByTestId("review-blocked-fix-0-start-remove");
+    // Nothing is picked for the user: no fix until a proposal is chosen
+    expect(remove).toBeDisabled();
+    expect(
+      within(choose)
+        .getAllByRole("radio")
+        .map((r) => r.closest("label")?.textContent),
+    ).toEqual(["C4 cleanup", "C4 naming", "A new proposal"]);
+    await user.click(screen.getByRole("radio", { name: "C4 naming" }));
+    expect(remove).toBeEnabled();
+    await user.click(remove);
+    await waitFor(() => expect(sent).toHaveLength(1));
+    expect(sent[0]).toMatchObject({ into_proposal_id: "open-1", new_proposal: false });
+
+    await user.click(screen.getByTestId("review-blocked-fix-0-start-choose-new"));
+    await user.click(remove);
+    await waitFor(() => expect(sent).toHaveLength(2));
+    expect(sent[1]).toMatchObject({ into_proposal_id: null, new_proposal: true });
+  });
+
+  it("offers no fix when the open proposals there can't be read (#1866)", async () => {
+    serve();
+    server.use(http.get("*/api/proposals", () => new HttpResponse(null, { status: 500 })));
+    renderFixes([
+      use({
+        owner_taxonomy_id: "tax-c4",
+        owner_taxonomy_title: "C4",
+        suggested_fixes: [fix("delete_rule", { in_this_proposal: false }, { seq: undefined })],
+      }),
+    ]);
+    expect(await screen.findByTestId("review-blocked-fix-0-start-unknown")).toHaveTextContent(
+      "Couldn't read the open proposals on C4",
+    );
+    expect(screen.getByTestId("review-blocked-fix-0-start-remove")).toBeDisabled();
+  });
+
+  it("names the proposal on the owning taxonomy that must land first, with its state", () => {
+    serve();
+    renderFixes([
+      use({
+        owner_taxonomy_id: "tax-c4",
+        owner_taxonomy_title: "C4",
+        suggested_fixes: [],
+        fixed_elsewhere: {
+          proposal_id: "prop-c4",
+          proposal_title: "Unmap Persona",
+          proposal_status: "open",
+          seq: 3,
+          operation_status: "pending",
+        },
+      }),
+    ]);
+    const waiting = screen.getByTestId("review-blocked-fix-0-waiting");
+    expect(waiting).toHaveClass("review-blocked-fix__waiting");
+    expect(waiting).toHaveAttribute("data-state", "pending");
+    expect(waiting).toHaveTextContent(
+      "Must land first: Unmap Persona on C4 (open; its fix, operation #3, is pending)",
+    );
+    expect(screen.getByTestId("review-blocked-fix-0-waiting-proposal")).toHaveAttribute(
+      "href",
+      "/app/proposals/prop-c4",
+    );
+    expect(screen.queryByTestId("review-blocked-fix-0-start")).not.toBeInTheDocument();
   });
 
   it("links a settings use on another taxonomy to the mapping's settings", () => {
@@ -450,6 +602,56 @@ describe("BlockedChangeFixes holding fixes for a delete not yet proposed (#1870)
     expect(sent.amend).toHaveLength(0);
     await waitFor(() =>
       expect(screen.queryByTestId("propose-mapping-change-form")).not.toBeInTheDocument(),
+    );
+  });
+
+  it("names the delete not yet proposed when it starts a proposal on another taxonomy", async () => {
+    serve(["C4 cleanup"]);
+    const sent: Array<Record<string, unknown>> = [];
+    server.use(
+      http.post("*/api/proposals/rule-fixes", async ({ request }) => {
+        sent.push((await request.json()) as Record<string, unknown>);
+        return HttpResponse.json({
+          created: false,
+          proposal: createChangeProposal({ id: "prop-c4", title: "C4 cleanup" }),
+        });
+      }),
+    );
+    const user = userEvent.setup();
+    const operation = {
+      ...remove,
+      mapping_in_use: {
+        uses: [
+          use({
+            owner_taxonomy_id: "tax-c4",
+            owner_taxonomy_title: "C4",
+            suggested_fixes: [fix("delete_rule", { in_this_proposal: false }, { seq: undefined })],
+          }),
+        ],
+        order: [],
+      },
+    };
+    render(
+      <BlockedChangeFixes
+        operation={operation}
+        taxonomyId="tax-1"
+        operations={[operation]}
+        onDraft={() => {}}
+        blockedChange="the delete of class Persona, not yet proposed"
+      />,
+    );
+    // The one open proposal there is named, and the fix joins it
+    expect(await screen.findByTestId("review-blocked-fix-0-start-into")).toHaveTextContent(
+      "Add one of these fixes to C4 cleanup, the open proposal on C4:",
+    );
+    await user.click(screen.getByTestId("review-blocked-fix-0-start-remove"));
+    await waitFor(() => expect(sent).toHaveLength(1));
+    expect(sent[0].into_proposal_id).toBe("open-0");
+    expect(sent[0].new_proposal).toBe(false);
+    expect(sent[0].blocked_proposal_id).toBeNull();
+    expect(sent[0].blocked_change).toBe("the delete of class Persona, not yet proposed");
+    expect(await screen.findByTestId("review-blocked-fixes-started")).toHaveTextContent(
+      "Added the fix to proposal C4 cleanup",
     );
   });
 

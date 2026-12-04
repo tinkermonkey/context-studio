@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-03T22:00:31.307Z
+updated: 2026-12-04T14:35:43.798Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -47,7 +47,7 @@ layers:
     path: documentation-robotics/model/03_product/
     enabled: true
     elements:
-      feature: 40
+      feature: 41
       milestone: 31
       persona: 2
       softwarecapability: 15
@@ -76,7 +76,7 @@ layers:
       applicationcollaboration: 1
       applicationcomponent: 83
       applicationevent: 4
-      applicationfunction: 35
+      applicationfunction: 36
       applicationinteraction: 3
       applicationinterface: 2
       applicationprocess: 18
@@ -105,7 +105,7 @@ layers:
     elements:
       info: 1
       openapidocument: 1
-      operation: 187
+      operation: 188
       ratelimit: 1
       requestbody: 55
       response: 89
@@ -141,7 +141,7 @@ layers:
     elements:
       actioncomponent: 7
       componentinstance: 3
-      dataconfig: 157
+      dataconfig: 158
       experiencestate: 1
       librarycomponent: 10
       statepattern: 1
@@ -182,7 +182,7 @@ layers:
       environmentfactor: 1
       inputspacepartition: 1
       outcomecategory: 2
-      testcasesketch: 42
+      testcasesketch: 45
       testcoveragemodel: 2
       testcoveragetarget: 32
 changeset_history:
@@ -359,6 +359,9 @@ changeset_history:
     action: committed
   - name: warn-before-attribute-removal
     committed_at: 2026-12-03T22:00:31.304Z
+    action: committed
+  - name: fix-rules-on-the-owning-taxonomy
+    committed_at: 2026-12-04T14:35:43.792Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code
