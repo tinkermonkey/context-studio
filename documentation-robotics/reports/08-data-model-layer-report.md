@@ -326,7 +326,7 @@ Array schema for the external_references list on the Class entity — holds enri
 
 **Type**: `objectschema`
 
-\{id, name (unique in the workspace), constituent, perspective (markdown), configuration_ref?, version, digest, retired_at?, created_at, updated_at\}. The digest is computed from name, constituent, perspective and configuration_ref, never stored; every edit to them bumps the version, and each version's persona is kept once (AdvocateVersion: advocate_id, version, the persona, created_at) so an opinion's persona can always be shown.
+\{id, name (unique in the workspace), constituent, perspective (markdown), stated_bar? (markdown: when it should oppose and when a doubt is only a concern), configuration_ref?, version, digest, retired_at?, created_at, updated_at\}. The digest is computed from name, constituent, perspective, configuration_ref and, only when set, stated_bar (so a persona with no bar keeps the digest it had before the field existed), never stored; every edit to them bumps the version, and each version's persona is kept once (AdvocateVersion: advocate_id, version, the persona, created_at) so an opinion's persona can always be shown.
 
 #### Attributes
 
@@ -1732,4 +1732,4 @@ String schema for entity identifiers — UUID v4 format, used as primary keys ac
 
 ---
 
-Generated: 2026-12-04T15:04:07.154Z | Model Version: 0.1.0
+Generated: 2026-12-04T15:17:57.479Z | Model Version: 0.1.0

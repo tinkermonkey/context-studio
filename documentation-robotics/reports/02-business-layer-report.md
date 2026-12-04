@@ -510,7 +510,7 @@ Semantic and name search over schema and individuals (MCP and chat search_entiti
 
 **Type**: `businessobject`
 
-A reusable persona that speaks for one constituent of a taxonomy: its name, the constituent, its perspective (what it cares about and would object to) and how it runs. Defined once in the workspace and assigned to taxonomies, one panel per taxonomy. Five starter advocates ship in code and are copied into the workspace on first start: Senior Ontologist (default on every panel), and Senior Software Architect, Senior Product Manager, Senior Software Engineer and Senior Quality Assurance Engineer (default on a taxonomy imported from the DR spec).
+A reusable persona that speaks for one constituent of a taxonomy: its name, the constituent, its perspective (what it cares about and would object to), an optional stated bar (in its own words, when it should oppose an operation and when a doubt is only a concern) and how it runs. Defined once in the workspace and assigned to taxonomies, one panel per taxonomy. Five starter advocates ship in code and are copied into the workspace on first start, with no stated bar: Senior Ontologist (default on every panel), and Senior Software Architect, Senior Product Manager, Senior Software Engineer and Senior Quality Assurance Engineer (default on a taxonomy imported from the DR spec).
 
 #### Relationships
 
@@ -1056,4 +1056,4 @@ The versioned context-studio-proposal JSON document (version 1): a taxonomy, its
 
 ---
 
-Generated: 2026-12-04T15:04:07.154Z | Model Version: 0.1.0
+Generated: 2026-12-04T15:17:57.479Z | Model Version: 0.1.0

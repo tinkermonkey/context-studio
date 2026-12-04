@@ -18,9 +18,9 @@ Product features, capabilities, personas, and milestones.
 | ------------------------- | ----- |
 | Elements                  | 114   |
 | Intra-Layer Relationships | 182   |
-| Inter-Layer Relationships | 439   |
+| Inter-Layer Relationships | 440   |
 | Inbound Relationships     | 346   |
-| Outbound Relationships    | 93    |
+| Outbound Relationships    | 94    |
 
 **Cross-Layer References**:
 
@@ -408,6 +408,7 @@ flowchart TB
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.workspace-context`                                    | `product.softwarecapability.chat-assistant`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.advocate-opinions-in-review`                                         | `motivation.requirement.an-opinion-goes-stale-when-its-operation-changes`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.advocates-page`                                                      | `motivation.requirement.advocates-advise-and-people-decide`                                  | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                   | `product.feature.advocates-page`                                                      | `motivation.requirement.an-advocate-can-state-its-bar-for-oppose`                            | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.approval-policy`                                                     | `motivation.requirement.a-review-only-proposal-is-never-auto-applied`                        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.approval-policy`                                                     | `motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule` | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.approval-policy`                                                     | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -664,20 +665,21 @@ Define, edit and retire advocates, and assign a panel of them to each taxonomy.
 
 #### Relationships
 
-| Type        | Related Element                                             | Predicate   | Direction |
-| ----------- | ----------------------------------------------------------- | ----------- | --------- |
-| inter-layer | `api.operation.create-advocate`                             | `exposes`   | inbound   |
-| inter-layer | `api.operation.get-advocate`                                | `exposes`   | inbound   |
-| inter-layer | `api.operation.get-panel`                                   | `exposes`   | inbound   |
-| inter-layer | `api.operation.list-advocates`                              | `exposes`   | inbound   |
-| inter-layer | `api.operation.retire-advocate`                             | `exposes`   | inbound   |
-| inter-layer | `api.operation.set-panel`                                   | `exposes`   | inbound   |
-| inter-layer | `api.operation.update-advocate`                             | `exposes`   | inbound   |
-| inter-layer | `motivation.requirement.advocates-advise-and-people-decide` | `satisfies` | outbound  |
-| inter-layer | `ux.view.advocate-form-modal`                               | `realizes`  | inbound   |
-| inter-layer | `ux.view.advocates-view`                                    | `realizes`  | inbound   |
-| inter-layer | `ux.view.retire-advocate-dialog`                            | `realizes`  | inbound   |
-| intra-layer | `product.persona.ontology-curator`                          | `serves`    | outbound  |
+| Type        | Related Element                                                   | Predicate   | Direction |
+| ----------- | ----------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `api.operation.create-advocate`                                   | `exposes`   | inbound   |
+| inter-layer | `api.operation.get-advocate`                                      | `exposes`   | inbound   |
+| inter-layer | `api.operation.get-panel`                                         | `exposes`   | inbound   |
+| inter-layer | `api.operation.list-advocates`                                    | `exposes`   | inbound   |
+| inter-layer | `api.operation.retire-advocate`                                   | `exposes`   | inbound   |
+| inter-layer | `api.operation.set-panel`                                         | `exposes`   | inbound   |
+| inter-layer | `api.operation.update-advocate`                                   | `exposes`   | inbound   |
+| inter-layer | `motivation.requirement.advocates-advise-and-people-decide`       | `satisfies` | outbound  |
+| inter-layer | `motivation.requirement.an-advocate-can-state-its-bar-for-oppose` | `satisfies` | outbound  |
+| inter-layer | `ux.view.advocate-form-modal`                                     | `realizes`  | inbound   |
+| inter-layer | `ux.view.advocates-view`                                          | `realizes`  | inbound   |
+| inter-layer | `ux.view.retire-advocate-dialog`                                  | `realizes`  | inbound   |
+| intra-layer | `product.persona.ontology-curator`                                | `serves`    | outbound  |
 
 ### Apply Failures Point to the Fix {#apply-failures-point-to-the-fix}
 
@@ -3812,4 +3814,4 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 ---
 
-Generated: 2026-12-04T15:04:07.154Z | Model Version: 0.1.0
+Generated: 2026-12-04T15:17:57.479Z | Model Version: 0.1.0

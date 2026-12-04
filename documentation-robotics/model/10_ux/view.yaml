@@ -1181,7 +1181,7 @@ ux.view.advocate-form-modal:
   type: view
   layer_id: ux
   name: Advocate Form Modal
-  description: Define an advocate, or edit one's persona (name, who it speaks for, perspective, advocate_review configuration); an edit sends only what changed.
+  description: Define an advocate, or edit one's persona (name, who it speaks for, perspective, an optional stated bar for oppose, advocate_review configuration); an edit sends only what changed, and emptying the stated bar clears it.
   attributes:
     type: modal
     title: New advocate / Edit advocate

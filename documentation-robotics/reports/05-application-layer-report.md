@@ -18,9 +18,9 @@ Application components, services, and interactions.
 | ------------------------- | ----- |
 | Elements                  | 230   |
 | Intra-Layer Relationships | 512   |
-| Inter-Layer Relationships | 556   |
+| Inter-Layer Relationships | 557   |
 | Inbound Relationships     | 291   |
-| Outbound Relationships    | 265   |
+| Outbound Relationships    | 266   |
 
 **Cross-Layer References**:
 
@@ -646,6 +646,7 @@ flowchart TB
 | `application.applicationinterface.exposes.security.secureresource`     | `application.applicationinterface.rest-api-interface`                                 | `security.secureresource.local-rest-api`                                                     | `security`    | `exposes`    | many-to-many | medium   |
 | `application.applicationprocess.realizes.business.businessprocess`     | `application.applicationprocess.advocate-review-pipeline`                             | `business.businessprocess.ask-the-advocates`                                                 | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationprocess.satisfies.motivation.requirement`      | `application.applicationprocess.advocate-review-pipeline`                             | `motivation.requirement.advocates-advise-and-people-decide`                                  | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `application.applicationprocess.satisfies.motivation.requirement`      | `application.applicationprocess.advocate-review-pipeline`                             | `motivation.requirement.an-advocate-can-state-its-bar-for-oppose`                            | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationprocess.realizes.business.businessprocess`     | `application.applicationprocess.claim-triage-pipeline`                                | `business.businessprocess.triage-claims`                                                     | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationprocess.realizes.business.businessprocess`     | `application.applicationprocess.find-then-type-individual-extraction`                 | `business.businessprocess.extract-a-source-into-a-dataset`                                   | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationprocess.realizes.business.businessprocess`     | `application.applicationprocess.individual-extraction-pipeline`                       | `business.businessprocess.extract-a-source-into-a-dataset`                                   | `business`    | `realizes`   | many-to-many | medium   |
@@ -892,7 +893,7 @@ Composition root collaboration: app.py wires domain services to infrastructure a
 
 **Type**: `applicationcomponent`
 
-adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates (the advocates, or a taxonomy's panel), ask_advocates (checks the advocates asked with AdvocateService.advocates_to_ask and the operations with the run's own check, starts an advocate_review run and returns its run id; allowed on a mirrored taxonomy, since it changes nothing) and get_opinions (a proposal's opinions grouped per operation, stale ones marked with why). PanelSummary gives get_proposal one line per operation on each advocate's latest opinion, and get_run reports how each advocate fared. Defining advocates and setting panels stay in the app.
+adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates (the advocates, or a taxonomy's panel, each with its persona and its stated bar when it has one), ask_advocates (checks the advocates asked with AdvocateService.advocates_to_ask and the operations with the run's own check, starts an advocate_review run and returns its run id; allowed on a mirrored taxonomy, since it changes nothing) and get_opinions (a proposal's opinions grouped per operation, stale ones marked with why). PanelSummary gives get_proposal one line per operation on each advocate's latest opinion, and get_run reports how each advocate fared. Defining advocates and setting panels stay in the app.
 
 #### Attributes
 
@@ -3834,25 +3835,26 @@ HTTP REST interface exposed by FastAPI, providing all routes for ontology manage
 
 **Type**: `applicationprocess`
 
-The advocate_review pipeline type (domain/pipelines/advocate_review/): input \{proposal_id, advocate_ids?, seqs?, taxonomy_id?\}; one item per advocate, defaulting to the taxonomy's panel and the proposal's pending operations. A briefing is built once without an LLM (BriefingBuilder: the taxonomy summary, the proposal, and per operation its change, an evidence pack and the schema neighbourhood). With the ChatModel port and the taxonomy's lookup tools wired (app.py) and lookup_rounds above 0, each advocate answers in a turn of the tool loop (advise_with_lookups), looking the taxonomy up for at most lookup_rounds rounds, every lookup recorded on its opinions; otherwise, or for a model no chat provider serves, with one JSON call through LLMProvider and no tools (advise(), a function other orchestrators can call). Its persona is the system prompt and the model comes from its configuration_ref or the run's configuration (default Claude Sonnet 5.5). Malformed answers are dropped with a warning; a failed advocate records nothing and is named in the run's output; cited names are resolved to taxonomy ids. Opinions are recorded with the run id and the advocate's version and digest, with tokens, timing and lookup counts per advocate in the run's llm_metadata.
+The advocate_review pipeline type (domain/pipelines/advocate_review/): input \{proposal_id, advocate_ids?, seqs?, taxonomy_id?\}; one item per advocate, defaulting to the taxonomy's panel and the proposal's pending operations. A briefing is built once without an LLM (BriefingBuilder: the taxonomy summary, the proposal, and per operation its change, an evidence pack and the schema neighbourhood). With the ChatModel port and the taxonomy's lookup tools wired (app.py) and lookup_rounds above 0, each advocate answers in a turn of the tool loop (advise_with_lookups), looking the taxonomy up for at most lookup_rounds rounds, every lookup recorded on its opinions; otherwise, or for a model no chat provider serves, with one JSON call through LLMProvider and no tools (advise(), a function other orchestrators can call). Its persona is the system prompt (system_prompt(): name, constituent, perspective, and its stated bar for oppose and concern only when it has one, so a persona with no bar is prompted exactly as before) and the model comes from its configuration_ref or the run's configuration (default Claude Sonnet 5.5). Malformed answers are dropped with a warning; a failed advocate records nothing and is named in the run's output; cited names are resolved to taxonomy ids. Opinions are recorded with the run id and the advocate's version and digest, with tokens, timing and lookup counts per advocate in the run's llm_metadata.
 
 #### Relationships
 
-| Type        | Related Element                                             | Predicate    | Direction |
-| ----------- | ----------------------------------------------------------- | ------------ | --------- |
-| inter-layer | `business.businessprocess.ask-the-advocates`                | `realizes`   | outbound  |
-| inter-layer | `motivation.requirement.advocates-advise-and-people-decide` | `satisfies`  | outbound  |
-| intra-layer | `application.applicationfunction.advocate-lookup-tools`     | `depends-on` | outbound  |
-| intra-layer | `application.applicationfunction.claim-ref-resolution`      | `depends-on` | outbound  |
-| intra-layer | `application.applicationfunction.evidence-pack-building`    | `depends-on` | outbound  |
-| intra-layer | `application.applicationfunction.tool-loop`                 | `depends-on` | outbound  |
-| intra-layer | `application.applicationservice.pipeline-selection-service` | `realizes`   | outbound  |
-| intra-layer | `application.applicationservice.advocate-service`           | `serves`     | inbound   |
-| intra-layer | `application.applicationservice.chat-model`                 | `serves`     | inbound   |
-| intra-layer | `application.applicationservice.llmprovider`                | `serves`     | inbound   |
-| intra-layer | `application.applicationservice.ontology-repository`        | `serves`     | inbound   |
-| intra-layer | `application.applicationservice.pipeline-run-status-writer` | `serves`     | inbound   |
-| intra-layer | `application.applicationservice.proposal-service`           | `serves`     | inbound   |
+| Type        | Related Element                                                   | Predicate    | Direction |
+| ----------- | ----------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `business.businessprocess.ask-the-advocates`                      | `realizes`   | outbound  |
+| inter-layer | `motivation.requirement.advocates-advise-and-people-decide`       | `satisfies`  | outbound  |
+| inter-layer | `motivation.requirement.an-advocate-can-state-its-bar-for-oppose` | `satisfies`  | outbound  |
+| intra-layer | `application.applicationfunction.advocate-lookup-tools`           | `depends-on` | outbound  |
+| intra-layer | `application.applicationfunction.claim-ref-resolution`            | `depends-on` | outbound  |
+| intra-layer | `application.applicationfunction.evidence-pack-building`          | `depends-on` | outbound  |
+| intra-layer | `application.applicationfunction.tool-loop`                       | `depends-on` | outbound  |
+| intra-layer | `application.applicationservice.pipeline-selection-service`       | `realizes`   | outbound  |
+| intra-layer | `application.applicationservice.advocate-service`                 | `serves`     | inbound   |
+| intra-layer | `application.applicationservice.chat-model`                       | `serves`     | inbound   |
+| intra-layer | `application.applicationservice.llmprovider`                      | `serves`     | inbound   |
+| intra-layer | `application.applicationservice.ontology-repository`              | `serves`     | inbound   |
+| intra-layer | `application.applicationservice.pipeline-run-status-writer`       | `serves`     | inbound   |
+| intra-layer | `application.applicationservice.proposal-service`                 | `serves`     | inbound   |
 
 ### Alembic Migration Runner {#alembic-migration-runner}
 
@@ -6467,7 +6469,7 @@ datafiles/c4.bundle.json and dr_spec.bundle.json: the DR spec taxonomy (and the 
 
 **Type**: `dataobject`
 
-datafiles/starter_advocates.json: the five starter advocates' personas (name, constituent, perspective), worded for the advocate_review briefing.
+datafiles/starter_advocates.json: the five starter advocates' personas (name, constituent, perspective, and an optional stated_bar the loader accepts; the shipped data sets none), worded for the advocate_review briefing.
 
 #### Relationships
 
@@ -6478,4 +6480,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-04T15:04:07.154Z | Model Version: 0.1.0
+Generated: 2026-12-04T15:17:57.479Z | Model Version: 0.1.0

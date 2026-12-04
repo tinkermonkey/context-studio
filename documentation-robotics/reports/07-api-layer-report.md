@@ -1754,7 +1754,7 @@ Two individual extractions of one source, their individual creates paired.
 
 **Type**: `operation`
 
-POST /api/advocates — define an advocate at version 1 (201); 409 when another advocate has the name, 422 for an empty name, constituent or perspective.
+POST /api/advocates — define an advocate at version 1 (201), with an optional stated_bar; 409 when another advocate has the name, 422 for an empty name, constituent or perspective.
 
 #### Attributes
 
@@ -1762,7 +1762,7 @@ POST /api/advocates — define an advocate at version 1 (201); 409 when another 
 | ----------- | ------------------ |
 | http_method | POST               |
 | http_path   | /api/advocates     |
-| operationId | create_advocate    |
+| operationId | createAdvocate     |
 | summary     | Define an advocate |
 | tags        | advocates          |
 
@@ -6182,7 +6182,7 @@ Add claims, or replace those whose key the taxonomy already has.
 
 **Type**: `operation`
 
-PATCH /api/advocates/\{advocate_id\} — edit the persona: only the fields sent change, configuration_ref sent as null goes back to the type's default, and a change bumps the version and digest (its earlier opinions read as stale). 409 for a retired advocate, a taken name or a concurrent edit.
+PATCH /api/advocates/\{advocate_id\} — edit the persona: only the fields sent change; configuration_ref sent as null goes back to the type's default, and stated_bar sent as null (or empty) takes the bar away. A change bumps the version and digest (its earlier opinions read as stale); an edit that changes nothing stores nothing. 404 unknown, 409 for a retired advocate, a taken name or a concurrent edit, 422 for an empty value.
 
 #### Attributes
 
@@ -6190,7 +6190,7 @@ PATCH /api/advocates/\{advocate_id\} — edit the persona: only the fields sent 
 | ----------- | ------------------------------ |
 | http_method | PATCH                          |
 | http_path   | /api/advocates/\{advocate_id\} |
-| operationId | update_advocate                |
+| operationId | updateAdvocate                 |
 | summary     | Edit an advocate's persona     |
 | tags        | advocates                      |
 
@@ -11710,4 +11710,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-04T15:04:07.154Z | Model Version: 0.1.0
+Generated: 2026-12-04T15:17:57.479Z | Model Version: 0.1.0

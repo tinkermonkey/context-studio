@@ -326,7 +326,7 @@ The advocate_review run subclass table (pipeline_runs family, joined on id with 
 
 **Type**: `collection`
 
-Every version of each advocate's persona (local.db), keyed by (advocate_id, version), kept once when the version is made and never updated; rows go with the advocate. Opinions reference the version they were given under.
+Every version of each advocate's persona (local.db), stated_bar included (nullable), keyed by (advocate_id, version), kept once when the version is made and never updated; rows go with the advocate. Opinions reference the version they were given under.
 
 #### Relationships
 
@@ -340,7 +340,7 @@ Every version of each advocate's persona (local.db), keyed by (advocate_id, vers
 
 **Type**: `collection`
 
-Advocate personas (local.db): name unique, version, retired_at, timestamps set by the domain. The digest is computed, not stored.
+Advocate personas (local.db): name unique, perspective, stated_bar (nullable), version, retired_at, timestamps set by the domain. The digest is computed, not stored.
 
 #### Relationships
 
@@ -1829,4 +1829,4 @@ A proposal's operations have distinct sequence numbers.
 
 ---
 
-Generated: 2026-12-04T15:04:07.154Z | Model Version: 0.1.0
+Generated: 2026-12-04T15:17:57.479Z | Model Version: 0.1.0

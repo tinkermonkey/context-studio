@@ -5,7 +5,7 @@ application.dataobject.starter-advocates:
   type: dataobject
   layer_id: application
   name: Starter Advocates
-  description: "datafiles/starter_advocates.json: the five starter advocates' personas (name, constituent, perspective), worded for the advocate_review briefing."
+  description: "datafiles/starter_advocates.json: the five starter advocates' personas (name, constituent, perspective, and an optional stated_bar the loader accepts; the shipped data sets none), worded for the advocate_review briefing."
   source_reference:
     provenance: manual
     locations:

@@ -426,3 +426,42 @@
     category: structural
   timestamp: 2026-12-04T14:40:14.368Z
   sequenceNumber: 16
+- type: update
+  elementId: api.operation.update-advocate
+  layerName: api
+  before:
+    id: 136ac920-4c09-4b60-b953-17779ded0901
+    path: api.operation.update-advocate
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Update Advocate
+    description: "PATCH /api/advocates/{advocate_id} — edit an advocate's persona: only the fields sent change; configuration_ref or stated_bar sent as null clears it. A change bumps the version and digest; an edit that changes nothing stores nothing. 404 unknown, 409 retired, a duplicate name or a conflicting edit, 422 for an empty value."
+    attributes: &a28
+      operationId: updateAdvocate
+      summary: Edit an advocate's persona
+      tags: advocates
+      http_method: PATCH
+      http_path: /api/advocates/{advocate_id}
+    source_reference: &a29
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: update_advocate
+    metadata: &a30
+      created_at: 2026-12-03T22:06:36.116Z
+      updated_at: 2026-12-03T22:06:36.116Z
+      version: 1
+  after:
+    id: 136ac920-4c09-4b60-b953-17779ded0901
+    path: api.operation.update-advocate
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Update Advocate
+    description: "PATCH /api/advocates/{advocate_id} — edit the persona: only the fields sent change; configuration_ref sent as null goes back to the type's default, and stated_bar sent as null (or empty) takes the bar away. A change bumps the version and digest (its earlier opinions read as stale); an edit that changes nothing stores nothing. 404 unknown, 409 for a retired advocate, a taken name or a concurrent edit, 422 for an empty value."
+    attributes: *a28
+    source_reference: *a29
+    metadata: *a30
+  timestamp: 2026-12-04T15:17:49.440Z
+  sequenceNumber: 17

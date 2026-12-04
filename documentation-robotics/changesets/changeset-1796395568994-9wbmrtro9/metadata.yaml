@@ -2,8 +2,8 @@ id: changeset-1796395568994-9wbmrtro9
 name: asbuilt-1960-advocate-stated-bar
 description: "As-built record of #1960 (advocate stated bar), verifying the advocate-stated-bar plan."
 created: 2026-12-04T14:46:09.002Z
-modified: 2026-12-04T14:47:09.152Z
-status: staged
+modified: 2026-12-04T15:17:57.542Z
+status: recorded
 baseSnapshot: v2:sha256:2ce07affa39182975f829f6abbd05a35cadaaaa8fcc35fd1166458827b40bd7e
 origin:
   kind: extract

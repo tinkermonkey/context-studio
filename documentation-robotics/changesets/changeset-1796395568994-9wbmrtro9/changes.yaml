@@ -153,11 +153,11 @@
       created_at: 2026-12-04T14:47:08.123Z
       updated_at: 2026-12-04T14:47:08.123Z
       version: 1
+  timestamp: 2026-12-04T14:47:09.152Z
+  sequenceNumber: 5
   origin:
     by: agent
     rule: project:decide-card-0
-  timestamp: 2026-12-04T14:47:09.152Z
-  sequenceNumber: 5
 - type: add
   elementId: api.operation.update-advocate
   layerName: api
@@ -184,8 +184,8 @@
       created_at: 2026-12-04T14:47:08.123Z
       updated_at: 2026-12-04T14:47:08.123Z
       version: 1
+  timestamp: 2026-12-04T14:47:09.152Z
+  sequenceNumber: 6
   origin:
     by: agent
     rule: project:decide-card-1
-  timestamp: 2026-12-04T14:47:09.152Z
-  sequenceNumber: 6
