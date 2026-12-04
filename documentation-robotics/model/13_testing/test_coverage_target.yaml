@@ -612,3 +612,26 @@ testing.testcoveragetarget.mapping-pages:
     created_at: 2026-12-01T21:36:17.108Z
     updated_at: 2026-12-01T21:36:17.108Z
     version: 1
+testing.testcoveragetarget.advocates:
+  id: 6cb0a5f2-6349-4de7-9c31-03389de1b833
+  path: testing.testcoveragetarget.advocates
+  spec_node_id: testing.testcoveragetarget
+  type: testcoveragetarget
+  layer_id: testing
+  name: Advocates
+  description: Domain unit tests with fake ports (staleness, digest, panel), the pipeline over a recorded LLM cassette, repository and route tests, MCP tool tests, UI component tests for the Advocates page and a taxonomy's panel (AdvocatesPage, TaxonomyPanelEditor) and for the review surface.
+  attributes:
+    targetType: application-component
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/unit/domain/advocacy/test_advocate_service.py
+      - file: local-server/tests/integration/test_advocate_repository.py
+      - file: local-server/tests/unit/domain/advocacy/test_opinion_service.py
+      - file: local-server/tests/integration/test_advocate_opinions.py
+      - file: ux/src/components/advocates/__tests__/AdvocatesPage.test.tsx
+      - file: ux/src/components/advocates/__tests__/TaxonomyPanelEditor.test.tsx
+  metadata:
+    created_at: 2026-11-29T10:54:56.463Z
+    updated_at: 2026-11-29T10:54:56.463Z
+    version: 1

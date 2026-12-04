@@ -94,3 +94,15 @@ business.businessprocess.sync-workspace-changes:
     created_at: 2026-11-19T16:31:12.093Z
     updated_at: 2026-11-19T16:31:12.093Z
     version: 1
+business.businessprocess.ask-the-advocates:
+  id: a1f0bfca-2a06-4713-a1c9-1305f55b17eb
+  path: business.businessprocess.ask-the-advocates
+  spec_node_id: business.businessprocess
+  type: businessprocess
+  layer_id: business
+  name: Ask the advocates
+  description: A person in the review surface, or an agent over MCP, asks a taxonomy's panel (or chosen advocates) about a proposal; each advocate reads a briefing on every operation and gives its opinion; people and agents read the opinions to refine the proposal before it is decided.
+  metadata:
+    created_at: 2026-11-29T10:54:14.918Z
+    updated_at: 2026-11-29T10:54:14.918Z
+    version: 1

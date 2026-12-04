@@ -16,11 +16,11 @@ Product features, capabilities, personas, and milestones.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 112   |
-| Intra-Layer Relationships | 179   |
-| Inter-Layer Relationships | 425   |
-| Inbound Relationships     | 334   |
-| Outbound Relationships    | 91    |
+| Elements                  | 114   |
+| Intra-Layer Relationships | 182   |
+| Inter-Layer Relationships | 439   |
+| Inbound Relationships     | 346   |
+| Outbound Relationships    | 93    |
 
 **Cross-Layer References**:
 
@@ -33,6 +33,8 @@ Product features, capabilities, personas, and milestones.
 
 | Element                                                              | Type                 | Relationships |
 | -------------------------------------------------------------------- | -------------------- | ------------- |
+| `product.feature.advocate-opinions-in-review`                        | `feature`            | 2             |
+| `product.feature.advocates-page`                                     | `feature`            | 1             |
 | `product.feature.apply-failures-point-to-the-fix`                    | `feature`            | 3             |
 | `product.feature.approval-policy`                                    | `feature`            | 2             |
 | `product.feature.change-history-and-sync`                            | `feature`            | 2             |
@@ -106,7 +108,7 @@ Product features, capabilities, personas, and milestones.
 | `product.milestone.review-workflow`                                  | `milestone`          | 3             |
 | `product.milestone.security-gaps-closed`                             | `milestone`          | 0             |
 | `product.persona.client-maintainer`                                  | `persona`            | 9             |
-| `product.persona.ontology-curator`                                   | `persona`            | 41            |
+| `product.persona.ontology-curator`                                   | `persona`            | 43            |
 | `product.softwarecapability.agent-access-over-mcp`                   | `softwarecapability` | 1             |
 | `product.softwarecapability.chat-assistant`                          | `softwarecapability` | 1             |
 | `product.softwarecapability.claims-triage`                           | `softwarecapability` | 2             |
@@ -116,7 +118,7 @@ Product features, capabilities, personas, and milestones.
 | `product.softwarecapability.extraction-benchmarking`                 | `softwarecapability` | 2             |
 | `product.softwarecapability.graph-exploration`                       | `softwarecapability` | 1             |
 | `product.softwarecapability.pipeline-configuration-and-selection`    | `softwarecapability` | 3             |
-| `product.softwarecapability.proposal-review-and-apply`               | `softwarecapability` | 16            |
+| `product.softwarecapability.proposal-review-and-apply`               | `softwarecapability` | 17            |
 | `product.softwarecapability.reference-grounding`                     | `softwarecapability` | 2             |
 | `product.softwarecapability.schema-and-data-curation`                | `softwarecapability` | 3             |
 | `product.softwarecapability.source-extraction`                       | `softwarecapability` | 4             |
@@ -188,6 +190,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.apply-proposal`                                                        | `product.feature.apply-failures-point-to-the-fix`                                            | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.apply-proposal`                                                        | `product.feature.fix-blocked-rules-from-review`                                              | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.apply-proposal`                                                        | `product.feature.proposal-queue-and-detail`                                                  | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.ask-advocates`                                                         | `product.feature.advocate-opinions-in-review`                                                | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.build-graph`                                                           | `product.feature.graph-view`                                                                 | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.cancel-batch-runs`                                                     | `product.feature.runs-page`                                                                  | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.cancel-pipeline-run`                                                   | `product.feature.runs-page`                                                                  | `product`    | `exposes`    | many-to-many | medium   |
@@ -196,6 +199,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.clear-claim-verdict`                                                   | `product.feature.claims-page`                                                                | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.clear-proposal-landed`                                                 | `product.feature.proposal-queue-and-detail`                                                  | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.compare-proposals`                                                     | `product.feature.compare-two-pipelines`                                                      | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.create-advocate`                                                       | `product.feature.advocates-page`                                                             | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.create-attribute-definition`                                           | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.create-batch`                                                          | `product.feature.runs-page`                                                                  | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.create-class`                                                          | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
@@ -226,6 +230,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.export-mapping-sssom`                                                  | `product.feature.export-bundle`                                                              | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.export-ontology`                                                       | `product.feature.owl-skos-and-graph-ml-import-and-export`                                    | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.extract-source`                                                        | `product.feature.sources-page-and-extract-flow`                                              | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.get-advocate`                                                          | `product.feature.advocates-page`                                                             | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-all-paths`                                                         | `product.feature.graph-view`                                                                 | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-approval-policy`                                                   | `product.feature.approval-policy`                                                            | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-attribute-definition`                                              | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
@@ -259,6 +264,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.get-mcp-connection-details`                                            | `product.feature.mcp-integration-settings`                                                   | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-neighbors`                                                         | `product.feature.graph-view`                                                                 | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-nlp-health`                                                        | `product.feature.system-health-and-background-tasks`                                         | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.get-panel`                                                             | `product.feature.advocates-page`                                                             | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-pipeline-candidates-generic`                                       | `product.feature.runs-page`                                                                  | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-pipeline-executions`                                               | `product.feature.runs-page`                                                                  | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-pipeline-run-change-events`                                        | `product.feature.runs-page`                                                                  | `product`    | `exposes`    | many-to-many | medium   |
@@ -297,6 +303,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.get-taxonomy-scheme-counts`                                            | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.import-ontology`                                                       | `product.feature.owl-skos-and-graph-ml-import-and-export`                                    | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.import-proposal-document`                                              | `product.feature.proposal-document`                                                          | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.list-advocates`                                                        | `product.feature.advocates-page`                                                             | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-background-tasks`                                                 | `product.feature.system-health-and-background-tasks`                                         | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-claims`                                                           | `product.feature.claims-page`                                                                | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-class-attribute-definitions`                                      | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
@@ -315,6 +322,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.list-mappings`                                                         | `product.feature.mapping-pages`                                                              | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-predicates-by-ids`                                                | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-property-definitions`                                             | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.list-proposal-opinions`                                                | `product.feature.advocate-opinions-in-review`                                                | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-proposals`                                                        | `product.feature.proposal-queue-and-detail`                                                  | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-relationships`                                                    | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-sources`                                                          | `product.feature.sources-page-and-extract-flow`                                              | `product`    | `exposes`    | many-to-many | medium   |
@@ -337,14 +345,17 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.reorder-individual-classes`                                            | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.reset-configuration`                                                   | `product.feature.configuration-settings`                                                     | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.resume-batch-runs`                                                     | `product.feature.runs-page`                                                                  | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.retire-advocate`                                                       | `product.feature.advocates-page`                                                             | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.revert-proposal`                                                       | `product.feature.proposal-queue-and-detail`                                                  | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.run-grounding-workflow`                                                | `product.feature.reference-sources-and-grounding-workflows`                                  | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.search-references`                                                     | `product.feature.reference-sources-and-grounding-workflows`                                  | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.send-message`                                                          | `product.feature.chat-panel`                                                                 | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.set-approval-policy`                                                   | `product.feature.approval-policy`                                                            | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.set-claim-verdict`                                                     | `product.feature.claims-page`                                                                | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.set-panel`                                                             | `product.feature.advocates-page`                                                             | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.split-individual`                                                      | `product.feature.proposal-review-page`                                                       | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.submit-claims`                                                         | `product.feature.claims-page`                                                                | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.update-advocate`                                                       | `product.feature.advocates-page`                                                             | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.update-attribute-definition`                                           | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.update-class`                                                          | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.update-configuration-section`                                          | `product.feature.configuration-settings`                                                     | `product`    | `exposes`    | many-to-many | medium   |
@@ -395,6 +406,8 @@ flowchart TB
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.sync-target`                                          | `product.softwarecapability.workspace-sync`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.versioning-service`                                   | `product.softwarecapability.workspace-sync`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.workspace-context`                                    | `product.softwarecapability.chat-assistant`                                                  | `product`    | `realizes`   | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                   | `product.feature.advocate-opinions-in-review`                                         | `motivation.requirement.an-opinion-goes-stale-when-its-operation-changes`                    | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                   | `product.feature.advocates-page`                                                      | `motivation.requirement.advocates-advise-and-people-decide`                                  | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.approval-policy`                                                     | `motivation.requirement.a-review-only-proposal-is-never-auto-applied`                        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.approval-policy`                                                     | `motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule` | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.approval-policy`                                                     | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -511,6 +524,8 @@ flowchart TB
 | `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.mapping-pages`                                            | `product.feature.mapping-rules-at-risk`                                                      | `product`    | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.one-review-page`                                          | `product.feature.proposal-review-page`                                                       | `product`    | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.proposal-reversal`                                        | `product.feature.reversal-proposals`                                                         | `product`    | `covers`     | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                                   | `ux.view.advocate-form-modal`                                                         | `product.feature.advocates-page`                                                             | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                                   | `ux.view.advocates-view`                                                              | `product.feature.advocates-page`                                                             | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.app-shell-view`                                                              | `product.feature.chat-panel`                                                                 | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.app-shell-view`                                                              | `product.feature.system-health-and-background-tasks`                                         | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.batch-detail-view`                                                           | `product.feature.runs-page`                                                                  | `product`    | `realizes`   | many-to-many | medium   |
@@ -583,6 +598,7 @@ flowchart TB
 | `ux.view.realizes.product.feature`                                   | `ux.view.relationship-drawer`                                                         | `product.feature.source-citations-on-entity-pages`                                           | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.relationships-view`                                                          | `product.feature.dataset-selector`                                                           | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.relationships-view`                                                          | `product.feature.schema-and-data-pages`                                                      | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                                   | `ux.view.retire-advocate-dialog`                                                      | `product.feature.advocates-page`                                                             | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.revert-proposal-dialog`                                                      | `product.feature.proposal-queue-and-detail`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.run-detail-drawer`                                                           | `product.feature.runs-page`                                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.run-wizard-view`                                                             | `product.feature.pipeline-run-wizard`                                                        | `product`    | `realizes`   | many-to-many | medium   |
@@ -605,6 +621,63 @@ flowchart TB
 | `ux.view.realizes.product.feature`                                   | `ux.view.wide-diff-overlay`                                                           | `product.feature.proposal-review-page`                                                       | `product`    | `realizes`   | many-to-many | medium   |
 
 ## Element Reference
+
+### Advocate opinions in review {#advocate-opinions-in-review}
+
+**ID**: `product.feature.advocate-opinions-in-review`
+
+**Type**: `feature`
+
+The proposal review surface shows each operation's opinions (stance per advocate, rationale on open, stale ones marked) and a panel summary, with an Ask the advocates action.
+
+#### Attributes
+
+| Name     | Value     |
+| -------- | --------- |
+| priority | medium    |
+| status   | delivered |
+
+#### Relationships
+
+| Type        | Related Element                                                           | Predicate   | Direction |
+| ----------- | ------------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `api.operation.ask-advocates`                                             | `exposes`   | inbound   |
+| inter-layer | `api.operation.list-proposal-opinions`                                    | `exposes`   | inbound   |
+| inter-layer | `motivation.requirement.an-opinion-goes-stale-when-its-operation-changes` | `satisfies` | outbound  |
+| intra-layer | `product.softwarecapability.proposal-review-and-apply`                    | `realizes`  | outbound  |
+| intra-layer | `product.persona.ontology-curator`                                        | `serves`    | outbound  |
+
+### Advocates page {#advocates-page}
+
+**ID**: `product.feature.advocates-page`
+
+**Type**: `feature`
+
+Define, edit and retire advocates, and assign a panel of them to each taxonomy.
+
+#### Attributes
+
+| Name     | Value    |
+| -------- | -------- |
+| priority | medium   |
+| status   | proposed |
+
+#### Relationships
+
+| Type        | Related Element                                             | Predicate   | Direction |
+| ----------- | ----------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `api.operation.create-advocate`                             | `exposes`   | inbound   |
+| inter-layer | `api.operation.get-advocate`                                | `exposes`   | inbound   |
+| inter-layer | `api.operation.get-panel`                                   | `exposes`   | inbound   |
+| inter-layer | `api.operation.list-advocates`                              | `exposes`   | inbound   |
+| inter-layer | `api.operation.retire-advocate`                             | `exposes`   | inbound   |
+| inter-layer | `api.operation.set-panel`                                   | `exposes`   | inbound   |
+| inter-layer | `api.operation.update-advocate`                             | `exposes`   | inbound   |
+| inter-layer | `motivation.requirement.advocates-advise-and-people-decide` | `satisfies` | outbound  |
+| inter-layer | `ux.view.advocate-form-modal`                               | `realizes`  | inbound   |
+| inter-layer | `ux.view.advocates-view`                                    | `realizes`  | inbound   |
+| inter-layer | `ux.view.retire-advocate-dialog`                            | `realizes`  | inbound   |
+| intra-layer | `product.persona.ontology-curator`                          | `serves`    | outbound  |
 
 ### Apply Failures Point to the Fix {#apply-failures-point-to-the-fix}
 
@@ -874,7 +947,7 @@ A dataset picker (DatasetSelect, also inside the entity navigator) that scopes t
 
 **Type**: `feature`
 
-Load the Software Architecture demo dataset from an empty Dashboard.
+Load a demo dataset (Software Architecture, or the Documentation Robotics spec taxonomy) from an empty Dashboard, with the starter advocates seated on the panels of the taxonomies it loads.
 
 #### Attributes
 
@@ -2757,6 +2830,8 @@ Expert who designs schemas, writes taxonomy visions and adjudicates proposals; w
 | inter-layer | `business.businessrole.reviewer`                                     | `references` | outbound  |
 | inter-layer | `motivation.stakeholder.desktop-application-user`                    | `references` | outbound  |
 | inter-layer | `motivation.stakeholder.ontology-owner-and-reviewer`                 | `references` | outbound  |
+| intra-layer | `product.feature.advocate-opinions-in-review`                        | `serves`     | inbound   |
+| intra-layer | `product.feature.advocates-page`                                     | `serves`     | inbound   |
 | intra-layer | `product.feature.apply-failures-point-to-the-fix`                    | `serves`     | inbound   |
 | intra-layer | `product.feature.change-history-and-sync`                            | `serves`     | inbound   |
 | intra-layer | `product.feature.chat-panel`                                         | `serves`     | inbound   |
@@ -3047,6 +3122,7 @@ Tiered review, edit-then-accept, reject with reason, apply, revert and gold reco
 | inter-layer | `motivation.requirement.reversed-proposal-status`                           | `satisfies` | outbound  |
 | inter-layer | `motivation.goal.one-review-surface`                                        | `supports`  | outbound  |
 | inter-layer | `motivation.goal.ontology-workbench-for-client-projects`                    | `supports`  | outbound  |
+| intra-layer | `product.feature.advocate-opinions-in-review`                               | `realizes`  | inbound   |
 | intra-layer | `product.feature.apply-failures-point-to-the-fix`                           | `realizes`  | inbound   |
 | intra-layer | `product.feature.approval-policy`                                           | `realizes`  | inbound   |
 | intra-layer | `product.feature.compare-two-pipelines`                                     | `realizes`  | inbound   |
@@ -3736,4 +3812,4 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 ---
 
-Generated: 2026-12-04T14:35:43.803Z | Model Version: 0.1.0
+Generated: 2026-12-04T15:04:07.154Z | Model Version: 0.1.0

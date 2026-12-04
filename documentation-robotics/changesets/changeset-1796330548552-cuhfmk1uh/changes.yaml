@@ -57,11 +57,11 @@
     predicate: depends-on
     layer: application
     category: structural
+  timestamp: 2026-12-03T20:43:40.163Z
+  sequenceNumber: 2
   origin:
     by: agent
     suggestedBy: edge:CALLS
-  timestamp: 2026-12-03T20:43:40.163Z
-  sequenceNumber: 2
 - type: relationship-add
   elementId: application.applicationprocess.advocate-review-orchestrator::depends-on::application.applicationfunction.evidence-pack-building
   layerName: application
@@ -71,11 +71,11 @@
     predicate: depends-on
     layer: application
     category: structural
+  timestamp: 2026-12-03T20:43:40.163Z
+  sequenceNumber: 3
   origin:
     by: agent
     suggestedBy: edge:CALLS
-  timestamp: 2026-12-03T20:43:40.163Z
-  sequenceNumber: 3
 - type: relationship-add
   elementId: application.applicationservice.llmprovider::serves::application.applicationprocess.advocate-review-orchestrator
   layerName: application
@@ -85,11 +85,11 @@
     predicate: serves
     layer: application
     category: structural
+  timestamp: 2026-12-03T20:43:40.163Z
+  sequenceNumber: 4
   origin:
     by: agent
     suggestedBy: edge:IMPORTS
-  timestamp: 2026-12-03T20:43:40.163Z
-  sequenceNumber: 4
 - type: relationship-add
   elementId: application.applicationservice.ontology-repository::serves::application.applicationprocess.advocate-review-orchestrator
   layerName: application
@@ -99,11 +99,11 @@
     predicate: serves
     layer: application
     category: structural
+  timestamp: 2026-12-03T20:43:40.163Z
+  sequenceNumber: 5
   origin:
     by: agent
     suggestedBy: edge:IMPORTS
-  timestamp: 2026-12-03T20:43:40.163Z
-  sequenceNumber: 5
 - type: relationship-add
   elementId: application.applicationservice.pipeline-run-status-writer::serves::application.applicationprocess.advocate-review-orchestrator
   layerName: application
@@ -113,8 +113,8 @@
     predicate: serves
     layer: application
     category: structural
+  timestamp: 2026-12-03T20:43:40.163Z
+  sequenceNumber: 6
   origin:
     by: agent
     suggestedBy: edge:IMPORTS
-  timestamp: 2026-12-03T20:43:40.163Z
-  sequenceNumber: 6

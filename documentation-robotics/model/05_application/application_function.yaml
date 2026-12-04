@@ -638,3 +638,37 @@ application.applicationfunction.fix-on-the-owning-taxonomy:
     created_at: 2026-12-03T21:15:07.311Z
     updated_at: 2026-12-03T21:15:07.311Z
     version: 1
+application.applicationfunction.advocate-lookup-tools:
+  id: b6063396-399b-4a19-94f6-99bc8a333599
+  path: application.applicationfunction.advocate-lookup-tools
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Advocate lookup tools
+  description: "adapters/chat/taxonomy_tools.py (#1782): taxonomy id -> search_entities, get_entity, list_relationships and get_neighbors limited to that taxonomy (TaxonomyScopedTool over the chat's read tools, TaxonomyScope deciding membership): a call about an entity outside it is refused, one may name a scheme, class or relationship type by identifier, and list items naming an entity outside it are left out (outside_taxonomy_left_out counts them). Wired from app.py with the ChatModel port; an advocate gets lookup_rounds rounds (default 4) through the tool loop, and each call is recorded on its opinions. The tools read the taxonomy before the proposal is applied, and the briefing says so."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/chat/taxonomy_tools.py
+        symbol: build_taxonomy_lookup_tools
+  metadata:
+    created_at: 2026-11-29T10:54:18.392Z
+    updated_at: 2026-11-29T10:54:18.392Z
+    version: 1
+application.applicationfunction.tool-loop:
+  id: b28bce2e-8aec-435e-9490-4d48726d45ab
+  path: application.applicationfunction.tool-loop
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Tool Loop
+  description: "domain/chat/tool_loop.py: one turn of a tool-calling model over a fixed set of tools (model -> tools -> model until it answers without tools or uses up its rounds), storing nothing itself: messages go to a Transcript as they complete. Every tool call is answered, even one cut off, over the limit or interrupted, so the history stays valid. The chat assistant runs it over its stored conversation (ConversationTranscript); advocate review over an in-memory transcript (InMemoryTranscript)."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/chat/tool_loop.py
+        symbol: ToolLoop
+  metadata:
+    created_at: 2026-12-03T23:43:10.157Z
+    updated_at: 2026-12-03T23:43:10.157Z
+    version: 1

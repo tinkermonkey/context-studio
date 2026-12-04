@@ -2,8 +2,8 @@ id: changeset-1796335980526-n1y7wg9e9
 name: asbuilt-1786-starter-advocates-demo
 description: "As-built record of #1786 and #1938 (starter advocates and the DR spec taxonomy as demo datasets), verifying the advocates plan."
 created: 2026-12-03T22:13:00.542Z
-modified: 2026-12-03T22:13:19.457Z
-status: staged
+modified: 2026-12-04T15:04:07.233Z
+status: recorded
 baseSnapshot: v2:sha256:33326db7170f5d643a08e0a761e453640f55c38f1424a1b4042f4531c49dcf02
 origin:
   kind: extract

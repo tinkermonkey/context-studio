@@ -4349,3 +4349,210 @@ api.operation.propose-rule-fixes:
     created_at: 2026-12-03T21:15:07.311Z
     updated_at: 2026-12-03T21:15:07.311Z
     version: 1
+api.operation.ask-advocates:
+  id: 0fbad2cd-0339-46c5-ae6f-f3e65a472573
+  path: api.operation.ask-advocates
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Ask advocates
+  description: "POST /api/proposals/{proposal_id}/opinions/runs: start an advocate_review run in the background on a proposal (202, the pending run) for its taxonomy's panel or named advocate_ids, about its pending operations or named seqs. Refused before a run starts with 404 for no such proposal and 422 when there is nobody to ask (an empty panel, an unknown or retired advocate); 503 when background runs are off."
+  attributes:
+    operationId: ask_advocates
+    summary: Ask the advocates about a proposal
+    tags: advocates
+    http_method: POST
+    http_path: /api/proposals/{proposal_id}/opinions/runs
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/advocate_routes.py
+        symbol: ask_advocates
+  metadata:
+    created_at: 2026-11-29T10:54:54.076Z
+    updated_at: 2026-11-29T10:54:54.076Z
+    version: 1
+api.operation.list-proposal-opinions:
+  id: 35f2304e-8411-40b8-b87d-c31907881048
+  path: api.operation.list-proposal-opinions
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: List proposal opinions
+  description: "GET /api/proposals/{proposal_id}/opinions: the opinions on the whole proposal and on each operation by seq, oldest first, each with the advocate's current name, the taxonomy lookups the advocate made for it (tool_calls: name, input, summary, is_error) and whether it is stale and why (operation amended or withdrawn, proposal changed, advocate edited); with seq, one operation's. 404 for no such proposal or operation."
+  attributes:
+    operationId: list_proposal_opinions
+    summary: List a proposal's opinions
+    tags: advocates
+    http_method: GET
+    http_path: /api/proposals/{proposal_id}/opinions
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/advocate_routes.py
+        symbol: list_proposal_opinions
+  metadata:
+    created_at: 2026-11-29T10:54:54.883Z
+    updated_at: 2026-11-29T10:54:54.883Z
+    version: 1
+api.operation.list-advocates:
+  id: a1e1c79d-8daa-4e03-9b38-28a921b2f2d5
+  path: api.operation.list-advocates
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: List Advocates
+  description: GET /api/advocates — the workspace's advocates by name; retired ones with include_retired=true.
+  attributes:
+    operationId: list_advocates
+    summary: List the workspace's advocates
+    tags: advocates
+    http_method: GET
+    http_path: /api/advocates
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/advocate_routes.py
+        symbol: list_advocates
+  metadata:
+    created_at: 2026-12-03T22:06:36.115Z
+    updated_at: 2026-12-03T22:06:36.115Z
+    version: 1
+api.operation.create-advocate:
+  id: e51e7ffe-3cb0-4e16-be1e-0a8275664410
+  path: api.operation.create-advocate
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Create Advocate
+  description: POST /api/advocates — define an advocate at version 1 (201); 409 when another advocate has the name, 422 for an empty name, constituent or perspective.
+  attributes:
+    operationId: create_advocate
+    summary: Define an advocate
+    tags: advocates
+    http_method: POST
+    http_path: /api/advocates
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/advocate_routes.py
+        symbol: create_advocate
+  metadata:
+    created_at: 2026-12-03T22:06:36.116Z
+    updated_at: 2026-12-03T22:06:36.116Z
+    version: 1
+api.operation.get-advocate:
+  id: d1a58bd4-1ba6-4d31-b7ed-b63ed3bb58f5
+  path: api.operation.get-advocate
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Get Advocate
+  description: GET /api/advocates/{advocate_id} — one advocate, retired or not, with its version and persona digest; 404 when there is none.
+  attributes:
+    operationId: get_advocate
+    summary: Read one advocate
+    tags: advocates
+    http_method: GET
+    http_path: /api/advocates/{advocate_id}
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/advocate_routes.py
+        symbol: get_advocate
+  metadata:
+    created_at: 2026-12-03T22:06:36.116Z
+    updated_at: 2026-12-03T22:06:36.116Z
+    version: 1
+api.operation.update-advocate:
+  id: 136ac920-4c09-4b60-b953-17779ded0901
+  path: api.operation.update-advocate
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Update Advocate
+  description: "PATCH /api/advocates/{advocate_id} — edit the persona: only the fields sent change, configuration_ref sent as null goes back to the type's default, and a change bumps the version and digest (its earlier opinions read as stale). 409 for a retired advocate, a taken name or a concurrent edit."
+  attributes:
+    operationId: update_advocate
+    summary: Edit an advocate's persona
+    tags: advocates
+    http_method: PATCH
+    http_path: /api/advocates/{advocate_id}
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/advocate_routes.py
+        symbol: update_advocate
+  metadata:
+    created_at: 2026-12-03T22:06:36.116Z
+    updated_at: 2026-12-03T22:06:36.116Z
+    version: 1
+api.operation.retire-advocate:
+  id: ddad463e-f38b-4ddc-bdf1-8ad3d57ef65f
+  path: api.operation.retire-advocate
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Retire Advocate
+  description: DELETE /api/advocates/{advocate_id} — retire the advocate and take it off every panel; its opinions are kept and retiring again changes nothing.
+  attributes:
+    operationId: retire_advocate
+    summary: Retire an advocate
+    tags: advocates
+    http_method: DELETE
+    http_path: /api/advocates/{advocate_id}
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/advocate_routes.py
+        symbol: retire_advocate
+  metadata:
+    created_at: 2026-12-03T22:06:36.116Z
+    updated_at: 2026-12-03T22:06:36.116Z
+    version: 1
+api.operation.get-panel:
+  id: 41c9cb16-7e0f-4f47-8fd8-a6ef938d600f
+  path: api.operation.get-panel
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Get Panel
+  description: GET /api/taxonomies/{taxonomy_id}/advocates — the advocates on the taxonomy's panel, by name; 404 for no such taxonomy.
+  attributes:
+    operationId: get_panel
+    summary: Read a taxonomy's panel
+    tags: advocates
+    http_method: GET
+    http_path: /api/taxonomies/{taxonomy_id}/advocates
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/advocate_routes.py
+        symbol: get_panel
+  metadata:
+    created_at: 2026-12-03T22:06:36.116Z
+    updated_at: 2026-12-03T22:06:36.116Z
+    version: 1
+api.operation.set-panel:
+  id: cd95816f-5010-4c8a-9002-2a4f382033a1
+  path: api.operation.set-panel
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Set Panel
+  description: PUT /api/taxonomies/{taxonomy_id}/advocates — replace the panel (an empty list clears it); 422 for an unknown advocate, 409 for a retired one, 404 for no such taxonomy.
+  attributes:
+    operationId: set_panel
+    summary: Replace a taxonomy's panel
+    tags: advocates
+    http_method: PUT
+    http_path: /api/taxonomies/{taxonomy_id}/advocates
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/advocate_routes.py
+        symbol: set_panel
+  metadata:
+    created_at: 2026-12-03T22:06:36.116Z
+    updated_at: 2026-12-03T22:06:36.116Z
+    version: 1

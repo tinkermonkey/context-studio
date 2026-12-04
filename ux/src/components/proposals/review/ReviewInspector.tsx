@@ -2,6 +2,9 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from "rea
 import { Button, Chip, FormCallout, Panel, TextArea } from "@tinkermonkey/heimdall-ui";
 import type { ProposedOperation, RejectionReason } from "@/api/services/proposals";
 import type { components } from "@/api/types";
+import type { Opinion } from "@/api/services/advocates";
+import { OpinionList } from "./AdvocateOpinions";
+import { latestPerAdvocate } from "./opinionModel";
 import {
   datasetImpactText,
   decidedRecord,
@@ -184,6 +187,8 @@ export interface ReviewInspectorProps {
   onShowPassage?: (quote: string) => void;
   /** Gold mode: the operation's gold tier and aliases, and what the reviewer has noted. */
   gold?: GoldInspector;
+  /** The advocates' opinions on this operation, oldest first: advice, never a control. */
+  opinions?: Opinion[];
 }
 
 /** What a DR relationship type's operation adds to the inspector (#1662). */
@@ -521,6 +526,7 @@ export function ReviewInspector({
   onSplit,
   onShowPassage,
   gold,
+  opinions,
   classesLoading = false,
 }: ReviewInspectorProps) {
   const [note, setNote] = useState("");
@@ -1245,6 +1251,17 @@ export function ReviewInspector({
             ) : (
               <Definition key={classId} text={cls?.description} />
             )}
+          </Block>
+        )}
+
+        {opinions && opinions.length > 0 && (
+          <Block label="Advocate opinions" data-testid="review-advocates">
+            <Eyebrow>{`ADVOCATES · ${latestPerAdvocate(opinions).length}`}</Eyebrow>
+            <OpinionList
+              opinions={opinions}
+              label="Advocates' opinions on this operation"
+              testId="review-advocate-opinions"
+            />
           </Block>
         )}
 

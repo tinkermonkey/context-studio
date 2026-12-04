@@ -16,11 +16,11 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 221   |
-| Intra-Layer Relationships | 486   |
-| Inter-Layer Relationships | 537   |
-| Inbound Relationships     | 281   |
-| Outbound Relationships    | 256   |
+| Elements                  | 230   |
+| Intra-Layer Relationships | 512   |
+| Inter-Layer Relationships | 556   |
+| Inbound Relationships     | 291   |
+| Outbound Relationships    | 265   |
 
 **Cross-Layer References**:
 
@@ -34,12 +34,13 @@ Application components, services, and interactions.
 | Element                                                                     | Type                       | Relationships |
 | --------------------------------------------------------------------------- | -------------------------- | ------------- |
 | `application.applicationcollaboration.hexagonal-port-adapter-wiring`        | `applicationcollaboration` | 14            |
+| `application.applicationcomponent.advocate-chat-tools`                      | `applicationcomponent`     | 5             |
 | `application.applicationcomponent.anthropic-chat-model`                     | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.anthropic-llm-provider`                   | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.background-run-executor`                  | `applicationcomponent`     | 10            |
 | `application.applicationcomponent.cached-reference-source`                  | `applicationcomponent`     | 4             |
 | `application.applicationcomponent.caching-embedding-service`                | `applicationcomponent`     | 4             |
-| `application.applicationcomponent.canon-demo-dataset-loader`                | `applicationcomponent`     | 3             |
+| `application.applicationcomponent.canon-demo-dataset-loader`                | `applicationcomponent`     | 7             |
 | `application.applicationcomponent.cascade-individual-recognizer`            | `applicationcomponent`     | 6             |
 | `application.applicationcomponent.change-event-recorder`                    | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.claim-chat-tools`                         | `applicationcomponent`     | 3             |
@@ -71,7 +72,7 @@ Application components, services, and interactions.
 | `application.applicationcomponent.local-server`                             | `applicationcomponent`     | 7             |
 | `application.applicationcomponent.local-source-file-store`                  | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.markdown-reader`                          | `applicationcomponent`     | 2             |
-| `application.applicationcomponent.mcp-server`                               | `applicationcomponent`     | 10            |
+| `application.applicationcomponent.mcp-server`                               | `applicationcomponent`     | 11            |
 | `application.applicationcomponent.network-x-graph-engine-adapter`           | `applicationcomponent`     | 4             |
 | `application.applicationcomponent.no-op-sync-adapter`                       | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.ontology-chat-tools`                      | `applicationcomponent`     | 6             |
@@ -83,7 +84,7 @@ Application components, services, and interactions.
 | `application.applicationcomponent.pdf-text-reader`                          | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.pipeline-orchestrator-factory`            | `applicationcomponent`     | 6             |
 | `application.applicationcomponent.plain-text-reader`                        | `applicationcomponent`     | 2             |
-| `application.applicationcomponent.proposal-chat-tools`                      | `applicationcomponent`     | 7             |
+| `application.applicationcomponent.proposal-chat-tools`                      | `applicationcomponent`     | 8             |
 | `application.applicationcomponent.proposal-document-scripts`                | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.rdflib-query-engine-adapter`              | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.request-guard`                            | `applicationcomponent`     | 2             |
@@ -95,6 +96,7 @@ Application components, services, and interactions.
 | `application.applicationcomponent.skos-interchange-adapter`                 | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.source-chat-tools`                        | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.spa-cy-nlp-processor`                     | `applicationcomponent`     | 3             |
+| `application.applicationcomponent.sqlite-advocate-repository`               | `applicationcomponent`     | 1             |
 | `application.applicationcomponent.sqlite-approval-policy-repository`        | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.sqlite-batch-repository`                  | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.sqlite-change-proposal-repository`        | `applicationcomponent`     | 2             |
@@ -121,12 +123,13 @@ Application components, services, and interactions.
 | `application.applicationevent.graph-invalidated-event`                      | `applicationevent`         | 1             |
 | `application.applicationevent.ontology-changed-event`                       | `applicationevent`         | 1             |
 | `application.applicationevent.sync-completed-event`                         | `applicationevent`         | 1             |
+| `application.applicationfunction.advocate-lookup-tools`                     | `applicationfunction`      | 2             |
 | `application.applicationfunction.anchored-text-edits`                       | `applicationfunction`      | 2             |
-| `application.applicationfunction.claim-ref-resolution`                      | `applicationfunction`      | 3             |
+| `application.applicationfunction.claim-ref-resolution`                      | `applicationfunction`      | 4             |
 | `application.applicationfunction.definition-enrichment`                     | `applicationfunction`      | 4             |
 | `application.applicationfunction.domain-import-check`                       | `applicationfunction`      | 0             |
 | `application.applicationfunction.embedding-generation`                      | `applicationfunction`      | 2             |
-| `application.applicationfunction.evidence-pack-building`                    | `applicationfunction`      | 4             |
+| `application.applicationfunction.evidence-pack-building`                    | `applicationfunction`      | 5             |
 | `application.applicationfunction.fix-on-the-owning-taxonomy`                | `applicationfunction`      | 3             |
 | `application.applicationfunction.grounding-scoring`                         | `applicationfunction`      | 2             |
 | `application.applicationfunction.in-use-inspection`                         | `applicationfunction`      | 3             |
@@ -157,11 +160,13 @@ Application components, services, and interactions.
 | `application.applicationfunction.spec-changes-for-a-proposal`               | `applicationfunction`      | 1             |
 | `application.applicationfunction.split-witness`                             | `applicationfunction`      | 2             |
 | `application.applicationfunction.staged-mapping-fixes-apply-first`          | `applicationfunction`      | 3             |
+| `application.applicationfunction.tool-loop`                                 | `applicationfunction`      | 4             |
 | `application.applicationinteraction.domain-event-publication`               | `applicationinteraction`   | 1             |
 | `application.applicationinteraction.external-reference-enrichment`          | `applicationinteraction`   | 1             |
 | `application.applicationinteraction.llm-provider-request`                   | `applicationinteraction`   | 1             |
 | `application.applicationinterface.mcp-interface`                            | `applicationinterface`     | 1             |
 | `application.applicationinterface.rest-api-interface`                       | `applicationinterface`     | 2             |
+| `application.applicationprocess.advocate-review-pipeline`                   | `applicationprocess`       | 11            |
 | `application.applicationprocess.alembic-migration-runner`                   | `applicationprocess`       | 2             |
 | `application.applicationprocess.background-task-executor`                   | `applicationprocess`       | 6             |
 | `application.applicationprocess.claim-triage-pipeline`                      | `applicationprocess`       | 8             |
@@ -181,19 +186,20 @@ Application components, services, and interactions.
 | `application.applicationprocess.schema-relationship-reflection-pipeline`    | `applicationprocess`       | 7             |
 | `application.applicationprocess.single-call-individual-extraction`          | `applicationprocess`       | 4             |
 | `application.applicationservice.admin-service`                              | `applicationservice`       | 4             |
+| `application.applicationservice.advocate-service`                           | `applicationservice`       | 5             |
 | `application.applicationservice.approval-policy-repository`                 | `applicationservice`       | 3             |
 | `application.applicationservice.approval-policy-service`                    | `applicationservice`       | 3             |
 | `application.applicationservice.batch-repository`                           | `applicationservice`       | 2             |
 | `application.applicationservice.batch-run-repository`                       | `applicationservice`       | 2             |
 | `application.applicationservice.bundle-export-service`                      | `applicationservice`       | 1             |
-| `application.applicationservice.bundle-import-service`                      | `applicationservice`       | 2             |
+| `application.applicationservice.bundle-import-service`                      | `applicationservice`       | 3             |
 | `application.applicationservice.change-proposal-repository`                 | `applicationservice`       | 3             |
 | `application.applicationservice.change-record-port`                         | `applicationservice`       | 2             |
 | `application.applicationservice.change-repository`                          | `applicationservice`       | 7             |
-| `application.applicationservice.chat-model`                                 | `applicationservice`       | 4             |
-| `application.applicationservice.chat-service`                               | `applicationservice`       | 15            |
+| `application.applicationservice.chat-model`                                 | `applicationservice`       | 6             |
+| `application.applicationservice.chat-service`                               | `applicationservice`       | 17            |
 | `application.applicationservice.chat-settings`                              | `applicationservice`       | 2             |
-| `application.applicationservice.chat-tool`                                  | `applicationservice`       | 8             |
+| `application.applicationservice.chat-tool`                                  | `applicationservice`       | 11            |
 | `application.applicationservice.claim-repository`                           | `applicationservice`       | 2             |
 | `application.applicationservice.claim-service`                              | `applicationservice`       | 10            |
 | `application.applicationservice.claim-triage-categories`                    | `applicationservice`       | 3             |
@@ -222,22 +228,23 @@ Application components, services, and interactions.
 | `application.applicationservice.import-run-service`                         | `applicationservice`       | 9             |
 | `application.applicationservice.individual-recognizer`                      | `applicationservice`       | 3             |
 | `application.applicationservice.individual-vector-index`                    | `applicationservice`       | 6             |
-| `application.applicationservice.llmprovider`                                | `applicationservice`       | 20            |
+| `application.applicationservice.llmprovider`                                | `applicationservice`       | 21            |
 | `application.applicationservice.metrics-collector`                          | `applicationservice`       | 3             |
 | `application.applicationservice.nlpprocessor`                               | `applicationservice`       | 4             |
 | `application.applicationservice.ontology-deserializer`                      | `applicationservice`       | 3             |
-| `application.applicationservice.ontology-repository`                        | `applicationservice`       | 44            |
+| `application.applicationservice.ontology-repository`                        | `applicationservice`       | 45            |
 | `application.applicationservice.ontology-serializer`                        | `applicationservice`       | 3             |
 | `application.applicationservice.ontology-service`                           | `applicationservice`       | 25            |
+| `application.applicationservice.opinion-service`                            | `applicationservice`       | 0             |
 | `application.applicationservice.page-fetcher`                               | `applicationservice`       | 2             |
 | `application.applicationservice.pipeline-registry`                          | `applicationservice`       | 1             |
 | `application.applicationservice.pipeline-run-repository`                    | `applicationservice`       | 2             |
-| `application.applicationservice.pipeline-run-status-writer`                 | `applicationservice`       | 13            |
+| `application.applicationservice.pipeline-run-status-writer`                 | `applicationservice`       | 14            |
 | `application.applicationservice.pipeline-run-submitter`                     | `applicationservice`       | 2             |
-| `application.applicationservice.pipeline-selection-service`                 | `applicationservice`       | 24            |
+| `application.applicationservice.pipeline-selection-service`                 | `applicationservice`       | 25            |
 | `application.applicationservice.proposal-apply-rules`                       | `applicationservice`       | 3             |
 | `application.applicationservice.proposal-comparison-service`                | `applicationservice`       | 2             |
-| `application.applicationservice.proposal-service`                           | `applicationservice`       | 44            |
+| `application.applicationservice.proposal-service`                           | `applicationservice`       | 46            |
 | `application.applicationservice.reference-source`                           | `applicationservice`       | 6             |
 | `application.applicationservice.revert-service`                             | `applicationservice`       | 6             |
 | `application.applicationservice.schema-recognition-preview-service`         | `applicationservice`       | 3             |
@@ -254,6 +261,8 @@ Application components, services, and interactions.
 | `application.applicationservice.transaction-scope`                          | `applicationservice`       | 5             |
 | `application.applicationservice.versioning-service`                         | `applicationservice`       | 11            |
 | `application.applicationservice.workspace-context`                          | `applicationservice`       | 2             |
+| `application.dataobject.dr-spec-demo-bundles`                               | `dataobject`               | 1             |
+| `application.dataobject.starter-advocates`                                  | `dataobject`               | 1             |
 
 ## Inter-Layer Dependencies
 
@@ -299,6 +308,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice`              | `api.operation.analyze-text`                                                          | `application.applicationservice.extraction-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.apply-pipeline-run`                                                    | `application.applicationservice.proposal-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.apply-proposal`                                                        | `application.applicationservice.proposal-service`                                            | `application` | `references` | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`              | `api.operation.ask-advocates`                                                         | `application.applicationservice.advocate-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.build-graph`                                                           | `application.applicationservice.graph-analysis-service`                                      | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.cancel-batch-runs`                                                     | `application.applicationservice.pipeline-selection-service`                                  | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.cancel-pipeline-run`                                                   | `application.applicationservice.pipeline-selection-service`                                  | `application` | `references` | many-to-many | medium   |
@@ -307,6 +317,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice`              | `api.operation.clear-claim-verdict`                                                   | `application.applicationservice.claim-service`                                               | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.clear-proposal-landed`                                                 | `application.applicationservice.proposal-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.compare-proposals`                                                     | `application.applicationservice.proposal-comparison-service`                                 | `application` | `references` | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`              | `api.operation.create-advocate`                                                       | `application.applicationservice.advocate-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.create-attribute-definition`                                           | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.create-batch`                                                          | `application.applicationservice.pipeline-selection-service`                                  | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.create-class`                                                          | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
@@ -344,6 +355,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice`              | `api.operation.export-ontology`                                                       | `application.applicationservice.import-run-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.extract-entities`                                                      | `application.applicationservice.extraction-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.extract-source`                                                        | `application.applicationservice.source-extraction-service`                                   | `application` | `references` | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`              | `api.operation.get-advocate`                                                          | `application.applicationservice.advocate-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-all-paths`                                                         | `application.applicationservice.graph-analysis-service`                                      | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-approval-policy`                                                   | `application.applicationservice.approval-policy-service`                                     | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-attribute-definition`                                              | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
@@ -376,6 +388,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice`              | `api.operation.get-mcp-connection-details`                                            | `application.applicationservice.admin-service`                                               | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-neighbors`                                                         | `application.applicationservice.graph-analysis-service`                                      | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-nlp-health`                                                        | `application.applicationservice.admin-service`                                               | `application` | `references` | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`              | `api.operation.get-panel`                                                             | `application.applicationservice.advocate-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-pipeline-candidates-generic`                                       | `application.applicationservice.pipeline-selection-service`                                  | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-pipeline-configuration`                                            | `application.applicationservice.pipeline-registry`                                           | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-pipeline-executions`                                               | `application.applicationservice.pipeline-selection-service`                                  | `application` | `references` | many-to-many | medium   |
@@ -414,6 +427,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice`              | `api.operation.import-ontology`                                                       | `application.applicationservice.import-run-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.realizes.application.applicationfunction`               | `api.operation.import-proposal-document`                                              | `application.applicationfunction.proposal-document-import`                                   | `application` | `realizes`   | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.import-proposal-document`                                              | `application.applicationservice.proposal-service`                                            | `application` | `references` | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`              | `api.operation.list-advocates`                                                        | `application.applicationservice.advocate-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.list-background-tasks`                                                 | `application.applicationservice.admin-service`                                               | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.list-claims`                                                           | `application.applicationservice.claim-service`                                               | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.list-class-attribute-definitions`                                      | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
@@ -433,6 +447,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice`              | `api.operation.list-pipeline-types`                                                   | `application.applicationservice.pipeline-registry`                                           | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.list-predicates-by-ids`                                                | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.list-property-definitions`                                             | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`              | `api.operation.list-proposal-opinions`                                                | `application.applicationservice.advocate-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.list-proposals`                                                        | `application.applicationservice.proposal-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.list-relationships`                                                    | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.list-sources`                                                          | `application.applicationservice.source-service`                                              | `application` | `references` | many-to-many | medium   |
@@ -460,6 +475,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice`              | `api.operation.reorder-individual-classes`                                            | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.reset-configuration`                                                   | `application.applicationservice.admin-service`                                               | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.resume-batch-runs`                                                     | `application.applicationservice.pipeline-selection-service`                                  | `application` | `references` | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`              | `api.operation.retire-advocate`                                                       | `application.applicationservice.advocate-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.revert-pipeline-run`                                                   | `application.applicationservice.revert-service`                                              | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.revert-proposal`                                                       | `application.applicationservice.revert-service`                                              | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.run-grounding-workflow`                                                | `application.applicationservice.extraction-service`                                          | `application` | `references` | many-to-many | medium   |
@@ -467,8 +483,10 @@ flowchart TB
 | `api.operation.references.application.applicationservice`              | `api.operation.send-message`                                                          | `application.applicationservice.chat-service`                                                | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.set-approval-policy`                                                   | `application.applicationservice.approval-policy-service`                                     | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.set-claim-verdict`                                                     | `application.applicationservice.claim-service`                                               | `application` | `references` | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`              | `api.operation.set-panel`                                                             | `application.applicationservice.advocate-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.split-individual`                                                      | `application.applicationservice.proposal-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.submit-claims`                                                         | `application.applicationservice.claim-service`                                               | `application` | `references` | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`              | `api.operation.update-advocate`                                                       | `application.applicationservice.advocate-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.update-attribute-definition`                                           | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.update-class`                                                          | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.update-concept-scheme`                                                 | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
@@ -489,6 +507,7 @@ flowchart TB
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.canon-demo-dataset-loader`                          | `data-model.objectschema.ontology-class-entity`                                              | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.canon-demo-dataset-loader`                          | `data-model.objectschema.property-definition-entity`                                         | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.canon-demo-dataset-loader`                          | `data-model.objectschema.taxonomy-entity`                                                    | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationcomponent.satisfies.motivation.requirement`    | `application.applicationcomponent.canon-demo-dataset-loader`                          | `motivation.requirement.starter-advocates-ship-as-demo-data`                                 | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.claims-file-importer`                               | `data-model.objectschema.claims-file-claim`                                                  | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.claims-file-importer`                               | `data-model.objectschema.claims-file-header`                                                 | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.realizes.security.countermeasure`    | `application.applicationcomponent.database-manager`                                   | `security.countermeasure.parameterized-queries-via-orm`                                      | `security`    | `realizes`   | many-to-many | medium   |
@@ -510,6 +529,8 @@ flowchart TB
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.s3-sync-adapter`                                    | `data-model.objectschema.change-event-entity`                                                | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.skos-interchange-adapter`                           | `data-model.objectschema.concept-scheme-entity`                                              | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.realizes.security.countermeasure`    | `application.applicationcomponent.source-chat-tools`                                  | `security.countermeasure.source-path-allowlist`                                              | `security`    | `realizes`   | many-to-many | medium   |
+| `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.sqlite-advocate-repository`                         | `data-model.objectschema.advocate`                                                           | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.sqlite-advocate-repository`                         | `data-model.objectschema.advocate-opinion`                                                   | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.sqlite-approval-policy-repository`                  | `data-model.objectschema.approval-policy-entity`                                             | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-store.collection`      | `application.applicationcomponent.sqlite-approval-policy-repository`                  | `data-store.collection.approval-policies`                                                    | `data-store`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.sqlite-batch-repository`                            | `data-model.objectschema.batch-entity`                                                       | `data-model`  | `accesses`   | many-to-many | medium   |
@@ -623,6 +644,8 @@ flowchart TB
 | `application.applicationfunction.satisfies.motivation.requirement`     | `application.applicationfunction.spec-changes-for-a-proposal`                         | `motivation.requirement.one-unexportable-operation-never-blocks-a-dr-spec-export`            | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationinterface.exposes.security.secureresource`     | `application.applicationinterface.mcp-interface`                                      | `security.secureresource.mcp-endpoint`                                                       | `security`    | `exposes`    | many-to-many | medium   |
 | `application.applicationinterface.exposes.security.secureresource`     | `application.applicationinterface.rest-api-interface`                                 | `security.secureresource.local-rest-api`                                                     | `security`    | `exposes`    | many-to-many | medium   |
+| `application.applicationprocess.realizes.business.businessprocess`     | `application.applicationprocess.advocate-review-pipeline`                             | `business.businessprocess.ask-the-advocates`                                                 | `business`    | `realizes`   | many-to-many | medium   |
+| `application.applicationprocess.satisfies.motivation.requirement`      | `application.applicationprocess.advocate-review-pipeline`                             | `motivation.requirement.advocates-advise-and-people-decide`                                  | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationprocess.realizes.business.businessprocess`     | `application.applicationprocess.claim-triage-pipeline`                                | `business.businessprocess.triage-claims`                                                     | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationprocess.realizes.business.businessprocess`     | `application.applicationprocess.find-then-type-individual-extraction`                 | `business.businessprocess.extract-a-source-into-a-dataset`                                   | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationprocess.realizes.business.businessprocess`     | `application.applicationprocess.individual-extraction-pipeline`                       | `business.businessprocess.extract-a-source-into-a-dataset`                                   | `business`    | `realizes`   | many-to-many | medium   |
@@ -634,6 +657,9 @@ flowchart TB
 | `application.applicationprocess.realizes.business.businessprocess`     | `application.applicationprocess.schema-extraction-pipeline`                           | `business.businessprocess.extract-a-source-into-a-dataset`                                   | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationprocess.realizes.business.businessprocess`     | `application.applicationprocess.single-call-individual-extraction`                    | `business.businessprocess.extract-a-source-into-a-dataset`                                   | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability`   | `application.applicationservice.admin-service`                                        | `product.softwarecapability.workspace-administration`                                        | `product`     | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`      | `application.applicationservice.advocate-service`                                     | `data-model.objectschema.advocate`                                                           | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`      | `application.applicationservice.advocate-service`                                     | `data-model.objectschema.advocate-opinion`                                                   | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.advocate-service`                                     | `motivation.requirement.an-opinion-goes-stale-when-its-operation-changes`                    | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`     | `application.applicationservice.approval-policy-service`                              | `business.businessservice.proposal-adjudication-service`                                     | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.approval-policy-service`                              | `product.feature.approval-policy`                                                            | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.approval-policy-service`                              | `motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule` | `motivation`  | `satisfies`  | many-to-many | medium   |
@@ -741,6 +767,7 @@ flowchart TB
 | `application.applicationservice.realizes.product.softwarecapability`   | `application.applicationservice.versioning-service`                                   | `product.softwarecapability.workspace-sync`                                                  | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.serves.business.businessprocess`       | `application.applicationservice.versioning-service`                                   | `business.businessprocess.sync-workspace-changes`                                            | `business`    | `serves`     | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability`   | `application.applicationservice.workspace-context`                                    | `product.softwarecapability.chat-assistant`                                                  | `product`     | `realizes`   | many-to-many | medium   |
+| `application.dataobject.realizes.business.businessobject`              | `application.dataobject.starter-advocates`                                            | `business.businessobject.advocate`                                                           | `business`    | `realizes`   | many-to-many | medium   |
 | `data-store.accesspattern.serves.application.applicationfunction`      | `data-store.accesspattern.entity-by-parent-range-scan`                                | `application.applicationfunction.sparql-query-function`                                      | `application` | `serves`     | many-to-many | medium   |
 | `data-store.accesspattern.serves.application.applicationfunction`      | `data-store.accesspattern.vector-similarity-search`                                   | `application.applicationfunction.embedding-generation`                                       | `application` | `serves`     | many-to-many | medium   |
 | `technology.artifact.realizes.application.applicationcomponent`        | `technology.artifact.desktop-shell-binary`                                            | `application.applicationcomponent.desktop-shell`                                             | `application` | `realizes`   | many-to-many | medium   |
@@ -804,6 +831,7 @@ flowchart TB
 | `testing.testcoveragetarget.covers.application.applicationcomponent`   | `testing.testcoveragetarget.adapter-integration-tests`                                | `application.applicationcomponent.sqlite-ontology-repository`                                | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationcomponent`   | `testing.testcoveragetarget.adapter-integration-tests`                                | `application.applicationcomponent.sqlite-pipeline-repository`                                | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationcomponent`   | `testing.testcoveragetarget.adapter-unit-tests`                                       | `application.applicationcomponent.spa-cy-nlp-processor`                                      | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationcomponent`   | `testing.testcoveragetarget.advocates`                                                | `application.applicationcomponent.advocate-chat-tools`                                       | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationcomponent`   | `testing.testcoveragetarget.chat-and-mcp-integration-tests`                           | `application.applicationcomponent.mcp-server`                                                | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationservice`     | `testing.testcoveragetarget.chat-and-mcp-integration-tests`                           | `application.applicationservice.chat-service`                                                | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationcomponent`   | `testing.testcoveragetarget.domain-unit-tests`                                        | `application.applicationcomponent.claims-file-importer`                                      | `application` | `covers`     | many-to-many | medium   |
@@ -857,6 +885,31 @@ Composition root collaboration: app.py wires domain services to infrastructure a
 | intra-layer | `application.applicationprocess.local-server-start-up`             | `assigned-to` | outbound  |
 | intra-layer | `application.applicationprocess.reference-data-import-process`     | `assigned-to` | outbound  |
 | intra-layer | `application.applicationinterface.rest-api-interface`              | `provides`    | outbound  |
+
+### Advocate Chat Tools {#advocate-chat-tools}
+
+**ID**: `application.applicationcomponent.advocate-chat-tools`
+
+**Type**: `applicationcomponent`
+
+adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates (the advocates, or a taxonomy's panel), ask_advocates (checks the advocates asked with AdvocateService.advocates_to_ask and the operations with the run's own check, starts an advocate_review run and returns its run id; allowed on a mirrored taxonomy, since it changes nothing) and get_opinions (a proposal's opinions grouped per operation, stale ones marked with why). PanelSummary gives get_proposal one line per operation on each advocate's latest opinion, and get_run reports how each advocate fared. Defining advocates and setting panels stay in the app.
+
+#### Attributes
+
+| Name | Value    |
+| ---- | -------- |
+| type | internal |
+
+#### Relationships
+
+| Type        | Related Element                                   | Predicate  | Direction |
+| ----------- | ------------------------------------------------- | ---------- | --------- |
+| inter-layer | `testing.testcoveragetarget.advocates`            | `covers`   | inbound   |
+| intra-layer | `application.applicationservice.chat-service`     | `realizes` | outbound  |
+| intra-layer | `application.applicationservice.chat-tool`        | `realizes` | outbound  |
+| intra-layer | `application.applicationcomponent.mcp-server`     | `uses`     | inbound   |
+| intra-layer | `application.applicationservice.advocate-service` | `serves`   | inbound   |
+| intra-layer | `application.applicationservice.proposal-service` | `serves`   | inbound   |
 
 ### Anthropic Chat Model {#anthropic-chat-model}
 
@@ -987,7 +1040,7 @@ EmbeddingService decorator that memoizes single-text embed calls.
 
 **Type**: `applicationcomponent`
 
-Loads a canon-backed demo dataset into the ontology repository (DemoDatasetLoader port).
+Loads a demo dataset on request (DemoDatasetLoader port): a canon slice written through the ontology repository, or bundles imported through the bundle importer with every operation applied, breaking ones included (the dr-spec dataset: c4 then dr_spec). Creates the starter advocates the dataset names that the workspace lacks and seats the panels of the taxonomies the load created (the Senior Ontologist on every one). Existing taxonomies, advocates and panels are left alone; a load that would create nothing is refused as already loaded. The starter advocates are read and checked before anything is written. With a transaction scope a canon load and the advocates each land whole or not at all; a bundle import is not held in one transaction (it would hold SQLite's write lock for a minute), so a bundle that doesn't apply whole stays as its proposal for a person to review, and the load is refused as malformed.
 
 #### Attributes
 
@@ -997,15 +1050,20 @@ Loads a canon-backed demo dataset into the ontology repository (DemoDatasetLoade
 
 #### Relationships
 
-| Type        | Related Element                                       | Predicate  | Direction |
-| ----------- | ----------------------------------------------------- | ---------- | --------- |
-| inter-layer | `data-model.objectschema.concept-scheme-entity`       | `accesses` | outbound  |
-| inter-layer | `data-model.objectschema.ontology-class-entity`       | `accesses` | outbound  |
-| inter-layer | `data-model.objectschema.property-definition-entity`  | `accesses` | outbound  |
-| inter-layer | `data-model.objectschema.taxonomy-entity`             | `accesses` | outbound  |
-| intra-layer | `application.applicationservice.demo-dataset-loader`  | `realizes` | outbound  |
-| intra-layer | `application.applicationservice.demo-dataset-service` | `realizes` | outbound  |
-| intra-layer | `application.applicationservice.ontology-repository`  | `serves`   | inbound   |
+| Type        | Related Element                                              | Predicate   | Direction |
+| ----------- | ------------------------------------------------------------ | ----------- | --------- |
+| inter-layer | `data-model.objectschema.concept-scheme-entity`              | `accesses`  | outbound  |
+| inter-layer | `data-model.objectschema.ontology-class-entity`              | `accesses`  | outbound  |
+| inter-layer | `data-model.objectschema.property-definition-entity`         | `accesses`  | outbound  |
+| inter-layer | `data-model.objectschema.taxonomy-entity`                    | `accesses`  | outbound  |
+| inter-layer | `motivation.requirement.starter-advocates-ship-as-demo-data` | `satisfies` | outbound  |
+| intra-layer | `application.dataobject.dr-spec-demo-bundles`                | `accesses`  | outbound  |
+| intra-layer | `application.dataobject.starter-advocates`                   | `accesses`  | outbound  |
+| intra-layer | `application.applicationservice.demo-dataset-loader`         | `realizes`  | outbound  |
+| intra-layer | `application.applicationservice.demo-dataset-service`        | `realizes`  | outbound  |
+| intra-layer | `application.applicationservice.advocate-service`            | `serves`    | inbound   |
+| intra-layer | `application.applicationservice.bundle-import-service`       | `serves`    | inbound   |
+| intra-layer | `application.applicationservice.ontology-repository`         | `serves`    | inbound   |
 
 ### Cascade Individual Recognizer {#cascade-individual-recognizer}
 
@@ -1769,6 +1827,7 @@ ASGI MCP endpoint at /mcp exposing the chat tools to agent clients with a bearer
 | intra-layer | `application.applicationcollaboration.hexagonal-port-adapter-wiring` | `aggregates` | inbound   |
 | intra-layer | `application.applicationcomponent.local-server`                      | `composes`   | inbound   |
 | intra-layer | `application.applicationinterface.mcp-interface`                     | `provides`   | outbound  |
+| intra-layer | `application.applicationcomponent.advocate-chat-tools`               | `uses`       | outbound  |
 | intra-layer | `application.applicationcomponent.claim-chat-tools`                  | `uses`       | outbound  |
 | intra-layer | `application.applicationcomponent.interchange-chat-tools`            | `uses`       | outbound  |
 | intra-layer | `application.applicationcomponent.ontology-chat-tools`               | `uses`       | outbound  |
@@ -2061,6 +2120,7 @@ Chat/MCP tools to list, read, propose, land proposals and report DR spec drift.
 | intra-layer | `application.applicationfunction.mapping-rule-replacement-candidates`   | `assigned-to` | outbound  |
 | intra-layer | `application.applicationservice.chat-service`                           | `realizes`    | outbound  |
 | intra-layer | `application.applicationservice.chat-tool`                              | `realizes`    | outbound  |
+| intra-layer | `application.applicationservice.advocate-service`                       | `serves`      | inbound   |
 
 ### Proposal Document Scripts {#proposal-document-scripts}
 
@@ -2320,6 +2380,28 @@ Infrastructure adapter implementing NLP text processing using spaCy — performs
 | intra-layer | `application.applicationservice.extraction-service`   | `realizes` | outbound  |
 | intra-layer | `application.applicationservice.health-checkable-nlp` | `realizes` | outbound  |
 | intra-layer | `application.applicationservice.nlpprocessor`         | `realizes` | outbound  |
+
+### SQLite Advocate Repository {#sqlite-advocate-repository}
+
+**ID**: `application.applicationcomponent.sqlite-advocate-repository`
+
+**Type**: `applicationcomponent`
+
+Stores advocates, their kept persona versions, taxonomy panels and opinions in local.db (adapters/persistence/sqlite/advocate_repo.py: SQLiteAdvocateRepository, SQLiteAdvocateOpinionRepository).
+
+#### Attributes
+
+| Name | Value    |
+| ---- | -------- |
+| type | internal |
+
+#### Relationships
+
+| Type        | Related Element                                   | Predicate  | Direction |
+| ----------- | ------------------------------------------------- | ---------- | --------- |
+| inter-layer | `data-model.objectschema.advocate`                | `accesses` | outbound  |
+| inter-layer | `data-model.objectschema.advocate-opinion`        | `accesses` | outbound  |
+| intra-layer | `application.applicationservice.advocate-service` | `realizes` | outbound  |
 
 ### SQLite Approval Policy Repository {#sqlite-approval-policy-repository}
 
@@ -2957,6 +3039,21 @@ Domain event fired when a remote sync push or pull operation completes
 | ----------- | --------------------------------------------------------- | ---------- | --------- |
 | intra-layer | `application.applicationprocess.background-task-executor` | `triggers` | outbound  |
 
+### Advocate lookup tools {#advocate-lookup-tools}
+
+**ID**: `application.applicationfunction.advocate-lookup-tools`
+
+**Type**: `applicationfunction`
+
+adapters/chat/taxonomy_tools.py (#1782): taxonomy id -&gt; search_entities, get_entity, list_relationships and get_neighbors limited to that taxonomy (TaxonomyScopedTool over the chat's read tools, TaxonomyScope deciding membership): a call about an entity outside it is refused, one may name a scheme, class or relationship type by identifier, and list items naming an entity outside it are left out (outside_taxonomy_left_out counts them). Wired from app.py with the ChatModel port; an advocate gets lookup_rounds rounds (default 4) through the tool loop, and each call is recorded on its opinions. The tools read the taxonomy before the proposal is applied, and the briefing says so.
+
+#### Relationships
+
+| Type        | Related Element                                           | Predicate    | Direction |
+| ----------- | --------------------------------------------------------- | ------------ | --------- |
+| intra-layer | `application.applicationservice.chat-tool`                | `realizes`   | outbound  |
+| intra-layer | `application.applicationprocess.advocate-review-pipeline` | `depends-on` | inbound   |
+
 ### Anchored text edits {#anchored-text-edits}
 
 **ID**: `application.applicationfunction.anchored-text-edits`
@@ -2989,6 +3086,7 @@ Resolves a claim's entity names (class, scheme, taxonomy or relationship type id
 | ----------- | --------------------------------------------------------- | ------------- | --------- |
 | inter-layer | `testing.testcoveragetarget.domain-unit-tests`            | `covers`      | inbound   |
 | intra-layer | `application.applicationcomponent.claims-file-importer`   | `assigned-to` | inbound   |
+| intra-layer | `application.applicationprocess.advocate-review-pipeline` | `depends-on`  | inbound   |
 | intra-layer | `application.applicationprocess.notes-to-claims-pipeline` | `depends-on`  | inbound   |
 | intra-layer | `application.applicationservice.ontology-repository`      | `serves`      | inbound   |
 
@@ -3055,6 +3153,7 @@ Assembles the evidence (definitions, peers, edges, intent) a decision model sees
 | ----------- | ------------------------------------------------------------------------ | ------------ | --------- |
 | inter-layer | `business.businessfunction.schema-refinement`                            | `realizes`   | outbound  |
 | intra-layer | `application.applicationservice.pipeline-selection-service`              | `realizes`   | outbound  |
+| intra-layer | `application.applicationprocess.advocate-review-pipeline`                | `depends-on` | inbound   |
 | intra-layer | `application.applicationprocess.claim-triage-pipeline`                   | `depends-on` | inbound   |
 | intra-layer | `application.applicationprocess.schema-relationship-reflection-pipeline` | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.ontology-repository`                     | `serves`     | inbound   |
@@ -3607,6 +3706,23 @@ ProposalService apply ordering: operations apply in seq order, except that a cho
 | intra-layer | `application.applicationservice.proposal-service`                           | `realizes`   | outbound  |
 | intra-layer | `application.applicationservice.proposal-service`                           | `serves`     | inbound   |
 
+### Tool Loop {#tool-loop}
+
+**ID**: `application.applicationfunction.tool-loop`
+
+**Type**: `applicationfunction`
+
+domain/chat/tool_loop.py: one turn of a tool-calling model over a fixed set of tools (model -&gt; tools -&gt; model until it answers without tools or uses up its rounds), storing nothing itself: messages go to a Transcript as they complete. Every tool call is answered, even one cut off, over the limit or interrupted, so the history stays valid. The chat assistant runs it over its stored conversation (ConversationTranscript); advocate review over an in-memory transcript (InMemoryTranscript).
+
+#### Relationships
+
+| Type        | Related Element                                           | Predicate    | Direction |
+| ----------- | --------------------------------------------------------- | ------------ | --------- |
+| intra-layer | `application.applicationservice.chat-service`             | `realizes`   | outbound  |
+| intra-layer | `application.applicationprocess.advocate-review-pipeline` | `depends-on` | inbound   |
+| intra-layer | `application.applicationservice.chat-model`               | `serves`     | inbound   |
+| intra-layer | `application.applicationservice.chat-tool`                | `serves`     | inbound   |
+
 ### Domain Event Publication {#domain-event-publication}
 
 **ID**: `application.applicationinteraction.domain-event-publication`
@@ -3711,6 +3827,32 @@ HTTP REST interface exposed by FastAPI, providing all routes for ontology manage
 | inter-layer | `security.secureresource.local-rest-api`                             | `exposes`     | outbound  |
 | intra-layer | `application.applicationcollaboration.hexagonal-port-adapter-wiring` | `provides`    | inbound   |
 | intra-layer | `application.applicationservice.ontology-service`                    | `assigned-to` | outbound  |
+
+### Advocate Review Pipeline {#advocate-review-pipeline}
+
+**ID**: `application.applicationprocess.advocate-review-pipeline`
+
+**Type**: `applicationprocess`
+
+The advocate_review pipeline type (domain/pipelines/advocate_review/): input \{proposal_id, advocate_ids?, seqs?, taxonomy_id?\}; one item per advocate, defaulting to the taxonomy's panel and the proposal's pending operations. A briefing is built once without an LLM (BriefingBuilder: the taxonomy summary, the proposal, and per operation its change, an evidence pack and the schema neighbourhood). With the ChatModel port and the taxonomy's lookup tools wired (app.py) and lookup_rounds above 0, each advocate answers in a turn of the tool loop (advise_with_lookups), looking the taxonomy up for at most lookup_rounds rounds, every lookup recorded on its opinions; otherwise, or for a model no chat provider serves, with one JSON call through LLMProvider and no tools (advise(), a function other orchestrators can call). Its persona is the system prompt and the model comes from its configuration_ref or the run's configuration (default Claude Sonnet 5.5). Malformed answers are dropped with a warning; a failed advocate records nothing and is named in the run's output; cited names are resolved to taxonomy ids. Opinions are recorded with the run id and the advocate's version and digest, with tokens, timing and lookup counts per advocate in the run's llm_metadata.
+
+#### Relationships
+
+| Type        | Related Element                                             | Predicate    | Direction |
+| ----------- | ----------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `business.businessprocess.ask-the-advocates`                | `realizes`   | outbound  |
+| inter-layer | `motivation.requirement.advocates-advise-and-people-decide` | `satisfies`  | outbound  |
+| intra-layer | `application.applicationfunction.advocate-lookup-tools`     | `depends-on` | outbound  |
+| intra-layer | `application.applicationfunction.claim-ref-resolution`      | `depends-on` | outbound  |
+| intra-layer | `application.applicationfunction.evidence-pack-building`    | `depends-on` | outbound  |
+| intra-layer | `application.applicationfunction.tool-loop`                 | `depends-on` | outbound  |
+| intra-layer | `application.applicationservice.pipeline-selection-service` | `realizes`   | outbound  |
+| intra-layer | `application.applicationservice.advocate-service`           | `serves`     | inbound   |
+| intra-layer | `application.applicationservice.chat-model`                 | `serves`     | inbound   |
+| intra-layer | `application.applicationservice.llmprovider`                | `serves`     | inbound   |
+| intra-layer | `application.applicationservice.ontology-repository`        | `serves`     | inbound   |
+| intra-layer | `application.applicationservice.pipeline-run-status-writer` | `serves`     | inbound   |
+| intra-layer | `application.applicationservice.proposal-service`           | `serves`     | inbound   |
 
 ### Alembic Migration Runner {#alembic-migration-runner}
 
@@ -4097,6 +4239,42 @@ Domain service for system administration — aggregates health checks from metri
 | intra-layer | `application.applicationservice.configuration-store`                | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.metrics-collector`                  | `depends-on` | outbound  |
 
+### Advocate Service {#advocate-service}
+
+**ID**: `application.applicationservice.advocate-service`
+
+**Type**: `applicationservice`
+
+domain/advocacy/: AdvocateService creates, updates and retires advocates (each edit bumps its version and digest, and each version of the persona is kept), sets a taxonomy's panel, and says which advocates a review asks (advocates_to_ask: those named, or the panel; refused when there is nobody to ask, shared by the REST route and the advocate_review pipeline); OpinionService (opinions.py) records opinions and reads a proposal's or an operation's opinions, each with why it is stale against the proposal's operations and the advocate's current version.
+
+#### Attributes
+
+| Name        | Value       |
+| ----------- | ----------- |
+| serviceType | synchronous |
+
+#### Relationships
+
+| Type        | Related Element                                                           | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `api.operation.ask-advocates`                                             | `references` | inbound   |
+| inter-layer | `api.operation.create-advocate`                                           | `references` | inbound   |
+| inter-layer | `api.operation.get-advocate`                                              | `references` | inbound   |
+| inter-layer | `api.operation.get-panel`                                                 | `references` | inbound   |
+| inter-layer | `api.operation.list-advocates`                                            | `references` | inbound   |
+| inter-layer | `api.operation.list-proposal-opinions`                                    | `references` | inbound   |
+| inter-layer | `api.operation.retire-advocate`                                           | `references` | inbound   |
+| inter-layer | `api.operation.set-panel`                                                 | `references` | inbound   |
+| inter-layer | `api.operation.update-advocate`                                           | `references` | inbound   |
+| inter-layer | `data-model.objectschema.advocate`                                        | `accesses`   | outbound  |
+| inter-layer | `data-model.objectschema.advocate-opinion`                                | `accesses`   | outbound  |
+| inter-layer | `motivation.requirement.an-opinion-goes-stale-when-its-operation-changes` | `satisfies`  | outbound  |
+| intra-layer | `application.applicationcomponent.sqlite-advocate-repository`             | `realizes`   | inbound   |
+| intra-layer | `application.applicationcomponent.advocate-chat-tools`                    | `serves`     | outbound  |
+| intra-layer | `application.applicationcomponent.canon-demo-dataset-loader`              | `serves`     | outbound  |
+| intra-layer | `application.applicationcomponent.proposal-chat-tools`                    | `serves`     | outbound  |
+| intra-layer | `application.applicationprocess.advocate-review-pipeline`                 | `serves`     | outbound  |
+
 ### ApprovalPolicyRepository {#approvalpolicyrepository}
 
 **ID**: `application.applicationservice.approval-policy-repository`
@@ -4221,7 +4399,7 @@ Exports one taxonomy as a Context Studio bundle (v3), with the mappings it owns;
 
 **Type**: `applicationservice`
 
-Plans a Context Studio bundle (v3, with its mappings; v0 to v2 still import) against the workspace and proposes it as one change proposal; a re-import proposes only what changed. A predicate entry's inverse and OWL characteristics are set only when the entry carries them. A class, attribute, relationship type or predicate is matched on its identifier, then on its previous_identifiers, so a rename plans an update (and a move) rather than a delete and a create. The bundle's revision is recorded on the proposal. A dry run validates the whole import, a new taxonomy included, and writes nothing.
+Plans a Context Studio bundle (v3, with its mappings; v0 to v2 still import) against the workspace and proposes it as one change proposal; a re-import proposes only what changed. A predicate entry's inverse and OWL characteristics are set only when the entry carries them. A class, attribute, relationship type or predicate is matched on its identifier, then on its previous_identifiers, so a rename plans an update (and a move) rather than a delete and a create. The bundle's revision is recorded on the proposal. A dry run validates the whole import, a new taxonomy included, and writes nothing. With apply it applies every non-breaking operation; with apply_breaking too, the breaking ones (a demo dataset loading a taxonomy it creates, where a required attribute created with its class can break nothing).
 
 #### Attributes
 
@@ -4243,6 +4421,7 @@ Plans a Context Studio bundle (v3, with its mappings; v0 to v2 still import) aga
 | inter-layer | `testing.testcoveragetarget.interchange-integration-tests`                | `covers`     | inbound   |
 | intra-layer | `application.applicationservice.ontology-repository`                      | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.transaction-scope`                        | `depends-on` | outbound  |
+| intra-layer | `application.applicationcomponent.canon-demo-dataset-loader`              | `serves`     | outbound  |
 
 ### ChangeProposalRepository {#changeproposalrepository}
 
@@ -4340,6 +4519,8 @@ Hexagonal port: a streaming, tool-calling chat model.
 | intra-layer | `application.applicationcomponent.anthropic-chat-model`   | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.open-router-chat-model` | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.llm-provider-router`    | `serves`     | outbound  |
+| intra-layer | `application.applicationfunction.tool-loop`               | `serves`     | outbound  |
+| intra-layer | `application.applicationprocess.advocate-review-pipeline` | `serves`     | outbound  |
 | intra-layer | `application.applicationservice.chat-service`             | `depends-on` | inbound   |
 
 ### Chat Service {#chat-service}
@@ -4348,7 +4529,7 @@ Hexagonal port: a streaming, tool-calling chat model.
 
 **Type**: `applicationservice`
 
-Runs chat conversations: streams model turns, executes tool calls against the workspace, persists messages.
+Runs chat conversations: each user turn is one run of the tool loop over the stored conversation (ConversationTranscript stores each message as it completes), answering tool calls a killed turn left dangling first.
 
 #### Attributes
 
@@ -4369,6 +4550,7 @@ Runs chat conversations: streams model turns, executes tool calls against the wo
 | inter-layer | `business.businessservice.agent-context-service`                  | `realizes`   | outbound  |
 | inter-layer | `product.softwarecapability.chat-assistant`                       | `realizes`   | outbound  |
 | inter-layer | `testing.testcoveragetarget.chat-and-mcp-integration-tests`       | `covers`     | inbound   |
+| intra-layer | `application.applicationcomponent.advocate-chat-tools`            | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.anthropic-chat-model`           | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.claim-chat-tools`               | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.interchange-chat-tools`         | `realizes`   | inbound   |
@@ -4379,6 +4561,7 @@ Runs chat conversations: streams model turns, executes tool calls against the wo
 | intra-layer | `application.applicationcomponent.run-chat-tools`                 | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.source-chat-tools`              | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.sqlite-conversation-repository` | `realizes`   | inbound   |
+| intra-layer | `application.applicationfunction.tool-loop`                       | `realizes`   | inbound   |
 | intra-layer | `application.applicationservice.chat-model`                       | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.chat-settings`                    | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.chat-tool`                        | `depends-on` | outbound  |
@@ -4426,14 +4609,17 @@ Hexagonal port: a tool the assistant or an MCP agent can call; it reads the work
 | Type        | Related Element                                           | Predicate    | Direction |
 | ----------- | --------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `product.softwarecapability.agent-access-over-mcp`        | `realizes`   | outbound  |
+| intra-layer | `application.applicationcomponent.advocate-chat-tools`    | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.claim-chat-tools`       | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.interchange-chat-tools` | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.ontology-chat-tools`    | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.proposal-chat-tools`    | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.run-chat-tools`         | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.source-chat-tools`      | `realizes`   | inbound   |
+| intra-layer | `application.applicationfunction.advocate-lookup-tools`   | `realizes`   | inbound   |
 | intra-layer | `application.applicationservice.chat-service`             | `depends-on` | inbound   |
 | intra-layer | `application.applicationcomponent.mcp-server`             | `serves`     | outbound  |
+| intra-layer | `application.applicationfunction.tool-loop`               | `serves`     | outbound  |
 
 ### ClaimRepository {#claimrepository}
 
@@ -5199,6 +5385,7 @@ Hexagonal port: LLM completion and model introspection.
 | intra-layer | `application.applicationcomponent.llm-provider-router`                 | `serves`     | outbound  |
 | intra-layer | `application.applicationcomponent.pipeline-orchestrator-factory`       | `serves`     | outbound  |
 | intra-layer | `application.applicationfunction.individual-pre-review`                | `serves`     | outbound  |
+| intra-layer | `application.applicationprocess.advocate-review-pipeline`              | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.individual-extraction-pipeline`        | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.no-op-pipeline`                        | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.notes-to-claims-pipeline`              | `serves`     | outbound  |
@@ -5324,6 +5511,7 @@ Hexagonal port: persists and retrieves ontology entities (taxonomies, schemes, c
 | intra-layer | `application.applicationfunction.schema-extraction-apply`                | `serves`     | outbound  |
 | intra-layer | `application.applicationfunction.schema-grounding-apply`                 | `serves`     | outbound  |
 | intra-layer | `application.applicationfunction.schema-neighborhood-traversal`          | `serves`     | outbound  |
+| intra-layer | `application.applicationprocess.advocate-review-pipeline`                | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.claim-triage-pipeline`                   | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.notes-to-claims-pipeline`                | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.open-individual-extraction`              | `serves`     | outbound  |
@@ -5464,6 +5652,20 @@ Core domain service managing the full ontology lifecycle — create/read/update/
 | intra-layer | `application.applicationservice.proposal-service`                  | `depends-on`  | inbound   |
 | intra-layer | `application.applicationservice.versioning-service`                | `depends-on`  | inbound   |
 
+### Opinion Service {#opinion-service}
+
+**ID**: `application.applicationservice.opinion-service`
+
+**Type**: `applicationservice`
+
+Records advocates' opinions on proposals and reads them back, marking each stale when its operation was amended or withdrawn, the proposal changed, or its advocate was edited since.
+
+#### Attributes
+
+| Name        | Value       |
+| ----------- | ----------- |
+| serviceType | synchronous |
+
 ### PageFetcher {#pagefetcher}
 
 **ID**: `application.applicationservice.page-fetcher`
@@ -5556,6 +5758,7 @@ Hexagonal port: writes pipeline run status; the narrow interface orchestrators u
 | ----------- | ------------------------------------------------------------------------ | ---------- | --------- |
 | intra-layer | `application.applicationcomponent.sqlite-pipeline-repository`            | `realizes` | inbound   |
 | intra-layer | `application.applicationcomponent.pipeline-orchestrator-factory`         | `serves`   | outbound  |
+| intra-layer | `application.applicationprocess.advocate-review-pipeline`                | `serves`   | outbound  |
 | intra-layer | `application.applicationprocess.claim-triage-pipeline`                   | `serves`   | outbound  |
 | intra-layer | `application.applicationprocess.individual-extraction-pipeline`          | `serves`   | outbound  |
 | intra-layer | `application.applicationprocess.no-op-pipeline`                          | `serves`   | outbound  |
@@ -5633,6 +5836,7 @@ Resolves a requested pipeline (type, implementation, configuration) to what runs
 | intra-layer | `application.applicationfunction.evidence-pack-building`                 | `realizes`   | inbound   |
 | intra-layer | `application.applicationfunction.grounding-scoring`                      | `realizes`   | inbound   |
 | intra-layer | `application.applicationfunction.schema-neighborhood-traversal`          | `realizes`   | inbound   |
+| intra-layer | `application.applicationprocess.advocate-review-pipeline`                | `realizes`   | inbound   |
 | intra-layer | `application.applicationprocess.claim-triage-pipeline`                   | `realizes`   | inbound   |
 | intra-layer | `application.applicationprocess.find-then-type-individual-extraction`    | `realizes`   | inbound   |
 | intra-layer | `application.applicationprocess.individual-extraction-pipeline`          | `realizes`   | inbound   |
@@ -5795,6 +5999,7 @@ Change proposals: create, decide, apply, reject (always with a reason code), reo
 | intra-layer | `application.applicationservice.proposal-apply-rules`                                     | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.source-repository`                                        | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.transaction-scope`                                        | `depends-on` | outbound  |
+| intra-layer | `application.applicationcomponent.advocate-chat-tools`                                    | `serves`     | outbound  |
 | intra-layer | `application.applicationcomponent.dr-reflection-plan-importer`                            | `serves`     | outbound  |
 | intra-layer | `application.applicationfunction.anchored-text-edits`                                     | `serves`     | outbound  |
 | intra-layer | `application.applicationfunction.definition-enrichment`                                   | `serves`     | outbound  |
@@ -5804,6 +6009,7 @@ Change proposals: create, decide, apply, reject (always with a reason code), reo
 | intra-layer | `application.applicationfunction.proposal-linking`                                        | `serves`     | outbound  |
 | intra-layer | `application.applicationfunction.proposal-withdrawal`                                     | `serves`     | outbound  |
 | intra-layer | `application.applicationfunction.staged-mapping-fixes-apply-first`                        | `serves`     | outbound  |
+| intra-layer | `application.applicationprocess.advocate-review-pipeline`                                 | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.claim-triage-pipeline`                                    | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.notes-to-claims-pipeline`                                 | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.schema-relationship-reflection-pipeline`                  | `serves`     | outbound  |
@@ -6241,6 +6447,35 @@ Hexagonal port: describes the workspace and the viewed page to the chat model.
 | intra-layer | `application.applicationcomponent.ontology-workspace-context` | `realizes`   | inbound   |
 | intra-layer | `application.applicationservice.chat-service`                 | `depends-on` | inbound   |
 
+### DR Spec Demo Bundles {#dr-spec-demo-bundles}
+
+**ID**: `application.dataobject.dr-spec-demo-bundles`
+
+**Type**: `dataobject`
+
+datafiles/c4.bundle.json and dr_spec.bundle.json: the DR spec taxonomy (and the C4 taxonomy its mapping reads it as), schema only, exported with scripts/export_bundle.py --schema-only; refreshed by the command in datafiles/README.md.
+
+#### Relationships
+
+| Type        | Related Element                                              | Predicate  | Direction |
+| ----------- | ------------------------------------------------------------ | ---------- | --------- |
+| intra-layer | `application.applicationcomponent.canon-demo-dataset-loader` | `accesses` | inbound   |
+
+### Starter Advocates {#starter-advocates}
+
+**ID**: `application.dataobject.starter-advocates`
+
+**Type**: `dataobject`
+
+datafiles/starter_advocates.json: the five starter advocates' personas (name, constituent, perspective), worded for the advocate_review briefing.
+
+#### Relationships
+
+| Type        | Related Element                                              | Predicate  | Direction |
+| ----------- | ------------------------------------------------------------ | ---------- | --------- |
+| inter-layer | `business.businessobject.advocate`                           | `realizes` | outbound  |
+| intra-layer | `application.applicationcomponent.canon-demo-dataset-loader` | `accesses` | inbound   |
+
 ---
 
-Generated: 2026-12-04T14:35:43.803Z | Model Version: 0.1.0
+Generated: 2026-12-04T15:04:07.154Z | Model Version: 0.1.0

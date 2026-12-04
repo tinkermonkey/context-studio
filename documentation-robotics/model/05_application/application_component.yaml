@@ -651,7 +651,7 @@ application.applicationcomponent.canon-demo-dataset-loader:
   type: applicationcomponent
   layer_id: application
   name: Canon Demo Dataset Loader
-  description: Loads a canon-backed demo dataset into the ontology repository (DemoDatasetLoader port).
+  description: "Loads a demo dataset on request (DemoDatasetLoader port): a canon slice written through the ontology repository, or bundles imported through the bundle importer with every operation applied, breaking ones included (the dr-spec dataset: c4 then dr_spec). Creates the starter advocates the dataset names that the workspace lacks and seats the panels of the taxonomies the load created (the Senior Ontologist on every one). Existing taxonomies, advocates and panels are left alone; a load that would create nothing is refused as already loaded. The starter advocates are read and checked before anything is written. With a transaction scope a canon load and the advocates each land whole or not at all; a bundle import is not held in one transaction (it would hold SQLite's write lock for a minute), so a bundle that doesn't apply whole stays as its proposal for a person to review, and the load is refused as malformed."
   attributes:
     type: service-component
   source_reference:
@@ -1580,4 +1580,44 @@ application.applicationcomponent.claims-file-importer:
   metadata:
     created_at: 2026-12-03T14:33:07.339Z
     updated_at: 2026-12-03T14:33:07.339Z
+    version: 1
+application.applicationcomponent.advocate-chat-tools:
+  id: 7cc24c20-e800-419e-9b93-6c3f73dcbd76
+  path: application.applicationcomponent.advocate-chat-tools
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: Advocate Chat Tools
+  description: "adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates (the advocates, or a taxonomy's panel), ask_advocates (checks the advocates asked with AdvocateService.advocates_to_ask and the operations with the run's own check, starts an advocate_review run and returns its run id; allowed on a mirrored taxonomy, since it changes nothing) and get_opinions (a proposal's opinions grouped per operation, stale ones marked with why). PanelSummary gives get_proposal one line per operation on each advocate's latest opinion, and get_run reports how each advocate fared. Defining advocates and setting panels stay in the app."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/chat/advocate_tools.py
+        symbol: build_advocate_read_tools
+  metadata:
+    created_at: 2026-11-29T10:54:52.585Z
+    updated_at: 2026-11-29T10:54:52.585Z
+    version: 1
+application.applicationcomponent.sqlite-advocate-repository:
+  id: ebaf0e31-73fc-4e1a-98a5-a62158a7eb53
+  path: application.applicationcomponent.sqlite-advocate-repository
+  spec_node_id: application.applicationcomponent
+  type: applicationcomponent
+  layer_id: application
+  name: SQLite Advocate Repository
+  description: "Stores advocates, their kept persona versions, taxonomy panels and opinions in local.db (adapters/persistence/sqlite/advocate_repo.py: SQLiteAdvocateRepository, SQLiteAdvocateOpinionRepository)."
+  attributes:
+    type: internal
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/persistence/sqlite/advocate_repo.py
+        symbol: SQLiteAdvocateRepository
+      - file: local-server/adapters/persistence/sqlite/advocate_repo.py
+        symbol: SQLiteAdvocateOpinionRepository
+  metadata:
+    created_at: 2026-11-29T10:55:13.234Z
+    updated_at: 2026-11-29T10:55:13.234Z
     version: 1

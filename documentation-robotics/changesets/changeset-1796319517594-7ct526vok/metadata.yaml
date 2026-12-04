@@ -2,8 +2,8 @@ id: changeset-1796319517594-7ct526vok
 name: extract-dc1ed6e..77578ae
 description: "As-built record of #1777 (advocates and panels in the domain and local.db), verifying the advocates plan."
 created: 2026-12-03T17:38:37.604Z
-modified: 2026-12-03T17:39:14.330Z
-status: staged
+modified: 2026-12-04T15:04:07.222Z
+status: recorded
 baseSnapshot: v2:sha256:7e7fd95259ba93563a1e6dfd6e019205bfe06994e17e3a1adad56a39f041637d
 origin:
   kind: extract
