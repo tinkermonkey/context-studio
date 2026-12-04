@@ -399,6 +399,33 @@ def test_two_new_classes_name_each_other_and_export_by_identifier(house, repo): 
     ]
 
 
+def test_an_exported_pair_imports_again(house, repo):  # noqa: F811
+    proposal = import_document(_document(*SIBLINGS), house, repo, ProposalSource.MCP)
+    exported = export_document(proposal, repo, house.decisions_of(proposal.id))
+
+    _, drafts, _ = read_document(exported, repo)
+
+    assert [(d.op, d.target_id, d.fields) for d in drafts] == [
+        (o.op, o.target_id, o.fields) for o in proposal.operations
+    ]
+
+
+def test_an_entry_naming_a_class_deleted_since_still_exports(house, repo):  # noqa: F811
+    """A deleted class has no name: its entry says class null, the operation still exports."""
+    entry = {"class": "house_room", "when": "it is indoors"}
+    created = _apply_all(house, _document(_class(1, "house_yard", [entry])), repo)
+    _apply_all(
+        house, _document({"seq": 1, "op": "delete", "kind": "class", "target": "house_room"}), repo
+    )
+
+    exported = export_document(created, repo, house.decisions_of(created.id))
+
+    assert exported["skipped"] == []
+    assert _by_seq(exported)[1]["fields"]["distinguish_from"] == [
+        {"class": None, "when": "it is indoors"}
+    ]
+
+
 def test_distinguish_from_names_a_class_of_the_taxonomy(house, repo):  # noqa: F811
     entry = {"class": "house_room", "when": "it is indoors"}
 

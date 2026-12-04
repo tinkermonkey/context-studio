@@ -49,7 +49,8 @@ mapping rule's `mapping`, `kind`, `params`, `position` (0 first among its
 kind's rules), `curation`. On every kind `identifier`, `title`, `description`
 and the rest of what an operation on it may set (`color`,
 `external_references`, a class's `distinguish_from` (a list of
-{"class": <class identifier>, "when": when to use that class instead}) /
+{"class": <class identifier>, "when": when to use that class instead}; export
+writes "class": null for a class deleted since) /
 `evidence_signals` / `standard_reference`, an attribute's `sort_order`, a relationship type's
 `is_relevant`). A relationship type is the taxonomy's when one of its ends
 is one of the taxonomy's classes, or it has no ends. A rule's params and a
@@ -880,13 +881,7 @@ class _Writer:
             if kind in _MAPPING_KINDS and name in (_PARAMS, _SETTINGS) and value is not None:
                 value = self._rule_names(operation, fields, name, value)
             if kind is K.CLASS and name == _DISTINGUISH_FROM and isinstance(value, list):
-                value = [
-                    {
-                        "class": self._name(K.CLASS, str(entry.get("class_id"))),
-                        "when": entry.get("when"),
-                    }
-                    for entry in value
-                ]
+                value = [self._distinguish_entry(entry) for entry in value]
             renamed = _RENAMED[kind].get(name)
             if renamed is None:
                 written[name] = value
@@ -897,6 +892,17 @@ class _Writer:
         if cardinality:
             written[CARDINALITY] = cardinality
         return written
+
+    def _distinguish_entry(self, entry: Mapping[str, Any]) -> dict[str, Any]:
+        """
+        A distinguish_from entry by identifier. A class deleted since has no name:
+        its entry is kept with class null, so the operation still exports.
+        """
+        try:
+            name: str | None = self._name(K.CLASS, str(entry.get("class_id")))
+        except ValueError:
+            name = None
+        return {"class": name, "when": entry.get("when")}
 
     def _rule_names(
         self, operation: ProposedOperation, fields: Mapping[str, Any], name: str, value: Any
