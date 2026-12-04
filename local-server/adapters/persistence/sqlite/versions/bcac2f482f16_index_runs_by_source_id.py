@@ -1,7 +1,7 @@
 """index runs by source id
 
 Revision ID: bcac2f482f16
-Revises: 5f7026c3dd71
+Revises: 956a42aff87d
 Create Date: 2026-12-04 12:26:17.546705
 
 """
@@ -11,7 +11,7 @@ import sqlalchemy as sa
 
 # revision identifiers, used by Alembic.
 revision = "bcac2f482f16"
-down_revision = "5f7026c3dd71"
+down_revision = "956a42aff87d"
 branch_labels = None
 depends_on = None
 
