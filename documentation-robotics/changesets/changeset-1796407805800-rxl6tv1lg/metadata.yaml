@@ -1,0 +1,20 @@
+id: changeset-1796407805800-rxl6tv1lg
+name: list-predicates-query
+description: |-
+  An agent can find a predicate by name or definition without paging a taxonomy's whole predicate catalog (#1979).
+
+  **In scope:** the `list_predicates` chat/MCP tool in `ontology-chat-tools` takes an optional `query`, a case-insensitive substring matched against each predicate's identifier, title and description; the result says how many matched. A new requirement captures it.
+
+  **Done when:** `list_predicates` with `query` returns only the matching predicates, without `query` it is unchanged, and a test covers both.
+created: 2026-12-04T18:10:05.816Z
+modified: 2026-12-04T21:36:40.702Z
+status: committed
+baseSnapshot: v2:sha256:58fb677396a1eeca8ccef7b2625ecd414def92542d1529c6fb1d7fbe9b4d44cf
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 4
+  modifications: 0
+  deletions: 0
+lastSequence: 3

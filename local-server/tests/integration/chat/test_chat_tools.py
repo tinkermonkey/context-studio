@@ -488,6 +488,28 @@ class TestRelationships:
         missing, _ = await call(tools, "list_predicates", taxonomy_id="missing")
         assert missing.is_error
 
+    async def test_list_predicates_with_a_query_lists_only_the_matching_ones(
+        self, tools, dr_workspace
+    ):
+        """#1979: a query matches identifier, title or description, in any case."""
+        ontology = dr_workspace.ontology
+        ontology.create_predicate(TAXONOMY_ID, "serves", description="Provides functionality")
+        ontology.create_predicate(
+            TAXONOMY_ID, "satisfies", description="Is planned to MEET a requirement"
+        )
+
+        _, everything = await call(tools, "list_predicates", taxonomy_id=TAXONOMY_ID)
+        _, by_name = await call(tools, "list_predicates", taxonomy_id=TAXONOMY_ID, query="SERV")
+        _, by_definition = await call(
+            tools, "list_predicates", taxonomy_id=TAXONOMY_ID, query="meet a"
+        )
+        _, none = await call(tools, "list_predicates", taxonomy_id=TAXONOMY_ID, query="zzz")
+
+        assert {"serves", "satisfies"} <= {p["identifier"] for p in everything["items"]}
+        assert [p["identifier"] for p in by_name["items"]] == ["serves"]
+        assert [p["identifier"] for p in by_definition["items"]] == ["satisfies"]
+        assert (none["items"], none["total"]) == ([], 0)
+
 
 class TestGraphTools:
     async def test_neighbors(self, tools):

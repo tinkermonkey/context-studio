@@ -1,0 +1,55 @@
+- type: add
+  elementId: motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition
+  layerName: motivation
+  after:
+    id: 6bfdd667-af19-4019-b685-4c87d4555410
+    path: motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: An agent finds a predicate by name or definition
+    description: list_predicates takes an optional query, matched case-insensitively against each predicate's identifier, title and description, so an agent checks whether a taxonomy has a relation verb without paging its whole predicate catalog (#1979).
+    attributes:
+      requirementType: functional
+      priority: medium
+    metadata:
+      created_at: 2026-12-04T18:10:10.570Z
+      updated_at: 2026-12-04T18:10:10.570Z
+      version: 1
+  timestamp: 2026-12-04T18:10:10.580Z
+  sequenceNumber: 0
+- type: relationship-add
+  elementId: application.applicationcomponent.ontology-chat-tools::satisfies::motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition
+  layerName: application
+  after:
+    source: application.applicationcomponent.ontology-chat-tools
+    target: motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-04T18:10:10.580Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition::realizes::motivation.principle.agents-propose-and-people-decide
+  layerName: motivation
+  after:
+    source: motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition
+    target: motivation.principle.agents-propose-and-people-decide
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-04T18:10:15.842Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: product.milestone.agents-propose-spec-changes-without-workarounds::satisfies::motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition
+  layerName: product
+  after:
+    source: product.milestone.agents-propose-spec-changes-without-workarounds
+    target: motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-04T20:02:08.707Z
+  sequenceNumber: 3

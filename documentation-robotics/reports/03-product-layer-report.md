@@ -18,9 +18,9 @@ Product features, capabilities, personas, and milestones.
 | ------------------------- | ----- |
 | Elements                  | 115   |
 | Intra-Layer Relationships | 181   |
-| Inter-Layer Relationships | 442   |
+| Inter-Layer Relationships | 443   |
 | Inbound Relationships     | 346   |
-| Outbound Relationships    | 96    |
+| Outbound Relationships    | 97    |
 
 **Cross-Layer References**:
 
@@ -451,6 +451,7 @@ flowchart TB
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.source-citations-on-entity-pages`                                    | `motivation.requirement.extracted-facts-cite-their-source`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.sources-page-and-extract-flow`                                       | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.milestone.satisfies.motivation.requirement`                 | `product.milestone.agents-propose-spec-changes-without-workarounds`                   | `motivation.requirement.a-required-attribute-on-a-new-class-is-additive`                     | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.milestone.satisfies.motivation.requirement`                 | `product.milestone.agents-propose-spec-changes-without-workarounds`                   | `motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.milestone.satisfies.motivation.requirement`                 | `product.milestone.agents-propose-spec-changes-without-workarounds`                   | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.persona.references.business.businessrole`                   | `product.persona.client-maintainer`                                                   | `business.businessrole.client-lander`                                                        | `business`   | `references` | many-to-many | medium   |
 | `product.persona.references.motivation.stakeholder`                  | `product.persona.client-maintainer`                                                   | `motivation.stakeholder.documentation-robotics-project`                                      | `motivation` | `references` | many-to-many | medium   |
@@ -2031,6 +2032,7 @@ The propose_changes and read tools do what agents filing DR spec proposals expec
 | Type        | Related Element                                                                      | Predicate   | Direction |
 | ----------- | ------------------------------------------------------------------------------------ | ----------- | --------- |
 | inter-layer | `motivation.requirement.a-required-attribute-on-a-new-class-is-additive`             | `satisfies` | outbound  |
+| inter-layer | `motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition`            | `satisfies` | outbound  |
 | inter-layer | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal` | `satisfies` | outbound  |
 | intra-layer | `product.milestone.agents-work-smoothly-in-context-studio`                           | `precedes`  | inbound   |
 
@@ -3841,4 +3843,4 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 ---
 
-Generated: 2026-12-04T20:45:19.619Z | Model Version: 0.1.0
+Generated: 2026-12-04T21:36:40.713Z | Model Version: 0.1.0
