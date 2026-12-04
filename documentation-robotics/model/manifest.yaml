@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-04T16:14:09.690Z
+updated: 2026-12-04T17:04:21.971Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -372,6 +372,9 @@ changeset_history:
     action: committed
   - name: house-milestones-2026-12-04
     committed_at: 2026-12-04T16:14:09.689Z
+    action: committed
+  - name: dev-sh-pinned-python
+    committed_at: 2026-12-04T17:04:21.968Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

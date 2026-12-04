@@ -1,0 +1,20 @@
+id: changeset-1796403715282-7ko6ty7go
+name: dev-sh-pinned-python
+description: |-
+  `dev.sh --worktree --setup` builds the shared venv from the Python version pinned in `local-server/.python-version` (uv, else `python<version>` on PATH) and refuses a venv on another version (#1926).
+
+  **In scope:** `technology.systemsoftware.python` description (development interpreter is the pinned one, not Homebrew's). dev.sh itself is dev tooling and not modelled.
+
+  **Done when:** the description says how the dev venv gets its interpreter.
+created: 2026-12-04T17:01:55.297Z
+modified: 2026-12-04T17:04:21.970Z
+status: committed
+baseSnapshot: v2:sha256:a909fea6bc87da34b8cc657341e8d60eeeb1adb1e724839f7e9334dfd598c64b
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 0
+  modifications: 1
+  deletions: 0
+lastSequence: 0
