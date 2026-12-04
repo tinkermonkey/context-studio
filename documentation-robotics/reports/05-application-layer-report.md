@@ -18,9 +18,9 @@ Application components, services, and interactions.
 | ------------------------- | ----- |
 | Elements                  | 229   |
 | Intra-Layer Relationships | 509   |
-| Inter-Layer Relationships | 557   |
+| Inter-Layer Relationships | 558   |
 | Inbound Relationships     | 289   |
-| Outbound Relationships    | 268   |
+| Outbound Relationships    | 269   |
 
 **Cross-Layer References**:
 
@@ -520,6 +520,7 @@ flowchart TB
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.owl-interchange-adapter`                            | `data-model.objectschema.concept-scheme-entity`                                              | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.owl-interchange-adapter`                            | `data-model.objectschema.predicate-entity`                                                   | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement`    | `application.applicationcomponent.owl-interchange-adapter`                            | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `application.applicationcomponent.satisfies.motivation.requirement`    | `application.applicationcomponent.proposal-chat-tools`                                | `motivation.requirement.a-proposal-operation-never-drops-a-key-silently`                     | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.rdflib-query-engine-adapter`                        | `data-model.objectschema.concept-scheme-entity`                                              | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.rdflib-query-engine-adapter`                        | `data-model.objectschema.ontology-class-entity`                                              | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema`    | `application.applicationcomponent.rdflib-query-engine-adapter`                        | `data-model.objectschema.taxonomy-entity`                                                    | `data-model`  | `accesses`   | many-to-many | medium   |
@@ -2111,17 +2112,18 @@ Chat/MCP tools to list, read, propose, land proposals and report DR spec drift.
 
 #### Relationships
 
-| Type        | Related Element                                                         | Predicate     | Direction |
-| ----------- | ----------------------------------------------------------------------- | ------------- | --------- |
-| inter-layer | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through` | `tests`       | inbound   |
-| intra-layer | `application.applicationcomponent.mcp-server`                           | `uses`        | inbound   |
-| intra-layer | `application.applicationfunction.mapping-check`                         | `assigned-to` | outbound  |
-| intra-layer | `application.applicationfunction.mapping-in-use-check`                  | `assigned-to` | outbound  |
-| intra-layer | `application.applicationfunction.mapping-rule-fix-suggestions`          | `assigned-to` | outbound  |
-| intra-layer | `application.applicationfunction.mapping-rule-replacement-candidates`   | `assigned-to` | outbound  |
-| intra-layer | `application.applicationservice.chat-service`                           | `realizes`    | outbound  |
-| intra-layer | `application.applicationservice.chat-tool`                              | `realizes`    | outbound  |
-| intra-layer | `application.applicationservice.advocate-service`                       | `serves`      | inbound   |
+| Type        | Related Element                                                          | Predicate     | Direction |
+| ----------- | ------------------------------------------------------------------------ | ------------- | --------- |
+| inter-layer | `motivation.requirement.a-proposal-operation-never-drops-a-key-silently` | `satisfies`   | outbound  |
+| inter-layer | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`  | `tests`       | inbound   |
+| intra-layer | `application.applicationcomponent.mcp-server`                            | `uses`        | inbound   |
+| intra-layer | `application.applicationfunction.mapping-check`                          | `assigned-to` | outbound  |
+| intra-layer | `application.applicationfunction.mapping-in-use-check`                   | `assigned-to` | outbound  |
+| intra-layer | `application.applicationfunction.mapping-rule-fix-suggestions`           | `assigned-to` | outbound  |
+| intra-layer | `application.applicationfunction.mapping-rule-replacement-candidates`    | `assigned-to` | outbound  |
+| intra-layer | `application.applicationservice.chat-service`                            | `realizes`    | outbound  |
+| intra-layer | `application.applicationservice.chat-tool`                               | `realizes`    | outbound  |
+| intra-layer | `application.applicationservice.advocate-service`                        | `serves`      | inbound   |
 
 ### Proposal Document Scripts {#proposal-document-scripts}
 
@@ -6454,4 +6456,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-04T19:02:28.232Z | Model Version: 0.1.0
+Generated: 2026-12-04T19:19:53.671Z | Model Version: 0.1.0

@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-04T19:02:28.177Z
+# Last updated: 2026-12-04T19:19:53.617Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -20353,6 +20353,17 @@
   category: structural
 - source: application.applicationcomponent.dr-spec-changes-exporter
   target: motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: motivation.requirement.a-proposal-operation-never-drops-a-key-silently
+  target: motivation.principle.agents-propose-and-people-decide
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: application.applicationcomponent.proposal-chat-tools
+  target: motivation.requirement.a-proposal-operation-never-drops-a-key-silently
   predicate: satisfies
   layer: application
   targetLayer: motivation

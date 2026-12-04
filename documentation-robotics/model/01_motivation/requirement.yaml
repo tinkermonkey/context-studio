@@ -868,3 +868,18 @@ motivation.requirement.a-required-attribute-on-a-new-class-is-additive:
     created_at: 2026-12-04T17:06:05.284Z
     updated_at: 2026-12-04T17:06:05.284Z
     version: 1
+motivation.requirement.a-proposal-operation-never-drops-a-key-silently:
+  id: a8a53e88-8218-4c80-9b43-d6ff144e0c27
+  path: motivation.requirement.a-proposal-operation-never-drops-a-key-silently
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A proposal operation never drops a key silently
+  description: "#1962: propose_changes and amend_proposal refuse an operation with a key they don't take (such as a mapping rule's position sent beside fields instead of in it), naming the keys and saying entity fields go in fields. A mapping_rule create with fields.position lands at that position among its kind's rules (element rules are first match wins), so a guarded rule can be placed ahead of an unguarded one in one proposal."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-04T17:13:06.621Z
+    updated_at: 2026-12-04T17:13:06.621Z
+    version: 1
