@@ -16,7 +16,10 @@ interface AdvocateInspectorProps {
   onClose: () => void;
 }
 
-/** One advocate: who it speaks for, its perspective, its configuration and the panels it sits on. */
+/**
+ * One advocate: who it speaks for, its perspective, its stated bar for oppose when it has one,
+ * its configuration and the panels it sits on.
+ */
 export function AdvocateInspector({
   advocate,
   panels,
@@ -125,6 +128,19 @@ export function AdvocateInspector({
           <Markdown components={markdownComponents}>{advocate.perspective}</Markdown>
         </div>
       </InspectorPanel.Section>
+      {advocate.stated_bar && (
+        <InspectorPanel.Section title={copy.statedBar}>
+          <div
+            className="intent-markdown"
+            role="region"
+            aria-label={copy.statedBar}
+            tabIndex={0}
+            data-testid="advocate-stated-bar"
+          >
+            <Markdown components={markdownComponents}>{advocate.stated_bar}</Markdown>
+          </div>
+        </InspectorPanel.Section>
+      )}
     </InspectorPanel>
   );
 }

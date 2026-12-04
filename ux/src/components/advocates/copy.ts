@@ -38,6 +38,7 @@ export const advocatesCopy = {
     close: "Close",
     identity: "Identity",
     perspective: "Perspective",
+    statedBar: "Stated bar",
     panels: "Panels",
     noPanels: "On no taxonomy's panel. Seat it from a taxonomy's page.",
     configurationDefault: "the advocate review default",
@@ -58,6 +59,11 @@ export const advocatesCopy = {
     perspectiveLabel: "Perspective",
     perspectiveHint:
       "Markdown: what it cares about, what it would object to, how it weighs a change.",
+    statedBarLabel: "Stated bar",
+    statedBarHint:
+      "Optional. Markdown, in the advocate's words: when it should oppose an operation, and when a doubt is only a concern. Leave empty for no bar.",
+    statedBarPlaceholder:
+      "e.g. I oppose a change that introduces overlap; a vague boundary is a concern.",
     configurationLabel: "Configuration",
     configurationDefault: "Default configuration",
     configurationHint: "The advocate review configuration that runs it: its model and settings.",

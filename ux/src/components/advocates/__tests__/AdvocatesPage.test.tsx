@@ -138,6 +138,20 @@ describe("AdvocatesPage", () => {
     expect(screen.getByTestId("advocate-edit-button")).toHaveAccessibleName("Edit advocate");
     expect(screen.getByTestId("advocate-retire-button")).toHaveAccessibleName("Retire advocate");
     expect(await within(inspector).findByText("Documentation Robotics")).toBeInTheDocument();
+    // No stated bar, no section for one
+    expect(screen.queryByTestId("advocate-stated-bar")).not.toBeInTheDocument();
+  });
+
+  it("shows an advocate's stated bar when it has one", async () => {
+    const barred = { ...ontologist, stated_bar: "I oppose an **is-a** that isn't." };
+    serve([barred]);
+    render(<AdvocatesPage selectedId="adv-1" onSelectedIdChange={vi.fn()} />);
+
+    const bar = await screen.findByTestId("advocate-stated-bar");
+    expect(bar).toHaveAttribute("role", "region");
+    expect(bar).toHaveAccessibleName("Stated bar");
+    expect(bar).toHaveTextContent("I oppose an is-a that isn't.");
+    expect(within(bar).getByText("is-a").tagName).toBe("STRONG");
   });
 
   it("says when an advocate sits on no panel", async () => {
@@ -196,10 +210,36 @@ describe("AdvocatesPage", () => {
         name: "Product Manager",
         constituent: "product managers",
         perspective: "Cares about value.",
+        stated_bar: null,
         configuration_ref: null,
       });
       expect(onSelectedIdChange).toHaveBeenCalledWith("adv-9");
       expect(toastSpy).toHaveBeenCalledWith("success", "Advocate created · Product Manager");
+    });
+
+    it("sends a stated bar when one is given", async () => {
+      serve();
+      let body: Record<string, unknown> = {};
+      server.use(
+        http.post("*/api/advocates", async ({ request }) => {
+          body = (await request.json()) as Record<string, unknown>;
+          return HttpResponse.json(createAdvocate({ id: "adv-9" }), { status: 201 });
+        }),
+      );
+      const user = userEvent.setup();
+      render(<AdvocatesPage onSelectedIdChange={vi.fn()} />);
+      await user.click(screen.getByTestId("advocate-add-button"));
+
+      const bar = screen.getByTestId("advocate-stated-bar-input");
+      expect(bar).toHaveValue("");
+      expect(bar).not.toHaveAttribute("aria-invalid", "true");
+      await user.type(screen.getByTestId("advocate-name-input"), "Critic");
+      await user.type(screen.getByTestId("advocate-constituent-input"), "readers");
+      await user.type(screen.getByTestId("advocate-perspective-input"), "p");
+      await user.type(bar, "  Oppose jargon.  ");
+      await user.click(screen.getByTestId("advocate-submit-button"));
+
+      await waitFor(() => expect(body.stated_bar).toBe("Oppose jargon."));
     });
 
     it("says when another advocate has the name", async () => {
@@ -259,6 +299,40 @@ describe("AdvocatesPage", () => {
         "success",
         "Advocate saved · Senior Software Architect · v4",
       );
+    });
+
+    it("edits and clears a stated bar", async () => {
+      const barred = { ...architect, stated_bar: "Oppose a dead end." };
+      serve([ontologist, barred]);
+      const bodies: unknown[] = [];
+      server.use(
+        http.patch("*/api/advocates/:id", async ({ request }) => {
+          const body = (await request.json()) as { stated_bar?: string | null };
+          bodies.push(body);
+          return HttpResponse.json({ ...barred, stated_bar: body.stated_bar ?? null, version: 4 });
+        }),
+      );
+      const user = userEvent.setup();
+      render(<AdvocatesPage selectedId="adv-2" onSelectedIdChange={vi.fn()} />);
+
+      await user.click(await screen.findByTestId("advocate-edit-button"));
+      const bar = screen.getByTestId("advocate-stated-bar-input");
+      expect(bar).toHaveValue("Oppose a dead end.");
+      await user.clear(bar);
+      await user.type(bar, "Oppose a type with no relationships.");
+      await user.click(screen.getByTestId("advocate-submit-button"));
+      await waitFor(() =>
+        expect(bodies).toEqual([{ stated_bar: "Oppose a type with no relationships." }]),
+      );
+      await waitFor(() =>
+        expect(screen.queryByTestId("advocate-form-modal")).not.toBeInTheDocument(),
+      );
+
+      // Emptied, it is sent as null, which clears it
+      await user.click(screen.getByTestId("advocate-edit-button"));
+      await user.clear(screen.getByTestId("advocate-stated-bar-input"));
+      await user.click(screen.getByTestId("advocate-submit-button"));
+      await waitFor(() => expect(bodies[1]).toEqual({ stated_bar: null }));
     });
 
     it("stores nothing when nothing changed", async () => {
