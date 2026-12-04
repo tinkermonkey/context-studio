@@ -353,26 +353,6 @@ ux.view.pipelines-view:
     created_at: 2026-11-19T14:59:11.248Z
     updated_at: 2026-11-19T14:59:11.248Z
     version: 1
-ux.view.extraction-review-view:
-  id: 4cf104e2-51bd-4036-864c-cb5b9b2bb75b
-  path: ux.view.extraction-review-view
-  spec_node_id: ux.view
-  type: view
-  layer_id: ux
-  name: Extraction Review View
-  description: Paste text, run extraction and review the result before accepting.
-  attributes:
-    type: page
-    routable: true
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/pipelines/review.tsx
-        symbol: ExtractionReviewRoute
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
 ux.view.pipeline-runs-view:
   id: 6e559f76-4050-4240-831e-912de647125f
   path: ux.view.pipeline-runs-view

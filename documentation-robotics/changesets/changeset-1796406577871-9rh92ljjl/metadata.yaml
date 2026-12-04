@@ -2,8 +2,8 @@ id: changeset-1796406577871-9rh92ljjl
 name: gold-records-the-model-as-built
 description: As-built record verifying gold-records-the-model (#1763). Never landed.
 created: 2026-12-04T17:49:37.896Z
-modified: 2026-12-04T17:50:58.661Z
-status: staged
+modified: 2026-12-04T18:53:53.217Z
+status: recorded
 baseSnapshot: v2:sha256:a909fea6bc87da34b8cc657341e8d60eeeb1adb1e724839f7e9334dfd598c64b
 origin:
   kind: extract

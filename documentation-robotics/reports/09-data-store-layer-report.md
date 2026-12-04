@@ -947,7 +947,7 @@ SQLite table: property_definitions — stores relationship type definitions (obj
 
 **Type**: `collection`
 
-Reviewer and policy decisions on proposal operations, with reason codes and timing: the gold record (local.db).
+Reviewer and policy decisions on proposal operations, with reason codes, timing and the proposal's origin (pipeline, version, model; JSON, null on older rows): the gold record (local.db).
 
 #### Attributes
 
@@ -1829,4 +1829,4 @@ A proposal's operations have distinct sequence numbers.
 
 ---
 
-Generated: 2026-12-04T15:17:57.479Z | Model Version: 0.1.0
+Generated: 2026-12-04T18:53:53.117Z | Model Version: 0.1.0
