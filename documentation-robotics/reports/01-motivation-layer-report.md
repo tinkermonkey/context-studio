@@ -16,10 +16,10 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 94    |
-| Intra-Layer Relationships | 122   |
-| Inter-Layer Relationships | 306   |
-| Inbound Relationships     | 306   |
+| Elements                  | 95    |
+| Intra-Layer Relationships | 123   |
+| Inter-Layer Relationships | 307   |
+| Inbound Relationships     | 307   |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -60,7 +60,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.outcome.client-changes-land-without-hand-edited-specs`                           | `outcome`     | 5             |
 | `motivation.outcome.curated-domain-ontology`                                                 | `outcome`     | 3             |
 | `motivation.outcome.extraction-proposals-worth-a-reviewers-time`                             | `outcome`     | 6             |
-| `motivation.principle.agents-propose-and-people-decide`                                      | `principle`   | 16            |
+| `motivation.principle.agents-propose-and-people-decide`                                      | `principle`   | 17            |
 | `motivation.principle.clients-drive-proposals`                                               | `principle`   | 2             |
 | `motivation.principle.hexagonal-domain-purity`                                               | `principle`   | 3             |
 | `motivation.principle.intent-travels-with-every-call`                                        | `principle`   | 1             |
@@ -70,6 +70,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.principle.the-repo-releases-and-context-studio-refines`                          | `principle`   | 1             |
 | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                     | `requirement` | 2             |
 | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                      | `requirement` | 1             |
+| `motivation.requirement.a-proposal-operation-never-drops-a-key-silently`                     | `requirement` | 1             |
 | `motivation.requirement.a-proposer-amends-its-open-proposal-in-place`                        | `requirement` | 2             |
 | `motivation.requirement.a-proposer-withdraws-its-open-proposal`                              | `requirement` | 2             |
 | `motivation.requirement.a-required-attribute-on-a-new-class-is-additive`                     | `requirement` | 1             |
@@ -192,6 +193,7 @@ flowchart TB
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.canon-demo-dataset-loader`                                       | `motivation.requirement.starter-advocates-ship-as-demo-data`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.dr-spec-changes-exporter`                                        | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.owl-interchange-adapter`                                         | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.proposal-chat-tools`                                             | `motivation.requirement.a-proposal-operation-never-drops-a-key-silently`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.anchored-text-edits`                                              | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.anchored-text-edits`                                              | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale`          | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.domain-import-check`                                              | `motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts`         | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -1190,6 +1192,7 @@ Every agent, chat or pipeline write lands as a proposal with source, rationale, 
 | intra-layer | `motivation.goal.one-review-surface`                                                         | `influence`       | outbound  |
 | intra-layer | `motivation.goal.ontology-workbench-for-client-projects`                                     | `influence`       | outbound  |
 | intra-layer | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                     | `realizes`        | inbound   |
+| intra-layer | `motivation.requirement.a-proposal-operation-never-drops-a-key-silently`                     | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.a-proposer-amends-its-open-proposal-in-place`                        | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.a-proposer-withdraws-its-open-proposal`                              | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.a-required-attribute-on-a-new-class-is-additive`                     | `realizes`        | inbound   |
@@ -1409,6 +1412,28 @@ Client specs ship from their own repos, gated by their own evals; CS keeps claim
 | inter-layer | `ux.actioncomponent.proposal-short-id`                                  | `satisfies` | inbound   |
 | inter-layer | `ux.view.proposals-view`                                                | `satisfies` | inbound   |
 | intra-layer | `motivation.goal.one-review-surface`                                    | `realizes`  | outbound  |
+
+### A proposal operation never drops a key silently {#a-proposal-operation-never-drops-a-key-silently}
+
+**ID**: `motivation.requirement.a-proposal-operation-never-drops-a-key-silently`
+
+**Type**: `requirement`
+
+#1962: propose_changes and amend_proposal refuse an operation with a key they don't take (such as a mapping rule's position sent beside fields instead of in it), naming the keys and saying entity fields go in fields. A mapping_rule create with fields.position lands at that position among its kind's rules (element rules are first match wins), so a guarded rule can be placed ahead of an unguarded one in one proposal.
+
+#### Attributes
+
+| Name            | Value      |
+| --------------- | ---------- |
+| priority        | high       |
+| requirementType | functional |
+
+#### Relationships
+
+| Type        | Related Element                                         | Predicate   | Direction |
+| ----------- | ------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `application.applicationcomponent.proposal-chat-tools`  | `satisfies` | inbound   |
+| intra-layer | `motivation.principle.agents-propose-and-people-decide` | `realizes`  | outbound  |
 
 ### A proposer amends its open proposal in place {#a-proposer-amends-its-open-proposal-in-place}
 
@@ -2866,4 +2891,4 @@ Mechanical changes clear in bulk by threshold, so the reviewer's time goes to th
 
 ---
 
-Generated: 2026-12-04T19:02:28.232Z | Model Version: 0.1.0
+Generated: 2026-12-04T19:19:53.671Z | Model Version: 0.1.0
