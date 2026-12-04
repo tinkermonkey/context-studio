@@ -307,6 +307,8 @@ Tried in those scratch runs and not in the backlog: whole class definitions in t
 - `default`: dev found F1 0.400, typed F1 0.101.
 - The holdout is unchanged.
 
+**Re-scored 2026-12-04 against the person-checked `gitlab_architecture` and `wikimedia_enterprise` gold,** also a ledger baseline reset: the dev scores are unchanged, the holdout typed F1 is `find_then_type` 0.484 (was 0.481) and `default` 0.157 (was 0.156).
+
 Accept gates compare against these.
 
 Found while building the benchmark, not loop hypotheses: a response the provider errors on part-way (OpenRouter `finish_reason: "error"`) or cuts at the output-token limit (then a fixed 8,000; since PR #1598 the configuration's) fails to parse and is treated as a chunk with no individuals, with only a warning (it happened on the first recording: a chunk that yields about 30 individuals came back empty); the merge key drops corporate suffixes, so "Wikimedia Enterprise" (the product) and "Wikimedia Enterprise LLC" (the legal entity) would merge into one individual; and applying a proposal re-reads all its operations for each one applied, so a 2,000-operation proposal (a schema bundle) takes minutes.

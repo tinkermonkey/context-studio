@@ -1,0 +1,54 @@
+- type: add
+  elementId: data-model.objectschema.model-price
+  layerName: data-model
+  after:
+    id: 39eea562-c5cf-4018-8ba2-620a4b953ada
+    path: data-model.objectschema.model-price
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: ModelPrice
+    description: "USD per million tokens: input, cache reads and output."
+    attributes:
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/pricing.py
+          symbol: ModelPrice
+    metadata:
+      created_at: 2026-12-04T17:44:39.421Z
+      updated_at: 2026-12-04T17:44:39.421Z
+      version: 1
+  timestamp: 2026-12-04T17:44:41.342Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-1
+- type: add
+  elementId: api.response.model-price-view
+  layerName: api
+  after:
+    id: 8d3ff1ef-4582-448f-bc76-269364d8e286
+    path: api.response.model-price-view
+    spec_node_id: api.response
+    type: response
+    layer_id: api
+    name: ModelPriceView
+    description: What a configuration's model costs, in USD per million tokens.
+    attributes:
+      description: A model's prices in dollars per million tokens, shown on a pipeline configuration so the Extract page can estimate cost.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/schemas/pipelines.py
+          symbol: ModelPriceView
+    metadata:
+      created_at: 2026-12-04T17:45:43.329Z
+      updated_at: 2026-12-04T17:45:43.329Z
+      version: 1
+  timestamp: 2026-12-04T17:45:55.417Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:decide-card-0

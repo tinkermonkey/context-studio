@@ -47,7 +47,12 @@
      "start": 41050,
      "end": 41091
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:35:22.398362Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitlab-rails",
@@ -75,7 +80,12 @@
      "start": 40612,
      "end": 40649
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:35:31.512071Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitlab-workhorse",
@@ -100,7 +110,12 @@
      "start": 16273,
      "end": 16321
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:35:46.915501Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitlab-shell",
@@ -122,7 +137,12 @@
      "start": 2373,
      "end": 2436
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:35:49.819409Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitaly",
@@ -144,7 +164,12 @@
      "start": 13872,
      "end": 13929
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:36:20.058467Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "praefect",
@@ -161,7 +186,12 @@
      "start": 24726,
      "end": 24867
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:36:29.856371Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitlab-pages",
@@ -183,7 +213,12 @@
      "start": 14516,
      "end": 14537
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:36:42.341878Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitlab-runner",
@@ -206,7 +241,12 @@
      "start": 20201,
      "end": 20227
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:37:03.290826Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitlab-agent",
@@ -223,7 +263,12 @@
      "start": 25709,
      "end": 25860
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:37:08.128391Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitlab-agent-server",
@@ -241,7 +286,12 @@
      "start": 7009,
      "end": 7059
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:37:10.865553Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitlab-exporter",
@@ -255,7 +305,12 @@
      "start": 25445,
      "end": 25574
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:37:15.975670Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "ai-gateway",
@@ -281,7 +336,12 @@
      "start": 45692,
      "end": 45755
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:37:38.834427Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "duo-workflow-service",
@@ -298,7 +358,12 @@
      "start": 23203,
      "end": 23297
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:37:52.709305Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "registry",
@@ -325,7 +390,12 @@
      "start": 19985,
      "end": 20041
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:37:59.159987Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "token-revocation-api",
@@ -343,7 +413,12 @@
      "start": 20851,
      "end": 20886
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:38:01.952366Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "authorized-keys-command",
@@ -363,7 +438,12 @@
      "start": 37679,
      "end": 37744
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:38:08.095801Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "authorized-principals-command",
@@ -380,7 +460,12 @@
      "start": 39616,
      "end": 39689
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:38:18.435212Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "authorized-keys-worker",
@@ -398,7 +483,12 @@
      "start": 39432,
      "end": 39554
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:38:30.765273Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "database-migrations",
@@ -419,7 +509,12 @@
      "start": 13433,
      "end": 13503
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:38:46.149834Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "maintenance-rake-tasks",
@@ -440,7 +535,12 @@
      "start": 44958,
      "end": 45067
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:39:11.367706Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitlab-api",
@@ -466,7 +566,12 @@
      "start": 2757,
      "end": 2831
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:39:24.186805Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "rails-internal-api",
@@ -491,7 +596,12 @@
      "start": 40050,
      "end": 40108
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:39:50.436677Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitaly-smarthttp-service",
@@ -511,7 +621,12 @@
      "start": 36142,
      "end": 36206
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:40:38.603291Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitaly-ssh-service",
@@ -531,7 +646,12 @@
      "start": 38699,
      "end": 38755
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:40:48.963344Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitlab-ci-cd",
@@ -549,7 +669,12 @@
      "start": 26570,
      "end": 26683
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:41:14.963532Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "outbound-email",
@@ -570,7 +695,12 @@
      "start": 17796,
      "end": 17824
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:41:35.663909Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "inbound-email",
@@ -591,7 +721,12 @@
      "start": 16489,
      "end": 16522
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:41:40.582816Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "op-authorized-keys",
@@ -605,7 +740,12 @@
      "start": 38168,
      "end": 38245
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:57:37.156598Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "op-allowed",
@@ -622,7 +762,12 @@
      "start": 38530,
      "end": 38606
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:57:51.512252Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "op-info-refs",
@@ -636,7 +781,12 @@
      "start": 35917,
      "end": 35983
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:58:11.807350Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "op-git-upload-pack",
@@ -650,7 +800,12 @@
      "start": 36513,
      "end": 36562
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:58:15.930718Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "web-http-request-cycle",
@@ -673,7 +828,12 @@
      "start": 34539,
      "end": 34670
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:42:04.207974Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "git-http-request",
@@ -697,7 +857,12 @@
      "start": 35263,
      "end": 35450
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:42:14.555727Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "git-ssh-request",
@@ -721,7 +886,12 @@
      "start": 37120,
      "end": 37289
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:42:17.197239Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "registry-token-authentication",
@@ -742,7 +912,12 @@
      "start": 32278,
      "end": 32390
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:42:23.004346Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "nginx",
@@ -764,7 +939,12 @@
      "start": 17365,
      "end": 17422
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:42:46.740149Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "apache",
@@ -790,7 +970,12 @@
      "start": 41163,
      "end": 41211
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:42:51.271789Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "puma",
@@ -816,7 +1001,12 @@
      "start": 33327,
      "end": 33358
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:42:54.181892Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "sidekiq",
@@ -839,7 +1029,12 @@
      "start": 33107,
      "end": 33206
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:42:58.967959Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "redis",
@@ -861,7 +1056,12 @@
      "start": 1489,
      "end": 1585
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:43:01.353872Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "postgresql",
@@ -889,7 +1089,12 @@
      "start": 30417,
      "end": 30520
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:43:04.297890Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "consul",
@@ -906,7 +1111,12 @@
      "start": 23673,
      "end": 23730
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:43:09.166087Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "pgbouncer",
@@ -923,7 +1133,12 @@
      "start": 29999,
      "end": 30044
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:43:11.365718Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "patroni",
@@ -940,7 +1155,12 @@
      "start": 18019,
      "end": 18080
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:43:18.940348Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "elasticsearch",
@@ -957,7 +1177,12 @@
      "start": 24099,
      "end": 24172
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:43:20.465557Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "prometheus",
@@ -982,7 +1207,12 @@
      "start": 15619,
      "end": 15678
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:43:23.432085Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "alertmanager",
@@ -1008,7 +1238,12 @@
      "start": 14955,
      "end": 15010
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:43:25.775397Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "grafana",
@@ -1028,7 +1263,12 @@
      "start": 27664,
      "end": 27738
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:43:27.437934Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "jaeger",
@@ -1048,7 +1288,12 @@
      "start": 27988,
      "end": 28063
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:43:29.210152Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "sentry",
@@ -1068,7 +1313,12 @@
      "start": 32659,
      "end": 32745
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:43:30.812454Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "node-exporter",
@@ -1082,7 +1332,12 @@
      "start": 29517,
      "end": 29622
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:43:32.556013Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "redis-exporter",
@@ -1096,7 +1351,12 @@
      "start": 31618,
      "end": 31707
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:43:44.237993Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "postgresql-exporter",
@@ -1113,7 +1373,12 @@
      "start": 30694,
      "end": 30809
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:44:12.725790Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "pgbouncer-exporter",
@@ -1127,7 +1392,12 @@
      "start": 30186,
      "end": 30253
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:44:32.156109Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "logrotate",
@@ -1141,7 +1411,12 @@
      "start": 28306,
      "end": 28375
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:44:34.341839Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "ssh-server",
@@ -1159,7 +1434,12 @@
      "start": 37333,
      "end": 37447
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:44:37.325700Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "kubernetes",
@@ -1179,7 +1459,12 @@
      "start": 1028,
      "end": 1090
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:44:39.413734Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gnu-linux",
@@ -1199,7 +1484,12 @@
      "start": 979,
      "end": 1022
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:44:51.694579Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "ruby-on-rails",
@@ -1216,7 +1506,12 @@
      "start": 40612,
      "end": 40756
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:44:54.012873Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "git",
@@ -1239,7 +1534,12 @@
      "start": 36211,
      "end": 36284
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:45:00.375057Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "redis-sentinel",
@@ -1256,7 +1556,12 @@
      "start": 7906,
      "end": 7925
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:45:12.102327Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "zoekt",
@@ -1270,7 +1575,12 @@
      "start": 10320,
      "end": 10338
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:45:14.574041Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "mailroom",
@@ -1287,7 +1597,12 @@
      "start": 9999,
      "end": 10026
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:45:17.750069Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "object-storage",
@@ -1304,7 +1619,12 @@
      "start": 28579,
      "end": 28718
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:45:26.601972Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "amazon-s3",
@@ -1321,7 +1641,12 @@
      "start": 28859,
      "end": 28963
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:45:29.893948Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "google-cloud-storage",
@@ -1338,7 +1663,12 @@
      "start": 28901,
      "end": 28921
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:45:33.557725Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "azure-blob-storage",
@@ -1355,7 +1685,12 @@
      "start": 28927,
      "end": 28945
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:45:36.875437Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "smtp-gateway",
@@ -1375,7 +1710,12 @@
      "start": 9866,
      "end": 9884
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:45:40.286275Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "runway",
@@ -1395,7 +1735,12 @@
      "start": 23266,
      "end": 23297
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:45:41.710049Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "lets-encrypt",
@@ -1412,7 +1757,12 @@
      "start": 12999,
      "end": 13026
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:45:43.581877Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "certificate-management",
@@ -1436,7 +1786,12 @@
      "start": 23359,
      "end": 23386
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:45:44.997923Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "http-ingress",
@@ -1462,7 +1817,12 @@
      "start": 34279,
      "end": 34317
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:45:54.116892Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "ssh-ingress",
@@ -1488,7 +1848,12 @@
      "start": 34320,
      "end": 34368
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:45:57.678581Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "puma-workhorse-socket",
@@ -1511,7 +1876,12 @@
      "start": 1588,
      "end": 1720
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:46:05.849206Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitaly-storage-node",
@@ -1529,7 +1899,12 @@
      "start": 19100,
      "end": 19168
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:46:22.785827Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "geo-secondary-site",
@@ -1546,7 +1921,12 @@
      "start": 25127,
      "end": 25228
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:46:33.114676Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "linux-package",
@@ -1573,7 +1953,12 @@
      "start": 3481,
      "end": 3570
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:46:38.686201Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitlab-helm-chart",
@@ -1594,7 +1979,12 @@
      "start": 4478,
      "end": 4551
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:46:45.539723Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitlab-environment-toolkit",
@@ -1614,7 +2004,12 @@
      "start": 12169,
      "end": 12201
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:46:57.014938Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gdk",
@@ -1634,7 +2029,12 @@
      "start": 44897,
      "end": 44933
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:46:59.061358Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitlab-yml",
@@ -1656,7 +2056,12 @@
      "start": 43921,
      "end": 43984
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:47:01.329363Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "puma-rb",
@@ -1673,7 +2078,12 @@
      "start": 43715,
      "end": 43750
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:47:06.048568Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "database-yml",
@@ -1690,7 +2100,12 @@
      "start": 43753,
      "end": 43797
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:47:08.547868Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitlab-shell-config",
@@ -1710,7 +2125,12 @@
      "start": 43799,
      "end": 43876
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:47:11.227702Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "authorized-keys-file",
@@ -1730,7 +2150,12 @@
      "start": 39311,
      "end": 39430
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:47:13.542436Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitlab-init-script",
@@ -1750,7 +2175,12 @@
      "start": 41870,
      "end": 41927
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:47:18.088368Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "community-edition",
@@ -1771,7 +2201,12 @@
      "start": 105,
      "end": 144
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:47:21.200517Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "enterprise-edition",
@@ -1792,7 +2227,12 @@
      "start": 147,
      "end": 185
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:47:22.899324Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitlab-com",
@@ -1811,7 +2251,12 @@
      "start": 1092,
      "end": 1142
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:47:26.392628Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitlab-self-managed",
@@ -1825,7 +2270,12 @@
      "start": 22901,
      "end": 22987
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:47:30.295941Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitlab-dedicated",
@@ -1842,7 +2292,12 @@
      "start": 22942,
      "end": 22987
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:47:33.113276Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitlab-geo",
@@ -1864,7 +2319,12 @@
      "start": 24969,
      "end": 25126
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:58:17.448835Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "advanced-search",
@@ -1884,7 +2344,12 @@
      "start": 13649,
      "end": 13678
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:58:19.164094Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "ai-native-features",
@@ -1904,7 +2369,12 @@
      "start": 12554,
      "end": 12579
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:58:20.021249Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "fast-ssh-key-lookup",
@@ -1925,7 +2395,12 @@
      "start": 37638,
      "end": 37677
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:58:20.896480Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "jaeger-integration",
@@ -1942,7 +2417,12 @@
      "start": 16713,
      "end": 16750
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:58:22.585986Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "sentry-integration",
@@ -1959,7 +2439,12 @@
      "start": 20425,
      "end": 20457
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:58:23.855992Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "git-repository",
@@ -1987,7 +2472,12 @@
      "start": 41624,
      "end": 41666
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:47:36.422026Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "ssh-key",
@@ -2007,7 +2497,12 @@
      "start": 37521,
      "end": 37591
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:47:42.061989Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "docker-image",
@@ -2029,17 +2524,21 @@
      "start": 31954,
      "end": 31983
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:47:48.685396Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "ci-artifact",
    "title": "CI artifacts",
-   "class": "business.businessobject",
+   "class": "technology.artifact",
    "tier": "supporting",
    "description": "Files produced by CI jobs and kept in object storage.",
    "acceptable_classes": [
-    "application.dataobject",
-    "technology.artifact"
+    "application.dataobject"
    ],
    "evidence": [
     {
@@ -2047,7 +2546,12 @@
      "start": 28631,
      "end": 28664
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:48:11.193876Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "lfs-object",
@@ -2065,7 +2569,12 @@
      "start": 28666,
      "end": 28677
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:48:24.942350Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "upload",
@@ -2087,7 +2596,12 @@
      "start": 1832,
      "end": 1883
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:48:29.902153Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "systems-administrator",
@@ -2115,7 +2629,12 @@
      "start": 31022,
      "end": 31064
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:48:33.018250Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "support-engineer",
@@ -2133,7 +2652,12 @@
      "start": 21122,
      "end": 21204
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:48:42.408722Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "distribution-team",
@@ -2150,7 +2674,12 @@
      "start": 4552,
      "end": 4589
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:48:44.879431Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "ldap-authentication",
@@ -2173,7 +2702,12 @@
      "start": 16924,
      "end": 16977
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:48:51.654222Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "ssh-key-authentication",
@@ -2190,7 +2724,12 @@
      "start": 37449,
      "end": 37592
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:48:54.780463Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "ssh-certificate-authentication",
@@ -2210,7 +2749,12 @@
      "start": 39556,
      "end": 39584
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:48:59.134567Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "git-user",
@@ -2236,7 +2780,12 @@
      "start": 41352,
      "end": 41396
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:49:08.898787Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "gitlab-user",
@@ -2262,7 +2811,12 @@
      "start": 34206,
      "end": 34275
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:49:18.343466Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "separate-system-users",
@@ -2283,7 +2837,12 @@
      "start": 41213,
      "end": 41350
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:49:31.830436Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "background-job-queue",
@@ -2310,7 +2869,12 @@
      "start": 31353,
      "end": 31376
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:58:28.563794Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "praefect-database",
@@ -2330,7 +2894,12 @@
      "start": 8339,
      "end": 8378
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:58:41.104927Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "application-setting",
@@ -2347,7 +2916,12 @@
      "start": 44391,
      "end": 44472
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:58:42.904663Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "api-first",
@@ -2372,7 +2946,12 @@
      "start": 4072,
      "end": 4194
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:49:47.167807Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "kubernetes-compatibility-first",
@@ -2392,7 +2971,12 @@
      "start": 4348,
      "end": 4436
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:49:52.229688Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "no-shared-files-on-kubernetes",
@@ -2413,7 +2997,12 @@
      "start": 3573,
      "end": 3661
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:50:01.944834Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "remove-nfs-need",
@@ -2431,7 +3020,12 @@
      "start": 24342,
      "end": 24421
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:50:24.627926Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "speed-up-distributed-teams",
@@ -2449,7 +3043,12 @@
      "start": 24994,
      "end": 25053
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:50:31.494250Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "alleviate-puma-pressure",
@@ -2472,7 +3071,12 @@
      "start": 27491,
      "end": 27525
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:50:34.514463Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "key": "prefer-application-settings",
@@ -2492,7 +3096,12 @@
      "start": 44473,
      "end": 44574
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:50:43.878568Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   }
  ],
  "relationships": [
@@ -2507,7 +3116,12 @@
      "start": 21234,
      "end": 21317
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:50:51.622491Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab",
@@ -2520,7 +3134,12 @@
      "start": 21234,
      "end": 21317
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:50:55.286365Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab",
@@ -2533,7 +3152,12 @@
      "start": 21234,
      "end": 21317
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:58:45.750764Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab",
@@ -2546,7 +3170,12 @@
      "start": 21234,
      "end": 21317
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:58:48.840162Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab",
@@ -2559,7 +3188,12 @@
      "start": 8155,
      "end": 8174
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:58:51.089731Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab",
@@ -2572,7 +3206,12 @@
      "start": 5310,
      "end": 5343
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:58:54.338924Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab",
@@ -2585,7 +3224,12 @@
      "start": 6770,
      "end": 6788
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:59:39.299980Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab",
@@ -2598,7 +3242,12 @@
      "start": 34606,
      "end": 34670
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:59:46.109476Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab",
@@ -2611,7 +3260,12 @@
      "start": 35363,
      "end": 35449
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:59:58.565987Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab",
@@ -2624,7 +3278,12 @@
      "start": 37214,
      "end": 37288
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:00:08.672959Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab-workhorse",
@@ -2637,7 +3296,12 @@
      "start": 34741,
      "end": 34841
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:00:11.476054Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab-workhorse",
@@ -2650,7 +3314,12 @@
      "start": 36142,
      "end": 36206
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:00:13.395977Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab-shell",
@@ -2663,7 +3332,12 @@
      "start": 2599,
      "end": 2678
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:00:15.302013Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab-shell",
@@ -2676,7 +3350,12 @@
      "start": 2757,
      "end": 2831
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:00:18.535686Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab-rails",
@@ -2689,7 +3368,12 @@
      "start": 2910,
      "end": 2974
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:00:20.326405Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "praefect",
@@ -2702,7 +3386,12 @@
      "start": 24726,
      "end": 24796
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:00:22.172068Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "registry",
@@ -2715,7 +3404,12 @@
      "start": 31985,
      "end": 32076
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:00:23.681547Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab-runner",
@@ -2728,7 +3422,12 @@
      "start": 26512,
      "end": 26568
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:00:25.907968Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "authorized-keys-command",
@@ -2741,7 +3440,12 @@
      "start": 38168,
      "end": 38245
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:00:28.148153Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab-agent-server",
@@ -2754,7 +3458,12 @@
      "start": 7009,
      "end": 7059
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:00:30.340008Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab-pages",
@@ -2767,7 +3476,12 @@
      "start": 7068,
      "end": 7113
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:00:33.148050Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab-shell",
@@ -2780,7 +3494,12 @@
      "start": 37679,
      "end": 37744
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:00:35.273076Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab-rails",
@@ -2793,7 +3512,12 @@
      "start": 1364,
      "end": 1441
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:00:37.103196Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab-rails",
@@ -2806,7 +3530,12 @@
      "start": 40050,
      "end": 40108
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:00:38.772199Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitaly",
@@ -2819,7 +3548,12 @@
      "start": 36142,
      "end": 36206
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:00:41.300437Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitaly",
@@ -2832,7 +3566,12 @@
      "start": 38699,
      "end": 38755
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:00:44.258588Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab-rails",
@@ -2845,7 +3584,12 @@
      "start": 39432,
      "end": 39493
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:00:46.148130Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab-runner",
@@ -2858,7 +3602,12 @@
      "start": 20201,
      "end": 20227
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:00:48.821436Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab-rails",
@@ -2871,7 +3620,12 @@
      "start": 44391,
      "end": 44472
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:00:52.404104Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "puma",
@@ -2884,7 +3638,12 @@
      "start": 33506,
      "end": 33586
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:00:59.654651Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "sidekiq",
@@ -2897,7 +3656,12 @@
      "start": 33207,
      "end": 33314
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:02.988359Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "ruby-on-rails",
@@ -2910,7 +3674,12 @@
      "start": 40612,
      "end": 40649
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:04.769037Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "nginx",
@@ -2923,7 +3692,12 @@
      "start": 1232,
      "end": 1363
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:06.788121Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "apache",
@@ -2936,7 +3710,12 @@
      "start": 1232,
      "end": 1363
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:09.516746Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "postgresql",
@@ -2949,7 +3728,12 @@
      "start": 1911,
      "end": 1985
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:11.462418Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "redis",
@@ -2962,7 +3746,12 @@
      "start": 31308,
      "end": 31322
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:13.678233Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "redis",
@@ -2975,7 +3764,12 @@
      "start": 2684,
      "end": 2755
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:15.644226Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "ssh-server",
@@ -2988,7 +3782,12 @@
      "start": 38464,
      "end": 38525
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:17.739144Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "git",
@@ -3001,7 +3800,12 @@
      "start": 2833,
      "end": 2904
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:19.204204Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "elasticsearch",
@@ -3014,7 +3818,12 @@
      "start": 10178,
      "end": 10212
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T17:55:47.840511Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "sentry",
@@ -3027,7 +3836,12 @@
      "start": 10448,
      "end": 10478
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:20.818806Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "jaeger",
@@ -3040,7 +3854,12 @@
      "start": 10596,
      "end": 10625
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:22.668659Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "kubernetes",
@@ -3053,7 +3872,12 @@
      "start": 25709,
      "end": 25774
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:25.156680Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitaly-storage-node",
@@ -3066,7 +3890,12 @@
      "start": 19100,
      "end": 19168
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:26.662310Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "object-storage",
@@ -3079,7 +3908,12 @@
      "start": 28579,
      "end": 28718
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:28.893851Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "object-storage",
@@ -3092,7 +3926,12 @@
      "start": 8756,
      "end": 8793
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:31.071917Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "object-storage",
@@ -3105,7 +3944,12 @@
      "start": 8802,
      "end": 8842
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:32.679328Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "smtp-gateway",
@@ -3118,7 +3962,12 @@
      "start": 17759,
      "end": 17780
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:34.338290Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "runway",
@@ -3131,7 +3980,12 @@
      "start": 23266,
      "end": 23297
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:35.930304Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "sidekiq",
@@ -3144,7 +3998,12 @@
      "start": 1442,
      "end": 1536
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:44.256076Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "pgbouncer",
@@ -3157,7 +4016,12 @@
      "start": 29999,
      "end": 30044
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:46.752397Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "patroni",
@@ -3170,7 +4034,12 @@
      "start": 18019,
      "end": 18080
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:48.462068Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "alertmanager",
@@ -3183,7 +4052,12 @@
      "start": 14955,
      "end": 15010
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:50.038880Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "grafana",
@@ -3196,7 +4070,12 @@
      "start": 9007,
      "end": 9053
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:51.756975Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "redis-exporter",
@@ -3209,7 +4088,12 @@
      "start": 31618,
      "end": 31707
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:53.948269Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "postgresql-exporter",
@@ -3222,7 +4106,12 @@
      "start": 30765,
      "end": 30809
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:55.979097Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "pgbouncer-exporter",
@@ -3235,7 +4124,12 @@
      "start": 30186,
      "end": 30220
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:01:58.140385Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "redis-sentinel",
@@ -3248,7 +4142,12 @@
      "start": 7906,
      "end": 7925
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:00.916371Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "mailroom",
@@ -3261,7 +4160,12 @@
      "start": 7818,
      "end": 7836
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:03.941155Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "nginx",
@@ -3274,7 +4178,12 @@
      "start": 29168,
      "end": 29215
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:05.804374Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "ssh-server",
@@ -3287,7 +4196,12 @@
      "start": 5277,
      "end": 5306
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:07.876355Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "puma",
@@ -3300,7 +4214,12 @@
      "start": 43715,
      "end": 43750
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:11.325713Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "ssh-server",
@@ -3313,7 +4232,12 @@
      "start": 39311,
      "end": 39373
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:13.996601Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "ldap-authentication",
@@ -3326,7 +4250,12 @@
      "start": 16924,
      "end": 16977
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:16.213555Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "ssh-key-authentication",
@@ -3339,7 +4268,12 @@
      "start": 37521,
      "end": 37591
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:17.803359Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "ssh-key-authentication",
@@ -3352,7 +4286,12 @@
      "start": 37468,
      "end": 37519
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:19.458279Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "no-shared-files-on-kubernetes",
@@ -3365,7 +4304,12 @@
      "start": 4072,
      "end": 4194
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:21.676731Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "api-first",
@@ -3378,7 +4322,12 @@
      "start": 4251,
      "end": 4437
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:23.010220Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "op-authorized-keys",
@@ -3391,7 +4340,12 @@
      "start": 38168,
      "end": 38245
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:25.167560Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "op-allowed",
@@ -3404,7 +4358,12 @@
      "start": 39775,
      "end": 39850
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:26.439897Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "op-authorized-keys",
@@ -3417,7 +4376,12 @@
      "start": 38168,
      "end": 38245
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:28.488470Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "op-allowed",
@@ -3430,7 +4394,12 @@
      "start": 38530,
      "end": 38606
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:29.928919Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "nginx",
@@ -3443,7 +4412,12 @@
      "start": 31985,
      "end": 32076
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:31.452873Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab-shell",
@@ -3456,7 +4430,12 @@
      "start": 5400,
      "end": 5431
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:33.855962Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitaly",
@@ -3469,7 +4448,12 @@
      "start": 5624,
      "end": 5650
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:35.548085Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "redis",
@@ -3482,7 +4466,12 @@
      "start": 5491,
      "end": 5516
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:37.118035Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "object-storage",
@@ -3495,7 +4484,12 @@
      "start": 8703,
      "end": 8747
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:39.337562Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "object-storage",
@@ -3508,7 +4502,12 @@
      "start": 8851,
      "end": 8910
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:41.672560Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "smtp-gateway",
@@ -3521,7 +4520,12 @@
      "start": 9967,
      "end": 9990
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:43.289545Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "nginx",
@@ -3534,7 +4538,12 @@
      "start": 5310,
      "end": 5343
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:45.086604Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab-rails",
@@ -3547,7 +4556,12 @@
      "start": 6930,
      "end": 6948
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:47.553485Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "gitlab",
@@ -3560,7 +4574,12 @@
      "start": 9598,
      "end": 9627
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:49.233663Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   },
   {
    "source": "ssh-certificate-authentication",
@@ -3573,7 +4592,12 @@
      "start": 39691,
      "end": 39736
     }
-   ]
+   ],
+   "checked": {
+    "by": "user",
+    "at": "2026-12-04T18:02:51.507000Z",
+    "proposal": "b8fec00b-85df-47cf-bf76-8b514435d733"
+   }
   }
  ],
  "excluded": [

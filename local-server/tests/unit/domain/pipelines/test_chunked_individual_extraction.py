@@ -320,7 +320,14 @@ class _FakeExtraction:
         return _Result(
             triples=triples,
             warnings=[f"saw {len(triples)}"],
-            metadata={"model": model, "tokens_used": 10, "duration_ms": 5},
+            metadata={
+                "model": model,
+                "tokens_used": 10,
+                "tokens_in": 6,
+                "tokens_cached": 3,
+                "tokens_out": 1,
+                "duration_ms": 5,
+            },
         )
 
 
@@ -595,14 +602,28 @@ class TestFailedRunRecordsWhatItCost:
         extraction = _FakeExtraction(failing={1})
         with pytest.raises(ExtractionFailedError) as raised:
             await _orchestrator(extraction).execute(_state(text="Door one. Shelf two."))
-        assert raised.value.llm_metadata == {"model": "m", "tokens_used": 45, "duration_ms": 5}
+        assert raised.value.llm_metadata == {
+            "model": "m",
+            "tokens_used": 45,
+            "tokens_in": 0,
+            "tokens_cached": 0,
+            "tokens_out": 0,
+            "duration_ms": 5,
+        }
 
     async def test_every_chunk_failed(self):
         extraction = _FakeExtraction(failing={1, 3}, broken={2})
         with pytest.raises(PipelineExecutionError) as raised:
             await _orchestrator(extraction).execute(_state(text=_long_text(300), source_id="src-1"))
         # The broken chunk's result has no metadata: it counts as nothing spent
-        assert raised.value.llm_metadata == {"model": "m", "tokens_used": 90, "duration_ms": 10}
+        assert raised.value.llm_metadata == {
+            "model": "m",
+            "tokens_used": 90,
+            "tokens_in": 0,
+            "tokens_cached": 0,
+            "tokens_out": 0,
+            "duration_ms": 10,
+        }
 
     async def test_a_stopped_run_counts_the_chunks_it_read_too(self):
         extraction = _FakeExtraction(failing={1}, refused={3})
@@ -612,7 +633,14 @@ class TestFailedRunRecordsWhatItCost:
             )
         assert len(extraction.calls) == 3
         # Chunk 1 failed (45), chunk 2 was read (10), chunk 3 was refused (0)
-        assert raised.value.llm_metadata == {"model": "m", "tokens_used": 55, "duration_ms": 12}
+        assert raised.value.llm_metadata == {
+            "model": "m",
+            "tokens_used": 55,
+            "tokens_in": 6,
+            "tokens_cached": 3,
+            "tokens_out": 1,
+            "duration_ms": 12,
+        }
 
     async def test_a_run_that_cannot_propose_what_it_read(self):
         class _FailingProposer:
@@ -623,7 +651,14 @@ class TestFailedRunRecordsWhatItCost:
             await _orchestrator(_FakeExtraction(), proposer=_FailingProposer()).execute(
                 _state(text=_long_text(300), source_id="src-1")
             )
-        assert raised.value.llm_metadata == {"model": "m", "tokens_used": 30, "duration_ms": 15}
+        assert raised.value.llm_metadata == {
+            "model": "m",
+            "tokens_used": 30,
+            "tokens_in": 18,
+            "tokens_cached": 9,
+            "tokens_out": 3,
+            "duration_ms": 15,
+        }
 
 
 class TestChunkedOrchestrator:
@@ -634,7 +669,16 @@ class TestChunkedOrchestrator:
         state = await _orchestrator(extraction, writer).execute(_state(text=text))
         assert extraction.calls == [text]
         assert writer.progress == []
-        assert state.result["metadata"] == {"model": "m", "tokens_used": 10, "duration_ms": 5}
+        assert state.result["metadata"] == {
+            "model": "m",
+            "tokens_used": 10,
+            "tokens_in": 6,
+            "tokens_cached": 3,
+            "tokens_out": 1,
+            "duration_ms": 5,
+        }
+        # What the run's model calls cost is recorded on the run, not only in its output
+        assert state.llm_metadata == state.result["metadata"]
         assert "passages" not in state.result["triples"][0]
 
     async def test_source_is_extracted_chunk_by_chunk_with_progress(self):

@@ -304,6 +304,27 @@ class TestAnthropicProviderPromptCaching:
         )
 
         assert response.tokens_in == 510
+        # Written tokens are input at full price; only reads are cached ones
+        assert response.tokens_cached == 0
+
+    def test_tokens_read_from_the_cache_are_reported_apart(self):
+        provider, _ = _provider_with_fake_client()
+        provider._client.messages.create = lambda **kwargs: SimpleNamespace(
+            content=[SimpleNamespace(type="text", text="ok")],
+            usage=SimpleNamespace(
+                input_tokens=10,
+                cache_creation_input_tokens=0,
+                cache_read_input_tokens=900,
+                output_tokens=4,
+            ),
+            stop_reason="end_turn",
+        )
+
+        response = provider.complete(
+            system_prompt="sys", user_prompt="hi", model="claude-sonnet-5-5"
+        )
+
+        assert (response.tokens_in, response.tokens_cached) == (910, 900)
 
     def test_a_response_without_cache_fields_counts_its_input_tokens(self):
         provider, _ = _provider_with_fake_client()

@@ -116,6 +116,10 @@ def client(pipeline_run_repo, batch_repo, registries):
     # Mock the complete_async method to return a response
     mock_response = MagicMock()
     mock_response.content = "[]"  # Default to empty list for JSON responses
+    mock_response.tokens_used = 0
+    mock_response.tokens_in = 0
+    mock_response.tokens_cached = 0
+    mock_response.tokens_out = 0
     mock_llm_router.complete_async.return_value = mock_response
 
     # Create mocks for required services to satisfy service wiring validation
@@ -1688,7 +1692,14 @@ class _FailingExtraction:
         return SimpleNamespace(
             triples=[],
             warnings=[f"Extraction failed: {self._failure_reason}"],
-            metadata={"model": model, "tokens_used": self._tokens_used, "duration_ms": 7},
+            metadata={
+                "model": model,
+                "tokens_used": self._tokens_used,
+                "tokens_in": self._tokens_used - 20,
+                "tokens_cached": 0,
+                "tokens_out": 20,
+                "duration_ms": 7,
+            },
             failure_reason=self._failure_reason,
             incomplete_response=self._incomplete_response,
             provider_failed=self._provider_failed,
@@ -1808,7 +1819,14 @@ class TestIndividualExtractionFailures:
 
         (run,) = pipeline_run_repo.list()
         assert run.status == PipelineRunStatus.FAILED
-        assert run.llm_metadata == {"model": "m", "tokens_used": 120, "duration_ms": 7}
+        assert run.llm_metadata == {
+            "model": "m",
+            "tokens_used": 120,
+            "tokens_in": 100,
+            "tokens_cached": 0,
+            "tokens_out": 20,
+            "duration_ms": 7,
+        }
 
 
 class _BlockingLLM(FakeLLMProvider):

@@ -2,7 +2,7 @@
 
 One page per experiment or review, oldest first. The current state they led to is in [../README.md](../README.md).
 
-Read the numbers with these limits in mind: since 2026-11 everything is measured on a three-document benchmark whose gold was drafted and checked by models, not people (except `edit_check`, which a person checked on 2026-11-18; pages before that date were scored against its model-made version); on that benchmark a difference under the noise threshold stated in [the current state](../README.md#how-quality-is-measured) is noise. Results before 2026-11 were measured on a different corpus and are not comparable. How to add a page: [Recording an experiment](#recording-an-experiment).
+Read the numbers with these limits in mind: since 2026-11 everything is measured on a three-document benchmark whose gold was drafted by models and checked by a person (`edit_check` on 2026-11-18, `gitlab_architecture` and `wikimedia_enterprise` on 2026-12-04; pages before those dates were scored against the model-made versions, and moved by about 0.01 typed F1 at most for the last two); on that benchmark a difference under the noise threshold stated in [the current state](../README.md#how-quality-is-measured) is noise. Results before 2026-11 were measured on a different corpus and are not comparable. How to add a page: [Recording an experiment](#recording-an-experiment).
 
 | date | page | question | result | verdict |
 |---|---|---|---|---|

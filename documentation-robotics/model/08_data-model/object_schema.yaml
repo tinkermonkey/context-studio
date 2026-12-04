@@ -784,7 +784,7 @@ data-model.objectschema.pipeline-run-entity:
   type: objectschema
   layer_id: data-model
   name: Pipeline Run Entity
-  description: "Domain entity: one run of a pipeline (type, implementation, configuration version, status, stage progress), specialized per pipeline type."
+  description: "Domain entity: one run of a pipeline (type, implementation, configuration version, status, stage progress, and in llm_metadata what its model calls cost: tokens split into input, cache and output, and cost_usd when the model has a price), specialized per pipeline type."
   attributes:
     type: object
   source_reference:
@@ -1268,4 +1268,23 @@ data-model.objectschema.advocate-opinion:
   metadata:
     created_at: 2026-11-29T10:54:21.165Z
     updated_at: 2026-11-29T10:54:21.165Z
+    version: 1
+data-model.objectschema.model-price:
+  id: 702ce10e-5b12-4071-a9ac-b10c9db4581f
+  path: data-model.objectschema.model-price
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Model Price
+  description: "Domain value: USD per million tokens for a model's input, cache reads and output; looked up by model id, so a configuration is priced by its model."
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/pricing.py
+        symbol: ModelPrice
+  metadata:
+    created_at: 2026-12-04T17:39:11.648Z
+    updated_at: 2026-12-04T17:39:11.648Z
     version: 1

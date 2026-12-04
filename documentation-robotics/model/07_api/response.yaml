@@ -1630,3 +1630,22 @@ api.response.claim-categories-response:
     created_at: 2026-12-03T15:49:42.225Z
     updated_at: 2026-12-03T15:49:42.225Z
     version: 1
+api.response.model-price-view:
+  id: 586574cc-4618-4b7f-bd3b-2ce4bb4fc6e9
+  path: api.response.model-price-view
+  spec_node_id: api.response
+  type: response
+  layer_id: api
+  name: ModelPriceView
+  description: The price a configuration's model has, per million tokens, shown on a pipeline configuration.
+  attributes:
+    description: "USD per million tokens: input, cache_read and output."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/web/schemas/pipelines.py
+        symbol: ModelPriceView
+  metadata:
+    created_at: 2026-12-04T17:39:20.020Z
+    updated_at: 2026-12-04T17:39:20.020Z
+    version: 1

@@ -59,11 +59,17 @@ def test_head_matches_the_models(tmp_path, database, metadata):
     assert _differences(db, metadata) == []
 
 
-def test_downgrade_one_step_and_upgrade_again_matches_the_models(tmp_path):
+def test_downgrading_shows_a_difference_and_upgrading_again_matches_the_models(tmp_path):
     db = str(tmp_path / "local.db")
     config = _config("local", db)
     upgrade(config, "head")
-    downgrade(config, "-1")
+    # Autogenerate cannot see a migration that only adds an expression index
+    # (SQLite cannot reflect one), so step back until a migration it can see
+    # is undone: this proves the comparison above is able to find a difference
+    for _ in range(5):
+        downgrade(config, "-1")
+        if _differences(db, Base.metadata):
+            break
     assert _differences(db, Base.metadata) != []
 
     upgrade(config, "head")

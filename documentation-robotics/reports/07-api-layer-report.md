@@ -16,11 +16,11 @@ REST APIs, operations, endpoints, and API integrations.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 516   |
+| Elements                  | 517   |
 | Intra-Layer Relationships | 387   |
-| Inter-Layer Relationships | 652   |
-| Inbound Relationships     | 244   |
-| Outbound Relationships    | 408   |
+| Inter-Layer Relationships | 654   |
+| Inbound Relationships     | 245   |
+| Outbound Relationships    | 409   |
 
 **Cross-Layer References**:
 
@@ -336,6 +336,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.response.interchange-change-event-response`               | `response`        | 1             |
 | `api.response.knowledge-graph-response`                        | `response`        | 1             |
 | `api.response.mcp-connection-response`                         | `response`        | 1             |
+| `api.response.model-price-view`                                | `response`        | 0             |
 | `api.response.neighbors-response`                              | `response`        | 1             |
 | `api.response.operation-count-response`                        | `response`        | 0             |
 | `api.response.pair-decision-response`                          | `response`        | 1             |
@@ -879,6 +880,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice` | `api.operation.list-individuals`                                                     | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-mapping-uses`                                                    | `product.feature.mapping-pages`                                                         | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-mappings`                                                        | `product.feature.mapping-pages`                                                         | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.list-pipeline-configurations`                                         | `product.feature.run-cost-and-stage-progress`                                           | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.list-pipeline-configurations`                                         | `application.applicationservice.pipeline-registry`                                      | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.list-pipeline-types`                                                  | `application.applicationservice.pipeline-registry`                                      | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-predicates-by-ids`                                               | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
@@ -1004,6 +1006,7 @@ flowchart TB
 | `data-model.objectschema.maps-to.api.requestbody`         | `data-model.objectschema.individual-class`                                           | `api.requestbody.individual-class-request`                                              | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.individual-entity`                                          | `api.response.individual-response`                                                      | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.knowledge-graph`                                            | `api.response.knowledge-graph-response`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
+| `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.model-price`                                                | `api.response.model-price-view`                                                         | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.ontology-class-entity`                                      | `api.response.class-response`                                                           | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.operation-count`                                            | `api.response.operation-count-response`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.path-result`                                                | `api.response.path-result-response`                                                     | `api`         | `maps-to`    | many-to-many | medium   |
@@ -5070,6 +5073,7 @@ List the built-in and user configurations of a pipeline type's implementation.
 
 | Type        | Related Element                                        | Predicate    | Direction |
 | ----------- | ------------------------------------------------------ | ------------ | --------- |
+| inter-layer | `product.feature.run-cost-and-stage-progress`          | `exposes`    | outbound  |
 | inter-layer | `application.applicationservice.pipeline-registry`     | `references` | outbound  |
 | intra-layer | `api.responses.list-pipeline-configurations-responses` | `composes`   | outbound  |
 
@@ -8338,6 +8342,26 @@ Response containing the full in-memory knowledge graph with nodes, edges, and me
 | ----------- | ---------------------------------------------------- | ---------- | --------- |
 | inter-layer | `ux.dataconfig.use-mcp-connection`                   | `maps-to`  | inbound   |
 | intra-layer | `api.responses.get-mcp-connection-details-responses` | `composes` | inbound   |
+
+### ModelPriceView {#modelpriceview}
+
+**ID**: `api.response.model-price-view`
+
+**Type**: `response`
+
+The price a configuration's model has, per million tokens, shown on a pipeline configuration.
+
+#### Attributes
+
+| Name        | Value                                                 |
+| ----------- | ----------------------------------------------------- |
+| description | USD per million tokens: input, cache_read and output. |
+
+#### Relationships
+
+| Type        | Related Element                       | Predicate | Direction |
+| ----------- | ------------------------------------- | --------- | --------- |
+| inter-layer | `data-model.objectschema.model-price` | `maps-to` | inbound   |
 
 ### NeighborsResponse {#neighborsresponse}
 
@@ -11614,4 +11638,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-04T19:02:28.232Z | Model Version: 0.1.0
+Generated: 2026-12-04T20:45:19.619Z | Model Version: 0.1.0
