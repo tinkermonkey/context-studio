@@ -41,6 +41,10 @@ INDIVIDUAL_EXTRACTION_REFUSED = (
 )
 
 
+# What get_run says of each advocate an advocate review asked
+_ADVOCATE_REPORT_KEYS = ("advocate_id", "name", "status", "opinions", "stances", "failure_reason")
+
+
 def run_payload(run: PipelineRun) -> dict[str, Any]:
     """
     A run's status, progress and outcome, as tools report it. A run that
@@ -50,10 +54,12 @@ def run_payload(run: PipelineRun) -> dict[str, Any]:
     lists the chunks whose extraction failed (failed_chunks), which its
     proposal lacks. A run whose implementation reports stages says which it
     last reported and how far through it the run is (stage, stage_done,
-    stage_total).
+    stage_total). An advocate review run (ask_advocates) names the proposal it
+    was asked about as proposal_id, and once done counts the opinions recorded
+    (opinions) and says how each advocate fared (advocates).
     """
     summary = run.output_summary or {}
-    return {
+    payload = {
         "run_id": run.id,
         "pipeline": run.pipeline_type.value,
         "implementation_id": run.implementation_id,
@@ -72,12 +78,22 @@ def run_payload(run: PipelineRun) -> dict[str, Any]:
         "created_at": run.created_at,
         "started_at": run.started_at,
     }
+    if run.pipeline_type is PipelineType.ADVOCATE_REVIEW:
+        payload["proposal_id"] = run.proposal_id or (run.input_summary or {}).get("proposal_id")
+        payload["opinions"] = summary.get("opinions")
+        payload["advocates"] = [
+            {key: report.get(key) for key in _ADVOCATE_REPORT_KEYS}
+            for report in summary.get("advocates") or []
+        ]
+    return payload
 
 
 def _references(run: PipelineRun) -> tuple[EntityRef, ...]:
     if not run.proposal_id:
         return ()
-    return (EntityRef(id=run.proposal_id, kind=PROPOSAL_KIND, title="Proposal from run"),)
+    asked = run.pipeline_type is PipelineType.ADVOCATE_REVIEW
+    title = "Proposal the advocates were asked about" if asked else "Proposal from run"
+    return (EntityRef(id=run.proposal_id, kind=PROPOSAL_KIND, title=title),)
 
 
 class RunRefinementTool(ToolBase):
@@ -194,7 +210,10 @@ class GetRunTool(ToolBase):
         " still completes: failed_chunks lists them with each failure_reason, what"
         " they hold (or the part the failure_reason names) is missing from the proposal,"
         " and that proposal supersedes no"
-        " other proposal of the source. Review a proposal with get_proposal."
+        " other proposal of the source. Review a proposal with get_proposal. A run"
+        " started with ask_advocates gives as proposal_id the proposal it asks about,"
+        " and once done the opinions it recorded (opinions) and each advocate's"
+        " status, stances and failure_reason (advocates); read them with get_opinions."
     )
     input_schema = {
         "type": "object",

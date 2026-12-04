@@ -26,9 +26,10 @@ import logging
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from enum import Enum
-from typing import TYPE_CHECKING, Sequence
+from typing import TYPE_CHECKING, Any, Mapping, Sequence
 from uuid import uuid4
 
+from domain.advocacy.entities import Advocate
 from domain.advocacy.exceptions import AdvocateNotFoundError, OperationNotInProposalError
 from domain.versioning.exceptions import ChangeProposalNotFoundError
 from domain.versioning.proposals import ChangeProposal, OperationStatus, ProposedOperation
@@ -91,6 +92,42 @@ def proposal_state(proposal: ChangeProposal) -> str:
     return hashlib.sha256(json.dumps(parts).encode()).hexdigest()[:16]
 
 
+@dataclass(frozen=True)
+class ToolCall:
+    """
+    One lookup an advocate made while forming its opinions (#1782).
+
+    Attributes:
+        name: The tool it called (search_entities, get_entity, ...)
+        input: The arguments it called it with
+        summary: What the tool answered, in one line
+        is_error: Whether the call failed (an unknown id, an entity outside
+            the taxonomy, bad arguments)
+    """
+
+    name: str
+    input: Mapping[str, Any]
+    summary: str = ""
+    is_error: bool = False
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "name": self.name,
+            "input": dict(self.input),
+            "summary": self.summary,
+            "is_error": self.is_error,
+        }
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> "ToolCall":
+        return cls(
+            name=str(data.get("name", "")),
+            input=dict(data.get("input") or {}),
+            summary=str(data.get("summary") or ""),
+            is_error=bool(data.get("is_error", False)),
+        )
+
+
 @dataclass
 class AdvocateOpinion:
     """
@@ -109,6 +146,9 @@ class AdvocateOpinion:
         rationale: Why, in words
         cited_ids: Entity ids it cites
         suggested_change: A change it suggests, in words; None when none
+        tool_calls: The lookups the advocate made while forming the answer
+            this opinion is part of, in order (every opinion of that answer
+            carries them); empty when it was asked without tools
         operation_state: The state of what it was given on (operation_state or
             proposal_state)
         created_at: When it was given
@@ -126,6 +166,7 @@ class AdvocateOpinion:
     seq: int | None = None
     cited_ids: list[str] = field(default_factory=list)
     suggested_change: str | None = None
+    tool_calls: list[ToolCall] = field(default_factory=list)
     created_at: datetime = field(default_factory=_now)
     id: str = field(default_factory=lambda: str(uuid4()))
 
@@ -177,11 +218,18 @@ class OpinionService:
         seq: int | None = None,
         cited_ids: Sequence[str] = (),
         suggested_change: str | None = None,
+        tool_calls: Sequence[ToolCall] = (),
+        advocate_as_asked: Advocate | None = None,
+        proposal_as_asked: ChangeProposal | None = None,
     ) -> AdvocateOpinion:
         """
         Record an advocate's opinion on an operation (by seq) or, with no seq,
-        on the whole proposal, under the advocate's current version and the
-        proposal's current state. Writes nothing else.
+        on the whole proposal. Writes nothing else.
+
+        The opinion is stamped with the persona and the operation as the
+        advocate was given them: advocate_as_asked and proposal_as_asked when
+        a run read them earlier (so an edit or an amendment made while it ran
+        reads as stale), else as they are now.
 
         Raises:
             ChangeProposalNotFoundError: if there is no such proposal
@@ -198,6 +246,14 @@ class OpinionService:
             operation = next((o for o in proposal.operations if o.seq == seq), None)
             if operation is None:
                 raise OperationNotInProposalError(proposal_id, seq)
+        if advocate_as_asked is not None and advocate_as_asked.id == advocate.id:
+            advocate = advocate_as_asked
+        asked = proposal_as_asked if proposal_as_asked is not None else proposal
+        if asked.id != proposal.id:
+            asked = proposal
+        asked_operation = operation
+        if operation is not None:
+            asked_operation = next((o for o in asked.operations if o.id == operation.id), operation)
         opinion = self._opinions.save_opinion(
             AdvocateOpinion(
                 proposal_id=proposal.id,
@@ -211,8 +267,9 @@ class OpinionService:
                 rationale=rationale,
                 cited_ids=list(cited_ids),
                 suggested_change=suggested_change,
+                tool_calls=list(tool_calls),
                 operation_state=(
-                    operation_state(operation) if operation else proposal_state(proposal)
+                    operation_state(asked_operation) if asked_operation else proposal_state(asked)
                 ),
             )
         )

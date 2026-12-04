@@ -18,6 +18,7 @@ import { Route as AppSettingsRouteImport } from './routes/app/settings'
 import { Route as AppProposalsRouteImport } from './routes/app/proposals'
 import { Route as AppContactSheetRouteImport } from './routes/app/contact-sheet'
 import { Route as AppClaimsRouteImport } from './routes/app/claims'
+import { Route as AppAdvocatesRouteImport } from './routes/app/advocates'
 import { Route as AppPipelinesIndexRouteImport } from './routes/app/pipelines/index'
 import { Route as AppGraphIndexRouteImport } from './routes/app/graph/index'
 import { Route as AppSchemaTaxonomiesRouteImport } from './routes/app/schema/taxonomies'
@@ -89,6 +90,11 @@ const AppContactSheetRoute = AppContactSheetRouteImport.update({
 const AppClaimsRoute = AppClaimsRouteImport.update({
   id: '/claims',
   path: '/claims',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAdvocatesRoute = AppAdvocatesRouteImport.update({
+  id: '/advocates',
+  path: '/advocates',
   getParentRoute: () => AppRoute,
 } as any)
 const AppPipelinesIndexRoute = AppPipelinesIndexRouteImport.update({
@@ -236,6 +242,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/welcome': typeof WelcomeRoute
+  '/app/advocates': typeof AppAdvocatesRoute
   '/app/claims': typeof AppClaimsRoute
   '/app/contact-sheet': typeof AppContactSheetRoute
   '/app/proposals': typeof AppProposalsRoute
@@ -273,6 +280,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/welcome': typeof WelcomeRoute
+  '/app/advocates': typeof AppAdvocatesRoute
   '/app/claims': typeof AppClaimsRoute
   '/app/contact-sheet': typeof AppContactSheetRoute
   '/app/proposals': typeof AppProposalsRoute
@@ -311,6 +319,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/welcome': typeof WelcomeRoute
+  '/app/advocates': typeof AppAdvocatesRoute
   '/app/claims': typeof AppClaimsRoute
   '/app/contact-sheet': typeof AppContactSheetRoute
   '/app/proposals': typeof AppProposalsRoute
@@ -351,6 +360,7 @@ export interface FileRouteTypes {
     | '/'
     | '/app'
     | '/welcome'
+    | '/app/advocates'
     | '/app/claims'
     | '/app/contact-sheet'
     | '/app/proposals'
@@ -388,6 +398,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/welcome'
+    | '/app/advocates'
     | '/app/claims'
     | '/app/contact-sheet'
     | '/app/proposals'
@@ -425,6 +436,7 @@ export interface FileRouteTypes {
     | '/'
     | '/app'
     | '/welcome'
+    | '/app/advocates'
     | '/app/claims'
     | '/app/contact-sheet'
     | '/app/proposals'
@@ -529,6 +541,13 @@ declare module '@tanstack/react-router' {
       path: '/claims'
       fullPath: '/app/claims'
       preLoaderRoute: typeof AppClaimsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/advocates': {
+      id: '/app/advocates'
+      path: '/advocates'
+      fullPath: '/app/advocates'
+      preLoaderRoute: typeof AppAdvocatesRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/pipelines/': {
@@ -735,6 +754,7 @@ const AppSchemaSchemesRouteWithChildren =
   AppSchemaSchemesRoute._addFileChildren(AppSchemaSchemesRouteChildren)
 
 interface AppRouteChildren {
+  AppAdvocatesRoute: typeof AppAdvocatesRoute
   AppClaimsRoute: typeof AppClaimsRoute
   AppContactSheetRoute: typeof AppContactSheetRoute
   AppProposalsRoute: typeof AppProposalsRoute
@@ -770,6 +790,7 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppAdvocatesRoute: AppAdvocatesRoute,
   AppClaimsRoute: AppClaimsRoute,
   AppContactSheetRoute: AppContactSheetRoute,
   AppProposalsRoute: AppProposalsRoute,

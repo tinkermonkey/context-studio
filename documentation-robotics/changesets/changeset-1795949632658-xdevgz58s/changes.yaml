@@ -59,12 +59,17 @@
     type: applicationprocess
     layer_id: application
     name: Advocate Review Pipeline
-    description: "The advocate_review pipeline type (domain/pipelines/advocacy/): input {proposal_id, advocate_ids?, seqs?}; one item per advocate. Each advocate gets the taxonomy summary, the proposal and a briefing per operation (an evidence pack and the schema neighbourhood), answers in JSON, and its opinions are recorded with the run id and the persona digest. Written as a function other orchestrators (extraction) can call later."
+    description: "The advocate_review pipeline type (domain/pipelines/advocate_review/): input {proposal_id, advocate_ids?, seqs?, taxonomy_id?}; one item per advocate, defaulting to the taxonomy's panel and the proposal's pending operations. A briefing is built once without an LLM (BriefingBuilder: the taxonomy summary, the proposal, and per operation its change, an evidence pack and the schema neighbourhood). With the ChatModel port and the taxonomy's lookup tools wired (app.py) and lookup_rounds above 0, each advocate answers in a turn of the tool loop (advise_with_lookups), looking the taxonomy up for at most lookup_rounds rounds, every lookup recorded on its opinions; otherwise, or for a model no chat provider serves, with one JSON call through LLMProvider and no tools (advise(), a function other orchestrators can call). Its persona is the system prompt and the model comes from its configuration_ref or the run's configuration (default Claude Sonnet 5.5). Malformed answers are dropped with a warning; a failed advocate records nothing and is named in the run's output; cited names are resolved to taxonomy ids. Opinions are recorded with the run id and the advocate's version and digest, with tokens, timing and lookup counts per advocate in the run's llm_metadata."
     metadata:
       created_at: 2026-11-29T10:54:17.694Z
       updated_at: 2026-11-29T10:54:17.694Z
       version: 1
-  timestamp: 2026-11-29T10:54:17.733Z
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/advocate_review/orchestrator.py
+          symbol: AdvocateReviewOrchestrator
+  timestamp: 2026-12-03T23:43:10.620Z
   sequenceNumber: 3
 - type: add
   elementId: application.applicationfunction.advocate-lookup-tools
@@ -76,12 +81,17 @@
     type: applicationfunction
     layer_id: application
     name: Advocate lookup tools
-    description: "Second iteration (decided 2026-11-29): advocates call taxonomy-scoped read-only lookups (search, get entity, neighbours, relationships) through the ChatModel port, in a storage-free tool loop taken out of ChatService, with a round budget; each call is recorded on the opinion. The first iteration briefs advocates without tools."
+    description: "adapters/chat/taxonomy_tools.py (#1782): taxonomy id -> search_entities, get_entity, list_relationships and get_neighbors limited to that taxonomy (TaxonomyScopedTool over the chat's read tools, TaxonomyScope deciding membership): a call about an entity outside it is refused, one may name a scheme, class or relationship type by identifier, and list items naming an entity outside it are left out (outside_taxonomy_left_out counts them). Wired from app.py with the ChatModel port; an advocate gets lookup_rounds rounds (default 4) through the tool loop, and each call is recorded on its opinions. The tools read the taxonomy before the proposal is applied, and the briefing says so."
     metadata:
       created_at: 2026-11-29T10:54:18.392Z
       updated_at: 2026-11-29T10:54:18.392Z
       version: 1
-  timestamp: 2026-11-29T11:24:44.665Z
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/chat/taxonomy_tools.py
+          symbol: build_taxonomy_lookup_tools
+  timestamp: 2026-12-03T23:43:10.708Z
   sequenceNumber: 4
 - type: add
   elementId: data-model.objectschema.advocate
@@ -117,7 +127,7 @@
     type: objectschema
     layer_id: data-model
     name: Advocate Opinion
-    description: "{id, proposal_id, operation_id?, seq?, advocate_id, advocate_version, advocate_digest, run_id, stance (support, oppose, concern, no_view), rationale, cited_ids[], suggested_change?, operation_state, created_at}. operation_id and seq both null = an opinion on the whole proposal. operation_state is the operation's amended_at ('as-proposed' when never amended), or for the whole proposal a digest of each operation it still proposes. (advocate_id, advocate_version) names a kept persona version. Staleness is derived on read, never stored."
+    description: "{id, proposal_id, operation_id?, seq?, advocate_id, advocate_version, advocate_digest, run_id, stance (support, oppose, concern, no_view), rationale, cited_ids[], suggested_change?, tool_calls[{name, input, summary, is_error}], operation_state, created_at}. operation_id and seq both null = an opinion on the whole proposal. tool_calls are the taxonomy lookups the advocate made for the answer the opinion is part of (empty when asked without tools). operation_state is the operation's amended_at ('as-proposed' when never amended), or for the whole proposal a digest of each operation it still proposes. (advocate_id, advocate_version) names a kept persona version. Staleness is derived on read, never stored."
     attributes:
       type: object
     metadata:
@@ -129,7 +139,7 @@
       locations:
         - file: local-server/domain/advocacy/opinions.py
           symbol: AdvocateOpinion
-  timestamp: 2026-12-03T19:22:04.722Z
+  timestamp: 2026-12-03T23:43:10.838Z
   sequenceNumber: 6
 - type: add
   elementId: data-store.collection.advocates
@@ -185,7 +195,7 @@
     type: collection
     layer_id: data-store
     name: advocate_opinions
-    description: "Opinions per proposal, operation and advocate (local.db): rows go with their proposal or operation; (advocate_id, advocate_version) references advocate_versions; a check keeps operation_id and seq both set or both null, and stance in its four values. Indexed by proposal, operation and advocate."
+    description: "Opinions per proposal, operation and advocate (local.db): rows go with their proposal or operation; (advocate_id, advocate_version) references advocate_versions; a check keeps operation_id and seq both set or both null, and stance in its four values; tool_calls is a JSON list (default []) of the lookups behind the opinion. Indexed by proposal, operation and advocate."
     metadata:
       created_at: 2026-11-29T10:54:23.404Z
       updated_at: 2026-11-29T10:54:23.404Z
@@ -195,7 +205,7 @@
       locations:
         - file: local-server/adapters/persistence/sqlite/models.py
           symbol: AdvocateOpinionRecord
-  timestamp: 2026-12-03T19:22:04.777Z
+  timestamp: 2026-12-03T23:43:10.941Z
   sequenceNumber: 9
 - type: add
   elementId: data-store.collection.advocate-review-runs
@@ -207,12 +217,19 @@
     type: collection
     layer_id: data-store
     name: advocate_review_runs
-    description: The advocate_review run subclass table (pipeline_runs family).
+    description: The advocate_review run subclass table (pipeline_runs family, joined on id with ON DELETE CASCADE); the run's opinions live in advocate_opinions, keyed by run id. Created by migration ab203410b586.
     metadata:
       created_at: 2026-11-29T10:54:24.094Z
       updated_at: 2026-11-29T10:54:24.094Z
       version: 1
-  timestamp: 2026-11-29T10:54:24.127Z
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: AdvocateReviewRun
+        - file: local-server/adapters/persistence/sqlite/versions/ab203410b586_add_advocate_review_runs_table_1779.py
+          symbol: upgrade
+  timestamp: 2026-12-03T20:43:56.453Z
   sequenceNumber: 10
 - type: add
   elementId: motivation.requirement.advocates-advise-and-people-decide
@@ -277,6 +294,11 @@
       created_at: 2026-11-29T10:54:50.383Z
       updated_at: 2026-11-29T10:54:50.383Z
       version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/advocates/AdvocatesPage.tsx
+          symbol: AdvocatesPage
   timestamp: 2026-11-29T10:54:50.418Z
   sequenceNumber: 13
 - type: add
@@ -309,7 +331,7 @@
     type: applicationservice
     layer_id: application
     name: Advocate Service
-    description: "domain/advocacy/: AdvocateService creates, updates and retires advocates (each edit bumps its version and digest, and each version of the persona is kept) and sets a taxonomy's panel; OpinionService (opinions.py) records opinions and reads a proposal's or an operation's opinions, each with why it is stale against the proposal's operations and the advocate's current version."
+    description: "domain/advocacy/: AdvocateService creates, updates and retires advocates (each edit bumps its version and digest, and each version of the persona is kept), sets a taxonomy's panel, and says which advocates a review asks (advocates_to_ask: those named, or the panel; refused when there is nobody to ask, shared by the REST route and the advocate_review pipeline); OpinionService (opinions.py) records opinions and reads a proposal's or an operation's opinions, each with why it is stale against the proposal's operations and the advocate's current version."
     attributes:
       serviceType: synchronous
     metadata:
@@ -323,7 +345,7 @@
           symbol: AdvocateService
         - file: local-server/domain/advocacy/opinions.py
           symbol: OpinionService
-  timestamp: 2026-12-03T19:22:04.863Z
+  timestamp: 2026-12-03T22:10:59.161Z
   sequenceNumber: 15
 - type: add
   elementId: application.applicationcomponent.advocate-chat-tools
@@ -335,14 +357,19 @@
     type: applicationcomponent
     layer_id: application
     name: Advocate Chat Tools
-    description: "adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates, ask_advocates (starts an advocate_review run, returns its run id) and get_opinions (a proposal's opinions per operation, stale marked)."
+    description: "adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates (the advocates, or a taxonomy's panel), ask_advocates (checks the advocates asked with AdvocateService.advocates_to_ask and the operations with the run's own check, starts an advocate_review run and returns its run id; allowed on a mirrored taxonomy, since it changes nothing) and get_opinions (a proposal's opinions grouped per operation, stale ones marked with why). PanelSummary gives get_proposal one line per operation on each advocate's latest opinion, and get_run reports how each advocate fared. Defining advocates and setting panels stay in the app."
     attributes:
       type: internal
     metadata:
       created_at: 2026-11-29T10:54:52.585Z
       updated_at: 2026-11-29T10:54:52.585Z
       version: 1
-  timestamp: 2026-11-29T10:54:52.617Z
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/chat/advocate_tools.py
+          symbol: build_advocate_read_tools
+  timestamp: 2026-12-03T22:40:52.080Z
   sequenceNumber: 16
 - type: add
   elementId: api.operation.ask-advocates
@@ -354,16 +381,23 @@
     type: operation
     layer_id: api
     name: Ask advocates
-    description: "POST /api/proposals/{id}/opinions/runs: start an advocate_review run on a proposal for its taxonomy's panel or named advocates."
+    description: "POST /api/proposals/{proposal_id}/opinions/runs: start an advocate_review run in the background on a proposal (202, the pending run) for its taxonomy's panel or named advocate_ids, about its pending operations or named seqs. Refused before a run starts with 404 for no such proposal and 422 when there is nobody to ask (an empty panel, an unknown or retired advocate); 503 when background runs are off."
     attributes:
       operationId: askAdvocates
       summary: Ask the advocates about a proposal
       tags: advocates
+      http_method: POST
+      http_path: /api/proposals/{proposal_id}/opinions/runs
     metadata:
       created_at: 2026-11-29T10:54:54.076Z
       updated_at: 2026-11-29T10:54:54.076Z
       version: 1
-  timestamp: 2026-11-29T10:54:54.124Z
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: ask_advocates
+  timestamp: 2026-12-03T22:06:39.802Z
   sequenceNumber: 18
 - type: add
   elementId: api.operation.list-proposal-opinions
@@ -375,38 +409,24 @@
     type: operation
     layer_id: api
     name: List proposal opinions
-    description: "GET /api/proposals/{id}/opinions: every opinion on a proposal, by operation, stale ones marked."
+    description: "GET /api/proposals/{proposal_id}/opinions: the opinions on the whole proposal and on each operation by seq, oldest first, each with the advocate's current name, the taxonomy lookups the advocate made for it (tool_calls: name, input, summary, is_error) and whether it is stale and why (operation amended or withdrawn, proposal changed, advocate edited); with seq, one operation's. 404 for no such proposal or operation."
     attributes:
       operationId: listProposalOpinions
       summary: List a proposal's opinions
       tags: advocates
+      http_method: GET
+      http_path: /api/proposals/{proposal_id}/opinions
     metadata:
       created_at: 2026-11-29T10:54:54.883Z
       updated_at: 2026-11-29T10:54:54.883Z
       version: 1
-  timestamp: 2026-11-29T10:54:54.941Z
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: list_proposal_opinions
+  timestamp: 2026-12-03T23:43:11.011Z
   sequenceNumber: 19
-- type: add
-  elementId: api.operation.manage-advocates
-  layerName: api
-  after:
-    id: 28051b5c-23ee-45db-bcea-3515af4ac9e8
-    path: api.operation.manage-advocates
-    spec_node_id: api.operation
-    type: operation
-    layer_id: api
-    name: Manage advocates
-    description: GET/POST /api/advocates, GET/PATCH/DELETE /api/advocates/{id}, PUT /api/taxonomies/{id}/advocates (the panel).
-    attributes:
-      operationId: manageAdvocates
-      summary: Create, read, update and retire advocates; set a taxonomy panel
-      tags: advocates
-    metadata:
-      created_at: 2026-11-29T10:54:55.726Z
-      updated_at: 2026-11-29T10:54:55.726Z
-      version: 1
-  timestamp: 2026-11-29T10:54:55.774Z
-  sequenceNumber: 20
 - type: add
   elementId: testing.testcoveragetarget.advocates
   layerName: testing
@@ -417,7 +437,7 @@
     type: testcoveragetarget
     layer_id: testing
     name: Advocates
-    description: Domain unit tests with fake ports (staleness, digest, panel), the pipeline over a recorded LLM cassette, repository and route tests, MCP tool tests, UI component tests for the review surface.
+    description: Domain unit tests with fake ports (staleness, digest, panel), the pipeline over a recorded LLM cassette, repository and route tests, MCP tool tests, UI component tests for the Advocates page and a taxonomy's panel (AdvocatesPage, TaxonomyPanelEditor) and for the review surface.
     attributes:
       targetType: application-component
     metadata:
@@ -431,7 +451,9 @@
         - file: local-server/tests/integration/test_advocate_repository.py
         - file: local-server/tests/unit/domain/advocacy/test_opinion_service.py
         - file: local-server/tests/integration/test_advocate_opinions.py
-  timestamp: 2026-11-29T10:54:56.500Z
+        - file: ux/src/components/advocates/__tests__/AdvocatesPage.test.tsx
+        - file: ux/src/components/advocates/__tests__/TaxonomyPanelEditor.test.tsx
+  timestamp: 2026-12-03T22:51:21.160Z
   sequenceNumber: 21
 - type: add
   elementId: application.applicationcomponent.sqlite-advocate-repository
@@ -619,17 +641,6 @@
   timestamp: 2026-11-29T10:55:31.154Z
   sequenceNumber: 37
 - type: relationship-add
-  elementId: application.applicationservice.chat-model::serves::application.applicationfunction.advocate-lookup-tools
-  layerName: application
-  after:
-    source: application.applicationservice.chat-model
-    target: application.applicationfunction.advocate-lookup-tools
-    predicate: serves
-    layer: application
-    category: structural
-  timestamp: 2026-11-29T10:55:33.767Z
-  sequenceNumber: 38
-- type: relationship-add
   elementId: application.applicationcomponent.sqlite-advocate-repository::realizes::application.applicationservice.advocate-service
   layerName: application
   after:
@@ -761,18 +772,6 @@
   timestamp: 2026-11-29T10:56:11.896Z
   sequenceNumber: 49
 - type: relationship-add
-  elementId: api.operation.manage-advocates::references::application.applicationservice.advocate-service
-  layerName: api
-  after:
-    source: api.operation.manage-advocates
-    target: application.applicationservice.advocate-service
-    predicate: references
-    layer: api
-    targetLayer: application
-    category: structural
-  timestamp: 2026-11-29T10:56:13.249Z
-  sequenceNumber: 50
-- type: relationship-add
   elementId: api.operation.ask-advocates::exposes::product.feature.advocate-opinions-in-review
   layerName: api
   after:
@@ -796,18 +795,6 @@
     category: structural
   timestamp: 2026-11-29T10:56:17.097Z
   sequenceNumber: 52
-- type: relationship-add
-  elementId: api.operation.manage-advocates::exposes::product.feature.advocates-page
-  layerName: api
-  after:
-    source: api.operation.manage-advocates
-    target: product.feature.advocates-page
-    predicate: exposes
-    layer: api
-    targetLayer: product
-    category: structural
-  timestamp: 2026-11-29T10:56:19.148Z
-  sequenceNumber: 53
 - type: relationship-add
   elementId: application.applicationcomponent.advocate-chat-tools::realizes::application.applicationservice.chat-tool
   layerName: application
@@ -967,3 +954,1484 @@
     category: structural
   timestamp: 2026-12-03T19:22:09.286Z
   sequenceNumber: 78
+- type: relationship-add
+  elementId: application.applicationprocess.advocate-review-pipeline::depends-on::application.applicationfunction.claim-ref-resolution
+  layerName: application
+  after:
+    source: application.applicationprocess.advocate-review-pipeline
+    target: application.applicationfunction.claim-ref-resolution
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T20:44:07.728Z
+  sequenceNumber: 82
+- type: relationship-add
+  elementId: application.applicationservice.llmprovider::serves::application.applicationprocess.advocate-review-pipeline
+  layerName: application
+  after:
+    source: application.applicationservice.llmprovider
+    target: application.applicationprocess.advocate-review-pipeline
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T20:44:07.728Z
+  sequenceNumber: 83
+- type: relationship-add
+  elementId: application.applicationservice.ontology-repository::serves::application.applicationprocess.advocate-review-pipeline
+  layerName: application
+  after:
+    source: application.applicationservice.ontology-repository
+    target: application.applicationprocess.advocate-review-pipeline
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T20:44:07.728Z
+  sequenceNumber: 84
+- type: relationship-add
+  elementId: application.applicationservice.pipeline-run-status-writer::serves::application.applicationprocess.advocate-review-pipeline
+  layerName: application
+  after:
+    source: application.applicationservice.pipeline-run-status-writer
+    target: application.applicationprocess.advocate-review-pipeline
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T20:44:07.728Z
+  sequenceNumber: 85
+- type: add
+  elementId: api.operation.list-advocates
+  layerName: api
+  after:
+    id: a1e1c79d-8daa-4e03-9b38-28a921b2f2d5
+    path: api.operation.list-advocates
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: List Advocates
+    description: GET /api/advocates — the workspace's advocates by name; retired ones with include_retired=true.
+    attributes:
+      operationId: listAdvocates
+      summary: List the workspace's advocates
+      tags: advocates
+      http_method: GET
+      http_path: /api/advocates
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: list_advocates
+    metadata:
+      created_at: 2026-12-03T22:06:36.115Z
+      updated_at: 2026-12-03T22:06:36.115Z
+      version: 1
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 89
+- type: add
+  elementId: api.operation.create-advocate
+  layerName: api
+  after:
+    id: e51e7ffe-3cb0-4e16-be1e-0a8275664410
+    path: api.operation.create-advocate
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Create Advocate
+    description: POST /api/advocates — define an advocate at version 1 (201); 409 when another advocate has the name, 422 for an empty name, constituent or perspective.
+    attributes:
+      operationId: createAdvocate
+      summary: Define an advocate
+      tags: advocates
+      http_method: POST
+      http_path: /api/advocates
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: create_advocate
+    metadata:
+      created_at: 2026-12-03T22:06:36.116Z
+      updated_at: 2026-12-03T22:06:36.116Z
+      version: 1
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 90
+- type: add
+  elementId: api.operation.get-advocate
+  layerName: api
+  after:
+    id: d1a58bd4-1ba6-4d31-b7ed-b63ed3bb58f5
+    path: api.operation.get-advocate
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Get Advocate
+    description: GET /api/advocates/{advocate_id} — one advocate, retired or not, with its version and persona digest; 404 when there is none.
+    attributes:
+      operationId: getAdvocate
+      summary: Read one advocate
+      tags: advocates
+      http_method: GET
+      http_path: /api/advocates/{advocate_id}
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: get_advocate
+    metadata:
+      created_at: 2026-12-03T22:06:36.116Z
+      updated_at: 2026-12-03T22:06:36.116Z
+      version: 1
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 91
+- type: add
+  elementId: api.operation.update-advocate
+  layerName: api
+  after:
+    id: 136ac920-4c09-4b60-b953-17779ded0901
+    path: api.operation.update-advocate
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Update Advocate
+    description: "PATCH /api/advocates/{advocate_id} — edit the persona: only the fields sent change, configuration_ref sent as null goes back to the type's default, and a change bumps the version and digest (its earlier opinions read as stale). 409 for a retired advocate, a taken name or a concurrent edit."
+    attributes:
+      operationId: updateAdvocate
+      summary: Edit an advocate's persona
+      tags: advocates
+      http_method: PATCH
+      http_path: /api/advocates/{advocate_id}
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: update_advocate
+    metadata:
+      created_at: 2026-12-03T22:06:36.116Z
+      updated_at: 2026-12-03T22:06:36.116Z
+      version: 1
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 92
+- type: add
+  elementId: api.operation.retire-advocate
+  layerName: api
+  after:
+    id: ddad463e-f38b-4ddc-bdf1-8ad3d57ef65f
+    path: api.operation.retire-advocate
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Retire Advocate
+    description: DELETE /api/advocates/{advocate_id} — retire the advocate and take it off every panel; its opinions are kept and retiring again changes nothing.
+    attributes:
+      operationId: retireAdvocate
+      summary: Retire an advocate
+      tags: advocates
+      http_method: DELETE
+      http_path: /api/advocates/{advocate_id}
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: retire_advocate
+    metadata:
+      created_at: 2026-12-03T22:06:36.116Z
+      updated_at: 2026-12-03T22:06:36.116Z
+      version: 1
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 93
+- type: add
+  elementId: api.operation.get-panel
+  layerName: api
+  after:
+    id: 41c9cb16-7e0f-4f47-8fd8-a6ef938d600f
+    path: api.operation.get-panel
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Get Panel
+    description: GET /api/taxonomies/{taxonomy_id}/advocates — the advocates on the taxonomy's panel, by name; 404 for no such taxonomy.
+    attributes:
+      operationId: getPanel
+      summary: Read a taxonomy's panel
+      tags: advocates
+      http_method: GET
+      http_path: /api/taxonomies/{taxonomy_id}/advocates
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: get_panel
+    metadata:
+      created_at: 2026-12-03T22:06:36.116Z
+      updated_at: 2026-12-03T22:06:36.116Z
+      version: 1
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 94
+- type: add
+  elementId: api.operation.set-panel
+  layerName: api
+  after:
+    id: cd95816f-5010-4c8a-9002-2a4f382033a1
+    path: api.operation.set-panel
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Set Panel
+    description: PUT /api/taxonomies/{taxonomy_id}/advocates — replace the panel (an empty list clears it); 422 for an unknown advocate, 409 for a retired one, 404 for no such taxonomy.
+    attributes:
+      operationId: setPanel
+      summary: Replace a taxonomy's panel
+      tags: advocates
+      http_method: PUT
+      http_path: /api/taxonomies/{taxonomy_id}/advocates
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: set_panel
+    metadata:
+      created_at: 2026-12-03T22:06:36.116Z
+      updated_at: 2026-12-03T22:06:36.116Z
+      version: 1
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 95
+- type: relationship-add
+  elementId: api.operation.list-advocates::references::application.applicationservice.advocate-service
+  layerName: api
+  after:
+    source: api.operation.list-advocates
+    target: application.applicationservice.advocate-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 96
+- type: relationship-add
+  elementId: api.operation.list-advocates::exposes::product.feature.advocates-page
+  layerName: api
+  after:
+    source: api.operation.list-advocates
+    target: product.feature.advocates-page
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 97
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::api.operation.list-advocates
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: api.operation.list-advocates
+    predicate: covers
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 98
+- type: relationship-add
+  elementId: api.operation.create-advocate::references::application.applicationservice.advocate-service
+  layerName: api
+  after:
+    source: api.operation.create-advocate
+    target: application.applicationservice.advocate-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 99
+- type: relationship-add
+  elementId: api.operation.create-advocate::exposes::product.feature.advocates-page
+  layerName: api
+  after:
+    source: api.operation.create-advocate
+    target: product.feature.advocates-page
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 100
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::api.operation.create-advocate
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: api.operation.create-advocate
+    predicate: covers
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 101
+- type: relationship-add
+  elementId: api.operation.get-advocate::references::application.applicationservice.advocate-service
+  layerName: api
+  after:
+    source: api.operation.get-advocate
+    target: application.applicationservice.advocate-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 102
+- type: relationship-add
+  elementId: api.operation.get-advocate::exposes::product.feature.advocates-page
+  layerName: api
+  after:
+    source: api.operation.get-advocate
+    target: product.feature.advocates-page
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 103
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::api.operation.get-advocate
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: api.operation.get-advocate
+    predicate: covers
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 104
+- type: relationship-add
+  elementId: api.operation.update-advocate::references::application.applicationservice.advocate-service
+  layerName: api
+  after:
+    source: api.operation.update-advocate
+    target: application.applicationservice.advocate-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 105
+- type: relationship-add
+  elementId: api.operation.update-advocate::exposes::product.feature.advocates-page
+  layerName: api
+  after:
+    source: api.operation.update-advocate
+    target: product.feature.advocates-page
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 106
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::api.operation.update-advocate
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: api.operation.update-advocate
+    predicate: covers
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 107
+- type: relationship-add
+  elementId: api.operation.retire-advocate::references::application.applicationservice.advocate-service
+  layerName: api
+  after:
+    source: api.operation.retire-advocate
+    target: application.applicationservice.advocate-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 108
+- type: relationship-add
+  elementId: api.operation.retire-advocate::exposes::product.feature.advocates-page
+  layerName: api
+  after:
+    source: api.operation.retire-advocate
+    target: product.feature.advocates-page
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 109
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::api.operation.retire-advocate
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: api.operation.retire-advocate
+    predicate: covers
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 110
+- type: relationship-add
+  elementId: api.operation.get-panel::references::application.applicationservice.advocate-service
+  layerName: api
+  after:
+    source: api.operation.get-panel
+    target: application.applicationservice.advocate-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 111
+- type: relationship-add
+  elementId: api.operation.get-panel::exposes::product.feature.advocates-page
+  layerName: api
+  after:
+    source: api.operation.get-panel
+    target: product.feature.advocates-page
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 112
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::api.operation.get-panel
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: api.operation.get-panel
+    predicate: covers
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 113
+- type: relationship-add
+  elementId: api.operation.set-panel::references::application.applicationservice.advocate-service
+  layerName: api
+  after:
+    source: api.operation.set-panel
+    target: application.applicationservice.advocate-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 114
+- type: relationship-add
+  elementId: api.operation.set-panel::exposes::product.feature.advocates-page
+  layerName: api
+  after:
+    source: api.operation.set-panel
+    target: product.feature.advocates-page
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 115
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::api.operation.set-panel
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: api.operation.set-panel
+    predicate: covers
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-03T22:06:36.219Z
+  sequenceNumber: 116
+- type: relationship-add
+  elementId: application.applicationcomponent.advocate-chat-tools::realizes::application.applicationservice.chat-service
+  layerName: application
+  after:
+    source: application.applicationcomponent.advocate-chat-tools
+    target: application.applicationservice.chat-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T22:40:53.671Z
+  sequenceNumber: 121
+- type: relationship-add
+  elementId: application.applicationservice.advocate-service::serves::application.applicationcomponent.advocate-chat-tools
+  layerName: application
+  after:
+    source: application.applicationservice.advocate-service
+    target: application.applicationcomponent.advocate-chat-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T22:40:53.671Z
+  sequenceNumber: 122
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::serves::application.applicationcomponent.advocate-chat-tools
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: application.applicationcomponent.advocate-chat-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T22:40:53.671Z
+  sequenceNumber: 123
+- type: relationship-add
+  elementId: application.applicationservice.advocate-service::serves::application.applicationcomponent.proposal-chat-tools
+  layerName: application
+  after:
+    source: application.applicationservice.advocate-service
+    target: application.applicationcomponent.proposal-chat-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T22:40:53.671Z
+  sequenceNumber: 124
+- type: add
+  elementId: motivation.requirement.starter-advocates-ship-as-demo-data
+  layerName: motivation
+  after:
+    id: 6040a72c-198e-4a7c-8ef8-e01221a80ed7
+    path: motivation.requirement.starter-advocates-ship-as-demo-data
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Starter Advocates Ship as Demo Data
+    description: "#1786, #1938: the five starter advocates (Senior Ontologist, Software Architect, Product Manager, Software Engineer, Quality Assurance Engineer) and the DR spec taxonomy ship as demo datasets a person loads on request. Nothing is seeded on first start and Context Studio has no DR-specific code path. A dataset names the panel for each taxonomy it loads; the Senior Ontologist joins every one. Loading again changes nothing and never undoes a person's edits."
+    attributes:
+      requirementType: functional
+      priority: medium
+    metadata:
+      created_at: 2026-12-03T22:11:59.949Z
+      updated_at: 2026-12-03T22:11:59.949Z
+      version: 1
+  timestamp: 2026-12-03T22:11:59.966Z
+  sequenceNumber: 125
+- type: add
+  elementId: application.dataobject.starter-advocates
+  layerName: application
+  after:
+    id: 52907deb-baab-4395-8e35-be3770abf2f1
+    path: application.dataobject.starter-advocates
+    spec_node_id: application.dataobject
+    type: dataobject
+    layer_id: application
+    name: Starter Advocates
+    description: "datafiles/starter_advocates.json: the five starter advocates' personas (name, constituent, perspective), worded for the advocate_review briefing."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/datafiles/starter_advocates.json
+    metadata:
+      created_at: 2026-12-03T22:11:59.949Z
+      updated_at: 2026-12-03T22:11:59.949Z
+      version: 1
+  timestamp: 2026-12-03T22:11:59.966Z
+  sequenceNumber: 126
+- type: add
+  elementId: application.dataobject.dr-spec-demo-bundles
+  layerName: application
+  after:
+    id: 70007e97-3963-4aae-a20e-503c56eb1683
+    path: application.dataobject.dr-spec-demo-bundles
+    spec_node_id: application.dataobject
+    type: dataobject
+    layer_id: application
+    name: DR Spec Demo Bundles
+    description: "datafiles/c4.bundle.json and dr_spec.bundle.json: the DR spec taxonomy (and the C4 taxonomy its mapping reads it as), schema only, exported with scripts/export_bundle.py --schema-only; refreshed by the command in datafiles/README.md."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/datafiles/dr_spec.bundle.json
+    metadata:
+      created_at: 2026-12-03T22:11:59.949Z
+      updated_at: 2026-12-03T22:11:59.949Z
+      version: 1
+  timestamp: 2026-12-03T22:11:59.966Z
+  sequenceNumber: 127
+- type: relationship-add
+  elementId: motivation.requirement.starter-advocates-ship-as-demo-data::aggregates::motivation.requirement.advocates-advise-and-people-decide
+  layerName: motivation
+  after:
+    source: motivation.requirement.starter-advocates-ship-as-demo-data
+    target: motivation.requirement.advocates-advise-and-people-decide
+    predicate: aggregates
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-03T22:11:59.966Z
+  sequenceNumber: 128
+- type: relationship-add
+  elementId: application.applicationcomponent.canon-demo-dataset-loader::satisfies::motivation.requirement.starter-advocates-ship-as-demo-data
+  layerName: application
+  after:
+    source: application.applicationcomponent.canon-demo-dataset-loader
+    target: motivation.requirement.starter-advocates-ship-as-demo-data
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-03T22:11:59.966Z
+  sequenceNumber: 129
+- type: relationship-add
+  elementId: application.applicationcomponent.canon-demo-dataset-loader::accesses::application.dataobject.starter-advocates
+  layerName: application
+  after:
+    source: application.applicationcomponent.canon-demo-dataset-loader
+    target: application.dataobject.starter-advocates
+    predicate: accesses
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T22:11:59.966Z
+  sequenceNumber: 130
+- type: relationship-add
+  elementId: application.applicationcomponent.canon-demo-dataset-loader::accesses::application.dataobject.dr-spec-demo-bundles
+  layerName: application
+  after:
+    source: application.applicationcomponent.canon-demo-dataset-loader
+    target: application.dataobject.dr-spec-demo-bundles
+    predicate: accesses
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T22:11:59.966Z
+  sequenceNumber: 131
+- type: relationship-add
+  elementId: application.applicationservice.advocate-service::serves::application.applicationcomponent.canon-demo-dataset-loader
+  layerName: application
+  after:
+    source: application.applicationservice.advocate-service
+    target: application.applicationcomponent.canon-demo-dataset-loader
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T22:11:59.966Z
+  sequenceNumber: 132
+- type: relationship-add
+  elementId: application.applicationservice.bundle-import-service::serves::application.applicationcomponent.canon-demo-dataset-loader
+  layerName: application
+  after:
+    source: application.applicationservice.bundle-import-service
+    target: application.applicationcomponent.canon-demo-dataset-loader
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T22:11:59.966Z
+  sequenceNumber: 133
+- type: relationship-add
+  elementId: application.dataobject.starter-advocates::realizes::business.businessobject.advocate
+  layerName: application
+  after:
+    source: application.dataobject.starter-advocates
+    target: business.businessobject.advocate
+    predicate: realizes
+    layer: application
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-03T22:11:59.966Z
+  sequenceNumber: 134
+- type: update
+  elementId: application.applicationcomponent.canon-demo-dataset-loader
+  layerName: application
+  before:
+    id: 442e7228-0718-49d2-b38d-c1f8e95581e6
+    path: application.applicationcomponent.canon-demo-dataset-loader
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Canon Demo Dataset Loader
+    description: Loads a canon-backed demo dataset into the ontology repository (DemoDatasetLoader port).
+    attributes: &a1
+      type: service-component
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/demo/canon_loader.py
+          symbol: CanonDemoDatasetLoader
+    metadata: &a3
+      created_at: 2026-11-19T14:51:26.963Z
+      updated_at: 2026-11-19T14:51:26.963Z
+      version: 1
+  after:
+    id: 442e7228-0718-49d2-b38d-c1f8e95581e6
+    path: application.applicationcomponent.canon-demo-dataset-loader
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Canon Demo Dataset Loader
+    description: "Loads a demo dataset on request (DemoDatasetLoader port): a canon slice written through the ontology repository, or bundles imported through the bundle importer and applied whole (the dr-spec dataset: c4 then dr_spec). Creates the starter advocates the dataset names that the workspace lacks and seats the panels of the taxonomies the load created (the Senior Ontologist on every one). Existing taxonomies, advocates and panels are left alone; a load that would create nothing is refused as already loaded; with a transaction scope a load lands whole or not at all."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-03T22:12:04.277Z
+  sequenceNumber: 135
+- type: update
+  elementId: product.feature.demo-dataset-loader
+  layerName: product
+  before:
+    id: 2073d453-2f7b-4764-b8a0-db24e782bb04
+    path: product.feature.demo-dataset-loader
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Demo Dataset Loader
+    description: Load the Software Architecture demo dataset from an empty Dashboard.
+    attributes: &a4
+      priority: low
+      status: delivered
+    metadata: &a5
+      created_at: 2026-11-19T16:21:41.307Z
+      updated_at: 2026-11-19T16:21:41.307Z
+      version: 1
+  after:
+    id: 2073d453-2f7b-4764-b8a0-db24e782bb04
+    path: product.feature.demo-dataset-loader
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Demo Dataset Loader
+    description: Load a demo dataset (Software Architecture, or the Documentation Robotics spec taxonomy) from an empty Dashboard, with the starter advocates seated on the panels of the taxonomies it loads.
+    attributes: *a4
+    metadata: *a5
+  timestamp: 2026-12-03T22:12:04.357Z
+  sequenceNumber: 136
+- type: update
+  elementId: application.applicationservice.bundle-import-service
+  layerName: application
+  before:
+    id: d2b3f921-1b9e-45f8-89ad-64aa6f72fd81
+    path: application.applicationservice.bundle-import-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Bundle Import Service
+    description: Plans a Context Studio bundle (v3, with its mappings; v0 to v2 still import) against the workspace and proposes it as one change proposal; a re-import proposes only what changed. A predicate entry's inverse and OWL characteristics are set only when the entry carries them. A class, attribute, relationship type or predicate is matched on its identifier, then on its previous_identifiers, so a rename plans an update (and a move) rather than a delete and a create. The bundle's revision is recorded on the proposal. A dry run validates the whole import, a new taxonomy included, and writes nothing.
+    attributes: &a6
+      serviceType: synchronous
+    source_reference: &a7
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/bundle_import.py
+          symbol: BundleImportService
+    metadata: &a8
+      created_at: 2026-11-19T14:52:22.373Z
+      updated_at: 2026-11-19T14:52:22.373Z
+      version: 1
+  after:
+    id: d2b3f921-1b9e-45f8-89ad-64aa6f72fd81
+    path: application.applicationservice.bundle-import-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Bundle Import Service
+    description: Plans a Context Studio bundle (v3, with its mappings; v0 to v2 still import) against the workspace and proposes it as one change proposal; a re-import proposes only what changed. A predicate entry's inverse and OWL characteristics are set only when the entry carries them. A class, attribute, relationship type or predicate is matched on its identifier, then on its previous_identifiers, so a rename plans an update (and a move) rather than a delete and a create. The bundle's revision is recorded on the proposal. A dry run validates the whole import, a new taxonomy included, and writes nothing. With apply it applies every non-breaking operation; with apply_breaking too, the breaking ones (a demo dataset loading a taxonomy it creates, where a required attribute created with its class can break nothing).
+    attributes: *a6
+    source_reference: *a7
+    metadata: *a8
+  timestamp: 2026-12-03T22:12:09.606Z
+  sequenceNumber: 137
+- type: update
+  elementId: application.applicationcomponent.canon-demo-dataset-loader
+  layerName: application
+  before:
+    id: 442e7228-0718-49d2-b38d-c1f8e95581e6
+    path: application.applicationcomponent.canon-demo-dataset-loader
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Canon Demo Dataset Loader
+    description: "Loads a demo dataset on request (DemoDatasetLoader port): a canon slice written through the ontology repository, or bundles imported through the bundle importer and applied whole (the dr-spec dataset: c4 then dr_spec). Creates the starter advocates the dataset names that the workspace lacks and seats the panels of the taxonomies the load created (the Senior Ontologist on every one). Existing taxonomies, advocates and panels are left alone; a load that would create nothing is refused as already loaded; with a transaction scope a load lands whole or not at all."
+    attributes: &a9
+      type: service-component
+    source_reference: &a10
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/demo/canon_loader.py
+          symbol: CanonDemoDatasetLoader
+    metadata: &a11
+      created_at: 2026-11-19T14:51:26.963Z
+      updated_at: 2026-11-19T14:51:26.963Z
+      version: 1
+  after:
+    id: 442e7228-0718-49d2-b38d-c1f8e95581e6
+    path: application.applicationcomponent.canon-demo-dataset-loader
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Canon Demo Dataset Loader
+    description: "Loads a demo dataset on request (DemoDatasetLoader port): a canon slice written through the ontology repository, or bundles imported through the bundle importer with every operation applied, breaking ones included (the dr-spec dataset: c4 then dr_spec). Creates the starter advocates the dataset names that the workspace lacks and seats the panels of the taxonomies the load created (the Senior Ontologist on every one). Existing taxonomies, advocates and panels are left alone; a load that would create nothing is refused as already loaded. The starter advocates are read and checked before anything is written. With a transaction scope a canon load and the advocates each land whole or not at all; a bundle import is not held in one transaction (it would hold SQLite's write lock for a minute), so a bundle that doesn't apply whole stays as its proposal for a person to review, and the load is refused as malformed."
+    attributes: *a9
+    source_reference: *a10
+    metadata: *a11
+  timestamp: 2026-12-03T22:24:53.466Z
+  sequenceNumber: 138
+- type: add
+  elementId: ux.dataconfig.use-advocates
+  layerName: ux
+  after:
+    id: aa602108-2604-4633-8e38-0e8fcfb17e56
+    path: ux.dataconfig.use-advocates
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useAdvocates
+    description: GET /api/advocates (include_retired when asked).
+    attributes:
+      source: api
+      target: api.operation.list-advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: useAdvocates
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 139
+- type: add
+  elementId: ux.dataconfig.use-panel
+  layerName: ux
+  after:
+    id: 1392a2d3-a169-437c-965d-2dbd4d34e106
+    path: ux.dataconfig.use-panel
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: usePanel
+    description: GET /api/taxonomies/{taxonomy_id}/advocates.
+    attributes:
+      source: api
+      target: api.operation.get-panel
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: usePanel
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 140
+- type: add
+  elementId: ux.dataconfig.use-seats-by-advocate
+  layerName: ux
+  after:
+    id: 11e82a1b-31dc-4b84-92f0-4f011fad8285
+    path: ux.dataconfig.use-seats-by-advocate
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useSeatsByAdvocate
+    description: GET /api/taxonomies/{taxonomy_id}/advocates for each taxonomy, combined into the taxonomies that seat each advocate.
+    attributes:
+      source: api
+      target: api.operation.get-panel
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: useSeatsByAdvocate
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 141
+- type: add
+  elementId: ux.dataconfig.use-create-advocate
+  layerName: ux
+  after:
+    id: e1cd90f7-f7f9-4c5e-bd3d-1f5ce5f3c9a6
+    path: ux.dataconfig.use-create-advocate
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useCreateAdvocate
+    description: POST /api/advocates.
+    attributes:
+      source: api
+      target: api.operation.create-advocate
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: useCreateAdvocate
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 142
+- type: add
+  elementId: ux.dataconfig.use-update-advocate
+  layerName: ux
+  after:
+    id: d0483061-0ffd-4957-8630-21f333f716cc
+    path: ux.dataconfig.use-update-advocate
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useUpdateAdvocate
+    description: PATCH /api/advocates/{advocate_id}.
+    attributes:
+      source: api
+      target: api.operation.update-advocate
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: useUpdateAdvocate
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 143
+- type: add
+  elementId: ux.dataconfig.use-retire-advocate
+  layerName: ux
+  after:
+    id: 747ca3cf-10bb-4fd6-b4c1-b96080652020
+    path: ux.dataconfig.use-retire-advocate
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useRetireAdvocate
+    description: DELETE /api/advocates/{advocate_id}.
+    attributes:
+      source: api
+      target: api.operation.retire-advocate
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: useRetireAdvocate
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 144
+- type: add
+  elementId: ux.dataconfig.use-set-panel
+  layerName: ux
+  after:
+    id: da1fa6d1-ccfc-4ed2-ab0d-c136014430fe
+    path: ux.dataconfig.use-set-panel
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useSetPanel
+    description: PUT /api/taxonomies/{taxonomy_id}/advocates.
+    attributes:
+      source: api
+      target: api.operation.set-panel
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: useSetPanel
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 145
+- type: add
+  elementId: ux.view.advocates-view
+  layerName: ux
+  after:
+    id: 8d14b9ef-80f2-4ca2-94de-85f70f12993a
+    path: ux.view.advocates-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Advocates View
+    description: "The Advocates page: the workspace's advocates (active, or with retired ones) with who they speak for, the panels that seat them and their version, searchable, with an inspector beside the table."
+    attributes:
+      type: page
+      title: Advocates
+      routable: true
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/advocates/AdvocatesPage.tsx
+          symbol: AdvocatesPage
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 146
+- type: add
+  elementId: ux.subview.advocate-inspector
+  layerName: ux
+  after:
+    id: 0b40e104-8b48-4a5a-8d82-f228ea223949
+    path: ux.subview.advocate-inspector
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Advocate Inspector
+    description: "The selected advocate beside the Advocates table: who it speaks for, its configuration, digest, the panels that seat it and its perspective as markdown, with edit and retire actions (none on a retired advocate)."
+    attributes:
+      title: Advocate
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/advocates/AdvocateInspector.tsx
+          symbol: AdvocateInspector
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 147
+- type: add
+  elementId: ux.view.advocate-form-modal
+  layerName: ux
+  after:
+    id: 4a2da941-e7fe-442c-88a5-191e9e861d11
+    path: ux.view.advocate-form-modal
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Advocate Form Modal
+    description: Define an advocate, or edit one's persona (name, who it speaks for, perspective, advocate_review configuration); an edit sends only what changed.
+    attributes:
+      type: modal
+      title: New advocate / Edit advocate
+      routable: false
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/advocates/AdvocateFormModal.tsx
+          symbol: AdvocateFormModal
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 148
+- type: add
+  elementId: ux.view.retire-advocate-dialog
+  layerName: ux
+  after:
+    id: 2166f74b-aa1c-4c0d-abe9-fa046278756d
+    path: ux.view.retire-advocate-dialog
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Retire Advocate Dialog
+    description: "Confirm retiring an advocate: it leaves every panel; its opinions are kept."
+    attributes:
+      type: dialog
+      title: Retire advocate?
+      routable: false
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/advocates/RetireAdvocateDialog.tsx
+          symbol: RetireAdvocateDialog
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 149
+- type: add
+  elementId: ux.subview.taxonomy-panel-editor
+  layerName: ux
+  after:
+    id: 02454183-4e08-45c8-ab65-6d5e3f05f798
+    path: ux.subview.taxonomy-panel-editor
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Taxonomy Panel Editor
+    description: "The Advocates panel on a taxonomy's page: the advocates on its panel, each linking to the Advocates page, and a picker of the workspace's active advocates that saves the panel whole."
+    attributes:
+      title: Advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/advocates/TaxonomyPanelEditor.tsx
+          symbol: TaxonomyPanelEditor
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 150
+- type: add
+  elementId: navigation.route.advocates-route
+  layerName: navigation
+  after:
+    id: fa58ebb3-ed8f-4a7d-af23-c0c06636b399
+    path: navigation.route.advocates-route
+    spec_node_id: navigation.route
+    type: route
+    layer_id: navigation
+    name: Advocates Route
+    description: Route for the Advocates page — /app/advocates, with the open advocate in ?selected.
+    attributes:
+      type: public
+      title: /app/advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/routes/app/advocates.tsx
+          symbol: Route
+    metadata:
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  timestamp: 2026-12-03T22:51:02.338Z
+  sequenceNumber: 151
+- type: relationship-add
+  elementId: navigation.route.advocates-route::maps-to::ux.view.advocates-view
+  layerName: navigation
+  after:
+    source: navigation.route.advocates-route
+    target: ux.view.advocates-view
+    predicate: maps-to
+    layer: navigation
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 152
+- type: relationship-add
+  elementId: navigation.route.app-root-route::navigates-to::navigation.route.advocates-route
+  layerName: navigation
+  after:
+    source: navigation.route.app-root-route
+    target: navigation.route.advocates-route
+    predicate: navigates-to
+    layer: navigation
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 153
+- type: relationship-add
+  elementId: ux.view.advocates-view::realizes::product.feature.advocates-page
+  layerName: ux
+  after:
+    source: ux.view.advocates-view
+    target: product.feature.advocates-page
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 154
+- type: relationship-add
+  elementId: ux.view.advocates-view::binds-to::ux.dataconfig.use-advocates
+  layerName: ux
+  after:
+    source: ux.view.advocates-view
+    target: ux.dataconfig.use-advocates
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 155
+- type: relationship-add
+  elementId: ux.view.advocates-view::binds-to::ux.dataconfig.use-retire-advocate
+  layerName: ux
+  after:
+    source: ux.view.advocates-view
+    target: ux.dataconfig.use-retire-advocate
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 156
+- type: relationship-add
+  elementId: ux.view.advocates-view::binds-to::ux.dataconfig.use-seats-by-advocate
+  layerName: ux
+  after:
+    source: ux.view.advocates-view
+    target: ux.dataconfig.use-seats-by-advocate
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 157
+- type: relationship-add
+  elementId: ux.view.advocates-view::binds-to::ux.dataconfig.use-taxonomies
+  layerName: ux
+  after:
+    source: ux.view.advocates-view
+    target: ux.dataconfig.use-taxonomies
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 158
+- type: relationship-add
+  elementId: ux.view.advocates-view::composes::ux.subview.advocate-inspector
+  layerName: ux
+  after:
+    source: ux.view.advocates-view
+    target: ux.subview.advocate-inspector
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 159
+- type: relationship-add
+  elementId: ux.view.advocate-form-modal::realizes::product.feature.advocates-page
+  layerName: ux
+  after:
+    source: ux.view.advocate-form-modal
+    target: product.feature.advocates-page
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 160
+- type: relationship-add
+  elementId: ux.view.advocate-form-modal::binds-to::ux.dataconfig.use-create-advocate
+  layerName: ux
+  after:
+    source: ux.view.advocate-form-modal
+    target: ux.dataconfig.use-create-advocate
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 161
+- type: relationship-add
+  elementId: ux.view.advocate-form-modal::binds-to::ux.dataconfig.use-update-advocate
+  layerName: ux
+  after:
+    source: ux.view.advocate-form-modal
+    target: ux.dataconfig.use-update-advocate
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 162
+- type: relationship-add
+  elementId: ux.view.advocate-form-modal::binds-to::ux.dataconfig.use-pipeline-configurations
+  layerName: ux
+  after:
+    source: ux.view.advocate-form-modal
+    target: ux.dataconfig.use-pipeline-configurations
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 163
+- type: relationship-add
+  elementId: ux.view.retire-advocate-dialog::realizes::product.feature.advocates-page
+  layerName: ux
+  after:
+    source: ux.view.retire-advocate-dialog
+    target: product.feature.advocates-page
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 164
+- type: relationship-add
+  elementId: ux.view.taxonomy-detail-view::composes::ux.subview.taxonomy-panel-editor
+  layerName: ux
+  after:
+    source: ux.view.taxonomy-detail-view
+    target: ux.subview.taxonomy-panel-editor
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 165
+- type: relationship-add
+  elementId: ux.subview.taxonomy-panel-editor::binds-to::ux.dataconfig.use-panel
+  layerName: ux
+  after:
+    source: ux.subview.taxonomy-panel-editor
+    target: ux.dataconfig.use-panel
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 166
+- type: relationship-add
+  elementId: ux.subview.taxonomy-panel-editor::binds-to::ux.dataconfig.use-set-panel
+  layerName: ux
+  after:
+    source: ux.subview.taxonomy-panel-editor
+    target: ux.dataconfig.use-set-panel
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 167
+- type: relationship-add
+  elementId: ux.subview.taxonomy-panel-editor::binds-to::ux.dataconfig.use-advocates
+  layerName: ux
+  after:
+    source: ux.subview.taxonomy-panel-editor
+    target: ux.dataconfig.use-advocates
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 168
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::ux.view.advocates-view
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: ux.view.advocates-view
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 169
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::ux.subview.taxonomy-panel-editor
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: ux.subview.taxonomy-panel-editor
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-03T22:51:12.095Z
+  sequenceNumber: 170
+- type: relationship-add
+  elementId: ux.view.advocates-view::satisfies::motivation.requirement.advocates-advise-and-people-decide
+  layerName: ux
+  after:
+    source: ux.view.advocates-view
+    target: motivation.requirement.advocates-advise-and-people-decide
+    predicate: satisfies
+    layer: ux
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-03T22:51:20.266Z
+  sequenceNumber: 171
+- type: add
+  elementId: application.applicationfunction.tool-loop
+  layerName: application
+  after:
+    id: b28bce2e-8aec-435e-9490-4d48726d45ab
+    path: application.applicationfunction.tool-loop
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Tool Loop
+    description: "domain/chat/tool_loop.py: one turn of a tool-calling model over a fixed set of tools (model -> tools -> model until it answers without tools or uses up its rounds), storing nothing itself: messages go to a Transcript as they complete. Every tool call is answered, even one cut off, over the limit or interrupted, so the history stays valid. The chat assistant runs it over its stored conversation (ConversationTranscript); advocate review over an in-memory transcript (InMemoryTranscript)."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/chat/tool_loop.py
+          symbol: ToolLoop
+    metadata:
+      created_at: 2026-12-03T23:43:10.157Z
+      updated_at: 2026-12-03T23:43:10.157Z
+      version: 1
+  timestamp: 2026-12-03T23:43:10.180Z
+  sequenceNumber: 175
+- type: relationship-add
+  elementId: application.applicationservice.chat-model::serves::application.applicationfunction.tool-loop
+  layerName: application
+  after:
+    source: application.applicationservice.chat-model
+    target: application.applicationfunction.tool-loop
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T23:43:10.180Z
+  sequenceNumber: 176
+- type: relationship-add
+  elementId: application.applicationfunction.tool-loop::realizes::application.applicationservice.chat-service
+  layerName: application
+  after:
+    source: application.applicationfunction.tool-loop
+    target: application.applicationservice.chat-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T23:43:10.180Z
+  sequenceNumber: 177
+- type: relationship-add
+  elementId: application.applicationprocess.advocate-review-pipeline::depends-on::application.applicationfunction.tool-loop
+  layerName: application
+  after:
+    source: application.applicationprocess.advocate-review-pipeline
+    target: application.applicationfunction.tool-loop
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T23:43:10.180Z
+  sequenceNumber: 178
+- type: relationship-add
+  elementId: application.applicationservice.chat-tool::serves::application.applicationfunction.tool-loop
+  layerName: application
+  after:
+    source: application.applicationservice.chat-tool
+    target: application.applicationfunction.tool-loop
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T23:43:10.180Z
+  sequenceNumber: 179
+- type: relationship-add
+  elementId: application.applicationservice.chat-model::serves::application.applicationprocess.advocate-review-pipeline
+  layerName: application
+  after:
+    source: application.applicationservice.chat-model
+    target: application.applicationprocess.advocate-review-pipeline
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-03T23:43:10.180Z
+  sequenceNumber: 180
+- type: update
+  elementId: application.applicationservice.chat-service
+  layerName: application
+  before:
+    id: 7c070da5-d29a-4321-879d-13ce45b857fb
+    path: application.applicationservice.chat-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Chat Service
+    description: "Runs chat conversations: streams model turns, executes tool calls against the workspace, persists messages."
+    attributes: &a12
+      serviceType: asynchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/chat/services.py
+          symbol: ChatService
+    metadata: &a13
+      created_at: 2026-11-19T14:52:22.372Z
+      updated_at: 2026-11-19T14:52:22.372Z
+      version: 1
+  after:
+    id: 7c070da5-d29a-4321-879d-13ce45b857fb
+    path: application.applicationservice.chat-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Chat Service
+    description: "Runs chat conversations: each user turn is one run of the tool loop over the stored conversation (ConversationTranscript stores each message as it completes), answering tool calls a killed turn left dangling first."
+    attributes: *a12
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/chat/services.py
+          symbol: ChatService
+    metadata: *a13
+  timestamp: 2026-12-03T23:43:11.081Z
+  sequenceNumber: 186

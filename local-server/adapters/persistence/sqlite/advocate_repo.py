@@ -20,7 +20,7 @@ from adapters.persistence.sqlite.models import (
 from adapters.persistence.sqlite.transaction import SessionFactory
 from domain.advocacy.entities import Advocate, AdvocateVersion
 from domain.advocacy.exceptions import AdvocateEditConflictError, DuplicateAdvocateError
-from domain.advocacy.opinions import AdvocateOpinion, Stance
+from domain.advocacy.opinions import AdvocateOpinion, Stance, ToolCall
 
 
 def _to_advocate(row: AdvocateRecord) -> Advocate:
@@ -63,6 +63,7 @@ def _to_opinion(row: AdvocateOpinionRecord) -> AdvocateOpinion:
         rationale=row.rationale,
         cited_ids=list(row.cited_ids or []),
         suggested_change=row.suggested_change,
+        tool_calls=[ToolCall.from_dict(c) for c in row.tool_calls or []],
         operation_state=row.operation_state,
         created_at=row.created_at,
     )
@@ -210,6 +211,7 @@ class SQLiteAdvocateOpinionRepository:
                     rationale=opinion.rationale,
                     cited_ids=list(opinion.cited_ids),
                     suggested_change=opinion.suggested_change,
+                    tool_calls=[c.to_dict() for c in opinion.tool_calls],
                     operation_state=opinion.operation_state,
                     created_at=opinion.created_at,
                 )

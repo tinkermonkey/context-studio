@@ -6584,7 +6584,7 @@
           "admin"
         ],
         "summary": "Load Demo Dataset",
-        "description": "Load a demo dataset into the ontology repository.\n\nMaterializes the dataset's gold-standard ontology slice (taxonomies, concept\nschemes, classes with parent_class_id chains, property definitions, and\nexternal references) directly into the database. No LLM, no network.\n\nArgs:\n    name: Stable identifier of the dataset (e.g. 'software-architecture').\n\nReturns:\n    DemoDatasetLoadResponse with counts of each persisted entity type.\n\nRaises:\n    HTTPException 404: if `name` is not registered.\n    HTTPException 409: if the dataset's root taxonomy already exists.\n    HTTPException 500: for internal errors.",
+        "description": "Load a demo dataset into the ontology repository.\n\nMaterializes the dataset (a curated canon slice, or bundles imported and\napplied as a change proposal) and creates the starter advocates it names,\nseated on the panels of the taxonomies it creates. Taxonomies and advocates\nthe workspace already has are left as they are. No LLM, no network.\n\nArgs:\n    name: Stable identifier of the dataset (e.g. 'software-architecture').\n\nReturns:\n    DemoDatasetLoadResponse with counts of each persisted entity type.\n\nRaises:\n    HTTPException 404: if `name` is not registered.\n    HTTPException 409: if the load would create nothing (already loaded).\n    HTTPException 422: if the dataset's files don't load whole.\n    HTTPException 500: for internal errors.",
         "operationId": "load_demo_dataset_api_v1_admin_demo_datasets__name__load_post",
         "parameters": [
           {
@@ -10741,6 +10741,461 @@
           }
         }
       }
+    },
+    "/api/advocates": {
+      "get": {
+        "tags": [
+          "advocates"
+        ],
+        "summary": "List Advocates",
+        "description": "The workspace's advocates, by name.",
+        "operationId": "list_advocates_api_advocates_get",
+        "parameters": [
+          {
+            "name": "include_retired",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Include retired advocates",
+              "default": false,
+              "title": "Include Retired"
+            },
+            "description": "Include retired advocates"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdvocateListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "advocates"
+        ],
+        "summary": "Create Advocate",
+        "description": "Define an advocate, at version 1. It sits on no panel until one seats it.",
+        "operationId": "create_advocate_api_advocates_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdvocateCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdvocateResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Another advocate has the name"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/advocates/{advocate_id}": {
+      "get": {
+        "tags": [
+          "advocates"
+        ],
+        "summary": "Get Advocate",
+        "description": "One advocate, retired or not.",
+        "operationId": "get_advocate_api_advocates__advocate_id__get",
+        "parameters": [
+          {
+            "name": "advocate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Advocate Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdvocateResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such advocate"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "advocates"
+        ],
+        "summary": "Update Advocate",
+        "description": "Edit an advocate's persona: only the fields sent change, and configuration_ref\nsent as null goes back to the type's default. A change bumps its version and\ndigest, so its earlier opinions read as stale; an edit that changes nothing\nstores nothing. A retired advocate can't be edited (409).",
+        "operationId": "update_advocate_api_advocates__advocate_id__patch",
+        "parameters": [
+          {
+            "name": "advocate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Advocate Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdvocateUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdvocateResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such advocate"
+          },
+          "409": {
+            "description": "Name taken, advocate retired, or edited meanwhile"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "advocates"
+        ],
+        "summary": "Retire Advocate",
+        "description": "Retire an advocate: it leaves every panel and can't be edited or seated again.\nIts opinions are kept. Retiring a retired advocate changes nothing.",
+        "operationId": "retire_advocate_api_advocates__advocate_id__delete",
+        "parameters": [
+          {
+            "name": "advocate_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Advocate Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdvocateResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such advocate"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/taxonomies/{taxonomy_id}/advocates": {
+      "get": {
+        "tags": [
+          "advocates"
+        ],
+        "summary": "Get Panel",
+        "description": "The advocates on a taxonomy's panel, by name.",
+        "operationId": "get_panel_api_taxonomies__taxonomy_id__advocates_get",
+        "parameters": [
+          {
+            "name": "taxonomy_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Taxonomy Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PanelResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such taxonomy"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "advocates"
+        ],
+        "summary": "Set Panel",
+        "description": "Replace a taxonomy's panel. An empty list clears it.",
+        "operationId": "set_panel_api_taxonomies__taxonomy_id__advocates_put",
+        "parameters": [
+          {
+            "name": "taxonomy_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Taxonomy Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PanelRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PanelResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such taxonomy"
+          },
+          "409": {
+            "description": "An advocate is retired"
+          },
+          "422": {
+            "description": "An advocate doesn't exist"
+          }
+        }
+      }
+    },
+    "/api/proposals/{proposal_id}/opinions/runs": {
+      "post": {
+        "tags": [
+          "advocates"
+        ],
+        "summary": "Ask Advocates",
+        "description": "Ask advocates for their opinions on a proposal: starts an advocate_review run\nin the background and returns it, pending (202). The taxonomy's panel is asked\nunless advocate_ids names others; the proposal's pending operations unless seqs\nnames others. Follow the run at GET /api/pipelines/runs/{id}; its opinions\nappear at GET /api/proposals/{proposal_id}/opinions as each advocate answers.",
+        "operationId": "ask_advocates_api_proposals__proposal_id__opinions_runs_post",
+        "parameters": [
+          {
+            "name": "proposal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Proposal Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/AskAdvocatesRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Request"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PipelineRunResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such proposal"
+          },
+          "422": {
+            "description": "Nobody to ask: the panel is empty, or an advocate is unknown"
+          },
+          "503": {
+            "description": "Background pipeline runs are not available"
+          }
+        }
+      }
+    },
+    "/api/proposals/{proposal_id}/opinions": {
+      "get": {
+        "tags": [
+          "advocates"
+        ],
+        "summary": "List Proposal Opinions",
+        "description": "The advocates' opinions on a proposal: those on the whole proposal, and those on\neach operation by seq, oldest first. Each says whether it is stale (its operation\nwas amended or withdrawn, the proposal changed, or its advocate was edited since)\nand why. Stale opinions are kept and shown, not dropped. With seq, only that\noperation's.",
+        "operationId": "list_proposal_opinions_api_proposals__proposal_id__opinions_get",
+        "parameters": [
+          {
+            "name": "proposal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Proposal Id"
+            }
+          },
+          {
+            "name": "seq",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only the opinions on this operation",
+              "title": "Seq"
+            },
+            "description": "Only the opinions on this operation"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProposalOpinionsResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such proposal, or no such operation"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -10886,6 +11341,207 @@
         ],
         "title": "AddedPassageRequest",
         "description": "Where in the proposal's source the reviewer found the element."
+      },
+      "AdvocateCreateRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name",
+            "description": "Unique in the workspace, retired included"
+          },
+          "constituent": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Constituent",
+            "description": "Who it speaks for"
+          },
+          "perspective": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Perspective",
+            "description": "Markdown: what it cares about, what it would object to, how it weighs a change"
+          },
+          "configuration_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Configuration Ref",
+            "description": "The advocate_review configuration that runs it; the type's default when absent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "constituent",
+          "perspective"
+        ],
+        "title": "AdvocateCreateRequest",
+        "description": "A new advocate, at version 1."
+      },
+      "AdvocateListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AdvocateResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "AdvocateListResponse",
+        "description": "Advocates by name."
+      },
+      "AdvocateResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "constituent": {
+            "type": "string",
+            "title": "Constituent"
+          },
+          "perspective": {
+            "type": "string",
+            "title": "Perspective"
+          },
+          "configuration_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Configuration Ref"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version",
+            "description": "1 when created, bumped by every edit to its persona"
+          },
+          "digest": {
+            "type": "string",
+            "title": "Digest",
+            "description": "A digest of its persona; opinions record it"
+          },
+          "retired": {
+            "type": "boolean",
+            "title": "Retired"
+          },
+          "retired_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retired At"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "constituent",
+          "perspective",
+          "version",
+          "digest",
+          "retired",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "AdvocateResponse",
+        "description": "An advocate, with the version and digest of its persona."
+      },
+      "AdvocateUpdateRequest": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "constituent": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Constituent"
+          },
+          "perspective": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Perspective"
+          },
+          "configuration_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Configuration Ref"
+          }
+        },
+        "type": "object",
+        "title": "AdvocateUpdateRequest",
+        "description": "An edit to an advocate's persona: only the fields sent change. Sending\nconfiguration_ref as null goes back to the type's default configuration.\nA change bumps the version; an edit that changes nothing stores nothing."
       },
       "AlternativeRequest": {
         "properties": {
@@ -11323,6 +11979,43 @@
         ],
         "title": "ApprovalPolicyResponse",
         "description": "A taxonomy's approval policy; empty (nothing auto-applies) until one is set.\n\nA rule naming a class matches an operation on an entity typed by that class\nor any subclass of it: an individual (its current classes plus any it is\ngiven; for a create, its class_ids), an attribute (its class), a class (the\nclass itself; for a create, its proposed parent, so a top-level class create\nmatches only rules without a class) or a relationship (the classes of its\nsource and of its target). Every class must be covered."
+      },
+      "AskAdvocatesRequest": {
+        "properties": {
+          "advocate_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Advocate Ids"
+          },
+          "seqs": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array",
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seqs"
+          }
+        },
+        "type": "object",
+        "title": "AskAdvocatesRequest",
+        "description": "Whom to ask about which operations. With no advocate_ids the taxonomy's\npanel is asked; with no seqs the proposal's pending operations."
       },
       "AttributeDefinitionCreateRequest": {
         "properties": {
@@ -14047,7 +14740,7 @@
         },
         "type": "object",
         "title": "ClassUpdateRequest",
-        "description": "Request to update a class. Identifier is immutable post-create."
+        "description": "Request to update a class. This route keeps the identifier; a proposal's\nclass update may change it (#1893)."
       },
       "CommunitiesResponse": {
         "properties": {
@@ -15155,6 +15848,11 @@
             "type": "integer",
             "title": "External References",
             "description": "Number of external references attached"
+          },
+          "advocates": {
+            "type": "integer",
+            "title": "Advocates",
+            "description": "Number of starter advocates created"
           }
         },
         "type": "object",
@@ -15167,7 +15865,8 @@
           "property_definitions",
           "individuals",
           "relationships",
-          "external_references"
+          "external_references",
+          "advocates"
         ],
         "title": "DemoDatasetLoadResponse",
         "description": "Counts of entities persisted by a demo dataset load."
@@ -19437,6 +20136,33 @@
         "title": "OperationKind",
         "description": "The kind of ontology entity an operation targets."
       },
+      "OperationOpinionsResponse": {
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "title": "Operation Id"
+          },
+          "seq": {
+            "type": "integer",
+            "title": "Seq"
+          },
+          "opinions": {
+            "items": {
+              "$ref": "#/components/schemas/OpinionResponse"
+            },
+            "type": "array",
+            "title": "Opinions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "operation_id",
+          "seq",
+          "opinions"
+        ],
+        "title": "OperationOpinionsResponse",
+        "description": "The opinions on one operation, oldest first."
+      },
       "OperationStatus": {
         "type": "string",
         "enum": [
@@ -19459,6 +20185,130 @@
         ],
         "title": "OperationType",
         "description": "What an operation does to its target."
+      },
+      "OpinionResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "advocate_id": {
+            "type": "string",
+            "title": "Advocate Id"
+          },
+          "advocate_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Advocate Name",
+            "description": "The advocate's current name; null if it no longer exists"
+          },
+          "advocate_version": {
+            "type": "integer",
+            "title": "Advocate Version",
+            "description": "The version of the persona that gave it"
+          },
+          "advocate_digest": {
+            "type": "string",
+            "title": "Advocate Digest"
+          },
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "operation_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operation Id"
+          },
+          "seq": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seq"
+          },
+          "stance": {
+            "$ref": "#/components/schemas/Stance"
+          },
+          "rationale": {
+            "type": "string",
+            "title": "Rationale"
+          },
+          "cited_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Cited Ids"
+          },
+          "suggested_change": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggested Change"
+          },
+          "tool_calls": {
+            "items": {
+              "$ref": "#/components/schemas/ToolCallResponse"
+            },
+            "type": "array",
+            "title": "Tool Calls",
+            "description": "The lookups the advocate made for the answer this opinion is part of, in order; empty when it was asked without tools"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale"
+          },
+          "stale_reasons": {
+            "items": {
+              "$ref": "#/components/schemas/StaleReason"
+            },
+            "type": "array",
+            "title": "Stale Reasons",
+            "description": "Why it no longer speaks to what is there"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "advocate_id",
+          "advocate_version",
+          "advocate_digest",
+          "run_id",
+          "stance",
+          "rationale",
+          "cited_ids",
+          "created_at",
+          "stale"
+        ],
+        "title": "OpinionResponse",
+        "description": "One advocate's opinion, marked stale when what it was given on has changed."
       },
       "PageContextSchema": {
         "properties": {
@@ -19730,6 +20580,46 @@
         ],
         "title": "PairState",
         "description": "Where a pair's decision stands."
+      },
+      "PanelRequest": {
+        "properties": {
+          "advocate_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Advocate Ids",
+            "description": "The whole panel; [] clears it"
+          }
+        },
+        "type": "object",
+        "required": [
+          "advocate_ids"
+        ],
+        "title": "PanelRequest",
+        "description": "A taxonomy's whole panel: an empty list clears it, an id given twice is seated once."
+      },
+      "PanelResponse": {
+        "properties": {
+          "taxonomy_id": {
+            "type": "string",
+            "title": "Taxonomy Id"
+          },
+          "advocates": {
+            "items": {
+              "$ref": "#/components/schemas/AdvocateResponse"
+            },
+            "type": "array",
+            "title": "Advocates"
+          }
+        },
+        "type": "object",
+        "required": [
+          "taxonomy_id",
+          "advocates"
+        ],
+        "title": "PanelResponse",
+        "description": "The advocates on a taxonomy's panel, by name."
       },
       "PathResultResponse": {
         "properties": {
@@ -21254,6 +22144,47 @@
         ],
         "title": "ProposalLinkResponse",
         "description": "A link between this proposal and another, seen from this one (#1624)."
+      },
+      "ProposalOpinionsResponse": {
+        "properties": {
+          "proposal_id": {
+            "type": "string",
+            "title": "Proposal Id"
+          },
+          "proposal": {
+            "items": {
+              "$ref": "#/components/schemas/OpinionResponse"
+            },
+            "type": "array",
+            "title": "Proposal",
+            "description": "Opinions on the whole proposal, oldest first"
+          },
+          "operations": {
+            "items": {
+              "$ref": "#/components/schemas/OperationOpinionsResponse"
+            },
+            "type": "array",
+            "title": "Operations",
+            "description": "The operations that have opinions, by seq"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "stale": {
+            "type": "integer",
+            "title": "Stale",
+            "description": "How many of them are stale"
+          }
+        },
+        "type": "object",
+        "required": [
+          "proposal_id",
+          "total",
+          "stale"
+        ],
+        "title": "ProposalOpinionsResponse",
+        "description": "A proposal's opinions: on the whole proposal, and by operation (by seq)."
       },
       "ProposalOriginResponse": {
         "properties": {
@@ -24878,6 +25809,28 @@
         "title": "StagePromptView",
         "description": "The prompts a configuration sends at one LLM stage."
       },
+      "StaleReason": {
+        "type": "string",
+        "enum": [
+          "operation_amended",
+          "operation_withdrawn",
+          "proposal_changed",
+          "advocate_edited"
+        ],
+        "title": "StaleReason",
+        "description": "Why an opinion no longer speaks to what is there."
+      },
+      "Stance": {
+        "type": "string",
+        "enum": [
+          "support",
+          "oppose",
+          "concern",
+          "no_view"
+        ],
+        "title": "Stance",
+        "description": "What an advocate thinks of the change."
+      },
       "StatsTrendsResponse": {
         "properties": {
           "taxonomies": {
@@ -25574,6 +26527,38 @@
           "text"
         ],
         "title": "TextDeltaEvent"
+      },
+      "ToolCallResponse": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "The tool it called (search_entities, get_entity, ...)"
+          },
+          "input": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Input",
+            "description": "Its arguments"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "description": "What the tool answered, in one line",
+            "default": ""
+          },
+          "is_error": {
+            "type": "boolean",
+            "title": "Is Error",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "ToolCallResponse",
+        "description": "One lookup an advocate made while forming its opinions."
       },
       "ToolEndEvent": {
         "properties": {

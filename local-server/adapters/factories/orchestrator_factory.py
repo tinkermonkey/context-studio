@@ -13,6 +13,10 @@ from adapters.interchange.dr_relationships import (
     dr_general_predicates_for,
     dr_predicate_catalog_for,
 )
+from domain.pipelines.advocate_review.orchestrator import (
+    AdvocateReviewOrchestrator,
+    AdvocateReviewState,
+)
 from domain.pipelines.claim_triage.orchestrator import (
     ClaimTriageOrchestrator,
     ClaimTriageState,
@@ -64,7 +68,7 @@ from domain.pipelines.schema_relationship_reflection.orchestrator import (
     RelationshipReflectionOrchestrator,
     RelationshipReflectionState,
 )
-from domain.pipelines.selection import PipelineSelection
+from domain.pipelines.selection import PipelineResolver, PipelineSelection
 from domain.pipelines.source_proposals import SourceProposer
 from domain.versioning.proposals import ORIGIN
 from utils.logger import get_logger
@@ -305,6 +309,58 @@ def _build_notes_to_claims(
     )
 
 
+def _build_advocate_review(
+    llm_provider: LLMProvider, services: dict[str, Any]
+) -> PipelineOrchestrator:
+    ontology_repo = services.get("ontology_repo")
+    proposal_service = services.get("proposal_service")
+    advocate_service = services.get("advocate_service")
+    opinion_service = services.get("opinion_service")
+    if not ontology_repo or not proposal_service or not advocate_service or not opinion_service:
+        raise ValueError(
+            "ontology_repo, proposal_service, advocate_service and opinion_service are"
+            " required for AdvocateReviewOrchestrator"
+        )
+    claim_service = services.get("claim_service")
+    return AdvocateReviewOrchestrator(
+        llm_provider=llm_provider,
+        ontology_repo=ontology_repo,
+        proposal_service=proposal_service,
+        advocate_service=advocate_service,
+        opinion_service=opinion_service,
+        advocate_parameters=services.get("advocate_parameters"),
+        # The ids an opinion may cite: the taxonomy's own, as a claim's
+        in_taxonomy=claim_service.in_taxonomy if claim_service else None,
+        # DR's predicate meanings for the dr_spec taxonomy's evidence packs
+        predicate_catalog=lambda taxonomy_id: dr_predicate_catalog_for(ontology_repo, taxonomy_id),
+        # Advocates look the taxonomy up through the chat model's tool calling (#1782)
+        chat_model=services.get("chat_model"),
+        lookup_tools=services.get("advocate_lookup_tools"),
+        config=services.get("refinement_config", {}),
+        run_id=services.get("run_id"),
+        status_writer=services.get("status_writer"),
+    )
+
+
+def _advocate_parameters(app_state: Any) -> Callable[[str], dict[str, Any]] | None:
+    """
+    An advocate's configuration_ref -> the model, temperature and output limit
+    that advocate_review configuration (its latest version) gives a run; None
+    without the app's registries.
+    """
+    implementations = getattr(app_state, "implementation_registry", None)
+    configurations = getattr(app_state, "config_registry", None)
+    if implementations is None or configurations is None:
+        return None
+    resolver = PipelineResolver(implementations, configurations)
+
+    def parameters(configuration_ref: str) -> dict[str, Any]:
+        selection = resolver.resolve(PipelineType.ADVOCATE_REVIEW, None, configuration_ref)
+        return dict(selection.parameters)
+
+    return parameters
+
+
 _ORCHESTRATOR_BUILDERS: dict[
     Type[PipelineOrchestrator],
     Callable[[LLMProvider, dict[str, Any]], PipelineOrchestrator],
@@ -324,6 +380,7 @@ _ORCHESTRATOR_BUILDERS: dict[
     RelationshipReflectionOrchestrator: _build_relationship_reflection,
     ClaimTriageOrchestrator: _build_claim_triage,
     NotesToClaimsOrchestrator: _build_notes_to_claims,
+    AdvocateReviewOrchestrator: _build_advocate_review,
 }
 
 _PIPELINE_TYPE_TO_STATE: dict[PipelineType, Type[PipelineState]] = {
@@ -336,6 +393,7 @@ _PIPELINE_TYPE_TO_STATE: dict[PipelineType, Type[PipelineState]] = {
     PipelineType.SCHEMA_RELATIONSHIP_REFLECTION: RelationshipReflectionState,
     PipelineType.CLAIM_TRIAGE: ClaimTriageState,
     PipelineType.NOTES_TO_CLAIMS: NotesToClaimsState,
+    PipelineType.ADVOCATE_REVIEW: AdvocateReviewState,
 }
 
 
@@ -381,6 +439,11 @@ def build_orchestrator_services(
         # Finds the implementation of a proposal made before proposals recorded it
         "pipeline_run_repo": getattr(app_state, "pipeline_run_repo", None),
         "claim_service": getattr(app_state, "claim_service", None),
+        "advocate_service": getattr(app_state, "advocate_service", None),
+        "opinion_service": getattr(app_state, "opinion_service", None),
+        "advocate_parameters": _advocate_parameters(app_state),
+        "chat_model": getattr(app_state, "chat_model", None),
+        "advocate_lookup_tools": getattr(app_state, "advocate_lookup_tools", None),
         "extraction_repo": getattr(app_state, "extraction_repo", None),
         "grounding_adapter": getattr(app_state, "grounding_adapter", None),
         "scorer": getattr(app_state, "grounding_scorer", None),
@@ -621,5 +684,16 @@ def build_run_specific_data(
         if schema_input_summary:
             schema_specific["input_summary"] = schema_input_summary
         return schema_specific
+    elif pipeline_type == PipelineType.ADVOCATE_REVIEW:
+        # What the run was asked about, so its runs can be found by proposal
+        advocate_summary: dict[str, Any] = {
+            key: str(input_data[key])
+            for key in ("proposal_id", "taxonomy_id")
+            if input_data.get(key)
+        }
+        for key in ("advocate_ids", "seqs"):
+            if isinstance(input_data.get(key), list):
+                advocate_summary[key] = list(input_data[key])
+        return {"input_summary": advocate_summary} if advocate_summary else {}
 
     return {}

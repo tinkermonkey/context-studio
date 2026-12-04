@@ -663,7 +663,7 @@ class PropertyDefinition(Base):
 
     Attributes:
         id: UUID as string, primary key (matches OntologyEntity.id)
-        identifier: Machine-readable identifier (unique, immutable)
+        identifier: Machine-readable identifier (unique; may change by update)
         title: Display name
         description: Longer description
         ontology_mapping: JSON mapping to external ontology standards
@@ -1704,6 +1704,33 @@ class NotesToClaimsRun(PipelineRun):
         return f"<NotesToClaimsRun(id={self.id}, status={self.status})>"
 
 
+class AdvocateReviewRun(PipelineRun):
+    """
+    Advocate review runs (advocates' opinions on a proposal, recorded as opinions).
+
+    Uses joined-table inheritance from PipelineRun with discriminator
+    run_type='advocate_review'.
+
+    Per-type fields: (none)
+    """
+
+    __tablename__ = "advocate_review_runs"
+
+    id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("pipeline_runs.id", ondelete="CASCADE"),
+        primary_key=True,
+        nullable=False,
+    )
+
+    __mapper_args__: Dict[str, Any] = {
+        "polymorphic_identity": "advocate_review",
+    }
+
+    def __repr__(self) -> str:
+        return f"<AdvocateReviewRun(id={self.id}, status={self.status})>"
+
+
 class ChangeProposalRun(BatchRun):
     """
     A change proposal: ontology changes proposed by an agent, pipeline, bundle
@@ -2607,6 +2634,13 @@ class AdvocateOpinionRecord(Base):
     rationale: Mapped[str] = mapped_column(Text, nullable=False)
     cited_ids: Mapped[Any] = mapped_column(JSON, nullable=False, default=list)
     suggested_change: Mapped[str | None] = mapped_column(Text, nullable=True)
+    tool_calls: Mapped[Any] = mapped_column(
+        JSON,
+        nullable=False,
+        default=list,
+        server_default="[]",
+        doc="The lookups the advocate made for its answer: [{name, input, summary, is_error}]",
+    )
     operation_state: Mapped[str] = mapped_column(
         String(64),
         nullable=False,

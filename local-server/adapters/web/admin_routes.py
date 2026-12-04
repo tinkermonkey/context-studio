@@ -519,9 +519,10 @@ async def load_demo_dataset(
     """
     Load a demo dataset into the ontology repository.
 
-    Materializes the dataset's gold-standard ontology slice (taxonomies, concept
-    schemes, classes with parent_class_id chains, property definitions, and
-    external references) directly into the database. No LLM, no network.
+    Materializes the dataset (a curated canon slice, or bundles imported and
+    applied as a change proposal) and creates the starter advocates it names,
+    seated on the panels of the taxonomies it creates. Taxonomies and advocates
+    the workspace already has are left as they are. No LLM, no network.
 
     Args:
         name: Stable identifier of the dataset (e.g. 'software-architecture').
@@ -531,7 +532,8 @@ async def load_demo_dataset(
 
     Raises:
         HTTPException 404: if `name` is not registered.
-        HTTPException 409: if the dataset's root taxonomy already exists.
+        HTTPException 409: if the load would create nothing (already loaded).
+        HTTPException 422: if the dataset's files don't load whole.
         HTTPException 500: for internal errors.
     """
     try:

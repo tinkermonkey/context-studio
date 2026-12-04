@@ -293,3 +293,19 @@ def test_only_a_reversal_creates_with_a_target_id():
         ProposedOperation(
             seq=1, op=OperationType.CREATE, kind=OperationKind.CLASS, target_id="c1", ref="kit"
         )
+
+
+@pytest.mark.parametrize("kind", ["class", "attribute_definition", "predicate"])
+def test_a_rename_is_set_back_to_its_old_identifier(kind):
+    """#1893: identifier is an updatable field of a class, attribute and predicate."""
+    plan = _plan(
+        [_event("x1", kind, ChangeOperation.UPDATE, {"identifier": "new"}, {"identifier": "old"})],
+        {
+            (k.value, "x1"): {"id": "x1", "identifier": "new"}
+            for k in (OperationKind.CLASS, OperationKind.ATTRIBUTE, OperationKind.PREDICATE)
+        },
+    )
+
+    [operation] = plan.operations
+    assert operation.op is OperationType.UPDATE
+    assert operation.fields == {"identifier": "old"}

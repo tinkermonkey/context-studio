@@ -73,6 +73,10 @@ from adapters.interchange.dr_predicates import DrPredicateRules
 from adapters.interchange.dr_relationships import DrRelationshipRules
 from adapters.llm.provider_router import LLMProviderRouter
 from adapters.nlp.spacy_processor import SpacyNLPProcessor
+from adapters.persistence.sqlite.advocate_repo import (
+    SQLiteAdvocateOpinionRepository,
+    SQLiteAdvocateRepository,
+)
 from adapters.persistence.sqlite.approval_policy_repo import SQLiteApprovalPolicyRepository
 from adapters.persistence.sqlite.change_repo import SQLiteChangeRepository
 from adapters.persistence.sqlite.claim_repo import SQLiteClaimRepository
@@ -94,6 +98,8 @@ from adapters.reference.proxy import ReferenceProxy
 from adapters.reference.schema_org import SchemaOrgSource
 from adapters.reference.wikidata import WikidataSource
 from config import Settings, get_settings
+from domain.advocacy.opinions import OpinionService
+from domain.advocacy.services import AdvocateService
 from domain.extraction.ports import NLPProcessor, ReferenceSource
 from domain.extraction.services import ExtractionService
 from domain.ontology.ports import EmbeddingService, OntologyRepository
@@ -197,9 +203,9 @@ def main() -> int:
         if PipelineTypeRegistry().get_type(ptype) is None:
             _logger.error(f"Pipeline type not registered: {ptype.value}")
             return 1
-        resolver = register_pipelines(
-            PipelineImplementationRegistry(), PipelineConfigurationRegistry()
-        )
+        implementation_registry = PipelineImplementationRegistry()
+        config_registry = PipelineConfigurationRegistry()
+        resolver = register_pipelines(implementation_registry, config_registry)
         try:
             selection = resolver.resolve(ptype, args.implementation, args.configuration)
         except PipelineSelectionError as exc:
@@ -257,6 +263,9 @@ def main() -> int:
             nlp_processor=SpacyNLPProcessor(),
             reference_proxy=reference_proxy,
         )
+        # An advocate that names a configuration is asked with it, as in the app
+        app_state.implementation_registry = implementation_registry
+        app_state.config_registry = config_registry
 
         # Instantiate the implementation and its state: the configuration's
         # model, temperature and output limit, unless the input names its own
@@ -397,8 +406,9 @@ def build_app_state(
         event_publisher=event_publisher,
         transaction_scope=transaction_scope,
     )
+    proposal_repo = SQLiteChangeProposalRepository(shared)
     proposal_service = ProposalService(
-        proposals=SQLiteChangeProposalRepository(shared),
+        proposals=proposal_repo,
         ontology_service=ontology_service,
         ontology_repo=ontology_repo,
         revert_service=revert_service,
@@ -409,8 +419,14 @@ def build_app_state(
         entity_sources=SQLiteEntitySourceRepository(shared),
     )
 
+    advocate_repo = SQLiteAdvocateRepository(shared)
+
     return SimpleNamespace(
         extraction_service=extraction_service,
+        advocate_service=AdvocateService(advocate_repo, ontology_repo, transaction_scope),
+        opinion_service=OpinionService(
+            SQLiteAdvocateOpinionRepository(shared), advocate_repo, proposal_repo
+        ),
         ontology_repo=ontology_repo,
         decision_models=build_decision_models(settings.decision_models, llm_provider),
         proposal_service=proposal_service,

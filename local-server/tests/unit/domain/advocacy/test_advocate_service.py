@@ -14,6 +14,7 @@ from domain.advocacy.exceptions import (
     AdvocateNotFoundError,
     AdvocateRetiredError,
     DuplicateAdvocateError,
+    EmptyPanelError,
 )
 from domain.advocacy.services import AdvocateService
 from domain.ontology.exceptions import EntityNotFoundError
@@ -243,3 +244,27 @@ def test_a_panel_needs_existing_advocates(service, repo):
     with pytest.raises(AdvocateNotFoundError):
         service.set_panel("t1", [a.id, "nobody"])
     assert repo.panels == {}
+
+
+# ---------------------------------------------------------- who is asked
+
+
+def test_a_review_asks_the_panel_unless_advocates_are_named(service):
+    a = _ontologist(service)
+    b = service.create("Architect", "system modellers", "Weighs structure.")
+    service.set_panel("t1", [a.id])
+    assert [x.id for x in service.advocates_to_ask("t1", None)] == [a.id]
+    assert [x.id for x in service.advocates_to_ask("t1", [b.id, a.id, b.id])] == [b.id, a.id]
+
+
+def test_a_review_with_nobody_to_ask_is_refused(service):
+    a = _ontologist(service)
+    with pytest.raises(EmptyPanelError):
+        service.advocates_to_ask("t1", None)
+    with pytest.raises(EntityNotFoundError):
+        service.advocates_to_ask("not-a-taxonomy", None)
+    with pytest.raises(AdvocateNotFoundError):
+        service.advocates_to_ask("t1", ["nobody"])
+    service.retire(a.id)
+    with pytest.raises(AdvocateRetiredError):
+        service.advocates_to_ask("t1", [a.id])

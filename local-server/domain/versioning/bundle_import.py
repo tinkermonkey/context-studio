@@ -8,6 +8,8 @@ revertible. The taxonomy's approval policy auto-applies what it allows; with
 (deletes among them) always wait for review.
 
 A bundle that matches the workspace plans nothing, and no proposal is made.
+The source revision a v3 bundle names (`revision`) is recorded on its proposal,
+dry runs included; without one the proposal takes the taxonomy's, as any does.
 A bundle whose taxonomy does not exist yet has it created first, directly (a
 proposal is about an existing taxonomy); reverting the proposal leaves that
 empty taxonomy in place. A dry run of such a bundle (#1844) does the same inside
@@ -121,6 +123,7 @@ class BundleImportService:
         dry_run: bool = False,
         file_name: str | None = None,
         dataset: str | None = None,
+        apply_breaking: bool = False,
     ) -> BundleImportResult:
         """
         Plan a bundle and propose the plan.
@@ -132,6 +135,11 @@ class BundleImportService:
             file_name: The file the bundle came from, named in the proposal's rationale
             dataset: The dataset (identifier or id) to import the data into; else
                 the one the bundle names, else the taxonomy's only one
+            apply_breaking: With apply, apply the breaking operations too. Only
+                for an import whose taxonomy nothing depends on yet, such as a
+                demo dataset loading a taxonomy it creates: a required attribute
+                created with its class is scored breaking, though no individual
+                can yet be missing it
 
         Returns:
             The plan and the proposal (None when there is nothing to propose)
@@ -181,7 +189,11 @@ class BundleImportService:
                 dataset_id=(proposal.dataset_id if proposal is not None else None) or dataset_id,
             )
             if proposal is not None and apply:
-                chosen = [o.id for o in proposal.pending if o.scope is not ChangeScope.BREAKING]
+                chosen = [
+                    o.id
+                    for o in proposal.pending
+                    if apply_breaking or o.scope is not ChangeScope.BREAKING
+                ]
                 if chosen:
                     proposal = self._proposals.apply(
                         proposal.id, chosen, decided_by=DECIDED_BY_BUNDLE
@@ -271,6 +283,7 @@ class BundleImportService:
             source_detail=bundle_source_detail(plan.source),
             dry_run=dry_run,
             dataset_id=dataset_id,
+            source_revision=plan.revision,
         )
 
 

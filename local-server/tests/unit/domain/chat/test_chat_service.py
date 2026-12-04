@@ -585,10 +585,10 @@ class TestFailures:
         service, _ = make_service(ScriptedModel([error]))
         conversation = await service.create_conversation()
 
-        with caplog.at_level(logging.ERROR, logger="domain.chat.services"):
+        with caplog.at_level(logging.ERROR, logger="domain.chat.tool_loop"):
             await run(service, conversation.id)
 
-        [record] = [r for r in caplog.records if r.name == "domain.chat.services"]
+        [record] = [r for r in caplog.records if r.name == "domain.chat.tool_loop"]
         assert record.levelno == logging.ERROR
         assert conversation.id in record.getMessage()
         assert "RuntimeError: connection reset" in record.getMessage()
@@ -598,13 +598,13 @@ class TestFailures:
         service, _ = make_service(ScriptedModel([TextDelta("x")]))
         conversation = await service.create_conversation()
 
-        with caplog.at_level(logging.ERROR, logger="domain.chat.services"):
+        with caplog.at_level(logging.ERROR, logger="domain.chat.tool_loop"):
             await run(service, conversation.id)
 
         assert any(
             "ended without finishing" in r.getMessage()
             for r in caplog.records
-            if r.name == "domain.chat.services"
+            if r.name == "domain.chat.tool_loop"
         )
 
 

@@ -38,6 +38,8 @@ from adapters.persistence.sqlite.connection import DatabaseManager
 from config import url_origin
 from domain.admin.demo_dataset_service import LoadDemoDataset
 from domain.admin.services import AdminService
+from domain.advocacy.opinions import OpinionService
+from domain.advocacy.services import AdvocateService
 from domain.chat.services import ChatService
 from domain.decision.ports import DecisionModels
 from domain.extraction.ports import ReferenceSource
@@ -473,4 +475,30 @@ async def get_mapping_service(request: Request) -> MappingService:
     service = getattr(request.app.state, "mapping_service", None)
     if service is None:
         raise RuntimeError("MappingService not initialized in app.state")
+    return service
+
+
+async def get_advocate_service(request: Request) -> AdvocateService:
+    """
+    Extract the AdvocateService from app state.
+
+    Raises:
+        RuntimeError: If service is not initialized in app.state
+    """
+    service = getattr(request.app.state, "advocate_service", None)
+    if service is None:
+        raise RuntimeError("AdvocateService not initialized in app.state")
+    return service
+
+
+async def get_opinion_service(request: Request) -> OpinionService:
+    """
+    Extract the OpinionService from app state.
+
+    Raises:
+        RuntimeError: If service is not initialized in app.state
+    """
+    service = getattr(request.app.state, "opinion_service", None)
+    if service is None:
+        raise RuntimeError("OpinionService not initialized in app.state")
     return service

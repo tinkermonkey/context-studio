@@ -25,6 +25,11 @@ import uvicorn
 from fastapi import FastAPI
 from sqlalchemy.exc import OperationalError
 
+from adapters.chat.advocate_tools import (
+    AskAdvocatesTool,
+    PanelSummary,
+    build_advocate_read_tools,
+)
 from adapters.chat.claim_tools import build_claim_tools
 from adapters.chat.context import ConfigChatSettings, OntologyWorkspaceContext
 from adapters.chat.interchange_tools import build_interchange_tools
@@ -38,6 +43,7 @@ from adapters.chat.proposal_tools import (
 )
 from adapters.chat.run_tools import build_run_tools
 from adapters.chat.source_tools import build_source_tools
+from adapters.chat.taxonomy_tools import build_taxonomy_lookup_tools
 from adapters.chat.tools import ToolBase, build_chat_tools
 from adapters.clustering.sklearn_clusterer import SklearnClusterer
 
@@ -59,6 +65,10 @@ from adapters.llm.provider_router import LLMProviderRouter
 from adapters.mcp.server import McpEndpoint, is_loopback_host, start_mcp_server
 from adapters.metrics.system_collector import SystemMetricsCollector
 from adapters.nlp.spacy_processor import SpacyNLPProcessor
+from adapters.persistence.sqlite.advocate_repo import (
+    SQLiteAdvocateOpinionRepository,
+    SQLiteAdvocateRepository,
+)
 from adapters.persistence.sqlite.approval_policy_repo import SQLiteApprovalPolicyRepository
 from adapters.persistence.sqlite.batch_repo import BatchRepository
 from adapters.persistence.sqlite.change_repo import SQLiteChangeRepository
@@ -110,6 +120,7 @@ from adapters.sync.s3_sync import S3SyncAdapter
 from adapters.telemetry import setup_telemetry
 from adapters.telemetry.log_bridge import OTLPLogHandler
 from adapters.web.admin_routes import router as admin_router
+from adapters.web.advocate_routes import router as advocates_router
 from adapters.web.bundle_routes import router as bundle_router
 from adapters.web.chat_routes import router as chat_router
 from adapters.web.claims_routes import router as claims_router
@@ -138,6 +149,8 @@ from config import EmbeddingProvider, SyncAdapterType, get_config_manager, get_s
 from domain.admin.demo_dataset_service import LoadDemoDataset
 from domain.admin.exceptions import ConfigurationError
 from domain.admin.services import AdminService
+from domain.advocacy.opinions import OpinionService
+from domain.advocacy.services import AdvocateService
 from domain.chat.services import ChatService
 from domain.extraction.events import ExtractionCompleted
 from domain.extraction.ports import ReferenceSource
@@ -632,6 +645,15 @@ async def lifespan(app: FastAPI):
         claim_service = ClaimService(
             SQLiteClaimRepository(shared_session_factory), cast(OntologyRepository, ontology_repo)
         )
+        advocate_repo = SQLiteAdvocateRepository(shared_session_factory)
+        advocate_service = AdvocateService(
+            advocate_repo,
+            cast(OntologyRepository, ontology_repo),
+            transaction_scope=SqliteTransactionScope(shared_session_factory),
+        )
+        opinion_service = OpinionService(
+            SQLiteAdvocateOpinionRepository(shared_session_factory), advocate_repo, proposal_repo
+        )
         # Sources' original files are kept beside the workspace databases
         sources_dir = Path(settings.database.local_db_path).resolve().parent / "sources"
         source_service = SourceService(
@@ -685,15 +707,6 @@ async def lifespan(app: FastAPI):
         # Example paragraphs for the extraction review page (read-only, ships with the app)
         app.state.extraction_examples = load_extraction_examples()
         logger.info(f"Loaded {len(app.state.extraction_examples)} extraction examples")
-
-        # Demo dataset loader (canon-backed, offline)
-        canon_root = Path(__file__).resolve().parent / "datafiles" / "canon"
-        demo_loader = CanonDemoDatasetLoader(
-            canon_root=canon_root,
-            ontology_repo=ontology_repo,
-        )
-        load_demo_dataset = LoadDemoDataset(loader=demo_loader)
-        logger.info("CanonDemoDatasetLoader and LoadDemoDataset use case created")
 
         # --- Wire event subscriptions ---
 
@@ -839,13 +852,29 @@ async def lifespan(app: FastAPI):
         app.state.proposal_comparison_service = ProposalComparisonService(
             proposal_service, cast(OntologyRepository, ontology_repo)
         )
-        app.state.bundle_import_service = BundleImportService(
+        bundle_import_service = BundleImportService(
             proposal_service,
             ontology_service,
             cast(OntologyRepository, ontology_repo),
             mapping_repo,
             transaction_scope=SqliteTransactionScope(shared_session_factory),
         )
+        app.state.bundle_import_service = bundle_import_service
+        # Demo datasets (offline), loaded only when a person asks: canon slices,
+        # bundles, and the starter advocates they seat on their taxonomies' panels
+        datafiles = Path(__file__).resolve().parent / "datafiles"
+        load_demo_dataset = LoadDemoDataset(
+            loader=CanonDemoDatasetLoader(
+                canon_root=datafiles / "canon",
+                ontology_repo=ontology_repo,
+                bundle_root=datafiles,
+                bundle_importer=bundle_import_service,
+                advocates=advocate_service,
+                advocates_file=datafiles / "starter_advocates.json",
+                transaction_scope=SqliteTransactionScope(shared_session_factory),
+            )
+        )
+        logger.info("CanonDemoDatasetLoader and LoadDemoDataset use case created")
         app.state.drift_import_service = DriftImportService(
             proposal_service,
             ontology_service,
@@ -853,6 +882,8 @@ async def lifespan(app: FastAPI):
         )
         app.state.approval_policy_service = approval_policy_service
         app.state.claim_service = claim_service
+        app.state.advocate_service = advocate_service
+        app.state.opinion_service = opinion_service
         app.state.claim_triage_categories = ClaimTriageCategories(
             claim_service, pipeline_run_repo, pipeline_resolver
         )
@@ -933,9 +964,14 @@ async def lifespan(app: FastAPI):
 
         def run_tools_for(requested_via: RequestedVia) -> Sequence[ToolBase]:
             """The run tools for one caller; its runs record where they came from."""
-            return build_run_tools(
-                app.state.run_executor, pipeline_run_repo, ontology_service, requested_via
-            )
+            return [
+                *build_run_tools(
+                    app.state.run_executor, pipeline_run_repo, ontology_service, requested_via
+                ),
+                AskAdvocatesTool(
+                    app.state.run_executor, proposal_service, advocate_service, requested_via
+                ),
+            ]
 
         # Read-only tools over the ontology and graph services, and the proposal
         # tools (propose changes; a person reviews them), shared by the chat
@@ -947,12 +983,27 @@ async def lifespan(app: FastAPI):
             schema_index=schema_vector_index,
             individual_index=individual_vector_index,
             sources_of=proposal_service.sources_of,
-        ) + build_mapping_tools(mapping_service)
+        ) + [
+            *build_mapping_tools(mapping_service),
+            *build_advocate_read_tools(advocate_service, opinion_service, proposal_service),
+        ]
+        # What advocates look the proposal's taxonomy up with, through the chat
+        # model's tool calling (advocate_review runs, #1782)
+        app.state.chat_model = llm_router
+        app.state.advocate_lookup_tools = build_taxonomy_lookup_tools(
+            ontology_service,
+            graph_service,
+            embedding=embedding_service,
+            schema_index=schema_vector_index,
+            individual_index=individual_vector_index,
+        )
+        # get_proposal's one line per operation on what the advocates think
+        panel_summary = PanelSummary(opinion_service)
         app.state.chat_service = ChatService(
             model=llm_router,
             tools=[
                 *read_tools,
-                *build_proposal_tools(proposal_service, ProposalSource.CHAT),
+                *build_proposal_tools(proposal_service, ProposalSource.CHAT, panel_summary),
                 *run_tools_for(RequestedVia.CHAT),
             ],
             repository=SqliteConversationRepository(operations_session_factory),
@@ -980,7 +1031,7 @@ async def lifespan(app: FastAPI):
                     ),
                     sssom=SssomExporter(ontology_repo, mapping_repo),
                     write_tools=[
-                        *build_proposal_tools(proposal_service, ProposalSource.MCP),
+                        *build_proposal_tools(proposal_service, ProposalSource.MCP, panel_summary),
                         MarkProposalLandedTool(proposal_service, ProposalSource.MCP),
                         AmendProposalTool(proposal_service, ProposalSource.MCP),
                         WithdrawProposalTool(proposal_service, ProposalSource.MCP),
@@ -1075,6 +1126,7 @@ app.include_router(bundle_router)
 app.include_router(drift_router)
 app.include_router(decision_router)
 app.include_router(mappings_router)
+app.include_router(advocates_router)
 # A route rather than a mount, so POST /mcp is served without a redirect to /mcp/
 # mcp_endpoint is an ASGI app, which Route serves as one; the stubs only list request handlers
 app.add_route("/mcp", mcp_endpoint, include_in_schema=False)  # type: ignore[arg-type]

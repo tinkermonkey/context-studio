@@ -207,7 +207,8 @@ class DemoDatasetLoader(Protocol):
 
     def load(self, name: str, run_id: str) -> LoadResult:
         """
-        Materialize a demo dataset into the ontology repository.
+        Materialize a demo dataset into the ontology repository, with the
+        starter advocates it seats on the panels of the taxonomies it creates.
 
         Args:
             name: Stable identifier of the dataset (matching DemoDatasetDescriptor.name).
@@ -218,6 +219,7 @@ class DemoDatasetLoader(Protocol):
 
         Raises:
             DemoDatasetNotFoundError: if `name` does not match a registered dataset.
-            DemoDatasetAlreadyLoadedError: if the dataset's root taxonomy already exists.
+            DemoDatasetAlreadyLoadedError: if the load would create nothing (its
+                taxonomies and starter advocates all exist).
         """
         ...

@@ -256,13 +256,17 @@ The system decomposes into the bounded contexts below. Each context owns its dom
 
 An opinion records the state of what it was given on: its operation's `amended_at`, or for an opinion on the whole proposal a digest of every operation it still proposes. Staleness is worked out on read, never stored (#1778): an opinion is stale once its operation is amended or withdrawn, the proposal's operations change, or its advocate is edited. Stale opinions are kept. Recording an opinion writes no decision and changes no operation.
 
+Opinions come from the `advocate_review` pipeline (#1779, `domain/pipelines/advocate_review/`). It builds one briefing per run without an LLM: the taxonomy summary, the proposal, and per operation its change, an evidence pack and the schema neighbourhood. It then asks each advocate on the panel (or those named), with the persona as the system prompt and the model from the advocate's `configuration_ref` or the run's configuration. Before answering, an advocate may look the taxonomy up (#1782): read-only search, get entity, relationships and neighbours, limited to the proposal's taxonomy (`adapters/chat/taxonomy_tools.py`) and read before the proposal is applied, run through the chat model's tool loop (`domain/chat/tool_loop.py`, shared with the chat assistant) for at most `lookup_rounds` rounds (default 4). Each lookup is recorded on the opinions it led to (`tool_calls`). With `lookup_rounds: 0`, or no chat provider for the model, the advocate is asked in one JSON call with no tools. A malformed answer is dropped with a warning. A failed call records nothing and is named in the run's output. Opinions carry the run id and the advocate's version. `advise()` is a plain function other pipelines can call.
+
+Over REST (#1780, `adapters/web/advocate_routes.py`): `/api/advocates` (DELETE retires), `/api/taxonomies/{id}/advocates` (the panel), `POST /api/proposals/{id}/opinions/runs` (starts an `advocate_review` run in the background, refused up front when there is nobody to ask) and `GET /api/proposals/{id}/opinions` (by operation, stale ones marked with why).
+
 **Domain Entities:**
 - `Advocate` — name (unique), constituent, perspective (markdown), optional `configuration_ref`, version, digest (computed), `retired_at`
 - `AdvocateVersion` — one kept version of an advocate's persona, with its digest
-- `AdvocateOpinion` — proposal, operation id and seq (both null for the whole proposal), advocate id, version and digest, run id, stance (support, oppose, concern, no view), rationale, cited ids, an optional suggested change, `operation_state`
+- `AdvocateOpinion` — proposal, operation id and seq (both null for the whole proposal), advocate id, version and digest, run id, stance (support, oppose, concern, no view), rationale, cited ids, an optional suggested change, the taxonomy lookups made for it (`tool_calls`), `operation_state`
 
 **Driving Ports:**
-- `AdvocateService` — create, edit and retire advocates (retiring takes one off every panel), and set and read a taxonomy's panel
+- `AdvocateService` — create, edit and retire advocates (retiring takes one off every panel), set and read a taxonomy's panel, and say which advocates a review asks (those named, or the panel; refused when there is nobody to ask)
 - `OpinionService` — record an advocate's opinion on an operation or a whole proposal, and read a proposal's or an operation's opinions, each with why it is stale
 
 **Driven Ports:**

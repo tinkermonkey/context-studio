@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 83    |
+| Elements                  | 85    |
 | Intra-Layer Relationships | 61    |
-| Inter-Layer Relationships | 166   |
+| Inter-Layer Relationships | 172   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 166   |
+| Outbound Relationships    | 172   |
 
 **Cross-Layer References**:
 
@@ -45,6 +45,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.a-second-open-reversal-is-refused`                                         | `testcasesketch`      | 1             |
 | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions`               | `testcasesketch`      | 1             |
 | `testing.testcasesketch.an-edited-end-names-an-element-by-its-ref`                                 | `testcasesketch`      | 0             |
+| `testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break`                          | `testcasesketch`      | 0             |
 | `testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding`                     | `testcasesketch`      | 1             |
 | `testing.testcasesketch.blocked-change-offers-rule-fixes-in-review`                                | `testcasesketch`      | 0             |
 | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `testcasesketch`      | 1             |
@@ -55,6 +56,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `testcasesketch`      | 1             |
 | `testing.testcasesketch.fix-a-failed-apply-from-the-results`                                       | `testcasesketch`      | 0             |
 | `testing.testcasesketch.fix-a-rule-before-proposing-a-delete`                                      | `testcasesketch`      | 0             |
+| `testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value`                               | `testcasesketch`      | 0             |
 | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                                   | `testcasesketch`      | 1             |
 | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                                       | `testcasesketch`      | 1             |
 | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `testcasesketch`      | 1             |
@@ -162,6 +164,9 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions`               | `application.applicationfunction.proposal-document-export`                   | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions`               | `application.applicationfunction.proposal-document-import`                   | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.an-edited-end-names-an-element-by-its-ref`                                 | `api.operation.apply-proposal`                                               | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break`                          | `product.feature.warn-before-removing-an-attribute-or-allowed-value`         | `product`     | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break`                          | `ux.subview.attribute-removals`                                              | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break`                          | `ux.view.propose-delete-drawer`                                              | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.business.businessservice`              | `testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding`                     | `business.businessservice.pipeline-benchmarking-service`                     | `business`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.blocked-change-offers-rule-fixes-in-review`                                | `product.feature.fix-blocked-rules-from-review`                              | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.blocked-change-offers-rule-fixes-in-review`                                | `ux.subview.blocked-change-fixes`                                            | `ux`          | `tests`      | many-to-many | medium   |
@@ -179,6 +184,8 @@ flowchart TB
 | `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `ux.view.wide-diff-overlay`                                                  | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.fix-a-failed-apply-from-the-results`                                       | `product.feature.apply-failures-point-to-the-fix`                            | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.fix-a-rule-before-proposing-a-delete`                                      | `product.feature.warn-before-proposing-a-delete`                             | `product`     | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value`                               | `product.feature.warn-before-removing-an-attribute-or-allowed-value`         | `product`     | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value`                               | `ux.subview.attribute-removals`                                              | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                                   | `product.feature.mapping-rules-at-risk`                                      | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                                   | `ux.subview.mapping-rules`                                                   | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                                   | `ux.view.mapping-detail-view`                                                | `ux`          | `tests`      | many-to-many | medium   |
@@ -264,6 +271,7 @@ flowchart TB
 | `testing.testcoveragetarget.covers.navigation.route`                 | `testing.testcoveragetarget.mapping-pages`                                                         | `navigation.route.mapping-detail-route`                                      | `navigation`  | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.mapping-pages`                                                         | `product.feature.mapping-pages`                                              | `product`     | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.mapping-pages`                                                         | `product.feature.mapping-rules-at-risk`                                      | `product`     | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.attribute-removals`                                              | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.mapping-rule-line`                                               | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.mapping-rules`                                                   | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.subview.mapping-used-by`                                                 | `ux`          | `covers`     | many-to-many | medium   |
@@ -607,6 +615,28 @@ A relationship create accepted with an end changed to another element of the pro
 | ----------- | ------------------------------ | --------- | --------- |
 | inter-layer | `api.operation.apply-proposal` | `tests`   | outbound  |
 
+### Attribute removal lists the rules it would break {#attribute-removal-lists-the-rules-it-would-break}
+
+**ID**: `testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break`
+
+**Type**: `testcasesketch`
+
+Vitest: removing an attribute or an allowed value a mapping rule names opens the Propose delete drawer with the dry run of an attribute delete or update at seq 1 and its rule fixes; a chosen fix goes into the proposal; an attribute no rule names is removed directly after a confirm.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                                      | Predicate | Direction |
+| ----------- | -------------------------------------------------------------------- | --------- | --------- |
+| inter-layer | `product.feature.warn-before-removing-an-attribute-or-allowed-value` | `tests`   | outbound  |
+| inter-layer | `ux.subview.attribute-removals`                                      | `tests`   | outbound  |
+| inter-layer | `ux.view.propose-delete-drawer`                                      | `tests`   | outbound  |
+
 ### Benchmark replay runs offline with the fake embedding {#benchmark-replay-runs-offline-with-the-fake-embedding}
 
 **ID**: `testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding`
@@ -824,6 +854,27 @@ E2E: deleting a class a mapping rule names, from its drawer, opens the Propose d
 | Type        | Related Element                                  | Predicate | Direction |
 | ----------- | ------------------------------------------------ | --------- | --------- |
 | inter-layer | `product.feature.warn-before-proposing-a-delete` | `tests`   | outbound  |
+
+### Fix a rule before removing an allowed value {#fix-a-rule-before-removing-an-allowed-value}
+
+**ID**: `testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value`
+
+**Type**: `testcasesketch`
+
+E2E: removing an allowed value a mapping rule's guard tests, from the class drawer, opens the Propose delete drawer; picking a fix and proposing creates one proposal with the value removal and the fix.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element                                                      | Predicate | Direction |
+| ----------- | -------------------------------------------------------------------- | --------- | --------- |
+| inter-layer | `product.feature.warn-before-removing-an-attribute-or-allowed-value` | `tests`   | outbound  |
+| inter-layer | `ux.subview.attribute-removals`                                      | `tests`   | outbound  |
 
 ### Flag a rule at risk on the mapping page {#flag-a-rule-at-risk-on-the-mapping-page}
 
@@ -1765,6 +1816,7 @@ The mapping page's rules by kind and flagged rules, the taxonomy page's mappings
 | inter-layer | `navigation.route.mapping-detail-route`                                  | `covers`   | outbound  |
 | inter-layer | `product.feature.mapping-pages`                                          | `covers`   | outbound  |
 | inter-layer | `product.feature.mapping-rules-at-risk`                                  | `covers`   | outbound  |
+| inter-layer | `ux.subview.attribute-removals`                                          | `covers`   | outbound  |
 | inter-layer | `ux.subview.mapping-rule-line`                                           | `covers`   | outbound  |
 | inter-layer | `ux.subview.mapping-rules`                                               | `covers`   | outbound  |
 | inter-layer | `ux.subview.mapping-used-by`                                             | `covers`   | outbound  |
@@ -2264,4 +2316,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-03T20:52:38.490Z | Model Version: 0.1.0
+Generated: 2026-12-03T22:00:31.310Z | Model Version: 0.1.0
