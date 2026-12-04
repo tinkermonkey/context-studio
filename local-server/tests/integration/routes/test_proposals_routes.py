@@ -139,6 +139,7 @@ class TestOrigin:
             "configuration_ref": "extraction-find-then-type",
             "configuration_version": 2,
             "digest": "0123456789ab",
+            "model": "claude-haiku-5-5",
         }
         run = client.app.state.proposal_service.recording({"origin": origin})
         made = run.propose(

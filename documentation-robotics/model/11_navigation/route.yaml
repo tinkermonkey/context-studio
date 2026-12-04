@@ -367,25 +367,6 @@ navigation.route.pipelines-route:
     created_at: 2026-11-19T14:59:11.248Z
     updated_at: 2026-11-19T14:59:11.248Z
     version: 1
-navigation.route.extraction-review-route:
-  id: 91936042-687d-4a1d-ba5e-e0044736b3ab
-  path: navigation.route.extraction-review-route
-  spec_node_id: navigation.route
-  type: route
-  layer_id: navigation
-  name: Extraction Review Route
-  attributes:
-    type: public
-    title: /app/pipelines/review
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/routes/app/pipelines/review.tsx
-        symbol: Route
-  metadata:
-    created_at: 2026-11-19T14:59:11.248Z
-    updated_at: 2026-11-19T14:59:11.248Z
-    version: 1
 navigation.route.pipeline-runs-route:
   id: 1a026dcf-d598-4b07-ab3c-5c7bda378ccd
   path: navigation.route.pipeline-runs-route

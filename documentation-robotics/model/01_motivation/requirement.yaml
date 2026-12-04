@@ -628,7 +628,7 @@ motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits:
   type: requirement
   layer_id: motivation
   name: A long text field is proposed as anchored edits
-  description: "#1630: a client changes part of a description or a taxonomy vision by edits anchored on the existing text (insert after an anchor, replace an anchor, delete an anchor), applied in order, instead of resending the whole value. The proposal is refused if an anchor is missing or appears more than once. Adding one bullet to a 7,000-character vision takes one short edit."
+  description: "#1630: a client changes part of a description, a taxonomy vision or a class's standard_reference (#1944) by edits anchored on the existing text (insert after an anchor, replace an anchor, delete an anchor), applied in order, instead of resending the whole value. The proposal is refused if an anchor is missing or appears more than once. Adding one bullet to a 7,000-character vision takes one short edit. The propose_changes tool description names the fields that take anchored edits."
   attributes:
     requirementType: functional
     priority: high
@@ -837,4 +837,79 @@ motivation.requirement.an-advocate-can-state-its-bar-for-oppose:
   metadata:
     created_at: 2026-12-04T14:39:44.509Z
     updated_at: 2026-12-04T14:39:44.509Z
+    version: 1
+motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal:
+  id: 40b1f36e-f908-403a-80f8-0f0788663e94
+  path: motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: New classes can distinguish from each other in one proposal
+  description: '#1944: a class''s distinguish_from may name, by "$ref", a class an earlier create in the same proposal makes, as parent_class_id can; the ref resolves to the class''s id when it applies, and the operation fails unresolved_ref if that create did not apply. Two sibling classes point at each other in one proposal: the second create names the first, and an update of the first (after the second) names the second.'
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-04T17:06:05.284Z
+    updated_at: 2026-12-04T17:06:05.284Z
+    version: 1
+motivation.requirement.a-required-attribute-on-a-new-class-is-additive:
+  id: 7f9f3da5-dfc7-4232-93c9-c4146861d2e6
+  path: motivation.requirement.a-required-attribute-on-a-new-class-is-additive
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A required attribute on a new class is additive
+  description: '#1944: an attribute create with is_required true is breaking because every existing element of its owner lacks the value; when its owner (class_id or property_id) is a "$ref" to a create in the same proposal, nothing of that owner exists yet, so the create is scored additive. A claimed scope can still make it stricter.'
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-04T17:06:05.284Z
+    updated_at: 2026-12-04T17:06:05.284Z
+    version: 1
+motivation.requirement.a-proposal-operation-never-drops-a-key-silently:
+  id: a8a53e88-8218-4c80-9b43-d6ff144e0c27
+  path: motivation.requirement.a-proposal-operation-never-drops-a-key-silently
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A proposal operation never drops a key silently
+  description: "#1962: propose_changes and amend_proposal refuse an operation with a key they don't take (such as a mapping rule's position sent beside fields instead of in it), naming the keys and saying entity fields go in fields. A mapping_rule create with fields.position lands at that position among its kind's rules (element rules are first match wins), so a guarded rule can be placed ahead of an unguarded one in one proposal."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-04T17:13:06.621Z
+    updated_at: 2026-12-04T17:13:06.621Z
+    version: 1
+motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class:
+  id: d2fe8f25-5c6e-4973-9fb9-2f745a6cdf2e
+  path: motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: An agent reads a class's attribute ids without the whole class
+  description: "#1945: get_entity with attributes_only on a class returns only its id, title, attribute definitions (with their ids) and attribute count, so an agent updating or deleting an attribute doesn't pay for the whole class; any other kind is refused."
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-04T17:21:20.506Z
+    updated_at: 2026-12-04T17:21:20.506Z
+    version: 1
+motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum:
+  id: 32391c42-fa21-44a3-a83a-55c53e72ea9e
+  path: motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: List tools honour limit up to their documented maximum
+  description: "#1945: an MCP list tool asked for up to its maximum (50) items of normal size returns them all; the size cap that cuts a list stays only as a safety net for unusually large items, and says so when it cuts."
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-04T17:21:20.506Z
+    updated_at: 2026-12-04T17:21:20.506Z
     version: 1

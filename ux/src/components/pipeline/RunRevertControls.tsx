@@ -67,13 +67,11 @@ export function RunRevertControls({
     (applyResult.relationships_created || 0) +
     (applyResult.relationships_removed || 0) +
     (applyResult.relationships_modified || 0) +
-    (applyResult.individuals_created || 0) +
     (applyResult.external_references_created || 0);
 
   // Get sample IDs for display
   const sampleIds = [
     ...(applyResult.created_class_ids?.slice(0, 2) || []),
-    ...(applyResult.created_individual_ids?.slice(0, 2) || []),
     ...(applyResult.created_relationship_ids?.slice(0, 2) || []),
     ...(applyResult.created_property_definition_ids?.slice(0, 2) || []),
   ].slice(0, 3);
@@ -132,13 +130,6 @@ export function RunRevertControls({
                     (applyResult.relationships_modified || 0)}
                 </span>
                 <span>Relationships affected</span>
-              </div>
-            )}
-
-            {applyResult.individuals_created > 0 && (
-              <div className="revert-item-count">
-                <span className="count">{applyResult.individuals_created}</span>
-                <span>Individuals created</span>
               </div>
             )}
 

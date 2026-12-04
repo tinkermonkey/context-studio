@@ -2046,9 +2046,9 @@ selectors:
   - selector: run-running-placeholder
     component: components/pipeline/RunDetailDrawer.tsx
     description: Status message shown when run is RUNNING
-  - selector: run-open-extraction-review
+  - selector: run-open-proposal
     component: components/pipeline/RunDetailDrawer.tsx
-    description: Button opening a schema/individual extraction run on the Extraction review page
+    description: Button opening the proposal an extraction run made, on the proposal review page
 
   - selector: connection-refinement-empty
     component: src/components/pipeline/review/ConnectionRefinementReview.tsx
@@ -2691,168 +2691,15 @@ selectors:
   - selector: count-field-input
     component: src/components/ui/EditableField.tsx
     description: NumberInput in edit mode of the count EditableField in unit tests
+  # ── SourceText unit-test fixtures ──
+  - selector: source-root
+    component: src/components/proposals/review/SourceText.tsx
+    description: SourceText root element fixture in unit tests
+
   # ── InlineInspector unit-test fixtures ──
   - selector: my-inspector
     component: src/components/ui/InlineInspector.tsx
     description: InlineInspector root element fixture in unit tests
-
-  # Extraction review (/app/pipelines/review, issue #1231)
-  - selector: extraction-review-page
-    component: src/components/pipeline/extraction-review/ExtractionReviewPage.tsx
-    description: "Extraction review page root (/app/pipelines/review)"
-  - selector: extraction-review-run-history
-    component: src/components/pipeline/extraction-review/ExtractionReviewPage.tsx
-    description: "Page-header button that opens pipeline run history"
-  - selector: extraction-review-input
-    component: src/components/pipeline/extraction-review/ExtractionReviewPage.tsx
-    description: "Source paragraph panel with scope pickers and the run action"
-  - selector: extraction-review-run
-    component: src/components/pipeline/extraction-review/ExtractionReviewPage.tsx
-    description: "Run extraction button that starts schema_extraction and individual_extraction"
-  - selector: extraction-review-text
-    component: src/components/pipeline/extraction-review/ExtractionReviewPage.tsx
-    description: "Paragraph textarea; shows a required error when empty on run"
-  - selector: extraction-review-taxonomy
-    component: src/components/pipeline/extraction-review/ExtractionReviewPage.tsx
-    description: "Taxonomy select for the extraction scope"
-  - selector: extraction-review-scheme
-    component: src/components/pipeline/extraction-review/ExtractionReviewPage.tsx
-    description: "Removed in #1314 (extraction is not scoped to a scheme); E2E asserts it is absent"
-  - selector: extraction-review-schema-target-scheme
-    component: src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
-    description: "Apply bar: concept scheme new classes go to (a static label for one scheme, a select for several)"
-  - selector: extraction-review-schema-target-hint
-    component: src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
-    description: "Apply bar: status message asking where new classes go while none is chosen"
-  - selector: extraction-review-schema-no-schemes
-    component: src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
-    description: "Apply bar: alert when the taxonomy has no concept scheme for new classes"
-  - selector: extraction-review-example
-    component: src/components/pipeline/extraction-review/ExtractionReviewPage.tsx
-    description: "Example paragraph select; picking one fills the paragraph (and the taxonomy when hinted)"
-  - selector: extraction-review-example-description
-    component: src/components/pipeline/extraction-review/ExtractionReviewPage.tsx
-    description: "What the picked example exercises; notes when the paragraph was edited"
-  - selector: extraction-review-example-runs
-    component: src/components/pipeline/extraction-review/ExampleRuns.tsx
-    description: "Earlier extraction runs started from the picked example; a row opens that run"
-  - selector: extraction-review-stale
-    component: src/components/pipeline/extraction-review/ExtractionReviewPage.tsx
-    description: "Warning shown when the paragraph changed since the last run or the opened run"
-  - selector: extraction-review-opened-run
-    component: src/components/pipeline/extraction-review/ExtractionReviewPage.tsx
-    description: "Notice shown when a run is opened by id (?runId=) from run history; highlights use the run's stored source text (unavailable for runs without it)"
-  - selector: extraction-review-tabs
-    component: src/components/pipeline/extraction-review/ExtractionReviewPage.tsx
-    description: "Tab bar switching between schema and individual review"
-  - selector: extraction-review-schema
-    component: src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
-    description: "Schema extraction review tab root"
-  - selector: extraction-review-schema-run-meta
-    component: src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
-    description: "Schema run header with run id, status chip, configuration and duration"
-  - selector: extraction-review-schema-candidates
-    component: src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
-    description: "Schema candidates panel with class/property/attribute/connection filter and table"
-  - selector: extraction-review-schema-decision-*
-    component: src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
-    description: "Accept/reject pair in a schema candidate row (extraction-review-schema-decision-{key}, buttons suffixed -yes/-no)"
-  - selector: extraction-review-schema-source-panel
-    component: src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
-    description: "Source text panel on the schema tab"
-  - selector: extraction-review-schema-source
-    component: src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
-    description: "Highlighted source paragraph on the schema tab"
-  - selector: extraction-review-schema-inspector
-    component: src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
-    description: "Inspector for the selected schema candidate"
-  - selector: extraction-review-schema-inspector-decision
-    component: src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
-    description: "Accept/reject pair in the schema inspector header (buttons suffixed -yes/-no)"
-  - selector: extraction-review-schema-confirm
-    component: src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
-    description: "Body of the schema apply confirm dialog"
-  - selector: extraction-review-schema-orphan-warning
-    component: src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
-    description: "Confirm-dialog warning that an accepted connection points at a proposed class that was not accepted"
-  - selector: extraction-review-schema-existing-*
-    component: src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
-    description: "Existing-match cell in a schema candidate row (extraction-review-schema-existing-{key}): exists (reused on apply), similar (advisory vector match) or new"
-  - selector: extraction-review-schema-parent-*
-    component: src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
-    description: 'Muted "under {parent}" line under a class candidate''s label (extraction-review-schema-parent-{key}); absent for top-level classes'
-  - selector: extraction-review-schema-of-class-*
-    component: src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
-    description: 'Of-class cell in an attribute candidate row (extraction-review-schema-of-class-{key}); "no class · skipped on apply" when none resolves'
-  - selector: extraction-review-schema-inspector-match
-    component: src/components/pipeline/extraction-review/SchemaCandidateReview.tsx
-    description: "Existing-match section of the schema inspector for the selected candidate"
-  - selector: extraction-review-individual
-    component: src/components/pipeline/extraction-review/IndividualCandidateReview.tsx
-    description: "Individual extraction review tab root"
-  - selector: extraction-review-individual-run-meta
-    component: src/components/pipeline/extraction-review/IndividualCandidateReview.tsx
-    description: "Individual run header with run id, status chip, configuration and duration"
-  - selector: extraction-review-triples
-    component: src/components/pipeline/extraction-review/IndividualCandidateReview.tsx
-    description: "Extracted triples panel with mapped/new filter and table"
-  - selector: extraction-review-individual-decision-*
-    component: src/components/pipeline/extraction-review/IndividualCandidateReview.tsx
-    description: "Compact accept/reject pair in a triple row (extraction-review-individual-decision-{key}, buttons suffixed -yes/-no)"
-  - selector: extraction-review-recognition
-    component: src/components/pipeline/extraction-review/IndividualCandidateReview.tsx
-    description: "Recognition / dedup hits panel"
-  - selector: extraction-review-recognition-decision-*
-    component: src/components/pipeline/extraction-review/IndividualCandidateReview.tsx
-    description: "Merge / keep-separate pair for a recognition hit (extraction-review-recognition-decision-{key}, buttons suffixed -yes/-no)"
-  - selector: extraction-review-individual-source-panel
-    component: src/components/pipeline/extraction-review/IndividualCandidateReview.tsx
-    description: "Source text panel on the individual tab"
-  - selector: extraction-review-individual-source
-    component: src/components/pipeline/extraction-review/IndividualCandidateReview.tsx
-    description: "Highlighted source paragraph on the individual tab"
-  - selector: extraction-review-individual-inspector
-    component: src/components/pipeline/extraction-review/IndividualCandidateReview.tsx
-    description: "Inspector for the selected triple"
-  - selector: extraction-review-individual-inspector-decision
-    component: src/components/pipeline/extraction-review/IndividualCandidateReview.tsx
-    description: "Accept/reject pair in the triple inspector header (buttons suffixed -yes/-no)"
-  - selector: extraction-review-recognition-inspector
-    component: src/components/pipeline/extraction-review/IndividualCandidateReview.tsx
-    description: "Inspector for the selected recognition hit"
-  - selector: extraction-review-individual-confirm
-    component: src/components/pipeline/extraction-review/IndividualCandidateReview.tsx
-    description: "Body of the individual apply confirm dialog"
-  - selector: extraction-review-span
-    component: src/components/pipeline/extraction-review/SourceText.tsx
-    description: "Highlighted provenance span; data-span-keys lists the linked item keys"
-  - selector: extraction-review-node-title
-    component: src/components/pipeline/extraction-review/ReviewParts.tsx
-    description: "Canonical title of the existing node a mapped NodeReference resolves to"
-  - selector: extraction-review-node-class
-    component: src/components/pipeline/extraction-review/ReviewParts.tsx
-    description: 'Class line of a NodeReference: "L<nn> · " DR layer prefix (when the class is a DR layer class) plus the class title'
-  - selector: extraction-review-apply-result-created
-    component: src/components/pipeline/extraction-review/ReviewParts.tsx
-    description: "Post-apply summary of entities created (and accepted items already in the graph)"
-  - selector: extraction-review-apply-result-merged
-    component: src/components/pipeline/extraction-review/ReviewParts.tsx
-    description: "Post-apply list of mentions merged into existing individuals, with the merge source"
-  - selector: extraction-review-apply-result-skipped
-    component: src/components/pipeline/extraction-review/ReviewParts.tsx
-    description: "Post-apply list of accepted candidates the server skipped, each with its skip reason"
-  - selector: extraction-review-provenance
-    component: src/components/pipeline/extraction-review/ReviewParts.tsx
-    description: "Provenance (source span) list in an inspector"
-  - selector: extraction-review-unlocated
-    component: src/components/pipeline/extraction-review/ReviewParts.tsx
-    description: "Chip marking a provenance quote that could not be located in the text"
-  - selector: extraction-review-schema-*
-    component: src/components/pipeline/extraction-review/ReviewParts.tsx
-    description: "Schema tab run state and apply bar (extraction-review-schema-{idle,running,failed,empty,retry,apply-bar,apply,revert})"
-  - selector: extraction-review-individual-*
-    component: src/components/pipeline/extraction-review/ReviewParts.tsx
-    description: "Individual tab run state and apply bar (extraction-review-individual-{idle,running,failed,empty,retry,apply-bar,apply,revert})"
 
   # Entity pages (taxonomy / scheme / class / individual)
   - selector: entity-navigator
@@ -2987,6 +2834,9 @@ selectors:
   - selector: taxonomy-vision-save
     component: src/routes/app/schema/taxonomies_.$id.tsx
     description: Saves the edited taxonomy vision statement (markdown)
+  - selector: taxonomy-export-gold
+    component: src/routes/app/schema/taxonomies_.$id.tsx
+    description: Downloads the taxonomy's gold (every standing decision) as gold-<taxonomy id>.jsonl
   - selector: taxonomy-export-bundle
     component: src/routes/app/schema/taxonomies_.$id.tsx
     description: Exports the taxonomy and downloads it as <identifier>.bundle.json
@@ -4174,7 +4024,7 @@ selectors:
     component: src/components/proposals/ProposalDetailPage.tsx
     description: "Reject all / Reject selected confirm dialog: optional reason stored with every operation it rejects"
 
-  # ── Extraction review beside the passage, near matches, entity provenance (#1555) ──
+  # ── Proposal review beside the passage, near matches, entity provenance (#1555) ──
   - selector: operation-ends-callout
     component: src/components/proposals/review/TypeDecision.tsx
     description: "Decision: a relationship create whose end is an undecided (or rejected) create in the proposal; Accept is disabled"
@@ -4468,9 +4318,6 @@ selectors:
   - selector: run-configuration-*
     component: routes/app/pipelines/runs.tsx
     description: Configuration cell of a run row (pattern matches run-configuration-{runId})
-  - selector: extraction-review-pickers
-    component: components/pipeline/extraction-review/ExtractionReviewPage.tsx
-    description: Row holding the schema run and individual run pickers
   - selector: extract-picker
     component: components/pipeline/ImplementationConfigPicker.tsx
     description: Implementation and configuration picker group (Extract page individual run)
@@ -4483,30 +4330,6 @@ selectors:
   - selector: extract-configuration-model
     component: components/pipeline/ImplementationConfigPicker.tsx
     description: Provider and model of the selected configuration (Extract page individual run)
-  - selector: extraction-review-schema-picker
-    component: components/pipeline/ImplementationConfigPicker.tsx
-    description: Implementation and configuration picker group (Extraction review schema run)
-  - selector: extraction-review-schema-implementation
-    component: components/pipeline/ImplementationConfigPicker.tsx
-    description: Implementation select of the shared picker (Extraction review schema run)
-  - selector: extraction-review-schema-configuration
-    component: components/pipeline/ImplementationConfigPicker.tsx
-    description: Configuration select of the shared picker (Extraction review schema run)
-  - selector: extraction-review-schema-configuration-model
-    component: components/pipeline/ImplementationConfigPicker.tsx
-    description: Provider and model of the selected configuration (Extraction review schema run)
-  - selector: extraction-review-individual-picker
-    component: components/pipeline/ImplementationConfigPicker.tsx
-    description: Implementation and configuration picker group (Extraction review individual run)
-  - selector: extraction-review-individual-implementation
-    component: components/pipeline/ImplementationConfigPicker.tsx
-    description: Implementation select of the shared picker (Extraction review individual run)
-  - selector: extraction-review-individual-configuration
-    component: components/pipeline/ImplementationConfigPicker.tsx
-    description: Configuration select of the shared picker (Extraction review individual run)
-  - selector: extraction-review-individual-configuration-model
-    component: components/pipeline/ImplementationConfigPicker.tsx
-    description: Provider and model of the selected configuration (Extraction review individual run)
   - selector: schema-extraction-picker
     component: components/pipeline/ImplementationConfigPicker.tsx
     description: Implementation and configuration picker group (schema extraction run wizard)
@@ -4597,9 +4420,6 @@ selectors:
   - selector: config-parameters
     component: components/pipeline/ConfigEditor.tsx
     description: Parameters section of a configuration; absent for pipelines whose runs take no LLM parameters
-  - selector: extraction-review-dataset
-    component: components/pipeline/RunDatasetField.tsx
-    description: Dataset select for the review page individual run; shown when the taxonomy has several datasets
   - selector: individual-extraction-dataset
     component: components/pipeline/RunDatasetField.tsx
     description: Dataset select of the individual extraction run wizard; shown when the taxonomy has several datasets

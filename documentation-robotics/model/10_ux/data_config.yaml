@@ -118,26 +118,6 @@ ux.dataconfig.use-apply-change-proposal:
     created_at: 2026-11-19T15:50:49.276Z
     updated_at: 2026-11-19T15:50:49.276Z
     version: 1
-ux.dataconfig.use-apply-reviewed-run:
-  id: 654ea64d-d9bf-4160-8029-844d02923b7e
-  path: ux.dataconfig.use-apply-reviewed-run
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useApplyReviewedRun
-  description: POST /api/pipelines/runs/{run_id}/apply.
-  attributes:
-    source: api
-    target: api.operation.apply-pipeline-run
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/pipeline/useApplyReviewedRun.ts
-        symbol: useApplyReviewedRun
-  metadata:
-    created_at: 2026-11-19T15:50:49.276Z
-    updated_at: 2026-11-19T15:50:49.276Z
-    version: 1
 ux.dataconfig.use-apply-run:
   id: ad3419ab-e3ce-491d-9024-00b66960e622
   path: ux.dataconfig.use-apply-run
@@ -1162,46 +1142,6 @@ ux.dataconfig.use-extract-source:
     created_at: 2026-11-19T15:50:49.277Z
     updated_at: 2026-11-19T15:50:49.277Z
     version: 1
-ux.dataconfig.use-extraction-examples:
-  id: b2acfec0-23ff-44e3-82c5-5e052118c4ff
-  path: ux.dataconfig.use-extraction-examples
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useExtractionExamples
-  description: GET /api/pipelines/extraction-examples.
-  attributes:
-    source: api
-    target: api.operation.list-extraction-examples
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/pipeline/useExtractionExamples.ts
-        symbol: useExtractionExamples
-  metadata:
-    created_at: 2026-11-19T15:50:49.277Z
-    updated_at: 2026-11-19T15:50:49.277Z
-    version: 1
-ux.dataconfig.use-extraction-review-runs:
-  id: b7560ca2-657a-4a93-9234-686fd2ec4b45
-  path: ux.dataconfig.use-extraction-review-runs
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useExtractionReviewRuns
-  description: POST /api/pipelines/{pipeline_type}/run, GET /api/pipelines/runs/{run_id}.
-  attributes:
-    source: api
-    target: api.operation.execute-pipeline
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/pipeline/useExtractionReviewRuns.ts
-        symbol: useExtractionReviewRuns
-  metadata:
-    created_at: 2026-11-19T15:50:49.277Z
-    updated_at: 2026-11-19T15:50:49.277Z
-    version: 1
 ux.dataconfig.use-extraction-run:
   id: 0705a15d-3998-4319-8289-14a7b5cd1795
   path: ux.dataconfig.use-extraction-run
@@ -1358,26 +1298,6 @@ ux.dataconfig.use-individual:
     locations:
       - file: ux/src/api/hooks/ontology/useIndividuals.ts
         symbol: useIndividual
-  metadata:
-    created_at: 2026-11-19T15:50:49.277Z
-    updated_at: 2026-11-19T15:50:49.277Z
-    version: 1
-ux.dataconfig.use-individual-extraction-candidates:
-  id: 83cc29c8-145c-4bf7-b3ff-f8b4674a3aac
-  path: ux.dataconfig.use-individual-extraction-candidates
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useIndividualExtractionCandidates
-  description: GET /api/pipelines/runs/{run_id}/individual-extraction-candidates.
-  attributes:
-    source: api
-    target: api.operation.get-individual-extraction-candidates
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/pipeline/useExtractionCandidates.ts
-        symbol: useIndividualExtractionCandidates
   metadata:
     created_at: 2026-11-19T15:50:49.277Z
     updated_at: 2026-11-19T15:50:49.277Z
@@ -1902,26 +1822,6 @@ ux.dataconfig.use-push-sync:
     created_at: 2026-11-19T15:52:25.263Z
     updated_at: 2026-11-19T15:52:25.263Z
     version: 1
-ux.dataconfig.use-recognition-preview:
-  id: 64bb9b63-0300-4705-82dd-5a8f41c7821a
-  path: ux.dataconfig.use-recognition-preview
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useRecognitionPreview
-  description: POST /api/pipelines/runs/{run_id}/recognition-preview.
-  attributes:
-    source: api
-    target: api.operation.preview-recognition
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/pipeline/useExtractionCandidates.ts
-        symbol: useRecognitionPreview
-  metadata:
-    created_at: 2026-11-19T15:52:25.263Z
-    updated_at: 2026-11-19T15:52:25.263Z
-    version: 1
 ux.dataconfig.use-reference-status:
   id: 266fb09b-b463-4bb8-a718-7dc398424027
   path: ux.dataconfig.use-reference-status
@@ -2218,26 +2118,6 @@ ux.dataconfig.use-run-wizard:
     locations:
       - file: ux/src/api/hooks/pipeline/useRunWizard.ts
         symbol: useRunWizard
-  metadata:
-    created_at: 2026-11-19T15:52:25.263Z
-    updated_at: 2026-11-19T15:52:25.263Z
-    version: 1
-ux.dataconfig.use-schema-extraction-candidates:
-  id: 1a77041b-b217-4ac7-a150-4e89626a1cec
-  path: ux.dataconfig.use-schema-extraction-candidates
-  spec_node_id: ux.dataconfig
-  type: dataconfig
-  layer_id: ux
-  name: useSchemaExtractionCandidates
-  description: GET /api/pipelines/runs/{run_id}/schema-extraction-candidates.
-  attributes:
-    source: api
-    target: api.operation.get-schema-extraction-candidates
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: ux/src/api/hooks/pipeline/useExtractionCandidates.ts
-        symbol: useSchemaExtractionCandidates
   metadata:
     created_at: 2026-11-19T15:52:25.263Z
     updated_at: 2026-11-19T15:52:25.263Z
@@ -3372,4 +3252,24 @@ ux.dataconfig.use-ask-advocates:
   metadata:
     created_at: 2026-12-04T15:00:41.177Z
     updated_at: 2026-12-04T15:00:41.177Z
+    version: 1
+ux.dataconfig.use-export-gold:
+  id: 3156ecae-63e2-439a-9d6f-201c67ff7e62
+  path: ux.dataconfig.use-export-gold
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useExportGold
+  description: "GET /api/taxonomies/{taxonomy_id}/gold/export: downloads the taxonomy's gold as JSONL."
+  attributes:
+    source: api
+    target: api.operation.export-gold
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/proposals/useExportGold.ts
+        symbol: useExportGold
+  metadata:
+    created_at: 2026-12-04T17:25:57.906Z
+    updated_at: 2026-12-04T17:25:57.906Z
     version: 1

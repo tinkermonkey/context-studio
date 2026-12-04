@@ -301,8 +301,9 @@ OPERATION_SCHEMA: dict[str, Any] = {
             "type": "object",
             "description": (
                 "Create: every field (* required); update: only the changed ones; move: the"
-                " new parent or scheme; delete: none. An update may give description or"
-                ' vision as anchored edits instead of the whole text: {"edits": [{"after":'
+                " new parent or scheme; delete: none. An update may give description,"
+                " vision or standard_reference as anchored edits instead of the whole text:"
+                ' {"edits": [{"after":'
                 ' anchor, "insert": text}, {"replace": anchor, "with": text}, {"delete":'
                 " anchor}]}, applied in order, each anchor appearing exactly once"
             ),
@@ -340,7 +341,10 @@ OPERATION_SCHEMA: dict[str, Any] = {
         },
     },
     "required": ["seq", "op", "kind"],
+    "additionalProperties": False,
 }
+# The keys an operation takes; anything else is refused, never dropped (#1962).
+OPERATION_KEYS = frozenset(OPERATION_SCHEMA["properties"])
 
 
 class _ProposalTool(ToolBase):
@@ -417,8 +421,9 @@ class ProposeChangesTool(_ProposalTool):
         " of the attribute's datatype (a number is an integer or decimal, a date is"
         ' "YYYY-MM-DD" text); on an update, only those given change and null'
         " removes one. A class's operational definition: distinguish_from is"
-        ' [{"class_id": an existing class of the taxonomy, "when": when to use it'
-        " instead}], evidence_signals a list of text, standard_reference text; null"
+        ' [{"class_id": a class of the taxonomy (or "$<ref>" of an earlier class create in'
+        ' the same proposal), "when": when to use it instead}], evidence_signals a list of'
+        " text, standard_reference text; null"
         " clears each. Id fields"
         f' ({", ".join(sorted(ID_FIELDS))}) take an existing id or "$<ref>" of an'
         " earlier create in the same proposal.\n"
@@ -426,9 +431,9 @@ class ProposeChangesTool(_ProposalTool):
         " (target_taxonomy_id, e.g. the DR spec as C4); settings are"
         ' {"merge_by_name": [target class ids], "fold_depth": n}. Kind mapping_rule is one'
         " rule of a mapping: kind is element, identity, containment, fold, relationship or"
-        " derived (fixed once created), position its place among the mapping's rules of"
-        " that kind (element rules apply first match wins; omit it to add at the end; a"
-        " move changes only position), and params by kind, every id an existing id of"
+        " derived (fixed once created), position (in fields, like every field) its place from 0 among the mapping's"
+        " rules of that kind (element rules apply first match wins: give it to put a rule"
+        " ahead of another; omit it to add at the end; a move changes only position), and params by kind, every id an existing id of"
         " the side named (source: the proposal's taxonomy; target: the mapping's) or a"
         ' "$<ref>": element {source_class, target_class, when?: {attribute, in | not_in:'
         " [values its allowed_values hold]}, set?: [{attribute (target), value | from"
@@ -462,8 +467,10 @@ class ProposeChangesTool(_ProposalTool):
         " owning taxonomy already fixes has fixed_elsewhere instead (that proposal, its"
         " status, and the fixing seq with its status): it must land first."
         " check_mapping lists what is wrong with a stored mapping.\n"
-        "To change part of a long description or vision, send anchored edits instead of"
-        ' the whole text: "vision": {"edits": [{"after": anchor, "insert": text},'
+        "To change part of a long text in an update, send anchored edits instead of the"
+        " whole text. They work on description (any kind), vision (a taxonomy) and"
+        " standard_reference (a class), and on no other field:"
+        ' "vision": {"edits": [{"after": anchor, "insert": text},'
         ' {"replace": anchor, "with": text}, {"delete": anchor}]}. They apply in order;'
         " each anchor must appear exactly once in the text it is applied to, or the"
         " operation is refused (anchor_not_found, anchor_not_unique). Accepting applies"
@@ -816,6 +823,18 @@ def _drafts(raw: Sequence[Any]) -> tuple[list[OperationDraft], list[OperationErr
         if isinstance(seq, bool) or not isinstance(seq, int):
             errors.append(
                 OperationError(None, "invalid", f"operations[{index}] needs an integer seq")
+            )
+            continue
+        unknown = sorted(set(item) - OPERATION_KEYS)
+        if unknown:
+            errors.append(
+                OperationError(
+                    seq,
+                    "invalid",
+                    f"operations[{index}] has keys an operation doesn't take: {unknown};"
+                    f" an operation's keys are {sorted(OPERATION_KEYS)}, and what the"
+                    " entity gets (a rule's position included) goes in fields",
+                )
             )
             continue
         bad_text = [

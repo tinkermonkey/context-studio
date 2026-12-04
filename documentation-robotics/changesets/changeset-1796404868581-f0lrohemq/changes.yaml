@@ -1,0 +1,86 @@
+- type: add
+  elementId: motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class
+  layerName: motivation
+  after:
+    id: d2fe8f25-5c6e-4973-9fb9-2f745a6cdf2e
+    path: motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: An agent reads a class's attribute ids without the whole class
+    description: "#1945: get_entity with attributes_only on a class returns only its id, title, attribute definitions (with their ids) and attribute count, so an agent updating or deleting an attribute doesn't pay for the whole class; any other kind is refused."
+    attributes:
+      requirementType: functional
+      priority: medium
+    metadata:
+      created_at: 2026-12-04T17:21:20.506Z
+      updated_at: 2026-12-04T17:21:20.506Z
+      version: 1
+  timestamp: 2026-12-04T17:21:20.511Z
+  sequenceNumber: 0
+- type: add
+  elementId: motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum
+  layerName: motivation
+  after:
+    id: 32391c42-fa21-44a3-a83a-55c53e72ea9e
+    path: motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: List tools honour limit up to their documented maximum
+    description: "#1945: an MCP list tool asked for up to its maximum (50) items of normal size returns them all; the size cap that cuts a list stays only as a safety net for unusually large items, and says so when it cuts."
+    attributes:
+      requirementType: functional
+      priority: medium
+    metadata:
+      created_at: 2026-12-04T17:21:20.506Z
+      updated_at: 2026-12-04T17:21:20.506Z
+      version: 1
+  timestamp: 2026-12-04T17:21:20.511Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class::realizes::motivation.principle.agents-propose-and-people-decide
+  layerName: motivation
+  after:
+    source: motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class
+    target: motivation.principle.agents-propose-and-people-decide
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-04T17:21:20.511Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum::realizes::motivation.principle.one-tool-registry-for-every-face
+  layerName: motivation
+  after:
+    source: motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum
+    target: motivation.principle.one-tool-registry-for-every-face
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-04T17:21:20.511Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: application.applicationcomponent.ontology-chat-tools::satisfies::motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class
+  layerName: application
+  after:
+    source: application.applicationcomponent.ontology-chat-tools
+    target: motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-04T17:21:20.511Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: application.applicationcomponent.ontology-chat-tools::satisfies::motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum
+  layerName: application
+  after:
+    source: application.applicationcomponent.ontology-chat-tools
+    target: motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-04T17:21:20.511Z
+  sequenceNumber: 5

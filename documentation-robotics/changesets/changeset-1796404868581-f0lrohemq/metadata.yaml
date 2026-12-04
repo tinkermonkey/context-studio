@@ -1,0 +1,20 @@
+id: changeset-1796404868581-f0lrohemq
+name: attribute-ids-and-list-limits
+description: |-
+  #1945: an agent reads a class's attribute ids without the whole class, and the list tools honour `limit` up to their documented maximum.
+
+  **In scope:** `application.applicationcomponent.ontology-chat-tools` (get_entity gets an `attributes_only` option; list results get a larger size cap so `MAX_LIMIT` items fit).
+
+  **Done when:** `get_entity` with `attributes_only: true` on a class returns just its attribute definitions (refused on other kinds), and `list_relationship_types` with `limit: 50` returns 50 items of normal size, the size cap staying as a safety net.
+created: 2026-12-04T17:21:08.591Z
+modified: 2026-12-04T19:40:15.010Z
+status: committed
+baseSnapshot: v2:sha256:a909fea6bc87da34b8cc657341e8d60eeeb1adb1e724839f7e9334dfd598c64b
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 6
+  modifications: 0
+  deletions: 0
+lastSequence: 5

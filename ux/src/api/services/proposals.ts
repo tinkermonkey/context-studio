@@ -247,6 +247,15 @@ class ProposalsService extends BaseService {
     }
   }
 
+  /** The taxonomy's whole gold as JSONL text (one decision per line), to download. */
+  async exportGold(taxonomyId: string): Promise<string> {
+    return this.get<string>(`/api/taxonomies/${taxonomyId}/gold/export`, undefined, {
+      responseType: "text",
+      // Keep the lines as they are: the default would try to parse the body as one JSON value.
+      transformResponse: (data: string) => data,
+    });
+  }
+
   async getApprovalPolicy(taxonomyId: string): Promise<ApprovalPolicy> {
     return this.get<ApprovalPolicy>(`/api/taxonomies/${taxonomyId}/approval-policy`);
   }

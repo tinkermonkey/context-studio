@@ -962,7 +962,7 @@ def _node_change(
     if operation.op is OperationType.MOVE:
         return _node_move(operation, repo, refs, layers, label)
     if operation.op is OperationType.UPDATE:
-        return _node_update(operation, repo, layers, label)
+        return _node_update(operation, repo, refs, layers, label)
     return _node_delete(operation, repo, refs, deletes, label)
 
 
@@ -990,7 +990,7 @@ def _node_create(
         )
     _check_node_id(node_id, layer, label)
     values = {key: fields[key] for key in ("title", "description") if fields.get(key) is not None}
-    node_fields = _node_fields(fields, repo, label)
+    node_fields = _node_fields(fields, repo, refs, label)
     values.update((key, value) for key, value in node_fields.items() if value)
     return _node_entry(operation, "create", node_id, fields.get("identifier"), values)
 
@@ -998,6 +998,7 @@ def _node_create(
 def _node_update(
     operation: ProposedOperation,
     repo: OntologyRepository,
+    refs: dict[str, str | None],
     layers: dict[str, str | None],
     label: str,
 ) -> dict[str, Any] | str | None:
@@ -1031,7 +1032,7 @@ def _node_update(
         for name in _NODE_FIELDS
         if name in fields and (fields[name] or None) != (base.get(name) or None)
     }
-    for key, value in _node_fields(changed, repo, label).items():
+    for key, value in _node_fields(changed, repo, refs, label).items():
         values[key] = value or ([] if key == "evidence" else None)
     if not values:
         return "it changes nothing DR's spec holds for a node type"
@@ -1115,10 +1116,16 @@ _NODE_FIELDS = {
 }
 
 
-def _node_fields(fields: Mapping[str, Any], repo: OntologyRepository, label: str) -> dict[str, Any]:
+def _node_fields(
+    fields: Mapping[str, Any],
+    repo: OntologyRepository,
+    refs: dict[str, str | None],
+    label: str,
+) -> dict[str, Any]:
     """
     The DR node fields (standard, evidence, distinguish) for the operational
-    definition fields given, distinguish_from's classes as their DR node ids.
+    definition fields given, distinguish_from's classes (an id, or the "$ref" of a
+    class this proposal created) as their DR node ids.
 
     Raises:
         ValueError: If distinguish_from names a class that no longer exists or
@@ -1132,7 +1139,7 @@ def _node_fields(fields: Mapping[str, Any], repo: OntologyRepository, label: str
         # Normalized as the class holds them (a proposal's fields are as sent)
         if name == "distinguish_from":
             value = {
-                _dr_node_id(e["class_id"], repo, label): e["when"]
+                _dr_node_id(_resolve_ref(e["class_id"], refs, label), repo, label): e["when"]
                 for e in normalize_distinguish_from(value)
             }
         elif name == "evidence_signals":

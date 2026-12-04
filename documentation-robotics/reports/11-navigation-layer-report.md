@@ -16,11 +16,11 @@ Application routing, navigation flows, and page structures.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 39    |
+| Elements                  | 38    |
 | Intra-Layer Relationships | 6     |
-| Inter-Layer Relationships | 42    |
+| Inter-Layer Relationships | 41    |
 | Inbound Relationships     | 5     |
-| Outbound Relationships    | 37    |
+| Outbound Relationships    | 36    |
 
 **Cross-Layer References**:
 
@@ -49,7 +49,6 @@ Application routing, navigation flows, and page structures.
 | `navigation.route.dashboard-route`                  | `route`          | 0             |
 | `navigation.route.datasets-route`                   | `route`          | 1             |
 | `navigation.route.extract-source-route`             | `route`          | 0             |
-| `navigation.route.extraction-review-route`          | `route`          | 0             |
 | `navigation.route.graph-route`                      | `route`          | 0             |
 | `navigation.route.grounding-workflows-route`        | `route`          | 0             |
 | `navigation.route.index-redirect-route`             | `route`          | 2             |
@@ -117,7 +116,6 @@ flowchart TB
 | `navigation.route.maps-to.ux.view`                   | `navigation.route.dashboard-route`                                      | `ux.view.dashboard-view`                                                | `ux`         | `maps-to`   | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                   | `navigation.route.datasets-route`                                       | `ux.view.datasets-view`                                                 | `ux`         | `maps-to`   | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                   | `navigation.route.extract-source-route`                                 | `ux.view.extract-source-view`                                           | `ux`         | `maps-to`   | many-to-many | medium   |
-| `navigation.route.maps-to.ux.view`                   | `navigation.route.extraction-review-route`                              | `ux.view.extraction-review-view`                                        | `ux`         | `maps-to`   | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                   | `navigation.route.graph-route`                                          | `ux.view.graph-view`                                                    | `ux`         | `maps-to`   | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                   | `navigation.route.grounding-workflows-route`                            | `ux.view.grounding-workflows-view`                                      | `ux`         | `maps-to`   | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                   | `navigation.route.individual-detail-route`                              | `ux.view.individual-detail-view`                                        | `ux`         | `maps-to`   | many-to-many | medium   |
@@ -467,25 +465,6 @@ Route for the dataset workspace management page — /app/datasets
 | Type        | Related Element               | Predicate | Direction |
 | ----------- | ----------------------------- | --------- | --------- |
 | inter-layer | `ux.view.extract-source-view` | `maps-to` | outbound  |
-
-### Extraction Review Route {#extraction-review-route}
-
-**ID**: `navigation.route.extraction-review-route`
-
-**Type**: `route`
-
-#### Attributes
-
-| Name  | Value                 |
-| ----- | --------------------- |
-| title | /app/pipelines/review |
-| type  | public                |
-
-#### Relationships
-
-| Type        | Related Element                  | Predicate | Direction |
-| ----------- | -------------------------------- | --------- | --------- |
-| inter-layer | `ux.view.extraction-review-view` | `maps-to` | outbound  |
 
 ### Graph Route {#graph-route}
 
@@ -930,4 +909,4 @@ Route for /app/taxonomies — renders Taxonomies View
 
 ---
 
-Generated: 2026-12-04T15:04:07.154Z | Model Version: 0.1.0
+Generated: 2026-12-04T18:53:53.117Z | Model Version: 0.1.0
