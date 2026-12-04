@@ -16,10 +16,10 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 98    |
-| Intra-Layer Relationships | 126   |
-| Inter-Layer Relationships | 312   |
-| Inbound Relationships     | 312   |
+| Elements                  | 100   |
+| Intra-Layer Relationships | 128   |
+| Inter-Layer Relationships | 317   |
+| Inbound Relationships     | 317   |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -60,7 +60,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.outcome.client-changes-land-without-hand-edited-specs`                           | `outcome`     | 5             |
 | `motivation.outcome.curated-domain-ontology`                                                 | `outcome`     | 3             |
 | `motivation.outcome.extraction-proposals-worth-a-reviewers-time`                             | `outcome`     | 6             |
-| `motivation.principle.agents-propose-and-people-decide`                                      | `principle`   | 19            |
+| `motivation.principle.agents-propose-and-people-decide`                                      | `principle`   | 21            |
 | `motivation.principle.clients-drive-proposals`                                               | `principle`   | 2             |
 | `motivation.principle.hexagonal-domain-purity`                                               | `principle`   | 3             |
 | `motivation.principle.intent-travels-with-every-call`                                        | `principle`   | 1             |
@@ -69,6 +69,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.principle.reliability-and-simplicity-first-in-review`                            | `principle`   | 3             |
 | `motivation.principle.the-repo-releases-and-context-studio-refines`                          | `principle`   | 1             |
 | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                     | `requirement` | 2             |
+| `motivation.requirement.a-proposal-document-names-distinguish-from-classes-by-identifier`    | `requirement` | 1             |
 | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                      | `requirement` | 1             |
 | `motivation.requirement.a-proposal-operation-never-drops-a-key-silently`                     | `requirement` | 1             |
 | `motivation.requirement.a-proposer-amends-its-open-proposal-in-place`                        | `requirement` | 2             |
@@ -103,6 +104,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.requirement.mcp-requires-a-bearer-token-on-loopback`                             | `requirement` | 2             |
 | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client`    | `requirement` | 2             |
 | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`         | `requirement` | 1             |
+| `motivation.requirement.new-classes-can-name-each-other-in-one-proposal`                     | `requirement` | 1             |
 | `motivation.requirement.one-unexportable-operation-never-blocks-a-dr-spec-export`            | `requirement` | 1             |
 | `motivation.requirement.one-way-to-select-a-pipeline`                                        | `requirement` | 1             |
 | `motivation.requirement.pre-review-is-adopted-only-by-a-rule-set-in-advance`                 | `requirement` | 2             |
@@ -175,7 +177,6 @@ flowchart TB
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.create-proposal`                                                                    | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.export-bundle`                                                                      | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.export-ontology`                                                                    | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
-| `api.operation.satisfies.motivation.requirement`                    | `api.operation.get-class-sources`                                                                  | `motivation.requirement.extracted-facts-cite-their-source`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.get-individual-sources`                                                             | `motivation.requirement.extracted-facts-cite-their-source`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.import-bundle`                                                                      | `motivation.requirement.bundle-import-records-its-source-revision`                           | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.import-bundle`                                                                      | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -196,6 +197,7 @@ flowchart TB
 | `api.securityscheme.satisfies.motivation.requirement`               | `api.securityscheme.mcp-bearer-token`                                                              | `motivation.requirement.mcp-requires-a-bearer-token-on-loopback`                             | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.canon-demo-dataset-loader`                                       | `motivation.requirement.starter-advocates-ship-as-demo-data`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.dr-spec-changes-exporter`                                        | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`         | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.dr-spec-changes-exporter`                                        | `motivation.requirement.new-classes-can-name-each-other-in-one-proposal`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.ontology-chat-tools`                                             | `motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.ontology-chat-tools`                                             | `motivation.requirement.an-agent-reads-a-classs-attribute-ids-without-the-whole-class`       | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.ontology-chat-tools`                                             | `motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum`              | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -208,6 +210,8 @@ flowchart TB
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.individual-extraction-apply`                                      | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.proposal-amendment`                                               | `motivation.requirement.a-proposer-amends-its-open-proposal-in-place`                        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.proposal-amendment`                                               | `motivation.requirement.an-amended-operation-shows-what-it-replaced`                         | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.proposal-document-export`                                         | `motivation.requirement.a-proposal-document-names-distinguish-from-classes-by-identifier`    | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.proposal-document-import`                                         | `motivation.requirement.a-proposal-document-names-distinguish-from-classes-by-identifier`    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.proposal-linking`                                                 | `motivation.requirement.proposals-link-to-each-other-through-one-link-model`                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.proposal-withdrawal`                                              | `motivation.requirement.a-proposer-withdraws-its-open-proposal`                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.reversal-planning`                                                | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -248,6 +252,7 @@ flowchart TB
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.proposal-service`                                                  | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.proposal-service`                                                  | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client`    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.proposal-service`                                                  | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`         | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.proposal-service`                                                  | `motivation.requirement.new-classes-can-name-each-other-in-one-proposal`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.proposal-service`                                                  | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.proposal-service`                                                  | `motivation.requirement.proposals-link-to-each-other-through-one-link-model`                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.proposal-service`                                                  | `motivation.requirement.reason-codes-for-every-reject`                                       | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -368,9 +373,11 @@ flowchart TB
 | `product.feature.delivers.motivation.value`                         | `product.feature.source-citations-on-entity-pages`                                                 | `motivation.value.every-fact-is-traceable`                                                   | `motivation` | `delivers`   | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.source-citations-on-entity-pages`                                                 | `motivation.requirement.extracted-facts-cite-their-source`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.sources-page-and-extract-flow`                                                    | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.milestone.satisfies.motivation.requirement`                | `product.milestone.agents-propose-spec-changes-without-workarounds`                                | `motivation.requirement.a-proposal-document-names-distinguish-from-classes-by-identifier`    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.milestone.satisfies.motivation.requirement`                | `product.milestone.agents-propose-spec-changes-without-workarounds`                                | `motivation.requirement.a-required-attribute-on-a-new-class-is-additive`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.milestone.satisfies.motivation.requirement`                | `product.milestone.agents-propose-spec-changes-without-workarounds`                                | `motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.milestone.satisfies.motivation.requirement`                | `product.milestone.agents-propose-spec-changes-without-workarounds`                                | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`         | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.milestone.satisfies.motivation.requirement`                | `product.milestone.agents-propose-spec-changes-without-workarounds`                                | `motivation.requirement.new-classes-can-name-each-other-in-one-proposal`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.persona.references.motivation.stakeholder`                 | `product.persona.client-maintainer`                                                                | `motivation.stakeholder.documentation-robotics-project`                                      | `motivation` | `references` | many-to-many | medium   |
 | `product.persona.references.motivation.stakeholder`                 | `product.persona.client-maintainer`                                                                | `motivation.stakeholder.house-project`                                                       | `motivation` | `references` | many-to-many | medium   |
 | `product.persona.references.motivation.stakeholder`                 | `product.persona.ontology-curator`                                                                 | `motivation.stakeholder.desktop-application-user`                                            | `motivation` | `references` | many-to-many | medium   |
@@ -1200,6 +1207,7 @@ Every agent, chat or pipeline write lands as a proposal with source, rationale, 
 | intra-layer | `motivation.goal.one-review-surface`                                                         | `influence`       | outbound  |
 | intra-layer | `motivation.goal.ontology-workbench-for-client-projects`                                     | `influence`       | outbound  |
 | intra-layer | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                     | `realizes`        | inbound   |
+| intra-layer | `motivation.requirement.a-proposal-document-names-distinguish-from-classes-by-identifier`    | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.a-proposal-operation-never-drops-a-key-silently`                     | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.a-proposer-amends-its-open-proposal-in-place`                        | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.a-proposer-withdraws-its-open-proposal`                              | `realizes`        | inbound   |
@@ -1213,6 +1221,7 @@ Every agent, chat or pipeline write lands as a proposal with source, rationale, 
 | intra-layer | `motivation.requirement.every-applied-proposal-is-revertible`                                | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`         | `realizes`        | inbound   |
+| intra-layer | `motivation.requirement.new-classes-can-name-each-other-in-one-proposal`                     | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.proposals-link-to-each-other-through-one-link-model`                 | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.reversal-is-decided-like-any-proposal`                               | `realizes`        | inbound   |
 
@@ -1393,6 +1402,30 @@ Client specs ship from their own repos, gated by their own evals; CS keeps claim
 | inter-layer | `product.feature.proposal-queue-and-detail`                                         | `satisfies`  | inbound   |
 | intra-layer | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale` | `aggregates` | outbound  |
 | intra-layer | `motivation.principle.agents-propose-and-people-decide`                             | `realizes`   | outbound  |
+
+### A proposal document names distinguish_from classes by identifier {#a-proposal-document-names-distinguish-from-classes-by-identifier}
+
+**ID**: `motivation.requirement.a-proposal-document-names-distinguish-from-classes-by-identifier`
+
+**Type**: `requirement`
+
+A proposal document's distinguish_from entries name classes by identifier, both ways, including a class the same document creates; two new classes name each other by a create, a create, and an update of the first naming the second.
+
+#### Attributes
+
+| Name            | Value      |
+| --------------- | ---------- |
+| priority        | medium     |
+| requirementType | functional |
+
+#### Relationships
+
+| Type        | Related Element                                                     | Predicate   | Direction |
+| ----------- | ------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `application.applicationfunction.proposal-document-export`          | `satisfies` | inbound   |
+| inter-layer | `application.applicationfunction.proposal-document-import`          | `satisfies` | inbound   |
+| inter-layer | `product.milestone.agents-propose-spec-changes-without-workarounds` | `satisfies` | inbound   |
+| intra-layer | `motivation.principle.agents-propose-and-people-decide`             | `realizes`  | outbound  |
 
 ### A proposal is found and opened by its short id {#a-proposal-is-found-and-opened-by-its-short-id}
 
@@ -2018,7 +2051,6 @@ Each extracted individual and relationship keeps source, page and quote; citatio
 
 | Type        | Related Element                                            | Predicate         | Direction |
 | ----------- | ---------------------------------------------------------- | ----------------- | --------- |
-| inter-layer | `api.operation.get-class-sources`                          | `satisfies`       | inbound   |
 | inter-layer | `api.operation.get-individual-sources`                     | `satisfies`       | inbound   |
 | inter-layer | `application.applicationservice.source-extraction-service` | `satisfies`       | inbound   |
 | inter-layer | `application.applicationservice.source-file-store`         | `satisfies`       | inbound   |
@@ -2273,6 +2305,30 @@ A mirrored taxonomy (dr_spec) takes schema proposals and refinement runs only fr
 | Type        | Related Element                                                     | Predicate   | Direction |
 | ----------- | ------------------------------------------------------------------- | ----------- | --------- |
 | inter-layer | `api.operation.create-proposal`                                     | `satisfies` | inbound   |
+| inter-layer | `application.applicationcomponent.dr-spec-changes-exporter`         | `satisfies` | inbound   |
+| inter-layer | `application.applicationservice.proposal-service`                   | `satisfies` | inbound   |
+| inter-layer | `product.milestone.agents-propose-spec-changes-without-workarounds` | `satisfies` | inbound   |
+| intra-layer | `motivation.principle.agents-propose-and-people-decide`             | `realizes`  | outbound  |
+
+### New classes can name each other in one proposal {#new-classes-can-name-each-other-in-one-proposal}
+
+**ID**: `motivation.requirement.new-classes-can-name-each-other-in-one-proposal`
+
+**Type**: `requirement`
+
+#1983: two classes created in one proposal can each list the other in distinguish_from. A class update may target, by "$ref", a class an earlier create in the proposal makes, setting only distinguish_from; it waits for that create and for the classes it names, and takes its base from the class when it applies.
+
+#### Attributes
+
+| Name            | Value      |
+| --------------- | ---------- |
+| priority        | medium     |
+| requirementType | functional |
+
+#### Relationships
+
+| Type        | Related Element                                                     | Predicate   | Direction |
+| ----------- | ------------------------------------------------------------------- | ----------- | --------- |
 | inter-layer | `application.applicationcomponent.dr-spec-changes-exporter`         | `satisfies` | inbound   |
 | inter-layer | `application.applicationservice.proposal-service`                   | `satisfies` | inbound   |
 | inter-layer | `product.milestone.agents-propose-spec-changes-without-workarounds` | `satisfies` | inbound   |
@@ -2970,4 +3026,4 @@ Mechanical changes clear in bulk by threshold, so the reviewer's time goes to th
 
 ---
 
-Generated: 2026-12-04T22:29:13.127Z | Model Version: 0.1.0
+Generated: 2026-12-04T22:14:44.439Z | Model Version: 0.1.0

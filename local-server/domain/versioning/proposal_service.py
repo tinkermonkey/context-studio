@@ -714,7 +714,11 @@ def _uses_ref(operation: ProposedOperation, ref: str) -> bool:
             return any(names(v) for v in value)
         return value == name
 
-    return names(operation.fields) or operation.proposed_replacement_id == name
+    return (
+        names(operation.fields)
+        or operation.proposed_replacement_id == name
+        or operation.target_id == name
+    )
 
 
 def _alternatives(raw: Any) -> list[dict[str, Any]]:
@@ -1041,6 +1045,7 @@ class ProposalService:
 
         built: list[ProposedOperation] = []
         refs: dict[str, OperationKind] = {}
+        created: dict[str, ProposedOperation] = {}
         touched: dict[tuple[str, str], int] = {}
         deleted: dict[str, int] = {}
         seen_seqs: set[int] = set()
@@ -1056,7 +1061,7 @@ class ProposalService:
                 if draft.seq in seen_seqs:
                     raise _Invalid("invalid", "seq values must be unique")
                 seen_seqs.add(draft.seq)
-                operation = self._validated(draft, refs)
+                operation = self._validated(draft, refs, created)
                 self._check_dataset(operation, dataset_id)
                 self._check_alternatives(operation, taxonomy_id, dataset_id)
                 self._check_predicate(operation, taxonomy_id, planned)
@@ -1064,6 +1069,8 @@ class ProposalService:
                 self._check_mapping_op(operation, taxonomy_id, refs, mapping_plan)
                 self._check_conflicts(operation, touched, deleted)
                 built.append(operation)
+                if operation.ref and operation.op is OperationType.CREATE:
+                    created.setdefault(operation.ref, operation)
             except _Invalid as exc:
                 errors.append(OperationError(draft.seq, exc.code, exc.message))
             if draft.ref and draft.op == OperationType.CREATE:
@@ -1488,9 +1495,11 @@ class ProposalService:
             return False
         if operation.kind is K.TAXONOMY:
             return operation.op is not OperationType.CREATE and operation.target_id == taxonomy_id
-        if operation.target_id is not None and self._taxonomies(
-            (operation.kind,), operation.target_id
-        ) != {taxonomy_id}:
+        if (
+            operation.target_id is not None
+            and not _is_ref(operation.target_id)
+            and self._taxonomies((operation.kind,), operation.target_id) != {taxonomy_id}
+        ):
             return False
         for name, value in operation.fields.items():
             kinds = ID_FIELDS.get(name)
@@ -1535,9 +1544,17 @@ class ProposalService:
         return set()
 
     def _validated(
-        self, draft: OperationDraft, refs: dict[str, OperationKind]
+        self,
+        draft: OperationDraft,
+        refs: dict[str, OperationKind],
+        created: Mapping[str, ProposedOperation] | None = None,
     ) -> ProposedOperation:
-        """Build one ProposedOperation from a draft, checked against the graph."""
+        """
+        Build one ProposedOperation from a draft, checked against the graph.
+
+        `created` holds the earlier creates by ref, for the base of an update
+        that targets one by "$ref" (#1983).
+        """
         probability = draft.probability
         if probability is not None and (
             isinstance(probability, bool) or not isinstance(probability, (int, float))
@@ -1592,6 +1609,9 @@ class ProposalService:
 
         if op is OperationType.CREATE and operation.ref and operation.ref in refs:
             raise _Invalid("duplicate_ref", f"ref '{operation.ref}' is already used")
+        ref_target = op is not OperationType.CREATE and _is_ref(operation.target_id)
+        if ref_target:
+            _check_ref_target(operation, refs)
         self._resolve_text_edits(operation)
         self._check_field_names(operation)
         self._check_values(operation)
@@ -1599,7 +1619,7 @@ class ProposalService:
         operation.proposed_replacement_id = self._replacement_id(draft.replacement, operation, refs)
 
         target = None
-        if op is not OperationType.CREATE:
+        if op is not OperationType.CREATE and not ref_target:
             target = self._load(kind, operation.target_id)
             if target is None:
                 raise _Invalid("target_not_found", f"No {kind.value} {operation.target_id}")
@@ -1608,6 +1628,11 @@ class ProposalService:
 
         if op is OperationType.DELETE:
             operation.base = entity_snapshot(target)
+        elif ref_target:
+            # The class doesn't exist yet: what its create sets, read again when it applies.
+            create = (created or {}).get(str(operation.target_id)[1:])
+            value = create.fields.get("distinguish_from") if create is not None else None
+            operation.base = {"distinguish_from": value or None}
         elif op is not OperationType.CREATE:
             snapshot = entity_snapshot(target)
             operation.base = {name: snapshot.get(name) for name in operation.fields}
@@ -3820,6 +3845,8 @@ class ProposalService:
                 ]
             if operation.restore:
                 return self._restore(operation, fields, run_id)
+            if _is_ref(operation.target_id):
+                return self._apply_to_created(operation, fields, refs, proposal)
             if operation.op is not OperationType.CREATE:
                 self._check_fresh(operation, forced)
             self._check_mapping_uses(operation, fields, proposal.taxonomy_id)
@@ -3997,6 +4024,33 @@ class ProposalService:
             self._ontology.update_property_definition(
                 prop.id, canonical_predicate=replacement.identifier, update_canonical_predicate=True
             )
+
+    def _apply_to_created(
+        self,
+        operation: ProposedOperation,
+        fields: dict[str, Any],
+        refs: dict[str, ProposedOperation],
+        proposal: ChangeProposal,
+    ) -> str:
+        """
+        Apply an update of a class an earlier create in the proposal made (#1983):
+        once that create has applied, on the class it made. Its base is what the
+        class holds now, so nothing can have changed it since review.
+        """
+        target_id = self._resolved(operation.target_id, refs)
+        current = self._load(operation.kind, target_id)
+        if current is None:
+            raise _ApplyFailed(TARGET_MISSING, f"{operation.kind.value} {target_id}")
+        snapshot = entity_snapshot(current)
+        proposed_base = operation.base
+        operation.base = {name: snapshot.get(name) for name in operation.fields}
+        try:
+            return self._dispatch(
+                replace(operation, target_id=target_id), fields, proposal, operation.op
+            )
+        except Exception:
+            operation.base = proposed_base  # a failed apply leaves it as proposed
+            raise
 
     def _resolved(self, value: Any, refs: dict[str, ProposedOperation]) -> Any:
         """Replace "$ref" values with the id of the entity that create made."""
@@ -4795,6 +4849,7 @@ class ProposalService:
 
         changed: dict[int, ProposedOperation] = {}
         refs: dict[str, OperationKind] = {}
+        created: dict[str, ProposedOperation] = {}
         deleted: dict[str, int] = {}
         planned: dict[str, str | None] = {}
         mapping_plan = _MappingPlan()
@@ -4828,15 +4883,18 @@ class ProposalService:
                         pass
                 if kept.ref and kept.op is OperationType.CREATE:
                     refs.setdefault(kept.ref, kept.kind)
+                    created.setdefault(kept.ref, kept)
                 continue
             try:
-                operation = self._validated(draft, refs)
+                operation = self._validated(draft, refs, created)
                 self._check_dataset(operation, dataset_id)
                 self._check_alternatives(operation, taxonomy_id, dataset_id)
                 self._check_predicate(operation, taxonomy_id, planned)
                 self._check_predicate_op(operation, taxonomy_id, planned, deleted)
                 self._check_mapping_op(operation, taxonomy_id, refs, mapping_plan)
                 changed[seq] = operation
+                if operation.ref and operation.op is OperationType.CREATE:
+                    created.setdefault(operation.ref, operation)
             except _Invalid as exc:
                 errors.append(OperationError(seq, exc.code, exc.message))
             if draft.ref and draft.op == OperationType.CREATE:
@@ -5248,11 +5306,12 @@ class ProposalService:
         """
         Ids of the pending or failed operations that applying now would fail as
         stale: the target is gone, or a field it touches changed since proposed.
-        Creates are never stale.
+        Creates are never stale, nor is an update of a class the proposal creates
+        (its base is read when it applies; #1983).
         """
         stale: set[str] = set()
         for operation in proposal.pending:
-            if operation.op is OperationType.CREATE:
+            if operation.op is OperationType.CREATE or _is_ref(operation.target_id):
                 continue
             try:
                 self._check_fresh(operation, forced=False)
@@ -6433,6 +6492,38 @@ def _operation(proposals: Mapping[str, ChangeProposal], ref: OperationRef) -> Pr
     if operation is None:
         raise ValueError(f"Change proposal {ref.proposal_id} has no operation {ref.operation_id}")
     return operation
+
+
+def _check_ref_target(operation: ProposedOperation, refs: Mapping[str, OperationKind]) -> None:
+    """
+    An operation that targets "$ref" is a class update of an earlier class create
+    in the proposal, setting only its distinguish_from (#1983): two classes the
+    proposal creates can then name each other. Anything else goes in the create.
+    """
+    target = str(operation.target_id)
+    if operation.kind is not K.CLASS or operation.op is not OperationType.UPDATE:
+        raise _Invalid(
+            "invalid",
+            f"Only a class update can target {target}, a create of this proposal;"
+            " put the change in the create",
+        )
+    ref_kind = refs.get(target[1:])
+    if ref_kind is None:
+        raise _Invalid("unknown_ref", f"target_id {target} names no create earlier in the proposal")
+    if ref_kind is not K.CLASS:
+        raise _Invalid("invalid", f"target_id {target} is a {ref_kind.value}, not a class")
+    others = sorted(set(operation.fields) - {"distinguish_from"})
+    if others or not operation.fields:
+        raise _Invalid(
+            "invalid",
+            f"An update of {target}, a class this proposal creates, sets only"
+            f" distinguish_from; put {others or 'the change'} in its create",
+        )
+    entries = operation.fields["distinguish_from"]
+    if isinstance(entries, list) and any(
+        isinstance(e, dict) and e.get("class_id") == target for e in entries
+    ):
+        raise _Invalid("invalid", f"{target} can't distinguish itself from itself")
 
 
 def _check_individual_edit(label: str, fields: Mapping[str, Any]) -> None:

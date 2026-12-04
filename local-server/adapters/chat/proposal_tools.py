@@ -288,7 +288,11 @@ OPERATION_SCHEMA: dict[str, Any] = {
         "kind": {"type": "string", "enum": [k.value for k in OperationKind]},
         "target_id": {
             "type": "string",
-            "description": "The existing entity (update, move, delete); omit for a create",
+            "description": (
+                "The existing entity (update, move, delete); omit for a create. A class"
+                ' update setting only distinguish_from may target "$<ref>" of an earlier'
+                " class create, so two new classes can name each other"
+            ),
         },
         "ref": {
             "type": "string",
@@ -422,7 +426,9 @@ class ProposeChangesTool(_ProposalTool):
         ' "YYYY-MM-DD" text); on an update, only those given change and null'
         " removes one. A class's operational definition: distinguish_from is"
         ' [{"class_id": a class of the taxonomy (or "$<ref>" of an earlier class create in'
-        ' the same proposal), "when": when to use it instead}], evidence_signals a list of'
+        ' the same proposal), "when": when to use it instead}]; for two new classes that'
+        ' name each other, create both, then update the first by target_id "$<ref>"'
+        " with only distinguish_from; evidence_signals a list of"
         " text, standard_reference text; null"
         " clears each. Id fields"
         f' ({", ".join(sorted(ID_FIELDS))}) take an existing id or "$<ref>" of an'

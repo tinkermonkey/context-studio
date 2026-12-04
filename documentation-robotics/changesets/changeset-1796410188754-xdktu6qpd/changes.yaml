@@ -1,0 +1,67 @@
+- type: add
+  elementId: motivation.requirement.new-classes-can-name-each-other-in-one-proposal
+  layerName: motivation
+  after:
+    id: 43be9771-d9f9-427a-8326-c5b3b5215eb2
+    path: motivation.requirement.new-classes-can-name-each-other-in-one-proposal
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: New classes can name each other in one proposal
+    description: '#1983: two classes created in one proposal can each list the other in distinguish_from. A class update may target, by "$ref", a class an earlier create in the proposal makes, setting only distinguish_from; it waits for that create and for the classes it names, and takes its base from the class when it applies.'
+    attributes:
+      requirementType: functional
+      priority: medium
+    metadata:
+      created_at: 2026-12-04T18:50:01.495Z
+      updated_at: 2026-12-04T18:50:01.495Z
+      version: 1
+  timestamp: 2026-12-04T18:50:01.796Z
+  sequenceNumber: 0
+- type: relationship-add
+  elementId: motivation.requirement.new-classes-can-name-each-other-in-one-proposal::realizes::motivation.principle.agents-propose-and-people-decide
+  layerName: motivation
+  after:
+    source: motivation.requirement.new-classes-can-name-each-other-in-one-proposal
+    target: motivation.principle.agents-propose-and-people-decide
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-04T18:50:01.796Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::satisfies::motivation.requirement.new-classes-can-name-each-other-in-one-proposal
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: motivation.requirement.new-classes-can-name-each-other-in-one-proposal
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-04T18:50:01.796Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: application.applicationcomponent.dr-spec-changes-exporter::satisfies::motivation.requirement.new-classes-can-name-each-other-in-one-proposal
+  layerName: application
+  after:
+    source: application.applicationcomponent.dr-spec-changes-exporter
+    target: motivation.requirement.new-classes-can-name-each-other-in-one-proposal
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-04T18:50:01.796Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: product.milestone.agents-propose-spec-changes-without-workarounds::satisfies::motivation.requirement.new-classes-can-name-each-other-in-one-proposal
+  layerName: product
+  after:
+    source: product.milestone.agents-propose-spec-changes-without-workarounds
+    target: motivation.requirement.new-classes-can-name-each-other-in-one-proposal
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-04T18:50:01.796Z
+  sequenceNumber: 4

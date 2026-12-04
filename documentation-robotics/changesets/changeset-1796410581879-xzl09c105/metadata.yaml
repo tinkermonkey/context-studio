@@ -1,0 +1,18 @@
+id: changeset-1796410581879-xzl09c105
+name: extract-4ce7e59..cecb874
+description: "As-built record of #1983 (a class update may target a class the proposal creates, for distinguish_from), verifying the new-classes-name-each-other plan."
+created: 2026-12-04T18:56:21.890Z
+modified: 2026-12-04T21:53:06.623Z
+status: recorded
+baseSnapshot: v2:sha256:a909fea6bc87da34b8cc657341e8d60eeeb1adb1e724839f7e9334dfd598c64b
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796410188754-xdktu6qpd
+scope:
+  since: origin/1944-propose-changes-without-workarounds
+  codeCommit: cecb874049bc28350f2464d12ad92ce936bf9634
+stats:
+  additions: 0
+  modifications: 0
+  deletions: 0
