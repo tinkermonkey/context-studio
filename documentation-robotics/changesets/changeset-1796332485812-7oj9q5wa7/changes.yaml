@@ -8,7 +8,7 @@
     type: feature
     layer_id: product
     name: Fix Rules on the Owning Taxonomy
-    description: "When the mapping rules that block a delete (or allowed-value removal) belong to a mapping on another taxonomy, each of the server's suggested fixes for such a rule is offered as 'Start a proposal on <taxonomy>': choosing one starts a proposal on the owning taxonomy with that fix (or adds it to that taxonomy's open proposal), its rationale naming the blocked proposal. In the review inspector, the apply-failure state and the propose-delete drawer. The blocked change then shows which proposal must land first and its state; once it lands, the rule no longer names the entity, the refusal clears and the failure says the change can now be applied (#1866). The link is computed, not stored."
+    description: "When the mapping rules that block a delete (or allowed-value removal) belong to a mapping on another taxonomy, each of the server's suggested fixes for such a rule is offered under 'Start a proposal on <taxonomy>'. Where the chosen fix goes: with no open proposal there, a new one whose rationale names the blocked proposal; with one open, that one (named); with several open, the user first picks which one the fix joins, or a new proposal; nothing is picked for them. In the review inspector, the apply-failure state and the propose-delete drawer. The blocked change then shows which proposal must land first and its state; once it lands, the rule no longer names the entity, the refusal clears and the failure says the change can now be applied (#1866). The link is computed, not stored."
     attributes:
       priority: high
       status: delivered
@@ -21,7 +21,7 @@
       locations:
         - file: ux/src/components/proposals/review/BlockedChangeFixes.tsx
           symbol: BlockedChangeFixes
-  timestamp: 2026-12-03T21:30:16.535Z
+  timestamp: 2026-12-04T14:09:45.580Z
   sequenceNumber: 0
 - type: add
   elementId: application.applicationfunction.fix-on-the-owning-taxonomy
@@ -33,7 +33,7 @@
     type: applicationfunction
     layer_id: application
     name: Fix on the Owning Taxonomy
-    description: "ProposalService: for each mapping use on another taxonomy, the open proposal on that taxonomy with an undecided operation that stops the rule (or the settings) naming the entity is the one that must land first (fixed_elsewhere: proposal id, title, status, the fixing seq and its status), computed on every read, no table or column; such a use carries no suggested fixes. propose_rule_fixes takes mapping and mapping_rule fixes for one taxonomy and adds them to its newest open proposal (next free seqs), else proposes a new one whose rationale names the blocked proposal."
+    description: "ProposalService: for each mapping use on another taxonomy, the open proposal on that taxonomy with an undecided operation that stops the rule (or the settings) naming the entity is the one that must land first (fixed_elsewhere: proposal id, title, status, the fixing seq and its status), computed on every read, no table or column; such a use carries no suggested fixes. propose_rule_fixes takes mapping and mapping_rule fixes for one taxonomy and adds them to the open proposal into_proposal_id names, or the taxonomy's one open proposal (next free seqs); proposes a new one (rationale naming the blocked proposal) when none is open or new_proposal is set; with several open and no choice it refuses with rule_fix_choose_proposal."
     metadata:
       created_at: 2026-12-03T21:15:07.311Z
       updated_at: 2026-12-03T21:15:07.311Z
@@ -47,7 +47,7 @@
           symbol: ProposalService._fixed_elsewhere
         - file: local-server/domain/mapping/in_use.py
           symbol: FixElsewhere
-  timestamp: 2026-12-03T21:15:07.323Z
+  timestamp: 2026-12-04T14:09:45.613Z
   sequenceNumber: 1
 - type: add
   elementId: api.operation.propose-rule-fixes
@@ -59,7 +59,7 @@
     type: operation
     layer_id: api
     name: Propose Rule Fixes
-    description: "POST /api/proposals/rule-fixes: propose fixes to mapping rules on the taxonomy that owns them (mapping and mapping_rule operations, no seq): added to that taxonomy's newest open proposal, else a new proposal whose rationale names the blocked proposal. Returns the proposal and whether it was created. 422 when an operation is not a mapping or mapping-rule change of that taxonomy, or fails validation."
+    description: "POST /api/proposals/rule-fixes: propose fixes to mapping rules on the taxonomy that owns them (mapping and mapping_rule operations, no seq). They join the open proposal into_proposal_id names, or the taxonomy's one open proposal; with none open (or new_proposal) a new proposal whose rationale names the blocked proposal. Returns the proposal and whether it was created. 422 when an operation is not a mapping or mapping-rule change of that taxonomy, into_proposal_id is not open there, several are open and the request doesn't say which (rule_fix_choose_proposal), or a fix fails validation."
     attributes:
       operationId: propose_rule_fixes_api_proposals_rule_fixes_post
       summary: Propose Rule Fixes
@@ -83,7 +83,7 @@
         decided_by: agent
         decided_at: 2026-12-03T21:30:21.143Z
         changeset: changeset-1796332485812-7oj9q5wa7
-  timestamp: 2026-12-03T21:30:21.146Z
+  timestamp: 2026-12-04T14:09:45.634Z
   sequenceNumber: 2
 - type: relationship-add
   elementId: product.feature.fix-rules-on-the-owning-taxonomy::scheduled-for::product.milestone.mapping-fixes-are-guided-not-just-blocked
@@ -281,7 +281,7 @@
     type: testcasesketch
     layer_id: testing
     name: Rule of another taxonomy offers a proposal there
-    description: "Vitest: BlockedChangeFixes offers a rule of another taxonomy's fixes as Start a proposal on <taxonomy>, calls propose rule fixes with the blocked proposal, and shows the proposal that must land first with its state when fixed_elsewhere is set."
+    description: "Vitest: BlockedChangeFixes offers a rule of another taxonomy's fixes as Start a proposal on <taxonomy>; names the one open proposal there the fix joins; with several open asks which one (or a new proposal) before any fix is enabled; calls propose rule fixes with the blocked proposal and the choice; and shows the proposal that must land first with its state when fixed_elsewhere is set."
     attributes:
       status: automated
       implementationFormat: automated
@@ -293,7 +293,7 @@
       provenance: manual
       locations:
         - file: ux/src/components/proposals/review/__tests__/BlockedChangeFixes.test.tsx
-  timestamp: 2026-12-03T21:30:16.587Z
+  timestamp: 2026-12-04T14:09:45.654Z
   sequenceNumber: 16
 - type: add
   elementId: testing.testcasesketch.start-the-fix-on-the-owning-taxonomy
