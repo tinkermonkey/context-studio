@@ -1,0 +1,363 @@
+- type: add
+  elementId: api.operation.get-review-value
+  layerName: api
+  after:
+    id: 0867862b-566e-4b3c-b035-42a6d974909d
+    path: api.operation.get-review-value
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Get Review Value
+    description: The review value of each extraction pipeline and version, over the last N days or all time.
+    attributes:
+      operationId: get_review_value_api_review_value_get
+      summary: Get Review Value
+      tags: proposals
+      http_method: GET
+      http_path: /api/review-value
+    metadata:
+      created_at: 2026-12-04T21:40:57.735Z
+      updated_at: 2026-12-04T21:40:57.735Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/review_value_routes.py
+          symbol: GET /review-value
+  timestamp: 2026-12-04T21:40:57.761Z
+  sequenceNumber: 0
+- type: add
+  elementId: api.responses.get-review-value-responses
+  layerName: api
+  after:
+    id: 9e3ce3f3-131d-4560-b0a9-5a6b32d8d0a4
+    path: api.responses.get-review-value-responses
+    spec_node_id: api.responses
+    type: responses
+    layer_id: api
+    name: get-review-value-responses
+    metadata:
+      created_at: 2026-12-04T21:40:57.735Z
+      updated_at: 2026-12-04T21:40:57.735Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/review_value_routes.py
+          symbol: get_review_value
+  timestamp: 2026-12-04T21:40:57.761Z
+  sequenceNumber: 1
+- type: add
+  elementId: ux.dataconfig.use-review-value
+  layerName: ux
+  after:
+    id: b6fb8a63-5794-4f08-9897-77a635f32937
+    path: ux.dataconfig.use-review-value
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useReviewValue
+    description: GET /api/review-value.
+    attributes:
+      source: api
+      target: api.operation.get-review-value
+    metadata:
+      created_at: 2026-12-04T21:40:57.736Z
+      updated_at: 2026-12-04T21:40:57.736Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/proposals/useReviewValue.ts
+          symbol: useReviewValue
+  timestamp: 2026-12-04T21:40:57.761Z
+  sequenceNumber: 2
+- type: add
+  elementId: ux.view.review-value-view
+  layerName: ux
+  after:
+    id: fe00e76a-e413-4976-9d13-0d67ab6f859e
+    path: ux.view.review-value-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Review Value View
+    description: Stat tiles, the by-pipeline-and-version table, the rejection-reason bars, and a 30 days / all time switch.
+    attributes:
+      type: page
+      routable: true
+    metadata:
+      created_at: 2026-12-04T21:40:57.736Z
+      updated_at: 2026-12-04T21:40:57.736Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/value/ReviewValuePage.tsx
+          symbol: ReviewValuePage
+  timestamp: 2026-12-04T21:40:57.761Z
+  sequenceNumber: 3
+- type: add
+  elementId: navigation.route.review-value-route
+  layerName: navigation
+  after:
+    id: 5ec2abf6-87d0-4b6c-a0c3-c7e32680a5f3
+    path: navigation.route.review-value-route
+    spec_node_id: navigation.route
+    type: route
+    layer_id: navigation
+    name: Review Value Route
+    attributes:
+      type: public
+      title: /app/pipelines/review-value
+    metadata:
+      created_at: 2026-12-04T21:40:57.736Z
+      updated_at: 2026-12-04T21:40:57.736Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/routes/app/pipelines/review-value.tsx
+          symbol: Route
+  timestamp: 2026-12-04T21:40:57.761Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: api.operation.get-review-value::composes::api.responses.get-review-value-responses
+  layerName: api
+  after:
+    source: api.operation.get-review-value
+    target: api.responses.get-review-value-responses
+    predicate: composes
+    layer: api
+    category: structural
+  timestamp: 2026-12-04T21:40:57.761Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: ux.view.review-value-view::binds-to::ux.dataconfig.use-review-value
+  layerName: ux
+  after:
+    source: ux.view.review-value-view
+    target: ux.dataconfig.use-review-value
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-04T21:40:57.761Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: navigation.route.review-value-route::maps-to::ux.view.review-value-view
+  layerName: navigation
+  after:
+    source: navigation.route.review-value-route
+    target: ux.view.review-value-view
+    predicate: maps-to
+    layer: navigation
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T21:40:57.761Z
+  sequenceNumber: 7
+- type: add
+  elementId: product.feature.review-value
+  layerName: product
+  after:
+    id: 551fe637-8f0c-4fa3-9235-155c36ae8f37
+    path: product.feature.review-value
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Review Value
+    description: "/app/pipelines/review-value: what each extraction pipeline and version saves the person reviewing it, from normal reviews: kept as proposed, class changed, rejected, added per document, minutes per kept element, cost per document and why elements are rejected."
+    attributes:
+      priority: high
+      status: developing
+    metadata:
+      created_at: 2026-12-04T21:41:06.738Z
+      updated_at: 2026-12-04T21:41:06.738Z
+      version: 1
+  timestamp: 2026-12-04T21:41:06.765Z
+  sequenceNumber: 8
+- type: add
+  elementId: application.applicationservice.review-value-service
+  layerName: application
+  after:
+    id: 9ef0c04e-2c79-4a6c-a3ea-f9da567b293b
+    path: application.applicationservice.review-value-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Review Value Service
+    description: "Aggregates people's decisions on individual extraction proposals by origin (implementation, configuration, version, model): reviews, kept, class changed, rejected, added, review time per kept element, run cost per document, rejection reasons. Totals only."
+    attributes:
+      serviceType: synchronous
+    metadata:
+      created_at: 2026-12-04T21:41:06.739Z
+      updated_at: 2026-12-04T21:41:06.739Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/review_value.py
+          symbol: ReviewValueService
+  timestamp: 2026-12-04T21:41:06.765Z
+  sequenceNumber: 9
+- type: add
+  elementId: api.response.review-value-response
+  layerName: api
+  after:
+    id: 1945732f-d4de-47a3-bdaf-ed225225e79e
+    path: api.response.review-value-response
+    spec_node_id: api.response
+    type: response
+    layer_id: api
+    name: ReviewValueResponse
+    description: Totals over every reviewed extraction, a row per pipeline origin, and the rejection reasons with counts.
+    attributes:
+      description: Totals over every reviewed extraction, a row per pipeline origin, and the rejection reasons with counts.
+    metadata:
+      created_at: 2026-12-04T21:41:06.739Z
+      updated_at: 2026-12-04T21:41:06.739Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/schemas/review_value.py
+          symbol: ReviewValueResponse
+  timestamp: 2026-12-04T21:41:06.765Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: product.feature.review-value::realizes::product.softwarecapability.extraction-benchmarking
+  layerName: product
+  after:
+    source: product.feature.review-value
+    target: product.softwarecapability.extraction-benchmarking
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-04T21:41:06.765Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: product.feature.review-value::serves::product.persona.ontology-curator
+  layerName: product
+  after:
+    source: product.feature.review-value
+    target: product.persona.ontology-curator
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-04T21:41:06.765Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: product.feature.review-value::scheduled-for::product.milestone.extraction-you-can-trust-on-real-documents
+  layerName: product
+  after:
+    source: product.feature.review-value
+    target: product.milestone.extraction-you-can-trust-on-real-documents
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-04T21:41:06.765Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: application.applicationservice.review-value-service::realizes::product.feature.review-value
+  layerName: application
+  after:
+    source: application.applicationservice.review-value-service
+    target: product.feature.review-value
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-04T21:41:06.765Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: application.applicationservice.review-value-service::realizes::business.businessservice.pipeline-benchmarking-service
+  layerName: application
+  after:
+    source: application.applicationservice.review-value-service
+    target: business.businessservice.pipeline-benchmarking-service
+    predicate: realizes
+    layer: application
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-04T21:41:06.765Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: application.applicationservice.review-value-service::depends-on::application.applicationservice.proposal-service
+  layerName: application
+  after:
+    source: application.applicationservice.review-value-service
+    target: application.applicationservice.proposal-service
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T21:41:06.765Z
+  sequenceNumber: 16
+- type: relationship-add
+  elementId: application.applicationservice.review-value-service::depends-on::application.applicationservice.pipeline-run-repository
+  layerName: application
+  after:
+    source: application.applicationservice.review-value-service
+    target: application.applicationservice.pipeline-run-repository
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T21:41:06.765Z
+  sequenceNumber: 17
+- type: relationship-add
+  elementId: api.operation.get-review-value::references::application.applicationservice.review-value-service
+  layerName: api
+  after:
+    source: api.operation.get-review-value
+    target: application.applicationservice.review-value-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T21:41:06.765Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: api.operation.get-review-value::exposes::product.feature.review-value
+  layerName: api
+  after:
+    source: api.operation.get-review-value
+    target: product.feature.review-value
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-04T21:41:06.765Z
+  sequenceNumber: 19
+- type: relationship-add
+  elementId: api.responses.get-review-value-responses::composes::api.response.review-value-response
+  layerName: api
+  after:
+    source: api.responses.get-review-value-responses
+    target: api.response.review-value-response
+    predicate: composes
+    layer: api
+    category: structural
+  timestamp: 2026-12-04T21:41:06.765Z
+  sequenceNumber: 20
+- type: relationship-add
+  elementId: ux.dataconfig.use-review-value::maps-to::api.response.review-value-response
+  layerName: ux
+  after:
+    source: ux.dataconfig.use-review-value
+    target: api.response.review-value-response
+    predicate: maps-to
+    layer: ux
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-04T21:41:06.765Z
+  sequenceNumber: 21
+- type: relationship-add
+  elementId: ux.view.review-value-view::realizes::product.feature.review-value
+  layerName: ux
+  after:
+    source: ux.view.review-value-view
+    target: product.feature.review-value
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-04T21:41:06.765Z
+  sequenceNumber: 22

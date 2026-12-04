@@ -269,6 +269,7 @@ function AppShell() {
                   { id: "pipelines-types", label: "Pipeline types" },
                   { id: "pipelines-runs", label: "Runs" },
                   { id: "pipelines-gold", label: "Benchmark gold" },
+                  { id: "pipelines-review-value", label: "Review value" },
                 ],
               },
               { id: "graph", label: "Graph view", icon: "graph" },

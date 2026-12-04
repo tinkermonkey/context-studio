@@ -1,15 +1,32 @@
 # Git hooks run from the repo root (context-studio); the npm package lives in ux/.
+# A worktree made with `./dev.sh --worktree --setup` links ux/node_modules and the venv from
+# the main checkout; one made another way (or with --backend-only) may have neither.
+main_checkout=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
+setup_hint="run ./dev.sh --worktree --setup from this worktree (or see the README's Quick start)"
+
+# Front end: only when the commit stages something under ux/.
 # --no-stash: the only task (validate-selectors) rewrites nothing, so there is nothing to
 # back up, and lint-staged's default backup goes through the git stash, which every
 # worktree and session shares.
-cd ux && npx lint-staged --no-stash
+if [ -n "$(git diff --cached --name-only -- ux/)" ]; then
+  if [ ! -x ux/node_modules/.bin/lint-staged ] || [ ! -x ux/node_modules/.bin/tsx ]; then
+    echo "pre-commit: ux/node_modules is missing or incomplete, so the front-end checks can't run; run ./dev.sh --worktree --setup from this worktree, without --backend-only (or see the README's Quick start)"
+    exit 1
+  fi
+  (cd ux && ./node_modules/.bin/lint-staged --no-stash) || exit 1
+fi
 
 # Python formatting: black is pinned in local-server/requirements-dev.txt and configured in
 # local-server/pyproject.toml. Check the staged files under local-server/ (nothing is rewritten).
-cd ../local-server
 staged_py=$(git diff --cached --name-only --diff-filter=ACM -- 'local-server/*.py' | sed 's#^local-server/##')
 if [ -n "$staged_py" ]; then
-  black_bin=$PWD/.venv/bin/black
-  [ -x "$black_bin" ] || black_bin=black
-  echo "$staged_py" | xargs "$black_bin" --check || { echo "black: run it on the files above"; exit 1; }
+  black_bin=
+  for candidate in "$PWD/local-server/.venv/bin/black" "$main_checkout/local-server/.venv/bin/black"; do
+    if [ -x "$candidate" ]; then black_bin=$candidate; break; fi
+  done
+  [ -n "$black_bin" ] || black_bin=$(command -v black) || {
+    echo "pre-commit: no black found in local-server/.venv, the main checkout's venv or PATH; $setup_hint"
+    exit 1
+  }
+  (cd local-server && echo "$staged_py" | xargs "$black_bin" --check) || { echo "black: run it on the files above"; exit 1; }
 fi

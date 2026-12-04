@@ -65,7 +65,7 @@ ux.dataconfig.use-add-source:
   type: dataconfig
   layer_id: ux
   name: useAddSource
-  description: POST /api/sources.
+  description: 'POST /api/sources. Refreshes sources and datasets after it: the first source of a taxonomy with no dataset makes its "default" dataset.'
   attributes:
     source: api
     target: api.operation.add-source
@@ -1029,7 +1029,7 @@ ux.dataconfig.use-entity-sources:
   type: dataconfig
   layer_id: ux
   name: useEntitySources
-  description: GET /api/individuals/{individual_id}/sources, GET /api/relationships/{relationship_id}/sources.
+  description: GET /api/individuals/{individual_id}/sources, GET /api/relationships/{relationship_id}/sources, GET /api/classes/{class_id}/sources.
   attributes:
     source: api
     target: api.operation.get-individual-sources
@@ -3272,4 +3272,24 @@ ux.dataconfig.use-export-gold:
   metadata:
     created_at: 2026-12-04T17:25:57.906Z
     updated_at: 2026-12-04T17:25:57.906Z
+    version: 1
+ux.dataconfig.use-review-value:
+  id: b6fb8a63-5794-4f08-9897-77a635f32937
+  path: ux.dataconfig.use-review-value
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useReviewValue
+  description: GET /api/review-value.
+  attributes:
+    source: api
+    target: api.operation.get-review-value
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/proposals/useReviewValue.ts
+        symbol: useReviewValue
+  metadata:
+    created_at: 2026-12-04T21:40:57.736Z
+    updated_at: 2026-12-04T21:40:57.736Z
     version: 1

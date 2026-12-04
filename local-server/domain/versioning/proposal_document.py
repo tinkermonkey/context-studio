@@ -48,8 +48,10 @@ a mapping's `target` (the target taxonomy's identifier) and `settings`; a
 mapping rule's `mapping`, `kind`, `params`, `position` (0 first among its
 kind's rules), `curation`. On every kind `identifier`, `title`, `description`
 and the rest of what an operation on it may set (`color`,
-`external_references`, a class's `distinguish_from` / `evidence_signals` /
-`standard_reference`, an attribute's `sort_order`, a relationship type's
+`external_references`, a class's `distinguish_from` (a list of
+{"class": <class identifier>, "when": when to use that class instead}; export
+writes "class": null for a class deleted since) /
+`evidence_signals` / `standard_reference`, an attribute's `sort_order`, a relationship type's
 `is_relevant`). A relationship type is the taxonomy's when one of its ends
 is one of the taxonomy's classes, or it has no ends. A rule's params and a
 mapping's settings name entities as the bundle's mappings do: a source-side
@@ -61,7 +63,10 @@ A field may name an entity created earlier in the same document; Context
 Studio links the two. A delete's `replacement` names the class, relationship
 type or predicate that replaces the deleted one, in the workspace or created
 earlier in the document. An operation's `target` must already be in the
-workspace: to change what a create makes, put it in the create's fields.
+workspace: to change what a create makes, put it in the create's fields. The
+one exception is a class's `distinguish_from`, so two new classes can name
+each other: create the first, create the second naming the first, then update
+the first, its `target` the first's identifier, with only `distinguish_from`.
 
 `base_revision` is the revision of the client's source the changes were drafted
 against; without one, the proposal records the revision the taxonomy was last
@@ -140,8 +145,10 @@ CARDINALITY = "cardinality"
 CARDINALITY_FIELDS = ("min_per_source", "max_per_source", "max_per_target")
 # A field that names the operation's taxonomy (a scheme's), implied by the document
 _TAXONOMY_FIELD = "taxonomy_id"
-# The fields that name entities inside them: a rule's params, a mapping's settings
+# The fields that name entities inside them: a rule's params, a mapping's settings,
+# a class's distinguish_from entries
 _PARAMS, _SETTINGS = "params", "settings"
+_DISTINGUISH_FROM = "distinguish_from"
 # The kind of entity a rule reference names, as an operation kind
 _REFERENCE_KINDS = {
     EntityKind.CLASS: K.CLASS,
@@ -457,10 +464,15 @@ class _Reader:
             if not isinstance(target, str) or not target:
                 raise ValueError(f"an {op.value} needs a target, the {kind.value}'s name")
             target_id = self.names.id_of(kind, target)
-            if target_id is None and (kind, target) in self.planned:
+            planned = self.planned.get((kind, target)) if target_id is None else None
+            if planned is not None and op is OperationType.UPDATE and kind is K.CLASS:
+                # A class the document creates, updated for its distinguish_from (#1989)
+                target_id = planned
+            elif planned is not None:
                 raise ValueError(
                     f"{target!r} is created earlier in the document; an {op.value} targets"
                     " what is already in the workspace, so put the change in the create"
+                    " (only a class's distinguish_from may be updated this way)"
                 )
             if target_id is None:
                 raise ValueError(f"no {kind.value} {target!r} in {self.taxonomy.identifier!r}")
@@ -524,12 +536,28 @@ class _Reader:
                 value = self._reference(renamed.names, value, name)
             if internal == "default_value":
                 value = _default_text(value)
+            if kind is K.CLASS and internal == _DISTINGUISH_FROM and value is not None:
+                value = self._distinguish_from(value)
             resolved[internal] = value
         if kind is K.SCHEME and op is OperationType.CREATE:
             resolved[_TAXONOMY_FIELD] = self.taxonomy.id
         if kind in _MAPPING_KINDS and (_PARAMS in resolved or _SETTINGS in resolved):
             self._resolve_rule_names(kind, resolved, target_id)
         return resolved
+
+    def _distinguish_from(self, entries: Any) -> list[dict[str, Any]]:
+        """A class's distinguish_from, each entry's class named by identifier resolved."""
+        if not isinstance(entries, list) or not all(
+            isinstance(entry, dict) and set(entry) <= {"class", "when"} for entry in entries
+        ):
+            raise ValueError('distinguish_from must be a list of {"class", "when"}')
+        return [
+            {
+                "class_id": self._reference(K.CLASS, entry.get("class"), _DISTINGUISH_FROM),
+                "when": entry.get("when"),
+            }
+            for entry in entries
+        ]
 
     def _resolve_rule_names(
         self, kind: OperationKind, resolved: dict[str, Any], target_id: str | None
@@ -852,6 +880,8 @@ class _Writer:
                 continue
             if kind in _MAPPING_KINDS and name in (_PARAMS, _SETTINGS) and value is not None:
                 value = self._rule_names(operation, fields, name, value)
+            if kind is K.CLASS and name == _DISTINGUISH_FROM and isinstance(value, list):
+                value = [self._distinguish_entry(entry) for entry in value]
             renamed = _RENAMED[kind].get(name)
             if renamed is None:
                 written[name] = value
@@ -862,6 +892,17 @@ class _Writer:
         if cardinality:
             written[CARDINALITY] = cardinality
         return written
+
+    def _distinguish_entry(self, entry: Mapping[str, Any]) -> dict[str, Any]:
+        """
+        A distinguish_from entry by identifier. A class deleted since has no name:
+        its entry is kept with class null, so the operation still exports.
+        """
+        try:
+            name: str | None = self._name(K.CLASS, str(entry.get("class_id")))
+        except ValueError:
+            name = None
+        return {"class": name, "when": entry.get("when")}
 
     def _rule_names(
         self, operation: ProposedOperation, fields: Mapping[str, Any], name: str, value: Any

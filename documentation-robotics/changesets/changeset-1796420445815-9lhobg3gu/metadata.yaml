@@ -1,0 +1,24 @@
+id: changeset-1796420445815-9lhobg3gu
+name: review-value-by-pipeline
+description: |-
+  Measure what each extraction pipeline saves the person reviewing it (#1616, narrowed 2026-12-04): an aggregate over the review decisions on individual extraction proposals, grouped by their origin (implementation, configuration, version, model), and the Review value page that shows it. The from-scratch baseline is #1974 and is not built here; its row appears once it exists.
+
+  **In scope:**
+  - `application.applicationservice.review-value-service`: aggregates people's decisions on individual creates per origin: reviews, kept as proposed, class changed, rejected, added per document, minutes per kept element (timed reviews only), cost per document (the runs' recorded `cost_usd`), rejection reasons; last 30 days or all time. Only totals, never elements, so holdout documents appear in aggregate only.
+  - `api.operation.get-review-value` (`GET /api/review-value?days=`), `api.response.review-value-response`
+  - `ux.view.review-value-view` at `/app/pipelines/review-value` (`navigation.route.review-value-route`), bound to `ux.dataconfig.use-review-value`: stat tiles, the by-pipeline table, rejection-reason bars, a 30 days / all time switch
+  - `product.feature.review-value` for the milestone "Extraction you can trust on real documents"
+
+  **Done when:** aggregate unit tests, route tests, component tests and visual QA pass, and the page shows the live workspace's reviews.
+created: 2026-12-04T21:40:45.833Z
+modified: 2026-12-04T22:03:05.781Z
+status: committed
+baseSnapshot: v2:sha256:bee4140ab399dd87ad616812975c2dd087e7c412ef56b9bd4951a71e55d59c53
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 23
+  modifications: 0
+  deletions: 0
+lastSequence: 22

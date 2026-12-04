@@ -1,0 +1,19 @@
+id: changeset-1796421682250-xx1op2srg
+name: extract-8b3a629..554eaf1
+description: As-built record of the Review value build (#1616), from codebase_extract since origin/main, to verify the plan `review-value-by-pipeline`.
+created: 2026-12-04T22:01:22.263Z
+modified: 2026-12-04T22:03:05.867Z
+status: recorded
+baseSnapshot: v2:sha256:bee4140ab399dd87ad616812975c2dd087e7c412ef56b9bd4951a71e55d59c53
+origin:
+  kind: plan
+purpose: verification
+verifies: changeset-1796420445815-9lhobg3gu
+scope:
+  since: origin/main
+  codeCommit: 554eaf1ea605e83eec9e17cfe877e142e3070d98
+stats:
+  additions: 9
+  modifications: 0
+  deletions: 0
+lastSequence: 8

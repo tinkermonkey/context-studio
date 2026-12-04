@@ -943,6 +943,21 @@ motivation.requirement.new-classes-can-name-each-other-in-one-proposal:
     created_at: 2026-12-04T18:50:01.495Z
     updated_at: 2026-12-04T18:50:01.495Z
     version: 1
+motivation.requirement.a-proposal-document-names-distinguish-from-classes-by-identifier:
+  id: 0bd9c6d0-71e6-441b-94bc-5963ecbc3e49
+  path: motivation.requirement.a-proposal-document-names-distinguish-from-classes-by-identifier
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A proposal document names distinguish_from classes by identifier
+  description: A proposal document's distinguish_from entries name classes by identifier, both ways, including a class the same document creates; two new classes name each other by a create, a create, and an update of the first naming the second.
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-04T20:04:12.057Z
+    updated_at: 2026-12-04T20:04:12.057Z
+    version: 1
 motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support:
   id: 293fb103-f205-41d9-8f82-85a2b570b8e9
   path: motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support

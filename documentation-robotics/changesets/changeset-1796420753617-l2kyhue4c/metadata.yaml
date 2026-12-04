@@ -1,0 +1,19 @@
+id: changeset-1796420753617-l2kyhue4c
+name: extract-8b3a629..1df0595
+description: verify
+created: 2026-12-04T21:45:53.642Z
+modified: 2026-12-04T21:47:40.787Z
+status: recorded
+baseSnapshot: v2:sha256:bee4140ab399dd87ad616812975c2dd087e7c412ef56b9bd4951a71e55d59c53
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796420509425-ku7nud0ui
+scope:
+  since: origin/main
+  codeCommit: 1df05954df66c18ad91ddb99b23e21caedfea3e5
+stats:
+  additions: 8
+  modifications: 2
+  deletions: 0
+lastSequence: 9

@@ -1,0 +1,18 @@
+id: changeset-1796414885450-wy04gvtww
+name: extract-83ec623..df0327d
+description: "As-built record of #1989 (proposal document distinguish_from by identifier, new classes name each other), verifying the document-classes-name-each-other plan."
+created: 2026-12-04T20:08:05.461Z
+modified: 2026-12-04T22:14:44.478Z
+status: recorded
+baseSnapshot: v2:sha256:2b6a28d92fd6940db771be6623aa850f5f45b8997940f1d020cb537ddf73cd1b
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796414636756-lrv249k4e
+scope:
+  since: 83ec6236
+  codeCommit: df0327d345d225004f6b3e7903f39a624f859e81
+stats:
+  additions: 0
+  modifications: 0
+  deletions: 0

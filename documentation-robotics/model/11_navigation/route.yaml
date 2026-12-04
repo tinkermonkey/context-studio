@@ -713,3 +713,22 @@ navigation.route.advocates-route:
     created_at: 2026-12-03T22:51:02.318Z
     updated_at: 2026-12-03T22:51:02.318Z
     version: 1
+navigation.route.review-value-route:
+  id: 5ec2abf6-87d0-4b6c-a0c3-c7e32680a5f3
+  path: navigation.route.review-value-route
+  spec_node_id: navigation.route
+  type: route
+  layer_id: navigation
+  name: Review Value Route
+  attributes:
+    type: public
+    title: /app/pipelines/review-value
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/routes/app/pipelines/review-value.tsx
+        symbol: Route
+  metadata:
+    created_at: 2026-12-04T21:40:57.736Z
+    updated_at: 2026-12-04T21:40:57.736Z
+    version: 1

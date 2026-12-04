@@ -16,11 +16,11 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 286   |
-| Intra-Layer Relationships | 499   |
-| Inter-Layer Relationships | 424   |
-| Inbound Relationships     | 102   |
-| Outbound Relationships    | 322   |
+| Elements                  | 288   |
+| Intra-Layer Relationships | 501   |
+| Inter-Layer Relationships | 427   |
+| Inbound Relationships     | 103   |
+| Outbound Relationships    | 324   |
 
 **Cross-Layer References**:
 
@@ -103,7 +103,7 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-enqueue-batch-runs`              | `dataconfig`        | 1             |
 | `ux.dataconfig.use-entities-by-id`                  | `dataconfig`        | 6             |
 | `ux.dataconfig.use-entity-counts`                   | `dataconfig`        | 6             |
-| `ux.dataconfig.use-entity-sources`                  | `dataconfig`        | 2             |
+| `ux.dataconfig.use-entity-sources`                  | `dataconfig`        | 3             |
 | `ux.dataconfig.use-entity-type-query`               | `dataconfig`        | 6             |
 | `ux.dataconfig.use-export-bundle`                   | `dataconfig`        | 1             |
 | `ux.dataconfig.use-export-claims`                   | `dataconfig`        | 1             |
@@ -170,6 +170,7 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-revert-change-proposal`          | `dataconfig`        | 2             |
 | `ux.dataconfig.use-revert-preview`                  | `dataconfig`        | 1             |
 | `ux.dataconfig.use-revert-run`                      | `dataconfig`        | 1             |
+| `ux.dataconfig.use-review-value`                    | `dataconfig`        | 1             |
 | `ux.dataconfig.use-run-grounding-workflow`          | `dataconfig`        | 2             |
 | `ux.dataconfig.use-run-pipeline`                    | `dataconfig`        | 5             |
 | `ux.dataconfig.use-run-wizard`                      | `dataconfig`        | 5             |
@@ -269,7 +270,7 @@ User interface components, screens, and user experience elements.
 | `ux.view.benchmark-gold-view`                       | `view`              | 1             |
 | `ux.view.cascade-delete-dialog`                     | `view`              | 0             |
 | `ux.view.claims-view`                               | `view`              | 11            |
-| `ux.view.class-detail-view`                         | `view`              | 21            |
+| `ux.view.class-detail-view`                         | `view`              | 22            |
 | `ux.view.class-drawer`                              | `view`              | 18            |
 | `ux.view.classes-view`                              | `view`              | 7             |
 | `ux.view.command-palette`                           | `view`              | 0             |
@@ -307,6 +308,7 @@ User interface components, screens, and user experience elements.
 | `ux.view.relationships-view`                        | `view`              | 7             |
 | `ux.view.retire-advocate-dialog`                    | `view`              | 0             |
 | `ux.view.revert-proposal-dialog`                    | `view`              | 3             |
+| `ux.view.review-value-view`                         | `view`              | 1             |
 | `ux.view.run-detail-drawer`                         | `view`              | 7             |
 | `ux.view.run-wizard-view`                           | `view`              | 5             |
 | `ux.view.scheme-drawer`                             | `view`              | 8             |
@@ -385,6 +387,7 @@ flowchart TB
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.proposals-route`                                                     | `ux.view.proposals-view`                                                     | `ux`         | `maps-to`    | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.reference-sources-route`                                             | `ux.view.reference-sources-view`                                             | `ux`         | `maps-to`    | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.relationships-route`                                                 | `ux.view.relationships-view`                                                 | `ux`         | `maps-to`    | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                      | `navigation.route.review-value-route`                                                  | `ux.view.review-value-view`                                                  | `ux`         | `maps-to`    | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.run-wizard-route`                                                    | `ux.view.run-wizard-view`                                                    | `ux`         | `maps-to`    | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.settings-route`                                                      | `ux.view.settings-view`                                                      | `ux`         | `maps-to`    | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.sources-route`                                                       | `ux.view.sources-view`                                                       | `ux`         | `maps-to`    | many-to-many | medium   |
@@ -603,6 +606,7 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-revert-change-proposal`                                             | `api.response.change-proposal-revert-response`                               | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-revert-preview`                                                     | `api.response.revert-preview-response`                                       | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-revert-run`                                                         | `api.response.revert-run-response`                                           | `api`        | `maps-to`    | many-to-many | medium   |
+| `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-review-value`                                                       | `api.response.review-value-response`                                         | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-run-grounding-workflow`                                             | `api.response.workflow-run-response`                                         | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.requestbody`                 | `ux.dataconfig.use-run-pipeline`                                                       | `api.requestbody.pipeline-run-request`                                       | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-run-pipeline`                                                       | `api.response.pipeline-run-response`                                         | `api`        | `maps-to`    | many-to-many | medium   |
@@ -753,6 +757,7 @@ flowchart TB
 | `ux.view.realizes.product.feature`                      | `ux.view.revert-proposal-dialog`                                                       | `product.feature.proposal-queue-and-detail`                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`              | `ux.view.revert-proposal-dialog`                                                       | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`          | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.serves.business.businessrole`                  | `ux.view.revert-proposal-dialog`                                                       | `business.businessrole.reviewer`                                             | `business`   | `serves`     | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                      | `ux.view.review-value-view`                                                            | `product.feature.review-value`                                               | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.run-detail-drawer`                                                            | `product.feature.runs-page`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.run-wizard-view`                                                              | `product.feature.pipeline-run-wizard`                                        | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.depends-on.technology.systemsoftware`          | `ux.view.scheme-drawer`                                                                | `technology.systemsoftware.tan-stack-form`                                   | `technology` | `depends-on` | many-to-many | medium   |
@@ -1119,7 +1124,7 @@ POST /api/proposals/\{proposal_id\}/operations.
 
 **Type**: `dataconfig`
 
-POST /api/sources.
+POST /api/sources. Refreshes sources and datasets after it: the first source of a taxonomy with no dataset makes its "default" dataset.
 
 #### Attributes
 
@@ -2468,7 +2473,7 @@ GET /api/taxonomies, GET /api/schemes, GET /api/classes, GET /api/individuals, G
 
 **Type**: `dataconfig`
 
-GET /api/individuals/\{individual_id\}/sources, GET /api/relationships/\{relationship_id\}/sources.
+GET /api/individuals/\{individual_id\}/sources, GET /api/relationships/\{relationship_id\}/sources, GET /api/classes/\{class_id\}/sources.
 
 #### Attributes
 
@@ -2482,6 +2487,7 @@ GET /api/individuals/\{individual_id\}/sources, GET /api/relationships/\{relatio
 | Type        | Related Element                       | Predicate  | Direction |
 | ----------- | ------------------------------------- | ---------- | --------- |
 | inter-layer | `api.response.entity-source-response` | `maps-to`  | outbound  |
+| intra-layer | `ux.view.class-detail-view`           | `binds-to` | inbound   |
 | intra-layer | `ux.view.individual-detail-view`      | `binds-to` | inbound   |
 | intra-layer | `ux.view.relationship-drawer`         | `binds-to` | inbound   |
 
@@ -4019,6 +4025,28 @@ POST /api/pipelines/runs/\{run_id\}/revert.
 | ----------- | ---------------------------------- | ---------- | --------- |
 | inter-layer | `api.response.revert-run-response` | `maps-to`  | outbound  |
 | intra-layer | `ux.view.run-detail-drawer`        | `binds-to` | inbound   |
+
+### useReviewValue {#usereviewvalue}
+
+**ID**: `ux.dataconfig.use-review-value`
+
+**Type**: `dataconfig`
+
+GET /api/review-value.
+
+#### Attributes
+
+| Name   | Value                          |
+| ------ | ------------------------------ |
+| source | api                            |
+| target | api.operation.get-review-value |
+
+#### Relationships
+
+| Type        | Related Element                      | Predicate  | Direction |
+| ----------- | ------------------------------------ | ---------- | --------- |
+| inter-layer | `api.response.review-value-response` | `maps-to`  | outbound  |
+| intra-layer | `ux.view.review-value-view`          | `binds-to` | inbound   |
 
 ### useRunGroundingWorkflow {#userungroundingworkflow}
 
@@ -6177,6 +6205,7 @@ One class with attributes, individuals, relationships and in-use checks.
 | intra-layer | `ux.dataconfig.use-class-counts`                  | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-classes-by-ids`                | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-datasets`                      | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-entity-sources`                | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-individuals`                   | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-individuals-by-ids`            | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-predicates-by-ids`             | `binds-to` | outbound  |
@@ -7323,6 +7352,29 @@ Confirm an in-place revert of an unlanded proposal: names the fields edited sinc
 | intra-layer | `ux.dataconfig.use-revert-change-proposal`                          | `binds-to`     | outbound  |
 | intra-layer | `ux.dataconfig.use-revert-preview`                                  | `binds-to`     | outbound  |
 
+### Review Value View {#review-value-view}
+
+**ID**: `ux.view.review-value-view`
+
+**Type**: `view`
+
+Stat tiles, the by-pipeline-and-version table, the rejection-reason bars, and a 30 days / all time switch.
+
+#### Attributes
+
+| Name     | Value |
+| -------- | ----- |
+| routable | true  |
+| type     | page  |
+
+#### Relationships
+
+| Type        | Related Element                       | Predicate  | Direction |
+| ----------- | ------------------------------------- | ---------- | --------- |
+| inter-layer | `navigation.route.review-value-route` | `maps-to`  | inbound   |
+| inter-layer | `product.feature.review-value`        | `realizes` | outbound  |
+| intra-layer | `ux.dataconfig.use-review-value`      | `binds-to` | outbound  |
+
 ### Run Detail Drawer {#run-detail-drawer}
 
 **ID**: `ux.view.run-detail-drawer`
@@ -7671,4 +7723,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-04T22:27:39.984Z | Model Version: 0.1.0
+Generated: 2026-12-04T23:32:25.726Z | Model Version: 0.1.0

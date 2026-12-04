@@ -77,6 +77,7 @@ export const QUERY_KEYS = {
   // Provenance: under each entity's root, so proposal applies and reverts refresh it.
   individualSources: (id: string) => ["individuals", id, "sources"] as const,
   relationshipSources: (id: string) => ["relationships", "by-id", id, "sources"] as const,
+  classSources: (id: string) => ["classes", id, "sources"] as const,
   // Sources (/api/sources): files, web pages and text extracted from.
   sourcesRoot: ["sources"] as const,
   // A taxonomy's list (Data › Sources); "list" keeps it apart from a source's id.
@@ -106,6 +107,8 @@ export const QUERY_KEYS = {
   /** Two proposals compared (/api/proposals/{a}/compare/{b}); under changeProposalsRoot. */
   proposalComparison: (a: string, b: string, sampleSize: number) =>
     ["change-proposals", "compare", a, b, sampleSize] as const,
+  /** The review value per pipeline (/api/review-value); under changeProposalsRoot, so decisions refresh it. */
+  reviewValue: (days: number | null) => ["change-proposals", "review-value", days] as const,
   changeProposal: (id: string) => ["change-proposals", id] as const,
   /** A proposal as it would be stored (POST /api/proposals?dry_run=true); under changeProposalsRoot. */
   changeProposalPreview: (request: object) => ["change-proposals", "preview", request] as const,
