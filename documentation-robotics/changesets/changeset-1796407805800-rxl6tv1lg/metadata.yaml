@@ -7,14 +7,14 @@ description: |-
 
   **Done when:** `list_predicates` with `query` returns only the matching predicates, without `query` it is unchanged, and a test covers both.
 created: 2026-12-04T18:10:05.816Z
-modified: 2026-12-04T18:10:15.845Z
+modified: 2026-12-04T20:02:08.708Z
 status: staged
 baseSnapshot: v2:sha256:58fb677396a1eeca8ccef7b2625ecd414def92542d1529c6fb1d7fbe9b4d44cf
 origin:
   kind: plan
 purpose: plan
 stats:
-  additions: 3
+  additions: 4
   modifications: 0
   deletions: 0
-lastSequence: 2
+lastSequence: 3
