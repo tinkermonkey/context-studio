@@ -354,9 +354,12 @@ def _state(**input_data):
 
 
 def _long_text(sentences: int) -> str:
-    """Sentences of 60 characters, each starting with a distinct name."""
+    """
+    Sentences of 60 characters, each starting with a distinct name, in
+    English (so the boilerplate skip supports it).
+    """
     names = [f"Part{i:03d}" for i in range(sentences)]
-    return " ".join(n + " " + "x" * (60 - len(n) - 2) + "." for n in names)
+    return " ".join(n + " is the " + "x" * (60 - len(n) - 9) + "." for n in names)
 
 
 def _orchestrator(extraction, writer=None, proposer=None):
@@ -863,6 +866,17 @@ class TestSkipBoilerplate:
         await _orchestrator(extraction).execute(_state(text=_FRENCH))
 
         assert extraction.calls == [_FRENCH]
+
+    async def test_a_source_that_is_not_english_is_read_whole_and_warned_about(self):
+        # #1791: the skip's patterns are English only
+        extraction = _FakeExtraction()
+        text = "\n\n".join([_FRENCH] * 3)
+
+        state = await _orchestrator(extraction).execute(_state(text=text, source_id="src-1"))
+
+        assert "".join(extraction.calls).count("Support se fixe") == 3
+        assert "skipped_sections" not in state.result
+        assert "doesn't look like English" in state.result["warnings"][-1]
 
     async def test_nothing_left_is_an_input_error_naming_the_switch(self):
         with pytest.raises(PipelineInputError, match="skip_boilerplate"):

@@ -958,3 +958,18 @@ motivation.requirement.a-proposal-document-names-distinguish-from-classes-by-ide
     created_at: 2026-12-04T20:04:12.057Z
     updated_at: 2026-12-04T20:04:12.057Z
     version: 1
+motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support:
+  id: 293fb103-f205-41d9-8f82-85a2b570b8e9
+  path: motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: The boilerplate skip reports a language it doesn't support
+  description: "#1791: the boilerplate skip's patterns are English only. A source that isn't English (judged by its share of English stopwords, no new dependency) has none of its sections skipped, and the extraction says plainly that the skip doesn't support its language. It never passes silently."
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-04T21:39:34.246Z
+    updated_at: 2026-12-04T21:39:34.246Z
+    version: 1

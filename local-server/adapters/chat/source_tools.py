@@ -400,7 +400,9 @@ class ExtractSourceTool(_SourceTool):
         " schema_implementation and schema_configuration what proposes schema changes"
         " (each pipeline's default implementation and that implementation's default"
         " configuration when omitted). Warranty, safety, legal and contact sections and"
-        " copies in other languages are skipped unless skip_boilerplate is false; get_run's"
+        " copies in other languages are skipped unless skip_boilerplate is false (in an"
+        " English source only: a source that isn't English skips nothing and says so);"
+        " get_run's"
         " skipped_sections_by_reason counts them. Extracting again supersedes the source's"
         " earlier proposal."
     )

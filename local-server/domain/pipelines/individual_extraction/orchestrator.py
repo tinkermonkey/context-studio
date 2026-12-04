@@ -51,6 +51,7 @@ from domain.extraction.section_filter import (
     skip_note,
     skip_summary,
     sections_unseen_note,
+    unsupported_language_note,
     skipped_sections,
 )
 from domain.pipelines.entities import PipelineRunStatus
@@ -291,7 +292,7 @@ class IndividualExtractionOrchestrator(PipelineOrchestrator):
                     warnings = [skip_note(skipped), *warnings]
                     outcome_keys = {**outcome_keys, **skip_summary(skipped, text, page_starts)}
                 unseen = (
-                    sections_unseen_note(text, len(headings))
+                    unsupported_language_note(text) or sections_unseen_note(text, len(headings))
                     if _skip_boilerplate(state.input_data)
                     else None
                 )

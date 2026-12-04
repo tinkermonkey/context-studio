@@ -16,6 +16,13 @@ simple, explainable heuristics, so the chunker can leave them out:
   English ones more than two to one. Prose has many stopwords; a multilingual
   parts list ("Screws / Vis / Tornillos") has few, so it is kept. The
   workspace's language is English: no setting names another.
+- **English only.** The patterns are English, so the skip first checks that
+  the whole source is English: English stopwords make up at least
+  ``MIN_ENGLISH_SHARE`` of its words (English documents: 0.19-0.30; French,
+  Spanish, German, Italian and Portuguese: under 0.03). A source with fewer
+  than ``MIN_ENGLISH_LETTERS`` letters is too short to judge and counts as
+  English. A source that isn't English has no section skipped, and its runs
+  say so (``unsupported_language_note``) rather than pass it silently (#1791).
 - **Boilerplate.** A section is boilerplate when at least ``MIN_HITS`` of its
   words are terms of one topic (warranty, safety, legal or contact) and they
   make up at least ``MIN_DENSITY`` of it, or ``HEADED_DENSITY`` when a heading
@@ -71,6 +78,13 @@ HEADING_HITS = 3
 MAX_HEADING_CHARS = 80
 MAX_HEADING_WORDS = 10
 PREVIEW_CHARS = 80
+# A source with fewer letters than this is too short to judge its language by
+MIN_ENGLISH_LETTERS = 200
+# English stopwords make up at least this share of an English source's words
+# (the benchmark documents: 0.19-0.30; a trilingual install sheet: 0.21; other
+# languages: under 0.03). Words are runs of letters, so a text in a script
+# written without spaces is a few long words with no English among them.
+MIN_ENGLISH_SHARE = 0.05
 # A text this long with fewer headings than this is one the skip can't see
 # the sections of (a 133-page manual came in with none, #1680)
 BLIND_MIN_CHARS = 20_000
@@ -194,11 +208,14 @@ def skipped_sections(
             pages are looked at. Needs ``page_starts``.
 
     Returns:
-        The skipped sections, neighbours skipped for the same reason merged
+        The skipped sections, neighbours skipped for the same reason merged;
+        none when the source isn't English (see unsupported_language_note)
 
     Raises:
         ValueError: ``pages`` is malformed or given without ``page_starts``
     """
+    if not is_english(text):
+        return []
     breaks = set(page_starts or []) | {h.start for h in headings or []}
     titles = {h.start: h.title for h in headings or []}
     skipped: list[SkippedSection] = []
@@ -221,6 +238,34 @@ def skipped_sections(
             else:
                 skipped.append(SkippedSection(start, end, reason))
     return skipped
+
+
+def is_english(text: str) -> bool:
+    """
+    Whether the whole source reads as English, the only language the skip's
+    patterns know: English stopwords make up at least ``MIN_ENGLISH_SHARE`` of
+    its words. A text with fewer than ``MIN_ENGLISH_LETTERS`` letters is too
+    short to judge and counts as English.
+    """
+    words = _WORD.findall(text.lower())
+    if sum(len(word) for word in words) < MIN_ENGLISH_LETTERS:
+        return True
+    english = sum(1 for word in words if word in _ENGLISH)
+    return english >= MIN_ENGLISH_SHARE * len(words)
+
+
+def unsupported_language_note(text: str) -> str | None:
+    """
+    A run warning when the source isn't English, so the boilerplate skip,
+    whose patterns are English only, skipped nothing in it; None otherwise.
+    """
+    if is_english(text):
+        return None
+    return (
+        "The source doesn't look like English, and the boilerplate skip only supports English,"
+        " so nothing in it was skipped: its warranty, safety, legal or contact text and copies"
+        " in other languages may be extracted. Select its pages to leave them out"
+    )
 
 
 def _sections(text: str, start: int, end: int, breaks: set[int]) -> list[tuple[int, int]]:
