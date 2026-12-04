@@ -3928,6 +3928,32 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/proposals/rule-fixes": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Propose Rule Fixes
+     * @description Propose fixes to the mapping rules of a taxonomy that block a change on another
+     *     (#1866): a mapping use's suggested_fixes[].operation, sent as it is. They join the
+     *     open proposal into_proposal_id names, or the taxonomy's one open proposal; with none
+     *     open (or new_proposal) they are proposed as a new proposal whose rationale names the
+     *     blocked proposal (or blocked_change). With several open the request must say which. Nothing stores the link:
+     *     reading the blocked proposal then shows this one as fixed_elsewhere on each rule it
+     *     fixes, the proposal that must land first.
+     */
+    post: operations["propose_rule_fixes_api_proposals_rule_fixes_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/proposals/{proposal_id}/amend": {
     parameters: {
       query?: never;
@@ -8110,6 +8136,31 @@ export interface components {
       created_at: string;
     };
     /**
+     * FixElsewhereResponse
+     * @description The open proposal on the taxonomy that owns a rule which fixes it, and must land first.
+     */
+    FixElsewhereResponse: {
+      /** Proposal Id */
+      proposal_id: string;
+      /** Proposal Title */
+      proposal_title: string;
+      /**
+       * Proposal Status
+       * @description open while it has undecided operations
+       */
+      proposal_status: string;
+      /**
+       * Seq
+       * @description Its operation that stops the rule naming the entity
+       */
+      seq: number;
+      /**
+       * Operation Status
+       * @description That operation's status: pending or failed
+       */
+      operation_status: string;
+    };
+    /**
      * GoldDecisionResponse
      * @description One reviewer or policy decision on a proposal operation: gold.
      *
@@ -9774,9 +9825,11 @@ export interface components {
        * @description The seq of the operation of this proposal that deletes or updates the rule so it no longer names the entity; that one applies first. Null when none does or the rule is on another taxonomy
        */
       fixed_by_seq?: number | null;
+      /** @description On a proposal read, for a rule of another taxonomy: the open proposal there with an undecided operation that fixes it, which must land first (computed on each read, never stored). Once it lands nothing names the entity and the use is gone */
+      fixed_elsewhere?: components["schemas"]["FixElsewhereResponse"] | null;
       /**
        * Suggested Fixes
-       * @description On a proposal read, when no operation of the proposal fixes it yet: the edits that would let the change through, the ones that keep most of the rule first (retarget, narrow or drop parts, then delete). Apply one, then the change. Empty on the /mappings/uses lookup
+       * @description On a proposal read, when nothing fixes it yet (here or elsewhere): the edits that would let the change through, the ones that keep most of the rule first (retarget, narrow or drop parts, then delete). Apply one, then the change. Empty on the /mappings/uses lookup
        */
       suggested_fixes?: components["schemas"]["SuggestedFixResponse"][];
     };
@@ -12250,6 +12303,80 @@ export interface components {
        * @default false
        */
       names_new: boolean;
+    };
+    /**
+     * RuleFixOperationRequest
+     * @description One suggested rule fix, as a mapping use's suggested_fixes[].operation gives it.
+     */
+    RuleFixOperationRequest: {
+      /** @description update or delete */
+      op: components["schemas"]["OperationType"];
+      /** @description mapping_rule, or mapping for its settings */
+      kind: components["schemas"]["OperationKind"];
+      /**
+       * Target Id
+       * @description The rule, or the mapping
+       */
+      target_id: string;
+      /**
+       * Fields
+       * @description An update's {"params": ...} or {"settings": ...}
+       */
+      fields?: {
+        [key: string]: unknown;
+      };
+      /** Rationale */
+      rationale?: string | null;
+    };
+    /**
+     * RuleFixesRequest
+     * @description Fixes for mapping rules of another taxonomy that block a change (#1866),
+     *     proposed on the taxonomy that owns them.
+     */
+    RuleFixesRequest: {
+      /**
+       * Taxonomy Id
+       * @description The taxonomy that owns the rules
+       */
+      taxonomy_id: string;
+      /**
+       * Operations
+       * @description The fixes; each takes the next free seq of the proposal they go to
+       */
+      operations: components["schemas"]["RuleFixOperationRequest"][];
+      /**
+       * Blocked Proposal Id
+       * @description The proposal (on another taxonomy) the rules block
+       */
+      blocked_proposal_id?: string | null;
+      /**
+       * Blocked Change
+       * @description For a change not proposed yet: what it is (e.g. 'the delete of class Person on taxonomy People'), named in the new proposal's rationale
+       */
+      blocked_change?: string | null;
+      /**
+       * Into Proposal Id
+       * @description The open proposal on the taxonomy the fixes join. Needed (or new_proposal) when several are open; with one open they join it, with none a new proposal is made
+       */
+      into_proposal_id?: string | null;
+      /**
+       * New Proposal
+       * @description Start a new proposal even though some are open
+       * @default false
+       */
+      new_proposal: boolean;
+    };
+    /**
+     * RuleFixesResponse
+     * @description Where proposed rule fixes went (#1866).
+     */
+    RuleFixesResponse: {
+      /**
+       * Created
+       * @description True: a new proposal on the taxonomy; false: added to its open proposal
+       */
+      created: boolean;
+      proposal: components["schemas"]["ChangeProposalResponse"];
     };
     /**
      * RuleKind
@@ -18530,6 +18657,53 @@ export interface operations {
         };
       };
       /** @description The document is malformed, names what the taxonomy doesn't hold, or its operations are invalid; detail.errors lists every problem, and nothing was stored */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ChangeProposalValidationErrorResponse"];
+        };
+      };
+    };
+  };
+  propose_rule_fixes_api_proposals_rule_fixes_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["RuleFixesRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["RuleFixesResponse"];
+        };
+      };
+      /** @description No proposal with the blocked_proposal_id or into_proposal_id */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The open proposal on the taxonomy can't take the fixes */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description An operation is not an update or delete of a mapping or mapping rule, the blocked proposal is on the same taxonomy, into_proposal_id is not open there, several proposals are open and the request doesn't say which (rule_fix_choose_proposal), or a fix is invalid; nothing changed */
       422: {
         headers: {
           [name: string]: unknown;

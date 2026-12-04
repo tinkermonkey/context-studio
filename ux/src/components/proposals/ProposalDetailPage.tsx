@@ -76,6 +76,9 @@ import { ConflictCard } from "./review/ConflictCard";
 import { BulkBar, BulkSelect, type BulkPick } from "./review/ReviewBulk";
 import { ReviewElementsPane, type ElementRow } from "./review/ReviewElementsPane";
 import { RowFlags } from "./review/RowFlags";
+import { AdvocatePanel, OpinionChips } from "./review/AdvocateOpinions";
+import { useAdvocateReview } from "./review/useAdvocateReview";
+import { opinionsByOperation } from "./review/opinionModel";
 import {
   GROUP_BY_LABELS,
   defaultListGroupBy,
@@ -177,6 +180,11 @@ export function ProposalDetailPage({
   const refs = useMemo(() => (proposal ? refsByOperation([proposal]) : undefined), [proposal]);
   const context = useOperationContext(operations, refs);
   const actions = useProposalActions(proposal);
+  const advocateReview = useAdvocateReview(id, proposal?.taxonomy_id);
+  const opinionsOf = useMemo(
+    () => opinionsByOperation(advocateReview.opinions),
+    [advocateReview.opinions],
+  );
   const { data: predicates } = useTaxonomyPredicates(proposal?.taxonomy_id);
   const predicateDefinitions = useMemo(() => predicateDescriptions(predicates), [predicates]);
   const [threshold, setThreshold] = useState(DEFAULT_THRESHOLD);
@@ -678,6 +686,7 @@ export function ProposalDetailPage({
           : formatProbability(operation.probability),
       ...status,
       amended: !!operation.amended_at,
+      opinions: <OpinionChips operationId={operation.id} opinions={opinionsOf.get(operation.id)} />,
       flags: (
         <RowFlags operation={operation} context={context} failure={failing.get(operation.id)} />
       ),
@@ -909,6 +918,8 @@ export function ProposalDetailPage({
           data-testid="proposal-progress-bar"
         />
       </div>
+
+      <AdvocatePanel review={advocateReview} />
 
       {inspector.gold?.split === "holdout" && (
         <p className="review-gold-note" data-testid="review-gold-holdout">
@@ -1199,6 +1210,7 @@ export function ProposalDetailPage({
                     )
               }
               type={typeOf(selectedOperation)}
+              opinions={opinionsOf.get(selectedOperation.id)}
             />
           ) : (
             <p

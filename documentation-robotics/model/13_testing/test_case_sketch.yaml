@@ -834,3 +834,63 @@ testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value:
     created_at: 2026-12-03T20:54:07.188Z
     updated_at: 2026-12-03T20:54:07.188Z
     version: 1
+testing.testcasesketch.owning-taxonomy-fix-proposal-is-linked-to-the-blocked-change:
+  id: 943aca6e-6d7b-41b5-9ace-cc305ea65ab4
+  path: testing.testcasesketch.owning-taxonomy-fix-proposal-is-linked-to-the-blocked-change
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Owning taxonomy fix proposal is linked to the blocked change
+  description: "pytest: a delete blocked by a rule of another taxonomy shows fixed_elsewhere once an open proposal there fixes the rule (and no suggested fixes); propose_rule_fixes creates a proposal naming the blocked one, or adds to the open one; once it is applied the use is gone and the delete applies."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/versioning/test_mapping_in_use.py
+        symbol: TestFixOnTheOwningTaxonomy
+      - file: local-server/tests/integration/routes/test_mapping_check_routes.py
+        symbol: test_rule_fixes_start_a_proposal_on_the_owner_and_the_blocked_delete_names_it
+  metadata:
+    created_at: 2026-12-03T21:15:15.950Z
+    updated_at: 2026-12-03T21:15:15.950Z
+    version: 1
+testing.testcasesketch.rule-of-another-taxonomy-offers-a-proposal-there:
+  id: 94b7670b-ba20-42af-957a-2d6dfac84dc9
+  path: testing.testcasesketch.rule-of-another-taxonomy-offers-a-proposal-there
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Rule of another taxonomy offers a proposal there
+  description: "Vitest: BlockedChangeFixes offers a rule of another taxonomy's fixes as Start a proposal on <taxonomy>; names the one open proposal there the fix joins; with several open asks which one (or a new proposal) before any fix is enabled; calls propose rule fixes with the blocked proposal and the choice; and shows the proposal that must land first with its state when fixed_elsewhere is set."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/__tests__/BlockedChangeFixes.test.tsx
+  metadata:
+    created_at: 2026-12-03T21:15:15.950Z
+    updated_at: 2026-12-03T21:15:15.950Z
+    version: 1
+testing.testcasesketch.start-the-fix-on-the-owning-taxonomy:
+  id: 48f8737b-e6b5-49a3-9ca2-910773f96507
+  path: testing.testcasesketch.start-the-fix-on-the-owning-taxonomy
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Start the fix on the owning taxonomy
+  description: "Playwright: a delete blocked by a rule of another taxonomy, start a proposal there from the review, see the blocked delete name it as must land first, apply it, and see the delete apply."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/e2e/tests/proposals/start-fix-on-owning-taxonomy.spec.ts
+  metadata:
+    created_at: 2026-12-03T21:15:15.950Z
+    updated_at: 2026-12-03T21:15:15.950Z
+    version: 1

@@ -16,11 +16,11 @@ Application routing, navigation flows, and page structures.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 38    |
-| Intra-Layer Relationships | 5     |
-| Inter-Layer Relationships | 41    |
+| Elements                  | 39    |
+| Intra-Layer Relationships | 6     |
+| Inter-Layer Relationships | 42    |
 | Inbound Relationships     | 5     |
-| Outbound Relationships    | 36    |
+| Outbound Relationships    | 37    |
 
 **Cross-Layer References**:
 
@@ -34,7 +34,8 @@ Application routing, navigation flows, and page structures.
 | Element                                             | Type             | Relationships |
 | --------------------------------------------------- | ---------------- | ------------- |
 | `navigation.navigationflow.ontology-hierarchy-flow` | `navigationflow` | 0             |
-| `navigation.route.app-root-route`                   | `route`          | 2             |
+| `navigation.route.advocates-route`                  | `route`          | 1             |
+| `navigation.route.app-root-route`                   | `route`          | 3             |
 | `navigation.route.app-shell-route`                  | `route`          | 2             |
 | `navigation.route.batch-detail-route`               | `route`          | 0             |
 | `navigation.route.benchmark-gold-route`             | `route`          | 0             |
@@ -102,6 +103,7 @@ flowchart TB
 | Relationship ID                                      | Source Node                                                             | Dest Node                                                               | Dest Layer   | Predicate   | Cardinality  | Strength |
 | ---------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------ | ----------- | ------------ | -------- |
 | `apm.span.monitors.navigation.navigationflow`        | `apm.span.api-request-span`                                             | `navigation.navigationflow.ontology-hierarchy-flow`                     | `navigation` | `monitors`  | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                   | `navigation.route.advocates-route`                                      | `ux.view.advocates-view`                                                | `ux`         | `maps-to`   | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                   | `navigation.route.app-shell-route`                                      | `ux.view.app-shell-view`                                                | `ux`         | `maps-to`   | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                   | `navigation.route.batch-detail-route`                                   | `ux.view.batch-detail-view`                                             | `ux`         | `maps-to`   | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                   | `navigation.route.benchmark-gold-route`                                 | `ux.view.benchmark-gold-view`                                           | `ux`         | `maps-to`   | many-to-many | medium   |
@@ -165,6 +167,28 @@ Three-step navigation flow guiding the user through the knowledge graph hierarch
 | ----------- | --------------------------- | ---------- | --------- |
 | inter-layer | `apm.span.api-request-span` | `monitors` | inbound   |
 
+### Advocates Route {#advocates-route}
+
+**ID**: `navigation.route.advocates-route`
+
+**Type**: `route`
+
+Route for the Advocates page — /app/advocates, with the open advocate in ?selected.
+
+#### Attributes
+
+| Name  | Value          |
+| ----- | -------------- |
+| title | /app/advocates |
+| type  | public         |
+
+#### Relationships
+
+| Type        | Related Element                   | Predicate      | Direction |
+| ----------- | --------------------------------- | -------------- | --------- |
+| inter-layer | `ux.view.advocates-view`          | `maps-to`      | outbound  |
+| intra-layer | `navigation.route.app-root-route` | `navigates-to` | inbound   |
+
 ### App Root Route {#app-root-route}
 
 **ID**: `navigation.route.app-root-route`
@@ -184,6 +208,7 @@ Root application layout route — renders the navigation shell, sidebar, and mai
 
 | Type        | Related Element                    | Predicate      | Direction |
 | ----------- | ---------------------------------- | -------------- | --------- |
+| intra-layer | `navigation.route.advocates-route` | `navigates-to` | outbound  |
 | intra-layer | `navigation.route.app-shell-route` | `navigates-to` | outbound  |
 | intra-layer | `navigation.route.datasets-route`  | `navigates-to` | outbound  |
 
@@ -905,4 +930,4 @@ Route for /app/taxonomies — renders Taxonomies View
 
 ---
 
-Generated: 2026-12-03T18:36:24.063Z | Model Version: 0.1.0
+Generated: 2026-12-04T15:04:07.154Z | Model Version: 0.1.0

@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 85    |
+| Elements                  | 89    |
 | Intra-Layer Relationships | 61    |
-| Inter-Layer Relationships | 172   |
+| Inter-Layer Relationships | 193   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 172   |
+| Outbound Relationships    | 193   |
 
 **Cross-Layer References**:
 
@@ -64,6 +64,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry`                            | `testcasesketch`      | 0             |
 | `testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule`                | `testcasesketch`      | 0             |
 | `testing.testcasesketch.not-an-element-opens-the-reason-step`                                      | `testcasesketch`      | 0             |
+| `testing.testcasesketch.owning-taxonomy-fix-proposal-is-linked-to-the-blocked-change`              | `testcasesketch`      | 0             |
 | `testing.testcasesketch.partial-reversal-marks-the-original-reversed`                              | `testcasesketch`      | 1             |
 | `testing.testcasesketch.pre-review-verdicts-reach-the-proposal-visibly`                            | `testcasesketch`      | 1             |
 | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                               | `testcasesketch`      | 1             |
@@ -73,11 +74,13 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.revert-preview-lists-a-later-edit`                                         | `testcasesketch`      | 1             |
 | `testing.testcasesketch.review-route-redirects-to-proposal-detail`                                 | `testcasesketch`      | 1             |
 | `testing.testcasesketch.rule-editor-builds-each-kinds-params`                                      | `testcasesketch`      | 0             |
+| `testing.testcasesketch.rule-of-another-taxonomy-offers-a-proposal-there`                          | `testcasesketch`      | 0             |
 | `testing.testcasesketch.rules-at-risk-read`                                                        | `testcasesketch`      | 1             |
 | `testing.testcasesketch.seeded-errors-are-built-and-scored-offline`                                | `testcasesketch`      | 1             |
 | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `testcasesketch`      | 1             |
 | `testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits`                                | `testcasesketch`      | 1             |
 | `testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks`                        | `testcasesketch`      | 0             |
+| `testing.testcasesketch.start-the-fix-on-the-owning-taxonomy`                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`                            | `testcasesketch`      | 0             |
 | `testing.testcasesketch.unblock-a-delete-from-review`                                              | `testcasesketch`      | 0             |
 | `testing.testcasesketch.url-sources-refuse-private-addresses`                                      | `testcasesketch`      | 0             |
@@ -88,6 +91,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcoveragetarget.adapter-integration-tests`                                             | `testcoveragetarget`  | 1             |
 | `testing.testcoveragetarget.adapter-unit-tests`                                                    | `testcoveragetarget`  | 1             |
 | `testing.testcoveragetarget.admin-health`                                                          | `testcoveragetarget`  | 1             |
+| `testing.testcoveragetarget.advocates`                                                             | `testcoveragetarget`  | 0             |
 | `testing.testcoveragetarget.anchored-text-edits`                                                   | `testcoveragetarget`  | 0             |
 | `testing.testcoveragetarget.chat-and-mcp-integration-tests`                                        | `testcoveragetarget`  | 1             |
 | `testing.testcoveragetarget.domain-unit-tests`                                                     | `testcoveragetarget`  | 2             |
@@ -201,6 +205,8 @@ flowchart TB
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule`                | `product.feature.mapping-rule-replacement-suggestions`                       | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.not-an-element-opens-the-reason-step`                                      | `ux.actioncomponent.not-an-element-button`                                   | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.not-an-element-opens-the-reason-step`                                      | `ux.subview.review-inspector`                                                | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.owning-taxonomy-fix-proposal-is-linked-to-the-blocked-change`              | `application.applicationfunction.fix-on-the-owning-taxonomy`                 | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.owning-taxonomy-fix-proposal-is-linked-to-the-blocked-change`              | `product.feature.fix-rules-on-the-owning-taxonomy`                           | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.partial-reversal-marks-the-original-reversed`                              | `motivation.requirement.reversal-is-decided-like-any-proposal`               | `motivation`  | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.partial-reversal-marks-the-original-reversed`                              | `motivation.requirement.reversed-proposal-status`                            | `motivation`  | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.tests.application.applicationservice`        | `testing.testcasesketch.partial-reversal-marks-the-original-reversed`                              | `application.applicationservice.proposal-service`                            | `application` | `tests`      | many-to-many | medium   |
@@ -217,6 +223,8 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.revert-preview-lists-a-later-edit`                                         | `application.applicationfunction.revert-preview`                             | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.navigation.route`                      | `testing.testcasesketch.review-route-redirects-to-proposal-detail`                                 | `navigation.route.proposal-review-route`                                     | `navigation`  | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.rule-editor-builds-each-kinds-params`                                      | `product.feature.propose-mapping-rule-changes`                               | `product`     | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.rule-of-another-taxonomy-offers-a-proposal-there`                          | `product.feature.fix-rules-on-the-owning-taxonomy`                           | `product`     | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.rule-of-another-taxonomy-offers-a-proposal-there`                          | `ux.subview.blocked-change-fixes`                                            | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.rules-at-risk-read`                                                        | `api.operation.get-mapping-rules-at-risk`                                    | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.rules-at-risk-read`                                                        | `application.applicationfunction.mapping-rules-at-risk`                      | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.rules-at-risk-read`                                                        | `product.feature.mapping-rules-at-risk`                                      | `product`     | `tests`      | many-to-many | medium   |
@@ -228,6 +236,7 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits`                                | `application.applicationfunction.split-witness`                              | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks`                        | `application.applicationfunction.staged-mapping-fixes-apply-first`           | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks`                        | `product.feature.fix-blocked-rules-from-review`                              | `product`     | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.start-the-fix-on-the-owning-taxonomy`                                      | `product.feature.fix-rules-on-the-owning-taxonomy`                           | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationcomponent`      | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`                            | `application.applicationcomponent.proposal-chat-tools`                       | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`                            | `application.applicationfunction.mapping-rule-fix-suggestions`               | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`                            | `product.feature.suggested-mapping-rule-fixes`                               | `product`     | `tests`      | many-to-many | medium   |
@@ -244,6 +253,22 @@ flowchart TB
 | `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.adapter-integration-tests`                                             | `application.applicationcomponent.sqlite-pipeline-repository`                | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.adapter-unit-tests`                                                    | `application.applicationcomponent.spa-cy-nlp-processor`                      | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.admin-health`                                                          | `ux.view.settings-view`                                                      | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.advocates`                                                             | `api.operation.ask-advocates`                                                | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.advocates`                                                             | `api.operation.create-advocate`                                              | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.advocates`                                                             | `api.operation.get-advocate`                                                 | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.advocates`                                                             | `api.operation.get-panel`                                                    | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.advocates`                                                             | `api.operation.list-advocates`                                               | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.advocates`                                                             | `api.operation.list-proposal-opinions`                                       | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.advocates`                                                             | `api.operation.retire-advocate`                                              | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.advocates`                                                             | `api.operation.set-panel`                                                    | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.advocates`                                                             | `api.operation.update-advocate`                                              | `api`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.advocates`                                                             | `application.applicationcomponent.advocate-chat-tools`                       | `application` | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.advocates`                                                             | `ux.subview.advocate-panel`                                                  | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.advocates`                                                             | `ux.subview.opinion-chips`                                                   | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.advocates`                                                             | `ux.subview.opinion-list`                                                    | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.advocates`                                                             | `ux.subview.review-inspector`                                                | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.advocates`                                                             | `ux.subview.taxonomy-panel-editor`                                           | `ux`          | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.advocates`                                                             | `ux.view.advocates-view`                                                     | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.anchored-text-edits`                                                   | `api.operation.amend-proposal`                                               | `api`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.anchored-text-edits`                                                   | `api.operation.apply-proposal`                                               | `api`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.api.operation`                    | `testing.testcoveragetarget.anchored-text-edits`                                                   | `api.operation.create-proposal`                                              | `api`         | `covers`     | many-to-many | medium   |
@@ -1033,6 +1058,28 @@ Pressing Not an element (or X) on an awaiting element highlights the reasons wit
 | inter-layer | `ux.actioncomponent.not-an-element-button` | `tests`   | outbound  |
 | inter-layer | `ux.subview.review-inspector`              | `tests`   | outbound  |
 
+### Owning taxonomy fix proposal is linked to the blocked change {#owning-taxonomy-fix-proposal-is-linked-to-the-blocked-change}
+
+**ID**: `testing.testcasesketch.owning-taxonomy-fix-proposal-is-linked-to-the-blocked-change`
+
+**Type**: `testcasesketch`
+
+pytest: a delete blocked by a rule of another taxonomy shows fixed_elsewhere once an open proposal there fixes the rule (and no suggested fixes); propose_rule_fixes creates a proposal naming the blocked one, or adds to the open one; once it is applied the use is gone and the delete applies.
+
+#### Attributes
+
+| Name                 | Value     |
+| -------------------- | --------- |
+| implementationFormat | automated |
+| status               | automated |
+
+#### Relationships
+
+| Type        | Related Element                                              | Predicate | Direction |
+| ----------- | ------------------------------------------------------------ | --------- | --------- |
+| inter-layer | `application.applicationfunction.fix-on-the-owning-taxonomy` | `tests`   | outbound  |
+| inter-layer | `product.feature.fix-rules-on-the-owning-taxonomy`           | `tests`   | outbound  |
+
 ### Partial Reversal Marks the Original Reversed {#partial-reversal-marks-the-original-reversed}
 
 **ID**: `testing.testcasesketch.partial-reversal-marks-the-original-reversed`
@@ -1233,6 +1280,28 @@ Vitest: the rule editor renders each rule kind's fields with pickers scoped to t
 | ----------- | ---------------------------------------------- | --------- | --------- |
 | inter-layer | `product.feature.propose-mapping-rule-changes` | `tests`   | outbound  |
 
+### Rule of another taxonomy offers a proposal there {#rule-of-another-taxonomy-offers-a-proposal-there}
+
+**ID**: `testing.testcasesketch.rule-of-another-taxonomy-offers-a-proposal-there`
+
+**Type**: `testcasesketch`
+
+Vitest: BlockedChangeFixes offers a rule of another taxonomy's fixes as Start a proposal on &lt;taxonomy&gt;; names the one open proposal there the fix joins; with several open asks which one (or a new proposal) before any fix is enabled; calls propose rule fixes with the blocked proposal and the choice; and shows the proposal that must land first with its state when fixed_elsewhere is set.
+
+#### Attributes
+
+| Name                 | Value     |
+| -------------------- | --------- |
+| implementationFormat | automated |
+| status               | automated |
+
+#### Relationships
+
+| Type        | Related Element                                    | Predicate | Direction |
+| ----------- | -------------------------------------------------- | --------- | --------- |
+| inter-layer | `product.feature.fix-rules-on-the-owning-taxonomy` | `tests`   | outbound  |
+| inter-layer | `ux.subview.blocked-change-fixes`                  | `tests`   | outbound  |
+
 ### Rules at risk read {#rules-at-risk-read}
 
 **ID**: `testing.testcasesketch.rules-at-risk-read`
@@ -1342,6 +1411,27 @@ pytest: a delete with two blocking rules, one fix staged below it and one above 
 | ----------- | ------------------------------------------------------------------ | --------- | --------- |
 | inter-layer | `application.applicationfunction.staged-mapping-fixes-apply-first` | `tests`   | outbound  |
 | inter-layer | `product.feature.fix-blocked-rules-from-review`                    | `tests`   | outbound  |
+
+### Start the fix on the owning taxonomy {#start-the-fix-on-the-owning-taxonomy}
+
+**ID**: `testing.testcasesketch.start-the-fix-on-the-owning-taxonomy`
+
+**Type**: `testcasesketch`
+
+Playwright: a delete blocked by a rule of another taxonomy, start a proposal there from the review, see the blocked delete name it as must land first, apply it, and see the delete apply.
+
+#### Attributes
+
+| Name                 | Value     |
+| -------------------- | --------- |
+| implementationFormat | automated |
+| status               | automated |
+
+#### Relationships
+
+| Type        | Related Element                                    | Predicate | Direction |
+| ----------- | -------------------------------------------------- | --------- | --------- |
+| inter-layer | `product.feature.fix-rules-on-the-owning-taxonomy` | `tests`   | outbound  |
 
 ### Suggested fix lets an orphaning change through {#suggested-fix-lets-an-orphaning-change-through}
 
@@ -1593,6 +1683,41 @@ Coverage target for health checks, background task management, and configuration
 | ----------- | ---------------------------------------------------------------------- | ---------- | --------- |
 | inter-layer | `ux.view.settings-view`                                                | `covers`   | outbound  |
 | intra-layer | `testing.testcoveragemodel.context-studio-backend-test-coverage-model` | `composes` | inbound   |
+
+### Advocates {#advocates}
+
+**ID**: `testing.testcoveragetarget.advocates`
+
+**Type**: `testcoveragetarget`
+
+Domain unit tests with fake ports (staleness, digest, panel), the pipeline over a recorded LLM cassette, repository and route tests, MCP tool tests, UI component tests for the Advocates page and a taxonomy's panel (AdvocatesPage, TaxonomyPanelEditor) and for the review surface.
+
+#### Attributes
+
+| Name       | Value                 |
+| ---------- | --------------------- |
+| targetType | application-component |
+
+#### Relationships
+
+| Type        | Related Element                                        | Predicate | Direction |
+| ----------- | ------------------------------------------------------ | --------- | --------- |
+| inter-layer | `api.operation.ask-advocates`                          | `covers`  | outbound  |
+| inter-layer | `api.operation.create-advocate`                        | `covers`  | outbound  |
+| inter-layer | `api.operation.get-advocate`                           | `covers`  | outbound  |
+| inter-layer | `api.operation.get-panel`                              | `covers`  | outbound  |
+| inter-layer | `api.operation.list-advocates`                         | `covers`  | outbound  |
+| inter-layer | `api.operation.list-proposal-opinions`                 | `covers`  | outbound  |
+| inter-layer | `api.operation.retire-advocate`                        | `covers`  | outbound  |
+| inter-layer | `api.operation.set-panel`                              | `covers`  | outbound  |
+| inter-layer | `api.operation.update-advocate`                        | `covers`  | outbound  |
+| inter-layer | `application.applicationcomponent.advocate-chat-tools` | `covers`  | outbound  |
+| inter-layer | `ux.subview.advocate-panel`                            | `covers`  | outbound  |
+| inter-layer | `ux.subview.opinion-chips`                             | `covers`  | outbound  |
+| inter-layer | `ux.subview.opinion-list`                              | `covers`  | outbound  |
+| inter-layer | `ux.subview.review-inspector`                          | `covers`  | outbound  |
+| inter-layer | `ux.subview.taxonomy-panel-editor`                     | `covers`  | outbound  |
+| inter-layer | `ux.view.advocates-view`                               | `covers`  | outbound  |
 
 ### Anchored text edits {#anchored-text-edits}
 
@@ -2316,4 +2441,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-03T22:00:31.310Z | Model Version: 0.1.0
+Generated: 2026-12-04T15:04:07.154Z | Model Version: 0.1.0

@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-03T22:00:31.307Z
+updated: 2026-12-04T15:04:07.151Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -23,7 +23,7 @@ layers:
       meaning: 1
       outcome: 4
       principle: 8
-      requirement: 42
+      requirement: 45
       stakeholder: 6
       value: 4
   business:
@@ -36,8 +36,8 @@ layers:
       businesscollaboration: 1
       businessevent: 9
       businessfunction: 2
-      businessobject: 6
-      businessprocess: 6
+      businessobject: 8
+      businessprocess: 7
       businessrole: 3
       businessservice: 5
       contract: 4
@@ -47,7 +47,7 @@ layers:
     path: documentation-robotics/model/03_product/
     enabled: true
     elements:
-      feature: 40
+      feature: 43
       milestone: 31
       persona: 2
       softwarecapability: 15
@@ -74,13 +74,14 @@ layers:
     enabled: true
     elements:
       applicationcollaboration: 1
-      applicationcomponent: 83
+      applicationcomponent: 85
       applicationevent: 4
-      applicationfunction: 35
+      applicationfunction: 38
       applicationinteraction: 3
       applicationinterface: 2
-      applicationprocess: 18
-      applicationservice: 74
+      applicationprocess: 19
+      applicationservice: 76
+      dataobject: 2
   technology:
     order: 6
     name: Technology
@@ -105,7 +106,7 @@ layers:
     elements:
       info: 1
       openapidocument: 1
-      operation: 187
+      operation: 197
       ratelimit: 1
       requestbody: 55
       response: 89
@@ -118,7 +119,7 @@ layers:
     enabled: true
     elements:
       arrayschema: 1
-      objectschema: 60
+      objectschema: 62
       stringschema: 2
   data-store:
     order: 9
@@ -127,7 +128,7 @@ layers:
     enabled: true
     elements:
       accesspattern: 2
-      collection: 38
+      collection: 43
       database: 4
       field: 4
       index: 1
@@ -141,15 +142,15 @@ layers:
     elements:
       actioncomponent: 7
       componentinstance: 3
-      dataconfig: 157
+      dataconfig: 167
       experiencestate: 1
       librarycomponent: 10
       statepattern: 1
-      subview: 38
+      subview: 43
       uxapplication: 1
       uxlibrary: 1
       uxspec: 1
-      view: 55
+      view: 58
   navigation:
     order: 11
     name: Navigation
@@ -157,7 +158,7 @@ layers:
     enabled: true
     elements:
       navigationflow: 1
-      route: 37
+      route: 38
   apm:
     order: 12
     name: Apm
@@ -182,9 +183,9 @@ layers:
       environmentfactor: 1
       inputspacepartition: 1
       outcomecategory: 2
-      testcasesketch: 42
+      testcasesketch: 45
       testcoveragemodel: 2
-      testcoveragetarget: 32
+      testcoveragetarget: 33
 changeset_history:
   - name: restore-upgrade-drops
     committed_at: 2026-11-17T18:49:10.641Z
@@ -359,6 +360,12 @@ changeset_history:
     action: committed
   - name: warn-before-attribute-removal
     committed_at: 2026-12-03T22:00:31.304Z
+    action: committed
+  - name: fix-rules-on-the-owning-taxonomy
+    committed_at: 2026-12-04T14:35:43.792Z
+    action: committed
+  - name: advocates
+    committed_at: 2026-12-04T15:04:07.141Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

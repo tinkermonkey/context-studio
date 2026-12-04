@@ -617,3 +617,58 @@ application.applicationfunction.staged-mapping-fixes-apply-first:
     created_at: 2026-12-03T19:02:49.047Z
     updated_at: 2026-12-03T19:02:49.047Z
     version: 1
+application.applicationfunction.fix-on-the-owning-taxonomy:
+  id: 5aa4e608-9787-42bf-9114-efc6fb93af47
+  path: application.applicationfunction.fix-on-the-owning-taxonomy
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Fix on the Owning Taxonomy
+  description: "ProposalService: for each mapping use on another taxonomy, the open proposal on that taxonomy with an undecided operation that stops the rule (or the settings) naming the entity is the one that must land first (fixed_elsewhere: proposal id, title, status, the fixing seq and its status), computed on every read, no table or column; such a use carries no suggested fixes. propose_rule_fixes takes mapping and mapping_rule fixes for one taxonomy and adds them to the open proposal into_proposal_id names, or the taxonomy's one open proposal (next free seqs); proposes a new one (rationale naming the blocked proposal) when none is open or new_proposal is set; with several open and no choice it refuses with rule_fix_choose_proposal."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService.propose_rule_fixes
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService._fixed_elsewhere
+      - file: local-server/domain/mapping/in_use.py
+        symbol: FixElsewhere
+  metadata:
+    created_at: 2026-12-03T21:15:07.311Z
+    updated_at: 2026-12-03T21:15:07.311Z
+    version: 1
+application.applicationfunction.advocate-lookup-tools:
+  id: b6063396-399b-4a19-94f6-99bc8a333599
+  path: application.applicationfunction.advocate-lookup-tools
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Advocate lookup tools
+  description: "adapters/chat/taxonomy_tools.py (#1782): taxonomy id -> search_entities, get_entity, list_relationships and get_neighbors limited to that taxonomy (TaxonomyScopedTool over the chat's read tools, TaxonomyScope deciding membership): a call about an entity outside it is refused, one may name a scheme, class or relationship type by identifier, and list items naming an entity outside it are left out (outside_taxonomy_left_out counts them). Wired from app.py with the ChatModel port; an advocate gets lookup_rounds rounds (default 4) through the tool loop, and each call is recorded on its opinions. The tools read the taxonomy before the proposal is applied, and the briefing says so."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/chat/taxonomy_tools.py
+        symbol: build_taxonomy_lookup_tools
+  metadata:
+    created_at: 2026-11-29T10:54:18.392Z
+    updated_at: 2026-11-29T10:54:18.392Z
+    version: 1
+application.applicationfunction.tool-loop:
+  id: b28bce2e-8aec-435e-9490-4d48726d45ab
+  path: application.applicationfunction.tool-loop
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Tool Loop
+  description: "domain/chat/tool_loop.py: one turn of a tool-calling model over a fixed set of tools (model -> tools -> model until it answers without tools or uses up its rounds), storing nothing itself: messages go to a Transcript as they complete. Every tool call is answered, even one cut off, over the limit or interrupted, so the history stays valid. The chat assistant runs it over its stored conversation (ConversationTranscript); advocate review over an in-memory transcript (InMemoryTranscript)."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/chat/tool_loop.py
+        symbol: ToolLoop
+  metadata:
+    created_at: 2026-12-03T23:43:10.157Z
+    updated_at: 2026-12-03T23:43:10.157Z
+    version: 1

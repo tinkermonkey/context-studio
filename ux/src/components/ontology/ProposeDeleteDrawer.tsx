@@ -108,8 +108,10 @@ function ProposeDeleteForm({ target, onClose }: { target: DeleteTarget; onClose:
   const uses = deleteOperation?.mapping_in_use?.uses ?? [];
   const open = uses.filter((u) => u.fixed_by_seq == null);
   const unfixed = open.filter((u) => u.owner_taxonomy_id === target.taxonomyId).length;
-  // Another taxonomy's rule is fixed by a proposal there, never by this one
-  const elsewhere = open.length - unfixed;
+  // Another taxonomy's rule is fixed by a proposal there, never by this one (#1866: started
+  // from here, or already open there)
+  const waiting = open.filter((u) => u.fixed_elsewhere).length;
+  const elsewhere = open.length - unfixed - waiting;
 
   // One fix per rule (or mapping's settings): a later choice replaces the
   // earlier one, even when the earlier one left the rule open and the server
@@ -210,6 +212,7 @@ function ProposeDeleteForm({ target, onClose }: { target: DeleteTarget; onClose:
             busy={preview.isFetching || create.isPending}
             onDraft={hold}
             onUndo={undo}
+            blockedChange={`the delete of ${KIND_LABELS[target.kind]} ${target.title}, not yet proposed`}
           />
         </section>
       )}
@@ -249,6 +252,8 @@ function ProposeDeleteForm({ target, onClose }: { target: DeleteTarget; onClose:
                       `${unfixed} rule${unfixed === 1 ? "" : "s"} still to fix, here or in review.`,
                     elsewhere > 0 &&
                       `${elsewhere} rule${elsewhere === 1 ? "" : "s"} of another taxonomy must be fixed there first.`,
+                    waiting > 0 &&
+                      `${waiting} rule${waiting === 1 ? " is" : "s are"} fixed by a proposal on another taxonomy, which must land first.`,
                     ineffective > 0 &&
                       `${ineffective} chosen fix${ineffective === 1 ? "" : "es"} still ${ineffective === 1 ? "leaves its" : "leave their"} rule naming it.`,
                   ]

@@ -9,6 +9,7 @@ export {
 export {
   useCreateChangeProposal,
   useAmendChangeProposal,
+  useProposeRuleFixes,
   useApplyChangeProposal,
   useRejectChangeProposal,
   useReopenProposalOperations,

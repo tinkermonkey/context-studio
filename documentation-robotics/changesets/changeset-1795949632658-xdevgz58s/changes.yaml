@@ -13,6 +13,11 @@
       created_at: 2026-11-29T10:54:13.510Z
       updated_at: 2026-11-29T10:54:13.510Z
       version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/advocacy/entities.py
+          symbol: Advocate
   timestamp: 2026-11-29T11:24:42.075Z
   sequenceNumber: 0
 - type: add
@@ -30,6 +35,11 @@
       created_at: 2026-11-29T10:54:14.192Z
       updated_at: 2026-11-29T10:54:14.192Z
       version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/advocacy/opinions.py
+          symbol: AdvocateOpinion
   timestamp: 2026-11-29T10:54:14.222Z
   sequenceNumber: 1
 - type: add
@@ -314,12 +324,16 @@
     description: The proposal review surface shows each operation's opinions (stance per advocate, rationale on open, stale ones marked) and a panel summary, with an Ask the advocates action.
     attributes:
       priority: medium
-      status: proposed
+      status: delivered
     metadata:
       created_at: 2026-11-29T10:54:51.104Z
       updated_at: 2026-11-29T10:54:51.104Z
       version: 1
-  timestamp: 2026-11-29T10:54:51.138Z
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/review/AdvocateOpinions.tsx
+  timestamp: 2026-12-04T15:01:02.696Z
   sequenceNumber: 14
 - type: add
   elementId: application.applicationservice.advocate-service
@@ -383,7 +397,7 @@
     name: Ask advocates
     description: "POST /api/proposals/{proposal_id}/opinions/runs: start an advocate_review run in the background on a proposal (202, the pending run) for its taxonomy's panel or named advocate_ids, about its pending operations or named seqs. Refused before a run starts with 404 for no such proposal and 422 when there is nobody to ask (an empty panel, an unknown or retired advocate); 503 when background runs are off."
     attributes:
-      operationId: askAdvocates
+      operationId: ask_advocates
       summary: Ask the advocates about a proposal
       tags: advocates
       http_method: POST
@@ -397,7 +411,7 @@
       locations:
         - file: local-server/adapters/web/advocate_routes.py
           symbol: ask_advocates
-  timestamp: 2026-12-03T22:06:39.802Z
+  timestamp: 2026-12-04T15:03:39.201Z
   sequenceNumber: 18
 - type: add
   elementId: api.operation.list-proposal-opinions
@@ -411,7 +425,7 @@
     name: List proposal opinions
     description: "GET /api/proposals/{proposal_id}/opinions: the opinions on the whole proposal and on each operation by seq, oldest first, each with the advocate's current name, the taxonomy lookups the advocate made for it (tool_calls: name, input, summary, is_error) and whether it is stale and why (operation amended or withdrawn, proposal changed, advocate edited); with seq, one operation's. 404 for no such proposal or operation."
     attributes:
-      operationId: listProposalOpinions
+      operationId: list_proposal_opinions
       summary: List a proposal's opinions
       tags: advocates
       http_method: GET
@@ -425,7 +439,7 @@
       locations:
         - file: local-server/adapters/web/advocate_routes.py
           symbol: list_proposal_opinions
-  timestamp: 2026-12-03T23:43:11.011Z
+  timestamp: 2026-12-04T15:03:39.918Z
   sequenceNumber: 19
 - type: add
   elementId: testing.testcoveragetarget.advocates
@@ -1010,7 +1024,7 @@
     name: List Advocates
     description: GET /api/advocates — the workspace's advocates by name; retired ones with include_retired=true.
     attributes:
-      operationId: listAdvocates
+      operationId: list_advocates
       summary: List the workspace's advocates
       tags: advocates
       http_method: GET
@@ -1024,7 +1038,7 @@
       created_at: 2026-12-03T22:06:36.115Z
       updated_at: 2026-12-03T22:06:36.115Z
       version: 1
-  timestamp: 2026-12-03T22:06:36.219Z
+  timestamp: 2026-12-04T15:03:40.723Z
   sequenceNumber: 89
 - type: add
   elementId: api.operation.create-advocate
@@ -1038,7 +1052,7 @@
     name: Create Advocate
     description: POST /api/advocates — define an advocate at version 1 (201); 409 when another advocate has the name, 422 for an empty name, constituent or perspective.
     attributes:
-      operationId: createAdvocate
+      operationId: create_advocate
       summary: Define an advocate
       tags: advocates
       http_method: POST
@@ -1052,7 +1066,7 @@
       created_at: 2026-12-03T22:06:36.116Z
       updated_at: 2026-12-03T22:06:36.116Z
       version: 1
-  timestamp: 2026-12-03T22:06:36.219Z
+  timestamp: 2026-12-04T15:03:41.568Z
   sequenceNumber: 90
 - type: add
   elementId: api.operation.get-advocate
@@ -1066,7 +1080,7 @@
     name: Get Advocate
     description: GET /api/advocates/{advocate_id} — one advocate, retired or not, with its version and persona digest; 404 when there is none.
     attributes:
-      operationId: getAdvocate
+      operationId: get_advocate
       summary: Read one advocate
       tags: advocates
       http_method: GET
@@ -1080,7 +1094,7 @@
       created_at: 2026-12-03T22:06:36.116Z
       updated_at: 2026-12-03T22:06:36.116Z
       version: 1
-  timestamp: 2026-12-03T22:06:36.219Z
+  timestamp: 2026-12-04T15:03:42.473Z
   sequenceNumber: 91
 - type: add
   elementId: api.operation.update-advocate
@@ -1094,7 +1108,7 @@
     name: Update Advocate
     description: "PATCH /api/advocates/{advocate_id} — edit the persona: only the fields sent change, configuration_ref sent as null goes back to the type's default, and a change bumps the version and digest (its earlier opinions read as stale). 409 for a retired advocate, a taken name or a concurrent edit."
     attributes:
-      operationId: updateAdvocate
+      operationId: update_advocate
       summary: Edit an advocate's persona
       tags: advocates
       http_method: PATCH
@@ -1108,7 +1122,7 @@
       created_at: 2026-12-03T22:06:36.116Z
       updated_at: 2026-12-03T22:06:36.116Z
       version: 1
-  timestamp: 2026-12-03T22:06:36.219Z
+  timestamp: 2026-12-04T15:03:43.347Z
   sequenceNumber: 92
 - type: add
   elementId: api.operation.retire-advocate
@@ -1122,7 +1136,7 @@
     name: Retire Advocate
     description: DELETE /api/advocates/{advocate_id} — retire the advocate and take it off every panel; its opinions are kept and retiring again changes nothing.
     attributes:
-      operationId: retireAdvocate
+      operationId: retire_advocate
       summary: Retire an advocate
       tags: advocates
       http_method: DELETE
@@ -1136,7 +1150,7 @@
       created_at: 2026-12-03T22:06:36.116Z
       updated_at: 2026-12-03T22:06:36.116Z
       version: 1
-  timestamp: 2026-12-03T22:06:36.219Z
+  timestamp: 2026-12-04T15:03:44.238Z
   sequenceNumber: 93
 - type: add
   elementId: api.operation.get-panel
@@ -1150,7 +1164,7 @@
     name: Get Panel
     description: GET /api/taxonomies/{taxonomy_id}/advocates — the advocates on the taxonomy's panel, by name; 404 for no such taxonomy.
     attributes:
-      operationId: getPanel
+      operationId: get_panel
       summary: Read a taxonomy's panel
       tags: advocates
       http_method: GET
@@ -1164,7 +1178,7 @@
       created_at: 2026-12-03T22:06:36.116Z
       updated_at: 2026-12-03T22:06:36.116Z
       version: 1
-  timestamp: 2026-12-03T22:06:36.219Z
+  timestamp: 2026-12-04T15:03:45.097Z
   sequenceNumber: 94
 - type: add
   elementId: api.operation.set-panel
@@ -1178,7 +1192,7 @@
     name: Set Panel
     description: PUT /api/taxonomies/{taxonomy_id}/advocates — replace the panel (an empty list clears it); 422 for an unknown advocate, 409 for a retired one, 404 for no such taxonomy.
     attributes:
-      operationId: setPanel
+      operationId: set_panel
       summary: Replace a taxonomy's panel
       tags: advocates
       http_method: PUT
@@ -1192,7 +1206,7 @@
       created_at: 2026-12-03T22:06:36.116Z
       updated_at: 2026-12-03T22:06:36.116Z
       version: 1
-  timestamp: 2026-12-03T22:06:36.219Z
+  timestamp: 2026-12-04T15:03:45.826Z
   sequenceNumber: 95
 - type: relationship-add
   elementId: api.operation.list-advocates::references::application.applicationservice.advocate-service
@@ -2435,3 +2449,212 @@
     metadata: *a13
   timestamp: 2026-12-03T23:43:11.081Z
   sequenceNumber: 186
+- type: add
+  elementId: ux.subview.advocate-panel
+  layerName: ux
+  after:
+    id: ad6d24bc-2b57-485e-b4f8-bb465afaacaa
+    path: ux.subview.advocate-panel
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Advocate panel
+    description: "The panel above a proposal review: Ask the advocates, the run's progress, the tally of what the advocates think by stance, and their opinions on the whole proposal. Advice only: it never blocks or changes a decision."
+    metadata:
+      created_at: 2026-12-04T15:00:41.177Z
+      updated_at: 2026-12-04T15:00:41.177Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/review/AdvocateOpinions.tsx
+          symbol: AdvocatePanel
+  timestamp: 2026-12-04T15:00:41.211Z
+  sequenceNumber: 188
+- type: add
+  elementId: ux.subview.opinion-chips
+  layerName: ux
+  after:
+    id: 6e19f0a0-81b8-4173-8cbe-2bbf2c6ad7a7
+    path: ux.subview.opinion-chips
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Opinion chips
+    description: A stance chip per advocate on each review row (supports, opposes, concerned, no view), dimmed when the opinion is stale.
+    metadata:
+      created_at: 2026-12-04T15:00:41.177Z
+      updated_at: 2026-12-04T15:00:41.177Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/review/AdvocateOpinions.tsx
+          symbol: OpinionChips
+  timestamp: 2026-12-04T15:00:41.211Z
+  sequenceNumber: 189
+- type: add
+  elementId: ux.subview.opinion-list
+  layerName: ux
+  after:
+    id: 29ba601c-5a11-423b-ac3b-8dc465ea52d7
+    path: ux.subview.opinion-list
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Opinion list
+    description: "The inspector's block of the selected operation's opinions: rationale, citations, suggested change and the advocate's lookups; stale ones dimmed with why."
+    metadata:
+      created_at: 2026-12-04T15:00:41.177Z
+      updated_at: 2026-12-04T15:00:41.177Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/review/AdvocateOpinions.tsx
+          symbol: OpinionList
+  timestamp: 2026-12-04T15:00:41.211Z
+  sequenceNumber: 190
+- type: add
+  elementId: ux.dataconfig.use-proposal-opinions
+  layerName: ux
+  after:
+    id: 9ae973b3-c0be-4192-8ec5-e486563f91f5
+    path: ux.dataconfig.use-proposal-opinions
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useProposalOpinions
+    description: Reads a proposal's opinions, re-reading every two seconds while a run asks.
+    attributes:
+      source: api
+      target: api.operation.list-proposal-opinions
+    metadata:
+      created_at: 2026-12-04T15:00:41.177Z
+      updated_at: 2026-12-04T15:00:41.177Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: useProposalOpinions
+  timestamp: 2026-12-04T15:00:52.713Z
+  sequenceNumber: 191
+- type: add
+  elementId: ux.dataconfig.use-ask-advocates
+  layerName: ux
+  after:
+    id: b6690bcf-5eb0-41c9-bd11-7b42bb0adb55
+    path: ux.dataconfig.use-ask-advocates
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useAskAdvocates
+    description: Starts an advocate_review run on a proposal.
+    attributes:
+      source: api
+      target: api.operation.ask-advocates
+    metadata:
+      created_at: 2026-12-04T15:00:41.177Z
+      updated_at: 2026-12-04T15:00:41.177Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: useAskAdvocates
+  timestamp: 2026-12-04T15:00:53.412Z
+  sequenceNumber: 192
+- type: relationship-add
+  elementId: ux.view.proposal-detail-view::composes::ux.subview.advocate-panel
+  layerName: ux
+  after:
+    source: ux.view.proposal-detail-view
+    target: ux.subview.advocate-panel
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-04T15:00:58.698Z
+  sequenceNumber: 195
+- type: relationship-add
+  elementId: ux.subview.advocate-panel::binds-to::ux.dataconfig.use-ask-advocates
+  layerName: ux
+  after:
+    source: ux.subview.advocate-panel
+    target: ux.dataconfig.use-ask-advocates
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-04T15:00:58.698Z
+  sequenceNumber: 196
+- type: relationship-add
+  elementId: ux.subview.advocate-panel::binds-to::ux.dataconfig.use-proposal-opinions
+  layerName: ux
+  after:
+    source: ux.subview.advocate-panel
+    target: ux.dataconfig.use-proposal-opinions
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-04T15:00:58.698Z
+  sequenceNumber: 197
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::ux.subview.advocate-panel
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: ux.subview.advocate-panel
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T15:00:58.698Z
+  sequenceNumber: 198
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::ux.subview.opinion-chips
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: ux.subview.opinion-chips
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T15:00:58.698Z
+  sequenceNumber: 199
+- type: relationship-add
+  elementId: testing.testcoveragetarget.advocates::covers::ux.subview.opinion-list
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.advocates
+    target: ux.subview.opinion-list
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T15:00:58.698Z
+  sequenceNumber: 200
+- type: add
+  elementId: application.applicationservice.opinion-service
+  layerName: application
+  after:
+    id: d6b1a9dd-8f0b-40e3-a413-659042d7aa1e
+    path: application.applicationservice.opinion-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Opinion Service
+    description: Records advocates' opinions on proposals and reads them back, marking each stale when its operation was amended or withdrawn, the proposal changed, or its advocate was edited since.
+    attributes:
+      serviceType: synchronous
+    metadata:
+      created_at: 2026-12-04T15:03:17.924Z
+      updated_at: 2026-12-04T15:03:17.924Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/advocacy/opinions.py
+          symbol: OpinionService
+  timestamp: 2026-12-04T15:03:17.962Z
+  sequenceNumber: 202

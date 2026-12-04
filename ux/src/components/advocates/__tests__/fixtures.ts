@@ -1,4 +1,4 @@
-import type { Advocate } from "@/api/services/advocates";
+import type { Advocate, Opinion } from "@/api/services/advocates";
 
 /** An advocate as the API returns it, with test defaults. */
 export function createAdvocate(overrides: Partial<Advocate> = {}): Advocate {
@@ -15,6 +15,29 @@ export function createAdvocate(overrides: Partial<Advocate> = {}): Advocate {
     retired_at: null,
     created_at: "2026-12-01T10:00:00Z",
     updated_at: "2026-12-01T10:00:00Z",
+    ...overrides,
+  };
+}
+
+/** An advocate's opinion as the API returns it, with test defaults. */
+export function createOpinion(overrides: Partial<Opinion> = {}): Opinion {
+  return {
+    id: "opn-1",
+    advocate_id: "adv-1",
+    advocate_name: "Senior Ontologist",
+    advocate_version: 1,
+    advocate_digest: "0123456789abcdef0123",
+    run_id: "run-1",
+    operation_id: "op-rename",
+    seq: 1,
+    stance: "support",
+    rationale: "The new name matches how the taxonomy already reads.",
+    cited_ids: [],
+    suggested_change: null,
+    tool_calls: [],
+    created_at: "2026-12-04T10:00:00Z",
+    stale: false,
+    stale_reasons: [],
     ...overrides,
   };
 }

@@ -5,6 +5,13 @@ export type Advocate = components["schemas"]["AdvocateResponse"];
 export type AdvocateCreate = components["schemas"]["AdvocateCreateRequest"];
 export type AdvocateUpdate = components["schemas"]["AdvocateUpdateRequest"];
 export type Panel = components["schemas"]["PanelResponse"];
+export type Opinion = components["schemas"]["OpinionResponse"];
+export type OperationOpinions = components["schemas"]["OperationOpinionsResponse"];
+export type ProposalOpinions = components["schemas"]["ProposalOpinionsResponse"];
+export type AskAdvocates = components["schemas"]["AskAdvocatesRequest"];
+export type Stance = components["schemas"]["Stance"];
+export type StaleReason = components["schemas"]["StaleReason"];
+export type PipelineRun = components["schemas"]["PipelineRunResponse"];
 
 class AdvocatesService extends BaseService {
   /** The workspace's advocates by name; retired ones too when asked. */
@@ -41,6 +48,19 @@ class AdvocatesService extends BaseService {
     return this.put<Panel>(`/api/taxonomies/${encodeURIComponent(taxonomyId)}/advocates`, {
       advocate_ids: advocateIds,
     });
+  }
+
+  /** The advocates' opinions on a proposal, by operation; stale ones are marked, not dropped. */
+  async getOpinions(proposalId: string): Promise<ProposalOpinions> {
+    return this.get<ProposalOpinions>(`/api/proposals/${encodeURIComponent(proposalId)}/opinions`);
+  }
+
+  /** Start an advocate_review run: the panel is asked unless `request` names others. */
+  async askAdvocates(proposalId: string, request?: AskAdvocates): Promise<PipelineRun> {
+    return this.post<PipelineRun>(
+      `/api/proposals/${encodeURIComponent(proposalId)}/opinions/runs`,
+      request,
+    );
   }
 }
 

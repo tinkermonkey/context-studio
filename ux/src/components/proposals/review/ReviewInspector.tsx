@@ -2,6 +2,9 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from "rea
 import { Button, Chip, FormCallout, Panel, TextArea } from "@tinkermonkey/heimdall-ui";
 import type { ProposedOperation, RejectionReason } from "@/api/services/proposals";
 import type { components } from "@/api/types";
+import type { Opinion } from "@/api/services/advocates";
+import { OpinionList } from "./AdvocateOpinions";
+import { latestPerAdvocate } from "./opinionModel";
 import {
   datasetImpactText,
   decidedRecord,
@@ -184,6 +187,8 @@ export interface ReviewInspectorProps {
   onShowPassage?: (quote: string) => void;
   /** Gold mode: the operation's gold tier and aliases, and what the reviewer has noted. */
   gold?: GoldInspector;
+  /** The advocates' opinions on this operation, oldest first: advice, never a control. */
+  opinions?: Opinion[];
 }
 
 /** What a DR relationship type's operation adds to the inspector (#1662). */
@@ -521,6 +526,7 @@ export function ReviewInspector({
   onSplit,
   onShowPassage,
   gold,
+  opinions,
   classesLoading = false,
 }: ReviewInspectorProps) {
   const [note, setNote] = useState("");
@@ -699,7 +705,11 @@ export function ReviewInspector({
                     (u) => u.fixed_by_seq == null && u.owner_taxonomy_id === taxonomyId,
                   )
                 ? "Mapping rules name what this removes, so applying it fails until they are fixed. Pick a fix for each rule below: it is added to this proposal, ahead of this change."
-                : "Mapping rules name what this removes, so applying it fails until they are fixed."}
+                : operation.mapping_in_use.uses.every(
+                      (u) => u.fixed_by_seq != null || u.fixed_elsewhere,
+                    )
+                  ? "Mapping rules of another taxonomy name what this removes. A proposal there fixes them: applying this fails until it lands."
+                  : "Mapping rules name what this removes, so applying it fails until they are fixed."}
           </FormCallout>
           <BlockedChangeFixes
             operation={operation}
@@ -1241,6 +1251,17 @@ export function ReviewInspector({
             ) : (
               <Definition key={classId} text={cls?.description} />
             )}
+          </Block>
+        )}
+
+        {opinions && opinions.length > 0 && (
+          <Block label="Advocate opinions" data-testid="review-advocates">
+            <Eyebrow>{`ADVOCATES · ${latestPerAdvocate(opinions).length}`}</Eyebrow>
+            <OpinionList
+              opinions={opinions}
+              label="Advocates' opinions on this operation"
+              testId="review-advocate-opinions"
+            />
           </Block>
         )}
 

@@ -3,6 +3,7 @@ import { QUERY_KEYS } from "@/api/config";
 import {
   advocatesService,
   type AdvocateCreate,
+  type AskAdvocates,
   type AdvocateUpdate,
 } from "@/api/services/advocates";
 
@@ -87,5 +88,26 @@ export function useSeatsByAdvocate(taxonomyIds: string[]) {
       }
       return { seats, isLoading: results.some((r) => r.isLoading) };
     },
+  });
+}
+
+/**
+ * A proposal's opinions. While `polling` (a run is asking), they are re-read every
+ * two seconds, so each advocate's answer appears as it arrives.
+ */
+export function useProposalOpinions(proposalId: string, polling = false) {
+  return useQuery({
+    queryKey: QUERY_KEYS.proposalOpinions(proposalId),
+    queryFn: () => advocatesService.getOpinions(proposalId),
+    enabled: !!proposalId,
+    refetchInterval: polling ? 2000 : false,
+  });
+}
+
+/** Ask advocates about a proposal: starts a run, whose opinions land in the proposal's list. */
+export function useAskAdvocates(proposalId: string) {
+  return useMutation({
+    meta: { skipGlobalErrorToast: true },
+    mutationFn: (request?: AskAdvocates) => advocatesService.askAdvocates(proposalId, request),
   });
 }

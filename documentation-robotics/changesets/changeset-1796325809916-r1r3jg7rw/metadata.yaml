@@ -2,8 +2,8 @@ id: changeset-1796325809916-r1r3jg7rw
 name: extract-234887d..f51a83c
 description: "As-built record of #1778 (advocate opinions, kept persona versions, staleness), verifying the advocates plan"
 created: 2026-12-03T19:23:29.928Z
-modified: 2026-12-03T19:24:59.673Z
-status: staged
+modified: 2026-12-04T15:04:07.225Z
+status: recorded
 baseSnapshot: v2:sha256:483db1fc8b010142a27d33bba22ff6c0a36038e33d4b5b68a3d48a22f86f7378
 origin:
   kind: extract

@@ -15,7 +15,7 @@ from domain.mapping.check import ProblemKind
 from domain.mapping.exceptions import MappingNotFoundError
 from domain.versioning.exceptions import ProposalValidationError
 from domain.versioning.proposal_service import MAPPING_IN_USE
-from domain.versioning.proposals import OperationDraft, OperationStatus
+from domain.versioning.proposals import OperationDraft, OperationStatus, ProposalSource
 from domain.versioning.proposals import OperationKind as K
 from domain.versioning.proposals import OperationType as T
 from tests.integration.versioning.test_mapping_proposals import (  # noqa: F401 - fixtures
@@ -372,6 +372,117 @@ class TestAFailedApplyPointsToItsFixAndClears:
         failed = world.service.get(proposal.id)
         assert world.service.mapping_uses(failed) == {}
         assert apply_ops(world, failed, 1)[1].status is OperationStatus.APPLIED
+
+
+class TestFixOnTheOwningTaxonomy:
+    """#1866: the fix for a rule of another taxonomy is started there and linked by computing."""
+
+    def blocked(self, world):
+        _, rules = world.a_mapping()
+        proposal = world.service.propose(
+            world.c4.id, "Drop Person", [delete(1, K.CLASS, world.person.id)], ProposalSource.USER
+        )
+        return proposal, rules
+
+    def test_rule_fixes_start_a_proposal_naming_the_blocked_one(self, world):
+        proposal, rules = self.blocked(world)
+        (uses,) = world.service.mapping_uses(proposal).values()
+        assert {u.fixed_elsewhere for u in uses} == {None}
+        assert all(u.suggested_fixes for u in uses)
+
+        fix, created = world.service.propose_rule_fixes(
+            world.dr.id,
+            [delete(0, K.MAPPING_RULE, rules[0].id)],
+            blocked_proposal_id=proposal.id,
+        )
+        assert created and fix.taxonomy_id == world.dr.id
+        assert "Drop Person" in fix.rationale and proposal.id in fix.rationale
+
+        (uses,) = world.service.mapping_uses(world.service.get(proposal.id)).values()
+        by_rule = {u.rule_id: u for u in uses}
+        linked = by_rule[rules[0].id].fixed_elsewhere
+        assert linked is not None and linked.proposal_id == fix.id
+        assert (linked.proposal_status, linked.seq, linked.operation_status) == (
+            "open",
+            0,
+            "pending",
+        )
+        assert by_rule[rules[0].id].suggested_fixes == ()
+        assert by_rule[rules[1].id].fixed_elsewhere is None
+
+        reason = apply_ops(world, proposal, 1)[1].reason
+        assert f"Apply proposal '{fix.title}' ({fix.id})" in reason
+
+    def test_a_second_fix_goes_to_the_open_proposal_and_landing_it_clears_the_delete(self, world):
+        proposal, rules = self.blocked(world)
+        first, _ = world.service.propose_rule_fixes(
+            world.dr.id, [delete(0, K.MAPPING_RULE, rules[0].id)], blocked_proposal_id=proposal.id
+        )
+        second, created = world.service.propose_rule_fixes(
+            world.dr.id, [delete(0, K.MAPPING_RULE, rules[1].id)], blocked_proposal_id=proposal.id
+        )
+        assert not created and second.id == first.id
+        assert [o.seq for o in second.operations] == [0, 1]
+
+        (uses,) = world.service.mapping_uses(world.service.get(proposal.id)).values()
+        assert {u.fixed_elsewhere.proposal_id for u in uses if u.fixed_elsewhere} == {first.id}
+
+        world.apply_all(second)
+        blocked = world.service.get(proposal.id)
+        assert world.service.mapping_uses(blocked) == {}
+        assert apply_ops(world, blocked, 1)[1].status is OperationStatus.APPLIED
+
+    def test_a_change_not_yet_proposed_is_named_in_the_rationale(self, world):
+        _, rules = world.a_mapping()
+        fix, created = world.service.propose_rule_fixes(
+            world.dr.id,
+            [delete(0, K.MAPPING_RULE, rules[0].id)],
+            blocked_change="the delete of class Person on C4",
+        )
+        assert created and "the delete of class Person on C4" in fix.rationale
+
+    def test_with_several_open_the_caller_picks_which_one_the_fix_joins(self, world):
+        proposal, rules = self.blocked(world)
+        first, created = world.service.propose_rule_fixes(
+            world.dr.id, [delete(0, K.MAPPING_RULE, rules[0].id)], new_proposal=True
+        )
+        second, created_too = world.service.propose_rule_fixes(
+            world.dr.id, [delete(0, K.MAPPING_RULE, rules[1].id)], new_proposal=True
+        )
+        assert created and created_too and first.id != second.id
+
+        with pytest.raises(ProposalValidationError, match="Several proposals are open") as exc:
+            world.service.propose_rule_fixes(world.dr.id, [delete(0, K.MAPPING_RULE, rules[1].id)])
+        assert exc.value.errors[0].code == "rule_fix_choose_proposal"
+
+        joined, created = world.service.propose_rule_fixes(
+            world.dr.id, [delete(0, K.MAPPING_RULE, rules[1].id)], into_proposal_id=first.id
+        )
+        assert not created and joined.id == first.id
+        assert [o.seq for o in joined.operations] == [0, 1]
+
+        with pytest.raises(ProposalValidationError, match="is not open on taxonomy"):
+            world.service.propose_rule_fixes(
+                world.dr.id, [delete(0, K.MAPPING_RULE, rules[1].id)], into_proposal_id=proposal.id
+            )
+        with pytest.raises(ProposalValidationError, match="not both"):
+            world.service.propose_rule_fixes(
+                world.dr.id,
+                [delete(0, K.MAPPING_RULE, rules[1].id)],
+                into_proposal_id=first.id,
+                new_proposal=True,
+            )
+
+    def test_only_mapping_and_rule_changes_of_another_taxonomy_are_taken(self, world):
+        proposal, rules = self.blocked(world)
+        with pytest.raises(ProposalValidationError, match="Only an update or delete"):
+            world.service.propose_rule_fixes(world.dr.id, [delete(0, K.CLASS, world.persona.id)])
+        with pytest.raises(ProposalValidationError, match="add the fixes to it instead"):
+            world.service.propose_rule_fixes(
+                world.c4.id,
+                [delete(0, K.MAPPING_RULE, rules[0].id)],
+                blocked_proposal_id=proposal.id,
+            )
 
 
 class TestOtherEntitiesAMappingNames:

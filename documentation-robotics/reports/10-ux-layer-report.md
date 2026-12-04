@@ -16,11 +16,11 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 275   |
-| Intra-Layer Relationships | 522   |
-| Inter-Layer Relationships | 417   |
-| Inbound Relationships     | 96    |
-| Outbound Relationships    | 321   |
+| Elements                  | 293   |
+| Intra-Layer Relationships | 538   |
+| Inter-Layer Relationships | 431   |
+| Inbound Relationships     | 104   |
+| Outbound Relationships    | 327   |
 
 **Cross-Layer References**:
 
@@ -48,11 +48,13 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-add-class-to-individual`          | `dataconfig`        | 1             |
 | `ux.dataconfig.use-add-proposal-individual`          | `dataconfig`        | 1             |
 | `ux.dataconfig.use-add-source`                       | `dataconfig`        | 1             |
+| `ux.dataconfig.use-advocates`                        | `dataconfig`        | 2             |
 | `ux.dataconfig.use-all-change-proposals`             | `dataconfig`        | 1             |
 | `ux.dataconfig.use-amend-change-proposal`            | `dataconfig`        | 3             |
 | `ux.dataconfig.use-apply-change-proposal`            | `dataconfig`        | 2             |
 | `ux.dataconfig.use-apply-reviewed-run`               | `dataconfig`        | 2             |
 | `ux.dataconfig.use-apply-run`                        | `dataconfig`        | 6             |
+| `ux.dataconfig.use-ask-advocates`                    | `dataconfig`        | 1             |
 | `ux.dataconfig.use-attribute-definitions-by-ids`     | `dataconfig`        | 5             |
 | `ux.dataconfig.use-build-graph`                      | `dataconfig`        | 1             |
 | `ux.dataconfig.use-cancel-extraction-run`            | `dataconfig`        | 1             |
@@ -73,6 +75,7 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-classes-by-ids`                   | `dataconfig`        | 16            |
 | `ux.dataconfig.use-clear-claim-verdict`              | `dataconfig`        | 1             |
 | `ux.dataconfig.use-config`                           | `dataconfig`        | 4             |
+| `ux.dataconfig.use-create-advocate`                  | `dataconfig`        | 1             |
 | `ux.dataconfig.use-create-change-proposal`           | `dataconfig`        | 2             |
 | `ux.dataconfig.use-create-class`                     | `dataconfig`        | 2             |
 | `ux.dataconfig.use-create-configuration`             | `dataconfig`        | 1             |
@@ -134,9 +137,10 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-mcp-connection`                   | `dataconfig`        | 1             |
 | `ux.dataconfig.use-move-class`                       | `dataconfig`        | 2             |
 | `ux.dataconfig.use-move-scheme`                      | `dataconfig`        | 1             |
+| `ux.dataconfig.use-panel`                            | `dataconfig`        | 1             |
 | `ux.dataconfig.use-parameter-bounds`                 | `dataconfig`        | 1             |
 | `ux.dataconfig.use-pipeline-candidates`              | `dataconfig`        | 5             |
-| `ux.dataconfig.use-pipeline-configurations`          | `dataconfig`        | 10            |
+| `ux.dataconfig.use-pipeline-configurations`          | `dataconfig`        | 11            |
 | `ux.dataconfig.use-pipeline-implementations`         | `dataconfig`        | 11            |
 | `ux.dataconfig.use-pipeline-run`                     | `dataconfig`        | 9             |
 | `ux.dataconfig.use-pipeline-run-change-events`       | `dataconfig`        | 1             |
@@ -148,7 +152,9 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-properties-by-ids`                | `dataconfig`        | 12            |
 | `ux.dataconfig.use-proposal-comparison`              | `dataconfig`        | 1             |
 | `ux.dataconfig.use-proposal-decisions`               | `dataconfig`        | 1             |
+| `ux.dataconfig.use-proposal-opinions`                | `dataconfig`        | 1             |
 | `ux.dataconfig.use-propose-reversal`                 | `dataconfig`        | 1             |
+| `ux.dataconfig.use-propose-rule-fixes`               | `dataconfig`        | 1             |
 | `ux.dataconfig.use-publish-diff-stats`               | `dataconfig`        | 1             |
 | `ux.dataconfig.use-publish-taxonomy`                 | `dataconfig`        | 1             |
 | `ux.dataconfig.use-pull-sync`                        | `dataconfig`        | 1             |
@@ -164,6 +170,7 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-remove-source`                    | `dataconfig`        | 1             |
 | `ux.dataconfig.use-reopen-proposal-operations`       | `dataconfig`        | 1             |
 | `ux.dataconfig.use-reorder-individual-classes`       | `dataconfig`        | 1             |
+| `ux.dataconfig.use-retire-advocate`                  | `dataconfig`        | 1             |
 | `ux.dataconfig.use-revert-change-proposal`           | `dataconfig`        | 2             |
 | `ux.dataconfig.use-revert-preview`                   | `dataconfig`        | 1             |
 | `ux.dataconfig.use-revert-run`                       | `dataconfig`        | 3             |
@@ -176,7 +183,9 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-scheme-counts-for-taxonomies`     | `dataconfig`        | 1             |
 | `ux.dataconfig.use-schemes`                          | `dataconfig`        | 13            |
 | `ux.dataconfig.use-schemes-by-ids`                   | `dataconfig`        | 7             |
+| `ux.dataconfig.use-seats-by-advocate`                | `dataconfig`        | 1             |
 | `ux.dataconfig.use-set-claim-verdict`                | `dataconfig`        | 1             |
+| `ux.dataconfig.use-set-panel`                        | `dataconfig`        | 1             |
 | `ux.dataconfig.use-set-property-relevance`           | `dataconfig`        | 1             |
 | `ux.dataconfig.use-shortest-path`                    | `dataconfig`        | 1             |
 | `ux.dataconfig.use-source`                           | `dataconfig`        | 4             |
@@ -186,11 +195,12 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-sparql-query`                     | `dataconfig`        | 1             |
 | `ux.dataconfig.use-stats-trends`                     | `dataconfig`        | 1             |
 | `ux.dataconfig.use-sync-status`                      | `dataconfig`        | 2             |
-| `ux.dataconfig.use-taxonomies`                       | `dataconfig`        | 15            |
+| `ux.dataconfig.use-taxonomies`                       | `dataconfig`        | 16            |
 | `ux.dataconfig.use-taxonomies-by-ids`                | `dataconfig`        | 5             |
 | `ux.dataconfig.use-taxonomy`                         | `dataconfig`        | 7             |
 | `ux.dataconfig.use-taxonomy-classes`                 | `dataconfig`        | 2             |
 | `ux.dataconfig.use-taxonomy-predicates`              | `dataconfig`        | 2             |
+| `ux.dataconfig.use-update-advocate`                  | `dataconfig`        | 1             |
 | `ux.dataconfig.use-update-attribute-definition`      | `dataconfig`        | 1             |
 | `ux.dataconfig.use-update-class`                     | `dataconfig`        | 2             |
 | `ux.dataconfig.use-update-config`                    | `dataconfig`        | 1             |
@@ -213,8 +223,10 @@ User interface components, screens, and user experience elements.
 | `ux.librarycomponent.type-to-confirm-dialog`         | `librarycomponent`  | 1             |
 | `ux.statepattern.crud-entity-pattern`                | `statepattern`      | 1             |
 | `ux.subview.add-source-panel`                        | `subview`           | 2             |
+| `ux.subview.advocate-inspector`                      | `subview`           | 1             |
+| `ux.subview.advocate-panel`                          | `subview`           | 3             |
 | `ux.subview.attribute-removals`                      | `subview`           | 4             |
-| `ux.subview.blocked-change-fixes`                    | `subview`           | 4             |
+| `ux.subview.blocked-change-fixes`                    | `subview`           | 5             |
 | `ux.subview.change-history-list`                     | `subview`           | 2             |
 | `ux.subview.chat-panel`                              | `subview`           | 5             |
 | `ux.subview.claim-inspector`                         | `subview`           | 7             |
@@ -240,6 +252,8 @@ User interface components, screens, and user experience elements.
 | `ux.subview.mcp-connection-panel`                    | `subview`           | 2             |
 | `ux.subview.metrics-panel`                           | `subview`           | 2             |
 | `ux.subview.operation-rule`                          | `subview`           | 2             |
+| `ux.subview.opinion-chips`                           | `subview`           | 0             |
+| `ux.subview.opinion-list`                            | `subview`           | 0             |
 | `ux.subview.path-finder`                             | `subview`           | 3             |
 | `ux.subview.proposal-id-resolver`                    | `subview`           | 2             |
 | `ux.subview.review-elements-pane`                    | `subview`           | 3             |
@@ -250,9 +264,12 @@ User interface components, screens, and user experience elements.
 | `ux.subview.sparql-editor`                           | `subview`           | 2             |
 | `ux.subview.status-bar-sync`                         | `subview`           | 2             |
 | `ux.subview.sync-status`                             | `subview`           | 5             |
+| `ux.subview.taxonomy-panel-editor`                   | `subview`           | 4             |
 | `ux.uxapplication.context-studio-spa`                | `uxapplication`     | 1             |
 | `ux.uxlibrary.heimdall-ui-library`                   | `uxlibrary`         | 3             |
 | `ux.uxspec.ontology-editor-ux-spec`                  | `uxspec`            | 2             |
+| `ux.view.advocate-form-modal`                        | `view`              | 3             |
+| `ux.view.advocates-view`                             | `view`              | 5             |
 | `ux.view.app-shell-view`                             | `view`              | 11            |
 | `ux.view.batch-detail-view`                          | `view`              | 0             |
 | `ux.view.benchmark-gold-view`                        | `view`              | 1             |
@@ -286,7 +303,7 @@ User interface components, screens, and user experience elements.
 | `ux.view.properties-view`                            | `view`              | 4             |
 | `ux.view.property-drawer`                            | `view`              | 21            |
 | `ux.view.proposal-compare-view`                      | `view`              | 9             |
-| `ux.view.proposal-detail-view`                       | `view`              | 44            |
+| `ux.view.proposal-detail-view`                       | `view`              | 45            |
 | `ux.view.proposals-view`                             | `view`              | 3             |
 | `ux.view.propose-delete-drawer`                      | `view`              | 3             |
 | `ux.view.propose-mapping-change-drawer`              | `view`              | 5             |
@@ -295,6 +312,7 @@ User interface components, screens, and user experience elements.
 | `ux.view.reference-sources-view`                     | `view`              | 1             |
 | `ux.view.relationship-drawer`                        | `view`              | 7             |
 | `ux.view.relationships-view`                         | `view`              | 7             |
+| `ux.view.retire-advocate-dialog`                     | `view`              | 0             |
 | `ux.view.revert-proposal-dialog`                     | `view`              | 3             |
 | `ux.view.run-detail-drawer`                          | `view`              | 7             |
 | `ux.view.run-wizard-view`                            | `view`              | 5             |
@@ -302,7 +320,7 @@ User interface components, screens, and user experience elements.
 | `ux.view.settings-view`                              | `view`              | 4             |
 | `ux.view.sources-view`                               | `view`              | 6             |
 | `ux.view.taxonomies-view`                            | `view`              | 4             |
-| `ux.view.taxonomy-detail-view`                       | `view`              | 17            |
+| `ux.view.taxonomy-detail-view`                       | `view`              | 18            |
 | `ux.view.taxonomy-drawer`                            | `view`              | 9             |
 | `ux.view.taxonomy-publish-dialog`                    | `view`              | 2             |
 | `ux.view.versioning-view`                            | `view`              | 2             |
@@ -347,6 +365,7 @@ flowchart TB
 | `apm.span.monitors.ux.view`                             | `apm.span.browser-http-client-span`                                                    | `ux.view.app-shell-view`                                                     | `ux`         | `monitors`   | many-to-many | medium   |
 | `apm.span.monitors.ux.view`                             | `apm.span.browser-navigation-span`                                                     | `ux.view.app-shell-view`                                                     | `ux`         | `monitors`   | many-to-many | medium   |
 | `apm.span.monitors.ux.view`                             | `apm.span.database-query-span`                                                         | `ux.view.datasets-view`                                                      | `ux`         | `monitors`   | many-to-many | medium   |
+| `navigation.route.maps-to.ux.view`                      | `navigation.route.advocates-route`                                                     | `ux.view.advocates-view`                                                     | `ux`         | `maps-to`    | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.app-shell-route`                                                     | `ux.view.app-shell-view`                                                     | `ux`         | `maps-to`    | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.batch-detail-route`                                                  | `ux.view.batch-detail-view`                                                  | `ux`         | `maps-to`    | many-to-many | medium   |
 | `navigation.route.maps-to.ux.view`                      | `navigation.route.benchmark-gold-route`                                                | `ux.view.benchmark-gold-view`                                                | `ux`         | `maps-to`    | many-to-many | medium   |
@@ -403,10 +422,17 @@ flowchart TB
 | `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.not-an-element-opens-the-reason-step`                          | `ux.subview.review-inspector`                                                | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.actioncomponent`       | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                   | `ux.actioncomponent.proposal-short-id`                                       | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                  | `testing.testcasesketch.proposal-list-searches-and-copies-short-ids`                   | `ux.view.proposals-view`                                                     | `ux`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.rule-of-another-taxonomy-offers-a-proposal-there`              | `ux.subview.blocked-change-fixes`                                            | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                | `ux.subview.proposal-id-resolver`                                            | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                  | `testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule`               | `ux.view.propose-mapping-change-drawer`                                      | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcoveragemodel.covers.ux.uxapplication`     | `testing.testcoveragemodel.context-studio-ux-test-coverage-model`                      | `ux.uxapplication.context-studio-spa`                                        | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.admin-health`                                              | `ux.view.settings-view`                                                      | `ux`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`          | `testing.testcoveragetarget.advocates`                                                 | `ux.subview.advocate-panel`                                                  | `ux`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`          | `testing.testcoveragetarget.advocates`                                                 | `ux.subview.opinion-chips`                                                   | `ux`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`          | `testing.testcoveragetarget.advocates`                                                 | `ux.subview.opinion-list`                                                    | `ux`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`          | `testing.testcoveragetarget.advocates`                                                 | `ux.subview.review-inspector`                                                | `ux`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`          | `testing.testcoveragetarget.advocates`                                                 | `ux.subview.taxonomy-panel-editor`                                           | `ux`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.advocates`                                                 | `ux.view.advocates-view`                                                     | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.subview`          | `testing.testcoveragetarget.anchored-text-edits`                                       | `ux.subview.review-inspector`                                                | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.extraction-pipeline`                                       | `ux.view.pipelines-view`                                                     | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.graph-analysis`                                            | `ux.view.graph-view`                                                         | `ux`         | `covers`     | many-to-many | medium   |
@@ -636,6 +662,9 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-update-taxonomy`                                                    | `api.response.taxonomy-response`                                             | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.librarycomponent.satisfies.motivation.requirement`  | `ux.librarycomponent.pane-rail`                                                        | `motivation.requirement.focus-by-folding-panes-to-rails`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.librarycomponent.satisfies.motivation.requirement`  | `ux.librarycomponent.side-by-side-diff`                                                | `motivation.requirement.wide-side-by-side-diff`                              | `motivation` | `satisfies`  | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                      | `ux.view.advocate-form-modal`                                                          | `product.feature.advocates-page`                                             | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                      | `ux.view.advocates-view`                                                               | `product.feature.advocates-page`                                             | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.satisfies.motivation.requirement`              | `ux.view.advocates-view`                                                               | `motivation.requirement.advocates-advise-and-people-decide`                  | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.depends-on.technology.systemsoftware`          | `ux.view.app-shell-view`                                                               | `technology.systemsoftware.axios`                                            | `technology` | `depends-on` | many-to-many | medium   |
 | `ux.view.depends-on.technology.systemsoftware`          | `ux.view.app-shell-view`                                                               | `technology.systemsoftware.heimdall-ui`                                      | `technology` | `depends-on` | many-to-many | medium   |
 | `ux.view.depends-on.technology.systemsoftware`          | `ux.view.app-shell-view`                                                               | `technology.systemsoftware.open-telemetry-web-sdk`                           | `technology` | `depends-on` | many-to-many | medium   |
@@ -702,6 +731,7 @@ flowchart TB
 | `ux.view.realizes.product.feature`                      | `ux.view.proposal-compare-view`                                                        | `product.feature.compare-two-pipelines`                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.proposal-detail-view`                                                         | `product.feature.apply-failures-point-to-the-fix`                            | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.proposal-detail-view`                                                         | `product.feature.fix-blocked-rules-from-review`                              | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                      | `ux.view.proposal-detail-view`                                                         | `product.feature.fix-rules-on-the-owning-taxonomy`                           | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.proposal-detail-view`                                                         | `product.feature.gold-mode`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.proposal-detail-view`                                                         | `product.feature.proposal-queue-and-detail`                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.proposal-detail-view`                                                         | `product.feature.proposal-review-page`                                       | `product`    | `realizes`   | many-to-many | medium   |
@@ -717,6 +747,7 @@ flowchart TB
 | `ux.view.satisfies.motivation.requirement`              | `ux.view.proposals-view`                                                               | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`              | `ux.view.proposals-view`                                                               | `motivation.requirement.reversed-proposal-status`                            | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.serves.business.businessrole`                  | `ux.view.proposals-view`                                                               | `business.businessrole.reviewer`                                             | `business`   | `serves`     | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                      | `ux.view.propose-delete-drawer`                                                        | `product.feature.fix-rules-on-the-owning-taxonomy`                           | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.propose-delete-drawer`                                                        | `product.feature.warn-before-proposing-a-delete`                             | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.propose-delete-drawer`                                                        | `product.feature.warn-before-removing-an-attribute-or-allowed-value`         | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.propose-mapping-change-drawer`                                                | `product.feature.fix-blocked-rules-from-review`                              | `product`    | `realizes`   | many-to-many | medium   |
@@ -732,6 +763,7 @@ flowchart TB
 | `ux.view.realizes.product.feature`                      | `ux.view.relationship-drawer`                                                          | `product.feature.source-citations-on-entity-pages`                           | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.relationships-view`                                                           | `product.feature.dataset-selector`                                           | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.relationships-view`                                                           | `product.feature.schema-and-data-pages`                                      | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                      | `ux.view.retire-advocate-dialog`                                                       | `product.feature.advocates-page`                                             | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.revert-proposal-dialog`                                                       | `product.feature.proposal-queue-and-detail`                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`              | `ux.view.revert-proposal-dialog`                                                       | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`          | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.serves.business.businessrole`                  | `ux.view.revert-proposal-dialog`                                                       | `business.businessrole.reviewer`                                             | `business`   | `serves`     | many-to-many | medium   |
@@ -1118,6 +1150,28 @@ POST /api/sources.
 | inter-layer | `api.response.source-response`       | `maps-to`  | outbound  |
 | intra-layer | `ux.subview.add-source-panel`        | `binds-to` | inbound   |
 
+### useAdvocates {#useadvocates}
+
+**ID**: `ux.dataconfig.use-advocates`
+
+**Type**: `dataconfig`
+
+GET /api/advocates (include_retired when asked).
+
+#### Attributes
+
+| Name   | Value                        |
+| ------ | ---------------------------- |
+| source | api                          |
+| target | api.operation.list-advocates |
+
+#### Relationships
+
+| Type        | Related Element                    | Predicate  | Direction |
+| ----------- | ---------------------------------- | ---------- | --------- |
+| intra-layer | `ux.subview.taxonomy-panel-editor` | `binds-to` | inbound   |
+| intra-layer | `ux.view.advocates-view`           | `binds-to` | inbound   |
+
 ### useAllChangeProposals {#useallchangeproposals}
 
 **ID**: `ux.dataconfig.use-all-change-proposals`
@@ -1237,6 +1291,27 @@ POST /api/pipelines/runs/\{run_id\}/apply.
 | intra-layer | `ux.view.run-detail-drawer`         | `binds-to` | inbound   |
 | intra-layer | `ux.view.scheme-drawer`             | `binds-to` | inbound   |
 | intra-layer | `ux.view.taxonomy-drawer`           | `binds-to` | inbound   |
+
+### useAskAdvocates {#useaskadvocates}
+
+**ID**: `ux.dataconfig.use-ask-advocates`
+
+**Type**: `dataconfig`
+
+Starts an advocate_review run on a proposal.
+
+#### Attributes
+
+| Name   | Value                       |
+| ------ | --------------------------- |
+| source | api                         |
+| target | api.operation.ask-advocates |
+
+#### Relationships
+
+| Type        | Related Element             | Predicate  | Direction |
+| ----------- | --------------------------- | ---------- | --------- |
+| intra-layer | `ux.subview.advocate-panel` | `binds-to` | inbound   |
 
 ### useAttributeDefinitionsByIds {#useattributedefinitionsbyids}
 
@@ -1738,6 +1813,27 @@ GET /api/v1/admin/configuration.
 | intra-layer | `ux.view.app-shell-view`                  | `binds-to` | inbound   |
 | intra-layer | `ux.view.settings-view`                   | `binds-to` | inbound   |
 | intra-layer | `ux.view.welcome-view`                    | `binds-to` | inbound   |
+
+### useCreateAdvocate {#usecreateadvocate}
+
+**ID**: `ux.dataconfig.use-create-advocate`
+
+**Type**: `dataconfig`
+
+POST /api/advocates.
+
+#### Attributes
+
+| Name   | Value                         |
+| ------ | ----------------------------- |
+| source | api                           |
+| target | api.operation.create-advocate |
+
+#### Relationships
+
+| Type        | Related Element               | Predicate  | Direction |
+| ----------- | ----------------------------- | ---------- | --------- |
+| intra-layer | `ux.view.advocate-form-modal` | `binds-to` | inbound   |
 
 ### useCreateChangeProposal {#usecreatechangeproposal}
 
@@ -3170,6 +3266,27 @@ PUT /api/schemes/\{scheme_id\}.
 | inter-layer | `api.response.concept-scheme-response`          | `maps-to`  | outbound  |
 | intra-layer | `ux.view.concept-schemes-index-view`            | `binds-to` | inbound   |
 
+### usePanel {#usepanel}
+
+**ID**: `ux.dataconfig.use-panel`
+
+**Type**: `dataconfig`
+
+GET /api/taxonomies/\{taxonomy_id\}/advocates.
+
+#### Attributes
+
+| Name   | Value                   |
+| ------ | ----------------------- |
+| source | api                     |
+| target | api.operation.get-panel |
+
+#### Relationships
+
+| Type        | Related Element                    | Predicate  | Direction |
+| ----------- | ---------------------------------- | ---------- | --------- |
+| intra-layer | `ux.subview.taxonomy-panel-editor` | `binds-to` | inbound   |
+
 ### useParameterBounds {#useparameterbounds}
 
 **ID**: `ux.dataconfig.use-parameter-bounds`
@@ -3244,6 +3361,7 @@ GET /api/pipelines/types/\{pipeline_type\}/implementations/\{impl_id\}/configura
 | intra-layer | `ux.subview.schema-candidate-review`           | `binds-to` | inbound   |
 | intra-layer | `ux.subview.schema-extraction-wizard`          | `binds-to` | inbound   |
 | intra-layer | `ux.subview.schema-grounding-wizard`           | `binds-to` | inbound   |
+| intra-layer | `ux.view.advocate-form-modal`                  | `binds-to` | inbound   |
 | intra-layer | `ux.view.extract-source-view`                  | `binds-to` | inbound   |
 | intra-layer | `ux.view.extraction-review-view`               | `binds-to` | inbound   |
 | intra-layer | `ux.view.pipelines-view`                       | `binds-to` | inbound   |
@@ -3531,6 +3649,27 @@ GET /api/taxonomies/\{taxonomy_id\}/gold.
 | inter-layer | `api.response.gold-decision-response` | `maps-to`  | outbound  |
 | intra-layer | `ux.view.proposal-detail-view`        | `binds-to` | inbound   |
 
+### useProposalOpinions {#useproposalopinions}
+
+**ID**: `ux.dataconfig.use-proposal-opinions`
+
+**Type**: `dataconfig`
+
+Reads a proposal's opinions, re-reading every two seconds while a run asks.
+
+#### Attributes
+
+| Name   | Value                                |
+| ------ | ------------------------------------ |
+| source | api                                  |
+| target | api.operation.list-proposal-opinions |
+
+#### Relationships
+
+| Type        | Related Element             | Predicate  | Direction |
+| ----------- | --------------------------- | ---------- | --------- |
+| intra-layer | `ux.subview.advocate-panel` | `binds-to` | inbound   |
+
 ### useProposeReversal {#useproposereversal}
 
 **ID**: `ux.dataconfig.use-propose-reversal`
@@ -3552,6 +3691,27 @@ POST /api/proposals/\{proposal_id\}/reversal.
 | ----------- | --------------------------------------- | ---------- | --------- |
 | inter-layer | `api.response.change-proposal-response` | `maps-to`  | outbound  |
 | intra-layer | `ux.view.propose-reversal-dialog`       | `binds-to` | inbound   |
+
+### Use Propose Rule Fixes {#use-propose-rule-fixes}
+
+**ID**: `ux.dataconfig.use-propose-rule-fixes`
+
+**Type**: `dataconfig`
+
+useProposeRuleFixes: the mutation behind Start a proposal on &lt;taxonomy&gt; (POST /api/proposals/rule-fixes); invalidates the proposal queries so the blocked change shows the proposal that must land first.
+
+#### Attributes
+
+| Name   | Value                     |
+| ------ | ------------------------- |
+| source | api                       |
+| target | /api/proposals/rule-fixes |
+
+#### Relationships
+
+| Type        | Related Element                   | Predicate  | Direction |
+| ----------- | --------------------------------- | ---------- | --------- |
+| intra-layer | `ux.subview.blocked-change-fixes` | `binds-to` | inbound   |
 
 ### usePublishDiffStats {#usepublishdiffstats}
 
@@ -3899,6 +4059,27 @@ PUT /api/individuals/\{individual_id\}/classes.
 | inter-layer | `api.response.individual-response`              | `maps-to`  | outbound  |
 | intra-layer | `ux.view.individual-drawer`                     | `binds-to` | inbound   |
 
+### useRetireAdvocate {#useretireadvocate}
+
+**ID**: `ux.dataconfig.use-retire-advocate`
+
+**Type**: `dataconfig`
+
+DELETE /api/advocates/\{advocate_id\}.
+
+#### Attributes
+
+| Name   | Value                         |
+| ------ | ----------------------------- |
+| source | api                           |
+| target | api.operation.retire-advocate |
+
+#### Relationships
+
+| Type        | Related Element          | Predicate  | Direction |
+| ----------- | ------------------------ | ---------- | --------- |
+| intra-layer | `ux.view.advocates-view` | `binds-to` | inbound   |
+
 ### useRevertChangeProposal {#userevertchangeproposal}
 
 **ID**: `ux.dataconfig.use-revert-change-proposal`
@@ -4199,6 +4380,27 @@ GET /api/schemes/\{scheme_id\}.
 | intra-layer | `ux.view.proposal-detail-view`         | `binds-to` | inbound   |
 | intra-layer | `ux.view.taxonomy-detail-view`         | `binds-to` | inbound   |
 
+### useSeatsByAdvocate {#useseatsbyadvocate}
+
+**ID**: `ux.dataconfig.use-seats-by-advocate`
+
+**Type**: `dataconfig`
+
+GET /api/taxonomies/\{taxonomy_id\}/advocates for each taxonomy, combined into the taxonomies that seat each advocate.
+
+#### Attributes
+
+| Name   | Value                   |
+| ------ | ----------------------- |
+| source | api                     |
+| target | api.operation.get-panel |
+
+#### Relationships
+
+| Type        | Related Element          | Predicate  | Direction |
+| ----------- | ------------------------ | ---------- | --------- |
+| intra-layer | `ux.view.advocates-view` | `binds-to` | inbound   |
+
 ### useSetClaimVerdict {#usesetclaimverdict}
 
 **ID**: `ux.dataconfig.use-set-claim-verdict`
@@ -4221,6 +4423,27 @@ PUT /api/claims/\{claim_id\}/verdict.
 | inter-layer | `api.requestbody.claim-verdict-request` | `maps-to`  | outbound  |
 | inter-layer | `api.response.claim-response`           | `maps-to`  | outbound  |
 | intra-layer | `ux.subview.claim-inspector`            | `binds-to` | inbound   |
+
+### useSetPanel {#usesetpanel}
+
+**ID**: `ux.dataconfig.use-set-panel`
+
+**Type**: `dataconfig`
+
+PUT /api/taxonomies/\{taxonomy_id\}/advocates.
+
+#### Attributes
+
+| Name   | Value                   |
+| ------ | ----------------------- |
+| source | api                     |
+| target | api.operation.set-panel |
+
+#### Relationships
+
+| Type        | Related Element                    | Predicate  | Direction |
+| ----------- | ---------------------------------- | ---------- | --------- |
+| intra-layer | `ux.subview.taxonomy-panel-editor` | `binds-to` | inbound   |
 
 ### useSetPropertyRelevance {#usesetpropertyrelevance}
 
@@ -4451,6 +4674,7 @@ GET /api/taxonomies.
 | intra-layer | `ux.subview.entity-navigator`            | `binds-to` | inbound   |
 | intra-layer | `ux.subview.individual-candidate-review` | `binds-to` | inbound   |
 | intra-layer | `ux.subview.schema-candidate-review`     | `binds-to` | inbound   |
+| intra-layer | `ux.view.advocates-view`                 | `binds-to` | inbound   |
 | intra-layer | `ux.view.app-shell-view`                 | `binds-to` | inbound   |
 | intra-layer | `ux.view.claims-view`                    | `binds-to` | inbound   |
 | intra-layer | `ux.view.concept-schemes-index-view`     | `binds-to` | inbound   |
@@ -4563,6 +4787,27 @@ GET /api/taxonomies/\{taxonomy_id\}/predicates.
 | inter-layer | `api.response.predicate-response` | `maps-to`  | outbound  |
 | intra-layer | `ux.view.proposal-compare-view`   | `binds-to` | inbound   |
 | intra-layer | `ux.view.proposal-detail-view`    | `binds-to` | inbound   |
+
+### useUpdateAdvocate {#useupdateadvocate}
+
+**ID**: `ux.dataconfig.use-update-advocate`
+
+**Type**: `dataconfig`
+
+PATCH /api/advocates/\{advocate_id\}.
+
+#### Attributes
+
+| Name   | Value                         |
+| ------ | ----------------------------- |
+| source | api                           |
+| target | api.operation.update-advocate |
+
+#### Relationships
+
+| Type        | Related Element               | Predicate  | Direction |
+| ----------- | ----------------------------- | ---------- | --------- |
+| intra-layer | `ux.view.advocate-form-modal` | `binds-to` | inbound   |
 
 ### useUpdateAttributeDefinition {#useupdateattributedefinition}
 
@@ -5054,6 +5299,43 @@ Add a file, web page or text as a source.
 | intra-layer | `ux.dataconfig.use-add-source` | `binds-to` | outbound  |
 | intra-layer | `ux.view.sources-view`         | `composes` | inbound   |
 
+### Advocate Inspector {#advocate-inspector}
+
+**ID**: `ux.subview.advocate-inspector`
+
+**Type**: `subview`
+
+The selected advocate beside the Advocates table: who it speaks for, its configuration, digest, the panels that seat it and its perspective as markdown, with edit and retire actions (none on a retired advocate).
+
+#### Attributes
+
+| Name  | Value    |
+| ----- | -------- |
+| title | Advocate |
+
+#### Relationships
+
+| Type        | Related Element          | Predicate  | Direction |
+| ----------- | ------------------------ | ---------- | --------- |
+| intra-layer | `ux.view.advocates-view` | `composes` | inbound   |
+
+### Advocate panel {#advocate-panel}
+
+**ID**: `ux.subview.advocate-panel`
+
+**Type**: `subview`
+
+The panel above a proposal review: Ask the advocates, the run's progress, the tally of what the advocates think by stance, and their opinions on the whole proposal. Advice only: it never blocks or changes a decision.
+
+#### Relationships
+
+| Type        | Related Element                        | Predicate  | Direction |
+| ----------- | -------------------------------------- | ---------- | --------- |
+| inter-layer | `testing.testcoveragetarget.advocates` | `covers`   | inbound   |
+| intra-layer | `ux.dataconfig.use-ask-advocates`      | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-proposal-opinions`  | `binds-to` | outbound  |
+| intra-layer | `ux.view.proposal-detail-view`         | `composes` | inbound   |
+
 ### Attribute Removals {#attribute-removals}
 
 **ID**: `ux.subview.attribute-removals`
@@ -5096,13 +5378,15 @@ BlockedChangeFixes: in the review inspector's Decide block, under a mapping_in_u
 
 #### Relationships
 
-| Type        | Related Element                                                     | Predicate  | Direction |
-| ----------- | ------------------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `testing.testcasesketch.blocked-change-offers-rule-fixes-in-review` | `tests`    | inbound   |
-| intra-layer | `ux.dataconfig.use-amend-change-proposal`                           | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-mapping`                                         | `binds-to` | outbound  |
-| intra-layer | `ux.view.proposal-detail-view`                                      | `composes` | inbound   |
-| intra-layer | `ux.view.propose-delete-drawer`                                     | `composes` | inbound   |
+| Type        | Related Element                                                           | Predicate  | Direction |
+| ----------- | ------------------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `testing.testcasesketch.blocked-change-offers-rule-fixes-in-review`       | `tests`    | inbound   |
+| inter-layer | `testing.testcasesketch.rule-of-another-taxonomy-offers-a-proposal-there` | `tests`    | inbound   |
+| intra-layer | `ux.dataconfig.use-amend-change-proposal`                                 | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-mapping`                                               | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-propose-rule-fixes`                                    | `binds-to` | outbound  |
+| intra-layer | `ux.view.proposal-detail-view`                                            | `composes` | inbound   |
+| intra-layer | `ux.view.propose-delete-drawer`                                           | `composes` | inbound   |
 
 ### Change History List {#change-history-list}
 
@@ -5534,6 +5818,34 @@ A mapping_rule operation on the review page as chips: a create's rule, a delete 
 | intra-layer | `ux.dataconfig.use-mapping`                | `binds-to` | outbound  |
 | intra-layer | `ux.view.proposal-detail-view`             | `composes` | inbound   |
 
+### Opinion chips {#opinion-chips}
+
+**ID**: `ux.subview.opinion-chips`
+
+**Type**: `subview`
+
+A stance chip per advocate on each review row (supports, opposes, concerned, no view), dimmed when the opinion is stale.
+
+#### Relationships
+
+| Type        | Related Element                        | Predicate | Direction |
+| ----------- | -------------------------------------- | --------- | --------- |
+| inter-layer | `testing.testcoveragetarget.advocates` | `covers`  | inbound   |
+
+### Opinion list {#opinion-list}
+
+**ID**: `ux.subview.opinion-list`
+
+**Type**: `subview`
+
+The inspector's block of the selected operation's opinions: rationale, citations, suggested change and the advocate's lookups; stale ones dimmed with why.
+
+#### Relationships
+
+| Type        | Related Element                        | Predicate | Direction |
+| ----------- | -------------------------------------- | --------- | --------- |
+| inter-layer | `testing.testcoveragetarget.advocates` | `covers`  | inbound   |
+
 ### Path Finder {#path-finder}
 
 **ID**: `ux.subview.path-finder`
@@ -5605,6 +5917,7 @@ Inspector for one operation of any kind (the #1631 inspector, extended): pills a
 | ----------- | -------------------------------------------------------------------------------------- | ---------- | --------- |
 | inter-layer | `testing.testcasesketch.end-search-finds-a-pending-element-and-reverse-swaps-the-ends` | `tests`    | inbound   |
 | inter-layer | `testing.testcasesketch.not-an-element-opens-the-reason-step`                          | `tests`    | inbound   |
+| inter-layer | `testing.testcoveragetarget.advocates`                                                 | `covers`   | inbound   |
 | inter-layer | `testing.testcoveragetarget.anchored-text-edits`                                       | `covers`   | inbound   |
 | inter-layer | `testing.testcoveragetarget.one-review-page`                                           | `covers`   | inbound   |
 | intra-layer | `ux.dataconfig.use-attribute-definitions-by-ids`                                       | `binds-to` | outbound  |
@@ -5738,6 +6051,30 @@ Sync status with push and pull.
 | intra-layer | `ux.dataconfig.use-sync-status` | `binds-to` | outbound  |
 | intra-layer | `ux.view.versioning-view`       | `composes` | inbound   |
 
+### Taxonomy Panel Editor {#taxonomy-panel-editor}
+
+**ID**: `ux.subview.taxonomy-panel-editor`
+
+**Type**: `subview`
+
+The Advocates panel on a taxonomy's page: the advocates on its panel, each linking to the Advocates page, and a picker of the workspace's active advocates that saves the panel whole.
+
+#### Attributes
+
+| Name  | Value     |
+| ----- | --------- |
+| title | Advocates |
+
+#### Relationships
+
+| Type        | Related Element                        | Predicate  | Direction |
+| ----------- | -------------------------------------- | ---------- | --------- |
+| inter-layer | `testing.testcoveragetarget.advocates` | `covers`   | inbound   |
+| intra-layer | `ux.dataconfig.use-advocates`          | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-panel`              | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-set-panel`          | `binds-to` | outbound  |
+| intra-layer | `ux.view.taxonomy-detail-view`         | `composes` | inbound   |
+
 ### Context Studio SPA {#context-studio-spa}
 
 **ID**: `ux.uxapplication.context-studio-spa`
@@ -5805,6 +6142,61 @@ UX specification for the Ontology Editor experience within Context Studio SPA. C
 | ----------- | ------------------------------------- | ------------ | --------- |
 | intra-layer | `ux.uxapplication.context-studio-spa` | `aggregates` | inbound   |
 | intra-layer | `ux.uxlibrary.heimdall-ui-library`    | `uses`       | outbound  |
+
+### Advocate Form Modal {#advocate-form-modal}
+
+**ID**: `ux.view.advocate-form-modal`
+
+**Type**: `view`
+
+Define an advocate, or edit one's persona (name, who it speaks for, perspective, advocate_review configuration); an edit sends only what changed.
+
+#### Attributes
+
+| Name     | Value                        |
+| -------- | ---------------------------- |
+| routable | false                        |
+| title    | New advocate / Edit advocate |
+| type     | modal                        |
+
+#### Relationships
+
+| Type        | Related Element                             | Predicate  | Direction |
+| ----------- | ------------------------------------------- | ---------- | --------- |
+| inter-layer | `product.feature.advocates-page`            | `realizes` | outbound  |
+| intra-layer | `ux.dataconfig.use-create-advocate`         | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-pipeline-configurations` | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-update-advocate`         | `binds-to` | outbound  |
+
+### Advocates View {#advocates-view}
+
+**ID**: `ux.view.advocates-view`
+
+**Type**: `view`
+
+The Advocates page: the workspace's advocates (active, or with retired ones) with who they speak for, the panels that seat them and their version, searchable, with an inspector beside the table.
+
+#### Attributes
+
+| Name     | Value     |
+| -------- | --------- |
+| routable | true      |
+| title    | Advocates |
+| type     | page      |
+
+#### Relationships
+
+| Type        | Related Element                                             | Predicate   | Direction |
+| ----------- | ----------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `navigation.route.advocates-route`                          | `maps-to`   | inbound   |
+| inter-layer | `testing.testcoveragetarget.advocates`                      | `covers`    | inbound   |
+| inter-layer | `product.feature.advocates-page`                            | `realizes`  | outbound  |
+| inter-layer | `motivation.requirement.advocates-advise-and-people-decide` | `satisfies` | outbound  |
+| intra-layer | `ux.dataconfig.use-advocates`                               | `binds-to`  | outbound  |
+| intra-layer | `ux.dataconfig.use-retire-advocate`                         | `binds-to`  | outbound  |
+| intra-layer | `ux.dataconfig.use-seats-by-advocate`                       | `binds-to`  | outbound  |
+| intra-layer | `ux.dataconfig.use-taxonomies`                              | `binds-to`  | outbound  |
+| intra-layer | `ux.subview.advocate-inspector`                             | `composes`  | outbound  |
 
 ### App Shell View {#app-shell-view}
 
@@ -6830,6 +7222,7 @@ The one review surface for a proposal (ProposalDetailPage): header (its id chip 
 | inter-layer | `testing.testcoveragetarget.ux-component-tests`                              | `covers`    | inbound   |
 | inter-layer | `product.feature.apply-failures-point-to-the-fix`                            | `realizes`  | outbound  |
 | inter-layer | `product.feature.fix-blocked-rules-from-review`                              | `realizes`  | outbound  |
+| inter-layer | `product.feature.fix-rules-on-the-owning-taxonomy`                           | `realizes`  | outbound  |
 | inter-layer | `product.feature.gold-mode`                                                  | `realizes`  | outbound  |
 | inter-layer | `product.feature.proposal-queue-and-detail`                                  | `realizes`  | outbound  |
 | inter-layer | `product.feature.proposal-review-page`                                       | `realizes`  | outbound  |
@@ -6877,6 +7270,7 @@ The one review surface for a proposal (ProposalDetailPage): header (its id chip 
 | intra-layer | `ux.actioncomponent.wide-diff-button`                                        | `composes`  | outbound  |
 | intra-layer | `ux.componentinstance.list-rail`                                             | `composes`  | outbound  |
 | intra-layer | `ux.componentinstance.source-rail`                                           | `composes`  | outbound  |
+| intra-layer | `ux.subview.advocate-panel`                                                  | `composes`  | outbound  |
 | intra-layer | `ux.subview.blocked-change-fixes`                                            | `composes`  | outbound  |
 | intra-layer | `ux.subview.in-use-resolver`                                                 | `composes`  | outbound  |
 | intra-layer | `ux.subview.mapping-apply-failure`                                           | `composes`  | outbound  |
@@ -6939,6 +7333,7 @@ ProposeDeleteDrawer: opened from the class or property drawer when mapping rules
 | inter-layer | `testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break`   | `tests`    | inbound   |
 | inter-layer | `testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break` | `tests`    | inbound   |
 | inter-layer | `testing.testcoveragetarget.mapping-pages`                                  | `covers`   | inbound   |
+| inter-layer | `product.feature.fix-rules-on-the-owning-taxonomy`                          | `realizes` | outbound  |
 | inter-layer | `product.feature.warn-before-proposing-a-delete`                            | `realizes` | outbound  |
 | inter-layer | `product.feature.warn-before-removing-an-attribute-or-allowed-value`        | `realizes` | outbound  |
 | intra-layer | `ux.dataconfig.use-create-change-proposal`                                  | `binds-to` | outbound  |
@@ -7104,6 +7499,28 @@ Browse and manage typed relationships between entities
 | intra-layer | `ux.dataconfig.use-properties-by-ids`   | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-relationships`       | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-taxonomies`          | `binds-to` | outbound  |
+
+### Retire Advocate Dialog {#retire-advocate-dialog}
+
+**ID**: `ux.view.retire-advocate-dialog`
+
+**Type**: `view`
+
+Confirm retiring an advocate: it leaves every panel; its opinions are kept.
+
+#### Attributes
+
+| Name     | Value            |
+| -------- | ---------------- |
+| routable | false            |
+| title    | Retire advocate? |
+| type     | dialog           |
+
+#### Relationships
+
+| Type        | Related Element                  | Predicate  | Direction |
+| ----------- | -------------------------------- | ---------- | --------- |
+| inter-layer | `product.feature.advocates-page` | `realizes` | outbound  |
 
 ### Revert Proposal Dialog {#revert-proposal-dialog}
 
@@ -7345,6 +7762,7 @@ One taxonomy with schemes, predicates, publish diff and approval policy.
 | intra-layer | `ux.dataconfig.use-taxonomy`                      | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-update-taxonomy`               | `binds-to` | outbound  |
 | intra-layer | `ux.subview.entity-navigator`                     | `composes` | outbound  |
+| intra-layer | `ux.subview.taxonomy-panel-editor`                | `composes` | outbound  |
 
 ### Taxonomy Drawer {#taxonomy-drawer}
 
@@ -7479,4 +7897,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-03T22:00:31.310Z | Model Version: 0.1.0
+Generated: 2026-12-04T15:04:07.154Z | Model Version: 0.1.0

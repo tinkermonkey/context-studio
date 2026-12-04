@@ -773,6 +773,67 @@ selectors:
   - selector: advocate-retire-button
     component: components/advocates/AdvocateInspector.tsx
     description: Inspector button that asks to retire the advocate (not on a retired advocate)
+  # Advocate opinions in the proposal review (#1784)
+  - selector: advocate-panel
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "Panel above the review: ask the advocates, run progress, the tally of their stances, opinions on the whole proposal"
+  - selector: ask-advocates
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "Button that starts an advocate_review run asking the taxonomy's panel (disabled while asking or with an empty panel)"
+  - selector: advocate-panel-seated
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "Names of the advocates on the taxonomy's panel"
+  - selector: advocate-panel-empty
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "Note that the panel is empty, with a link to the Advocates page"
+  - selector: advocate-panel-running
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "Progress line while the advocate_review run is going (role=status)"
+  - selector: advocate-panel-failure
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "Why asking failed or the run failed (role=alert)"
+  - selector: advocate-panel-summary
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "Tally of the opinions: advocates heard from, current ones by stance, stale ones"
+  - selector: advocate-panel-count-*
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "One stance's count (support, concern, oppose, no_view) or stale, in the tally"
+  - selector: advocate-panel-proposal-opinions
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "List of opinions on the whole proposal"
+  - selector: opinion-chips-*
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "A review row's stance chips, suffixed by the operation id"
+  - selector: opinion-chip-*
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "One advocate's stance chip on a row, suffixed by operation id and advocate id; data-stance, data-stale"
+  - selector: review-advocates
+    component: components/proposals/review/ReviewInspector.tsx
+    description: "Inspector block with the selected operation's advocate opinions"
+  - selector: review-advocate-opinions
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "List of the selected operation's opinions, newest first"
+  - selector: opinion-stance-*
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "An opinion's stance chip in full, suffixed by the opinion id"
+  - selector: opinion-stale-*
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "Note that an opinion is stale and why (e.g. given before the last amendment)"
+  - selector: opinion-rationale-*
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "An opinion's rationale"
+  - selector: opinion-cites-*
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "The ids an opinion cites"
+  - selector: opinion-suggestion-*
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "The change an opinion suggests"
+  - selector: opinion-lookups-*
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "The lookups the advocate made, in a disclosure"
+  - selector: opinion-*
+    component: components/proposals/review/AdvocateOpinions.tsx
+    description: "One advocate opinion card (data-stale when stale), suffixed by the opinion id"
   - selector: advocate-inspector-close
     component: components/advocates/AdvocateInspector.tsx
     description: Inspector button that closes it
@@ -4590,7 +4651,7 @@ selectors:
     description: "Why adding a fix to the proposal was refused"
   - selector: "review-blocked-fix-*"
     component: "src/components/proposals/review/BlockedChangeFixes.tsx"
-    description: "One rule of a blocked change, by index, and its parts: fixed, undo (a fix held for a delete not yet proposed), elsewhere (with owner-taxonomy and mapping links, #1869), closed, none, remove, edit, retarget-N (and -why), narrow_guard-N, drop_parts-N, edit_settings-N"
+    description: "One rule of a blocked change, by index, and its parts: fixed, undo (a fix held for a delete not yet proposed), elsewhere (with owner-taxonomy and mapping links, #1869), start (Start a proposal on <taxonomy>, its fixes as start-remove, start-retarget-N and so on, #1866; start-into and start-into-proposal: the one open proposal there the fix joins; start-unknown: the open proposals there could not be read (no fix offered); start-choose: with several open, a radio per open proposal as start-choose-<proposal id> and start-choose-new for a new proposal), waiting (the proposal there that must land first, data-state its fix's status) and waiting-proposal, closed, none, remove, edit, retarget-N (and -why), narrow_guard-N, drop_parts-N, edit_settings-N"
   - selector: "mapping-apply-failure"
     component: "src/components/proposals/review/MappingApplyFailure.tsx"
     description: "A failed apply mapping rules refused (#1869), in the apply results and the review inspector; data-state blocked, fixed or clear"
@@ -4741,6 +4802,15 @@ selectors:
   - selector: "propose-delete"
     component: "src/components/ontology/ProposeDeleteDrawer.tsx"
     description: "The Propose delete drawer (#1870): a delete of a class, relationship type or attribute, or an attribute's allowed-value removal (#1949), that mapping rules name, proposed with the rules it would break and their fixes"
+  - selector: "review-blocked-fixes-started"
+    component: "src/components/proposals/review/BlockedChangeFixes.tsx"
+    description: "After Start a proposal on <taxonomy> (#1866): the fix was started as a new proposal there, or added to its open one, with a link to it"
+  - selector: "review-blocked-fixes-started-proposal"
+    component: "src/components/proposals/review/BlockedChangeFixes.tsx"
+    description: "The link to the proposal on the owning taxonomy that a started fix went to (#1866)"
+  - selector: "review-blocked-fixes-start-error"
+    component: "src/components/proposals/review/BlockedChangeFixes.tsx"
+    description: "Why starting the fix on the owning taxonomy failed (#1866): the server's errors, a line each"
   - selector: "class-attributes"
     component: "src/components/ontology/ClassDrawer.tsx"
     description: "Class drawer (view mode): the class's attributes (AttributeRemovals), each removable, shown when it has any (#1949)"

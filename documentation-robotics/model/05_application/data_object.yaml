@@ -1,0 +1,32 @@
+application.dataobject.starter-advocates:
+  id: 52907deb-baab-4395-8e35-be3770abf2f1
+  path: application.dataobject.starter-advocates
+  spec_node_id: application.dataobject
+  type: dataobject
+  layer_id: application
+  name: Starter Advocates
+  description: "datafiles/starter_advocates.json: the five starter advocates' personas (name, constituent, perspective), worded for the advocate_review briefing."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/datafiles/starter_advocates.json
+  metadata:
+    created_at: 2026-12-03T22:11:59.949Z
+    updated_at: 2026-12-03T22:11:59.949Z
+    version: 1
+application.dataobject.dr-spec-demo-bundles:
+  id: 70007e97-3963-4aae-a20e-503c56eb1683
+  path: application.dataobject.dr-spec-demo-bundles
+  spec_node_id: application.dataobject
+  type: dataobject
+  layer_id: application
+  name: DR Spec Demo Bundles
+  description: "datafiles/c4.bundle.json and dr_spec.bundle.json: the DR spec taxonomy (and the C4 taxonomy its mapping reads it as), schema only, exported with scripts/export_bundle.py --schema-only; refreshed by the command in datafiles/README.md."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/datafiles/dr_spec.bundle.json
+  metadata:
+    created_at: 2026-12-03T22:11:59.949Z
+    updated_at: 2026-12-03T22:11:59.949Z
+    version: 1

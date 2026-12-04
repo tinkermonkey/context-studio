@@ -50,7 +50,7 @@ from domain.mapping.exceptions import (
 )
 from domain.mapping.effect import RuleEffect
 from domain.mapping.fixes import Replacement, SuggestedFix, suggest_fixes
-from domain.mapping.in_use import MappingUse, refusal as mapping_refusal
+from domain.mapping.in_use import FixElsewhere, MappingUse, refusal as mapping_refusal
 from domain.mapping.rules import check_params, check_settings
 from domain.mapping.value_objects import Curation, EntityKind, RuleReference
 from domain.ontology.datasets import resolve_dataset_id
@@ -194,6 +194,10 @@ UNRESOLVABLE = "unresolvable"
 DOMAIN_RANGE_MISMATCH = "domain_range_mismatch"
 # A delete, or an allowed-value removal, that a mapping rule names (#1753)
 MAPPING_IN_USE = "mapping_in_use"
+# A rule fix proposed on the owning taxonomy that isn't one (#1866)
+RULE_FIX_INVALID = "rule_fix_invalid"
+# Several proposals are open on the owning taxonomy: the caller says which one a rule fix joins
+RULE_FIX_CHOOSE_PROPOSAL = "rule_fix_choose_proposal"
 
 REVERTED_REASON = "proposal reverted"
 # Why an operation is withdrawn (#1624): its proposer removed it, or withdrew the proposal
@@ -5259,6 +5263,7 @@ class ProposalService:
         proposal: ChangeProposal,
         with_fixes: bool = True,
         mapping_id: str | None = None,
+        owner_proposals: dict[str, list[ChangeProposal]] | None = None,
     ) -> dict[str, list[MappingUse]]:
         """
         For each pending or failed operation that would orphan a mapping rule
@@ -5292,6 +5297,8 @@ class ProposalService:
         with_fixes False leaves the suggested fixes out, for a caller that only
         needs which operations are blocked. mapping_id keeps only the uses of
         that mapping, so the fixes of other mappings' rules are not worked out.
+        owner_proposals caches the open proposals read per owning taxonomy (for
+        fixed_elsewhere, #1866): a caller reading many proposals passes one dict.
         """
         if self._mappings is None:
             return {}
@@ -5311,6 +5318,8 @@ class ProposalService:
         gone = [e for o in proposal.pending for e in self._removed_entities(o)]
         seqs: dict[str, int] = {}
         effects: dict[str, RuleEffect | None] = {}
+        if owner_proposals is None:
+            owner_proposals = {}
         for operation in sorted(proposal.pending, key=lambda o: o.seq):
             uses = self._operation_mapping_uses(operation, operation.fields)
             if mapping_id is not None:
@@ -5330,6 +5339,12 @@ class ProposalService:
                 if use.fixed_by_seq is not None:
                     suggested.append(use)
                     continue
+                elsewhere = self._fixed_elsewhere(
+                    proposal.taxonomy_id, use, removed, owner_proposals
+                )
+                if elsewhere is not None:
+                    suggested.append(replace(use, fixed_elsewhere=elsewhere))
+                    continue
                 fixes = self._suggested_fixes(
                     proposal, use, gone, removed, successors, candidates, effects
                 )
@@ -5347,6 +5362,164 @@ class ProposalService:
                 suggested.append(replace(use, suggested_fixes=tuple(fixes)))
             found[operation.id] = suggested
         return found
+
+    def _fixed_elsewhere(
+        self,
+        taxonomy_id: str,
+        use: MappingUse,
+        removed: Collection[str] | None,
+        owner_proposals: dict[str, list[ChangeProposal]],
+    ) -> FixElsewhere | None:
+        """
+        For a rule of another taxonomy: the open proposal there (newest first)
+        with an undecided operation that stops the rule naming the entity, the
+        one that must land first (#1866). Computed, never stored. owner_proposals
+        caches the open proposals read per owning taxonomy within one read.
+        """
+        if use.owner_taxonomy_id == taxonomy_id:
+            return None
+        if use.owner_taxonomy_id not in owner_proposals:
+            owner_proposals[use.owner_taxonomy_id] = self._proposals.list_proposals(
+                ProposalFilter(taxonomy_id=use.owner_taxonomy_id, status=ProposalStatus.OPEN),
+                limit=MAX_AT_RISK_PROPOSALS,
+            )
+        for other in owner_proposals[use.owner_taxonomy_id]:
+            for operation in sorted(other.pending, key=lambda o: o.seq):
+                if _stops_naming(operation, use, removed):
+                    return FixElsewhere(
+                        proposal_id=other.id,
+                        proposal_title=other.title,
+                        proposal_status=other.status.value,
+                        seq=operation.seq,
+                        operation_status=operation.status.value,
+                    )
+        return None
+
+    def propose_rule_fixes(
+        self,
+        taxonomy_id: str,
+        operations: Sequence[OperationDraft],
+        blocked_proposal_id: str | None = None,
+        blocked_change: str | None = None,
+        into_proposal_id: str | None = None,
+        new_proposal: bool = False,
+    ) -> tuple[ChangeProposal, bool]:
+        """
+        Propose fixes to mapping rules on the taxonomy that owns them, for a
+        change on another taxonomy they block (#1866). Where they go: the open
+        proposal into_proposal_id names (on that taxonomy), or a new proposal
+        when new_proposal is set; otherwise the taxonomy's one open proposal, or
+        a new proposal when it has none. With several open and neither given,
+        the caller is asked to choose (rule_fix_choose_proposal). Fixes added
+        to an open proposal take its next free seqs. A new proposal's rationale
+        names the blocked proposal (or, for a change not yet proposed,
+        blocked_change). Nothing links the two: a blocked change reads the
+        proposal that fixes its rule from the open proposals on the owning
+        taxonomy (see `mapping_uses`). The seqs the drafts carry are ignored.
+
+        Returns:
+            The proposal the fixes went to, and whether it was created
+
+        Raises:
+            ProposalValidationError: When an operation is not an update or
+                delete of a mapping or mapping rule, or fails validation;
+                into_proposal_id names a proposal that is not open on the
+                taxonomy; or several are open and neither into_proposal_id nor
+                new_proposal says which (rule_fix_choose_proposal)
+            ChangeProposalNotFoundError: If blocked_proposal_id or
+                into_proposal_id names no proposal
+        """
+        if not operations:
+            raise ProposalValidationError(
+                [OperationError(None, RULE_FIX_INVALID, "Give at least one rule fix")]
+            )
+        problems = [
+            OperationError(
+                i,
+                RULE_FIX_INVALID,
+                "Only an update or delete of a mapping or mapping rule fixes a rule",
+            )
+            for i, o in enumerate(operations)
+            if OperationKind(o.kind) not in (K.MAPPING, K.MAPPING_RULE)
+            or OperationType(o.op) not in (OperationType.UPDATE, OperationType.DELETE)
+        ]
+        blocked = self._get(blocked_proposal_id) if blocked_proposal_id else None
+        if blocked is not None and blocked.taxonomy_id == taxonomy_id:
+            problems.append(
+                OperationError(
+                    None,
+                    RULE_FIX_INVALID,
+                    "The blocked proposal is on this taxonomy: add the fixes to it instead",
+                )
+            )
+        target: ChangeProposal | None = None
+        if into_proposal_id is not None and new_proposal:
+            problems.append(
+                OperationError(
+                    None, RULE_FIX_INVALID, "Give into_proposal_id or new_proposal, not both"
+                )
+            )
+        elif into_proposal_id is not None:
+            target = self._get(into_proposal_id)
+            if target.taxonomy_id != taxonomy_id or target.status is not ProposalStatus.OPEN:
+                problems.append(
+                    OperationError(
+                        None,
+                        RULE_FIX_INVALID,
+                        f"Proposal {into_proposal_id} is not open on taxonomy {taxonomy_id}",
+                    )
+                )
+        if problems:
+            raise ProposalValidationError(problems)
+        if target is None and not new_proposal:
+            open_ones = self._proposals.list_proposals(
+                ProposalFilter(taxonomy_id=taxonomy_id, status=ProposalStatus.OPEN), limit=2
+            )
+            if len(open_ones) > 1:
+                raise ProposalValidationError(
+                    [
+                        OperationError(
+                            None,
+                            RULE_FIX_CHOOSE_PROPOSAL,
+                            f"Several proposals are open on taxonomy {taxonomy_id}: say which"
+                            " one the fixes join (into_proposal_id), or start a new one"
+                            " (new_proposal)",
+                        )
+                    ]
+                )
+            target = open_ones[0] if open_ones else None
+        if target is not None:
+            start = max((o.seq for o in target.operations), default=-1) + 1
+            drafts = [replace(o, seq=start + i) for i, o in enumerate(operations)]
+            _logger.info(
+                "Adding %d mapping-rule fix(es) to open proposal %s on taxonomy %s",
+                len(drafts),
+                target.id,
+                taxonomy_id,
+            )
+            return self.amend(target.id, add=drafts), False
+        if blocked is not None:
+            what = f"proposal '{blocked.title}' ({blocked.id})"
+            title = f"Fix mapping rules for '{blocked.title}'"
+        else:
+            what = blocked_change or "a change on another taxonomy"
+            title = "Fix mapping rules that block a change on another taxonomy"
+        rationale = (
+            f"Fixes the mapping rules that block {what}: it can't apply while a rule of this"
+            " taxonomy names what it removes. Apply this first."
+        )
+        drafts = [replace(o, seq=i) for i, o in enumerate(operations)]
+        created = self.propose(
+            taxonomy_id, title, drafts, source=ProposalSource.USER, rationale=rationale
+        )
+        _logger.info(
+            "Proposed %d mapping-rule fix(es) on taxonomy %s as proposal %s, for %s",
+            len(drafts),
+            taxonomy_id,
+            created.id,
+            what,
+        )
+        return created, True
 
     def mapping_rules_at_risk(self, mapping_id: str) -> list[RuleAtRisk]:
         """
@@ -5388,9 +5561,13 @@ class ProposalService:
             limit=MAX_AT_RISK_PROPOSALS,
         )
         found: list[RuleAtRisk] = []
+        # One read of each owning taxonomy's open proposals for the whole list
+        owner_proposals: dict[str, list[ChangeProposal]] = {}
         for proposal in proposals:
             by_id = {o.id: o for o in proposal.operations}
-            uses = self.mapping_uses(proposal, mapping_id=mapping_id)
+            uses = self.mapping_uses(
+                proposal, mapping_id=mapping_id, owner_proposals=owner_proposals
+            )
             summary = replace(proposal, operations=[])
             for operation in sorted(proposal.pending, key=lambda o: o.seq):
                 for use in uses.get(operation.id, []):
@@ -5571,6 +5748,17 @@ class ProposalService:
         uses = self._operation_mapping_uses(operation, fields)
         if not uses:
             return
+        removed_values = self._removed_values(operation, fields)
+        owner_proposals: dict[str, list[ChangeProposal]] = {}
+        uses = [
+            replace(
+                u,
+                fixed_elsewhere=self._fixed_elsewhere(
+                    taxonomy_id, u, removed_values, owner_proposals
+                ),
+            )
+            for u in uses
+        ]
         entity = self._load(operation.kind, operation.target_id)
         name = getattr(entity, "identifier", None) or getattr(entity, "title", None)
         label = f"{operation.kind.value} {name or operation.target_id}"

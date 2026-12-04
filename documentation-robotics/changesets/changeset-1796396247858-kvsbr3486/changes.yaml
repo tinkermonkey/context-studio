@@ -1,0 +1,2210 @@
+- type: add
+  elementId: application.applicationcomponent.sqlite-advocate-opinion-repository
+  layerName: application
+  after:
+    id: e733362b-6b3e-452c-a527-2c1c191584bf
+    path: application.applicationcomponent.sqlite-advocate-opinion-repository
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: SQLiteAdvocateOpinionRepository
+    description: AdvocateOpinionRepository over local.db.
+    attributes:
+      type: internal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/persistence/sqlite/advocate_repo.py
+          symbol: SQLiteAdvocateOpinionRepository
+    metadata:
+      created_at: 2026-12-04T14:58:28.244Z
+      updated_at: 2026-12-04T14:58:28.244Z
+      version: 1
+  timestamp: 2026-12-04T14:58:29.853Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-21
+- type: add
+  elementId: application.applicationcomponent.sqlite-advocate-repository
+  layerName: application
+  after:
+    id: 4ef1a234-6f9d-4ace-bd9c-47265e68e759
+    path: application.applicationcomponent.sqlite-advocate-repository
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: SQLiteAdvocateRepository
+    description: AdvocateRepository over local.db.
+    attributes:
+      type: internal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/persistence/sqlite/advocate_repo.py
+          symbol: SQLiteAdvocateRepository
+    metadata:
+      created_at: 2026-12-04T14:58:28.244Z
+      updated_at: 2026-12-04T14:58:28.244Z
+      version: 1
+  timestamp: 2026-12-04T14:58:29.853Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:decide-card-22
+- type: add
+  elementId: data-store.collection.advocate-opinion-record
+  layerName: data-store
+  after:
+    id: 8e99a136-403a-4cec-aa71-2d11279648a2
+    path: data-store.collection.advocate-opinion-record
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: AdvocateOpinionRecord
+    description: An advocate's opinion on a proposal's operation, or on the whole proposal (operation_id and seq null) (domain.advocacy.opinions.AdvocateOpinion).
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: AdvocateOpinionRecord
+    metadata:
+      created_at: 2026-12-04T14:58:28.244Z
+      updated_at: 2026-12-04T14:58:28.244Z
+      version: 1
+  timestamp: 2026-12-04T14:58:29.853Z
+  sequenceNumber: 2
+  origin:
+    by: agent
+    rule: project:decide-card-23
+- type: add
+  elementId: data-store.collection.advocate-review-run
+  layerName: data-store
+  after:
+    id: 834a327f-c9b6-403c-b2f6-5de5f9739426
+    path: data-store.collection.advocate-review-run
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: AdvocateReviewRun
+    description: Advocate review runs (advocates' opinions on a proposal, recorded as opinions).
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: AdvocateReviewRun
+    metadata:
+      created_at: 2026-12-04T14:58:28.244Z
+      updated_at: 2026-12-04T14:58:28.244Z
+      version: 1
+  timestamp: 2026-12-04T14:58:29.853Z
+  sequenceNumber: 3
+  origin:
+    by: agent
+    rule: project:decide-card-24
+- type: add
+  elementId: ux.dataconfig.use-advocates
+  layerName: ux
+  after:
+    id: 5fae081f-ef12-4138-a555-5b7d19cc639f
+    path: ux.dataconfig.use-advocates
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useAdvocates
+    description: The workspace's advocates by name; retired ones too when `includeRetired`.
+    attributes:
+      source: api
+      target: /api/advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: useAdvocates
+    metadata:
+      created_at: 2026-12-04T14:58:28.244Z
+      updated_at: 2026-12-04T14:58:28.244Z
+      version: 1
+  timestamp: 2026-12-04T14:58:29.853Z
+  sequenceNumber: 4
+  origin:
+    by: agent
+    rule: project:decide-card-9
+- type: add
+  elementId: ux.dataconfig.use-create-advocate
+  layerName: ux
+  after:
+    id: 428ffa91-7d3c-42d6-b4e4-452012e5776f
+    path: ux.dataconfig.use-create-advocate
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useCreateAdvocate
+    attributes:
+      source: api
+      target: /api/advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: useCreateAdvocate
+    metadata:
+      created_at: 2026-12-04T14:58:28.244Z
+      updated_at: 2026-12-04T14:58:28.244Z
+      version: 1
+  timestamp: 2026-12-04T14:58:29.853Z
+  sequenceNumber: 5
+  origin:
+    by: agent
+    rule: project:decide-card-10
+- type: add
+  elementId: ux.dataconfig.use-panel
+  layerName: ux
+  after:
+    id: 1d14f88c-1dc5-4399-92c5-c045f768321f
+    path: ux.dataconfig.use-panel
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: usePanel
+    description: The advocates on a taxonomy's panel; skipped without a taxonomy.
+    attributes:
+      source: api
+      target: /api/taxonomies/{id}/advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: usePanel
+    metadata:
+      created_at: 2026-12-04T14:58:28.244Z
+      updated_at: 2026-12-04T14:58:28.244Z
+      version: 1
+  timestamp: 2026-12-04T14:58:29.853Z
+  sequenceNumber: 6
+  origin:
+    by: agent
+    rule: project:decide-card-11
+- type: add
+  elementId: ux.dataconfig.use-retire-advocate
+  layerName: ux
+  after:
+    id: 5d74b78a-bd53-422b-bba8-0d775d82a20e
+    path: ux.dataconfig.use-retire-advocate
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useRetireAdvocate
+    description: Retire an advocate; it leaves every panel, so panels are refetched too.
+    attributes:
+      source: api
+      target: /api/advocates/{id}
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: useRetireAdvocate
+    metadata:
+      created_at: 2026-12-04T14:58:28.244Z
+      updated_at: 2026-12-04T14:58:28.244Z
+      version: 1
+  timestamp: 2026-12-04T14:58:29.853Z
+  sequenceNumber: 7
+  origin:
+    by: agent
+    rule: project:decide-card-12
+- type: add
+  elementId: ux.dataconfig.use-seats-by-advocate
+  layerName: ux
+  after:
+    id: f6efd4b0-cb63-43a4-9f47-5d0f3a274387
+    path: ux.dataconfig.use-seats-by-advocate
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useSeatsByAdvocate
+    description: "The panels of these taxonomies, one query each (a workspace has few taxonomies): for each advocate, the ids of the taxonomies that seat it."
+    attributes:
+      source: api
+      target: /api/taxonomies/{id}/advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: useSeatsByAdvocate
+    metadata:
+      created_at: 2026-12-04T14:58:28.244Z
+      updated_at: 2026-12-04T14:58:28.244Z
+      version: 1
+  timestamp: 2026-12-04T14:58:29.853Z
+  sequenceNumber: 8
+  origin:
+    by: agent
+    rule: project:decide-card-13
+- type: add
+  elementId: ux.dataconfig.use-set-panel
+  layerName: ux
+  after:
+    id: c8b36021-a359-4f9b-b432-e8ebac310da1
+    path: ux.dataconfig.use-set-panel
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useSetPanel
+    attributes:
+      source: api
+      target: /api/taxonomies/{id}/advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: useSetPanel
+    metadata:
+      created_at: 2026-12-04T14:58:28.244Z
+      updated_at: 2026-12-04T14:58:28.244Z
+      version: 1
+  timestamp: 2026-12-04T14:58:29.853Z
+  sequenceNumber: 9
+  origin:
+    by: agent
+    rule: project:decide-card-14
+- type: add
+  elementId: ux.dataconfig.use-update-advocate
+  layerName: ux
+  after:
+    id: 0df4d6ee-0430-4dd3-99ca-0eda5f89f2dc
+    path: ux.dataconfig.use-update-advocate
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useUpdateAdvocate
+    attributes:
+      source: api
+      target: /api/advocates/{id}
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: useUpdateAdvocate
+    metadata:
+      created_at: 2026-12-04T14:58:28.244Z
+      updated_at: 2026-12-04T14:58:28.244Z
+      version: 1
+  timestamp: 2026-12-04T14:58:29.853Z
+  sequenceNumber: 10
+  origin:
+    by: agent
+    rule: project:decide-card-15
+- type: add
+  elementId: ux.view.advocate-form-modal
+  layerName: ux
+  after:
+    id: c0dd17d7-2661-4bd5-90db-39e3f2263c1c
+    path: ux.view.advocate-form-modal
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: AdvocateFormModal
+    description: "Define an advocate, or edit one's persona: name, who it speaks for, its perspective and configuration."
+    attributes:
+      type: modal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/advocates/AdvocateFormModal.tsx
+          symbol: AdvocateFormModal
+    metadata:
+      created_at: 2026-12-04T14:58:28.244Z
+      updated_at: 2026-12-04T14:58:28.244Z
+      version: 1
+  timestamp: 2026-12-04T14:58:29.853Z
+  sequenceNumber: 11
+  origin:
+    by: agent
+    rule: project:decide-card-16
+- type: add
+  elementId: ux.subview.advocate-inspector
+  layerName: ux
+  after:
+    id: a9c1168f-e986-44b6-b3e3-b79b524db8f2
+    path: ux.subview.advocate-inspector
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: AdvocateInspector
+    description: "One advocate: who it speaks for, its perspective, its configuration and the panels it sits on."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/advocates/AdvocateInspector.tsx
+          symbol: AdvocateInspector
+    metadata:
+      created_at: 2026-12-04T14:58:28.244Z
+      updated_at: 2026-12-04T14:58:28.244Z
+      version: 1
+  timestamp: 2026-12-04T14:58:29.853Z
+  sequenceNumber: 12
+  origin:
+    by: agent
+    rule: project:decide-card-17
+- type: add
+  elementId: ux.view.advocates-page
+  layerName: ux
+  after:
+    id: 5d61018f-1f53-4375-801e-bd9aaf86c8f1
+    path: ux.view.advocates-page
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: AdvocatesPage
+    description: "Review → Advocates: the workspace's advocates, the panels they sit on, and an inspector to read, edit or retire one. Panels are picked on each taxonomy's page."
+    attributes:
+      type: page
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/advocates/AdvocatesPage.tsx
+          symbol: AdvocatesPage
+    metadata:
+      created_at: 2026-12-04T14:58:28.244Z
+      updated_at: 2026-12-04T14:58:28.244Z
+      version: 1
+  timestamp: 2026-12-04T14:58:29.853Z
+  sequenceNumber: 13
+  origin:
+    by: agent
+    rule: project:decide-card-18
+- type: add
+  elementId: ux.view.retire-advocate-dialog
+  layerName: ux
+  after:
+    id: 6edd443d-c998-4e85-bc47-9e9f9dbf176a
+    path: ux.view.retire-advocate-dialog
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: RetireAdvocateDialog
+    description: "Confirms retiring an advocate: it leaves every panel, and its opinions are kept."
+    attributes:
+      type: dialog
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/advocates/RetireAdvocateDialog.tsx
+          symbol: RetireAdvocateDialog
+    metadata:
+      created_at: 2026-12-04T14:58:28.244Z
+      updated_at: 2026-12-04T14:58:28.244Z
+      version: 1
+  timestamp: 2026-12-04T14:58:29.853Z
+  sequenceNumber: 14
+  origin:
+    by: agent
+    rule: project:decide-card-19
+- type: add
+  elementId: ux.subview.taxonomy-panel-editor
+  layerName: ux
+  after:
+    id: 1215710c-1811-4515-bc2a-1a055ad5d278
+    path: ux.subview.taxonomy-panel-editor
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: TaxonomyPanelEditor
+    description: "A taxonomy's panel of advocates: the advocates asked about its proposals. Read on the taxonomy's page and picked from the workspace's active advocates."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/advocates/TaxonomyPanelEditor.tsx
+          symbol: TaxonomyPanelEditor
+    metadata:
+      created_at: 2026-12-04T14:58:28.244Z
+      updated_at: 2026-12-04T14:58:28.244Z
+      version: 1
+  timestamp: 2026-12-04T14:58:29.853Z
+  sequenceNumber: 15
+  origin:
+    by: agent
+    rule: project:decide-card-20
+- type: add
+  elementId: api.operation.ask-advocates
+  layerName: api
+  after:
+    id: 580af3d5-78e2-4600-8c2f-96a53bfbcab5
+    path: api.operation.ask-advocates
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: ask_advocates
+    description: "Ask advocates for their opinions on a proposal: starts an advocate_review run in the background and returns it, pending (202). The taxonomy's panel is asked unless advocate_ids names others; the proposal's pending operations unless seqs names others. Follow the run at GET /api..."
+    attributes:
+      operationId: ask_advocates
+      summary: Ask advocates for their opinions on a proposal (starts an advocate_review run)
+      tags: advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: ask_advocates
+    metadata:
+      created_at: 2026-12-04T14:59:10.252Z
+      updated_at: 2026-12-04T14:59:10.252Z
+      version: 1
+  timestamp: 2026-12-04T14:59:11.808Z
+  sequenceNumber: 16
+  origin:
+    by: agent
+    rule: project:decide-card-0
+- type: add
+  elementId: api.operation.create-advocate
+  layerName: api
+  after:
+    id: abc448dd-51c0-4e41-8b43-dfc422f9a9e1
+    path: api.operation.create-advocate
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: create_advocate
+    description: Define an advocate, at version 1. It sits on no panel until one seats it.
+    attributes:
+      operationId: create_advocate
+      summary: Define an advocate
+      tags: advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: create_advocate
+    metadata:
+      created_at: 2026-12-04T14:59:10.252Z
+      updated_at: 2026-12-04T14:59:10.252Z
+      version: 1
+  timestamp: 2026-12-04T14:59:11.808Z
+  sequenceNumber: 17
+  origin:
+    by: agent
+    rule: project:decide-card-1
+- type: add
+  elementId: api.operation.get-advocate
+  layerName: api
+  after:
+    id: 311b7135-bd7d-4c0a-b3cd-915494c5b472
+    path: api.operation.get-advocate
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: get_advocate
+    description: One advocate, retired or not.
+    attributes:
+      operationId: get_advocate
+      summary: One advocate
+      tags: advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: get_advocate
+    metadata:
+      created_at: 2026-12-04T14:59:10.252Z
+      updated_at: 2026-12-04T14:59:10.252Z
+      version: 1
+  timestamp: 2026-12-04T14:59:11.808Z
+  sequenceNumber: 18
+  origin:
+    by: agent
+    rule: project:decide-card-2
+- type: add
+  elementId: api.operation.get-panel
+  layerName: api
+  after:
+    id: 70100e2c-c4b2-4d90-9c18-7ed69a2ae020
+    path: api.operation.get-panel
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: get_panel
+    description: The advocates on a taxonomy's panel, by name.
+    attributes:
+      operationId: get_panel
+      summary: A taxonomy's panel
+      tags: advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: get_panel
+    metadata:
+      created_at: 2026-12-04T14:59:10.252Z
+      updated_at: 2026-12-04T14:59:10.252Z
+      version: 1
+  timestamp: 2026-12-04T14:59:11.808Z
+  sequenceNumber: 19
+  origin:
+    by: agent
+    rule: project:decide-card-3
+- type: add
+  elementId: api.operation.list-advocates
+  layerName: api
+  after:
+    id: 6342d384-d641-4b09-b471-59dc44cd2b21
+    path: api.operation.list-advocates
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: list_advocates
+    description: The workspace's advocates, by name.
+    attributes:
+      operationId: list_advocates
+      summary: The workspace's advocates
+      tags: advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: list_advocates
+    metadata:
+      created_at: 2026-12-04T14:59:10.252Z
+      updated_at: 2026-12-04T14:59:10.252Z
+      version: 1
+  timestamp: 2026-12-04T14:59:11.808Z
+  sequenceNumber: 20
+  origin:
+    by: agent
+    rule: project:decide-card-4
+- type: add
+  elementId: api.operation.list-proposal-opinions
+  layerName: api
+  after:
+    id: 2313afe4-9b79-45b3-8517-369cb23d793f
+    path: api.operation.list-proposal-opinions
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: list_proposal_opinions
+    description: "The advocates' opinions on a proposal: those on the whole proposal, and those on each operation by seq, oldest first. Each says whether it is stale (its operation was amended or withdrawn, the proposal changed, or its advocate was edited since) and why. Stale opinions are kept..."
+    attributes:
+      operationId: list_proposal_opinions
+      summary: The advocates' opinions on a proposal, stale ones marked
+      tags: advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: list_proposal_opinions
+    metadata:
+      created_at: 2026-12-04T14:59:10.252Z
+      updated_at: 2026-12-04T14:59:10.252Z
+      version: 1
+  timestamp: 2026-12-04T14:59:11.808Z
+  sequenceNumber: 21
+  origin:
+    by: agent
+    rule: project:decide-card-5
+- type: add
+  elementId: api.operation.retire-advocate
+  layerName: api
+  after:
+    id: 2027e1ac-9a08-4f31-980c-452b171f9749
+    path: api.operation.retire-advocate
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: retire_advocate
+    description: "Retire an advocate: it leaves every panel and can't be edited or seated again. Its opinions are kept. Retiring a retired advocate changes nothing."
+    attributes:
+      operationId: retire_advocate
+      summary: Retire an advocate
+      tags: advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: retire_advocate
+    metadata:
+      created_at: 2026-12-04T14:59:10.252Z
+      updated_at: 2026-12-04T14:59:10.252Z
+      version: 1
+  timestamp: 2026-12-04T14:59:11.808Z
+  sequenceNumber: 22
+  origin:
+    by: agent
+    rule: project:decide-card-6
+- type: add
+  elementId: api.operation.set-panel
+  layerName: api
+  after:
+    id: 0bd8fe64-f943-46c2-ae5f-7306f6c3c13e
+    path: api.operation.set-panel
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: set_panel
+    description: Replace a taxonomy's panel. An empty list clears it.
+    attributes:
+      operationId: set_panel
+      summary: Replace a taxonomy's panel
+      tags: advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: set_panel
+    metadata:
+      created_at: 2026-12-04T14:59:10.252Z
+      updated_at: 2026-12-04T14:59:10.252Z
+      version: 1
+  timestamp: 2026-12-04T14:59:11.808Z
+  sequenceNumber: 23
+  origin:
+    by: agent
+    rule: project:decide-card-7
+- type: add
+  elementId: api.operation.update-advocate
+  layerName: api
+  after:
+    id: 1fa7bd44-823f-48a8-add6-a0170b97b3db
+    path: api.operation.update-advocate
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: update_advocate
+    description: "Edit an advocate's persona: only the fields sent change, and configuration_ref sent as null goes back to the type's default. A change bumps its version and digest, so its earlier opinions read as stale; an edit that changes nothing stores nothing. A retired advocate can't be e..."
+    attributes:
+      operationId: update_advocate
+      summary: Edit an advocate's persona
+      tags: advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: update_advocate
+    metadata:
+      created_at: 2026-12-04T14:59:10.252Z
+      updated_at: 2026-12-04T14:59:10.252Z
+      version: 1
+  timestamp: 2026-12-04T14:59:11.808Z
+  sequenceNumber: 24
+  origin:
+    by: agent
+    rule: project:decide-card-8
+- type: add
+  elementId: application.applicationcomponent.build-advocate-read-tools
+  layerName: application
+  after:
+    id: 9d84c033-df85-4613-9bc9-bd85d52b03a6
+    path: application.applicationcomponent.build-advocate-read-tools
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: build_advocate_read_tools
+    description: "list_advocates and get_opinions: read-only, served wherever the read tools are."
+    attributes:
+      type: internal
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/chat/advocate_tools.py
+          symbol: build_advocate_read_tools
+    metadata:
+      created_at: 2026-12-04T14:59:46.430Z
+      updated_at: 2026-12-04T14:59:46.430Z
+      version: 1
+  timestamp: 2026-12-04T14:59:47.764Z
+  sequenceNumber: 25
+  origin:
+    by: agent
+    rule: project:decide-card-7
+- type: add
+  elementId: application.applicationfunction.build-taxonomy-lookup-tools
+  layerName: application
+  after:
+    id: 042692d2-8064-4e0e-b76c-d9a8b30f911f
+    path: application.applicationfunction.build-taxonomy-lookup-tools
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: build_taxonomy_lookup_tools
+    description: "Taxonomy id -> the read-only lookups an advocate gets on that taxonomy: search_entities, get_entity, list_relationships and get_neighbors."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/chat/taxonomy_tools.py
+          symbol: build_taxonomy_lookup_tools
+    metadata:
+      created_at: 2026-12-04T14:59:46.430Z
+      updated_at: 2026-12-04T14:59:46.430Z
+      version: 1
+  timestamp: 2026-12-04T14:59:47.764Z
+  sequenceNumber: 26
+  origin:
+    by: agent
+    rule: project:decide-card-8
+- type: add
+  elementId: application.applicationservice.opinion-service
+  layerName: application
+  after:
+    id: 9f25c8fa-1f0c-4e1c-b090-957e8a9eb572
+    path: application.applicationservice.opinion-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: OpinionService
+    description: Records advocates' opinions on proposals and reads them, stale ones marked.
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/advocacy/opinions.py
+          symbol: OpinionService
+    metadata:
+      created_at: 2026-12-04T14:59:46.430Z
+      updated_at: 2026-12-04T14:59:46.430Z
+      version: 1
+  timestamp: 2026-12-04T14:59:47.764Z
+  sequenceNumber: 27
+  origin:
+    by: agent
+    rule: project:decide-card-3
+- type: add
+  elementId: application.applicationservice.advocate-service
+  layerName: application
+  after:
+    id: 49a8ff86-9e41-4418-b379-e41f49ba21ce
+    path: application.applicationservice.advocate-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: AdvocateService
+    description: The write path for advocates and panels, and their reads.
+    attributes:
+      serviceType: synchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/advocacy/services.py
+          symbol: AdvocateService
+    metadata:
+      created_at: 2026-12-04T14:59:46.430Z
+      updated_at: 2026-12-04T14:59:46.430Z
+      version: 1
+  timestamp: 2026-12-04T14:59:47.764Z
+  sequenceNumber: 28
+  origin:
+    by: agent
+    rule: project:decide-card-4
+- type: add
+  elementId: application.applicationfunction.tool-loop
+  layerName: application
+  after:
+    id: 57012140-aa45-4f1c-80b0-a596e2e22e4b
+    path: application.applicationfunction.tool-loop
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: ToolLoop
+    description: Runs one turn of a tool-calling model over a fixed set of tools.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/chat/tool_loop.py
+          symbol: ToolLoop
+    metadata:
+      created_at: 2026-12-04T14:59:46.430Z
+      updated_at: 2026-12-04T14:59:46.430Z
+      version: 1
+  timestamp: 2026-12-04T14:59:47.764Z
+  sequenceNumber: 29
+  origin:
+    by: agent
+    rule: project:decide-card-5
+- type: add
+  elementId: application.applicationprocess.advocate-review-orchestrator
+  layerName: application
+  after:
+    id: 8da91691-543f-42ae-b875-95463827a891
+    path: application.applicationprocess.advocate-review-orchestrator
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: AdvocateReviewOrchestrator
+    description: Asks each advocate for its opinions on a proposal and records them.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/advocate_review/orchestrator.py
+          symbol: AdvocateReviewOrchestrator
+    metadata:
+      created_at: 2026-12-04T14:59:46.430Z
+      updated_at: 2026-12-04T14:59:46.430Z
+      version: 1
+  timestamp: 2026-12-04T14:59:47.764Z
+  sequenceNumber: 30
+  origin:
+    by: agent
+    rule: project:decide-card-6
+- type: add
+  elementId: data-store.collection.advocate-version-record
+  layerName: data-store
+  after:
+    id: f99cde67-9a4a-4879-b7c9-5d92331bd465
+    path: data-store.collection.advocate-version-record
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: AdvocateVersionRecord
+    description: One version of an advocate's persona, kept once when the version is made (domain.advocacy.entities.AdvocateVersion); never updated. Opinions name the version they were given under.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: AdvocateVersionRecord
+    metadata:
+      created_at: 2026-12-04T14:59:46.430Z
+      updated_at: 2026-12-04T14:59:46.430Z
+      version: 1
+  timestamp: 2026-12-04T14:59:47.764Z
+  sequenceNumber: 31
+  origin:
+    by: agent
+    rule: project:decide-card-0
+- type: add
+  elementId: data-model.objectschema.advocate
+  layerName: data-model
+  after:
+    id: 7b164acf-832f-4c64-83e4-a3abe8e29220
+    path: data-model.objectschema.advocate
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Advocate
+    description: A reusable persona that speaks for one constituent of a taxonomy.
+    attributes:
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/advocacy/entities.py
+          symbol: Advocate
+    metadata:
+      created_at: 2026-12-04T14:59:46.430Z
+      updated_at: 2026-12-04T14:59:46.430Z
+      version: 1
+  timestamp: 2026-12-04T14:59:47.764Z
+  sequenceNumber: 32
+  origin:
+    by: agent
+    rule: project:decide-card-1
+- type: add
+  elementId: data-model.objectschema.advocate-opinion
+  layerName: data-model
+  after:
+    id: 7bbaa9c0-832d-4644-877e-18751e49ee84
+    path: data-model.objectschema.advocate-opinion
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: AdvocateOpinion
+    description: One advocate's opinion on one operation of a proposal, or on the whole proposal (operation_id and seq both None).
+    attributes:
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/advocacy/opinions.py
+          symbol: AdvocateOpinion
+    metadata:
+      created_at: 2026-12-04T14:59:46.430Z
+      updated_at: 2026-12-04T14:59:46.430Z
+      version: 1
+  timestamp: 2026-12-04T14:59:47.764Z
+  sequenceNumber: 33
+  origin:
+    by: agent
+    rule: project:decide-card-2
+- type: add
+  elementId: navigation.route.route
+  layerName: navigation
+  after:
+    id: 5f8b99ed-106f-4921-9e1c-0a125d967be6
+    path: navigation.route.route
+    spec_node_id: navigation.route
+    type: route
+    layer_id: navigation
+    name: Route
+    attributes:
+      type: public
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/routes/app/advocates.tsx
+          symbol: Route
+    metadata:
+      created_at: 2026-12-04T15:00:18.430Z
+      updated_at: 2026-12-04T15:00:18.430Z
+      version: 1
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 34
+  origin:
+    by: agent
+    rule: project:decide-card-0
+- type: relationship-add
+  elementId: application.applicationcomponent.build-advocate-read-tools::uses::application.applicationcomponent.background-run-executor
+  layerName: application
+  after:
+    source: application.applicationcomponent.build-advocate-read-tools
+    target: application.applicationcomponent.background-run-executor
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 35
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationcomponent.build-advocate-read-tools::uses::application.applicationcomponent.ontology-chat-tools
+  layerName: application
+  after:
+    source: application.applicationcomponent.build-advocate-read-tools
+    target: application.applicationcomponent.ontology-chat-tools
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 36
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationcomponent.build-advocate-read-tools::uses::application.applicationcomponent.pipeline-orchestrator-factory
+  layerName: application
+  after:
+    source: application.applicationcomponent.build-advocate-read-tools
+    target: application.applicationcomponent.pipeline-orchestrator-factory
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 37
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationcomponent.build-advocate-read-tools::uses::application.applicationcomponent.proposal-chat-tools
+  layerName: application
+  after:
+    source: application.applicationcomponent.build-advocate-read-tools
+    target: application.applicationcomponent.proposal-chat-tools
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 38
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationcomponent.build-advocate-read-tools::uses::application.applicationcomponent.run-chat-tools
+  layerName: application
+  after:
+    source: application.applicationcomponent.build-advocate-read-tools
+    target: application.applicationcomponent.run-chat-tools
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 39
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationcomponent.claim-chat-tools::uses::application.applicationcomponent.ontology-chat-tools
+  layerName: application
+  after:
+    source: application.applicationcomponent.claim-chat-tools
+    target: application.applicationcomponent.ontology-chat-tools
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 40
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationcomponent.dr-claims-importer::uses::application.applicationcomponent.dr-relationship-rules
+  layerName: application
+  after:
+    source: application.applicationcomponent.dr-claims-importer
+    target: application.applicationcomponent.dr-relationship-rules
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 41
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationcomponent.dr-decisions-exporter::uses::application.applicationcomponent.dr-relationship-rules
+  layerName: application
+  after:
+    source: application.applicationcomponent.dr-decisions-exporter
+    target: application.applicationcomponent.dr-relationship-rules
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 42
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationcomponent.dr-reflection-plan-importer::uses::application.applicationcomponent.dr-relationship-rules
+  layerName: application
+  after:
+    source: application.applicationcomponent.dr-reflection-plan-importer
+    target: application.applicationcomponent.dr-relationship-rules
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 43
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationcomponent.dr-spec-changes-exporter::uses::application.applicationcomponent.dr-decisions-exporter
+  layerName: application
+  after:
+    source: application.applicationcomponent.dr-spec-changes-exporter
+    target: application.applicationcomponent.dr-decisions-exporter
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 44
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationcomponent.dr-spec-drift-planner::uses::application.applicationcomponent.dr-predicate-rules
+  layerName: application
+  after:
+    source: application.applicationcomponent.dr-spec-drift-planner
+    target: application.applicationcomponent.dr-predicate-rules
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 45
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationcomponent.dr-spec-drift-planner::uses::application.applicationcomponent.dr-relationship-rules
+  layerName: application
+  after:
+    source: application.applicationcomponent.dr-spec-drift-planner
+    target: application.applicationcomponent.dr-relationship-rules
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 46
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationcomponent.interchange-chat-tools::uses::application.applicationcomponent.ontology-chat-tools
+  layerName: application
+  after:
+    source: application.applicationcomponent.interchange-chat-tools
+    target: application.applicationcomponent.ontology-chat-tools
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 47
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationcomponent.interchange-chat-tools::uses::application.applicationcomponent.proposal-chat-tools
+  layerName: application
+  after:
+    source: application.applicationcomponent.interchange-chat-tools
+    target: application.applicationcomponent.proposal-chat-tools
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 48
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationcomponent.ontology-workspace-context::uses::application.applicationcomponent.ontology-chat-tools
+  layerName: application
+  after:
+    source: application.applicationcomponent.ontology-workspace-context
+    target: application.applicationcomponent.ontology-chat-tools
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 49
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationcomponent.pipeline-orchestrator-factory::uses::application.applicationcomponent.dr-relationship-rules
+  layerName: application
+  after:
+    source: application.applicationcomponent.pipeline-orchestrator-factory
+    target: application.applicationcomponent.dr-relationship-rules
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 50
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationcomponent.proposal-chat-tools::uses::application.applicationcomponent.ontology-chat-tools
+  layerName: application
+  after:
+    source: application.applicationcomponent.proposal-chat-tools
+    target: application.applicationcomponent.ontology-chat-tools
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 51
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationcomponent.run-chat-tools::uses::application.applicationcomponent.background-run-executor
+  layerName: application
+  after:
+    source: application.applicationcomponent.run-chat-tools
+    target: application.applicationcomponent.background-run-executor
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 52
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationcomponent.run-chat-tools::uses::application.applicationcomponent.ontology-chat-tools
+  layerName: application
+  after:
+    source: application.applicationcomponent.run-chat-tools
+    target: application.applicationcomponent.ontology-chat-tools
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 53
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationcomponent.run-chat-tools::uses::application.applicationcomponent.pipeline-orchestrator-factory
+  layerName: application
+  after:
+    source: application.applicationcomponent.run-chat-tools
+    target: application.applicationcomponent.pipeline-orchestrator-factory
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 54
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationcomponent.run-chat-tools::uses::application.applicationcomponent.sqlite-pipeline-repository
+  layerName: application
+  after:
+    source: application.applicationcomponent.run-chat-tools
+    target: application.applicationcomponent.sqlite-pipeline-repository
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 55
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationcomponent.source-chat-tools::uses::application.applicationcomponent.ontology-chat-tools
+  layerName: application
+  after:
+    source: application.applicationcomponent.source-chat-tools
+    target: application.applicationcomponent.ontology-chat-tools
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 56
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationcomponent.source-chat-tools::uses::application.applicationcomponent.proposal-chat-tools
+  layerName: application
+  after:
+    source: application.applicationcomponent.source-chat-tools
+    target: application.applicationcomponent.proposal-chat-tools
+    predicate: uses
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 57
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationcomponent.sqlite-advocate-repository::accesses::data-model.objectschema.advocate
+  layerName: application
+  after:
+    source: application.applicationcomponent.sqlite-advocate-repository
+    target: data-model.objectschema.advocate
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 58
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationfunction.schema-extraction-apply::realizes::application.applicationservice.schema-recognition-preview-service
+  layerName: application
+  after:
+    source: application.applicationfunction.schema-extraction-apply
+    target: application.applicationservice.schema-recognition-preview-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 59
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationfunction.tool-loop::realizes::application.applicationservice.chat-service
+  layerName: application
+  after:
+    source: application.applicationfunction.tool-loop
+    target: application.applicationservice.chat-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 60
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationprocess.advocate-review-orchestrator::depends-on::application.applicationfunction.claim-ref-resolution
+  layerName: application
+  after:
+    source: application.applicationprocess.advocate-review-orchestrator
+    target: application.applicationfunction.claim-ref-resolution
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 61
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationprocess.find-then-type-individual-extraction::flows-to::application.applicationprocess.individual-extraction-pipeline
+  layerName: application
+  after:
+    source: application.applicationprocess.find-then-type-individual-extraction
+    target: application.applicationprocess.individual-extraction-pipeline
+    predicate: flows-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 62
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationprocess.open-schema-extraction::flows-to::application.applicationprocess.schema-extraction-pipeline
+  layerName: application
+  after:
+    source: application.applicationprocess.open-schema-extraction
+    target: application.applicationprocess.schema-extraction-pipeline
+    predicate: flows-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 63
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationprocess.schema-extraction-pipeline::depends-on::application.applicationfunction.schema-extraction-apply
+  layerName: application
+  after:
+    source: application.applicationprocess.schema-extraction-pipeline
+    target: application.applicationfunction.schema-extraction-apply
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 64
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationprocess.single-call-individual-extraction::flows-to::application.applicationprocess.individual-extraction-pipeline
+  layerName: application
+  after:
+    source: application.applicationprocess.single-call-individual-extraction
+    target: application.applicationprocess.individual-extraction-pipeline
+    predicate: flows-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 65
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.advocate-service::serves::application.applicationcomponent.build-advocate-read-tools
+  layerName: application
+  after:
+    source: application.applicationservice.advocate-service
+    target: application.applicationcomponent.build-advocate-read-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 66
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.advocate-service::serves::application.applicationprocess.advocate-review-orchestrator
+  layerName: application
+  after:
+    source: application.applicationservice.advocate-service
+    target: application.applicationprocess.advocate-review-orchestrator
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 67
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.bundle-import-service::depends-on::application.applicationservice.bundle-export-service
+  layerName: application
+  after:
+    source: application.applicationservice.bundle-import-service
+    target: application.applicationservice.bundle-export-service
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 68
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.chat-model::serves::application.applicationfunction.tool-loop
+  layerName: application
+  after:
+    source: application.applicationservice.chat-model
+    target: application.applicationfunction.tool-loop
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 69
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.drift-import-service::depends-on::application.applicationservice.bundle-import-service
+  layerName: application
+  after:
+    source: application.applicationservice.drift-import-service
+    target: application.applicationservice.bundle-import-service
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 70
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.drift-import-service::serves::application.applicationcomponent.proposal-chat-tools
+  layerName: application
+  after:
+    source: application.applicationservice.drift-import-service
+    target: application.applicationcomponent.proposal-chat-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 71
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.graph-analysis-service::serves::application.applicationcomponent.ontology-chat-tools
+  layerName: application
+  after:
+    source: application.applicationservice.graph-analysis-service
+    target: application.applicationcomponent.ontology-chat-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 72
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.import-run-service::serves::application.applicationcomponent.change-event-recorder
+  layerName: application
+  after:
+    source: application.applicationservice.import-run-service
+    target: application.applicationcomponent.change-event-recorder
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 73
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.import-run-service::serves::application.applicationcomponent.owl-interchange-adapter
+  layerName: application
+  after:
+    source: application.applicationservice.import-run-service
+    target: application.applicationcomponent.owl-interchange-adapter
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 74
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.import-run-service::serves::application.applicationcomponent.skos-interchange-adapter
+  layerName: application
+  after:
+    source: application.applicationservice.import-run-service
+    target: application.applicationcomponent.skos-interchange-adapter
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 75
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.ontology-service::accesses::data-model.objectschema.property-definition-entity
+  layerName: application
+  after:
+    source: application.applicationservice.ontology-service
+    target: data-model.objectschema.property-definition-entity
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 76
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.ontology-service::serves::application.applicationcomponent.ontology-chat-tools
+  layerName: application
+  after:
+    source: application.applicationservice.ontology-service
+    target: application.applicationcomponent.ontology-chat-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 77
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.ontology-service::serves::application.applicationcomponent.run-chat-tools
+  layerName: application
+  after:
+    source: application.applicationservice.ontology-service
+    target: application.applicationcomponent.run-chat-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 78
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.ontology-service::serves::application.applicationfunction.build-taxonomy-lookup-tools
+  layerName: application
+  after:
+    source: application.applicationservice.ontology-service
+    target: application.applicationfunction.build-taxonomy-lookup-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 79
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.opinion-service::serves::application.applicationcomponent.build-advocate-read-tools
+  layerName: application
+  after:
+    source: application.applicationservice.opinion-service
+    target: application.applicationcomponent.build-advocate-read-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 80
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.opinion-service::serves::application.applicationprocess.advocate-review-orchestrator
+  layerName: application
+  after:
+    source: application.applicationservice.opinion-service
+    target: application.applicationprocess.advocate-review-orchestrator
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 81
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.pipeline-registry::serves::application.applicationcomponent.background-run-executor
+  layerName: application
+  after:
+    source: application.applicationservice.pipeline-registry
+    target: application.applicationcomponent.background-run-executor
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 82
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.pipeline-selection-service::depends-on::application.applicationservice.pipeline-registry
+  layerName: application
+  after:
+    source: application.applicationservice.pipeline-selection-service
+    target: application.applicationservice.pipeline-registry
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 83
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.pipeline-selection-service::serves::application.applicationcomponent.pipeline-orchestrator-factory
+  layerName: application
+  after:
+    source: application.applicationservice.pipeline-selection-service
+    target: application.applicationcomponent.pipeline-orchestrator-factory
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 84
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.pipeline-selection-service::serves::ux.view.app-shell-view
+  layerName: application
+  after:
+    source: application.applicationservice.pipeline-selection-service
+    target: ux.view.app-shell-view
+    predicate: serves
+    layer: application
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 85
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.proposal-comparison-service::accesses::data-model.objectschema.proposed-operation
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-comparison-service
+    target: data-model.objectschema.proposed-operation
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 86
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::accesses::data-model.objectschema.entity-source-entity
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: data-model.objectschema.entity-source-entity
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 87
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::accesses::data-model.objectschema.proposal-decision-entity
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: data-model.objectschema.proposal-decision-entity
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 88
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::accesses::data-model.objectschema.proposal-entity
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: data-model.objectschema.proposal-entity
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 89
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::accesses::data-model.objectschema.proposal-link
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: data-model.objectschema.proposal-link
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 90
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::accesses::data-model.objectschema.proposed-operation
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: data-model.objectschema.proposed-operation
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 91
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::accesses::data-model.objectschema.text-edit
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: data-model.objectschema.text-edit
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 92
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::depends-on::application.applicationservice.approval-policy-service
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: application.applicationservice.approval-policy-service
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 93
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::depends-on::application.applicationservice.import-run-service
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: application.applicationservice.import-run-service
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 94
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::serves::application.applicationcomponent.build-advocate-read-tools
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: application.applicationcomponent.build-advocate-read-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 95
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::serves::application.applicationcomponent.interchange-chat-tools
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: application.applicationcomponent.interchange-chat-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 96
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::serves::application.applicationcomponent.proposal-chat-tools
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: application.applicationcomponent.proposal-chat-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 97
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.source-extraction-service::serves::application.applicationcomponent.source-chat-tools
+  layerName: application
+  after:
+    source: application.applicationservice.source-extraction-service
+    target: application.applicationcomponent.source-chat-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 98
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationservice.source-service::serves::application.applicationcomponent.source-chat-tools
+  layerName: application
+  after:
+    source: application.applicationservice.source-service
+    target: application.applicationcomponent.source-chat-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 99
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: product.feature.fix-blocked-rules-from-review::depends-on::product.feature.propose-mapping-rule-changes
+  layerName: product
+  after:
+    source: product.feature.fix-blocked-rules-from-review
+    target: product.feature.propose-mapping-rule-changes
+    predicate: depends-on
+    layer: product
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 100
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: technology.systemsoftware.git::serves::application.applicationcomponent.dr-spec-drift-planner
+  layerName: technology
+  after:
+    source: technology.systemsoftware.git
+    target: application.applicationcomponent.dr-spec-drift-planner
+    predicate: serves
+    layer: technology
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 101
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions::tests::application.applicationcomponent.interchange-chat-tools
+  layerName: testing
+  after:
+    source: testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions
+    target: application.applicationcomponent.interchange-chat-tools
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 102
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule::tests::application.applicationfunction.mapping-rule-fix-suggestions
+  layerName: testing
+  after:
+    source: testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule
+    target: application.applicationfunction.mapping-rule-fix-suggestions
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 103
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.proposal-list-searches-and-copies-short-ids::depends-on::testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding
+  layerName: testing
+  after:
+    source: testing.testcasesketch.proposal-list-searches-and-copies-short-ids
+    target: testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding
+    predicate: depends-on
+    layer: testing
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 104
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits::tests::application.applicationfunction.individual-pre-review
+  layerName: testing
+  after:
+    source: testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits
+    target: application.applicationfunction.individual-pre-review
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 105
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.url-sources-refuse-private-addresses::tests::application.applicationcomponent.http-page-fetcher
+  layerName: testing
+  after:
+    source: testing.testcasesketch.url-sources-refuse-private-addresses
+    target: application.applicationcomponent.http-page-fetcher
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 106
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule::tests::ux.subview.mapping-rules
+  layerName: testing
+  after:
+    source: testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule
+    target: ux.subview.mapping-rules
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 107
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: ux.componentinstance.source-rail::composes::ux.actioncomponent.bulk-select
+  layerName: ux
+  after:
+    source: ux.componentinstance.source-rail
+    target: ux.actioncomponent.bulk-select
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 108
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: ux.componentinstance.source-rail::composes::ux.actioncomponent.proposal-short-id
+  layerName: ux
+  after:
+    source: ux.componentinstance.source-rail
+    target: ux.actioncomponent.proposal-short-id
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 109
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: ux.componentinstance.source-rail::composes::ux.actioncomponent.reject-reason-picker
+  layerName: ux
+  after:
+    source: ux.componentinstance.source-rail
+    target: ux.actioncomponent.reject-reason-picker
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 110
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: ux.componentinstance.source-rail::composes::ux.actioncomponent.revert-control
+  layerName: ux
+  after:
+    source: ux.componentinstance.source-rail
+    target: ux.actioncomponent.revert-control
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 111
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: ux.componentinstance.source-rail::composes::ux.componentinstance.wide-field-diff
+  layerName: ux
+  after:
+    source: ux.componentinstance.source-rail
+    target: ux.componentinstance.wide-field-diff
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 112
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: ux.view.advocates-page::composes::ux.subview.advocate-inspector
+  layerName: ux
+  after:
+    source: ux.view.advocates-page
+    target: ux.subview.advocate-inspector
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-04T15:00:20.154Z
+  sequenceNumber: 113
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: add
+  elementId: ux.subview.advocate-panel
+  layerName: ux
+  after:
+    id: a4b464c0-938a-46d3-8923-606345c66fd4
+    path: ux.subview.advocate-panel
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Advocate panel
+    description: "The panel above a proposal review: Ask the advocates, the run's progress, the tally by stance, and opinions on the whole proposal."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/review/AdvocateOpinions.tsx
+          symbol: AdvocatePanel
+    metadata:
+      created_at: 2026-12-04T15:01:09.522Z
+      updated_at: 2026-12-04T15:01:09.522Z
+      version: 1
+  timestamp: 2026-12-04T15:01:09.552Z
+  sequenceNumber: 114
+- type: add
+  elementId: ux.subview.opinion-chips
+  layerName: ux
+  after:
+    id: ce80a955-07b1-4e0c-8935-92cf5132195e
+    path: ux.subview.opinion-chips
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Opinion chips
+    description: A stance chip per advocate on each review row.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/review/AdvocateOpinions.tsx
+          symbol: OpinionChips
+    metadata:
+      created_at: 2026-12-04T15:01:09.522Z
+      updated_at: 2026-12-04T15:01:09.522Z
+      version: 1
+  timestamp: 2026-12-04T15:01:09.552Z
+  sequenceNumber: 115
+- type: add
+  elementId: ux.subview.opinion-list
+  layerName: ux
+  after:
+    id: 9c892c7f-462c-4d66-b1ac-54ecb175385d
+    path: ux.subview.opinion-list
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Opinion list
+    description: The inspector's list of the selected operation's opinions.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/review/AdvocateOpinions.tsx
+          symbol: OpinionList
+    metadata:
+      created_at: 2026-12-04T15:01:09.522Z
+      updated_at: 2026-12-04T15:01:09.522Z
+      version: 1
+  timestamp: 2026-12-04T15:01:09.552Z
+  sequenceNumber: 116
+- type: add
+  elementId: ux.dataconfig.use-proposal-opinions
+  layerName: ux
+  after:
+    id: b9a1e949-8e6d-4805-96f2-43f76c14ea0f
+    path: ux.dataconfig.use-proposal-opinions
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useProposalOpinions
+    description: Reads a proposal's opinions.
+    attributes:
+      source: api
+      target: api.operation.list-proposal-opinions
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: useProposalOpinions
+    metadata:
+      created_at: 2026-12-04T15:01:09.522Z
+      updated_at: 2026-12-04T15:01:09.522Z
+      version: 1
+  timestamp: 2026-12-04T15:01:09.552Z
+  sequenceNumber: 117
+- type: add
+  elementId: ux.dataconfig.use-ask-advocates
+  layerName: ux
+  after:
+    id: 33ddd095-385d-42bb-b31c-28b39e55ce77
+    path: ux.dataconfig.use-ask-advocates
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useAskAdvocates
+    description: Starts an advocate_review run.
+    attributes:
+      source: api
+      target: api.operation.ask-advocates
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/advocates/index.ts
+          symbol: useAskAdvocates
+    metadata:
+      created_at: 2026-12-04T15:01:09.522Z
+      updated_at: 2026-12-04T15:01:09.522Z
+      version: 1
+  timestamp: 2026-12-04T15:01:09.552Z
+  sequenceNumber: 118
+- type: relationship-add
+  elementId: ux.subview.advocate-panel::binds-to::ux.dataconfig.use-ask-advocates
+  layerName: ux
+  after:
+    source: ux.subview.advocate-panel
+    target: ux.dataconfig.use-ask-advocates
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-04T15:01:09.552Z
+  sequenceNumber: 119
+- type: relationship-add
+  elementId: ux.subview.advocate-panel::binds-to::ux.dataconfig.use-proposal-opinions
+  layerName: ux
+  after:
+    source: ux.subview.advocate-panel
+    target: ux.dataconfig.use-proposal-opinions
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-04T15:01:09.552Z
+  sequenceNumber: 120

@@ -26,6 +26,8 @@ from adapters.web.dependencies import (
 )
 from adapters.web.schemas.ontology import ListResponse
 from adapters.web.schemas.proposals import (
+    RuleFixesRequest,
+    RuleFixesResponse,
     AddIndividualRequest,
     ApprovalPolicyRequest,
     ApprovalPolicyResponse,
@@ -528,6 +530,65 @@ def _drafts(operations: list[ProposedOperationRequest]) -> list[OperationDraft]:
         )
         for o in operations
     ]
+
+
+@router.post(
+    "/proposals/rule-fixes",
+    response_model=RuleFixesResponse,
+    responses={
+        404: {"description": "No proposal with the blocked_proposal_id or into_proposal_id"},
+        409: {"description": "The open proposal on the taxonomy can't take the fixes"},
+        422: {
+            "model": ChangeProposalValidationErrorResponse,
+            "description": (
+                "An operation is not an update or delete of a mapping or mapping rule, the "
+                "blocked proposal is on the same taxonomy, into_proposal_id is not open there, "
+                "several proposals are open and the request doesn't say which "
+                "(rule_fix_choose_proposal), or a fix is invalid; nothing changed"
+            ),
+        },
+    },
+)
+async def propose_rule_fixes(
+    request: RuleFixesRequest,
+    service: ProposalService = Depends(get_proposal_service),
+) -> RuleFixesResponse:
+    """
+    Propose fixes to the mapping rules of a taxonomy that block a change on another
+    (#1866): a mapping use's suggested_fixes[].operation, sent as it is. They join the
+    open proposal into_proposal_id names, or the taxonomy's one open proposal; with none
+    open (or new_proposal) they are proposed as a new proposal whose rationale names the
+    blocked proposal (or blocked_change). With several open the request must say which. Nothing stores the link:
+    reading the blocked proposal then shows this one as fixed_elsewhere on each rule it
+    fixes, the proposal that must land first.
+    """
+    drafts = [
+        OperationDraft(
+            seq=i,
+            op=o.op,
+            kind=o.kind,
+            target_id=o.target_id,
+            fields=o.fields,
+            rationale=o.rationale,
+        )
+        for i, o in enumerate(request.operations)
+    ]
+
+    def run() -> RuleFixesResponse:
+        proposal, created = service.propose_rule_fixes(
+            request.taxonomy_id,
+            drafts,
+            blocked_proposal_id=request.blocked_proposal_id,
+            blocked_change=request.blocked_change,
+            into_proposal_id=request.into_proposal_id,
+            new_proposal=request.new_proposal,
+        )
+        return RuleFixesResponse(created=created, proposal=proposal_response(service, proposal))
+
+    try:
+        return await run_sync_in_executor(run)
+    except Exception as exc:
+        raise _http_error(exc) from exc
 
 
 @router.post(
