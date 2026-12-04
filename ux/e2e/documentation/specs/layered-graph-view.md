@@ -4,7 +4,7 @@
 
 The `/app/graph` page renders the ontology as a layered graph built from `GET /api/graph/view`
 (`GraphAnalysisService.get_graph_view`). **Concept schemes are layers.** Only **classes and
-individuals become nodes**: taxonomies and concept schemes are *not* nodes (taxonomies group the
+individuals become nodes**: taxonomies and concept schemes are _not_ nodes (taxonomies group the
 layer filter; schemes become layer bands/headers). Edges come from asserted relationships
 (`edge_type: relationship`), property-definition domain to range (`schema`), individual to class
 membership (`instance_of`) and class to parent (`subclass_of`). An individual's layer is the
@@ -32,7 +32,7 @@ clustered, orthogonal and layered).
   clustered and orthogonal) have no headers.
 - **Selection cannot be cleared**: the page has no deselect path (no close button, background click
   does not deselect, exiting focus keeps the selection). See Open Questions. "Closing" is covered as
-  the initial empty inspector state plus *switching* the selection.
+  the initial empty inspector state plus _switching_ the selection.
 
 ### DOM notes for the generator
 
@@ -70,20 +70,20 @@ clustered, orthogonal and layered).
 
 ## Seed Data (shared `beforeEach`, all via factories)
 
-| Var | Factory call | Notes |
-|---|---|---|
-| `tax` | `createTaxonomy(page, { title: "Enterprise Model" })` | |
-| `app` | `createConceptScheme(page, tax.id, { title: "Application" })` | layer A |
-| `biz` | `createConceptScheme(page, tax.id, { title: "Business" })` | layer B |
-| `appComponent` | `createClass(page, app.id, { title: "Application Component" })` | layer A |
-| `bizService` | `createClass(page, biz.id, { title: "Business Service" })` | layer B |
-| `bizProcess` | `createClass(page, biz.id, { title: "Business Process" })` | layer B |
-| `customerService` | `createClass(page, biz.id, { title: "Customer Service", parent_class_id: bizService.id })` | layer B; `subclass_of` edge |
-| `crm` | `createIndividual(page, { title: "CRM System", description: "Customer relationship management platform", class_ids: [appComponent.id] })` | layer A |
-| `billing` | `createIndividual(page, { title: "Billing Service", class_ids: [bizService.id] })` | layer B |
-| `orderHandling` | `createIndividual(page, { title: "Order Handling", class_ids: [bizProcess.id] })` | layer B; never in CRM's neighbourhood |
-| `realizes` | `createPropertyDefinition(page, { identifier: "realizes", title: "Realizes" })` | |
-| `rel` | `createRelationship(page, crm.id, billing.id, realizes.id, "realizes")` | cross-layer A to B |
+| Var               | Factory call                                                                                                                              | Notes                                 |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `tax`             | `createTaxonomy(page, { title: "Enterprise Model" })`                                                                                     |                                       |
+| `app`             | `createConceptScheme(page, tax.id, { title: "Application" })`                                                                             | layer A                               |
+| `biz`             | `createConceptScheme(page, tax.id, { title: "Business" })`                                                                                | layer B                               |
+| `appComponent`    | `createClass(page, app.id, { title: "Application Component" })`                                                                           | layer A                               |
+| `bizService`      | `createClass(page, biz.id, { title: "Business Service" })`                                                                                | layer B                               |
+| `bizProcess`      | `createClass(page, biz.id, { title: "Business Process" })`                                                                                | layer B                               |
+| `customerService` | `createClass(page, biz.id, { title: "Customer Service", parent_class_id: bizService.id })`                                                | layer B; `subclass_of` edge           |
+| `crm`             | `createIndividual(page, { title: "CRM System", description: "Customer relationship management platform", class_ids: [appComponent.id] })` | layer A                               |
+| `billing`         | `createIndividual(page, { title: "Billing Service", class_ids: [bizService.id] })`                                                        | layer B                               |
+| `orderHandling`   | `createIndividual(page, { title: "Order Handling", class_ids: [bizProcess.id] })`                                                         | layer B; never in CRM's neighbourhood |
+| `realizes`        | `createPropertyDefinition(page, { identifier: "realizes", title: "Realizes" })`                                                           |                                       |
+| `rel`             | `createRelationship(page, crm.id, billing.id, realizes.id, "realizes")`                                                                   | cross-layer A to B                    |
 
 Note: `POST /api/relationships` resolves the predicate from `relationship_type` via
 get-or-create-by-identifier (title defaults to `"Realizes"`), so the predicate shown is `"Realizes"`
@@ -100,14 +100,14 @@ Then `page.goto("/app/graph")` and wait for `graph-canvas` to be visible.
   Component, Billing to Business Service, Order Handling to Business Process; `subclass_of`
   Customer Service to Business Service.
 
-| View | Visible nodes | `graph-visible-counts` | cross-layer count |
-|---|---|---|---|
-| Default (both layers, kind = Individuals) | CRM, Billing, Order Handling | `3 nodes · 1 edges` | 1 |
-| Kind = All, both layers | all 7 | `7 nodes · 5 edges` | 1 |
-| Default, Application hidden | Billing, Order Handling | `2 nodes · 0 edges` | 0 |
-| Focus CRM, kind All, depth 1 | CRM, Application Component, Billing | `3 nodes · 2 edges` | 1 |
-| Focus CRM, kind All, depth 2 | + Business Service | `4 nodes · 3 edges` | 1 |
-| Focus CRM, kind All, depth 3 | + Customer Service | `5 nodes · 4 edges` | 1 |
+| View                                      | Visible nodes                       | `graph-visible-counts` | cross-layer count |
+| ----------------------------------------- | ----------------------------------- | ---------------------- | ----------------- |
+| Default (both layers, kind = Individuals) | CRM, Billing, Order Handling        | `3 nodes · 1 edges`    | 1                 |
+| Kind = All, both layers                   | all 7                               | `7 nodes · 5 edges`    | 1                 |
+| Default, Application hidden               | Billing, Order Handling             | `2 nodes · 0 edges`    | 0                 |
+| Focus CRM, kind All, depth 1              | CRM, Application Component, Billing | `3 nodes · 2 edges`    | 1                 |
+| Focus CRM, kind All, depth 2              | + Business Service                  | `4 nodes · 3 edges`    | 1                 |
+| Focus CRM, kind All, depth 3              | + Customer Service                  | `5 nodes · 4 edges`    | 1                 |
 
 ## Test Cases
 
@@ -115,6 +115,7 @@ Header test ids below are written `graph-layer-header-<app.id>`, meaning the pre
 `graph-layer-header-` followed by the factory-returned scheme id.
 
 ### Test Case 1: Layered layout renders one band per concept scheme with the default individual slice
+
 - **Preconditions**: seed data; on `/app/graph`.
 - **Steps**:
   1. Wait for `graph-canvas` visible; click `graph-layout-toggle` radio "Layered".
@@ -142,6 +143,7 @@ Header test ids below are written `graph-layer-header-<app.id>`, meaning the pre
   instance_of and subclass_of edges are emitted; cross-layer edges are detected.
 
 ### Test Case 2: Layer filter hides and restores a layer and the nodes it contains
+
 - **Preconditions**: seed data; default view (kind = Individuals); click `graph-layout-toggle`
   radio "Layered" so layer headers render.
 - **Steps**:
@@ -168,6 +170,7 @@ Header test ids below are written `graph-layer-header-<app.id>`, meaning the pre
   re-showing restores them; an empty selection shows an explicit status, not a blank canvas.
 
 ### Test Case 3: Inspector shows the selected node's details and relationships
+
 - **Preconditions**: seed data; default view.
 - **Steps**:
   1. Assert `node-inspector` contains "No node selected" and `node-inspector-relationship-count`
@@ -191,6 +194,7 @@ Header test ids below are written `graph-layer-header-<app.id>`, meaning the pre
   directions and instance_of membership; layer and taxonomy resolve from the scheme.
 
 ### Test Case 4: Focus mode shows only the selected node's neighbourhood, by depth, and exits cleanly
+
 - **Preconditions**: seed data; click `graph-node-kind-filter` radio "All"; assert
   `graph-visible-counts` = `7 nodes · 5 edges`.
 - **Steps**:
@@ -226,6 +230,7 @@ Header test ids below are written `graph-layer-header-<app.id>`, meaning the pre
   restores the pre-focus filter.
 
 ### Test Case 5: Layout switch across every layout
+
 - **Preconditions**: seed data; default view.
 - **Steps**:
   1. Assert `graph-canvas` `data-layout="organic"`, radio "Organic" `aria-checked="true"`, and
@@ -248,12 +253,14 @@ Header test ids below are written `graph-layer-header-<app.id>`, meaning the pre
 ## Coverage Analysis
 
 ### CRUD Coverage
+
 - **Create**: all entities created via factories (setup only; the graph page is read-only).
 - **Read**: TC1-TC5 read the graph view (layers, nodes, edges, inspector details).
 - **Update / Delete**: not applicable; the graph page has no mutation UI ("Rebuild Graph" rebuilds
   the analysis engine and does not change `/api/graph/view`). Out of scope.
 
 ### Edge Cases
+
 - Empty layer selection shows `graph-canvas-empty` (TC2 step 6).
 - Cross-layer edge counting under layer filter and focus (TC2, TC4).
 - Node-kind filter interplay with focus: TC4 runs with kind = All; with kind = Individuals the
@@ -262,6 +269,7 @@ Header test ids below are written `graph-layer-header-<app.id>`, meaning the pre
   a read-only view (the backend drops edges whose endpoints are not nodes; leave to backend tests).
 
 ### Anti-Pattern Validations
+
 - ✓ No fixed timeouts without conditions: every step waits on a DOM condition (visibility,
   `aria-checked`, `aria-pressed`, `aria-selected`, `data-layout`, counts text).
 - ✓ No hardcoded UUIDs: header ids are built from factory-returned scheme ids.

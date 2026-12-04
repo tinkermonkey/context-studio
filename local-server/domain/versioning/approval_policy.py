@@ -296,12 +296,19 @@ def auto_apply_ids(
 
 
 def _refs(fields: dict[str, Any], id_fields: frozenset[str]) -> set[str]:
-    """The refs ("$name" values) an operation's id fields point at, without the "$"."""
+    """
+    The refs ("$name" values) an operation points at, without the "$": in its id
+    fields, and in the class ids of a class's distinguish_from.
+    """
     found: set[str] = set()
     for name, value in fields.items():
-        if name not in id_fields:
+        if name == "distinguish_from" and isinstance(value, list):
+            items = [e.get("class_id") for e in value if isinstance(e, dict)]
+        elif name in id_fields:
+            items = value if isinstance(value, list) else [value]
+        else:
             continue
-        for item in value if isinstance(value, list) else [value]:
+        for item in items:
             if isinstance(item, str) and item.startswith(_REF_PREFIX) and len(item) > 1:
                 found.add(item[1:])
     return found

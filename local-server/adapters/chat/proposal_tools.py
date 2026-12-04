@@ -301,8 +301,9 @@ OPERATION_SCHEMA: dict[str, Any] = {
             "type": "object",
             "description": (
                 "Create: every field (* required); update: only the changed ones; move: the"
-                " new parent or scheme; delete: none. An update may give description or"
-                ' vision as anchored edits instead of the whole text: {"edits": [{"after":'
+                " new parent or scheme; delete: none. An update may give description,"
+                " vision or standard_reference as anchored edits instead of the whole text:"
+                ' {"edits": [{"after":'
                 ' anchor, "insert": text}, {"replace": anchor, "with": text}, {"delete":'
                 " anchor}]}, applied in order, each anchor appearing exactly once"
             ),
@@ -420,8 +421,9 @@ class ProposeChangesTool(_ProposalTool):
         " of the attribute's datatype (a number is an integer or decimal, a date is"
         ' "YYYY-MM-DD" text); on an update, only those given change and null'
         " removes one. A class's operational definition: distinguish_from is"
-        ' [{"class_id": an existing class of the taxonomy, "when": when to use it'
-        " instead}], evidence_signals a list of text, standard_reference text; null"
+        ' [{"class_id": a class of the taxonomy (or "$<ref>" of an earlier class create in'
+        ' the same proposal), "when": when to use it instead}], evidence_signals a list of'
+        " text, standard_reference text; null"
         " clears each. Id fields"
         f' ({", ".join(sorted(ID_FIELDS))}) take an existing id or "$<ref>" of an'
         " earlier create in the same proposal.\n"
@@ -465,8 +467,10 @@ class ProposeChangesTool(_ProposalTool):
         " owning taxonomy already fixes has fixed_elsewhere instead (that proposal, its"
         " status, and the fixing seq with its status): it must land first."
         " check_mapping lists what is wrong with a stored mapping.\n"
-        "To change part of a long description or vision, send anchored edits instead of"
-        ' the whole text: "vision": {"edits": [{"after": anchor, "insert": text},'
+        "To change part of a long text in an update, send anchored edits instead of the"
+        " whole text. They work on description (any kind), vision (a taxonomy) and"
+        " standard_reference (a class), and on no other field:"
+        ' "vision": {"edits": [{"after": anchor, "insert": text},'
         ' {"replace": anchor, "with": text}, {"delete": anchor}]}. They apply in order;'
         " each anchor must appear exactly once in the text it is applied to, or the"
         " operation is refused (anchor_not_found, anchor_not_unique). Accepting applies"

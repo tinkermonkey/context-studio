@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 import { Button, Panel } from "@tinkermonkey/heimdall-ui";
-import { SourceText } from "@/components/pipeline/extraction-review/SourceText";
-import type { KeyedSpan } from "@/components/pipeline/extraction-review/reviewUtils";
+import { SourceText } from "./SourceText";
+import type { KeyedSpan } from "./sourceSpans";
 import { selectedPassage, type SelectedPassage } from "./addFromText";
 import { VERDICTS, VERDICT_LABEL, VERDICT_LEGEND, type Verdict } from "./reviewModel";
 

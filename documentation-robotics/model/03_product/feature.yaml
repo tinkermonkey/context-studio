@@ -73,21 +73,6 @@ product.feature.sources-page-and-extract-flow:
     created_at: 2026-11-19T16:21:41.307Z
     updated_at: 2026-11-19T16:21:41.307Z
     version: 1
-product.feature.extraction-review-bench:
-  id: 0486da63-c01c-4760-bfac-91878bdc9bf8
-  path: product.feature.extraction-review-bench
-  spec_node_id: product.feature
-  type: feature
-  layer_id: product
-  name: Extraction Review Bench
-  description: Paste-text tuning bench with an example library and recognition preview; applies reviewed candidates directly (not through a proposal).
-  attributes:
-    priority: medium
-    status: delivered
-  metadata:
-    created_at: 2026-11-19T16:21:41.307Z
-    updated_at: 2026-11-19T16:21:41.307Z
-    version: 1
 product.feature.approval-policy:
   id: 7c8cd320-6a1a-44bb-9d6e-6e44ad240800
   path: product.feature.approval-policy

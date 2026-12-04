@@ -1,8 +1,8 @@
 """
 Anchored edits of a long text field (#1630).
 
-A proposer changes part of a `description` or `vision` by edits anchored on
-the existing text instead of resending the whole value:
+A proposer changes part of a `description`, `vision` or `standard_reference`
+(#1944) by edits anchored on the existing text instead of resending the whole value:
 
 - ``{"after": anchor, "insert": text}`` inserts `text` right after `anchor`
 - ``{"replace": anchor, "with": text}`` replaces `anchor` with `text`
@@ -15,7 +15,7 @@ appear exactly once in the text it is applied to.
 from typing import Any
 
 # The update fields a proposer may give as anchored edits.
-TEXT_EDIT_FIELDS = frozenset({"description", "vision"})
+TEXT_EDIT_FIELDS = frozenset({"description", "vision", "standard_reference"})
 
 ANCHOR_NOT_FOUND = "anchor_not_found"
 ANCHOR_NOT_UNIQUE = "anchor_not_unique"
