@@ -12,6 +12,7 @@ import pytest
 
 from adapters.chat.tools import (
     LISTING_SUMMARY_CHARS,
+    MAX_LIMIT,
     MAX_RESULT_CHARS,
     MAX_VISION_CHARS,
     build_chat_tools,
@@ -243,6 +244,29 @@ class TestGetEntity:
                 "description": "The HTTP method",
             }
         ]
+
+    async def test_attributes_only_returns_a_class_s_attribute_ids_alone(self, tools, dr_workspace):
+        method = dr_workspace.ontology.create_attribute_definition(
+            class_id=OPERATION_ID, identifier="http_method", title="httpMethod", datatype="string"
+        )
+
+        outcome, result = await call(tools, "get_entity", id=OPERATION_ID, attributes_only=True)
+
+        assert not outcome.is_error
+        assert set(result) == {"id", "kind", "title", "attribute_definitions", "counts"}
+        assert [a["id"] for a in result["attribute_definitions"]] == [method.id]
+        assert result["counts"] == {"attributes": 1}
+
+    @pytest.mark.parametrize("item_id", [ADMIN_HEALTH_ID, RELATIONSHIP_ID])
+    async def test_attributes_only_refuses_what_is_not_a_class(self, tools, item_id):
+        outcome, result = await call(tools, "get_entity", id=item_id, attributes_only=True)
+
+        assert outcome.is_error and "attributes_only reads a class" in result["error"]
+
+    async def test_attributes_only_of_an_unknown_id_is_not_found(self, tools):
+        outcome, result = await call(tools, "get_entity", id="missing-id", attributes_only=True)
+
+        assert outcome.is_error and "missing-id" in result["error"]
 
     async def test_individual_details(self, tools):
         outcome, result = await call(tools, "get_entity", id=ADMIN_HEALTH_ID)
@@ -483,15 +507,31 @@ class TestGraphTools:
         assert ref_ids(outcome) == {ADMIN_HEALTH_ID, HEALTH_MONITORING_ID}
 
 
-async def test_long_results_are_truncated_to_valid_json(dr_workspace, tools):
-    # Long titles make a 50-item result far larger than the cap
-    for i in range(50):
+def _save_endpoints(dr_workspace, count, title_chars):
+    for i in range(count):
         save_in_dataset(
             dr_workspace.repository,
             Individual(
-                id=f"ind-{i:03d}", class_ids=[OPERATION_ID], title=f"Endpoint {i} " + "x" * 120
+                id=f"ind-{i:03d}",
+                class_ids=[OPERATION_ID],
+                title=f"Endpoint {i} " + "x" * title_chars,
             ),
         )
+
+
+async def test_a_limit_up_to_the_maximum_is_honoured(dr_workspace, tools):
+    # Items larger than a relationship type's listing (#1945), MAX_LIMIT of them
+    _save_endpoints(dr_workspace, MAX_LIMIT, title_chars=300)
+
+    _, result = await call(tools, "list_children", id=OPERATION_ID, limit=MAX_LIMIT)
+
+    assert "truncated" not in result
+    assert len(result["items"]) == MAX_LIMIT
+
+
+async def test_long_results_are_truncated_to_valid_json(dr_workspace, tools):
+    # Unusually long titles make a 50-item result far larger than the cap
+    _save_endpoints(dr_workspace, 50, title_chars=1000)
 
     outcome, result = await call(tools, "list_children", id=OPERATION_ID, limit=50)
 

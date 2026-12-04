@@ -7,9 +7,10 @@ graph service and the vector indexes. Every entity in a result carries `id`,
 (taxonomy, scheme, class, individual; property for property definitions), and
 the outcome lists those entities so answers can link to them.
 
-Results are compact JSON capped at about 4,000 characters: when a result is
-longer, its item list is cut and the result says so. A taxonomy's vision has its
-own cap (MAX_VISION_CHARS) because it is meant to be read whole.
+A list result is compact JSON capped at MAX_RESULT_CHARS, which fits MAX_LIMIT
+items of ordinary size: when unusually long items make it longer, its item list
+is cut and the result says so. A taxonomy's vision has its own cap
+(MAX_VISION_CHARS) because it is meant to be read whole.
 """
 
 from __future__ import annotations
@@ -42,8 +43,11 @@ from domain.ontology.services import OntologyService
 from domain.versioning.provenance import EntitySource
 from utils.async_executor import run_sync_in_executor
 
-MAX_RESULT_CHARS = 4000
-# A taxonomy's vision is returned whole up to this size, beyond MAX_RESULT_CHARS.
+# A list result is cut to this size: room for MAX_LIMIT items of ordinary size (a
+# relationship type is about 350 characters), so a limit up to MAX_LIMIT is honoured
+# and only unusually long items cut a page short (#1945).
+MAX_RESULT_CHARS = 24000
+# A taxonomy's vision is returned whole up to this size.
 MAX_VISION_CHARS = 16000
 # list_taxonomies shows this much of each summary; get_entity has the rest.
 LISTING_SUMMARY_CHARS = 300
@@ -607,6 +611,9 @@ class GetEntityTool(_Tool):
         " ({source_id, page, start, end, quote, proposal_id, op_seq}), written when a"
         " proposal applied. Lists longer than"
         f" {MAX_ENTITY_LIST_ITEMS} are cut, with <name>_total giving the full count."
+        " To get only a class's attribute ids (to update or delete one), pass"
+        " attributes_only: true: just the class's id, title, attribute_definitions"
+        " and counts.attributes."
     )
     input_schema = {
         "type": "object",
@@ -614,7 +621,14 @@ class GetEntityTool(_Tool):
             "id": {
                 "type": "string",
                 "description": "Entity, relationship or attribute definition id",
-            }
+            },
+            "attributes_only": {
+                "type": "boolean",
+                "description": (
+                    "A class only: return just its id, title, attribute_definitions"
+                    " and counts.attributes, not the whole class"
+                ),
+            },
         },
         "required": ["id"],
     }
@@ -639,11 +653,22 @@ class GetEntityTool(_Tool):
 
     def run(self, args: dict[str, Any]) -> ToolOutcome:
         entity_id = required_str(args, "id")
+        attributes_only = args.get("attributes_only", False)
+        if not isinstance(attributes_only, bool):
+            raise ToolArgumentError("'attributes_only' must be true or false")
         try:
             entity = self._resolver.get(entity_id)
         except EntityNotFoundError:
-            return self._schema_item(entity_id)
+            outcome = self._schema_item(entity_id)  # raises when nothing has the id
+            if attributes_only:
+                raise ToolArgumentError(
+                    f"attributes_only reads a class; {entity_id!r} is a relationship"
+                    " or an attribute definition"
+                ) from None
+            return outcome
         ref = ref_of(entity)
+        if attributes_only:
+            return self._attributes_of(entity, ref)
         result: dict[str, Any] = {**_ref_dict(ref), **_entity_fields(entity)}
         related: list[EntityRef] = [ref]
         counts: dict[str, int] = {}
@@ -668,12 +693,7 @@ class GetEntityTool(_Tool):
                     for d in datasets
                 }
             counts["attributes"] = self._ontology.count_attribute_definitions(class_id=entity.id)
-            result["attribute_definitions"] = [
-                _attribute_summary(attribute)
-                for attribute in self._ontology.list_attribute_definitions(
-                    class_id=entity.id, limit=MAX_CLASS_ATTRIBUTES
-                )
-            ]
+            result["attribute_definitions"] = self._attribute_summaries(entity.id)
         elif isinstance(entity, Individual):
             link("classes", list(entity.class_ids))
             if entity.dataset_id:
@@ -695,6 +715,27 @@ class GetEntityTool(_Tool):
             counts["relationships_in"] = self._ontology.count_relationships(target_id=entity.id)
         result["counts"] = counts
         return _outcome(result, None, f"{ref.title} ({ref.kind})", related)
+
+    def _attribute_summaries(self, class_id: str) -> list[dict[str, Any]]:
+        return [
+            _attribute_summary(attribute)
+            for attribute in self._ontology.list_attribute_definitions(
+                class_id=class_id, limit=MAX_CLASS_ATTRIBUTES
+            )
+        ]
+
+    def _attributes_of(self, entity: Entity, ref: EntityRef) -> ToolOutcome:
+        """A class's attribute definitions alone, for an agent that needs their ids."""
+        if not isinstance(entity, Class):
+            raise ToolArgumentError(f"attributes_only reads a class; {ref.id!r} is a {ref.kind}")
+        result: dict[str, Any] = {
+            **_ref_dict(ref),
+            "attribute_definitions": self._attribute_summaries(entity.id),
+            "counts": {
+                "attributes": self._ontology.count_attribute_definitions(class_id=entity.id)
+            },
+        }
+        return _outcome(result, None, f"{ref.title} (class attributes)", [ref])
 
     def _schema_item(self, item_id: str) -> ToolOutcome:
         """
