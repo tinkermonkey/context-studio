@@ -39,6 +39,10 @@ from typing import Any
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from domain.pipelines.advocate_review.configurations.default import (  # noqa: E402
+    get_default_config,
+)
+from domain.pipelines.entities import PipelineType  # noqa: E402
 from scripts.benchmark_external import PRICES  # noqa: E402
 
 # What a person did with an operation
@@ -209,6 +213,7 @@ def _client() -> Any:
     """The app, started in this process (its lifespan runs) against CONFIG_PATH's databases."""
     if not os.getenv("CONFIG_PATH"):
         raise SystemExit("Set CONFIG_PATH to a QA instance's config (never the workspace's)")
+    # Imported here: importing the app builds it, which only the commands that run it need
     from fastapi.testclient import TestClient
 
     from app import app
@@ -317,9 +322,6 @@ def cmd_ask(args: argparse.Namespace) -> int:
     name = f"run-{args.arm}" + (f"-{args.take}" if args.take > 1 else "")
     if (out / f"{name}.json").exists():
         raise SystemExit(f"{out / name}.json exists: one file per take (--take)")
-    from domain.pipelines.advocate_review.configurations.default import get_default_config
-    from domain.pipelines.entities import PipelineType
-
     with _client() as client:
         configuration = CONFIGURATION_PREFIX + args.arm
         client.app.state.config_registry.register(
