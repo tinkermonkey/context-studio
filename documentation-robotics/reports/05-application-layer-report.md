@@ -18,8 +18,8 @@ Application components, services, and interactions.
 | ------------------------- | ----- |
 | Elements                  | 229   |
 | Intra-Layer Relationships | 509   |
-| Inter-Layer Relationships | 560   |
-| Inbound Relationships     | 289   |
+| Inter-Layer Relationships | 561   |
+| Inbound Relationships     | 290   |
 | Outbound Relationships    | 271   |
 
 **Cross-Layer References**:
@@ -367,6 +367,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice`              | `api.operation.get-claim-categories`                                                  | `application.applicationservice.claim-triage-categories`                                     | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-claim`                                                             | `application.applicationservice.claim-service`                                               | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-class`                                                             | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`              | `api.operation.get-class-sources`                                                     | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-communities`                                                       | `application.applicationservice.graph-analysis-service`                                      | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-concept-scheme`                                                    | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-configuration`                                                     | `application.applicationservice.admin-service`                                               | `application` | `references` | many-to-many | medium   |
@@ -5593,6 +5594,7 @@ Core domain service managing the full ontology lifecycle — create/read/update/
 | inter-layer | `api.operation.delete-taxonomy`                                    | `references`  | inbound   |
 | inter-layer | `api.operation.get-attribute-definition`                           | `references`  | inbound   |
 | inter-layer | `api.operation.get-class`                                          | `references`  | inbound   |
+| inter-layer | `api.operation.get-class-sources`                                  | `references`  | inbound   |
 | inter-layer | `api.operation.get-concept-scheme`                                 | `references`  | inbound   |
 | inter-layer | `api.operation.get-individual-inherited-properties`                | `references`  | inbound   |
 | inter-layer | `api.operation.get-individual`                                     | `references`  | inbound   |
@@ -6460,4 +6462,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-04T19:40:15.015Z | Model Version: 0.1.0
+Generated: 2026-12-04T21:47:40.597Z | Model Version: 0.1.0

@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-04T20:45:19.562Z
+# Last updated: 2026-12-04T21:47:40.464Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -20417,4 +20417,37 @@
   predicate: exposes
   layer: api
   targetLayer: product
+  category: structural
+- source: api.operation.get-class-sources
+  target: application.applicationservice.ontology-service
+  predicate: references
+  layer: api
+  targetLayer: application
+  category: structural
+- source: api.operation.get-class-sources
+  target: api.responses.get-class-sources-responses
+  predicate: composes
+  layer: api
+  category: structural
+- source: api.responses.get-class-sources-responses
+  target: api.response.entity-source-response
+  predicate: composes
+  layer: api
+  category: structural
+- source: api.operation.get-class-sources
+  target: product.feature.source-citations-on-entity-pages
+  predicate: exposes
+  layer: api
+  targetLayer: product
+  category: structural
+- source: api.operation.get-class-sources
+  target: motivation.requirement.extracted-facts-cite-their-source
+  predicate: satisfies
+  layer: api
+  targetLayer: motivation
+  category: structural
+- source: ux.view.class-detail-view
+  target: ux.dataconfig.use-entity-sources
+  predicate: binds-to
+  layer: ux
   category: structural

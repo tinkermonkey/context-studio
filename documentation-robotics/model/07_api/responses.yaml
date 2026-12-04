@@ -2039,3 +2039,14 @@ api.responses.get-claim-categories-responses:
     created_at: 2026-12-03T15:49:42.225Z
     updated_at: 2026-12-03T15:49:42.225Z
     version: 1
+api.responses.get-class-sources-responses:
+  id: eddec10a-767b-4c61-b507-211f311e50c7
+  path: api.responses.get-class-sources-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: get-class-sources-responses
+  metadata:
+    created_at: 2026-12-04T21:42:00.183Z
+    updated_at: 2026-12-04T21:42:00.183Z
+    version: 1
