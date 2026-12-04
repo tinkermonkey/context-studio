@@ -106,11 +106,11 @@ layers:
     elements:
       info: 1
       openapidocument: 1
-      operation: 195
+      operation: 196
       ratelimit: 1
       requestbody: 55
       response: 89
-      responses: 174
+      responses: 175
       securityscheme: 1
   data-model:
     order: 8
@@ -402,6 +402,12 @@ changeset_history:
     action: committed
   - name: document-classes-name-each-other
     committed_at: 2026-12-04T22:14:44.433Z
+    action: committed
+  - name: class-provenance-and-phase-d-fixes
+    committed_at: 2026-12-04T21:47:40.579Z
+    action: committed
+  - name: milestone-reached-agents-propose-spec-changes
+    committed_at: 2026-12-04T22:29:13.122Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

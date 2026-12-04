@@ -795,6 +795,32 @@ async def get_class(
         raise HTTPException(status_code=status_code, detail=message)
 
 
+@router.get("/classes/{class_id}/sources", response_model=list[EntitySourceResponse])
+async def get_class_sources(
+    class_id: str,
+    service: OntologyService = Depends(get_ontology_service),
+    proposals: ProposalService = Depends(get_proposal_service),
+) -> list[EntitySourceResponse]:
+    """
+    The source passages a class was proposed from (its provenance), oldest
+    first: one per passage of each applied proposal operation that created or
+    changed it, written when it applied.
+
+    Raises:
+        HTTPException: 404 if the class does not exist
+    """
+
+    def run() -> list[EntitySourceResponse]:
+        service.get_class(class_id)
+        return [EntitySourceResponse.model_validate(s) for s in proposals.sources_of(class_id)]
+
+    try:
+        return await run_sync_in_executor(run)
+    except Exception as exc:
+        status_code, message = _handle_domain_error(exc)
+        raise HTTPException(status_code=status_code, detail=message)
+
+
 @router.put("/classes/{class_id}", response_model=ClassResponse)
 async def update_class(
     class_id: str,

@@ -16,11 +16,11 @@ REST APIs, operations, endpoints, and API integrations.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 517   |
-| Intra-Layer Relationships | 387   |
-| Inter-Layer Relationships | 654   |
+| Elements                  | 519   |
+| Intra-Layer Relationships | 389   |
+| Inter-Layer Relationships | 657   |
 | Inbound Relationships     | 245   |
-| Outbound Relationships    | 409   |
+| Outbound Relationships    | 412   |
 
 **Cross-Layer References**:
 
@@ -103,6 +103,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.get-claim`                                      | `operation`       | 1             |
 | `api.operation.get-claim-categories`                           | `operation`       | 1             |
 | `api.operation.get-class`                                      | `operation`       | 1             |
+| `api.operation.get-class-sources`                              | `operation`       | 1             |
 | `api.operation.get-communities`                                | `operation`       | 1             |
 | `api.operation.get-concept-scheme`                             | `operation`       | 1             |
 | `api.operation.get-configuration`                              | `operation`       | 1             |
@@ -323,7 +324,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.response.dr-decision-response`                            | `response`        | 1             |
 | `api.response.drift-response`                                  | `response`        | 1             |
 | `api.response.enqueue-batch-runs-response`                     | `response`        | 1             |
-| `api.response.entity-source-response`                          | `response`        | 2             |
+| `api.response.entity-source-response`                          | `response`        | 3             |
 | `api.response.extraction-result-schema`                        | `response`        | 3             |
 | `api.response.gold-decision-response`                          | `response`        | 1             |
 | `api.response.graph-metrics-response`                          | `response`        | 1             |
@@ -432,6 +433,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.responses.get-claim-categories-responses`                 | `responses`       | 2             |
 | `api.responses.get-claim-responses`                            | `responses`       | 2             |
 | `api.responses.get-class-responses`                            | `responses`       | 2             |
+| `api.responses.get-class-sources-responses`                    | `responses`       | 2             |
 | `api.responses.get-communities-responses`                      | `responses`       | 2             |
 | `api.responses.get-concept-scheme-responses`                   | `responses`       | 2             |
 | `api.responses.get-configuration-responses`                    | `responses`       | 2             |
@@ -723,6 +725,9 @@ flowchart TB
 | `api.operation.references.application.applicationservice` | `api.operation.get-claim`                                                            | `application.applicationservice.claim-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-class`                                                            | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-class`                                                            | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.get-class-sources`                                                    | `product.feature.source-citations-on-entity-pages`                                      | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.references.application.applicationservice` | `api.operation.get-class-sources`                                                    | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
+| `api.operation.satisfies.motivation.requirement`          | `api.operation.get-class-sources`                                                    | `motivation.requirement.extracted-facts-cite-their-source`                              | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-communities`                                                      | `product.feature.graph-view`                                                            | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-communities`                                                      | `application.applicationservice.graph-analysis-service`                                 | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-concept-scheme`                                                   | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
@@ -3071,6 +3076,33 @@ GET /api/classes/\{class_id\} — retrieve a single ontology class by ID
 | inter-layer | `product.feature.schema-and-data-pages`           | `exposes`    | outbound  |
 | inter-layer | `application.applicationservice.ontology-service` | `references` | outbound  |
 | intra-layer | `api.responses.get-class-responses`               | `composes`   | outbound  |
+
+### Get Class Sources {#get-class-sources}
+
+**ID**: `api.operation.get-class-sources`
+
+**Type**: `operation`
+
+The source passages a class was proposed from (its provenance), oldest first.
+
+#### Attributes
+
+| Name        | Value                                                |
+| ----------- | ---------------------------------------------------- |
+| http_method | GET                                                  |
+| http_path   | /api/classes/\{class_id\}/sources                    |
+| operationId | get_class_sources_api_classes__class_id__sources_get |
+| summary     | Get Class Sources                                    |
+| tags        | ontology                                             |
+
+#### Relationships
+
+| Type        | Related Element                                            | Predicate    | Direction |
+| ----------- | ---------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.source-citations-on-entity-pages`         | `exposes`    | outbound  |
+| inter-layer | `application.applicationservice.ontology-service`          | `references` | outbound  |
+| inter-layer | `motivation.requirement.extracted-facts-cite-their-source` | `satisfies`  | outbound  |
+| intra-layer | `api.responses.get-class-sources-responses`                | `composes`   | outbound  |
 
 ### Get Communities {#get-communities}
 
@@ -8066,6 +8098,7 @@ Response containing the degree distribution histogram of the knowledge graph
 | Type        | Related Element                                    | Predicate  | Direction |
 | ----------- | -------------------------------------------------- | ---------- | --------- |
 | inter-layer | `ux.dataconfig.use-entity-sources`                 | `maps-to`  | inbound   |
+| intra-layer | `api.responses.get-class-sources-responses`        | `composes` | inbound   |
 | intra-layer | `api.responses.get-individual-sources-responses`   | `composes` | inbound   |
 | intra-layer | `api.responses.get-relationship-sources-responses` | `composes` | inbound   |
 
@@ -9979,6 +10012,19 @@ Responses map of the get-class operation.
 | intra-layer | `api.operation.get-class`     | `composes` | inbound   |
 | intra-layer | `api.response.class-response` | `composes` | outbound  |
 
+### get-class-sources-responses {#get-class-sources-responses}
+
+**ID**: `api.responses.get-class-sources-responses`
+
+**Type**: `responses`
+
+#### Relationships
+
+| Type        | Related Element                       | Predicate  | Direction |
+| ----------- | ------------------------------------- | ---------- | --------- |
+| intra-layer | `api.operation.get-class-sources`     | `composes` | inbound   |
+| intra-layer | `api.response.entity-source-response` | `composes` | outbound  |
+
 ### get-communities-responses {#get-communities-responses}
 
 **ID**: `api.responses.get-communities-responses`
@@ -11638,4 +11684,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-04T20:45:19.619Z | Model Version: 0.1.0
+Generated: 2026-12-04T21:47:40.597Z | Model Version: 0.1.0

@@ -17,7 +17,7 @@ User interface components, screens, and user experience elements.
 | Metric                    | Count |
 | ------------------------- | ----- |
 | Elements                  | 286   |
-| Intra-Layer Relationships | 499   |
+| Intra-Layer Relationships | 500   |
 | Inter-Layer Relationships | 424   |
 | Inbound Relationships     | 102   |
 | Outbound Relationships    | 322   |
@@ -103,7 +103,7 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-enqueue-batch-runs`              | `dataconfig`        | 1             |
 | `ux.dataconfig.use-entities-by-id`                  | `dataconfig`        | 6             |
 | `ux.dataconfig.use-entity-counts`                   | `dataconfig`        | 6             |
-| `ux.dataconfig.use-entity-sources`                  | `dataconfig`        | 2             |
+| `ux.dataconfig.use-entity-sources`                  | `dataconfig`        | 3             |
 | `ux.dataconfig.use-entity-type-query`               | `dataconfig`        | 6             |
 | `ux.dataconfig.use-export-bundle`                   | `dataconfig`        | 1             |
 | `ux.dataconfig.use-export-claims`                   | `dataconfig`        | 1             |
@@ -269,7 +269,7 @@ User interface components, screens, and user experience elements.
 | `ux.view.benchmark-gold-view`                       | `view`              | 1             |
 | `ux.view.cascade-delete-dialog`                     | `view`              | 0             |
 | `ux.view.claims-view`                               | `view`              | 11            |
-| `ux.view.class-detail-view`                         | `view`              | 21            |
+| `ux.view.class-detail-view`                         | `view`              | 22            |
 | `ux.view.class-drawer`                              | `view`              | 18            |
 | `ux.view.classes-view`                              | `view`              | 7             |
 | `ux.view.command-palette`                           | `view`              | 0             |
@@ -1119,7 +1119,7 @@ POST /api/proposals/\{proposal_id\}/operations.
 
 **Type**: `dataconfig`
 
-POST /api/sources.
+POST /api/sources. Refreshes sources and datasets after it: the first source of a taxonomy with no dataset makes its "default" dataset.
 
 #### Attributes
 
@@ -2468,7 +2468,7 @@ GET /api/taxonomies, GET /api/schemes, GET /api/classes, GET /api/individuals, G
 
 **Type**: `dataconfig`
 
-GET /api/individuals/\{individual_id\}/sources, GET /api/relationships/\{relationship_id\}/sources.
+GET /api/individuals/\{individual_id\}/sources, GET /api/relationships/\{relationship_id\}/sources, GET /api/classes/\{class_id\}/sources.
 
 #### Attributes
 
@@ -2482,6 +2482,7 @@ GET /api/individuals/\{individual_id\}/sources, GET /api/relationships/\{relatio
 | Type        | Related Element                       | Predicate  | Direction |
 | ----------- | ------------------------------------- | ---------- | --------- |
 | inter-layer | `api.response.entity-source-response` | `maps-to`  | outbound  |
+| intra-layer | `ux.view.class-detail-view`           | `binds-to` | inbound   |
 | intra-layer | `ux.view.individual-detail-view`      | `binds-to` | inbound   |
 | intra-layer | `ux.view.relationship-drawer`         | `binds-to` | inbound   |
 
@@ -6177,6 +6178,7 @@ One class with attributes, individuals, relationships and in-use checks.
 | intra-layer | `ux.dataconfig.use-class-counts`                  | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-classes-by-ids`                | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-datasets`                      | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-entity-sources`                | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-individuals`                   | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-individuals-by-ids`            | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-predicates-by-ids`             | `binds-to` | outbound  |
@@ -7671,4 +7673,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-04T20:45:19.619Z | Model Version: 0.1.0
+Generated: 2026-12-04T21:47:40.597Z | Model Version: 0.1.0

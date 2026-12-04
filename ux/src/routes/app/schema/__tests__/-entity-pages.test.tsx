@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, beforeEach, afterEach, afterAll, vi } from "vitest";
-import { screen, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
@@ -430,6 +430,70 @@ describe("ClassPage", () => {
 
     await vi.waitFor(() => expect(saved).toEqual({ description: "A deployable unit" }));
     expect(screen.queryByTestId("class-definition-input")).not.toBeInTheDocument();
+  });
+
+  it("lists the source passages a proposal applied the class from", async () => {
+    server.use(
+      http.get("*/api/classes/:id/sources", () =>
+        HttpResponse.json([
+          {
+            id: "es-1",
+            entity_id: "class-1",
+            entity_kind: "class",
+            source_id: "src-1",
+            proposal_id: "4f2c91d0-1111",
+            op_seq: 2,
+            page: 3,
+            start: 120,
+            end: 180,
+            quote: "Each component is deployed on its own",
+            created_at: "2026-12-04T12:00:00Z",
+          },
+        ]),
+      ),
+      http.get("*/api/sources/:id", () =>
+        HttpResponse.json({
+          id: "src-1",
+          taxonomy_id: "tax-1",
+          kind: "web",
+          title: "Architecture overview",
+          page_starts: [],
+          headings: [],
+          status: "ready",
+          // Removed, so its title is text: this file renders the real router Link,
+          // which needs a router (the individual page test covers the link).
+          removed_at: "2026-12-01T00:00:00Z",
+        }),
+      ),
+    );
+    render(<ClassPage id="class-1" />);
+
+    const panel = await screen.findByTestId("class-sources-panel");
+    expect(await within(panel).findByTestId("entity-sources-summary")).toHaveTextContent(
+      "1 passage in 1 source",
+    );
+    const row = within(panel).getByTestId("entity-source-row-es-1");
+    expect(row).toHaveTextContent("Each component is deployed on its own");
+    expect(row).toHaveTextContent("p. 3");
+    await waitFor(() =>
+      expect(within(row).getByTestId("entity-source-title-es-1")).toHaveTextContent(
+        "Architecture overview",
+      ),
+    );
+    expect(within(row).getByText("removed source")).toBeInTheDocument();
+    expect(within(row).getByTestId("entity-source-proposal-es-1")).toHaveAttribute(
+      "href",
+      "/app/proposals/4f2c91d0-1111",
+    );
+  });
+
+  it("says when no source passage is behind the class", async () => {
+    render(<ClassPage id="class-1" />);
+
+    const panel = await screen.findByTestId("class-sources-panel");
+    expect(await within(panel).findByTestId("entity-sources-empty")).toHaveTextContent(
+      "No source passages. They are recorded when a proposal applies this class from a source.",
+    );
   });
 
   it("shows not found for an unknown class", async () => {

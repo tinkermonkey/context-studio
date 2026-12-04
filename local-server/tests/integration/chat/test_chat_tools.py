@@ -287,8 +287,8 @@ class TestGetEntity:
         prop = dr_workspace.ontology.get_property_definition(REALIZES_ID)
         assert result["external_references"] == [r.to_dict() for r in prop.external_references]
 
-    async def test_individuals_and_relationships_list_their_sources(self, dr_workspace):
-        """#1553: provenance rows written when a proposal applied, read through sources_of."""
+    async def test_individuals_relationships_and_classes_list_their_sources(self, dr_workspace):
+        """#1553, #1966: provenance rows written when a proposal applied, read through sources_of."""
         now = datetime.now(timezone.utc)
         rows = {
             ADMIN_HEALTH_ID: [
@@ -297,6 +297,7 @@ class TestGetEntity:
             RELATIONSHIP_ID: [
                 EntitySource(RELATIONSHIP_ID, "relationship", "src-1", "p-1", 2, 0, 9, now)
             ],
+            OPERATION_ID: [EntitySource(OPERATION_ID, "class", "src-2", "p-2", 3, 40, 52, now)],
         }
         tools = {
             t.spec.name: t
@@ -308,6 +309,7 @@ class TestGetEntity:
         _, individual = await call(tools, "get_entity", id=ADMIN_HEALTH_ID)
         _, relationship = await call(tools, "get_entity", id=RELATIONSHIP_ID)
         _, other = await call(tools, "get_entity", id=LIST_CLASSES_ID)
+        _, cls = await call(tools, "get_entity", id=OPERATION_ID)
 
         assert individual["sources"] == [
             {
@@ -322,6 +324,7 @@ class TestGetEntity:
         ]
         assert [(s["op_seq"], s["page"]) for s in relationship["sources"]] == [(2, None)]
         assert other["sources"] == []
+        assert [(s["source_id"], s["op_seq"]) for s in cls["sources"]] == [("src-2", 3)]
 
     async def test_without_a_provenance_reader_there_are_no_sources(self, tools):
         _, result = await call(tools, "get_entity", id=ADMIN_HEALTH_ID)

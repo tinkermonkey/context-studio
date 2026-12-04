@@ -1,0 +1,190 @@
+- type: add
+  elementId: api.operation.get-class-sources
+  layerName: api
+  after:
+    id: 813d7a37-7e45-4fc8-929c-ee7df6c57a40
+    path: api.operation.get-class-sources
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: get_class_sources
+    description: The source passages a class was proposed from (its provenance), oldest first.
+    attributes:
+      operationId: get_class_sources_api_classes__class_id__sources_get
+      summary: Get Class Sources
+      tags: ontology
+      http_method: GET
+      http_path: /api/classes/{class_id}/sources
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/ontology_routes.py
+          symbol: get_class_sources
+    metadata:
+      created_at: 2026-12-04T21:47:14.091Z
+      updated_at: 2026-12-04T21:47:14.091Z
+      version: 1
+  timestamp: 2026-12-04T21:47:14.114Z
+  sequenceNumber: 0
+- type: add
+  elementId: api.responses.get-class-sources-responses
+  layerName: api
+  after:
+    id: dd0d5f51-6217-4d11-a56a-575f8ad808a8
+    path: api.responses.get-class-sources-responses
+    spec_node_id: api.responses
+    type: responses
+    layer_id: api
+    name: get-class-sources-responses
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/ontology_routes.py
+          symbol: get_class_sources
+    metadata:
+      created_at: 2026-12-04T21:47:14.091Z
+      updated_at: 2026-12-04T21:47:14.091Z
+      version: 1
+  timestamp: 2026-12-04T21:47:14.114Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: api.operation.get-class-sources::references::application.applicationservice.ontology-service
+  layerName: api
+  after:
+    source: api.operation.get-class-sources
+    target: application.applicationservice.ontology-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T21:47:14.114Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: api.operation.get-class-sources::composes::api.responses.get-class-sources-responses
+  layerName: api
+  after:
+    source: api.operation.get-class-sources
+    target: api.responses.get-class-sources-responses
+    predicate: composes
+    layer: api
+    category: structural
+  timestamp: 2026-12-04T21:47:14.114Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: api.responses.get-class-sources-responses::composes::api.response.entity-source-response
+  layerName: api
+  after:
+    source: api.responses.get-class-sources-responses
+    target: api.response.entity-source-response
+    predicate: composes
+    layer: api
+    category: structural
+  timestamp: 2026-12-04T21:47:14.114Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: api.operation.get-class-sources::exposes::product.feature.source-citations-on-entity-pages
+  layerName: api
+  after:
+    source: api.operation.get-class-sources
+    target: product.feature.source-citations-on-entity-pages
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-04T21:47:14.114Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: api.operation.get-class-sources::satisfies::motivation.requirement.extracted-facts-cite-their-source
+  layerName: api
+  after:
+    source: api.operation.get-class-sources
+    target: motivation.requirement.extracted-facts-cite-their-source
+    predicate: satisfies
+    layer: api
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-04T21:47:14.114Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: ux.view.class-detail-view::binds-to::ux.dataconfig.use-entity-sources
+  layerName: ux
+  after:
+    source: ux.view.class-detail-view
+    target: ux.dataconfig.use-entity-sources
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-04T21:47:14.114Z
+  sequenceNumber: 7
+- type: update
+  elementId: ux.dataconfig.use-entity-sources
+  layerName: ux
+  before:
+    id: e22d4d9a-caf8-4ad9-a09d-06d2e0789d61
+    path: ux.dataconfig.use-entity-sources
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useEntitySources
+    description: GET /api/individuals/{individual_id}/sources, GET /api/relationships/{relationship_id}/sources.
+    attributes: &a1
+      source: api
+      target: api.operation.get-individual-sources
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/ontology/useEntitySources.ts
+          symbol: useEntitySources
+    metadata: &a3
+      created_at: 2026-11-19T15:50:49.277Z
+      updated_at: 2026-11-19T15:50:49.277Z
+      version: 1
+  after:
+    id: e22d4d9a-caf8-4ad9-a09d-06d2e0789d61
+    path: ux.dataconfig.use-entity-sources
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useEntitySources
+    description: GET /api/individuals/{individual_id}/sources, GET /api/relationships/{relationship_id}/sources, GET /api/classes/{class_id}/sources.
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-04T21:47:15.135Z
+  sequenceNumber: 8
+- type: update
+  elementId: ux.dataconfig.use-add-source
+  layerName: ux
+  before:
+    id: c23ef5f4-a6ae-4285-8783-8f4f181c8007
+    path: ux.dataconfig.use-add-source
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useAddSource
+    description: POST /api/sources.
+    attributes: &a4
+      source: api
+      target: api.operation.add-source
+    source_reference: &a5
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/sources/useAddSource.ts
+          symbol: useAddSource
+    metadata: &a6
+      created_at: 2026-11-19T15:50:49.276Z
+      updated_at: 2026-11-19T15:50:49.276Z
+      version: 1
+  after:
+    id: c23ef5f4-a6ae-4285-8783-8f4f181c8007
+    path: ux.dataconfig.use-add-source
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useAddSource
+    description: 'POST /api/sources. Refreshes sources and datasets after it: the first source of a taxonomy with no dataset makes its "default" dataset.'
+    attributes: *a4
+    source_reference: *a5
+    metadata: *a6
+  timestamp: 2026-12-04T21:47:15.984Z
+  sequenceNumber: 9

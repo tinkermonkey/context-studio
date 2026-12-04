@@ -20481,3 +20481,36 @@
   layer: product
   targetLayer: motivation
   category: structural
+- source: api.operation.get-class-sources
+  target: application.applicationservice.ontology-service
+  predicate: references
+  layer: api
+  targetLayer: application
+  category: structural
+- source: api.operation.get-class-sources
+  target: api.responses.get-class-sources-responses
+  predicate: composes
+  layer: api
+  category: structural
+- source: api.responses.get-class-sources-responses
+  target: api.response.entity-source-response
+  predicate: composes
+  layer: api
+  category: structural
+- source: api.operation.get-class-sources
+  target: product.feature.source-citations-on-entity-pages
+  predicate: exposes
+  layer: api
+  targetLayer: product
+  category: structural
+- source: api.operation.get-class-sources
+  target: motivation.requirement.extracted-facts-cite-their-source
+  predicate: satisfies
+  layer: api
+  targetLayer: motivation
+  category: structural
+- source: ux.view.class-detail-view
+  target: ux.dataconfig.use-entity-sources
+  predicate: binds-to
+  layer: ux
+  category: structural

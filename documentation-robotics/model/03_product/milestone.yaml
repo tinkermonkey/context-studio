@@ -710,7 +710,7 @@ product.milestone.agents-propose-spec-changes-without-workarounds:
   name: Agents propose spec changes without workarounds
   description: The propose_changes and read tools do what agents filing DR spec proposals expect, so a proposal session needs no follow-up proposals or hand-reading of the compiled spec.
   attributes:
-    status: active
+    status: completed
     documentation: |-
       Criteria:
       - A proposal's new classes can name each other in distinguish_from, the tool says which fields take anchored edits, and a new class's required attributes score additive (#1944)
