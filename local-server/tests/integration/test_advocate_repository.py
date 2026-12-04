@@ -76,6 +76,25 @@ def test_an_edit_round_trips_with_its_version_and_digest(repo):
     assert saved.created_at == advocate.created_at
 
 
+def test_a_stated_bar_round_trips_and_is_kept_with_its_version(repo):
+    advocate = repo.save(_advocate())
+    assert advocate.stated_bar is None
+    advocate.edit(stated_bar="Oppose an overlap between **siblings**.")
+    saved = repo.save(advocate)
+    assert saved.stated_bar == "Oppose an overlap between **siblings**."
+    assert repo.get("a1").digest == advocate.digest
+    advocate.edit(clear_stated_bar=True)
+    repo.save(advocate)
+    versions = repo.list_versions("a1")
+    assert [v.stated_bar for v in versions] == [
+        None,
+        "Oppose an overlap between **siblings**.",
+        None,
+    ]
+    assert [v.digest for v in versions][0] == versions[2].digest
+    assert repo.get_version("a1", 2).digest == saved.digest
+
+
 def test_names_are_unique_retired_advocates_included(repo):
     repo.save(_advocate())
     with pytest.raises(DuplicateAdvocateError):

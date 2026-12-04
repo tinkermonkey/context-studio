@@ -120,6 +120,7 @@ async def create_advocate(
             request.constituent,
             request.perspective,
             request.configuration_ref,
+            request.stated_bar,
         )
     except Exception as exc:
         raise _http_error(exc) from exc
@@ -150,8 +151,9 @@ async def update_advocate(
     service: AdvocateService = Depends(get_advocate_service),
 ) -> AdvocateResponse:
     """
-    Edit an advocate's persona: only the fields sent change, and configuration_ref
-    sent as null goes back to the type's default. A change bumps its version and
+    Edit an advocate's persona: only the fields sent change, configuration_ref
+    sent as null goes back to the type's default, and stated_bar sent as null
+    (or empty) takes its bar away. A change bumps its version and
     digest, so its earlier opinions read as stale; an edit that changes nothing
     stores nothing. A retired advocate can't be edited (409).
     """
@@ -164,6 +166,8 @@ async def update_advocate(
                 perspective=request.perspective,
                 configuration_ref=request.configuration_ref,
                 clear_configuration_ref=request.clears_configuration_ref,
+                stated_bar=request.stated_bar,
+                clear_stated_bar=request.clears_stated_bar,
             )
         )
     except Exception as exc:

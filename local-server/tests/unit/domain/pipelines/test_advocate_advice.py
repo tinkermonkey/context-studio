@@ -9,6 +9,8 @@ never gets one records no opinion and reports why.
 import asyncio
 import json
 
+from dataclasses import replace
+
 import pytest
 
 from domain.advocacy.entities import Advocate
@@ -45,6 +47,30 @@ ADVOCATE = Advocate(
     constituent="the people who maintain the taxonomy",
     perspective="Cares about class boundaries and clear definitions.",
 )
+
+
+def test_with_no_stated_bar_the_prompt_is_the_persona_alone():
+    prompt = system_prompt(ADVOCATE, "House")
+    assert (
+        "Your perspective:\nCares about class boundaries and clear definitions.\n\n"
+        "A change proposal to the taxonomy is under review." in prompt
+    )
+    assert "bar" not in prompt
+
+
+def test_a_stated_bar_is_in_the_prompt_after_the_perspective():
+    barred = replace(
+        ADVOCATE, stated_bar="Oppose an is-a that isn't; a vague definition is a concern."
+    )
+    prompt = system_prompt(barred, "House")
+    perspective = prompt.index("Cares about class boundaries")
+    bar = prompt.index("Your bar for oppose and concern")
+    assert perspective < bar < prompt.index("A change proposal to the taxonomy")
+    assert "Oppose an is-a that isn't; a vague definition is a concern." in prompt
+    # Everything else is as it is with no bar
+    assert prompt.replace(
+        prompt[prompt.index("\n\nYour bar") : prompt.index("\n\nA change")], ""
+    ) == (system_prompt(ADVOCATE, "House"))
 
 
 def opinion(seq, stance="support", rationale="Reads well.", **extra):

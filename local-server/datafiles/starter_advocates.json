@@ -1,5 +1,5 @@
 {
-  "description": "Starter advocates the demo datasets seat on the panels of the taxonomies they load (see adapters/demo/canon_loader.py). Each is read by the advocate_review pipeline as: You are {name} ... You speak for {constituent}. Your perspective: {perspective}.",
+  "description": "Starter advocates the demo datasets seat on the panels of the taxonomies they load (see adapters/demo/canon_loader.py). Each is read by the advocate_review pipeline as: You are {name} ... You speak for {constituent}. Your perspective: {perspective}. An advocate may also have a stated_bar (when it opposes and when a doubt is only a concern), added to that briefing when set; none is set here, so bars are set from experience with real proposals rather than by hypothesis.",
   "advocates": [
     {
       "name": "Senior Ontologist",

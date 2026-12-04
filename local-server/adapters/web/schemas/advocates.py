@@ -23,6 +23,13 @@ class AdvocateCreateRequest(BaseModel):
         min_length=1,
         description="Markdown: what it cares about, what it would object to, how it weighs a change",
     )
+    stated_bar: Optional[str] = Field(
+        default=None,
+        description=(
+            "Markdown, in the advocate's own words: when it should oppose an operation and"
+            " when a doubt is only a concern. Absent or empty for no bar"
+        ),
+    )
     configuration_ref: Optional[str] = Field(
         default=None,
         description="The advocate_review configuration that runs it; the type's default when absent",
@@ -32,19 +39,26 @@ class AdvocateCreateRequest(BaseModel):
 class AdvocateUpdateRequest(BaseModel):
     """
     An edit to an advocate's persona: only the fields sent change. Sending
-    configuration_ref as null goes back to the type's default configuration.
+    configuration_ref as null goes back to the type's default configuration;
+    sending stated_bar as null or empty takes the advocate's bar away.
     A change bumps the version; an edit that changes nothing stores nothing.
     """
 
     name: Optional[str] = Field(default=None, min_length=1, max_length=255)
     constituent: Optional[str] = Field(default=None, min_length=1)
     perspective: Optional[str] = Field(default=None, min_length=1)
+    stated_bar: Optional[str] = None
     configuration_ref: Optional[str] = None
 
     @property
     def clears_configuration_ref(self) -> bool:
         """Whether configuration_ref was sent as null."""
         return "configuration_ref" in self.model_fields_set and self.configuration_ref is None
+
+    @property
+    def clears_stated_bar(self) -> bool:
+        """Whether stated_bar was sent as null."""
+        return "stated_bar" in self.model_fields_set and self.stated_bar is None
 
 
 class AdvocateResponse(BaseModel):
@@ -54,6 +68,9 @@ class AdvocateResponse(BaseModel):
     name: str
     constituent: str
     perspective: str
+    stated_bar: Optional[str] = Field(
+        default=None, description="When it opposes and when a doubt is a concern; null for no bar"
+    )
     configuration_ref: Optional[str] = None
     version: int = Field(..., description="1 when created, bumped by every edit to its persona")
     digest: str = Field(..., description="A digest of its persona; opinions record it")
@@ -69,6 +86,7 @@ class AdvocateResponse(BaseModel):
             name=advocate.name,
             constituent=advocate.constituent,
             perspective=advocate.perspective,
+            stated_bar=advocate.stated_bar,
             configuration_ref=advocate.configuration_ref,
             version=advocate.version,
             digest=advocate.digest,

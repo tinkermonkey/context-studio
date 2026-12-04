@@ -30,6 +30,7 @@ def _to_advocate(row: AdvocateRecord) -> Advocate:
         constituent=row.constituent,
         perspective=row.perspective,
         configuration_ref=row.configuration_ref,
+        stated_bar=row.stated_bar,
         version=row.version,
         retired_at=row.retired_at,
         created_at=row.created_at,
@@ -45,6 +46,7 @@ def _to_version(row: AdvocateVersionRecord) -> AdvocateVersion:
         constituent=row.constituent,
         perspective=row.perspective,
         configuration_ref=row.configuration_ref,
+        stated_bar=row.stated_bar,
         created_at=row.created_at,
     )
 
@@ -85,6 +87,7 @@ class SQLiteAdvocateRepository:
             row.constituent = advocate.constituent
             row.perspective = advocate.perspective
             row.configuration_ref = advocate.configuration_ref
+            row.stated_bar = advocate.stated_bar
             row.version = advocate.version
             row.retired_at = advocate.retired_at
             row.updated_at = advocate.updated_at
@@ -123,6 +126,7 @@ class SQLiteAdvocateRepository:
                     constituent=persona.constituent,
                     perspective=persona.perspective,
                     configuration_ref=persona.configuration_ref,
+                    stated_bar=persona.stated_bar,
                     created_at=persona.created_at,
                 )
             )

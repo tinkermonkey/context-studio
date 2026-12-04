@@ -99,6 +99,7 @@ class AdvocateService:
         constituent: str,
         perspective: str,
         configuration_ref: str | None = None,
+        stated_bar: str | None = None,
     ) -> Advocate:
         """
         Define an advocate, at version 1.
@@ -114,6 +115,7 @@ class AdvocateService:
                 constituent=constituent,
                 perspective=perspective,
                 configuration_ref=configuration_ref,
+                stated_bar=stated_bar,
             )
         )
         logger.info("Advocate %s created (%s)", advocate.id, advocate.name)
@@ -128,6 +130,8 @@ class AdvocateService:
         perspective: str | None = None,
         configuration_ref: str | None = None,
         clear_configuration_ref: bool = False,
+        stated_bar: str | None = None,
+        clear_stated_bar: bool = False,
     ) -> Advocate:
         """
         Edit an advocate's persona: a change bumps its version and digest, and
@@ -150,6 +154,8 @@ class AdvocateService:
             perspective=perspective,
             configuration_ref=configuration_ref,
             clear_configuration_ref=clear_configuration_ref,
+            stated_bar=stated_bar,
+            clear_stated_bar=clear_stated_bar,
         )
         if not changed:
             return advocate

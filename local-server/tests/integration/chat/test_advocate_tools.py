@@ -197,6 +197,14 @@ async def test_list_advocates_gives_every_advocate_in_service(world):
     assert "retired_at" in retired
 
 
+async def test_list_advocates_shows_a_stated_bar_only_when_set(world):
+    world.advocates.update(world.newcomer.id, stated_bar="Oppose an undefined term.")
+    payload, _ = await call(world, "list_advocates")
+    by_name = {a["name"]: a for a in payload["advocates"]}
+    assert by_name["Newcomer"]["stated_bar"] == "Oppose an undefined term."
+    assert "stated_bar" not in by_name["Senior Ontologist"]
+
+
 async def test_list_advocates_gives_a_taxonomys_panel(world):
     payload, _ = await call(world, "list_advocates", taxonomy_id=world.taxonomy.id)
     assert payload["taxonomy_id"] == world.taxonomy.id
