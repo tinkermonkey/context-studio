@@ -16,11 +16,11 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 229   |
-| Intra-Layer Relationships | 509   |
-| Inter-Layer Relationships | 560   |
-| Inbound Relationships     | 289   |
-| Outbound Relationships    | 271   |
+| Elements                  | 230   |
+| Intra-Layer Relationships | 511   |
+| Inter-Layer Relationships | 563   |
+| Inbound Relationships     | 290   |
+| Outbound Relationships    | 273   |
 
 **Cross-Layer References**:
 
@@ -238,15 +238,16 @@ Application components, services, and interactions.
 | `application.applicationservice.opinion-service`                            | `applicationservice`       | 0             |
 | `application.applicationservice.page-fetcher`                               | `applicationservice`       | 2             |
 | `application.applicationservice.pipeline-registry`                          | `applicationservice`       | 1             |
-| `application.applicationservice.pipeline-run-repository`                    | `applicationservice`       | 2             |
+| `application.applicationservice.pipeline-run-repository`                    | `applicationservice`       | 3             |
 | `application.applicationservice.pipeline-run-status-writer`                 | `applicationservice`       | 14            |
 | `application.applicationservice.pipeline-run-submitter`                     | `applicationservice`       | 2             |
 | `application.applicationservice.pipeline-selection-service`                 | `applicationservice`       | 25            |
 | `application.applicationservice.proposal-apply-rules`                       | `applicationservice`       | 3             |
 | `application.applicationservice.proposal-comparison-service`                | `applicationservice`       | 2             |
-| `application.applicationservice.proposal-service`                           | `applicationservice`       | 46            |
+| `application.applicationservice.proposal-service`                           | `applicationservice`       | 47            |
 | `application.applicationservice.reference-source`                           | `applicationservice`       | 6             |
 | `application.applicationservice.revert-service`                             | `applicationservice`       | 6             |
+| `application.applicationservice.review-value-service`                       | `applicationservice`       | 2             |
 | `application.applicationservice.schema-vector-index`                        | `applicationservice`       | 6             |
 | `application.applicationservice.semantic-query-engine`                      | `applicationservice`       | 2             |
 | `application.applicationservice.source-extraction-service`                  | `applicationservice`       | 14            |
@@ -405,6 +406,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice`              | `api.operation.get-reference-status`                                                  | `application.applicationservice.extraction-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-relationship`                                                      | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-relationship-sources`                                              | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`              | `api.operation.get-review-value`                                                      | `application.applicationservice.review-value-service`                                        | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-run-change-events`                                                 | `application.applicationservice.import-run-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-schema-extraction-candidates`                                      | `application.applicationservice.pipeline-selection-service`                                  | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.get-schema-grounding-candidates`                                       | `application.applicationservice.pipeline-selection-service`                                  | `application` | `references` | many-to-many | medium   |
@@ -753,6 +755,8 @@ flowchart TB
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.revert-service`                                       | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.revert-service`                                       | `motivation.requirement.every-applied-proposal-is-revertible`                                | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.revert-service`                                       | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`                          | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.realizes.business.businessservice`     | `application.applicationservice.review-value-service`                                 | `business.businessservice.pipeline-benchmarking-service`                                     | `business`    | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`              | `application.applicationservice.review-value-service`                                 | `product.feature.review-value`                                                               | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`     | `application.applicationservice.source-extraction-service`                            | `business.businessservice.source-extraction-service`                                         | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.source-extraction-service`                            | `product.feature.extraction-pre-review`                                                      | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability`   | `application.applicationservice.source-extraction-service`                            | `product.softwarecapability.source-extraction`                                               | `product`     | `realizes`   | many-to-many | medium   |
@@ -5742,6 +5746,7 @@ Hexagonal port: persists and retrieves pipeline run entities.
 | inter-layer | `product.softwarecapability.pipeline-configuration-and-selection` | `realizes`   | outbound  |
 | intra-layer | `application.applicationcomponent.sqlite-pipeline-repository`     | `realizes`   | inbound   |
 | intra-layer | `application.applicationservice.claim-triage-categories`          | `depends-on` | inbound   |
+| intra-layer | `application.applicationservice.review-value-service`             | `depends-on` | inbound   |
 
 ### PipelineRunStatusWriter {#pipelinerunstatuswriter}
 
@@ -6020,6 +6025,7 @@ Change proposals: create, decide, apply, reject (always with a reason code), reo
 | intra-layer | `application.applicationprocess.claim-triage-pipeline`                                    | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.notes-to-claims-pipeline`                                 | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.schema-relationship-reflection-pipeline`                  | `serves`     | outbound  |
+| intra-layer | `application.applicationservice.review-value-service`                                     | `depends-on` | inbound   |
 
 ### ReferenceSource {#referencesource}
 
@@ -6080,6 +6086,30 @@ Reverts everything a run or proposal applied, from its change events (a rename g
 | intra-layer | `application.applicationservice.ontology-repository`                | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.schema-vector-index`                | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.transaction-scope`                  | `depends-on` | outbound  |
+
+### Review Value Service {#review-value-service}
+
+**ID**: `application.applicationservice.review-value-service`
+
+**Type**: `applicationservice`
+
+Aggregates people's decisions on individual extraction proposals by origin (implementation, configuration, version, model): reviews, kept, class changed, rejected, added, review time per kept element, run cost per document, rejection reasons. Totals only.
+
+#### Attributes
+
+| Name        | Value       |
+| ----------- | ----------- |
+| serviceType | synchronous |
+
+#### Relationships
+
+| Type        | Related Element                                          | Predicate    | Direction |
+| ----------- | -------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `api.operation.get-review-value`                         | `references` | inbound   |
+| inter-layer | `business.businessservice.pipeline-benchmarking-service` | `realizes`   | outbound  |
+| inter-layer | `product.feature.review-value`                           | `realizes`   | outbound  |
+| intra-layer | `application.applicationservice.pipeline-run-repository` | `depends-on` | outbound  |
+| intra-layer | `application.applicationservice.proposal-service`        | `depends-on` | outbound  |
 
 ### SchemaVectorIndex {#schemavectorindex}
 
@@ -6460,4 +6490,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-04T19:40:15.015Z | Model Version: 0.1.0
+Generated: 2026-12-04T22:03:05.787Z | Model Version: 0.1.0

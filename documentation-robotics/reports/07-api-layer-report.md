@@ -16,11 +16,11 @@ REST APIs, operations, endpoints, and API integrations.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 517   |
-| Intra-Layer Relationships | 387   |
-| Inter-Layer Relationships | 654   |
-| Inbound Relationships     | 245   |
-| Outbound Relationships    | 409   |
+| Elements                  | 520   |
+| Intra-Layer Relationships | 389   |
+| Inter-Layer Relationships | 657   |
+| Inbound Relationships     | 246   |
+| Outbound Relationships    | 411   |
 
 **Cross-Layer References**:
 
@@ -141,6 +141,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.get-reference-status`                           | `operation`       | 1             |
 | `api.operation.get-relationship`                               | `operation`       | 1             |
 | `api.operation.get-relationship-sources`                       | `operation`       | 1             |
+| `api.operation.get-review-value`                               | `operation`       | 1             |
 | `api.operation.get-run-change-events`                          | `operation`       | 1             |
 | `api.operation.get-schema-extraction-candidates`               | `operation`       | 1             |
 | `api.operation.get-schema-grounding-candidates`                | `operation`       | 1             |
@@ -358,6 +359,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.response.resume-batch-response`                           | `response`        | 1             |
 | `api.response.revert-preview-response`                         | `response`        | 1             |
 | `api.response.revert-run-response`                             | `response`        | 1             |
+| `api.response.review-value-response`                           | `response`        | 1             |
 | `api.response.scheme-counts-response`                          | `response`        | 1             |
 | `api.response.service-metrics-response`                        | `response`        | 1             |
 | `api.response.source-extract-response`                         | `response`        | 1             |
@@ -467,6 +469,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.responses.get-reference-status-responses`                 | `responses`       | 2             |
 | `api.responses.get-relationship-responses`                     | `responses`       | 2             |
 | `api.responses.get-relationship-sources-responses`             | `responses`       | 2             |
+| `api.responses.get-review-value-responses`                     | `responses`       | 2             |
 | `api.responses.get-run-change-events-responses`                | `responses`       | 2             |
 | `api.responses.get-schema-extraction-candidates-responses`     | `responses`       | 2             |
 | `api.responses.get-schema-grounding-candidates-responses`      | `responses`       | 2             |
@@ -804,6 +807,8 @@ flowchart TB
 | `api.operation.references.application.applicationservice` | `api.operation.get-relationship`                                                     | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-relationship-sources`                                             | `product.feature.source-citations-on-entity-pages`                                      | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-relationship-sources`                                             | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.get-review-value`                                                     | `product.feature.review-value`                                                          | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.references.application.applicationservice` | `api.operation.get-review-value`                                                     | `application.applicationservice.review-value-service`                                   | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-run-change-events`                                                | `product.feature.owl-skos-and-graph-ml-import-and-export`                               | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-run-change-events`                                                | `application.applicationservice.import-run-service`                                     | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-schema-extraction-candidates`                                     | `product.feature.runs-page`                                                             | `product`     | `exposes`    | many-to-many | medium   |
@@ -1194,6 +1199,7 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-revert-change-proposal`                                           | `api.response.change-proposal-revert-response`                                          | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-revert-preview`                                                   | `api.response.revert-preview-response`                                                  | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-revert-run`                                                       | `api.response.revert-run-response`                                                      | `api`         | `maps-to`    | many-to-many | medium   |
+| `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-review-value`                                                     | `api.response.review-value-response`                                                    | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-run-grounding-workflow`                                           | `api.response.workflow-run-response`                                                    | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.requestbody`                   | `ux.dataconfig.use-run-pipeline`                                                     | `api.requestbody.pipeline-run-request`                                                  | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-run-pipeline`                                                     | `api.response.pipeline-run-response`                                                    | `api`         | `maps-to`    | many-to-many | medium   |
@@ -4061,6 +4067,32 @@ The source passages a relationship was extracted from (its provenance).
 | inter-layer | `product.feature.source-citations-on-entity-pages` | `exposes`    | outbound  |
 | inter-layer | `application.applicationservice.ontology-service`  | `references` | outbound  |
 | intra-layer | `api.responses.get-relationship-sources-responses` | `composes`   | outbound  |
+
+### Get Review Value {#get-review-value}
+
+**ID**: `api.operation.get-review-value`
+
+**Type**: `operation`
+
+The review value of each extraction pipeline and version, over the last N days or all time.
+
+#### Attributes
+
+| Name        | Value                                 |
+| ----------- | ------------------------------------- |
+| http_method | GET                                   |
+| http_path   | /api/review-value                     |
+| operationId | get_review_value_api_review_value_get |
+| summary     | Get Review Value                      |
+| tags        | proposals                             |
+
+#### Relationships
+
+| Type        | Related Element                                       | Predicate    | Direction |
+| ----------- | ----------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.review-value`                        | `exposes`    | outbound  |
+| inter-layer | `application.applicationservice.review-value-service` | `references` | outbound  |
+| intra-layer | `api.responses.get-review-value-responses`            | `composes`   | outbound  |
 
 ### Get Run Change Events {#get-run-change-events}
 
@@ -8820,6 +8852,27 @@ Fields an in-place revert would overwrite: entity id, kind and label, field, app
 | inter-layer | `ux.dataconfig.use-revert-run`                | `maps-to`  | inbound   |
 | intra-layer | `api.responses.revert-pipeline-run-responses` | `composes` | inbound   |
 
+### ReviewValueResponse {#reviewvalueresponse}
+
+**ID**: `api.response.review-value-response`
+
+**Type**: `response`
+
+Totals over every reviewed extraction, a row per pipeline origin, and the rejection reasons with counts.
+
+#### Attributes
+
+| Name        | Value                                                                                                    |
+| ----------- | -------------------------------------------------------------------------------------------------------- |
+| description | Totals over every reviewed extraction, a row per pipeline origin, and the rejection reasons with counts. |
+
+#### Relationships
+
+| Type        | Related Element                            | Predicate  | Direction |
+| ----------- | ------------------------------------------ | ---------- | --------- |
+| inter-layer | `ux.dataconfig.use-review-value`           | `maps-to`  | inbound   |
+| intra-layer | `api.responses.get-review-value-responses` | `composes` | inbound   |
+
 ### SchemeCountsResponse {#schemecountsresponse}
 
 **ID**: `api.response.scheme-counts-response`
@@ -10478,6 +10531,19 @@ Responses map of the get-relationship operation.
 | intra-layer | `api.operation.get-relationship-sources` | `composes` | inbound   |
 | intra-layer | `api.response.entity-source-response`    | `composes` | outbound  |
 
+### get-review-value-responses {#get-review-value-responses}
+
+**ID**: `api.responses.get-review-value-responses`
+
+**Type**: `responses`
+
+#### Relationships
+
+| Type        | Related Element                      | Predicate  | Direction |
+| ----------- | ------------------------------------ | ---------- | --------- |
+| intra-layer | `api.operation.get-review-value`     | `composes` | inbound   |
+| intra-layer | `api.response.review-value-response` | `composes` | outbound  |
+
 ### get-run-change-events-responses {#get-run-change-events-responses}
 
 **ID**: `api.responses.get-run-change-events-responses`
@@ -11638,4 +11704,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-04T20:45:19.619Z | Model Version: 0.1.0
+Generated: 2026-12-04T22:03:05.787Z | Model Version: 0.1.0
