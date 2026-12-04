@@ -208,6 +208,7 @@ class AnthropicProvider:
                     duration_ms=duration_ms,
                     finish_reason=response.stop_reason or "unknown",
                     model=model,
+                    tokens_cached=cache_read,
                 )
             except Exception as e:
                 span.set_status(Status(StatusCode.ERROR))

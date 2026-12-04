@@ -247,6 +247,14 @@ class PipelineConfigurationUpdateRequest(BaseModel):
     enabled: bool = Field(..., description="Whether this configuration is active")
 
 
+class ModelPriceView(BaseModel):
+    """What a configuration's model costs, in USD per million tokens."""
+
+    input: float = Field(..., description="Input tokens read at full price")
+    cache_read: float = Field(..., description="Input tokens read from the prompt cache")
+    output: float = Field(..., description="Output tokens")
+
+
 class PipelineConfigurationResponse(BaseModel):
     """Rich response for a pipeline configuration (user-created or system-defined)."""
 
@@ -260,6 +268,13 @@ class PipelineConfigurationResponse(BaseModel):
     description: Optional[str] = Field(default=None, description="Optional description")
     provider: Optional[str] = Field(default=None, description="LLM provider")
     model: Optional[str] = Field(default=None, description="Model identifier")
+    price: Optional[ModelPriceView] = Field(
+        default=None,
+        description=(
+            "What the configuration's model costs per million tokens; null when the model"
+            " has no listed price, and what its runs cost is then not known"
+        ),
+    )
     stage_prompts: Optional[list[StagePromptView]] = Field(
         default=None,
         description="The prompts sent at each LLM stage; null when the implementation has none",

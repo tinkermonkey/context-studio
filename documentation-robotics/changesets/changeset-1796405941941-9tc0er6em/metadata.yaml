@@ -1,0 +1,20 @@
+id: changeset-1796405941941-9tc0er6em
+name: run-cost-and-progress
+description: |-
+  Extraction runs record what their model calls cost, configurations carry a price so the Extract page can estimate one, schema runs report progress through every stage, and the source-run lookup is indexed (#1573).
+
+  **In scope:** `data-model.objectschema.pipeline-run-entity` (run `llm_metadata` split into input, cache and output tokens with `cost_usd`), a new `ModelPrice` schema and the `price` on the configuration response, `data-store.collection.pipeline-runs` (expression index on `input_summary.source_id`), `ux.view.extract-source-view` (price estimate, schema stage progress).
+
+  **Done when:** a finished or failed individual or schema run lists its token split and cost, the Extract page shows a cost for priced configurations, schema runs name the stage they are in, and `list_source_runs` uses the index.
+created: 2026-12-04T17:39:02.031Z
+modified: 2026-12-04T17:39:20.071Z
+status: staged
+baseSnapshot: v2:sha256:a909fea6bc87da34b8cc657341e8d60eeeb1adb1e724839f7e9334dfd598c64b
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 9
+  modifications: 2
+  deletions: 0
+lastSequence: 10

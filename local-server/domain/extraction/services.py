@@ -699,7 +699,7 @@ class ExtractionService:
             warnings=warnings,
             metadata={
                 "model": model,
-                "tokens_used": tokens_used,
+                **spent.usage(),
                 "duration_ms": duration_ms,
             },
             failure_reason=failure_reason,
@@ -1004,7 +1004,7 @@ class ExtractionService:
             warnings=warnings,
             metadata={
                 "model": model,
-                "tokens_used": spent.total,
+                **spent.usage(),
                 "duration_ms": int((time.time() - started) * 1000),
             },
             **failed,

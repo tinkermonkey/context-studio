@@ -50,6 +50,8 @@ class LLMResponse:
         duration_ms: Time spent processing the request in milliseconds
         finish_reason: Reason the model stopped (e.g., 'stop', 'length')
         model: Name of the model that generated the response
+        tokens_cached: How many of tokens_in the provider read from its prompt
+            cache (0 for a provider that reports none)
     """
 
     content: str
@@ -58,6 +60,7 @@ class LLMResponse:
     duration_ms: float
     finish_reason: str
     model: str
+    tokens_cached: int = 0
 
 
 class LLMProvider(Protocol):

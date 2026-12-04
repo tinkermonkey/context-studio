@@ -291,13 +291,13 @@ describe("ExtractSourcePage — configure", () => {
         createConfiguration({
           implementation_id: "find_then_type",
           is_default: true,
-          parameters: { price_per_mtok_in: 3, price_per_mtok_out: 15 } as never,
+          price: { input: 3, cache_read: 0.3, output: 15 },
         }),
       ],
       // The schema run is priced by its own configuration; this one has no price.
       schemaConfigs: [
         schemaAltConfig,
-        { ...schemaConfig, parameters: { price_per_mtok_in: 3, price_per_mtok_out: 15 } as never },
+        { ...schemaConfig, price: { input: 3, cache_read: 0.3, output: 15 } },
       ],
     });
     const user = userEvent.setup();

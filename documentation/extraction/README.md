@@ -151,7 +151,7 @@ Stop doing: drawing conclusions from single recordings or differences under the 
 Found in [Gate D](experiments/2026-11-21-gate-d-real-documents.md) (2026-11-21):
 
 - **A PDF with no detected headings defeats the boilerplate skip.** The refrigerator manual came in with none, so its French and Spanish copies and its warranty would have been extracted; a page range chosen by hand worked around it. A run now warns when a long source (20,000 characters or more) has fewer than 3 detected headings: the warning is in the run's `warnings` (schema extraction: `text_ingestion` parse warnings) and in the log (#1680). The skip itself still can't see those sections; detecting the language of a page or paragraph block is #1791.
-- **A run doesn't record its cost.** It keeps one total token count with no split into input, cache and output, so spend can only be bounded. This is the run-cost item of #1573.
+- **Run cost.** A run's `llm_metadata` records the tokens of every model call split into input, cache reads and output (`tokens_in`, `tokens_cached`, `tokens_out`, with `tokens_used` their sum) and `cost_usd` when the model has a price (`domain/pipelines/pricing.py`; configurations list that price, which the Extract page's estimate uses). Tokens written to the prompt cache count as input, so a run that writes the cache is priced a little under its bill. Runs recorded before #1573 have no split.
 
 ## Where things live
 

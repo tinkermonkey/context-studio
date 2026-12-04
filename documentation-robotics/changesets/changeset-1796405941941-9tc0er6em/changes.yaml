@@ -1,0 +1,202 @@
+- type: add
+  elementId: data-model.objectschema.model-price
+  layerName: data-model
+  after:
+    id: 702ce10e-5b12-4071-a9ac-b10c9db4581f
+    path: data-model.objectschema.model-price
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Model Price
+    description: "Domain value: USD per million tokens for a model's input, cache reads and output; looked up by model id, so a configuration is priced by its model."
+    attributes:
+      type: object
+    metadata:
+      created_at: 2026-12-04T17:39:11.648Z
+      updated_at: 2026-12-04T17:39:11.648Z
+      version: 1
+  timestamp: 2026-12-04T17:39:11.993Z
+  sequenceNumber: 0
+- type: add
+  elementId: product.feature.run-cost-and-stage-progress
+  layerName: product
+  after:
+    id: 944b9aba-b045-4ae1-8909-16f1a8dc274c
+    path: product.feature.run-cost-and-stage-progress
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Run Cost and Stage Progress
+    description: A run records its token split and cost; configurations of priced models show a price so the Extract page estimates one; schema runs report every stage.
+    attributes:
+      priority: medium
+      status: delivered
+    metadata:
+      created_at: 2026-12-04T17:39:11.651Z
+      updated_at: 2026-12-04T17:39:11.651Z
+      version: 1
+  timestamp: 2026-12-04T17:39:11.993Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: data-model.objectschema.pipeline-configuration-entity::references::data-model.objectschema.model-price
+  layerName: data-model
+  after:
+    source: data-model.objectschema.pipeline-configuration-entity
+    target: data-model.objectschema.model-price
+    predicate: references
+    layer: data-model
+    category: structural
+  timestamp: 2026-12-04T17:39:11.993Z
+  sequenceNumber: 2
+- type: update
+  elementId: data-model.objectschema.pipeline-run-entity
+  layerName: data-model
+  before:
+    id: a74c439a-5fae-4b41-b7c7-94d27a6e2edb
+    path: data-model.objectschema.pipeline-run-entity
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Pipeline Run Entity
+    description: "Domain entity: one run of a pipeline (type, implementation, configuration version, status, stage progress), specialized per pipeline type."
+    attributes: &a1
+      type: object
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/entities.py
+          symbol: PipelineRun
+    metadata: &a3
+      created_at: 2026-11-19T14:54:15.821Z
+      updated_at: 2026-11-19T14:54:15.821Z
+      version: 1
+  after:
+    id: a74c439a-5fae-4b41-b7c7-94d27a6e2edb
+    path: data-model.objectschema.pipeline-run-entity
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Pipeline Run Entity
+    description: "Domain entity: one run of a pipeline (type, implementation, configuration version, status, stage progress, and in llm_metadata what its model calls cost: tokens split into input, cache and output, and cost_usd when the model has a price), specialized per pipeline type."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-04T17:39:14.750Z
+  sequenceNumber: 3
+- type: update
+  elementId: data-store.collection.pipeline-runs
+  layerName: data-store
+  before:
+    id: bce61e9e-bbd5-4899-a9b4-21aae4887c70
+    path: data-store.collection.pipeline-runs
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: pipeline_runs
+    description: "Pipeline runs (a batch_runs subtype): type, implementation, configuration version, input, candidates and LLM metadata; specialized by one table per pipeline type."
+    attributes: &a4
+      collectionType: TABLE
+    source_reference: &a5
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: PipelineRun
+    metadata: &a6
+      created_at: 2026-11-19T14:55:18.999Z
+      updated_at: 2026-11-19T14:55:18.999Z
+      version: 1
+  after:
+    id: bce61e9e-bbd5-4899-a9b4-21aae4887c70
+    path: data-store.collection.pipeline-runs
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: pipeline_runs
+    description: "Pipeline runs (a batch_runs subtype): type, implementation, configuration version, input, candidates and LLM metadata (token split and cost); an expression index on input_summary.source_id finds a source's runs; specialized by one table per pipeline type."
+    attributes: *a4
+    source_reference: *a5
+    metadata: *a6
+  timestamp: 2026-12-04T17:39:15.843Z
+  sequenceNumber: 4
+- type: add
+  elementId: api.response.model-price-view
+  layerName: api
+  after:
+    id: 586574cc-4618-4b7f-bd3b-2ce4bb4fc6e9
+    path: api.response.model-price-view
+    spec_node_id: api.response
+    type: response
+    layer_id: api
+    name: ModelPriceView
+    description: The price a configuration's model has, per million tokens, shown on a pipeline configuration.
+    attributes:
+      description: "USD per million tokens: input, cache_read and output."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/schemas/pipelines.py
+          symbol: ModelPriceView
+    metadata:
+      created_at: 2026-12-04T17:39:20.020Z
+      updated_at: 2026-12-04T17:39:20.020Z
+      version: 1
+  timestamp: 2026-12-04T17:39:20.026Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: data-model.objectschema.model-price::maps-to::api.response.model-price-view
+  layerName: data-model
+  after:
+    source: data-model.objectschema.model-price
+    target: api.response.model-price-view
+    predicate: maps-to
+    layer: data-model
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-04T17:39:20.026Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: product.feature.run-cost-and-stage-progress::realizes::product.softwarecapability.pipeline-configuration-and-selection
+  layerName: product
+  after:
+    source: product.feature.run-cost-and-stage-progress
+    target: product.softwarecapability.pipeline-configuration-and-selection
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-04T17:39:20.026Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: product.feature.run-cost-and-stage-progress::serves::product.persona.ontology-curator
+  layerName: product
+  after:
+    source: product.feature.run-cost-and-stage-progress
+    target: product.persona.ontology-curator
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-04T17:39:20.026Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: ux.view.extract-source-view::realizes::product.feature.run-cost-and-stage-progress
+  layerName: ux
+  after:
+    source: ux.view.extract-source-view
+    target: product.feature.run-cost-and-stage-progress
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-04T17:39:20.026Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: api.operation.list-pipeline-configurations::exposes::product.feature.run-cost-and-stage-progress
+  layerName: api
+  after:
+    source: api.operation.list-pipeline-configurations
+    target: product.feature.run-cost-and-stage-progress
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-04T17:39:20.026Z
+  sequenceNumber: 10
