@@ -322,6 +322,8 @@ def test_two_new_classes_distinguish_each_other_in_one_proposal(world):
     proposals, repo = world["proposals"], world["repo"]
     proposal = _siblings(world)
     assert proposal.operations[2].target_id == "$document"
+    # Its base is read when it applies, so the review never flags it stale
+    assert proposals.stale_operation_ids(proposal) == set()
     assert proposal.operations[2].scope is ChangeScope.EDITORIAL  # as on an existing class
 
     applied = proposals.apply(proposal.id, [o.id for o in proposal.operations])
@@ -344,7 +346,11 @@ def test_two_new_classes_distinguish_each_other_in_one_proposal(world):
 def test_an_update_of_a_new_class_waits_for_its_create(world):
     proposal = _siblings(world)
 
-    result = world["proposals"].apply(proposal.id, [proposal.operations[2].id])
+    proposals = world["proposals"]
+    created = proposals.apply(proposal.id, [proposal.operations[0].id])
+    assert proposals.stale_operation_ids(created) == set()
+
+    result = proposals.apply(proposal.id, [proposal.operations[2].id])
 
     assert result.operations[2].status is OperationStatus.FAILED
     assert result.operations[2].reason.startswith("unresolved_ref")

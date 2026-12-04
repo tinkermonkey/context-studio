@@ -4042,10 +4042,15 @@ class ProposalService:
         if current is None:
             raise _ApplyFailed(TARGET_MISSING, f"{operation.kind.value} {target_id}")
         snapshot = entity_snapshot(current)
+        proposed_base = operation.base
         operation.base = {name: snapshot.get(name) for name in operation.fields}
-        return self._dispatch(
-            replace(operation, target_id=target_id), fields, proposal, operation.op
-        )
+        try:
+            return self._dispatch(
+                replace(operation, target_id=target_id), fields, proposal, operation.op
+            )
+        except Exception:
+            operation.base = proposed_base  # a failed apply leaves it as proposed
+            raise
 
     def _resolved(self, value: Any, refs: dict[str, ProposedOperation]) -> Any:
         """Replace "$ref" values with the id of the entity that create made."""
@@ -5301,11 +5306,12 @@ class ProposalService:
         """
         Ids of the pending or failed operations that applying now would fail as
         stale: the target is gone, or a field it touches changed since proposed.
-        Creates are never stale.
+        Creates are never stale, nor is an update of a class the proposal creates
+        (its base is read when it applies; #1983).
         """
         stale: set[str] = set()
         for operation in proposal.pending:
-            if operation.op is OperationType.CREATE:
+            if operation.op is OperationType.CREATE or _is_ref(operation.target_id):
                 continue
             try:
                 self._check_fresh(operation, forced=False)
