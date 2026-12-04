@@ -388,7 +388,7 @@ def test_reverting_an_attachment_delete_after_attaching_again_is_refused(world):
     deleting = world.propose(OperationDraft(1, T.DELETE, K.LITMUS_ATTACHMENT, risk.id))
     world.apply_all(deleting)
     world.apply_all(world.propose(world.attachment_draft(1, world.risk.id, test=test.id)))
-    with pytest.raises(RevertRefusedError, match="again"):
+    with pytest.raises(RevertRefusedError, match="taken by"):
         world.service.revert(deleting.id)
 
 

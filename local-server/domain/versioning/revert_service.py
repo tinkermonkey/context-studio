@@ -564,14 +564,12 @@ class RevertService:
         problems = []
         for event in pending:  # the order the inverses run
             entity_type = self._normalize_entity_type(event.entity_type)
-            if entity_type in ("litmus_test", "litmus_attachment"):
-                problem = self._litmus_slot_problem(event, entity_type)
-                if problem:
-                    problems.append(problem)
-                continue
             if entity_type in _OWN_NAMESPACE_TYPES:
                 # Their identifiers are unique within their owner, not in the
                 # ontology's namespace: a mapping "c4" may sit beside a taxonomy "c4".
+                problem = self._owned_slot_problem(event, entity_type)
+                if problem:
+                    problems.append(problem)
                 continue
             if entity_type in ("attribute_definition", "predicate"):
                 # Unique within their owner or catalog, not the ontology's namespace
@@ -602,61 +600,72 @@ class RevertService:
             identifier_of[event.entity_id] = identifier
         return problems
 
-    def _litmus_slot_problem(self, event: Any, entity_type: str) -> str | None:
+    def _owned_slot_problem(self, event: Any, entity_type: str) -> str | None:
         """
-        A litmus test's identifier, given back by reverting its rename or
-        restoring it after its delete, must be free among its taxonomy's tests;
-        a restored attachment's entity must not carry the test again (as they
-        stand: another change the same revert undoes isn't followed).
+        What another context owns is unique within its owner: a mapping's
+        identifier in its source taxonomy, a rule's in its mapping, a litmus
+        test's in its taxonomy, and a test sits on an entity once. Restoring
+        one after its delete, or giving back the key a change took from it,
+        must find that key free (as things stand: another change the same
+        revert undoes isn't followed).
         """
-        repo = self._litmus_repo
-        if repo is None:
+        slot = self._unique_slots().get(entity_type)
+        if slot is None:
             return None
+        keys, siblings = slot
         if event.operation == ChangeOperation.DELETE:
             scope = self._deleted_state(event)
-        elif event.operation == ChangeOperation.UPDATE and entity_type == "litmus_test":
-            current = repo.get_test(event.entity_id)
+        elif event.operation == ChangeOperation.UPDATE and set(keys) & set(
+            event.previous_state or {}
+        ):
+            current = self._store(entity_type).get(event.entity_id)
             scope = {
                 **(entity_snapshot(current) if current is not None else {}),
                 **(event.previous_state or {}),
             }
         else:
             return None
-        if entity_type == "litmus_test":
-            identifier, taxonomy_id = scope.get("identifier"), scope.get("taxonomy_id")
-            if not identifier or not taxonomy_id:
-                return None
-            held_by = next(
-                (
-                    t.id
-                    for t in repo.list_tests(taxonomy_id=taxonomy_id)
-                    if t.identifier == identifier and t.id != event.entity_id
-                ),
-                None,
-            )
-            if held_by is None:
-                return None
-            return (
-                f"{event.entity_id}: litmus test identifier '{identifier}' is held by"
-                f" {held_by} when the revert would give it back"
-            )
-        test_id, entity_id = scope.get("test_id"), scope.get("entity_id")
-        if not test_id or not entity_id:
+        owner, value = (scope.get(key) for key in keys)
+        if not owner or not value:
             return None
-        again = next(
+        held_by = next(
             (
-                a.id
-                for a in repo.list_attachments(test_id)
-                if a.entity_id == entity_id and a.id != event.entity_id
+                e.id
+                for e in siblings(owner)
+                if getattr(e, keys[1]) == value and e.id != event.entity_id
             ),
             None,
         )
-        if again is None:
+        if held_by is None:
             return None
         return (
-            f"{event.entity_id}: litmus test {test_id} sits on {entity_id} again"
-            f" ({again}) when the revert would restore this attachment"
+            f"{event.entity_id}: {entity_type.replace('_', ' ')} {keys[1]} '{value}' in"
+            f" {owner} is taken by {held_by} when the revert would give it back"
         )
+
+    def _unique_slots(
+        self,
+    ) -> dict[str, tuple[tuple[str, str], Callable[[str], list[Any]]]]:
+        """Per entity type another context owns: its (owner, unique) fields and its siblings."""
+        slots: dict[str, tuple[tuple[str, str], Callable[[str], list[Any]]]] = {}
+        mappings, litmus = self._mapping_repo, self._litmus_repo
+        if mappings is not None:
+            slots["mapping"] = (
+                ("source_taxonomy_id", "identifier"),
+                lambda taxonomy_id: [
+                    m
+                    for m in mappings.list_mappings(taxonomy_id)
+                    if m.source_taxonomy_id == taxonomy_id
+                ],
+            )
+            slots["mapping_rule"] = (("mapping_id", "identifier"), mappings.list_rules)
+        if litmus is not None:
+            slots["litmus_test"] = (
+                ("taxonomy_id", "identifier"),
+                lambda taxonomy_id: list(litmus.list_tests(taxonomy_id=taxonomy_id)),
+            )
+            slots["litmus_attachment"] = (("test_id", "entity_id"), litmus.list_attachments)
+        return slots
 
     def _scoped_identifier_problem(self, event: Any, entity_type: str) -> str | None:
         """
