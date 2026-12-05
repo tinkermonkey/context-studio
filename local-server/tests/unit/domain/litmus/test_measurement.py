@@ -8,8 +8,8 @@ import pytest
 from domain.decision.exceptions import DecisionModelUnavailableError, UnknownDecisionModelError
 from domain.litmus.events import LitmusEntityUpdated
 from domain.litmus.exceptions import InvalidLitmusError, LitmusNotFoundError
-from domain.litmus.measurement import KeepRule, LitmusMeasurement
-from domain.litmus.value_objects import LitmusState
+from domain.litmus.measurement import LitmusMeasurement
+from domain.litmus.value_objects import KeepRule, LitmusState
 from tests.fakes.fake_decision_model import FakeDecisionModel, FakeDecisionModels
 from tests.unit.domain.litmus.test_service import World
 
@@ -236,3 +236,49 @@ async def test_a_failing_model_fails_the_whole_measurement_and_records_nothing()
     assert stored.measured_agreement is None
     assert stored.state is LitmusState.DRAFT
     assert not world.events.get_events()
+
+
+# ------------------------------------------- changes while it is measured
+
+
+class _ChangesTheTestWhileAnswering(FakeDecisionModel):
+    """A model whose first answer comes after `change` has run on the test."""
+
+    def __init__(self, change, **kwargs):
+        super().__init__("clef", **kwargs)
+        self._change = change
+
+    async def decide_async(self, state, questions):
+        if self._change:
+            change, self._change = self._change, None
+            change()
+        return await super().decide_async(state, questions)
+
+
+async def test_a_test_retired_while_it_is_measured_stays_retired():
+    world = World()
+    test = _with_examples(world, [True] * 10)
+    model = _ChangesTheTestWhileAnswering(
+        lambda: world.litmus.update_test(test.id, state="retired"), p_yes={"litmus": 0.9}
+    )
+
+    measured = await _measurement(world, model).measure(test.id)
+
+    assert measured.test.state is LitmusState.RETIRED
+    assert world.litmus.get_test(test.id).state is LitmusState.RETIRED
+
+
+async def test_a_question_changed_while_it_is_measured_records_nothing():
+    world = World()
+    test = _with_examples(world, [True] * 10)
+    model = _ChangesTheTestWhileAnswering(
+        lambda: world.litmus.update_test(test.id, question="Is it something else?"),
+        p_yes={"litmus": 0.9},
+    )
+
+    with pytest.raises(InvalidLitmusError, match="question changed"):
+        await _measurement(world, model).measure(test.id)
+
+    stored = world.litmus.get_test(test.id)
+    assert stored.measured_agreement is None
+    assert stored.state is LitmusState.DRAFT

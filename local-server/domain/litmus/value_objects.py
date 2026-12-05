@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from enum import Enum
 
 
@@ -44,3 +45,22 @@ class ExampleOrigin(str, Enum):
     REVIEWER = "reviewer"
     # Drafted (by an LLM or a person) and not yet checked against gold
     DRAFT = "draft"
+
+
+@dataclass(frozen=True)
+class KeepRule:
+    """
+    When a measured test is kept: agreement of at least min_agreement on at
+    least min_examples examples (from config.json's litmus section).
+    """
+
+    min_agreement: float = 0.85
+    min_examples: int = 10
+
+    def state_for(self, agreement: float, examples: int, current: LitmusState) -> LitmusState:
+        """The state a test measured at `agreement` on `examples` examples takes."""
+        if current is LitmusState.RETIRED:
+            return LitmusState.RETIRED
+        if examples >= self.min_examples and agreement >= self.min_agreement:
+            return LitmusState.KEPT
+        return LitmusState.DRAFT

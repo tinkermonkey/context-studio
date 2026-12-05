@@ -170,7 +170,8 @@ from domain.interchange.bundle import BundleExporter
 from domain.interchange.mapping_export import MappingBundleExporter
 from domain.interchange.services import ImportRunService
 from domain.decision.ports import DecisionModels
-from domain.litmus.measurement import KeepRule, LitmusMeasurement
+from domain.litmus.measurement import LitmusMeasurement
+from domain.litmus.value_objects import KeepRule
 from domain.litmus.services import LitmusService
 from domain.mapping.services import MappingService
 from domain.ontology.events import (

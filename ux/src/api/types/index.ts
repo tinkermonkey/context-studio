@@ -20828,7 +20828,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description The test has no examples, or no decision model has that name */
+      /** @description The test has no examples, no decision model has that name, or its question changed while it was being measured */
       422: {
         headers: {
           [name: string]: unknown;

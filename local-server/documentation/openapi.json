@@ -10864,7 +10864,7 @@
             "description": "No litmus test with this id"
           },
           "422": {
-            "description": "The test has no examples, or no decision model has that name"
+            "description": "The test has no examples, no decision model has that name, or its question changed while it was being measured"
           },
           "502": {
             "description": "The decision model answered with an error or unusably"

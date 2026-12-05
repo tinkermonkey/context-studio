@@ -18,7 +18,7 @@ from uuid import uuid4
 from domain.litmus.entities import LitmusAttachment, LitmusExample, LitmusTest
 from domain.litmus.events import LitmusEntityCreated, LitmusEntityDeleted, LitmusEntityUpdated
 from domain.litmus.exceptions import InvalidLitmusError, LitmusNotFoundError
-from domain.litmus.value_objects import AttachedKind, LitmusState
+from domain.litmus.value_objects import AttachedKind, KeepRule, LitmusState
 from domain.ontology.snapshots import entity_snapshot
 
 if TYPE_CHECKING:
@@ -204,19 +204,38 @@ class LitmusService:
         return self._update(TEST, self._test(test_id), changes, self._litmus.save_test)
 
     def record_measurement(
-        self, test_id: str, *, agreement: float, examples: int, state: LitmusState
+        self,
+        test_id: str,
+        *,
+        question: str,
+        agreement: float,
+        examples: int,
+        keep_rule: KeepRule,
     ) -> LitmusTest:
         """
-        Record how a test measured against its examples, and the state that
-        gives it (#1994). The one write that can make a test kept: callers
-        are the measurement (domain.litmus.measurement), never a proposal.
+        Record how a test measured against its examples, and the state the
+        keep rule gives it (#1994). The one write that can make a test kept:
+        callers are the measurement (domain.litmus.measurement), never a
+        proposal. The rule is applied to the test as it is now, so a test
+        retired while it was being measured stays retired.
+
+        Raises:
+            LitmusNotFoundError: if the test was deleted meanwhile
+            InvalidLitmusError: if its question changed since `question` was
+                asked: the result would describe a question it no longer asks
         """
+        test = self._test(test_id)
+        if test.question != question:
+            raise InvalidLitmusError(
+                f"Litmus test {test.identifier}'s question changed while it was being "
+                "measured; measure it again"
+            )
         changes = {
             "measured_agreement": agreement,
             "measured_examples": examples,
-            "state": LitmusState(state),
+            "state": keep_rule.state_for(agreement, examples, test.state),
         }
-        return self._update(TEST, self._test(test_id), changes, self._litmus.save_test)
+        return self._update(TEST, test, changes, self._litmus.save_test)
 
     def delete_test(self, test_id: str) -> None:
         """Delete a test: its attachments and examples first (each recorded), then the test."""

@@ -32,7 +32,7 @@
     type: operation
     layer_id: api
     name: Measure Litmus Test
-    description: "POST /api/litmus-tests/{test_id}/measure (body: decision_model, optional: the configured default when left out): measures the test against its examples and returns it with the agreement, the count, the state the keep rule gave, the keep rule, the decision model, the cost and each example's answer (snippet, expected answer, p_yes, answer, agrees). 404 no test; 422 no examples or an unknown decision model; 503 when the decision model is not configured or can't be reached; 502 for any other decision-model error."
+    description: "POST /api/litmus-tests/{test_id}/measure (body: decision_model, optional: the configured default when left out): measures the test against its examples and returns it with the agreement, the count, the state the keep rule gave (applied to the test as it is when the result is recorded, so a test retired meanwhile stays retired), the keep rule, the decision model, the cost and each example's answer (snippet, expected answer, p_yes, answer, agrees). 404 no test; 422 no examples, an unknown decision model, or a question changed while it was measured; 503 when the decision model is not configured or can't be reached; 502 for any other decision-model error."
     attributes:
       operationId: measure_litmus_test
       summary: POST /api/litmus-tests/{test_id}/measure
@@ -46,7 +46,7 @@
       locations:
         - file: local-server/adapters/web/litmus_routes.py
           symbol: measure_litmus_test
-  timestamp: 2026-12-05T00:40:17.933Z
+  timestamp: 2026-12-05T00:45:19.641Z
   sequenceNumber: 1
 - type: add
   elementId: ux.subview.litmus-tests-panel

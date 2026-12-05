@@ -114,7 +114,12 @@ def _measurement_response(
     response_model=LitmusMeasurementResponse,
     responses={
         404: {"description": "No litmus test with this id"},
-        422: {"description": "The test has no examples, or no decision model has that name"},
+        422: {
+            "description": (
+                "The test has no examples, no decision model has that name,"
+                " or its question changed while it was being measured"
+            )
+        },
         502: {"description": "The decision model answered with an error or unusably"},
         503: {"description": "The decision model is not configured or can't be reached"},
     },
@@ -141,4 +146,4 @@ async def measure_litmus_test(
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
     except DecisionModelError as exc:
         raise HTTPException(status.HTTP_502_BAD_GATEWAY, detail=str(exc)) from exc
-    return _measurement_response(service, measured)
+    return await run_sync_in_executor(_measurement_response, service, measured)

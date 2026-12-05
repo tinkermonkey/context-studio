@@ -13,7 +13,8 @@ from fastapi.testclient import TestClient
 from adapters.chat.litmus_tools import GetLitmusTestTool, ListLitmusTestsTool
 from adapters.web.litmus_routes import router as litmus_router
 from adapters.web.proposals_routes import router as proposals_router
-from domain.litmus.measurement import KeepRule, LitmusMeasurement
+from domain.litmus.measurement import LitmusMeasurement
+from domain.litmus.value_objects import KeepRule
 from tests.fakes.fake_decision_model import FakeDecisionModel, FakeDecisionModels
 from tests.integration.versioning.test_litmus_proposals import (  # noqa: F401 - fixtures
     World,
