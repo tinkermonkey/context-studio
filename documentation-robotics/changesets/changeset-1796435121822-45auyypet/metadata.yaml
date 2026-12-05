@@ -7,8 +7,8 @@ description: |-
 
   **Done when:** each litmus operation reads as the issue says in the list and the inspector, with component tests and visual QA.
 created: 2026-12-05T01:45:21.833Z
-modified: 2026-12-05T01:54:21.283Z
-status: staged
+modified: 2026-12-05T02:01:04.436Z
+status: committed
 baseSnapshot: v2:sha256:70945a6e2224f3d5ed0a1466e6b4cfec286f871d3c24f3926700f47ff41b2e90
 origin:
   kind: plan

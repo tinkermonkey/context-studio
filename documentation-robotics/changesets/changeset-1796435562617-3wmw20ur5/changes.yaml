@@ -21,11 +21,11 @@
       created_at: 2026-12-05T01:53:08.824Z
       updated_at: 2026-12-05T01:53:08.824Z
       version: 1
+  timestamp: 2026-12-05T01:53:09.918Z
+  sequenceNumber: 0
   origin:
     by: agent
     rule: project:decide-card-0
-  timestamp: 2026-12-05T01:53:09.918Z
-  sequenceNumber: 0
 - type: add
   elementId: ux.subview.litmus-change
   layerName: ux
@@ -46,11 +46,11 @@
       created_at: 2026-12-05T01:53:08.824Z
       updated_at: 2026-12-05T01:53:08.824Z
       version: 1
+  timestamp: 2026-12-05T01:53:09.918Z
+  sequenceNumber: 1
   origin:
     by: agent
     rule: project:decide-card-1
-  timestamp: 2026-12-05T01:53:09.918Z
-  sequenceNumber: 1
 - type: add
   elementId: testing.testcasesketch.litmus-model-a-ref-test-reads-by-its-question-existing-tests-and-attached-entities-are-looked-up
   layerName: testing
@@ -72,12 +72,12 @@
       created_at: 2026-12-05T01:53:08.824Z
       updated_at: 2026-12-05T01:53:08.824Z
       version: 1
+  timestamp: 2026-12-05T01:53:09.918Z
+  sequenceNumber: 2
   origin:
     by: agent
     rule: project:suggestion-in-ux-src-components-proposals-tests-litmusoperat
     suggestedBy: js_test_case_call
-  timestamp: 2026-12-05T01:53:09.918Z
-  sequenceNumber: 2
 - type: add
   elementId: testing.testcasesketch.litmus-model-falls-back-to-the-generic-subject-when-the-operation-names-nothing-it-can-read
   layerName: testing
@@ -99,12 +99,12 @@
       created_at: 2026-12-05T01:53:08.824Z
       updated_at: 2026-12-05T01:53:08.824Z
       version: 1
+  timestamp: 2026-12-05T01:53:09.918Z
+  sequenceNumber: 3
   origin:
     by: agent
     rule: project:suggestion-in-ux-src-components-proposals-tests-litmusoperat
     suggestedBy: js_test_case_call
-  timestamp: 2026-12-05T01:53:09.918Z
-  sequenceNumber: 3
 - type: add
   elementId: testing.testcasesketch.litmus-operations-in-the-review-inspector-a-test-shows-its-question-and-name
   layerName: testing
@@ -126,12 +126,12 @@
       created_at: 2026-12-05T01:53:08.824Z
       updated_at: 2026-12-05T01:53:08.824Z
       version: 1
+  timestamp: 2026-12-05T01:53:09.918Z
+  sequenceNumber: 4
   origin:
     by: agent
     rule: project:suggestion-in-ux-src-components-proposals-tests-litmusoperat
     suggestedBy: js_test_case_call
-  timestamp: 2026-12-05T01:53:09.918Z
-  sequenceNumber: 4
 - type: add
   elementId: testing.testcasesketch.litmus-operations-in-the-review-inspector-an-attachment-says-which-way-a-yes-pushes-on-its-tests-16ce5e50
   layerName: testing
@@ -153,12 +153,12 @@
       created_at: 2026-12-05T01:53:08.824Z
       updated_at: 2026-12-05T01:53:08.824Z
       version: 1
+  timestamp: 2026-12-05T01:53:09.918Z
+  sequenceNumber: 5
   origin:
     by: agent
     rule: project:suggestion-in-ux-src-components-proposals-tests-litmusoperat
     suggestedBy: js_test_case_call
-  timestamp: 2026-12-05T01:53:09.918Z
-  sequenceNumber: 5
 - type: add
   elementId: testing.testcasesketch.litmus-operations-in-the-review-inspector-an-example-of-a-test-the-library-has-reads-by-that-tests-493ce69e
   layerName: testing
@@ -180,12 +180,12 @@
       created_at: 2026-12-05T01:53:08.824Z
       updated_at: 2026-12-05T01:53:08.824Z
       version: 1
+  timestamp: 2026-12-05T01:53:09.918Z
+  sequenceNumber: 6
   origin:
     by: agent
     rule: project:suggestion-in-ux-src-components-proposals-tests-litmusoperat
     suggestedBy: js_test_case_call
-  timestamp: 2026-12-05T01:53:09.918Z
-  sequenceNumber: 6
 - type: add
   elementId: testing.testcasesketch.litmus-operations-in-the-review-inspector-an-example-shows-its-passage-the-answer-it-expects-and-why
   layerName: testing
@@ -207,12 +207,12 @@
       created_at: 2026-12-05T01:53:08.824Z
       updated_at: 2026-12-05T01:53:08.824Z
       version: 1
+  timestamp: 2026-12-05T01:53:09.918Z
+  sequenceNumber: 7
   origin:
     by: agent
     rule: project:suggestion-in-ux-src-components-proposals-tests-litmusoperat
     suggestedBy: js_test_case_call
-  timestamp: 2026-12-05T01:53:09.918Z
-  sequenceNumber: 7
 - type: add
   elementId: testing.testcasesketch.litmus-operations-in-the-review-list-read-by-question-direction-and-snippet-never-as-raw-kinds-or-5092aeac
   layerName: testing
@@ -234,9 +234,9 @@
       created_at: 2026-12-05T01:53:08.824Z
       updated_at: 2026-12-05T01:53:08.824Z
       version: 1
+  timestamp: 2026-12-05T01:53:09.918Z
+  sequenceNumber: 8
   origin:
     by: agent
     rule: project:suggestion-in-ux-src-components-proposals-tests-litmusoperat
     suggestedBy: js_test_case_call
-  timestamp: 2026-12-05T01:53:09.918Z
-  sequenceNumber: 8

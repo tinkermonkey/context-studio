@@ -3373,3 +3373,23 @@ ux.dataconfig.use-propose-review-why:
     created_at: 2026-12-05T01:07:56.325Z
     updated_at: 2026-12-05T01:07:56.325Z
     version: 1
+ux.dataconfig.use-litmus-tests-by-ids:
+  id: cded946b-e932-457b-9e03-134e54c2c9be
+  path: ux.dataconfig.use-litmus-tests-by-ids
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useLitmusTestsByIds
+  description: GET /api/litmus-tests/{test_id} for each test id given (the tests litmus operations name by id), for their question.
+  attributes:
+    source: api
+    target: /api/litmus-tests/{test_id}
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/litmus/index.ts
+        symbol: useLitmusTestsByIds
+  metadata:
+    created_at: 2026-12-05T01:45:34.466Z
+    updated_at: 2026-12-05T01:45:34.466Z
+    version: 1
