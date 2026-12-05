@@ -20,11 +20,11 @@
       created_at: 2026-05-08T12:19:33.013Z
       updated_at: 2026-05-08T12:19:33.013Z
       version: 1
+  timestamp: 2026-12-05T14:48:48.821Z
+  sequenceNumber: 0
   origin:
     by: agent
     suggestedBy: candidate-delete:file-deleted
-  timestamp: 2026-12-05T14:48:48.821Z
-  sequenceNumber: 0
 - type: delete
   elementId: application.applicationcomponent.open-router-chat-model
   layerName: application
@@ -47,11 +47,11 @@
       created_at: 2026-11-19T14:51:26.963Z
       updated_at: 2026-11-19T14:51:26.963Z
       version: 1
+  timestamp: 2026-12-05T14:48:48.821Z
+  sequenceNumber: 1
   origin:
     by: agent
     suggestedBy: candidate-delete:file-deleted
-  timestamp: 2026-12-05T14:48:48.821Z
-  sequenceNumber: 1
 - type: delete
   elementId: application.applicationcomponent.open-router-llm-provider
   layerName: application
@@ -74,11 +74,11 @@
       created_at: 2026-11-19T14:51:26.963Z
       updated_at: 2026-11-19T14:51:26.963Z
       version: 1
+  timestamp: 2026-12-05T14:48:48.821Z
+  sequenceNumber: 2
   origin:
     by: agent
     suggestedBy: candidate-delete:file-deleted
-  timestamp: 2026-12-05T14:48:48.821Z
-  sequenceNumber: 2
 - type: delete
   elementId: technology.systemsoftware.openai-sdk
   layerName: technology
@@ -101,11 +101,11 @@
       created_at: 2026-05-10T11:53:43.755Z
       updated_at: 2026-05-10T11:53:43.755Z
       version: 1
+  timestamp: 2026-12-05T14:48:48.821Z
+  sequenceNumber: 3
   origin:
     by: agent
     suggestedBy: candidate-delete:symbol-missing
-  timestamp: 2026-12-05T14:48:48.821Z
-  sequenceNumber: 3
 - type: delete
   elementId: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
   layerName: testing
@@ -130,11 +130,11 @@
       created_at: 2026-12-03T14:51:47.615Z
       updated_at: 2026-12-03T14:51:47.615Z
       version: 1
+  timestamp: 2026-12-05T14:48:48.821Z
+  sequenceNumber: 4
   origin:
     by: agent
     suggestedBy: candidate-delete:symbol-missing
-  timestamp: 2026-12-05T14:48:48.821Z
-  sequenceNumber: 4
 - type: relationship-delete
   elementId: testing.testcoveragemodel.context-studio-backend-test-coverage-model::composes::testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
   layerName: testing
@@ -143,11 +143,11 @@
     target: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
     predicate: composes
     layer: testing
+  timestamp: 2026-12-05T14:48:48.821Z
+  sequenceNumber: 5
   origin:
     by: agent
     suggestedBy: candidate-delete:symbol-missing
-  timestamp: 2026-12-05T14:48:48.821Z
-  sequenceNumber: 5
 - type: relationship-delete
   elementId: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache::references::technology.systemsoftware.sentence-transformers
   layerName: testing
@@ -157,8 +157,8 @@
     predicate: references
     layer: testing
     targetLayer: technology
+  timestamp: 2026-12-05T14:48:48.821Z
+  sequenceNumber: 6
   origin:
     by: agent
     suggestedBy: candidate-delete:symbol-missing
-  timestamp: 2026-12-05T14:48:48.821Z
-  sequenceNumber: 6
