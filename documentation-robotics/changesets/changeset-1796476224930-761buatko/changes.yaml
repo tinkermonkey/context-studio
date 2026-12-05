@@ -1,0 +1,3085 @@
+- type: add
+  elementId: motivation.requirement.a-claim-never-loses-a-judgment
+  layerName: motivation
+  after:
+    id: da20558e-e4c0-48ce-a2d8-3815deff068e
+    path: motivation.requirement.a-claim-never-loses-a-judgment
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: A claim never loses a judgment
+    description: "#2028: a claim's verdicts are kept as a history (who, when, what) when a verdict is changed or cleared; a re-split of its note marks a claim it no longer produces superseded, pointing at the note's new split, instead of deleting it. Only a claim never triaged or judged may be deleted outright. Triage keeps only its latest answer, since it can be re-run."
+    attributes:
+      requirementType: functional
+      priority: high
+    metadata:
+      created_at: 2026-12-05T13:11:08.309Z
+      updated_at: 2026-12-05T13:11:08.309Z
+      version: 1
+  timestamp: 2026-12-05T13:11:08.379Z
+  sequenceNumber: 0
+- type: add
+  elementId: motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
+  layerName: motivation
+  after:
+    id: e8c50fd4-c776-41e4-aad4-72787a2d5170
+    path: motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: A verdict on a claim is a person's judgment
+    description: "#2021, #2023: a verdict names the person who gave it (adjudicated_by required, by name). An agent records a verdict only as a person stated it in the conversation, never its own; its own observations are claims with note source agent. Claims split from Austin's own decision reasons are not judged automatically: they wait on the Claims page for a one-click agree (decided by Austin 2026-12-05)."
+    attributes:
+      requirementType: functional
+      priority: high
+    metadata:
+      created_at: 2026-12-05T13:11:08.310Z
+      updated_at: 2026-12-05T13:11:08.310Z
+      version: 1
+  timestamp: 2026-12-05T13:11:08.379Z
+  sequenceNumber: 1
+- type: add
+  elementId: motivation.requirement.agent-claims-stay-apart-from-peoples
+  layerName: motivation
+  after:
+    id: d2867277-c6b0-4e23-9d4e-25bd9f305f00
+    path: motivation.requirement.agent-claims-stay-apart-from-peoples
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Agent claims stay apart from people's
+    description: "#2024: a claim from an agent (an advocate and its persona version, or a client such as Claude Code) carries note source agent and names the agent, so agent concerns never mix with human ones in gold and measures, and any measure can include or exclude them."
+    attributes:
+      requirementType: functional
+      priority: medium
+    metadata:
+      created_at: 2026-12-05T13:11:08.310Z
+      updated_at: 2026-12-05T13:11:08.310Z
+      version: 1
+  timestamp: 2026-12-05T13:11:08.379Z
+  sequenceNumber: 2
+- type: add
+  elementId: product.milestone.review-keeps-its-reasons-as-judged-claims
+  layerName: product
+  after:
+    id: 1da91ed0-314a-406e-aa6b-6c08e3101dad
+    path: product.milestone.review-keeps-its-reasons-as-judged-claims
+    spec_node_id: product.milestone
+    type: milestone
+    layer_id: product
+    name: Review keeps its reasons as judged claims
+    description: "Context Studio's claims are used in its own review loop: proposal review and advocate review split their reasons into triaged claims, SME conversations record claims and verdicts over MCP, a proposal closes the claims it resolves, claims never lose a judgment, and advocates get a hit rate from verdicts. Workstream Use claims in review (#2026), GitHub milestone 27."
+    attributes:
+      status: planned
+      documentation: |-
+        Criteria:
+        - An SME's stated problem in a conversation becomes a claim and their judgment a verdict with their name; judge_claim refuses a verdict without adjudicated_by (#2021)
+        - A proposal sent with claims it resolves marks them resolved on apply; the Claims page and list_claims show and filter the state (#2022)
+        - A forced re-split leaves judged claims in place as superseded, a changed verdict keeps the old one, notes are stored once, and the export carries states, history and supersession (#2028)
+        - After a proposal is decided, its reasons are claims with triage; claims from Austin's own reasons wait for a one-click agree (#2023)
+        - An advocate review's oppose and concern opinions become triaged claims with source agent naming the advocate version (#2024)
+        - An advocate with judged claims shows its hit rate per version in the app and over MCP (#2025)
+    metadata:
+      created_at: 2026-12-05T13:11:08.310Z
+      updated_at: 2026-12-05T13:11:08.310Z
+      version: 1
+  timestamp: 2026-12-05T13:11:08.379Z
+  sequenceNumber: 3
+- type: add
+  elementId: application.applicationfunction.advocate-hit-rate
+  layerName: application
+  after:
+    id: 0481a519-4ada-429f-86df-ff8d5204c4c5
+    path: application.applicationfunction.advocate-hit-rate
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: Advocate Hit Rate
+    description: "#2025: counts an advocate's judged claims (note source agent, naming the advocate) by verdict validity, per advocate and per persona version, with the number judged; read by list_advocates, the advocates API and the Advocates page."
+    metadata:
+      created_at: 2026-12-05T13:11:08.311Z
+      updated_at: 2026-12-05T13:11:08.311Z
+      version: 1
+  timestamp: 2026-12-05T13:11:08.379Z
+  sequenceNumber: 4
+- type: add
+  elementId: data-model.objectschema.claim-note
+  layerName: data-model
+  after:
+    id: 5bba46c7-3f1d-4f80-903e-33809255062d
+    path: data-model.objectschema.claim-note
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Claim Note
+    description: "#2028: a note stored once per taxonomy and ref, read by every claim split from it: ref (op:<id>, decision:<id>, opinion:<id>, conversation:<client>:<date> or a client's own), source (maintainer, reviewer or agent), agent (for source agent: the advocate id and persona version, or a client name such as claude-code), subject, text and the proposal it came from, if any."
+    attributes:
+      type: object
+    metadata:
+      created_at: 2026-12-05T13:11:08.311Z
+      updated_at: 2026-12-05T13:11:08.311Z
+      version: 1
+  timestamp: 2026-12-05T13:11:08.379Z
+  sequenceNumber: 5
+- type: add
+  elementId: data-model.objectschema.claim-verdict
+  layerName: data-model
+  after:
+    id: 5654f898-d03e-45a4-b2dc-c72acb463ffa
+    path: data-model.objectschema.claim-verdict
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Claim Verdict
+    description: "ClaimVerdict: a person's judgment of a claim (validity, category, severity, fix scope, rationale, adjudicated_by, adjudicated_at). #2028: a claim keeps every verdict it was given; the latest is its verdict and the earlier ones its history, a cleared verdict recorded as cleared by whom and when."
+    attributes:
+      type: object
+    metadata:
+      created_at: 2026-12-05T13:11:08.311Z
+      updated_at: 2026-12-05T13:11:08.311Z
+      version: 1
+  timestamp: 2026-12-05T13:11:08.379Z
+  sequenceNumber: 6
+- type: add
+  elementId: data-model.objectschema.advocate-hit-rate
+  layerName: data-model
+  after:
+    id: 1e2ffb59-09e1-46d2-96ad-c8bb6de55835
+    path: data-model.objectschema.advocate-hit-rate
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Advocate Hit Rate
+    description: "#2025: {advocate_id, advocate_version (None for the advocate's total), judged, by validity: real_defect, works_as_designed, judgment_call, out_of_scope} from the verdicts on its claims."
+    attributes:
+      type: object
+    metadata:
+      created_at: 2026-12-05T13:11:08.311Z
+      updated_at: 2026-12-05T13:11:08.311Z
+      version: 1
+  timestamp: 2026-12-05T13:11:08.379Z
+  sequenceNumber: 7
+- type: add
+  elementId: data-store.collection.claim-notes
+  layerName: data-store
+  after:
+    id: acf74101-7445-428e-a3aa-45c6a8452db1
+    path: data-store.collection.claim-notes
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: claim_notes
+    description: "#2028: each note claims were split from, once (local.db): taxonomy_id, ref (unique within the taxonomy), source, agent, subject_id, text, proposal_id; rows go with their taxonomy. claims.note_id references it in place of each claim's copy of note_text (Alembic migration moves existing note texts here)."
+    metadata:
+      created_at: 2026-12-05T13:11:08.311Z
+      updated_at: 2026-12-05T13:11:08.311Z
+      version: 1
+  timestamp: 2026-12-05T13:11:08.379Z
+  sequenceNumber: 8
+- type: add
+  elementId: data-store.collection.claim-verdicts
+  layerName: data-store
+  after:
+    id: 81bf6eb5-31fc-4a2a-ab04-8e6ecebe0d8e
+    path: data-store.collection.claim-verdicts
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: claim_verdicts
+    description: "#2028: every verdict given on a claim, oldest first (local.db): claim_id, validity (null for a clear), category, severity, fix_scope, rationale, adjudicated_by, adjudicated_at; rows go with their claim. The claims row keeps the latest verdict for filtering."
+    metadata:
+      created_at: 2026-12-05T13:11:08.311Z
+      updated_at: 2026-12-05T13:11:08.311Z
+      version: 1
+  timestamp: 2026-12-05T13:11:08.379Z
+  sequenceNumber: 9
+- type: add
+  elementId: data-store.field.resolved-by-operation-id
+  layerName: data-store
+  after:
+    id: 30a2a076-073c-47d6-a3e1-7ba81ba9599f
+    path: data-store.field.resolved-by-operation-id
+    spec_node_id: data-store.field
+    type: field
+    layer_id: data-store
+    name: resolved_by_operation_id
+    description: "claims.resolved_by_operation_id (#2022): the proposal operation that resolved the claim when it applied; NULL while open. The proposal is read through the operation."
+    attributes:
+      dataType: string
+    metadata:
+      created_at: 2026-12-05T13:11:08.311Z
+      updated_at: 2026-12-05T13:11:08.311Z
+      version: 1
+  timestamp: 2026-12-05T13:11:08.379Z
+  sequenceNumber: 10
+- type: add
+  elementId: data-store.field.superseded-by
+  layerName: data-store
+  after:
+    id: ad186e66-c5d0-4fcc-8d09-d758f8f901e4
+    path: data-store.field.superseded-by
+    spec_node_id: data-store.field
+    type: field
+    layer_id: data-store
+    name: superseded_by
+    description: "claims.superseded_by and superseded_at (#2028): set when a re-split of the claim's note no longer produced it: the note's new split run; NULL for a current claim."
+    attributes:
+      dataType: string
+    metadata:
+      created_at: 2026-12-05T13:11:08.312Z
+      updated_at: 2026-12-05T13:11:08.312Z
+      version: 1
+  timestamp: 2026-12-05T13:11:08.379Z
+  sequenceNumber: 11
+- type: add
+  elementId: data-store.field.note-id
+  layerName: data-store
+  after:
+    id: 11f9cb7b-f7e9-4eb8-9caf-dd6a42464b87
+    path: data-store.field.note-id
+    spec_node_id: data-store.field
+    type: field
+    layer_id: data-store
+    name: note_id
+    description: "claims.note_id (#2028): the claim's note in claim_notes, replacing the per-claim note_text, note_source copies."
+    attributes:
+      dataType: string
+    metadata:
+      created_at: 2026-12-05T13:11:08.312Z
+      updated_at: 2026-12-05T13:11:08.312Z
+      version: 1
+  timestamp: 2026-12-05T13:11:08.379Z
+  sequenceNumber: 12
+- type: add
+  elementId: data-store.field.resolves-claim-ids
+  layerName: data-store
+  after:
+    id: 5692b3aa-238e-4c35-b3e3-fa35e1d6cc73
+    path: data-store.field.resolves-claim-ids
+    spec_node_id: data-store.field
+    type: field
+    layer_id: data-store
+    name: resolves_claim_ids
+    description: "proposal_operations.resolves_claim_ids (#2022): JSON list of the claim ids the operation resolves, as the proposer named them; checked to be claims of the proposal's taxonomy."
+    attributes:
+      dataType: array
+    metadata:
+      created_at: 2026-12-05T13:11:08.312Z
+      updated_at: 2026-12-05T13:11:08.312Z
+      version: 1
+  timestamp: 2026-12-05T13:11:08.379Z
+  sequenceNumber: 13
+- type: add
+  elementId: api.operation.agree-with-claim
+  layerName: api
+  after:
+    id: 09efd7fc-1551-4389-b2cf-46e2be09486e
+    path: api.operation.agree-with-claim
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Agree With Claim
+    description: "#2023: POST /api/claims/{claim_id}/agree records the person's verdict on a claim split from their own decision reason as written (validity real defect unless the reason said otherwise, rationale the reason, adjudicated_by the person); refused for a claim from any other note. Built in #2023; the exact verdict an agree records is settled in that build."
+    attributes:
+      operationId: agree_with_claim
+      summary: Agree with a claim split from your own reason
+      tags: claims
+    metadata:
+      created_at: 2026-12-05T13:11:08.312Z
+      updated_at: 2026-12-05T13:11:08.312Z
+      version: 1
+  timestamp: 2026-12-05T13:11:08.379Z
+  sequenceNumber: 14
+- type: add
+  elementId: ux.actioncomponent.agree-with-my-reason
+  layerName: ux
+  after:
+    id: 0a512171-9db8-4969-8136-d90cd5421a6e
+    path: ux.actioncomponent.agree-with-my-reason
+    spec_node_id: ux.actioncomponent
+    type: actioncomponent
+    layer_id: ux
+    name: Agree With My Reason
+    description: "#2023: on a claim split from the person's own decision reason, one click records their verdict as written; no verdict is recorded without it."
+    attributes:
+      type: button
+    metadata:
+      created_at: 2026-12-05T13:11:08.312Z
+      updated_at: 2026-12-05T13:11:08.312Z
+      version: 1
+  timestamp: 2026-12-05T13:11:08.379Z
+  sequenceNumber: 15
+- type: add
+  elementId: ux.dataconfig.use-agree-with-claim
+  layerName: ux
+  after:
+    id: 65e796f8-ec71-4a15-987c-05a64a41217f
+    path: ux.dataconfig.use-agree-with-claim
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useAgreeWithClaim
+    description: POST /api/claims/{claim_id}/agree.
+    attributes:
+      source: api
+      target: claim
+    metadata:
+      created_at: 2026-12-05T13:11:08.313Z
+      updated_at: 2026-12-05T13:11:08.313Z
+      version: 1
+    accepted_gaps:
+      - direction: incoming
+        predicate: binds-to
+        other_spec_node_id: ux.view
+        reason: Agree is offered in the claim inspector (a subview) for the selected claim; the Claims view itself does not call it.
+        decided_by: agent
+        decided_at: 2026-12-05T13:13:10.434Z
+        changeset: changeset-1796476224930-761buatko
+  timestamp: 2026-12-05T13:13:10.465Z
+  sequenceNumber: 16
+- type: add
+  elementId: ux.dataconfig.use-advocate-hit-rates
+  layerName: ux
+  after:
+    id: 5de7285a-2c5a-4488-8260-5f961ffe3bee
+    path: ux.dataconfig.use-advocate-hit-rates
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useAdvocateHitRates
+    description: "#2025: an advocate's hit rate per persona version, from the advocate read."
+    attributes:
+      source: api
+      target: advocate.hit_rate
+    metadata:
+      created_at: 2026-12-05T13:11:08.313Z
+      updated_at: 2026-12-05T13:11:08.313Z
+      version: 1
+  timestamp: 2026-12-05T13:11:08.379Z
+  sequenceNumber: 17
+- type: add
+  elementId: testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim
+  layerName: testing
+  after:
+    id: 4c9991d1-23c7-472a-b777-e2dec7ad51a2
+    path: testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: SME judgment over MCP lands on the existing claim
+    description: "#2021 over MCP: submit_claims records an SME's stated problem (source reviewer, ref conversation:claude-code:<date>); list_claims finds it; judge_claim records their verdict with their name on that claim; judge_claim without adjudicated_by is refused."
+    attributes:
+      status: draft
+      implementationFormat: automated
+    metadata:
+      created_at: 2026-12-05T13:11:08.313Z
+      updated_at: 2026-12-05T13:11:08.313Z
+      version: 1
+  timestamp: 2026-12-05T13:11:08.379Z
+  sequenceNumber: 18
+- type: add
+  elementId: testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names
+  layerName: testing
+  after:
+    id: 7e8cca0a-5463-477b-9ea0-a0d16c369196
+    path: testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Applying an operation resolves the claims it names
+    description: "#2022: a proposal whose operation names two claims; applying it marks both resolved with the operation named; rejecting or withdrawing another leaves its claims open; list_claims filters by state resolved."
+    attributes:
+      status: draft
+      implementationFormat: automated
+    metadata:
+      created_at: 2026-12-05T13:11:08.313Z
+      updated_at: 2026-12-05T13:11:08.313Z
+      version: 1
+  timestamp: 2026-12-05T13:11:08.379Z
+  sequenceNumber: 19
+- type: add
+  elementId: testing.testcasesketch.a-forced-re-split-supersedes-judged-claims
+  layerName: testing
+  after:
+    id: 560f48de-0cd9-46f6-b811-4b308a7e1ed1
+    path: testing.testcasesketch.a-forced-re-split-supersedes-judged-claims
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: A forced re-split supersedes judged claims
+    description: "#2028: a note split into three claims, one judged; a forced re-split that produces two keeps the judged one as superseded with its verdict; changing a verdict keeps the earlier one in history; the note text is stored once; the export carries state, history and supersession."
+    attributes:
+      status: draft
+      implementationFormat: automated
+    metadata:
+      created_at: 2026-12-05T13:11:08.313Z
+      updated_at: 2026-12-05T13:11:08.313Z
+      version: 1
+  timestamp: 2026-12-05T13:11:08.379Z
+  sequenceNumber: 20
+- type: add
+  elementId: testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims
+  layerName: testing
+  after:
+    id: b2cfc911-01d0-4aab-a06d-8f8fbe3f1ad0
+    path: testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: A decided proposal's reasons become triaged claims
+    description: "#2023 over MCP with a decided proposal: notes_to_claims with scope proposal_id then claim_triage stores triaged claims from its op notes and decision reasons; a claim from the reviewer's own reason has no verdict until agree is called."
+    attributes:
+      status: draft
+      implementationFormat: automated
+    metadata:
+      created_at: 2026-12-05T13:11:08.313Z
+      updated_at: 2026-12-05T13:11:08.313Z
+      version: 1
+  timestamp: 2026-12-05T13:11:08.379Z
+  sequenceNumber: 21
+- type: add
+  elementId: testing.testcasesketch.advocate-concerns-split-into-agent-claims
+  layerName: testing
+  after:
+    id: 887a36ee-744d-4bf4-865b-2f0cf1e95b40
+    path: testing.testcasesketch.advocate-concerns-split-into-agent-claims
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Advocate concerns split into agent claims
+    description: "#2024: an advocate review with oppose, concern and support opinions; the split makes claims only from oppose and concern, with source agent naming the advocate and version, affected ids the cited ids plus the target; amending the operation leaves the claims in place."
+    attributes:
+      status: draft
+      implementationFormat: automated
+    metadata:
+      created_at: 2026-12-05T13:11:08.314Z
+      updated_at: 2026-12-05T13:11:08.314Z
+      version: 1
+  timestamp: 2026-12-05T13:11:08.379Z
+  sequenceNumber: 22
+- type: add
+  elementId: testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims
+  layerName: testing
+  after:
+    id: 6b4a6844-3686-4cea-9b80-5833c2a60d38
+    path: testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Hit rate counts an advocate version's judged claims
+    description: "#2025: two persona versions with judged claims; list_advocates and the advocate read give each version's counts by validity and the number judged; unjudged claims don't count."
+    attributes:
+      status: draft
+      implementationFormat: automated
+    metadata:
+      created_at: 2026-12-05T13:11:08.314Z
+      updated_at: 2026-12-05T13:11:08.314Z
+      version: 1
+  timestamp: 2026-12-05T13:11:08.379Z
+  sequenceNumber: 23
+- type: add
+  elementId: motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured
+  layerName: motivation
+  after:
+    id: 81fcef7c-7f93-40b2-96c5-09aad0a0303f
+    path: motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured
+    spec_node_id: motivation.outcome
+    type: outcome
+    layer_id: motivation
+    name: Every reason given in review is kept, judged and measured
+    description: The reasons people and agents give about a taxonomy (decision reasons, proposers' notes, advocates' concerns, what a subject-matter expert says in a conversation) become claims that are triaged, judged and closed by the proposal that fixes them, instead of ending with the proposal or conversation that prompted them.
+    attributes:
+      status: planned
+    metadata:
+      created_at: 2026-12-05T13:11:13.828Z
+      updated_at: 2026-12-05T13:11:13.828Z
+      version: 1
+  timestamp: 2026-12-05T13:11:13.877Z
+  sequenceNumber: 24
+- type: add
+  elementId: product.feature.claims-from-conversations
+  layerName: product
+  after:
+    id: 90c9de63-f5ba-4924-81f4-67d92df07c15
+    path: product.feature.claims-from-conversations
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Claims from conversations
+    description: "#2021: when a subject-matter expert works through a taxonomy with Claude Code or another MCP client, a problem or intent they state becomes a claim (submit_claims, note source reviewer, note ref conversation:<client>:<date>, note text their words) and their judgment a verdict (judge_claim, adjudicated_by their name). The agent checks list_claims on the entity first so a judgment lands on the existing claim. The MCP server's instructions say when to record; the practice's rules (tinkermonkey/claude-plugins) say the same for Claude Code sessions."
+    attributes:
+      status: planned
+      priority: high
+    metadata:
+      created_at: 2026-12-05T13:11:13.829Z
+      updated_at: 2026-12-05T13:11:13.829Z
+      version: 1
+  timestamp: 2026-12-05T13:11:13.877Z
+  sequenceNumber: 25
+- type: add
+  elementId: product.feature.proposals-resolve-claims
+  layerName: product
+  after:
+    id: 70e7816b-2dea-428b-b7ed-3fe14ad101c5
+    path: product.feature.proposals-resolve-claims
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Proposals resolve claims
+    description: "#2022: a proposal's operation names the claims it resolves (REST create and amend, MCP propose_changes); once that operation applies, each claim reads resolved with the proposal and operation named. Rejected or withdrawn, the claims stay open."
+    attributes:
+      status: planned
+      priority: high
+    metadata:
+      created_at: 2026-12-05T13:11:13.829Z
+      updated_at: 2026-12-05T13:11:13.829Z
+      version: 1
+  timestamp: 2026-12-05T13:11:13.877Z
+  sequenceNumber: 26
+- type: add
+  elementId: product.feature.claim-history
+  layerName: product
+  after:
+    id: d519d664-af7e-4b21-89e2-cc49930d2383
+    path: product.feature.claim-history
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Claim history
+    description: "#2028: a claim reads open, triaged, judged, resolved, not a defect or superseded; lists and the Claims page default to those still needing attention. A re-split supersedes instead of deleting, verdicts keep their history, a note's text is stored once, and the claims export carries states, verdict history and supersession."
+    attributes:
+      status: planned
+      priority: high
+    metadata:
+      created_at: 2026-12-05T13:11:13.829Z
+      updated_at: 2026-12-05T13:11:13.829Z
+      version: 1
+  timestamp: 2026-12-05T13:11:13.877Z
+  sequenceNumber: 27
+- type: add
+  elementId: product.feature.proposal-review-splits-its-reasons-into-claims
+  layerName: product
+  after:
+    id: 7a0a46bb-a132-4fb3-af99-3297f3ec8b04
+    path: product.feature.proposal-review-splits-its-reasons-into-claims
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Proposal review splits its reasons into claims
+    description: "#2023: once a proposal's operations are decided, an agent runs notes_to_claims with scope proposal_id (proposers' op:<operation id> notes and decision:<decision id> reasons, and advocates' opinions) and then claim_triage on the claims it stored, over MCP (so it works for a mirrored taxonomy such as dr_spec); the proposal tools' descriptions and the practice's proposal review (practice:pr-review, /review-and-merge) say to. Claims split from Austin's own decision reasons wait for his verdict, with a one-click agree on the Claims page; the Claims page filters by the proposal a claim's note came from."
+    attributes:
+      status: planned
+      priority: high
+    metadata:
+      created_at: 2026-12-05T13:11:13.829Z
+      updated_at: 2026-12-05T13:11:13.829Z
+      version: 1
+  timestamp: 2026-12-05T13:11:13.877Z
+  sequenceNumber: 28
+- type: add
+  elementId: product.feature.advocate-concerns-become-claims
+  layerName: product
+  after:
+    id: 564b313d-b938-4e2b-857c-b5a4ac7c3a98
+    path: product.feature.advocate-concerns-become-claims
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Advocate concerns become claims
+    description: "#2024: notes_to_claims reads an advocate's oppose and concern opinions as notes (note ref opinion:<opinion id>, text the rationale, affected entities the cited ids plus the operation's target, proposed change the suggested change); support and no view are skipped. The claims carry note source agent naming the advocate and persona version. An amended operation leaves its claims in place. advocate_review can end with the split and a triage when asked."
+    attributes:
+      status: planned
+      priority: high
+    metadata:
+      created_at: 2026-12-05T13:11:13.830Z
+      updated_at: 2026-12-05T13:11:13.830Z
+      version: 1
+  timestamp: 2026-12-05T13:11:13.877Z
+  sequenceNumber: 29
+- type: add
+  elementId: product.feature.advocate-hit-rate
+  layerName: product
+  after:
+    id: 2a5cc531-a3ca-4ca3-82ae-58865a8f94cf
+    path: product.feature.advocate-hit-rate
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Advocate hit rate
+    description: "#2025: per advocate and per persona version, of its judged claims how many were real defects, works as designed, judgment calls or out of scope, with the number of judged claims behind it; shown on the Advocates page and in list_advocates."
+    attributes:
+      status: planned
+      priority: medium
+    metadata:
+      created_at: 2026-12-05T13:11:13.830Z
+      updated_at: 2026-12-05T13:11:13.830Z
+      version: 1
+  timestamp: 2026-12-05T13:11:13.877Z
+  sequenceNumber: 30
+- type: update
+  elementId: business.businessobject.claim
+  layerName: business
+  before:
+    id: 2af06d0a-aed2-4544-bfeb-74092df05328
+    path: business.businessobject.claim
+    spec_node_id: business.businessobject
+    type: businessobject
+    layer_id: business
+    name: Claim
+    description: An atomic review note with a triage result and a reviewer verdict.
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: documentation/field-guide/index.html
+    metadata: &a2
+      created_at: 2026-11-19T16:16:28.348Z
+      updated_at: 2026-11-19T16:16:28.348Z
+      version: 1
+  after:
+    id: 2af06d0a-aed2-4544-bfeb-74092df05328
+    path: business.businessobject.claim
+    spec_node_id: business.businessobject
+    type: businessobject
+    layer_id: business
+    name: Claim
+    description: An atomic point someone raised about a taxonomy, split from a note (a proposer's note, a decision reason, an advocate's concern, an SME's words in a conversation, or a client's note), with a triage result, a person's verdict and its earlier verdicts, and the proposal that resolved it. It reads open, triaged, judged, resolved, not a defect or superseded, and never loses a judgment (#2028).
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-05T13:11:49.914Z
+  sequenceNumber: 31
+- type: update
+  elementId: business.businessprocess.triage-claims
+  layerName: business
+  before:
+    id: db848fb2-9d7f-4d32-91bd-6df4cc3e90aa
+    path: business.businessprocess.triage-claims
+    spec_node_id: business.businessprocess
+    type: businessprocess
+    layer_id: business
+    name: Triage Claims
+    description: Notes become atomic claims, a decision model triages them, the reviewer gives a verdict, and fixes go back as proposals.
+    source_reference: &a3
+      provenance: manual
+      locations:
+        - file: documentation/field-guide/index.html
+    metadata: &a4
+      created_at: 2026-11-19T16:16:28.348Z
+      updated_at: 2026-11-19T16:16:28.348Z
+      version: 1
+  after:
+    id: db848fb2-9d7f-4d32-91bd-6df4cc3e90aa
+    path: business.businessprocess.triage-claims
+    spec_node_id: business.businessprocess
+    type: businessprocess
+    layer_id: business
+    name: Triage Claims
+    description: "Notes become atomic claims, a decision model triages them, a person gives a verdict, and fixes go back as proposals that resolve them. It runs after a proposal is decided (its notes, decision reasons and advocates' concerns, #2023, #2024) and as an SME talks a taxonomy through with an agent (#2021)."
+    source_reference: *a3
+    metadata: *a4
+  timestamp: 2026-12-05T13:11:50.008Z
+  sequenceNumber: 32
+- type: update
+  elementId: application.applicationservice.claim-service
+  layerName: application
+  before:
+    id: fca425d5-8b9d-4c65-8cbe-8070d8fa79d6
+    path: application.applicationservice.claim-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Claim Service
+    description: "A taxonomy's claims: submit by key, triage, verdicts, export."
+    attributes: &a5
+      serviceType: synchronous
+    source_reference: &a6
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/claims.py
+          symbol: ClaimService
+    metadata: &a7
+      created_at: 2026-11-19T14:52:22.372Z
+      updated_at: 2026-11-19T14:52:22.372Z
+      version: 1
+  after:
+    id: fca425d5-8b9d-4c65-8cbe-8070d8fa79d6
+    path: application.applicationservice.claim-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Claim Service
+    description: "A taxonomy's claims: submit by key, triage, verdicts, export. Each claim reads a state derived from its record: open (untriaged), triaged, judged, resolved (an operation naming it applied), not a defect (judged works as designed, judgment call or out of scope) or superseded; lists filter by state (default: still needing attention) and by the proposal a claim's note came from (#2022, #2023, #2028). A changed or cleared verdict keeps the earlier one in the claim's verdict history (#2028); a re-split supersedes the claims it no longer produces instead of deleting them, deleting only those never triaged or judged (#2028). A note's text is stored once (#2028). Marks claims resolved when the operation naming them applies (#2022), records a person's agree on a claim from their own decision reason (#2023), and gives advocate hit rates from judged claims (#2025)."
+    attributes: *a5
+    source_reference: *a6
+    metadata: *a7
+  timestamp: 2026-12-05T13:11:50.171Z
+  sequenceNumber: 33
+- type: update
+  elementId: application.applicationcomponent.sqlite-claim-repository
+  layerName: application
+  before:
+    id: e0b9d6d0-35d4-4aff-8454-572049445ead
+    path: application.applicationcomponent.sqlite-claim-repository
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: SQLite Claim Repository
+    description: ClaimRepository over local.db's claims table.
+    attributes: &a8
+      type: service-component
+    source_reference: &a9
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/persistence/sqlite/claim_repo.py
+          symbol: SQLiteClaimRepository
+    metadata: &a10
+      created_at: 2026-11-19T14:51:53.022Z
+      updated_at: 2026-11-19T14:51:53.022Z
+      version: 1
+  after:
+    id: e0b9d6d0-35d4-4aff-8454-572049445ead
+    path: application.applicationcomponent.sqlite-claim-repository
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: SQLite Claim Repository
+    description: ClaimRepository over local.db's claims table, with claim_notes (each note once) and claim_verdicts (verdict history) (#2028).
+    attributes: *a8
+    source_reference: *a9
+    metadata: *a10
+  timestamp: 2026-12-05T13:11:50.372Z
+  sequenceNumber: 34
+- type: update
+  elementId: application.applicationcomponent.claim-chat-tools
+  layerName: application
+  before:
+    id: 6418bace-3431-45a2-b437-1afe4815c0e3
+    path: application.applicationcomponent.claim-chat-tools
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Claim Chat Tools
+    description: Chat/MCP tools to submit and list a taxonomy's claims.
+    attributes: &a11
+      type: internal
+    source_reference: &a12
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/chat/claim_tools.py
+          symbol: build_claim_tools
+    metadata: &a13
+      created_at: 2026-11-19T14:51:26.964Z
+      updated_at: 2026-11-19T14:51:26.964Z
+      version: 1
+  after:
+    id: 6418bace-3431-45a2-b437-1afe4815c0e3
+    path: application.applicationcomponent.claim-chat-tools
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Claim Chat Tools
+    description: "Chat/MCP tools on a taxonomy's claims: submit_claims (note source maintainer, reviewer or agent; agent names the agent, #2024), list_claims (filtered by state and by proposal, #2022, #2023, #2028), and judge_claim (#2021): sets or clears a claim's verdict through ClaimService.set_verdict with adjudicated_by required, the person who judged it by name; its description says a verdict is a judgment a person gave, never the agent's own."
+    attributes: *a11
+    source_reference: *a12
+    metadata: *a13
+  timestamp: 2026-12-05T13:11:50.641Z
+  sequenceNumber: 35
+- type: update
+  elementId: application.applicationcomponent.mcp-server
+  layerName: application
+  before:
+    id: cb96a9df-a7e4-4740-91ed-7db9bc83bfa4
+    path: application.applicationcomponent.mcp-server
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: MCP Server
+    description: ASGI MCP endpoint at /mcp exposing the chat tools to agent clients with a bearer token.
+    attributes: &a14
+      type: service-component
+    source_reference: &a15
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/mcp/server.py
+          symbol: McpEndpoint
+    metadata: &a16
+      created_at: 2026-11-19T14:51:26.964Z
+      updated_at: 2026-11-19T14:51:26.964Z
+      version: 1
+  after:
+    id: cb96a9df-a7e4-4740-91ed-7db9bc83bfa4
+    path: application.applicationcomponent.mcp-server
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: MCP Server
+    description: "ASGI MCP endpoint at /mcp exposing the chat tools to agent clients with a bearer token. Its instructions say when to record claims (#2021): a person states a problem or intent about a taxonomy -> submit_claims (source reviewer, ref conversation:<client>:<date>, their words); the person judges a claim -> judge_claim with their name; list_claims on the entity first; the agent's own observations as source agent, never as a person's verdict. After a proposal is decided, split its reasons and triage them (#2023)."
+    attributes: *a14
+    source_reference: *a15
+    metadata: *a16
+  timestamp: 2026-12-05T13:11:52.271Z
+  sequenceNumber: 36
+- type: update
+  elementId: application.applicationprocess.notes-to-claims-pipeline
+  layerName: application
+  before:
+    id: 79efbaf9-5554-49b4-8aa5-6fd74aec19f2
+    path: application.applicationprocess.notes-to-claims-pipeline
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Notes To Claims Pipeline
+    description: Splits notes into claims against the taxonomy and stores them, keeping verdicts on rerun. Entity names resolve through claim ref resolution; category hints come from the run's configuration, whose default is the neutral category set.
+    source_reference: &a17
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/notes_to_claims/orchestrator.py
+          symbol: NotesToClaimsOrchestrator
+    metadata: &a18
+      created_at: 2026-11-19T14:52:22.373Z
+      updated_at: 2026-11-19T14:52:22.373Z
+      version: 1
+  after:
+    id: 79efbaf9-5554-49b4-8aa5-6fd74aec19f2
+    path: application.applicationprocess.notes-to-claims-pipeline
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Notes To Claims Pipeline
+    description: Splits notes into claims against the taxonomy and stores them. Entity names resolve through claim ref resolution; category hints come from the run's configuration, whose default is the neutral category set. Scope proposal_id reads a proposal's op:<operation id> notes, decision:<decision id> reasons and (#2024) its advocates' oppose and concern opinions as opinion:<opinion id> notes (source agent, naming the advocate and persona version; affected ids the cited ids plus the operation's target; proposed change the suggested change). Each note is stored once (#2028). A re-split supersedes the claims it no longer produces instead of deleting them (#2028).
+    source_reference: *a17
+    metadata: *a18
+  timestamp: 2026-12-05T13:11:52.376Z
+  sequenceNumber: 37
+- type: update
+  elementId: application.applicationprocess.advocate-review-pipeline
+  layerName: application
+  before:
+    id: ad589605-f150-4fbb-9883-c504c5530406
+    path: application.applicationprocess.advocate-review-pipeline
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Advocate Review Pipeline
+    description: "The advocate_review pipeline type (domain/pipelines/advocate_review/): input {proposal_id, advocate_ids?, seqs?, taxonomy_id?}; one item per advocate, defaulting to the taxonomy's panel and the proposal's pending operations. A briefing is built once without an LLM (BriefingBuilder: the taxonomy summary, the proposal, and per operation its change, an evidence pack and the schema neighbourhood). With the ChatModel port and the taxonomy's lookup tools wired (app.py) and lookup_rounds above 0, each advocate answers in a turn of the tool loop (advise_with_lookups), looking the taxonomy up for at most lookup_rounds rounds, every lookup recorded on its opinions; otherwise, or for a model no chat provider serves, with one JSON call through LLMProvider and no tools (advise(), a function other orchestrators can call). Its persona is the system prompt (system_prompt(): name, constituent, perspective, and its stated bar for oppose and concern only when it has one, so a persona with no bar is prompted exactly as before) and the model comes from its configuration_ref or the run's configuration (default Claude Sonnet 5.5). Malformed answers are dropped with a warning; a failed advocate records nothing and is named in the run's output; cited names are resolved to taxonomy ids. Opinions are recorded with the run id and the advocate's version and digest, with tokens, timing and lookup counts per advocate in the run's llm_metadata."
+    source_reference: &a19
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/advocate_review/orchestrator.py
+          symbol: AdvocateReviewOrchestrator
+    metadata: &a20
+      created_at: 2026-11-29T10:54:17.694Z
+      updated_at: 2026-11-29T10:54:17.694Z
+      version: 1
+  after:
+    id: ad589605-f150-4fbb-9883-c504c5530406
+    path: application.applicationprocess.advocate-review-pipeline
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Advocate Review Pipeline
+    description: "The advocate_review pipeline type (domain/pipelines/advocate_review/): input {proposal_id, advocate_ids?, seqs?, taxonomy_id?, split_claims?}; one item per advocate, defaulting to the taxonomy's panel and the proposal's pending operations. A briefing is built once without an LLM (BriefingBuilder: the taxonomy summary, the proposal, and per operation its change, an evidence pack and the schema neighbourhood). With the ChatModel port and the taxonomy's lookup tools wired (app.py) and lookup_rounds above 0, each advocate answers in a turn of the tool loop (advise_with_lookups), looking the taxonomy up for at most lookup_rounds rounds, every lookup recorded on its opinions; otherwise, or for a model no chat provider serves, with one JSON call through LLMProvider and no tools (advise(), a function other orchestrators can call). Its persona is the system prompt (system_prompt(): name, constituent, perspective, and its stated bar for oppose and concern only when it has one, so a persona with no bar is prompted exactly as before) and the model comes from its configuration_ref or the run's configuration (default Claude Sonnet 5.5). Malformed answers are dropped with a warning; a failed advocate records nothing and is named in the run's output; cited names are resolved to taxonomy ids. Opinions are recorded with the run id and the advocate's version and digest, with tokens, timing and lookup counts per advocate in the run's llm_metadata. When asked (#2024), it ends by splitting the run's oppose and concern opinions into claims and triaging them."
+    source_reference: *a19
+    metadata: *a20
+  timestamp: 2026-12-05T13:11:52.602Z
+  sequenceNumber: 38
+- type: update
+  elementId: application.applicationcomponent.advocate-chat-tools
+  layerName: application
+  before:
+    id: 7cc24c20-e800-419e-9b93-6c3f73dcbd76
+    path: application.applicationcomponent.advocate-chat-tools
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Advocate Chat Tools
+    description: "adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates (the advocates, or a taxonomy's panel, each with its persona and its stated bar when it has one), ask_advocates (checks the advocates asked with AdvocateService.advocates_to_ask and the operations with the run's own check, starts an advocate_review run and returns its run id; allowed on a mirrored taxonomy, since it changes nothing) and get_opinions (a proposal's opinions grouped per operation, stale ones marked with why). PanelSummary gives get_proposal one line per operation on each advocate's latest opinion, and get_run reports how each advocate fared. Defining advocates and setting panels stay in the app."
+    attributes: &a21
+      type: internal
+    source_reference: &a22
+      provenance: manual
+      locations:
+        - file: local-server/adapters/chat/advocate_tools.py
+          symbol: build_advocate_read_tools
+    metadata: &a23
+      created_at: 2026-11-29T10:54:52.585Z
+      updated_at: 2026-11-29T10:54:52.585Z
+      version: 1
+  after:
+    id: 7cc24c20-e800-419e-9b93-6c3f73dcbd76
+    path: application.applicationcomponent.advocate-chat-tools
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Advocate Chat Tools
+    description: "adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates (the advocates, or a taxonomy's panel, each with its persona, its stated bar when it has one, and (#2025) its hit rate per persona version from judged claims with the number judged), ask_advocates (checks the advocates asked with AdvocateService.advocates_to_ask and the operations with the run's own check, starts an advocate_review run and returns its run id; allowed on a mirrored taxonomy, since it changes nothing) and get_opinions (a proposal's opinions grouped per operation, stale ones marked with why). PanelSummary gives get_proposal one line per operation on each advocate's latest opinion, and get_run reports how each advocate fared. Defining advocates and setting panels stay in the app."
+    attributes: *a21
+    source_reference: *a22
+    metadata: *a23
+  timestamp: 2026-12-05T13:11:52.700Z
+  sequenceNumber: 39
+- type: update
+  elementId: application.applicationcomponent.proposal-chat-tools
+  layerName: application
+  before:
+    id: db915397-5caa-4acd-8175-31922c94b6e9
+    path: application.applicationcomponent.proposal-chat-tools
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Proposal Chat Tools
+    description: Chat/MCP tools to list, read, propose, land proposals and report DR spec drift.
+    attributes: &a24
+      type: internal
+    source_reference: &a25
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/chat/proposal_tools.py
+          symbol: build_proposal_tools
+    metadata: &a26
+      created_at: 2026-11-19T14:51:26.964Z
+      updated_at: 2026-11-19T14:51:26.964Z
+      version: 1
+  after:
+    id: db915397-5caa-4acd-8175-31922c94b6e9
+    path: application.applicationcomponent.proposal-chat-tools
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: Proposal Chat Tools
+    description: Chat/MCP tools to list, read, propose, land proposals and report DR spec drift. propose_changes and amend take, per operation, the claims it resolves (#2022). The proposal tools' descriptions say to split a decided proposal's reasons into claims and triage them (#2023).
+    attributes: *a24
+    source_reference: *a25
+    metadata: *a26
+  timestamp: 2026-12-05T13:11:52.759Z
+  sequenceNumber: 40
+- type: update
+  elementId: application.applicationservice.proposal-service
+  layerName: application
+  before:
+    id: 862e690a-a83b-423f-a827-6de22368dd4d
+    path: application.applicationservice.proposal-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Proposal Service
+    description: "Change proposals: create, decide, apply, reject (always with a reason code), reopen, land and read operations; applies them under a run with approval rules. Predicate create and update operations take the inverse (validated, clearable) and the OWL characteristics. Update operations may set the identifier of a class, attribute, relationship type or predicate (a predicate rename is checked against the taxonomy's catalog). A proposal records the source revision it was proposed from. Proposes the reversal of a landed proposal (one open reversal at a time), applies its restore creates with the snapshot's ids, and marks the original reversed when the reversal lands, recording how many of its changes were reversed."
+    attributes: &a27
+      serviceType: synchronous
+    source_reference: &a28
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/proposal_service.py
+          symbol: ProposalService
+    metadata: &a29
+      created_at: 2026-11-19T14:52:22.372Z
+      updated_at: 2026-11-19T14:52:22.372Z
+      version: 1
+  after:
+    id: 862e690a-a83b-423f-a827-6de22368dd4d
+    path: application.applicationservice.proposal-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Proposal Service
+    description: "Change proposals: create, decide, apply, reject (always with a reason code), reopen, land and read operations; applies them under a run with approval rules. Predicate create and update operations take the inverse (validated, clearable) and the OWL characteristics. Update operations may set the identifier of a class, attribute, relationship type or predicate (a predicate rename is checked against the taxonomy's catalog). A proposal records the source revision it was proposed from. Proposes the reversal of a landed proposal (one open reversal at a time), applies its restore creates with the snapshot's ids, and marks the original reversed when the reversal lands, recording how many of its changes were reversed. An operation may name the claims it resolves (checked to be claims of the proposal's taxonomy); when it applies, those claims read resolved (#2022)."
+    attributes: *a27
+    source_reference: *a28
+    metadata: *a29
+  timestamp: 2026-12-05T13:11:52.817Z
+  sequenceNumber: 41
+- type: update
+  elementId: data-model.objectschema.claim-entity
+  layerName: data-model
+  before:
+    id: 1155ce47-b6cd-4cf0-b560-1276d49fb09a
+    path: data-model.objectschema.claim-entity
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Claim Entity
+    description: "Domain entity: a claim about a taxonomy (from notes or a client), with its triage and verdict."
+    attributes: &a30
+      type: object
+    source_reference: &a31
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/claims.py
+          symbol: Claim
+    metadata: &a32
+      created_at: 2026-11-19T14:54:15.821Z
+      updated_at: 2026-11-19T14:54:15.821Z
+      version: 1
+  after:
+    id: 1155ce47-b6cd-4cf0-b560-1276d49fb09a
+    path: data-model.objectschema.claim-entity
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Claim Entity
+    description: "Domain entity: a claim about a taxonomy (from notes or a client), with its triage and verdict. #2028: it points at its note (Claim Note) instead of copying the note's text, keeps its verdict history (Claim Verdict), and records supersession (superseded_by, superseded_at); its state (open, triaged, judged, resolved, not a defect, superseded) is derived. #2022: resolved_by_operation_id. #2024: note source agent, naming the agent."
+    attributes: *a30
+    source_reference: *a31
+    metadata: *a32
+  timestamp: 2026-12-05T13:11:52.936Z
+  sequenceNumber: 42
+- type: update
+  elementId: data-model.objectschema.proposed-operation
+  layerName: data-model
+  before:
+    id: 066a86b3-e78a-438c-a0ad-5e94092bb955
+    path: data-model.objectschema.proposed-operation
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Proposed Operation
+    description: "ProposedOperation: one proposed change (create, update or delete of an entity), with its status and decision. Status pending, applied, rejected, failed, or withdrawn (removed by its proposer, or its proposal withdrawn: not a decision). amended_at and amendments record changes its proposer made while it was pending. A restore create names a free target id (the deleted entity's snapshot id), so a reversal recreates it with its old id; a rejection carries a RejectionReason code (incorrect, keep_current and outdated added). An update may carry text_edits (anchored edits of description, vision or standard_reference, by field): fields then holds the text they resolved to and base the text they were resolved against, both rewritten to what was applied when accepted."
+    attributes: &a33
+      type: object
+    source_reference: &a34
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/proposals.py
+          symbol: ProposedOperation
+    metadata: &a35
+      created_at: 2026-11-19T14:54:15.821Z
+      updated_at: 2026-11-19T14:54:15.821Z
+      version: 1
+  after:
+    id: 066a86b3-e78a-438c-a0ad-5e94092bb955
+    path: data-model.objectschema.proposed-operation
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Proposed Operation
+    description: "ProposedOperation: one proposed change (create, update or delete of an entity), with its status and decision. Status pending, applied, rejected, failed, or withdrawn (removed by its proposer, or its proposal withdrawn: not a decision). amended_at and amendments record changes its proposer made while it was pending. A restore create names a free target id (the deleted entity's snapshot id), so a reversal recreates it with its old id; a rejection carries a RejectionReason code (incorrect, keep_current and outdated added). An update may carry text_edits (anchored edits of description, vision or standard_reference, by field): fields then holds the text they resolved to and base the text they were resolved against, both rewritten to what was applied when accepted. resolves_claim_ids (#2022): the claims it resolves once applied."
+    attributes: *a33
+    source_reference: *a34
+    metadata: *a35
+  timestamp: 2026-12-05T13:11:52.991Z
+  sequenceNumber: 43
+- type: update
+  elementId: data-store.collection.claims
+  layerName: data-store
+  before:
+    id: 77146fb0-9195-42e0-abb7-f151d9ae240c
+    path: data-store.collection.claims
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: claims
+    description: A taxonomy's claims, with triage answers and verdicts (local.db).
+    attributes: &a36
+      collectionType: TABLE
+    source_reference: &a37
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: ClaimRecord
+    metadata: &a38
+      created_at: 2026-11-19T14:55:18.999Z
+      updated_at: 2026-11-19T14:55:18.999Z
+      version: 1
+  after:
+    id: 77146fb0-9195-42e0-abb7-f151d9ae240c
+    path: data-store.collection.claims
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: claims
+    description: "A taxonomy's claims, with triage answers and the latest verdict (local.db). #2028: note_id references claim_notes in place of the note text copy; superseded_by and superseded_at mark a claim a re-split dropped; earlier verdicts are in claim_verdicts. #2022: resolved_by_operation_id."
+    attributes: *a36
+    source_reference: *a37
+    metadata: *a38
+  timestamp: 2026-12-05T13:11:53.137Z
+  sequenceNumber: 44
+- type: update
+  elementId: api.operation.list-claims
+  layerName: api
+  before:
+    id: c101123f-d8c1-4d00-971f-fde76ec73eac
+    path: api.operation.list-claims
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: List Claims
+    description: The taxonomy's claims, oldest first.
+    attributes: &a39
+      operationId: list_claims_api_taxonomies__taxonomy_id__claims_get
+      summary: List Claims
+      tags: claims
+      http_method: GET
+      http_path: /api/taxonomies/{taxonomy_id}/claims
+    source_reference: &a40
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/claims_routes.py
+          symbol: list_claims
+    metadata: &a41
+      created_at: 2026-11-19T14:46:21.105Z
+      updated_at: 2026-11-19T14:46:21.105Z
+      version: 1
+  after:
+    id: c101123f-d8c1-4d00-971f-fde76ec73eac
+    path: api.operation.list-claims
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: List Claims
+    description: "The taxonomy's claims, oldest first. Filters by state (open, triaged, judged, resolved, not a defect, superseded; default those still needing attention, #2028) and by the proposal a claim's note came from (#2023); each claim carries its state."
+    attributes: *a39
+    source_reference: *a40
+    metadata: *a41
+  timestamp: 2026-12-05T13:11:53.211Z
+  sequenceNumber: 45
+- type: update
+  elementId: api.operation.set-claim-verdict
+  layerName: api
+  before:
+    id: 72d97f77-4021-4ec4-afc3-fcaf1854230f
+    path: api.operation.set-claim-verdict
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Set Claim Verdict
+    description: Record a person's verdict on a claim, replacing any earlier one.
+    attributes: &a42
+      operationId: set_claim_verdict_api_claims__claim_id__verdict_put
+      summary: Set Claim Verdict
+      tags: claims
+      http_method: PUT
+      http_path: /api/claims/{claim_id}/verdict
+    source_reference: &a43
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/claims_routes.py
+          symbol: set_claim_verdict
+    metadata: &a44
+      created_at: 2026-11-19T14:46:21.105Z
+      updated_at: 2026-11-19T14:46:21.105Z
+      version: 1
+  after:
+    id: 72d97f77-4021-4ec4-afc3-fcaf1854230f
+    path: api.operation.set-claim-verdict
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Set Claim Verdict
+    description: Record a person's verdict on a claim; an earlier verdict is kept in the claim's verdict history (#2028).
+    attributes: *a42
+    source_reference: *a43
+    metadata: *a44
+  timestamp: 2026-12-05T13:11:53.287Z
+  sequenceNumber: 46
+- type: update
+  elementId: api.operation.clear-claim-verdict
+  layerName: api
+  before:
+    id: 45673314-1a8a-4e19-b1c5-27d5b20a0572
+    path: api.operation.clear-claim-verdict
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Clear Claim Verdict
+    attributes: &a45
+      operationId: clear_claim_verdict_api_claims__claim_id__verdict_delete
+      summary: Clear Claim Verdict
+      tags: claims
+      http_method: DELETE
+      http_path: /api/claims/{claim_id}/verdict
+    source_reference: &a46
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/claims_routes.py
+          symbol: clear_claim_verdict
+    metadata: &a47
+      created_at: 2026-11-19T14:46:21.105Z
+      updated_at: 2026-11-19T14:46:21.105Z
+      version: 1
+  after:
+    id: 45673314-1a8a-4e19-b1c5-27d5b20a0572
+    path: api.operation.clear-claim-verdict
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Clear Claim Verdict
+    attributes: *a45
+    source_reference: *a46
+    metadata: *a47
+    description: Clear a claim's verdict; the cleared verdict stays in its history, with who cleared it and when (#2028).
+  timestamp: 2026-12-05T13:11:53.362Z
+  sequenceNumber: 47
+- type: update
+  elementId: api.operation.export-claims
+  layerName: api
+  before:
+    id: a82b7911-1ac8-4cf7-8757-94ad87d38161
+    path: api.operation.export-claims
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Export Claims
+    description: The taxonomy's claims as JSONL.
+    attributes: &a48
+      operationId: export_claims_api_taxonomies__taxonomy_id__claims_export_get
+      summary: Export Claims
+      tags: claims
+      http_method: GET
+      http_path: /api/taxonomies/{taxonomy_id}/claims/export
+    source_reference: &a49
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/claims_routes.py
+          symbol: export_claims
+    metadata: &a50
+      created_at: 2026-11-19T14:46:21.105Z
+      updated_at: 2026-11-19T14:46:21.105Z
+      version: 1
+  after:
+    id: a82b7911-1ac8-4cf7-8757-94ad87d38161
+    path: api.operation.export-claims
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Export Claims
+    description: The taxonomy's claims as JSONL, each with its state, verdict history, supersession and resolving operation (#2028), so a taxonomy's claims travel and back up as one file.
+    attributes: *a48
+    source_reference: *a49
+    metadata: *a50
+  timestamp: 2026-12-05T13:11:53.516Z
+  sequenceNumber: 48
+- type: update
+  elementId: api.operation.create-proposal
+  layerName: api
+  before:
+    id: 2badf872-9c51-402b-9748-8ad7e28c0127
+    path: api.operation.create-proposal
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Create Proposal
+    description: Propose changes to a taxonomy; every operation starts pending.
+    attributes: &a51
+      operationId: create_proposal_api_proposals_post
+      summary: Create Proposal
+      tags: proposals
+      http_method: POST
+      http_path: /api/proposals
+    source_reference: &a52
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/proposals_routes.py
+          symbol: create_proposal
+    metadata: &a53
+      created_at: 2026-11-19T14:46:21.105Z
+      updated_at: 2026-11-19T14:46:21.105Z
+      version: 1
+  after:
+    id: 2badf872-9c51-402b-9748-8ad7e28c0127
+    path: api.operation.create-proposal
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Create Proposal
+    description: Propose changes to a taxonomy; every operation starts pending. An operation may name the claims it resolves (#2022).
+    attributes: *a51
+    source_reference: *a52
+    metadata: *a53
+  timestamp: 2026-12-05T13:11:53.593Z
+  sequenceNumber: 49
+- type: update
+  elementId: api.operation.list-advocates
+  layerName: api
+  before:
+    id: a1e1c79d-8daa-4e03-9b38-28a921b2f2d5
+    path: api.operation.list-advocates
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: List Advocates
+    description: GET /api/advocates — the workspace's advocates by name; retired ones with include_retired=true.
+    attributes: &a54
+      operationId: list_advocates
+      summary: List the workspace's advocates
+      tags: advocates
+      http_method: GET
+      http_path: /api/advocates
+    source_reference: &a55
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: list_advocates
+    metadata: &a56
+      created_at: 2026-12-03T22:06:36.115Z
+      updated_at: 2026-12-03T22:06:36.115Z
+      version: 1
+  after:
+    id: a1e1c79d-8daa-4e03-9b38-28a921b2f2d5
+    path: api.operation.list-advocates
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: List Advocates
+    description: GET /api/advocates — the workspace's advocates by name; retired ones with include_retired=true. Each carries its hit rate per persona version from judged claims (#2025).
+    attributes: *a54
+    source_reference: *a55
+    metadata: *a56
+  timestamp: 2026-12-05T13:11:53.749Z
+  sequenceNumber: 50
+- type: update
+  elementId: api.operation.get-advocate
+  layerName: api
+  before:
+    id: d1a58bd4-1ba6-4d31-b7ed-b63ed3bb58f5
+    path: api.operation.get-advocate
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Get Advocate
+    description: GET /api/advocates/{advocate_id} — one advocate, retired or not, with its version and persona digest; 404 when there is none.
+    attributes: &a57
+      operationId: get_advocate
+      summary: Read one advocate
+      tags: advocates
+      http_method: GET
+      http_path: /api/advocates/{advocate_id}
+    source_reference: &a58
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/advocate_routes.py
+          symbol: get_advocate
+    metadata: &a59
+      created_at: 2026-12-03T22:06:36.116Z
+      updated_at: 2026-12-03T22:06:36.116Z
+      version: 1
+  after:
+    id: d1a58bd4-1ba6-4d31-b7ed-b63ed3bb58f5
+    path: api.operation.get-advocate
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Get Advocate
+    description: GET /api/advocates/{advocate_id} — one advocate, retired or not, with its version, persona digest and hit rate per persona version (#2025); 404 when there is none.
+    attributes: *a57
+    source_reference: *a58
+    metadata: *a59
+  timestamp: 2026-12-05T13:11:53.881Z
+  sequenceNumber: 51
+- type: update
+  elementId: product.feature.claims-page
+  layerName: product
+  before:
+    id: bce00938-7614-44ac-8234-3afe04d69674
+    path: product.feature.claims-page
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Claims Page
+    description: "/app/claims: filter, claim inspector, verdicts and export."
+    attributes: &a60
+      priority: medium
+      status: delivered
+    metadata: &a61
+      created_at: 2026-11-19T16:21:41.307Z
+      updated_at: 2026-11-19T16:21:41.307Z
+      version: 1
+  after:
+    id: bce00938-7614-44ac-8234-3afe04d69674
+    path: product.feature.claims-page
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Claims Page
+    description: "/app/claims: filter (by state, default those still needing attention, and by the proposal a claim's note came from), claim inspector (state, verdict history, the resolving proposal, supersession), verdicts, a one-click agree on claims from the person's own decision reasons, and export (#2022, #2023, #2028)."
+    attributes: *a60
+    metadata: *a61
+  timestamp: 2026-12-05T13:11:53.976Z
+  sequenceNumber: 52
+- type: update
+  elementId: product.feature.advocates-page
+  layerName: product
+  before:
+    id: b2d495ed-2913-4abe-965b-c36ecd0fda6f
+    path: product.feature.advocates-page
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Advocates page
+    description: Define, edit and retire advocates, and assign a panel of them to each taxonomy.
+    attributes: &a62
+      priority: medium
+      status: proposed
+    source_reference: &a63
+      provenance: manual
+      locations:
+        - file: ux/src/components/advocates/AdvocatesPage.tsx
+          symbol: AdvocatesPage
+    metadata: &a64
+      created_at: 2026-11-29T10:54:50.383Z
+      updated_at: 2026-11-29T10:54:50.383Z
+      version: 1
+  after:
+    id: b2d495ed-2913-4abe-965b-c36ecd0fda6f
+    path: product.feature.advocates-page
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Advocates page
+    description: Define, edit and retire advocates, and assign a panel of them to each taxonomy. Each advocate shows its hit rate per persona version from judged claims (#2025).
+    attributes: *a62
+    source_reference: *a63
+    metadata: *a64
+  timestamp: 2026-12-05T13:11:54.065Z
+  sequenceNumber: 53
+- type: update
+  elementId: ux.view.claims-view
+  layerName: ux
+  before:
+    id: 42b7743f-d101-415a-a34b-eb43ef5cf37e
+    path: ux.view.claims-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Claims View
+    description: A taxonomy's claims with triage and verdicts.
+    attributes: &a65
+      type: page
+      routable: true
+    source_reference: &a66
+      provenance: extracted
+      locations:
+        - file: ux/src/routes/app/claims.tsx
+          symbol: ClaimsRoute
+    metadata: &a67
+      created_at: 2026-11-19T14:59:11.248Z
+      updated_at: 2026-11-19T14:59:11.248Z
+      version: 1
+  after:
+    id: 42b7743f-d101-415a-a34b-eb43ef5cf37e
+    path: ux.view.claims-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Claims View
+    description: "A taxonomy's claims with triage and verdicts, filtered by state (default those still needing attention) and by proposal (?proposal), each row with its state (#2022, #2023, #2028)."
+    attributes: *a65
+    source_reference: *a66
+    metadata: *a67
+  timestamp: 2026-12-05T13:11:54.205Z
+  sequenceNumber: 54
+- type: update
+  elementId: ux.subview.claim-inspector
+  layerName: ux
+  before:
+    id: beb9b141-8c04-4acf-827d-d3048d704ffb
+    path: ux.subview.claim-inspector
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Claim Inspector
+    description: "Inspector for one claim: triage answers and verdict form. The verdict form offers the categories the claim's triage run used (from its triage probabilities) plus the neutral default categories, not a client's list."
+    source_reference: &a68
+      provenance: extracted
+      locations:
+        - file: ux/src/components/claims/ClaimInspector.tsx
+          symbol: ClaimInspector
+        - file: ux/src/components/claims/ClaimInspector.tsx
+          symbol: ux.src.components.claims.ClaimInspector
+    metadata: &a69
+      created_at: 2026-11-19T15:02:28.473Z
+      updated_at: 2026-11-19T15:02:28.473Z
+      version: 1
+  after:
+    id: beb9b141-8c04-4acf-827d-d3048d704ffb
+    path: ux.subview.claim-inspector
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Claim Inspector
+    description: "Inspector for one claim: state, triage answers, verdict form and verdict history, the proposal that resolved it or the split that superseded it (#2022, #2028), and Agree for a claim from the person's own decision reason (#2023). The verdict form offers the categories the claim's triage run used (from its triage probabilities) plus the neutral default categories, not a client's list."
+    source_reference: *a68
+    metadata: *a69
+  timestamp: 2026-12-05T13:11:54.328Z
+  sequenceNumber: 55
+- type: update
+  elementId: ux.subview.advocate-inspector
+  layerName: ux
+  before:
+    id: 0b40e104-8b48-4a5a-8d82-f228ea223949
+    path: ux.subview.advocate-inspector
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Advocate Inspector
+    description: "The selected advocate: who it speaks for, its perspective, its stated bar for oppose when it has one, its configuration, version and digest, the panels it sits on, and edit and retire actions."
+    attributes: &a70
+      title: Advocate
+    source_reference: &a71
+      provenance: extracted
+      locations:
+        - file: ux/src/components/advocates/AdvocateInspector.tsx
+          symbol: AdvocateInspector
+    metadata: &a72
+      created_at: 2026-12-03T22:51:02.318Z
+      updated_at: 2026-12-03T22:51:02.318Z
+      version: 1
+  after:
+    id: 0b40e104-8b48-4a5a-8d82-f228ea223949
+    path: ux.subview.advocate-inspector
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Advocate Inspector
+    description: "The selected advocate: who it speaks for, its perspective, its stated bar for oppose when it has one, its configuration, version and digest, its hit rate per persona version from judged claims (#2025), the panels it sits on, and edit and retire actions."
+    attributes: *a70
+    source_reference: *a71
+    metadata: *a72
+  timestamp: 2026-12-05T13:11:54.516Z
+  sequenceNumber: 56
+- type: update
+  elementId: navigation.route.claims-route
+  layerName: navigation
+  before:
+    id: 088a2c79-09c5-46d7-bf26-fb9184856e68
+    path: navigation.route.claims-route
+    spec_node_id: navigation.route
+    type: route
+    layer_id: navigation
+    name: Claims Route
+    attributes: &a73
+      type: public
+      title: /app/claims
+    source_reference: &a74
+      provenance: extracted
+      locations:
+        - file: ux/src/routes/app/claims.tsx
+          symbol: Route
+    metadata: &a75
+      created_at: 2026-11-19T14:59:11.248Z
+      updated_at: 2026-11-19T14:59:11.248Z
+      version: 1
+  after:
+    id: 088a2c79-09c5-46d7-bf26-fb9184856e68
+    path: navigation.route.claims-route
+    spec_node_id: navigation.route
+    type: route
+    layer_id: navigation
+    name: Claims Route
+    attributes: *a73
+    source_reference: *a74
+    metadata: *a75
+    description: /app/claims, with the filters in the search params (taxonomy, state, proposal) so a proposal's claims can be linked to (#2023).
+  timestamp: 2026-12-05T13:11:54.674Z
+  sequenceNumber: 57
+- type: relationship-add
+  elementId: motivation.requirement.a-claim-never-loses-a-judgment::realizes::motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured
+  layerName: motivation
+  after:
+    source: motivation.requirement.a-claim-never-loses-a-judgment
+    target: motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 58
+- type: relationship-add
+  elementId: product.milestone.review-keeps-its-reasons-as-judged-claims::satisfies::motivation.requirement.a-claim-never-loses-a-judgment
+  layerName: product
+  after:
+    source: product.milestone.review-keeps-its-reasons-as-judged-claims
+    target: motivation.requirement.a-claim-never-loses-a-judgment
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 59
+- type: relationship-add
+  elementId: motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment::realizes::motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured
+  layerName: motivation
+  after:
+    source: motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
+    target: motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 60
+- type: relationship-add
+  elementId: product.milestone.review-keeps-its-reasons-as-judged-claims::satisfies::motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
+  layerName: product
+  after:
+    source: product.milestone.review-keeps-its-reasons-as-judged-claims
+    target: motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 61
+- type: relationship-add
+  elementId: motivation.requirement.agent-claims-stay-apart-from-peoples::realizes::motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured
+  layerName: motivation
+  after:
+    source: motivation.requirement.agent-claims-stay-apart-from-peoples
+    target: motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 62
+- type: relationship-add
+  elementId: product.milestone.review-keeps-its-reasons-as-judged-claims::satisfies::motivation.requirement.agent-claims-stay-apart-from-peoples
+  layerName: product
+  after:
+    source: product.milestone.review-keeps-its-reasons-as-judged-claims
+    target: motivation.requirement.agent-claims-stay-apart-from-peoples
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 63
+- type: relationship-add
+  elementId: motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured::realizes::motivation.goal.ontology-workbench-for-client-projects
+  layerName: motivation
+  after:
+    source: motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured
+    target: motivation.goal.ontology-workbench-for-client-projects
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 64
+- type: relationship-add
+  elementId: product.feature.claims-from-conversations::scheduled-for::product.milestone.review-keeps-its-reasons-as-judged-claims
+  layerName: product
+  after:
+    source: product.feature.claims-from-conversations
+    target: product.milestone.review-keeps-its-reasons-as-judged-claims
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 65
+- type: relationship-add
+  elementId: product.feature.claims-from-conversations::realizes::product.softwarecapability.claims-triage
+  layerName: product
+  after:
+    source: product.feature.claims-from-conversations
+    target: product.softwarecapability.claims-triage
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 66
+- type: relationship-add
+  elementId: product.feature.proposals-resolve-claims::scheduled-for::product.milestone.review-keeps-its-reasons-as-judged-claims
+  layerName: product
+  after:
+    source: product.feature.proposals-resolve-claims
+    target: product.milestone.review-keeps-its-reasons-as-judged-claims
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 67
+- type: relationship-add
+  elementId: product.feature.proposals-resolve-claims::realizes::product.softwarecapability.claims-triage
+  layerName: product
+  after:
+    source: product.feature.proposals-resolve-claims
+    target: product.softwarecapability.claims-triage
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 68
+- type: relationship-add
+  elementId: product.feature.claim-history::scheduled-for::product.milestone.review-keeps-its-reasons-as-judged-claims
+  layerName: product
+  after:
+    source: product.feature.claim-history
+    target: product.milestone.review-keeps-its-reasons-as-judged-claims
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 69
+- type: relationship-add
+  elementId: product.feature.claim-history::realizes::product.softwarecapability.claims-triage
+  layerName: product
+  after:
+    source: product.feature.claim-history
+    target: product.softwarecapability.claims-triage
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 70
+- type: relationship-add
+  elementId: product.feature.proposal-review-splits-its-reasons-into-claims::scheduled-for::product.milestone.review-keeps-its-reasons-as-judged-claims
+  layerName: product
+  after:
+    source: product.feature.proposal-review-splits-its-reasons-into-claims
+    target: product.milestone.review-keeps-its-reasons-as-judged-claims
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 71
+- type: relationship-add
+  elementId: product.feature.proposal-review-splits-its-reasons-into-claims::realizes::product.softwarecapability.claims-triage
+  layerName: product
+  after:
+    source: product.feature.proposal-review-splits-its-reasons-into-claims
+    target: product.softwarecapability.claims-triage
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 72
+- type: relationship-add
+  elementId: product.feature.advocate-concerns-become-claims::scheduled-for::product.milestone.review-keeps-its-reasons-as-judged-claims
+  layerName: product
+  after:
+    source: product.feature.advocate-concerns-become-claims
+    target: product.milestone.review-keeps-its-reasons-as-judged-claims
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 73
+- type: relationship-add
+  elementId: product.feature.advocate-concerns-become-claims::realizes::product.softwarecapability.claims-triage
+  layerName: product
+  after:
+    source: product.feature.advocate-concerns-become-claims
+    target: product.softwarecapability.claims-triage
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 74
+- type: relationship-add
+  elementId: product.feature.advocate-hit-rate::scheduled-for::product.milestone.review-keeps-its-reasons-as-judged-claims
+  layerName: product
+  after:
+    source: product.feature.advocate-hit-rate
+    target: product.milestone.review-keeps-its-reasons-as-judged-claims
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 75
+- type: relationship-add
+  elementId: product.feature.advocate-hit-rate::realizes::product.softwarecapability.claims-triage
+  layerName: product
+  after:
+    source: product.feature.advocate-hit-rate
+    target: product.softwarecapability.claims-triage
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 76
+- type: relationship-add
+  elementId: product.feature.claims-from-conversations::satisfies::motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
+  layerName: product
+  after:
+    source: product.feature.claims-from-conversations
+    target: motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 77
+- type: relationship-add
+  elementId: product.feature.claim-history::satisfies::motivation.requirement.a-claim-never-loses-a-judgment
+  layerName: product
+  after:
+    source: product.feature.claim-history
+    target: motivation.requirement.a-claim-never-loses-a-judgment
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 78
+- type: relationship-add
+  elementId: product.feature.proposal-review-splits-its-reasons-into-claims::satisfies::motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
+  layerName: product
+  after:
+    source: product.feature.proposal-review-splits-its-reasons-into-claims
+    target: motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 79
+- type: relationship-add
+  elementId: product.feature.advocate-concerns-become-claims::satisfies::motivation.requirement.agent-claims-stay-apart-from-peoples
+  layerName: product
+  after:
+    source: product.feature.advocate-concerns-become-claims
+    target: motivation.requirement.agent-claims-stay-apart-from-peoples
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 80
+- type: relationship-add
+  elementId: product.feature.advocate-hit-rate::satisfies::motivation.requirement.agent-claims-stay-apart-from-peoples
+  layerName: product
+  after:
+    source: product.feature.advocate-hit-rate
+    target: motivation.requirement.agent-claims-stay-apart-from-peoples
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 81
+- type: relationship-add
+  elementId: product.feature.proposals-resolve-claims::realizes::product.softwarecapability.proposal-review-and-apply
+  layerName: product
+  after:
+    source: product.feature.proposals-resolve-claims
+    target: product.softwarecapability.proposal-review-and-apply
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 82
+- type: relationship-add
+  elementId: product.feature.claims-from-conversations::realizes::product.softwarecapability.agent-access-over-mcp
+  layerName: product
+  after:
+    source: product.feature.claims-from-conversations
+    target: product.softwarecapability.agent-access-over-mcp
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 83
+- type: relationship-add
+  elementId: product.feature.claims-from-conversations::serves::product.persona.ontology-curator
+  layerName: product
+  after:
+    source: product.feature.claims-from-conversations
+    target: product.persona.ontology-curator
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 84
+- type: relationship-add
+  elementId: product.feature.advocate-hit-rate::serves::product.persona.ontology-curator
+  layerName: product
+  after:
+    source: product.feature.advocate-hit-rate
+    target: product.persona.ontology-curator
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 85
+- type: relationship-add
+  elementId: application.applicationcomponent.claim-chat-tools::satisfies::motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
+  layerName: application
+  after:
+    source: application.applicationcomponent.claim-chat-tools
+    target: motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 86
+- type: relationship-add
+  elementId: application.applicationservice.claim-service::realizes::product.feature.claim-history
+  layerName: application
+  after:
+    source: application.applicationservice.claim-service
+    target: product.feature.claim-history
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 87
+- type: relationship-add
+  elementId: application.applicationservice.claim-service::satisfies::motivation.requirement.a-claim-never-loses-a-judgment
+  layerName: application
+  after:
+    source: application.applicationservice.claim-service
+    target: motivation.requirement.a-claim-never-loses-a-judgment
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 88
+- type: relationship-add
+  elementId: application.applicationservice.claim-service::realizes::product.feature.proposals-resolve-claims
+  layerName: application
+  after:
+    source: application.applicationservice.claim-service
+    target: product.feature.proposals-resolve-claims
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 89
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::realizes::product.feature.proposals-resolve-claims
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: product.feature.proposals-resolve-claims
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 90
+- type: relationship-add
+  elementId: application.applicationprocess.notes-to-claims-pipeline::satisfies::motivation.requirement.agent-claims-stay-apart-from-peoples
+  layerName: application
+  after:
+    source: application.applicationprocess.notes-to-claims-pipeline
+    target: motivation.requirement.agent-claims-stay-apart-from-peoples
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 91
+- type: relationship-add
+  elementId: application.applicationprocess.notes-to-claims-pipeline::satisfies::motivation.requirement.a-claim-never-loses-a-judgment
+  layerName: application
+  after:
+    source: application.applicationprocess.notes-to-claims-pipeline
+    target: motivation.requirement.a-claim-never-loses-a-judgment
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 92
+- type: relationship-add
+  elementId: application.applicationservice.opinion-service::serves::application.applicationprocess.notes-to-claims-pipeline
+  layerName: application
+  after:
+    source: application.applicationservice.opinion-service
+    target: application.applicationprocess.notes-to-claims-pipeline
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 93
+- type: relationship-add
+  elementId: application.applicationservice.claim-service::serves::application.applicationprocess.advocate-review-pipeline
+  layerName: application
+  after:
+    source: application.applicationservice.claim-service
+    target: application.applicationprocess.advocate-review-pipeline
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 94
+- type: relationship-add
+  elementId: application.applicationservice.claim-service::serves::application.applicationfunction.advocate-hit-rate
+  layerName: application
+  after:
+    source: application.applicationservice.claim-service
+    target: application.applicationfunction.advocate-hit-rate
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 95
+- type: relationship-add
+  elementId: application.applicationfunction.advocate-hit-rate::accesses::data-model.objectschema.advocate-hit-rate
+  layerName: application
+  after:
+    source: application.applicationfunction.advocate-hit-rate
+    target: data-model.objectschema.advocate-hit-rate
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 96
+- type: relationship-add
+  elementId: data-model.objectschema.claim-note::maps-to::data-store.collection.claim-notes
+  layerName: data-model
+  after:
+    source: data-model.objectschema.claim-note
+    target: data-store.collection.claim-notes
+    predicate: maps-to
+    layer: data-model
+    targetLayer: data-store
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 97
+- type: relationship-add
+  elementId: data-model.objectschema.claim-verdict::maps-to::data-store.collection.claim-verdicts
+  layerName: data-model
+  after:
+    source: data-model.objectschema.claim-verdict
+    target: data-store.collection.claim-verdicts
+    predicate: maps-to
+    layer: data-model
+    targetLayer: data-store
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 98
+- type: relationship-add
+  elementId: data-model.objectschema.claim-note::realizes::business.businessobject.claim
+  layerName: data-model
+  after:
+    source: data-model.objectschema.claim-note
+    target: business.businessobject.claim
+    predicate: realizes
+    layer: data-model
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 99
+- type: relationship-add
+  elementId: data-model.objectschema.claim-verdict::realizes::business.businessobject.claim
+  layerName: data-model
+  after:
+    source: data-model.objectschema.claim-verdict
+    target: business.businessobject.claim
+    predicate: realizes
+    layer: data-model
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 100
+- type: relationship-add
+  elementId: application.applicationcomponent.sqlite-claim-repository::accesses::data-model.objectschema.claim-note
+  layerName: application
+  after:
+    source: application.applicationcomponent.sqlite-claim-repository
+    target: data-model.objectschema.claim-note
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 101
+- type: relationship-add
+  elementId: application.applicationcomponent.sqlite-claim-repository::accesses::data-model.objectschema.claim-verdict
+  layerName: application
+  after:
+    source: application.applicationcomponent.sqlite-claim-repository
+    target: data-model.objectschema.claim-verdict
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 102
+- type: relationship-add
+  elementId: application.applicationcomponent.sqlite-claim-repository::accesses::data-store.collection.claim-notes
+  layerName: application
+  after:
+    source: application.applicationcomponent.sqlite-claim-repository
+    target: data-store.collection.claim-notes
+    predicate: accesses
+    layer: application
+    targetLayer: data-store
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 103
+- type: relationship-add
+  elementId: application.applicationcomponent.sqlite-claim-repository::accesses::data-store.collection.claim-verdicts
+  layerName: application
+  after:
+    source: application.applicationcomponent.sqlite-claim-repository
+    target: data-store.collection.claim-verdicts
+    predicate: accesses
+    layer: application
+    targetLayer: data-store
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 104
+- type: relationship-add
+  elementId: application.applicationprocess.notes-to-claims-pipeline::accesses::data-model.objectschema.claim-note
+  layerName: application
+  after:
+    source: application.applicationprocess.notes-to-claims-pipeline
+    target: data-model.objectschema.claim-note
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 105
+- type: relationship-add
+  elementId: application.applicationservice.claim-service::accesses::data-model.objectschema.claim-verdict
+  layerName: application
+  after:
+    source: application.applicationservice.claim-service
+    target: data-model.objectschema.claim-verdict
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 106
+- type: relationship-add
+  elementId: data-store.database.localdb::composes::data-store.collection.claim-notes
+  layerName: data-store
+  after:
+    source: data-store.database.localdb
+    target: data-store.collection.claim-notes
+    predicate: composes
+    layer: data-store
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 107
+- type: relationship-add
+  elementId: data-store.database.localdb::composes::data-store.collection.claim-verdicts
+  layerName: data-store
+  after:
+    source: data-store.database.localdb
+    target: data-store.collection.claim-verdicts
+    predicate: composes
+    layer: data-store
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 108
+- type: relationship-add
+  elementId: data-store.collection.claim-notes::references::data-store.collection.ontology-entities
+  layerName: data-store
+  after:
+    source: data-store.collection.claim-notes
+    target: data-store.collection.ontology-entities
+    predicate: references
+    layer: data-store
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 109
+- type: relationship-add
+  elementId: data-store.collection.claim-verdicts::references::data-store.collection.claims
+  layerName: data-store
+  after:
+    source: data-store.collection.claim-verdicts
+    target: data-store.collection.claims
+    predicate: references
+    layer: data-store
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 110
+- type: relationship-add
+  elementId: data-store.collection.claims::references::data-store.collection.claim-notes
+  layerName: data-store
+  after:
+    source: data-store.collection.claims
+    target: data-store.collection.claim-notes
+    predicate: references
+    layer: data-store
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 111
+- type: relationship-add
+  elementId: data-store.collection.claims::references::data-store.collection.proposal-operations
+  layerName: data-store
+  after:
+    source: data-store.collection.claims
+    target: data-store.collection.proposal-operations
+    predicate: references
+    layer: data-store
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 112
+- type: relationship-add
+  elementId: data-store.collection.claims::composes::data-store.field.resolved-by-operation-id
+  layerName: data-store
+  after:
+    source: data-store.collection.claims
+    target: data-store.field.resolved-by-operation-id
+    predicate: composes
+    layer: data-store
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 113
+- type: relationship-add
+  elementId: data-store.collection.claims::composes::data-store.field.superseded-by
+  layerName: data-store
+  after:
+    source: data-store.collection.claims
+    target: data-store.field.superseded-by
+    predicate: composes
+    layer: data-store
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 114
+- type: relationship-add
+  elementId: data-store.collection.claims::composes::data-store.field.note-id
+  layerName: data-store
+  after:
+    source: data-store.collection.claims
+    target: data-store.field.note-id
+    predicate: composes
+    layer: data-store
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 115
+- type: relationship-add
+  elementId: data-store.collection.proposal-operations::composes::data-store.field.resolves-claim-ids
+  layerName: data-store
+  after:
+    source: data-store.collection.proposal-operations
+    target: data-store.field.resolves-claim-ids
+    predicate: composes
+    layer: data-store
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 116
+- type: relationship-add
+  elementId: data-store.collection.claim-notes::realizes::business.businessobject.claim
+  layerName: data-store
+  after:
+    source: data-store.collection.claim-notes
+    target: business.businessobject.claim
+    predicate: realizes
+    layer: data-store
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 117
+- type: relationship-add
+  elementId: data-store.collection.claim-verdicts::satisfies::motivation.requirement.a-claim-never-loses-a-judgment
+  layerName: data-store
+  after:
+    source: data-store.collection.claim-verdicts
+    target: motivation.requirement.a-claim-never-loses-a-judgment
+    predicate: satisfies
+    layer: data-store
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 118
+- type: relationship-add
+  elementId: api.operation.agree-with-claim::references::application.applicationservice.claim-service
+  layerName: api
+  after:
+    source: api.operation.agree-with-claim
+    target: application.applicationservice.claim-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 119
+- type: relationship-add
+  elementId: api.operation.agree-with-claim::exposes::product.feature.claims-page
+  layerName: api
+  after:
+    source: api.operation.agree-with-claim
+    target: product.feature.claims-page
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 120
+- type: relationship-add
+  elementId: api.operation.agree-with-claim::exposes::product.feature.proposal-review-splits-its-reasons-into-claims
+  layerName: api
+  after:
+    source: api.operation.agree-with-claim
+    target: product.feature.proposal-review-splits-its-reasons-into-claims
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 121
+- type: relationship-add
+  elementId: api.operation.list-claims::exposes::product.feature.claim-history
+  layerName: api
+  after:
+    source: api.operation.list-claims
+    target: product.feature.claim-history
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 122
+- type: relationship-add
+  elementId: api.operation.export-claims::exposes::product.feature.claim-history
+  layerName: api
+  after:
+    source: api.operation.export-claims
+    target: product.feature.claim-history
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 123
+- type: relationship-add
+  elementId: api.operation.create-proposal::exposes::product.feature.proposals-resolve-claims
+  layerName: api
+  after:
+    source: api.operation.create-proposal
+    target: product.feature.proposals-resolve-claims
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 124
+- type: relationship-add
+  elementId: api.operation.list-advocates::exposes::product.feature.advocate-hit-rate
+  layerName: api
+  after:
+    source: api.operation.list-advocates
+    target: product.feature.advocate-hit-rate
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 125
+- type: relationship-add
+  elementId: api.operation.get-advocate::exposes::product.feature.advocate-hit-rate
+  layerName: api
+  after:
+    source: api.operation.get-advocate
+    target: product.feature.advocate-hit-rate
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 126
+- type: relationship-add
+  elementId: ux.actioncomponent.agree-with-my-reason::triggers::api.operation.agree-with-claim
+  layerName: ux
+  after:
+    source: ux.actioncomponent.agree-with-my-reason
+    target: api.operation.agree-with-claim
+    predicate: triggers
+    layer: ux
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 127
+- type: relationship-add
+  elementId: ux.actioncomponent.agree-with-my-reason::binds-to::ux.dataconfig.use-agree-with-claim
+  layerName: ux
+  after:
+    source: ux.actioncomponent.agree-with-my-reason
+    target: ux.dataconfig.use-agree-with-claim
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 128
+- type: relationship-add
+  elementId: ux.actioncomponent.agree-with-my-reason::satisfies::motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
+  layerName: ux
+  after:
+    source: ux.actioncomponent.agree-with-my-reason
+    target: motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
+    predicate: satisfies
+    layer: ux
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 129
+- type: relationship-add
+  elementId: ux.subview.advocate-inspector::binds-to::ux.dataconfig.use-advocate-hit-rates
+  layerName: ux
+  after:
+    source: ux.subview.advocate-inspector
+    target: ux.dataconfig.use-advocate-hit-rates
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 130
+- type: relationship-add
+  elementId: ux.dataconfig.use-advocate-hit-rates::maps-to::data-model.objectschema.advocate-hit-rate
+  layerName: ux
+  after:
+    source: ux.dataconfig.use-advocate-hit-rates
+    target: data-model.objectschema.advocate-hit-rate
+    predicate: maps-to
+    layer: ux
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 131
+- type: relationship-add
+  elementId: ux.view.claims-view::realizes::product.feature.claim-history
+  layerName: ux
+  after:
+    source: ux.view.claims-view
+    target: product.feature.claim-history
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 132
+- type: relationship-add
+  elementId: ux.view.claims-view::realizes::product.feature.proposal-review-splits-its-reasons-into-claims
+  layerName: ux
+  after:
+    source: ux.view.claims-view
+    target: product.feature.proposal-review-splits-its-reasons-into-claims
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 133
+- type: relationship-add
+  elementId: ux.view.advocates-view::realizes::product.feature.advocate-hit-rate
+  layerName: ux
+  after:
+    source: ux.view.advocates-view
+    target: product.feature.advocate-hit-rate
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 134
+- type: relationship-add
+  elementId: testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim::tests::application.applicationcomponent.claim-chat-tools
+  layerName: testing
+  after:
+    source: testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim
+    target: application.applicationcomponent.claim-chat-tools
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 135
+- type: relationship-add
+  elementId: testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim::tests::product.feature.claims-from-conversations
+  layerName: testing
+  after:
+    source: testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim
+    target: product.feature.claims-from-conversations
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 136
+- type: relationship-add
+  elementId: testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim::satisfies::motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
+  layerName: testing
+  after:
+    source: testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim
+    target: motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
+    predicate: satisfies
+    layer: testing
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 137
+- type: relationship-add
+  elementId: testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names::tests::application.applicationservice.proposal-service
+  layerName: testing
+  after:
+    source: testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names
+    target: application.applicationservice.proposal-service
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 138
+- type: relationship-add
+  elementId: testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names::tests::product.feature.proposals-resolve-claims
+  layerName: testing
+  after:
+    source: testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names
+    target: product.feature.proposals-resolve-claims
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 139
+- type: relationship-add
+  elementId: testing.testcasesketch.a-forced-re-split-supersedes-judged-claims::tests::application.applicationprocess.notes-to-claims-pipeline
+  layerName: testing
+  after:
+    source: testing.testcasesketch.a-forced-re-split-supersedes-judged-claims
+    target: application.applicationprocess.notes-to-claims-pipeline
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 140
+- type: relationship-add
+  elementId: testing.testcasesketch.a-forced-re-split-supersedes-judged-claims::tests::product.feature.claim-history
+  layerName: testing
+  after:
+    source: testing.testcasesketch.a-forced-re-split-supersedes-judged-claims
+    target: product.feature.claim-history
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 141
+- type: relationship-add
+  elementId: testing.testcasesketch.a-forced-re-split-supersedes-judged-claims::satisfies::motivation.requirement.a-claim-never-loses-a-judgment
+  layerName: testing
+  after:
+    source: testing.testcasesketch.a-forced-re-split-supersedes-judged-claims
+    target: motivation.requirement.a-claim-never-loses-a-judgment
+    predicate: satisfies
+    layer: testing
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 142
+- type: relationship-add
+  elementId: testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims::tests::product.feature.proposal-review-splits-its-reasons-into-claims
+  layerName: testing
+  after:
+    source: testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims
+    target: product.feature.proposal-review-splits-its-reasons-into-claims
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 143
+- type: relationship-add
+  elementId: testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims::tests::application.applicationprocess.claim-triage-pipeline
+  layerName: testing
+  after:
+    source: testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims
+    target: application.applicationprocess.claim-triage-pipeline
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 144
+- type: relationship-add
+  elementId: testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims::tests::api.operation.agree-with-claim
+  layerName: testing
+  after:
+    source: testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims
+    target: api.operation.agree-with-claim
+    predicate: tests
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 145
+- type: relationship-add
+  elementId: testing.testcasesketch.advocate-concerns-split-into-agent-claims::tests::product.feature.advocate-concerns-become-claims
+  layerName: testing
+  after:
+    source: testing.testcasesketch.advocate-concerns-split-into-agent-claims
+    target: product.feature.advocate-concerns-become-claims
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 146
+- type: relationship-add
+  elementId: testing.testcasesketch.advocate-concerns-split-into-agent-claims::tests::application.applicationprocess.notes-to-claims-pipeline
+  layerName: testing
+  after:
+    source: testing.testcasesketch.advocate-concerns-split-into-agent-claims
+    target: application.applicationprocess.notes-to-claims-pipeline
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 147
+- type: relationship-add
+  elementId: testing.testcasesketch.advocate-concerns-split-into-agent-claims::satisfies::motivation.requirement.agent-claims-stay-apart-from-peoples
+  layerName: testing
+  after:
+    source: testing.testcasesketch.advocate-concerns-split-into-agent-claims
+    target: motivation.requirement.agent-claims-stay-apart-from-peoples
+    predicate: satisfies
+    layer: testing
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 148
+- type: relationship-add
+  elementId: testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims::tests::application.applicationfunction.advocate-hit-rate
+  layerName: testing
+  after:
+    source: testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims
+    target: application.applicationfunction.advocate-hit-rate
+    predicate: tests
+    layer: testing
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 149
+- type: relationship-add
+  elementId: testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims::tests::product.feature.advocate-hit-rate
+  layerName: testing
+  after:
+    source: testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims
+    target: product.feature.advocate-hit-rate
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:24.653Z
+  sequenceNumber: 150
+- type: relationship-add
+  elementId: application.applicationservice.claim-service::realizes::product.feature.claims-from-conversations
+  layerName: application
+  after:
+    source: application.applicationservice.claim-service
+    target: product.feature.claims-from-conversations
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:37.724Z
+  sequenceNumber: 151
+- type: relationship-add
+  elementId: application.applicationservice.claim-service::realizes::product.feature.proposal-review-splits-its-reasons-into-claims
+  layerName: application
+  after:
+    source: application.applicationservice.claim-service
+    target: product.feature.proposal-review-splits-its-reasons-into-claims
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:37.724Z
+  sequenceNumber: 152
+- type: relationship-add
+  elementId: application.applicationservice.claim-service::realizes::product.feature.advocate-concerns-become-claims
+  layerName: application
+  after:
+    source: application.applicationservice.claim-service
+    target: product.feature.advocate-concerns-become-claims
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:37.724Z
+  sequenceNumber: 153
+- type: relationship-add
+  elementId: application.applicationservice.claim-service::realizes::product.feature.advocate-hit-rate
+  layerName: application
+  after:
+    source: application.applicationservice.claim-service
+    target: product.feature.advocate-hit-rate
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:37.724Z
+  sequenceNumber: 154
+- type: relationship-add
+  elementId: application.applicationservice.advocate-service::realizes::product.feature.advocate-hit-rate
+  layerName: application
+  after:
+    source: application.applicationservice.advocate-service
+    target: product.feature.advocate-hit-rate
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:37.724Z
+  sequenceNumber: 155
+- type: relationship-add
+  elementId: application.applicationfunction.advocate-hit-rate::realizes::application.applicationservice.advocate-service
+  layerName: application
+  after:
+    source: application.applicationfunction.advocate-hit-rate
+    target: application.applicationservice.advocate-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-05T13:12:37.724Z
+  sequenceNumber: 156
+- type: relationship-add
+  elementId: application.applicationcomponent.advocate-chat-tools::assigned-to::application.applicationfunction.advocate-hit-rate
+  layerName: application
+  after:
+    source: application.applicationcomponent.advocate-chat-tools
+    target: application.applicationfunction.advocate-hit-rate
+    predicate: assigned-to
+    layer: application
+    category: structural
+  timestamp: 2026-12-05T13:12:37.724Z
+  sequenceNumber: 157
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::depends-on::application.applicationservice.claim-service
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: application.applicationservice.claim-service
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-05T13:12:37.724Z
+  sequenceNumber: 158
+- type: relationship-add
+  elementId: ux.dataconfig.use-agree-with-claim::maps-to::api.response.claim-response
+  layerName: ux
+  after:
+    source: ux.dataconfig.use-agree-with-claim
+    target: api.response.claim-response
+    predicate: maps-to
+    layer: ux
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-05T13:12:37.724Z
+  sequenceNumber: 159
+- type: relationship-add
+  elementId: ux.view.claims-view::composes::ux.actioncomponent.agree-with-my-reason
+  layerName: ux
+  after:
+    source: ux.view.claims-view
+    target: ux.actioncomponent.agree-with-my-reason
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-05T13:12:37.724Z
+  sequenceNumber: 160
+- type: relationship-add
+  elementId: application.applicationservice.claim-service::serves::application.applicationcomponent.claim-chat-tools
+  layerName: application
+  after:
+    source: application.applicationservice.claim-service
+    target: application.applicationcomponent.claim-chat-tools
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-05T13:12:37.724Z
+  sequenceNumber: 161
+- type: add
+  elementId: api.responses.agree-with-claim-responses
+  layerName: api
+  after:
+    id: 17d84c2a-5490-4637-9e55-7c598a477b6c
+    path: api.responses.agree-with-claim-responses
+    spec_node_id: api.responses
+    type: responses
+    layer_id: api
+    name: agree-with-claim-responses
+    metadata:
+      created_at: 2026-12-05T13:12:59.437Z
+      updated_at: 2026-12-05T13:12:59.437Z
+      version: 1
+  timestamp: 2026-12-05T13:12:59.477Z
+  sequenceNumber: 162
+- type: relationship-add
+  elementId: api.operation.agree-with-claim::composes::api.responses.agree-with-claim-responses
+  layerName: api
+  after:
+    source: api.operation.agree-with-claim
+    target: api.responses.agree-with-claim-responses
+    predicate: composes
+    layer: api
+    category: structural
+  timestamp: 2026-12-05T13:12:59.477Z
+  sequenceNumber: 163
+- type: relationship-add
+  elementId: api.responses.agree-with-claim-responses::composes::api.response.claim-response
+  layerName: api
+  after:
+    source: api.responses.agree-with-claim-responses
+    target: api.response.claim-response
+    predicate: composes
+    layer: api
+    category: structural
+  timestamp: 2026-12-05T13:12:59.477Z
+  sequenceNumber: 164
+- type: relationship-add
+  elementId: ux.subview.claim-inspector::binds-to::ux.dataconfig.use-agree-with-claim
+  layerName: ux
+  after:
+    source: ux.subview.claim-inspector
+    target: ux.dataconfig.use-agree-with-claim
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-05T13:12:59.477Z
+  sequenceNumber: 165
+- type: relationship-add
+  elementId: motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured::associated-with::motivation.stakeholder.ontology-owner-and-reviewer
+  layerName: motivation
+  after:
+    source: motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured
+    target: motivation.stakeholder.ontology-owner-and-reviewer
+    predicate: associated-with
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:59.477Z
+  sequenceNumber: 166
+- type: relationship-add
+  elementId: product.userworkflow.review-and-decide-a-proposal::delivers::motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured
+  layerName: product
+  after:
+    source: product.userworkflow.review-and-decide-a-proposal
+    target: motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured
+    predicate: delivers
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:59.477Z
+  sequenceNumber: 167
+- type: relationship-add
+  elementId: api.operation.mcp-endpoint::exposes::product.feature.claims-from-conversations
+  layerName: api
+  after:
+    source: api.operation.mcp-endpoint
+    target: product.feature.claims-from-conversations
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:59.477Z
+  sequenceNumber: 168
+- type: relationship-add
+  elementId: product.feature.proposals-resolve-claims::serves::product.persona.ontology-curator
+  layerName: product
+  after:
+    source: product.feature.proposals-resolve-claims
+    target: product.persona.ontology-curator
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:59.477Z
+  sequenceNumber: 169
+- type: relationship-add
+  elementId: product.feature.claim-history::serves::product.persona.ontology-curator
+  layerName: product
+  after:
+    source: product.feature.claim-history
+    target: product.persona.ontology-curator
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:59.477Z
+  sequenceNumber: 170
+- type: relationship-add
+  elementId: product.feature.proposal-review-splits-its-reasons-into-claims::serves::product.persona.ontology-curator
+  layerName: product
+  after:
+    source: product.feature.proposal-review-splits-its-reasons-into-claims
+    target: product.persona.ontology-curator
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:59.477Z
+  sequenceNumber: 171
+- type: relationship-add
+  elementId: product.feature.advocate-concerns-become-claims::serves::product.persona.ontology-curator
+  layerName: product
+  after:
+    source: product.feature.advocate-concerns-become-claims
+    target: product.persona.ontology-curator
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:59.477Z
+  sequenceNumber: 172
+- type: relationship-add
+  elementId: business.businessprocess.triage-claims::satisfies::motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
+  layerName: business
+  after:
+    source: business.businessprocess.triage-claims
+    target: motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
+    predicate: satisfies
+    layer: business
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:59.477Z
+  sequenceNumber: 173
+- type: relationship-add
+  elementId: business.businessprocess.triage-claims::satisfies::motivation.requirement.a-claim-never-loses-a-judgment
+  layerName: business
+  after:
+    source: business.businessprocess.triage-claims
+    target: motivation.requirement.a-claim-never-loses-a-judgment
+    predicate: satisfies
+    layer: business
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:59.477Z
+  sequenceNumber: 174
+- type: relationship-add
+  elementId: data-model.objectschema.claim-verdict::satisfies::motivation.requirement.a-claim-never-loses-a-judgment
+  layerName: data-model
+  after:
+    source: data-model.objectschema.claim-verdict
+    target: motivation.requirement.a-claim-never-loses-a-judgment
+    predicate: satisfies
+    layer: data-model
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:59.477Z
+  sequenceNumber: 175
+- type: relationship-add
+  elementId: data-model.objectschema.claim-note::satisfies::motivation.requirement.agent-claims-stay-apart-from-peoples
+  layerName: data-model
+  after:
+    source: data-model.objectschema.claim-note
+    target: motivation.requirement.agent-claims-stay-apart-from-peoples
+    predicate: satisfies
+    layer: data-model
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:59.477Z
+  sequenceNumber: 176
+- type: relationship-add
+  elementId: data-model.objectschema.claim-verdict::maps-to::api.response.claim-response
+  layerName: data-model
+  after:
+    source: data-model.objectschema.claim-verdict
+    target: api.response.claim-response
+    predicate: maps-to
+    layer: data-model
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-05T13:12:59.477Z
+  sequenceNumber: 177
+- type: relationship-add
+  elementId: data-model.objectschema.claim-entity::references::data-model.objectschema.claim-note
+  layerName: data-model
+  after:
+    source: data-model.objectschema.claim-entity
+    target: data-model.objectschema.claim-note
+    predicate: references
+    layer: data-model
+    category: structural
+  timestamp: 2026-12-05T13:12:59.477Z
+  sequenceNumber: 178
+- type: relationship-add
+  elementId: data-model.objectschema.claim-entity::references::data-model.objectschema.claim-verdict
+  layerName: data-model
+  after:
+    source: data-model.objectschema.claim-entity
+    target: data-model.objectschema.claim-verdict
+    predicate: references
+    layer: data-model
+    category: structural
+  timestamp: 2026-12-05T13:12:59.477Z
+  sequenceNumber: 179
+- type: relationship-add
+  elementId: application.applicationfunction.advocate-hit-rate::accesses::data-store.collection.claims
+  layerName: application
+  after:
+    source: application.applicationfunction.advocate-hit-rate
+    target: data-store.collection.claims
+    predicate: accesses
+    layer: application
+    targetLayer: data-store
+    category: structural
+  timestamp: 2026-12-05T13:12:59.477Z
+  sequenceNumber: 180
+- type: relationship-add
+  elementId: application.applicationfunction.advocate-hit-rate::satisfies::motivation.requirement.agent-claims-stay-apart-from-peoples
+  layerName: application
+  after:
+    source: application.applicationfunction.advocate-hit-rate
+    target: motivation.requirement.agent-claims-stay-apart-from-peoples
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:59.477Z
+  sequenceNumber: 181
+- type: relationship-add
+  elementId: api.operation.agree-with-claim::satisfies::motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
+  layerName: api
+  after:
+    source: api.operation.agree-with-claim
+    target: motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
+    predicate: satisfies
+    layer: api
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:59.477Z
+  sequenceNumber: 182
+- type: relationship-add
+  elementId: application.applicationservice.claim-service::satisfies::motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
+  layerName: application
+  after:
+    source: application.applicationservice.claim-service
+    target: motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:12:59.477Z
+  sequenceNumber: 183
+- type: relationship-add
+  elementId: product.milestone.advocates-review-proposals::precedes::product.milestone.review-keeps-its-reasons-as-judged-claims
+  layerName: product
+  after:
+    source: product.milestone.advocates-review-proposals
+    target: product.milestone.review-keeps-its-reasons-as-judged-claims
+    predicate: precedes
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T13:12:59.477Z
+  sequenceNumber: 184
+- type: relationship-add
+  elementId: business.businessprocess.triage-claims::realizes::motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured
+  layerName: business
+  after:
+    source: business.businessprocess.triage-claims
+    target: motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured
+    predicate: realizes
+    layer: business
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:13:08.558Z
+  sequenceNumber: 185
+- type: relationship-add
+  elementId: api.operation.mcp-endpoint::exposes::product.feature.advocate-concerns-become-claims
+  layerName: api
+  after:
+    source: api.operation.mcp-endpoint
+    target: product.feature.advocate-concerns-become-claims
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:13:08.558Z
+  sequenceNumber: 186
+- type: relationship-add
+  elementId: api.operation.mcp-endpoint::exposes::product.feature.proposal-review-splits-its-reasons-into-claims
+  layerName: api
+  after:
+    source: api.operation.mcp-endpoint
+    target: product.feature.proposal-review-splits-its-reasons-into-claims
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T13:13:08.558Z
+  sequenceNumber: 187
