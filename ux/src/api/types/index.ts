@@ -4014,6 +4014,33 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/proposals/{proposal_id}/why": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Propose Review Why
+     * @description Capture a reviewer's why on an extracted individual as a new proposal on its
+     *     class's taxonomy (#1995), for a person to decide (the approval policy never
+     *     applies it at once). It gives each litmus test between the class it was
+     *     proposed as and the one it should have been (with no other class, each test
+     *     on the proposed class) an example: the individual's evidence, the answer the
+     *     test's polarities call for, the reviewer's line as its reason, origin
+     *     reviewer. When no test can take one, it drafts a test that tells the two
+     *     apart, with that example. The individual's own decision is untouched.
+     */
+    post: operations["propose_review_why_api_proposals__proposal_id__why_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/proposals/{proposal_id}/apply": {
     parameters: {
       query?: never;
@@ -12370,6 +12397,33 @@ export interface components {
       figures: components["schemas"]["ReviewValueFigures"];
     };
     /**
+     * ReviewWhyRequest
+     * @description A reviewer's why on an extracted individual: what it should have been, and one line.
+     */
+    ReviewWhyRequest: {
+      /**
+       * Operation Id
+       * @description The individual create the why is about
+       */
+      operation_id: string;
+      /**
+       * Should Be
+       * @description What it should have been: another class of the taxonomy (class_id), something the taxonomy has no class for yet, or not an element at all
+       * @enum {string}
+       */
+      should_be: "class" | "new_entity" | "none";
+      /**
+       * Class Id
+       * @description The class it should have been; only with should_be class
+       */
+      class_id?: string | null;
+      /**
+       * Reason
+       * @description The reviewer's one line on why
+       */
+      reason: string;
+    };
+    /**
      * RuleAtRiskResponse
      * @description A rule (or the settings) an open proposal's undecided operation would orphan.
      */
@@ -18966,6 +19020,46 @@ export interface operations {
         content: {
           "application/json": components["schemas"]["ChangeProposalValidationErrorResponse"];
         };
+      };
+    };
+  };
+  propose_review_why_api_proposals__proposal_id__why_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        proposal_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ReviewWhyRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ChangeProposalResponse"];
+        };
+      };
+      /** @description Change proposal not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The operation is not an individual create of the proposal with an existing class, class_id is missing, the same class or in another taxonomy, or is given without should_be class, or the reason is blank; nothing changed */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };
