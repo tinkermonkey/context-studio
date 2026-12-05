@@ -148,7 +148,13 @@ from adapters.web.request_guard import add_browser_guards
 from adapters.web.sources_routes import router as sources_router
 from adapters.web.ui_static import add_ui_fallback
 from adapters.web.versioning_routes import router as versioning_router
-from config import EmbeddingProvider, SyncAdapterType, get_config_manager, get_settings
+from config import (
+    EmbeddingProvider,
+    Settings,
+    SyncAdapterType,
+    get_config_manager,
+    get_settings,
+)
 from domain.admin.demo_dataset_service import LoadDemoDataset
 from domain.admin.exceptions import ConfigurationError
 from domain.admin.services import AdminService
@@ -163,6 +169,9 @@ from domain.graph.services import GraphAnalysisService
 from domain.interchange.bundle import BundleExporter
 from domain.interchange.mapping_export import MappingBundleExporter
 from domain.interchange.services import ImportRunService
+from domain.decision.ports import DecisionModels
+from domain.litmus.measurement import LitmusMeasurement
+from domain.litmus.value_objects import KeepRule
 from domain.litmus.services import LitmusService
 from domain.mapping.services import MappingService
 from domain.ontology.events import (
@@ -200,6 +209,7 @@ from domain.ontology.services import OntologyService
 from domain.pipelines.bootstrap import register_pipelines
 from domain.pipelines.claim_triage.categories import ClaimTriageCategories
 from domain.pipelines.proposal_comparison import ProposalComparisonService
+from domain.pipelines.from_scratch import FromScratchReviewService
 from domain.pipelines.review_value import ReviewValueService
 from domain.pipelines.registry import (
     PipelineConfigurationRegistry,
@@ -240,6 +250,28 @@ get_logger("domain")
 
 # MCP endpoint at /mcp: mounted below, given its session manager in the lifespan.
 mcp_endpoint = McpEndpoint()
+
+
+def _litmus_measurement(
+    settings: Settings, litmus_service: LitmusService, decision_models: DecisionModels
+) -> LitmusMeasurement:
+    """
+    Measures litmus tests with config.json's litmus section (#1994). A
+    litmus.decision_model naming no configured instance is reported here and
+    left out, so measuring uses the decision models' default.
+    """
+    litmus = settings.litmus
+    model = litmus.decision_model
+    if model is not None and model not in settings.decision_models.models:
+        logger.warning(
+            "litmus.decision_model %r is not a configured decision model; litmus tests"
+            " are measured with the default (%r)",
+            model,
+            settings.decision_models.default,
+        )
+        model = None
+    keep_rule = KeepRule(min_agreement=litmus.keep_agreement, min_examples=litmus.keep_min_examples)
+    return LitmusMeasurement(litmus_service, decision_models, keep_rule, default_model=model)
 
 
 # ==================== Event Handlers ====================
@@ -858,10 +890,18 @@ async def lifespan(app: FastAPI):
         app.state.review_why_service = ReviewWhyService(
             proposal_service, litmus_service, cast(OntologyRepository, ontology_repo)
         )
+        app.state.litmus_measurement = _litmus_measurement(
+            settings, litmus_service, app.state.decision_models
+        )
         app.state.proposal_comparison_service = ProposalComparisonService(
             proposal_service, cast(OntologyRepository, ontology_repo)
         )
         app.state.review_value_service = ReviewValueService(proposal_service, pipeline_run_repo)
+        app.state.from_scratch_review_service = FromScratchReviewService(
+            SQLiteSourceRepository(local_session_factory),
+            cast(OntologyRepository, ontology_repo),
+            proposal_service,
+        )
         bundle_import_service = BundleImportService(
             proposal_service,
             ontology_service,

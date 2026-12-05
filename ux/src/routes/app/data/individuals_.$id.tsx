@@ -11,6 +11,7 @@ import { SMALL_SET_LIMIT } from "@/api/config";
 import { EntityNavigator } from "@/components/entity/EntityNavigator";
 import { EntityLink } from "@/components/entity/EntityLink";
 import { EntitySources } from "@/components/entity/EntitySources";
+import { LitmusTests } from "@/components/litmus/LitmusTests";
 import { RelationshipAttributes } from "@/components/ontology/RelationshipAttributes";
 import {
   EntityActions,
@@ -337,6 +338,8 @@ export function IndividualPage({ id }: { id: string }) {
             </div>
           )}
         </Panel>
+
+        <LitmusTests entityIds={[id, ...individual.class_ids]} kind="individual" />
 
         <Panel
           title={`Data properties · ${dataProperties.length}`}

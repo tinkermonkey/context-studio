@@ -16,7 +16,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 104   |
+| Elements                  | 103   |
 | Intra-Layer Relationships | 129   |
 | Inter-Layer Relationships | 324   |
 | Inbound Relationships     | 324   |
@@ -77,7 +77,6 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.requirement.a-proposer-withdraws-its-open-proposal`                              | `requirement` | 2             |
 | `motivation.requirement.a-required-attribute-on-a-new-class-is-additive`                     | `requirement` | 1             |
 | `motivation.requirement.a-review-only-proposal-is-never-auto-applied`                        | `requirement` | 1             |
-| `motivation.requirement.a-reviewers-why-is-proposed-never-applied-at-once`                   | `requirement` | 0             |
 | `motivation.requirement.advocates-advise-and-people-decide`                                  | `requirement` | 4             |
 | `motivation.requirement.agent-file-sources-limited-to-allowed-roots`                         | `requirement` | 1             |
 | `motivation.requirement.an-advocate-can-state-its-bar-for-oppose`                            | `requirement` | 1             |
@@ -192,6 +191,7 @@ flowchart TB
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.list-proposals`                                                                     | `motivation.requirement.the-proposals-list-filters-in-the-query-and-has-a-summary-form`      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.list-proposals`                                                                     | `motivation.requirement.unlanded-lists-only-proposals-with-something-to-land`                | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.list-taxonomy-predicates`                                                           | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
+| `api.operation.satisfies.motivation.requirement`                    | `api.operation.measure-litmus-test`                                                                | `motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable`                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.preview-revert`                                                                     | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`                          | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.propose-reversal`                                                                   | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.reject-proposal`                                                                    | `motivation.requirement.reason-codes-for-every-reject`                                       | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -241,6 +241,7 @@ flowchart TB
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.drift-import-service`                                              | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client`    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.extraction-service`                                                | `motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts`         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.import-run-service`                                                | `motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts`         | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.litmus-measurement`                                                | `motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable`                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.litmus-service`                                                    | `motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable`                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.litmus-service`                                                    | `motivation.requirement.litmus-tests-change-only-through-proposals`                          | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.ontology-service`                                                  | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -269,8 +270,6 @@ flowchart TB
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.revert-service`                                                    | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.revert-service`                                                    | `motivation.requirement.every-applied-proposal-is-revertible`                                | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.revert-service`                                                    | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`                          | `motivation` | `satisfies`  | many-to-many | medium   |
-| `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.review-why-service`                                                | `motivation.requirement.a-reviewers-why-is-proposed-never-applied-at-once`                   | `motivation` | `satisfies`  | many-to-many | medium   |
-| `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.review-why-service`                                                | `motivation.requirement.litmus-tests-change-only-through-proposals`                          | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.source-extraction-service`                                         | `motivation.requirement.extracted-facts-cite-their-source`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.source-extraction-service`                                         | `motivation.requirement.proposals-record-their-pipeline-and-version`                         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.source-file-store`                                                 | `motivation.requirement.extracted-facts-cite-their-source`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -1403,9 +1402,11 @@ A test's state is draft, kept or retired. A proposal can make a test draft or re
 
 #### Relationships
 
-| Type        | Related Element                                 | Predicate   | Direction |
-| ----------- | ----------------------------------------------- | ----------- | --------- |
-| inter-layer | `application.applicationservice.litmus-service` | `satisfies` | inbound   |
+| Type        | Related Element                                     | Predicate   | Direction |
+| ----------- | --------------------------------------------------- | ----------- | --------- |
+| inter-layer | `api.operation.measure-litmus-test`                 | `satisfies` | inbound   |
+| inter-layer | `application.applicationservice.litmus-measurement` | `satisfies` | inbound   |
+| inter-layer | `application.applicationservice.litmus-service`     | `satisfies` | inbound   |
 
 ### A long text field is proposed as anchored edits {#a-long-text-field-is-proposed-as-anchored-edits}
 
@@ -1609,27 +1610,6 @@ A proposal document's distinguish_from entries name classes by identifier, both 
 | inter-layer | `application.applicationservice.proposal-service`       | `satisfies` | inbound   |
 | inter-layer | `product.feature.approval-policy`                       | `satisfies` | inbound   |
 | intra-layer | `motivation.principle.agents-propose-and-people-decide` | `realizes`  | outbound  |
-
-### A reviewer's why is proposed, never applied at once {#a-reviewer-s-why-is-proposed-never-applied-at-once}
-
-**ID**: `motivation.requirement.a-reviewers-why-is-proposed-never-applied-at-once`
-
-**Type**: `requirement`
-
-A why captured in review becomes a proposal a person decides, whatever the taxonomy's approval policy allows, and it never retypes or decides the element it is about: in v1 litmus tests advise only.
-
-#### Attributes
-
-| Name            | Value      |
-| --------------- | ---------- |
-| priority        | high       |
-| requirementType | functional |
-
-#### Relationships
-
-| Type        | Related Element                                     | Predicate   | Direction |
-| ----------- | --------------------------------------------------- | ----------- | --------- |
-| inter-layer | `application.applicationservice.review-why-service` | `satisfies` | inbound   |
 
 ### Advocates advise and people decide {#advocates-advise-and-people-decide}
 
@@ -2280,10 +2260,9 @@ Litmus tests, their attachments and examples are created, changed and deleted on
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate   | Direction |
-| ----------- | --------------------------------------------------- | ----------- | --------- |
-| inter-layer | `application.applicationservice.litmus-service`     | `satisfies` | inbound   |
-| inter-layer | `application.applicationservice.review-why-service` | `satisfies` | inbound   |
+| Type        | Related Element                                 | Predicate   | Direction |
+| ----------- | ----------------------------------------------- | ----------- | --------- |
+| inter-layer | `application.applicationservice.litmus-service` | `satisfies` | inbound   |
 
 ### Local API Refuses Foreign Origins {#local-api-refuses-foreign-origins}
 
@@ -3126,4 +3105,4 @@ Mechanical changes clear in bulk by threshold, so the reviewer's time goes to th
 
 ---
 
-Generated: 2026-12-05T00:44:51.158Z | Model Version: 0.1.0
+Generated: 2026-12-05T00:46:25.918Z | Model Version: 0.1.0

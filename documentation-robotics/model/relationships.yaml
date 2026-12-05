@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-05T00:44:51.102Z
+# Last updated: 2026-12-05T00:46:25.857Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -20755,114 +20755,173 @@
   layer: application
   targetLayer: data-store
   category: structural
-- source: api.operation.propose-review-why
-  target: api.responses.propose-review-why-responses
+- source: api.responses.start-from-scratch-review-responses
+  target: api.response.change-proposal-response
   predicate: composes
   layer: api
   category: structural
-- source: ux.dataconfig.use-propose-review-why
+- source: ux.dataconfig.use-start-from-scratch-review
+  target: api.requestbody.source-from-scratch-request
+  predicate: maps-to
+  layer: ux
+  targetLayer: api
+  category: structural
+- source: ux.dataconfig.use-start-from-scratch-review
   target: api.response.change-proposal-response
   predicate: maps-to
   layer: ux
   targetLayer: api
   category: structural
-- source: ux.subview.capture-why
-  target: ux.dataconfig.use-propose-review-why
+- source: ux.view.extract-source-view
+  target: ux.dataconfig.use-start-from-scratch-review
   predicate: binds-to
   layer: ux
   category: structural
-- source: ux.view.proposal-detail-view
-  target: ux.subview.capture-why
-  predicate: composes
-  layer: ux
-  category: structural
-- source: product.feature.capture-the-why-in-review
-  target: product.milestone.extraction-you-can-trust-on-real-documents
-  predicate: scheduled-for
-  layer: product
-  category: structural
-- source: application.applicationservice.review-why-service
-  target: product.feature.capture-the-why-in-review
-  predicate: realizes
-  layer: application
-  targetLayer: product
-  category: structural
-- source: application.applicationservice.review-why-service
-  target: motivation.requirement.a-reviewers-why-is-proposed-never-applied-at-once
-  predicate: satisfies
-  layer: application
-  targetLayer: motivation
-  category: structural
-- source: application.applicationservice.review-why-service
-  target: motivation.requirement.litmus-tests-change-only-through-proposals
-  predicate: satisfies
-  layer: application
-  targetLayer: motivation
-  category: structural
-- source: application.applicationservice.review-why-service
-  target: application.applicationservice.proposal-service
-  predicate: depends-on
-  layer: application
-  category: structural
-- source: application.applicationservice.review-why-service
-  target: application.applicationservice.litmus-service
-  predicate: depends-on
-  layer: application
-  category: structural
-- source: application.applicationservice.review-why-service
-  target: business.businessobject.litmus-test
-  predicate: accesses
-  layer: application
-  targetLayer: business
-  category: structural
-- source: api.operation.propose-review-why
-  target: application.applicationservice.review-why-service
-  predicate: references
-  layer: api
-  targetLayer: application
-  category: structural
-- source: api.operation.propose-review-why
-  target: product.feature.capture-the-why-in-review
-  predicate: exposes
-  layer: api
-  targetLayer: product
-  category: structural
-- source: testing.testcasesketch.a-why-lands-as-a-proposal-for-review
-  target: api.operation.propose-review-why
-  predicate: tests
-  layer: testing
-  targetLayer: api
-  category: structural
-- source: testing.testcasesketch.why-proposes-from-the-inspector
-  target: ux.subview.capture-why
-  predicate: tests
-  layer: testing
-  targetLayer: ux
-  category: structural
-- source: product.feature.capture-the-why-in-review
-  target: product.softwarecapability.proposal-review-and-apply
+- source: product.feature.from-scratch-baseline-review
+  target: product.softwarecapability.extraction-benchmarking
   predicate: realizes
   layer: product
   category: structural
-- source: product.feature.capture-the-why-in-review
+- source: product.feature.from-scratch-baseline-review
   target: product.persona.ontology-curator
   predicate: serves
   layer: product
   category: structural
-- source: ux.view.proposal-detail-view
-  target: ux.dataconfig.use-propose-review-why
-  predicate: binds-to
+- source: product.feature.from-scratch-baseline-review
+  target: product.milestone.extraction-you-can-trust-on-real-documents
+  predicate: scheduled-for
+  layer: product
+  category: structural
+- source: application.applicationservice.from-scratch-review-service
+  target: product.feature.from-scratch-baseline-review
+  predicate: realizes
+  layer: application
+  targetLayer: product
+  category: structural
+- source: application.applicationservice.from-scratch-review-service
+  target: application.applicationservice.proposal-service
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: api.operation.start-from-scratch-review
+  target: application.applicationservice.from-scratch-review-service
+  predicate: references
+  layer: api
+  targetLayer: application
+  category: structural
+- source: api.operation.start-from-scratch-review
+  target: product.feature.from-scratch-baseline-review
+  predicate: exposes
+  layer: api
+  targetLayer: product
+  category: structural
+- source: api.operation.start-from-scratch-review
+  target: api.requestbody.source-from-scratch-request
+  predicate: composes
+  layer: api
+  category: structural
+- source: api.operation.start-from-scratch-review
+  target: api.responses.start-from-scratch-review-responses
+  predicate: composes
+  layer: api
+  category: structural
+- source: ux.view.extract-source-view
+  target: product.feature.from-scratch-baseline-review
+  predicate: realizes
   layer: ux
+  targetLayer: product
   category: structural
-- source: testing.testcoveragetarget.one-review-page
-  target: ux.subview.capture-why
-  predicate: covers
-  layer: testing
-  targetLayer: ux
+- source: application.applicationservice.review-value-service
+  target: product.feature.from-scratch-baseline-review
+  predicate: realizes
+  layer: application
+  targetLayer: product
   category: structural
-- source: application.applicationservice.review-why-service
+- source: ux.view.review-value-view
+  target: product.feature.from-scratch-baseline-review
+  predicate: realizes
+  layer: ux
+  targetLayer: product
+  category: structural
+- source: application.applicationservice.from-scratch-review-service
+  target: business.businessservice.pipeline-benchmarking-service
+  predicate: realizes
+  layer: application
+  targetLayer: business
+  category: structural
+- source: application.applicationservice.from-scratch-review-service
+  target: application.applicationservice.ontology-repository
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.from-scratch-review-service
+  target: application.applicationservice.source-repository
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.litmus-measurement
+  target: product.feature.litmus-test-library
+  predicate: realizes
+  layer: application
+  targetLayer: product
+  category: structural
+- source: application.applicationservice.litmus-measurement
+  target: motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationservice.litmus-measurement
+  target: application.applicationservice.decision-model
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.litmus-measurement
+  target: application.applicationservice.litmus-service
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.litmus-measurement
   target: data-model.objectschema.litmus-test
   predicate: accesses
   layer: application
   targetLayer: data-model
+  category: structural
+- source: api.operation.measure-litmus-test
+  target: application.applicationservice.litmus-measurement
+  predicate: references
+  layer: api
+  targetLayer: application
+  category: structural
+- source: api.operation.measure-litmus-test
+  target: product.feature.litmus-test-library
+  predicate: exposes
+  layer: api
+  targetLayer: product
+  category: structural
+- source: ux.view.class-detail-view
+  target: ux.subview.litmus-tests-panel
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.individual-detail-view
+  target: ux.subview.litmus-tests-panel
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.subview.litmus-tests-panel
+  target: ux.dataconfig.use-litmus-tests
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: ux.subview.litmus-tests-panel
+  target: ux.dataconfig.use-measure-litmus-test
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: api.operation.measure-litmus-test
+  target: motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable
+  predicate: satisfies
+  layer: api
+  targetLayer: motivation
   category: structural

@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-05T00:44:51.154Z
+updated: 2026-12-05T00:46:25.912Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -23,7 +23,7 @@ layers:
       meaning: 1
       outcome: 4
       principle: 8
-      requirement: 58
+      requirement: 57
       stakeholder: 6
       value: 4
   business:
@@ -80,7 +80,7 @@ layers:
       applicationinteraction: 3
       applicationinterface: 2
       applicationprocess: 19
-      applicationservice: 78
+      applicationservice: 79
       dataobject: 2
   technology:
     order: 6
@@ -106,9 +106,9 @@ layers:
     elements:
       info: 1
       openapidocument: 1
-      operation: 200
+      operation: 201
       ratelimit: 1
-      requestbody: 55
+      requestbody: 56
       response: 90
       responses: 177
       securityscheme: 1
@@ -142,7 +142,7 @@ layers:
     elements:
       actioncomponent: 7
       componentinstance: 3
-      dataconfig: 164
+      dataconfig: 166
       experiencestate: 1
       librarycomponent: 10
       statepattern: 1
@@ -183,7 +183,7 @@ layers:
       environmentfactor: 1
       inputspacepartition: 1
       outcomecategory: 2
-      testcasesketch: 48
+      testcasesketch: 46
       testcoveragemodel: 2
       testcoveragetarget: 33
 changeset_history:
@@ -418,8 +418,11 @@ changeset_history:
   - name: litmus-test-library
     committed_at: 2026-12-04T23:51:34.908Z
     action: committed
-  - name: capture-review-why
-    committed_at: 2026-12-05T00:44:51.152Z
+  - name: from-scratch-baseline-review
+    committed_at: 2026-12-04T23:48:14.785Z
+    action: committed
+  - name: measure-litmus-tests
+    committed_at: 2026-12-05T00:46:25.909Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

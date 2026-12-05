@@ -4667,6 +4667,33 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/sources/{source_id}/from-scratch": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Start From Scratch Review
+     * @description Start a from-scratch review of a ready source in a dataset: an
+     *     individual-extraction proposal with no operations and no pipeline (origin
+     *     implementation `from_scratch`), for a person to add every element of the
+     *     source's text by hand (POST /api/proposals/{proposal_id}/operations). Each addition
+     *     is timed and recorded like any review's, and GET /api/review-value shows
+     *     these reviews as the baseline row. When the same source and dataset
+     *     already have one, open or done (not reverted or withdrawn), that one is
+     *     returned instead of a new one.
+     */
+    post: operations["start_from_scratch_review_api_sources__source_id__from_scratch_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/interchange/bundles": {
     parameters: {
       query?: never;
@@ -4892,6 +4919,29 @@ export interface paths {
     get: operations["get_litmus_test_api_litmus_tests__test_id__get"];
     put?: never;
     post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/litmus-tests/{test_id}/measure": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Measure Litmus Test
+     * @description Measure a litmus test against its examples with a decision model: record
+     *     how often it gave each example's expected answer and on how many, and make
+     *     the test kept when that meets the keep rule, else a draft (a retired test
+     *     stays retired). Answers with each example's answer. Retypes nothing.
+     */
+    post: operations["measure_litmus_test_api_litmus_tests__test_id__measure_post"];
     delete?: never;
     options?: never;
     head?: never;
@@ -9520,6 +9570,39 @@ export interface components {
       identifier?: string | null;
     };
     /**
+     * LitmusExampleAnswerResponse
+     * @description What the decision model said about one example.
+     */
+    LitmusExampleAnswerResponse: {
+      /** Example Id */
+      example_id: string;
+      /**
+       * Snippet
+       * @description The example's passage
+       */
+      snippet: string;
+      /**
+       * Expected Answer
+       * @description The answer the example expects
+       */
+      expected_answer: boolean;
+      /**
+       * P Yes
+       * @description The probability of yes (None when the model gave none)
+       */
+      p_yes?: number | null;
+      /**
+       * Answer
+       * @description p_yes of 0.5 or more (None when the model gave no p_yes)
+       */
+      answer?: boolean | null;
+      /**
+       * Agrees
+       * @description The answer is the expected one
+       */
+      agrees: boolean;
+    };
+    /**
      * LitmusExampleResponse
      * @description A passage and the answer the test should give on it.
      */
@@ -9543,6 +9626,53 @@ export interface components {
        * @description gold, reviewer or draft
        */
       origin: string;
+    };
+    /**
+     * LitmusKeepRuleResponse
+     * @description When a measured test is kept (config.json's litmus section).
+     */
+    LitmusKeepRuleResponse: {
+      /**
+       * Min Agreement
+       * @description Least agreement, 0 to 1
+       */
+      min_agreement: number;
+      /**
+       * Min Examples
+       * @description Fewest examples
+       */
+      min_examples: number;
+    };
+    /**
+     * LitmusMeasurementResponse
+     * @description A measured litmus test, with each example's answer (#1994).
+     */
+    LitmusMeasurementResponse: {
+      /** @description The test as recorded: agreement, count and the state the keep rule gave */
+      test: components["schemas"]["LitmusTestSummaryResponse"];
+      /**
+       * Decision Model
+       * @description The decision-model instance that answered
+       */
+      decision_model: string;
+      /**
+       * Agreement
+       * @description Share of examples answered as expected, 0 to 1
+       */
+      agreement: number;
+      /**
+       * Examples
+       * @description How many examples were asked
+       */
+      examples: number;
+      keep_rule: components["schemas"]["LitmusKeepRuleResponse"];
+      /** Answers */
+      answers: components["schemas"]["LitmusExampleAnswerResponse"][];
+      /**
+       * Cost Usd
+       * @description What the calls cost (None when the model has no price)
+       */
+      cost_usd?: number | null;
     };
     /**
      * LitmusTestListResponse
@@ -10019,6 +10149,17 @@ export interface components {
        * @description Bearer token to send as 'Authorization: Bearer <token>'
        */
       auth_token: string;
+    };
+    /**
+     * MeasureLitmusTestRequest
+     * @description Which decision model measures the test.
+     */
+    MeasureLitmusTestRequest: {
+      /**
+       * Decision Model
+       * @description A configured decision-model instance; left out, litmus.decision_model from config.json, else the default decision model
+       */
+      decision_model?: string | null;
     };
     /** MessageEndEvent */
     MessageEndEvent: {
@@ -12383,10 +12524,11 @@ export interface components {
        * @description Decisions taken from this time on are counted; null for all time
        */
       decided_from?: string | null;
+      /** @description Over every pipeline's reviews; the from-scratch baseline is left out */
       total: components["schemas"]["ReviewValueFigures"];
       /**
        * Rows
-       * @description One row per origin, the most reviewed first
+       * @description One row per origin: the from-scratch baseline first, then the most reviewed
        */
       rows?: components["schemas"]["ReviewValueRow"][];
     };
@@ -12397,6 +12539,12 @@ export interface components {
     ReviewValueRow: {
       origin: components["schemas"]["ProposalOriginResponse"];
       figures: components["schemas"]["ReviewValueFigures"];
+      /**
+       * Baseline
+       * @description The from-scratch reviews' row (origin implementation from_scratch): elements a person added with no pipeline, the baseline every pipeline is measured against
+       * @default false
+       */
+      baseline: boolean;
     };
     /**
      * ReviewWhyRequest
@@ -13116,6 +13264,17 @@ export interface components {
      * @enum {string}
      */
     SourceFailure: "too_large" | "unsupported_type" | "no_text" | "fetch_failed";
+    /**
+     * SourceFromScratchRequest
+     * @description Start a from-scratch review of a source: no pipeline, every element added by hand.
+     */
+    SourceFromScratchRequest: {
+      /**
+       * Dataset
+       * @description The dataset the reviewer's elements go into (identifier or id)
+       */
+      dataset: string;
+    };
     /**
      * SourceHeadingSchema
      * @description A heading in a source's text.
@@ -20388,6 +20547,55 @@ export interface operations {
       };
     };
   };
+  start_from_scratch_review_api_sources__source_id__from_scratch_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        source_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SourceFromScratchRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ChangeProposalResponse"];
+        };
+      };
+      /** @description Source or dataset not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The source is fetching, failed or removed */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
   import_bundle_api_v1_interchange_bundles_post: {
     parameters: {
       query?: {
@@ -20776,6 +20984,60 @@ export interface operations {
         content: {
           "application/json": components["schemas"]["HTTPValidationError"];
         };
+      };
+    };
+  };
+  measure_litmus_test_api_litmus_tests__test_id__measure_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        test_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: {
+      content: {
+        "application/json": components["schemas"]["MeasureLitmusTestRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["LitmusMeasurementResponse"];
+        };
+      };
+      /** @description No litmus test with this id */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The test has no examples, no decision model has that name, or its question changed while it was being measured */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The decision model answered with an error or unusably */
+      502: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The decision model is not configured or can't be reached */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };

@@ -16,11 +16,11 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 235   |
-| Intra-Layer Relationships | 519   |
-| Inter-Layer Relationships | 588   |
-| Inbound Relationships     | 295   |
-| Outbound Relationships    | 293   |
+| Elements                  | 236   |
+| Intra-Layer Relationships | 522   |
+| Inter-Layer Relationships | 590   |
+| Inbound Relationships     | 296   |
+| Outbound Relationships    | 294   |
 
 **Cross-Layer References**:
 
@@ -209,7 +209,7 @@ Application components, services, and interactions.
 | `application.applicationservice.clustering-port`                            | `applicationservice`       | 3             |
 | `application.applicationservice.configuration-store`                        | `applicationservice`       | 3             |
 | `application.applicationservice.conversation-repository`                    | `applicationservice`       | 2             |
-| `application.applicationservice.decision-model`                             | `applicationservice`       | 4             |
+| `application.applicationservice.decision-model`                             | `applicationservice`       | 5             |
 | `application.applicationservice.decision-models`                            | `applicationservice`       | 3             |
 | `application.applicationservice.demo-dataset-loader`                        | `applicationservice`       | 2             |
 | `application.applicationservice.demo-dataset-service`                       | `applicationservice`       | 2             |
@@ -222,6 +222,7 @@ Application components, services, and interactions.
 | `application.applicationservice.extraction-run-repository`                  | `applicationservice`       | 2             |
 | `application.applicationservice.extraction-service`                         | `applicationservice`       | 32            |
 | `application.applicationservice.extraction-usage-repository`                | `applicationservice`       | 1             |
+| `application.applicationservice.from-scratch-review-service`                | `applicationservice`       | 3             |
 | `application.applicationservice.graph-analysis-service`                     | `applicationservice`       | 11            |
 | `application.applicationservice.graph-engine`                               | `applicationservice`       | 2             |
 | `application.applicationservice.grounding-adapter-port`                     | `applicationservice`       | 2             |
@@ -231,12 +232,13 @@ Application components, services, and interactions.
 | `application.applicationservice.import-run-service`                         | `applicationservice`       | 9             |
 | `application.applicationservice.individual-recognizer`                      | `applicationservice`       | 3             |
 | `application.applicationservice.individual-vector-index`                    | `applicationservice`       | 6             |
+| `application.applicationservice.litmus-measurement`                         | `applicationservice`       | 2             |
 | `application.applicationservice.litmus-service`                             | `applicationservice`       | 4             |
 | `application.applicationservice.llmprovider`                                | `applicationservice`       | 21            |
 | `application.applicationservice.metrics-collector`                          | `applicationservice`       | 3             |
 | `application.applicationservice.nlpprocessor`                               | `applicationservice`       | 4             |
 | `application.applicationservice.ontology-deserializer`                      | `applicationservice`       | 3             |
-| `application.applicationservice.ontology-repository`                        | `applicationservice`       | 44            |
+| `application.applicationservice.ontology-repository`                        | `applicationservice`       | 45            |
 | `application.applicationservice.ontology-serializer`                        | `applicationservice`       | 3             |
 | `application.applicationservice.ontology-service`                           | `applicationservice`       | 25            |
 | `application.applicationservice.opinion-service`                            | `applicationservice`       | 0             |
@@ -252,13 +254,12 @@ Application components, services, and interactions.
 | `application.applicationservice.reference-source`                           | `applicationservice`       | 6             |
 | `application.applicationservice.revert-service`                             | `applicationservice`       | 6             |
 | `application.applicationservice.review-value-service`                       | `applicationservice`       | 2             |
-| `application.applicationservice.review-why-service`                         | `applicationservice`       | 2             |
 | `application.applicationservice.schema-vector-index`                        | `applicationservice`       | 6             |
 | `application.applicationservice.semantic-query-engine`                      | `applicationservice`       | 2             |
 | `application.applicationservice.source-extraction-service`                  | `applicationservice`       | 15            |
 | `application.applicationservice.source-file-store`                          | `applicationservice`       | 2             |
 | `application.applicationservice.source-reader`                              | `applicationservice`       | 5             |
-| `application.applicationservice.source-repository`                          | `applicationservice`       | 4             |
+| `application.applicationservice.source-repository`                          | `applicationservice`       | 5             |
 | `application.applicationservice.source-run-reader`                          | `applicationservice`       | 2             |
 | `application.applicationservice.source-service`                             | `applicationservice`       | 12            |
 | `application.applicationservice.sssom-export-service`                       | `applicationservice`       | 1             |
@@ -466,12 +467,12 @@ flowchart TB
 | `api.operation.references.application.applicationservice`              | `api.operation.load-demo-dataset`                                                     | `application.applicationservice.demo-dataset-service`                                        | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.mark-proposal-landed`                                                  | `application.applicationservice.proposal-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.uses.application.applicationinterface`                  | `api.operation.mcp-endpoint`                                                          | `application.applicationinterface.mcp-interface`                                             | `application` | `uses`       | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`              | `api.operation.measure-litmus-test`                                                   | `application.applicationservice.litmus-measurement`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.move-class`                                                            | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.realizes.application.applicationfunction`               | `api.operation.preview-revert`                                                        | `application.applicationfunction.revert-preview`                                             | `application` | `realizes`   | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.preview-revert`                                                        | `application.applicationservice.revert-service`                                              | `application` | `references` | many-to-many | medium   |
 | `api.operation.realizes.application.applicationfunction`               | `api.operation.propose-reversal`                                                      | `application.applicationfunction.reversal-planning`                                          | `application` | `realizes`   | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.propose-reversal`                                                      | `application.applicationservice.proposal-service`                                            | `application` | `references` | many-to-many | medium   |
-| `api.operation.references.application.applicationservice`              | `api.operation.propose-review-why`                                                    | `application.applicationservice.review-why-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.propose-rule-fixes`                                                    | `application.applicationservice.proposal-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.publish-taxonomy`                                                      | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.pull-changes`                                                          | `application.applicationservice.versioning-service`                                          | `application` | `references` | many-to-many | medium   |
@@ -493,6 +494,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice`              | `api.operation.set-claim-verdict`                                                     | `application.applicationservice.claim-service`                                               | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.set-panel`                                                             | `application.applicationservice.advocate-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.split-individual`                                                      | `application.applicationservice.proposal-service`                                            | `application` | `references` | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`              | `api.operation.start-from-scratch-review`                                             | `application.applicationservice.from-scratch-review-service`                                 | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.submit-claims`                                                         | `application.applicationservice.claim-service`                                               | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.update-advocate`                                                       | `application.applicationservice.advocate-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.update-attribute-definition`                                           | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
@@ -723,6 +725,8 @@ flowchart TB
 | `application.applicationservice.realizes.business.businessservice`     | `application.applicationservice.extraction-service`                                   | `business.businessservice.source-extraction-service`                                         | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability`   | `application.applicationservice.extraction-service`                                   | `product.softwarecapability.source-extraction`                                               | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.extraction-service`                                   | `motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts`         | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.realizes.business.businessservice`     | `application.applicationservice.from-scratch-review-service`                          | `business.businessservice.pipeline-benchmarking-service`                                     | `business`    | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`              | `application.applicationservice.from-scratch-review-service`                          | `product.feature.from-scratch-baseline-review`                                               | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`     | `application.applicationservice.graph-analysis-service`                               | `business.businessservice.agent-context-service`                                             | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability`   | `application.applicationservice.graph-analysis-service`                               | `product.softwarecapability.graph-exploration`                                               | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability`   | `application.applicationservice.grounding-adapter-port`                               | `product.softwarecapability.reference-grounding`                                             | `product`     | `realizes`   | many-to-many | medium   |
@@ -730,6 +734,9 @@ flowchart TB
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.import-run-service`                                   | `product.feature.owl-skos-and-graph-ml-import-and-export`                                    | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability`   | `application.applicationservice.import-run-service`                                   | `product.softwarecapability.client-interchange`                                              | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.import-run-service`                                   | `motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts`         | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`      | `application.applicationservice.litmus-measurement`                                   | `data-model.objectschema.litmus-test`                                                        | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`              | `application.applicationservice.litmus-measurement`                                   | `product.feature.litmus-test-library`                                                        | `product`     | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.litmus-measurement`                                   | `motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable`                   | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.accesses.business.businessobject`      | `application.applicationservice.litmus-service`                                       | `business.businessobject.litmus-test`                                                        | `business`    | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`      | `application.applicationservice.litmus-service`                                       | `data-model.objectschema.litmus-test`                                                        | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.litmus-service`                                       | `product.feature.litmus-test-library`                                                        | `product`     | `realizes`   | many-to-many | medium   |
@@ -780,12 +787,8 @@ flowchart TB
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.revert-service`                                       | `motivation.requirement.every-applied-proposal-is-revertible`                                | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.revert-service`                                       | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`                          | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`     | `application.applicationservice.review-value-service`                                 | `business.businessservice.pipeline-benchmarking-service`                                     | `business`    | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`              | `application.applicationservice.review-value-service`                                 | `product.feature.from-scratch-baseline-review`                                               | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.review-value-service`                                 | `product.feature.review-value`                                                               | `product`     | `realizes`   | many-to-many | medium   |
-| `application.applicationservice.accesses.business.businessobject`      | `application.applicationservice.review-why-service`                                   | `business.businessobject.litmus-test`                                                        | `business`    | `accesses`   | many-to-many | medium   |
-| `application.applicationservice.accesses.data-model.objectschema`      | `application.applicationservice.review-why-service`                                   | `data-model.objectschema.litmus-test`                                                        | `data-model`  | `accesses`   | many-to-many | medium   |
-| `application.applicationservice.realizes.product.feature`              | `application.applicationservice.review-why-service`                                   | `product.feature.capture-the-why-in-review`                                                  | `product`     | `realizes`   | many-to-many | medium   |
-| `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.review-why-service`                                   | `motivation.requirement.a-reviewers-why-is-proposed-never-applied-at-once`                   | `motivation`  | `satisfies`  | many-to-many | medium   |
-| `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.review-why-service`                                   | `motivation.requirement.litmus-tests-change-only-through-proposals`                          | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`     | `application.applicationservice.source-extraction-service`                            | `business.businessservice.source-extraction-service`                                         | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.source-extraction-service`                            | `product.feature.extraction-pre-review`                                                      | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability`   | `application.applicationservice.source-extraction-service`                            | `product.softwarecapability.source-extraction`                                               | `product`     | `realizes`   | many-to-many | medium   |
@@ -4899,12 +4902,13 @@ Hexagonal port: one configured decision-model instance (choice, score, yes/no pr
 
 #### Relationships
 
-| Type        | Related Element                                                          | Predicate  | Direction |
-| ----------- | ------------------------------------------------------------------------ | ---------- | --------- |
-| intra-layer | `application.applicationcomponent.llm-decision-model`                    | `realizes` | inbound   |
-| intra-layer | `application.applicationcomponent.workers-ai-decision-model`             | `realizes` | inbound   |
-| intra-layer | `application.applicationprocess.claim-triage-pipeline`                   | `serves`   | outbound  |
-| intra-layer | `application.applicationprocess.schema-relationship-reflection-pipeline` | `serves`   | outbound  |
+| Type        | Related Element                                                          | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------------------ | ------------ | --------- |
+| intra-layer | `application.applicationcomponent.llm-decision-model`                    | `realizes`   | inbound   |
+| intra-layer | `application.applicationcomponent.workers-ai-decision-model`             | `realizes`   | inbound   |
+| intra-layer | `application.applicationprocess.claim-triage-pipeline`                   | `serves`     | outbound  |
+| intra-layer | `application.applicationprocess.schema-relationship-reflection-pipeline` | `serves`     | outbound  |
+| intra-layer | `application.applicationservice.litmus-measurement`                      | `depends-on` | inbound   |
 
 ### DecisionModels {#decisionmodels}
 
@@ -5227,6 +5231,31 @@ Hexagonal port: extraction usage examples for an entity. No adapter implements i
 | ----------- | --------------------------------------------------------------- | --------- | --------- |
 | intra-layer | `application.applicationfunction.schema-neighborhood-traversal` | `serves`  | outbound  |
 
+### From Scratch Review Service {#from-scratch-review-service}
+
+**ID**: `application.applicationservice.from-scratch-review-service`
+
+**Type**: `applicationservice`
+
+Starts a from-scratch review of a ready source in a dataset: an individual-extraction proposal of the source with no operations, origin implementation from_scratch, a person deciding all of it; resumes the open one of the same source and dataset instead of starting another.
+
+#### Attributes
+
+| Name        | Value       |
+| ----------- | ----------- |
+| serviceType | synchronous |
+
+#### Relationships
+
+| Type        | Related Element                                          | Predicate    | Direction |
+| ----------- | -------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `api.operation.start-from-scratch-review`                | `references` | inbound   |
+| inter-layer | `business.businessservice.pipeline-benchmarking-service` | `realizes`   | outbound  |
+| inter-layer | `product.feature.from-scratch-baseline-review`           | `realizes`   | outbound  |
+| intra-layer | `application.applicationservice.ontology-repository`     | `depends-on` | outbound  |
+| intra-layer | `application.applicationservice.proposal-service`        | `depends-on` | outbound  |
+| intra-layer | `application.applicationservice.source-repository`       | `depends-on` | outbound  |
+
 ### Graph Analysis Service {#graph-analysis-service}
 
 **ID**: `application.applicationservice.graph-analysis-service`
@@ -5465,6 +5494,31 @@ Hexagonal port: semantic vector search over existing graph individuals.
 | intra-layer | `application.applicationservice.ontology-service`                 | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.revert-service`                   | `depends-on` | inbound   |
 
+### Litmus Measurement {#litmus-measurement}
+
+**ID**: `application.applicationservice.litmus-measurement`
+
+**Type**: `applicationservice`
+
+domain/litmus/measurement.py: LitmusMeasurement answers a litmus test against each of its examples with a decision model (the snippet is the state, the question a yes/no question; yes is p_yes ≥ 0.5), in parallel, and records the agreement and example count on the test through LitmusService. The keep rule (litmus.keep_agreement, default 0.85, on at least litmus.keep_min_examples, default 10, from config.json) makes it kept, else draft; a retired test stays retired. Refuses a test with no examples. Advisory: it retypes nothing.
+
+#### Attributes
+
+| Name        | Value        |
+| ----------- | ------------ |
+| serviceType | asynchronous |
+
+#### Relationships
+
+| Type        | Related Element                                                            | Predicate    | Direction |
+| ----------- | -------------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `api.operation.measure-litmus-test`                                        | `references` | inbound   |
+| inter-layer | `data-model.objectschema.litmus-test`                                      | `accesses`   | outbound  |
+| inter-layer | `product.feature.litmus-test-library`                                      | `realizes`   | outbound  |
+| inter-layer | `motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable` | `satisfies`  | outbound  |
+| intra-layer | `application.applicationservice.decision-model`                            | `depends-on` | outbound  |
+| intra-layer | `application.applicationservice.litmus-service`                            | `depends-on` | outbound  |
+
 ### Litmus Service {#litmus-service}
 
 **ID**: `application.applicationservice.litmus-service`
@@ -5491,9 +5545,9 @@ domain/litmus/: LitmusService creates, updates and deletes litmus tests, their a
 | inter-layer | `motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable` | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.litmus-tests-change-only-through-proposals`        | `satisfies`  | outbound  |
 | intra-layer | `application.applicationcomponent.sqlite-litmus-repository`                | `realizes`   | inbound   |
+| intra-layer | `application.applicationservice.litmus-measurement`                        | `depends-on` | inbound   |
 | intra-layer | `application.applicationcomponent.litmus-chat-tools`                       | `serves`     | outbound  |
 | intra-layer | `application.applicationservice.proposal-service`                          | `depends-on` | inbound   |
-| intra-layer | `application.applicationservice.review-why-service`                        | `depends-on` | inbound   |
 
 ### LLMProvider {#llmprovider}
 
@@ -5627,6 +5681,7 @@ Hexagonal port: persists and retrieves ontology entities (taxonomies, schemes, c
 | intra-layer | `application.applicationservice.bundle-import-service`                   | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.claim-service`                           | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.extraction-service`                      | `depends-on` | inbound   |
+| intra-layer | `application.applicationservice.from-scratch-review-service`             | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.graph-analysis-service`                  | `depends-on` | inbound   |
 | intra-layer | `application.applicationcomponent.canon-demo-dataset-loader`             | `serves`     | outbound  |
 | intra-layer | `application.applicationcomponent.claims-file-importer`                  | `serves`     | outbound  |
@@ -6132,6 +6187,7 @@ Change proposals: create, decide, apply, reject (always with a reason code), reo
 | intra-layer | `application.applicationfunction.schema-extraction-apply`                                 | `realizes`   | inbound   |
 | intra-layer | `application.applicationfunction.schema-grounding-apply`                                  | `realizes`   | inbound   |
 | intra-layer | `application.applicationfunction.staged-mapping-fixes-apply-first`                        | `realizes`   | inbound   |
+| intra-layer | `application.applicationservice.from-scratch-review-service`                              | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.proposal-comparison-service`                              | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.approval-policy-repository`                               | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.change-proposal-repository`                               | `depends-on` | outbound  |
@@ -6157,7 +6213,6 @@ Change proposals: create, decide, apply, reject (always with a reason code), reo
 | intra-layer | `application.applicationprocess.notes-to-claims-pipeline`                                 | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.schema-relationship-reflection-pipeline`                  | `serves`     | outbound  |
 | intra-layer | `application.applicationservice.review-value-service`                                     | `depends-on` | inbound   |
-| intra-layer | `application.applicationservice.review-why-service`                                       | `depends-on` | inbound   |
 
 ### ReferenceSource {#referencesource}
 
@@ -6225,7 +6280,7 @@ Reverts everything a run or proposal applied, from its change events (a rename g
 
 **Type**: `applicationservice`
 
-Aggregates people's decisions on individual extraction proposals by origin (implementation, configuration, version, model): reviews, kept, class changed, rejected, added, review time per kept element, run cost per document, rejection reasons. Totals only.
+Aggregates people's decisions on individual extraction proposals by origin (implementation, configuration, version, model): reviews, kept, class changed, rejected, added, review time per kept element, run cost per document, rejection reasons. The from-scratch origin is the baseline: its row is flagged and kept out of the pipeline totals. Totals only.
 
 #### Attributes
 
@@ -6239,36 +6294,10 @@ Aggregates people's decisions on individual extraction proposals by origin (impl
 | ----------- | -------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `api.operation.get-review-value`                         | `references` | inbound   |
 | inter-layer | `business.businessservice.pipeline-benchmarking-service` | `realizes`   | outbound  |
+| inter-layer | `product.feature.from-scratch-baseline-review`           | `realizes`   | outbound  |
 | inter-layer | `product.feature.review-value`                           | `realizes`   | outbound  |
 | intra-layer | `application.applicationservice.pipeline-run-repository` | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.proposal-service`        | `depends-on` | outbound  |
-
-### Review Why Service {#review-why-service}
-
-**ID**: `application.applicationservice.review-why-service`
-
-**Type**: `applicationservice`
-
-domain/versioning/review_why.py: ReviewWhyService.propose_why reads an individual create's proposed class, picks the litmus tests between it and the class it should have been (with none or a new entity, the tests on the proposed class; retired tests and tests whose polarities disagree left out), reads each one's expected answer from its polarities, and proposes the examples (the individual's evidence quotes, else its title) or a draft test with its attachments and example, review_only, on the class's taxonomy. A drafted test is named from the class titles (risk_not_assessment, is_assessment) with a number when taken; a second why on the same classes joins the open why proposal that drafts that test (amend) instead of drafting another.
-
-#### Attributes
-
-| Name        | Value       |
-| ----------- | ----------- |
-| serviceType | synchronous |
-
-#### Relationships
-
-| Type        | Related Element                                                            | Predicate    | Direction |
-| ----------- | -------------------------------------------------------------------------- | ------------ | --------- |
-| inter-layer | `api.operation.propose-review-why`                                         | `references` | inbound   |
-| inter-layer | `business.businessobject.litmus-test`                                      | `accesses`   | outbound  |
-| inter-layer | `data-model.objectschema.litmus-test`                                      | `accesses`   | outbound  |
-| inter-layer | `product.feature.capture-the-why-in-review`                                | `realizes`   | outbound  |
-| inter-layer | `motivation.requirement.a-reviewers-why-is-proposed-never-applied-at-once` | `satisfies`  | outbound  |
-| inter-layer | `motivation.requirement.litmus-tests-change-only-through-proposals`        | `satisfies`  | outbound  |
-| intra-layer | `application.applicationservice.litmus-service`                            | `depends-on` | outbound  |
-| intra-layer | `application.applicationservice.proposal-service`                          | `depends-on` | outbound  |
 
 ### SchemaVectorIndex {#schemavectorindex}
 
@@ -6421,12 +6450,13 @@ Hexagonal port: stores sources (files, web pages and text) that extraction reads
 
 #### Relationships
 
-| Type        | Related Element                                             | Predicate    | Direction |
-| ----------- | ----------------------------------------------------------- | ------------ | --------- |
-| intra-layer | `application.applicationcomponent.sqlite-source-repository` | `realizes`   | inbound   |
-| intra-layer | `application.applicationservice.proposal-service`           | `depends-on` | inbound   |
-| intra-layer | `application.applicationservice.source-extraction-service`  | `depends-on` | inbound   |
-| intra-layer | `application.applicationservice.source-service`             | `depends-on` | inbound   |
+| Type        | Related Element                                              | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------ | ------------ | --------- |
+| intra-layer | `application.applicationcomponent.sqlite-source-repository`  | `realizes`   | inbound   |
+| intra-layer | `application.applicationservice.from-scratch-review-service` | `depends-on` | inbound   |
+| intra-layer | `application.applicationservice.proposal-service`            | `depends-on` | inbound   |
+| intra-layer | `application.applicationservice.source-extraction-service`   | `depends-on` | inbound   |
+| intra-layer | `application.applicationservice.source-service`              | `depends-on` | inbound   |
 
 ### SourceRunReader {#sourcerunreader}
 
@@ -6650,4 +6680,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-05T00:44:51.158Z | Model Version: 0.1.0
+Generated: 2026-12-05T00:46:25.918Z | Model Version: 0.1.0

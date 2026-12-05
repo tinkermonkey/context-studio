@@ -14,6 +14,12 @@ to change, and its time is not part of minutes per kept element. Only a
 person's decisions count (decided_by "user"): the approval policy's take no
 review time. The report holds totals only, never elements, so a holdout
 benchmark document's errors never show (its gold check counts in aggregate).
+
+A from-scratch review (`domain.pipelines.from_scratch`) has its own origin
+and is the baseline: its row comes first, flagged, and is left out of the
+total, which is over the pipelines' reviews alone. Everything in it is added,
+so its minutes per kept element is the time a person takes to model a source
+unaided.
 """
 
 from __future__ import annotations
@@ -24,6 +30,7 @@ from datetime import datetime, timedelta
 from enum import Enum
 from typing import TYPE_CHECKING, Iterable, Mapping
 
+from domain.pipelines.from_scratch import is_from_scratch
 from domain.pipelines.ports import PipelineRunRepository
 from domain.versioning.gold import (
     DECIDED_BY_USER,
@@ -161,14 +168,19 @@ class OriginValue:
     origin: ProposalOrigin
     value: ReviewValue
 
+    @property
+    def baseline(self) -> bool:
+        """Whether this is the from-scratch reviews' row: no pipeline, the baseline."""
+        return is_from_scratch(self.origin)
+
 
 @dataclass(frozen=True)
 class ReviewValueReport:
     """
     Attributes:
         decided_from: The start of the period (None: all time)
-        total: Over every origin
-        by_origin: Per origin, the most reviewed first
+        total: Over every pipeline origin (the from-scratch baseline left out)
+        by_origin: Per origin, the baseline first, then the most reviewed first
     """
 
     decided_from: datetime | None
@@ -246,9 +258,17 @@ def review_value(
         by_key.setdefault(key, []).append(decision)
         # The latest decision's origin names the group (its model included)
         origins[key] = origin
-        counted.append(decision)
+        if not is_from_scratch(origin):
+            counted.append(decision)
     rows = [OriginValue(origins[key], _value(group, proposals)) for key, group in by_key.items()]
-    rows.sort(key=lambda r: (-r.value.reviews, r.origin.implementation_id, _origin_key(r.origin)))
+    rows.sort(
+        key=lambda r: (
+            not r.baseline,
+            -r.value.reviews,
+            r.origin.implementation_id,
+            _origin_key(r.origin),
+        )
+    )
     return ReviewValueReport(decided_from, _value(counted, proposals), rows)
 
 

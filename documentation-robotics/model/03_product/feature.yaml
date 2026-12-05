@@ -760,23 +760,18 @@ product.feature.litmus-test-library:
     created_at: 2026-12-04T23:01:48.296Z
     updated_at: 2026-12-04T23:01:48.296Z
     version: 1
-product.feature.capture-the-why-in-review:
-  id: d1e1e1b6-989a-40d0-9973-2f82f61eaea3
-  path: product.feature.capture-the-why-in-review
+product.feature.from-scratch-baseline-review:
+  id: 41643d95-7837-442e-b150-faff62edc10a
+  path: product.feature.from-scratch-baseline-review
   spec_node_id: product.feature
   type: feature
   layer_id: product
-  name: Capture the Why in Review
-  description: "Next to Accept and Reject on an extracted element, 'Why?' records what it should have been (another class, a new entity the taxonomy has no class for, or nothing) and one line on why. It becomes a proposal on the class's taxonomy, held for review: an example (origin reviewer) on each litmus test between the two classes, or a draft test that tells them apart when none can take one (#1995)."
+  name: From-Scratch Baseline Review
+  description: Start an empty review of a source from its Extract page, with no pipeline, and add every element from the text by hand. It is timed and recorded like any review, and Review value shows it as the baseline row each pipeline is measured against.
   attributes:
     priority: medium
     status: developing
-  source_reference:
-    provenance: manual
-    locations:
-      - file: ux/src/components/proposals/review/CaptureWhy.tsx
-        symbol: CaptureWhy
   metadata:
-    created_at: 2026-12-05T00:29:30.123Z
-    updated_at: 2026-12-05T00:29:30.123Z
+    created_at: 2026-12-04T23:34:39.819Z
+    updated_at: 2026-12-04T23:34:39.819Z
     version: 1

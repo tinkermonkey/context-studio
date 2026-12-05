@@ -134,6 +134,7 @@ export const entityPageHandlers = [
   // No mappings, and no mapping rule names anything; tests of mappings use mappingHandlers.
   http.get("*/api/mappings", () => HttpResponse.json({ items: [], total: 0 })),
   http.get("*/api/mappings/uses", () => HttpResponse.json({ uses: [], total: 0 })),
+  http.get("*/api/litmus-tests", () => HttpResponse.json({ items: [], total: 0 })),
   http.get("*/api/taxonomies/:id/scheme-counts", () =>
     HttpResponse.json([
       {

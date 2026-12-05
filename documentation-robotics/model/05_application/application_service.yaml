@@ -1432,7 +1432,7 @@ application.applicationservice.review-value-service:
   type: applicationservice
   layer_id: application
   name: Review Value Service
-  description: "Aggregates people's decisions on individual extraction proposals by origin (implementation, configuration, version, model): reviews, kept, class changed, rejected, added, review time per kept element, run cost per document, rejection reasons. Totals only."
+  description: "Aggregates people's decisions on individual extraction proposals by origin (implementation, configuration, version, model): reviews, kept, class changed, rejected, added, review time per kept element, run cost per document, rejection reasons. The from-scratch origin is the baseline: its row is flagged and kept out of the pipeline totals. Totals only."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -1463,22 +1463,41 @@ application.applicationservice.litmus-service:
     created_at: 2026-12-04T23:01:48.297Z
     updated_at: 2026-12-04T23:01:48.297Z
     version: 1
-application.applicationservice.review-why-service:
-  id: 6b0009c5-8bb0-451b-8f72-72b5d565f5d0
-  path: application.applicationservice.review-why-service
+application.applicationservice.from-scratch-review-service:
+  id: 63a36960-6b53-4eaf-8f65-0d77e551c1eb
+  path: application.applicationservice.from-scratch-review-service
   spec_node_id: application.applicationservice
   type: applicationservice
   layer_id: application
-  name: Review Why Service
-  description: "domain/versioning/review_why.py: ReviewWhyService.propose_why reads an individual create's proposed class, picks the litmus tests between it and the class it should have been (with none or a new entity, the tests on the proposed class; retired tests and tests whose polarities disagree left out), reads each one's expected answer from its polarities, and proposes the examples (the individual's evidence quotes, else its title) or a draft test with its attachments and example, review_only, on the class's taxonomy. A drafted test is named from the class titles (risk_not_assessment, is_assessment) with a number when taken; a second why on the same classes joins the open why proposal that drafts that test (amend) instead of drafting another."
+  name: From Scratch Review Service
+  description: "Starts a from-scratch review of a ready source in a dataset: an individual-extraction proposal of the source with no operations, origin implementation from_scratch, a person deciding all of it; resumes the open one of the same source and dataset instead of starting another."
   attributes:
     serviceType: synchronous
   source_reference:
     provenance: extracted
     locations:
-      - file: local-server/domain/versioning/review_why.py
-        symbol: ReviewWhyService
+      - file: local-server/domain/pipelines/from_scratch.py
+        symbol: FromScratchReviewService
   metadata:
-    created_at: 2026-12-05T00:29:30.123Z
-    updated_at: 2026-12-05T00:29:30.123Z
+    created_at: 2026-12-04T23:34:39.819Z
+    updated_at: 2026-12-04T23:34:39.819Z
+    version: 1
+application.applicationservice.litmus-measurement:
+  id: f0fa7297-3359-4bfd-892a-aacbd8613555
+  path: application.applicationservice.litmus-measurement
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Litmus Measurement
+  description: "domain/litmus/measurement.py: LitmusMeasurement answers a litmus test against each of its examples with a decision model (the snippet is the state, the question a yes/no question; yes is p_yes ≥ 0.5), in parallel, and records the agreement and example count on the test through LitmusService. The keep rule (litmus.keep_agreement, default 0.85, on at least litmus.keep_min_examples, default 10, from config.json) makes it kept, else draft; a retired test stays retired. Refuses a test with no examples. Advisory: it retypes nothing."
+  attributes:
+    serviceType: asynchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/litmus/measurement.py
+        symbol: LitmusMeasurement
+  metadata:
+    created_at: 2026-12-05T00:26:01.261Z
+    updated_at: 2026-12-05T00:26:01.261Z
     version: 1

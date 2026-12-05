@@ -116,3 +116,51 @@ class TestEnumValueValidation:
         # This tests that SyncAdapterType is an enum, not just a string
         with pytest.raises(ValueError):
             SyncAdapterType("invalid")
+
+
+class TestLitmusMeasurementWiring:
+    """config.json's litmus section reaches the measurement (#1994)."""
+
+    @staticmethod
+    def _settings(decision_model):
+        from config import Settings
+
+        instance = {"adapter": "llm", "model": "some-model"}
+        return Settings.model_validate(
+            {
+                "decision_models": {
+                    "default": "clef",
+                    "models": {"clef": instance, "jev": instance},
+                },
+                "litmus": {
+                    "decision_model": decision_model,
+                    "keep_agreement": 0.9,
+                    "keep_min_examples": 12,
+                },
+            }
+        )
+
+    @pytest.mark.parametrize("configured, used", [("jev", "jev"), ("nope", None), (None, None)])
+    async def test_an_unknown_decision_model_falls_back_to_the_default(
+        self, configured, used, caplog
+    ) -> None:
+        from app import _litmus_measurement
+        from tests.fakes.fake_decision_model import FakeDecisionModel, FakeDecisionModels
+        from tests.unit.domain.litmus.test_service import World
+
+        world = World()
+        test = world.a_test()
+        world.litmus.create_example(
+            test_id=test.id, snippet="s", expected_answer=True, reason="Why."
+        )
+        models = FakeDecisionModels(FakeDecisionModel("clef"), FakeDecisionModel("jev"))
+
+        measurement = _litmus_measurement(self._settings(configured), world.litmus, models)
+        measured = await measurement.measure(test.id)
+
+        assert measured.decision_model == (used or "clef")
+        assert (measurement.keep_rule.min_agreement, measurement.keep_rule.min_examples) == (
+            0.9,
+            12,
+        )
+        assert ("not a configured decision model" in caplog.text) is (configured == "nope")

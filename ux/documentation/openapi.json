@@ -10290,6 +10290,65 @@
         }
       }
     },
+    "/api/sources/{source_id}/from-scratch": {
+      "post": {
+        "tags": [
+          "sources"
+        ],
+        "summary": "Start From Scratch Review",
+        "description": "Start a from-scratch review of a ready source in a dataset: an\nindividual-extraction proposal with no operations and no pipeline (origin\nimplementation `from_scratch`), for a person to add every element of the\nsource's text by hand (POST /api/proposals/{proposal_id}/operations). Each addition\nis timed and recorded like any review's, and GET /api/review-value shows\nthese reviews as the baseline row. When the same source and dataset\nalready have one, open or done (not reverted or withdrawn), that one is\nreturned instead of a new one.",
+        "operationId": "start_from_scratch_review_api_sources__source_id__from_scratch_post",
+        "parameters": [
+          {
+            "name": "source_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Source Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SourceFromScratchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangeProposalResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Source or dataset not found"
+          },
+          "409": {
+            "description": "The source is fetching, failed or removed"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/interchange/bundles": {
       "post": {
         "tags": [
@@ -10866,6 +10925,60 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/api/litmus-tests/{test_id}/measure": {
+      "post": {
+        "tags": [
+          "litmus-tests"
+        ],
+        "summary": "Measure Litmus Test",
+        "description": "Measure a litmus test against its examples with a decision model: record\nhow often it gave each example's expected answer and on how many, and make\nthe test kept when that meets the keep rule, else a draft (a retired test\nstays retired). Answers with each example's answer. Retypes nothing.",
+        "operationId": "measure_litmus_test_api_litmus_tests__test_id__measure_post",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Test Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MeasureLitmusTestRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LitmusMeasurementResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No litmus test with this id"
+          },
+          "422": {
+            "description": "The test has no examples, no decision model has that name, or its question changed while it was being measured"
+          },
+          "502": {
+            "description": "The decision model answered with an error or unusably"
+          },
+          "503": {
+            "description": "The decision model is not configured or can't be reached"
           }
         }
       }
@@ -19230,6 +19343,62 @@
         "title": "LitmusAttachmentResponse",
         "description": "One node a litmus test sits on."
       },
+      "LitmusExampleAnswerResponse": {
+        "properties": {
+          "example_id": {
+            "type": "string",
+            "title": "Example Id"
+          },
+          "snippet": {
+            "type": "string",
+            "title": "Snippet",
+            "description": "The example's passage"
+          },
+          "expected_answer": {
+            "type": "boolean",
+            "title": "Expected Answer",
+            "description": "The answer the example expects"
+          },
+          "p_yes": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P Yes",
+            "description": "The probability of yes (None when the model gave none)"
+          },
+          "answer": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer",
+            "description": "p_yes of 0.5 or more (None when the model gave no p_yes)"
+          },
+          "agrees": {
+            "type": "boolean",
+            "title": "Agrees",
+            "description": "The answer is the expected one"
+          }
+        },
+        "type": "object",
+        "required": [
+          "example_id",
+          "snippet",
+          "expected_answer",
+          "agrees"
+        ],
+        "title": "LitmusExampleAnswerResponse",
+        "description": "What the decision model said about one example."
+      },
       "LitmusExampleResponse": {
         "properties": {
           "id": {
@@ -19266,6 +19435,83 @@
         ],
         "title": "LitmusExampleResponse",
         "description": "A passage and the answer the test should give on it."
+      },
+      "LitmusKeepRuleResponse": {
+        "properties": {
+          "min_agreement": {
+            "type": "number",
+            "title": "Min Agreement",
+            "description": "Least agreement, 0 to 1"
+          },
+          "min_examples": {
+            "type": "integer",
+            "title": "Min Examples",
+            "description": "Fewest examples"
+          }
+        },
+        "type": "object",
+        "required": [
+          "min_agreement",
+          "min_examples"
+        ],
+        "title": "LitmusKeepRuleResponse",
+        "description": "When a measured test is kept (config.json's litmus section)."
+      },
+      "LitmusMeasurementResponse": {
+        "properties": {
+          "test": {
+            "$ref": "#/components/schemas/LitmusTestSummaryResponse",
+            "description": "The test as recorded: agreement, count and the state the keep rule gave"
+          },
+          "decision_model": {
+            "type": "string",
+            "title": "Decision Model",
+            "description": "The decision-model instance that answered"
+          },
+          "agreement": {
+            "type": "number",
+            "title": "Agreement",
+            "description": "Share of examples answered as expected, 0 to 1"
+          },
+          "examples": {
+            "type": "integer",
+            "title": "Examples",
+            "description": "How many examples were asked"
+          },
+          "keep_rule": {
+            "$ref": "#/components/schemas/LitmusKeepRuleResponse"
+          },
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/LitmusExampleAnswerResponse"
+            },
+            "type": "array",
+            "title": "Answers"
+          },
+          "cost_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Usd",
+            "description": "What the calls cost (None when the model has no price)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "test",
+          "decision_model",
+          "agreement",
+          "examples",
+          "keep_rule",
+          "answers"
+        ],
+        "title": "LitmusMeasurementResponse",
+        "description": "A measured litmus test, with each example's answer (#1994)."
       },
       "LitmusTestListResponse": {
         "properties": {
@@ -20193,6 +20439,25 @@
         ],
         "title": "McpConnectionResponse",
         "description": "What an MCP client such as Claude Code needs to connect to /mcp."
+      },
+      "MeasureLitmusTestRequest": {
+        "properties": {
+          "decision_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Model",
+            "description": "A configured decision-model instance; left out, litmus.decision_model from config.json, else the default decision model"
+          }
+        },
+        "type": "object",
+        "title": "MeasureLitmusTestRequest",
+        "description": "Which decision model measures the test."
       },
       "MessageEndEvent": {
         "properties": {
@@ -24454,7 +24719,8 @@
             "description": "Decisions taken from this time on are counted; null for all time"
           },
           "total": {
-            "$ref": "#/components/schemas/ReviewValueFigures"
+            "$ref": "#/components/schemas/ReviewValueFigures",
+            "description": "Over every pipeline's reviews; the from-scratch baseline is left out"
           },
           "rows": {
             "items": {
@@ -24462,7 +24728,7 @@
             },
             "type": "array",
             "title": "Rows",
-            "description": "One row per origin, the most reviewed first"
+            "description": "One row per origin: the from-scratch baseline first, then the most reviewed"
           }
         },
         "type": "object",
@@ -24479,6 +24745,12 @@
           },
           "figures": {
             "$ref": "#/components/schemas/ReviewValueFigures"
+          },
+          "baseline": {
+            "type": "boolean",
+            "title": "Baseline",
+            "description": "The from-scratch reviews' row (origin implementation from_scratch): elements a person added with no pipeline, the baseline every pipeline is measured against",
+            "default": false
           }
         },
         "type": "object",
@@ -25688,6 +25960,23 @@
         ],
         "title": "SourceFailure",
         "description": "Why a source failed."
+      },
+      "SourceFromScratchRequest": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Dataset",
+            "description": "The dataset the reviewer's elements go into (identifier or id)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dataset"
+        ],
+        "title": "SourceFromScratchRequest",
+        "description": "Start a from-scratch review of a source: no pipeline, every element added by hand."
       },
       "SourceHeadingSchema": {
         "properties": {

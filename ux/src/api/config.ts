@@ -68,6 +68,9 @@ export const QUERY_KEYS = {
   mappingChoices: (id: string) => ["mappings", id, "choices"] as const,
   mappingRulesAtRisk: (id: string) => ["mappings", id, "at-risk"] as const,
   mappingUses: (entityIds: string[]) => ["mappings", "uses", entityIds] as const,
+  // Litmus tests: changed by proposals (refreshed with them) and by measuring.
+  litmusRoot: ["litmus-tests"] as const,
+  litmusTestsOn: (entityId: string) => ["litmus-tests", "on", entityId] as const,
   predicates: ["predicates"] as const,
   property: (id: string) => ["properties", id] as const,
   relationshipsRoot: ["relationships"] as const,

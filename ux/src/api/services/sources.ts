@@ -21,6 +21,10 @@ export type ExtractSourceRequest = components["schemas"]["SourceExtractRequest"]
 /** 202 from POST /api/sources/{id}/extract: the background runs it started. */
 export type ExtractSourceResponse = components["schemas"]["SourceExtractResponse"];
 export type ExtractionRunRef = components["schemas"]["SourceExtractRun"];
+/** POST /api/sources/{id}/from-scratch */
+export type FromScratchRequest = components["schemas"]["SourceFromScratchRequest"];
+/** A from-scratch review: a change proposal with no operations to start with. */
+type FromScratchReview = components["schemas"]["ChangeProposalResponse"];
 export type ExtractionPipeline = ExtractionRunRef["pipeline"];
 
 export interface SourceListParams {
@@ -89,6 +93,14 @@ class SourcesService extends BaseService {
   /** Start extraction on a source: one background run, two with `schema`. */
   async extractSource(id: string, body: ExtractSourceRequest): Promise<ExtractSourceResponse> {
     return this.post<ExtractSourceResponse>(`/api/sources/${id}/extract`, body);
+  }
+
+  /**
+   * Start a from-scratch review of a source (no pipeline: the reviewer adds
+   * every element by hand), or resume the open one of the same dataset.
+   */
+  async startFromScratchReview(id: string, body: FromScratchRequest): Promise<FromScratchReview> {
+    return this.post<FromScratchReview>(`/api/sources/${id}/from-scratch`, body);
   }
 }
 

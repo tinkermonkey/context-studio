@@ -1166,9 +1166,11 @@ class ChangeProposal:
         """
         Mark the proposal done once every operation is applied or rejected (a
         failed one keeps it open; a reverted proposal stays reverted), or
-        withdrawn when its proposer removed every operation (#1624).
+        withdrawn when its proposer removed every operation (#1624). One with
+        no operations stays open: a from-scratch review waits for the elements
+        its reviewer adds (#1974).
         """
-        if self.status is ProposalStatus.OPEN and not self.pending:
+        if self.status is ProposalStatus.OPEN and self.operations and not self.pending:
             withdrawn = all(o.status is OperationStatus.WITHDRAWN for o in self.operations)
             self.status = ProposalStatus.WITHDRAWN if withdrawn else ProposalStatus.DONE
         return self.status

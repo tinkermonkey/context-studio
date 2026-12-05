@@ -18,8 +18,8 @@ Product features, capabilities, personas, and milestones.
 | ------------------------- | ----- |
 | Elements                  | 118   |
 | Intra-Layer Relationships | 188   |
-| Inter-Layer Relationships | 454   |
-| Inbound Relationships     | 355   |
+| Inter-Layer Relationships | 459   |
+| Inbound Relationships     | 360   |
 | Outbound Relationships    | 99    |
 
 **Cross-Layer References**:
@@ -37,7 +37,6 @@ Product features, capabilities, personas, and milestones.
 | `product.feature.advocates-page`                                     | `feature`            | 1             |
 | `product.feature.apply-failures-point-to-the-fix`                    | `feature`            | 3             |
 | `product.feature.approval-policy`                                    | `feature`            | 2             |
-| `product.feature.capture-the-why-in-review`                          | `feature`            | 3             |
 | `product.feature.change-history-and-sync`                            | `feature`            | 2             |
 | `product.feature.chat-panel`                                         | `feature`            | 3             |
 | `product.feature.check-drift`                                        | `feature`            | 4             |
@@ -50,6 +49,7 @@ Product features, capabilities, personas, and milestones.
 | `product.feature.extraction-pre-review`                              | `feature`            | 3             |
 | `product.feature.fix-blocked-rules-from-review`                      | `feature`            | 3             |
 | `product.feature.fix-rules-on-the-owning-taxonomy`                   | `feature`            | 3             |
+| `product.feature.from-scratch-baseline-review`                       | `feature`            | 3             |
 | `product.feature.gold-mode`                                          | `feature`            | 5             |
 | `product.feature.graph-view`                                         | `feature`            | 2             |
 | `product.feature.import-claims-file`                                 | `feature`            | 2             |
@@ -119,10 +119,10 @@ Product features, capabilities, personas, and milestones.
 | `product.softwarecapability.client-interchange`                      | `softwarecapability` | 4             |
 | `product.softwarecapability.decision-models`                         | `softwarecapability` | 1             |
 | `product.softwarecapability.desktop-application-packaging`           | `softwarecapability` | 1             |
-| `product.softwarecapability.extraction-benchmarking`                 | `softwarecapability` | 3             |
+| `product.softwarecapability.extraction-benchmarking`                 | `softwarecapability` | 4             |
 | `product.softwarecapability.graph-exploration`                       | `softwarecapability` | 1             |
 | `product.softwarecapability.pipeline-configuration-and-selection`    | `softwarecapability` | 3             |
-| `product.softwarecapability.proposal-review-and-apply`               | `softwarecapability` | 18            |
+| `product.softwarecapability.proposal-review-and-apply`               | `softwarecapability` | 17            |
 | `product.softwarecapability.reference-grounding`                     | `softwarecapability` | 2             |
 | `product.softwarecapability.schema-and-data-curation`                | `softwarecapability` | 3             |
 | `product.softwarecapability.source-extraction`                       | `softwarecapability` | 3             |
@@ -341,9 +341,9 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.list-workflow-runs`                                                    | `product.feature.reference-sources-and-grounding-workflows`                                  | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.load-demo-dataset`                                                     | `product.feature.demo-dataset-loader`                                                        | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.mark-proposal-landed`                                                  | `product.feature.proposal-queue-and-detail`                                                  | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.measure-litmus-test`                                                   | `product.feature.litmus-test-library`                                                        | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.preview-revert`                                                        | `product.feature.proposal-queue-and-detail`                                                  | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.propose-reversal`                                                      | `product.feature.reversal-proposals`                                                         | `product`    | `exposes`    | many-to-many | medium   |
-| `api.operation.exposes.product.feature`                              | `api.operation.propose-review-why`                                                    | `product.feature.capture-the-why-in-review`                                                  | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.propose-rule-fixes`                                                    | `product.feature.fix-rules-on-the-owning-taxonomy`                                           | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.publish-taxonomy`                                                      | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.pull-changes`                                                          | `product.feature.change-history-and-sync`                                                    | `product`    | `exposes`    | many-to-many | medium   |
@@ -364,6 +364,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.set-claim-verdict`                                                     | `product.feature.claims-page`                                                                | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.set-panel`                                                             | `product.feature.advocates-page`                                                             | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.split-individual`                                                      | `product.feature.proposal-review-page`                                                       | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.start-from-scratch-review`                                             | `product.feature.from-scratch-baseline-review`                                               | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.submit-claims`                                                         | `product.feature.claims-page`                                                                | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.update-advocate`                                                       | `product.feature.advocates-page`                                                             | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.update-attribute-definition`                                           | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
@@ -390,10 +391,12 @@ flowchart TB
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.extraction-repository`                                | `product.softwarecapability.source-extraction`                                               | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.extraction-run-repository`                            | `product.softwarecapability.source-extraction`                                               | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.extraction-service`                                   | `product.softwarecapability.source-extraction`                                               | `product`    | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`            | `application.applicationservice.from-scratch-review-service`                          | `product.feature.from-scratch-baseline-review`                                               | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.graph-analysis-service`                               | `product.softwarecapability.graph-exploration`                                               | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.grounding-adapter-port`                               | `product.softwarecapability.reference-grounding`                                             | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.import-run-service`                                   | `product.feature.owl-skos-and-graph-ml-import-and-export`                                    | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.import-run-service`                                   | `product.softwarecapability.client-interchange`                                              | `product`    | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`            | `application.applicationservice.litmus-measurement`                                   | `product.feature.litmus-test-library`                                                        | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.litmus-service`                                       | `product.feature.litmus-test-library`                                                        | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.metrics-collector`                                    | `product.softwarecapability.workspace-administration`                                        | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.ontology-service`                                     | `product.softwarecapability.schema-and-data-curation`                                        | `product`    | `realizes`   | many-to-many | medium   |
@@ -406,8 +409,8 @@ flowchart TB
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.proposal-service`                                     | `product.softwarecapability.proposal-review-and-apply`                                       | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.reference-source`                                     | `product.softwarecapability.reference-grounding`                                             | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.revert-service`                                       | `product.softwarecapability.proposal-review-and-apply`                                       | `product`    | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`            | `application.applicationservice.review-value-service`                                 | `product.feature.from-scratch-baseline-review`                                               | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.review-value-service`                                 | `product.feature.review-value`                                                               | `product`    | `realizes`   | many-to-many | medium   |
-| `application.applicationservice.realizes.product.feature`            | `application.applicationservice.review-why-service`                                   | `product.feature.capture-the-why-in-review`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.source-extraction-service`                            | `product.feature.extraction-pre-review`                                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.source-extraction-service`                            | `product.softwarecapability.source-extraction`                                               | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.source-file-store`                                    | `product.softwarecapability.source-extraction`                                               | `product`    | `realizes`   | many-to-many | medium   |
@@ -571,6 +574,7 @@ flowchart TB
 | `ux.view.realizes.product.feature`                                   | `ux.view.datasets-view`                                                               | `product.feature.schema-and-data-pages`                                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.delete-dataset-dialog`                                                       | `product.feature.schema-and-data-pages`                                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.dr-spec-drift-dialog`                                                        | `product.feature.check-drift`                                                                | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                                   | `ux.view.extract-source-view`                                                         | `product.feature.from-scratch-baseline-review`                                               | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.extract-source-view`                                                         | `product.feature.run-cost-and-stage-progress`                                                | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.extract-source-view`                                                         | `product.feature.sources-page-and-extract-flow`                                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.graph-view`                                                                  | `product.feature.dataset-selector`                                                           | `product`    | `realizes`   | many-to-many | medium   |
@@ -618,6 +622,7 @@ flowchart TB
 | `ux.view.realizes.product.feature`                                   | `ux.view.relationships-view`                                                          | `product.feature.schema-and-data-pages`                                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.retire-advocate-dialog`                                                      | `product.feature.advocates-page`                                                             | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.revert-proposal-dialog`                                                      | `product.feature.proposal-queue-and-detail`                                                  | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                                   | `ux.view.review-value-view`                                                           | `product.feature.from-scratch-baseline-review`                                               | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.review-value-view`                                                           | `product.feature.review-value`                                                               | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.run-detail-drawer`                                                           | `product.feature.runs-page`                                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.run-wizard-view`                                                             | `product.feature.pipeline-run-wizard`                                                        | `product`    | `realizes`   | many-to-many | medium   |
@@ -754,31 +759,6 @@ Per-taxonomy auto-apply rules for routine changes. REST only; no screen.
 | inter-layer | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `satisfies` | outbound  |
 | intra-layer | `product.softwarecapability.proposal-review-and-apply`                                       | `realizes`  | outbound  |
 | intra-layer | `product.persona.client-maintainer`                                                          | `serves`    | outbound  |
-
-### Capture the Why in Review {#capture-the-why-in-review}
-
-**ID**: `product.feature.capture-the-why-in-review`
-
-**Type**: `feature`
-
-Next to Accept and Reject on an extracted element, 'Why?' records what it should have been (another class, a new entity the taxonomy has no class for, or nothing) and one line on why. It becomes a proposal on the class's taxonomy, held for review: an example (origin reviewer) on each litmus test between the two classes, or a draft test that tells them apart when none can take one (#1995).
-
-#### Attributes
-
-| Name     | Value      |
-| -------- | ---------- |
-| priority | medium     |
-| status   | developing |
-
-#### Relationships
-
-| Type        | Related Element                                                | Predicate       | Direction |
-| ----------- | -------------------------------------------------------------- | --------------- | --------- |
-| inter-layer | `api.operation.propose-review-why`                             | `exposes`       | inbound   |
-| inter-layer | `application.applicationservice.review-why-service`            | `realizes`      | inbound   |
-| intra-layer | `product.softwarecapability.proposal-review-and-apply`         | `realizes`      | outbound  |
-| intra-layer | `product.milestone.extraction-you-can-trust-on-real-documents` | `scheduled-for` | outbound  |
-| intra-layer | `product.persona.ontology-curator`                             | `serves`        | outbound  |
 
 ### Change History and Sync {#change-history-and-sync}
 
@@ -1128,6 +1108,34 @@ When the mapping rules that block a delete (or allowed-value removal) belong to 
 | intra-layer | `product.milestone.mapping-fixes-are-guided-not-just-blocked`                         | `scheduled-for` | outbound  |
 | intra-layer | `product.persona.ontology-curator`                                                    | `serves`        | outbound  |
 
+### From-Scratch Baseline Review {#from-scratch-baseline-review}
+
+**ID**: `product.feature.from-scratch-baseline-review`
+
+**Type**: `feature`
+
+Start an empty review of a source from its Extract page, with no pipeline, and add every element from the text by hand. It is timed and recorded like any review, and Review value shows it as the baseline row each pipeline is measured against.
+
+#### Attributes
+
+| Name     | Value      |
+| -------- | ---------- |
+| priority | medium     |
+| status   | developing |
+
+#### Relationships
+
+| Type        | Related Element                                                | Predicate       | Direction |
+| ----------- | -------------------------------------------------------------- | --------------- | --------- |
+| inter-layer | `api.operation.start-from-scratch-review`                      | `exposes`       | inbound   |
+| inter-layer | `application.applicationservice.from-scratch-review-service`   | `realizes`      | inbound   |
+| inter-layer | `application.applicationservice.review-value-service`          | `realizes`      | inbound   |
+| inter-layer | `ux.view.extract-source-view`                                  | `realizes`      | inbound   |
+| inter-layer | `ux.view.review-value-view`                                    | `realizes`      | inbound   |
+| intra-layer | `product.softwarecapability.extraction-benchmarking`           | `realizes`      | outbound  |
+| intra-layer | `product.milestone.extraction-you-can-trust-on-real-documents` | `scheduled-for` | outbound  |
+| intra-layer | `product.persona.ontology-curator`                             | `serves`        | outbound  |
+
 ### Gold Mode {#gold-mode}
 
 **ID**: `product.feature.gold-mode`
@@ -1291,6 +1299,8 @@ Each taxonomy has a library of litmus tests: polarizing yes/no questions ("Is th
 | ----------- | -------------------------------------------------------------- | --------------- | --------- |
 | inter-layer | `api.operation.get-litmus-test`                                | `exposes`       | inbound   |
 | inter-layer | `api.operation.list-litmus-tests`                              | `exposes`       | inbound   |
+| inter-layer | `api.operation.measure-litmus-test`                            | `exposes`       | inbound   |
+| inter-layer | `application.applicationservice.litmus-measurement`            | `realizes`      | inbound   |
 | inter-layer | `application.applicationservice.litmus-service`                | `realizes`      | inbound   |
 | intra-layer | `product.milestone.extraction-you-can-trust-on-real-documents` | `scheduled-for` | outbound  |
 
@@ -2509,7 +2519,7 @@ Extraction runs on real sources from the UI and over MCP into named datasets, it
 
 | Type        | Related Element                                 | Predicate       | Direction |
 | ----------- | ----------------------------------------------- | --------------- | --------- |
-| intra-layer | `product.feature.capture-the-why-in-review`     | `scheduled-for` | inbound   |
+| intra-layer | `product.feature.from-scratch-baseline-review`  | `scheduled-for` | inbound   |
 | intra-layer | `product.feature.litmus-test-library`           | `scheduled-for` | inbound   |
 | intra-layer | `product.feature.review-value`                  | `scheduled-for` | inbound   |
 | intra-layer | `product.feature.sources-page-and-extract-flow` | `scheduled-for` | inbound   |
@@ -2960,7 +2970,6 @@ Expert who designs schemas, writes taxonomy visions and adjudicates proposals; w
 | intra-layer | `product.feature.advocate-opinions-in-review`                        | `serves`     | inbound   |
 | intra-layer | `product.feature.advocates-page`                                     | `serves`     | inbound   |
 | intra-layer | `product.feature.apply-failures-point-to-the-fix`                    | `serves`     | inbound   |
-| intra-layer | `product.feature.capture-the-why-in-review`                          | `serves`     | inbound   |
 | intra-layer | `product.feature.change-history-and-sync`                            | `serves`     | inbound   |
 | intra-layer | `product.feature.chat-panel`                                         | `serves`     | inbound   |
 | intra-layer | `product.feature.check-drift`                                        | `serves`     | inbound   |
@@ -2972,6 +2981,7 @@ Expert who designs schemas, writes taxonomy visions and adjudicates proposals; w
 | intra-layer | `product.feature.extraction-pre-review`                              | `serves`     | inbound   |
 | intra-layer | `product.feature.fix-blocked-rules-from-review`                      | `serves`     | inbound   |
 | intra-layer | `product.feature.fix-rules-on-the-owning-taxonomy`                   | `serves`     | inbound   |
+| intra-layer | `product.feature.from-scratch-baseline-review`                       | `serves`     | inbound   |
 | intra-layer | `product.feature.gold-mode`                                          | `serves`     | inbound   |
 | intra-layer | `product.feature.graph-view`                                         | `serves`     | inbound   |
 | intra-layer | `product.feature.inline-suggesters-in-drawers`                       | `serves`     | inbound   |
@@ -3172,6 +3182,7 @@ Benchmark replay, gold check and write-back, and comparing two pipelines' propos
 | inter-layer | `motivation.requirement.proposals-record-their-pipeline-and-version` | `satisfies` | outbound  |
 | inter-layer | `motivation.goal.every-decision-becomes-data`                        | `supports`  | outbound  |
 | intra-layer | `product.feature.compare-two-pipelines`                              | `realizes`  | inbound   |
+| intra-layer | `product.feature.from-scratch-baseline-review`                       | `realizes`  | inbound   |
 | intra-layer | `product.feature.gold-mode`                                          | `realizes`  | inbound   |
 | intra-layer | `product.feature.review-value`                                       | `realizes`  | inbound   |
 
@@ -3255,7 +3266,6 @@ Tiered review, edit-then-accept, reject with reason, apply, revert and gold reco
 | intra-layer | `product.feature.advocate-opinions-in-review`                               | `realizes`  | inbound   |
 | intra-layer | `product.feature.apply-failures-point-to-the-fix`                           | `realizes`  | inbound   |
 | intra-layer | `product.feature.approval-policy`                                           | `realizes`  | inbound   |
-| intra-layer | `product.feature.capture-the-why-in-review`                                 | `realizes`  | inbound   |
 | intra-layer | `product.feature.compare-two-pipelines`                                     | `realizes`  | inbound   |
 | intra-layer | `product.feature.fix-blocked-rules-from-review`                             | `realizes`  | inbound   |
 | intra-layer | `product.feature.fix-rules-on-the-owning-taxonomy`                          | `realizes`  | inbound   |
@@ -3942,4 +3952,4 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 ---
 
-Generated: 2026-12-05T00:44:51.158Z | Model Version: 0.1.0
+Generated: 2026-12-05T00:46:25.918Z | Model Version: 0.1.0

@@ -4219,6 +4219,12 @@ selectors:
   - selector: extract-start
     component: src/components/sources/ExtractSourcePage.tsx
     description: 'Extract page: "Start extraction" button'
+  - selector: extract-from-scratch
+    component: src/components/sources/ExtractSourcePage.tsx
+    description: "Extract page: the from-scratch review option below the extraction's actions (#1974)"
+  - selector: extract-from-scratch-start
+    component: src/components/sources/ExtractSourcePage.tsx
+    description: 'Extract page: "Review from scratch" button, starts (or resumes) an empty review of the source in the chosen dataset and opens it'
   - selector: extract-source-page
     component: src/components/sources/ExtractSourcePage.tsx
     description: "Extract page (/app/data/sources/{id}/extract) root"
@@ -4555,6 +4561,30 @@ selectors:
   - selector: "mapping-used-by"
     component: "src/components/mappings/MappingUsedBy.tsx"
     description: "Used by mapping rules panel on a class page"
+  - selector: "litmus-tests-panel"
+    component: "src/components/litmus/LitmusTests.tsx"
+    description: "Litmus tests panel on a class or individual page (#1994)"
+  - selector: "litmus-test-*"
+    component: "src/components/litmus/LitmusTests.tsx"
+    description: "One litmus test in the panel, by test id"
+  - selector: "litmus-agreement-*"
+    component: "src/components/litmus/LitmusTests.tsx"
+    description: "A litmus test's measured agreement and example count, by test id"
+  - selector: "litmus-example-count-*"
+    component: "src/components/litmus/LitmusTests.tsx"
+    description: "How many examples a litmus test has, shown when that isn't the count it was measured on"
+  - selector: "litmus-measure-*"
+    component: "src/components/litmus/LitmusTests.tsx"
+    description: "Measure button for a litmus test, by test id"
+  - selector: "litmus-result-*"
+    component: "src/components/litmus/LitmusTests.tsx"
+    description: "The result of measuring a litmus test, by test id"
+  - selector: "litmus-error-*"
+    component: "src/components/litmus/LitmusTests.tsx"
+    description: "Why measuring a litmus test failed, by test id"
+  - selector: "litmus-miss-*"
+    component: "src/components/litmus/LitmusTests.tsx"
+    description: "An example the decision model answered otherwise, by example id"
   - selector: "review-mapping-rule-where"
     component: "src/components/mappings/OperationRule.tsx"
     description: "Which mapping and rule kind a rule operation is on, in the review inspector"
@@ -4744,3 +4774,6 @@ selectors:
   - selector: "value-row-*"
     component: "src/components/proposals/value/ReviewValuePage.tsx"
     description: "Pipeline name cell of one row (pattern matches value-row-{implementationId}:{configurationRef}:{configurationVersion}:{model})"
+  - selector: "value-baseline"
+    component: "src/components/proposals/value/ReviewValuePage.tsx"
+    description: "The baseline chip on the from-scratch reviews' row (#1974)"

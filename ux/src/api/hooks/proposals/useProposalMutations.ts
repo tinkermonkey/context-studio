@@ -27,6 +27,7 @@ export function invalidateOntology(queryClient: QueryClient) {
     QUERY_KEYS.properties,
     QUERY_KEYS.predicates,
     QUERY_KEYS.mappingsRoot,
+    QUERY_KEYS.litmusRoot,
     QUERY_KEYS.graph,
     QUERY_KEYS.changesRoot,
   ]) {

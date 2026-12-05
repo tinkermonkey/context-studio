@@ -13,6 +13,7 @@ import { useDatasets } from "@/api/hooks/ontology/useDatasets";
 import { useTaxonomy } from "@/api/hooks/ontology/useTaxonomies";
 import { useSource } from "@/api/hooks/sources/useSource";
 import { canExtractSource, useExtractSource } from "@/api/hooks/sources/useExtractSource";
+import { useStartFromScratchReview } from "@/api/hooks/sources/useStartFromScratchReview";
 import {
   isRunActive,
   useCancelExtractionRun,
@@ -86,6 +87,8 @@ interface ConfigureFormProps {
   onWarnings: (warnings: string[]) => void;
   onBack: () => void;
   onPagesChange: (pages: number[]) => void;
+  /** Open a proposal for review: here, the from-scratch review started. */
+  onReview: (proposalId: string) => void;
 }
 
 /** Dataset, implementation, configuration, page range and schema option, with a rough estimate. */
@@ -97,8 +100,10 @@ function ConfigureForm({
   onWarnings,
   onBack,
   onPagesChange,
+  onReview,
 }: ConfigureFormProps) {
   const extract = useExtractSource();
+  const fromScratch = useStartFromScratchReview();
   // The server refuses an implementation that cannot extract a source, so none is offered.
   const selection = usePipelineSelection("individual_extraction", { offers: canExtractSource });
   // The schema run, when one is asked for, is selected on its own.
@@ -128,6 +133,21 @@ function ConfigureForm({
     ? formatRange(formatUsd(total(chunks.min)), formatUsd(total(chunks.max)))
     : undefined;
   const datasetLabel = datasets.find((d) => d.id === dataset)?.identifier ?? dataset;
+  const busy = extract.isPending || fromScratch.isPending;
+
+  const startFromScratch = () => {
+    setStartError(undefined);
+    fromScratch.mutate(
+      { sourceId: source.id, dataset },
+      {
+        onSuccess: (review) => onReview(review.id),
+        onError: (err) =>
+          setStartError(
+            err instanceof ApiError && err.detail ? err.detail : copy.fromScratchFailed,
+          ),
+      },
+    );
+  };
 
   const start = () => {
     if ("error" in parsed) {
@@ -301,10 +321,26 @@ function ConfigureForm({
             variant="primary"
             size="sm"
             onClick={start}
-            disabled={extract.isPending}
+            disabled={busy}
             data-testid="extract-start"
           >
             {copy.start}
+          </Button>
+        </div>
+
+        <div className="extract-from-scratch" data-testid="extract-from-scratch">
+          <p className="sources-note" id="extract-from-scratch-hint">
+            {copy.fromScratchHint(datasetLabel)}
+          </p>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={startFromScratch}
+            disabled={busy}
+            aria-describedby="extract-from-scratch-hint"
+            data-testid="extract-from-scratch-start"
+          >
+            {copy.fromScratch}
           </Button>
         </div>
       </div>
@@ -434,6 +470,7 @@ export function ExtractSourcePage({
               onWarnings={setWarnings}
               onBack={onBack}
               onPagesChange={setSelectedPages}
+              onReview={onReview}
             />
           )}
         </div>
