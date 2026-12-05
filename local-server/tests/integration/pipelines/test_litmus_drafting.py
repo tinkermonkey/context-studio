@@ -275,6 +275,40 @@ def test_the_applied_proposal_puts_a_draft_test_on_both_classes(world):
     assert [s["reason"] for s in again["skipped"]] == ["already_tested"]
 
 
+def test_a_second_run_before_the_first_is_reviewed_leaves_its_pairs_alone(world):
+    world.risk_and_assessment()
+    first = run(world, DraftingLLM()).result
+    assert first["tests_proposed"] == 1
+
+    again = run(world, DraftingLLM()).result
+
+    assert again["pairs_drafted"] == 0 and again["proposal_id"] is None
+    assert [s["reason"] for s in again["skipped"]] == ["already_tested"]
+
+
+def test_an_identifier_an_open_proposal_takes_is_not_reused(world):
+    world.risk_and_assessment()
+    world.proposals.propose(
+        world.dr.id,
+        "A reviewer's test",
+        [
+            OperationDraft(
+                1,
+                T.CREATE,
+                K.LITMUS_TEST,
+                ref="t",
+                fields={"identifier": "risk_not_assessment", "question": "Is it a harm?"},
+            )
+        ],
+        ProposalSource.MCP,
+    )
+
+    result = run(world, DraftingLLM()).result
+
+    proposal = world.proposals.get(result["proposal_id"])
+    assert proposal.operations[0].fields["identifier"] == "risk_not_assessment_2"
+
+
 def test_a_draft_below_the_keep_bar_is_reported_and_not_proposed(world):
     world.risk_and_assessment()
     # The decision model answers yes to everything: half the examples disagree

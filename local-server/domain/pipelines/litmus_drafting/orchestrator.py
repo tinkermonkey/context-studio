@@ -6,7 +6,7 @@ it is measured reliable. This pipeline fills it where extraction goes wrong:
 
 1. Find confusable class pairs (pairs.py): those gold says people retyped one
    into the other, then siblings whose embeddings are close. A pair a test
-   already sits on (not retired) is skipped, and so is one whose gold has too
+   already sits on (not retired), or one an open proposal would put on it, is skipped, and so is one whose gold has too
    few passages to measure a draft on (fewer than the keep rule's minimum).
 2. For each pair (one item each), an LLM drafts one yes/no question from both
    classes and a few gold passages of each (drafting.py).
@@ -57,8 +57,10 @@ from domain.versioning.proposal_service import ProposalService
 from domain.versioning.proposals import (
     OperationDraft,
     OperationKind,
+    OperationStatus,
     OperationType,
     ProposalSource,
+    ProposalStatus,
 )
 
 from .configurations.default import get_default_config
@@ -72,6 +74,8 @@ PROPOSED, NOT_KEPT, FAILED = "proposed", "not_kept", "failed"
 ALREADY_TESTED, TOO_FEW_GOLD = "already_tested", "too_few_gold"
 # The most skipped pairs listed in the result (all are counted)
 MAX_LISTED_SKIPS = 50
+# Open proposals read at a time when looking for tests they would create
+_PROPOSAL_PAGE = 200
 
 
 @dataclass
@@ -156,9 +160,11 @@ class LitmusDraftingOrchestrator(PipelineOrchestrator):
         classes = await asyncio.to_thread(
             self._repo.list_classes, taxonomy_id=taxonomy_id, limit=None
         )
-        gold = gold_index(await asyncio.to_thread(self._gold_decisions, taxonomy_id, set(excluded)))
+        gold = await asyncio.to_thread(
+            lambda: gold_index(self._gold_decisions(taxonomy_id, set(excluded)), self._landed_class)
+        )
         pairs = confusable_pairs(classes, gold, float(self._config.get("min_similarity") or 0.0))
-        tested = await asyncio.to_thread(self._tested_pairs, taxonomy_id)
+        tested, pending_identifiers = await asyncio.to_thread(self._tested_pairs, taxonomy_id)
         selected, skipped = self._select(pairs, gold, tested, max_pairs)
 
         total = len(selected)
@@ -185,7 +191,7 @@ class LitmusDraftingOrchestrator(PipelineOrchestrator):
             )
         try:
             proposal_id = await asyncio.to_thread(
-                self._propose, taxonomy_id, taxonomy.title, kept, state.run_id
+                self._propose, taxonomy_id, taxonomy.title, kept, state.run_id, pending_identifiers
             )
         except Exception as exc:
             raise PipelineExecutionError(
@@ -254,21 +260,73 @@ class LitmusDraftingOrchestrator(PipelineOrchestrator):
             if d.proposal_id not in proposals or proposals[d.proposal_id].dataset_id not in excluded
         ]
 
-    def _tested_pairs(self, taxonomy_id: str) -> set[tuple[str, str]]:
-        """Each pair of classes a test of the taxonomy (not retired) sits on together."""
-        pairs: set[tuple[str, str]] = set()
+    def _landed_class(self, individual_id: str) -> str | None:
+        """The first class of the individual a decided copy landed as."""
+        individual = self._repo.get_individual(individual_id)
+        return individual.class_ids[0] if individual and individual.class_ids else None
+
+    def _tested_pairs(self, taxonomy_id: str) -> tuple[set[tuple[str, str]], set[str]]:
+        """
+        Each pair of classes a test of the taxonomy sits on together: a test in
+        the library (not retired), or one an open proposal on the taxonomy is to
+        create (a run not yet reviewed, a reviewer's why); and the identifiers
+        those proposed tests take.
+        """
+        classes_of: list[set[str]] = []
         for test in self._litmus.list_tests(taxonomy_id):
             if test.state is LitmusState.RETIRED:
                 continue
-            on = sorted(
+            classes_of.append(
                 {
                     a.entity_id
                     for a in self._litmus.list_attachments(test.id)
                     if a.entity_kind is AttachedKind.CLASS
                 }
             )
-            pairs |= {(x, y) for i, x in enumerate(on) for y in on[i + 1 :]}
-        return pairs
+        proposed_classes, identifiers = self._proposed_tests(taxonomy_id)
+        pairs: set[tuple[str, str]] = set()
+        for on in [*classes_of, *proposed_classes]:
+            ordered = sorted(on)
+            pairs |= {(x, y) for i, x in enumerate(ordered) for y in ordered[i + 1 :]}
+        return pairs, identifiers
+
+    def _proposed_tests(self, taxonomy_id: str) -> tuple[list[set[str]], set[str]]:
+        """The classes and identifiers of the tests open proposals on the taxonomy would create."""
+        undecided = (OperationStatus.PENDING, OperationStatus.FAILED)
+        classes: list[set[str]] = []
+        identifiers: set[str] = set()
+        offset = 0
+        while True:
+            page = self._proposals.list_proposals(
+                taxonomy_id=taxonomy_id,
+                status=ProposalStatus.OPEN,
+                limit=_PROPOSAL_PAGE,
+                offset=offset,
+            )
+            for proposal in page:
+                on: dict[str, set[str]] = {}
+                for operation in proposal.operations:
+                    if (
+                        operation.status not in undecided
+                        or operation.op is not OperationType.CREATE
+                    ):
+                        continue
+                    if operation.kind is OperationKind.LITMUS_TEST and operation.ref:
+                        identifier = operation.fields.get("identifier")
+                        if isinstance(identifier, str):
+                            identifiers.add(identifier)
+                        on.setdefault(f"${operation.ref}", set())
+                    elif (
+                        operation.kind is OperationKind.LITMUS_ATTACHMENT
+                        and operation.fields.get("entity_kind") == AttachedKind.CLASS.value
+                    ):
+                        on.setdefault(str(operation.fields.get("test_id")), set()).add(
+                            str(operation.fields.get("entity_id"))
+                        )
+                classes.extend(on.values())
+            if len(page) < _PROPOSAL_PAGE:
+                return classes, identifiers
+            offset += _PROPOSAL_PAGE
 
     def _select(
         self,
@@ -339,12 +397,20 @@ class LitmusDraftingOrchestrator(PipelineOrchestrator):
     # --------------------------------------------------------------- propose
 
     def _propose(
-        self, taxonomy_id: str, taxonomy_title: str, kept: list[_Outcome], run_id: str
+        self,
+        taxonomy_id: str,
+        taxonomy_title: str,
+        kept: list[_Outcome],
+        run_id: str,
+        proposed_identifiers: set[str],
     ) -> str | None:
-        """The kept drafts as one review-only proposal; None when there are none."""
+        """
+        The kept drafts as one review-only proposal; None when there are none.
+        An identifier a test has, or an open proposal's test is to have, is not reused.
+        """
         if not kept:
             return None
-        taken = {t.identifier for t in self._litmus.list_tests(taxonomy_id)}
+        taken = {t.identifier for t in self._litmus.list_tests(taxonomy_id)} | proposed_identifiers
         drafts: list[OperationDraft] = []
         for n, outcome in enumerate(kept):
             assert outcome.draft is not None and outcome.measurement is not None
@@ -481,9 +547,11 @@ def _llm_metadata(outcomes: list[_Outcome], model: str, started: float) -> dict[
     llm_cost = run_cost_usd(usage, model)
     measured = [o.measurement for o in outcomes if o.measurement is not None]
     decision_costs = [m.cost_usd for m in measured]
+    # A measurement that failed part way spent an amount it can't report
+    cut_short = any(o.draft is not None and o.measurement is None for o in outcomes)
     decision_cost = (
         None
-        if any(c is None for c in decision_costs)
+        if cut_short or any(c is None for c in decision_costs)
         else round(sum(c for c in decision_costs if c is not None), 6)
     )
     return {

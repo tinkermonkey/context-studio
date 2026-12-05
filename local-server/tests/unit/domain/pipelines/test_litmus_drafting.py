@@ -47,6 +47,8 @@ def _decision(
     decision: DecisionKind = DecisionKind.APPLIED,
     decided_by: str = "user",
     title: str = "Thing",
+    comparison: dict[str, Any] | None = None,
+    result_entity_id: str | None = None,
 ) -> ProposalDecision:
     seq = next(_seq)
     fields: dict[str, Any] = {"title": title, "class_ids": [proposed]}
@@ -68,6 +70,8 @@ def _decision(
             "evidence": [{"quote": quote}] if quote else [],
         },
         applied_fields=applied_fields,
+        comparison=comparison,
+        result_entity_id=result_entity_id,
     )
 
 
@@ -116,6 +120,42 @@ class TestGoldIndex:
             ]
         )
         assert [p.snippet for p in gold.passages("risk")] == ["same"]
+
+    def test_a_duplicate_copy_closed_on_compare_is_gold_for_the_class_it_landed_as(self):
+        landed = _decision("b", quote="the DC", result_entity_id="i1")
+        duplicate = _decision(
+            "a",
+            quote="the DC",
+            decision=DecisionKind.REJECTED,
+            comparison={"verdict": "class_changed"},
+            result_entity_id="i1",
+        )
+
+        gold = gold_index([landed, duplicate], landed_class={"i1": "b"}.get)
+
+        assert "a" not in gold.by_class
+        [only] = gold.passages("b")
+        assert only.retyped_from == "a"
+        assert gold.confusions == {("a", "b"): 1}
+
+    def test_a_retype_whose_landed_class_is_unknown_is_left_out(self):
+        duplicate = _decision(
+            "a",
+            decision=DecisionKind.REJECTED,
+            comparison={"verdict": "class_changed"},
+            result_entity_id="gone",
+        )
+        gold = gold_index([duplicate])
+        assert not gold.by_class and not gold.confusions
+
+    def test_copies_of_one_individual_are_gold_once_whatever_they_quote(self):
+        gold = gold_index(
+            [
+                _decision("a", quote="one wording", result_entity_id="i1"),
+                _decision("a", quote="another wording", result_entity_id="i1"),
+            ]
+        )
+        assert [p.snippet for p in gold.passages("a")] == ["one wording"]
 
     def test_a_class_still_to_be_created_is_left_out(self):
         assert not gold_index([_decision("$new_class")]).by_class

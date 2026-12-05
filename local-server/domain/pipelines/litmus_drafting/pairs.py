@@ -17,10 +17,10 @@ from __future__ import annotations
 
 import math
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from enum import Enum
 from itertools import combinations
-from typing import Iterable, Sequence
+from typing import Callable, Iterable, Sequence
 
 from domain.litmus.drafting import evidence_quotes, passage
 from domain.ontology.entities import Class
@@ -94,16 +94,27 @@ class GoldIndex:
         return sorted(found, key=lambda p: p.retyped_from is None)
 
 
-def gold_index(decisions: Iterable[ProposalDecision]) -> GoldIndex:
+def gold_index(
+    decisions: Iterable[ProposalDecision],
+    landed_class: Callable[[str], str | None] = lambda _individual_id: None,
+) -> GoldIndex:
     """
     The gold passages of decisions on individual creates: each individual a
     person kept, retyped or added, with evidence quotes, under the first class
-    it was applied with; and each retype as a confusion of its two classes.
-    A class an earlier operation of its proposal was to create ($ref) is left
-    out, as is an individual whose passage its class already has.
+    it landed with; and each retype as a confusion of its two classes.
+
+    The class it landed with is the one it was applied with, else (a copy
+    closed as a duplicate of another pipeline's on the Compare page, or one
+    matched to an existing individual) the first class of the individual it
+    landed as (landed_class), else, when a person kept it as proposed, the one
+    proposed. A retype whose landed class is unknown is left out, never filed
+    under the class the person changed. So is a class an earlier operation of
+    its proposal was to create ($ref). An individual is gold once per class,
+    however many copies of it were decided (its first passage; a retyped copy
+    marks it retyped).
     """
     index = GoldIndex()
-    seen: set[tuple[str, str]] = set()
+    found: dict[tuple[str, str], int] = {}
     for decision in decisions:
         if decision.decided_by != DECIDED_BY_USER:
             continue
@@ -112,28 +123,38 @@ def gold_index(decisions: Iterable[ProposalDecision]) -> GoldIndex:
             continue
         fields = decision.proposed.get("fields") or {}
         proposed = _first_class(fields.get("class_ids"))
-        applied = _first_class((decision.applied_fields or {}).get("class_ids")) or proposed
+        applied = _first_class((decision.applied_fields or {}).get("class_ids"))
+        if applied is None and decision.result_entity_id:
+            applied = landed_class(decision.result_entity_id)
+        if applied is None and verdict is not ElementVerdict.CLASS_CHANGED:
+            applied = proposed
         quotes = evidence_quotes(decision.proposed.get("evidence"))
         if applied is None or not quotes:
             continue
         snippet = passage(quotes)
-        if (applied, snippet) in seen:
-            continue
-        seen.add((applied, snippet))
         retyped = (
             proposed
             if verdict is ElementVerdict.CLASS_CHANGED and proposed and proposed != applied
             else None
         )
         title = fields.get("title") if isinstance(fields.get("title"), str) else None
-        index.by_class.setdefault(applied, []).append(
-            GoldPassage(
-                class_id=applied,
-                title=title or "the element",
-                snippet=snippet,
-                retyped_from=retyped,
-            )
+        gold = GoldPassage(
+            class_id=applied,
+            title=title or "the element",
+            snippet=snippet,
+            retyped_from=retyped,
         )
+        passages = index.by_class.setdefault(applied, [])
+        key = (applied, decision.result_entity_id or snippet)
+        if key in found:
+            # Another copy of an individual this class already has
+            at = found[key]
+            if retyped is not None and passages[at].retyped_from is None:
+                passages[at] = replace(passages[at], retyped_from=retyped)
+                index.confusions[_ordered(retyped, applied)] += 1
+            continue
+        found[key] = len(passages)
+        passages.append(gold)
         if retyped is not None:
             index.confusions[_ordered(retyped, applied)] += 1
     return index
