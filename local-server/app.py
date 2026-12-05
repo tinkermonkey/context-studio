@@ -357,11 +357,7 @@ async def lifespan(app: FastAPI):
         logger.info("SklearnClusterer created")
 
         # LLM provider router
-        llm_router = LLMProviderRouter(
-            openai_api_key=settings.llm.openai_api_key,
-            anthropic_api_key=settings.llm.anthropic_api_key,
-            openrouter_api_key=settings.llm.openrouter_api_key,
-        )
+        llm_router = LLMProviderRouter(anthropic_api_key=settings.llm.anthropic_api_key)
         logger.info("LLM provider router created")
 
         # Decision models: the named instances in config.json's decision_models

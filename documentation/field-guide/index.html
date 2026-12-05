@@ -748,7 +748,7 @@ table.idea th:nth-child(3) { color: var(--accent-ink); }
         <div class="n">1<span>RUN</span></div>
         <div class="do">
           <h3>Run it locally</h3>
-          <p class="muted small">Clone <a href="https://github.com/tinkermonkey/context-studio" target="_blank" rel="noopener">the repo</a>, copy <code class="inline">local-server/config.example.json</code> to <code class="inline">config.json</code> and add an Anthropic, OpenAI or OpenRouter key. Then start both servers from the repo root:</p>
+          <p class="muted small">Clone <a href="https://github.com/tinkermonkey/context-studio" target="_blank" rel="noopener">the repo</a>, copy <code class="inline">local-server/config.example.json</code> to <code class="inline">config.json</code> and add your Anthropic API key (<code class="inline">llm.anthropic_api_key</code>): Anthropic is the only LLM provider. Then start both servers from the repo root:</p>
           <div class="term"><pre><span class="a">./dev.sh --migrate</span>   <span class="c"># API :8000, UI :3100, waits for health</span></pre></div>
         </div>
         <div class="get">
@@ -1229,7 +1229,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
     <div class="section-head"><div class="eyebrow">Use cases</div><h2>When you work here</h2></div>
     <div class="grid-2">
       <div class="case"><span class="who">Tuning</span><h3>Try a prompt before trusting it</h3><p>Run a configuration on a paragraph from Sources and read the proposal it makes. Compare it with earlier runs of the same source.</p></div>
-      <div class="case"><span class="who">Cost and quality</span><h3>Compare models and providers</h3><p>Duplicate a configuration, switch Anthropic, OpenAI or OpenRouter model, and compare the runs.</p></div>
+      <div class="case"><span class="who">Cost and quality</span><h3>Compare models</h3><p>Duplicate a configuration, switch it to another Claude model, and compare the runs.</p></div>
       <div class="case"><span class="who">Refinement</span><h3>Improve an existing taxonomy</h3><p>Run definition and connection refinement over a scheme. You get a proposal, not silent edits.</p></div>
       <div class="case"><span class="who">Audit</span><h3>Trace and undo a run</h3><p>The Runs page shows every run's results and the change events it produced. Revert an apply from the drawer.</p></div>
     </div>
@@ -1505,7 +1505,7 @@ resource <span class="s">contextstudio://taxonomies/{id}/vision</span>
 <span class="c">you   </span><span class="a">How does Raft relate to Paxos?</span>
 <span class="c">tool  </span><span class="t">find_path</span>(<span class="s">Raft</span>, <span class="s">Multi-Paxos</span>)</pre>
         </div>
-        <p class="small muted">Needs a chat model set in Configuration › General. Anthropic is used when its key works, otherwise OpenRouter.</p>
+        <p class="small muted">Needs a chat model set in Configuration › General and an Anthropic API key.</p>
       </div>
     </div>
   </div>

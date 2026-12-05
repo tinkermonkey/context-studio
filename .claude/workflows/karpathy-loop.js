@@ -1,7 +1,7 @@
 export const meta = {
   name: 'karpathy-loop',
   description: 'Run one Loop C iteration for individual-extraction refinement: evaluate one implementation (with one of its configurations) on the benchmark documents, select failure targets, fan out experimenter agents, verify, accept/reject, update the ledger.',
-  whenToUse: 'Invoke to run exactly ONE Karpathy-loop iteration (documentation/karpathy_loop_design.md §4.3) for one implementation of the local-server individual-extraction pipeline. What is refined is chosen like any run: `args.implementation` and `args.configuration`, each defaulting through the pipeline registry (the type\'s default implementation; the configuration its benchmark recordings were made with, else its default), so pass `{implementation: "find_then_type"}` to refine that one. An implementation needs a backlog and gate margins in this script (`BACKLOGS`, `GATE_MARGINS`): `default` and `find_then_type` have them, and `find_then_type`\'s margins are provisional (see `GATE_MARGINS`). The objective is the extraction benchmark (long documents scored on the individuals found, tests/integration/fixtures/pipelines/extraction_benchmark/); the short-passage triple corpus is a regression guard for an implementation it has recordings of (`default`) and not applicable to any other. Each call is one iteration; drive repeated iterations from outside this script (e.g. via /loop) and thread state across calls through `args`: {implementation, configuration, experimentPage, iteration, consecutiveNoAccept, hypothesisCount, integrationBranch, holdoutFloors, maxConsecutiveNoAccept, cumulativeCostUsd, totalBudgetUsd}. Read the returned `stop` field (and `status`) after every call: "stopped" means a floor/plateau/budget stop-check tripped and the outer loop should halt; "error" means the evaluation could not be trusted (stale or unrecorded cassettes) and a human must record them; "accepted" always comes with a `stop`, because the accepted change sits on the integration branch while the incumbent is measured on `main`: promote that branch to `main` (by PR) before the next call. Halt whenever `stop` is not null. Otherwise pass the returned `consecutiveNoAccept`, `cumulativeCostUsd`, `experimentPage` and incremented `iteration` into the next call’s args. Every iteration that decides anything commits its record on the integration branch: the ledger entries, the campaign\'s experiment page under documentation/extraction/experiments/ (created on the campaign\'s first iteration, named after its date; leave `experimentPage` out to start a campaign) and, on a merged accept, a lead line on the current-state page (a lead, one take: no number there moves); promoting that branch to `main` carries them. Do not invoke casually: one iteration runs the variant tournament plus several worktree-isolated coding agents, and every experiment that changes a prompt re-records cassettes with the live LLM.',
+  whenToUse: 'Invoke to run exactly ONE Karpathy-loop iteration (documentation/karpathy_loop_design.md §4.3) for one implementation of the local-server individual-extraction pipeline. What is refined is chosen like any run: `args.implementation` and `args.configuration`, each defaulting through the pipeline registry (the type\'s default implementation; the configuration its benchmark recordings were made with, else its default), so pass `{implementation: "find_then_type"}` to refine that one. An implementation needs a backlog and gate margins in this script (`BACKLOGS`, `GATE_MARGINS`): `default` and `find_then_type` have them, and both sets are provisional (see `GATE_MARGINS`); `default` has no benchmark recordings since #2037, so an iteration on it stops until they are made. The objective is the extraction benchmark (long documents scored on the individuals found, tests/integration/fixtures/pipelines/extraction_benchmark/); the short-passage triple corpus is a regression guard for an implementation it has recordings of (`default`) and not applicable to any other. Each call is one iteration; drive repeated iterations from outside this script (e.g. via /loop) and thread state across calls through `args`: {implementation, configuration, experimentPage, iteration, consecutiveNoAccept, hypothesisCount, integrationBranch, holdoutFloors, maxConsecutiveNoAccept, cumulativeCostUsd, totalBudgetUsd}. Read the returned `stop` field (and `status`) after every call: "stopped" means a floor/plateau/budget stop-check tripped and the outer loop should halt; "error" means the evaluation could not be trusted (stale or unrecorded cassettes) and a human must record them; "accepted" always comes with a `stop`, because the accepted change sits on the integration branch while the incumbent is measured on `main`: promote that branch to `main` (by PR) before the next call. Halt whenever `stop` is not null. Otherwise pass the returned `consecutiveNoAccept`, `cumulativeCostUsd`, `experimentPage` and incremented `iteration` into the next call’s args. Every iteration that decides anything commits its record on the integration branch: the ledger entries, the campaign\'s experiment page under documentation/extraction/experiments/ (created on the campaign\'s first iteration, named after its date; leave `experimentPage` out to start a campaign) and, on a merged accept, a lead line on the current-state page (a lead, one take: no number there moves); promoting that branch to `main` carries them. Do not invoke casually: one iteration runs the variant tournament plus several worktree-isolated coding agents, and every experiment that changes a prompt re-records cassettes with the live LLM.',
   phases: [
     { title: 'Evaluate', detail: 'Run Loop B (variant tournament + benchmark replay of the chosen implementation and configuration); read the incumbent scores and failure counts' },
     { title: 'Select', detail: 'Rank benchmark failure kinds by count; drop hypotheses the ledger already decided' },
@@ -39,14 +39,18 @@ export const meta = {
 // configuration is not the one its implementation's margins were measured with
 // gets those margins as provisional ones, with no guard (marginsFor).
 const GATE_MARGINS = {
+  // PROVISIONAL since #2037 made Anthropic the only LLM provider: the figures
+  // were measured with the Gemini configuration (extraction-openrouter-default),
+  // which is gone, and the implementation has no benchmark recordings now.
   default: {
-    configuration: 'extraction-openrouter-default',
+    configuration: 'extraction-default',
     epsilon: 0.02,
     holdoutSlack: 0.04,
     coverageSlack: 0.05,
     guardSlack: 0.02,
-    provisional: false,
-    basis: 'three recordings of the unchanged implementation (2026-11-12, google/gemini-3-flash-preview, temperature 0): dev found F1 ranged over 0.006, dev typed F1 over 0.009, the holdout document\'s typed F1 over 0.028',
+    provisional: true,
+    basis: 'measured with the removed extraction-openrouter-default configuration: three recordings of the unchanged implementation (2026-11-12, google/gemini-3-flash-preview, temperature 0): dev found F1 ranged over 0.006, dev typed F1 over 0.009, the holdout document\'s typed F1 over 0.028',
+    missing: 'benchmark recordings of default with extraction-default (claude-haiku-5-5), and its re-recording noise: three recordings of the unchanged implementation',
   },
   // PROVISIONAL. Set from typing noise alone. The figures are from scratch
   // runs made on 2026-11-14 by the session that asked for this change; they
@@ -79,11 +83,10 @@ const GATE_MARGINS = {
 // that leaves one out stops the iteration. The mechanics test checks them
 // against the Python scripts.
 const RECORDED_TARGETS = [
-  { implementation: 'default', configuration: 'extraction-openrouter-default' },
   { implementation: 'find_then_type', configuration: 'extraction-find-then-type' },
   { implementation: 'single_call', configuration: 'extraction-single-call' },
 ]
-const TRIPLE_CORPUS_TARGET = { implementation: 'default', configuration: 'extraction-openrouter-default' }
+const TRIPLE_CORPUS_TARGET = { implementation: 'default', configuration: 'extraction-default' }
 
 // §1 exit criterion: floors on the holdout document's typed measures.
 const DEFAULT_HOLDOUT_FLOORS = { precision: 0.6, recall: 0.5, f1: 0.5 }

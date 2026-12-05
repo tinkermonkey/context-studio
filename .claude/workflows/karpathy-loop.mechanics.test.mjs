@@ -64,8 +64,8 @@ function loadPureDeclarations() {
 const { clamp, meetsFloors, selectTargets, acceptGate, BACKLOGS, GATE_MARGINS, TARGET_NAME, FAILURE_KINDS, FROZEN_PATHS, DEFAULT_HOLDOUT_FLOORS, evaluatePrompt, experimentPrompt, verifyPrompt, decidePrompt, ledgerReadPrompt, isMeasured, hasGuard, guardAgreesWithMargins, gateCandidates, stopAfter, marginsFor, backlogFor, own, tt, othersStanding, ranTheTarget, standingOf, decideAll, baselineProblems, recordingAdvice, RECORDED_TARGETS, TRIPLE_CORPUS_TARGET, expectedOthers, frozenPathsIn, ruleViolations, measuredModelOf, ledgerEntry, recordRequest, recordPrompt, campaignPageSuffix, DEFAULT_CONFIGURATIONS, EXPERIMENT_PAGE, isCampaignPageOf, recordProblem } =
   loadPureDeclarations();
 
-// The measured margins of the `default` implementation: the gate tests below
-// are written against them.
+// The margins of the `default` (two-pass) implementation, provisional since
+// #2037 but with a guard: the gate tests below are written against them.
 const DEFAULT_MARGINS = GATE_MARGINS.default;
 const { epsilon: EPSILON, holdoutSlack: HOLDOUT_SLACK, coverageSlack: COVERAGE_SLACK, guardSlack: GUARD_SLACK } = DEFAULT_MARGINS;
 const SEED_BACKLOG = BACKLOGS.default;
@@ -230,8 +230,14 @@ test("every set of margins says what it was measured from; a provisional one nam
     if (margins.provisional) assert.ok(margins.missing, `${name} margins are provisional but name no missing measurement`);
   }
 });
-test("the default margins are the measured ones; find_then_type's are provisional and no narrower", () => {
-  assert.equal(DEFAULT_MARGINS.provisional, false);
+test("the default margins are provisional and name what is missing; find_then_type's are provisional and no narrower", () => {
+  // Measured with the removed Gemini configuration: the figures stand, but no
+  // recordings of the two-pass implementation's own configuration back them.
+  assert.equal(DEFAULT_MARGINS.provisional, true);
+  assert.equal(DEFAULT_MARGINS.configuration, "extraction-default");
+  assert.ok(DEFAULT_MARGINS.basis.includes("extraction-openrouter-default"));
+  assert.ok(DEFAULT_MARGINS.missing.includes("extraction-default"));
+  assert.ok(DEFAULT_MARGINS.missing.includes("recordings"));
   assert.deepEqual([EPSILON, HOLDOUT_SLACK, COVERAGE_SLACK, GUARD_SLACK], [0.02, 0.04, 0.05, 0.02]);
   const provisional = GATE_MARGINS.find_then_type;
   assert.equal(provisional.provisional, true);
@@ -315,20 +321,20 @@ test("only an entry of the maps counts as an implementation", () => {
   assert.ok(backlogFor("find_then_type") === BACKLOGS.find_then_type);
 });
 test("every set of margins names the configuration it was measured with", () => {
-  assert.equal(GATE_MARGINS.default.configuration, "extraction-openrouter-default");
+  assert.equal(GATE_MARGINS.default.configuration, "extraction-default");
   assert.equal(GATE_MARGINS.find_then_type.configuration, "extraction-find-then-type");
-  assert.ok(marginsFor({ implementation: "default", configuration: "extraction-openrouter-default" }) === GATE_MARGINS.default);
+  assert.ok(marginsFor({ implementation: "default", configuration: "extraction-default" }) === GATE_MARGINS.default);
 });
 test("a configuration the margins were not measured with gets them as provisional ones, and no guard", () => {
-  const margins = marginsFor({ implementation: "default", configuration: "extraction-default" });
+  const margins = marginsFor({ implementation: "default", configuration: "two-pass-other" });
   assert.equal(margins.provisional, true);
   assert.equal(margins.guardSlack, null);
   assert.equal(margins.epsilon, GATE_MARGINS.default.epsilon);
-  assert.ok(margins.basis.includes("extraction-openrouter-default"));
-  assert.ok(margins.missing.includes("extraction-default"));
-  // The measured set itself is untouched.
-  assert.equal(GATE_MARGINS.default.provisional, false);
+  assert.ok(margins.basis.includes("borrowed from the extraction-default configuration"));
+  assert.ok(margins.missing.includes("two-pass-other"));
+  // The margins' own set is untouched: it keeps its guard and its own account of what is missing.
   assert.equal(GATE_MARGINS.default.guardSlack, 0.02);
+  assert.ok(!GATE_MARGINS.default.missing.includes("two-pass-other"));
   // So a guard reported for that configuration contradicts its margins.
   assert.equal(guardAgreesWithMargins({ applies: true, strict_f1: 0.93 }, margins), false);
   assert.equal(guardAgreesWithMargins(NOT_APPLICABLE, margins), true);
@@ -521,9 +527,9 @@ test("selectTargets never spends a slot on a hypothesis the gate cannot credit",
 
 // -- prompts: the measurement layer stays frozen ---------------------------
 
-const DEFAULT_TARGET = { implementation: "default", configuration: "extraction-openrouter-default", model: "google/gemini-3-flash-preview" };
+const DEFAULT_TARGET = { implementation: "default", configuration: "extraction-default", model: "claude-haiku-5-5" };
 const FTT_TARGET = { implementation: "find_then_type", configuration: "extraction-find-then-type", model: "claude-haiku-5-5" };
-const DEFAULT_FLAGS = "--implementation default --configuration extraction-openrouter-default";
+const DEFAULT_FLAGS = "--implementation default --configuration extraction-default";
 const FTT_FLAGS = "--implementation find_then_type --configuration extraction-find-then-type";
 const TOURNAMENT = "python scripts/quality_tournament.py --pipeline individual --passes 1 --restarts 1";
 
@@ -710,8 +716,8 @@ test("an accepted candidate is merged without checking a branch out in the repos
 });
 test("a ledger entry records what was refined, the margins it was judged by, a guard that did not apply, and the incumbent", () => {
   const others = {
-    targets: [{ implementation: "default", configuration: "extraction-openrouter-default", status: "scored", dev_typed_f1: { before: 0.1138, after: 0.1138 }, dev_f1: { before: 0.4112, after: 0.4112 } }],
-    guards: [{ implementation: "default", configuration: "extraction-openrouter-default", status: "scored", strict_f1: { before: 0.9319, after: 0.9319 } }],
+    targets: [{ implementation: "single_call", configuration: "extraction-single-call", status: "scored", dev_typed_f1: { before: 0.5762, after: 0.5762 }, dev_f1: { before: 0.6107, after: 0.6107 } }],
+    guards: [{ implementation: "default", configuration: "extraction-default", status: "scored", strict_f1: { before: 0.9319, after: 0.9319 } }],
   };
   const entry = ledgerEntry(FTT_CANDIDATE, "rejected", "no gain", 2, FTT_TARGET, GATE_MARGINS.find_then_type, others, undefined, FTT_EVALUATION);
   assert.equal(entry.experiment_id, "2-find_then_type-type_from_all_occurrences");
@@ -725,8 +731,8 @@ test("a ledger entry records what was refined, the margins it was judged by, a g
   assert.equal(entry.margins.provisional, true);
   assert.equal(entry.margins.epsilon, GATE_MARGINS.find_then_type.epsilon);
   assert.equal(entry.margins.guard_slack, null);
-  assert.equal(entry.other_targets[0].implementation, "default");
-  assert.equal(entry.other_targets[0].dev_typed_f1.before, 0.1138);
+  assert.equal(entry.other_targets[0].implementation, "single_call");
+  assert.equal(entry.other_targets[0].dev_typed_f1.before, 0.5762);
   assert.equal(entry.other_guards[0].strict_f1.after, 0.9319);
   // Before and after side by side: the incumbent's dev and holdout typed F1.
   assert.equal(entry.incumbent.dev.typed_f1, FTT_EVALUATION.dev.typed_f1);
@@ -738,9 +744,11 @@ test("a ledger entry records what was refined, the margins it was judged by, a g
 
   const measured = ledgerEntry(CANDIDATE, "accepted", "ok", 1, DEFAULT_TARGET, DEFAULT_MARGINS, null, undefined, EVALUATION);
   assert.equal(measured.implementation, "default");
-  assert.equal(measured.configuration, "extraction-openrouter-default");
+  assert.equal(measured.configuration, "extraction-default");
   assert.equal(measured.guard.strict_f1, 0.9);
-  assert.equal(measured.margins.provisional, false);
+  // Two-pass's margins are provisional now (#2037), and they keep their guard.
+  assert.equal(measured.margins.provisional, true);
+  assert.equal(measured.margins.guard_slack, 0.02);
 });
 test("a deferred or rejected candidate's worktree is discarded; an unmeasured one is recorded with null measures", () => {
   for (const decision of ["deferred", "rejected", "unmeasured"]) {
@@ -784,9 +792,10 @@ test("each implementation's default configuration is the one the registry regist
 });
 test("a campaign's page names the configuration only when it is not the implementation's default", () => {
   assert.equal(campaignPageSuffix(FTT_TARGET), "loop-find_then_type");
-  assert.equal(campaignPageSuffix(DEFAULT_TARGET), "loop-default-extraction-openrouter-default");
-  assert.equal(campaignPageSuffix({ implementation: "default", configuration: "extraction-default" }), "loop-default");
+  assert.equal(campaignPageSuffix(DEFAULT_TARGET), "loop-default");
+  assert.equal(campaignPageSuffix({ implementation: "default", configuration: "two-pass-other" }), "loop-default-two-pass-other");
   assert.ok(EXPERIMENT_PAGE.test(`documentation/extraction/experiments/2026-11-16-${campaignPageSuffix(DEFAULT_TARGET)}.md`));
+  assert.ok(EXPERIMENT_PAGE.test(`documentation/extraction/experiments/2026-11-16-${campaignPageSuffix({ implementation: "default", configuration: "two-pass-other" })}.md`));
   assert.ok(!EXPERIMENT_PAGE.test("documentation/extraction/README.md"));
   assert.ok(!EXPERIMENT_PAGE.test("documentation/extraction/experiments/../README.md"));
 });
@@ -834,10 +843,11 @@ test("the ledger merges as a union, so main and the integration branch can both 
 
 // -- what the script decides from the verifier's report ---------------------
 
-const DEFAULT_OTHER = { implementation: "default", configuration: "extraction-openrouter-default", model: "google/gemini-3-flash-preview", status: "scored", devTypedF1: 0.1138, devFoundF1: 0.4112 };
+const FTT_OTHER = { ...FTT_TARGET, status: "scored", devTypedF1: 0.4648, devFoundF1: 0.5343 };
 const SINGLE_CALL_OTHER = { implementation: "single_call", configuration: "extraction-single-call", model: "claude-opus-5-5", status: "scored", devTypedF1: 0.5762, devFoundF1: 0.6107 };
-const DEFAULT_OTHER_GUARD = { implementation: "default", configuration: "extraction-openrouter-default", status: "scored", strict_f1: 0.9319, soft_f1: 0.9433 };
-// find_then_type on main: default's and single_call's benchmarks and the triple corpus are the other things a change could move.
+const DEFAULT_OTHER_GUARD = { implementation: "default", configuration: "extraction-default", status: "scored", strict_f1: 0.9319, soft_f1: 0.9433 };
+// find_then_type on main: single_call's benchmark and the triple corpus (two-pass's measure) are the other things a change could move.
+// Two-pass (`default`) has no benchmark recordings, so its benchmark is not one of them.
 const FTT_INCUMBENT = {
   ...FTT_TARGET,
   measurementStatus: "scored",
@@ -849,7 +859,7 @@ const FTT_INCUMBENT = {
   failureCounts: { relationship_missed: 109, spurious: 93, missed_supporting: 67, missed_core: 18, mistyped: 15, excluded_extracted: 9 },
   staleElsewhere: ["open_v1"],
   recordedModels: ["claude-haiku-5-5"],
-  otherTargets: [DEFAULT_OTHER, SINGLE_CALL_OTHER],
+  otherTargets: [SINGLE_CALL_OTHER],
   otherGuards: [DEFAULT_OTHER_GUARD],
 };
 function fttCandidate(overrides = {}) {
@@ -885,7 +895,7 @@ function passingVerdict(overrides = {}) {
     diffMatchesHypothesis: true,
     measuredModel: FTT_TARGET.model,
     recordedModels: [FTT_TARGET.model],
-    otherTargets: [{ ...DEFAULT_OTHER }, { ...SINGLE_CALL_OTHER }],
+    otherTargets: [{ ...SINGLE_CALL_OTHER }],
     otherGuards: [{ ...DEFAULT_OTHER_GUARD }],
     verdict: "pass",
     reason: "",
@@ -895,18 +905,28 @@ function passingVerdict(overrides = {}) {
 function standing(candidateOverrides, verdictOverrides) {
   return standingOf({ candidate: fttCandidate(candidateOverrides), verdict: passingVerdict(verdictOverrides) }, FTT_INCUMBENT, FTT_TARGET);
 }
+// Two-pass refined with the margins' own configuration: find_then_type's and
+// single_call's benchmarks are the others, and the triple corpus is its own guard.
+const TWO_PASS_GUARD = { applies: true, variant: "default", strict_f1: 0.9319 };
+const TWO_PASS_INCUMBENT = { ...FTT_INCUMBENT, ...DEFAULT_TARGET, guard: TWO_PASS_GUARD, otherTargets: [FTT_OTHER, SINGLE_CALL_OTHER], otherGuards: [] };
+function twoPassStanding(verdictOverrides) {
+  const candidate = fttCandidate({ ...DEFAULT_TARGET, guard: TWO_PASS_GUARD });
+  const verdict = passingVerdict({ measuredModel: DEFAULT_TARGET.model, recordedModels: [DEFAULT_TARGET.model], otherTargets: [{ ...FTT_OTHER }, { ...SINGLE_CALL_OTHER }], otherGuards: [], ...verdictOverrides });
+  return standingOf({ candidate, verdict }, TWO_PASS_INCUMBENT, DEFAULT_TARGET);
+}
 
 test("a candidate whose verifier reproduced everything, with every other target as it was, is verified", () => {
   const result = standing();
   assert.equal(result.status, "verified");
-  assert.equal(result.others.targets[0].dev_typed_f1.before, 0.1138);
-  assert.equal(result.others.targets[0].dev_typed_f1.after, 0.1138);
+  assert.equal(result.others.targets[0].implementation, "single_call");
+  assert.equal(result.others.targets[0].dev_typed_f1.before, 0.5762);
+  assert.equal(result.others.targets[0].dev_typed_f1.after, 0.5762);
   assert.equal(result.others.guards[0].strict_f1.after, 0.9319);
 });
 test("a verdict of pass is not enough: another target left stale, or not reported, is unmeasured and never accepted", () => {
-  const stale = standing({}, { otherTargets: [{ ...DEFAULT_OTHER, status: "stale", devTypedF1: undefined }] });
+  const stale = standing({}, { otherTargets: [{ ...SINGLE_CALL_OTHER, status: "stale", devTypedF1: undefined }] });
   assert.equal(stale.status, "unmeasured");
-  assert.ok(stale.reason.includes("default with extraction-openrouter-default is stale"));
+  assert.ok(stale.reason.includes("single_call with extraction-single-call is stale"));
   assert.equal(stale.others.targets[0].status, "stale");
   const silent = standing({}, { otherTargets: [] });
   assert.equal(silent.status, "unmeasured");
@@ -920,13 +940,13 @@ test("a verdict of pass is not enough: another target left stale, or not reporte
 test("a stale other target is unmeasured, not rejected, when the verifier failed nothing but that", () => {
   const result = standing({}, {
     verdict: "fail",
-    reason: "default went stale",
-    otherTargets: [{ ...DEFAULT_OTHER, status: "stale", devTypedF1: undefined }],
+    reason: "single_call went stale",
+    otherTargets: [{ ...SINGLE_CALL_OTHER, status: "stale", devTypedF1: undefined }],
   });
   assert.equal(result.status, "unmeasured");
 });
 test("a rule violation wins over everything: with another target stale too, it is a rejection", () => {
-  const staleOther = { otherTargets: [{ ...DEFAULT_OTHER, status: "stale", devTypedF1: undefined }] };
+  const staleOther = { otherTargets: [{ ...SINGLE_CALL_OTHER, status: "stale", devTypedF1: undefined }] };
   for (const flag of ["integrityOk", "testsReproduced", "scoresReproduced", "singleChangeOk", "diffMatchesHypothesis"]) {
     const result = standing({}, { ...staleOther, [flag]: false, verdict: "fail" });
     assert.equal(result.status, "rejected", flag);
@@ -953,13 +973,19 @@ test("a frozen path in the candidate's own changed files is a rejection, whateve
   assert.equal(frozenPathsIn(undefined).length, 0);
 });
 test("a change that damages another recorded target is rejected, by that target's own margin", () => {
-  // default's epsilon is 0.02: a drop of exactly that is tolerated, more is not.
-  const within = standing({}, { otherTargets: [{ ...DEFAULT_OTHER, devTypedF1: 0.0938 }, { ...SINGLE_CALL_OTHER }] });
+  // Refining two-pass: find_then_type's epsilon is 0.03, a drop of exactly that is tolerated, more is not.
+  assert.equal(twoPassStanding().status, "verified");
+  const within = twoPassStanding({ otherTargets: [{ ...FTT_OTHER, devTypedF1: 0.4348 }, { ...SINGLE_CALL_OTHER }] });
   assert.equal(within.status, "verified");
-  const beyond = standing({}, { otherTargets: [{ ...DEFAULT_OTHER, devTypedF1: 0.0937 }, { ...SINGLE_CALL_OTHER }] });
+  const beyond = twoPassStanding({ otherTargets: [{ ...FTT_OTHER, devTypedF1: 0.4347 }, { ...SINGLE_CALL_OTHER }] });
   assert.equal(beyond.status, "rejected");
   assert.ok(beyond.reason.includes("damages another recorded target"));
-  assert.equal(beyond.others.targets[0].dev_typed_f1.after, 0.0937);
+  assert.ok(beyond.reason.includes("find_then_type with extraction-find-then-type"));
+  assert.equal(beyond.others.targets[0].dev_typed_f1.after, 0.4347);
+  // single_call has no margins of its own: refining find_then_type, any drop of it is damage.
+  const singleCall = standing({}, { otherTargets: [{ ...SINGLE_CALL_OTHER, devTypedF1: 0.5761 }] });
+  assert.equal(singleCall.status, "rejected");
+  assert.ok(singleCall.reason.includes("single_call with extraction-single-call"));
   // The triple corpus guards default when find_then_type is refined by a shared change.
   const guard = standing({}, { otherGuards: [{ ...DEFAULT_OTHER_GUARD, strict_f1: 0.9118 }] });
   assert.equal(guard.status, "rejected");
@@ -1030,32 +1056,33 @@ test("decideAll accepts the best verified candidate and records what each change
   assert.equal(byId.stale.decision, "unmeasured", "the higher score with a stale other target is not accepted");
   assert.equal(byId.flat.decision, "rejected");
   assert.equal(byId.failed.decision, "unmeasured");
-  assert.equal(byId.good.others.targets.length, 2);
+  assert.equal(byId.good.others.targets.length, 1);
+  assert.equal(byId.good.others.guards.length, 1);
   assert.equal(byId.failed.others, null);
 });
 test("what a change could move comes from the recorded targets, not from the measurement", () => {
   const ftt = expectedOthers(FTT_TARGET);
-  assert.equal(ftt.targets.map((t) => t.implementation).join(","), "default,single_call");
-  assert.equal(ftt.guards.map((t) => t.configuration).join(","), "extraction-openrouter-default");
+  assert.equal(ftt.targets.map((t) => t.implementation).join(","), "single_call", "two-pass has no benchmark recordings");
+  assert.equal(ftt.guards.map((t) => t.configuration).join(","), "extraction-default");
   const twoPass = expectedOthers(DEFAULT_TARGET);
   assert.equal(twoPass.targets.map((t) => t.implementation).join(","), "find_then_type,single_call");
   assert.equal(twoPass.guards.length, 0, "the corpus is two-pass's own guard");
   // Another configuration of two-pass: every recorded target, and the corpus, are others.
-  const other = expectedOthers({ implementation: "default", configuration: "extraction-default" });
-  assert.equal(other.targets.length, 3);
+  const other = expectedOthers({ implementation: "default", configuration: "two-pass-other" });
+  assert.equal(other.targets.length, 2);
   assert.equal(other.guards.length, 1);
 });
 test("the iteration does not start when something else a change could move is missing or has no score on main", () => {
   assert.equal(baselineProblems(FTT_INCUMBENT, FTT_TARGET).length, 0);
-  assert.equal(baselineProblems({ ...FTT_INCUMBENT, otherTargets: [{ ...DEFAULT_OTHER, status: "stale", devTypedF1: undefined }, SINGLE_CALL_OTHER] }, FTT_TARGET).length, 1);
+  assert.equal(baselineProblems({ ...FTT_INCUMBENT, otherTargets: [{ ...SINGLE_CALL_OTHER, status: "stale", devTypedF1: undefined }] }, FTT_TARGET).length, 1);
   assert.equal(baselineProblems({ ...FTT_INCUMBENT, otherGuards: [{ ...DEFAULT_OTHER_GUARD, status: "not_registered", strict_f1: undefined }] }, FTT_TARGET).length, 1);
   assert.equal(baselineProblems({ ...FTT_INCUMBENT, otherTargets: undefined }, FTT_TARGET).length, 1);
   // An empty baseline is not one: each of find_then_type's others is missing.
   const empty = baselineProblems({ ...FTT_INCUMBENT, otherTargets: [], otherGuards: [] }, FTT_TARGET);
-  assert.equal(empty.length, 3);
+  assert.equal(empty.length, 2);
   assert.ok(empty.every((problem) => problem.includes("missing from the baseline")));
   // Two-pass with its recorded configuration has find_then_type's and single_call's benchmarks to compare, and no other guard.
-  const twoPass = { ...FTT_INCUMBENT, ...DEFAULT_TARGET, otherTargets: [{ ...DEFAULT_OTHER, ...FTT_TARGET, devTypedF1: 0.4648, devFoundF1: 0.5343 }, SINGLE_CALL_OTHER], otherGuards: [] };
+  const twoPass = TWO_PASS_INCUMBENT;
   assert.equal(baselineProblems(twoPass, DEFAULT_TARGET).length, 0);
   assert.equal(baselineProblems({ ...twoPass, otherTargets: [] }, DEFAULT_TARGET).length, 2);
   assert.equal(baselineProblems({ ...twoPass, otherTargets: [SINGLE_CALL_OTHER] }, DEFAULT_TARGET).length, 1);
@@ -1069,9 +1096,14 @@ test("RECORDED_TARGETS and TRIPLE_CORPUS_TARGET are what the Python scripts pin"
     RECORDED_TARGETS.map((t) => `${t.implementation}/${t.configuration}`).sort().join(","),
   );
   const tournament = fs.readFileSync(path.join(__dirname, "../../local-server/scripts/quality_tournament.py"), "utf8");
-  const corpus = tournament.match(/^TRIPLE_CORPUS_IMPLEMENTATION = "([^"]+)"/m)[1];
-  assert.equal(TRIPLE_CORPUS_TARGET.implementation, corpus);
-  assert.equal(TRIPLE_CORPUS_TARGET.configuration, pinned.find((t) => t.implementation === corpus).configuration);
+  // quality_tournament.triple_corpus_target() resolves its two pinned constants.
+  assert.match(tournament, /def triple_corpus_target\(\)[\s\S]*?resolve_target\(\s*TRIPLE_CORPUS_IMPLEMENTATION, TRIPLE_CORPUS_CONFIGURATION\s*\)/);
+  const corpusImplementation = tournament.match(/^TRIPLE_CORPUS_IMPLEMENTATION = "([^"]+)"/m)[1];
+  const corpusConfiguration = tournament.match(/^TRIPLE_CORPUS_CONFIGURATION = "([^"]+)"/m)[1];
+  assert.equal(TRIPLE_CORPUS_TARGET.implementation, corpusImplementation);
+  assert.equal(TRIPLE_CORPUS_TARGET.configuration, corpusConfiguration);
+  // The corpus target's margins are the ones its guard is judged by: they name its configuration.
+  assert.equal(GATE_MARGINS[TRIPLE_CORPUS_TARGET.implementation].configuration, TRIPLE_CORPUS_TARGET.configuration);
   // A recorded target's margins, when its implementation has any, name the
   // configuration they were measured with. single_call has none: it cannot be
   // refined, only checked as another target a change could move (it shares
@@ -1088,7 +1120,7 @@ test("the triple corpus is offered for recording only to a target it guards", ()
   assert.ok(recordingAdvice(DEFAULT_TARGET).includes("record_default_cassettes.py --record"));
   assert.ok(!recordingAdvice(FTT_TARGET).includes("record_default_cassettes.py"));
   assert.ok(recordingAdvice(FTT_TARGET).includes(`benchmark_replay.py --record --spend ${FTT_FLAGS}`));
-  assert.ok(!recordingAdvice({ implementation: "default", configuration: "extraction-default" }).includes("record_default_cassettes.py"));
+  assert.ok(!recordingAdvice({ implementation: "default", configuration: "two-pass-other" }).includes("record_default_cassettes.py"));
 });
 
 // -- the whole script, orchestration included, against stub agents ----------
@@ -1153,7 +1185,7 @@ await asyncTest("run: an iteration on find_then_type accepts a verified gain and
 });
 await asyncTest("run: a verifier that passes a candidate with another target stale does not get it accepted or rejected", async () => {
   const { result, calls } = await runWorkflow(ASKED, {
-    verify: (id) => passingVerdict({ hypothesisId: id, otherTargets: [{ ...DEFAULT_OTHER, status: "stale", devTypedF1: undefined }] }),
+    verify: (id) => passingVerdict({ hypothesisId: id, otherTargets: [{ ...SINGLE_CALL_OTHER, status: "stale", devTypedF1: undefined }] }),
   });
   assert.equal(result.status, "no_accept");
   assert.ok(result.decisions.length > 0);
@@ -1205,19 +1237,24 @@ await asyncTest("run: a gain that is only a change of model is not accepted, and
   assert.equal(entry.model, "claude-opus-5-5");
   assert.equal(entry.incumbent_model, "claude-haiku-5-5");
 });
-await asyncTest("run: a shared change that damages default is rejected though find_then_type gains", async () => {
-  const { result } = await runWorkflow(ASKED, {
-    verify: (id) => passingVerdict({ hypothesisId: id, otherTargets: [{ ...DEFAULT_OTHER, devTypedF1: 0.05 }, { ...SINGLE_CALL_OTHER }] }),
-  });
-  assert.equal(result.status, "no_accept");
-  for (const d of result.decisions) {
-    assert.equal(d.decision, "rejected");
-    assert.ok(d.reason.includes("damages another recorded target"));
+await asyncTest("run: a shared change that damages single_call, or two-pass's triple-corpus measure, is rejected though find_then_type gains", async () => {
+  for (const damage of [
+    { otherTargets: [{ ...SINGLE_CALL_OTHER, devTypedF1: 0.05 }] },
+    { otherGuards: [{ ...DEFAULT_OTHER_GUARD, strict_f1: 0.8 }] },
+  ]) {
+    const { result } = await runWorkflow(ASKED, {
+      verify: (id) => passingVerdict({ hypothesisId: id, ...damage }),
+    });
+    assert.equal(result.status, "no_accept");
+    for (const d of result.decisions) {
+      assert.equal(d.decision, "rejected");
+      assert.ok(d.reason.includes("damages another recorded target"));
+    }
   }
 });
 await asyncTest("run: nothing is spent when another recorded target is not scored on main", async () => {
   const { result, steps } = await runWorkflow(ASKED, {
-    evaluate: { ...FTT_INCUMBENT, otherTargets: [{ ...DEFAULT_OTHER, status: "stale", devTypedF1: undefined }] },
+    evaluate: { ...FTT_INCUMBENT, otherTargets: [{ ...SINGLE_CALL_OTHER, status: "stale", devTypedF1: undefined }] },
   });
   assert.equal(result.status, "error");
   assert.deepEqual(steps, ["evaluate"]);
@@ -1230,23 +1267,22 @@ await asyncTest("run: an incumbent that reports a guard number where the margins
   assert.deepEqual(steps, ["evaluate"]);
 });
 await asyncTest("run: default with a configuration its margins were not measured with runs provisional, with no guard", async () => {
-  const other = { implementation: "default", configuration: "extraction-default", model: "claude-opus-4-7" };
-  const fttOther = { ...DEFAULT_OTHER, ...FTT_TARGET, devTypedF1: 0.4648, devFoundF1: 0.5343 };
-  const incumbent = { ...FTT_INCUMBENT, ...other, recordedModels: [other.model], otherTargets: [DEFAULT_OTHER, fttOther, SINGLE_CALL_OTHER], otherGuards: [DEFAULT_OTHER_GUARD] };
-  const { result, calls } = await runWorkflow({ implementation: "default", configuration: "extraction-default" }, {
+  const other = { implementation: "default", configuration: "two-pass-other", model: "claude-opus-4-7" };
+  const incumbent = { ...FTT_INCUMBENT, ...other, recordedModels: [other.model], otherTargets: [FTT_OTHER, SINGLE_CALL_OTHER], otherGuards: [DEFAULT_OTHER_GUARD] };
+  const { result, calls } = await runWorkflow({ implementation: "default", configuration: "two-pass-other" }, {
     evaluate: incumbent,
     experiment: (id) => fttCandidate({ ...other, hypothesisId: id }),
-    verify: (id) => passingVerdict({ hypothesisId: id, measuredModel: other.model, recordedModels: [other.model], otherTargets: [{ ...DEFAULT_OTHER }, { ...fttOther }, { ...SINGLE_CALL_OTHER }] }),
+    verify: (id) => passingVerdict({ hypothesisId: id, measuredModel: other.model, recordedModels: [other.model], otherTargets: [{ ...FTT_OTHER }, { ...SINGLE_CALL_OTHER }] }),
   });
   assert.equal(result.provisionalMargins, true);
-  assert.equal(result.configuration, "extraction-default");
-  assert.ok(calls.find((c) => c.step === "select").prompt.includes("--implementation default --configuration extraction-default"));
+  assert.equal(result.configuration, "two-pass-other");
+  assert.ok(calls.find((c) => c.step === "select").prompt.includes("--implementation default --configuration two-pass-other"));
   const entry = ledgerEntryOf(calls.find((c) => c.step === "record").prompt);
   assert.equal(entry.margins.provisional, true);
   assert.equal(entry.margins.guard_slack, null);
   assert.equal(entry.guard.applies, false);
-  // The same target reporting the Gemini recordings' guard as its own is stopped.
-  const borrowed = await runWorkflow({ implementation: "default", configuration: "extraction-default" }, {
+  // The same target reporting the extraction-default configuration's guard as its own is stopped.
+  const borrowed = await runWorkflow({ implementation: "default", configuration: "two-pass-other" }, {
     evaluate: { ...incumbent, guard: { applies: true, strict_f1: 0.9319 } },
   });
   assert.equal(borrowed.result.status, "error");
@@ -1307,7 +1343,7 @@ await asyncTest("run: a campaign's first iteration has the record step name its 
 });
 await asyncTest("run: a later iteration of the campaign writes to the page it was given, and creates none", async () => {
   const { result, calls } = await runWorkflow({ ...ASKED, experimentPage: FTT_PAGE }, {
-    verify: (id) => passingVerdict({ hypothesisId: id, otherTargets: [{ ...DEFAULT_OTHER, status: "stale", devTypedF1: undefined }] }),
+    verify: (id) => passingVerdict({ hypothesisId: id, otherTargets: [{ ...SINGLE_CALL_OTHER, status: "stale", devTypedF1: undefined }] }),
   });
   assert.equal(recordRequestOf(calls.find((c) => c.step === "record").prompt).page, FTT_PAGE);
   assert.equal(result.experimentPage, FTT_PAGE);
@@ -1321,7 +1357,7 @@ await asyncTest("run: a page that is not a campaign page, or is another target's
     assert.equal(result.status, "error", experimentPage);
     assert.deepEqual(steps, []);
   }
-  const other = await runWorkflow({ ...ASKED, experimentPage: "documentation/extraction/experiments/2026-11-16-loop-default-extraction-openrouter-default.md" });
+  const other = await runWorkflow({ ...ASKED, experimentPage: "documentation/extraction/experiments/2026-11-16-loop-default.md" });
   assert.equal(other.result.status, "error");
   assert.ok(other.result.reason.includes("not a campaign page of find_then_type"));
   assert.deepEqual(other.steps, ["evaluate"]);
@@ -1343,7 +1379,7 @@ await asyncTest("run: the current-state page is given an accept only when the ac
     assert.ok(unmerged.result.stop.reason.includes("could not be merged"));
     assert.ok(unmerged.result.decisions.some((d) => d.decision === "accept_unmerged"));
   }
-  const none = await runWorkflow(ASKED, { verify: (id) => passingVerdict({ hypothesisId: id, otherTargets: [{ ...DEFAULT_OTHER, devTypedF1: 0.05 }, { ...SINGLE_CALL_OTHER }] }) });
+  const none = await runWorkflow(ASKED, { verify: (id) => passingVerdict({ hypothesisId: id, otherTargets: [{ ...SINGLE_CALL_OTHER, devTypedF1: 0.05 }] }) });
   assert.equal(none.result.status, "no_accept");
   assert.equal(recordRequestOf(none.calls.find((c) => c.step === "record").prompt).accepted_hypothesis, null);
 });
@@ -1351,7 +1387,7 @@ await asyncTest("run: an iteration whose record was not committed stops the loop
   for (const record of [null, { ledgerAppended: 0, committed: false, experimentPage: "", notes: "campaign.py failed" }]) {
     const { result } = await runWorkflow(ASKED, {
       record,
-      verify: (id) => passingVerdict({ hypothesisId: id, otherTargets: [{ ...DEFAULT_OTHER, devTypedF1: 0.05 }, { ...SINGLE_CALL_OTHER }] }),
+      verify: (id) => passingVerdict({ hypothesisId: id, otherTargets: [{ ...SINGLE_CALL_OTHER, devTypedF1: 0.05 }] }),
     });
     assert.equal(result.status, "no_accept");
     assert.ok(result.stop && result.stop.reason.includes("not committed"), JSON.stringify(result.stop));
@@ -1448,9 +1484,11 @@ test("a campaign page is a target's when its name after the date is the target's
   assert.equal(isCampaignPageOf(FTT_PAGE, FTT_TARGET), true);
   assert.equal(isCampaignPageOf(FTT_PAGE.replace(".md", "-2.md"), FTT_TARGET), true);
   assert.equal(isCampaignPageOf(FTT_PAGE.replace(".md", "-x.md"), FTT_TARGET), false);
-  assert.equal(isCampaignPageOf("documentation/extraction/experiments/2026-11-16-loop-default-extraction-openrouter-default.md", FTT_TARGET), false);
-  // The default configuration's page is not another configuration's.
-  assert.equal(isCampaignPageOf("documentation/extraction/experiments/2026-11-16-loop-default-extraction-openrouter-default.md", { implementation: "default", configuration: "extraction-default" }), false);
+  assert.equal(isCampaignPageOf("documentation/extraction/experiments/2026-11-16-loop-default.md", FTT_TARGET), false);
+  // The default configuration's page is not another configuration's, nor the other way round.
+  assert.equal(isCampaignPageOf("documentation/extraction/experiments/2026-11-16-loop-default-two-pass-other.md", { implementation: "default", configuration: "extraction-default" }), false);
+  assert.equal(isCampaignPageOf("documentation/extraction/experiments/2026-11-16-loop-default.md", { implementation: "default", configuration: "two-pass-other" }), false);
+  assert.equal(isCampaignPageOf("documentation/extraction/experiments/2026-11-16-loop-default-two-pass-other.md", { implementation: "default", configuration: "two-pass-other" }), true);
   assert.equal(isCampaignPageOf("documentation/extraction/experiments/2026-11-16-loop-default-2.md", { implementation: "default", configuration: "extraction-default" }), true);
 });
 test("a record counts as done when every entry is appended or already held, and committed", () => {
@@ -1490,7 +1528,7 @@ await asyncTest("run: a stop before anything is decided writes the stop into the
   const unpaged = await runWorkflow({ ...ASKED, cumulativeCostUsd: 5, totalBudgetUsd: 5 });
   assert.deepEqual([...unpaged.steps], []);
   // A page of another target is never written to.
-  const other = await runWorkflow({ implementation: "default", configuration: "extraction-openrouter-default", experimentPage: FTT_PAGE, cumulativeCostUsd: 5, totalBudgetUsd: 5 });
+  const other = await runWorkflow({ implementation: "default", configuration: "extraction-default", experimentPage: FTT_PAGE, cumulativeCostUsd: 5, totalBudgetUsd: 5 });
   assert.deepEqual([...other.steps], []);
 });
 await asyncTest("run: a second campaign's page of the same day is threaded like the first", async () => {

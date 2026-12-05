@@ -39,6 +39,7 @@ ux/logs
 ux/node_modules
 ux/dist/
 ux/.vite/
+ux/tsconfig.tsbuildinfo
 
 # QA instance of a git worktree (./dev.sh --worktree): database copies, config, logs
 /.qa-instance/

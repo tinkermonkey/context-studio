@@ -274,6 +274,9 @@ class TestPipelineImplementationEndpoints:
         register_individual_extraction(
             registries["implementation_registry"], registries["config_registry"]
         )
+        registries["config_registry"].register(
+            PipelineType.INDIVIDUAL_EXTRACTION, "default", "two-pass-other", {"model": "m"}
+        )
 
         response = client.get(
             "/api/pipelines/types/individual_extraction/implementations/default/configurations"
@@ -282,7 +285,7 @@ class TestPipelineImplementationEndpoints:
         assert response.status_code == status.HTTP_200_OK
         assert {c["config_ref"]: c["is_default"] for c in response.json()} == {
             "extraction-default": True,
-            "extraction-openrouter-default": False,
+            "two-pass-other": False,
         }
 
 

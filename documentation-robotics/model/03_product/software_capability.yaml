@@ -145,7 +145,7 @@ product.softwarecapability.extraction-benchmarking:
   type: softwarecapability
   layer_id: product
   name: Extraction Benchmarking
-  description: Benchmark replay, gold check and write-back, and comparing two pipelines' proposals.
+  description: Benchmark replay, gold check and write-back (the gold itself, then the recorded runs' spurious items), and comparing two pipelines' proposals.
   attributes:
     status: delivered
   metadata:

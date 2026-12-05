@@ -135,6 +135,20 @@ async def test_a_test_on_a_sibling_is_asked_and_one_beyond_the_siblings_is_not(w
     assert run.advice["a"].suggested_class_id == world.risk.id
 
 
+async def test_a_test_attached_both_ways_suggests_nothing_for_a_third_class(world):
+    # "Risk rather than Assessment?" presumes one of the two: its answer is
+    # shown for a Goal, but says nothing about what a Goal should be
+    world.kept("names_a_harm", HARM, toward=[world.risk], away=[world.assessment])
+    model = FakeDecisionModel("clef", p_yes={"t0": 0.2})
+
+    run = await _advisor(world, model).advise(world.dr.id, [_target(world.goal)])
+
+    [answer] = run.advice["a"].answers
+    assert answer.answer is False
+    assert run.advice["a"].suggested_class_id is None
+    assert run.suggested == 0
+
+
 async def test_every_test_near_the_class_is_asked_in_one_call(world):
     world.kept("names_a_harm", HARM, toward=[world.risk], away=[world.assessment])
     world.kept("judges_now", JUDGED, toward=[world.assessment], away=[world.risk])

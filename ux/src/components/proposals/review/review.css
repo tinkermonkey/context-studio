@@ -28,7 +28,9 @@
   }
 
   /* ---- the panes: Source | Elements | Inspector (laid out by .proposal-review) ---- */
+  /* Positioned, so what a pane positions (the hidden reasons prompt) stays in its scroll (#1978). */
   .review-pane {
+    position: relative;
     min-width: 0;
   }
 
@@ -1337,7 +1339,7 @@
 
     .proposal-review--source > .review-pane--inspector,
     .proposal-review--source > .proposal-review__empty {
-      position: static;
+      position: relative;
       max-height: none;
       height: 100%;
     }
@@ -2170,5 +2172,64 @@
 
   .opinion-lookup--error {
     color: rgb(var(--status-rose));
+  }
+
+  /* ---- Focus mode (#1978): the source, list and inspector cover the window ---- */
+  /* Over the shell, under dialogs (200), drawers and toasts; overlays portaled to the body stay above. */
+  .proposal-review.proposal-review--focus {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    height: auto;
+    padding: 12px;
+    background: rgb(var(--canvas-bg));
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  @media (min-width: 1100px) {
+    .proposal-review.proposal-review--focus {
+      grid-template-rows: minmax(0, 1fr);
+      align-items: stretch;
+      overflow: hidden;
+    }
+
+    .proposal-review--focus > .proposal-main {
+      min-height: 0;
+      height: 100%;
+    }
+
+    .proposal-review--focus > .proposal-main > .review-pane,
+    .proposal-review--focus > .review-pane--inspector,
+    .proposal-review--focus > .proposal-review__empty {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      height: 100%;
+      max-height: none;
+    }
+
+    .proposal-review--focus > .review-pane--inspector,
+    .proposal-review--focus > .proposal-review__empty {
+      overflow-y: auto;
+    }
+
+    .proposal-review--focus .review-pane > .panel__body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .proposal-review--focus .review-scroll {
+      flex: 1;
+      min-height: 0;
+      max-height: none;
+    }
+  }
+
+  .review-focus-toggle {
+    gap: 6px;
   }
 }

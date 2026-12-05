@@ -107,6 +107,14 @@ export function BenchmarkGoldPage({ onOpenReview }: BenchmarkGoldPageProps) {
                 render: (_, row) => (
                   <span className="gold-mono" data-testid={`gold-row-${row.proposalId}`}>
                     {row.document}
+                    {row.spurious && (
+                      <>
+                        {" "}
+                        <Chip data-testid={`gold-row-spurious-${row.proposalId}`}>
+                          spurious candidates
+                        </Chip>
+                      </>
+                    )}
                   </span>
                 ),
               },

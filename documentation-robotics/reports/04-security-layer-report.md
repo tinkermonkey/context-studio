@@ -1012,7 +1012,7 @@ A local or remote process without the token calls MCP tools to read the model or
 
 **Type**: `threat`
 
-Source text, ontology content and chat go to Anthropic, OpenAI, OpenRouter or Cloudflare during extraction, chat, refinement and triage.
+Source text, ontology content and chat go to Anthropic (and, for a Clef decision model, Cloudflare) during extraction, chat, refinement and triage. No model aggregator sees them.
 
 #### Attributes
 
@@ -1035,4 +1035,4 @@ Source text, ontology content and chat go to Anthropic, OpenAI, OpenRouter or Cl
 
 ---
 
-Generated: 2026-12-04T23:32:25.726Z | Model Version: 0.1.0
+Generated: 2026-12-05T14:54:51.102Z | Model Version: 0.1.0

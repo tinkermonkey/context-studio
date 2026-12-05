@@ -251,7 +251,7 @@ export function ChatPanel() {
           <EmptyState
             icon={<Icon name="bot" size={22} />}
             title="Set up a chat model"
-            description={`No configured provider serves “${status.data.model}”. Add an Anthropic or OpenRouter API key to config.json, or choose another chat model in Settings.`}
+            description={`Anthropic does not serve “${status.data.model}” with the configured key. Add an Anthropic API key in Settings, or choose a Claude chat model there.`}
             action={{ label: "Open Settings", onClick: () => navigate({ to: "/app/settings" }) }}
             variant="compact"
           />

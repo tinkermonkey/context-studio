@@ -308,7 +308,7 @@ def record_seeded(arm: str) -> None:
     model, _ = ARMS[arm]
     ledger = Ledger(RESULTS / "ledger.jsonl", BUDGET_USD)
     router = LLMProviderRouter(anthropic_api_key=anthropic_key())  # Anthropic only
-    client = cast(AnthropicProvider, router._providers["anthropic"])._client
+    client = cast(AnthropicProvider, router._provider)._client
     create = client.messages.create
     where = {"document": "", "take": 0}
 
@@ -519,7 +519,7 @@ def _metered_router(ledger: Any, where: dict[str, Any], phase: int) -> Any:
     from scripts.benchmark_external import anthropic_key, cost_usd, usage_of
 
     router = LLMProviderRouter(anthropic_api_key=anthropic_key())  # Anthropic only
-    client = cast(AnthropicProvider, router._providers["anthropic"])._client
+    client = cast(AnthropicProvider, router._provider)._client
     create, stream = client.messages.create, client.messages.stream
 
     def worst(kwargs: Mapping[str, Any]) -> float:

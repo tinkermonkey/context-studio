@@ -114,8 +114,8 @@ def get_open_v1_config() -> dict:
         "synthesis_mode": "rule",  # rule | llm | hybrid
         "top_n": 8,
         # --- LLM settings (used by llm/hybrid synthesis) ---
-        "provider": "openrouter",
-        "model": "google/gemini-3-flash-preview",
+        "provider": "anthropic",
+        "model": "claude-haiku-5-5",
         "temperature": 0.0,
         "max_tokens": 1500,
         # --- confidence calibration by grammatical-role priority (Brier knob) ---

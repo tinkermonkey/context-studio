@@ -377,15 +377,13 @@ class TestExtractRoute:
         self, client, app, house, extraction
     ):
         source = add_pdf(client, house)
-        [run] = extract(
-            client, source["id"], configuration_ref="extraction-openrouter-default"
-        ).json()["runs"]
+        [run] = extract(client, source["id"], configuration_ref="extraction-default").json()["runs"]
         app.state.executor.start()
 
         done = wait_for(lambda: finished(app, run["run_id"]))
 
         assert done.status is PipelineRunStatus.COMPLETED, done.failure_reason
-        assert extraction.parameters == {("google/gemini-3-flash-preview", 8000)}
+        assert extraction.parameters == {("claude-haiku-5-5", 20000)}
 
     def test_the_schema_run_is_chosen_as_any_run_is(self, client, app, house):
         source = add_pdf(client, house)

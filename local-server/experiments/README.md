@@ -79,13 +79,13 @@ A configuration's stage prompts are the ones sent, so a prompt-only variant is a
 `default`, which says nothing about being the default. With no flags the target is the type's
 default implementation, with the configuration its recordings were made with, so
 `python scripts/benchmark_replay.py` replays `single_call`. To replay another, name it:
-`--implementation find_then_type` (prints `dev typed F1 0.446, found F1 0.527`) or
-`--implementation default` for two-pass (prints `dev typed F1 0.101, found F1 0.400`). The
+`--implementation find_then_type` (prints `dev typed F1 0.446, found F1 0.527`). Two-pass
+(`default`) has no recordings since its Gemini ones were dropped with OpenRouter (#2037; they
+scored dev typed F1 0.101, found F1 0.400). The
 refinement loop has no backlog for `single_call`: name `find_then_type` to run it.
 
 | target | recordings | recorded with |
 |---|---|---|
-| `default` + `extraction-openrouter-default` | `cassettes/extraction_benchmark/` | `google/gemini-3-flash-preview`, 2026-11-12 |
 | `find_then_type` + `extraction-find-then-type` | `cassettes/extraction_benchmark_find_then_type/` | `claude-haiku-5-5`, 2026-11-13 |
 | `single_call` + `extraction-single-call` | `cassettes/extraction_benchmark_single_call/` | `claude-opus-5-5`, 2026-11-17 (one take; see `documentation/extraction/experiments/2026-11-17-single-call-implementation.md`) |
 
@@ -147,7 +147,8 @@ exits non-zero if any is stale; `tests/integration/pipelines/test_extraction_ben
 replays both committed sets in CI.
 
 The `default` sets were recorded on 2026-11-12 with `google/gemini-3-flash-preview` (34 calls
-each, about 150k tokens per set). Either recorder refuses to save a response the provider cut
+each, about 150k tokens per set). Since #2037 the benchmark set is gone and the triple corpus is
+recorded with `default` + `extraction-default` (`claude-haiku-5-5`). Either recorder refuses to save a response the provider cut
 short or errored on part-way: the pipeline reads such a response as "found nothing", and a
 cassette would replay that one-off failure as the pipeline's answer from then on.
 
@@ -491,12 +492,12 @@ python experiments/ledger.py --also-ledger /tmp/branch-ledger.jsonl rejected-hyp
 ```
 
 The margins are measured with one configuration each. A target with another configuration of the
-same implementation (`{"implementation": "default", "configuration": "extraction-default"}`) is
+same implementation (`{"implementation": "default", "configuration": "two-pass-other"}`) is
 judged by the same figures as provisional ones, with no guard, and has its own hypothesis history.
 
 | implementation | measured with | epsilon | holdout slack | guard | from |
 |---|---|---|---|---|---|
-| `default` | `extraction-openrouter-default` | 0.02 | 0.04 | dev strict-F1, slack 0.02 | three recordings of the unchanged implementation (above) |
+| `default` | `extraction-default` (provisional since #2037) | 0.02 | 0.04 | dev strict-F1, slack 0.02 | three recordings of the unchanged implementation with the removed `extraction-openrouter-default` (above); no recordings with `extraction-default` yet |
 | `find_then_type` | `extraction-find-then-type` | 0.03 (provisional) | 0.06 (provisional) | not applicable | typing noise only, two takes (scratch runs, not in the repository); full re-recording noise not measured |
 
 To run one iteration against `find_then_type` (the registry's default, so `args: {iteration: 1}`

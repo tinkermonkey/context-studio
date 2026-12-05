@@ -13,7 +13,7 @@ A local-first workbench for designing and curating an ontology: the taxonomies, 
 
 ## Quick start
 
-You need Python 3.14, Node.js 24, and an API key for Anthropic, OpenAI or OpenRouter.
+You need Python 3.14, Node.js 24, and an Anthropic API key. Anthropic is the only LLM provider: the app sends workspace text to no model aggregator.
 
 1. **Install the back end.**
 
@@ -26,7 +26,7 @@ You need Python 3.14, Node.js 24, and an API key for Anthropic, OpenAI or OpenRo
 
    The back end runs on Python 3.14 everywhere: the venv, CI (`unit-and-frontend-checks.yml`, `pipeline-quality-tests.yml`), `Dockerfile.agent`, and the mypy settings. mypy checks all of `local-server/` (run `mypy` there; CI runs the same). black targets `py313` (the owner's decision of 2026-11-24), pinned in `local-server/requirements-dev.txt` and checked in CI and the pre-commit hook. `local-server/.python-version` pins it: build the venv with that interpreter, not whatever `python3` is installed (Homebrew's may be newer). `uv python install 3.14` installs one if you have none. `./dev.sh` stops on a venv that runs another version and names the command to rebuild it. The packaged app will ship its own interpreter, so end users never choose one.
 
-   Add your key in Settings once the app is up, or put it in `config.json` under `llm`: `anthropic_api_key`, `openai_api_key` or `openrouter_api_key`. The file holds secrets, so git ignores it.
+   Add your key in Settings once the app is up, or put it in `config.json` as `llm.anthropic_api_key`. The file holds secrets, so git ignores it.
 
 2. **Install the front end.**
 
@@ -122,7 +122,7 @@ The field guide is a single HTML page at [documentation/field-guide/index.html](
 
 The back end reads `local-server/config.json`, or the file `CONFIG_PATH` names. Without one, it writes the defaults on first start.
 
-An invalid value does not discard the file. The back end logs the field's name and the reason, uses that field's default, and loads everything else (a bad value inside a list sets the whole list aside). A `null` LLM key counts as not set. With no key from `config.json` or the environment (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `OPENROUTER_API_KEY`) the app still starts and everything that needs no model works; chat, extraction and the other model features say which `llm.*` setting to fill in. A file that is not valid JSON is the one case that still loads all the defaults.
+An invalid value does not discard the file. The back end logs the field's name and the reason, uses that field's default, and loads everything else (a bad value inside a list sets the whole list aside). A `null` LLM key counts as not set. The key comes from `config.json` only, never from the environment. With no key the app still starts and everything that needs no model works; chat, extraction and the other model features say to set `llm.anthropic_api_key`. A key Anthropic rejects stops model calls with a message saying so; nothing falls back to another provider. The keys of the removed providers (`openai_api_key`, `openrouter_api_key`) are ignored with a warning and dropped the next time the settings are saved. A file that is not valid JSON is the one case that still loads all the defaults.
 
 Only the app's own UI may call the API from a browser. The allowed origins are the origin of `server.ui_base_url` (`http://localhost:3100` by default) plus each entry in `server.cors_origins`. If you open the UI at another origin, such as `http://127.0.0.1:3100` (Vite listens on `localhost` only, so that needs `npm run dev -- --host 127.0.0.1`) or a Tauri build, add that origin to `server.cors_origins`. A `*` entry is ignored. The back end refuses (403) browser requests from any other origin and, while it listens on loopback, requests with a non-local `Host` header.
 

@@ -61,7 +61,7 @@ apm.span.llm-completion-span:
   type: span
   layer_id: apm
   name: LLM Completion Span
-  description: Span around each LLM completion call (llm.complete.anthropic, llm.complete.openai) with model and token attributes.
+  description: Span around each LLM completion call (llm.complete.anthropic) with model and token attributes.
   attributes:
     traceId: ""
     spanId: ""

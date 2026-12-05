@@ -1,0 +1,243 @@
+{
+  "about": "The three litmus tests the litmus_drafting pipeline proposed for the DR spec taxonomy on 2026-12-05 (documentation/extraction/experiments/2026-12-05-litmus-drafting-dr-spec.md), copied from that proposal with their classes as DR references. Each was measured by the drafting run (agreement on its examples); this experiment treats them as kept.",
+  "proposal_title": "Litmus tests for 3 confusable class pairs",
+  "tests": [
+    {
+      "identifier": "technologyprocess_not_feature",
+      "question": "Does the passage describe a series of automated infrastructure steps (such as build, deploy, backup, or renewal) that run in order from a trigger to a completed result, rather than functionality a user directly sees or uses?",
+      "toward": [
+        "technology.technologyprocess"
+      ],
+      "away": [
+        "product.feature"
+      ],
+      "examples": [
+        {
+          "snippet": "npm run build  # Builds embedded mode",
+          "expected_answer": true,
+          "reason": "A person classed 'Production build' as TechnologyProcess"
+        },
+        {
+          "snippet": "Fetches the latest `api-spec.yaml` from the official DR CLI repository",
+          "expected_answer": true,
+          "reason": "A person classed 'API specification sync' as TechnologyProcess"
+        },
+        {
+          "snippet": "name: E2E Tests",
+          "expected_answer": true,
+          "reason": "A person classed 'GitHub Actions E2E Tests workflow' as TechnologyProcess"
+        },
+        {
+          "snippet": "**GitLab CI** (`.gitlab-ci.yml`)",
+          "expected_answer": true,
+          "reason": "A person classed 'GitLab CI e2e_tests job' as TechnologyProcess"
+        },
+        {
+          "snippet": "**CircleCI** (`.circleci/config.yml`)",
+          "expected_answer": true,
+          "reason": "A person classed 'CircleCI e2e-tests job' as TechnologyProcess"
+        },
+        {
+          "snippet": "- **Paste Check**",
+          "expected_answer": false,
+          "reason": "A person classed 'Paste Check' as Feature"
+        },
+        {
+          "snippet": "- **Tone check**",
+          "expected_answer": false,
+          "reason": "A person classed 'Tone Check' as Feature"
+        },
+        {
+          "snippet": "Multi-Check caused statistically significant increases in the proportion of edits that include a reference\n…\nmultiple reference checks were shown within a single editing session",
+          "expected_answer": false,
+          "reason": "A person classed 'Multi-Check' as Feature"
+        },
+        {
+          "snippet": "The team is continuing to work on Suggestion Mode. The feature has been available as a Beta Feature globally since early March\n…\n- **Suggestion Mode**",
+          "expected_answer": false,
+          "reason": "A person classed 'Suggestion Mode' as Feature"
+        },
+        {
+          "snippet": "Some communities have started to use the textMatch feature to create custom local types of Suggestion.\n…\n- **TextMatch**",
+          "expected_answer": false,
+          "reason": "A person classed 'TextMatch' as Feature"
+        },
+        {
+          "snippet": "A new experimental suggestion type, \"Add an image\", has been created using the same functionality as the Growth team's version.",
+          "expected_answer": false,
+          "reason": "A person classed 'Add an image suggestion' as Feature"
+        },
+        {
+          "snippet": "improving the functionality of the \"Add a link\" suggestion type, so that it can become a default global suggestion type in the future",
+          "expected_answer": false,
+          "reason": "A person classed 'Add a link suggestion' as Feature"
+        },
+        {
+          "snippet": "Geo is a premium feature built to help speed up the development of distributed teams by providing one or more read-only mirrors of a primary GitLab instance.",
+          "expected_answer": false,
+          "reason": "A person classed 'GitLab Geo' as Feature"
+        }
+      ],
+      "measured_agreement": 0.92,
+      "measured_examples": 13
+    },
+    {
+      "identifier": "goal_not_principle",
+      "question": "Does the passage describe a state of affairs that people want to bring about or reach, rather than a rule or guideline that dictates how choices should be made?",
+      "toward": [
+        "motivation.goal"
+      ],
+      "away": [
+        "motivation.principle"
+      ],
+      "examples": [
+        {
+          "snippet": "Moderators at the English and French Wikipedias will notice improvements in the quality of edits newcomers are making and be motivated to configure how Edit Check presents policies to them.",
+          "expected_answer": true,
+          "reason": "A person classed 'Moderators see better newcomer edits and configure Edit Check' as Goal"
+        },
+        {
+          "snippet": "we first need to make the norms and standards that are currently in place legible and actionable to people while they are editing",
+          "expected_answer": true,
+          "reason": "A person classed 'Make existing norms legible and actionable while editing' as Goal"
+        },
+        {
+          "snippet": "to evolve towards a future where wikis' policies and cultural norms – and ultimately, content – reflect the diverse experiences of the people these projects are intended to serve",
+          "expected_answer": true,
+          "reason": "A person classed 'Policies and content reflect the diverse experiences of the people served' as Goal"
+        },
+        {
+          "snippet": "to remove our need for NFS for Git storage in distributed deployments of GitLab",
+          "expected_answer": true,
+          "reason": "A person classed 'Remove the need for NFS for Git storage' as Goal"
+        },
+        {
+          "snippet": "built to help speed up the development of distributed teams",
+          "expected_answer": true,
+          "reason": "A person classed 'Speed up the development of distributed teams' as Goal"
+        },
+        {
+          "snippet": "to help alleviate pressure from Puma\n…\nto help speed up GitLab as a whole",
+          "expected_answer": true,
+          "reason": "A person classed 'Alleviate pressure from Puma' as Goal"
+        },
+        {
+          "snippet": "The goal of the service is to build services for high-volume commercial reusers of Wikimedia content.",
+          "expected_answer": true,
+          "reason": "A person classed 'Build services for high-volume commercial reusers' as Goal"
+        },
+        {
+          "snippet": "improve the user experience of Wikimedia's readers beyond our own websites",
+          "expected_answer": true,
+          "reason": "A person classed 'Improve readers' experience beyond Wikimedia's own websites' as Goal"
+        },
+        {
+          "snippet": "Since components written with the API-first philosophy in mind are compatible with both methods\n…\nServices that need to have access to the same\nfiles, need to be able to exchange information through the appropriate APIs.",
+          "expected_answer": false,
+          "reason": "A person classed 'API-first philosophy' as Principle"
+        },
+        {
+          "snippet": "all\nnew features and services must be written to consider Kubernetes compatibility first",
+          "expected_answer": false,
+          "reason": "A person classed 'Kubernetes compatibility first' as Principle"
+        },
+        {
+          "snippet": "Managing settings in UI is usually a better user experience compared to managing configuration files.",
+          "expected_answer": false,
+          "reason": "A person classed 'Prefer in-app settings over gitlab.yml' as Principle"
+        },
+        {
+          "snippet": "in accordance with the project's principle of *access for all*",
+          "expected_answer": false,
+          "reason": "A person classed 'Access for all' as Principle"
+        },
+        {
+          "snippet": "In accordance with the Wikimedia Enterprise operating principles regarding non-exclusivity, any newly developed software feature or dataset must be made available to all.",
+          "expected_answer": false,
+          "reason": "A person classed 'Non-exclusivity' as Principle"
+        },
+        {
+          "snippet": "Wikimedia projects are, have always been, and will always remain *libre*.",
+          "expected_answer": false,
+          "reason": "A person classed 'Wikimedia projects remain libre' as Principle"
+        },
+        {
+          "snippet": "Equally, Wikimedia projects are, have always been, and will always remain *gratis*.",
+          "expected_answer": false,
+          "reason": "A person classed 'Wikimedia projects remain gratis' as Principle"
+        },
+        {
+          "snippet": "All Enterprise API revenue will unequivocally be used to support the Wikimedia mission",
+          "expected_answer": false,
+          "reason": "A person classed 'All Enterprise revenue supports the Wikimedia mission' as Principle"
+        }
+      ],
+      "measured_agreement": 1.0,
+      "measured_examples": 16
+    },
+    {
+      "identifier": "technologyinterface_not_technologyservice",
+      "question": "Does the passage identify the thing by a specific protocol port, listener, or endpoint address that clients connect to, rather than by a storage, messaging, or similar capability that consumers rely on?",
+      "toward": [
+        "technology.technologyinterface"
+      ],
+      "away": [
+        "technology.technologyservice"
+      ],
+      "examples": [
+        {
+          "snippet": "`WebSocket /ws` - Real-time model updates (JSON-RPC 2.0 protocol)",
+          "expected_answer": true,
+          "reason": "A person classed 'WebSocket /ws' as TechnologyInterface"
+        },
+        {
+          "snippet": "**Embedded Viewer**: http://localhost:3001",
+          "expected_answer": true,
+          "reason": "A person classed 'Embedded viewer endpoint' as TechnologyInterface"
+        },
+        {
+          "snippet": "**Storybook**: http://localhost:61001",
+          "expected_answer": true,
+          "reason": "A person classed 'Storybook endpoint' as TechnologyInterface"
+        },
+        {
+          "snippet": "Google Cloud Storage",
+          "expected_answer": false,
+          "reason": "A person classed 'Google Cloud Storage' as TechnologyService"
+        },
+        {
+          "snippet": "Azure Blob Storage",
+          "expected_answer": false,
+          "reason": "A person classed 'Azure Blob Storage' as TechnologyService"
+        },
+        {
+          "snippet": "SMTP[SMTP Gateway]",
+          "expected_answer": false,
+          "reason": "A person classed 'SMTP Gateway' as TechnologyService"
+        },
+        {
+          "snippet": "deployed via our Runway service",
+          "expected_answer": false,
+          "reason": "A person classed 'Runway' as TechnologyService"
+        },
+        {
+          "snippet": "TLS Settings, Let's Encrypt",
+          "expected_answer": false,
+          "reason": "A person classed 'Let's Encrypt' as TechnologyService"
+        },
+        {
+          "snippet": "Using Wikimedia Cloud Services. You get the same access as a paid account when making a call to any Enterprise API endpoint",
+          "expected_answer": false,
+          "reason": "A person classed 'Wikimedia Cloud Services' as TechnologyService"
+        },
+        {
+          "snippet": "from within PAWS, Wikimedia Cloud VPS, or Toolforge",
+          "expected_answer": false,
+          "reason": "A person classed 'PAWS' as TechnologyService"
+        }
+      ],
+      "measured_agreement": 1.0,
+      "measured_examples": 10
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 E2E tests for Phase 2: External Services integration.
 
 Tests cover integration with real external services for:
-- LLM providers (OpenAI, Anthropic)
+- LLM provider (Anthropic)
 - Embedding services (SentenceTransformer)
 - Reference sources (ConceptNet, DBpedia, Wikidata, schema.org)
 - NLP processors (spaCy)
@@ -24,11 +24,6 @@ from adapters.reference.schema_org import SchemaOrgSource
 from adapters.reference.wikidata import WikidataSource
 
 # Import LLM providers with fallback support
-try:
-    from adapters.llm.openai_provider import OpenAIProvider
-except ImportError:
-    OpenAIProvider = None  # type: ignore[assignment,misc]
-
 try:
     from adapters.llm.anthropic_provider import AnthropicProvider
 except ImportError:
@@ -274,22 +269,6 @@ class TestSchemaOrgSource:
 @pytest.mark.llm
 class TestLLMProviders:
     """Tests for LLM provider integration."""
-
-    def test_openai_provider_is_model_available(self):
-        """Check if OpenAI models are available."""
-        if OpenAIProvider is None:
-            pytest.skip("OpenAI provider not available")
-
-        api_key = os.environ.get("OPENAI_API_KEY")
-        if not api_key:
-            pytest.skip("OpenAI API key not configured")
-
-        try:
-            provider = OpenAIProvider(api_key=api_key)
-            available = provider.is_model_available("gpt-4")
-            assert isinstance(available, bool)
-        except (ConnectionError, RuntimeError, ValueError) as e:
-            pytest.skip(f"OpenAI provider connection failed: {e}")
 
     def test_anthropic_provider_is_model_available(self):
         """Check if Anthropic models are available."""

@@ -204,18 +204,20 @@ class TestImplementationChoice:
         assert run.configuration_ref == "find-then-type-other-model"
 
     def test_another_configuration_of_the_named_implementation_is_used(
-        self, service, submitter, source
+        self, service, submitter, source, registries
     ):
+        _, configurations = registries
+        configurations.register(PipelineType.INDIVIDUAL_EXTRACTION, "default", "two-pass-other", {})
         service.extract(
             source.id,
             "home",
-            configuration_ref="extraction-openrouter-default",
+            configuration_ref="two-pass-other",
             implementation_id="default",
         )
 
         [run] = submitter.submitted
         assert run.implementation_id == "default"
-        assert run.configuration_ref == "extraction-openrouter-default"
+        assert run.configuration_ref == "two-pass-other"
 
     def test_an_unknown_implementation_is_an_input_error(self, service, submitter, source):
         with pytest.raises(ValueError, match="'no_such'.*default, find_then_type"):
@@ -286,7 +288,7 @@ class TestImplementationChoice:
         configurations.register(
             PipelineType.INDIVIDUAL_EXTRACTION,
             "default",
-            "extraction-openrouter-default",
+            "two-pass-other",
             {"model": "m", "enabled": False},
         )
 
@@ -294,7 +296,7 @@ class TestImplementationChoice:
             service.extract(
                 source.id,
                 "home",
-                configuration_ref="extraction-openrouter-default",
+                configuration_ref="two-pass-other",
                 implementation_id="default",
             )
 

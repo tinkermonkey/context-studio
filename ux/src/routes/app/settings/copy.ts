@@ -14,17 +14,14 @@ export const COPY = {
   // Chat assistant
   chatModelLabel: "Chat model",
   chatModelPlaceholder: "claude-sonnet-5-5",
-  chatModelHint:
-    "Model the chat assistant uses. Pick a listed model or enter an OpenRouter id (vendor/model).",
+  chatModelHint: "Claude model the chat assistant uses. Pick a listed model or enter a Claude id.",
   chatModelRequired: "Enter a model id",
 
   // LLM provider keys
-  llmKeysHeading: "LLM provider keys",
+  llmKeysHeading: "LLM provider key",
   llmKeysHint:
-    "Needed for extraction and chat. Add one, then restart the app for it to take effect.",
-  openaiKeyLabel: "OpenAI API key",
+    "Anthropic is the only LLM provider. Its key is needed for extraction and chat; add it, then restart the app for it to take effect.",
   anthropicKeyLabel: "Anthropic API key",
-  openrouterKeyLabel: "OpenRouter API key",
   llmKeyPlaceholder: "Paste a key",
 
   // Embedding Model section

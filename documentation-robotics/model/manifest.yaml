@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-05T10:45:06.071Z
+updated: 2026-12-05T14:54:51.098Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -23,7 +23,7 @@ layers:
       meaning: 1
       outcome: 4
       principle: 8
-      requirement: 59
+      requirement: 62
       stakeholder: 6
       value: 4
   business:
@@ -52,7 +52,7 @@ layers:
       persona: 2
       softwarecapability: 15
       userworkflow: 5
-      workflowstep: 18
+      workflowstep: 19
   security:
     order: 4
     name: Security
@@ -74,7 +74,7 @@ layers:
     enabled: true
     elements:
       applicationcollaboration: 1
-      applicationcomponent: 87
+      applicationcomponent: 84
       applicationevent: 4
       applicationfunction: 39
       applicationinteraction: 3
@@ -91,7 +91,7 @@ layers:
       artifact: 11
       communicationnetwork: 1
       node: 1
-      systemsoftware: 39
+      systemsoftware: 38
       technologycollaboration: 1
       technologyevent: 1
       technologyinteraction: 1
@@ -140,7 +140,7 @@ layers:
     path: documentation-robotics/model/10_ux/
     enabled: true
     elements:
-      actioncomponent: 7
+      actioncomponent: 9
       componentinstance: 3
       dataconfig: 168
       experiencestate: 1
@@ -180,10 +180,9 @@ layers:
       coverageexclusion: 1
       coveragegap: 1
       coveragerequirement: 3
-      environmentfactor: 1
       inputspacepartition: 1
       outcomecategory: 2
-      testcasesketch: 49
+      testcasesketch: 54
       testcoveragemodel: 2
       testcoveragetarget: 33
 changeset_history:
@@ -438,6 +437,21 @@ changeset_history:
     action: committed
   - name: draft-litmus-tests-from-confusable-pairs
     committed_at: 2026-12-05T10:45:06.069Z
+    action: committed
+  - name: spurious-items-in-gold-check
+    committed_at: 2026-12-05T12:53:16.349Z
+    action: committed
+  - name: litmus-suggestions-only-from-tests-that-separate-the-typed-class
+    committed_at: 2026-12-05T13:19:21.004Z
+    action: committed
+  - name: 2029-dr-reference-on-applied-property
+    committed_at: 2026-12-05T13:24:56.797Z
+    action: committed
+  - name: gold-review-usability
+    committed_at: 2026-12-05T14:04:50.818Z
+    action: committed
+  - name: anthropic-only-llm-provider
+    committed_at: 2026-12-05T14:54:51.095Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

@@ -22,7 +22,6 @@ networkx>=3.1
 rdflib
 duckdb
 pyarrow
-openai
 anthropic==1.5.0
 httpx
 certifi

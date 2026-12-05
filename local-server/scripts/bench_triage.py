@@ -194,11 +194,7 @@ def main() -> int:
     claims = ClaimService(SQLiteClaimRepository(session_factory), repo)
     models = None
     if not args.score_only:
-        llm = LLMProviderRouter(
-            openai_api_key=settings.llm.openai_api_key,
-            anthropic_api_key=settings.llm.anthropic_api_key,
-            openrouter_api_key=settings.llm.openrouter_api_key,
-        )
+        llm = LLMProviderRouter(anthropic_api_key=settings.llm.anthropic_api_key)
         models = build_decision_models(settings.decision_models, llm)
     config = {
         k: v

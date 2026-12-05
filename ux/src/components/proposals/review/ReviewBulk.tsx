@@ -248,3 +248,58 @@ export function BulkBar({
     </div>
   );
 }
+
+interface GoldBulkBarProps {
+  selected: number;
+  busy?: boolean;
+  /** Rows are being marked: how many are done so far. */
+  marking?: { done: number; total: number };
+  onClear: () => void;
+  onMark: () => void;
+}
+
+/**
+ * A gold check's bulk bar (#1978): mark the checked rows correct. Each is accepted
+ * on its own, with its own review time and gold notes, as a click on it would be,
+ * so every gold verdict stays one person's decision on one item.
+ */
+export function GoldBulkBar({ selected, busy, marking, onClear, onMark }: GoldBulkBarProps) {
+  return (
+    <div
+      className="proposal-bar proposal-bar--selection review-bulk-bar"
+      role="region"
+      aria-label="Selected operations"
+      data-testid="proposal-selection-bar"
+    >
+      <span className="proposal-bar__count" data-testid="proposal-selection-count">
+        {selected} selected
+      </span>
+      <span className="proposal-bar__text" data-testid="proposal-selection-note">
+        {marking
+          ? `Marking ${marking.done + 1} of ${marking.total}…`
+          : "Each is accepted on its own, with the time you spent on it, as a click on it would be."}
+      </span>
+      <span className="proposal-bar__actions">
+        <Button
+          variant="ghost"
+          size="sm"
+          disabled={!!marking}
+          onClick={onClear}
+          data-testid="proposal-selection-clear"
+        >
+          Clear
+        </Button>
+        <Button
+          variant="primary"
+          size="sm"
+          disabled={busy || !!marking || selected === 0}
+          aria-busy={marking ? true : undefined}
+          onClick={onMark}
+          data-testid="proposal-selection-mark"
+        >
+          Mark {selected} correct
+        </Button>
+      </span>
+    </div>
+  );
+}

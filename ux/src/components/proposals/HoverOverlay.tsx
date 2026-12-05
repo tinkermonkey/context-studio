@@ -112,7 +112,12 @@ export function useHoverOverlay(
   const anchor = open?.anchor;
   useEffect(() => {
     if (!anchor) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(undefined);
+    // Escape is the overlay's while it is open (focus mode doesn't also leave on it).
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      setOpen(undefined);
+    };
     const onScroll = () =>
       setOpen((current) =>
         current && inView(current.anchor, container)

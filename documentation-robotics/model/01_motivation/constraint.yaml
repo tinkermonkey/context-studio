@@ -76,8 +76,8 @@ motivation.constraint.external-llm-provider-required:
   spec_node_id: motivation.constraint
   type: constraint
   layer_id: motivation
-  name: External LLM Provider Required
-  description: Extraction, chat and refinement need an Anthropic, OpenAI or OpenRouter key (decision models optionally Cloudflare Workers AI); the default extraction costs about $0.7-1.5 per document.
+  name: Anthropic Key Required
+  description: Extraction, chat and refinement need an Anthropic API key in config.json (llm.anthropic_api_key); Anthropic is the only LLM provider, with no aggregators and no fallback (decision models optionally Cloudflare Workers AI). The default extraction costs about $0.7-1.5 per document.
   attributes:
     constraintType: external
   source_reference:

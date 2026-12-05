@@ -16,11 +16,11 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 297   |
-| Intra-Layer Relationships | 512   |
-| Inter-Layer Relationships | 435   |
-| Inbound Relationships     | 106   |
-| Outbound Relationships    | 329   |
+| Elements                  | 299   |
+| Intra-Layer Relationships | 515   |
+| Inter-Layer Relationships | 443   |
+| Inbound Relationships     | 108   |
+| Outbound Relationships    | 335   |
 
 **Cross-Layer References**:
 
@@ -34,11 +34,13 @@ User interface components, screens, and user experience elements.
 | Element                                             | Type                | Relationships |
 | --------------------------------------------------- | ------------------- | ------------- |
 | `ux.actioncomponent.bulk-select`                    | `actioncomponent`   | 3             |
+| `ux.actioncomponent.gold-mark-correct`              | `actioncomponent`   | 2             |
 | `ux.actioncomponent.not-an-element-button`          | `actioncomponent`   | 1             |
 | `ux.actioncomponent.proposal-short-id`              | `actioncomponent`   | 1             |
 | `ux.actioncomponent.reject-reason-picker`           | `actioncomponent`   | 2             |
 | `ux.actioncomponent.reverse-relationship-button`    | `actioncomponent`   | 1             |
 | `ux.actioncomponent.revert-control`                 | `actioncomponent`   | 4             |
+| `ux.actioncomponent.review-focus-toggle`            | `actioncomponent`   | 1             |
 | `ux.actioncomponent.wide-diff-button`               | `actioncomponent`   | 3             |
 | `ux.componentinstance.list-rail`                    | `componentinstance` | 3             |
 | `ux.componentinstance.source-rail`                  | `componentinstance` | 3             |
@@ -51,7 +53,7 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-advocates`                       | `dataconfig`        | 2             |
 | `ux.dataconfig.use-all-change-proposals`            | `dataconfig`        | 1             |
 | `ux.dataconfig.use-amend-change-proposal`           | `dataconfig`        | 3             |
-| `ux.dataconfig.use-apply-change-proposal`           | `dataconfig`        | 2             |
+| `ux.dataconfig.use-apply-change-proposal`           | `dataconfig`        | 3             |
 | `ux.dataconfig.use-apply-run`                       | `dataconfig`        | 6             |
 | `ux.dataconfig.use-ask-advocates`                   | `dataconfig`        | 1             |
 | `ux.dataconfig.use-attribute-definitions-by-ids`    | `dataconfig`        | 5             |
@@ -306,7 +308,7 @@ User interface components, screens, and user experience elements.
 | `ux.view.properties-view`                           | `view`              | 4             |
 | `ux.view.property-drawer`                           | `view`              | 21            |
 | `ux.view.proposal-compare-view`                     | `view`              | 9             |
-| `ux.view.proposal-detail-view`                      | `view`              | 49            |
+| `ux.view.proposal-detail-view`                      | `view`              | 51            |
 | `ux.view.proposals-view`                            | `view`              | 3             |
 | `ux.view.propose-delete-drawer`                     | `view`              | 3             |
 | `ux.view.propose-mapping-change-drawer`             | `view`              | 5             |
@@ -419,7 +421,9 @@ flowchart TB
 | `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value`                   | `ux.subview.attribute-removals`                                              | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                       | `ux.subview.mapping-rules`                                                   | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                  | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                       | `ux.view.mapping-detail-view`                                                | `ux`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.actioncomponent`       | `testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves`                | `ux.actioncomponent.review-focus-toggle`                                     | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.librarycomponent`      | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                           | `ux.librarycomponent.pane-rail`                                              | `ux`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.actioncomponent`       | `testing.testcasesketch.gold-marking-writes-one-apply-per-row`                         | `ux.actioncomponent.gold-mark-correct`                                       | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.actioncomponent`       | `testing.testcasesketch.landed-proposal-offers-the-reversal`                           | `ux.actioncomponent.revert-control`                                          | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet`      | `ux.subview.litmus-operation`                                                | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry`                | `ux.subview.mapping-apply-failure`                                           | `ux`         | `tests`      | many-to-many | medium   |
@@ -474,12 +478,15 @@ flowchart TB
 | `ux.actioncomponent.satisfies.motivation.requirement`   | `ux.actioncomponent.bulk-select`                                                       | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks` | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.actioncomponent.triggers.api.operation`             | `ux.actioncomponent.bulk-select`                                                       | `api.operation.apply-proposal`                                               | `api`        | `triggers`   | many-to-many | medium   |
 | `ux.actioncomponent.triggers.api.operation`             | `ux.actioncomponent.bulk-select`                                                       | `api.operation.reject-proposal`                                              | `api`        | `triggers`   | many-to-many | medium   |
+| `ux.actioncomponent.satisfies.motivation.requirement`   | `ux.actioncomponent.gold-mark-correct`                                                 | `motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each`     | `motivation` | `satisfies`  | many-to-many | medium   |
+| `ux.actioncomponent.triggers.api.operation`             | `ux.actioncomponent.gold-mark-correct`                                                 | `api.operation.apply-proposal`                                               | `api`        | `triggers`   | many-to-many | medium   |
 | `ux.actioncomponent.satisfies.motivation.requirement`   | `ux.actioncomponent.proposal-short-id`                                                 | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.actioncomponent.satisfies.motivation.requirement`   | `ux.actioncomponent.reject-reason-picker`                                              | `motivation.requirement.reason-codes-for-every-reject`                       | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.actioncomponent.triggers.api.operation`             | `ux.actioncomponent.reject-reason-picker`                                              | `api.operation.reject-proposal`                                              | `api`        | `triggers`   | many-to-many | medium   |
 | `ux.actioncomponent.satisfies.motivation.requirement`   | `ux.actioncomponent.revert-control`                                                    | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`  | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.actioncomponent.triggers.api.operation`             | `ux.actioncomponent.revert-control`                                                    | `api.operation.propose-reversal`                                             | `api`        | `triggers`   | many-to-many | medium   |
 | `ux.actioncomponent.triggers.api.operation`             | `ux.actioncomponent.revert-control`                                                    | `api.operation.revert-proposal`                                              | `api`        | `triggers`   | many-to-many | medium   |
+| `ux.actioncomponent.satisfies.motivation.requirement`   | `ux.actioncomponent.review-focus-toggle`                                               | `motivation.requirement.review-columns-go-full-screen-together`              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.actioncomponent.satisfies.motivation.requirement`   | `ux.actioncomponent.wide-diff-button`                                                  | `motivation.requirement.wide-side-by-side-diff`                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.requestbody`                 | `ux.dataconfig.use-accept-rest`                                                        | `api.requestbody.accept-rest-request`                                        | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-accept-rest`                                                        | `api.response.accept-rest-response`                                          | `api`        | `maps-to`    | many-to-many | medium   |
@@ -744,9 +751,12 @@ flowchart TB
 | `ux.view.realizes.product.feature`                      | `ux.view.proposal-detail-view`                                                         | `product.feature.reversal-proposals`                                         | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`              | `ux.view.proposal-detail-view`                                                         | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks` | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`              | `ux.view.proposal-detail-view`                                                         | `motivation.requirement.focus-by-folding-panes-to-rails`                     | `motivation` | `satisfies`  | many-to-many | medium   |
+| `ux.view.satisfies.motivation.requirement`              | `ux.view.proposal-detail-view`                                                         | `motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each`     | `motivation` | `satisfies`  | many-to-many | medium   |
+| `ux.view.satisfies.motivation.requirement`              | `ux.view.proposal-detail-view`                                                         | `motivation.requirement.only-the-content-pane-scrolls`                       | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`              | `ux.view.proposal-detail-view`                                                         | `motivation.requirement.reason-codes-for-every-reject`                       | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`              | `ux.view.proposal-detail-view`                                                         | `motivation.requirement.reversal-is-decided-like-any-proposal`               | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`              | `ux.view.proposal-detail-view`                                                         | `motivation.requirement.reversed-proposal-status`                            | `motivation` | `satisfies`  | many-to-many | medium   |
+| `ux.view.satisfies.motivation.requirement`              | `ux.view.proposal-detail-view`                                                         | `motivation.requirement.review-columns-go-full-screen-together`              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.serves.business.businessrole`                  | `ux.view.proposal-detail-view`                                                         | `business.businessrole.reviewer`                                             | `business`   | `serves`     | many-to-many | medium   |
 | `ux.view.supports.motivation.goal`                      | `ux.view.proposal-detail-view`                                                         | `motivation.goal.one-review-surface`                                         | `motivation` | `supports`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.proposals-view`                                                               | `product.feature.proposal-queue-and-detail`                                  | `product`    | `realizes`   | many-to-many | medium   |
@@ -829,6 +839,32 @@ Select ▾ (all ready · at threshold · all awaiting) and the bulk bar: Accept 
 | intra-layer | `ux.dataconfig.use-apply-change-proposal`                                    | `binds-to`  | outbound  |
 | intra-layer | `ux.dataconfig.use-reject-change-proposal`                                   | `binds-to`  | outbound  |
 | intra-layer | `ux.view.proposal-detail-view`                                               | `composes`  | inbound   |
+
+### Gold Mark Correct {#gold-mark-correct}
+
+**ID**: `ux.actioncomponent.gold-mark-correct`
+
+**Type**: `actioncomponent`
+
+The gold check's bulk bar: N selected, Clear and Mark N correct, which accepts each checked row on its own apply, elements before relationships, with its review time and gold notes.
+
+#### Attributes
+
+| Name  | Value          |
+| ----- | -------------- |
+| label | Mark N correct |
+| style | primary        |
+| type  | button         |
+
+#### Relationships
+
+| Type        | Related Element                                                          | Predicate   | Direction |
+| ----------- | ------------------------------------------------------------------------ | ----------- | --------- |
+| inter-layer | `testing.testcasesketch.gold-marking-writes-one-apply-per-row`           | `tests`     | inbound   |
+| inter-layer | `motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each` | `satisfies` | outbound  |
+| inter-layer | `api.operation.apply-proposal`                                           | `triggers`  | outbound  |
+| intra-layer | `ux.dataconfig.use-apply-change-proposal`                                | `binds-to`  | outbound  |
+| intra-layer | `ux.view.proposal-detail-view`                                           | `composes`  | inbound   |
 
 ### Not An Element Button {#not-an-element-button}
 
@@ -952,6 +988,31 @@ Header control: 'Revert proposal' while unlanded (its dialog's confirm calls the
 | intra-layer | `ux.view.propose-reversal-dialog`                                           | `navigates-to` | outbound  |
 | intra-layer | `ux.view.revert-proposal-dialog`                                            | `navigates-to` | outbound  |
 | intra-layer | `ux.view.proposal-detail-view`                                              | `composes`     | inbound   |
+
+### Review Focus Toggle {#review-focus-toggle}
+
+**ID**: `ux.actioncomponent.review-focus-toggle`
+
+**Type**: `actioncomponent`
+
+Focus / Leave focus in the operations pane header (aria-pressed, F): puts the source, operations and inspector over the whole window; Escape leaves.
+
+#### Attributes
+
+| Name    | Value                       |
+| ------- | --------------------------- |
+| label   | Focus                       |
+| style   | ghost                       |
+| tooltip | Full screen (F); Esc leaves |
+| type    | button                      |
+
+#### Relationships
+
+| Type        | Related Element                                                         | Predicate   | Direction |
+| ----------- | ----------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves` | `tests`     | inbound   |
+| inter-layer | `motivation.requirement.review-columns-go-full-screen-together`         | `satisfies` | outbound  |
+| intra-layer | `ux.view.proposal-detail-view`                                          | `composes`  | inbound   |
 
 ### Wide Diff Button {#wide-diff-button}
 
@@ -1247,6 +1308,7 @@ POST /api/proposals/\{proposal_id\}/apply.
 | inter-layer | `api.requestbody.change-proposal-apply-request` | `maps-to`  | outbound  |
 | inter-layer | `api.response.change-proposal-response`         | `maps-to`  | outbound  |
 | intra-layer | `ux.actioncomponent.bulk-select`                | `binds-to` | inbound   |
+| intra-layer | `ux.actioncomponent.gold-mark-correct`          | `binds-to` | inbound   |
 | intra-layer | `ux.view.proposal-detail-view`                  | `binds-to` | inbound   |
 
 ### useApplyRun {#useapplyrun}
@@ -7225,9 +7287,12 @@ The one review surface for a proposal (ProposalDetailPage): header (its id chip 
 | inter-layer | `product.feature.reversal-proposals`                                         | `realizes`  | outbound  |
 | inter-layer | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks` | `satisfies` | outbound  |
 | inter-layer | `motivation.requirement.focus-by-folding-panes-to-rails`                     | `satisfies` | outbound  |
+| inter-layer | `motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each`     | `satisfies` | outbound  |
+| inter-layer | `motivation.requirement.only-the-content-pane-scrolls`                       | `satisfies` | outbound  |
 | inter-layer | `motivation.requirement.reason-codes-for-every-reject`                       | `satisfies` | outbound  |
 | inter-layer | `motivation.requirement.reversal-is-decided-like-any-proposal`               | `satisfies` | outbound  |
 | inter-layer | `motivation.requirement.reversed-proposal-status`                            | `satisfies` | outbound  |
+| inter-layer | `motivation.requirement.review-columns-go-full-screen-together`              | `satisfies` | outbound  |
 | inter-layer | `business.businessrole.reviewer`                                             | `serves`    | outbound  |
 | inter-layer | `motivation.goal.one-review-surface`                                         | `supports`  | outbound  |
 | intra-layer | `ux.dataconfig.pane-rail-preference`                                         | `binds-to`  | outbound  |
@@ -7260,10 +7325,12 @@ The one review surface for a proposal (ProposalDetailPage): header (its id chip 
 | intra-layer | `ux.dataconfig.use-taxonomy-classes`                                         | `binds-to`  | outbound  |
 | intra-layer | `ux.dataconfig.use-taxonomy-predicates`                                      | `binds-to`  | outbound  |
 | intra-layer | `ux.actioncomponent.bulk-select`                                             | `composes`  | outbound  |
+| intra-layer | `ux.actioncomponent.gold-mark-correct`                                       | `composes`  | outbound  |
 | intra-layer | `ux.actioncomponent.not-an-element-button`                                   | `composes`  | outbound  |
 | intra-layer | `ux.actioncomponent.reject-reason-picker`                                    | `composes`  | outbound  |
 | intra-layer | `ux.actioncomponent.reverse-relationship-button`                             | `composes`  | outbound  |
 | intra-layer | `ux.actioncomponent.revert-control`                                          | `composes`  | outbound  |
+| intra-layer | `ux.actioncomponent.review-focus-toggle`                                     | `composes`  | outbound  |
 | intra-layer | `ux.actioncomponent.wide-diff-button`                                        | `composes`  | outbound  |
 | intra-layer | `ux.componentinstance.list-rail`                                             | `composes`  | outbound  |
 | intra-layer | `ux.componentinstance.source-rail`                                           | `composes`  | outbound  |
@@ -7922,4 +7989,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-05T02:01:04.440Z | Model Version: 0.1.0
+Generated: 2026-12-05T14:04:50.826Z | Model Version: 0.1.0

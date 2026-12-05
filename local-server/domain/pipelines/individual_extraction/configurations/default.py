@@ -35,21 +35,6 @@ def get_default_config() -> dict:
     return config
 
 
-def get_openrouter_config() -> dict:
-    """
-    Return the OpenRouter-based individual extraction configuration.
-
-    Loads extraction-openrouter-default.json which uses google/gemini-3-flash-preview
-    via OpenRouter, matching the framework default for Phase 4B.
-
-    Returns:
-        Configuration dict with LLM settings (OpenRouter provider)
-    """
-    config = _load_config_from_file("extraction-openrouter-default.json")
-    config["description"] = "Individual extraction pipeline with OpenRouter Gemini 3 Flash"
-    return config
-
-
 def get_find_then_type_config() -> dict:
     """
     Return the configuration of the find-then-type implementation.

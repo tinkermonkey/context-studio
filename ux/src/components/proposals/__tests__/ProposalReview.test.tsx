@@ -1525,6 +1525,19 @@ describe("gold mode", () => {
     );
   });
 
+  it("shows the note of an element not in gold (a spurious candidate), not of one in gold", async () => {
+    makeGoldCheck();
+    const gold = proposal.client_metadata!.gold_check as { elements: Record<string, unknown> };
+    delete gold.elements.edit;
+    for (const operation of proposal.operations) {
+      operation.notes = `note of ${operation.ref}`;
+    }
+    const user = await renderPage();
+    expect(screen.getByTestId("review-gold-notes")).toHaveTextContent("note of edit");
+    await user.click(screen.getByTestId("review-row-op-ref"));
+    expect(screen.queryByTestId("review-gold-notes")).not.toBeInTheDocument();
+  });
+
   it("shows the aliases and tier, offers the acceptable classes, and sends what is noted", async () => {
     makeGoldCheck();
     const user = await renderPage();

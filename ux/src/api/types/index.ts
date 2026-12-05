@@ -4070,7 +4070,9 @@ export interface paths {
      *     with "invalid_edit: ..."; it stays open, to apply again with a corrected
      *     edit or reject. For dr_spec the identifier and DR external reference follow
      *     from the triple. What was applied is returned as the operation's
-     *     applied_fields.
+     *     applied_fields. (An unedited property create between DR spec classes that
+     *     gives no DR external reference is created with the one its triple names;
+     *     it has no applied_fields.)
      *
      *     resolutions lets a relationship-type delete apply although relationships
      *     still use the type (its blockers list them): "move" gives each the
@@ -6491,14 +6493,14 @@ export interface components {
       model: string;
       /**
        * Available
-       * @description Whether a configured provider serves the model
+       * @description Whether Anthropic serves the model with the configured key
        */
       available: boolean;
       /** Max Tool Rounds */
       max_tool_rounds: number;
       /**
        * Available Models
-       * @description Known model ids of the configured chat providers; OpenRouter ids also work
+       * @description Claude model ids the chat can use; empty without a working Anthropic key
        */
       available_models?: string[];
     };
@@ -10661,7 +10663,7 @@ export interface components {
       description?: string | null;
       /**
        * Provider
-       * @description LLM provider (openai or anthropic)
+       * @description LLM provider (anthropic, the only one)
        */
       provider: string;
       /**
@@ -10865,7 +10867,7 @@ export interface components {
       description?: string | null;
       /**
        * Provider
-       * @description LLM provider (openai or anthropic)
+       * @description LLM provider (anthropic, the only one)
        */
       provider: string;
       /**

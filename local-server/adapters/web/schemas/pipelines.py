@@ -213,7 +213,7 @@ class PipelineConfigurationCreateRequest(BaseModel):
     description: Optional[str] = Field(
         default=None, max_length=1000, description="Optional description"
     )
-    provider: str = Field(..., description="LLM provider (openai or anthropic)")
+    provider: str = Field(..., description="LLM provider (anthropic, the only one)")
     model: str = Field(..., description="Model identifier")
     stage_prompts: Optional[dict[str, Optional[StagePromptPayload]]] = Field(
         default=None, description=STAGE_PROMPTS_FIELD_DESCRIPTION
@@ -232,7 +232,7 @@ class PipelineConfigurationUpdateRequest(BaseModel):
     description: Optional[str] = Field(
         default=None, max_length=1000, description="Optional description"
     )
-    provider: str = Field(..., description="LLM provider (openai or anthropic)")
+    provider: str = Field(..., description="LLM provider (anthropic, the only one)")
     model: str = Field(..., description="Model identifier")
     stage_prompts: Optional[dict[str, Optional[StagePromptPayload]]] = Field(
         default=None, description=STAGE_PROMPTS_FIELD_DESCRIPTION

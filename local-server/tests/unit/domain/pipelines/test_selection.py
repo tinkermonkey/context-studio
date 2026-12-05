@@ -578,7 +578,7 @@ class TestRegisteredPipelines:
         for implementation_id in resolver.implementations(EXTRACTION):
             for ref, _ in configurations.list_configs(EXTRACTION, implementation_id):
                 selection = resolver.resolve(EXTRACTION, implementation_id, ref)
-                assert selection.recognition_model == "google/gemini-3-flash-preview", ref
+                assert selection.recognition_model == "claude-haiku-5-5", ref
 
     def test_the_implementation_named_default_is_two_pass_not_the_default(self, registered):
         # The id is a name only: two-pass runs when a run names it

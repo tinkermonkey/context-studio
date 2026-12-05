@@ -4,7 +4,7 @@ LLM Pipeline Management bounded context.
 Responsible for:
 - Pipeline type definitions and registry
 - Pipeline execution orchestration
-- Unified LLM client abstraction (OpenRouter-backed)
+- The LLM provider port (Anthropic is the only provider)
 - Pipeline run tracking and persistence
 """
 

@@ -1,0 +1,20 @@
+id: changeset-1796476622191-mlfwoft0j
+name: litmus-suggestions-only-from-tests-that-separate-the-typed-class
+description: |-
+  The litmus typing experiment (#1998) found that the advice step counted a contrastive test's answer ("X rather than Y") for individuals typed into a third, sibling class. As built, 314 of 333 suggestions were for such individuals, and 3 of the 333 were right. This change (#2033) makes a test attached both ways count toward the suggestion only for an individual typed into one of its classes. Its answer is still shown.
+
+  **In scope:** `application.applicationservice.litmus-advice`, `motivation.requirement.litmus-tests-advise-extraction-and-never-retype` (descriptions only).
+
+  **Done when:** both describe the rule `domain/litmus/advice.py` applies.
+created: 2026-12-05T13:17:02.212Z
+modified: 2026-12-05T13:19:21.005Z
+status: committed
+baseSnapshot: v2:sha256:97f0b5b5877d2b0a402f5bb2bf5dacfb93942142a3edc056651a4badc4800dd5
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 0
+  modifications: 2
+  deletions: 0
+lastSequence: 1

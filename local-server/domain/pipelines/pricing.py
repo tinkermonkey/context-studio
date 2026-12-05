@@ -29,9 +29,8 @@ class ModelPrice:
     output: float
 
 
-# Anthropic's published prices for the Claude 5.5 models, as of 2026-12-04. A
-# model is priced by its id alone, whatever provider serves it, so a model
-# reached through another provider's id (OpenRouter's) has no price here.
+# Anthropic's published prices for the Claude 5.5 models, as of 2026-12-04.
+# A model is priced by its id alone; an id not listed has no price.
 MODEL_PRICES: dict[str, ModelPrice] = {
     "claude-opus-5-5": ModelPrice(input=4.0, cache_read=0.20, output=20.0),
     "claude-sonnet-5-5": ModelPrice(input=2.0, cache_read=0.10, output=10.0),

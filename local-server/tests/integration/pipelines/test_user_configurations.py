@@ -442,7 +442,7 @@ class TestDeletedConfiguration:
         assert named.json()["detail"] == (
             f"'{configuration['config_ref']}' is not a configuration of the 'default'"
             " implementation of individual_extraction"
-            " (one of: extraction-default, extraction-openrouter-default)"
+            " (one of: extraction-default)"
         )
         assert configuration["config_ref"] not in other.json()["detail"]
         assert extraction.calls == []

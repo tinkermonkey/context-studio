@@ -1,7 +1,8 @@
 /**
  * The review list on proposal detail (#1663): grouped by layer for an
  * extraction, with Select ▾ and the bulk bar on every proposal decided here
- * (extractions included) but a gold check; keys J / K, A and X; "amended" on an
+ * (extractions included), and on a gold check checkboxes that mark rows correct
+ * one apply each (#1978); keys J / K, A and X; focus mode (F, Esc); "amended" on an
  * operation its proposer changed, and a superseded proposal linked to the one
  * that replaces it (#1624).
  */
@@ -108,6 +109,19 @@ function extraction(extra: Partial<ChangeProposal> = {}): ChangeProposal {
     client_metadata: { source_id: "src-1" },
     operations: structuredClone([router, gateway, cache, rename]),
     ...extra,
+  });
+}
+
+function goldCheck(): ChangeProposal {
+  return extraction({
+    origin: {
+      pipeline_type: "individual_extraction",
+      implementation_id: "gold_check",
+      configuration_ref: "c",
+      configuration_version: 1,
+      digest: "abcdef",
+    },
+    client_metadata: { source_id: "src-1", gold_check: { document: "doc", elements: {} } },
   });
 }
 
@@ -307,22 +321,114 @@ describe("bulk decisions", () => {
     expect(screen.getByTestId("review-bulk-select")).toHaveFocus();
   });
 
-  it("are hidden on a gold check: no Select, no checkboxes, no bulk bar", async () => {
-    proposal = extraction({
-      origin: {
-        pipeline_type: "individual_extraction",
-        implementation_id: "gold_check",
-        configuration_ref: "c",
-        configuration_version: 1,
-        digest: "abcdef",
-      },
-      client_metadata: { source_id: "src-1", gold_check: { document: "doc", elements: {} } },
-    });
+  it("on a gold check mark the checked rows correct, one apply each with its own time (#1978)", async () => {
+    proposal = goldCheck();
+    const user = await openPage();
+    await screen.findByTestId("review-row-op-router");
+    // No Select ▾ and no bulk reject: every gold verdict stays a decision on one item.
+    expect(screen.queryByTestId("review-bulk-select")).not.toBeInTheDocument();
+    await user.click(screen.getByTestId("operation-check-op-router"));
+    await user.click(screen.getByTestId("operation-check-op-gateway"));
+    const bar = screen.getByTestId("proposal-selection-bar");
+    expect(bar).toHaveAttribute("role", "region");
+    expect(screen.getByTestId("proposal-selection-count")).toHaveTextContent("2 selected");
+    expect(screen.queryByTestId("proposal-selection-reject")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("proposal-selection-accept")).not.toBeInTheDocument();
+    await user.click(screen.getByTestId("proposal-selection-mark"));
+    await waitFor(() => expect(applies).toHaveLength(2));
+    expect(applies.map((a) => a.operation_ids)).toEqual([["op-router"], ["op-gateway"]]);
+    expect(applies[0].review_ms).toEqual({ "op-router": expect.any(Number) });
+    expect(applies[1].review_ms).toEqual({ "op-gateway": expect.any(Number) });
+    await waitFor(() =>
+      expect(screen.queryByTestId("proposal-selection-bar")).not.toBeInTheDocument(),
+    );
+  });
+
+  it("on a gold check a failed apply stops the marking and keeps the rest checked", async () => {
+    proposal = goldCheck();
+    server.use(
+      http.post("*/api/proposals/:id/apply", async ({ request }) => {
+        const body = (await request.json()) as ChangeProposalApplyRequest;
+        applies.push(body);
+        for (const op of proposal.operations) {
+          if (body.operation_ids.includes(op.id)) {
+            Object.assign(op, { status: "failed", error: "duplicate title" });
+          }
+        }
+        return HttpResponse.json(proposal);
+      }),
+    );
+    const user = await openPage();
+    await screen.findByTestId("review-row-op-router");
+    await user.click(screen.getByTestId("operation-check-op-router"));
+    await user.click(screen.getByTestId("operation-check-op-gateway"));
+    await user.click(screen.getByTestId("proposal-selection-mark"));
+    // It stopped at the first: the second was never sent, and stays checked to mark again.
+    await waitFor(() =>
+      expect(screen.getByTestId("proposal-selection-count")).toHaveTextContent("1 selected"),
+    );
+    expect(screen.getByTestId("proposal-selection-mark")).not.toHaveAttribute("aria-busy");
+    expect(applies.map((a) => a.operation_ids)).toEqual([["op-router"]]);
+    expect(screen.getByTestId("operation-check-op-gateway")).toBeChecked();
+  });
+
+  it("on a gold check check only rows a click could accept as they are", async () => {
+    proposal = goldCheck();
+    proposal.operations[0] = { ...proposal.operations[0], stale: true };
     await openPage();
     await screen.findByTestId("review-row-op-router");
-    expect(screen.queryByTestId("review-bulk-select")).not.toBeInTheDocument();
-    expect(screen.queryByTestId(/^operation-check-/)).not.toBeInTheDocument();
-    expect(screen.queryByTestId("proposal-selection-bar")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("operation-check-op-router")).not.toBeInTheDocument();
+    expect(screen.getByTestId("operation-check-op-gateway")).toBeInTheDocument();
+  });
+});
+
+describe("focus mode (#1978)", () => {
+  const review = () => screen.getByTestId("proposal-review");
+  const toggle = () => screen.getByTestId("review-focus-toggle");
+
+  it("the toggle puts the three columns over the window, and back", async () => {
+    const user = await openPage();
+    expect(review()).not.toHaveClass("proposal-review--focus");
+    expect(toggle()).toHaveAttribute("aria-pressed", "false");
+    expect(toggle()).toHaveAttribute("aria-keyshortcuts", "F");
+    await user.click(toggle());
+    expect(review()).toHaveClass("proposal-review", "proposal-review--focus");
+    expect(review()).toHaveAttribute("role", "region");
+    expect(review()).toHaveAccessibleName("Review, full window");
+    expect(toggle()).toHaveAttribute("aria-pressed", "true");
+    expect(toggle()).toHaveTextContent("Leave focus");
+    expect(toggle()).toHaveFocus();
+    await user.click(toggle());
+    expect(review()).not.toHaveClass("proposal-review--focus");
+    expect(review()).not.toHaveAttribute("role");
+  });
+
+  it("F enters and leaves it, Escape leaves it", async () => {
+    const user = await openPage();
+    await user.keyboard("f");
+    expect(review()).toHaveClass("proposal-review--focus");
+    await user.keyboard("{Escape}");
+    expect(review()).not.toHaveClass("proposal-review--focus");
+    await user.keyboard("F");
+    expect(review()).toHaveClass("proposal-review--focus");
+    await user.keyboard("f");
+    expect(review()).not.toHaveClass("proposal-review--focus");
+  });
+
+  it("a key typed in a text field or a menu's Escape doesn't leave it", async () => {
+    const user = await openPage();
+    await user.click(toggle());
+    await user.click(screen.getByTestId("review-bulk-select"));
+    await user.keyboard("{Escape}");
+    expect(screen.queryByTestId("review-bulk-select-menu")).not.toBeInTheDocument();
+    expect(review()).toHaveClass("proposal-review--focus");
+    // The inspector's class search takes letters, F and Escape included.
+    const search = within(await screen.findByTestId("review-inspector")).getByRole("combobox");
+    await user.click(search);
+    await user.keyboard("f");
+    expect(search).toHaveValue("f");
+    await user.keyboard("{Escape}");
+    expect(review()).toHaveClass("proposal-review--focus");
   });
 });
 

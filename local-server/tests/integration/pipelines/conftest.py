@@ -381,25 +381,13 @@ def quality_llm_provider_factory(request):
         if refresh_cassettes:
             settings = get_settings()
             llm_config = settings.llm
-            if (
-                not llm_config.openai_api_key
-                and not llm_config.anthropic_api_key
-                and not llm_config.openrouter_api_key
-            ):
+            if not llm_config.anthropic_api_key:
                 pytest.skip(
                     f"Cassette not found at {cassette_path} and no real LLM provider configured. "
-                    "To record cassettes, set OPENAI_API_KEY, ANTHROPIC_API_KEY, or "
-                    "OPENROUTER_API_KEY."
+                    "To record cassettes, set llm.anthropic_api_key in config.json."
                 )
 
-            try:
-                real_llm_provider = LLMProviderRouter(
-                    openai_api_key=llm_config.openai_api_key,
-                    anthropic_api_key=llm_config.anthropic_api_key,
-                    openrouter_api_key=llm_config.openrouter_api_key,
-                )
-            except ValueError as e:
-                pytest.skip(f"Failed to initialize LLM provider: {e}")
+            real_llm_provider = LLMProviderRouter(anthropic_api_key=llm_config.anthropic_api_key)
 
             return RecordingLLMProvider(real_llm_provider, cassette_path)
 

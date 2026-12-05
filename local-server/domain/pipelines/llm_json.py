@@ -1,7 +1,7 @@
 """
 Tolerant JSON extraction from LLM replies.
 
-Some models (e.g. Gemini via OpenRouter) wrap JSON in a Markdown code fence or
+Models sometimes wrap JSON in a Markdown code fence or
 surround it with prose even when asked for bare JSON. ``extract_json`` recovers
 the JSON payload in those cases and raises only when nothing parseable exists.
 """

@@ -584,7 +584,7 @@ def record_a(take: int, documents: list[str], cassettes: Path, ledger: Ledger) -
 
     target = resolve_target("find_then_type", "extraction-find-then-type")
     router = LLMProviderRouter(anthropic_api_key=anthropic_key())  # Anthropic only
-    client = cast(AnthropicProvider, router._providers["anthropic"])._client
+    client = cast(AnthropicProvider, router._provider)._client
     create = client.messages.create
     calls: list[dict[str, Any]] = []
     worst = cost_usd(

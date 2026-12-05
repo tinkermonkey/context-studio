@@ -172,7 +172,7 @@ class DrPredicateRules:
     ) -> dict[str, Any]:
         return fields  # reviewers edit relationship types only
 
-    def check(self, operation: ProposedOperation, fields: dict[str, Any]) -> None:
+    def check(self, operation: ProposedOperation, fields: dict[str, Any]) -> dict[str, Any]:
         creating = operation.op is OperationType.CREATE
         problems: list[str] = []
         if "external_references" in fields or creating:
@@ -185,3 +185,4 @@ class DrPredicateRules:
             problems.insert(0, "a DR predicate needs a description")
         if problems:
             raise ValueError("; ".join(problems))
+        return fields

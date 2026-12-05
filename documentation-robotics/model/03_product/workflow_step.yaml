@@ -271,3 +271,24 @@ product.workflowstep.ask-the-agent-about-the-model:
     created_at: 2026-11-19T16:21:41.309Z
     updated_at: 2026-11-19T16:21:41.309Z
     version: 1
+product.workflowstep.check-the-spurious-candidates:
+  id: 2a399c0d-230a-47dd-8afe-03397ec9c0fe
+  path: product.workflowstep.check-the-spurious-candidates
+  spec_node_id: product.workflowstep
+  type: workflowstep
+  layer_id: product
+  name: Check the Spurious Candidates
+  description: extraction_benchmark.py check --spurious proposes, in the document's gold-check dataset, what 2+ recorded runs (--min-runs) extract that matches nothing in gold, each with its earliest passage, run count and near-match gold elements; the reviewer accepts it (a new gold element), accepts it as a near match (its title becomes an alias) or rejects it (excluded), and write-gold writes the verdicts back.
+  attributes:
+    action: Propose the recorded runs' spurious items in the gold check, judge them and write them back
+    outcome: Gold holds what the runs found and it missed, the names it lacked as aliases, and the rest as excluded
+    sequence: 4
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/scripts/extraction_benchmark.py
+        symbol: check_candidates
+  metadata:
+    created_at: 2026-12-05T12:20:44.812Z
+    updated_at: 2026-12-05T12:20:44.812Z
+    version: 1

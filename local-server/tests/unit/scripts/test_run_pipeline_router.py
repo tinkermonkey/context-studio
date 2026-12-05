@@ -23,31 +23,19 @@ class TestRunPipelineRouterIntegration:
 
     def test_router_instantiates_with_valid_api_keys(self):
         """LLMProviderRouter instantiates when at least one API key is provided."""
-        router = LLMProviderRouter(
-            openrouter_api_key="test-key",
-            anthropic_api_key=None,
-            openai_api_key=None,
-        )
+        router = LLMProviderRouter(anthropic_api_key=None)
 
         assert router is not None
 
     def test_router_instantiates_with_multiple_api_keys(self):
         """LLMProviderRouter instantiates with multiple API keys."""
-        router = LLMProviderRouter(
-            openrouter_api_key="test-key-1",
-            anthropic_api_key="test-key-2",
-            openai_api_key="test-key-3",
-        )
+        router = LLMProviderRouter(anthropic_api_key="test-key-2")
 
         assert router is not None
 
     @pytest.mark.parametrize("key", [None, ""])
     def test_router_has_no_providers_when_no_api_keys_provided(self, key):
         """With no key the router is built with no providers; calls that need a model refuse."""
-        router = LLMProviderRouter(
-            openrouter_api_key=key,
-            anthropic_api_key=key,
-            openai_api_key=key,
-        )
+        router = LLMProviderRouter(anthropic_api_key=key)
 
         assert router.list_available_providers() == []

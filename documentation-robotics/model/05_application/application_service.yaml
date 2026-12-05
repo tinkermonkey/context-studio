@@ -1107,7 +1107,7 @@ application.applicationservice.proposal-apply-rules:
   type: applicationservice
   layer_id: application
   name: ProposalApplyRules
-  description: "Hexagonal port: rules some property definitions or predicates are under (e.g. the DR spec's relationship types and predicates), checked when a proposal applies."
+  description: "Hexagonal port: rules some property definitions or predicates are under (e.g. the DR spec's relationship types and predicates), checked when a proposal applies. They refuse an operation or return the fields to apply, completed with any they derive (an edit's identifier, a create's DR reference)."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -1527,7 +1527,7 @@ application.applicationservice.litmus-advice:
   type: applicationservice
   layer_id: application
   name: Litmus Advice
-  description: "domain/litmus/advice.py: LitmusAdvisor asks, for each typed individual, the kept litmus tests attached to its class or a sibling class (same parent, or both top-level in one concept scheme) in one decision-model call (litmus.decision_model), its passage as the state. Each answer (p_yes of 0.5 or more is a yes) points toward or away from the classes the test is attached to; the class the tests point to most, when it is not the typed class and scores above it, is the suggestion. A failed call leaves that individual without advice and never fails the run."
+  description: 'domain/litmus/advice.py: LitmusAdvisor asks, for each typed individual, the kept litmus tests attached to its class or a sibling class (same parent, or both top-level in one concept scheme) in one decision-model call (litmus.decision_model), its passage as the state. Each answer (p_yes of 0.5 or more is a yes) points toward or away from the classes the test is attached to. Only answers that speak to the individual count toward the suggestion: a test attached both ways ("X rather than Y") counts only for an individual typed into one of its classes (#2033); a test attached one way also counts for a sibling''s individual. Every answer is still shown. The class the counted answers point to most, when it is not the typed class and scores above it, is the suggestion. A failed call leaves that individual without advice and never fails the run.'
   attributes:
     serviceType: asynchronous
   source_reference:

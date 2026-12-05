@@ -126,7 +126,7 @@ class TestConfigurationEndpoint:
     def test_get_configuration_masks_api_keys(self, client, config_store):
         """GET /api/v1/admin/configuration masks API keys."""
         # Ensure config has API keys
-        config_store.update_config({"llm": {"openai_api_key": "sk-1234567890abcdef1234567890"}})
+        config_store.update_config({"llm": {"anthropic_api_key": "sk-1234567890abcdef1234567890"}})
 
         # Get configuration
         response = client.get("/api/v1/admin/configuration")
@@ -134,8 +134,10 @@ class TestConfigurationEndpoint:
 
         # API key should be masked
         llm_section = body["sections"].get("llm", {})
-        assert "openai_api_key" in llm_section, "openai_api_key should be present in llm section"
-        masked = llm_section["openai_api_key"]
+        assert (
+            "anthropic_api_key" in llm_section
+        ), "anthropic_api_key should be present in llm section"
+        masked = llm_section["anthropic_api_key"]
         assert masked.startswith("***"), "API key should be masked with ***"
         assert (
             masked != "sk-1234567890abcdef1234567890"
@@ -464,7 +466,7 @@ class TestConfigurationResetEndpoint:
     def test_reset_configuration_masks_credentials(self, client, config_store):
         """POST /api/v1/admin/configuration/reset masks credential fields."""
         # Set up config with credentials
-        config_store.update_config({"llm": {"openai_api_key": "sk-1234567890abcdef1234567890"}})
+        config_store.update_config({"llm": {"anthropic_api_key": "sk-1234567890abcdef1234567890"}})
 
         # Reset configuration
         response = client.post("/api/v1/admin/configuration/reset")
@@ -472,8 +474,10 @@ class TestConfigurationResetEndpoint:
 
         # Credentials should be masked
         llm_section = body["sections"].get("llm", {})
-        assert "openai_api_key" in llm_section, "openai_api_key should be present in reset response"
-        masked = llm_section["openai_api_key"]
+        assert (
+            "anthropic_api_key" in llm_section
+        ), "anthropic_api_key should be present in reset response"
+        masked = llm_section["anthropic_api_key"]
         assert masked.startswith("***"), "Credential should be masked"
 
     def test_reset_configuration_restores_defaults(self, client, config_store, admin_service):

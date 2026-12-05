@@ -46,6 +46,7 @@ class RecordingRules:
         self.calls.append(("check", operation.seq, dict(fields)))
         if self.refuse:
             raise ValueError(self.refuse)
+        return fields
 
     def prepare(self, proposal, operation, fields, other_edits):
         self.calls.append((proposal.id, operation.seq, dict(fields), dict(other_edits)))

@@ -5,7 +5,7 @@ testing.coverageexclusion.llm-api-live-call-tests:
   type: coverageexclusion
   layer_id: testing
   name: LLM API Live Call Tests
-  description: Tests requiring live LLM API calls to OpenAI/Anthropic are excluded from the CI test suite to avoid costs and flakiness
+  description: Tests requiring live Anthropic API calls are excluded from the CI test suite to avoid costs and flakiness; they replay recorded cassettes instead
   attributes:
     reason: External dependency on paid LLM APIs makes these tests unreliable and costly in CI
     riskAccepted: true

@@ -632,14 +632,9 @@ class TestQualityIndividualExtraction:
         settings = get_settings()
         llm_config = settings.llm
 
-        if (
-            not llm_config.openai_api_key
-            and not llm_config.anthropic_api_key
-            and not llm_config.openrouter_api_key
-        ):
+        if not llm_config.anthropic_api_key:
             pytest.skip(
-                "No LLM provider configured. Set OPENAI_API_KEY, ANTHROPIC_API_KEY, "
-                "or OPENROUTER_API_KEY environment variable."
+                "No Anthropic API key configured. Set llm.anthropic_api_key in config.json."
             )
 
         config_registry, impl_registry = registered_extraction
@@ -648,14 +643,7 @@ class TestQualityIndividualExtraction:
         cassette_dir.mkdir(parents=True, exist_ok=True)
         cassette_path = cassette_dir / f"individual_extraction_{scenario}.json"
 
-        try:
-            real_llm_provider = LLMProviderRouter(
-                openai_api_key=llm_config.openai_api_key,
-                anthropic_api_key=llm_config.anthropic_api_key,
-                openrouter_api_key=llm_config.openrouter_api_key,
-            )
-        except ValueError as e:
-            pytest.skip(f"LLM provider initialization failed: {e}")
+        real_llm_provider = LLMProviderRouter(anthropic_api_key=llm_config.anthropic_api_key)
 
         # Wrap real provider in recording provider to capture LLM interactions
         recording_provider = RecordingLLMProvider(real_llm_provider, cassette_path)

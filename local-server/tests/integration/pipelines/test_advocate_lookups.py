@@ -238,14 +238,10 @@ def chat_model(request):
     path = request.path.parent / "_cassettes" / "advocate_lookup.json"
     if request.config.getoption("--refresh-cassettes"):
         llm = get_settings().llm
-        if not llm.anthropic_api_key and not llm.openrouter_api_key:
-            pytest.skip("Recording needs an Anthropic or OpenRouter API key")
+        if not llm.anthropic_api_key:
+            pytest.skip("Recording needs an Anthropic API key")
         model = RecordingChatModel(
-            LLMProviderRouter(
-                openai_api_key=llm.openai_api_key,
-                anthropic_api_key=llm.anthropic_api_key,
-                openrouter_api_key=llm.openrouter_api_key,
-            ),
+            LLMProviderRouter(anthropic_api_key=llm.anthropic_api_key),
             path,
         )
         yield model

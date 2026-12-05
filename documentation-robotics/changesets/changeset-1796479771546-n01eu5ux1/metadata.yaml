@@ -1,0 +1,26 @@
+id: changeset-1796479771546-n01eu5ux1
+name: anthropic-only-llm-provider
+description: |-
+  Make Anthropic the only LLM provider (#2037), for security: no model aggregators, one data path and one key to protect.
+
+  **In scope:**
+  - Delete `application.applicationcomponent.open-router-llm-provider`, `application.applicationcomponent.open-router-chat-model`, `application.applicationcomponent.open-ai-llm-provider` and `technology.systemsoftware.openai-sdk`.
+  - `application.applicationcomponent.llm-provider-router`, `application.applicationfunction.llm-provider-routing`, `application.applicationinteraction.llm-provider-request`: one provider, Anthropic; a missing or rejected key raises a clear error and never falls back.
+  - `motivation.constraint.external-llm-provider-required` and `security.threat.workspace-data-sent-to-llm-providers`: Anthropic (and optionally Cloudflare Workers AI for Clef) only.
+  - `apm.span.llm-completion-span`, `testing.coverageexclusion.llm-api-live-call-tests`: Anthropic only.
+  - Config: the key lives only in config.json `llm.anthropic_api_key`; no environment fallback.
+  - Every Gemini 3 Flash default moves to Claude Haiku 5.5; the Gemini-only benchmark configuration `extraction-openrouter-default` is deleted.
+
+  **Done when:** no OpenRouter or OpenAI element or relationship is left in the model, and the elements above describe the Anthropic-only code.
+created: 2026-12-05T14:09:31.562Z
+modified: 2026-12-05T14:54:51.095Z
+status: committed
+baseSnapshot: v2:sha256:e2dcde3f0d8e92e50d004f61fd89ad5dd2a40f13c25a9d73d84cfdd5f108f3ca
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 0
+  modifications: 7
+  deletions: 23
+lastSequence: 29

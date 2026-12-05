@@ -87,13 +87,10 @@ class LLMRequestRefusedError(LLMProviderError):
     pass
 
 
-# What every call that needs a model says when no provider key is configured
+# What every call that needs a model says when no Anthropic key is configured
 LLM_NOT_CONFIGURED_MESSAGE = (
-    "No LLM provider key is configured, so features that call a model are disabled."
-    " Add a key in Settings, or set llm.openai_api_key, llm.anthropic_api_key or"
-    " llm.openrouter_api_key in config.json (or the OPENAI_API_KEY, ANTHROPIC_API_KEY or"
-    " OPENROUTER_API_KEY"
-    " environment variable) and restart."
+    "No Anthropic API key is configured, so features that call a model are disabled."
+    " Add the key in Settings, or set llm.anthropic_api_key in config.json, and restart."
 )
 
 

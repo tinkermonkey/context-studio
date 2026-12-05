@@ -510,7 +510,7 @@ class TestAdminServiceHealthMonitoring:
         assert health.status == SystemHealthStatus.DEGRADED
         assert health.llm_providers_available == []
         assert any(
-            "No LLM provider key is configured" in issue and "Settings" in issue
+            "No Anthropic API key is configured" in issue and "Settings" in issue
             for issue in health.issues
         )
 
@@ -533,7 +533,7 @@ class TestAdminServiceConfigurationReset:
             llm={
                 "provider": "openai",
                 "model": "gpt-4",
-                "openai_api_key": "sk-secret-key",
+                "anthropic_api_key": "sk-secret-key",
                 "temperature": 0.7,
             },
             nlp={},
@@ -558,7 +558,7 @@ class TestAdminServiceConfigurationReset:
             logging={},
             llm={
                 "provider": "openai",
-                "openai_api_key": "sk-secret-key",
+                "api_token": "sk-secret-key",
                 "anthropic_api_key": "sk-ant-secret",
             },
             nlp={},
@@ -571,7 +571,7 @@ class TestAdminServiceConfigurationReset:
         reset_config = service.reset_configuration()
 
         # Credentials for sections in defaults are preserved
-        assert reset_config.llm["openai_api_key"] == "sk-secret-key"
+        assert reset_config.llm["api_token"] == "sk-secret-key"
         assert reset_config.llm["anthropic_api_key"] == "sk-ant-secret"
 
     def test_reset_configuration_uses_credential_field_names_constant(self):
@@ -587,7 +587,7 @@ class TestAdminServiceConfigurationReset:
             llm={
                 "provider": "openai",  # Non-credential field
                 "model": "gpt-4",  # Non-credential field
-                "openai_api_key": "sk-secret",  # Credential field
+                "api_token": "sk-secret",  # Credential field
                 "anthropic_api_key": "sk-ant",  # Credential field
             },
             nlp={},
@@ -607,7 +607,7 @@ class TestAdminServiceConfigurationReset:
         assert "host" not in reset_config.database
 
         # Verify credential fields (in CREDENTIAL_FIELD_NAMES) are preserved
-        assert reset_config.llm["openai_api_key"] == "sk-secret"
+        assert reset_config.llm["api_token"] == "sk-secret"
         assert reset_config.llm["anthropic_api_key"] == "sk-ant"
 
     def test_reset_configuration_delegatesto_config_store(self):
@@ -629,7 +629,7 @@ class TestAdminServiceConfigurationReset:
             logging={},
             llm={
                 "provider": "openai",
-                "openai_api_key": "sk-secret",
+                "anthropic_api_key": "sk-secret",
             },
             nlp={},
             embedding={},
@@ -642,7 +642,7 @@ class TestAdminServiceConfigurationReset:
         loaded = service.get_configuration()
 
         assert "provider" not in loaded.llm
-        assert loaded.llm["openai_api_key"] == "sk-secret"
+        assert loaded.llm["anthropic_api_key"] == "sk-secret"
 
     def test_reset_configuration_preserves_nested_credentials(self):
         """Reset configuration preserves nested credentials using recursive logic."""
@@ -659,7 +659,7 @@ class TestAdminServiceConfigurationReset:
             logging={},
             llm={
                 "provider": "custom",
-                "openai_api_key": "sk-nested-secret",
+                "anthropic_api_key": "sk-nested-secret",
             },
             nlp={},
             embedding={},
@@ -695,7 +695,7 @@ class TestAdminServiceConfigurationReset:
         )  # Nested credential preserved
 
         # Verify non-nested credentials in other sections are also preserved
-        assert result.llm["openai_api_key"] == "sk-nested-secret"
+        assert result.llm["anthropic_api_key"] == "sk-nested-secret"
 
 
 class TestAdminServiceConfigurationManagement:

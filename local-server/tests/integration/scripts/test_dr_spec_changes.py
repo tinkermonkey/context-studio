@@ -508,7 +508,12 @@ def test_a_create_naming_a_class_the_proposal_created_resolves_its_ref(parts):
 
 
 def _unreferenced_create_and_another(repo, proposals):
-    """A type created on DR spec classes without a DR reference (seq 1), and one with (seq 2)."""
+    """
+    A type created on DR spec classes without a DR reference (seq 1), and one
+    with (seq 2). Applying now gives seq 1 the reference its triple names
+    (#2029), so its reference is taken off afterwards: a type applied before
+    that fix, which the export still meets.
+    """
     nameless = create_new(repo)
     nameless.fields["external_references"] = []
     named = create_new(repo)
@@ -523,6 +528,10 @@ def _unreferenced_create_and_another(repo, proposals):
     assert all(o.status is OperationStatus.APPLIED for o in proposal.operations), [
         o.reason for o in proposal.operations
     ]
+    created = repo.get_property_definition(proposal.operations[0].result_entity_id)
+    assert [r.identifier for r in created.external_references] == [NEW]
+    created.external_references = []
+    repo.save_property_definition(created)
     return proposal
 
 
