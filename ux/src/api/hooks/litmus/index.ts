@@ -1,5 +1,6 @@
 import { useMutation, useQueries, useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/api/config";
+import { loadedData, uniqueIds } from "@/api/hooks/ontology/idChunks";
 import { litmusService, type LitmusTestSummary } from "@/api/services/litmus";
 
 /** A litmus test and the entity (of those asked about) it sits on. */
@@ -35,6 +36,17 @@ export function useLitmusTests(entityIds: Array<string | null | undefined>) {
       });
       return { data, isError: false };
     },
+  });
+}
+
+/** The litmus tests with these ids (those litmus operations name), as they load. */
+export function useLitmusTestsByIds(ids: Array<string | null | undefined>) {
+  return useQueries({
+    queries: uniqueIds(ids).map((id) => ({
+      queryKey: QUERY_KEYS.litmusTest(id),
+      queryFn: () => litmusService.getTest(id),
+    })),
+    combine: loadedData,
   });
 }
 

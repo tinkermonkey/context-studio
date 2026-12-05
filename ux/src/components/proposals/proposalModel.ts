@@ -268,8 +268,10 @@ export function proposalRefs(proposal: ChangeProposal): RefMap {
   const refs: RefMap = new Map();
   for (const op of proposal.operations) {
     if (op.op !== "create" || !op.ref) continue;
+    // A litmus test reads by its question.
+    const question = op.kind === "litmus_test" ? text(op.fields?.question) : undefined;
     refs.set(`$${op.ref}`, {
-      title: text(op.fields?.title) ?? text(op.fields?.identifier) ?? `$${op.ref}`,
+      title: text(op.fields?.title) ?? question ?? text(op.fields?.identifier) ?? `$${op.ref}`,
       resultId: op.status === "applied" ? (op.result_entity_id ?? undefined) : undefined,
     });
   }
@@ -473,6 +475,42 @@ export interface NamedEntityIds {
   relationships: string[];
   /** Predicates an update names only by id, and the replacement a predicate delete names. */
   predicates: string[];
+  /** Litmus tests a litmus operation names by id: read by their question. */
+  litmusTests: string[];
+}
+
+/**
+ * What a litmus operation names by id: its test (a test's own target when its
+ * base lacks the question), and the entity an attachment sits on, by its kind.
+ */
+function litmusEntityIds(
+  operation: ProposedOperation,
+  values: Record<string, unknown>,
+  refs: RefMap | undefined,
+  ids: NamedEntityIds,
+): void {
+  const add = (list: string[], value: unknown) => {
+    const given = text(value);
+    const id = given && resolveRef(given, refs);
+    if (id && !id.startsWith("$")) list.push(id);
+  };
+  if (operation.kind === "litmus_test") {
+    if (operation.op !== "create" && !text(operation.base?.question)) {
+      add(ids.litmusTests, operation.target_id);
+    }
+    return;
+  }
+  if (operation.kind !== "litmus_attachment" && operation.kind !== "litmus_example") return;
+  add(ids.litmusTests, values.test_id);
+  if (operation.kind !== "litmus_attachment") return;
+  const byKind: Record<string, string[]> = {
+    class: ids.classes,
+    predicate: ids.predicates,
+    individual: ids.individuals,
+    relationship: ids.relationships,
+  };
+  const list = byKind[text(values.entity_kind) ?? ""];
+  if (list) add(list, values.entity_id);
 }
 
 /**
@@ -495,6 +533,7 @@ export function namedEntityIds(
     schemes: [],
     relationships: [],
     predicates: [],
+    litmusTests: [],
   };
   for (const operation of operations) {
     // A delete's base is the whole entity, name included: only a target whose
@@ -516,6 +555,7 @@ export function namedEntityIds(
       ids.predicates.push(replacement);
     }
     const values = { ...operation.base, ...operation.fields };
+    litmusEntityIds(operation, values, refsOf(operation), ids);
     // The scheme a class belongs to, and a taxonomy an entity names.
     const scheme = text(values.concept_scheme_id);
     const schemeId = scheme && resolveRef(scheme, refsOf(operation));

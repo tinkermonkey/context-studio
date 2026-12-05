@@ -6,6 +6,7 @@ import { usePropertiesByIds } from "@/api/hooks/ontology/useProperties";
 import { useRelationshipsByIds } from "@/api/hooks/ontology/useRelationships";
 import { useSchemesByIds } from "@/api/hooks/ontology/useSchemes";
 import { useTaxonomiesByIds } from "@/api/hooks/ontology/useTaxonomies";
+import { useLitmusTestsByIds } from "@/api/hooks/litmus";
 import type { ProposedOperation } from "@/api/services/proposals";
 import type { components } from "@/api/types";
 import {
@@ -45,7 +46,7 @@ export interface OperationContext {
   relationship: (id: string | null | undefined) => Relationship | undefined;
   /**
    * A title for an id the operation names: a "$ref" create's, or a class's,
-   * individual's or taxonomy's once loaded; undefined when unknown.
+   * individual's or taxonomy's once loaded (a litmus test's question); undefined when unknown.
    */
   nameOf: (id: string | null | undefined, operation: ProposedOperation) => string | undefined;
   /** A property definition's predicate (else identifier), once loaded. */
@@ -97,6 +98,7 @@ export function useOperationContext(
   const taxonomies = useTaxonomiesByIds(named.taxonomies);
   const { data: catalogPredicates } = usePredicatesByIds(named.predicates);
   const schemes = useSchemesByIds(named.schemes);
+  const litmusTests = useLitmusTestsByIds(named.litmusTests);
   const { data: predicates } = usePropertiesByIds([
     ...named.properties,
     ...relationships.map((r) => r.property_definition_id),
@@ -124,6 +126,8 @@ export function useOperationContext(
       // Relationship types and attributes a mapping rule names.
       ...(predicates?.items ?? []).map((p) => [p.id, p.title || p.identifier] as const),
       ...attributes.map((a) => [a.id, a.title || a.identifier] as const),
+      // Litmus tests read by their question.
+      ...litmusTests.map((t) => [t.id, t.question] as const),
     ]);
     const unknownLabel = (operation: ProposedOperation) => {
       if (!operation.target_id || propertiesFailed) return "?";
@@ -175,5 +179,6 @@ export function useOperationContext(
     schemes,
     predicates,
     catalogPredicates,
+    litmusTests,
   ]);
 }

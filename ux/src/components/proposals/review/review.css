@@ -1104,6 +1104,15 @@
     color: rgb(var(--canvas-fg-1));
   }
 
+  /* A litmus example's expected answer in THE CHANGE (#2009). */
+  .review-litmus-change__answer[data-answer="yes"] {
+    color: rgb(var(--status-ok-fg));
+  }
+
+  .review-litmus-change__answer[data-answer="no"] {
+    color: rgb(var(--status-error-fg));
+  }
+
   /* The litmus tests' class among the better-class suggestions. */
   .review-suggestion__litmus {
     font-family: var(--font-mono);
