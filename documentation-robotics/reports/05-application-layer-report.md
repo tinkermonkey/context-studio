@@ -1431,7 +1431,7 @@ Turns a DR reflection plan into one change proposal on the dr_spec taxonomy.
 
 **Type**: `applicationcomponent`
 
-ProposalApplyRules for the DR spec's relationship types.
+ProposalApplyRules for the DR spec's relationship types: refuses edits and unedited creates or updates whose triple, classes, predicate or cardinality the DR spec can't hold, and completes them with what the triple implies (identifier, DR external reference). A create between DR spec classes that gives no DR reference gets the one its triple names (#2029).
 
 #### Attributes
 
@@ -5542,7 +5542,7 @@ Hexagonal port: semantic vector search over existing graph individuals.
 
 **Type**: `applicationservice`
 
-domain/litmus/advice.py: LitmusAdvisor asks, for each typed individual, the kept litmus tests attached to its class or a sibling class (same parent, or both top-level in one concept scheme) in one decision-model call (litmus.decision_model), its passage as the state. Each answer (p_yes of 0.5 or more is a yes) points toward or away from the classes the test is attached to; the class the tests point to most, when it is not the typed class and scores above it, is the suggestion. A failed call leaves that individual without advice and never fails the run.
+domain/litmus/advice.py: LitmusAdvisor asks, for each typed individual, the kept litmus tests attached to its class or a sibling class (same parent, or both top-level in one concept scheme) in one decision-model call (litmus.decision_model), its passage as the state. Each answer (p_yes of 0.5 or more is a yes) points toward or away from the classes the test is attached to. Only answers that speak to the individual count toward the suggestion: a test attached both ways ("X rather than Y") counts only for an individual typed into one of its classes (#2033); a test attached one way also counts for a sibling's individual. Every answer is still shown. The class the counted answers point to most, when it is not the typed class and scores above it, is the suggestion. A failed call leaves that individual without advice and never fails the run.
 
 #### Attributes
 
@@ -6129,7 +6129,7 @@ Resolves a requested pipeline (type, implementation, configuration) to what runs
 
 **Type**: `applicationservice`
 
-Hexagonal port: rules some property definitions or predicates are under (e.g. the DR spec's relationship types and predicates), checked when a proposal applies.
+Hexagonal port: rules some property definitions or predicates are under (e.g. the DR spec's relationship types and predicates), checked when a proposal applies. They refuse an operation or return the fields to apply, completed with any they derive (an edit's identifier, a create's DR reference).
 
 #### Attributes
 
@@ -6784,4 +6784,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-05T10:45:06.075Z | Model Version: 0.1.0
+Generated: 2026-12-05T13:24:56.806Z | Model Version: 0.1.0

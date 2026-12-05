@@ -784,7 +784,7 @@ application.applicationcomponent.dr-relationship-rules:
   type: applicationcomponent
   layer_id: application
   name: DR Relationship Rules
-  description: ProposalApplyRules for the DR spec's relationship types.
+  description: "ProposalApplyRules for the DR spec's relationship types: refuses edits and unedited creates or updates whose triple, classes, predicate or cardinality the DR spec can't hold, and completes them with what the triple implies (identifier, DR external reference). A create between DR spec classes that gives no DR reference gets the one its triple names (#2029)."
   attributes:
     type: internal
   source_reference:

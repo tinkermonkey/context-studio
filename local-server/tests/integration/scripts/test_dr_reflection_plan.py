@@ -32,6 +32,7 @@ from sqlalchemy.orm import sessionmaker
 
 from adapters.events.in_process import InProcessEventPublisher
 from adapters.interchange.dr_predicates import DrPredicateRules
+from adapters.interchange.dr_spec_changes import spec_changes_for
 from adapters.interchange.dr_reflection_plan import (
     PlanError,
     decisions_for,
@@ -864,6 +865,83 @@ def test_an_unedited_update_whose_triple_disagrees_with_its_dr_id_fails(parts):
     assert result.reason == (
         f"refused: its predicate, domain and range don't match its DR relationship id {DELIVERS}"
     )
+
+
+def dr_spec_create(repo, proposals, domain_class_id, predicate, range_class_id):
+    """A property create on dr_spec, as the app or MCP proposes one: no DR reference."""
+    taxonomy = repo.get_by_identifier(DR_TAXONOMY_IDENTIFIER)
+    draft = OperationDraft(
+        seq=1,
+        op="create",
+        kind="property",
+        fields={
+            "identifier": f"new_{predicate}",
+            "title": f"new {predicate}",
+            "canonical_predicate": predicate,
+            "domain_class_id": domain_class_id,
+            "range_class_id": range_class_id,
+            "min_per_source": 0,
+        },
+    )
+    proposal = proposals.propose(taxonomy.id, "A new type", [draft], ProposalSource.USER)
+    return proposals.apply(proposal.id, [proposal.operations[0].id])
+
+
+def test_a_create_on_dr_spec_classes_gets_the_dr_reference_its_triple_names(parts):
+    # #2029: an applied create gave no DR reference, so DR's spec export skipped
+    # it and the mapping exchange couldn't find the type by its DR id.
+    _, repo, proposals = parts
+    new_id = "api.tag.governs.api.ratelimit"
+
+    applied = dr_spec_create(
+        repo,
+        proposals,
+        class_by_dr_id(repo, "api.tag").id,
+        "governs",
+        class_by_dr_id(repo, "api.ratelimit").id,
+    )
+
+    op = applied.operations[0]
+    assert op.status is OperationStatus.APPLIED, op.reason
+    made = repo.get_property_definition(op.result_entity_id)
+    assert dr_relationship_id(made.external_references) == new_id
+    assert made.identifier == "new_governs"
+    changes = spec_changes_for(applied, repo)
+    assert changes["skipped"] == []
+    assert [c["relationship_id"] for c in changes["changes"]] == [new_id]
+
+
+def test_a_create_with_one_end_outside_the_dr_spec_is_refused(parts):
+    ontology, repo, proposals = parts
+    house = ontology.create_taxonomy(title="House", identifier="house")
+    room = ontology.create_class(ontology.create_scheme(house.id, "Rooms").id, "Room")
+
+    applied = dr_spec_create(
+        repo, proposals, class_by_dr_id(repo, "api.tag").id, "governs", room.id
+    )
+
+    op = applied.operations[0]
+    assert op.status is OperationStatus.FAILED
+    assert op.reason == (
+        f"refused: it creates a relationship type on the DR spec, but its range_class_id "
+        f"'{room.id}' is not an imported DR spec class"
+    )
+
+
+def test_a_create_of_a_triple_that_exists_is_refused(parts):
+    _, repo, proposals = parts
+
+    applied = dr_spec_create(
+        repo,
+        proposals,
+        class_by_dr_id(repo, "api.operation").id,
+        "delivers",
+        class_by_dr_id(repo, "api.response").id,
+    )
+
+    op = applied.operations[0]
+    assert op.status is OperationStatus.FAILED
+    assert op.reason == f"refused: {DELIVERS} already exists"
 
 
 def test_an_edit_onto_a_class_outside_the_dr_spec_fails(parts):

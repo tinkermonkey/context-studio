@@ -378,7 +378,24 @@ async def extract_document(
 ) -> tuple[list[Predicted], list[PredictedRelationship]]:
     """
     Extract one benchmark document as a source and return what a proposal
-    would hold: the planned individual and relationship creates.
+    would hold: the planned individual and relationship creates, as predictions.
+    """
+    operations = await plan_document(ontology, provider, document_id, target, service_class)
+    return predictions_from_plan(operations, ontology)
+
+
+async def plan_document(
+    ontology: BenchmarkOntology,
+    provider: LLMProvider,
+    document_id: str,
+    target: BenchmarkTarget | None = None,
+    service_class: Callable[..., ExtractionService] = ExtractionService,
+    orchestrator_services: Mapping[str, Any] | None = None,
+) -> list[Any]:
+    """
+    Extract one benchmark document as a source and plan its triples as a
+    proposal would: the planned operations (extract_document's predictions
+    are read from them).
 
     The run is the target's: its implementation's orchestrator, given its
     configuration (so the configuration's stage prompts are the ones sent), and
@@ -387,6 +404,8 @@ async def extract_document(
     configuration, so another target with recordings of its own.
     `service_class` makes the extraction service; an experiment may give one
     that answers some stages itself (scripts/benchmark_relationships.py).
+    `orchestrator_services` are passed to the orchestrator as the app's
+    factory passes them (single_call's litmus_advisor: scripts/benchmark_litmus.py).
     """
     target = target or resolve_target()
     data = (BENCHMARK_DIR / document_id / "source.md").read_bytes()
@@ -403,7 +422,10 @@ async def extract_document(
         schema_index=ontology.schema_index,
     )
     orchestrator = target.orchestrator(
-        llm_provider=provider, extraction_service=service, config=dict(target.config)
+        llm_provider=provider,
+        extraction_service=service,
+        config=dict(target.config),
+        **(orchestrator_services or {}),
     )
     state = IndividualExtractionState(
         run_id=str(uuid4()),
@@ -434,7 +456,7 @@ async def extract_document(
         source_id=SOURCE_ID,
         page_starts=[],
     )
-    return predictions_from_plan(plan.operations, ontology)
+    return list(plan.operations)
 
 
 def predictions_from_plan(
