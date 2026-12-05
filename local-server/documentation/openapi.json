@@ -19280,6 +19280,113 @@
         ],
         "title": "ListResponse[VersioningChangeEventResponse]"
       },
+      "LitmusAdviceResponse": {
+        "properties": {
+          "decision_model": {
+            "type": "string",
+            "title": "Decision Model",
+            "description": "The decision-model instance that answered"
+          },
+          "typed_class_id": {
+            "type": "string",
+            "title": "Typed Class Id",
+            "description": "The class the extraction typed it with"
+          },
+          "suggested_class_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggested Class Id",
+            "description": "Another class the answers point to, clearly ahead of the typed one; null when they point to none"
+          },
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/LitmusAnswerResponse"
+            },
+            "type": "array",
+            "title": "Answers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "decision_model",
+          "typed_class_id",
+          "answers"
+        ],
+        "title": "LitmusAdviceResponse",
+        "description": "What the kept litmus tests said about an extracted individual (#1997):\nadvice for the reviewer; it never changed the individual's class."
+      },
+      "LitmusAnswerResponse": {
+        "properties": {
+          "test_id": {
+            "type": "string",
+            "title": "Test Id"
+          },
+          "identifier": {
+            "type": "string",
+            "title": "Identifier",
+            "description": "The test's identifier in its taxonomy"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question",
+            "description": "The test's yes/no question"
+          },
+          "p_yes": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P Yes",
+            "description": "The probability of yes; null when the model gave none"
+          },
+          "answer": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer",
+            "description": "Yes when p_yes is 0.5 or more; null without p_yes"
+          },
+          "toward": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Toward",
+            "description": "Classes the answer points toward (its polarity applied: a no points the other way)"
+          },
+          "away": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Away",
+            "description": "Classes it points away from"
+          }
+        },
+        "type": "object",
+        "required": [
+          "test_id",
+          "identifier",
+          "question"
+        ],
+        "title": "LitmusAnswerResponse",
+        "description": "One litmus test's answer about an extracted individual."
+      },
       "LitmusAttachmentResponse": {
         "properties": {
           "id": {
@@ -23365,6 +23472,17 @@
               }
             ],
             "description": "A schema relationship reflection operation's plan row: kind, p, the ranked answers to its sorting questions and the evidence pack. Null otherwise"
+          },
+          "litmus": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LitmusAdviceResponse"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "An extracted individual's litmus advice (#1997): each kept test's answer and the class they point to, read from its evidence. Null otherwise"
           }
         },
         "type": "object",

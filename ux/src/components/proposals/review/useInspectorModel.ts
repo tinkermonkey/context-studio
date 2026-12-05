@@ -22,6 +22,7 @@ import type { ReviewInspectorProps, ReviewNames } from "./ReviewInspector";
 import type { OperationLink, ReviewPillsValue } from "./ReviewPills";
 import type { EndCandidate, EndInfo } from "./ReviewRelationship";
 import { useReviewSchema } from "./useReviewSchema";
+import { litmusSuggestion } from "./LitmusAdvice";
 import { additionsBlocked, splitErrorMessage } from "./addFromText";
 import type { useReviewClock } from "./useReviewClock";
 import {
@@ -226,7 +227,9 @@ export function useInspectorModel(
   };
 
   // Classes picked earlier in this review, most recent first; in gold mode the
-  // element's acceptable classes come first.
+  // element's acceptable classes come first. The class the element's litmus tests
+  // suggest (#1997) leads, so the advice is one key away; picking it is the
+  // reviewer's call.
   const [recentClasses, setRecentClasses] = useState<string[]>([]);
   const rememberClass = (classId: string) =>
     setRecentClasses((recent) => rememberPick(recent, classId));
@@ -240,10 +243,13 @@ export function useInspectorModel(
     const recent = suggestedClasses(recentClasses, current).flatMap(
       (classId) => classById.get(classId) ?? [],
     );
-    const all = [...acceptable, ...recent].filter(
+    const litmusId = litmusSuggestion(selected.litmus, current);
+    const litmusClass = litmusId ? classById.get(litmusId) : undefined;
+    const litmus = litmusClass ? [litmusClass] : [];
+    const all = [...litmus, ...acceptable, ...recent].filter(
       (c, i, list) => list.findIndex((x) => x.id === c.id) === i,
     );
-    return all.slice(0, Math.max(3, acceptable.length));
+    return all.slice(0, Math.max(3, acceptable.length + litmus.length));
   }, [recentClasses, selected, classById, classes, gold]);
 
   // The individuals a relationship's ends can be changed to: this proposal's elements

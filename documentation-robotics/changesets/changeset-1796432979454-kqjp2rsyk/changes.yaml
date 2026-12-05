@@ -1,0 +1,172 @@
+- type: add
+  elementId: ux.subview.litmus-advice
+  layerName: ux
+  after:
+    id: 5f8d1dee-c1d3-4518-aaac-e9f942c25bb8
+    path: ux.subview.litmus-advice
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Litmus Advice
+    description: "In the review inspector of an extracted individual: each litmus test asked, its answer and probability, and which classes it points toward or away from; when the tests point to another class, that class is offered first under Or a better class, marked as the tests' suggestion."
+    metadata:
+      created_at: 2026-12-05T01:09:49.434Z
+      updated_at: 2026-12-05T01:09:49.434Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/review/LitmusAdvice.tsx
+          symbol: LitmusAdvice
+  timestamp: 2026-12-05T01:09:49.446Z
+  sequenceNumber: 1
+- type: add
+  elementId: motivation.requirement.litmus-tests-advise-extraction-and-never-retype
+  layerName: motivation
+  after:
+    id: b7b775c6-5237-4441-9372-90b40c34f4ea
+    path: motivation.requirement.litmus-tests-advise-extraction-and-never-retype
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Litmus tests advise extraction and never retype
+    description: "When extraction types an individual, the kept litmus tests on its class and that class's siblings are asked against its passage, and their answers are shown to the reviewer with any class they point to. The answers never change the class the extraction proposed: the reviewer (or an advocate) decides."
+    attributes:
+      requirementType: functional
+      priority: high
+    metadata:
+      created_at: 2026-12-05T01:10:03.354Z
+      updated_at: 2026-12-05T01:10:03.354Z
+      version: 1
+  timestamp: 2026-12-05T01:10:03.372Z
+  sequenceNumber: 5
+- type: add
+  elementId: data-model.objectschema.litmus-advice
+  layerName: data-model
+  after:
+    id: 93815358-8dba-4d6c-8134-86afeace7e90
+    path: data-model.objectschema.litmus-advice
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: Litmus Advice
+    description: 'The litmus advice on an extracted individual''s create operation (#1997): one evidence item {"label": "Litmus tests", "litmus": "<JSON text>"} (evidence values are text, and it carries no quote, so it is never read as a passage or a snippet). The JSON holds the decision model, the typed class, each kept test''s answer (test id, identifier, question, p_yes, yes/no/none, the classes it points toward and away from) and the suggested class, if any. The proposal API parses it into the operation''s litmus field.'
+    attributes:
+      type: object
+    metadata:
+      created_at: 2026-12-05T01:10:03.355Z
+      updated_at: 2026-12-05T01:10:03.355Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/litmus/advice.py
+          symbol: LitmusAdvice
+  timestamp: 2026-12-05T01:23:19.731Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: ux.view.proposal-detail-view::composes::ux.subview.litmus-advice
+  layerName: ux
+  after:
+    source: ux.view.proposal-detail-view
+    target: ux.subview.litmus-advice
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-05T01:10:03.372Z
+  sequenceNumber: 7
+- type: add
+  elementId: application.applicationservice.litmus-advice
+  layerName: application
+  after:
+    id: 75413948-86f5-4a23-817f-1d7652575812
+    path: application.applicationservice.litmus-advice
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Litmus Advice
+    description: "domain/litmus/advice.py: LitmusAdvisor asks, for each typed individual, the kept litmus tests attached to its class or a sibling class (same parent, or both top-level in one concept scheme) in one decision-model call (litmus.decision_model), its passage as the state. Each answer (p_yes of 0.5 or more is a yes) points toward or away from the classes the test is attached to; the class the tests point to most, when it is not the typed class and scores above it, is the suggestion. A failed call leaves that individual without advice and never fails the run."
+    attributes:
+      serviceType: asynchronous
+    metadata:
+      created_at: 2026-12-05T01:10:08.876Z
+      updated_at: 2026-12-05T01:10:08.876Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/litmus/advice.py
+          symbol: LitmusAdvisor
+        - file: local-server/domain/pipelines/individual_extraction/single_call.py
+          symbol: SingleCallOrchestrator._ask_litmus
+  timestamp: 2026-12-05T01:10:08.888Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: application.applicationservice.litmus-advice::realizes::product.feature.litmus-test-library
+  layerName: application
+  after:
+    source: application.applicationservice.litmus-advice
+    target: product.feature.litmus-test-library
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T01:10:08.888Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: application.applicationservice.litmus-advice::satisfies::motivation.requirement.litmus-tests-advise-extraction-and-never-retype
+  layerName: application
+  after:
+    source: application.applicationservice.litmus-advice
+    target: motivation.requirement.litmus-tests-advise-extraction-and-never-retype
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T01:10:08.888Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: application.applicationservice.litmus-advice::depends-on::application.applicationservice.decision-model
+  layerName: application
+  after:
+    source: application.applicationservice.litmus-advice
+    target: application.applicationservice.decision-model
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-05T01:10:08.888Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: application.applicationservice.litmus-advice::depends-on::application.applicationservice.litmus-service
+  layerName: application
+  after:
+    source: application.applicationservice.litmus-advice
+    target: application.applicationservice.litmus-service
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-05T01:10:08.888Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: application.applicationservice.litmus-advice::accesses::data-model.objectschema.litmus-advice
+  layerName: application
+  after:
+    source: application.applicationservice.litmus-advice
+    target: data-model.objectschema.litmus-advice
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-05T01:10:08.888Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: application.applicationservice.litmus-advice::serves::application.applicationprocess.single-call-individual-extraction
+  layerName: application
+  after:
+    source: application.applicationservice.litmus-advice
+    target: application.applicationprocess.single-call-individual-extraction
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-05T01:10:11.412Z
+  sequenceNumber: 14

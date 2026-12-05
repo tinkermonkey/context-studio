@@ -62,6 +62,7 @@ import {
   type EndCandidate,
   type EndInfo,
 } from "./ReviewRelationship";
+import { LitmusAdvice, litmusSuggestion } from "./LitmusAdvice";
 import type { ReviewSchema } from "./reviewSchema";
 import type { GoldDraft, Tier } from "./goldModel";
 import {
@@ -844,6 +845,7 @@ export function ReviewInspector({
             const acceptable = !!gold?.acceptableIds.includes(suggestion.id);
             const defensible = acceptable || !!draft?.alsoDefensible.includes(suggestion.id);
             const recent = recentIds.includes(suggestion.id) && !acceptable;
+            const litmus = suggestion.id === litmusSuggestion(operation.litmus, classId);
             return (
               <span key={suggestion.id} className="review-suggestion">
                 <button
@@ -858,6 +860,16 @@ export function ReviewInspector({
                 >
                   {numbered && <span className="review-suggestion__key">{i + 1} </span>}
                   {names.classLabel(suggestion.id)}
+                  {litmus && (
+                    <span
+                      className="review-suggestion__litmus"
+                      title="The litmus tests point to this class"
+                      data-testid={`review-suggestion-${i + 1}-litmus`}
+                    >
+                      {" "}
+                      litmus
+                    </span>
+                  )}
                 </button>
                 {gold && draft && (
                   <button
@@ -1207,6 +1219,14 @@ export function ReviewInspector({
         )}
 
         {evidence}
+
+        {element && operation.litmus && (
+          <LitmusAdvice
+            advice={operation.litmus}
+            shownClassId={classId}
+            classLabel={names.classLabel}
+          />
+        )}
 
         {lacksPassage(operation) && (
           <Block label="No passage">

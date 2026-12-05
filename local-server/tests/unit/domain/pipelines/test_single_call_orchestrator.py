@@ -25,6 +25,7 @@ import pytest
 from domain.extraction.chunking import Chunk, chunk_text
 from domain.extraction.entities import FoundIndividual, Mention
 from domain.extraction.prompts import SINGLE_CALL_STAGES
+from domain.litmus.advice import AdviceRun, LitmusAdvice
 from domain.pipelines.entities import PipelineType
 from domain.pipelines.exceptions import ExtractionFailedError, PipelineExecutionError
 from domain.pipelines.individual_extraction.find_then_type import FindThenTypeOrchestrator
@@ -33,6 +34,7 @@ from domain.pipelines.individual_extraction.single_call import (
     RELATE_MAX_TOKENS,
     SECTION_CHARS,
     SingleCallOrchestrator,
+    _passage,
     _placements,
     sections,
 )
@@ -559,3 +561,138 @@ class TestPreReview:
         assert _typed(state)["Part001"]["object"]["label"] == "app.component"
         assert state.result["metadata"]["pre_review"]["not_reviewed"] == 301
         assert "Pre-review failed: x" in state.result["warnings"]
+
+
+class _Advisor:
+    """A litmus advisor that advises on the first two individuals: a suggestion, then none."""
+
+    def __init__(self, fail=False, warning=None):
+        self.fail = fail
+        self.warning = warning
+        self.asked: list = []
+
+    async def advise(self, taxonomy_id, targets):
+        self.asked.append((taxonomy_id, list(targets)))
+        if self.fail:
+            raise RuntimeError("database is locked")
+        run = AdviceRun(decision_model="clef", asked=len(targets), cost_usd=0.01, seconds=0.5)
+        run.warning = self.warning
+        for n, target in enumerate(targets[:2]):
+            run.advice[target.key] = LitmusAdvice(
+                decision_model="clef",
+                typed_class_id="c-component",
+                answers=(),
+                suggested_class_id="c-service" if n == 0 else None,
+            )
+        run.suggested = 1
+        return run
+
+
+async def _run_advised(advisor, text=SOURCE, **input_data):
+    input_data = input_data or {"source_id": "src-1"}
+    orchestrator = SingleCallOrchestrator(
+        llm_provider=None,
+        extraction_service=_FakeExtraction(),
+        run_id="run-1",
+        litmus_advisor=advisor,
+    )
+    return await orchestrator.execute(_state(text=text, **input_data))
+
+
+def _advised(state):
+    return [t for t in state.result["triples"] if "litmus" in t]
+
+
+class TestLitmusAdvice:
+    async def test_each_typed_individual_is_asked_about_once(self):
+        advisor = _Advisor()
+
+        await _run_advised(advisor)
+
+        [(taxonomy_id, targets)] = advisor.asked
+        assert taxonomy_id == "onto-1"
+        # One target per typed individual, never a relationship
+        assert len(targets) == 301
+        assert {t.class_ref for t in targets} == {"app.component"}
+        assert all(t.passage for t in targets)
+
+    async def test_the_advice_goes_on_the_typing_triple_and_the_cost_on_the_run(self):
+        state = await _run_advised(_Advisor())
+
+        first, second = _advised(state)
+        assert first["predicate"]["label"] == second["predicate"]["label"] == "is_a"
+        assert first["litmus"]["suggested_class_id"] == "c-service"
+        assert second["litmus"]["suggested_class_id"] is None
+        # Advice never retypes
+        assert first["object"]["label"] == "app.component"
+        assert state.result["metadata"]["litmus"] == {
+            "decision_model": "clef",
+            "asked": 301,
+            "failed": 0,
+            "suggested": 1,
+            "cost_usd": 0.01,
+            "seconds": 0.5,
+        }
+
+    async def test_pasted_text_is_advised_too(self):
+        state = await _run_advised(_Advisor(), text="Part001 is the gateway. Part002 is next.")
+
+        assert _advised(state)[0]["litmus"]["suggested_class_id"] == "c-service"
+
+    async def test_a_failed_advisor_leaves_the_run_and_says_so(self):
+        state = await _run_advised(_Advisor(fail=True))
+
+        assert _advised(state) == []
+        assert "litmus" not in state.result["metadata"]
+        assert (
+            "Litmus tests could not be asked; the individuals carry no advice."
+            in state.result["warnings"]
+        )
+
+    async def test_the_advisor_s_warning_is_the_run_s(self):
+        state = await _run_advised(_Advisor(warning="Litmus tests were not asked: no jev"))
+
+        assert "Litmus tests were not asked: no jev" in state.result["warnings"]
+
+    async def test_without_an_advisor_nothing_is_asked(self):
+        state = await _run(_FakeExtraction())
+
+        assert _advised(state) == []
+        assert "litmus" not in state.result["metadata"]
+
+
+TEXT = "The Gateway routes every call. Later the Gateway is named again."
+
+
+@pytest.mark.parametrize(
+    "triple, passage",
+    [
+        # Its passages' quotes, without one that is only its name
+        (
+            {
+                "subject": {"label": "Gateway"},
+                "passages": [
+                    {"quote": "The Gateway routes every call."},
+                    {"quote": "Gateway"},
+                    {"quote": "The Gateway routes every call."},
+                    {"quote": "It is named again."},
+                ],
+            },
+            "The Gateway routes every call.\n…\nIt is named again.",
+        ),
+        # Only its name: the text around its first placed passage
+        (
+            {
+                "subject": {"label": "Gateway"},
+                "passages": [{"quote": "Gateway"}],
+                "provenance": {"quote": "Gateway", "start": 4, "end": 11},
+            },
+            TEXT,
+        ),
+        # Nothing placed: the text around its name
+        ({"subject": {"label": "Gateway"}, "passages": []}, TEXT),
+        ({"subject": {"label": ""}, "passages": []}, ""),
+    ],
+)
+def test_the_passage_the_tests_read(triple, passage):
+    assert _passage(triple, TEXT) == passage

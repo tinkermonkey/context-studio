@@ -9,10 +9,12 @@ predicate and relationship-type creates.
 """
 
 import asyncio
+import json
 from types import SimpleNamespace
 
 import pytest
 
+from domain.litmus.advice import advice_from_evidence
 from domain.pipelines.entities import PipelineRunStatus, PipelineType
 from domain.pipelines.exceptions import PipelineInputError
 from domain.pipelines.individual_extraction.orchestrator import (
@@ -141,6 +143,23 @@ def plan(repo, house, triples, dataset="home"):
         page_starts=PAGE_STARTS,
     )
 
+
+ADVICE = {
+    "decision_model": "clef",
+    "typed_class_id": "c-business",
+    "suggested_class_id": "c-appliance",
+    "answers": [
+        {
+            "test_id": "t-1",
+            "identifier": "names_a_harm",
+            "question": "Is it a machine?",
+            "p_yes": 0.91,
+            "answer": True,
+            "toward": ["c-appliance"],
+            "away": ["c-business"],
+        }
+    ],
+}
 
 CUT_OFF = "The LLM response for identify_individuals was still incomplete after 3 attempts"
 
@@ -317,6 +336,23 @@ class TestIndividualOperations:
         assert planned.draft.fields["class_ids"] == [house["business"], house["appliance"]]
         assert planned.draft.probability == 0.9
         assert len(planned.draft.evidence) == 2
+
+    def test_litmus_advice_on_a_typing_becomes_one_evidence_item(self, repo, house):
+        advised = typing("Whirlpool", "house_business", [passage("Whirlpool", 5, 1)])
+        advised["litmus"] = ADVICE
+        again = typing("whirlpool", "house_appliance", [passage("Whirlpool", 150, 2)])
+        again["litmus"] = {**ADVICE, "suggested_class_id": None}
+        broken = typing("Acme", "house_business")
+        broken["litmus"] = {"decision_model": "clef"}
+
+        whirlpool, acme = plan(repo, house, [advised, again, broken]).operations
+
+        items = [e for e in whirlpool.draft.evidence if "litmus" in e]
+        # The first typing's advice, once, as JSON text with a label and no quote
+        assert items == [{"label": "Litmus tests", "litmus": json.dumps(ADVICE, sort_keys=True)}]
+        assert advice_from_evidence(whirlpool.draft.evidence).suggested_class_id == "c-appliance"
+        # Advice that doesn't read is left out
+        assert not any("litmus" in e for e in acme.draft.evidence)
 
     def test_unknown_and_derived_classes_skip_the_mention(self, repo, house):
         result = plan(repo, house, [typing("Gizmo", "no_such_class"), typing("X", "Computed")])
@@ -495,6 +531,17 @@ class TestProposeIndividuals:
         ]
         assert outcome.operations == 3
         assert outcome.to_json()["proposal_id"] == proposal.id
+
+    def test_a_create_with_litmus_advice_is_proposed_with_it(self, service, repo, house):
+        advised = typing("WRF555", "house_appliance", [passage("WRF555", 120, 2)])
+        advised["litmus"] = ADVICE
+
+        outcome = SourceProposer(run_proposals(service), repo).propose_individuals(
+            "run-1", run_input(house, **started(5)), [advised]
+        )
+
+        [operation] = service.get(outcome.proposal_id).operations
+        assert advice_from_evidence(operation.evidence).answers[0].identifier == "names_a_harm"
 
     def test_refused_operations_are_dropped_with_their_dependents(
         self, service, repo, house, monkeypatch

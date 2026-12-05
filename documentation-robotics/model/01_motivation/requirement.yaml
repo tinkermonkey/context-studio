@@ -1018,3 +1018,18 @@ motivation.requirement.a-reviewers-why-is-proposed-never-applied-at-once:
     created_at: 2026-12-05T00:29:30.123Z
     updated_at: 2026-12-05T00:29:30.123Z
     version: 1
+motivation.requirement.litmus-tests-advise-extraction-and-never-retype:
+  id: b7b775c6-5237-4441-9372-90b40c34f4ea
+  path: motivation.requirement.litmus-tests-advise-extraction-and-never-retype
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Litmus tests advise extraction and never retype
+  description: "When extraction types an individual, the kept litmus tests on its class and that class's siblings are asked against its passage, and their answers are shown to the reviewer with any class they point to. The answers never change the class the extraction proposed: the reviewer (or an advocate) decides."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-05T01:10:03.354Z
+    updated_at: 2026-12-05T01:10:03.354Z
+    version: 1
