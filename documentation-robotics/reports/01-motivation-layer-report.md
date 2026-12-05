@@ -2278,7 +2278,7 @@ A landed proposal cannot be reverted in place; the Revert control offers 'Propos
 
 **Type**: `requirement`
 
-When extraction types an individual, the kept litmus tests on its class and that class's siblings are asked against its passage, and their answers are shown to the reviewer with any class they point to. The answers never change the class the extraction proposed: the reviewer (or an advocate) decides.
+When extraction types an individual, the kept litmus tests on its class and that class's siblings are asked against its passage, and their answers are shown to the reviewer with any class they point to. A test that contrasts two classes points somewhere only for an individual typed into one of them. The answers never change the class the extraction proposed: the reviewer (or an advocate) decides.
 
 #### Attributes
 
@@ -3157,4 +3157,4 @@ Mechanical changes clear in bulk by threshold, so the reviewer's time goes to th
 
 ---
 
-Generated: 2026-12-05T10:45:06.075Z | Model Version: 0.1.0
+Generated: 2026-12-05T13:19:21.014Z | Model Version: 0.1.0

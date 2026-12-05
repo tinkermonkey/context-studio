@@ -5542,7 +5542,7 @@ Hexagonal port: semantic vector search over existing graph individuals.
 
 **Type**: `applicationservice`
 
-domain/litmus/advice.py: LitmusAdvisor asks, for each typed individual, the kept litmus tests attached to its class or a sibling class (same parent, or both top-level in one concept scheme) in one decision-model call (litmus.decision_model), its passage as the state. Each answer (p_yes of 0.5 or more is a yes) points toward or away from the classes the test is attached to; the class the tests point to most, when it is not the typed class and scores above it, is the suggestion. A failed call leaves that individual without advice and never fails the run.
+domain/litmus/advice.py: LitmusAdvisor asks, for each typed individual, the kept litmus tests attached to its class or a sibling class (same parent, or both top-level in one concept scheme) in one decision-model call (litmus.decision_model), its passage as the state. Each answer (p_yes of 0.5 or more is a yes) points toward or away from the classes the test is attached to. Only answers that speak to the individual count toward the suggestion: a test attached both ways ("X rather than Y") counts only for an individual typed into one of its classes (#2033); a test attached one way also counts for a sibling's individual. Every answer is still shown. The class the counted answers point to most, when it is not the typed class and scores above it, is the suggestion. A failed call leaves that individual without advice and never fails the run.
 
 #### Attributes
 
@@ -6784,4 +6784,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-05T10:45:06.075Z | Model Version: 0.1.0
+Generated: 2026-12-05T13:19:21.014Z | Model Version: 0.1.0

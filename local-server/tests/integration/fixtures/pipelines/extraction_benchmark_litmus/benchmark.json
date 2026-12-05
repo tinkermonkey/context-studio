@@ -1,0 +1,1655 @@
+{
+ "decision_model": "clef",
+ "spent_usd": 0.0205,
+ "splits": {
+  "dev": {
+   "per_take": [
+    {
+     "take": 1,
+     "confusable_typed_f1": [
+      0.5183,
+      0.492
+     ],
+     "oracle_confusable_typed_f1": 0.5619,
+     "confusable_type_accuracy": [
+      0.8712,
+      0.875
+     ],
+     "unseen_typed_f1": [
+      0.381,
+      0.3704
+     ],
+     "typed_f1": [
+      0.535,
+      0.5268
+     ]
+    },
+    {
+     "take": 2,
+     "confusable_typed_f1": [
+      0.5607,
+      0.522
+     ],
+     "oracle_confusable_typed_f1": 0.57,
+     "confusable_type_accuracy": [
+      0.9584,
+      0.9166
+     ],
+     "unseen_typed_f1": [
+      0.3913,
+      0.3571
+     ],
+     "typed_f1": [
+      0.5567,
+      0.5464
+     ]
+    },
+    {
+     "take": 3,
+     "confusable_typed_f1": [
+      0.5901,
+      0.5645
+     ],
+     "oracle_confusable_typed_f1": 0.5836,
+     "confusable_type_accuracy": [
+      1.0,
+      1.0
+     ],
+     "unseen_typed_f1": [
+      0.4301,
+      0.3773
+     ],
+     "typed_f1": [
+      0.587,
+      0.5766
+     ]
+    }
+   ],
+   "delta_confusable_typed_f1": -0.0302,
+   "delta_confusable_type_accuracy": -0.0127,
+   "delta_unseen_typed_f1": -0.0325,
+   "oracle_delta_confusable_typed_f1": 0.0155,
+   "delta_typed_f1": -0.0096,
+   "suggestions": {
+    "right": 1,
+    "wrong_was_right": 8,
+    "wrong_both": 0,
+    "not_in_gold": 8
+   }
+  },
+  "holdout": {
+   "per_take": [
+    {
+     "take": 1,
+     "confusable_typed_f1": [
+      0.6252,
+      0.6252
+     ],
+     "oracle_confusable_typed_f1": 0.6939,
+     "confusable_type_accuracy": [
+      1.0,
+      1.0
+     ],
+     "unseen_typed_f1": [
+      0.4557,
+      0.4557
+     ],
+     "typed_f1": [
+      0.6178,
+      0.6178
+     ]
+    },
+    {
+     "take": 2,
+     "confusable_typed_f1": [
+      0.7694,
+      0.7277
+     ],
+     "oracle_confusable_typed_f1": 0.7917,
+     "confusable_type_accuracy": [
+      1.0,
+      0.9474
+     ],
+     "unseen_typed_f1": [
+      0.6728,
+      0.6081
+     ],
+     "typed_f1": [
+      0.6344,
+      0.6237
+     ]
+    },
+    {
+     "take": 3,
+     "confusable_typed_f1": [
+      0.5377,
+      0.5377
+     ],
+     "oracle_confusable_typed_f1": 0.549,
+     "confusable_type_accuracy": [
+      1.0,
+      1.0
+     ],
+     "unseen_typed_f1": [
+      0.375,
+      0.375
+     ],
+     "typed_f1": [
+      0.5699,
+      0.5699
+     ]
+    }
+   ],
+   "delta_confusable_typed_f1": -0.0139,
+   "delta_confusable_type_accuracy": -0.0175,
+   "delta_unseen_typed_f1": -0.0216,
+   "oracle_delta_confusable_typed_f1": 0.0341,
+   "delta_typed_f1": -0.0036,
+   "suggestions": {
+    "right": 0,
+    "wrong_was_right": 3,
+    "wrong_both": 1,
+    "not_in_gold": 4
+   }
+  }
+ },
+ "pays_off": false,
+ "rows": [
+  {
+   "document": "edit_check",
+   "take": 1,
+   "status": "scored",
+   "split": "dev",
+   "suggestions": [
+    {
+     "title": "Surfacing guidance leads to valued edits",
+     "typed": "motivation.principle",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Make norms legible and actionable while editing",
+     "typed": "motivation.principle",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Moderators must be empowered to configure Edit Check",
+     "typed": "motivation.principle",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Minimize false positives, evolve heuristic per project",
+     "typed": "motivation.principle",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Continue using siderail design paradigm",
+     "typed": "motivation.principle",
+     "suggested": "motivation.goal"
+    }
+   ],
+   "judged": {
+    "right": 1,
+    "wrong_was_right": 2,
+    "wrong_both": 0,
+    "not_in_gold": 2
+   },
+   "before": {
+    "typed_f1": 0.3842,
+    "type_accuracy": 0.7907,
+    "confusable": {
+     "gold": 15,
+     "found": 11,
+     "typed": 10,
+     "predicted_into": 29,
+     "typed_recall": 0.6667,
+     "typed_precision": 0.3793,
+     "typed_f1": 0.4835,
+     "type_accuracy": 0.9091,
+     "typed_keys": [
+      "goal-moderators-engaged",
+      "goal-newcomers-confident",
+      "goal-norms-legible",
+      "link-check",
+      "multi-check",
+      "paste-check",
+      "reference-check",
+      "suggestion-mode",
+      "textmatch",
+      "tone-check"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 5,
+     "found": 4,
+     "typed": 3,
+     "predicted_into": 22,
+     "typed_recall": 0.6,
+     "typed_precision": 0.1818,
+     "typed_f1": 0.2791,
+     "type_accuracy": 0.75,
+     "typed_keys": [
+      "goal-newcomers-confident",
+      "link-check",
+      "reference-check"
+     ]
+    }
+   },
+   "after": {
+    "typed_f1": 0.3842,
+    "type_accuracy": 0.7907,
+    "confusable": {
+     "gold": 15,
+     "found": 11,
+     "typed": 11,
+     "predicted_into": 29,
+     "typed_recall": 0.7333,
+     "typed_precision": 0.3793,
+     "typed_f1": 0.5,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-moderators-engaged",
+      "goal-newcomers-confident",
+      "goal-norms-legible",
+      "link-check",
+      "multi-check",
+      "paste-check",
+      "principle-minimize-false-positives",
+      "reference-check",
+      "suggestion-mode",
+      "textmatch",
+      "tone-check"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 5,
+     "found": 4,
+     "typed": 4,
+     "predicted_into": 22,
+     "typed_recall": 0.8,
+     "typed_precision": 0.1818,
+     "typed_f1": 0.2963,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-newcomers-confident",
+      "link-check",
+      "principle-minimize-false-positives",
+      "reference-check"
+     ]
+    }
+   },
+   "oracle": {
+    "typed_f1": 0.4068,
+    "type_accuracy": 0.8372,
+    "confusable": {
+     "gold": 15,
+     "found": 11,
+     "typed": 11,
+     "predicted_into": 27,
+     "typed_recall": 0.7333,
+     "typed_precision": 0.4074,
+     "typed_f1": 0.5238,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-moderators-engaged",
+      "goal-newcomers-confident",
+      "goal-norms-legible",
+      "link-check",
+      "multi-check",
+      "paste-check",
+      "principle-minimize-false-positives",
+      "reference-check",
+      "suggestion-mode",
+      "textmatch",
+      "tone-check"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 5,
+     "found": 4,
+     "typed": 4,
+     "predicted_into": 20,
+     "typed_recall": 0.8,
+     "typed_precision": 0.2,
+     "typed_f1": 0.32,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-newcomers-confident",
+      "link-check",
+      "principle-minimize-false-positives",
+      "reference-check"
+     ]
+    }
+   }
+  },
+  {
+   "document": "edit_check",
+   "take": 2,
+   "status": "scored",
+   "split": "dev",
+   "suggestions": [
+    {
+     "title": "Moderators must be empowered to configure Edit Check",
+     "typed": "motivation.principle",
+     "suggested": "motivation.goal"
+    }
+   ],
+   "judged": {
+    "right": 0,
+    "wrong_was_right": 1,
+    "wrong_both": 0,
+    "not_in_gold": 0
+   },
+   "before": {
+    "typed_f1": 0.425,
+    "type_accuracy": 0.85,
+    "confusable": {
+     "gold": 15,
+     "found": 11,
+     "typed": 11,
+     "predicted_into": 23,
+     "typed_recall": 0.7333,
+     "typed_precision": 0.5217,
+     "typed_f1": 0.6097,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-moderators-engaged",
+      "goal-newcomers-confident",
+      "goal-norms-legible",
+      "link-check",
+      "multi-check",
+      "paste-check",
+      "principle-minimize-false-positives",
+      "reference-check",
+      "suggestion-mode",
+      "textmatch",
+      "tone-check"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 5,
+     "found": 4,
+     "typed": 4,
+     "predicted_into": 16,
+     "typed_recall": 0.8,
+     "typed_precision": 0.3125,
+     "typed_f1": 0.4494,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-newcomers-confident",
+      "link-check",
+      "principle-minimize-false-positives",
+      "reference-check"
+     ]
+    }
+   },
+   "after": {
+    "typed_f1": 0.4125,
+    "type_accuracy": 0.825,
+    "confusable": {
+     "gold": 15,
+     "found": 11,
+     "typed": 11,
+     "predicted_into": 23,
+     "typed_recall": 0.7333,
+     "typed_precision": 0.4783,
+     "typed_f1": 0.5789,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-moderators-engaged",
+      "goal-newcomers-confident",
+      "goal-norms-legible",
+      "link-check",
+      "multi-check",
+      "paste-check",
+      "principle-minimize-false-positives",
+      "reference-check",
+      "suggestion-mode",
+      "textmatch",
+      "tone-check"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 5,
+     "found": 4,
+     "typed": 4,
+     "predicted_into": 16,
+     "typed_recall": 0.8,
+     "typed_precision": 0.25,
+     "typed_f1": 0.381,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-newcomers-confident",
+      "link-check",
+      "principle-minimize-false-positives",
+      "reference-check"
+     ]
+    }
+   },
+   "oracle": {
+    "typed_f1": 0.425,
+    "type_accuracy": 0.85,
+    "confusable": {
+     "gold": 15,
+     "found": 11,
+     "typed": 11,
+     "predicted_into": 22,
+     "typed_recall": 0.7333,
+     "typed_precision": 0.5,
+     "typed_f1": 0.5946,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-moderators-engaged",
+      "goal-newcomers-confident",
+      "goal-norms-legible",
+      "link-check",
+      "multi-check",
+      "paste-check",
+      "principle-minimize-false-positives",
+      "reference-check",
+      "suggestion-mode",
+      "textmatch",
+      "tone-check"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 5,
+     "found": 4,
+     "typed": 4,
+     "predicted_into": 15,
+     "typed_recall": 0.8,
+     "typed_precision": 0.2667,
+     "typed_f1": 0.4,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-newcomers-confident",
+      "link-check",
+      "principle-minimize-false-positives",
+      "reference-check"
+     ]
+    }
+   }
+  },
+  {
+   "document": "edit_check",
+   "take": 3,
+   "status": "scored",
+   "split": "dev",
+   "suggestions": [
+    {
+     "title": "Moderators must be empowered to configure Edit Check",
+     "typed": "motivation.principle",
+     "suggested": "motivation.goal"
+    }
+   ],
+   "judged": {
+    "right": 0,
+    "wrong_was_right": 1,
+    "wrong_both": 0,
+    "not_in_gold": 0
+   },
+   "before": {
+    "typed_f1": 0.4096,
+    "type_accuracy": 0.8095,
+    "confusable": {
+     "gold": 15,
+     "found": 11,
+     "typed": 11,
+     "predicted_into": 25,
+     "typed_recall": 0.7333,
+     "typed_precision": 0.48,
+     "typed_f1": 0.5802,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-moderators-engaged",
+      "goal-newcomers-confident",
+      "goal-norms-legible",
+      "link-check",
+      "multi-check",
+      "paste-check",
+      "principle-minimize-false-positives",
+      "reference-check",
+      "suggestion-mode",
+      "textmatch",
+      "tone-check"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 5,
+     "found": 4,
+     "typed": 4,
+     "predicted_into": 18,
+     "typed_recall": 0.8,
+     "typed_precision": 0.2778,
+     "typed_f1": 0.4124,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-newcomers-confident",
+      "link-check",
+      "principle-minimize-false-positives",
+      "reference-check"
+     ]
+    }
+   },
+   "after": {
+    "typed_f1": 0.3976,
+    "type_accuracy": 0.7857,
+    "confusable": {
+     "gold": 15,
+     "found": 11,
+     "typed": 11,
+     "predicted_into": 25,
+     "typed_recall": 0.7333,
+     "typed_precision": 0.44,
+     "typed_f1": 0.55,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-moderators-engaged",
+      "goal-newcomers-confident",
+      "goal-norms-legible",
+      "link-check",
+      "multi-check",
+      "paste-check",
+      "principle-minimize-false-positives",
+      "reference-check",
+      "suggestion-mode",
+      "textmatch",
+      "tone-check"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 5,
+     "found": 4,
+     "typed": 4,
+     "predicted_into": 18,
+     "typed_recall": 0.8,
+     "typed_precision": 0.2222,
+     "typed_f1": 0.3478,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-newcomers-confident",
+      "link-check",
+      "principle-minimize-false-positives",
+      "reference-check"
+     ]
+    }
+   },
+   "oracle": {
+    "typed_f1": 0.4217,
+    "type_accuracy": 0.8333,
+    "confusable": {
+     "gold": 15,
+     "found": 11,
+     "typed": 11,
+     "predicted_into": 23,
+     "typed_recall": 0.7333,
+     "typed_precision": 0.4783,
+     "typed_f1": 0.5789,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-moderators-engaged",
+      "goal-newcomers-confident",
+      "goal-norms-legible",
+      "link-check",
+      "multi-check",
+      "paste-check",
+      "principle-minimize-false-positives",
+      "reference-check",
+      "suggestion-mode",
+      "textmatch",
+      "tone-check"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 5,
+     "found": 4,
+     "typed": 4,
+     "predicted_into": 16,
+     "typed_recall": 0.8,
+     "typed_precision": 0.25,
+     "typed_f1": 0.381,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-newcomers-confident",
+      "link-check",
+      "principle-minimize-false-positives",
+      "reference-check"
+     ]
+    }
+   }
+  },
+  {
+   "document": "gitlab_architecture",
+   "take": 1,
+   "status": "scored",
+   "split": "dev",
+   "suggestions": [
+    {
+     "title": "Gitaly repository backups to object storage",
+     "typed": "technology.technologyprocess",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "Database Migrations",
+     "typed": "technology.technologyprocess",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "Alleviate pressure from Puma",
+     "typed": "motivation.goal",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Log responsibly",
+     "typed": "motivation.goal",
+     "suggested": "motivation.principle"
+    }
+   ],
+   "judged": {
+    "right": 0,
+    "wrong_was_right": 2,
+    "wrong_both": 0,
+    "not_in_gold": 2
+   },
+   "before": {
+    "typed_f1": 0.6857,
+    "type_accuracy": 0.9655,
+    "confusable": {
+     "gold": 20,
+     "found": 12,
+     "typed": 10,
+     "predicted_into": 21,
+     "typed_recall": 0.5,
+     "typed_precision": 0.619,
+     "typed_f1": 0.5532,
+     "type_accuracy": 0.8333,
+     "typed_keys": [
+      "alleviate-puma-pressure",
+      "api-first",
+      "fast-ssh-key-lookup",
+      "gitlab-geo",
+      "jaeger-integration",
+      "kubernetes-compatibility-first",
+      "object-storage",
+      "remove-nfs-need",
+      "runway",
+      "sentry-integration"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 8,
+     "found": 4,
+     "typed": 4,
+     "predicted_into": 15,
+     "typed_recall": 0.5,
+     "typed_precision": 0.4667,
+     "typed_f1": 0.4828,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "fast-ssh-key-lookup",
+      "jaeger-integration",
+      "object-storage",
+      "sentry-integration"
+     ]
+    }
+   },
+   "after": {
+    "typed_f1": 0.6694,
+    "type_accuracy": 0.9425,
+    "confusable": {
+     "gold": 20,
+     "found": 12,
+     "typed": 9,
+     "predicted_into": 21,
+     "typed_recall": 0.45,
+     "typed_precision": 0.5238,
+     "typed_f1": 0.4841,
+     "type_accuracy": 0.75,
+     "typed_keys": [
+      "api-first",
+      "fast-ssh-key-lookup",
+      "gitlab-geo",
+      "jaeger-integration",
+      "kubernetes-compatibility-first",
+      "object-storage",
+      "remove-nfs-need",
+      "runway",
+      "sentry-integration"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 8,
+     "found": 4,
+     "typed": 4,
+     "predicted_into": 15,
+     "typed_recall": 0.5,
+     "typed_precision": 0.4,
+     "typed_f1": 0.4444,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "fast-ssh-key-lookup",
+      "jaeger-integration",
+      "object-storage",
+      "sentry-integration"
+     ]
+    }
+   },
+   "oracle": {
+    "typed_f1": 0.702,
+    "type_accuracy": 0.9885,
+    "confusable": {
+     "gold": 20,
+     "found": 12,
+     "typed": 12,
+     "predicted_into": 20,
+     "typed_recall": 0.6,
+     "typed_precision": 0.6,
+     "typed_f1": 0.6,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "alleviate-puma-pressure",
+      "api-first",
+      "fast-ssh-key-lookup",
+      "gitlab-geo",
+      "jaeger-integration",
+      "kubernetes-compatibility-first",
+      "object-storage",
+      "prefer-application-settings",
+      "remove-nfs-need",
+      "runway",
+      "sentry-integration",
+      "smtp-gateway"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 8,
+     "found": 4,
+     "typed": 4,
+     "predicted_into": 12,
+     "typed_recall": 0.5,
+     "typed_precision": 0.3333,
+     "typed_f1": 0.4,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "fast-ssh-key-lookup",
+      "jaeger-integration",
+      "object-storage",
+      "sentry-integration"
+     ]
+    }
+   }
+  },
+  {
+   "document": "gitlab_architecture",
+   "take": 2,
+   "status": "scored",
+   "split": "dev",
+   "suggestions": [
+    {
+     "title": "GitLab release process",
+     "typed": "technology.technologyprocess",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "Alleviate pressure from Puma",
+     "typed": "motivation.goal",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Log responsibly",
+     "typed": "motivation.goal",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "gitlab:env:info Rake task",
+     "typed": "technology.technologyprocess",
+     "suggested": "product.feature"
+    }
+   ],
+   "judged": {
+    "right": 0,
+    "wrong_was_right": 1,
+    "wrong_both": 0,
+    "not_in_gold": 3
+   },
+   "before": {
+    "typed_f1": 0.6885,
+    "type_accuracy": 0.9545,
+    "confusable": {
+     "gold": 20,
+     "found": 12,
+     "typed": 11,
+     "predicted_into": 23,
+     "typed_recall": 0.55,
+     "typed_precision": 0.4783,
+     "typed_f1": 0.5116,
+     "type_accuracy": 0.9167,
+     "typed_keys": [
+      "alleviate-puma-pressure",
+      "api-first",
+      "fast-ssh-key-lookup",
+      "gitlab-geo",
+      "jaeger-integration",
+      "kubernetes-compatibility-first",
+      "object-storage",
+      "remove-nfs-need",
+      "runway",
+      "sentry-integration",
+      "smtp-gateway"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 8,
+     "found": 4,
+     "typed": 4,
+     "predicted_into": 16,
+     "typed_recall": 0.5,
+     "typed_precision": 0.25,
+     "typed_f1": 0.3333,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "fast-ssh-key-lookup",
+      "jaeger-integration",
+      "object-storage",
+      "sentry-integration"
+     ]
+    }
+   },
+   "after": {
+    "typed_f1": 0.6803,
+    "type_accuracy": 0.9432,
+    "confusable": {
+     "gold": 20,
+     "found": 12,
+     "typed": 10,
+     "predicted_into": 23,
+     "typed_recall": 0.5,
+     "typed_precision": 0.4348,
+     "typed_f1": 0.4651,
+     "type_accuracy": 0.8333,
+     "typed_keys": [
+      "api-first",
+      "fast-ssh-key-lookup",
+      "gitlab-geo",
+      "jaeger-integration",
+      "kubernetes-compatibility-first",
+      "object-storage",
+      "remove-nfs-need",
+      "runway",
+      "sentry-integration",
+      "smtp-gateway"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 8,
+     "found": 4,
+     "typed": 4,
+     "predicted_into": 16,
+     "typed_recall": 0.5,
+     "typed_precision": 0.25,
+     "typed_f1": 0.3333,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "fast-ssh-key-lookup",
+      "jaeger-integration",
+      "object-storage",
+      "sentry-integration"
+     ]
+    }
+   },
+   "oracle": {
+    "typed_f1": 0.6967,
+    "type_accuracy": 0.9659,
+    "confusable": {
+     "gold": 20,
+     "found": 12,
+     "typed": 12,
+     "predicted_into": 24,
+     "typed_recall": 0.6,
+     "typed_precision": 0.5,
+     "typed_f1": 0.5455,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "alleviate-puma-pressure",
+      "api-first",
+      "fast-ssh-key-lookup",
+      "gitlab-geo",
+      "jaeger-integration",
+      "kubernetes-compatibility-first",
+      "object-storage",
+      "prefer-application-settings",
+      "remove-nfs-need",
+      "runway",
+      "sentry-integration",
+      "smtp-gateway"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 8,
+     "found": 4,
+     "typed": 4,
+     "predicted_into": 16,
+     "typed_recall": 0.5,
+     "typed_precision": 0.25,
+     "typed_f1": 0.3333,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "fast-ssh-key-lookup",
+      "jaeger-integration",
+      "object-storage",
+      "sentry-integration"
+     ]
+    }
+   }
+  },
+  {
+   "document": "gitlab_architecture",
+   "take": 3,
+   "status": "scored",
+   "split": "dev",
+   "suggestions": [
+    {
+     "title": "Database migrations",
+     "typed": "technology.technologyprocess",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "gitlab:env:info Rake task",
+     "typed": "technology.technologyprocess",
+     "suggested": "product.feature"
+    }
+   ],
+   "judged": {
+    "right": 0,
+    "wrong_was_right": 1,
+    "wrong_both": 0,
+    "not_in_gold": 1
+   },
+   "before": {
+    "typed_f1": 0.7644,
+    "type_accuracy": 0.9773,
+    "confusable": {
+     "gold": 20,
+     "found": 10,
+     "typed": 10,
+     "predicted_into": 16,
+     "typed_recall": 0.5,
+     "typed_precision": 0.75,
+     "typed_f1": 0.6,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "api-first",
+      "gitlab-geo",
+      "jaeger-integration",
+      "kubernetes-compatibility-first",
+      "object-storage",
+      "prefer-application-settings",
+      "remove-nfs-need",
+      "runway",
+      "sentry-integration",
+      "smtp-gateway"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 8,
+     "found": 3,
+     "typed": 3,
+     "predicted_into": 9,
+     "typed_recall": 0.375,
+     "typed_precision": 0.5556,
+     "typed_f1": 0.4478,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "jaeger-integration",
+      "object-storage",
+      "sentry-integration"
+     ]
+    }
+   },
+   "after": {
+    "typed_f1": 0.7556,
+    "type_accuracy": 0.9659,
+    "confusable": {
+     "gold": 20,
+     "found": 10,
+     "typed": 10,
+     "predicted_into": 16,
+     "typed_recall": 0.5,
+     "typed_precision": 0.6875,
+     "typed_f1": 0.5789,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "api-first",
+      "gitlab-geo",
+      "jaeger-integration",
+      "kubernetes-compatibility-first",
+      "object-storage",
+      "prefer-application-settings",
+      "remove-nfs-need",
+      "runway",
+      "sentry-integration",
+      "smtp-gateway"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 8,
+     "found": 3,
+     "typed": 3,
+     "predicted_into": 9,
+     "typed_recall": 0.375,
+     "typed_precision": 0.4444,
+     "typed_f1": 0.4068,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "jaeger-integration",
+      "object-storage",
+      "sentry-integration"
+     ]
+    }
+   },
+   "oracle": {
+    "typed_f1": 0.7644,
+    "type_accuracy": 0.9773,
+    "confusable": {
+     "gold": 20,
+     "found": 10,
+     "typed": 10,
+     "predicted_into": 14,
+     "typed_recall": 0.5,
+     "typed_precision": 0.7143,
+     "typed_f1": 0.5882,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "api-first",
+      "gitlab-geo",
+      "jaeger-integration",
+      "kubernetes-compatibility-first",
+      "object-storage",
+      "prefer-application-settings",
+      "remove-nfs-need",
+      "runway",
+      "sentry-integration",
+      "smtp-gateway"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 8,
+     "found": 3,
+     "typed": 3,
+     "predicted_into": 7,
+     "typed_recall": 0.375,
+     "typed_precision": 0.4286,
+     "typed_f1": 0.4,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "jaeger-integration",
+      "object-storage",
+      "sentry-integration"
+     ]
+    }
+   }
+  },
+  {
+   "document": "wikimedia_enterprise",
+   "take": 1,
+   "status": "scored",
+   "split": "holdout",
+   "suggestions": [
+    {
+     "title": "Democratize data for less-resourced organizations",
+     "typed": "motivation.principle",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Compressed dumps updated monthly/weekly/daily",
+     "typed": "product.feature",
+     "suggested": "technology.technologyprocess"
+    },
+    {
+     "title": "Hourly batch files",
+     "typed": "product.feature",
+     "suggested": "technology.technologyprocess"
+    }
+   ],
+   "judged": {
+    "right": 0,
+    "wrong_was_right": 1,
+    "wrong_both": 0,
+    "not_in_gold": 2
+   },
+   "before": {
+    "typed_f1": 0.6178,
+    "type_accuracy": 0.9365,
+    "confusable": {
+     "gold": 23,
+     "found": 17,
+     "typed": 17,
+     "predicted_into": 24,
+     "typed_recall": 0.7391,
+     "typed_precision": 0.5417,
+     "typed_f1": 0.6252,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "cloud-vps",
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-reader-experience",
+      "goal-resource-load",
+      "goal-serve-commercial-reusers",
+      "paws",
+      "principle-access-for-all",
+      "principle-avoid-revenue-dependency",
+      "principle-gratis",
+      "principle-libre",
+      "principle-non-exclusivity",
+      "principle-revenue-supports-mission",
+      "toolforge"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 14,
+     "found": 9,
+     "typed": 9,
+     "predicted_into": 17,
+     "typed_recall": 0.6429,
+     "typed_precision": 0.3529,
+     "typed_f1": 0.4557,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "cloud-vps",
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-resource-load",
+      "principle-avoid-revenue-dependency",
+      "toolforge"
+     ]
+    }
+   },
+   "after": {
+    "typed_f1": 0.6178,
+    "type_accuracy": 0.9365,
+    "confusable": {
+     "gold": 23,
+     "found": 17,
+     "typed": 17,
+     "predicted_into": 24,
+     "typed_recall": 0.7391,
+     "typed_precision": 0.5417,
+     "typed_f1": 0.6252,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "cloud-vps",
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-reader-experience",
+      "goal-resource-load",
+      "goal-serve-commercial-reusers",
+      "paws",
+      "principle-access-for-all",
+      "principle-avoid-revenue-dependency",
+      "principle-gratis",
+      "principle-libre",
+      "principle-non-exclusivity",
+      "principle-revenue-supports-mission",
+      "toolforge"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 14,
+     "found": 9,
+     "typed": 9,
+     "predicted_into": 17,
+     "typed_recall": 0.6429,
+     "typed_precision": 0.3529,
+     "typed_f1": 0.4557,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "cloud-vps",
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-resource-load",
+      "principle-avoid-revenue-dependency",
+      "toolforge"
+     ]
+    }
+   },
+   "oracle": {
+    "typed_f1": 0.6387,
+    "type_accuracy": 0.9683,
+    "confusable": {
+     "gold": 23,
+     "found": 17,
+     "typed": 17,
+     "predicted_into": 26,
+     "typed_recall": 0.7391,
+     "typed_precision": 0.6538,
+     "typed_f1": 0.6939,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "cloud-vps",
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-reader-experience",
+      "goal-resource-load",
+      "goal-serve-commercial-reusers",
+      "paws",
+      "principle-access-for-all",
+      "principle-avoid-revenue-dependency",
+      "principle-gratis",
+      "principle-libre",
+      "principle-non-exclusivity",
+      "principle-revenue-supports-mission",
+      "toolforge"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 14,
+     "found": 9,
+     "typed": 9,
+     "predicted_into": 18,
+     "typed_recall": 0.6429,
+     "typed_precision": 0.5,
+     "typed_f1": 0.5625,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "cloud-vps",
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-resource-load",
+      "principle-avoid-revenue-dependency",
+      "toolforge"
+     ]
+    }
+   }
+  },
+  {
+   "document": "wikimedia_enterprise",
+   "take": 2,
+   "status": "scored",
+   "split": "holdout",
+   "suggestions": [
+    {
+     "title": "Compressed dumps",
+     "typed": "product.feature",
+     "suggested": "technology.technologyprocess"
+    },
+    {
+     "title": "Batch",
+     "typed": "product.feature",
+     "suggested": "technology.technologyprocess"
+    }
+   ],
+   "judged": {
+    "right": 0,
+    "wrong_was_right": 1,
+    "wrong_both": 1,
+    "not_in_gold": 0
+   },
+   "before": {
+    "typed_f1": 0.6344,
+    "type_accuracy": 0.9672,
+    "confusable": {
+     "gold": 23,
+     "found": 19,
+     "typed": 19,
+     "predicted_into": 25,
+     "typed_recall": 0.8261,
+     "typed_precision": 0.72,
+     "typed_f1": 0.7694,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "cloud-vps",
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-reader-experience",
+      "goal-resource-load",
+      "goal-serve-commercial-reusers",
+      "paws",
+      "principle-access-for-all",
+      "principle-avoid-revenue-dependency",
+      "principle-gratis",
+      "principle-libre",
+      "principle-non-exclusivity",
+      "principle-revenue-supports-mission",
+      "realtime-batch",
+      "realtime-streaming",
+      "toolforge"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 14,
+     "found": 11,
+     "typed": 11,
+     "predicted_into": 17,
+     "typed_recall": 0.7857,
+     "typed_precision": 0.5882,
+     "typed_f1": 0.6728,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "cloud-vps",
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-resource-load",
+      "principle-avoid-revenue-dependency",
+      "realtime-batch",
+      "realtime-streaming",
+      "toolforge"
+     ]
+    }
+   },
+   "after": {
+    "typed_f1": 0.6237,
+    "type_accuracy": 0.9508,
+    "confusable": {
+     "gold": 23,
+     "found": 19,
+     "typed": 18,
+     "predicted_into": 25,
+     "typed_recall": 0.7826,
+     "typed_precision": 0.68,
+     "typed_f1": 0.7277,
+     "type_accuracy": 0.9474,
+     "typed_keys": [
+      "cloud-vps",
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-reader-experience",
+      "goal-resource-load",
+      "goal-serve-commercial-reusers",
+      "paws",
+      "principle-access-for-all",
+      "principle-avoid-revenue-dependency",
+      "principle-gratis",
+      "principle-libre",
+      "principle-non-exclusivity",
+      "principle-revenue-supports-mission",
+      "realtime-streaming",
+      "toolforge"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 14,
+     "found": 11,
+     "typed": 10,
+     "predicted_into": 17,
+     "typed_recall": 0.7143,
+     "typed_precision": 0.5294,
+     "typed_f1": 0.6081,
+     "type_accuracy": 0.9091,
+     "typed_keys": [
+      "cloud-vps",
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-resource-load",
+      "principle-avoid-revenue-dependency",
+      "realtime-streaming",
+      "toolforge"
+     ]
+    }
+   },
+   "oracle": {
+    "typed_f1": 0.6452,
+    "type_accuracy": 0.9836,
+    "confusable": {
+     "gold": 23,
+     "found": 19,
+     "typed": 19,
+     "predicted_into": 25,
+     "typed_recall": 0.8261,
+     "typed_precision": 0.76,
+     "typed_f1": 0.7917,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "cloud-vps",
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-reader-experience",
+      "goal-resource-load",
+      "goal-serve-commercial-reusers",
+      "paws",
+      "principle-access-for-all",
+      "principle-avoid-revenue-dependency",
+      "principle-gratis",
+      "principle-libre",
+      "principle-non-exclusivity",
+      "principle-revenue-supports-mission",
+      "realtime-batch",
+      "realtime-streaming",
+      "toolforge"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 14,
+     "found": 11,
+     "typed": 11,
+     "predicted_into": 17,
+     "typed_recall": 0.7857,
+     "typed_precision": 0.6471,
+     "typed_f1": 0.7097,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "cloud-vps",
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-resource-load",
+      "principle-avoid-revenue-dependency",
+      "realtime-batch",
+      "realtime-streaming",
+      "toolforge"
+     ]
+    }
+   }
+  },
+  {
+   "document": "wikimedia_enterprise",
+   "take": 3,
+   "status": "scored",
+   "split": "holdout",
+   "suggestions": [
+    {
+     "title": "Democratize data and level the playing field",
+     "typed": "motivation.principle",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Compressed dumps updated monthly/weekly/daily",
+     "typed": "product.feature",
+     "suggested": "technology.technologyprocess"
+    },
+    {
+     "title": "Hourly batch of changed articles",
+     "typed": "product.feature",
+     "suggested": "technology.technologyprocess"
+    }
+   ],
+   "judged": {
+    "right": 0,
+    "wrong_was_right": 1,
+    "wrong_both": 0,
+    "not_in_gold": 2
+   },
+   "before": {
+    "typed_f1": 0.5699,
+    "type_accuracy": 0.9649,
+    "confusable": {
+     "gold": 23,
+     "found": 14,
+     "typed": 14,
+     "predicted_into": 27,
+     "typed_recall": 0.6087,
+     "typed_precision": 0.4815,
+     "typed_f1": 0.5377,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-reader-experience",
+      "goal-resource-load",
+      "goal-serve-commercial-reusers",
+      "principle-access-for-all",
+      "principle-avoid-revenue-dependency",
+      "principle-gratis",
+      "principle-libre",
+      "principle-non-exclusivity",
+      "principle-revenue-supports-mission"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 14,
+     "found": 7,
+     "typed": 7,
+     "predicted_into": 20,
+     "typed_recall": 0.5,
+     "typed_precision": 0.3,
+     "typed_f1": 0.375,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-resource-load",
+      "principle-avoid-revenue-dependency"
+     ]
+    }
+   },
+   "after": {
+    "typed_f1": 0.5699,
+    "type_accuracy": 0.9649,
+    "confusable": {
+     "gold": 23,
+     "found": 14,
+     "typed": 14,
+     "predicted_into": 27,
+     "typed_recall": 0.6087,
+     "typed_precision": 0.4815,
+     "typed_f1": 0.5377,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-reader-experience",
+      "goal-resource-load",
+      "goal-serve-commercial-reusers",
+      "principle-access-for-all",
+      "principle-avoid-revenue-dependency",
+      "principle-gratis",
+      "principle-libre",
+      "principle-non-exclusivity",
+      "principle-revenue-supports-mission"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 14,
+     "found": 7,
+     "typed": 7,
+     "predicted_into": 20,
+     "typed_recall": 0.5,
+     "typed_precision": 0.3,
+     "typed_f1": 0.375,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-resource-load",
+      "principle-avoid-revenue-dependency"
+     ]
+    }
+   },
+   "oracle": {
+    "typed_f1": 0.5699,
+    "type_accuracy": 0.9649,
+    "confusable": {
+     "gold": 23,
+     "found": 14,
+     "typed": 14,
+     "predicted_into": 28,
+     "typed_recall": 0.6087,
+     "typed_precision": 0.5,
+     "typed_f1": 0.549,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-reader-experience",
+      "goal-resource-load",
+      "goal-serve-commercial-reusers",
+      "principle-access-for-all",
+      "principle-avoid-revenue-dependency",
+      "principle-gratis",
+      "principle-libre",
+      "principle-non-exclusivity",
+      "principle-revenue-supports-mission"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 14,
+     "found": 7,
+     "typed": 7,
+     "predicted_into": 21,
+     "typed_recall": 0.5,
+     "typed_precision": 0.3333,
+     "typed_f1": 0.4,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-resource-load",
+      "principle-avoid-revenue-dependency"
+     ]
+    }
+   }
+  }
+ ]
+}

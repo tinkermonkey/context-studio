@@ -1,0 +1,2768 @@
+{
+ "decision_model": "clef",
+ "spent_usd": 0.0205,
+ "splits": {
+  "dev": {
+   "per_take": [
+    {
+     "take": 1,
+     "confusable_typed_f1": [
+      0.5183,
+      0.3684
+     ],
+     "confusable_type_accuracy": [
+      0.8712,
+      0.9166
+     ],
+     "unseen_typed_f1": [
+      0.381,
+      0.281
+     ],
+     "typed_f1": [
+      0.535,
+      0.4631
+     ]
+    },
+    {
+     "take": 2,
+     "confusable_typed_f1": [
+      0.5607,
+      0.3638
+     ],
+     "confusable_type_accuracy": [
+      0.9584,
+      0.9584
+     ],
+     "unseen_typed_f1": [
+      0.3913,
+      0.2406
+     ],
+     "typed_f1": [
+      0.5567,
+      0.457
+     ]
+    },
+    {
+     "take": 3,
+     "confusable_typed_f1": [
+      0.5901,
+      0.3849
+     ],
+     "confusable_type_accuracy": [
+      1.0,
+      0.9546
+     ],
+     "unseen_typed_f1": [
+      0.4301,
+      0.2542
+     ],
+     "typed_f1": [
+      0.587,
+      0.4789
+     ]
+    }
+   ],
+   "delta_confusable_typed_f1": -0.184,
+   "delta_confusable_type_accuracy": 0.0,
+   "delta_unseen_typed_f1": -0.1422,
+   "delta_typed_f1": -0.0932,
+   "suggestions": {
+    "right": 3,
+    "wrong_was_right": 72,
+    "wrong_both": 18,
+    "not_in_gold": 143
+   }
+  },
+  "holdout": {
+   "per_take": [
+    {
+     "take": 1,
+     "confusable_typed_f1": [
+      0.6252,
+      0.5124
+     ],
+     "confusable_type_accuracy": [
+      1.0,
+      1.0
+     ],
+     "unseen_typed_f1": [
+      0.4557,
+      0.4048
+     ],
+     "typed_f1": [
+      0.6178,
+      0.4817
+     ]
+    },
+    {
+     "take": 2,
+     "confusable_typed_f1": [
+      0.7694,
+      0.5538
+     ],
+     "confusable_type_accuracy": [
+      1.0,
+      0.9474
+     ],
+     "unseen_typed_f1": [
+      0.6728,
+      0.4545
+     ],
+     "typed_f1": [
+      0.6344,
+      0.4946
+     ]
+    },
+    {
+     "take": 3,
+     "confusable_typed_f1": [
+      0.5377,
+      0.4111
+     ],
+     "confusable_type_accuracy": [
+      1.0,
+      1.0
+     ],
+     "unseen_typed_f1": [
+      0.375,
+      0.3014
+     ],
+     "typed_f1": [
+      0.5699,
+      0.4249
+     ]
+    }
+   ],
+   "delta_confusable_typed_f1": -0.1517,
+   "delta_confusable_type_accuracy": -0.0175,
+   "delta_unseen_typed_f1": -0.1143,
+   "delta_typed_f1": -0.1403,
+   "suggestions": {
+    "right": 0,
+    "wrong_was_right": 61,
+    "wrong_both": 5,
+    "not_in_gold": 31
+   }
+  }
+ },
+ "pays_off": false,
+ "rows": [
+  {
+   "document": "edit_check",
+   "take": 1,
+   "status": "scored",
+   "split": "dev",
+   "suggestions": [
+    {
+     "title": "Edit Check",
+     "typed": "product.softwarecapability",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "Edit Check configurability",
+     "typed": "product.softwarecapability",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "Newcomers and Junior Contributors",
+     "typed": "product.persona",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "Wikipedia projects",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Administrators at all Wikipedias",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Store suggestions more efficiently",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "LLMs effective at checking web sources in English",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Project start",
+     "typed": "product.milestone",
+     "suggested": "technology.technologyprocess"
+    },
+    {
+     "title": "Suggestion Mode Beta release",
+     "typed": "product.milestone",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "Suggestion Mode A/B experiment launch",
+     "typed": "product.milestone",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "Mobile visual editor publishing workflow",
+     "typed": "product.userworkflow",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "Edit Check step in mobile publishing",
+     "typed": "product.workflowstep",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "Inexperienced volunteers",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Experienced volunteers/moderators",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Definition of learning the basics",
+     "typed": "motivation.meaning",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Editing interfaces don't surface policies",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Visual editor succeeds at teaching technical skills",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Newcomers' edits often break best practices",
+     "typed": "motivation.driver",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Reverts demotivate inexperienced volunteers",
+     "typed": "motivation.driver",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Moderators burdened by low-quality edits",
+     "typed": "motivation.driver",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Projects struggle to grow and diversify",
+     "typed": "motivation.driver",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Newcomers twice as likely in Africa or Asia",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Retention struggle outside Europe and North America",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Sub-Saharan Africa underrepresented among editors",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "80% of SSA editors edit English or French",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Surfacing guidance leads to valued edits",
+     "typed": "motivation.principle",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Make norms legible and actionable while editing",
+     "typed": "motivation.principle",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Moderators must be empowered to configure Edit Check",
+     "typed": "motivation.principle",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Minimize false positives, evolve heuristic per project",
+     "typed": "motivation.principle",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Reference check activation conditions",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "New paragraph lacks a reference",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Only in main namespace",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Multi-Check deployment June 25, 2025",
+     "typed": "product.milestone",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "Multi-Check increased referenced unreverted edits",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Siderail design release December 2024",
+     "typed": "product.milestone",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "Multiple checks 1.3x more likely to add reference",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "No significant overall revert rate change (Multi-Check)",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "34.7% revert decrease with multiple checks",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "5.5% increase in users publishing referenced edits",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "No completion decrease up to 5 checks",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Multiple checks shown at 19% of edits",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Multi-check completion rate 76.1% vs 75%",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "52.5% vs 39.7% included a reference",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Multi-check revert rate 17% vs 26%",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Siderail: revert rate decreased 15.7%",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Siderail: referenced edits increased 8%",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Siderail: 3.2% completion rate increase",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Siderail: decline rate decreased 4.7%",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Siderail design net positive",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Continue using siderail design paradigm",
+     "typed": "motivation.principle",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Reference Check increased edit quality without disruption",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Reference Check default-on would be net positive",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "2.2x more likely constructive referenced edit",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "4.2x more likely on mobile",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Revert rate decreased 8.6%",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "SSA edits 53% less likely reverted",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "16% more likely to return in second month",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "10% decrease in edit completion rate",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Completion decrease higher on mobile",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Block rate decreased or unchanged",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Low false negative rate 1.8%",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "False positive rate 6.6%",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Increase quality of SSA newcomer edits",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Increase likelihood of adding references",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Newcomers report feeling safe and confident",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Experienced volunteers audit default configurations",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Newcomers more aware of need for references",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Risk: edit quality decreases",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Risk: unreliable citations harder to patrol",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Risk: edit completion rate drastically decreases",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Risk: edit abandonment rate drastically increases",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Risk: blocks increase",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Risk: high false positive or negative rates",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Risk: Edit Check too resource intensive",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    }
+   ],
+   "judged": {
+    "right": 1,
+    "wrong_was_right": 21,
+    "wrong_both": 6,
+    "not_in_gold": 46
+   },
+   "before": {
+    "typed_f1": 0.3842,
+    "type_accuracy": 0.7907,
+    "confusable": {
+     "gold": 15,
+     "found": 11,
+     "typed": 10,
+     "predicted_into": 29,
+     "typed_recall": 0.6667,
+     "typed_precision": 0.3793,
+     "typed_f1": 0.4835,
+     "type_accuracy": 0.9091,
+     "typed_keys": [
+      "goal-moderators-engaged",
+      "goal-newcomers-confident",
+      "goal-norms-legible",
+      "link-check",
+      "multi-check",
+      "paste-check",
+      "reference-check",
+      "suggestion-mode",
+      "textmatch",
+      "tone-check"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 5,
+     "found": 4,
+     "typed": 3,
+     "predicted_into": 22,
+     "typed_recall": 0.6,
+     "typed_precision": 0.1818,
+     "typed_f1": 0.2791,
+     "type_accuracy": 0.75,
+     "typed_keys": [
+      "goal-newcomers-confident",
+      "link-check",
+      "reference-check"
+     ]
+    }
+   },
+   "after": {
+    "typed_f1": 0.2486,
+    "type_accuracy": 0.5116,
+    "confusable": {
+     "gold": 15,
+     "found": 11,
+     "typed": 11,
+     "predicted_into": 97,
+     "typed_recall": 0.7333,
+     "typed_precision": 0.1856,
+     "typed_f1": 0.2962,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-moderators-engaged",
+      "goal-newcomers-confident",
+      "goal-norms-legible",
+      "link-check",
+      "multi-check",
+      "paste-check",
+      "principle-minimize-false-positives",
+      "reference-check",
+      "suggestion-mode",
+      "textmatch",
+      "tone-check"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 5,
+     "found": 4,
+     "typed": 4,
+     "predicted_into": 90,
+     "typed_recall": 0.8,
+     "typed_precision": 0.1222,
+     "typed_f1": 0.212,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-newcomers-confident",
+      "link-check",
+      "principle-minimize-false-positives",
+      "reference-check"
+     ]
+    }
+   }
+  },
+  {
+   "document": "edit_check",
+   "take": 2,
+   "status": "scored",
+   "split": "dev",
+   "suggestions": [
+    {
+     "title": "Edit Check",
+     "typed": "product.softwarecapability",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "Project start",
+     "typed": "product.milestone",
+     "suggested": "technology.technologyprocess"
+    },
+    {
+     "title": "Newcomers and Junior Contributors from Sub-Saharan Africa",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Moderators at English and French Wikipedias",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "LLMs effective at corroborating sources in English",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Detect new content added without reference",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Mobile publishing workflow Edit Check step",
+     "typed": "product.workflowstep",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "Multi-Check deployment June 25, 2025",
+     "typed": "product.milestone",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "Experienced volunteers/moderators",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Inexperienced volunteers",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "People learning the basics of contributing",
+     "typed": "product.persona",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "Visual editor teaches technical skills successfully",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Editing interfaces don't surface policies",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Reverted newcomers become demotivated and leave",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Experienced volunteers burdened educating newcomers",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Wikipedia projects struggle to grow and diversify",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Newcomers more likely in Africa or Asia",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Movement struggles to retain non-Western editors",
+     "typed": "motivation.driver",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Sub-Saharan Africa underrepresented among editors",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "80% of SSA editors use English or French Wikipedia",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Activate reference check on new unreferenced paragraph in main namespace",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Moderators must be empowered to configure Edit Check",
+     "typed": "motivation.principle",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Audit and edit reference check activation logic",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Review edits of people shown Edit Check",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Multi-Check increased referenced unreverted edits",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Siderail design release December 2024",
+     "typed": "product.milestone",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "Multiple checks 1.3 times more likely to include reference",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Multi-check 34.7% lower revert rate",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "5.5% more users publish referenced edits",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "No completion decrease up to 5 checks",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Multiple checks not disrupting editors",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Siderail revert rate decreased 15.7%",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Siderail referenced edits increased 8%",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Siderail edit completion increased 3.2%",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Reference declines decreased 4.7%",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Siderail design change net positive",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Reference Check increased edit quality without disruption",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Reference Check as default-on is net positive",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "2.2 times more likely to publish constructive referenced edit",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Mobile 4.2 times more likely constructive referenced edit",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Revert rate decreased 8.6%",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "SSA edits 53% less likely reverted",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "16% higher constructive retention",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "10% edit completion decrease with Reference Check",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "No increase in block rate",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Low false negative rate 1.8%",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "False positive rate 6.6%",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Increase quality of SSA newcomer edits",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Increase likelihood SSA newcomers add references",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "SSA newcomers report feeling safe and confident",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Experienced volunteers audit Edit Check configurations",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Newcomers more aware of need for references",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Risk: edit quality decreases",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Risk: unreliable citations harder to patrol",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Risk: edit completion rate drastically decreases",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Risk: edit abandonment rate drastically increases",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Risk: blocks increase",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Risk: high false positive or negative rates",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Risk: Edit Check too resource intensive to scale",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    }
+   ],
+   "judged": {
+    "right": 0,
+    "wrong_was_right": 20,
+    "wrong_both": 6,
+    "not_in_gold": 33
+   },
+   "before": {
+    "typed_f1": 0.425,
+    "type_accuracy": 0.85,
+    "confusable": {
+     "gold": 15,
+     "found": 11,
+     "typed": 11,
+     "predicted_into": 23,
+     "typed_recall": 0.7333,
+     "typed_precision": 0.5217,
+     "typed_f1": 0.6097,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-moderators-engaged",
+      "goal-newcomers-confident",
+      "goal-norms-legible",
+      "link-check",
+      "multi-check",
+      "paste-check",
+      "principle-minimize-false-positives",
+      "reference-check",
+      "suggestion-mode",
+      "textmatch",
+      "tone-check"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 5,
+     "found": 4,
+     "typed": 4,
+     "predicted_into": 16,
+     "typed_recall": 0.8,
+     "typed_precision": 0.3125,
+     "typed_f1": 0.4494,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-newcomers-confident",
+      "link-check",
+      "principle-minimize-false-positives",
+      "reference-check"
+     ]
+    }
+   },
+   "after": {
+    "typed_f1": 0.25,
+    "type_accuracy": 0.5,
+    "confusable": {
+     "gold": 15,
+     "found": 11,
+     "typed": 11,
+     "predicted_into": 81,
+     "typed_recall": 0.7333,
+     "typed_precision": 0.2099,
+     "typed_f1": 0.3264,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-moderators-engaged",
+      "goal-newcomers-confident",
+      "goal-norms-legible",
+      "link-check",
+      "multi-check",
+      "paste-check",
+      "principle-minimize-false-positives",
+      "reference-check",
+      "suggestion-mode",
+      "textmatch",
+      "tone-check"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 5,
+     "found": 4,
+     "typed": 4,
+     "predicted_into": 74,
+     "typed_recall": 0.8,
+     "typed_precision": 0.1351,
+     "typed_f1": 0.2312,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-newcomers-confident",
+      "link-check",
+      "principle-minimize-false-positives",
+      "reference-check"
+     ]
+    }
+   }
+  },
+  {
+   "document": "edit_check",
+   "take": 3,
+   "status": "scored",
+   "split": "dev",
+   "suggestions": [
+    {
+     "title": "Newcomers and Junior Contributors from Sub-Saharan Africa",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Moderators at English and French Wikipedias",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Wikipedia projects",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Volunteers can audit and edit activation logic",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Volunteers can review edits of people shown Edit Check",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "LLMs effective at checking source corroboration in English",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Experienced volunteers/moderators",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Inexperienced volunteers",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Newcomer learning the basics",
+     "typed": "product.persona",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "Moderators must be empowered to configure Edit Check",
+     "typed": "motivation.principle",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Minimize false positives with per-project evolvable heuristic",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Trigger when at least one new paragraph added",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Trigger when new paragraph lacks reference",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Trigger only in main namespace",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Edit checks shown at side on desktop",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Visual editor teaches technical skills successfully",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Editors do not surface policies and guidelines",
+     "typed": "motivation.driver",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Reverted newcomers become demotivated and leave",
+     "typed": "motivation.driver",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Moderators burdened reverting low-quality edits",
+     "typed": "motivation.driver",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Projects struggle to grow and diversify",
+     "typed": "motivation.driver",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Newcomers twice as likely in Africa or Asia",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Movement struggles to retain non-European/NA editors",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Sub-Saharan Africa underrepresented among editors",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "80% of SSA editors use English or French Wikipedia",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Multi-Check deployed to all Reference Check wikis",
+     "typed": "product.milestone",
+     "suggested": "technology.technologyprocess"
+    },
+    {
+     "title": "Multi-Check increased referenced non-reverted edits",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "December 2024 desktop design release",
+     "typed": "product.milestone",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "Multiple checks 1.3x more likely to add reference",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "34.7% revert rate decrease with multiple checks",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "5.5% more users publish referenced edits",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "No completion decrease up to 5 checks",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Multiple-check sessions completion 76.1% vs 75%",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "52.5% vs 39.7% include a new reference",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Siderail revert rate decreased 15.7%",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Siderail references increased 8%",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Siderail edit completion up 3.2%",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Declining to add reference decreased 4.7%",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Siderail design change net positive",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Reference Check increased edit quality without disruption",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Default-on Reference Check would be net positive",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "2.2x more likely constructive referenced edit",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Mobile 4.2x more likely constructive referenced edit",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Revert rate decreased 8.6%",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "SSA edits 53% less likely reverted",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "16% higher constructive retention",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "10% decrease in edit completion rate",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Block rate decreased or unchanged",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Low false negative rate 1.8%",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "False positive rate 6.6%",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Increase quality of SSA newcomer edits",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Increase likelihood of adding references",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Newcomers report feeling safe and confident",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Volunteers audit and iterate default configurations",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Newcomers more aware of need for references",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Risk: edit quality decreases",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Risk: unreliable citations harder to patrol",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Risk: edit completion rate drastically decreases",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Risk: edit abandonment rate drastically increases",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Risk: blocks increase",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Risk: high false positive or negative rates",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Risk: Edit Check too resource intensive to scale",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    }
+   ],
+   "judged": {
+    "right": 0,
+    "wrong_was_right": 19,
+    "wrong_both": 6,
+    "not_in_gold": 36
+   },
+   "before": {
+    "typed_f1": 0.4096,
+    "type_accuracy": 0.8095,
+    "confusable": {
+     "gold": 15,
+     "found": 11,
+     "typed": 11,
+     "predicted_into": 25,
+     "typed_recall": 0.7333,
+     "typed_precision": 0.48,
+     "typed_f1": 0.5802,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-moderators-engaged",
+      "goal-newcomers-confident",
+      "goal-norms-legible",
+      "link-check",
+      "multi-check",
+      "paste-check",
+      "principle-minimize-false-positives",
+      "reference-check",
+      "suggestion-mode",
+      "textmatch",
+      "tone-check"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 5,
+     "found": 4,
+     "typed": 4,
+     "predicted_into": 18,
+     "typed_recall": 0.8,
+     "typed_precision": 0.2778,
+     "typed_f1": 0.4124,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-newcomers-confident",
+      "link-check",
+      "principle-minimize-false-positives",
+      "reference-check"
+     ]
+    }
+   },
+   "after": {
+    "typed_f1": 0.2289,
+    "type_accuracy": 0.4524,
+    "confusable": {
+     "gold": 15,
+     "found": 11,
+     "typed": 10,
+     "predicted_into": 85,
+     "typed_recall": 0.6667,
+     "typed_precision": 0.1765,
+     "typed_f1": 0.2791,
+     "type_accuracy": 0.9091,
+     "typed_keys": [
+      "goal-moderators-engaged",
+      "goal-newcomers-confident",
+      "goal-norms-legible",
+      "link-check",
+      "multi-check",
+      "paste-check",
+      "reference-check",
+      "suggestion-mode",
+      "textmatch",
+      "tone-check"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 5,
+     "found": 4,
+     "typed": 3,
+     "predicted_into": 78,
+     "typed_recall": 0.6,
+     "typed_precision": 0.1026,
+     "typed_f1": 0.1752,
+     "type_accuracy": 0.75,
+     "typed_keys": [
+      "goal-newcomers-confident",
+      "link-check",
+      "reference-check"
+     ]
+    }
+   }
+  },
+  {
+   "document": "gitlab_architecture",
+   "take": 1,
+   "status": "scored",
+   "split": "dev",
+   "suggestions": [
+    {
+     "title": "GitLab now operates under a single codebase",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "GitLab Shell SSH keys file must never be manually edited",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Linux vs Kubernetes behavioural differences",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Shared files unavailable on Kubernetes",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "All connections use Unix sockets unless noted",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Gitaly handles all Git level access since 11.3.0",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Systems administrators and GitLab Support Engineers",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Alleviate pressure from Puma",
+     "typed": "motivation.goal",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Faster request/response cycle via background jobs",
+     "typed": "motivation.value",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Require S3-compatible object storage",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Log responsibly",
+     "typed": "motivation.goal",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "UI-managed settings give better user experience",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Add gitlab.yml settings to Omnibus, Charts and GDK",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "GitLab.com architecture useful only at millions of users",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    }
+   ],
+   "judged": {
+    "right": 1,
+    "wrong_was_right": 2,
+    "wrong_both": 0,
+    "not_in_gold": 11
+   },
+   "before": {
+    "typed_f1": 0.6857,
+    "type_accuracy": 0.9655,
+    "confusable": {
+     "gold": 20,
+     "found": 12,
+     "typed": 10,
+     "predicted_into": 21,
+     "typed_recall": 0.5,
+     "typed_precision": 0.619,
+     "typed_f1": 0.5532,
+     "type_accuracy": 0.8333,
+     "typed_keys": [
+      "alleviate-puma-pressure",
+      "api-first",
+      "fast-ssh-key-lookup",
+      "gitlab-geo",
+      "jaeger-integration",
+      "kubernetes-compatibility-first",
+      "object-storage",
+      "remove-nfs-need",
+      "runway",
+      "sentry-integration"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 8,
+     "found": 4,
+     "typed": 4,
+     "predicted_into": 15,
+     "typed_recall": 0.5,
+     "typed_precision": 0.4667,
+     "typed_f1": 0.4828,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "fast-ssh-key-lookup",
+      "jaeger-integration",
+      "object-storage",
+      "sentry-integration"
+     ]
+    }
+   },
+   "after": {
+    "typed_f1": 0.6776,
+    "type_accuracy": 0.954,
+    "confusable": {
+     "gold": 20,
+     "found": 12,
+     "typed": 10,
+     "predicted_into": 33,
+     "typed_recall": 0.5,
+     "typed_precision": 0.3939,
+     "typed_f1": 0.4407,
+     "type_accuracy": 0.8333,
+     "typed_keys": [
+      "api-first",
+      "fast-ssh-key-lookup",
+      "gitlab-geo",
+      "jaeger-integration",
+      "kubernetes-compatibility-first",
+      "object-storage",
+      "prefer-application-settings",
+      "remove-nfs-need",
+      "runway",
+      "sentry-integration"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 8,
+     "found": 4,
+     "typed": 4,
+     "predicted_into": 26,
+     "typed_recall": 0.5,
+     "typed_precision": 0.2692,
+     "typed_f1": 0.35,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "fast-ssh-key-lookup",
+      "jaeger-integration",
+      "object-storage",
+      "sentry-integration"
+     ]
+    }
+   }
+  },
+  {
+   "document": "gitlab_architecture",
+   "take": 2,
+   "status": "scored",
+   "split": "dev",
+   "suggestions": [
+    {
+     "title": "GitLab operates under a single codebase",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Growing Kubernetes deployments",
+     "typed": "motivation.driver",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Do not manually edit SSH keys file",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Linux vs Kubernetes behaviour differences",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "No shared files on Kubernetes",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Systems administrators",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "GitLab Support Engineers",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Alleviate pressure from Puma",
+     "typed": "motivation.goal",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Background jobs speed request/response cycle",
+     "typed": "motivation.value",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "S3-compatible object storage required",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Object storage provider choice is customer's responsibility",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Log responsibly",
+     "typed": "motivation.goal",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Components run as different system users",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "UI settings management is better user experience",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Modifying gitlab.yml may be poor tradeoff",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "sudo commands unreliable on RHEL",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "GitLab.com architecture useful only at scale",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    }
+   ],
+   "judged": {
+    "right": 1,
+    "wrong_was_right": 5,
+    "wrong_both": 0,
+    "not_in_gold": 11
+   },
+   "before": {
+    "typed_f1": 0.6885,
+    "type_accuracy": 0.9545,
+    "confusable": {
+     "gold": 20,
+     "found": 12,
+     "typed": 11,
+     "predicted_into": 23,
+     "typed_recall": 0.55,
+     "typed_precision": 0.4783,
+     "typed_f1": 0.5116,
+     "type_accuracy": 0.9167,
+     "typed_keys": [
+      "alleviate-puma-pressure",
+      "api-first",
+      "fast-ssh-key-lookup",
+      "gitlab-geo",
+      "jaeger-integration",
+      "kubernetes-compatibility-first",
+      "object-storage",
+      "remove-nfs-need",
+      "runway",
+      "sentry-integration",
+      "smtp-gateway"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 8,
+     "found": 4,
+     "typed": 4,
+     "predicted_into": 16,
+     "typed_recall": 0.5,
+     "typed_precision": 0.25,
+     "typed_f1": 0.3333,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "fast-ssh-key-lookup",
+      "jaeger-integration",
+      "object-storage",
+      "sentry-integration"
+     ]
+    }
+   },
+   "after": {
+    "typed_f1": 0.6639,
+    "type_accuracy": 0.9205,
+    "confusable": {
+     "gold": 20,
+     "found": 12,
+     "typed": 11,
+     "predicted_into": 38,
+     "typed_recall": 0.55,
+     "typed_precision": 0.3158,
+     "typed_f1": 0.4012,
+     "type_accuracy": 0.9167,
+     "typed_keys": [
+      "api-first",
+      "fast-ssh-key-lookup",
+      "gitlab-geo",
+      "jaeger-integration",
+      "kubernetes-compatibility-first",
+      "object-storage",
+      "prefer-application-settings",
+      "remove-nfs-need",
+      "runway",
+      "sentry-integration",
+      "smtp-gateway"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 8,
+     "found": 4,
+     "typed": 4,
+     "predicted_into": 30,
+     "typed_recall": 0.5,
+     "typed_precision": 0.1667,
+     "typed_f1": 0.25,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "fast-ssh-key-lookup",
+      "jaeger-integration",
+      "object-storage",
+      "sentry-integration"
+     ]
+    }
+   }
+  },
+  {
+   "document": "gitlab_architecture",
+   "take": 3,
+   "status": "scored",
+   "split": "dev",
+   "suggestions": [
+    {
+     "title": "GitLab operates under a single codebase",
+     "typed": "motivation.outcome",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "SSH keys file must not be manually edited",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Linux vs Kubernetes behaviour differs fundamentally",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "No shared files on Kubernetes",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "GitLab CI/CD",
+     "typed": "product.softwarecapability",
+     "suggested": "technology.technologyprocess"
+    },
+    {
+     "title": "Systems administrators",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "GitLab Support Engineers",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Background jobs enable faster request/response cycle",
+     "typed": "motivation.value",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Components run as separate system users",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "gitlab.yml settings must be added to Omnibus, Charts, GDK",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "GitLab.com architecture only useful at massive scale",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    }
+   ],
+   "judged": {
+    "right": 0,
+    "wrong_was_right": 5,
+    "wrong_both": 0,
+    "not_in_gold": 6
+   },
+   "before": {
+    "typed_f1": 0.7644,
+    "type_accuracy": 0.9773,
+    "confusable": {
+     "gold": 20,
+     "found": 10,
+     "typed": 10,
+     "predicted_into": 16,
+     "typed_recall": 0.5,
+     "typed_precision": 0.75,
+     "typed_f1": 0.6,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "api-first",
+      "gitlab-geo",
+      "jaeger-integration",
+      "kubernetes-compatibility-first",
+      "object-storage",
+      "prefer-application-settings",
+      "remove-nfs-need",
+      "runway",
+      "sentry-integration",
+      "smtp-gateway"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 8,
+     "found": 3,
+     "typed": 3,
+     "predicted_into": 9,
+     "typed_recall": 0.375,
+     "typed_precision": 0.5556,
+     "typed_f1": 0.4478,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "jaeger-integration",
+      "object-storage",
+      "sentry-integration"
+     ]
+    }
+   },
+   "after": {
+    "typed_f1": 0.7289,
+    "type_accuracy": 0.9318,
+    "confusable": {
+     "gold": 20,
+     "found": 10,
+     "typed": 10,
+     "predicted_into": 27,
+     "typed_recall": 0.5,
+     "typed_precision": 0.4815,
+     "typed_f1": 0.4906,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "api-first",
+      "gitlab-geo",
+      "jaeger-integration",
+      "kubernetes-compatibility-first",
+      "object-storage",
+      "prefer-application-settings",
+      "remove-nfs-need",
+      "runway",
+      "sentry-integration",
+      "smtp-gateway"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 8,
+     "found": 3,
+     "typed": 3,
+     "predicted_into": 20,
+     "typed_recall": 0.375,
+     "typed_precision": 0.3,
+     "typed_f1": 0.3333,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "jaeger-integration",
+      "object-storage",
+      "sentry-integration"
+     ]
+    }
+   }
+  },
+  {
+   "document": "wikimedia_enterprise",
+   "take": 1,
+   "status": "scored",
+   "split": "holdout",
+   "suggestions": [
+    {
+     "title": "Service launched October 2021",
+     "typed": "product.milestone",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "High barrier to entry for using Wikimedia data",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Movement Strategy recommendations",
+     "typed": "motivation.driver",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Massive companies benefit without reinvesting",
+     "typed": "motivation.driver",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Financial benefit mostly from few heavy for-profit users",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Democratize data for less-resourced organizations",
+     "typed": "motivation.principle",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "High-volume commercial reusers",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Universities and university researchers",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Frequency",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Reliability",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Quality",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Community editing tools out of scope",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Movement never received benefits from reuser revenue",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Avoid revenue dependencies and undue external influence",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Primary decision making rests with WMF",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Who criterion",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "What criterion",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Must abide by copyright licenses",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Need criterion",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Exceptional access only after standard options exhausted",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Obligation criterion",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Mission alignment criterion",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "No closed knowledge silos or proprietary forks",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Values alignment criterion",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Commercial Sales and Contracts Policy",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Demonstrate commitment to open knowledge",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Business model not in conflict with Wikimedia values",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Compressed dumps updated monthly/weekly/daily",
+     "typed": "product.feature",
+     "suggested": "technology.technologyprocess"
+    },
+    {
+     "title": "Filter changes to limit processing",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Hourly batch files",
+     "typed": "product.feature",
+     "suggested": "technology.technologyprocess"
+    }
+   ],
+   "judged": {
+    "right": 0,
+    "wrong_was_right": 21,
+    "wrong_both": 1,
+    "not_in_gold": 8
+   },
+   "before": {
+    "typed_f1": 0.6178,
+    "type_accuracy": 0.9365,
+    "confusable": {
+     "gold": 23,
+     "found": 17,
+     "typed": 17,
+     "predicted_into": 24,
+     "typed_recall": 0.7391,
+     "typed_precision": 0.5417,
+     "typed_f1": 0.6252,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "cloud-vps",
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-reader-experience",
+      "goal-resource-load",
+      "goal-serve-commercial-reusers",
+      "paws",
+      "principle-access-for-all",
+      "principle-avoid-revenue-dependency",
+      "principle-gratis",
+      "principle-libre",
+      "principle-non-exclusivity",
+      "principle-revenue-supports-mission",
+      "toolforge"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 14,
+     "found": 9,
+     "typed": 9,
+     "predicted_into": 17,
+     "typed_recall": 0.6429,
+     "typed_precision": 0.3529,
+     "typed_f1": 0.4557,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "cloud-vps",
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-resource-load",
+      "principle-avoid-revenue-dependency",
+      "toolforge"
+     ]
+    }
+   },
+   "after": {
+    "typed_f1": 0.4817,
+    "type_accuracy": 0.7302,
+    "confusable": {
+     "gold": 23,
+     "found": 17,
+     "typed": 17,
+     "predicted_into": 51,
+     "typed_recall": 0.7391,
+     "typed_precision": 0.3922,
+     "typed_f1": 0.5124,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "cloud-vps",
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-reader-experience",
+      "goal-resource-load",
+      "goal-serve-commercial-reusers",
+      "paws",
+      "principle-access-for-all",
+      "principle-avoid-revenue-dependency",
+      "principle-gratis",
+      "principle-libre",
+      "principle-non-exclusivity",
+      "principle-revenue-supports-mission",
+      "toolforge"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 14,
+     "found": 9,
+     "typed": 9,
+     "predicted_into": 44,
+     "typed_recall": 0.6429,
+     "typed_precision": 0.2955,
+     "typed_f1": 0.4048,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "cloud-vps",
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-resource-load",
+      "principle-avoid-revenue-dependency",
+      "toolforge"
+     ]
+    }
+   }
+  },
+  {
+   "document": "wikimedia_enterprise",
+   "take": 2,
+   "status": "scored",
+   "split": "holdout",
+   "suggestions": [
+    {
+     "title": "Service announced March 2021",
+     "typed": "product.milestone",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "Service launched October 2021",
+     "typed": "product.milestone",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "High barrier to entry for Wikimedia data",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Content hard for machines to understand",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Movement Strategy recommendations",
+     "typed": "motivation.driver",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Few massive companies use projects' data",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Companies should reinvest in Wikimedia communities",
+     "typed": "motivation.driver",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Financial benefit from few heavy for-profit users",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "High-volume commercial reusers",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Universities and university researchers",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Archives and archivists",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Frequency",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Reliability",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Quality",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Community editing tools out of scope",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Movement never benefited from reuse revenue",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Avoid revenue dependencies and undue influence",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Enterprise offering not required for reuse",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Primary decision making rests with Foundation",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Who criterion",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "What criterion",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Need criterion",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Obligation criterion",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Mission alignment criterion",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Values alignment criterion",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Users must abide by copyright licenses",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Exceptional access only after standard options exhausted",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "No closed knowledge silos",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Demonstrate commitment to open knowledge",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Business model must not conflict with values",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Compressed dumps",
+     "typed": "product.feature",
+     "suggested": "technology.technologyprocess"
+    },
+    {
+     "title": "Batch",
+     "typed": "product.feature",
+     "suggested": "technology.technologyprocess"
+    },
+    {
+     "title": "Wikimedia Foundation Commercial Sales and Contracts Policy",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    }
+   ],
+   "judged": {
+    "right": 0,
+    "wrong_was_right": 20,
+    "wrong_both": 2,
+    "not_in_gold": 11
+   },
+   "before": {
+    "typed_f1": 0.6344,
+    "type_accuracy": 0.9672,
+    "confusable": {
+     "gold": 23,
+     "found": 19,
+     "typed": 19,
+     "predicted_into": 25,
+     "typed_recall": 0.8261,
+     "typed_precision": 0.72,
+     "typed_f1": 0.7694,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "cloud-vps",
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-reader-experience",
+      "goal-resource-load",
+      "goal-serve-commercial-reusers",
+      "paws",
+      "principle-access-for-all",
+      "principle-avoid-revenue-dependency",
+      "principle-gratis",
+      "principle-libre",
+      "principle-non-exclusivity",
+      "principle-revenue-supports-mission",
+      "realtime-batch",
+      "realtime-streaming",
+      "toolforge"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 14,
+     "found": 11,
+     "typed": 11,
+     "predicted_into": 17,
+     "typed_recall": 0.7857,
+     "typed_precision": 0.5882,
+     "typed_f1": 0.6728,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "cloud-vps",
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-resource-load",
+      "principle-avoid-revenue-dependency",
+      "realtime-batch",
+      "realtime-streaming",
+      "toolforge"
+     ]
+    }
+   },
+   "after": {
+    "typed_f1": 0.4946,
+    "type_accuracy": 0.7541,
+    "confusable": {
+     "gold": 23,
+     "found": 19,
+     "typed": 18,
+     "predicted_into": 56,
+     "typed_recall": 0.7826,
+     "typed_precision": 0.4286,
+     "typed_f1": 0.5538,
+     "type_accuracy": 0.9474,
+     "typed_keys": [
+      "cloud-vps",
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-reader-experience",
+      "goal-resource-load",
+      "goal-serve-commercial-reusers",
+      "paws",
+      "principle-access-for-all",
+      "principle-avoid-revenue-dependency",
+      "principle-gratis",
+      "principle-libre",
+      "principle-non-exclusivity",
+      "principle-revenue-supports-mission",
+      "realtime-streaming",
+      "toolforge"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 14,
+     "found": 11,
+     "typed": 10,
+     "predicted_into": 48,
+     "typed_recall": 0.7143,
+     "typed_precision": 0.3333,
+     "typed_f1": 0.4545,
+     "type_accuracy": 0.9091,
+     "typed_keys": [
+      "cloud-vps",
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-resource-load",
+      "principle-avoid-revenue-dependency",
+      "realtime-streaming",
+      "toolforge"
+     ]
+    }
+   }
+  },
+  {
+   "document": "wikimedia_enterprise",
+   "take": 3,
+   "status": "scored",
+   "split": "holdout",
+   "suggestions": [
+    {
+     "title": "Service announced March 2021",
+     "typed": "product.milestone",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "Service launched October 2021",
+     "typed": "product.milestone",
+     "suggested": "product.feature"
+    },
+    {
+     "title": "High barrier to entry for using Wikimedia data",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Content hard for machines to segment",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Movement Strategy recommendations on sustainability and user experience",
+     "typed": "motivation.driver",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Few massive companies use Wikimedia data",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Community feeling that companies should reinvest",
+     "typed": "motivation.driver",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Financial benefit feeds back into the movement",
+     "typed": "motivation.value",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Democratize data and level the playing field",
+     "typed": "motivation.principle",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Universities and researchers",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Frequency",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Reliability",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Quality",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Community editing tools out of scope",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Movement received no return from commercial revenue",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Avoid revenue dependencies and undue external influence",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Project in early learning period",
+     "typed": "motivation.assessment",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Who criterion",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "What criterion",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Abide by copyright licenses",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Need criterion",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Exceptional access only after standard options exhausted",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Obligation criterion",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Exceptional access is in-kind support",
+     "typed": "motivation.meaning",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Mission alignment criterion",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "No closed knowledge silos or proprietary forks",
+     "typed": "motivation.constraint",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Values alignment criterion",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Demonstrate commitment to open knowledge",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Business model not in conflict with Wikimedia values",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.principle"
+    },
+    {
+     "title": "Compressed dumps updated monthly/weekly/daily",
+     "typed": "product.feature",
+     "suggested": "technology.technologyprocess"
+    },
+    {
+     "title": "High-volume commercial reusers",
+     "typed": "motivation.stakeholder",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Reliable data gathering beyond HTML",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Filtered changes and stable connections",
+     "typed": "motivation.requirement",
+     "suggested": "motivation.goal"
+    },
+    {
+     "title": "Hourly batch of changed articles",
+     "typed": "product.feature",
+     "suggested": "technology.technologyprocess"
+    }
+   ],
+   "judged": {
+    "right": 0,
+    "wrong_was_right": 20,
+    "wrong_both": 2,
+    "not_in_gold": 12
+   },
+   "before": {
+    "typed_f1": 0.5699,
+    "type_accuracy": 0.9649,
+    "confusable": {
+     "gold": 23,
+     "found": 14,
+     "typed": 14,
+     "predicted_into": 27,
+     "typed_recall": 0.6087,
+     "typed_precision": 0.4815,
+     "typed_f1": 0.5377,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-reader-experience",
+      "goal-resource-load",
+      "goal-serve-commercial-reusers",
+      "principle-access-for-all",
+      "principle-avoid-revenue-dependency",
+      "principle-gratis",
+      "principle-libre",
+      "principle-non-exclusivity",
+      "principle-revenue-supports-mission"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 14,
+     "found": 7,
+     "typed": 7,
+     "predicted_into": 20,
+     "typed_recall": 0.5,
+     "typed_precision": 0.3,
+     "typed_f1": 0.375,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-resource-load",
+      "principle-avoid-revenue-dependency"
+     ]
+    }
+   },
+   "after": {
+    "typed_f1": 0.4249,
+    "type_accuracy": 0.7193,
+    "confusable": {
+     "gold": 23,
+     "found": 14,
+     "typed": 14,
+     "predicted_into": 58,
+     "typed_recall": 0.6087,
+     "typed_precision": 0.3103,
+     "typed_f1": 0.4111,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-reader-experience",
+      "goal-resource-load",
+      "goal-serve-commercial-reusers",
+      "principle-access-for-all",
+      "principle-avoid-revenue-dependency",
+      "principle-gratis",
+      "principle-libre",
+      "principle-non-exclusivity",
+      "principle-revenue-supports-mission"
+     ]
+    },
+    "confusable_unseen": {
+     "gold": 14,
+     "found": 7,
+     "typed": 7,
+     "predicted_into": 51,
+     "typed_recall": 0.5,
+     "typed_precision": 0.2157,
+     "typed_f1": 0.3014,
+     "type_accuracy": 1.0,
+     "typed_keys": [
+      "goal-attribution",
+      "goal-content",
+      "goal-democratize-data",
+      "goal-fundraising",
+      "goal-reach",
+      "goal-resource-load",
+      "principle-avoid-revenue-dependency"
+     ]
+    }
+   }
+  }
+ ]
+}

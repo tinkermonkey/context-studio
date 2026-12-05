@@ -82,7 +82,7 @@ REPORT_FILE = RESULTS / "benchmark.json"
 TAKES = (1, 2, 3)
 DOCUMENTS = DEV_DOCUMENTS + HOLDOUT_DOCUMENTS
 # The experiment's cap (asked for before anything was spent)
-BUDGET_USD = 2.0
+BUDGET_USD = 1.0
 # The decision rule (set before any answer was recorded): the noise threshold
 # on typed F1 over the confusable individuals, dev decides, the holdout can veto
 PAYOFF_DELTA = 0.08
@@ -418,6 +418,26 @@ def judge_suggestions(
     return counts
 
 
+def oracle_typing(
+    gold: Gold, predicted: list[Predicted], classes: frozenset[str]
+) -> list[Predicted]:
+    """
+    The ceiling for any retyping: every prediction that matches a gold
+    individual of `classes`, or that matches one and is typed into `classes`,
+    given that individual's gold class.
+    """
+    matches = match_individuals(gold, predicted)
+    return [
+        (
+            replace(p, class_refs=(matches[i].class_ref,))
+            if i in matches
+            and (matches[i].class_ref in classes or classes.intersection(p.class_refs))
+            else p
+        )
+        for i, p in enumerate(predicted)
+    ]
+
+
 def run_all(model: RecordedDecisionModel) -> dict[str, Any]:
     """Every take of every document: scores before and after, and the suggestions."""
     classes = confusable_classes()
@@ -431,7 +451,8 @@ def run_all(model: RecordedDecisionModel) -> dict[str, Any]:
                 continue
             before, after, suggestions = planned
             arms = {}
-            for arm, predicted in (("before", before), ("after", after)):
+            oracle = oracle_typing(gold, before, classes)
+            for arm, predicted in (("before", before), ("after", after), ("oracle", oracle)):
                 overall = score(gold, predicted).metrics
                 arms[arm] = {
                     "typed_f1": overall["typed_f1"],
@@ -486,6 +507,7 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
                     "confusable_typed_f1": [
                         round(m(a, ("confusable", "typed_f1")), 4) for a in ("before", "after")
                     ],
+                    "oracle_confusable_typed_f1": round(m("oracle", ("confusable", "typed_f1")), 4),
                     "confusable_type_accuracy": [
                         round(m(a, ("confusable", "type_accuracy")), 4) for a in ("before", "after")
                     ],
@@ -513,6 +535,9 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
             ),
             "delta_unseen_typed_f1": _mean(
                 [t["unseen_typed_f1"][1] - t["unseen_typed_f1"][0] for t in per_take]
+            ),
+            "oracle_delta_confusable_typed_f1": _mean(
+                [t["oracle_confusable_typed_f1"] - t["confusable_typed_f1"][0] for t in per_take]
             ),
             "delta_typed_f1": _mean([t["typed_f1"][1] - t["typed_f1"][0] for t in per_take]),
             "suggestions": judged,

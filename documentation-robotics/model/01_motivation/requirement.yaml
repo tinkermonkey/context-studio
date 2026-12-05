@@ -1025,7 +1025,7 @@ motivation.requirement.litmus-tests-advise-extraction-and-never-retype:
   type: requirement
   layer_id: motivation
   name: Litmus tests advise extraction and never retype
-  description: "When extraction types an individual, the kept litmus tests on its class and that class's siblings are asked against its passage, and their answers are shown to the reviewer with any class they point to. The answers never change the class the extraction proposed: the reviewer (or an advocate) decides."
+  description: "When extraction types an individual, the kept litmus tests on its class and that class's siblings are asked against its passage, and their answers are shown to the reviewer with any class they point to. A test that contrasts two classes points somewhere only for an individual typed into one of them. The answers never change the class the extraction proposed: the reviewer (or an advocate) decides."
   attributes:
     requirementType: functional
     priority: high
