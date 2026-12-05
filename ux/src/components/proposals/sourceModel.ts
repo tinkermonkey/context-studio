@@ -57,7 +57,8 @@ export function sourcePassagesOf(operation: ProposedOperation): SourcePassage[] 
 
 /** An operation's other evidence: quotes, links and claims that name no source passage. */
 export function plainEvidenceOf(operation: ProposedOperation): Record<string, unknown>[] {
-  return (operation.evidence ?? []).filter((item) => !asPassage(item));
+  // Litmus advice (#1997) is shown in its own block
+  return (operation.evidence ?? []).filter((item) => !asPassage(item) && !("litmus" in item));
 }
 
 /** "p. 5", or undefined when the source has no pages. Pages are stored from 1. */
@@ -239,7 +240,9 @@ function refsNamed(operation: ProposedOperation): string[] {
     operation.target_id,
     ...(Array.isArray(distinguishFrom)
       ? distinguishFrom.map((entry: unknown) =>
-          entry && typeof entry === "object" ? (entry as { class_id?: unknown }).class_id : undefined,
+          entry && typeof entry === "object"
+            ? (entry as { class_id?: unknown }).class_id
+            : undefined,
         )
       : []),
   ].flat();

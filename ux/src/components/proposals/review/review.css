@@ -161,6 +161,24 @@
     gap: 10px;
   }
 
+  /* WHY? (#1995): what it should have been and one line, proposed as a litmus example. */
+  .review-why {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .review-why__class {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .review-why__picked {
+    font-weight: 600;
+    color: rgb(var(--canvas-fg-1));
+  }
+
   /* OR SPLIT IT (#1679): the parts, then where each relationship goes. */
   .review-split {
     display: flex;
@@ -1056,6 +1074,57 @@
   }
 
   /* ---- or a better class: the suggestions as class tags ---- */
+  /* Litmus tests asked about an extracted element (#1997). */
+  .review-litmus {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .review-litmus__answer {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 12.5px;
+  }
+
+  .review-litmus__question {
+    color: rgb(var(--canvas-fg-1));
+  }
+
+  .review-litmus__verdict {
+    color: rgb(var(--canvas-fg-2));
+  }
+
+  .review-litmus__suggestion {
+    font-size: 12.5px;
+    color: rgb(var(--canvas-fg-1));
+  }
+
+  /* A litmus operation's THE CHANGE (#2009): plain values read in the canvas's ink. */
+  .review-litmus-change .review-diff__values {
+    color: rgb(var(--canvas-fg-1));
+  }
+
+  /* A litmus example's expected answer in THE CHANGE. */
+  .review-litmus-change__answer[data-answer="yes"] {
+    color: rgb(var(--status-ok-fg));
+  }
+
+  .review-litmus-change__answer[data-answer="no"] {
+    color: rgb(var(--status-error-fg));
+  }
+
+  /* The litmus tests' class among the better-class suggestions. */
+  .review-suggestion__litmus {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: rgb(var(--canvas-fg-3));
+  }
+
   .review-suggestions {
     display: flex;
     flex-wrap: wrap;

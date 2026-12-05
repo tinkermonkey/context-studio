@@ -1,0 +1,82 @@
+id: changeset-1796430345340-yhmwkgksq
+name: measure-litmus-tests
+description: |-
+  Measure a litmus test against its examples with a configured decision model (#1994, design #1333). Each example's snippet is the state and the test's question a yes/no question; a yes is p_yes ≥ 0.5. Agreement (share of examples answered as expected) and the count are stored on the test, and the keep rule sets its state: kept at `litmus.keep_agreement` (0.85) on at least `litmus.keep_min_examples` (10), else draft; a retired test keeps its state. Advisory only: nothing retypes.
+
+  **In scope:**
+  - `application.applicationservice.litmus-measurement` (domain/litmus/measurement.py) and the `litmus` section of config.json
+  - `api.operation.measure-litmus-test`: POST /api/litmus-tests/{test_id}/measure, answering per example so the reviewer sees which disagreed
+  - `ux.subview.litmus-tests-panel` on the class and individual pages: each test with state, agreement on N, polarity, and a Measure action (`ux.dataconfig.use-litmus-tests`, `ux.dataconfig.use-measure-litmus-test`)
+
+  **Done when:** a measure records agreement and state; the keep rule is unit-tested; route, component tests and visual QA pass.
+created: 2026-12-05T00:25:45.351Z
+modified: 2026-12-05T00:46:25.910Z
+status: committed
+baseSnapshot: v2:sha256:7c47b8cde13443f3cc2540ae21c486b3a7b4fb539cf91b4a845e911e44467985
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 17
+  modifications: 0
+  deletions: 0
+lastSequence: 18
+unstaged:
+  - sequence: 1
+    removedAt: 17
+    change:
+      type: add
+      elementId: api.operation.measure-litmus-test
+      layerName: api
+      after:
+        id: 09234d2e-c7fd-4100-977c-9225dae321d9
+        path: api.operation.measure-litmus-test
+        spec_node_id: api.operation
+        type: operation
+        layer_id: api
+        name: Measure Litmus Test
+        description: "POST /api/litmus-tests/{test_id}/measure (body: decision_model, optional: the configured default when left out): measures the test against its examples and returns it with the agreement, the count, the state the keep rule gave, the keep rule, the decision model, the cost and each example's answer (p_yes, answer, agrees). 404 no test; 422 no examples or an unknown decision model; 503 when the decision model is not configured or can't be reached; 502 when it answered unusably."
+        attributes:
+          operationId: measure_litmus_test
+          summary: POST /api/litmus-tests/{test_id}/measure
+          tags: litmus-tests
+        metadata:
+          created_at: 2026-12-05T00:26:01.261Z
+          updated_at: 2026-12-05T00:26:01.261Z
+          version: 1
+        source_reference:
+          provenance: extracted
+          locations:
+            - file: local-server/adapters/web/litmus_routes.py
+              symbol: measure_litmus_test
+      timestamp: 2026-12-05T00:26:01.272Z
+    rewritten: true
+  - sequence: 1
+    removedAt: 18
+    change:
+      type: add
+      elementId: api.operation.measure-litmus-test
+      layerName: api
+      after:
+        id: 09234d2e-c7fd-4100-977c-9225dae321d9
+        path: api.operation.measure-litmus-test
+        spec_node_id: api.operation
+        type: operation
+        layer_id: api
+        name: Measure Litmus Test
+        description: "POST /api/litmus-tests/{test_id}/measure (body: decision_model, optional: the configured default when left out): measures the test against its examples and returns it with the agreement, the count, the state the keep rule gave, the keep rule, the decision model, the cost and each example's answer (snippet, expected answer, p_yes, answer, agrees). 404 no test; 422 no examples or an unknown decision model; 503 when the decision model is not configured or can't be reached; 502 for any other decision-model error."
+        attributes:
+          operationId: measure_litmus_test
+          summary: POST /api/litmus-tests/{test_id}/measure
+          tags: litmus-tests
+        metadata:
+          created_at: 2026-12-05T00:26:01.261Z
+          updated_at: 2026-12-05T00:26:01.261Z
+          version: 1
+        source_reference:
+          provenance: extracted
+          locations:
+            - file: local-server/adapters/web/litmus_routes.py
+              symbol: measure_litmus_test
+      timestamp: 2026-12-05T00:40:17.933Z
+    rewritten: true

@@ -65,3 +65,51 @@ class LitmusTestListResponse(BaseModel):
 
     items: list[LitmusTestSummaryResponse]
     total: int
+
+
+class MeasureLitmusTestRequest(BaseModel):
+    """Which decision model measures the test."""
+
+    decision_model: Optional[str] = Field(
+        default=None,
+        description="A configured decision-model instance; left out, litmus.decision_model"
+        " from config.json, else the default decision model",
+    )
+
+
+class LitmusExampleAnswerResponse(BaseModel):
+    """What the decision model said about one example."""
+
+    example_id: str
+    snippet: str = Field(..., description="The example's passage")
+    expected_answer: bool = Field(..., description="The answer the example expects")
+    p_yes: Optional[float] = Field(
+        default=None, description="The probability of yes (None when the model gave none)"
+    )
+    answer: Optional[bool] = Field(
+        default=None, description="p_yes of 0.5 or more (None when the model gave no p_yes)"
+    )
+    agrees: bool = Field(..., description="The answer is the expected one")
+
+
+class LitmusKeepRuleResponse(BaseModel):
+    """When a measured test is kept (config.json's litmus section)."""
+
+    min_agreement: float = Field(..., description="Least agreement, 0 to 1")
+    min_examples: int = Field(..., description="Fewest examples")
+
+
+class LitmusMeasurementResponse(BaseModel):
+    """A measured litmus test, with each example's answer (#1994)."""
+
+    test: LitmusTestSummaryResponse = Field(
+        ..., description="The test as recorded: agreement, count and the state the keep rule gave"
+    )
+    decision_model: str = Field(..., description="The decision-model instance that answered")
+    agreement: float = Field(..., description="Share of examples answered as expected, 0 to 1")
+    examples: int = Field(..., description="How many examples were asked")
+    keep_rule: LitmusKeepRuleResponse
+    answers: list[LitmusExampleAnswerResponse]
+    cost_usd: Optional[float] = Field(
+        default=None, description="What the calls cost (None when the model has no price)"
+    )

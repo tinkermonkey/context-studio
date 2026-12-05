@@ -1,0 +1,47 @@
+id: changeset-1796435121822-45auyypet
+name: readable-litmus-operations
+description: |-
+  The proposal review page reads litmus operations as what they are instead of raw kinds and ids (#2009): a test by its question, an attachment as "toward Risk" / "away from Assessment" on its test's question, an example by its snippet, expected yes/no and reason.
+
+  **In scope:** `ux.subview.litmus-operation` (the inspector's change block and the list row's inline change for litmus_test, litmus_attachment and litmus_example operations), `ux.dataconfig.use-litmus-tests-by-ids` (the tests an operation names by id, for their question), a test sketch.
+
+  **Done when:** each litmus operation reads as the issue says in the list and the inspector, with component tests and visual QA.
+created: 2026-12-05T01:45:21.833Z
+modified: 2026-12-05T02:01:04.436Z
+status: committed
+baseSnapshot: v2:sha256:70945a6e2224f3d5ed0a1466e6b4cfec286f871d3c24f3926700f47ff41b2e90
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 6
+  modifications: 0
+  deletions: 0
+lastSequence: 6
+unstaged:
+  - sequence: 3
+    removedAt: 6
+    change:
+      type: add
+      elementId: testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet
+      layerName: testing
+      after:
+        id: 324d9a21-5dbe-4e79-b873-69adf3d03993
+        path: testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet
+        spec_node_id: testing.testcasesketch
+        type: testcasesketch
+        layer_id: testing
+        name: Litmus operations read by question, direction and snippet
+        description: A why proposal's draft test, its two attachments and its example render on the review page as the question, 'toward X' / 'away from Y' and the snippet with yes/no and reason, never as raw kinds or ids; an attachment to an existing test reads by the test's looked-up question.
+        attributes:
+          status: draft
+        metadata:
+          created_at: 2026-12-05T01:45:34.466Z
+          updated_at: 2026-12-05T01:45:34.466Z
+          version: 1
+        source_reference:
+          provenance: manual
+          locations:
+            - file: ux/src/components/proposals/__tests__/LitmusOperations.test.tsx
+      timestamp: 2026-12-05T01:45:34.476Z
+    rewritten: true

@@ -16,6 +16,7 @@ import pytest
 from pydantic import ValidationError
 
 from config import (
+    LitmusConfig,
     ChatConfig,
     DuckDBConfig,
     EmbeddingProvider,
@@ -256,6 +257,22 @@ class TestRecognitionConfigValidation:
         """Test that individual_match_threshold must be within [0, 1]."""
         with pytest.raises(ValidationError):
             RecognitionConfig(individual_match_threshold=invalid_threshold)
+
+
+class TestLitmusConfigValidation:
+    """The keep rule for measured litmus tests (#1994)."""
+
+    def test_defaults_are_the_design_keep_bar_and_the_default_decision_model(self) -> None:
+        config = LitmusConfig()
+        assert (config.keep_agreement, config.keep_min_examples) == (0.85, 10)
+        assert config.decision_model is None
+
+    @pytest.mark.parametrize(
+        "fields", [{"keep_agreement": 1.2}, {"keep_agreement": -0.1}, {"keep_min_examples": 0}]
+    )
+    def test_out_of_range_values_are_rejected(self, fields) -> None:
+        with pytest.raises(ValidationError):
+            LitmusConfig(**fields)
 
 
 class TestChatConfigValidation:

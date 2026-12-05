@@ -16,11 +16,11 @@ Data entities, relationships, and data structure definitions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 66    |
+| Elements                  | 68    |
 | Intra-Layer Relationships | 11    |
-| Inter-Layer Relationships | 164   |
-| Inbound Relationships     | 79    |
-| Outbound Relationships    | 85    |
+| Inter-Layer Relationships | 173   |
+| Inbound Relationships     | 84    |
+| Outbound Relationships    | 89    |
 
 **Cross-Layer References**:
 
@@ -61,6 +61,8 @@ Data entities, relationships, and data structure definitions.
 | `data-model.objectschema.individual-class`              | `objectschema` | 0             |
 | `data-model.objectschema.individual-entity`             | `objectschema` | 0             |
 | `data-model.objectschema.knowledge-graph`               | `objectschema` | 0             |
+| `data-model.objectschema.litmus-advice`                 | `objectschema` | 0             |
+| `data-model.objectschema.litmus-test`                   | `objectschema` | 0             |
 | `data-model.objectschema.mapping-choices`               | `objectschema` | 0             |
 | `data-model.objectschema.mapping-rules-at-risk`         | `objectschema` | 0             |
 | `data-model.objectschema.model-price`                   | `objectschema` | 0             |
@@ -168,6 +170,7 @@ flowchart TB
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-interchange-repository`            | `data-model.objectschema.import-run`                                                 | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-interchange-repository`            | `data-model.objectschema.import-run-entity`                                          | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-interchange-repository`            | `data-model.objectschema.resolution-record`                                          | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-litmus-repository`                 | `data-model.objectschema.litmus-test`                                                | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-ontology-repository`               | `data-model.objectschema.attribute-definition-entity`                                | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-ontology-repository`               | `data-model.objectschema.concept-scheme-entity`                                      | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-ontology-repository`               | `data-model.objectschema.dataset-entity`                                             | `data-model` | `accesses`  | many-to-many | medium   |
@@ -206,9 +209,13 @@ flowchart TB
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.bundle-import-service`                      | `data-model.objectschema.predicate-entity`                                           | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.change-proposal-repository`                 | `data-model.objectschema.operation-count`                                            | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.change-proposal-repository`                 | `data-model.objectschema.proposal-filter`                                            | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.litmus-advice`                              | `data-model.objectschema.litmus-advice`                                              | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.litmus-measurement`                         | `data-model.objectschema.litmus-test`                                                | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.litmus-service`                             | `data-model.objectschema.litmus-test`                                                | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.proposal-service`                           | `data-model.objectschema.operation-draft`                                            | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.proposal-service`                           | `data-model.objectschema.proposal-filter`                                            | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.proposal-service`                           | `data-model.objectschema.suggested-fix`                                              | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.review-why-service`                         | `data-model.objectschema.litmus-test`                                                | `data-model` | `accesses`  | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.advocate`                                          | `data-store.collection.advocate-versions`                                            | `data-store` | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.advocate`                                          | `data-store.collection.advocates`                                                    | `data-store` | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.advocate`                                          | `data-store.collection.taxonomy-advocates`                                           | `data-store` | `maps-to`   | many-to-many | medium   |
@@ -247,6 +254,10 @@ flowchart TB
 | `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.individual-entity`                                 | `api.response.individual-response`                                                   | `api`        | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.individual-entity`                                 | `data-store.collection.ontology-entities`                                            | `data-store` | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.knowledge-graph`                                   | `api.response.knowledge-graph-response`                                              | `api`        | `maps-to`   | many-to-many | medium   |
+| `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.litmus-test`                                       | `data-store.collection.litmus-attachments`                                           | `data-store` | `maps-to`   | many-to-many | medium   |
+| `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.litmus-test`                                       | `data-store.collection.litmus-examples`                                              | `data-store` | `maps-to`   | many-to-many | medium   |
+| `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.litmus-test`                                       | `data-store.collection.litmus-tests`                                                 | `data-store` | `maps-to`   | many-to-many | medium   |
+| `data-model.objectschema.realizes.business.businessobject`          | `data-model.objectschema.litmus-test`                                       | `business.businessobject.litmus-test`                                                | `business`   | `realizes`  | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.model-price`                                       | `api.response.model-price-view`                                                      | `api`        | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.ontology-class-entity`                             | `api.response.class-response`                                                        | `api`        | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.ontology-class-entity`                             | `data-store.collection.ontology-entities`                                            | `data-store` | `maps-to`   | many-to-many | medium   |
@@ -918,6 +929,53 @@ Lightweight snapshot descriptor of the in-memory knowledge graph state; carries 
 | Type        | Related Element                         | Predicate | Direction |
 | ----------- | --------------------------------------- | --------- | --------- |
 | inter-layer | `api.response.knowledge-graph-response` | `maps-to` | outbound  |
+
+### Litmus Advice {#litmus-advice}
+
+**ID**: `data-model.objectschema.litmus-advice`
+
+**Type**: `objectschema`
+
+The litmus advice on an extracted individual's create operation (#1997): one evidence item \{"label": "Litmus tests", "litmus": "&lt;JSON text&gt;"\} (evidence values are text, and it carries no quote, so it is never read as a passage or a snippet). The JSON holds the decision model, the typed class, each kept test's answer (test id, identifier, question, p_yes, yes/no/none, the classes it points toward and away from) and the suggested class, if any. The proposal API parses it into the operation's litmus field.
+
+#### Attributes
+
+| Name | Value  |
+| ---- | ------ |
+| type | object |
+
+#### Relationships
+
+| Type        | Related Element                                | Predicate  | Direction |
+| ----------- | ---------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationservice.litmus-advice` | `accesses` | inbound   |
+
+### Litmus Test {#litmus-test}
+
+**ID**: `data-model.objectschema.litmus-test`
+
+**Type**: `objectschema`
+
+\{id, taxonomy_id, identifier (unique in the taxonomy), question, state (draft, kept, retired), measured_agreement?, measured_examples?, created_at, last_modified\}; attachments \{id, test_id, entity_kind (class, predicate, individual, relationship), entity_id, polarity (toward, away)\}; examples \{id, test_id, snippet, expected_answer (bool), reason, origin (gold, reviewer, draft)\}.
+
+#### Attributes
+
+| Name | Value  |
+| ---- | ------ |
+| type | object |
+
+#### Relationships
+
+| Type        | Related Element                                             | Predicate  | Direction |
+| ----------- | ----------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationcomponent.sqlite-litmus-repository` | `accesses` | inbound   |
+| inter-layer | `application.applicationservice.litmus-measurement`         | `accesses` | inbound   |
+| inter-layer | `application.applicationservice.litmus-service`             | `accesses` | inbound   |
+| inter-layer | `application.applicationservice.review-why-service`         | `accesses` | inbound   |
+| inter-layer | `data-store.collection.litmus-attachments`                  | `maps-to`  | outbound  |
+| inter-layer | `data-store.collection.litmus-examples`                     | `maps-to`  | outbound  |
+| inter-layer | `data-store.collection.litmus-tests`                        | `maps-to`  | outbound  |
+| inter-layer | `business.businessobject.litmus-test`                       | `realizes` | outbound  |
 
 ### Mapping Choices {#mapping-choices}
 
@@ -1754,4 +1812,4 @@ String schema for entity identifiers — UUID v4 format, used as primary keys ac
 
 ---
 
-Generated: 2026-12-04T23:32:25.726Z | Model Version: 0.1.0
+Generated: 2026-12-05T01:27:35.865Z | Model Version: 0.1.0

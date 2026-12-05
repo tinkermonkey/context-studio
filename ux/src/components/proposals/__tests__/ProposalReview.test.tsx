@@ -2582,3 +2582,156 @@ describe("splitting an element (#1679)", () => {
     expect(screen.queryByTestId("review-split")).not.toBeInTheDocument();
   });
 });
+
+describe("litmus advice (#1997)", () => {
+  const advice = {
+    decision_model: "clef",
+    typed_class_id: "cls-capability",
+    suggested_class_id: "cls-feature",
+    answers: [
+      {
+        test_id: "lt-1",
+        identifier: "a_persona_sees_it",
+        question: "Can a persona see it?",
+        p_yes: 0.91,
+        answer: true,
+        toward: ["cls-feature"],
+        away: ["cls-capability"],
+      },
+      {
+        test_id: "lt-2",
+        identifier: "asked_without_answer",
+        question: "Is it a platform ability?",
+        p_yes: null,
+        answer: null,
+        toward: [],
+        away: [],
+      },
+    ],
+  };
+
+  function advise(suggested: string | null = "cls-feature") {
+    const op = proposal.operations.find((o) => o.id === "op-edit")!;
+    op.litmus = { ...advice, suggested_class_id: suggested };
+    // The stored evidence item the server reads the advice from
+    op.evidence = [...(op.evidence ?? []), { label: "Litmus tests", litmus: "{}" }];
+  }
+
+  it("shows each answer and the class the tests point to, and offers it first on key 1", async () => {
+    advise();
+    const user = await renderPage();
+    const block = screen.getByTestId("review-litmus");
+    expect(block).toHaveClass("review-block");
+    expect(block).toHaveAttribute("aria-label", "Litmus tests");
+    expect(block).toHaveTextContent("LITMUS TESTS · 2");
+    expect(screen.getByTestId("review-litmus-model")).toHaveTextContent("clef");
+    const yes = screen.getByTestId("review-litmus-answer-1");
+    expect(yes).toHaveClass("review-litmus__answer");
+    expect(yes).toHaveAttribute("data-answer", "yes");
+    expect(yes).toHaveTextContent("Can a persona see it?");
+    expect(yes).toHaveTextContent("toward product.feature · away from Software capability");
+    expect(screen.getByTestId("review-litmus-answer-2")).toHaveAttribute(
+      "data-answer",
+      "no answer",
+    );
+    expect(screen.getByTestId("review-litmus-suggestion")).toHaveTextContent(
+      "The tests point to product.feature.",
+    );
+    // The advice item isn't listed as evidence
+    expect(screen.getByTestId("review-evidence")).toHaveTextContent("EVIDENCE · 1");
+
+    // Advice only: nothing changes until the reviewer picks it
+    expect(applies).toHaveLength(0);
+    const suggestion = screen.getByTestId("review-suggestion-1");
+    expect(suggestion).toHaveAttribute("aria-label", "Accept as product.feature");
+    expect(screen.getByTestId("review-suggestion-1-litmus")).toHaveClass(
+      "review-suggestion__litmus",
+    );
+    await user.keyboard("1");
+    await waitFor(() => expect(applies).toHaveLength(1));
+    expect(applies[0].edits).toEqual({ "op-edit": { class_ids: ["cls-feature"] } });
+  });
+
+  it("says when the tests point to no other class, and suggests nothing", async () => {
+    advise(null);
+    await renderPage();
+    expect(screen.getByTestId("review-litmus-no-suggestion")).toHaveTextContent(
+      "The tests point to no other class.",
+    );
+    expect(screen.queryByTestId("review-litmus-suggestion")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("review-suggestion-1-litmus")).not.toBeInTheDocument();
+  });
+
+  it("shows nothing for an element without advice", async () => {
+    await renderPage();
+    expect(screen.queryByTestId("review-litmus")).not.toBeInTheDocument();
+  });
+});
+
+describe("capturing the why (#1995)", () => {
+  let whys: Record<string, unknown>[];
+
+  beforeEach(() => {
+    whys = [];
+    server.use(
+      http.post("*/api/proposals/:id/why", async ({ request }) => {
+        whys.push((await request.json()) as Record<string, unknown>);
+        return HttpResponse.json(
+          createChangeProposal({
+            id: "proposal-why",
+            operations: [
+              createProposedOperation({
+                id: "w-1",
+                op: "create",
+                kind: "litmus_example",
+                target_id: null,
+                fields: { expected_answer: true },
+              }),
+            ],
+          }),
+          { status: 201 },
+        );
+      }),
+    );
+  });
+
+  it("is next to Accept and Reject, proposes the why, and leaves the element undecided", async () => {
+    const user = await renderPage();
+    await user.click(screen.getByTestId("review-row-op-edit"));
+    const decide = screen.getByTestId("review-decide");
+    const why = within(decide).getByTestId("review-why-open");
+    expect(why).toHaveAttribute("aria-expanded", "false");
+
+    await user.click(why);
+    expect(why).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByTestId("review-why")).toHaveClass("review-block");
+
+    await user.type(screen.getByLabelText("The class it should have been"), "product.");
+    await user.click(
+      await within(screen.getByTestId("review-why")).findByRole("option", { name: /feature$/i }),
+    );
+    await user.type(screen.getByLabelText("Why, in one line"), "It is something users do");
+    await user.click(screen.getByTestId("review-why-propose"));
+
+    expect(await screen.findByTestId("review-why-proposed")).toHaveTextContent(
+      "An example on 1 test between the classes.",
+    );
+    expect(whys).toEqual([
+      {
+        operation_id: "op-edit",
+        should_be: "class",
+        class_id: "cls-feature",
+        reason: "It is something users do",
+      },
+    ]);
+    expect(applies).toHaveLength(0);
+    expect(rejects).toHaveLength(0);
+  });
+
+  it("isn't offered on a decided element", async () => {
+    const user = await renderPage();
+    await showAll(user);
+    await user.click(screen.getByTestId("review-row-op-added"));
+    expect(screen.queryByTestId("review-why-open")).not.toBeInTheDocument();
+  });
+});

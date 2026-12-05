@@ -4014,6 +4014,35 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/proposals/{proposal_id}/why": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Propose Review Why
+     * @description Capture a reviewer's why on an extracted individual as a new proposal on its
+     *     class's taxonomy (#1995), for a person to decide (the approval policy never
+     *     applies it at once). It gives each litmus test between the class it was
+     *     proposed as and the one it should have been (with no other class, each test
+     *     on the proposed class) an example: the individual's evidence, the answer the
+     *     test's polarities call for, the reviewer's line as its reason, origin
+     *     reviewer. When no test can take one, it drafts a test that tells the two
+     *     apart, with that example, or adds the example to an open why proposal
+     *     already drafting that test (that proposal is returned). The individual's
+     *     own decision is untouched.
+     */
+    post: operations["propose_review_why_api_proposals__proposal_id__why_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/proposals/{proposal_id}/apply": {
     parameters: {
       query?: never;
@@ -4890,6 +4919,29 @@ export interface paths {
     get: operations["get_litmus_test_api_litmus_tests__test_id__get"];
     put?: never;
     post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/api/litmus-tests/{test_id}/measure": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Measure Litmus Test
+     * @description Measure a litmus test against its examples with a decision model: record
+     *     how often it gave each example's expected answer and on how many, and make
+     *     the test kept when that meets the keep rule, else a draft (a retired test
+     *     stays retired). Answers with each example's answer. Retypes nothing.
+     */
+    post: operations["measure_litmus_test_api_litmus_tests__test_id__measure_post"];
     delete?: never;
     options?: never;
     head?: never;
@@ -9477,6 +9529,68 @@ export interface components {
       offset: number;
     };
     /**
+     * LitmusAdviceResponse
+     * @description What the kept litmus tests said about an extracted individual (#1997):
+     *     advice for the reviewer; it never changed the individual's class.
+     */
+    LitmusAdviceResponse: {
+      /**
+       * Decision Model
+       * @description The decision-model instance that answered
+       */
+      decision_model: string;
+      /**
+       * Typed Class Id
+       * @description The class the extraction typed it with
+       */
+      typed_class_id: string;
+      /**
+       * Suggested Class Id
+       * @description Another class the answers point to, clearly ahead of the typed one; null when they point to none
+       */
+      suggested_class_id?: string | null;
+      /** Answers */
+      answers: components["schemas"]["LitmusAnswerResponse"][];
+    };
+    /**
+     * LitmusAnswerResponse
+     * @description One litmus test's answer about an extracted individual.
+     */
+    LitmusAnswerResponse: {
+      /** Test Id */
+      test_id: string;
+      /**
+       * Identifier
+       * @description The test's identifier in its taxonomy
+       */
+      identifier: string;
+      /**
+       * Question
+       * @description The test's yes/no question
+       */
+      question: string;
+      /**
+       * P Yes
+       * @description The probability of yes; null when the model gave none
+       */
+      p_yes?: number | null;
+      /**
+       * Answer
+       * @description Yes when p_yes is 0.5 or more; null without p_yes
+       */
+      answer?: boolean | null;
+      /**
+       * Toward
+       * @description Classes the answer points toward (its polarity applied: a no points the other way)
+       */
+      toward?: string[];
+      /**
+       * Away
+       * @description Classes it points away from
+       */
+      away?: string[];
+    };
+    /**
      * LitmusAttachmentResponse
      * @description One node a litmus test sits on.
      */
@@ -9518,6 +9632,39 @@ export interface components {
       identifier?: string | null;
     };
     /**
+     * LitmusExampleAnswerResponse
+     * @description What the decision model said about one example.
+     */
+    LitmusExampleAnswerResponse: {
+      /** Example Id */
+      example_id: string;
+      /**
+       * Snippet
+       * @description The example's passage
+       */
+      snippet: string;
+      /**
+       * Expected Answer
+       * @description The answer the example expects
+       */
+      expected_answer: boolean;
+      /**
+       * P Yes
+       * @description The probability of yes (None when the model gave none)
+       */
+      p_yes?: number | null;
+      /**
+       * Answer
+       * @description p_yes of 0.5 or more (None when the model gave no p_yes)
+       */
+      answer?: boolean | null;
+      /**
+       * Agrees
+       * @description The answer is the expected one
+       */
+      agrees: boolean;
+    };
+    /**
      * LitmusExampleResponse
      * @description A passage and the answer the test should give on it.
      */
@@ -9541,6 +9688,53 @@ export interface components {
        * @description gold, reviewer or draft
        */
       origin: string;
+    };
+    /**
+     * LitmusKeepRuleResponse
+     * @description When a measured test is kept (config.json's litmus section).
+     */
+    LitmusKeepRuleResponse: {
+      /**
+       * Min Agreement
+       * @description Least agreement, 0 to 1
+       */
+      min_agreement: number;
+      /**
+       * Min Examples
+       * @description Fewest examples
+       */
+      min_examples: number;
+    };
+    /**
+     * LitmusMeasurementResponse
+     * @description A measured litmus test, with each example's answer (#1994).
+     */
+    LitmusMeasurementResponse: {
+      /** @description The test as recorded: agreement, count and the state the keep rule gave */
+      test: components["schemas"]["LitmusTestSummaryResponse"];
+      /**
+       * Decision Model
+       * @description The decision-model instance that answered
+       */
+      decision_model: string;
+      /**
+       * Agreement
+       * @description Share of examples answered as expected, 0 to 1
+       */
+      agreement: number;
+      /**
+       * Examples
+       * @description How many examples were asked
+       */
+      examples: number;
+      keep_rule: components["schemas"]["LitmusKeepRuleResponse"];
+      /** Answers */
+      answers: components["schemas"]["LitmusExampleAnswerResponse"][];
+      /**
+       * Cost Usd
+       * @description What the calls cost (None when the model has no price)
+       */
+      cost_usd?: number | null;
     };
     /**
      * LitmusTestListResponse
@@ -10017,6 +10211,17 @@ export interface components {
        * @description Bearer token to send as 'Authorization: Bearer <token>'
        */
       auth_token: string;
+    };
+    /**
+     * MeasureLitmusTestRequest
+     * @description Which decision model measures the test.
+     */
+    MeasureLitmusTestRequest: {
+      /**
+       * Decision Model
+       * @description A configured decision-model instance; left out, litmus.decision_model from config.json, else the default decision model
+       */
+      decision_model?: string | null;
     };
     /** MessageEndEvent */
     MessageEndEvent: {
@@ -11545,6 +11750,8 @@ export interface components {
       };
       /** @description A schema relationship reflection operation's plan row: kind, p, the ranked answers to its sorting questions and the evidence pack. Null otherwise */
       reflection?: components["schemas"]["ReflectionResponse"] | null;
+      /** @description An extracted individual's litmus advice (#1997): each kept test's answer and the class they point to, read from its evidence. Null otherwise */
+      litmus?: components["schemas"]["LitmusAdviceResponse"] | null;
     };
     /**
      * PublishDiffStats
@@ -12402,6 +12609,33 @@ export interface components {
        * @default false
        */
       baseline: boolean;
+    };
+    /**
+     * ReviewWhyRequest
+     * @description A reviewer's why on an extracted individual: what it should have been, and one line.
+     */
+    ReviewWhyRequest: {
+      /**
+       * Operation Id
+       * @description The individual create the why is about
+       */
+      operation_id: string;
+      /**
+       * Should Be
+       * @description What it should have been: another class of the taxonomy (class_id), something the taxonomy has no class for yet, or not an element at all
+       * @enum {string}
+       */
+      should_be: "class" | "new_entity" | "none";
+      /**
+       * Class Id
+       * @description The class it should have been; only with should_be class
+       */
+      class_id?: string | null;
+      /**
+       * Reason
+       * @description The reviewer's one line on why
+       */
+      reason: string;
     };
     /**
      * RuleAtRiskResponse
@@ -19014,6 +19248,46 @@ export interface operations {
       };
     };
   };
+  propose_review_why_api_proposals__proposal_id__why_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        proposal_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ReviewWhyRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ChangeProposalResponse"];
+        };
+      };
+      /** @description Change proposal not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The operation is not an individual create of the proposal with an existing class, class_id is missing, the same class or in another taxonomy, or is given without should_be class, or the reason is blank; nothing changed */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
   apply_proposal_api_proposals__proposal_id__apply_post: {
     parameters: {
       query?: never;
@@ -20774,6 +21048,60 @@ export interface operations {
         content: {
           "application/json": components["schemas"]["HTTPValidationError"];
         };
+      };
+    };
+  };
+  measure_litmus_test_api_litmus_tests__test_id__measure_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        test_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: {
+      content: {
+        "application/json": components["schemas"]["MeasureLitmusTestRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["LitmusMeasurementResponse"];
+        };
+      };
+      /** @description No litmus test with this id */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The test has no examples, no decision model has that name, or its question changed while it was being measured */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The decision model answered with an error or unusably */
+      502: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The decision model is not configured or can't be reached */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };

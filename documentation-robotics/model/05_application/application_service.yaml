@@ -1482,3 +1482,62 @@ application.applicationservice.from-scratch-review-service:
     created_at: 2026-12-04T23:34:39.819Z
     updated_at: 2026-12-04T23:34:39.819Z
     version: 1
+application.applicationservice.litmus-measurement:
+  id: f0fa7297-3359-4bfd-892a-aacbd8613555
+  path: application.applicationservice.litmus-measurement
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Litmus Measurement
+  description: "domain/litmus/measurement.py: LitmusMeasurement answers a litmus test against each of its examples with a decision model (the snippet is the state, the question a yes/no question; yes is p_yes ≥ 0.5), in parallel, and records the agreement and example count on the test through LitmusService. The keep rule (litmus.keep_agreement, default 0.85, on at least litmus.keep_min_examples, default 10, from config.json) makes it kept, else draft; a retired test stays retired. Refuses a test with no examples. Advisory: it retypes nothing."
+  attributes:
+    serviceType: asynchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/litmus/measurement.py
+        symbol: LitmusMeasurement
+  metadata:
+    created_at: 2026-12-05T00:26:01.261Z
+    updated_at: 2026-12-05T00:26:01.261Z
+    version: 1
+application.applicationservice.review-why-service:
+  id: 328b9b55-00bd-4db4-83d3-f55502a8ba2a
+  path: application.applicationservice.review-why-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Review Why Service
+  description: "domain/versioning/review_why.py: ReviewWhyService.propose_why reads an individual create's proposed class, picks the litmus tests between it and the class it should have been (with none or a new entity, the tests on the proposed class; retired tests and tests whose polarities disagree left out), reads each one's expected answer from its polarities, and proposes the examples (the individual's evidence quotes, else its title) or a draft test with its attachments and example, review_only, on the class's taxonomy. A drafted test is named from the class titles (risk_not_assessment, is_assessment) with a number when taken; a second why on the same classes joins the open why proposal that drafts that test (amend) instead of drafting another."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/versioning/review_why.py
+        symbol: ReviewWhyService
+  metadata:
+    created_at: 2026-12-05T01:07:56.325Z
+    updated_at: 2026-12-05T01:07:56.325Z
+    version: 1
+application.applicationservice.litmus-advice:
+  id: 75413948-86f5-4a23-817f-1d7652575812
+  path: application.applicationservice.litmus-advice
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Litmus Advice
+  description: "domain/litmus/advice.py: LitmusAdvisor asks, for each typed individual, the kept litmus tests attached to its class or a sibling class (same parent, or both top-level in one concept scheme) in one decision-model call (litmus.decision_model), its passage as the state. Each answer (p_yes of 0.5 or more is a yes) points toward or away from the classes the test is attached to; the class the tests point to most, when it is not the typed class and scores above it, is the suggestion. A failed call leaves that individual without advice and never fails the run."
+  attributes:
+    serviceType: asynchronous
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/litmus/advice.py
+        symbol: LitmusAdvisor
+      - file: local-server/domain/pipelines/individual_extraction/single_call.py
+        symbol: SingleCallOrchestrator._ask_litmus
+  metadata:
+    created_at: 2026-12-05T01:10:08.876Z
+    updated_at: 2026-12-05T01:10:08.876Z
+    version: 1

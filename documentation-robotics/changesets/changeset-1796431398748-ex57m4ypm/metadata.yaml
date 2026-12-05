@@ -1,0 +1,19 @@
+id: changeset-1796431398748-ex57m4ypm
+name: as-built-capture-review-why
+description: "As-built record of #1995 (capture the why in review), verifying the plan capture-review-why."
+created: 2026-12-05T00:43:18.760Z
+modified: 2026-12-05T00:44:51.230Z
+status: recorded
+baseSnapshot: v2:sha256:7c47b8cde13443f3cc2540ae21c486b3a7b4fb539cf91b4a845e911e44467985
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796430540211-lbobk55ny
+scope:
+  since: 7c122bad~1
+  codeCommit: 20dc1f3e8be24393d2b7bd13554e93820c7973f4
+stats:
+  additions: 7
+  modifications: 0
+  deletions: 0
+lastSequence: 6

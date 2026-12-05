@@ -3136,7 +3136,7 @@ selectors:
     description: '"stale" chip on an operation whose target changed since proposed: rose while awaiting, neutral once decided, by operation id'
   - selector: operation-diff-*
     component: src/components/proposals/OperationDiff.tsx
-    description: "An operation's change cell (triple diff or field change), by operation id; data-op holds the op"
+    description: 'An operation''s change cell (triple diff or field change), by operation id; data-op holds the op. A litmus create or delete reads as its question, its direction ("toward Risk") or its snippet with the expected answer, with a note (operation-diff-litmus-{id}): the test''s identifier, the attachment''s test question, or the example''s reason (#2009)'
   - selector: operation-stale-callout
     component: src/components/proposals/review/TypeDecision.tsx
     description: "Warn callout when the operation is stale: in the Decision section (what changed, Apply anyway), or under Change when it takes no decision"
@@ -3263,6 +3263,27 @@ selectors:
   - selector: review-evidence-*
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "One evidence passage (1-based): a button that scrolls the source to it and flashes it, or a plain blockquote where there is no source pane"
+  - selector: review-litmus
+    component: src/components/proposals/review/LitmusAdvice.tsx
+    description: 'LITMUS TESTS · N on an element whose kept litmus tests were asked when it was typed (#1997), aria-label "Litmus tests": the decision model (review-litmus-model), each answer (review-litmus-answer-{n}, .review-litmus__answer, data-answer yes / no / no answer) with its probability and the classes it points toward or away from, then the class the tests point to (review-litmus-suggestion) or "The tests point to no other class." (review-litmus-no-suggestion). Advice only: nothing changes until the reviewer picks the class'
+  - selector: review-litmus-model
+    component: src/components/proposals/review/LitmusAdvice.tsx
+    description: "The decision model that answered the litmus tests"
+  - selector: review-litmus-answer-*
+    component: src/components/proposals/review/LitmusAdvice.tsx
+    description: "One litmus test's answer (1-based): its question, yes / no / no answer with p, and the direction it points"
+  - selector: review-litmus-suggestion
+    component: src/components/proposals/review/LitmusAdvice.tsx
+    description: '"The tests point to <class>." when they point to a class other than the shown one'
+  - selector: review-litmus-no-suggestion
+    component: src/components/proposals/review/LitmusAdvice.tsx
+    description: '"The tests point to no other class."'
+  - selector: review-litmus-change
+    component: src/components/proposals/review/LitmusChange.tsx
+    description: "THE CHANGE of a litmus_test, litmus_attachment or litmus_example operation (#2009), a .review-diff list; data-op holds the op"
+  - selector: review-litmus-change-*
+    component: src/components/proposals/review/LitmusChange.tsx
+    description: 'One row of a litmus change: question (the test''s question, or its test''s), identifier, state, direction ("toward Risk" / "away from Assessment" and the entity kind), snippet (a blockquote), expected (.review-litmus-change__answer with data-answer yes / no), reason, origin'
   - selector: review-definition
     component: src/components/proposals/review/ReviewInspector.tsx
     description: '"WHAT <class> MEANS" with the class description'
@@ -3292,7 +3313,7 @@ selectors:
     description: "OR A BETTER CLASS: suggestions and the class picker"
   - selector: review-suggestion-*
     component: src/components/proposals/review/ReviewInspector.tsx
-    description: 'Suggested classes as class tags (.review-suggestion__pick, keys 1-3 on the first three, aria-label "Accept as <class>", the definition as title): gold''s acceptable ones, then the two picked most recently; review-suggestion-{n}-remove (.review-forget) removes a recent one'
+    description: 'Suggested classes as class tags (.review-suggestion__pick, keys 1-3 on the first three, aria-label "Accept as <class>", the definition as title): the class the litmus tests suggest first (review-suggestion-{n}-litmus, .review-suggestion__litmus), gold''s acceptable ones, then the two picked most recently; review-suggestion-{n}-remove (.review-forget) removes a recent one'
   - selector: review-class-picker
     component: src/components/proposals/review/ReviewClassPicker.tsx
     description: 'EntityPicker over the taxonomy''s non-derived classes ("Search all N classes")'
@@ -4429,6 +4450,54 @@ selectors:
   - selector: individual-extraction-dataset
     component: components/pipeline/RunDatasetField.tsx
     description: Dataset select of the individual extraction run wizard; shown when the taxonomy has several datasets
+  - selector: review-why-open
+    component: src/components/proposals/review/ReviewInspector.tsx
+    description: '"Why?" next to Accept and Reject on an extracted element with an existing class (#1995): opens and closes the why form (aria-expanded)'
+  - selector: review-why
+    component: src/components/proposals/review/ReviewInspector.tsx
+    description: "WHY? WHAT IT SHOULD HAVE BEEN: the block holding the why form"
+  - selector: review-why-form
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: 'The why form (aria-label "Why"): what it should have been, the class, one line'
+  - selector: review-why-should-be
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "Another class / A new entity / Nothing"
+  - selector: review-why-class-picker
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "The class it should have been (another class only)"
+  - selector: review-why-class
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "The class picked"
+  - selector: review-why-class-error
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "Pick the class it should have been (on submit, clears on a pick)"
+  - selector: review-why-reason
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "Why, in one line"
+  - selector: review-why-reason-error
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "Write one line on why (on submit, clears on typing)"
+  - selector: review-why-error
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "The server's refusal; clears on any edit"
+  - selector: review-why-propose
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "Propose (submit): POST /api/proposals/{id}/why"
+  - selector: review-why-cancel
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "Cancel: closes the form"
+  - selector: review-why-done
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "After proposing: what was proposed and a link to it"
+  - selector: review-why-proposed
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "Proposed for review: the examples, or the draft test"
+  - selector: review-why-proposal
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "Open the proposal the why made"
+  - selector: review-why-close
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "Done: closes the block"
   - selector: review-split
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "OR SPLIT IT: the block that splits an element awaiting its decision into parts (#1679); only where the proposal takes additions"
@@ -4513,6 +4582,30 @@ selectors:
   - selector: "mapping-used-by"
     component: "src/components/mappings/MappingUsedBy.tsx"
     description: "Used by mapping rules panel on a class page"
+  - selector: "litmus-tests-panel"
+    component: "src/components/litmus/LitmusTests.tsx"
+    description: "Litmus tests panel on a class or individual page (#1994)"
+  - selector: "litmus-test-*"
+    component: "src/components/litmus/LitmusTests.tsx"
+    description: "One litmus test in the panel, by test id"
+  - selector: "litmus-agreement-*"
+    component: "src/components/litmus/LitmusTests.tsx"
+    description: "A litmus test's measured agreement and example count, by test id"
+  - selector: "litmus-example-count-*"
+    component: "src/components/litmus/LitmusTests.tsx"
+    description: "How many examples a litmus test has, shown when that isn't the count it was measured on"
+  - selector: "litmus-measure-*"
+    component: "src/components/litmus/LitmusTests.tsx"
+    description: "Measure button for a litmus test, by test id"
+  - selector: "litmus-result-*"
+    component: "src/components/litmus/LitmusTests.tsx"
+    description: "The result of measuring a litmus test, by test id"
+  - selector: "litmus-error-*"
+    component: "src/components/litmus/LitmusTests.tsx"
+    description: "Why measuring a litmus test failed, by test id"
+  - selector: "litmus-miss-*"
+    component: "src/components/litmus/LitmusTests.tsx"
+    description: "An example the decision model answered otherwise, by example id"
   - selector: "review-mapping-rule-where"
     component: "src/components/mappings/OperationRule.tsx"
     description: "Which mapping and rule kind a rule operation is on, in the review inspector"

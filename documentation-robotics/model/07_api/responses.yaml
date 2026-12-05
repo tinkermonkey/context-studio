@@ -2076,3 +2076,15 @@ api.responses.start-from-scratch-review-responses:
     created_at: 2026-12-04T23:34:29.633Z
     updated_at: 2026-12-04T23:34:29.633Z
     version: 1
+api.responses.propose-review-why-responses:
+  id: 14aa2162-7d10-42a1-a831-240aca562ee2
+  path: api.responses.propose-review-why-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: propose-review-why-responses
+  description: "201: the new proposal (ChangeProposalResponse); 404 no proposal; 422 the operation isn't an individual create with an existing class, the class is missing, the same or in another taxonomy, or the reason is blank."
+  metadata:
+    created_at: 2026-12-05T01:07:56.325Z
+    updated_at: 2026-12-05T01:07:56.325Z
+    version: 1

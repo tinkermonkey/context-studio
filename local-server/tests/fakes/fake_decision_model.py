@@ -7,11 +7,13 @@ from typing import Any, Mapping, Optional
 from domain.decision.exceptions import (
     DecisionModelNotConfiguredError,
     DecisionModelUnavailableError,
+    UnknownDecisionModelError,
 )
 from domain.decision.value_objects import (
     Answer,
     ChoiceAnswer,
     ChoiceQuestion,
+    DecisionModelInfo,
     Question,
     ScoreAnswer,
     ScoreQuestion,
@@ -26,7 +28,8 @@ class FakeDecisionModel:
     choice questions: the scripted option (by question name) gets probability
     `p`, the rest share 1 - p; unscripted questions pick their first option.
     score questions: all mass on the scripted level (default 0).
-    yes_no questions: the scripted p_yes (default 0.5).
+    yes_no questions: the scripted p_yes (default 0.5), or by state when
+    `p_yes_by_state` names the state.
     """
 
     def __init__(
@@ -36,6 +39,7 @@ class FakeDecisionModel:
         choices: Optional[Mapping[str, str]] = None,
         scores: Optional[Mapping[str, int]] = None,
         p_yes: Optional[Mapping[str, float]] = None,
+        p_yes_by_state: Optional[Mapping[str, Optional[float]]] = None,
         p: float = 0.9,
         configured: bool = True,
         fail: bool = False,
@@ -46,6 +50,7 @@ class FakeDecisionModel:
         self._choices = dict(choices or {})
         self._scores = dict(scores or {})
         self._p_yes = dict(p_yes or {})
+        self._p_yes_by_state = dict(p_yes_by_state or {})
         self._p = p
         self._configured = configured
         # fail=True raises DecisionModelUnavailableError; error= raises that error
@@ -83,10 +88,38 @@ class FakeDecisionModel:
                 distribution = [1.0 if i == level else 0.0 for i in range(len(question.levels))]
                 answers[name] = ScoreAnswer(score=float(level), probabilities=distribution, **meta)
             else:
-                answers[name] = YesNoAnswer(p_yes=self._p_yes.get(name, 0.5), **meta)
+                if state in self._p_yes_by_state:
+                    p_yes = self._p_yes_by_state[state]
+                else:
+                    p_yes = self._p_yes.get(name, 0.5)
+                answers[name] = YesNoAnswer(p_yes=p_yes, **meta)
         return answers
 
     async def decide_async(
         self, state: str, questions: Mapping[str, Question]
     ) -> dict[str, Answer]:
         return self.decide(state, questions)
+
+
+class FakeDecisionModels:
+    """A DecisionModels over named fakes; the first is the default. Records each name asked."""
+
+    def __init__(self, *models: FakeDecisionModel) -> None:
+        self._models = {m.name: m for m in models}
+        self._default = models[0].name if models else None
+        self.asked: list[Optional[str]] = []
+
+    def get(self, name: Optional[str] = None) -> FakeDecisionModel:
+        self.asked.append(name)
+        key = name if name is not None else self._default
+        if key is None or key not in self._models:
+            raise UnknownDecisionModelError(f"No decision model {key!r}")
+        return self._models[key]
+
+    def describe(self) -> list[DecisionModelInfo]:
+        return [
+            DecisionModelInfo(
+                name=n, adapter="fake", model=n, configured=True, is_default=n == self._default
+            )
+            for n in self._models
+        ]

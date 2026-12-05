@@ -4620,3 +4620,47 @@ api.operation.start-from-scratch-review:
     created_at: 2026-12-04T23:34:39.819Z
     updated_at: 2026-12-04T23:34:39.819Z
     version: 1
+api.operation.measure-litmus-test:
+  id: 09234d2e-c7fd-4100-977c-9225dae321d9
+  path: api.operation.measure-litmus-test
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Measure Litmus Test
+  description: "POST /api/litmus-tests/{test_id}/measure (body: decision_model, optional: the configured default when left out): measures the test against its examples and returns it with the agreement, the count, the state the keep rule gave (applied to the test as it is when the result is recorded, so a test retired meanwhile stays retired), the keep rule, the decision model, the cost and each example's answer (snippet, expected answer, p_yes, answer, agrees). 404 no test; 422 no examples, an unknown decision model, or a question changed while it was measured; 503 when the decision model is not configured or can't be reached; 502 for any other decision-model error."
+  attributes:
+    operationId: measure_litmus_test
+    summary: POST /api/litmus-tests/{test_id}/measure
+    tags: litmus-tests
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/litmus_routes.py
+        symbol: measure_litmus_test
+  metadata:
+    created_at: 2026-12-05T00:26:01.261Z
+    updated_at: 2026-12-05T00:26:01.261Z
+    version: 1
+api.operation.propose-review-why:
+  id: 8f8f8aa9-640c-483a-9572-fecc5ca0f6e7
+  path: api.operation.propose-review-why
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Propose Review Why
+  description: "POST /api/proposals/{proposal_id}/why: a reviewer's why on an individual create (operation_id, should_be class | new_entity | none, class_id, reason) proposed as litmus examples or a draft test; 201 with the new proposal, 404 no proposal, 422 when it doesn't fit."
+  attributes:
+    operationId: propose_review_why_api_proposals__proposal_id__why_post
+    summary: Propose Review Why
+    tags: proposals
+    http_method: POST
+    http_path: /api/proposals/{proposal_id}/why
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/proposals_routes.py
+        symbol: propose_review_why
+  metadata:
+    created_at: 2026-12-05T01:07:56.325Z
+    updated_at: 2026-12-05T01:07:56.325Z
+    version: 1

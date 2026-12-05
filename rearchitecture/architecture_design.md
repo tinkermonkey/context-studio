@@ -275,7 +275,7 @@ Over REST (#1780, `adapters/web/advocate_routes.py`): `/api/advocates` (DELETE r
 
 ### 4.9 Litmus
 
-**Responsibility:** Litmus tests (#1993, design in #1333): yes/no questions a taxonomy keeps to tell apart classes extraction confuses, such as "does the text name something that could go wrong?" between a risk and an assessment. A test sits on the classes, predicates, individuals or relationships of its taxonomy that it tells apart, each with a polarity (a yes points toward it, or away), and carries examples: a snippet, the expected answer, a one-line reason and where it came from (gold, reviewer or draft). Tests are created and changed only through proposals on their taxonomy, as `litmus_test`, `litmus_attachment` and `litmus_example` operations. A test is a draft until measuring it against its examples (#1994) makes it kept; no proposal can. In v1 tests only advise: nothing retypes anything because of one. An attachment whose entity is later deleted stays and reads as not found; deleting a taxonomy deletes its tests.
+**Responsibility:** Litmus tests (#1993, design in #1333): yes/no questions a taxonomy keeps to tell apart classes extraction confuses, such as "does the text name something that could go wrong?" between a risk and an assessment. A test sits on the classes, predicates, individuals or relationships of its taxonomy that it tells apart, each with a polarity (a yes points toward it, or away), and carries examples: a snippet, the expected answer, a one-line reason and where it came from (gold, reviewer or draft). Tests are created and changed only through proposals on their taxonomy, as `litmus_test`, `litmus_attachment` and `litmus_example` operations. A test is a draft until measuring it against its examples (#1994) makes it kept; no proposal can. In v1 tests only advise: nothing retypes anything because of one. A reviewer's why on an extracted individual (#1995: what it should have been, and one line on why) becomes such a proposal through `ReviewWhyService` in Versioning: an example of origin reviewer on each test between the two classes, or a draft test that tells them apart, held for review. An attachment whose entity is later deleted stays and reads as not found; deleting a taxonomy deletes its tests.
 
 **Domain Entities:**
 - `LitmusTest` — taxonomy, identifier (unique in it), question, state (draft, kept, retired), measured agreement and example count
@@ -284,9 +284,12 @@ Over REST (#1780, `adapters/web/advocate_routes.py`): `/api/advocates` (DELETE r
 
 **Driving Ports:**
 - `LitmusService` — the write path (each write publishes a `LitmusEntity*` event the change recorder stores, so a proposal reverts), the reads, and the check that an entity is in a taxonomy
+- `LitmusMeasurement` — measures a test (#1994): asks its question of each example with a decision model (the configured `litmus.decision_model`, else the default), records the agreement and count on the test as a change, and applies the keep rule (`litmus.keep_agreement` on at least `litmus.keep_min_examples` examples: kept, else draft; retired stays retired)
+- `LitmusAdvisor` — asks kept tests when `single_call` extraction types individuals (#1997): for each typed individual, the kept tests on its class or a sibling (same scheme and parent) are asked in one decision-model call, its passage as the state. A yes points the way of each attachment's polarity, a no the other way; the class with the clearly highest score, if not the typed one, is suggested. The answers and suggestion go on the individual's create operation as one evidence item (`{"label": "Litmus tests", "litmus": "<advice JSON>"}`), the review page shows them and offers the suggestion first under Or a better class, and the run's metadata records the calls, failures and cost under `litmus`. Advice never changes the class, and a failed call leaves that individual without advice
 
 **Driven Ports:**
 - `LitmusRepository` — tests, attachments and examples
+- `DecisionModels` (Decision context) — the decision model that answers a test against its examples, and that answers kept tests about extracted individuals
 
 ---
 
@@ -354,6 +357,8 @@ local-server/
 │   │   ├── value_objects.py        # LitmusState, AttachedKind, Polarity, ExampleOrigin
 │   │   ├── events.py               # LitmusEntityCreated, LitmusEntityUpdated, LitmusEntityDeleted
 │   │   ├── services.py             # LitmusService
+│   │   ├── measurement.py          # LitmusMeasurement, KeepRule
+│   │   ├── advice.py               # LitmusAdvisor, LitmusAdvice: kept tests asked about typed individuals
 │   │   └── ports.py                # LitmusRepository
 │   │
 │   ├── advocacy/                   # Bounded context: Advocates, taxonomy panels and opinions

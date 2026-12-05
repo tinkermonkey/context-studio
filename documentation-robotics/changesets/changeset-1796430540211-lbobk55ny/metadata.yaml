@@ -1,0 +1,48 @@
+id: changeset-1796430540211-lbobk55ny
+name: capture-review-why
+description: |-
+  Next to Accept and Reject on an extracted element, "Why?" lets the reviewer say what it should have been (another class, a new entity, nothing) and write one line. That becomes a proposal on the class's taxonomy, held for review: an example (origin reviewer) on each litmus test between the two classes, its answer read from the test's polarities, or a draft test that tells them apart when none can take one (#1995, part of #1333). Advisory: the element's own decision is untouched.
+
+  **In scope:** `application.applicationservice.review-why-service`, `api.operation.propose-review-why`, `ux.subview.capture-why`, `ux.dataconfig.use-propose-review-why`, `product.feature.capture-the-why-in-review`, the requirement that a why is never applied at once, and its tests.
+
+  **Done when:** a reviewer's why lands as a proposal with the right attachments; route and component tests pass; visual QA passes.
+created: 2026-12-05T00:29:00.222Z
+modified: 2026-12-05T00:44:51.153Z
+status: committed
+baseSnapshot: v2:sha256:7c47b8cde13443f3cc2540ae21c486b3a7b4fb539cf91b4a845e911e44467985
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 29
+  modifications: 0
+  deletions: 0
+lastSequence: 29
+unstaged:
+  - sequence: 10
+    removedAt: 29
+    change:
+      type: add
+      elementId: application.applicationservice.review-why-service
+      layerName: application
+      after:
+        id: 6b0009c5-8bb0-451b-8f72-72b5d565f5d0
+        path: application.applicationservice.review-why-service
+        spec_node_id: application.applicationservice
+        type: applicationservice
+        layer_id: application
+        name: Review Why Service
+        description: "domain/versioning/review_why.py: ReviewWhyService.propose_why reads an individual create's proposed class, picks the litmus tests between it and the class it should have been (with none, the tests on the proposed class; retired tests and tests whose polarities disagree left out), reads each one's expected answer from its polarities, and proposes the examples (the individual's evidence quotes, else its title) or a draft test with its attachments and example, review_only, on the class's taxonomy."
+        attributes:
+          serviceType: synchronous
+        metadata:
+          created_at: 2026-12-05T00:29:30.123Z
+          updated_at: 2026-12-05T00:29:30.123Z
+          version: 1
+        source_reference:
+          provenance: extracted
+          locations:
+            - file: local-server/domain/versioning/review_why.py
+              symbol: ReviewWhyService
+      timestamp: 2026-12-05T00:29:30.131Z
+    rewritten: true
