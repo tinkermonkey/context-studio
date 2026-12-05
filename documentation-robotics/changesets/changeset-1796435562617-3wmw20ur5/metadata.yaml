@@ -1,0 +1,19 @@
+id: changeset-1796435562617-3wmw20ur5
+name: extract-4e9661f..4e24299
+description: "As-built record of #2009 (readable litmus operations on proposal review), verifying the plan readable-litmus-operations"
+created: 2026-12-05T01:52:42.628Z
+modified: 2026-12-05T01:53:09.918Z
+status: staged
+baseSnapshot: v2:sha256:70945a6e2224f3d5ed0a1466e6b4cfec286f871d3c24f3926700f47ff41b2e90
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796435121822-45auyypet
+scope:
+  since: origin/main
+  codeCommit: 4e24299fea5ea0c2d2e7144fac14e48eaa4fd457
+stats:
+  additions: 9
+  modifications: 0
+  deletions: 0
+lastSequence: 8

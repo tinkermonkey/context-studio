@@ -1,0 +1,242 @@
+- type: add
+  elementId: ux.dataconfig.use-litmus-tests-by-ids
+  layerName: ux
+  after:
+    id: 9f3ad648-ecff-4256-8930-6bd2c8125d52
+    path: ux.dataconfig.use-litmus-tests-by-ids
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useLitmusTestsByIds
+    description: The litmus tests with these ids (those litmus operations name), as they load.
+    attributes:
+      source: api
+      target: /api/litmus-tests/{test_id}
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/litmus/index.ts
+          symbol: useLitmusTestsByIds
+    metadata:
+      created_at: 2026-12-05T01:53:08.824Z
+      updated_at: 2026-12-05T01:53:08.824Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:decide-card-0
+  timestamp: 2026-12-05T01:53:09.918Z
+  sequenceNumber: 0
+- type: add
+  elementId: ux.subview.litmus-change
+  layerName: ux
+  after:
+    id: 75be84ac-08ef-4695-8bf9-47ed43d32679
+    path: ux.subview.litmus-change
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: LitmusChange
+    description: 'THE CHANGE for a litmus operation (#2009), read as what it is: a test by its question, name and state; an attachment by its test''s question and which way a yes pushes ("toward Risk", "away from Assessment"); an example by its test''s question, its passage, the answer it expects...'
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/review/LitmusChange.tsx
+          symbol: LitmusChange
+    metadata:
+      created_at: 2026-12-05T01:53:08.824Z
+      updated_at: 2026-12-05T01:53:08.824Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:decide-card-1
+  timestamp: 2026-12-05T01:53:09.918Z
+  sequenceNumber: 1
+- type: add
+  elementId: testing.testcasesketch.litmus-model-a-ref-test-reads-by-its-question-existing-tests-and-attached-entities-are-looked-up
+  layerName: testing
+  after:
+    id: fa80c50d-f30a-44e6-b556-6987cf3c5cc2
+    path: testing.testcasesketch.litmus-model-a-ref-test-reads-by-its-question-existing-tests-and-attached-entities-are-looked-up
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: litmus model > a $ref test reads by its question; existing tests and attached entities are looked up
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/__tests__/LitmusOperations.test.tsx
+          symbol: litmus model > a $ref test reads by its question; existing tests and attached entities are looked up
+    metadata:
+      created_at: 2026-12-05T01:53:08.824Z
+      updated_at: 2026-12-05T01:53:08.824Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:suggestion-in-ux-src-components-proposals-tests-litmusoperat
+    suggestedBy: js_test_case_call
+  timestamp: 2026-12-05T01:53:09.918Z
+  sequenceNumber: 2
+- type: add
+  elementId: testing.testcasesketch.litmus-model-falls-back-to-the-generic-subject-when-the-operation-names-nothing-it-can-read
+  layerName: testing
+  after:
+    id: 9fd6e0ce-95d4-4df0-ba3d-2dc52ea338d5
+    path: testing.testcasesketch.litmus-model-falls-back-to-the-generic-subject-when-the-operation-names-nothing-it-can-read
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: litmus model > falls back to the generic subject when the operation names nothing it can read
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/__tests__/LitmusOperations.test.tsx
+          symbol: litmus model > falls back to the generic subject when the operation names nothing it can read
+    metadata:
+      created_at: 2026-12-05T01:53:08.824Z
+      updated_at: 2026-12-05T01:53:08.824Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:suggestion-in-ux-src-components-proposals-tests-litmusoperat
+    suggestedBy: js_test_case_call
+  timestamp: 2026-12-05T01:53:09.918Z
+  sequenceNumber: 3
+- type: add
+  elementId: testing.testcasesketch.litmus-operations-in-the-review-inspector-a-test-shows-its-question-and-name
+  layerName: testing
+  after:
+    id: b7c5932e-723d-4316-9036-c3f9fe71f8dd
+    path: testing.testcasesketch.litmus-operations-in-the-review-inspector-a-test-shows-its-question-and-name
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: litmus operations in the review inspector > a test shows its question and name
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/__tests__/LitmusOperations.test.tsx
+          symbol: litmus operations in the review inspector > a test shows its question and name
+    metadata:
+      created_at: 2026-12-05T01:53:08.824Z
+      updated_at: 2026-12-05T01:53:08.824Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:suggestion-in-ux-src-components-proposals-tests-litmusoperat
+    suggestedBy: js_test_case_call
+  timestamp: 2026-12-05T01:53:09.918Z
+  sequenceNumber: 4
+- type: add
+  elementId: testing.testcasesketch.litmus-operations-in-the-review-inspector-an-attachment-says-which-way-a-yes-pushes-on-its-tests-16ce5e50
+  layerName: testing
+  after:
+    id: a3707aff-1aea-4fb2-83c6-0f9cc4842fcf
+    path: testing.testcasesketch.litmus-operations-in-the-review-inspector-an-attachment-says-which-way-a-yes-pushes-on-its-tests-16ce5e50
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: litmus operations in the review inspector > an attachment says which way a yes pushes, on its test's question
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/__tests__/LitmusOperations.test.tsx
+          symbol: litmus operations in the review inspector > an attachment says which way a yes pushes, on its test's question
+    metadata:
+      created_at: 2026-12-05T01:53:08.824Z
+      updated_at: 2026-12-05T01:53:08.824Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:suggestion-in-ux-src-components-proposals-tests-litmusoperat
+    suggestedBy: js_test_case_call
+  timestamp: 2026-12-05T01:53:09.918Z
+  sequenceNumber: 5
+- type: add
+  elementId: testing.testcasesketch.litmus-operations-in-the-review-inspector-an-example-of-a-test-the-library-has-reads-by-that-tests-493ce69e
+  layerName: testing
+  after:
+    id: e12a8de5-b269-41f3-916c-28c17ea1527c
+    path: testing.testcasesketch.litmus-operations-in-the-review-inspector-an-example-of-a-test-the-library-has-reads-by-that-tests-493ce69e
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: litmus operations in the review inspector > an example of a test the library has reads by that test's question
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/__tests__/LitmusOperations.test.tsx
+          symbol: litmus operations in the review inspector > an example of a test the library has reads by that test's question
+    metadata:
+      created_at: 2026-12-05T01:53:08.824Z
+      updated_at: 2026-12-05T01:53:08.824Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:suggestion-in-ux-src-components-proposals-tests-litmusoperat
+    suggestedBy: js_test_case_call
+  timestamp: 2026-12-05T01:53:09.918Z
+  sequenceNumber: 6
+- type: add
+  elementId: testing.testcasesketch.litmus-operations-in-the-review-inspector-an-example-shows-its-passage-the-answer-it-expects-and-why
+  layerName: testing
+  after:
+    id: c76e7708-c558-4fa6-854b-9ca0311f1825
+    path: testing.testcasesketch.litmus-operations-in-the-review-inspector-an-example-shows-its-passage-the-answer-it-expects-and-why
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: litmus operations in the review inspector > an example shows its passage, the answer it expects and why
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/__tests__/LitmusOperations.test.tsx
+          symbol: litmus operations in the review inspector > an example shows its passage, the answer it expects and why
+    metadata:
+      created_at: 2026-12-05T01:53:08.824Z
+      updated_at: 2026-12-05T01:53:08.824Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:suggestion-in-ux-src-components-proposals-tests-litmusoperat
+    suggestedBy: js_test_case_call
+  timestamp: 2026-12-05T01:53:09.918Z
+  sequenceNumber: 7
+- type: add
+  elementId: testing.testcasesketch.litmus-operations-in-the-review-list-read-by-question-direction-and-snippet-never-as-raw-kinds-or-5092aeac
+  layerName: testing
+  after:
+    id: 490af85f-172a-4454-8f8a-3f8b805397ef
+    path: testing.testcasesketch.litmus-operations-in-the-review-list-read-by-question-direction-and-snippet-never-as-raw-kinds-or-5092aeac
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: litmus operations in the review list > read by question, direction and snippet, never as raw kinds or ids
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/__tests__/LitmusOperations.test.tsx
+          symbol: litmus operations in the review list > read by question, direction and snippet, never as raw kinds or ids
+    metadata:
+      created_at: 2026-12-05T01:53:08.824Z
+      updated_at: 2026-12-05T01:53:08.824Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:suggestion-in-ux-src-components-proposals-tests-litmusoperat
+    suggestedBy: js_test_case_call
+  timestamp: 2026-12-05T01:53:09.918Z
+  sequenceNumber: 8
