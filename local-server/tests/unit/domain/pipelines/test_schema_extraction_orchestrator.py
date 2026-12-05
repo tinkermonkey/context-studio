@@ -1037,6 +1037,17 @@ class TestSkipBoilerplate:
 
         assert state.source_text == _FRENCH
 
+    async def test_a_source_that_is_not_english_is_read_whole_and_warned_about(self, orchestrator):
+        # #1791: the skip's patterns are English only
+        text = "\n\n".join([_FRENCH] * 3)
+        state = await orchestrator.execute(
+            self._state(source_id="src-1", documents=[text], page_starts=[0])
+        )
+
+        errors = [w["error"] for w in state.parse_warnings]
+        assert any("doesn't look like English" in e for e in errors)
+        assert not any(e.startswith("Skipped") for e in errors)
+
     async def test_nothing_left_is_an_input_error(self, orchestrator):
         with pytest.raises(PipelineInputError, match="skip_boilerplate"):
             await orchestrator.execute(

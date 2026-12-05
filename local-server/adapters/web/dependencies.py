@@ -47,6 +47,7 @@ from domain.extraction.services import ExtractionService
 from domain.extraction.sources import SourceService
 from domain.graph.services import GraphAnalysisService
 from domain.interchange.ports import BatchRunRepository
+from domain.litmus.services import LitmusService
 from domain.mapping.ports import MappingRepository
 from domain.mapping.services import MappingService
 from domain.ontology.ports import OntologyRepository
@@ -491,6 +492,19 @@ async def get_mapping_repo(request: Request) -> MappingRepository:
     if repo is None:
         raise RuntimeError("MappingRepository not initialized in app.state")
     return repo
+
+
+async def get_litmus_service(request: Request) -> LitmusService:
+    """
+    Extract the LitmusService from app state.
+
+    Raises:
+        RuntimeError: If service is not initialized in app.state
+    """
+    service = getattr(request.app.state, "litmus_service", None)
+    if service is None:
+        raise RuntimeError("LitmusService not initialized in app.state")
+    return service
 
 
 async def get_mapping_service(request: Request) -> MappingService:

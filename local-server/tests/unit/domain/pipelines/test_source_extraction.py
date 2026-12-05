@@ -138,7 +138,7 @@ class TestImplementationChoice:
         assert run.input_data["source_id"] == source.id
 
     def test_a_long_source_with_no_headings_warns_the_sections_are_unseen(self, service, source):
-        source.text = "word " * 5000
+        source.text = "the word " * 2500
         service._sources.save(source)
 
         started = service.extract(source.id, "home")
@@ -147,11 +147,24 @@ class TestImplementationChoice:
         assert "no headings detected" in started.warnings[0]
 
     def test_a_long_source_with_headings_warns_of_nothing(self, service, source):
-        source.text = "word " * 5000
+        source.text = "the word " * 2500
         source.headings = [Heading(start=i * 100, title=f"Part {i}", level=1) for i in range(3)]
         service._sources.save(source)
 
         assert service.extract(source.id, "home").warnings == []
+
+    def test_a_source_that_is_not_english_warns_the_skip_does_not_support_it(self, service, source):
+        # #1791: a French source would otherwise be skipped whole as another language
+        source.text = (
+            "Le présent document décrit l'architecture du système. Les données sont stockées"
+            " dans une base de données et les services communiquent par des files de messages."
+        ) * 3
+        service._sources.save(source)
+
+        started = service.extract(source.id, "home")
+
+        [warning] = started.warnings
+        assert "doesn't look like English" in warning
 
     def test_no_warning_when_the_skip_is_off(self, service, source):
         source.text = "word " * 5000

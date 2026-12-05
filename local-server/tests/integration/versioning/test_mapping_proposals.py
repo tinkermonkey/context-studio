@@ -25,7 +25,11 @@ from adapters.persistence.sqlite.transaction import SharedSessionFactory, Sqlite
 from domain.mapping.services import MappingService
 from domain.ontology.exceptions import EntityInUseError
 from domain.ontology.services import OntologyService
-from domain.versioning.exceptions import ProposalValidationError, RevertConflictError
+from domain.versioning.exceptions import (
+    ProposalValidationError,
+    RevertConflictError,
+    RevertRefusedError,
+)
 from domain.versioning.proposal_service import ProposalService
 from domain.versioning.proposals import (
     ChangeScope,
@@ -652,3 +656,12 @@ class TestReviewFixes:
             )
         )
         assert not world.service._inside_taxonomy(proposal.operations[0], world.dr.id)
+
+
+def test_reverting_a_mapping_delete_whose_identifier_was_taken_again_is_refused(world):
+    mapping, _ = world.a_mapping()
+    deleting = world.propose(OperationDraft(1, T.DELETE, K.MAPPING, mapping.id))
+    world.apply_all(deleting)
+    world.apply_all(world.propose(world.mapping_draft()))
+    with pytest.raises(RevertRefusedError, match="taken by"):
+        world.service.revert(deleting.id)

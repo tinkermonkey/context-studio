@@ -122,7 +122,7 @@ export const sourcesCopy = {
       "Not available here: this taxonomy mirrors a client's spec, so only that client proposes schema changes, over MCP.",
     skipBoilerplateLabel: "Skip boilerplate and other languages",
     skipBoilerplateHint:
-      "Leaves out warranty, safety, legal and contact sections, and copies of the text in other languages. Each run lists what it skipped.",
+      "Leaves out warranty, safety, legal and contact sections, and copies of the text in other languages. Each run lists what it skipped. English sources only: in a source in another language nothing is skipped, and the extraction says so.",
     pagesLabel: "Pages",
     pagesHint: "Optional. Leave out index or appendix pages to save time and cost.",
     pagesPlaceholder: "e.g. 1-12, 15",

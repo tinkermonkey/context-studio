@@ -26,6 +26,7 @@ from domain.extraction.section_filter import (
     NOTHING_LEFT,
     SKIP_INPUT,
     sections_unseen_note,
+    unsupported_language_note,
     skipped_sections,
 )
 from domain.extraction.sources import Source, SourceStatus
@@ -90,7 +91,8 @@ class StartedExtraction:
     Attributes:
         runs: The pending runs, individual extraction first
         warnings: What the person should know before the runs finish, such as
-            that the boilerplate skip can't see the source's sections
+            that the boilerplate skip doesn't support the source's language
+            or can't see its sections
     """
 
     runs: list[PipelineRun]
@@ -158,8 +160,9 @@ class SourceExtractionService:
 
         Returns:
             The pending runs, individual extraction first, and the warnings
-            (the boilerplate skip can't see the sections of a long source with
-            no or few headings; none when skip_boilerplate is false)
+            (the boilerplate skip doesn't support a source that isn't English,
+            or can't see the sections of a long source with no or few
+            headings; none when skip_boilerplate is false)
 
         Raises:
             EntityNotFoundError: If the source, or the named dataset in its
@@ -239,7 +242,10 @@ class SourceExtractionService:
                 )
             )
         unseen = (
-            sections_unseen_note(source.text, len(source.headings)) if skip_boilerplate else None
+            unsupported_language_note(source.text)
+            or sections_unseen_note(source.text, len(source.headings))
+            if skip_boilerplate
+            else None
         )
         return StartedExtraction(runs=runs, warnings=[unseen] if unseen else [])
 

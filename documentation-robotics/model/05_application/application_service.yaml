@@ -1444,6 +1444,25 @@ application.applicationservice.review-value-service:
     created_at: 2026-12-04T21:41:06.739Z
     updated_at: 2026-12-04T21:41:06.739Z
     version: 1
+application.applicationservice.litmus-service:
+  id: eef447ca-76e9-4117-950a-b01be02a7293
+  path: application.applicationservice.litmus-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Litmus Service
+  description: "domain/litmus/: LitmusService creates, updates and deletes litmus tests, their attachments and examples (a test's delete takes its attachments and examples first, each recorded), checks that a test's taxonomy exists and an attachment's entity is of its kind and in that taxonomy (a class or predicate of it, an individual or relationship of its data), and publishes an event per write for the change recorder. Proposals apply litmus operations through it; reads list a taxonomy's tests or those attached to an entity."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/litmus/services.py
+        symbol: LitmusService
+  metadata:
+    created_at: 2026-12-04T23:01:48.297Z
+    updated_at: 2026-12-04T23:01:48.297Z
+    version: 1
 application.applicationservice.from-scratch-review-service:
   id: 63a36960-6b53-4eaf-8f65-0d77e551c1eb
   path: application.applicationservice.from-scratch-review-service

@@ -171,12 +171,15 @@ class _StatusWriter:
 
 
 def _text(sentences: int) -> str:
-    """Sentences of 60 characters, each naming a distinct part; each tenth names the Gateway."""
+    """
+    Sentences of 60 characters, each naming a distinct part; each tenth names
+    the Gateway. In English, so the boilerplate skip supports it.
+    """
     out = []
     for i in range(sentences):
         name = f"Part{i:03d}"
         extra = " Gateway" if i % 10 == 0 else ""
-        out.append(name + extra + " " + "x" * (60 - len(name) - len(extra) - 2) + ".")
+        out.append(name + extra + " is the " + "x" * (60 - len(name) - len(extra) - 9) + ".")
     return " ".join(out)
 
 

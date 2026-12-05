@@ -18,8 +18,8 @@ Business processes, functions, roles, and services.
 | ------------------------- | ----- |
 | Elements                  | 42    |
 | Intra-Layer Relationships | 65    |
-| Inter-Layer Relationships | 105   |
-| Inbound Relationships     | 73    |
+| Inter-Layer Relationships | 104   |
+| Inbound Relationships     | 72    |
 | Outbound Relationships    | 32    |
 
 **Cross-Layer References**:
@@ -134,7 +134,6 @@ flowchart TB
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.claim-service`                                 | `business.businessservice.proposal-adjudication-service`                                  | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.drift-import-service`                          | `business.businessservice.client-interchange-service`                                     | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.extraction-service`                            | `business.businessservice.source-extraction-service`                                      | `business`   | `realizes`   | many-to-many | medium   |
-| `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.from-scratch-review-service`                   | `business.businessservice.pipeline-benchmarking-service`                                  | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.graph-analysis-service`                        | `business.businessservice.agent-context-service`                                          | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.import-run-service`                            | `business.businessservice.client-interchange-service`                                     | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.ontology-service`                              | `business.businessservice.agent-context-service`                                          | `business`   | `realizes`   | many-to-many | medium   |
@@ -928,7 +927,6 @@ Score pipeline implementations on the extraction benchmark against human-checked
 
 | Type        | Related Element                                                                | Predicate  | Direction |
 | ----------- | ------------------------------------------------------------------------------ | ---------- | --------- |
-| inter-layer | `application.applicationservice.from-scratch-review-service`                   | `realizes` | inbound   |
 | inter-layer | `application.applicationservice.proposal-comparison-service`                   | `realizes` | inbound   |
 | inter-layer | `application.applicationservice.review-value-service`                          | `realizes` | inbound   |
 | inter-layer | `motivation.goal.every-decision-becomes-data`                                  | `realizes` | outbound  |
@@ -1060,4 +1058,4 @@ The versioned context-studio-proposal JSON document (version 1): a taxonomy, its
 
 ---
 
-Generated: 2026-12-04T23:48:14.790Z | Model Version: 0.1.0
+Generated: 2026-12-04T23:32:25.726Z | Model Version: 0.1.0

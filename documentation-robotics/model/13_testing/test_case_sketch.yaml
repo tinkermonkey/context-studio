@@ -894,3 +894,23 @@ testing.testcasesketch.start-the-fix-on-the-owning-taxonomy:
     created_at: 2026-12-03T21:15:15.950Z
     updated_at: 2026-12-03T21:15:15.950Z
     version: 1
+testing.testcasesketch.a-non-english-source-is-reported-not-skipped:
+  id: b4c58b5e-aa33-40c9-b66b-6828d2f0d31f
+  path: testing.testcasesketch.a-non-english-source-is-reported-not-skipped
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: A non-English source is reported, not skipped
+  description: "Regression case for #1791: a French, Spanish, German, Italian or Japanese source skips no sections and gets the unsupported-language warning; the English benchmark documents and a trilingual install sheet are still judged English and skipped as before."
+  attributes:
+    status: automated
+    implementationFormat: automated
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/tests/unit/domain/extraction/test_section_filter.py
+        symbol: TestEnglishCheck
+  metadata:
+    created_at: 2026-12-04T21:39:43.447Z
+    updated_at: 2026-12-04T21:39:43.447Z
+    version: 1

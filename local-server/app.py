@@ -33,6 +33,7 @@ from adapters.chat.advocate_tools import (
 from adapters.chat.claim_tools import build_claim_tools
 from adapters.chat.context import ConfigChatSettings, OntologyWorkspaceContext
 from adapters.chat.interchange_tools import build_interchange_tools
+from adapters.chat.litmus_tools import build_litmus_tools
 from adapters.chat.mapping_tools import build_mapping_tools
 from adapters.chat.proposal_tools import (
     AmendProposalTool,
@@ -86,6 +87,7 @@ from adapters.persistence.sqlite.individual_vector_index import (
     SqliteIndividualVectorIndex,
 )
 from adapters.persistence.sqlite.interchange_repo import SQLiteInterchangeRepository
+from adapters.persistence.sqlite.litmus_repo import SQLiteLitmusRepository
 from adapters.persistence.sqlite.mapping_repo import SQLiteMappingRepository
 from adapters.persistence.sqlite.migrate import DatabaseBehindError, DatabaseKind, require_head
 from adapters.persistence.sqlite.models import OntologyEntity
@@ -131,6 +133,7 @@ from adapters.web.graph_routes import router as graph_router
 from adapters.web.interchange_routes import router as interchange_router
 from adapters.web.database_errors import add_database_error_handlers
 from adapters.web.llm_errors import add_llm_error_handlers
+from adapters.web.litmus_routes import router as litmus_router
 from adapters.web.mapping_routes import router as mappings_router
 
 # Import routes
@@ -160,6 +163,7 @@ from domain.graph.services import GraphAnalysisService
 from domain.interchange.bundle import BundleExporter
 from domain.interchange.mapping_export import MappingBundleExporter
 from domain.interchange.services import ImportRunService
+from domain.litmus.services import LitmusService
 from domain.mapping.services import MappingService
 from domain.ontology.events import (
     AttributeDefinitionCreated,
@@ -589,10 +593,17 @@ async def lifespan(app: FastAPI):
         mapping_service = MappingService(
             mapping_repo, cast(OntologyRepository, ontology_repo), event_publisher
         )
+        # Litmus tests too: a proposal apply or a revert changes them with the
+        # entities they sit on (#1993)
+        litmus_repo = SQLiteLitmusRepository(shared_session_factory)
+        litmus_service = LitmusService(
+            litmus_repo, cast(OntologyRepository, ontology_repo), event_publisher
+        )
         revert_service = RevertService(
             change_repo=change_repo,
             ontology_repo=cast(OntologyRepository, ontology_repo),
             mapping_repo=mapping_repo,
+            litmus_repo=litmus_repo,
             schema_index=schema_vector_index,
             individual_index=individual_vector_index,
             event_publisher=event_publisher,
@@ -630,6 +641,7 @@ async def lifespan(app: FastAPI):
             entity_sources=SQLiteEntitySourceRepository(shared_session_factory),
             source_repo=SQLiteSourceRepository(local_session_factory),
             mapping_service=mapping_service,
+            litmus_service=litmus_service,
         )
         approval_policy_service = ApprovalPolicyService(
             approval_policy_repo, cast(OntologyRepository, ontology_repo)
@@ -823,6 +835,9 @@ async def lifespan(app: FastAPI):
         for mapping_event, handler in change_recorder.mapping_handlers():
             event_publisher.subscribe(mapping_event, handler)
         logger.info("Event subscription: Mapping*/MappingRule* -> ChangeEventRecorder.on_mapping_*")
+        for litmus_event, handler in change_recorder.litmus_handlers():
+            event_publisher.subscribe(litmus_event, handler)
+        logger.info("Event subscription: LitmusEntity* -> ChangeEventRecorder.on_litmus_*")
         logger.info(
             "Event subscription: AttributeDefinitionCreated/Updated/Deleted ->"
             " ChangeEventRecorder.on_attribute_definition_*"
@@ -838,6 +853,7 @@ async def lifespan(app: FastAPI):
         app.state.proposal_service = proposal_service
         app.state.mapping_service = mapping_service
         app.state.mapping_repo = mapping_repo
+        app.state.litmus_service = litmus_service
         app.state.proposal_comparison_service = ProposalComparisonService(
             proposal_service, cast(OntologyRepository, ontology_repo)
         )
@@ -971,6 +987,7 @@ async def lifespan(app: FastAPI):
             sources_of=proposal_service.sources_of,
         ) + [
             *build_mapping_tools(mapping_service),
+            *build_litmus_tools(litmus_service),
             *build_advocate_read_tools(advocate_service, opinion_service, proposal_service),
         ]
         # What advocates look the proposal's taxonomy up with, through the chat
@@ -1113,6 +1130,7 @@ app.include_router(bundle_router)
 app.include_router(drift_router)
 app.include_router(decision_router)
 app.include_router(mappings_router)
+app.include_router(litmus_router)
 app.include_router(advocates_router)
 # A route rather than a mount, so POST /mcp is served without a redirect to /mcp/
 # mcp_endpoint is an ASGI app, which Route serves as one; the stubs only list request handlers

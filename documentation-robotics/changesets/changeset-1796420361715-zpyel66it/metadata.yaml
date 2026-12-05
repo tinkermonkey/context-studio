@@ -1,0 +1,20 @@
+id: changeset-1796420361715-zpyel66it
+name: english-check-before-boilerplate-skip
+description: |-
+  The boilerplate skip's patterns are English only. Before it runs, check that the source is English by its share of English stopwords; a source that isn't English is skipped by nothing and the extraction says plainly that the skip doesn't support its language (#1791). No new dependency.
+
+  **In scope:** `application.applicationfunction.boilerplate-section-skip` (new: the skip in `domain/extraction/section_filter.py`, with the English check), realizing `application.applicationservice.source-extraction-service`; a requirement that a document the skip can't read is reported, never passed silently; a unit test sketch.
+
+  **Done when:** a non-English source skips no sections, every place that runs the skip (Extract start, individual and schema extraction runs) warns that its language is unsupported, and English sources are skipped exactly as before.
+created: 2026-12-04T21:39:21.740Z
+modified: 2026-12-04T22:06:10.684Z
+status: committed
+baseSnapshot: v2:sha256:bee4140ab399dd87ad616812975c2dd087e7c412ef56b9bd4951a71e55d59c53
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 8
+  modifications: 0
+  deletions: 0
+lastSequence: 7
