@@ -522,8 +522,9 @@ export function decisionProgress(
   };
 }
 
-/** "3 of 79 need a decision", or "All 79 decided". */
+/** "3 of 79 need a decision", "All 79 decided", or "Nothing to decide yet" (an empty review, #1974). */
 export function decisionHeadline(progress: DecisionProgress): string {
+  if (progress.total === 0) return "Nothing to decide yet";
   return progress.awaiting > 0
     ? `${progress.awaiting} of ${progress.total} need a decision`
     : `All ${progress.total} decided`;

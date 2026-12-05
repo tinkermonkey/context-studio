@@ -270,7 +270,7 @@ export function ReviewSourcePane({
           </div>
           <p className="review-source__hint" data-testid="review-source-hint">
             {onSelectText
-              ? "Select any text to add an element the pipeline missed. Click a highlight to open it."
+              ? "Select any text to add an element. Click a highlight to open it."
               : "Click a highlight to open it."}
           </p>
           {addBlocked && (

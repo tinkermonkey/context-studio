@@ -58,6 +58,7 @@ import {
   isAwaiting,
   opMixLabel,
   refsByOperation,
+  FROM_SCRATCH_IMPLEMENTATION,
 } from "./proposalModel";
 import {
   conflictedIds,
@@ -649,7 +650,9 @@ export function ProposalDetailPage({
     .join(" ");
   const emptyMessage =
     operations.length === 0
-      ? "This proposal has no operations."
+      ? proposal.origin?.implementation_id === FROM_SCRATCH_IMPLEMENTATION
+        ? "Nothing added yet. Select an element's text in the source to add it."
+        : "This proposal has no operations."
       : facets.op !== "any" || facets.scope !== "any"
         ? "No operations match these filters."
         : filter === "needs"

@@ -4219,6 +4219,12 @@ selectors:
   - selector: extract-start
     component: src/components/sources/ExtractSourcePage.tsx
     description: 'Extract page: "Start extraction" button'
+  - selector: extract-from-scratch
+    component: src/components/sources/ExtractSourcePage.tsx
+    description: "Extract page: the from-scratch review option below the extraction's actions (#1974)"
+  - selector: extract-from-scratch-start
+    component: src/components/sources/ExtractSourcePage.tsx
+    description: 'Extract page: "Review from scratch" button, starts (or resumes) an empty review of the source in the chosen dataset and opens it'
   - selector: extract-source-page
     component: src/components/sources/ExtractSourcePage.tsx
     description: "Extract page (/app/data/sources/{id}/extract) root"
@@ -4720,3 +4726,6 @@ selectors:
   - selector: "value-row-*"
     component: "src/components/proposals/value/ReviewValuePage.tsx"
     description: "Pipeline name cell of one row (pattern matches value-row-{implementationId}:{configurationRef}:{configurationVersion}:{model})"
+  - selector: "value-baseline"
+    component: "src/components/proposals/value/ReviewValuePage.tsx"
+    description: "The baseline chip on the from-scratch reviews' row (#1974)"

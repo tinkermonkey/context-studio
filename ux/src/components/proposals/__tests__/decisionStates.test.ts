@@ -269,6 +269,10 @@ describe("decisionProgress", () => {
     expect(progressPills(progress)).toEqual([]);
     expect(decisionProgress([]).percent).toBe(100);
   });
+
+  it("reads nothing to decide yet for an empty review", () => {
+    expect(decisionHeadline(decisionProgress([]))).toBe("Nothing to decide yet");
+  });
 });
 
 describe("table filter", () => {

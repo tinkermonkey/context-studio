@@ -1,0 +1,20 @@
+id: changeset-1796427255084-7x182f29z
+name: from-scratch-baseline-review
+description: |-
+  A person can model a source with no pipeline: start an empty review of the source from its Extract page and add every element from the text by hand. It is timed and recorded like any review, and Review value shows it as the baseline row every pipeline is measured against (#1974).
+
+  **In scope:** `product.feature.from-scratch-baseline-review`, `application.applicationservice.from-scratch-review-service`, `api.operation.start-from-scratch-review` and its responses, `ux.dataconfig.use-start-from-scratch-review`; updates to `ux.view.extract-source-view`, `application.applicationservice.review-value-service`, `ux.view.review-value-view`.
+
+  **Done when:** the Extract page starts (or resumes) a from-scratch review of a source in a dataset; the review is an individual-extraction proposal of the source with no operations and origin implementation `from_scratch`; added elements carry review time and decisions as on any extraction; Review value reports the `from_scratch` origin as a baseline row, apart from the pipeline totals.
+created: 2026-12-04T23:34:15.096Z
+modified: 2026-12-04T23:48:14.786Z
+status: committed
+baseSnapshot: v2:sha256:d95011b94816dd09a2d6814e753c57c3814a86298a82631fa6637604bb064c1b
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 25
+  modifications: 3
+  deletions: 0
+lastSequence: 27

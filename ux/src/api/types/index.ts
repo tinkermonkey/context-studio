@@ -4638,6 +4638,33 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/sources/{source_id}/from-scratch": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Start From Scratch Review
+     * @description Start a from-scratch review of a ready source in a dataset: an
+     *     individual-extraction proposal with no operations and no pipeline (origin
+     *     implementation `from_scratch`), for a person to add every element of the
+     *     source's text by hand (POST /api/proposals/{proposal_id}/operations). Each addition
+     *     is timed and recorded like any review's, and GET /api/review-value shows
+     *     these reviews as the baseline row. When the same source and dataset
+     *     already have one, open or done (not reverted or withdrawn), that one is
+     *     returned instead of a new one.
+     */
+    post: operations["start_from_scratch_review_api_sources__source_id__from_scratch_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/v1/interchange/bundles": {
     parameters: {
       query?: never;
@@ -12468,10 +12495,11 @@ export interface components {
        * @description Decisions taken from this time on are counted; null for all time
        */
       decided_from?: string | null;
+      /** @description Over every pipeline's reviews; the from-scratch baseline is left out */
       total: components["schemas"]["ReviewValueFigures"];
       /**
        * Rows
-       * @description One row per origin, the most reviewed first
+       * @description One row per origin: the from-scratch baseline first, then the most reviewed
        */
       rows?: components["schemas"]["ReviewValueRow"][];
     };
@@ -12482,6 +12510,12 @@ export interface components {
     ReviewValueRow: {
       origin: components["schemas"]["ProposalOriginResponse"];
       figures: components["schemas"]["ReviewValueFigures"];
+      /**
+       * Baseline
+       * @description The from-scratch reviews' row (origin implementation from_scratch): elements a person added with no pipeline, the baseline every pipeline is measured against
+       * @default false
+       */
+      baseline: boolean;
     };
     /**
      * RuleAtRiskResponse
@@ -13174,6 +13208,17 @@ export interface components {
      * @enum {string}
      */
     SourceFailure: "too_large" | "unsupported_type" | "no_text" | "fetch_failed";
+    /**
+     * SourceFromScratchRequest
+     * @description Start a from-scratch review of a source: no pipeline, every element added by hand.
+     */
+    SourceFromScratchRequest: {
+      /**
+       * Dataset
+       * @description The dataset the reviewer's elements go into (identifier or id)
+       */
+      dataset: string;
+    };
     /**
      * SourceHeadingSchema
      * @description A heading in a source's text.
@@ -20403,6 +20448,55 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+    };
+  };
+  start_from_scratch_review_api_sources__source_id__from_scratch_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        source_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["SourceFromScratchRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ChangeProposalResponse"];
+        };
+      };
+      /** @description Source or dataset not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The source is fetching, failed or removed */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
       };
     };
   };

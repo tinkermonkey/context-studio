@@ -71,6 +71,7 @@ export function rowKey(row: ReviewValueRow): string {
 
 /** The version line under a row's pipeline: its configuration, version and model. */
 export function versionLine(row: ReviewValueRow): string {
+  if (row.baseline) return "no pipeline: every element added by hand";
   const o = row.origin;
   const version = `${o.configuration_ref} v${o.configuration_version}`;
   return o.model ? `${version} · ${o.model}` : version;
@@ -79,6 +80,8 @@ export function versionLine(row: ReviewValueRow): string {
 /** One row of the by-pipeline table, its figures written out. */
 export interface ValueTableRow {
   key: string;
+  /** The from-scratch reviews' row: the baseline the pipelines are measured against. */
+  baseline: boolean;
   name: string;
   version: string;
   reviews: number;
@@ -90,13 +93,17 @@ export interface ValueTableRow {
   cost: string;
 }
 
-/** The by-pipeline table's rows, in the server's order (the most reviewed first). */
+/**
+ * The by-pipeline table's rows, in the server's order: the from-scratch
+ * baseline first, then the most reviewed.
+ */
 export function tableRows(rows: ReviewValueRow[]): ValueTableRow[] {
   return rows.map((row) => {
     const f = row.figures;
     return {
       key: rowKey(row),
-      name: row.origin.implementation_id,
+      baseline: row.baseline,
+      name: row.baseline ? "From scratch" : row.origin.implementation_id,
       version: versionLine(row),
       reviews: f.reviews,
       kept: percent(f.kept_share),

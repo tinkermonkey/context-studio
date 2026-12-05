@@ -4597,3 +4597,26 @@ api.operation.get-litmus-test:
     created_at: 2026-12-04T23:01:48.297Z
     updated_at: 2026-12-04T23:01:48.297Z
     version: 1
+api.operation.start-from-scratch-review:
+  id: 4c09a78a-3f0a-4255-9fb6-860c4c4334cd
+  path: api.operation.start-from-scratch-review
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Start From Scratch Review
+  description: Start (or resume) a from-scratch review of a source in a dataset; answers with the proposal to review.
+  attributes:
+    operationId: start_from_scratch_review_api_sources__source_id__from_scratch_post
+    http_method: POST
+    http_path: /api/sources/{source_id}/from-scratch
+    summary: Start From Scratch Review
+    tags: sources
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/sources_routes.py
+        symbol: start_from_scratch_review
+  metadata:
+    created_at: 2026-12-04T23:34:39.819Z
+    updated_at: 2026-12-04T23:34:39.819Z
+    version: 1
