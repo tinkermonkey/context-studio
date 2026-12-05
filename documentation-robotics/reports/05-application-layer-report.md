@@ -4313,7 +4313,7 @@ Asks the decision model sorting questions about relationship types and proposes 
 
 **Type**: `applicationprocess`
 
-Individual extraction in one LLM call over the source and catalog (the default implementation).
+Individual extraction in one LLM call over the source and catalog (the default implementation), then find_then_type's per-chunk relate step with the predicates each subject class allows, on the configuration's model (Opus 5.5). The relate step was kept over one call for individuals and relationships together (R1) on 2026-12-04 (#1970).
 
 #### Relationships
 
@@ -6748,4 +6748,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-05T01:27:35.865Z | Model Version: 0.1.0
+Generated: 2026-12-05T10:06:41.966Z | Model Version: 0.1.0
