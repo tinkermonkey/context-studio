@@ -161,6 +161,24 @@
     gap: 10px;
   }
 
+  /* WHY? (#1995): what it should have been and one line, proposed as a litmus example. */
+  .review-why {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .review-why__class {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .review-why__picked {
+    font-weight: 600;
+    color: rgb(var(--canvas-fg-1));
+  }
+
   /* OR SPLIT IT (#1679): the parts, then where each relationship goes. */
   .review-split {
     display: flex;

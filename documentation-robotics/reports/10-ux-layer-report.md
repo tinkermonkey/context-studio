@@ -16,11 +16,11 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 292   |
-| Intra-Layer Relationships | 506   |
-| Inter-Layer Relationships | 431   |
-| Inbound Relationships     | 103   |
-| Outbound Relationships    | 328   |
+| Elements                  | 294   |
+| Intra-Layer Relationships | 509   |
+| Inter-Layer Relationships | 434   |
+| Inbound Relationships     | 105   |
+| Outbound Relationships    | 329   |
 
 **Cross-Layer References**:
 
@@ -153,6 +153,7 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-proposal-decisions`              | `dataconfig`        | 1             |
 | `ux.dataconfig.use-proposal-opinions`               | `dataconfig`        | 1             |
 | `ux.dataconfig.use-propose-reversal`                | `dataconfig`        | 1             |
+| `ux.dataconfig.use-propose-review-why`              | `dataconfig`        | 2             |
 | `ux.dataconfig.use-propose-rule-fixes`              | `dataconfig`        | 1             |
 | `ux.dataconfig.use-publish-diff-stats`              | `dataconfig`        | 1             |
 | `ux.dataconfig.use-publish-taxonomy`                | `dataconfig`        | 1             |
@@ -226,6 +227,7 @@ User interface components, screens, and user experience elements.
 | `ux.subview.advocate-panel`                         | `subview`           | 3             |
 | `ux.subview.attribute-removals`                     | `subview`           | 4             |
 | `ux.subview.blocked-change-fixes`                   | `subview`           | 5             |
+| `ux.subview.capture-why`                            | `subview`           | 2             |
 | `ux.subview.change-history-list`                    | `subview`           | 2             |
 | `ux.subview.chat-panel`                             | `subview`           | 5             |
 | `ux.subview.claim-inspector`                        | `subview`           | 7             |
@@ -301,7 +303,7 @@ User interface components, screens, and user experience elements.
 | `ux.view.properties-view`                           | `view`              | 4             |
 | `ux.view.property-drawer`                           | `view`              | 21            |
 | `ux.view.proposal-compare-view`                     | `view`              | 9             |
-| `ux.view.proposal-detail-view`                      | `view`              | 45            |
+| `ux.view.proposal-detail-view`                      | `view`              | 47            |
 | `ux.view.proposals-view`                            | `view`              | 3             |
 | `ux.view.propose-delete-drawer`                     | `view`              | 3             |
 | `ux.view.propose-mapping-change-drawer`             | `view`              | 5             |
@@ -424,6 +426,7 @@ flowchart TB
 | `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.rule-of-another-taxonomy-offers-a-proposal-there`              | `ux.subview.blocked-change-fixes`                                            | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                | `ux.subview.proposal-id-resolver`                                            | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                  | `testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule`               | `ux.view.propose-mapping-change-drawer`                                      | `ux`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.why-proposes-from-the-inspector`                               | `ux.subview.capture-why`                                                     | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcoveragemodel.covers.ux.uxapplication`     | `testing.testcoveragemodel.context-studio-ux-test-coverage-model`                      | `ux.uxapplication.context-studio-spa`                                        | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.admin-health`                                              | `ux.view.settings-view`                                                      | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.subview`          | `testing.testcoveragetarget.advocates`                                                 | `ux.subview.advocate-panel`                                                  | `ux`         | `covers`     | many-to-many | medium   |
@@ -444,6 +447,7 @@ flowchart TB
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.mapping-pages`                                             | `ux.view.mapping-detail-view`                                                | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.mapping-pages`                                             | `ux.view.propose-delete-drawer`                                              | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.mapping-pages`                                             | `ux.view.propose-mapping-change-drawer`                                      | `ux`         | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`          | `testing.testcoveragetarget.one-review-page`                                           | `ux.subview.capture-why`                                                     | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.subview`          | `testing.testcoveragetarget.one-review-page`                                           | `ux.subview.review-elements-pane`                                            | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.subview`          | `testing.testcoveragetarget.one-review-page`                                           | `ux.subview.review-inspector`                                                | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.one-review-page`                                           | `ux.view.proposal-detail-view`                                               | `ux`         | `covers`     | many-to-many | medium   |
@@ -590,6 +594,7 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-proposal-comparison`                                                | `api.response.proposal-comparison-response`                                  | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-proposal-decisions`                                                 | `api.response.gold-decision-response`                                        | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-propose-reversal`                                                   | `api.response.change-proposal-response`                                      | `api`        | `maps-to`    | many-to-many | medium   |
+| `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-propose-review-why`                                                 | `api.response.change-proposal-response`                                      | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-publish-diff-stats`                                                 | `api.response.publish-diff-stats`                                            | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.requestbody`                 | `ux.dataconfig.use-publish-taxonomy`                                                   | `api.requestbody.taxonomy-publish-request`                                   | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-publish-taxonomy`                                                   | `api.response.taxonomy-response`                                             | `api`        | `maps-to`    | many-to-many | medium   |
@@ -3644,6 +3649,29 @@ POST /api/proposals/\{proposal_id\}/reversal.
 | inter-layer | `api.response.change-proposal-response` | `maps-to`  | outbound  |
 | intra-layer | `ux.view.propose-reversal-dialog`       | `binds-to` | inbound   |
 
+### useProposeReviewWhy {#useproposereviewwhy}
+
+**ID**: `ux.dataconfig.use-propose-review-why`
+
+**Type**: `dataconfig`
+
+Mutation posting a reviewer's why to /api/proposals/\{id\}/why; caches the new proposal.
+
+#### Attributes
+
+| Name   | Value                            |
+| ------ | -------------------------------- |
+| source | api                              |
+| target | api.operation.propose-review-why |
+
+#### Relationships
+
+| Type        | Related Element                         | Predicate  | Direction |
+| ----------- | --------------------------------------- | ---------- | --------- |
+| inter-layer | `api.response.change-proposal-response` | `maps-to`  | outbound  |
+| intra-layer | `ux.subview.capture-why`                | `binds-to` | inbound   |
+| intra-layer | `ux.view.proposal-detail-view`          | `binds-to` | inbound   |
+
 ### Use Propose Rule Fixes {#use-propose-rule-fixes}
 
 **ID**: `ux.dataconfig.use-propose-rule-fixes`
@@ -5331,6 +5359,23 @@ BlockedChangeFixes: in the review inspector's Decide block, under a mapping_in_u
 | intra-layer | `ux.dataconfig.use-propose-rule-fixes`                                    | `binds-to` | outbound  |
 | intra-layer | `ux.view.proposal-detail-view`                                            | `composes` | inbound   |
 | intra-layer | `ux.view.propose-delete-drawer`                                           | `composes` | inbound   |
+
+### Capture Why {#capture-why}
+
+**ID**: `ux.subview.capture-why`
+
+**Type**: `subview`
+
+In the inspector, next to Accept and Reject on an extracted element: 'Why?' opens a form to pick what it should have been (another class, through the class picker; a new entity; nothing), write one line, and propose it; then links the proposal it made.
+
+#### Relationships
+
+| Type        | Related Element                                          | Predicate  | Direction |
+| ----------- | -------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `testing.testcasesketch.why-proposes-from-the-inspector` | `tests`    | inbound   |
+| inter-layer | `testing.testcoveragetarget.one-review-page`             | `covers`   | inbound   |
+| intra-layer | `ux.dataconfig.use-propose-review-why`                   | `binds-to` | outbound  |
+| intra-layer | `ux.view.proposal-detail-view`                           | `composes` | inbound   |
 
 ### Change History List {#change-history-list}
 
@@ -7146,6 +7191,7 @@ The one review surface for a proposal (ProposalDetailPage): header (its id chip 
 | intra-layer | `ux.dataconfig.use-properties`                                               | `binds-to`  | outbound  |
 | intra-layer | `ux.dataconfig.use-properties-by-ids`                                        | `binds-to`  | outbound  |
 | intra-layer | `ux.dataconfig.use-proposal-decisions`                                       | `binds-to`  | outbound  |
+| intra-layer | `ux.dataconfig.use-propose-review-why`                                       | `binds-to`  | outbound  |
 | intra-layer | `ux.dataconfig.use-reject-change-proposal`                                   | `binds-to`  | outbound  |
 | intra-layer | `ux.dataconfig.use-relationships-by-ids`                                     | `binds-to`  | outbound  |
 | intra-layer | `ux.dataconfig.use-reopen-proposal-operations`                               | `binds-to`  | outbound  |
@@ -7168,6 +7214,7 @@ The one review surface for a proposal (ProposalDetailPage): header (its id chip 
 | intra-layer | `ux.componentinstance.source-rail`                                           | `composes`  | outbound  |
 | intra-layer | `ux.subview.advocate-panel`                                                  | `composes`  | outbound  |
 | intra-layer | `ux.subview.blocked-change-fixes`                                            | `composes`  | outbound  |
+| intra-layer | `ux.subview.capture-why`                                                     | `composes`  | outbound  |
 | intra-layer | `ux.subview.in-use-resolver`                                                 | `composes`  | outbound  |
 | intra-layer | `ux.subview.mapping-apply-failure`                                           | `composes`  | outbound  |
 | intra-layer | `ux.subview.mapping-rule-line`                                               | `composes`  | outbound  |
@@ -7818,4 +7865,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-05T00:46:25.918Z | Model Version: 0.1.0
+Generated: 2026-12-05T01:08:08.295Z | Model Version: 0.1.0

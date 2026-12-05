@@ -17,6 +17,7 @@ export {
   useProposeReversal,
   useAddProposalIndividual,
   useSplitProposalIndividual,
+  useProposeReviewWhy,
   useExportProposalDecisions,
 } from "./useProposalMutations";
 export { useApprovalPolicy, useSetApprovalPolicy } from "./useApprovalPolicy";

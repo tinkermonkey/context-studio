@@ -1003,3 +1003,18 @@ motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable:
     created_at: 2026-12-04T23:01:48.296Z
     updated_at: 2026-12-04T23:01:48.296Z
     version: 1
+motivation.requirement.a-reviewers-why-is-proposed-never-applied-at-once:
+  id: 6f02b3fd-8ebc-4214-a81a-8f3336c261ec
+  path: motivation.requirement.a-reviewers-why-is-proposed-never-applied-at-once
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A reviewer's why is proposed, never applied at once
+  description: "A why captured in review becomes a proposal a person decides, whatever the taxonomy's approval policy allows, and it never retypes or decides the element it is about: in v1 litmus tests advise only."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-05T00:29:30.123Z
+    updated_at: 2026-12-05T00:29:30.123Z
+    version: 1
