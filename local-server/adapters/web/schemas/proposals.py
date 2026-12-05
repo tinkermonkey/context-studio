@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from adapters.web.schemas.mappings import MappingInUseResponse
 from adapters.web.schemas.ontology import SourceRevisionSchema
 from domain.mapping.in_use import MappingUse
+from domain.litmus.advice import LitmusAdvice, advice_from_evidence
 from domain.pipelines.schema_relationship_reflection.drafts import (
     ReflectionView,
     reflection_view,
@@ -735,6 +736,62 @@ class ReflectionResponse(BaseModel):
         )
 
 
+class LitmusAnswerResponse(BaseModel):
+    """One litmus test's answer about an extracted individual."""
+
+    test_id: str
+    identifier: str = Field(..., description="The test's identifier in its taxonomy")
+    question: str = Field(..., description="The test's yes/no question")
+    p_yes: Optional[float] = Field(
+        default=None, description="The probability of yes; null when the model gave none"
+    )
+    answer: Optional[bool] = Field(
+        default=None, description="Yes when p_yes is 0.5 or more; null without p_yes"
+    )
+    toward: list[str] = Field(
+        default_factory=list,
+        description="Classes the answer points toward (its polarity applied: a no points "
+        "the other way)",
+    )
+    away: list[str] = Field(default_factory=list, description="Classes it points away from")
+
+
+class LitmusAdviceResponse(BaseModel):
+    """
+    What the kept litmus tests said about an extracted individual (#1997):
+    advice for the reviewer; it never changed the individual's class.
+    """
+
+    decision_model: str = Field(..., description="The decision-model instance that answered")
+    typed_class_id: str = Field(..., description="The class the extraction typed it with")
+    suggested_class_id: Optional[str] = Field(
+        default=None,
+        description="Another class the answers point to, clearly ahead of the typed one; "
+        "null when they point to none",
+    )
+    answers: list[LitmusAnswerResponse]
+
+    @classmethod
+    def from_advice(cls, advice: LitmusAdvice) -> "LitmusAdviceResponse":
+        return cls(
+            decision_model=advice.decision_model,
+            typed_class_id=advice.typed_class_id,
+            suggested_class_id=advice.suggested_class_id,
+            answers=[
+                LitmusAnswerResponse(
+                    test_id=a.test_id,
+                    identifier=a.identifier,
+                    question=a.question,
+                    p_yes=a.p_yes,
+                    answer=a.answer,
+                    toward=list(a.toward),
+                    away=list(a.away),
+                )
+                for a in advice.answers
+            ],
+        )
+
+
 class AlternativeResponse(BaseModel):
     """A near match of an individual create: an individual already in the dataset."""
 
@@ -904,6 +961,11 @@ class ProposedOperationResponse(BaseModel):
         default=None,
         description="A schema relationship reflection operation's plan row: kind, p, the "
         "ranked answers to its sorting questions and the evidence pack. Null otherwise",
+    )
+    litmus: Optional[LitmusAdviceResponse] = Field(
+        default=None,
+        description="An extracted individual's litmus advice (#1997): each kept test's "
+        "answer and the class they point to, read from its evidence. Null otherwise",
     )
 
 
@@ -1175,6 +1237,8 @@ def _operation(
         response.type_usage = DeleteBlockersResponse.model_validate(usage)
     response.dataset_impact = [DatasetImpactResponse.model_validate(i) for i in impacts]
     response.reflection = _reflection(operation)
+    advice = advice_from_evidence(operation.evidence)
+    response.litmus = LitmusAdviceResponse.from_advice(advice) if advice is not None else None
     return response
 
 

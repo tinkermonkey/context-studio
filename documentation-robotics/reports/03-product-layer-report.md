@@ -18,8 +18,8 @@ Product features, capabilities, personas, and milestones.
 | ------------------------- | ----- |
 | Elements                  | 119   |
 | Intra-Layer Relationships | 191   |
-| Inter-Layer Relationships | 461   |
-| Inbound Relationships     | 362   |
+| Inter-Layer Relationships | 462   |
+| Inbound Relationships     | 363   |
 | Outbound Relationships    | 99    |
 
 **Cross-Layer References**:
@@ -398,6 +398,7 @@ flowchart TB
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.grounding-adapter-port`                               | `product.softwarecapability.reference-grounding`                                             | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.import-run-service`                                   | `product.feature.owl-skos-and-graph-ml-import-and-export`                                    | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.import-run-service`                                   | `product.softwarecapability.client-interchange`                                              | `product`    | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`            | `application.applicationservice.litmus-advice`                                        | `product.feature.litmus-test-library`                                                        | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.litmus-measurement`                                   | `product.feature.litmus-test-library`                                                        | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.litmus-service`                                       | `product.feature.litmus-test-library`                                                        | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.metrics-collector`                                    | `product.softwarecapability.workspace-administration`                                        | `product`    | `realizes`   | many-to-many | medium   |
@@ -1328,6 +1329,7 @@ Each taxonomy has a library of litmus tests: polarizing yes/no questions ("Is th
 | inter-layer | `api.operation.get-litmus-test`                                | `exposes`       | inbound   |
 | inter-layer | `api.operation.list-litmus-tests`                              | `exposes`       | inbound   |
 | inter-layer | `api.operation.measure-litmus-test`                            | `exposes`       | inbound   |
+| inter-layer | `application.applicationservice.litmus-advice`                 | `realizes`      | inbound   |
 | inter-layer | `application.applicationservice.litmus-measurement`            | `realizes`      | inbound   |
 | inter-layer | `application.applicationservice.litmus-service`                | `realizes`      | inbound   |
 | intra-layer | `product.milestone.extraction-you-can-trust-on-real-documents` | `scheduled-for` | outbound  |
@@ -3983,4 +3985,4 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 ---
 
-Generated: 2026-12-05T01:08:08.295Z | Model Version: 0.1.0
+Generated: 2026-12-05T01:27:35.865Z | Model Version: 0.1.0

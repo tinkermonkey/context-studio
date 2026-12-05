@@ -285,10 +285,11 @@ Over REST (#1780, `adapters/web/advocate_routes.py`): `/api/advocates` (DELETE r
 **Driving Ports:**
 - `LitmusService` — the write path (each write publishes a `LitmusEntity*` event the change recorder stores, so a proposal reverts), the reads, and the check that an entity is in a taxonomy
 - `LitmusMeasurement` — measures a test (#1994): asks its question of each example with a decision model (the configured `litmus.decision_model`, else the default), records the agreement and count on the test as a change, and applies the keep rule (`litmus.keep_agreement` on at least `litmus.keep_min_examples` examples: kept, else draft; retired stays retired)
+- `LitmusAdvisor` — asks kept tests when `single_call` extraction types individuals (#1997): for each typed individual, the kept tests on its class or a sibling (same scheme and parent) are asked in one decision-model call, its passage as the state. A yes points the way of each attachment's polarity, a no the other way; the class with the clearly highest score, if not the typed one, is suggested. The answers and suggestion go on the individual's create operation as one evidence item (`{"label": "Litmus tests", "litmus": "<advice JSON>"}`), the review page shows them and offers the suggestion first under Or a better class, and the run's metadata records the calls, failures and cost under `litmus`. Advice never changes the class, and a failed call leaves that individual without advice
 
 **Driven Ports:**
 - `LitmusRepository` — tests, attachments and examples
-- `DecisionModels` (Decision context) — the decision model that answers a test against its examples
+- `DecisionModels` (Decision context) — the decision model that answers a test against its examples, and that answers kept tests about extracted individuals
 
 Tests are drafted by the `litmus_drafting` pipeline (#1996, `domain/pipelines/litmus_drafting/`). It finds confusable class pairs of a taxonomy: those people retyped one into the other in gold, on the Review or the Compare page (most first), then siblings (same scheme and parent) whose embeddings are at least `min_similarity` alike (closest first). A pair a live test already sits on, or a test an open proposal would create, is skipped, and so is one with too little gold to measure. Per pair one LLM call reads both classes (definition, the taxonomy's notes on when to use the other, evidence signals) and a few gold passages of each, and writes one yes/no question and which class a yes means. `LitmusMeasurement.measure_draft` measures it on other gold passages of both classes, recording nothing. The drafts the keep rule would keep go into one review-only proposal: per test its create, an attachment toward the class a yes means and one away from the other, and the measured passages as gold examples. Applied, a test is a draft until it is measured in the library. The input `exclude_dataset_ids` keeps a holdout's gold out.
 
@@ -360,6 +361,7 @@ local-server/
 │   │   ├── services.py             # LitmusService
 │   │   ├── measurement.py          # LitmusMeasurement, KeepRule, DraftMeasurement
 │   │   ├── drafting.py             # Naming and passages shared by what drafts tests
+│   │   ├── advice.py               # LitmusAdvisor, LitmusAdvice: kept tests asked about typed individuals
 │   │   └── ports.py                # LitmusRepository
 │   │
 │   ├── advocacy/                   # Bounded context: Advocates, taxonomy panels and opinions

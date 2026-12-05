@@ -16,11 +16,11 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 237   |
-| Intra-Layer Relationships | 524   |
-| Inter-Layer Relationships | 596   |
+| Elements                  | 238   |
+| Intra-Layer Relationships | 527   |
+| Inter-Layer Relationships | 599   |
 | Inbound Relationships     | 297   |
-| Outbound Relationships    | 299   |
+| Outbound Relationships    | 302   |
 
 **Cross-Layer References**:
 
@@ -187,7 +187,7 @@ Application components, services, and interactions.
 | `application.applicationprocess.schema-extraction-pipeline`                 | `applicationprocess`       | 5             |
 | `application.applicationprocess.schema-node-grounding-pipeline`             | `applicationprocess`       | 7             |
 | `application.applicationprocess.schema-relationship-reflection-pipeline`    | `applicationprocess`       | 7             |
-| `application.applicationprocess.single-call-individual-extraction`          | `applicationprocess`       | 4             |
+| `application.applicationprocess.single-call-individual-extraction`          | `applicationprocess`       | 5             |
 | `application.applicationservice.admin-service`                              | `applicationservice`       | 4             |
 | `application.applicationservice.advocate-service`                           | `applicationservice`       | 5             |
 | `application.applicationservice.approval-policy-repository`                 | `applicationservice`       | 3             |
@@ -209,7 +209,7 @@ Application components, services, and interactions.
 | `application.applicationservice.clustering-port`                            | `applicationservice`       | 3             |
 | `application.applicationservice.configuration-store`                        | `applicationservice`       | 3             |
 | `application.applicationservice.conversation-repository`                    | `applicationservice`       | 2             |
-| `application.applicationservice.decision-model`                             | `applicationservice`       | 5             |
+| `application.applicationservice.decision-model`                             | `applicationservice`       | 6             |
 | `application.applicationservice.decision-models`                            | `applicationservice`       | 3             |
 | `application.applicationservice.demo-dataset-loader`                        | `applicationservice`       | 2             |
 | `application.applicationservice.demo-dataset-service`                       | `applicationservice`       | 2             |
@@ -232,8 +232,9 @@ Application components, services, and interactions.
 | `application.applicationservice.import-run-service`                         | `applicationservice`       | 9             |
 | `application.applicationservice.individual-recognizer`                      | `applicationservice`       | 3             |
 | `application.applicationservice.individual-vector-index`                    | `applicationservice`       | 6             |
+| `application.applicationservice.litmus-advice`                              | `applicationservice`       | 3             |
 | `application.applicationservice.litmus-measurement`                         | `applicationservice`       | 2             |
-| `application.applicationservice.litmus-service`                             | `applicationservice`       | 5             |
+| `application.applicationservice.litmus-service`                             | `applicationservice`       | 6             |
 | `application.applicationservice.llmprovider`                                | `applicationservice`       | 21            |
 | `application.applicationservice.metrics-collector`                          | `applicationservice`       | 3             |
 | `application.applicationservice.nlpprocessor`                               | `applicationservice`       | 4             |
@@ -736,6 +737,9 @@ flowchart TB
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.import-run-service`                                   | `product.feature.owl-skos-and-graph-ml-import-and-export`                                    | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability`   | `application.applicationservice.import-run-service`                                   | `product.softwarecapability.client-interchange`                                              | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.import-run-service`                                   | `motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts`         | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`      | `application.applicationservice.litmus-advice`                                        | `data-model.objectschema.litmus-advice`                                                      | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`              | `application.applicationservice.litmus-advice`                                        | `product.feature.litmus-test-library`                                                        | `product`     | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.litmus-advice`                                        | `motivation.requirement.litmus-tests-advise-extraction-and-never-retype`                     | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`      | `application.applicationservice.litmus-measurement`                                   | `data-model.objectschema.litmus-test`                                                        | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.litmus-measurement`                                   | `product.feature.litmus-test-library`                                                        | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.litmus-measurement`                                   | `motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable`                   | `motivation`  | `satisfies`  | many-to-many | medium   |
@@ -4320,6 +4324,7 @@ Individual extraction in one LLM call over the source and catalog (the default i
 | intra-layer | `application.applicationservice.pipeline-selection-service` | `realizes`   | outbound  |
 | intra-layer | `application.applicationservice.source-extraction-service`  | `realizes`   | outbound  |
 | intra-layer | `application.applicationservice.extraction-port`            | `serves`     | inbound   |
+| intra-layer | `application.applicationservice.litmus-advice`              | `serves`     | inbound   |
 
 ### Admin Service {#admin-service}
 
@@ -4915,6 +4920,7 @@ Hexagonal port: one configured decision-model instance (choice, score, yes/no pr
 | intra-layer | `application.applicationcomponent.workers-ai-decision-model`             | `realizes`   | inbound   |
 | intra-layer | `application.applicationprocess.claim-triage-pipeline`                   | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.schema-relationship-reflection-pipeline` | `serves`     | outbound  |
+| intra-layer | `application.applicationservice.litmus-advice`                           | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.litmus-measurement`                      | `depends-on` | inbound   |
 
 ### DecisionModels {#decisionmodels}
@@ -5501,6 +5507,31 @@ Hexagonal port: semantic vector search over existing graph individuals.
 | intra-layer | `application.applicationservice.ontology-service`                 | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.revert-service`                   | `depends-on` | inbound   |
 
+### Litmus Advice {#litmus-advice}
+
+**ID**: `application.applicationservice.litmus-advice`
+
+**Type**: `applicationservice`
+
+domain/litmus/advice.py: LitmusAdvisor asks, for each typed individual, the kept litmus tests attached to its class or a sibling class (same parent, or both top-level in one concept scheme) in one decision-model call (litmus.decision_model), its passage as the state. Each answer (p_yes of 0.5 or more is a yes) points toward or away from the classes the test is attached to; the class the tests point to most, when it is not the typed class and scores above it, is the suggestion. A failed call leaves that individual without advice and never fails the run.
+
+#### Attributes
+
+| Name        | Value        |
+| ----------- | ------------ |
+| serviceType | asynchronous |
+
+#### Relationships
+
+| Type        | Related Element                                                          | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------------------ | ------------ | --------- |
+| inter-layer | `data-model.objectschema.litmus-advice`                                  | `accesses`   | outbound  |
+| inter-layer | `product.feature.litmus-test-library`                                    | `realizes`   | outbound  |
+| inter-layer | `motivation.requirement.litmus-tests-advise-extraction-and-never-retype` | `satisfies`  | outbound  |
+| intra-layer | `application.applicationservice.decision-model`                          | `depends-on` | outbound  |
+| intra-layer | `application.applicationservice.litmus-service`                          | `depends-on` | outbound  |
+| intra-layer | `application.applicationprocess.single-call-individual-extraction`       | `serves`     | outbound  |
+
 ### Litmus Measurement {#litmus-measurement}
 
 **ID**: `application.applicationservice.litmus-measurement`
@@ -5552,6 +5583,7 @@ domain/litmus/: LitmusService creates, updates and deletes litmus tests, their a
 | inter-layer | `motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable` | `satisfies`  | outbound  |
 | inter-layer | `motivation.requirement.litmus-tests-change-only-through-proposals`        | `satisfies`  | outbound  |
 | intra-layer | `application.applicationcomponent.sqlite-litmus-repository`                | `realizes`   | inbound   |
+| intra-layer | `application.applicationservice.litmus-advice`                             | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.litmus-measurement`                        | `depends-on` | inbound   |
 | intra-layer | `application.applicationcomponent.litmus-chat-tools`                       | `serves`     | outbound  |
 | intra-layer | `application.applicationservice.proposal-service`                          | `depends-on` | inbound   |
@@ -6716,4 +6748,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-05T01:08:08.295Z | Model Version: 0.1.0
+Generated: 2026-12-05T01:27:35.865Z | Model Version: 0.1.0

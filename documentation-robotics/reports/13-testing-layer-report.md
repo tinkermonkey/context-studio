@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 92    |
+| Elements                  | 93    |
 | Intra-Layer Relationships | 61    |
-| Inter-Layer Relationships | 197   |
+| Inter-Layer Relationships | 198   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 197   |
+| Outbound Relationships    | 198   |
 
 **Cross-Layer References**:
 
@@ -63,6 +63,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                                       | `testcasesketch`      | 1             |
 | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `testcasesketch`      | 1             |
 | `testing.testcasesketch.landed-proposal-offers-the-reversal`                                       | `testcasesketch`      | 1             |
+| `testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet`                  | `testcasesketch`      | 0             |
 | `testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry`                            | `testcasesketch`      | 0             |
 | `testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule`                | `testcasesketch`      | 0             |
 | `testing.testcasesketch.not-an-element-opens-the-reason-step`                                      | `testcasesketch`      | 0             |
@@ -205,6 +206,7 @@ flowchart TB
 | `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `api.operation.reject-proposal`                                                    | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.landed-proposal-offers-the-reversal`                                       | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`        | `motivation`  | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.landed-proposal-offers-the-reversal`                                       | `ux.actioncomponent.revert-control`                                                | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet`                  | `ux.subview.litmus-operation`                                                      | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry`                            | `product.feature.apply-failures-point-to-the-fix`                                  | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry`                            | `ux.subview.mapping-apply-failure`                                                 | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule`                | `application.applicationfunction.mapping-rule-replacement-candidates`              | `application` | `tests`      | many-to-many | medium   |
@@ -1041,6 +1043,26 @@ On a landed proposal the Revert control reads 'Propose the reversal…'; confirm
 | inter-layer | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal` | `satisfies` | outbound  |
 | inter-layer | `ux.actioncomponent.revert-control`                                         | `tests`     | outbound  |
 | intra-layer | `testing.testcoveragetarget.revert-and-reversal-ui`                         | `composes`  | inbound   |
+
+### Litmus operations read by question, direction and snippet {#litmus-operations-read-by-question-direction-and-snippet}
+
+**ID**: `testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet`
+
+**Type**: `testcasesketch`
+
+A why proposal's draft test, its two attachments and its example render on the review page as the question, 'toward X' / 'away from Y' and the snippet with yes/no and reason, never as raw kinds or ids; an attachment to an existing test reads by the test's looked-up question.
+
+#### Attributes
+
+| Name   | Value       |
+| ------ | ----------- |
+| status | implemented |
+
+#### Relationships
+
+| Type        | Related Element               | Predicate | Direction |
+| ----------- | ----------------------------- | --------- | --------- |
+| inter-layer | `ux.subview.litmus-operation` | `tests`   | outbound  |
 
 ### Mapping apply failure offers its fix and retry {#mapping-apply-failure-offers-its-fix-and-retry}
 
@@ -2510,4 +2532,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-05T00:44:51.158Z | Model Version: 0.1.0
+Generated: 2026-12-05T02:01:04.440Z | Model Version: 0.1.0

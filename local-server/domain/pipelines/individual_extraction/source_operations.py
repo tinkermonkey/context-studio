@@ -21,7 +21,9 @@ mention is.
 
 A new individual's create carries a ref, its title and class_ids, the best
 confidence of its typing triples as probability, every passage it was found in
-as evidence ({source_id, page, start, end, quote}), and its near matches as
+as evidence ({source_id, page, start, end, quote}) and, when litmus tests were
+asked about it, their advice ({label, litmus: the advice as JSON}, from the first of its
+typings that has any: domain/litmus/advice.py), and its near matches as
 alternatives ({kind: existing, entity_id, similarity}): recognition's near
 misses, then the individuals of its classes in the dataset whose label has its
 key, or (for a key of three or more words) its key without the first word
@@ -45,6 +47,8 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from domain.extraction.triples import class_reference_aliases, is_typing_triple
+from domain.litmus.advice import EVIDENCE_KEY as LITMUS_KEY
+from domain.litmus.advice import evidence_item as litmus_evidence
 from domain.ontology.entities import Class
 from domain.ontology.ports import OntologyRepository
 from domain.ontology.relationship_fit import RelationshipFit
@@ -153,6 +157,9 @@ def plan_individual_operations(
         individual.evidence = merged_evidence(
             individual.evidence, _evidence(triple, source_id, page_starts)
         )
+        advice = litmus_evidence(triple.get(LITMUS_KEY))
+        if advice is not None and not any(LITMUS_KEY in e for e in individual.evidence):
+            individual.evidence.append(advice)
         individual.confidences.append(triple.get("confidence"))
         individual.alternatives = _with_alternatives(
             individual.alternatives, triple.get("near_matches"), repo, dataset_id

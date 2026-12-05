@@ -2,6 +2,7 @@ import { BaseService } from "./base";
 import type { components } from "@/api/types";
 
 export type LitmusTestSummary = components["schemas"]["LitmusTestSummaryResponse"];
+export type LitmusTest = components["schemas"]["LitmusTestResponse"];
 export type LitmusAttachment = components["schemas"]["LitmusAttachmentResponse"];
 export type LitmusMeasurement = components["schemas"]["LitmusMeasurementResponse"];
 export type LitmusExampleAnswer = components["schemas"]["LitmusExampleAnswerResponse"];
@@ -14,6 +15,11 @@ class LitmusService extends BaseService {
       { entity_id: entityId },
     );
     return response.items;
+  }
+
+  /** One litmus test, with its attachments and examples. */
+  async getTest(testId: string): Promise<LitmusTest> {
+    return this.get<LitmusTest>(`/api/litmus-tests/${encodeURIComponent(testId)}`);
   }
 
   /**

@@ -56,7 +56,7 @@ from adapters.embedding.fake_embedding_service import FakeEmbeddingService
 from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
 from adapters.events.change_recorder import ChangeEventRecorder
 from adapters.events.in_process import InProcessEventPublisher
-from adapters.factories.litmus_factory import build_litmus_measurement
+from adapters.factories.litmus_factory import build_litmus_measurement, litmus_decision_model
 from adapters.graph.networkx_engine import NetworkXGraphEngine
 from adapters.graph.rdflib_engine import RDFLibQueryEngine
 from adapters.interchange.dr_drift import DrDriftPlanner
@@ -164,6 +164,7 @@ from domain.graph.services import GraphAnalysisService
 from domain.interchange.bundle import BundleExporter
 from domain.interchange.mapping_export import MappingBundleExporter
 from domain.interchange.services import ImportRunService
+from domain.litmus.advice import LitmusAdvisor
 from domain.litmus.services import LitmusService
 from domain.mapping.services import MappingService
 from domain.ontology.events import (
@@ -862,6 +863,13 @@ async def lifespan(app: FastAPI):
         )
         app.state.litmus_measurement = build_litmus_measurement(
             settings, litmus_service, app.state.decision_models
+        )
+        # Asks kept litmus tests when extraction types individuals (#1997)
+        app.state.litmus_advisor = LitmusAdvisor(
+            litmus_service,
+            cast(OntologyRepository, ontology_repo),
+            app.state.decision_models,
+            default_model=litmus_decision_model(settings),
         )
         app.state.proposal_comparison_service = ProposalComparisonService(
             proposal_service, cast(OntologyRepository, ontology_repo)

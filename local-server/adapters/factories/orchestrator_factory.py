@@ -120,6 +120,23 @@ def _individual_extraction_builder(
     return build
 
 
+def _build_single_call(llm_provider: LLMProvider, services: dict[str, Any]) -> PipelineOrchestrator:
+    """Single-call individual extraction, asking kept litmus tests when an advisor is wired."""
+    extraction_service = services.get("extraction_service")
+    if not extraction_service:
+        raise ValueError("extraction_service is required for SingleCallOrchestrator")
+    return SingleCallOrchestrator(
+        llm_provider=llm_provider,
+        extraction_service=extraction_service,
+        run_id=services.get("run_id"),
+        status_writer=services.get("status_writer"),
+        config=services.get("config"),
+        proposer=_source_proposer(services),
+        configuration_ref=services.get("configuration_ref"),
+        litmus_advisor=services.get("litmus_advisor"),
+    )
+
+
 def _build_schema_extraction(
     llm_provider: LLMProvider, services: dict[str, Any]
 ) -> PipelineOrchestrator:
@@ -399,7 +416,7 @@ _ORCHESTRATOR_BUILDERS: dict[
         IndividualExtractionOrchestrator
     ),
     FindThenTypeOrchestrator: _individual_extraction_builder(FindThenTypeOrchestrator),
-    SingleCallOrchestrator: _individual_extraction_builder(SingleCallOrchestrator),
+    SingleCallOrchestrator: _build_single_call,
     OpenIndividualExtractionOrchestrator: _build_open_individual_extraction,
     SchemaExtractionOrchestrator: _build_schema_extraction,
     OpenSchemaExtractionOrchestrator: _build_open_schema_extraction,
@@ -466,6 +483,8 @@ def build_orchestrator_services(
         "extraction_service": getattr(app_state, "extraction_service", None),
         "ontology_repo": getattr(app_state, "ontology_repo", None),
         "decision_models": getattr(app_state, "decision_models", None),
+        # Asks kept litmus tests about single-call extraction's individuals (#1997)
+        "litmus_advisor": getattr(app_state, "litmus_advisor", None),
         "proposal_service": getattr(app_state, "proposal_service", None),
         # Finds the implementation of a proposal made before proposals recorded it
         "pipeline_run_repo": getattr(app_state, "pipeline_run_repo", None),

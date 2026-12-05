@@ -71,6 +71,7 @@ export const QUERY_KEYS = {
   // Litmus tests: changed by proposals (refreshed with them) and by measuring.
   litmusRoot: ["litmus-tests"] as const,
   litmusTestsOn: (entityId: string) => ["litmus-tests", "on", entityId] as const,
+  litmusTest: (id: string) => ["litmus-tests", "by-id", id] as const,
   predicates: ["predicates"] as const,
   property: (id: string) => ["properties", id] as const,
   relationshipsRoot: ["relationships"] as const,

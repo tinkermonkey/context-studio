@@ -3136,7 +3136,7 @@ selectors:
     description: '"stale" chip on an operation whose target changed since proposed: rose while awaiting, neutral once decided, by operation id'
   - selector: operation-diff-*
     component: src/components/proposals/OperationDiff.tsx
-    description: "An operation's change cell (triple diff or field change), by operation id; data-op holds the op"
+    description: 'An operation''s change cell (triple diff or field change), by operation id; data-op holds the op. A litmus create or delete reads as its question, its direction ("toward Risk") or its snippet with the expected answer, with a note (operation-diff-litmus-{id}): the test''s identifier, the attachment''s test question, or the example''s reason (#2009)'
   - selector: operation-stale-callout
     component: src/components/proposals/review/TypeDecision.tsx
     description: "Warn callout when the operation is stale: in the Decision section (what changed, Apply anyway), or under Change when it takes no decision"
@@ -3263,6 +3263,27 @@ selectors:
   - selector: review-evidence-*
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "One evidence passage (1-based): a button that scrolls the source to it and flashes it, or a plain blockquote where there is no source pane"
+  - selector: review-litmus
+    component: src/components/proposals/review/LitmusAdvice.tsx
+    description: 'LITMUS TESTS · N on an element whose kept litmus tests were asked when it was typed (#1997), aria-label "Litmus tests": the decision model (review-litmus-model), each answer (review-litmus-answer-{n}, .review-litmus__answer, data-answer yes / no / no answer) with its probability and the classes it points toward or away from, then the class the tests point to (review-litmus-suggestion) or "The tests point to no other class." (review-litmus-no-suggestion). Advice only: nothing changes until the reviewer picks the class'
+  - selector: review-litmus-model
+    component: src/components/proposals/review/LitmusAdvice.tsx
+    description: "The decision model that answered the litmus tests"
+  - selector: review-litmus-answer-*
+    component: src/components/proposals/review/LitmusAdvice.tsx
+    description: "One litmus test's answer (1-based): its question, yes / no / no answer with p, and the direction it points"
+  - selector: review-litmus-suggestion
+    component: src/components/proposals/review/LitmusAdvice.tsx
+    description: '"The tests point to <class>." when they point to a class other than the shown one'
+  - selector: review-litmus-no-suggestion
+    component: src/components/proposals/review/LitmusAdvice.tsx
+    description: '"The tests point to no other class."'
+  - selector: review-litmus-change
+    component: src/components/proposals/review/LitmusChange.tsx
+    description: "THE CHANGE of a litmus_test, litmus_attachment or litmus_example operation (#2009), a .review-diff list; data-op holds the op"
+  - selector: review-litmus-change-*
+    component: src/components/proposals/review/LitmusChange.tsx
+    description: 'One row of a litmus change: question (the test''s question, or its test''s), identifier, state, direction ("toward Risk" / "away from Assessment" and the entity kind), snippet (a blockquote), expected (.review-litmus-change__answer with data-answer yes / no), reason, origin'
   - selector: review-definition
     component: src/components/proposals/review/ReviewInspector.tsx
     description: '"WHAT <class> MEANS" with the class description'
@@ -3292,7 +3313,7 @@ selectors:
     description: "OR A BETTER CLASS: suggestions and the class picker"
   - selector: review-suggestion-*
     component: src/components/proposals/review/ReviewInspector.tsx
-    description: 'Suggested classes as class tags (.review-suggestion__pick, keys 1-3 on the first three, aria-label "Accept as <class>", the definition as title): gold''s acceptable ones, then the two picked most recently; review-suggestion-{n}-remove (.review-forget) removes a recent one'
+    description: 'Suggested classes as class tags (.review-suggestion__pick, keys 1-3 on the first three, aria-label "Accept as <class>", the definition as title): the class the litmus tests suggest first (review-suggestion-{n}-litmus, .review-suggestion__litmus), gold''s acceptable ones, then the two picked most recently; review-suggestion-{n}-remove (.review-forget) removes a recent one'
   - selector: review-class-picker
     component: src/components/proposals/review/ReviewClassPicker.tsx
     description: 'EntityPicker over the taxonomy''s non-derived classes ("Search all N classes")'

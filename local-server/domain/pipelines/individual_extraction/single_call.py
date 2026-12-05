@@ -29,6 +29,13 @@ replaced by its parts, a retyped one takes its new class, so relationships
 are read between the reviewed individuals. A section whose review fails keeps
 its individuals as found, and the run's metadata counts them as not reviewed.
 
+Litmus advice (#1997): when a litmus advisor is wired, the run's typed
+individuals are asked the kept litmus tests near their class once the triples
+are merged (domain/litmus/advice.py), each with its passages as the state. An
+individual's answers go on its typing triple as ``litmus``, which its create
+operation carries as evidence; nothing is retyped. What the asking cost is the
+run's metadata ``litmus``. Asking never fails the run.
+
 The call asks for the configuration's ``effort`` ("high" for
 extraction-single-call); the relate calls for the model's default. The run's
 output limit (64,000 for extraction-single-call) is the single call's; a relate
@@ -48,20 +55,25 @@ derive_relationships, counted in chunks read.
 from __future__ import annotations
 
 import asyncio
+import logging
 from typing import Any
 
 from domain.extraction.chunking import Chunk
 from domain.extraction.entities import Mention
-from domain.extraction.find_then_type import typing_triple
+from domain.extraction.find_then_type import mention_context, typing_triple
 from domain.extraction.pre_review import apply_verdicts, verdict_counts
 from domain.extraction.prompts import FIND_INDIVIDUALS, SINGLE_CALL_STAGES
 from domain.extraction.single_call import name_spans
+from domain.extraction.triples import is_typing_triple
+from domain.litmus.advice import EVIDENCE_KEY, AdviceTarget, LitmusAdvisor
 from domain.pipelines.entities import StageProgress
 from domain.pipelines.individual_extraction.find_then_type import FindThenTypeOrchestrator
 from domain.pipelines.individual_extraction.orchestrator import (
     IndividualExtractionState,
     _failure,
 )
+
+_logger = logging.getLogger(__name__)
 
 # The most characters of text one call reads. The call's answer grows with the
 # text: the head-to-head's one call wrote up to 28,700 output tokens, thinking
@@ -89,6 +101,76 @@ class SingleCallOrchestrator(FindThenTypeOrchestrator):
     """
 
     STAGE_PROMPTS = SINGLE_CALL_STAGES
+
+    def __init__(self, *args: Any, litmus_advisor: LitmusAdvisor | None = None, **kwargs: Any):
+        """
+        Args:
+            litmus_advisor: Asks the kept litmus tests about the typed
+                individuals; without one, none are asked
+            (the rest as FindThenTypeOrchestrator)
+        """
+        super().__init__(*args, **kwargs)
+        self._litmus_advisor = litmus_advisor
+
+    async def _find_type_relate(
+        self,
+        state: IndividualExtractionState,
+        chunks: list[Chunk],
+        page_starts: list[int],
+        report: bool,
+    ) -> tuple[
+        list[dict[str, Any]],
+        list[str],
+        dict[str, Any],
+        list[Any],
+        list[Any],
+    ]:
+        """Find, type, relate and merge (as find-then-type), then ask the litmus tests."""
+        triples, warnings, metadata, failures, spent = await super()._find_type_relate(
+            state, chunks, page_starts, report
+        )
+        if self._litmus_advisor is not None:
+            await self._ask_litmus(self._litmus_advisor, state, triples, warnings, metadata)
+        return triples, warnings, metadata, failures, spent
+
+    async def _ask_litmus(
+        self,
+        advisor: LitmusAdvisor,
+        state: IndividualExtractionState,
+        triples: list[dict[str, Any]],
+        warnings: list[str],
+        metadata: dict[str, Any],
+    ) -> None:
+        """
+        Ask the litmus tests about each typed individual of the merged triples,
+        putting each one's advice on its typing triple. A failure is logged and
+        leaves the triples as they were.
+        """
+        targets = []
+        for index, triple in enumerate(triples):
+            subject = triple.get("subject") or {}
+            if subject.get("kind") != "individual" or not is_typing_triple(triple):
+                continue
+            class_ref = (triple.get("object") or {}).get("id") or (triple.get("object") or {}).get(
+                "label"
+            )
+            passage = _passage(triple, state.source_text)
+            if isinstance(class_ref, str) and class_ref and passage:
+                targets.append(AdviceTarget(key=str(index), class_ref=class_ref, passage=passage))
+        if not targets:
+            return
+        try:
+            run = await advisor.advise(state.ontology_id, targets)
+        except Exception:
+            _logger.exception("Asking the litmus tests failed for run %s", state.run_id)
+            warnings.append("Litmus tests could not be asked; the individuals carry no advice.")
+            return
+        for key, advice in run.advice.items():
+            triples[int(key)][EVIDENCE_KEY] = advice.as_dict()
+        if run.warning:
+            warnings.append(run.warning)
+        if run.asked:
+            metadata[EVIDENCE_KEY] = run.metadata()
 
     def _relate_max_tokens(self, state: IndividualExtractionState) -> int | None:
         """RELATE_MAX_TOKENS, or the run's limit when that is lower."""
@@ -238,6 +320,33 @@ class SingleCallOrchestrator(FindThenTypeOrchestrator):
         for answer, count in verdict_counts(result.verdicts).items():
             reviewed[answer] = reviewed.get(answer, 0) + count
         return apply_verdicts(found, result.verdicts)
+
+
+def _passage(triple: dict[str, Any], text: str) -> str:
+    """
+    The text a typed individual was found in, as the litmus tests read it: its
+    passages' quotes (as a reviewer's example snippet is made), leaving out a
+    quote that is only its name (a chunk that names it); without another, the
+    text around its first placed passage, or around its name.
+    """
+    name = str((triple.get("subject") or {}).get("label") or "").strip()
+    quotes = [
+        passage["quote"].strip()
+        for passage in triple.get("passages") or []
+        if isinstance(passage, dict)
+        and isinstance(passage.get("quote"), str)
+        and passage["quote"].strip()
+        and passage["quote"].strip().lower() != name.lower()
+    ]
+    if quotes:
+        return "\n…\n".join(dict.fromkeys(quotes))
+    if not name:
+        return ""
+    provenance = triple.get("provenance") or {}
+    start, end = provenance.get("start"), provenance.get("end")
+    placed = isinstance(start, int) and isinstance(end, int)
+    mention = Mention(name, "thing", None, start if placed else None, end if placed else None)
+    return mention_context(text, mention).strip()
 
 
 def sections(text: str, chunks: list[Chunk]) -> list[list[int]]:

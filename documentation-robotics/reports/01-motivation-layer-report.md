@@ -16,10 +16,10 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 104   |
+| Elements                  | 105   |
 | Intra-Layer Relationships | 129   |
-| Inter-Layer Relationships | 326   |
-| Inbound Relationships     | 326   |
+| Inter-Layer Relationships | 327   |
+| Inbound Relationships     | 327   |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -102,6 +102,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `requirement` | 1             |
 | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `requirement` | 7             |
 | `motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum`              | `requirement` | 1             |
+| `motivation.requirement.litmus-tests-advise-extraction-and-never-retype`                     | `requirement` | 0             |
 | `motivation.requirement.litmus-tests-change-only-through-proposals`                          | `requirement` | 0             |
 | `motivation.requirement.local-api-refuses-foreign-origins`                                   | `requirement` | 1             |
 | `motivation.requirement.mcp-requires-a-bearer-token-on-loopback`                             | `requirement` | 2             |
@@ -242,6 +243,7 @@ flowchart TB
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.drift-import-service`                                              | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client`    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.extraction-service`                                                | `motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts`         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.import-run-service`                                                | `motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts`         | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.litmus-advice`                                                     | `motivation.requirement.litmus-tests-advise-extraction-and-never-retype`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.litmus-measurement`                                                | `motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable`                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.litmus-service`                                                    | `motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable`                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.litmus-service`                                                    | `motivation.requirement.litmus-tests-change-only-through-proposals`                          | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -2267,6 +2269,27 @@ A landed proposal cannot be reverted in place; the Revert control offers 'Propos
 | inter-layer | `application.applicationcomponent.ontology-chat-tools`  | `satisfies` | inbound   |
 | intra-layer | `motivation.principle.one-tool-registry-for-every-face` | `realizes`  | outbound  |
 
+### Litmus tests advise extraction and never retype {#litmus-tests-advise-extraction-and-never-retype}
+
+**ID**: `motivation.requirement.litmus-tests-advise-extraction-and-never-retype`
+
+**Type**: `requirement`
+
+When extraction types an individual, the kept litmus tests on its class and that class's siblings are asked against its passage, and their answers are shown to the reviewer with any class they point to. The answers never change the class the extraction proposed: the reviewer (or an advocate) decides.
+
+#### Attributes
+
+| Name            | Value      |
+| --------------- | ---------- |
+| priority        | high       |
+| requirementType | functional |
+
+#### Relationships
+
+| Type        | Related Element                                | Predicate   | Direction |
+| ----------- | ---------------------------------------------- | ----------- | --------- |
+| inter-layer | `application.applicationservice.litmus-advice` | `satisfies` | inbound   |
+
 ### Litmus tests change only through proposals {#litmus-tests-change-only-through-proposals}
 
 **ID**: `motivation.requirement.litmus-tests-change-only-through-proposals`
@@ -3130,4 +3153,4 @@ Mechanical changes clear in bulk by threshold, so the reviewer's time goes to th
 
 ---
 
-Generated: 2026-12-05T01:08:08.295Z | Model Version: 0.1.0
+Generated: 2026-12-05T01:27:35.865Z | Model Version: 0.1.0

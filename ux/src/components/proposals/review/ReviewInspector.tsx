@@ -19,6 +19,7 @@ import {
   OperationRuleWhere,
 } from "@/components/mappings/OperationRule";
 import { operationTitle } from "../OperationDiff";
+import { isLitmus, kindLabel } from "../litmusOperation";
 import {
   formatProbability,
   isAwaiting,
@@ -62,6 +63,8 @@ import {
   type EndCandidate,
   type EndInfo,
 } from "./ReviewRelationship";
+import { LitmusAdvice, litmusSuggestion } from "./LitmusAdvice";
+import { LitmusChange } from "./LitmusChange";
 import type { ReviewSchema } from "./reviewSchema";
 import type { GoldDraft, Tier } from "./goldModel";
 import {
@@ -844,6 +847,7 @@ export function ReviewInspector({
             const acceptable = !!gold?.acceptableIds.includes(suggestion.id);
             const defensible = acceptable || !!draft?.alsoDefensible.includes(suggestion.id);
             const recent = recentIds.includes(suggestion.id) && !acceptable;
+            const litmus = suggestion.id === litmusSuggestion(operation.litmus, classId);
             return (
               <span key={suggestion.id} className="review-suggestion">
                 <button
@@ -858,6 +862,16 @@ export function ReviewInspector({
                 >
                   {numbered && <span className="review-suggestion__key">{i + 1} </span>}
                   {names.classLabel(suggestion.id)}
+                  {litmus && (
+                    <span
+                      className="review-suggestion__litmus"
+                      title="The litmus tests point to this class"
+                      data-testid={`review-suggestion-${i + 1}-litmus`}
+                    >
+                      {" "}
+                      litmus
+                    </span>
+                  )}
                 </button>
                 {gold && draft && (
                   <button
@@ -1073,7 +1087,7 @@ export function ReviewInspector({
         <div className="review-inspector__top">
           <span className="review-eyebrow" data-testid="review-inspector-eyebrow">
             {change
-              ? `${operation.op} · ${operation.kind} · seq ${operation.seq}`
+              ? `${operation.op} · ${kindLabel(operation)} · seq ${operation.seq}`
               : element
                 ? "Individual"
                 : "Relationship"}
@@ -1208,6 +1222,14 @@ export function ReviewInspector({
 
         {evidence}
 
+        {element && operation.litmus && (
+          <LitmusAdvice
+            advice={operation.litmus}
+            shownClassId={classId}
+            classLabel={names.classLabel}
+          />
+        )}
+
         {lacksPassage(operation) && (
           <Block label="No passage">
             <p className="review-muted" role="note" data-testid="review-no-passage">
@@ -1233,14 +1255,21 @@ export function ReviewInspector({
             {operation.kind === "mapping" && (
               <OperationMappingSettings operation={operation} context={context} />
             )}
-            <ChangeBlock
-              operation={operation}
-              operations={operations}
-              context={context}
-              schema={schema}
-              onWide={onWide}
-              omit={MAPPING_FIELDS_SHOWN_AS_CHIPS[operation.kind]}
-            />
+            {/* A litmus operation reads as what it says; an update also lists was → now. */}
+            {isLitmus(operation) && <LitmusChange operation={operation} context={context} />}
+            {isLitmus(operation) && operation.op === "delete" && (
+              <span className="review-block__subtitle">{`Removes this ${kindLabel(operation)}.`}</span>
+            )}
+            {(!isLitmus(operation) || operation.op === "update") && (
+              <ChangeBlock
+                operation={operation}
+                operations={operations}
+                context={context}
+                schema={schema}
+                onWide={onWide}
+                omit={MAPPING_FIELDS_SHOWN_AS_CHIPS[operation.kind]}
+              />
+            )}
           </Block>
         )}
 
