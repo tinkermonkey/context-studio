@@ -44,6 +44,7 @@ import {
 } from "../sourceModel";
 import { ReviewClassPicker } from "./ReviewClassPicker";
 import { SplitElement } from "./SplitElement";
+import { CaptureWhy } from "./CaptureWhy";
 import { TierControl } from "./TierControl";
 import {
   ClassPill,
@@ -532,6 +533,8 @@ export function ReviewInspector({
 }: ReviewInspectorProps) {
   const [note, setNote] = useState("");
   const [changing, setChanging] = useState(false);
+  // "Why?" was pressed: what it should have been, proposed as a litmus example (#1995).
+  const [asking, setAsking] = useState(false);
   // A failed apply mapping rules refused, as the proposal reads now (#1869).
   const mappingFailure = mappingFailureOf(operation, operations);
   // "Not an element" (or X) was pressed: the reasons are highlighted with a prompt.
@@ -543,6 +546,8 @@ export function ReviewInspector({
     setChanging(false);
     setPrompting(false);
   }, [operation.status, operation.applied_fields, operation.reason_code]);
+  // Another operation closes the why.
+  useEffect(() => setAsking(false), [operation.id]);
   // In gold mode rejecting an element needs a note: it becomes the excluded entry's reason.
   const noteMissing = !!gold && isElement(operation) && !note.trim();
   const draft = gold?.draft;
@@ -577,6 +582,14 @@ export function ReviewInspector({
     ? shownClassIds.filter((id): id is string => typeof id === "string").slice(1)
     : [];
   const cls = names.classOf(classId);
+  // The class the extraction proposed: a why tells it from what it should have been (#1995).
+  const proposedClassIds = operation.fields?.class_ids;
+  const proposedClassId =
+    Array.isArray(proposedClassIds) && typeof proposedClassIds[0] === "string"
+      ? proposedClassIds[0]
+      : undefined;
+  const whyOpen =
+    element && extraction && !!proposalId && !!proposedClassId && !proposedClassId.startsWith("$");
   const quotes = sourcePassagesOf(operation).flatMap((p) => (p.quote ? [p.quote] : []));
   const relationships = element ? relationshipsOf(operation, operations) : [];
   // A rejected element's relationships still awaiting a decision: rejected with it, on request.
@@ -789,6 +802,19 @@ export function ReviewInspector({
         >
           {rejectLabel}
         </Button>
+        {whyOpen && (
+          <Button
+            variant="ghost"
+            size="sm"
+            disabled={busy}
+            aria-expanded={asking}
+            aria-controls="review-why-form"
+            onClick={() => setAsking((open) => !open)}
+            data-testid="review-why-open"
+          >
+            Why?
+          </Button>
+        )}
         {keyed && (
           <span className="review-keys">
             {element
@@ -1292,6 +1318,21 @@ export function ReviewInspector({
                 <TypeDecision {...type.decision} operation={operation} onReject={openReasons} />
               )
             : decide}
+          {canDecide && whyOpen && asking && proposalId && proposedClassId && (
+            <Block label="Why" data-testid="review-why">
+              <Eyebrow>WHY? WHAT IT SHOULD HAVE BEEN</Eyebrow>
+              <CaptureWhy
+                proposalId={proposalId}
+                operation={operation}
+                classes={pickable}
+                current={names.classOf(proposedClassId)}
+                classesLoading={classesLoading}
+                classLabel={names.classLabel}
+                busy={busy}
+                onClose={() => setAsking(false)}
+              />
+            </Block>
+          )}
           {betterClass}
           {canDecide && awaiting && element && extraction && onSplit && (
             <Block label="Or split it" data-testid="review-split">

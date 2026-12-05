@@ -16,11 +16,11 @@ REST APIs, operations, endpoints, and API integrations.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 528   |
-| Intra-Layer Relationships | 394   |
-| Inter-Layer Relationships | 671   |
-| Inbound Relationships     | 248   |
-| Outbound Relationships    | 423   |
+| Elements                  | 530   |
+| Intra-Layer Relationships | 395   |
+| Inter-Layer Relationships | 675   |
+| Inbound Relationships     | 250   |
+| Outbound Relationships    | 425   |
 
 **Cross-Layer References**:
 
@@ -202,6 +202,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.move-class`                                     | `operation`       | 2             |
 | `api.operation.preview-revert`                                 | `operation`       | 1             |
 | `api.operation.propose-reversal`                               | `operation`       | 1             |
+| `api.operation.propose-review-why`                             | `operation`       | 1             |
 | `api.operation.propose-rule-fixes`                             | `operation`       | 0             |
 | `api.operation.publish-taxonomy`                               | `operation`       | 2             |
 | `api.operation.pull-changes`                                   | `operation`       | 1             |
@@ -531,6 +532,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.responses.preview-recognition-responses`                  | `responses`       | 1             |
 | `api.responses.preview-revert-responses`                       | `responses`       | 2             |
 | `api.responses.propose-reversal-responses`                     | `responses`       | 2             |
+| `api.responses.propose-review-why-responses`                   | `responses`       | 1             |
 | `api.responses.publish-taxonomy-responses`                     | `responses`       | 2             |
 | `api.responses.pull-changes-responses`                         | `responses`       | 2             |
 | `api.responses.push-changes-responses`                         | `responses`       | 2             |
@@ -947,6 +949,8 @@ flowchart TB
 | `api.operation.realizes.application.applicationfunction`  | `api.operation.propose-reversal`                                                     | `application.applicationfunction.reversal-planning`                                     | `application` | `realizes`   | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.propose-reversal`                                                     | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.propose-reversal`                                                     | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`             | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.propose-review-why`                                                   | `product.feature.capture-the-why-in-review`                                             | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.references.application.applicationservice` | `api.operation.propose-review-why`                                                   | `application.applicationservice.review-why-service`                                     | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.propose-rule-fixes`                                                   | `product.feature.fix-rules-on-the-owning-taxonomy`                                      | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.propose-rule-fixes`                                                   | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.publish-taxonomy`                                                     | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
@@ -1054,6 +1058,7 @@ flowchart TB
 | `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.a-second-open-reversal-is-refused`                           | `api.operation.propose-reversal`                                                        | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions` | `api.operation.get-proposal-document`                                                   | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions` | `api.operation.import-proposal-document`                                                | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.a-why-lands-as-a-proposal-for-review`                        | `api.operation.propose-review-why`                                                      | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.an-edited-end-names-an-element-by-its-ref`                   | `api.operation.apply-proposal`                                                          | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.keep-current-rejects-an-update`                              | `api.operation.reject-proposal`                                                         | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.revert-preview-lists-a-later-edit`                           | `api.operation.preview-revert`                                                          | `api`         | `tests`      | many-to-many | medium   |
@@ -1199,6 +1204,7 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-proposal-comparison`                                              | `api.response.proposal-comparison-response`                                             | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-proposal-decisions`                                               | `api.response.gold-decision-response`                                                   | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-propose-reversal`                                                 | `api.response.change-proposal-response`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
+| `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-propose-review-why`                                               | `api.response.change-proposal-response`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-publish-diff-stats`                                               | `api.response.publish-diff-stats`                                                       | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.requestbody`                   | `ux.dataconfig.use-publish-taxonomy`                                                 | `api.requestbody.taxonomy-publish-request`                                              | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-publish-taxonomy`                                                 | `api.response.taxonomy-response`                                                        | `api`         | `maps-to`    | many-to-many | medium   |
@@ -5686,6 +5692,33 @@ Propose the reversal of a landed proposal: a new proposal built from its run's c
 | inter-layer | `ux.actioncomponent.revert-control`                                         | `triggers`   | inbound   |
 | intra-layer | `api.responses.propose-reversal-responses`                                  | `composes`   | outbound  |
 
+### Propose Review Why {#propose-review-why}
+
+**ID**: `api.operation.propose-review-why`
+
+**Type**: `operation`
+
+POST /api/proposals/\{proposal_id\}/why: a reviewer's why on an individual create (operation_id, should_be class \| new_entity \| none, class_id, reason) proposed as litmus examples or a draft test; 201 with the new proposal, 404 no proposal, 422 when it doesn't fit.
+
+#### Attributes
+
+| Name        | Value                                                   |
+| ----------- | ------------------------------------------------------- |
+| http_method | POST                                                    |
+| http_path   | /api/proposals/\{proposal_id\}/why                      |
+| operationId | propose_review_why_api_proposals__proposal_id__why_post |
+| summary     | Propose Review Why                                      |
+| tags        | proposals                                               |
+
+#### Relationships
+
+| Type        | Related Element                                               | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.capture-the-why-in-review`                   | `exposes`    | outbound  |
+| inter-layer | `application.applicationservice.review-why-service`           | `references` | outbound  |
+| inter-layer | `testing.testcasesketch.a-why-lands-as-a-proposal-for-review` | `tests`      | inbound   |
+| intra-layer | `api.responses.propose-review-why-responses`                  | `composes`   | outbound  |
+
 ### Propose Rule Fixes {#propose-rule-fixes}
 
 **ID**: `api.operation.propose-rule-fixes`
@@ -7739,6 +7772,7 @@ A change proposal with its operations in seq order, status (open, done, reverted
 | inter-layer | `ux.dataconfig.use-change-proposals`                | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-inspector-model`                 | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-propose-reversal`                | `maps-to`  | inbound   |
+| inter-layer | `ux.dataconfig.use-propose-review-why`              | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-reject-change-proposal`          | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-reopen-proposal-operations`      | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-start-from-scratch-review`       | `maps-to`  | inbound   |
@@ -11461,6 +11495,20 @@ Responses map of the move-class operation.
 | intra-layer | `api.operation.propose-reversal`        | `composes` | inbound   |
 | intra-layer | `api.response.change-proposal-response` | `composes` | outbound  |
 
+### propose-review-why-responses {#propose-review-why-responses}
+
+**ID**: `api.responses.propose-review-why-responses`
+
+**Type**: `responses`
+
+201: the new proposal (ChangeProposalResponse); 404 no proposal; 422 the operation isn't an individual create with an existing class, the class is missing, the same or in another taxonomy, or the reason is blank.
+
+#### Relationships
+
+| Type        | Related Element                    | Predicate  | Direction |
+| ----------- | ---------------------------------- | ---------- | --------- |
+| intra-layer | `api.operation.propose-review-why` | `composes` | inbound   |
+
 ### publish-taxonomy-responses {#publish-taxonomy-responses}
 
 **ID**: `api.responses.publish-taxonomy-responses`
@@ -11894,4 +11942,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-05T00:46:25.918Z | Model Version: 0.1.0
+Generated: 2026-12-05T01:08:08.295Z | Model Version: 0.1.0

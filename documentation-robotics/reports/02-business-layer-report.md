@@ -16,10 +16,10 @@ Business processes, functions, roles, and services.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 42    |
+| Elements                  | 43    |
 | Intra-Layer Relationships | 65    |
-| Inter-Layer Relationships | 104   |
-| Inbound Relationships     | 72    |
+| Inter-Layer Relationships | 108   |
+| Inbound Relationships     | 76    |
 | Outbound Relationships    | 32    |
 
 **Cross-Layer References**:
@@ -54,6 +54,7 @@ Business processes, functions, roles, and services.
 | `business.businessobject.claim`                                  | `businessobject`        | 1             |
 | `business.businessobject.dataset`                                | `businessobject`        | 1             |
 | `business.businessobject.decision-gold`                          | `businessobject`        | 3             |
+| `business.businessobject.litmus-test`                            | `businessobject`        | 0             |
 | `business.businessobject.source-document`                        | `businessobject`        | 1             |
 | `business.businessobject.taxonomy-charter`                       | `businessobject`        | 1             |
 | `business.businessprocess.adjudicate-a-proposal`                 | `businessprocess`       | 15            |
@@ -134,13 +135,16 @@ flowchart TB
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.claim-service`                                 | `business.businessservice.proposal-adjudication-service`                                  | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.drift-import-service`                          | `business.businessservice.client-interchange-service`                                     | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.extraction-service`                            | `business.businessservice.source-extraction-service`                                      | `business`   | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.from-scratch-review-service`                   | `business.businessservice.pipeline-benchmarking-service`                                  | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.graph-analysis-service`                        | `business.businessservice.agent-context-service`                                          | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.import-run-service`                            | `business.businessservice.client-interchange-service`                                     | `business`   | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.accesses.business.businessobject`    | `application.applicationservice.litmus-service`                                | `business.businessobject.litmus-test`                                                     | `business`   | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.ontology-service`                              | `business.businessservice.agent-context-service`                                          | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.proposal-comparison-service`                   | `business.businessservice.pipeline-benchmarking-service`                                  | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.proposal-service`                              | `business.businessservice.proposal-adjudication-service`                                  | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.revert-service`                                | `business.businessservice.proposal-adjudication-service`                                  | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.review-value-service`                          | `business.businessservice.pipeline-benchmarking-service`                                  | `business`   | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.accesses.business.businessobject`    | `application.applicationservice.review-why-service`                            | `business.businessobject.litmus-test`                                                     | `business`   | `accesses`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.source-extraction-service`                     | `business.businessservice.source-extraction-service`                                      | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.source-service`                                | `business.businessservice.source-extraction-service`                                      | `business`   | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`   | `application.applicationservice.sssom-export-service`                          | `business.businessservice.client-interchange-service`                                     | `business`   | `realizes`   | many-to-many | medium   |
@@ -180,6 +184,7 @@ flowchart TB
 | `business.businessservice.satisfies.motivation.requirement`          | `business.businessservice.source-extraction-service`                           | `motivation.requirement.relationships-limited-to-allowed-types`                           | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-model.objectschema.realizes.business.businessobject`           | `data-model.objectschema.claim-entity`                                         | `business.businessobject.claim`                                                           | `business`   | `realizes`   | many-to-many | medium   |
 | `data-model.objectschema.realizes.business.businessobject`           | `data-model.objectschema.claims-file-claim`                                    | `business.businessobject.claim`                                                           | `business`   | `realizes`   | many-to-many | medium   |
+| `data-model.objectschema.realizes.business.businessobject`           | `data-model.objectschema.litmus-test`                                          | `business.businessobject.litmus-test`                                                     | `business`   | `realizes`   | many-to-many | medium   |
 | `data-store.collection.realizes.business.businessobject`             | `data-store.collection.claims`                                                 | `business.businessobject.claim`                                                           | `business`   | `realizes`   | many-to-many | medium   |
 | `product.persona.references.business.businessrole`                   | `product.persona.client-maintainer`                                            | `business.businessrole.client-lander`                                                     | `business`   | `references` | many-to-many | medium   |
 | `product.persona.references.business.businessrole`                   | `product.persona.ontology-curator`                                             | `business.businessrole.reviewer`                                                          | `business`   | `references` | many-to-many | medium   |
@@ -603,6 +608,22 @@ A reviewer's or approval policy's verdict on one operation, kept as benchmark go
 | intra-layer | `business.businessprocess.check-benchmark-gold`          | `accesses`   | inbound   |
 | intra-layer | `business.businessservice.proposal-adjudication-service` | `delivers`   | inbound   |
 
+### Litmus Test {#litmus-test}
+
+**ID**: `business.businessobject.litmus-test`
+
+**Type**: `businessobject`
+
+A polarizing yes/no question that a decision model answers against a passage to separate near-neighbours in a taxonomy: its question, its state (draft, kept, retired), its measured agreement and how many examples that was measured on, the nodes it is attached to with a polarity each, and its examples.
+
+#### Relationships
+
+| Type        | Related Element                                     | Predicate  | Direction |
+| ----------- | --------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationservice.litmus-service`     | `accesses` | inbound   |
+| inter-layer | `application.applicationservice.review-why-service` | `accesses` | inbound   |
+| inter-layer | `data-model.objectschema.litmus-test`               | `realizes` | inbound   |
+
 ### Source Document {#source-document}
 
 **ID**: `business.businessobject.source-document`
@@ -927,6 +948,7 @@ Score pipeline implementations on the extraction benchmark against human-checked
 
 | Type        | Related Element                                                                | Predicate  | Direction |
 | ----------- | ------------------------------------------------------------------------------ | ---------- | --------- |
+| inter-layer | `application.applicationservice.from-scratch-review-service`                   | `realizes` | inbound   |
 | inter-layer | `application.applicationservice.proposal-comparison-service`                   | `realizes` | inbound   |
 | inter-layer | `application.applicationservice.review-value-service`                          | `realizes` | inbound   |
 | inter-layer | `motivation.goal.every-decision-becomes-data`                                  | `realizes` | outbound  |
@@ -1058,4 +1080,4 @@ The versioned context-studio-proposal JSON document (version 1): a taxonomy, its
 
 ---
 
-Generated: 2026-12-04T23:32:25.726Z | Model Version: 0.1.0
+Generated: 2026-12-05T01:08:08.295Z | Model Version: 0.1.0

@@ -435,6 +435,25 @@ class AddIndividualRequest(BaseModel):
     )
 
 
+class ReviewWhyRequest(BaseModel):
+    """A reviewer's why on an extracted individual: what it should have been, and one line."""
+
+    operation_id: str = Field(
+        ..., min_length=1, description="The individual create the why is about"
+    )
+    should_be: Literal["class", "new_entity", "none"] = Field(
+        ...,
+        description="What it should have been: another class of the taxonomy (class_id), "
+        "something the taxonomy has no class for yet, or not an element at all",
+    )
+    class_id: Optional[str] = Field(
+        default=None, description="The class it should have been; only with should_be class"
+    )
+    reason: str = Field(
+        ..., min_length=1, max_length=1000, description="The reviewer's one line on why"
+    )
+
+
 class SplitIndividualRequest(BaseModel):
     """An individual create that names several things, split into one per part."""
 

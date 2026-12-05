@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 90    |
+| Elements                  | 92    |
 | Intra-Layer Relationships | 61    |
-| Inter-Layer Relationships | 194   |
+| Inter-Layer Relationships | 197   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 194   |
+| Outbound Relationships    | 197   |
 
 **Cross-Layer References**:
 
@@ -45,6 +45,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.a-non-english-source-is-reported-not-skipped`                              | `testcasesketch`      | 0             |
 | `testing.testcasesketch.a-second-open-reversal-is-refused`                                         | `testcasesketch`      | 1             |
 | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions`               | `testcasesketch`      | 1             |
+| `testing.testcasesketch.a-why-lands-as-a-proposal-for-review`                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.an-edited-end-names-an-element-by-its-ref`                                 | `testcasesketch`      | 0             |
 | `testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break`                          | `testcasesketch`      | 0             |
 | `testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding`                     | `testcasesketch`      | 1             |
@@ -87,6 +88,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.url-sources-refuse-private-addresses`                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-the-network-mode-s` | `testcasesketch`      | 0             |
 | `testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule`                           | `testcasesketch`      | 1             |
+| `testing.testcasesketch.why-proposes-from-the-inspector`                                           | `testcasesketch`      | 0             |
 | `testing.testcoveragemodel.context-studio-backend-test-coverage-model`                             | `testcoveragemodel`   | 23            |
 | `testing.testcoveragemodel.context-studio-ux-test-coverage-model`                                  | `testcoveragemodel`   | 9             |
 | `testing.testcoveragetarget.adapter-integration-tests`                                             | `testcoveragetarget`  | 1             |
@@ -170,6 +172,7 @@ flowchart TB
 | `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions`               | `api.operation.import-proposal-document`                                           | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions`               | `application.applicationfunction.proposal-document-export`                         | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions`               | `application.applicationfunction.proposal-document-import`                         | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.a-why-lands-as-a-proposal-for-review`                                      | `api.operation.propose-review-why`                                                 | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.an-edited-end-names-an-element-by-its-ref`                                 | `api.operation.apply-proposal`                                                     | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break`                          | `product.feature.warn-before-removing-an-attribute-or-allowed-value`               | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break`                          | `ux.subview.attribute-removals`                                                    | `ux`          | `tests`      | many-to-many | medium   |
@@ -250,6 +253,7 @@ flowchart TB
 | `testing.testcasesketch.tests.security.countermeasure`               | `testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-the-network-mode-s` | `security.countermeasure.vite-dev-server-loopback-binding`                         | `security`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule`                           | `product.feature.propose-mapping-rule-changes`                                     | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.warn-when-the-proposal-already-changes-the-rule`                           | `ux.view.propose-mapping-change-drawer`                                            | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.why-proposes-from-the-inspector`                                           | `ux.subview.capture-why`                                                           | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcoveragemodel.covers.ux.uxapplication`                  | `testing.testcoveragemodel.context-studio-ux-test-coverage-model`                                  | `ux.uxapplication.context-studio-spa`                                              | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.adapter-integration-tests`                                             | `application.applicationcomponent.sqlite-change-proposal-repository`               | `application` | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.application.applicationcomponent` | `testing.testcoveragetarget.adapter-integration-tests`                                             | `application.applicationcomponent.sqlite-ontology-repository`                      | `application` | `covers`     | many-to-many | medium   |
@@ -309,6 +313,7 @@ flowchart TB
 | `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.mapping-pages`                                                         | `ux.view.propose-mapping-change-drawer`                                            | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.navigation.route`                 | `testing.testcoveragetarget.one-review-page`                                                       | `navigation.route.proposal-review-route`                                           | `navigation`  | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.one-review-page`                                                       | `product.feature.proposal-review-page`                                             | `product`     | `covers`     | many-to-many | medium   |
+| `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.one-review-page`                                                       | `ux.subview.capture-why`                                                           | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.one-review-page`                                                       | `ux.subview.review-elements-pane`                                                  | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.subview`                       | `testing.testcoveragetarget.one-review-page`                                                       | `ux.subview.review-inspector`                                                      | `ux`          | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`                          | `testing.testcoveragetarget.one-review-page`                                                       | `ux.view.proposal-detail-view`                                                     | `ux`          | `covers`     | many-to-many | medium   |
@@ -642,6 +647,26 @@ tests/integration/interchange/test_proposal_document.py: a document submitted, d
 | inter-layer | `application.applicationfunction.proposal-document-export` | `tests`    | outbound  |
 | inter-layer | `application.applicationfunction.proposal-document-import` | `tests`    | outbound  |
 | intra-layer | `testing.testcoveragetarget.interchange-integration-tests` | `composes` | inbound   |
+
+### A why lands as a proposal for review {#a-why-lands-as-a-proposal-for-review}
+
+**ID**: `testing.testcasesketch.a-why-lands-as-a-proposal-for-review`
+
+**Type**: `testcasesketch`
+
+Route and service tests: another class gives an example to each test between the two classes with the answer its polarities call for; with none, a draft test with toward and away attachments and a yes example; none or new entity says no to the proposed class's tests; never auto-applied; refusals are 422.
+
+#### Attributes
+
+| Name   | Value |
+| ------ | ----- |
+| status | draft |
+
+#### Relationships
+
+| Type        | Related Element                    | Predicate | Direction |
+| ----------- | ---------------------------------- | --------- | --------- |
+| inter-layer | `api.operation.propose-review-why` | `tests`   | outbound  |
 
 ### An Edited End Names An Element By Its Ref {#an-edited-end-names-an-element-by-its-ref}
 
@@ -1566,6 +1591,26 @@ Vitest for the check (existingRuleChange) and E2E: picking an open proposal that
 | inter-layer | `ux.view.propose-mapping-change-drawer`        | `tests`    | outbound  |
 | intra-layer | `testing.testcoveragetarget.mapping-pages`     | `composes` | inbound   |
 
+### Why? proposes from the inspector {#why-proposes-from-the-inspector}
+
+**ID**: `testing.testcasesketch.why-proposes-from-the-inspector`
+
+**Type**: `testcasesketch`
+
+Component test: Why? opens the form, needs a class for 'Another class' and a line, sends the request and shows the proposal it made, with errors clearing as the reviewer types.
+
+#### Attributes
+
+| Name   | Value |
+| ------ | ----- |
+| status | draft |
+
+#### Relationships
+
+| Type        | Related Element          | Predicate | Direction |
+| ----------- | ------------------------ | --------- | --------- |
+| inter-layer | `ux.subview.capture-why` | `tests`   | outbound  |
+
 ### Context Studio Backend Test Coverage Model {#context-studio-backend-test-coverage-model}
 
 **ID**: `testing.testcoveragemodel.context-studio-backend-test-coverage-model`
@@ -1999,6 +2044,7 @@ Proposal detail as the one review surface: source pane only when cited, the list
 | ----------- | ------------------------------------------------------------------ | ---------- | --------- |
 | inter-layer | `navigation.route.proposal-review-route`                           | `covers`   | outbound  |
 | inter-layer | `product.feature.proposal-review-page`                             | `covers`   | outbound  |
+| inter-layer | `ux.subview.capture-why`                                           | `covers`   | outbound  |
 | inter-layer | `ux.subview.review-elements-pane`                                  | `covers`   | outbound  |
 | inter-layer | `ux.subview.review-inspector`                                      | `covers`   | outbound  |
 | inter-layer | `ux.view.proposal-detail-view`                                     | `covers`   | outbound  |
@@ -2464,4 +2510,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-04T23:32:25.726Z | Model Version: 0.1.0
+Generated: 2026-12-05T00:44:51.158Z | Model Version: 0.1.0

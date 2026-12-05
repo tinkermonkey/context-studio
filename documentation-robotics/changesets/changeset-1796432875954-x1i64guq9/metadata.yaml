@@ -1,0 +1,15 @@
+id: changeset-1796432875954-x1i64guq9
+name: capture-review-why-on-main
+description: "Re-lands `capture-review-why` (#1995) on the model as main left it: a merge from main took main's model files, so its 9 elements and 20 relationships, as verified and with their source references, are staged again here. See the `capture-review-why` changeset for the plan and its verification."
+created: 2026-12-05T01:07:55.979Z
+modified: 2026-12-05T01:08:08.290Z
+status: committed
+baseSnapshot: v2:sha256:b846d043d32e6b5d8ee48934a5f8d7ad42a8dec8dec7b194a5bb9819aa3b2648
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 26
+  modifications: 0
+  deletions: 0
+lastSequence: 25

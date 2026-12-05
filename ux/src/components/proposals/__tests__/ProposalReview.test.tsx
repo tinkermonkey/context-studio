@@ -2667,3 +2667,71 @@ describe("litmus advice (#1997)", () => {
     expect(screen.queryByTestId("review-litmus")).not.toBeInTheDocument();
   });
 });
+
+describe("capturing the why (#1995)", () => {
+  let whys: Record<string, unknown>[];
+
+  beforeEach(() => {
+    whys = [];
+    server.use(
+      http.post("*/api/proposals/:id/why", async ({ request }) => {
+        whys.push((await request.json()) as Record<string, unknown>);
+        return HttpResponse.json(
+          createChangeProposal({
+            id: "proposal-why",
+            operations: [
+              createProposedOperation({
+                id: "w-1",
+                op: "create",
+                kind: "litmus_example",
+                target_id: null,
+                fields: { expected_answer: true },
+              }),
+            ],
+          }),
+          { status: 201 },
+        );
+      }),
+    );
+  });
+
+  it("is next to Accept and Reject, proposes the why, and leaves the element undecided", async () => {
+    const user = await renderPage();
+    await user.click(screen.getByTestId("review-row-op-edit"));
+    const decide = screen.getByTestId("review-decide");
+    const why = within(decide).getByTestId("review-why-open");
+    expect(why).toHaveAttribute("aria-expanded", "false");
+
+    await user.click(why);
+    expect(why).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByTestId("review-why")).toHaveClass("review-block");
+
+    await user.type(screen.getByLabelText("The class it should have been"), "product.");
+    await user.click(
+      await within(screen.getByTestId("review-why")).findByRole("option", { name: /feature$/i }),
+    );
+    await user.type(screen.getByLabelText("Why, in one line"), "It is something users do");
+    await user.click(screen.getByTestId("review-why-propose"));
+
+    expect(await screen.findByTestId("review-why-proposed")).toHaveTextContent(
+      "An example on 1 test between the classes.",
+    );
+    expect(whys).toEqual([
+      {
+        operation_id: "op-edit",
+        should_be: "class",
+        class_id: "cls-feature",
+        reason: "It is something users do",
+      },
+    ]);
+    expect(applies).toHaveLength(0);
+    expect(rejects).toHaveLength(0);
+  });
+
+  it("isn't offered on a decided element", async () => {
+    const user = await renderPage();
+    await showAll(user);
+    await user.click(screen.getByTestId("review-row-op-added"));
+    expect(screen.queryByTestId("review-why-open")).not.toBeInTheDocument();
+  });
+});

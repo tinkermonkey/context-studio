@@ -4444,6 +4444,54 @@ selectors:
   - selector: individual-extraction-dataset
     component: components/pipeline/RunDatasetField.tsx
     description: Dataset select of the individual extraction run wizard; shown when the taxonomy has several datasets
+  - selector: review-why-open
+    component: src/components/proposals/review/ReviewInspector.tsx
+    description: '"Why?" next to Accept and Reject on an extracted element with an existing class (#1995): opens and closes the why form (aria-expanded)'
+  - selector: review-why
+    component: src/components/proposals/review/ReviewInspector.tsx
+    description: "WHY? WHAT IT SHOULD HAVE BEEN: the block holding the why form"
+  - selector: review-why-form
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: 'The why form (aria-label "Why"): what it should have been, the class, one line'
+  - selector: review-why-should-be
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "Another class / A new entity / Nothing"
+  - selector: review-why-class-picker
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "The class it should have been (another class only)"
+  - selector: review-why-class
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "The class picked"
+  - selector: review-why-class-error
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "Pick the class it should have been (on submit, clears on a pick)"
+  - selector: review-why-reason
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "Why, in one line"
+  - selector: review-why-reason-error
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "Write one line on why (on submit, clears on typing)"
+  - selector: review-why-error
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "The server's refusal; clears on any edit"
+  - selector: review-why-propose
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "Propose (submit): POST /api/proposals/{id}/why"
+  - selector: review-why-cancel
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "Cancel: closes the form"
+  - selector: review-why-done
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "After proposing: what was proposed and a link to it"
+  - selector: review-why-proposed
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "Proposed for review: the examples, or the draft test"
+  - selector: review-why-proposal
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "Open the proposal the why made"
+  - selector: review-why-close
+    component: src/components/proposals/review/CaptureWhy.tsx
+    description: "Done: closes the block"
   - selector: review-split
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "OR SPLIT IT: the block that splits an element awaiting its decision into parts (#1679); only where the proposal takes additions"

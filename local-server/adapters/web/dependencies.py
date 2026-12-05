@@ -62,6 +62,7 @@ from domain.versioning.bundle_import import BundleImportService
 from domain.versioning.claims import ClaimService
 from domain.versioning.drift import DriftImportService
 from domain.versioning.proposal_service import ProposalService
+from domain.versioning.review_why import ReviewWhyService
 from domain.versioning.services import VersioningService
 from utils.async_executor import run_sync_in_executor
 
@@ -557,4 +558,17 @@ async def get_opinion_service(request: Request) -> OpinionService:
     service = getattr(request.app.state, "opinion_service", None)
     if service is None:
         raise RuntimeError("OpinionService not initialized in app.state")
+    return service
+
+
+async def get_review_why_service(request: Request) -> ReviewWhyService:
+    """
+    Extract the ReviewWhyService from app state.
+
+    Raises:
+        RuntimeError: If service is not initialized in app.state
+    """
+    service = getattr(request.app.state, "review_why_service", None)
+    if service is None:
+        raise RuntimeError("ReviewWhyService not initialized in app.state")
     return service

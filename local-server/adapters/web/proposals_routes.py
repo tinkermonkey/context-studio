@@ -23,6 +23,7 @@ from adapters.web.dependencies import (
     get_mapping_repo,
     get_ontology_repo,
     get_proposal_service,
+    get_review_why_service,
 )
 from adapters.web.schemas.ontology import ListResponse
 from adapters.web.schemas.proposals import (
@@ -48,6 +49,7 @@ from adapters.web.schemas.proposals import (
     RevertPreviewItem,
     RevertPreviewResponse,
     ReviewAnnotationRequest,
+    ReviewWhyRequest,
     SplitIndividualRequest,
     proposal_summary,
 )
@@ -71,6 +73,7 @@ from domain.versioning.proposal_document import (
     import_document,
 )
 from domain.versioning.proposal_service import ProposalService
+from domain.versioning.review_why import ReviewWhyService
 from domain.versioning.proposals import (
     InUseResolution,
     OperationDraft,
@@ -788,6 +791,56 @@ async def split_individual(
             review_ms=request.review_ms,
         )
         return proposal_response(service, proposal)
+
+    try:
+        return await run_sync_in_executor(run)
+    except Exception as exc:
+        raise _http_error(exc, unknown_ids_are_invalid=True) from exc
+
+
+@router.post(
+    "/proposals/{proposal_id}/why",
+    response_model=ChangeProposalResponse,
+    status_code=status.HTTP_201_CREATED,
+    responses={
+        **_NOT_FOUND,
+        422: {
+            "description": (
+                "The operation is not an individual create of the proposal with an existing "
+                "class, class_id is missing, the same class or in another taxonomy, or is "
+                "given without should_be class, or the reason is blank; nothing changed"
+            ),
+        },
+    },
+)
+async def propose_review_why(
+    proposal_id: str,
+    request: ReviewWhyRequest,
+    service: ReviewWhyService = Depends(get_review_why_service),
+    proposals: ProposalService = Depends(get_proposal_service),
+) -> ChangeProposalResponse:
+    """
+    Capture a reviewer's why on an extracted individual as a new proposal on its
+    class's taxonomy (#1995), for a person to decide (the approval policy never
+    applies it at once). It gives each litmus test between the class it was
+    proposed as and the one it should have been (with no other class, each test
+    on the proposed class) an example: the individual's evidence, the answer the
+    test's polarities call for, the reviewer's line as its reason, origin
+    reviewer. When no test can take one, it drafts a test that tells the two
+    apart, with that example, or adds the example to an open why proposal
+    already drafting that test (that proposal is returned). The individual's
+    own decision is untouched.
+    """
+
+    def run() -> ChangeProposalResponse:
+        proposal = service.propose_why(
+            proposal_id,
+            request.operation_id,
+            request.should_be,
+            request.reason,
+            class_id=request.class_id,
+        )
+        return proposal_response(proposals, proposal)
 
     try:
         return await run_sync_in_executor(run)

@@ -8088,6 +8088,55 @@
         }
       }
     },
+    "/api/proposals/{proposal_id}/why": {
+      "post": {
+        "tags": [
+          "proposals"
+        ],
+        "summary": "Propose Review Why",
+        "description": "Capture a reviewer's why on an extracted individual as a new proposal on its\nclass's taxonomy (#1995), for a person to decide (the approval policy never\napplies it at once). It gives each litmus test between the class it was\nproposed as and the one it should have been (with no other class, each test\non the proposed class) an example: the individual's evidence, the answer the\ntest's polarities call for, the reviewer's line as its reason, origin\nreviewer. When no test can take one, it drafts a test that tells the two\napart, with that example, or adds the example to an open why proposal\nalready drafting that test (that proposal is returned). The individual's\nown decision is untouched.",
+        "operationId": "propose_review_why_api_proposals__proposal_id__why_post",
+        "parameters": [
+          {
+            "name": "proposal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Proposal Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewWhyRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangeProposalResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Change proposal not found"
+          },
+          "422": {
+            "description": "The operation is not an individual create of the proposal with an existing class, class_id is missing, the same class or in another taxonomy, or is given without should_be class, or the reason is blank; nothing changed"
+          }
+        }
+      }
+    },
     "/api/proposals/{proposal_id}/apply": {
       "post": {
         "tags": [
@@ -24829,6 +24878,53 @@
         ],
         "title": "ReviewValueRow",
         "description": "The review value of one pipeline origin: an implementation at one configuration version."
+      },
+      "ReviewWhyRequest": {
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Operation Id",
+            "description": "The individual create the why is about"
+          },
+          "should_be": {
+            "type": "string",
+            "enum": [
+              "class",
+              "new_entity",
+              "none"
+            ],
+            "title": "Should Be",
+            "description": "What it should have been: another class of the taxonomy (class_id), something the taxonomy has no class for yet, or not an element at all"
+          },
+          "class_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Class Id",
+            "description": "The class it should have been; only with should_be class"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Reason",
+            "description": "The reviewer's one line on why"
+          }
+        },
+        "type": "object",
+        "required": [
+          "operation_id",
+          "should_be",
+          "reason"
+        ],
+        "title": "ReviewWhyRequest",
+        "description": "A reviewer's why on an extracted individual: what it should have been, and one line."
       },
       "RuleAtRiskResponse": {
         "properties": {
