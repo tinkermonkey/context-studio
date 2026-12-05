@@ -1,0 +1,260 @@
+- type: add
+  elementId: application.applicationservice.litmus-measurement
+  layerName: application
+  after:
+    id: f0fa7297-3359-4bfd-892a-aacbd8613555
+    path: application.applicationservice.litmus-measurement
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Litmus Measurement
+    description: "domain/litmus/measurement.py: LitmusMeasurement answers a litmus test against each of its examples with a decision model (the snippet is the state, the question a yes/no question; yes is p_yes ≥ 0.5), in parallel, and records the agreement and example count on the test through LitmusService. The keep rule (litmus.keep_agreement, default 0.85, on at least litmus.keep_min_examples, default 10, from config.json) makes it kept, else draft; a retired test stays retired. Refuses a test with no examples. Advisory: it retypes nothing."
+    attributes:
+      serviceType: asynchronous
+    metadata:
+      created_at: 2026-12-05T00:26:01.261Z
+      updated_at: 2026-12-05T00:26:01.261Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/litmus/measurement.py
+          symbol: LitmusMeasurement
+  timestamp: 2026-12-05T00:26:01.272Z
+  sequenceNumber: 0
+- type: add
+  elementId: api.operation.measure-litmus-test
+  layerName: api
+  after:
+    id: 09234d2e-c7fd-4100-977c-9225dae321d9
+    path: api.operation.measure-litmus-test
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Measure Litmus Test
+    description: "POST /api/litmus-tests/{test_id}/measure (body: decision_model, optional: the configured default when left out): measures the test against its examples and returns it with the agreement, the count, the state the keep rule gave, the keep rule, the decision model, the cost and each example's answer (snippet, expected answer, p_yes, answer, agrees). 404 no test; 422 no examples or an unknown decision model; 503 when the decision model is not configured or can't be reached; 502 for any other decision-model error."
+    attributes:
+      operationId: measure_litmus_test
+      summary: POST /api/litmus-tests/{test_id}/measure
+      tags: litmus-tests
+    metadata:
+      created_at: 2026-12-05T00:26:01.261Z
+      updated_at: 2026-12-05T00:26:01.261Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/litmus_routes.py
+          symbol: measure_litmus_test
+  timestamp: 2026-12-05T00:40:17.933Z
+  sequenceNumber: 1
+- type: add
+  elementId: ux.subview.litmus-tests-panel
+  layerName: ux
+  after:
+    id: 7ea2855a-cdc2-4226-8191-ab5c819d2cb2
+    path: ux.subview.litmus-tests-panel
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Litmus Tests Panel
+    description: "The litmus tests on a class or an individual (and, on an individual, on its classes): each test's question, state, which way a yes pushes, and its measured agreement on N examples, with a Measure action that measures it with the default decision model and shows the result (and which examples disagreed). Renders nothing when no test sits there."
+    metadata:
+      created_at: 2026-12-05T00:26:01.261Z
+      updated_at: 2026-12-05T00:26:01.261Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/litmus/LitmusTests.tsx
+          symbol: LitmusTests
+  timestamp: 2026-12-05T00:26:01.272Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: application.applicationservice.litmus-measurement::realizes::product.feature.litmus-test-library
+  layerName: application
+  after:
+    source: application.applicationservice.litmus-measurement
+    target: product.feature.litmus-test-library
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T00:26:01.272Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: application.applicationservice.litmus-measurement::satisfies::motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable
+  layerName: application
+  after:
+    source: application.applicationservice.litmus-measurement
+    target: motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T00:26:01.272Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: application.applicationservice.litmus-measurement::depends-on::application.applicationservice.decision-model
+  layerName: application
+  after:
+    source: application.applicationservice.litmus-measurement
+    target: application.applicationservice.decision-model
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-05T00:26:01.272Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: application.applicationservice.litmus-measurement::depends-on::application.applicationservice.litmus-service
+  layerName: application
+  after:
+    source: application.applicationservice.litmus-measurement
+    target: application.applicationservice.litmus-service
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-05T00:26:01.272Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: application.applicationservice.litmus-measurement::accesses::data-model.objectschema.litmus-test
+  layerName: application
+  after:
+    source: application.applicationservice.litmus-measurement
+    target: data-model.objectschema.litmus-test
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-05T00:26:01.272Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: api.operation.measure-litmus-test::references::application.applicationservice.litmus-measurement
+  layerName: api
+  after:
+    source: api.operation.measure-litmus-test
+    target: application.applicationservice.litmus-measurement
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-05T00:26:01.272Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: api.operation.measure-litmus-test::exposes::product.feature.litmus-test-library
+  layerName: api
+  after:
+    source: api.operation.measure-litmus-test
+    target: product.feature.litmus-test-library
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T00:26:01.272Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: ux.view.class-detail-view::composes::ux.subview.litmus-tests-panel
+  layerName: ux
+  after:
+    source: ux.view.class-detail-view
+    target: ux.subview.litmus-tests-panel
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-05T00:26:01.272Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: ux.view.individual-detail-view::composes::ux.subview.litmus-tests-panel
+  layerName: ux
+  after:
+    source: ux.view.individual-detail-view
+    target: ux.subview.litmus-tests-panel
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-05T00:26:01.272Z
+  sequenceNumber: 11
+- type: add
+  elementId: ux.dataconfig.use-litmus-tests
+  layerName: ux
+  after:
+    id: f5f35cae-bb92-4e11-abf0-a74789ffd54e
+    path: ux.dataconfig.use-litmus-tests
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useLitmusTests
+    description: GET /api/litmus-tests?entity_id= for each entity given.
+    attributes:
+      source: api
+      target: api.operation.list-litmus-tests
+    metadata:
+      created_at: 2026-12-05T00:26:08.071Z
+      updated_at: 2026-12-05T00:26:08.071Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/litmus/index.ts
+          symbol: useLitmusTests
+  timestamp: 2026-12-05T00:26:08.078Z
+  sequenceNumber: 12
+- type: add
+  elementId: ux.dataconfig.use-measure-litmus-test
+  layerName: ux
+  after:
+    id: ea480afe-c1f9-4098-b40a-5a1f6d1287cf
+    path: ux.dataconfig.use-measure-litmus-test
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useMeasureLitmusTest
+    description: POST /api/litmus-tests/{test_id}/measure; refreshes the litmus test lists after.
+    attributes:
+      source: api
+      target: api.operation.measure-litmus-test
+    metadata:
+      created_at: 2026-12-05T00:26:08.071Z
+      updated_at: 2026-12-05T00:26:08.071Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/litmus/index.ts
+          symbol: useMeasureLitmusTest
+  timestamp: 2026-12-05T00:26:08.078Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: ux.subview.litmus-tests-panel::binds-to::ux.dataconfig.use-litmus-tests
+  layerName: ux
+  after:
+    source: ux.subview.litmus-tests-panel
+    target: ux.dataconfig.use-litmus-tests
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-05T00:26:08.078Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: ux.subview.litmus-tests-panel::binds-to::ux.dataconfig.use-measure-litmus-test
+  layerName: ux
+  after:
+    source: ux.subview.litmus-tests-panel
+    target: ux.dataconfig.use-measure-litmus-test
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-05T00:26:08.078Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: api.operation.measure-litmus-test::satisfies::motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable
+  layerName: api
+  after:
+    source: api.operation.measure-litmus-test
+    target: motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable
+    predicate: satisfies
+    layer: api
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T00:26:14.572Z
+  sequenceNumber: 16
