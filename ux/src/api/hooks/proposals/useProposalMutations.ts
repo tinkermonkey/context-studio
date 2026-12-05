@@ -10,6 +10,7 @@ import {
   type ChangeProposalReopenRequest,
   type ProposedOperationRequest,
   type RuleFixesRequest,
+  type ReviewWhyRequest,
   type SplitIndividualRequest,
 } from "@/api/services/proposals";
 
@@ -235,6 +236,23 @@ export function useSplitProposalIndividual() {
     },
     onError: (error) => {
       if (isTimeout(error)) invalidateOntology(queryClient);
+    },
+  });
+}
+
+/**
+ * Propose a reviewer's why as a new proposal of litmus examples or a draft test
+ * (#1995). The caller shows a refusal next to its form, so the global toast is skipped.
+ */
+export function useProposeReviewWhy() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, data }: { id: string; data: ReviewWhyRequest }) =>
+      proposalsService.proposeReviewWhy(id, data),
+    meta: { skipGlobalErrorToast: true },
+    onSuccess: (proposal) => {
+      queryClient.setQueryData(QUERY_KEYS.changeProposal(proposal.id), proposal);
+      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.changeProposalsRoot });
     },
   });
 }
