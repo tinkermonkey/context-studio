@@ -240,7 +240,7 @@ ux.view.extract-source-view:
   type: view
   layer_id: ux
   name: Extract Source View
-  description: Choose a pipeline and extract one source into proposals.
+  description: Choose a pipeline and extract one source into proposals, or start a from-scratch review of it with no pipeline.
   attributes:
     type: page
     routable: true
@@ -1203,7 +1203,7 @@ ux.view.review-value-view:
   type: view
   layer_id: ux
   name: Review Value View
-  description: Stat tiles, the by-pipeline-and-version table, the rejection-reason bars, and a 30 days / all time switch.
+  description: Stat tiles, the by-pipeline-and-version table with the from-scratch baseline row first, the rejection-reason bars, and a 30 days / all time switch.
   attributes:
     type: page
     routable: true

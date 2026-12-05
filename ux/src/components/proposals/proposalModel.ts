@@ -7,6 +7,12 @@
 import type { ChangeProposal, OperationCount, ProposedOperation } from "@/api/services/proposals";
 import { mappingEntityIds } from "@/components/mappings/ruleOperation";
 
+/**
+ * The implementation a from-scratch review's origin names (#1974): no pipeline
+ * proposed anything, the reviewer adds every element from the source.
+ */
+export const FROM_SCRATCH_IMPLEMENTATION = "from_scratch";
+
 export type ChipVariant = "emerald" | "amber" | "rose" | "cyan" | "violet" | "neutral";
 export type OperationStatus = ProposedOperation["status"];
 export type ChangeScope = ProposedOperation["scope"];

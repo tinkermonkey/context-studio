@@ -69,7 +69,9 @@ async def get_review_value(
         total=_figures(report.total),
         rows=[
             ReviewValueRow(
-                origin=ProposalOriginResponse(**asdict(row.origin)), figures=_figures(row.value)
+                origin=ProposalOriginResponse(**asdict(row.origin)),
+                figures=_figures(row.value),
+                baseline=row.baseline,
             )
             for row in report.by_origin
         ],

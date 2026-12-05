@@ -58,6 +58,13 @@ class ReviewValueRow(BaseModel):
 
     origin: ProposalOriginResponse
     figures: ReviewValueFigures
+    baseline: bool = Field(
+        False,
+        description=(
+            "The from-scratch reviews' row (origin implementation from_scratch): elements a"
+            " person added with no pipeline, the baseline every pipeline is measured against"
+        ),
+    )
 
 
 class ReviewValueResponse(BaseModel):
@@ -71,7 +78,10 @@ class ReviewValueResponse(BaseModel):
     decided_from: Optional[datetime] = Field(
         None, description="Decisions taken from this time on are counted; null for all time"
     )
-    total: ReviewValueFigures
+    total: ReviewValueFigures = Field(
+        ..., description="Over every pipeline's reviews; the from-scratch baseline is left out"
+    )
     rows: list[ReviewValueRow] = Field(
-        default_factory=list, description="One row per origin, the most reviewed first"
+        default_factory=list,
+        description="One row per origin: the from-scratch baseline first, then the most reviewed",
     )

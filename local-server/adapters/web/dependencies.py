@@ -54,6 +54,7 @@ from domain.ontology.ports import OntologyRepository
 from domain.ontology.services import OntologyService
 from domain.pipelines.claim_triage.categories import ClaimTriageCategories
 from domain.pipelines.proposal_comparison import ProposalComparisonService
+from domain.pipelines.from_scratch import FromScratchReviewService
 from domain.pipelines.review_value import ReviewValueService
 from domain.versioning.approval_policy import ApprovalPolicyService
 from domain.versioning.bundle_import import BundleImportService
@@ -253,6 +254,19 @@ async def get_proposal_comparison_service(request: Request) -> ProposalCompariso
     service = getattr(request.app.state, "proposal_comparison_service", None)
     if service is None:
         raise RuntimeError("ProposalComparisonService not initialized in app.state")
+    return service
+
+
+async def get_from_scratch_review_service(request: Request) -> FromScratchReviewService:
+    """
+    Extract the FromScratchReviewService from app state.
+
+    Raises:
+        RuntimeError: If service is not initialized in app.state
+    """
+    service = getattr(request.app.state, "from_scratch_review_service", None)
+    if service is None:
+        raise RuntimeError("FromScratchReviewService not initialized in app.state")
     return service
 
 

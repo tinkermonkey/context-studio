@@ -1432,7 +1432,7 @@ application.applicationservice.review-value-service:
   type: applicationservice
   layer_id: application
   name: Review Value Service
-  description: "Aggregates people's decisions on individual extraction proposals by origin (implementation, configuration, version, model): reviews, kept, class changed, rejected, added, review time per kept element, run cost per document, rejection reasons. Totals only."
+  description: "Aggregates people's decisions on individual extraction proposals by origin (implementation, configuration, version, model): reviews, kept, class changed, rejected, added, review time per kept element, run cost per document, rejection reasons. The from-scratch origin is the baseline: its row is flagged and kept out of the pipeline totals. Totals only."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -1462,4 +1462,23 @@ application.applicationservice.litmus-service:
   metadata:
     created_at: 2026-12-04T23:01:48.297Z
     updated_at: 2026-12-04T23:01:48.297Z
+    version: 1
+application.applicationservice.from-scratch-review-service:
+  id: 63a36960-6b53-4eaf-8f65-0d77e551c1eb
+  path: application.applicationservice.from-scratch-review-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: From Scratch Review Service
+  description: "Starts a from-scratch review of a ready source in a dataset: an individual-extraction proposal of the source with no operations, origin implementation from_scratch, a person deciding all of it; resumes the open one of the same source and dataset instead of starting another."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/pipelines/from_scratch.py
+        symbol: FromScratchReviewService
+  metadata:
+    created_at: 2026-12-04T23:34:39.819Z
+    updated_at: 2026-12-04T23:34:39.819Z
     version: 1

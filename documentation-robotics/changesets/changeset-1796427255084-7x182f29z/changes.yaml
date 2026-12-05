@@ -1,0 +1,460 @@
+- type: add
+  elementId: api.requestbody.source-from-scratch-request
+  layerName: api
+  after:
+    id: 547ca1ff-f46c-439b-a812-56034bcb9b96
+    path: api.requestbody.source-from-scratch-request
+    spec_node_id: api.requestbody
+    type: requestbody
+    layer_id: api
+    name: SourceFromScratchRequest
+    description: The dataset the review adds its elements to.
+    metadata:
+      created_at: 2026-12-04T23:34:29.633Z
+      updated_at: 2026-12-04T23:34:29.633Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/schemas/sources.py
+          symbol: SourceFromScratchRequest
+  timestamp: 2026-12-04T23:34:29.640Z
+  sequenceNumber: 0
+- type: add
+  elementId: api.responses.start-from-scratch-review-responses
+  layerName: api
+  after:
+    id: b0b3bcd5-2ceb-4cf4-81e5-b12a7fa36405
+    path: api.responses.start-from-scratch-review-responses
+    spec_node_id: api.responses
+    type: responses
+    layer_id: api
+    name: start-from-scratch-review-responses
+    metadata:
+      created_at: 2026-12-04T23:34:29.633Z
+      updated_at: 2026-12-04T23:34:29.633Z
+      version: 1
+  timestamp: 2026-12-04T23:34:29.640Z
+  sequenceNumber: 1
+- type: add
+  elementId: ux.dataconfig.use-start-from-scratch-review
+  layerName: ux
+  after:
+    id: c3094e05-c845-49e8-a20a-75dfeb5f236d
+    path: ux.dataconfig.use-start-from-scratch-review
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useStartFromScratchReview
+    description: POST /api/sources/{source_id}/from-scratch.
+    attributes:
+      source: api
+      target: api.operation.start-from-scratch-review
+    metadata:
+      created_at: 2026-12-04T23:34:29.633Z
+      updated_at: 2026-12-04T23:34:29.633Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/sources/useStartFromScratchReview.ts
+          symbol: useStartFromScratchReview
+  timestamp: 2026-12-04T23:34:29.640Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: api.responses.start-from-scratch-review-responses::composes::api.response.change-proposal-response
+  layerName: api
+  after:
+    source: api.responses.start-from-scratch-review-responses
+    target: api.response.change-proposal-response
+    predicate: composes
+    layer: api
+    category: structural
+  timestamp: 2026-12-04T23:34:29.640Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: ux.dataconfig.use-start-from-scratch-review::maps-to::api.requestbody.source-from-scratch-request
+  layerName: ux
+  after:
+    source: ux.dataconfig.use-start-from-scratch-review
+    target: api.requestbody.source-from-scratch-request
+    predicate: maps-to
+    layer: ux
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-04T23:34:29.640Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: ux.dataconfig.use-start-from-scratch-review::maps-to::api.response.change-proposal-response
+  layerName: ux
+  after:
+    source: ux.dataconfig.use-start-from-scratch-review
+    target: api.response.change-proposal-response
+    predicate: maps-to
+    layer: ux
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-04T23:34:29.640Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: ux.view.extract-source-view::binds-to::ux.dataconfig.use-start-from-scratch-review
+  layerName: ux
+  after:
+    source: ux.view.extract-source-view
+    target: ux.dataconfig.use-start-from-scratch-review
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-04T23:34:29.640Z
+  sequenceNumber: 6
+- type: add
+  elementId: product.feature.from-scratch-baseline-review
+  layerName: product
+  after:
+    id: 41643d95-7837-442e-b150-faff62edc10a
+    path: product.feature.from-scratch-baseline-review
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: From-Scratch Baseline Review
+    description: Start an empty review of a source from its Extract page, with no pipeline, and add every element from the text by hand. It is timed and recorded like any review, and Review value shows it as the baseline row each pipeline is measured against.
+    attributes:
+      priority: medium
+      status: developing
+    metadata:
+      created_at: 2026-12-04T23:34:39.819Z
+      updated_at: 2026-12-04T23:34:39.819Z
+      version: 1
+  timestamp: 2026-12-04T23:34:39.826Z
+  sequenceNumber: 7
+- type: add
+  elementId: application.applicationservice.from-scratch-review-service
+  layerName: application
+  after:
+    id: 63a36960-6b53-4eaf-8f65-0d77e551c1eb
+    path: application.applicationservice.from-scratch-review-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: From Scratch Review Service
+    description: "Starts a from-scratch review of a ready source in a dataset: an individual-extraction proposal of the source with no operations, origin implementation from_scratch, a person deciding all of it; resumes the open one of the same source and dataset instead of starting another."
+    attributes:
+      serviceType: synchronous
+    metadata:
+      created_at: 2026-12-04T23:34:39.819Z
+      updated_at: 2026-12-04T23:34:39.819Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/from_scratch.py
+          symbol: FromScratchReviewService
+  timestamp: 2026-12-04T23:34:39.826Z
+  sequenceNumber: 8
+- type: add
+  elementId: api.operation.start-from-scratch-review
+  layerName: api
+  after:
+    id: 4c09a78a-3f0a-4255-9fb6-860c4c4334cd
+    path: api.operation.start-from-scratch-review
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Start From Scratch Review
+    description: Start (or resume) a from-scratch review of a source in a dataset; answers with the proposal to review.
+    attributes:
+      operationId: start_from_scratch_review_api_sources__source_id__from_scratch_post
+      http_method: POST
+      http_path: /api/sources/{source_id}/from-scratch
+      summary: Start From Scratch Review
+      tags: sources
+    metadata:
+      created_at: 2026-12-04T23:34:39.819Z
+      updated_at: 2026-12-04T23:34:39.819Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/sources_routes.py
+          symbol: start_from_scratch_review
+  timestamp: 2026-12-04T23:34:39.826Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: product.feature.from-scratch-baseline-review::realizes::product.softwarecapability.extraction-benchmarking
+  layerName: product
+  after:
+    source: product.feature.from-scratch-baseline-review
+    target: product.softwarecapability.extraction-benchmarking
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-04T23:34:39.826Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: product.feature.from-scratch-baseline-review::serves::product.persona.ontology-curator
+  layerName: product
+  after:
+    source: product.feature.from-scratch-baseline-review
+    target: product.persona.ontology-curator
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-04T23:34:39.826Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: product.feature.from-scratch-baseline-review::scheduled-for::product.milestone.extraction-you-can-trust-on-real-documents
+  layerName: product
+  after:
+    source: product.feature.from-scratch-baseline-review
+    target: product.milestone.extraction-you-can-trust-on-real-documents
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-04T23:34:39.826Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: application.applicationservice.from-scratch-review-service::realizes::product.feature.from-scratch-baseline-review
+  layerName: application
+  after:
+    source: application.applicationservice.from-scratch-review-service
+    target: product.feature.from-scratch-baseline-review
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-04T23:34:39.826Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: application.applicationservice.from-scratch-review-service::depends-on::application.applicationservice.proposal-service
+  layerName: application
+  after:
+    source: application.applicationservice.from-scratch-review-service
+    target: application.applicationservice.proposal-service
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T23:34:39.826Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: api.operation.start-from-scratch-review::references::application.applicationservice.from-scratch-review-service
+  layerName: api
+  after:
+    source: api.operation.start-from-scratch-review
+    target: application.applicationservice.from-scratch-review-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-04T23:34:39.826Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: api.operation.start-from-scratch-review::exposes::product.feature.from-scratch-baseline-review
+  layerName: api
+  after:
+    source: api.operation.start-from-scratch-review
+    target: product.feature.from-scratch-baseline-review
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-04T23:34:39.826Z
+  sequenceNumber: 16
+- type: relationship-add
+  elementId: api.operation.start-from-scratch-review::composes::api.requestbody.source-from-scratch-request
+  layerName: api
+  after:
+    source: api.operation.start-from-scratch-review
+    target: api.requestbody.source-from-scratch-request
+    predicate: composes
+    layer: api
+    category: structural
+  timestamp: 2026-12-04T23:34:39.826Z
+  sequenceNumber: 17
+- type: relationship-add
+  elementId: api.operation.start-from-scratch-review::composes::api.responses.start-from-scratch-review-responses
+  layerName: api
+  after:
+    source: api.operation.start-from-scratch-review
+    target: api.responses.start-from-scratch-review-responses
+    predicate: composes
+    layer: api
+    category: structural
+  timestamp: 2026-12-04T23:34:39.826Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: ux.view.extract-source-view::realizes::product.feature.from-scratch-baseline-review
+  layerName: ux
+  after:
+    source: ux.view.extract-source-view
+    target: product.feature.from-scratch-baseline-review
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-04T23:34:39.826Z
+  sequenceNumber: 19
+- type: relationship-add
+  elementId: application.applicationservice.review-value-service::realizes::product.feature.from-scratch-baseline-review
+  layerName: application
+  after:
+    source: application.applicationservice.review-value-service
+    target: product.feature.from-scratch-baseline-review
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-04T23:34:39.826Z
+  sequenceNumber: 20
+- type: relationship-add
+  elementId: ux.view.review-value-view::realizes::product.feature.from-scratch-baseline-review
+  layerName: ux
+  after:
+    source: ux.view.review-value-view
+    target: product.feature.from-scratch-baseline-review
+    predicate: realizes
+    layer: ux
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-04T23:34:39.826Z
+  sequenceNumber: 21
+- type: update
+  elementId: application.applicationservice.review-value-service
+  layerName: application
+  before:
+    id: 9ef0c04e-2c79-4a6c-a3ea-f9da567b293b
+    path: application.applicationservice.review-value-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Review Value Service
+    description: "Aggregates people's decisions on individual extraction proposals by origin (implementation, configuration, version, model): reviews, kept, class changed, rejected, added, review time per kept element, run cost per document, rejection reasons. Totals only."
+    attributes: &a1
+      serviceType: synchronous
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/review_value.py
+          symbol: ReviewValueService
+    metadata: &a3
+      created_at: 2026-12-04T21:41:06.739Z
+      updated_at: 2026-12-04T21:41:06.739Z
+      version: 1
+  after:
+    id: 9ef0c04e-2c79-4a6c-a3ea-f9da567b293b
+    path: application.applicationservice.review-value-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Review Value Service
+    description: "Aggregates people's decisions on individual extraction proposals by origin (implementation, configuration, version, model): reviews, kept, class changed, rejected, added, review time per kept element, run cost per document, rejection reasons. The from-scratch origin is the baseline: its row is flagged and kept out of the pipeline totals. Totals only."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-04T23:34:45.317Z
+  sequenceNumber: 22
+- type: update
+  elementId: ux.view.review-value-view
+  layerName: ux
+  before:
+    id: fe00e76a-e413-4976-9d13-0d67ab6f859e
+    path: ux.view.review-value-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Review Value View
+    description: Stat tiles, the by-pipeline-and-version table, the rejection-reason bars, and a 30 days / all time switch.
+    attributes: &a4
+      type: page
+      routable: true
+    source_reference: &a5
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/value/ReviewValuePage.tsx
+          symbol: ReviewValuePage
+    metadata: &a6
+      created_at: 2026-12-04T21:40:57.736Z
+      updated_at: 2026-12-04T21:40:57.736Z
+      version: 1
+  after:
+    id: fe00e76a-e413-4976-9d13-0d67ab6f859e
+    path: ux.view.review-value-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Review Value View
+    description: Stat tiles, the by-pipeline-and-version table with the from-scratch baseline row first, the rejection-reason bars, and a 30 days / all time switch.
+    attributes: *a4
+    source_reference: *a5
+    metadata: *a6
+  timestamp: 2026-12-04T23:34:45.334Z
+  sequenceNumber: 23
+- type: update
+  elementId: ux.view.extract-source-view
+  layerName: ux
+  before:
+    id: fbc3199b-621b-4956-af8d-6a02485cc527
+    path: ux.view.extract-source-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Extract Source View
+    description: Choose a pipeline and extract one source into proposals.
+    attributes: &a7
+      type: page
+      routable: true
+    source_reference: &a8
+      provenance: extracted
+      locations:
+        - file: ux/src/routes/app/data/sources_.$sourceId.extract.tsx
+          symbol: ExtractRoute
+    metadata: &a9
+      created_at: 2026-11-19T14:59:11.248Z
+      updated_at: 2026-11-19T14:59:11.248Z
+      version: 1
+  after:
+    id: fbc3199b-621b-4956-af8d-6a02485cc527
+    path: ux.view.extract-source-view
+    spec_node_id: ux.view
+    type: view
+    layer_id: ux
+    name: Extract Source View
+    description: Choose a pipeline and extract one source into proposals, or start a from-scratch review of it with no pipeline.
+    attributes: *a7
+    source_reference: *a8
+    metadata: *a9
+  timestamp: 2026-12-04T23:34:45.349Z
+  sequenceNumber: 24
+- type: relationship-add
+  elementId: application.applicationservice.from-scratch-review-service::realizes::business.businessservice.pipeline-benchmarking-service
+  layerName: application
+  after:
+    source: application.applicationservice.from-scratch-review-service
+    target: business.businessservice.pipeline-benchmarking-service
+    predicate: realizes
+    layer: application
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-04T23:45:37.975Z
+  sequenceNumber: 25
+- type: relationship-add
+  elementId: application.applicationservice.from-scratch-review-service::depends-on::application.applicationservice.ontology-repository
+  layerName: application
+  after:
+    source: application.applicationservice.from-scratch-review-service
+    target: application.applicationservice.ontology-repository
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T23:48:04.990Z
+  sequenceNumber: 26
+- type: relationship-add
+  elementId: application.applicationservice.from-scratch-review-service::depends-on::application.applicationservice.source-repository
+  layerName: application
+  after:
+    source: application.applicationservice.from-scratch-review-service
+    target: application.applicationservice.source-repository
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-04T23:48:04.990Z
+  sequenceNumber: 27

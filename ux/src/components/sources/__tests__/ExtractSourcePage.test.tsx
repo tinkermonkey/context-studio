@@ -530,6 +530,51 @@ describe("ExtractSourcePage — configure", () => {
     renderPage();
     expect(await screen.findByTestId("extract-not-ready")).toBeInTheDocument();
     expect(screen.queryByTestId("extract-start")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("extract-from-scratch-start")).not.toBeInTheDocument();
+  });
+
+  it("starts a from-scratch review in the chosen dataset and opens it", async () => {
+    const { extractBodies } = serve();
+    const started: { id: string; body: unknown }[] = [];
+    server.use(
+      http.post("*/api/sources/:id/from-scratch", async ({ params, request }) => {
+        started.push({ id: params.id as string, body: await request.json() });
+        return HttpResponse.json(createChangeProposal({ id: "prop-scratch", operations: [] }));
+      }),
+    );
+    const user = userEvent.setup();
+    const { onReview, onRunsStarted } = renderPage();
+
+    const panel = await screen.findByTestId("extract-from-scratch");
+    expect(panel).toHaveClass("extract-from-scratch");
+    await user.click(
+      within(screen.getByTestId("extract-dataset")).getByRole("radio", { name: "cabin" }),
+    );
+    expect(panel).toHaveTextContent("dataset cabin");
+    const button = within(panel).getByRole("button", { name: "Review from scratch" });
+    expect(button).toHaveAccessibleDescription(/add every element from the text/);
+    await user.click(button);
+
+    await waitFor(() => expect(onReview).toHaveBeenCalledWith("prop-scratch"));
+    expect(started).toEqual([{ id: "src-1", body: { dataset: "ds-cabin" } }]);
+    expect(extractBodies).toEqual([]);
+    expect(onRunsStarted).not.toHaveBeenCalled();
+  });
+
+  it("says why a from-scratch review could not start", async () => {
+    serve();
+    server.use(
+      http.post("*/api/sources/:id/from-scratch", () =>
+        HttpResponse.json({ detail: "Source src-1 is fetching" }, { status: 409 }),
+      ),
+    );
+    const user = userEvent.setup();
+    const { onReview } = renderPage();
+
+    await user.click(await screen.findByTestId("extract-from-scratch-start"));
+    const error = await screen.findByTestId("extract-start-error");
+    expect(error).toHaveTextContent("Source src-1 is fetching");
+    expect(onReview).not.toHaveBeenCalled();
   });
 });
 

@@ -137,6 +137,10 @@ export const sourcesCopy = {
     cancel: "Cancel",
     start: "Start extraction",
     startFailed: "Could not start the extraction.",
+    fromScratch: "Review from scratch",
+    fromScratchHint: (dataset: string) =>
+      `Or model it yourself: open an empty review for dataset ${dataset} and add every element from the text. It is timed like any review, and Review value shows it as the baseline the pipelines are measured against.`,
+    fromScratchFailed: "Could not start the review.",
     runningTitle: "Extracting",
     runningSubtitle:
       "You can leave this page. The run carries on, and the source's row shows its progress.",

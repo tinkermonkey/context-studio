@@ -3293,3 +3293,23 @@ ux.dataconfig.use-review-value:
     created_at: 2026-12-04T21:40:57.736Z
     updated_at: 2026-12-04T21:40:57.736Z
     version: 1
+ux.dataconfig.use-start-from-scratch-review:
+  id: c3094e05-c845-49e8-a20a-75dfeb5f236d
+  path: ux.dataconfig.use-start-from-scratch-review
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useStartFromScratchReview
+  description: POST /api/sources/{source_id}/from-scratch.
+  attributes:
+    source: api
+    target: api.operation.start-from-scratch-review
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/sources/useStartFromScratchReview.ts
+        symbol: useStartFromScratchReview
+  metadata:
+    created_at: 2026-12-04T23:34:29.633Z
+    updated_at: 2026-12-04T23:34:29.633Z
+    version: 1

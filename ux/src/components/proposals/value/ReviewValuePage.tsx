@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import {
   PageHeader,
+  Chip,
   Panel,
   ProgressBar,
   SegmentedControl,
@@ -84,7 +85,7 @@ export function ReviewValuePage() {
 
       {isLoading || !total ? (
         <div className="skeleton entity-page__skeleton" aria-busy="true" />
-      ) : total.reviews === 0 ? (
+      ) : rows.length === 0 ? (
         <EmptyState
           title={
             range === "all" ? "No extraction has been reviewed" : "No reviews in the last 30 days"
@@ -148,8 +149,22 @@ export function ReviewValuePage() {
                     key: "name",
                     label: "Pipeline",
                     render: (_, row) => (
-                      <div className="value-pipeline" data-testid={`value-row-${row.key}`}>
-                        <span className="value-pipeline__name">{row.name}</span>
+                      <div
+                        className={
+                          row.baseline
+                            ? "value-pipeline value-pipeline--baseline"
+                            : "value-pipeline"
+                        }
+                        data-testid={`value-row-${row.key}`}
+                      >
+                        <span className="value-pipeline__name">
+                          {row.name}
+                          {row.baseline && (
+                            <Chip variant="cyan" data-testid="value-baseline">
+                              baseline
+                            </Chip>
+                          )}
+                        </span>
                         <span className="value-muted">{row.version}</span>
                       </div>
                     ),
@@ -216,6 +231,10 @@ export function ReviewValuePage() {
                   individual they kept, retyped or added.
                 </li>
                 <li>Cost is what each run&apos;s model calls cost, when its model has a price.</li>
+                <li>
+                  From scratch is the baseline: reviews started from a source&apos;s Extract page
+                  with no pipeline, every element added by hand. It is left out of the totals above.
+                </li>
                 <li>
                   Totals only: benchmark holdout documents count here, but none of their elements is
                   shown.
