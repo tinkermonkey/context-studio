@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-04T23:51:34.860Z
+# Last updated: 2026-12-05T00:46:25.857Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -20858,4 +20858,70 @@
   target: application.applicationservice.source-repository
   predicate: depends-on
   layer: application
+  category: structural
+- source: application.applicationservice.litmus-measurement
+  target: product.feature.litmus-test-library
+  predicate: realizes
+  layer: application
+  targetLayer: product
+  category: structural
+- source: application.applicationservice.litmus-measurement
+  target: motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationservice.litmus-measurement
+  target: application.applicationservice.decision-model
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.litmus-measurement
+  target: application.applicationservice.litmus-service
+  predicate: depends-on
+  layer: application
+  category: structural
+- source: application.applicationservice.litmus-measurement
+  target: data-model.objectschema.litmus-test
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: api.operation.measure-litmus-test
+  target: application.applicationservice.litmus-measurement
+  predicate: references
+  layer: api
+  targetLayer: application
+  category: structural
+- source: api.operation.measure-litmus-test
+  target: product.feature.litmus-test-library
+  predicate: exposes
+  layer: api
+  targetLayer: product
+  category: structural
+- source: ux.view.class-detail-view
+  target: ux.subview.litmus-tests-panel
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.individual-detail-view
+  target: ux.subview.litmus-tests-panel
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.subview.litmus-tests-panel
+  target: ux.dataconfig.use-litmus-tests
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: ux.subview.litmus-tests-panel
+  target: ux.dataconfig.use-measure-litmus-test
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: api.operation.measure-litmus-test
+  target: motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable
+  predicate: satisfies
+  layer: api
+  targetLayer: motivation
   category: structural

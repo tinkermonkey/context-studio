@@ -10,8 +10,8 @@ description: |-
 
   **Done when:** a measure records agreement and state; the keep rule is unit-tested; route, component tests and visual QA pass.
 created: 2026-12-05T00:25:45.351Z
-modified: 2026-12-05T00:45:19.648Z
-status: staged
+modified: 2026-12-05T00:46:25.910Z
+status: committed
 baseSnapshot: v2:sha256:7c47b8cde13443f3cc2540ae21c486b3a7b4fb539cf91b4a845e911e44467985
 origin:
   kind: plan

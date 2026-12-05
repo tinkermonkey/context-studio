@@ -768,3 +768,20 @@ ux.subview.export-gold-button:
     created_at: 2026-12-04T17:25:57.907Z
     updated_at: 2026-12-04T17:25:57.907Z
     version: 1
+ux.subview.litmus-tests-panel:
+  id: 7ea2855a-cdc2-4226-8191-ab5c819d2cb2
+  path: ux.subview.litmus-tests-panel
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Litmus Tests Panel
+  description: "The litmus tests on a class or an individual (and, on an individual, on its classes): each test's question, state, which way a yes pushes, and its measured agreement on N examples, with a Measure action that measures it with the default decision model and shows the result (and which examples disagreed). Renders nothing when no test sits there."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/litmus/LitmusTests.tsx
+        symbol: LitmusTests
+  metadata:
+    created_at: 2026-12-05T00:26:01.261Z
+    updated_at: 2026-12-05T00:26:01.261Z
+    version: 1
