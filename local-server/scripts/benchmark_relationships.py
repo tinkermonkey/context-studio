@@ -22,6 +22,12 @@ keeps. The page is documentation/extraction/experiments/2026-11-17-relationships
 - Diagnostics, one take each, labelled `-gold`: R0 and R2 given the gold
   individuals, to separate relationship errors from individual errors.
 
+`against-single-call` (2026-12-04, #1970) pairs R1 with `single_call` as
+shipped, whose relate step runs on Opus 5.5: its three takes are the "off"
+arm of the pre-review experiment (scripts/benchmark_pre_review.py), replayed
+from their cassettes and scored on the same gold. It applies the rule on
+documentation/extraction/experiments/2026-12-04-r1-against-single-call.md.
+
 R1 and R2 takes are marked `relationships_validated`: a relationship that is
 not an allowed type for the classes of its ends is dropped when scored, and
 counted (benchmark_external.predictions). R0's planning drops such
@@ -38,6 +44,7 @@ Usage (from local-server/):
     python scripts/benchmark_relationships.py run --arm R1 --take 1 --spend
     python scripts/benchmark_relationships.py record-r0 --take 1 --spend --cassettes <dir>
     python scripts/benchmark_relationships.py report [--json]
+    python scripts/benchmark_relationships.py against-single-call [--json]
 """
 
 import argparse
@@ -83,6 +90,10 @@ from scripts.benchmark_external import (  # noqa: E402
     system_prompt,
     take_path,
     usage_of,
+)
+from scripts.benchmark_pre_review import (  # noqa: E402
+    RESULTS as PRE_REVIEW_RESULTS,
+    score_benchmark_take,
 )
 from tests.integration.pipelines._harness.benchmark import (  # noqa: E402
     benchmark_documents,
@@ -637,6 +648,104 @@ def print_report(result: dict[str, Any]) -> None:
             )
 
 
+# ---------------------------------------------------------------- R1 against single_call
+
+# The rule set in #1970 before this comparison: switch to R1 only when it wins
+# by the noise threshold (the same bar as the 2026-11-17 experiment's).
+NOISE = 0.08
+PRECISION_FLOOR = -0.05
+
+
+def single_call_values(documents: tuple[str, ...]) -> dict[int, dict[str, float]]:
+    """Per take, the split's mean relationship recall and precision of single_call as shipped."""
+    values: dict[int, dict[str, float]] = {}
+    for take in range(1, 4):
+        rows = [score_benchmark_take("off", d, take) for d in documents]
+        if all(r and r["status"] == "scored" for r in rows):
+            values[take] = {
+                k: mean(float(r["metrics"][k]) for r in rows)  # type: ignore[index]
+                for k in ("relationship_recall", "relationship_precision")
+            }
+    return values
+
+
+def single_call_usd() -> dict[str, float]:
+    """single_call's recorded cost per document, takes 2-3 (take 1's ledger is scratch)."""
+    path = PRE_REVIEW_RESULTS / "ledger.jsonl"
+    totals: dict[tuple[str, int], float] = {}
+    for line in path.read_text().splitlines():
+        row = json.loads(line) if line else {}
+        if row.get("arm") == "off":
+            key = (row["document"], row["take"])
+            totals[key] = totals.get(key, 0.0) + row["usd"]
+    by_document: dict[str, list[float]] = {}
+    for (document_id, _), usd in totals.items():
+        by_document.setdefault(document_id, []).append(usd)
+    return {d: round(mean(v), 3) for d, v in sorted(by_document.items())}
+
+
+def against_single_call() -> dict[str, Any]:
+    """R1 against single_call: per-take values, paired deltas and the rule's outcome."""
+    out: dict[str, Any] = {"splits": {}, "single_call_usd_per_document": single_call_usd()}
+    for split, documents in (("dev", DEV), ("holdout", HOLDOUT)):
+        r1, sc = split_values("R1", documents, range(1, 4)), single_call_values(documents)
+        common = sorted(set(r1) & set(sc))
+        out["splits"][split] = {
+            "takes": common,
+            "R1": {t: {k: round(r1[t][k], 4) for k in sc[t]} for t in common},
+            "single_call": {t: {k: round(v, 4) for k, v in sc[t].items()} for t in common},
+            "R1_usd_per_document": round(mean(r1[t]["usd"] for t in common), 3),
+            "delta": {
+                k: [round(r1[t][k] - sc[t][k], 4) for t in common]
+                for k in ("relationship_recall", "relationship_precision")
+            },
+        }
+    dev, holdout = out["splits"]["dev"]["delta"], out["splits"]["holdout"]["delta"]
+    complete = all(len(out["splits"][s]["takes"]) == 3 for s in ("dev", "holdout"))
+    checks = {
+        "dev_recall_mean_ge_noise": mean(dev["relationship_recall"]) >= NOISE,
+        "dev_recall_every_take_positive": all(d > 0 for d in dev["relationship_recall"]),
+        "dev_precision_mean_ge_floor": mean(dev["relationship_precision"]) >= PRECISION_FLOOR,
+        "holdout_recall_mean_ge_minus_noise": mean(holdout["relationship_recall"]) >= -NOISE,
+    }
+    if not complete:
+        verdict = "incomplete"
+    elif all(checks.values()):
+        verdict = "switch to R1"
+    elif mean(dev["relationship_recall"]) <= -NOISE:
+        verdict = "keep the relate step (single_call ahead)"
+    else:
+        verdict = "keep the relate step (R1 does not win by the noise threshold)"
+    out["checks"], out["verdict"] = checks, verdict
+    return out
+
+
+def print_against_single_call(result: dict[str, Any]) -> None:
+    print(
+        "| split | take | R1 recall | single_call recall | Δ | R1 precision | single_call precision | Δ |"
+    )
+    print("|---|---|---|---|---|---|---|---|")
+    for split, s in result["splits"].items():
+        for i, take in enumerate(s["takes"]):
+            r1, sc = s["R1"][take], s["single_call"][take]
+            print(
+                f"| {split} | {take} | {r1['relationship_recall']:.3f} |"
+                f" {sc['relationship_recall']:.3f} | {s['delta']['relationship_recall'][i]:+.3f} |"
+                f" {r1['relationship_precision']:.3f} | {sc['relationship_precision']:.3f} |"
+                f" {s['delta']['relationship_precision'][i]:+.3f} |"
+            )
+        print(
+            f"| {split} | mean | | | {mean(s['delta']['relationship_recall']):+.3f} | | |"
+            f" {mean(s['delta']['relationship_precision']):+.3f} |"
+        )
+    print()
+    for split, s in result["splits"].items():
+        print(f"R1 $ per document ({split}): {s['R1_usd_per_document']:.3f}")
+    print(f"single_call $ per document (takes 2-3): {result['single_call_usd_per_document']}")
+    print(f"checks: {result['checks']}")
+    print(f"verdict: {result['verdict']}")
+
+
 # ---------------------------------------------------------------- checks
 
 
@@ -679,7 +788,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("command", choices=["selftest", "prompt", "run", "record-r0", "report"])
+    parser.add_argument(
+        "command",
+        choices=["selftest", "prompt", "run", "record-r0", "report", "against-single-call"],
+    )
     parser.add_argument("--arm", choices=sorted(CALL_ARMS))
     parser.add_argument("--document", action="append")
     parser.add_argument("--take", type=int, action="append")
@@ -719,6 +831,12 @@ def main() -> int:
         for take in args.take or [1]:
             record_r0(take, documents, args.gold, args.cassettes, ledger)
         print(f"ledger: ${ledger.spent():.2f} of ${BUDGET_USD:.2f}")
+    elif args.command == "against-single-call":
+        compared = against_single_call()
+        if args.json:
+            print(json.dumps(compared, indent=1))
+        else:
+            print_against_single_call(compared)
     else:
         result = report()
         if args.json:
