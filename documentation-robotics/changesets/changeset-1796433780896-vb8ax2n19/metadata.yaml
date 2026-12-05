@@ -1,0 +1,19 @@
+id: changeset-1796433780896-vb8ax2n19
+name: extract-a169dbb..a1a412f
+description: As-built record verifying the plan ask-litmus-tests-when-typing (#1997)
+created: 2026-12-05T01:23:00.907Z
+modified: 2026-12-05T01:23:00.913Z
+status: staged
+baseSnapshot: v2:sha256:74f600208b9516f86e9f810d985b1030b345b5895c61957424119c0cea066448
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796432979454-kqjp2rsyk
+scope:
+  since: origin/main
+  codeCommit: a1a412fb7c2f13d6f4f90392759247ef7cc697fb
+stats:
+  additions: 3
+  modifications: 0
+  deletions: 0
+lastSequence: 2

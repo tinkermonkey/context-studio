@@ -1,0 +1,79 @@
+- type: add
+  elementId: data-model.objectschema.litmus-advice
+  layerName: data-model
+  after:
+    id: be8f0904-d177-4748-a11f-fef7276188ba
+    path: data-model.objectschema.litmus-advice
+    spec_node_id: data-model.objectschema
+    type: objectschema
+    layer_id: data-model
+    name: LitmusAdvice
+    description: What the tests said about one individual, and the class they point to (if any).
+    attributes:
+      type: object
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/litmus/advice.py
+          symbol: LitmusAdvice
+    metadata:
+      created_at: 2026-12-05T01:22:59.082Z
+      updated_at: 2026-12-05T01:22:59.082Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:decide-card-1
+  timestamp: 2026-12-05T01:23:00.912Z
+  sequenceNumber: 0
+- type: add
+  elementId: application.applicationservice.litmus-advisor
+  layerName: application
+  after:
+    id: f60e6514-fa13-4673-b9b8-f65ade33be71
+    path: application.applicationservice.litmus-advisor
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: LitmusAdvisor
+    description: Ask kept litmus tests about typed individuals; advise, never retype.
+    attributes:
+      serviceType: asynchronous
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/litmus/advice.py
+          symbol: LitmusAdvisor
+    metadata:
+      created_at: 2026-12-05T01:22:59.082Z
+      updated_at: 2026-12-05T01:22:59.082Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:decide-card-0
+  timestamp: 2026-12-05T01:23:00.912Z
+  sequenceNumber: 1
+- type: add
+  elementId: ux.subview.litmus-advice
+  layerName: ux
+  after:
+    id: 981addaa-58b2-4515-8116-eca9dfeb9264
+    path: ux.subview.litmus-advice
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: LitmusAdvice
+    description: "LITMUS TESTS in the review inspector (#1997): each kept test asked about an extracted individual, its answer and probability, and which classes the answer points toward or away from; then the class they suggest, if any. The tests only advise: the suggestion is offered first un..."
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/review/LitmusAdvice.tsx
+          symbol: LitmusAdvice
+    metadata:
+      created_at: 2026-12-05T01:22:59.082Z
+      updated_at: 2026-12-05T01:22:59.082Z
+      version: 1
+  origin:
+    by: agent
+    rule: project:decide-card-2
+  timestamp: 2026-12-05T01:23:00.912Z
+  sequenceNumber: 2

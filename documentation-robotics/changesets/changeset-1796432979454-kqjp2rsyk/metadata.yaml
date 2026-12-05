@@ -1,0 +1,80 @@
+id: changeset-1796432979454-kqjp2rsyk
+name: ask-litmus-tests-when-typing
+description: |-
+  After single-call extraction types its individuals, each individual whose class, or a sibling of it, carries kept litmus tests has them asked in one decision-model call with its passage as the state. The answers go on the individual's create operation as evidence, and when the tests point to another class the review card suggests it. Tests only advise: nothing is retyped on its own. The decision-model cost and time are recorded on the run (#1997, design #1333).
+
+  **In scope:** `application.applicationfunction.litmus-advice` (domain/litmus/advice.py), its use by `application.applicationprocess.single-call-individual-extraction`, the advice evidence item on `data-model.objectschema.litmus-advice`, and `ux.subview.litmus-advice` in `ux.subview.review-inspector`.
+
+  **Done when:** evidence and the suggested class show on the review card; unit, integration (replayed) and component tests pass.
+created: 2026-12-05T01:09:39.465Z
+modified: 2026-12-05T01:23:19.736Z
+status: staged
+baseSnapshot: v2:sha256:74f600208b9516f86e9f810d985b1030b345b5895c61957424119c0cea066448
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 11
+  modifications: 0
+  deletions: 0
+lastSequence: 15
+unstaged:
+  - sequence: 0
+    removedAt: 3
+    change:
+      type: add
+      elementId: application.applicationfunction.litmus-advice
+      layerName: application
+      after:
+        id: 774a836f-046f-453e-92e7-300ebe43ee03
+        path: application.applicationfunction.litmus-advice
+        spec_node_id: application.applicationfunction
+        type: applicationfunction
+        layer_id: application
+        name: Litmus Advice
+        description: "domain/litmus/advice.py: LitmusAdvisor asks, for each typed individual, the kept litmus tests attached to its class or a sibling class (same parent, or both top-level in one concept scheme) in one decision-model call (litmus.decision_model), its passage as the state. Each answer (p_yes of 0.5 or more is a yes) points toward or away from the classes the test is attached to; the class the tests point to most, when it is not the typed class and scores above it, is the suggestion. A failed call leaves that individual without advice and never fails the run."
+        metadata:
+          created_at: 2026-12-05T01:09:49.434Z
+          updated_at: 2026-12-05T01:09:49.434Z
+          version: 1
+      timestamp: 2026-12-05T01:09:49.446Z
+  - sequence: 2
+    removedAt: 4
+    change:
+      type: relationship-add
+      elementId: application.applicationprocess.single-call-individual-extraction::depends-on::application.applicationfunction.litmus-advice
+      layerName: application
+      after:
+        source: application.applicationprocess.single-call-individual-extraction
+        target: application.applicationfunction.litmus-advice
+        predicate: depends-on
+        layer: application
+        category: structural
+      timestamp: 2026-12-05T01:09:49.446Z
+  - sequence: 6
+    removedAt: 15
+    change:
+      type: add
+      elementId: data-model.objectschema.litmus-advice
+      layerName: data-model
+      after:
+        id: 93815358-8dba-4d6c-8134-86afeace7e90
+        path: data-model.objectschema.litmus-advice
+        spec_node_id: data-model.objectschema
+        type: objectschema
+        layer_id: data-model
+        name: Litmus Advice
+        description: "The evidence item an individual create carries when litmus tests were asked: {litmus: {decision_model, typed_class_id, suggested_class_id?, answers: [{test_id, identifier, question, p_yes, answer, toward: [class ids], away: [class ids]}]}}."
+        attributes:
+          type: object
+        metadata:
+          created_at: 2026-12-05T01:10:03.355Z
+          updated_at: 2026-12-05T01:10:03.355Z
+          version: 1
+        source_reference:
+          provenance: extracted
+          locations:
+            - file: local-server/domain/litmus/advice.py
+              symbol: LitmusAdvice
+      timestamp: 2026-12-05T01:10:03.372Z
+    rewritten: true
