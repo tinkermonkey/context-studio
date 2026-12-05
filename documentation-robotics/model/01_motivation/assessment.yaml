@@ -22,8 +22,8 @@ motivation.assessment.benchmark-gold-is-thin-and-mostly-model-made:
   spec_node_id: motivation.assessment
   type: assessment
   layer_id: motivation
-  name: Benchmark Gold Is Thin and Mostly Model-Made
-  description: The extraction benchmark has 3 documents and 294 gold individuals covering 51 of 193 classes; only edit_check is human-checked; differences under 0.08 typed F1 are noise.
+  name: Benchmark Gold Is Thin
+  description: The extraction benchmark has 3 documents (two dev, one holdout); all three documents' gold was checked by a person (edit_check 2026-11-18, the other two 2026-12-04), but three documents carry little evidence, the holdout has only 55 gold relationships, and differences under 0.08 typed F1 are noise.
   attributes:
     assessmentType: risk
   source_reference:

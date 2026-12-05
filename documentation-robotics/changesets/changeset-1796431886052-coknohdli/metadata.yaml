@@ -2,8 +2,8 @@ id: changeset-1796431886052-coknohdli
 name: r1-against-single-call
 description: "#1970: R1 measured against single_call's Opus relate step on checked gold; single_call keeps its relate step. The benchmark-gold assessment brought up to date (all three documents person-checked)."
 created: 2026-12-05T00:51:26.064Z
-modified: 2026-12-05T00:51:34.790Z
-status: staged
+modified: 2026-12-05T10:06:41.962Z
+status: committed
 baseSnapshot: v2:sha256:8a3ef3b84b5bcc52a4c9d6678c99ace3497dbc7e527b999953a22f7c247adb76
 origin:
   kind: plan
