@@ -92,7 +92,7 @@ application.applicationprocess.single-call-individual-extraction:
   type: applicationprocess
   layer_id: application
   name: Single-Call Individual Extraction
-  description: Individual extraction in one LLM call over the source and catalog (the default implementation).
+  description: Individual extraction in one LLM call over the source and catalog (the default implementation), then find_then_type's per-chunk relate step with the predicates each subject class allows, on the configuration's model (Opus 5.5). The relate step was kept over one call for individuals and relationships together (R1) on 2026-12-04 (#1970).
   source_reference:
     provenance: extracted
     locations:

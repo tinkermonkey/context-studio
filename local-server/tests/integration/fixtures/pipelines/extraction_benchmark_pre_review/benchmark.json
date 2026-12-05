@@ -494,10 +494,10 @@
       "wikimedia_enterprise take1": {
         "status": "scored",
         "metrics": {
-          "typed_f1": 0.625,
-          "f1": 0.6667,
-          "type_accuracy": 0.9375,
-          "relationship_recall": 0.1607,
+          "typed_f1": 0.6178,
+          "f1": 0.6597,
+          "type_accuracy": 0.9365,
+          "relationship_recall": 0.1636,
           "relationship_precision": 0.2
         },
         "mistyped": [
@@ -519,7 +519,6 @@
           "constraint-community-tools-out-of-scope",
           "constraint-copyright-licenses",
           "constraint-wmf-decides",
-          "cpto",
           "criterion-mission-alignment",
           "criterion-need",
           "criterion-obligation",
@@ -575,10 +574,10 @@
       "wikimedia_enterprise take2": {
         "status": "scored",
         "metrics": {
-          "typed_f1": 0.6417,
-          "f1": 0.6631,
-          "type_accuracy": 0.9677,
-          "relationship_recall": 0.1429,
+          "typed_f1": 0.6344,
+          "f1": 0.6559,
+          "type_accuracy": 0.9672,
+          "relationship_recall": 0.1455,
           "relationship_precision": 0.2222
         },
         "mistyped": [
@@ -597,7 +596,6 @@
           "constraint-community-tools-out-of-scope",
           "constraint-copyright-licenses",
           "constraint-wmf-decides",
-          "cpto",
           "criterion-mission-alignment",
           "criterion-need",
           "criterion-obligation",
@@ -654,10 +652,10 @@
       "wikimedia_enterprise take3": {
         "status": "scored",
         "metrics": {
-          "typed_f1": 0.5773,
-          "f1": 0.5979,
-          "type_accuracy": 0.9655,
-          "relationship_recall": 0.1071,
+          "typed_f1": 0.5699,
+          "f1": 0.5907,
+          "type_accuracy": 0.9649,
+          "relationship_recall": 0.1091,
           "relationship_precision": 0.1277
         },
         "mistyped": [
@@ -674,7 +672,6 @@
           "commercial-reuser",
           "constraint-community-tools-out-of-scope",
           "constraint-copyright-licenses",
-          "cpto",
           "criterion-mission-alignment",
           "criterion-need",
           "criterion-obligation",
@@ -1221,10 +1218,10 @@
       "wikimedia_enterprise take1": {
         "status": "scored",
         "metrics": {
-          "typed_f1": 0.6186,
-          "f1": 0.6598,
-          "type_accuracy": 0.9375,
-          "relationship_recall": 0.125,
+          "typed_f1": 0.6114,
+          "f1": 0.6528,
+          "type_accuracy": 0.9365,
+          "relationship_recall": 0.1273,
           "relationship_precision": 0.1591
         },
         "mistyped": [
@@ -1246,7 +1243,6 @@
           "constraint-community-tools-out-of-scope",
           "constraint-copyright-licenses",
           "constraint-wmf-decides",
-          "cpto",
           "criterion-mission-alignment",
           "criterion-need",
           "criterion-obligation",
@@ -1302,10 +1298,10 @@
       "wikimedia_enterprise take2": {
         "status": "scored",
         "metrics": {
-          "typed_f1": 0.6417,
-          "f1": 0.6631,
-          "type_accuracy": 0.9677,
-          "relationship_recall": 0.1607,
+          "typed_f1": 0.6344,
+          "f1": 0.6559,
+          "type_accuracy": 0.9672,
+          "relationship_recall": 0.1636,
           "relationship_precision": 0.2308
         },
         "mistyped": [
@@ -1324,7 +1320,6 @@
           "constraint-community-tools-out-of-scope",
           "constraint-copyright-licenses",
           "constraint-wmf-decides",
-          "cpto",
           "criterion-mission-alignment",
           "criterion-need",
           "criterion-obligation",
@@ -1381,10 +1376,10 @@
       "wikimedia_enterprise take3": {
         "status": "scored",
         "metrics": {
-          "typed_f1": 0.5876,
-          "f1": 0.6082,
-          "type_accuracy": 0.9661,
-          "relationship_recall": 0.125,
+          "typed_f1": 0.5803,
+          "f1": 0.601,
+          "type_accuracy": 0.9655,
+          "relationship_recall": 0.1273,
           "relationship_precision": 0.1489
         },
         "mistyped": [
@@ -1402,7 +1397,6 @@
           "constraint-commercial-sales-policy",
           "constraint-community-tools-out-of-scope",
           "constraint-copyright-licenses",
-          "cpto",
           "criterion-mission-alignment",
           "criterion-need",
           "criterion-obligation",
@@ -1951,10 +1945,10 @@
       "wikimedia_enterprise take1": {
         "status": "scored",
         "metrics": {
-          "typed_f1": 0.625,
-          "f1": 0.6667,
-          "type_accuracy": 0.9375,
-          "relationship_recall": 0.1607,
+          "typed_f1": 0.6178,
+          "f1": 0.6597,
+          "type_accuracy": 0.9365,
+          "relationship_recall": 0.1636,
           "relationship_precision": 0.2
         },
         "mistyped": [
@@ -1976,7 +1970,6 @@
           "constraint-community-tools-out-of-scope",
           "constraint-copyright-licenses",
           "constraint-wmf-decides",
-          "cpto",
           "criterion-mission-alignment",
           "criterion-need",
           "criterion-obligation",
@@ -2032,10 +2025,10 @@
       "wikimedia_enterprise take2": {
         "status": "scored",
         "metrics": {
-          "typed_f1": 0.6417,
-          "f1": 0.6631,
-          "type_accuracy": 0.9677,
-          "relationship_recall": 0.1429,
+          "typed_f1": 0.6344,
+          "f1": 0.6559,
+          "type_accuracy": 0.9672,
+          "relationship_recall": 0.1455,
           "relationship_precision": 0.2222
         },
         "mistyped": [
@@ -2054,7 +2047,6 @@
           "constraint-community-tools-out-of-scope",
           "constraint-copyright-licenses",
           "constraint-wmf-decides",
-          "cpto",
           "criterion-mission-alignment",
           "criterion-need",
           "criterion-obligation",
@@ -2111,10 +2103,10 @@
       "wikimedia_enterprise take3": {
         "status": "scored",
         "metrics": {
-          "typed_f1": 0.5816,
-          "f1": 0.602,
-          "type_accuracy": 0.9661,
-          "relationship_recall": 0.1071,
+          "typed_f1": 0.5744,
+          "f1": 0.5949,
+          "type_accuracy": 0.9655,
+          "relationship_recall": 0.1091,
           "relationship_precision": 0.1333
         },
         "mistyped": [
@@ -2131,7 +2123,6 @@
           "commercial-reuser",
           "constraint-community-tools-out-of-scope",
           "constraint-copyright-licenses",
-          "cpto",
           "criterion-mission-alignment",
           "criterion-need",
           "criterion-obligation",
@@ -2226,7 +2217,7 @@
       "typed_f1_delta_holdout_by_take": [
         -0.0064,
         0.0,
-        0.0103
+        0.0104
       ],
       "relationship_recall_delta_dev_by_take": [
         -0.0282,
@@ -2285,7 +2276,7 @@
       "typed_f1_delta_holdout_by_take": [
         0.0,
         0.0,
-        0.0043
+        0.0045
       ],
       "relationship_recall_delta_dev_by_take": [
         0.0,

@@ -1,0 +1,66 @@
+- type: update
+  elementId: motivation.assessment.benchmark-gold-is-thin-and-mostly-model-made
+  layerName: motivation
+  before:
+    id: 1b7e02aa-a837-4092-98d5-1dd006ec4229
+    path: motivation.assessment.benchmark-gold-is-thin-and-mostly-model-made
+    spec_node_id: motivation.assessment
+    type: assessment
+    layer_id: motivation
+    name: Benchmark Gold Is Thin and Mostly Model-Made
+    description: The extraction benchmark has 3 documents and 294 gold individuals covering 51 of 193 classes; only edit_check is human-checked; differences under 0.08 typed F1 are noise.
+    attributes: &a1
+      assessmentType: risk
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: documentation/extraction/README.md
+    metadata: &a3
+      created_at: 2026-11-19T16:14:23.186Z
+      updated_at: 2026-11-19T16:14:23.186Z
+      version: 1
+  after:
+    id: 1b7e02aa-a837-4092-98d5-1dd006ec4229
+    path: motivation.assessment.benchmark-gold-is-thin-and-mostly-model-made
+    spec_node_id: motivation.assessment
+    type: assessment
+    layer_id: motivation
+    name: Benchmark Gold Is Thin
+    description: The extraction benchmark has 3 documents (two dev, one holdout); all three documents' gold was checked by a person (edit_check 2026-11-18, the other two 2026-12-04), but three documents carry little evidence, the holdout has only 55 gold relationships, and differences under 0.08 typed F1 are noise.
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-05T00:51:29.465Z
+  sequenceNumber: 0
+- type: update
+  elementId: application.applicationprocess.single-call-individual-extraction
+  layerName: application
+  before:
+    id: 7b421a66-d698-4248-9862-36f2ab759ac9
+    path: application.applicationprocess.single-call-individual-extraction
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Single-Call Individual Extraction
+    description: Individual extraction in one LLM call over the source and catalog (the default implementation).
+    source_reference: &a4
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/individual_extraction/single_call.py
+          symbol: SingleCallOrchestrator
+    metadata: &a5
+      created_at: 2026-11-19T14:52:22.373Z
+      updated_at: 2026-11-19T14:52:22.373Z
+      version: 1
+  after:
+    id: 7b421a66-d698-4248-9862-36f2ab759ac9
+    path: application.applicationprocess.single-call-individual-extraction
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Single-Call Individual Extraction
+    description: Individual extraction in one LLM call over the source and catalog (the default implementation), then find_then_type's per-chunk relate step with the predicates each subject class allows, on the configuration's model (Opus 5.5). The relate step was kept over one call for individuals and relationships together (R1) on 2026-12-04 (#1970).
+    source_reference: *a4
+    metadata: *a5
+  timestamp: 2026-12-05T00:51:34.788Z
+  sequenceNumber: 1

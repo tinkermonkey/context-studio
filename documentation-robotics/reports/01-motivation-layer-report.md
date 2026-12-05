@@ -504,13 +504,13 @@ flowchart TB
 
 ## Element Reference
 
-### Benchmark Gold Is Thin and Mostly Model-Made {#benchmark-gold-is-thin-and-mostly-model-made}
+### Benchmark Gold Is Thin {#benchmark-gold-is-thin}
 
 **ID**: `motivation.assessment.benchmark-gold-is-thin-and-mostly-model-made`
 
 **Type**: `assessment`
 
-The extraction benchmark has 3 documents and 294 gold individuals covering 51 of 193 classes; only edit_check is human-checked; differences under 0.08 typed F1 are noise.
+The extraction benchmark has 3 documents (two dev, one holdout); all three documents' gold was checked by a person (edit_check 2026-11-18, the other two 2026-12-04), but three documents carry little evidence, the holdout has only 55 gold relationships, and differences under 0.08 typed F1 are noise.
 
 #### Attributes
 
@@ -3153,4 +3153,4 @@ Mechanical changes clear in bulk by threshold, so the reviewer's time goes to th
 
 ---
 
-Generated: 2026-12-05T01:27:35.865Z | Model Version: 0.1.0
+Generated: 2026-12-05T10:06:41.966Z | Model Version: 0.1.0
