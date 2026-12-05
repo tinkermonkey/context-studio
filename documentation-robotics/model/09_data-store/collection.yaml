@@ -852,3 +852,20 @@ data-store.collection.litmus-examples:
     created_at: 2026-12-04T23:01:43.193Z
     updated_at: 2026-12-04T23:01:43.193Z
     version: 1
+data-store.collection.litmus-drafting-runs:
+  id: e1b27c8f-2b39-46c3-86bb-ce6ac6ec260b
+  path: data-store.collection.litmus-drafting-runs
+  spec_node_id: data-store.collection
+  type: collection
+  layer_id: data-store
+  name: litmus_drafting_runs
+  description: The litmus_drafting run subclass table (pipeline_runs family, joined on id with ON DELETE CASCADE); what a run drafted and measured is in its result, and what it proposed is a change proposal.
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/persistence/sqlite/models.py
+        symbol: LitmusDraftingRun
+  metadata:
+    created_at: 2026-12-05T01:11:35.083Z
+    updated_at: 2026-12-05T01:11:35.083Z
+    version: 1

@@ -327,3 +327,20 @@ application.applicationprocess.advocate-review-pipeline:
     created_at: 2026-11-29T10:54:17.694Z
     updated_at: 2026-11-29T10:54:17.694Z
     version: 1
+application.applicationprocess.litmus-drafting-pipeline:
+  id: 83b3bcee-923d-4239-acda-2fef32737c99
+  path: application.applicationprocess.litmus-drafting-pipeline
+  spec_node_id: application.applicationprocess
+  type: applicationprocess
+  layer_id: application
+  name: Litmus Drafting Pipeline
+  description: "The litmus_drafting pipeline type (domain/pipelines/litmus_drafting/): input {taxonomy_id, max_pairs?, exclude_dataset_ids?}. Finds confusable class pairs in the taxonomy: first those the reviewed gold says were mixed up (a person applied an extracted individual with another class than proposed, ranked by how often), then sibling classes (same concept scheme and parent) whose embeddings are close, ranked by cosine. A pair a non-retired test already sits on both classes of is skipped, and so is one with too few gold passages on either side. For each pair (one item each) an LLM drafts one yes/no question from both classes' definitions, distinguish-from notes, evidence signals and a few gold passages of each, saying which class a yes means. The draft is measured against held-out gold passages of both classes with the litmus decision model and keep rule (LitmusMeasurement.measure_draft, nothing recorded). The drafts the keep rule would keep are proposed as one review-only proposal on the taxonomy: per test its create, two attachments (toward the class a yes means, away from the other) and its measured gold examples (origin gold), with the agreement in the rationale. Tests advise only; the proposed tests start as drafts. The run's result lists every pair with its source, draft, agreement and outcome, and the LLM and decision-model cost."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/pipelines/litmus_drafting/orchestrator.py
+        symbol: LitmusDraftingOrchestrator
+  metadata:
+    created_at: 2026-12-05T01:11:35.083Z
+    updated_at: 2026-12-05T01:11:35.083Z
+    version: 1

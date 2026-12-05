@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-05T10:06:41.962Z
+updated: 2026-12-05T10:45:06.071Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -79,7 +79,7 @@ layers:
       applicationfunction: 39
       applicationinteraction: 3
       applicationinterface: 2
-      applicationprocess: 19
+      applicationprocess: 20
       applicationservice: 81
       dataobject: 2
   technology:
@@ -128,7 +128,7 @@ layers:
     enabled: true
     elements:
       accesspattern: 2
-      collection: 46
+      collection: 47
       database: 4
       field: 4
       index: 1
@@ -435,6 +435,9 @@ changeset_history:
     action: committed
   - name: r1-against-single-call
     committed_at: 2026-12-05T10:06:41.961Z
+    action: committed
+  - name: draft-litmus-tests-from-confusable-pairs
+    committed_at: 2026-12-05T10:45:06.069Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

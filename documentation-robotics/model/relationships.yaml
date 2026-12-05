@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-05T02:01:04.389Z
+# Last updated: 2026-12-05T10:45:06.019Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -21089,4 +21089,68 @@
   predicate: tests
   layer: testing
   targetLayer: ux
+  category: structural
+- source: application.applicationprocess.litmus-drafting-pipeline
+  target: application.applicationservice.pipeline-selection-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: application.applicationprocess.litmus-drafting-pipeline
+  target: motivation.requirement.litmus-tests-change-only-through-proposals
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationprocess.litmus-drafting-pipeline
+  target: motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable
+  predicate: satisfies
+  layer: application
+  targetLayer: motivation
+  category: structural
+- source: application.applicationprocess.litmus-drafting-pipeline
+  target: data-model.objectschema.proposal-decision-entity
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
+  category: structural
+- source: application.applicationservice.proposal-service
+  target: application.applicationprocess.litmus-drafting-pipeline
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.llmprovider
+  target: application.applicationprocess.litmus-drafting-pipeline
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.ontology-repository
+  target: application.applicationprocess.litmus-drafting-pipeline
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.pipeline-run-status-writer
+  target: application.applicationprocess.litmus-drafting-pipeline
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.litmus-measurement
+  target: application.applicationprocess.litmus-drafting-pipeline
+  predicate: serves
+  layer: application
+  category: structural
+- source: application.applicationservice.litmus-service
+  target: application.applicationprocess.litmus-drafting-pipeline
+  predicate: serves
+  layer: application
+  category: structural
+- source: data-store.collection.litmus-drafting-runs
+  target: data-store.collection.pipeline-runs
+  predicate: references
+  layer: data-store
+  category: structural
+- source: application.applicationprocess.litmus-drafting-pipeline
+  target: data-model.objectschema.operation-draft
+  predicate: accesses
+  layer: application
+  targetLayer: data-model
   category: structural

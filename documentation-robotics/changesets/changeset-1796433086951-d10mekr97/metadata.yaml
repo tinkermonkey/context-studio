@@ -15,8 +15,8 @@ description: |-
 
   **Gaps accepted:** no business process or feature link for the pipeline (the catalog has none between an application process and a feature, and the litmus feature has no business process yet); the runs table has no fields, indexes or rules modelled, as the other run subclass tables.
 created: 2026-12-05T01:11:26.960Z
-modified: 2026-12-05T01:25:20.160Z
-status: staged
+modified: 2026-12-05T10:45:06.070Z
+status: committed
 baseSnapshot: v2:sha256:74f600208b9516f86e9f810d985b1030b345b5895c61957424119c0cea066448
 origin:
   kind: plan
