@@ -473,6 +473,45 @@ export function useInspectorModel(
     moveOn(after);
   };
 
+  /**
+   * Gold bulk marking (#1978): accept each operation as proposed on its own apply,
+   * with its own review time and gold notes, as a click on each would; never the
+   * extraction bulk accept. Elements go first, so a relationship whose ends were
+   * marked with it can follow them. One that can't be accepted yet (an end still
+   * awaiting or rejected) is skipped; a failure stops the rest. Settles with how
+   * many were accepted and how many skipped; onProgress hears how many are done.
+   */
+  const acceptEach = async (operationIds: string[], onProgress?: (done: number) => void) => {
+    const result = { accepted: 0, skipped: 0 };
+    if (!deciding || actions.busy) return result;
+    const ordered = [
+      ...operationIds.filter((opId) => operations.some((o) => o.id === opId && isElement(o))),
+      ...operationIds.filter((opId) => operations.some((o) => o.id === opId && !isElement(o))),
+    ];
+    let current = operations;
+    for (const opId of ordered) {
+      const operation = current.find((o) => o.id === opId);
+      if (!operation || !isAwaiting(operation)) continue;
+      if (acceptBlocked(operation, current)) {
+        result.skipped += 1;
+        onProgress?.(result.accepted + result.skipped);
+        continue;
+      }
+      const outcome = await actions.accept([opId], {
+        current,
+        reviewMs: clock ? { [opId]: clock.spentOn(opId) } : undefined,
+        annotations: goldAnnotations(operation),
+        merge: result.accepted > 0,
+      });
+      const after = appliedOutcome(operation, outcome);
+      if (!after) break;
+      current = after;
+      result.accepted += 1;
+      onProgress?.(result.accepted + result.skipped);
+    }
+    return result;
+  };
+
   // Splitting an element that names several things (#1679): only where additions are taken.
   const splitIndividual = useSplitProposalIndividual();
   const splits = !!proposal && extraction && !additionsBlocked(proposal);
@@ -582,6 +621,7 @@ export function useInspectorModel(
     existingOf,
     deciding,
     decide,
+    acceptEach,
     pills,
     overlay,
     inspectorProps,

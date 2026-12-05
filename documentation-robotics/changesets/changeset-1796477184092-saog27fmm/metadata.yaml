@@ -1,0 +1,23 @@
+id: changeset-1796477184092-saog27fmm
+name: gold-review-usability
+description: |-
+  Make a gold check fast on a laptop (#1978): the three review columns go full screen together, the page's content scrolls instead of the whole app, and a gold check can mark several rows correct at once, each written as its own verdict.
+
+  **In scope:**
+  - Focus mode on `ux.view.proposal-detail-view`: a Focus toggle in the operations pane (F, Esc leaves) puts source, operations and inspector over the whole window.
+  - Scrolling: the shell canvas contains what it positions, so a hidden live region in the inspector no longer makes the document scroll.
+  - Gold bulk marking: checkboxes and a "Mark N correct" bar on gold checks; each selected row is accepted on its own apply, with its own review time and gold notes, as a click on it would be (not the extraction bulk accept). Select ▾ and bulk reject stay off on gold checks.
+
+  **Done when:** at 1440x900 and 1280x800 the action buttons are on screen in focus mode, the document never scrolls, and marking N rows writes N decisions.
+created: 2026-12-05T13:26:24.120Z
+modified: 2026-12-05T13:26:47.584Z
+status: staged
+baseSnapshot: v2:sha256:65de75e6b0dc973e1a323299f549a20c1278f4e03cf3e11468e7b9456f561b04
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 27
+  modifications: 2
+  deletions: 0
+lastSequence: 28
