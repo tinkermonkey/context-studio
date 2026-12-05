@@ -785,3 +785,20 @@ ux.subview.litmus-tests-panel:
     created_at: 2026-12-05T00:26:01.261Z
     updated_at: 2026-12-05T00:26:01.261Z
     version: 1
+ux.subview.capture-why:
+  id: f0360c95-313d-45f1-8e2a-e87200bc54ce
+  path: ux.subview.capture-why
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Capture Why
+  description: "In the inspector, next to Accept and Reject on an extracted element: 'Why?' opens a form to pick what it should have been (another class, through the class picker; a new entity; nothing), write one line, and propose it; then links the proposal it made."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/review/CaptureWhy.tsx
+        symbol: CaptureWhy
+  metadata:
+    created_at: 2026-12-05T01:07:56.325Z
+    updated_at: 2026-12-05T01:07:56.325Z
+    version: 1
