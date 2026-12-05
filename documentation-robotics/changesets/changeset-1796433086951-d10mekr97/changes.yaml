@@ -166,3 +166,15 @@
     category: structural
   timestamp: 2026-12-05T01:11:49.165Z
   sequenceNumber: 12
+- type: relationship-add
+  elementId: application.applicationprocess.litmus-drafting-pipeline::accesses::data-model.objectschema.operation-draft
+  layerName: application
+  after:
+    source: application.applicationprocess.litmus-drafting-pipeline
+    target: data-model.objectschema.operation-draft
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-05T01:25:20.159Z
+  sequenceNumber: 13
