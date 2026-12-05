@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 96    |
-| Intra-Layer Relationships | 61    |
-| Inter-Layer Relationships | 201   |
+| Elements                  | 98    |
+| Intra-Layer Relationships | 63    |
+| Inter-Layer Relationships | 205   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 201   |
+| Outbound Relationships    | 205   |
 
 **Cross-Layer References**:
 
@@ -60,7 +60,9 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.fix-a-rule-before-proposing-a-delete`                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value`                               | `testcasesketch`      | 0             |
 | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                                   | `testcasesketch`      | 1             |
+| `testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves`                            | `testcasesketch`      | 1             |
 | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                                       | `testcasesketch`      | 1             |
+| `testing.testcasesketch.gold-marking-writes-one-apply-per-row`                                     | `testcasesketch`      | 1             |
 | `testing.testcasesketch.gold-notes-show-for-a-spurious-candidate`                                  | `testcasesketch`      | 0             |
 | `testing.testcasesketch.gold-page-labels-the-spurious-candidates-check`                            | `testcasesketch`      | 0             |
 | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `testcasesketch`      | 1             |
@@ -108,7 +110,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcoveragetarget.interchange-integration-tests`                                         | `testcoveragetarget`  | 2             |
 | `testing.testcoveragetarget.llm-pipeline-execution`                                                | `testcoveragetarget`  | 2             |
 | `testing.testcoveragetarget.mapping-pages`                                                         | `testcoveragetarget`  | 4             |
-| `testing.testcoveragetarget.one-review-page`                                                       | `testcoveragetarget`  | 3             |
+| `testing.testcoveragetarget.one-review-page`                                                       | `testcoveragetarget`  | 5             |
 | `testing.testcoveragetarget.ontology-crud`                                                         | `testcoveragetarget`  | 3             |
 | `testing.testcoveragetarget.pane-rails`                                                            | `testcoveragetarget`  | 2             |
 | `testing.testcoveragetarget.performance-test-suite`                                                | `testcoveragetarget`  | 1             |
@@ -203,8 +205,12 @@ flowchart TB
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                                   | `product.feature.mapping-rules-at-risk`                                            | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                                   | `ux.subview.mapping-rules`                                                         | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                                   | `ux.view.mapping-detail-view`                                                      | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves`                            | `motivation.requirement.review-columns-go-full-screen-together`                    | `motivation`  | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves`                            | `ux.actioncomponent.review-focus-toggle`                                           | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                                       | `motivation.requirement.focus-by-folding-panes-to-rails`                           | `motivation`  | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.tests.ux.librarycomponent`                   | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                                       | `ux.librarycomponent.pane-rail`                                                    | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.gold-marking-writes-one-apply-per-row`                                     | `motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each`           | `motivation`  | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.gold-marking-writes-one-apply-per-row`                                     | `ux.actioncomponent.gold-mark-correct`                                             | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.gold-notes-show-for-a-spurious-candidate`                                  | `product.feature.gold-mode`                                                        | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.gold-page-labels-the-spurious-candidates-check`                            | `product.feature.gold-mode`                                                        | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `motivation.requirement.reason-codes-for-every-reject`                             | `motivation`  | `satisfies`  | many-to-many | high     |
@@ -768,7 +774,7 @@ Vitest: BlockedChangeFixes renders Remove rule, Edit rule and one Point at per r
 
 **Type**: `testcasesketch`
 
-Select and the bulk bar render on an extraction proposal and are absent on a gold-check proposal.
+Select and the extraction bulk bar render on an extraction proposal; on a gold-check proposal Select ▾ and Reject selected are absent and the bar offers Mark N correct instead.
 
 #### Attributes
 
@@ -981,6 +987,29 @@ E2E: a pending delete of a class a rule names flags that rule on its mapping pag
 | inter-layer | `ux.view.mapping-detail-view`              | `tests`    | outbound  |
 | intra-layer | `testing.testcoveragetarget.mapping-pages` | `composes` | inbound   |
 
+### Focus Mode Covers the Window and Escape Leaves {#focus-mode-covers-the-window-and-escape-leaves}
+
+**ID**: `testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves`
+
+**Type**: `testcasesketch`
+
+The Focus toggle (and F) puts the review in focus mode (class, aria-pressed); Escape leaves it; a confirmation or the add form keeps Escape for itself.
+
+#### Attributes
+
+| Name                 | Value     |
+| -------------------- | --------- |
+| implementationFormat | automated |
+| status               | draft     |
+
+#### Relationships
+
+| Type        | Related Element                                                 | Predicate   | Direction |
+| ----------- | --------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `motivation.requirement.review-columns-go-full-screen-together` | `satisfies` | outbound  |
+| inter-layer | `ux.actioncomponent.review-focus-toggle`                        | `tests`     | outbound  |
+| intra-layer | `testing.testcoveragetarget.one-review-page`                    | `composes`  | inbound   |
+
 ### Folded List Keeps J/K and A/X Working {#folded-list-keeps-j-k-and-a-x-working}
 
 **ID**: `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`
@@ -1003,6 +1032,29 @@ With the list folded to a rail, J/K move the selection (the notch follows) and A
 | inter-layer | `motivation.requirement.focus-by-folding-panes-to-rails` | `satisfies` | outbound  |
 | inter-layer | `ux.librarycomponent.pane-rail`                          | `tests`     | outbound  |
 | intra-layer | `testing.testcoveragetarget.pane-rails`                  | `composes`  | inbound   |
+
+### Gold Marking Writes One Apply per Row {#gold-marking-writes-one-apply-per-row}
+
+**ID**: `testing.testcasesketch.gold-marking-writes-one-apply-per-row`
+
+**Type**: `testcasesketch`
+
+Checking rows on a gold check and pressing Mark N correct sends one apply per row, each with that row's operation id and review time; Select ▾ and Reject selected are absent.
+
+#### Attributes
+
+| Name                 | Value     |
+| -------------------- | --------- |
+| implementationFormat | automated |
+| status               | draft     |
+
+#### Relationships
+
+| Type        | Related Element                                                          | Predicate   | Direction |
+| ----------- | ------------------------------------------------------------------------ | ----------- | --------- |
+| inter-layer | `motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each` | `satisfies` | outbound  |
+| inter-layer | `ux.actioncomponent.gold-mark-correct`                                   | `tests`     | outbound  |
+| intra-layer | `testing.testcoveragetarget.one-review-page`                             | `composes`  | inbound   |
 
 ### Gold Notes Show for a Spurious Candidate {#gold-notes-show-for-a-spurious-candidate}
 
@@ -2128,17 +2180,19 @@ Proposal detail as the one review surface: source pane only when cited, the list
 
 #### Relationships
 
-| Type        | Related Element                                                    | Predicate  | Direction |
-| ----------- | ------------------------------------------------------------------ | ---------- | --------- |
-| inter-layer | `navigation.route.proposal-review-route`                           | `covers`   | outbound  |
-| inter-layer | `product.feature.proposal-review-page`                             | `covers`   | outbound  |
-| inter-layer | `ux.subview.capture-why`                                           | `covers`   | outbound  |
-| inter-layer | `ux.subview.review-elements-pane`                                  | `covers`   | outbound  |
-| inter-layer | `ux.subview.review-inspector`                                      | `covers`   | outbound  |
-| inter-layer | `ux.view.proposal-detail-view`                                     | `covers`   | outbound  |
-| intra-layer | `testing.testcoveragemodel.context-studio-ux-test-coverage-model`  | `composes` | inbound   |
-| intra-layer | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`             | `composes` | outbound  |
-| intra-layer | `testing.testcasesketch.review-route-redirects-to-proposal-detail` | `composes` | outbound  |
+| Type        | Related Element                                                         | Predicate  | Direction |
+| ----------- | ----------------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `navigation.route.proposal-review-route`                                | `covers`   | outbound  |
+| inter-layer | `product.feature.proposal-review-page`                                  | `covers`   | outbound  |
+| inter-layer | `ux.subview.capture-why`                                                | `covers`   | outbound  |
+| inter-layer | `ux.subview.review-elements-pane`                                       | `covers`   | outbound  |
+| inter-layer | `ux.subview.review-inspector`                                           | `covers`   | outbound  |
+| inter-layer | `ux.view.proposal-detail-view`                                          | `covers`   | outbound  |
+| intra-layer | `testing.testcoveragemodel.context-studio-ux-test-coverage-model`       | `composes` | inbound   |
+| intra-layer | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                  | `composes` | outbound  |
+| intra-layer | `testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves` | `composes` | outbound  |
+| intra-layer | `testing.testcasesketch.gold-marking-writes-one-apply-per-row`          | `composes` | outbound  |
+| intra-layer | `testing.testcasesketch.review-route-redirects-to-proposal-detail`      | `composes` | outbound  |
 
 ### Ontology CRUD {#ontology-crud}
 
@@ -2598,4 +2652,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-05T12:53:16.355Z | Model Version: 0.1.0
+Generated: 2026-12-05T14:04:50.826Z | Model Version: 0.1.0

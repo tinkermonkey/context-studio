@@ -90,6 +90,17 @@ body.dark-canvas .form-callout--error .form-callout__icon {
   min-width: 0;
 }
 
+/* The canvas (and, with chat open, the page pane) is the one scroller for page
+   content, but Heimdall leaves it unpositioned: an absolutely positioned
+   element with no positioned ancestor in the page (a visually hidden live
+   region) was laid out against the document instead, past the 100vh shell, so
+   the whole app scrolled under the window (#1978). Positioned, they contain it.
+   Drop this when Heimdall positions its canvas (tinkermonkey/heimdall#488). */
+.shell-layout__canvas,
+.app-chat-layout--open > .app-chat-layout__page {
+  position: relative;
+}
+
 /* Heimdall's ProgressBar track is the shell-surface navy on both canvases,
    so on the light canvas an empty bar reads as full. Every progress bar in
    the app sits on the canvas: give the track the canvas border tone, light on
