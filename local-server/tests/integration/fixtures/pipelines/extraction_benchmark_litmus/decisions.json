@@ -1,0 +1,2293 @@
+{
+ "answers": {
+  "00e811f401b5ce796ec0b8a61bea271a6c269d1c2681a558b92edf2a2cff9a21": {
+   "cost_usd": 7.439999999999999e-05,
+   "p_yes": {
+    "t0": 0.0359,
+    "t1": 0.1577
+   }
+  },
+  "0137646e6afc51fcbe4228de862cecabdf3c570d9f82b22351bb3eb139a8b634": {
+   "cost_usd": 4.488e-05,
+   "p_yes": {
+    "t0": 0.2738
+   }
+  },
+  "0387e693dda44f0e742349e2643bd42a9e267d7c7c2de3a83bdba7aa8c5939e6": {
+   "cost_usd": 7.272e-05,
+   "p_yes": {
+    "t0": 0.3415,
+    "t1": 0.5075
+   }
+  },
+  "03a2ce9ea64e359cb5bce548e103f1354783d506d9ea117a9955fa1c04765887": {
+   "cost_usd": 4.416e-05,
+   "p_yes": {
+    "t0": 0.1615
+   }
+  },
+  "040af2309ed1b0a7d01a87d91d70987620a4fa6ed0ee5fa5bf36272af394cd50": {
+   "cost_usd": 4.704e-05,
+   "p_yes": {
+    "t0": 0.1793
+   }
+  },
+  "04c2b2ec7e49ff903d8d96870a5d8b74a43e1acff085d85ebfa65babd63bd475": {
+   "cost_usd": 4.728e-05,
+   "p_yes": {
+    "t0": 0.509
+   }
+  },
+  "05acdcddad1e8328d7763c761b2eaca75dcda1a16545f7e466d7249aecadac6a": {
+   "cost_usd": 4.368e-05,
+   "p_yes": {
+    "t0": 0.9512
+   }
+  },
+  "0659bc2f055a6c0fbc4d3b2310c37bd9f5810f74d5ac4b1d721956e74e85a286": {
+   "cost_usd": 4.68e-05,
+   "p_yes": {
+    "t0": 0.5056
+   }
+  },
+  "0662bcb58b56da26bed765a6d3d2ea8ac981a1da8a2538d6c284bf02938cf1c5": {
+   "cost_usd": 5.064e-05,
+   "p_yes": {
+    "t0": 0.0103
+   }
+  },
+  "085d1c1a97a9503e97a9be8ddc07b71600709a664c862c951e4bcdfe42f7bf1f": {
+   "cost_usd": 4.536e-05,
+   "p_yes": {
+    "t0": 0.3546
+   }
+  },
+  "0898d036f405d178da25dad5d6bf2ba4de801fb18134390badef4f3d7825df97": {
+   "cost_usd": 7.368e-05,
+   "p_yes": {
+    "t0": 0.0289,
+    "t1": 0.0848
+   }
+  },
+  "0a83de0cb378768a934da268ae54fd09510bfe2ec32fed8b39432954c3130067": {
+   "cost_usd": 4.872e-05,
+   "p_yes": {
+    "t0": 0.1678
+   }
+  },
+  "0bd59c9b99ea2b7d4e9bee6afb921bacf13d9e7ecae0401cc65d6a840d6b47a2": {
+   "cost_usd": 4.536e-05,
+   "p_yes": {
+    "t0": 0.696
+   }
+  },
+  "0be11d8308cba12e6c8fa1f6aeb7508d0aca3e0ac58406aff48323a697db09e5": {
+   "cost_usd": 5.064e-05,
+   "p_yes": {
+    "t0": 0.5626
+   }
+  },
+  "0c6d51f4fd3bcfe57e2d666c953d868aa86dbd027b6b6a6d974275ec8591829a": {
+   "cost_usd": 4.608e-05,
+   "p_yes": {
+    "t0": 0.01
+   }
+  },
+  "0d255abfeece785c67432375476f4d7c30b5fdd579d78106bc28eda2b6355fde": {
+   "cost_usd": 7.92e-05,
+   "p_yes": {
+    "t0": 0.0206,
+    "t1": 0.047
+   }
+  },
+  "0d4dd51e3e33179b3e1112993773cec6fd008cafe764c1a68b298de8585c8248": {
+   "cost_usd": 0.00014904,
+   "p_yes": {
+    "t0": 0.7166
+   }
+  },
+  "0ed82017c421f277d5a0d22c643867b1258e11a39852eaefe0116fe10cbf1fcd": {
+   "cost_usd": 7.631999999999999e-05,
+   "p_yes": {
+    "t0": 0.0317,
+    "t1": 0.0445
+   }
+  },
+  "0f8b8b51eea5f515ac24a116e2119561883d23cdf36e2d83db4418a04a08b275": {
+   "cost_usd": 4.2e-05,
+   "p_yes": {
+    "t0": 0.0637
+   }
+  },
+  "10e72a85c04ecedce03aa525333a1d500c73cbb6709a41e66837dadef059566b": {
+   "cost_usd": 4.416e-05,
+   "p_yes": {
+    "t0": 0.1873
+   }
+  },
+  "121a10a3984d28f1b0861a636687eb63eaa693b05dca197d31b46582f4f4950b": {
+   "cost_usd": 4.536e-05,
+   "p_yes": {
+    "t0": 0.1819
+   }
+  },
+  "13123158df0db9ec0d66d06ca1b6340d020096cae4c08bce9df2d24c06bb0524": {
+   "cost_usd": 4.704e-05,
+   "p_yes": {
+    "t0": 0.793
+   }
+  },
+  "1375f9647590594e21f756642701163bf5d90fb096577e957a3be39dca02469f": {
+   "cost_usd": 4.5119999999999995e-05,
+   "p_yes": {
+    "t0": 0.0734
+   }
+  },
+  "139a429b2412841818dce15eea97f41894548257429ac0001c1b02913d87ee8e": {
+   "cost_usd": 4.392e-05,
+   "p_yes": {
+    "t0": 0.1303
+   }
+  },
+  "14432ae79a439addace39a89dda69bcac9224d9d930f8bf6fb3bc1c74e8b5ee8": {
+   "cost_usd": 7.295999999999999e-05,
+   "p_yes": {
+    "t0": 0.0471,
+    "t1": 0.2347
+   }
+  },
+  "14f6e98beb931422f97ff7a19f10e9cb637b50cdb137f2ddbdb3eb2c2516c960": {
+   "cost_usd": 7.344e-05,
+   "p_yes": {
+    "t0": 0.0177,
+    "t1": 0.038
+   }
+  },
+  "15ed7bc26a80088fc746a560484ec41dfaddafb044d4886d84d3413269c6713c": {
+   "cost_usd": 0.00010464,
+   "p_yes": {
+    "t0": 0.9115
+   }
+  },
+  "1625cab1d5a0e6f70638c5de5d984fe449d834a0af41fbe49cf3d80baa1078ae": {
+   "cost_usd": 4.488e-05,
+   "p_yes": {
+    "t0": 0.1406
+   }
+  },
+  "163e1e36279c9616e4228581dcf7933bc0a7f673fee6bcffc177f6a5143f3a0e": {
+   "cost_usd": 4.6559999999999995e-05,
+   "p_yes": {
+    "t0": 0.0635
+   }
+  },
+  "168403270d2ee682f74d7c16793eec7d897618a4cb4508540866b9dfda1b8a31": {
+   "cost_usd": 4.752e-05,
+   "p_yes": {
+    "t0": 0.1491
+   }
+  },
+  "182dc5cfff5e55aaa021dbcad3aaf88040d3808630f7dc94cc730d3a9257d506": {
+   "cost_usd": 7.224e-05,
+   "p_yes": {
+    "t0": 0.0607,
+    "t1": 0.0755
+   }
+  },
+  "183d4d91c5f3dcc6fcea432524bd059c9d69331dae015d145b4a664a48ceb14a": {
+   "cost_usd": 7.368e-05,
+   "p_yes": {
+    "t0": 0.0759,
+    "t1": 0.676
+   }
+  },
+  "192f88d81c372732f66a2d3442bd68a2ed5b791a8668f641facaa9376baf7a8d": {
+   "cost_usd": 4.368e-05,
+   "p_yes": {
+    "t0": 0.0805
+   }
+  },
+  "1b9b163ba0312f15761ba64d28bd4f6e94eab938b5f2a44e18a4471688b782cf": {
+   "cost_usd": 4.992e-05,
+   "p_yes": {
+    "t0": 0.2014
+   }
+  },
+  "1c5235f367aef08e17ffe753a33a829da3d8d86829f30619a14b3405995e46ca": {
+   "cost_usd": 4.5119999999999995e-05,
+   "p_yes": {
+    "t0": 0.7117
+   }
+  },
+  "1c5344400b59276564028bac3e3b7dd1b19a1b007b66ffe868f18ce42444ccf7": {
+   "cost_usd": 4.968e-05,
+   "p_yes": {
+    "t0": 0.0084
+   }
+  },
+  "1c94a105565f60b65a0086f21fba8943ad856b86248ef3640195be4d9135abc9": {
+   "cost_usd": 7.439999999999999e-05,
+   "p_yes": {
+    "t0": 0.0323,
+    "t1": 0.054
+   }
+  },
+  "1ce56848c90e183275d9fc12726ed827a34e1763de72f5bd5c1633e6fb50a9b7": {
+   "cost_usd": 4.5600000000000004e-05,
+   "p_yes": {
+    "t0": 0.6899
+   }
+  },
+  "1f3f0b095e49f98decd72880663a2eddac1e794a4a6ae87328a6b2e75030c378": {
+   "cost_usd": 7.488e-05,
+   "p_yes": {
+    "t0": 0.0146,
+    "t1": 0.0364
+   }
+  },
+  "1fb62f01a0237ebbb00ab46ed039c44179f8e93f3847ec9dd80bcd3d4e3b4a25": {
+   "cost_usd": 4.704e-05,
+   "p_yes": {
+    "t0": 0.034
+   }
+  },
+  "2077880c2dbb1f1174ec9e5f12e7def285220f63d60555155a60cd5aac08b464": {
+   "cost_usd": 4.704e-05,
+   "p_yes": {
+    "t0": 0.0349
+   }
+  },
+  "219d86462bc0be9eb0effb97888e3b39100c58dfea4a6ef7613043e9a441d545": {
+   "cost_usd": 7.439999999999999e-05,
+   "p_yes": {
+    "t0": 0.0285,
+    "t1": 0.0508
+   }
+  },
+  "25a32ffd6290e81661eb729d783df185cc9847249c05cce63c0c6a5301b5ccac": {
+   "cost_usd": 4.5600000000000004e-05,
+   "p_yes": {
+    "t0": 0.2049
+   }
+  },
+  "277a403f295bfb75a97cbc1a0e82893ba5cea6ce9c925d83a906f6e74c10048b": {
+   "cost_usd": 4.416e-05,
+   "p_yes": {
+    "t0": 0.0445
+   }
+  },
+  "27e9b88fad4199835bdd65f052d428cfea0cc5dcde519b15fa0063acfd09b10f": {
+   "cost_usd": 4.5119999999999995e-05,
+   "p_yes": {
+    "t0": 0.0867
+   }
+  },
+  "28006131d7a56b08e170c8165d9f88817329cbcd518a78c058570fc370bafadc": {
+   "cost_usd": 4.488e-05,
+   "p_yes": {
+    "t0": 0.0914
+   }
+  },
+  "29b0ac4103ec4ab62a8018780eb19031a658bc1263c71702d7ffc27aa4056124": {
+   "cost_usd": 4.44e-05,
+   "p_yes": {
+    "t0": 0.1477
+   }
+  },
+  "2a81bfeb2d8761438e7818dc6f0502bc7699f938c7e116140176a213fae3079a": {
+   "cost_usd": 7.416e-05,
+   "p_yes": {
+    "t0": 0.9773,
+    "t1": 0.1662
+   }
+  },
+  "2a858bfb3d537b1328da23f9b4b6091cf9de07cc11861026be7184cb7ad7ff71": {
+   "cost_usd": 7.68e-05,
+   "p_yes": {
+    "t0": 0.0197,
+    "t1": 0.031
+   }
+  },
+  "2bed7f114fd15435d3ca3599e175c67844b3598f4763efc51335e2faabfd9c8c": {
+   "cost_usd": 5.0159999999999994e-05,
+   "p_yes": {
+    "t0": 0.161
+   }
+  },
+  "2c1c83edb7b1e615ef77f4953b5314689c160a1f7918e9a1ab39c624587fb0f7": {
+   "cost_usd": 4.728e-05,
+   "p_yes": {
+    "t0": 0.3082
+   }
+  },
+  "2c266ac46c2507a0212b5321b308eedbd2edd5eedc7a33175f6180d7d252da14": {
+   "cost_usd": 5.0159999999999994e-05,
+   "p_yes": {
+    "t0": 0.823
+   }
+  },
+  "2d3319800d5d453a0af29595790aa976536c31c40a4a13e29a3e53827b4b144e": {
+   "cost_usd": 5.064e-05,
+   "p_yes": {
+    "t0": 0.034
+   }
+  },
+  "2d527142e17cc0d90e57ea05a114fbca1fb6356104c58028f5902f34c31b0d49": {
+   "cost_usd": 0.00014879999999999998,
+   "p_yes": {
+    "t0": 0.0092
+   }
+  },
+  "2e9ab98ef3800d31d7923f8caa3b50dd942476361a65d343cf92b7fc2221d00c": {
+   "cost_usd": 4.5119999999999995e-05,
+   "p_yes": {
+    "t0": 0.2297
+   }
+  },
+  "30135ae80da78c2ba78cbd85c21acb5d6e7d91ff1a31ba3d3d583df22f0e9bfc": {
+   "cost_usd": 0.00020591999999999998,
+   "p_yes": {
+    "t0": 0.1877,
+    "t1": 0.0785
+   }
+  },
+  "307dc88f406e9de0777f9d3984294852bddd255e8c31a78150d8981c2e0fa80f": {
+   "cost_usd": 4.848e-05,
+   "p_yes": {
+    "t0": 0.0095
+   }
+  },
+  "319deee136b487b50bfc03ac1224be2408f46d10def1fa558e3d5caa00237432": {
+   "cost_usd": 4.8e-05,
+   "p_yes": {
+    "t0": 0.8159
+   }
+  },
+  "322342f09b9ed396985e110025be79b8992fc0891fcb1747b16d8f26ad8bd8a5": {
+   "cost_usd": 4.392e-05,
+   "p_yes": {
+    "t0": 0.1605
+   }
+  },
+  "3275b2106ff251cbf6ff3862b1f799d08069b0bb41011a8e60982a7e71cf94e7": {
+   "cost_usd": 4.896e-05,
+   "p_yes": {
+    "t0": 0.2486
+   }
+  },
+  "33c23b38ed9902e8cb324e58e37f9cd097533cff0dfdef648498742caae38f0d": {
+   "cost_usd": 7.608e-05,
+   "p_yes": {
+    "t0": 0.074,
+    "t1": 0.0588
+   }
+  },
+  "341ee50e47f633319e41f598c4f05d14d9c960d2b85ef17082413d2c8a9ce519": {
+   "cost_usd": 4.5600000000000004e-05,
+   "p_yes": {
+    "t0": 0.1146
+   }
+  },
+  "354c65b4ff0d904b88cdda54e131554c43ee3e2a9bdbffe4af7028216d285066": {
+   "cost_usd": 7.416e-05,
+   "p_yes": {
+    "t0": 0.0317,
+    "t1": 0.0515
+   }
+  },
+  "37bfd2f5ad3f1c3396f6ea254c92dfbc111787c4530bb94fe6ca05876741e58b": {
+   "cost_usd": 7.392e-05,
+   "p_yes": {
+    "t0": 0.0509,
+    "t1": 0.1457
+   }
+  },
+  "381248034c4e4c087cf7c67e148a0c72a1e590e16c4e3db8cfa30d66f725e396": {
+   "cost_usd": 4.2e-05,
+   "p_yes": {
+    "t0": 0.1435
+   }
+  },
+  "38a557fc220ccf296edf8af1d0675320b3330ca449a4f5d75efb4a50a220d672": {
+   "cost_usd": 4.248e-05,
+   "p_yes": {
+    "t0": 0.88
+   }
+  },
+  "38a80b108eeb043a5b9328cdae9c3b11a3cb43d505d62282110fab27b44c0111": {
+   "cost_usd": 4.704e-05,
+   "p_yes": {
+    "t0": 0.1169
+   }
+  },
+  "395775c5560201d71022286e3fe983a008720441a07ea08ec798fbea71ce6ce2": {
+   "cost_usd": 4.44e-05,
+   "p_yes": {
+    "t0": 0.1224
+   }
+  },
+  "3960dc0876249b187d5452137e3a2ff4190390191cca8a7efbfb75ea920d7236": {
+   "cost_usd": 4.896e-05,
+   "p_yes": {
+    "t0": 0.0499
+   }
+  },
+  "3971a745870da760066a8e491ab420c1b521f22c251cf7b3d801b43c0d0b8364": {
+   "cost_usd": 4.728e-05,
+   "p_yes": {
+    "t0": 0.0494
+   }
+  },
+  "39df9ba59a8d4d4fcbfbab90b1a23de1e581459f38c8a6732798c5910e9f1400": {
+   "cost_usd": 4.296e-05,
+   "p_yes": {
+    "t0": 0.0305
+   }
+  },
+  "3a4910198fe24a57b6cee03b8e269516fd6de7773ae1d0829036d6b810ef680f": {
+   "cost_usd": 7.488e-05,
+   "p_yes": {
+    "t0": 0.0169,
+    "t1": 0.0266
+   }
+  },
+  "3c163a8b6361829cce0d1e1997d26eee2ea16d39bd06af3a2262d48e48c17703": {
+   "cost_usd": 4.5839999999999995e-05,
+   "p_yes": {
+    "t0": 0.1336
+   }
+  },
+  "3cb10c824169bc4665378b968f209462750cfbca30138fa7c717763aee20dd27": {
+   "cost_usd": 4.5839999999999995e-05,
+   "p_yes": {
+    "t0": 0.4269
+   }
+  },
+  "3d865749724ac31c3c644f538b20b2dbefacd30f77b04fab1bece6d62994d87e": {
+   "cost_usd": 4.536e-05,
+   "p_yes": {
+    "t0": 0.6728
+   }
+  },
+  "3dcd87e0b3b3e61f54a30696f6f4b7854c7ff05ce4ff91eab545218069eb3968": {
+   "cost_usd": 4.536e-05,
+   "p_yes": {
+    "t0": 0.1245
+   }
+  },
+  "3dd4c67b5943da207e87a4dd74eab2ec5eecfe668caf9f449bcb44d6ace9d447": {
+   "cost_usd": 4.368e-05,
+   "p_yes": {
+    "t0": 0.3684
+   }
+  },
+  "3fa630fc098627c15fb0fbb4d15513befb023f4cf6a44ba2b560c5cc6fc5c67d": {
+   "cost_usd": 7.224e-05,
+   "p_yes": {
+    "t0": 0.0626,
+    "t1": 0.4286
+   }
+  },
+  "3fad186794d20481a356a44202b634f1c47a4029a75a528dcf21f638e12a4d1d": {
+   "cost_usd": 4.464e-05,
+   "p_yes": {
+    "t0": 0.1082
+   }
+  },
+  "3fe048bf493142f9ef9f040deb0a4490145bca7759b9985764f8e259e2f3d07a": {
+   "cost_usd": 4.608e-05,
+   "p_yes": {
+    "t0": 0.0256
+   }
+  },
+  "40b53c6e8789743c1d3cad25e1e9a746d6c9c431d5d7ab25f06a9bf81dee5b41": {
+   "cost_usd": 7.439999999999999e-05,
+   "p_yes": {
+    "t0": 0.0388,
+    "t1": 0.2292
+   }
+  },
+  "40e2be089b7110e791524a161338236ea87215cd59f7f907eb1acadfc802ebd7": {
+   "cost_usd": 4.464e-05,
+   "p_yes": {
+    "t0": 0.1093
+   }
+  },
+  "413c89e03abbf61a7817cccdebde21dadb6dc096da41b734a2ffede8c269ca21": {
+   "cost_usd": 7.392e-05,
+   "p_yes": {
+    "t0": 0.0417,
+    "t1": 0.0366
+   }
+  },
+  "4183e5b10d6beee4127636e3a04c39662d21cd85c2ea448f46683e39fba1ac66": {
+   "cost_usd": 4.823999999999999e-05,
+   "p_yes": {
+    "t0": 0.0085
+   }
+  },
+  "418789b1358e0ad23de6700ee0b27000f74307955ed3a1e12906803d0e486940": {
+   "cost_usd": 4.8e-05,
+   "p_yes": {
+    "t0": 0.0964
+   }
+  },
+  "41dc2acadc608cf8d76094206cf01cf8c03b2d289c32c6770debb773b57bd60d": {
+   "cost_usd": 4.488e-05,
+   "p_yes": {
+    "t0": 0.0459
+   }
+  },
+  "41fc7be8040d3904c756bdc0ea5ac86405b8c2f95297e314a3b7042d75e8c9c7": {
+   "cost_usd": 4.632e-05,
+   "p_yes": {
+    "t0": 0.2274
+   }
+  },
+  "42bfd437deb0787a52f25fce3a0d69032c9840a2771d512762d9361f1825535b": {
+   "cost_usd": 7.511999999999999e-05,
+   "p_yes": {
+    "t0": 0.19,
+    "t1": 0.5108
+   }
+  },
+  "471c7f8eece0a117f57b010340fb948b3ce9e62de4b292621bdd6c27bc7bd022": {
+   "cost_usd": 4.2239999999999995e-05,
+   "p_yes": {
+    "t0": 0.1794
+   }
+  },
+  "47209e09afbec9129bc8cf92490fb3400132cd68b7e7e2c2dfebbcb86a10df75": {
+   "cost_usd": 7.56e-05,
+   "p_yes": {
+    "t0": 0.0639,
+    "t1": 0.0937
+   }
+  },
+  "48a12e4581e9968284c6759e0a12a125e603e532dedb6b4719f465403068962c": {
+   "cost_usd": 7.32e-05,
+   "p_yes": {
+    "t0": 0.0757,
+    "t1": 0.5316
+   }
+  },
+  "48a619541768c7ea403c4f6842421864d04742605fd940220d76ac74688fca07": {
+   "cost_usd": 5.064e-05,
+   "p_yes": {
+    "t0": 0.0193
+   }
+  },
+  "4a4b712b71cf9442f8bfff87d2a682f5603605832d4bd542d84012278f1b9f73": {
+   "cost_usd": 4.6559999999999995e-05,
+   "p_yes": {
+    "t0": 0.0141
+   }
+  },
+  "4a978761a74538ad2421ab442a64c603b01369a765feb7b22c58656759a7d77e": {
+   "cost_usd": 7.704e-05,
+   "p_yes": {
+    "t0": 0.0357,
+    "t1": 0.0502
+   }
+  },
+  "4aabb87e669a44f1ad8aac2394ee6e284a6b70b730db7a9ef8c3b5e3d3a71718": {
+   "cost_usd": 7.344e-05,
+   "p_yes": {
+    "t0": 0.0322,
+    "t1": 0.2608
+   }
+  },
+  "4b7d526a93f5f741e7c61d89b5bc9ccfbd94bcc9c50157cede5af3e8e9f3677c": {
+   "cost_usd": 4.823999999999999e-05,
+   "p_yes": {
+    "t0": 0.892
+   }
+  },
+  "4ba6b461bb59606910868a82365fc8c1fcfd80edee747e5091320a94d096c296": {
+   "cost_usd": 4.536e-05,
+   "p_yes": {
+    "t0": 0.1212
+   }
+  },
+  "4bb256a7a7ad9570c8094c527f1b445fbf0180b0f2b720f13c5c04db8870c1a9": {
+   "cost_usd": 4.1519999999999995e-05,
+   "p_yes": {
+    "t0": 0.3709
+   }
+  },
+  "4ccf0ae3ede37540313587e6dbe6d5e99b2f0a3a2fcb0e08704310d8d4b8b916": {
+   "cost_usd": 5.0159999999999994e-05,
+   "p_yes": {
+    "t0": 0.0136
+   }
+  },
+  "4dc1bb4f38f5994a8d8c2faf1f5979c7477f61c055ae0d77f95b8f9695988f37": {
+   "cost_usd": 4.5600000000000004e-05,
+   "p_yes": {
+    "t0": 0.9178
+   }
+  },
+  "4f0e0ab1be3b720901e12125cdd274126d2ebac3935171feabed9fc300ebdc97": {
+   "cost_usd": 4.752e-05,
+   "p_yes": {
+    "t0": 0.1316
+   }
+  },
+  "4f295d0ff5c00b04fdcc34c6a2a5d8f2c7d89343335d2a8895bf8d1aae983e0c": {
+   "cost_usd": 7.248e-05,
+   "p_yes": {
+    "t0": 0.0713,
+    "t1": 0.664
+   }
+  },
+  "502668cb2696bc4ec70943b3d226cf30d96fe0982949a92270df1b1decae6bae": {
+   "cost_usd": 4.68e-05,
+   "p_yes": {
+    "t0": 0.9527
+   }
+  },
+  "51c03c008036d2a53a9654b890791136c2113098567ce0408d17429022049a81": {
+   "cost_usd": 4.6559999999999995e-05,
+   "p_yes": {
+    "t0": 0.9598
+   }
+  },
+  "51c6d995bacc74e7266b2bb81c976b978f962d3b88bec38ad3076ca97dda09c0": {
+   "cost_usd": 4.368e-05,
+   "p_yes": {
+    "t0": 0.0919
+   }
+  },
+  "51f78d2a76e4793a2a021a117b437806cd7f2facf1423ede50589e7d4de7124c": {
+   "cost_usd": 4.608e-05,
+   "p_yes": {
+    "t0": 0.8914
+   }
+  },
+  "52973ff9a4e09118ce9f74bc67fb820ed30a84fbe4035e08ce72f09eba2be46b": {
+   "cost_usd": 4.488e-05,
+   "p_yes": {
+    "t0": 0.9674
+   }
+  },
+  "52b9ff5662ef3703920bcecffee5d91746b0104e165ce7529aabc0d400f53325": {
+   "cost_usd": 4.344e-05,
+   "p_yes": {
+    "t0": 0.2023
+   }
+  },
+  "54136faeca3d3dd1ce3b41cdf6f2a4cc1bf00326a8438a26b67f47720356a009": {
+   "cost_usd": 7.631999999999999e-05,
+   "p_yes": {
+    "t0": 0.0246,
+    "t1": 0.0453
+   }
+  },
+  "54169cbcc2ed81e8ba93151cbd1a441b05fc43f5e2291149c8a1a165726f0cde": {
+   "cost_usd": 4.2e-05,
+   "p_yes": {
+    "t0": 0.3625
+   }
+  },
+  "556a61400c63a122482481a0363baa25289c52db30ec685de488df23f1242f6d": {
+   "cost_usd": 4.968e-05,
+   "p_yes": {
+    "t0": 0.0065
+   }
+  },
+  "566f59a2df4e49ffc4aba090c77452e9aa3d9890fd23afa10413709e24dcf612": {
+   "cost_usd": 4.5839999999999995e-05,
+   "p_yes": {
+    "t0": 0.2415
+   }
+  },
+  "568d9174926a474cff795442104075e9c83ed8928974b4d4b5bd257addbac4d2": {
+   "cost_usd": 4.632e-05,
+   "p_yes": {
+    "t0": 0.1466
+   }
+  },
+  "575f052ece2da9971ef3f9ac2ed93d2d77c180da11ec7ef5a1d5d30137b276e9": {
+   "cost_usd": 7.439999999999999e-05,
+   "p_yes": {
+    "t0": 0.0717,
+    "t1": 0.2901
+   }
+  },
+  "57c6c63d330035a1f143209db0321ab1f6c2ba20be31a62d3e064571a49983bb": {
+   "cost_usd": 7.775999999999999e-05,
+   "p_yes": {
+    "t0": 0.0419,
+    "t1": 0.056
+   }
+  },
+  "582d75dde257322d96dc9ac1ff2707935f3cb01e352e0f94c6bf4b613c8677a3": {
+   "cost_usd": 4.392e-05,
+   "p_yes": {
+    "t0": 0.9444
+   }
+  },
+  "582ecd6b94dd7df9be2c114db4469353cfd486af18468f8a182b8e72ecc79126": {
+   "cost_usd": 4.896e-05,
+   "p_yes": {
+    "t0": 0.1616
+   }
+  },
+  "58ad7081ae584f8a1d3b95b502c2531d27c12ce326b199a7a098f05e27e58d08": {
+   "cost_usd": 4.464e-05,
+   "p_yes": {
+    "t0": 0.2781
+   }
+  },
+  "5b19743ff87cd62820ae1ff1c81f6f0a96f56393c5f384d13ec76de6de105220": {
+   "cost_usd": 4.823999999999999e-05,
+   "p_yes": {
+    "t0": 0.1331
+   }
+  },
+  "5b61a11ade0460db005d6938111af227996383ea95510a4fd5a0f5eaeadfe6f7": {
+   "cost_usd": 4.5600000000000004e-05,
+   "p_yes": {
+    "t0": 0.217
+   }
+  },
+  "5b9bc184e5ec72f6ab3149622438a32aa557bff4cce05c5360c2688a155e0e91": {
+   "cost_usd": 4.8e-05,
+   "p_yes": {
+    "t0": 0.1025
+   }
+  },
+  "5bb239cedea91f481d1206b392e98164c11a455023f38173a3d8127f76c8a66d": {
+   "cost_usd": 4.416e-05,
+   "p_yes": {
+    "t0": 0.0867
+   }
+  },
+  "5bca238479f2bc77149fecf0057976c445aff4b15436597eac3af2557f25ccbe": {
+   "cost_usd": 4.968e-05,
+   "p_yes": {
+    "t0": 0.8448
+   }
+  },
+  "5bca26adef3f0c1da9d1f93435a83a3d44d6c923a77368e561a76d513062c80b": {
+   "cost_usd": 4.704e-05,
+   "p_yes": {
+    "t0": 0.0513
+   }
+  },
+  "5c1d220923d0c97fe694ba3d70ea462d5288870b910e1fd4fc51cda2c69fba9e": {
+   "cost_usd": 4.5839999999999995e-05,
+   "p_yes": {
+    "t0": 0.4872
+   }
+  },
+  "5c77900730a851a10814af1681af950c1db9e48c49478b3bba5cbb0523cb68f0": {
+   "cost_usd": 7.464e-05,
+   "p_yes": {
+    "t0": 0.0426,
+    "t1": 0.246
+   }
+  },
+  "5d68ab3b88bcb7ed619ec25b2c30e88857e7cbf09cad73aebc115a2406c5b769": {
+   "cost_usd": 4.728e-05,
+   "p_yes": {
+    "t0": 0.1136
+   }
+  },
+  "5e699e573d79e62377c8a416e2ecb8e69a63768a28c0b844942e8543eeaa7bd6": {
+   "cost_usd": 4.704e-05,
+   "p_yes": {
+    "t0": 0.5069
+   }
+  },
+  "5ea2bc0fd2bce68290e8d79d584da6dc1ac1debbfffdbe97e84cdea3b123e785": {
+   "cost_usd": 4.632e-05,
+   "p_yes": {
+    "t0": 0.0232
+   }
+  },
+  "5ee1a646dd4cddeaf1f36b3f7144556e72105386677e57c66a84598310251fce": {
+   "cost_usd": 4.704e-05,
+   "p_yes": {
+    "t0": 0.242
+   }
+  },
+  "60e56df7f5bf7f11bcd0de06b3d1071573b5d74d1df59a69ba7b6c95231361c8": {
+   "cost_usd": 4.8e-05,
+   "p_yes": {
+    "t0": 0.0587
+   }
+  },
+  "6265021806e98376b7ee358858ba317e7fe12a6d7104a84c61e1793224f64f22": {
+   "cost_usd": 4.68e-05,
+   "p_yes": {
+    "t0": 0.3237
+   }
+  },
+  "62e6ba33dbd39477c2316e8c218d771b1166ca3c1a736064e00937227e8454ad": {
+   "cost_usd": 4.104e-05,
+   "p_yes": {
+    "t0": 0.2852
+   }
+  },
+  "6422c6bbad0d2b9e65d7b3f3e73c0da2fd2fda3d41e0f1894d4d731040cb5b9c": {
+   "cost_usd": 7.488e-05,
+   "p_yes": {
+    "t0": 0.0266,
+    "t1": 0.0223
+   }
+  },
+  "64b5ea601f8bd7c21e8c4833d20e2ca5231e71021300c3fc186d725f2bc84f60": {
+   "cost_usd": 7.56e-05,
+   "p_yes": {
+    "t0": 0.9673,
+    "t1": 0.1037
+   }
+  },
+  "6590f2f6fed27a6535b4f6ff56b760363dcb9de7c0be61bff639c3e9b2117dbf": {
+   "cost_usd": 4.536e-05,
+   "p_yes": {
+    "t0": 0.0197
+   }
+  },
+  "65dacd5e9b32648182bccff02e85223083dd93ded725ee0128122906311c1b63": {
+   "cost_usd": 4.319999999999999e-05,
+   "p_yes": {
+    "t0": 0.0421
+   }
+  },
+  "66f6ed7d328e3006dfcdf1bbf91da2fdadc7e62c0643728666e75a5c8de6a469": {
+   "cost_usd": 4.704e-05,
+   "p_yes": {
+    "t0": 0.1017
+   }
+  },
+  "69244c0499cc7338abdb5092d07f44b7ab5075756d487528af45fc212724bb22": {
+   "cost_usd": 4.776e-05,
+   "p_yes": {
+    "t0": 0.0252
+   }
+  },
+  "693095b4d0d758d828baf0f4bdc5508ceda491f0e2b2e5b9a1ee294f9cf637b8": {
+   "cost_usd": 4.608e-05,
+   "p_yes": {
+    "t0": 0.4608
+   }
+  },
+  "69a7ce5975a2bcc204df08fc3da164562a0ad5fdc51340e751733a57e5798c63": {
+   "cost_usd": 4.392e-05,
+   "p_yes": {
+    "t0": 0.7732
+   }
+  },
+  "6ab4a51df41009e32edf762e9a38fc1e0c38512151b8603b02da9bcf78c5b726": {
+   "cost_usd": 4.68e-05,
+   "p_yes": {
+    "t0": 0.1951
+   }
+  },
+  "6b8d1e78fa6d4bb726a26c27827930f893c08c752c58049949e4c0fea7796570": {
+   "cost_usd": 0.00014496,
+   "p_yes": {
+    "t0": 0.6165
+   }
+  },
+  "6c57fbb615c156a29e55b71fff5f6b32aea8e00575c270b9a900145455ba1ac0": {
+   "cost_usd": 4.823999999999999e-05,
+   "p_yes": {
+    "t0": 0.0363
+   }
+  },
+  "6d4027631e836707f6d1573063f7c5850b8b251aa3243e13f7cafea7d9e350b6": {
+   "cost_usd": 4.1519999999999995e-05,
+   "p_yes": {
+    "t0": 0.0662
+   }
+  },
+  "6edc93dbff5901649657cbf2cc7948c8be4dbf4bb1fe3ae95c9245088bac6d83": {
+   "cost_usd": 4.752e-05,
+   "p_yes": {
+    "t0": 0.0572
+   }
+  },
+  "6f17ae2e3d4e31adf9890efe45b81fd444778634c1cf98dd03ccec9769c35733": {
+   "cost_usd": 7.32e-05,
+   "p_yes": {
+    "t0": 0.9793,
+    "t1": 0.2791
+   }
+  },
+  "71bb6b565a15ecea2510677158738a307eaf5e4d65857b44906f65fcb1662b7d": {
+   "cost_usd": 7.295999999999999e-05,
+   "p_yes": {
+    "t0": 0.0316,
+    "t1": 0.0359
+   }
+  },
+  "724f3a35f0ba000b109f1047597fde770ca0eb846371aa75d2f6d1ed981f0f44": {
+   "cost_usd": 7.728e-05,
+   "p_yes": {
+    "t0": 0.0353,
+    "t1": 0.0423
+   }
+  },
+  "72737d2f0d4b8bfb0bad53cc4a6e9f0e467ea7feae3f4e04f2f8eea469da4658": {
+   "cost_usd": 4.416e-05,
+   "p_yes": {
+    "t0": 0.647
+   }
+  },
+  "736af7386e1c4119a4afee53cf097df9071eaebc0e8c81997a35a1ac956fb5c7": {
+   "cost_usd": 4.488e-05,
+   "p_yes": {
+    "t0": 0.1693
+   }
+  },
+  "74ee0d74645d1eb2402fb33bfd8c936c0978856cb14d2fa87e3e54ff58c0263f": {
+   "cost_usd": 4.608e-05,
+   "p_yes": {
+    "t0": 0.3034
+   }
+  },
+  "75768e6e89678e3a91be963c609cf448ad2693bd124e0745ab879c10315e2e94": {
+   "cost_usd": 7.8e-05,
+   "p_yes": {
+    "t0": 0.0383,
+    "t1": 0.1097
+   }
+  },
+  "7687d2ade0e6eda70e25e4dca8071f8d8532df82e6b602993b67b24d370c808c": {
+   "cost_usd": 4.968e-05,
+   "p_yes": {
+    "t0": 0.0107
+   }
+  },
+  "76a5c218e4ff590075bbae4e60d7baf772cfe9ebf55dc87b22cf9896fa295494": {
+   "cost_usd": 7.416e-05,
+   "p_yes": {
+    "t0": 0.0236,
+    "t1": 0.0867
+   }
+  },
+  "77ac2a9c9b63dccf4be7673049a429ca5b10cc48cae424866fc3e95b13a64fa8": {
+   "cost_usd": 4.6559999999999995e-05,
+   "p_yes": {
+    "t0": 0.2746
+   }
+  },
+  "782be46a8fc4d23c18021a55f879b07f77bf5de20bd108fdd6932c4e72a80b93": {
+   "cost_usd": 4.6559999999999995e-05,
+   "p_yes": {
+    "t0": 0.0292
+   }
+  },
+  "7a12d4ae01fdc0f0980375377bce2ff3f9ce3b3d594de83600368f2e94a3e405": {
+   "cost_usd": 4.848e-05,
+   "p_yes": {
+    "t0": 0.2361
+   }
+  },
+  "7ab24430d234cf5d849eb1b70655ac450377f6efd533a561b6ce5995dac1cf61": {
+   "cost_usd": 4.536e-05,
+   "p_yes": {
+    "t0": 0.1232
+   }
+  },
+  "7b66a40bba2f157eb4d723d21ee97d22d3ce4dac1ece3ce935869511533c50a6": {
+   "cost_usd": 5.112e-05,
+   "p_yes": {
+    "t0": 0.8336
+   }
+  },
+  "7b882f58adef80f724510aa2eaf690466a8346fb991e5cd4bacbd07d5f4a8624": {
+   "cost_usd": 7.2e-05,
+   "p_yes": {
+    "t0": 0.1648,
+    "t1": 0.1262
+   }
+  },
+  "7c88ecfd4aaf4e87da45a7ec58dd62b1ce5d0e90a8564819ffe740d8de59fbb6": {
+   "cost_usd": 4.968e-05,
+   "p_yes": {
+    "t0": 0.0812
+   }
+  },
+  "7cade2b4e225b701578b27c6e35da77f927534848a2c339238c980ec6f7347a6": {
+   "cost_usd": 4.392e-05,
+   "p_yes": {
+    "t0": 0.0735
+   }
+  },
+  "7cbd682411949bd3117cac650fccd6fbff177ee813c6568089c46010db6fe659": {
+   "cost_usd": 4.728e-05,
+   "p_yes": {
+    "t0": 0.1081
+   }
+  },
+  "7d1532d905a9428e1be89595ff4da7c9934903d9627a0c62b9ac3386019211bd": {
+   "cost_usd": 5.112e-05,
+   "p_yes": {
+    "t0": 0.1303
+   }
+  },
+  "7d32becd0b41f1a325b39ca9c36bf6c70a5c99b092f8d1a76e71d35d7dcea2e4": {
+   "cost_usd": 5.184e-05,
+   "p_yes": {
+    "t0": 0.0465
+   }
+  },
+  "7d411f467af0d549a0adc8e58e2f3ef0a87c4a0978e6c96dacd99caf6d3e389a": {
+   "cost_usd": 4.464e-05,
+   "p_yes": {
+    "t0": 0.8439
+   }
+  },
+  "7d7e1cca5137010289364b0f2e86d9784bfd61a9935ac09895c1d7646b1c9800": {
+   "cost_usd": 4.319999999999999e-05,
+   "p_yes": {
+    "t0": 0.5654
+   }
+  },
+  "7f74c61a972bce5005bec865ebf5bbac2dd0d757cde3d7b66c2230cb25465ae5": {
+   "cost_usd": 4.5119999999999995e-05,
+   "p_yes": {
+    "t0": 0.6363
+   }
+  },
+  "7fc1784ce0440a9226ac6a90dd3349ba85a430999e0015157f0cf4bfac0ac7c2": {
+   "cost_usd": 7.344e-05,
+   "p_yes": {
+    "t0": 0.0272,
+    "t1": 0.0327
+   }
+  },
+  "808c4e12907c45089a2992ae9c1df4f0cc8b7bdcd96286ae3a03bfb764b404f2": {
+   "cost_usd": 4.776e-05,
+   "p_yes": {
+    "t0": 0.0156
+   }
+  },
+  "817e1c0f2171325c7147f865949701117035b496a11c4bb33a4b5aee9bfb23e5": {
+   "cost_usd": 4.632e-05,
+   "p_yes": {
+    "t0": 0.0371
+   }
+  },
+  "818ef864850f376d2c5ce7439ae5d13fb58e997512d492042c3eddff17f61514": {
+   "cost_usd": 7.32e-05,
+   "p_yes": {
+    "t0": 0.3852,
+    "t1": 0.1243
+   }
+  },
+  "823c27e253dd33dc4d6d39d01cd393f1660cc73accd77211b933d136a8aaf648": {
+   "cost_usd": 4.464e-05,
+   "p_yes": {
+    "t0": 0.0599
+   }
+  },
+  "82f8c76d646356e2c96fd6abc0af2284fb1a1797230c2aa80bf58db15b90fdec": {
+   "cost_usd": 4.944e-05,
+   "p_yes": {
+    "t0": 0.021
+   }
+  },
+  "8498ca84857e996e9db08e1d083efbe4fe175d57bbf199a9f12b0a1e6005c556": {
+   "cost_usd": 4.319999999999999e-05,
+   "p_yes": {
+    "t0": 0.085
+   }
+  },
+  "84f2b69a244bd852dc2525eeb3f0cdb090765c0d88bb751948981e18be27adff": {
+   "cost_usd": 4.8e-05,
+   "p_yes": {
+    "t0": 0.9726
+   }
+  },
+  "85902efd1870f4b694ed6840f2f2edd33a67b74d798ce0a87f96889d4ab9ae92": {
+   "cost_usd": 4.6559999999999995e-05,
+   "p_yes": {
+    "t0": 0.3913
+   }
+  },
+  "86300ae69f042ecf789135a098c8eef5ede52118d6e27f6929bdedb8a962d515": {
+   "cost_usd": 4.752e-05,
+   "p_yes": {
+    "t0": 0.0284
+   }
+  },
+  "8684f0c35cd7fd43af399a9d2fffe45ec053462512302a830044b0154984ab0a": {
+   "cost_usd": 4.368e-05,
+   "p_yes": {
+    "t0": 0.1596
+   }
+  },
+  "86ec3bbcfa6079a2e041c4e708ddae72aa4897a67af20eb37fb18eac86fc3dee": {
+   "cost_usd": 4.392e-05,
+   "p_yes": {
+    "t0": 0.5833
+   }
+  },
+  "898c6347eba04676767d467572ec01b0f8a6e7718417fe147dc4203153db2871": {
+   "cost_usd": 4.6559999999999995e-05,
+   "p_yes": {
+    "t0": 0.1615
+   }
+  },
+  "8a2dc680f08d00e25e11acfd3d4f86210a734a15744a476c0998b8f91bdb936c": {
+   "cost_usd": 4.488e-05,
+   "p_yes": {
+    "t0": 0.1165
+   }
+  },
+  "8afceb57bb48314dad764b73bccff31bbdcb467b099a17479f831aaa98e510e1": {
+   "cost_usd": 4.8e-05,
+   "p_yes": {
+    "t0": 0.9365
+   }
+  },
+  "8b002cb99cfb7417157ac32f3a181573b9c73041a88492b9ba77e5a2316d5ab0": {
+   "cost_usd": 4.9199999999999997e-05,
+   "p_yes": {
+    "t0": 0.0827
+   }
+  },
+  "8c0b385cc3ce70c1d75fa6fc5acd1485a210d100af26df4d2201027d3cf3414e": {
+   "cost_usd": 4.536e-05,
+   "p_yes": {
+    "t0": 0.0592
+   }
+  },
+  "8c31d9db3fd2deffddb9532d74369106e1d343b8263db694bade8d4e94342562": {
+   "cost_usd": 4.632e-05,
+   "p_yes": {
+    "t0": 0.9231
+   }
+  },
+  "8cd29894ebb6b9315929cfcbb633e272ee5c60cc0ff46b644b1b4d079df7cbc0": {
+   "cost_usd": 4.296e-05,
+   "p_yes": {
+    "t0": 0.0637
+   }
+  },
+  "8dae61de8e83fbec197f2b3dc1c3d5a080638251a8381dd1a764b10f37530245": {
+   "cost_usd": 4.872e-05,
+   "p_yes": {
+    "t0": 0.6127
+   }
+  },
+  "8dce64d050f60e7f26c56ba87c934b86fab269ae4a9a5eae9197f72bc440d393": {
+   "cost_usd": 7.704e-05,
+   "p_yes": {
+    "t0": 0.0622,
+    "t1": 0.0741
+   }
+  },
+  "8e70855c88cde56cabae0fba27f7462558f2e5dfb557d6f481c17bf8dbf6ea16": {
+   "cost_usd": 4.44e-05,
+   "p_yes": {
+    "t0": 0.2074
+   }
+  },
+  "8ec47610d18e6c9b175ab62b3ae3a220b1b57db5c2a205eca435fc9e92c1db01": {
+   "cost_usd": 7.631999999999999e-05,
+   "p_yes": {
+    "t0": 0.0686,
+    "t1": 0.1126
+   }
+  },
+  "8eff1d833ef8bae9ccd5539728887fd9fe07b3d5de074527bdc61cf489303690": {
+   "cost_usd": 4.752e-05,
+   "p_yes": {
+    "t0": 0.7341
+   }
+  },
+  "8f9a9122400e28d27d04dc9cb26082bfcc03bf5ab34c107ae9392215e796861c": {
+   "cost_usd": 7.416e-05,
+   "p_yes": {
+    "t0": 0.0414,
+    "t1": 0.0868
+   }
+  },
+  "90ae0fb70a6e2dd97dc66a6d202b7c900eb3820153121291a313e47351701e6a": {
+   "cost_usd": 4.944e-05,
+   "p_yes": {
+    "t0": 0.0154
+   }
+  },
+  "90b7504df76b8bc7615defaaa6a326d68339109e0b43083a45ef2bead435e5f5": {
+   "cost_usd": 4.5600000000000004e-05,
+   "p_yes": {
+    "t0": 0.0497
+   }
+  },
+  "926522b35dde85d00379bce235235e87c4c9817cd90e3a797d5ab9e6fc5a2bc3": {
+   "cost_usd": 4.392e-05,
+   "p_yes": {
+    "t0": 0.1222
+   }
+  },
+  "92d190833b680e3087ede3a81a55dcada02fea7941e90c239c984337dfe6e43a": {
+   "cost_usd": 4.248e-05,
+   "p_yes": {
+    "t0": 0.9661
+   }
+  },
+  "92d42c8aa026e0710bfe681a08645ff35825ffbe933063a7e00a7df077560bb8": {
+   "cost_usd": 4.44e-05,
+   "p_yes": {
+    "t0": 0.948
+   }
+  },
+  "93822452e5bc14910a8a35fc8c089e64b80aae22feb04d895880148e31acf12a": {
+   "cost_usd": 4.9199999999999997e-05,
+   "p_yes": {
+    "t0": 0.4757
+   }
+  },
+  "93dcd9fdcd05d8bddf6c9855bef52c638c319249520bd4c45956b6ee6ece3b16": {
+   "cost_usd": 4.6559999999999995e-05,
+   "p_yes": {
+    "t0": 0.786
+   }
+  },
+  "95037cce1877c4ae0f3ccb68df7ff6bc49f41ed13dd867dad79a5c36dc9100cb": {
+   "cost_usd": 7.704e-05,
+   "p_yes": {
+    "t0": 0.0413,
+    "t1": 0.0681
+   }
+  },
+  "964d1b571a4d934141ecdb82faf2b465e1971a8f75e959b996ed1f6b54285045": {
+   "cost_usd": 5.064e-05,
+   "p_yes": {
+    "t0": 0.7431
+   }
+  },
+  "981f3541b7e65595c1ab69f2b946faf21b8c8825fd86c04f804903ca353d5104": {
+   "cost_usd": 4.608e-05,
+   "p_yes": {
+    "t0": 0.0638
+   }
+  },
+  "99416ff1a9431e5aae4ba387e4a1d1c538a2c5356047b9471287cd9f5e3dabab": {
+   "cost_usd": 4.44e-05,
+   "p_yes": {
+    "t0": 0.0894
+   }
+  },
+  "9949ed2b4f555bb5f9141bb3dc22faaafc280dd619fe8eada06c713073261b13": {
+   "cost_usd": 4.44e-05,
+   "p_yes": {
+    "t0": 0.0485
+   }
+  },
+  "99a8c9a7b686fa87d753b284d3b62ea802f88573b45c343fa03771413d67647c": {
+   "cost_usd": 7.584e-05,
+   "p_yes": {
+    "t0": 0.9774,
+    "t1": 0.094
+   }
+  },
+  "9afa7bf9bcfd7117a5b978454b2e3910308dbc9aa0b8d9afecd3ee8c12e56ead": {
+   "cost_usd": 4.848e-05,
+   "p_yes": {
+    "t0": 0.1015
+   }
+  },
+  "9b832b2fb49fa478540234bf1d06a97d64c673ff4f1121846f4cb7bafa0e34a1": {
+   "cost_usd": 4.752e-05,
+   "p_yes": {
+    "t0": 0.0815
+   }
+  },
+  "9dcd28904cf6665a525e0c0925746f7ad5d7106613cff90d000a3e327e6ffecc": {
+   "cost_usd": 5.256e-05,
+   "p_yes": {
+    "t0": 0.0131
+   }
+  },
+  "9de7433734313066e0465127ae907cc79be739d8c40d91ddd0c8f5e85307b0ba": {
+   "cost_usd": 4.704e-05,
+   "p_yes": {
+    "t0": 0.0713
+   }
+  },
+  "9f26463b5e88d71250cdcf39d469a8607f22b96320c898a084e8717b5b8706c0": {
+   "cost_usd": 7.439999999999999e-05,
+   "p_yes": {
+    "t0": 0.1309,
+    "t1": 0.0639
+   }
+  },
+  "9f5c861d02466e159bdfe437a6e3e3507be0671004cb81c02bf81d28486d2e95": {
+   "cost_usd": 7.2e-05,
+   "p_yes": {
+    "t0": 0.0628,
+    "t1": 0.2524
+   }
+  },
+  "a00661900cd92d09e6f33d96a1033d91bb7cc5d42688be789f0a42f5fdff06b5": {
+   "cost_usd": 8.064e-05,
+   "p_yes": {
+    "t0": 0.277,
+    "t1": 0.0834
+   }
+  },
+  "a02c89acf525ab450451f00a82d0b92c2c45fe78cd3e91500f1ea979ccd9cc14": {
+   "cost_usd": 7.439999999999999e-05,
+   "p_yes": {
+    "t0": 0.0322,
+    "t1": 0.0453
+   }
+  },
+  "a070dd9fa1bb9275d713a12bbf02a194a097caf414afdc8b3887e94ee6598f34": {
+   "cost_usd": 4.632e-05,
+   "p_yes": {
+    "t0": 0.1649
+   }
+  },
+  "a0bf2add97a97732c092da31c2773eff59e2896ca8f6c9d02975913f73b2b27c": {
+   "cost_usd": 7.416e-05,
+   "p_yes": {
+    "t0": 0.0701,
+    "t1": 0.4214
+   }
+  },
+  "a1f750b613f7bcf752c60a980ee6e4439d393e52cdf5b40deb4995b43f20e7ad": {
+   "cost_usd": 4.6559999999999995e-05,
+   "p_yes": {
+    "t0": 0.0335
+   }
+  },
+  "a20a944e71ed1ca637ebc2a4691bce96cbca76037c37cf0787dfb35f951d50f8": {
+   "cost_usd": 7.536e-05,
+   "p_yes": {
+    "t0": 0.0309,
+    "t1": 0.0374
+   }
+  },
+  "a2f65d0626e6be1bf95b7d97157479f91b74954833f38b9580668d5c8dd93093": {
+   "cost_usd": 5.112e-05,
+   "p_yes": {
+    "t0": 0.0122
+   }
+  },
+  "a45fa0ee9b808df065321716a757057604dc3b75a8eadd2574bbc65cb7c29736": {
+   "cost_usd": 4.464e-05,
+   "p_yes": {
+    "t0": 0.0612
+   }
+  },
+  "a67148a044a4f9c4f6c60183d5fcf4d4bd3e283836d373f79941b94f16b9993a": {
+   "cost_usd": 7.751999999999999e-05,
+   "p_yes": {
+    "t0": 0.0203,
+    "t1": 0.0369
+   }
+  },
+  "a7fe1d7b9ee82013b11b3bc02341c4722f210c813c9d4c0896920ef63ea64aff": {
+   "cost_usd": 5.064e-05,
+   "p_yes": {
+    "t0": 0.0831
+   }
+  },
+  "a84ca2b72513fe7b0f4f30b292b89c7b9a2cd25bbefe0f1c80b078c586a332d5": {
+   "cost_usd": 7.704e-05,
+   "p_yes": {
+    "t0": 0.0159,
+    "t1": 0.0659
+   }
+  },
+  "a86fe9028d1bdf5ec6052dcfab913516c6c966dc1ddbb98c5ef0d392aa77addf": {
+   "cost_usd": 7.656e-05,
+   "p_yes": {
+    "t0": 0.0152,
+    "t1": 0.0397
+   }
+  },
+  "a9723b400341f5042e40df1cbc06204cebf57a8229e91a1f1053524293bee09b": {
+   "cost_usd": 4.464e-05,
+   "p_yes": {
+    "t0": 0.9568
+   }
+  },
+  "a9bdfd47cfaca161b86a76cec4e4d23572ad3afc9d92ee5f2e4fc1de4fbfeaa4": {
+   "cost_usd": 4.632e-05,
+   "p_yes": {
+    "t0": 0.0165
+   }
+  },
+  "ab91911afd520b922e00e1efe140a66e8d3ea5180473d084592d31cb99e67b23": {
+   "cost_usd": 7.68e-05,
+   "p_yes": {
+    "t0": 0.1995,
+    "t1": 0.0505
+   }
+  },
+  "abe035eb8341816efdd29e2887482507b236262fe351a907a9e9c2e80643e473": {
+   "cost_usd": 7.728e-05,
+   "p_yes": {
+    "t0": 0.2404,
+    "t1": 0.0605
+   }
+  },
+  "ac196ead8a3c94117374519ff7173fd9bb95b8c0f00b2e4da5292bb58af1f736": {
+   "cost_usd": 4.248e-05,
+   "p_yes": {
+    "t0": 0.0494
+   }
+  },
+  "aceff1be472d681c5e4ea9be96b957c33f73ddf9e94150676a406321a6a3f74a": {
+   "cost_usd": 4.872e-05,
+   "p_yes": {
+    "t0": 0.0678
+   }
+  },
+  "ae0a1908404e427fd5c7c95ec595b94ae62eeadf92bfa1ad5ed731e8676da025": {
+   "cost_usd": 4.344e-05,
+   "p_yes": {
+    "t0": 0.1002
+   }
+  },
+  "ae3c6f98cb4e6ee0a2016b8987317a13d25ed64514d65024e9219b9aba0e75e1": {
+   "cost_usd": 4.872e-05,
+   "p_yes": {
+    "t0": 0.9167
+   }
+  },
+  "ae5f5dc0d3e6b06e6b64406711216a681089e02cefbc8da8e32e73163b07e3c3": {
+   "cost_usd": 7.439999999999999e-05,
+   "p_yes": {
+    "t0": 0.027,
+    "t1": 0.0227
+   }
+  },
+  "aebf1dd966bc64ddf6e53474ecffae73a76118825903b398c1221e19340ab99a": {
+   "cost_usd": 4.5119999999999995e-05,
+   "p_yes": {
+    "t0": 0.9638
+   }
+  },
+  "aec747e1509dc6b01d23c19905698893794aff5e5ed122171702a47c2ce56350": {
+   "cost_usd": 4.44e-05,
+   "p_yes": {
+    "t0": 0.0947
+   }
+  },
+  "af1fb2710848c00773151d99172e5a8d80314c09fd2d34f03f65c10ce54ab6dd": {
+   "cost_usd": 7.272e-05,
+   "p_yes": {
+    "t0": 0.0341,
+    "t1": 0.0299
+   }
+  },
+  "af60e5e378581d0fc0209312370798c8de45478231f3fa732102cf5204daad30": {
+   "cost_usd": 4.704e-05,
+   "p_yes": {
+    "t0": 0.0157
+   }
+  },
+  "afd5cb6b255f832297ddc9c83e1b9efae9f37abe557e2b58ff267dc4035a95d0": {
+   "cost_usd": 4.776e-05,
+   "p_yes": {
+    "t0": 0.1541
+   }
+  },
+  "afe5ff36425fa2c13a9b09535f49c2c41569795160cd36ef9345a95451c726d8": {
+   "cost_usd": 4.608e-05,
+   "p_yes": {
+    "t0": 0.9125
+   }
+  },
+  "b107843a3b4087a22b8974ea63e33a8a7863eec64aba503a2204c6e648b42108": {
+   "cost_usd": 4.392e-05,
+   "p_yes": {
+    "t0": 0.119
+   }
+  },
+  "b13714c301d8a828c757dc8cbde949663f3aaca0bd7e7ab105cd5bd65dcafeca": {
+   "cost_usd": 4.728e-05,
+   "p_yes": {
+    "t0": 0.8545
+   }
+  },
+  "b1c8cfd78cf8247472f04a2d9cd6611a1b543b4ae1dbeb8f4a257e573a6348b0": {
+   "cost_usd": 4.464e-05,
+   "p_yes": {
+    "t0": 0.0615
+   }
+  },
+  "b2331a012b0c06d13dc4e00153c631db103ab1a9f0dcaac660222a5109406616": {
+   "cost_usd": 4.248e-05,
+   "p_yes": {
+    "t0": 0.135
+   }
+  },
+  "b26a035ec707e58bf6c15f8d27fbb49b5cf9d53feb16b1c48b89d6d159111494": {
+   "cost_usd": 4.8e-05,
+   "p_yes": {
+    "t0": 0.0341
+   }
+  },
+  "b297d745e9bdec0db03a21cb0b0594eaeca451ea3cf0966d89c52133e195ace6": {
+   "cost_usd": 4.392e-05,
+   "p_yes": {
+    "t0": 0.0488
+   }
+  },
+  "b2aa278a42e69b0dc8521d491a73b7512be4bae0ed5e5b55daa2ea9c159b1ead": {
+   "cost_usd": 7.368e-05,
+   "p_yes": {
+    "t0": 0.0258,
+    "t1": 0.0939
+   }
+  },
+  "b365c63f954c53289ae11a1d3aa967cc5bd0d68e259efa5c868ecdd27cabbee9": {
+   "cost_usd": 4.823999999999999e-05,
+   "p_yes": {
+    "t0": 0.1411
+   }
+  },
+  "b5a7e9b48393a482faaff7d4cf3a25875dc6d22cd69ed0daee76eb16f81c08f9": {
+   "cost_usd": 5.112e-05,
+   "p_yes": {
+    "t0": 0.0157
+   }
+  },
+  "b74d96dc9bd2cf8a01f4fc79cab78076f1372d71104eb823c0f571781fcb1fe4": {
+   "cost_usd": 7.32e-05,
+   "p_yes": {
+    "t0": 0.9643,
+    "t1": 0.139
+   }
+  },
+  "b85088478aaa5721f85aad0beff5d33182ac273244babfd6af181bc118e38eba": {
+   "cost_usd": 7.848000000000001e-05,
+   "p_yes": {
+    "t0": 0.014,
+    "t1": 0.0337
+   }
+  },
+  "b868727f83ac7cd22aa30bb2e68ea03bfeb1b814a6eb81a50bf3057ae15bcd11": {
+   "cost_usd": 7.704e-05,
+   "p_yes": {
+    "t0": 0.0405,
+    "t1": 0.0674
+   }
+  },
+  "baa651559673440e49be93e077cc86d77a490b0191ed5c8bb05244709f88478d": {
+   "cost_usd": 7.368e-05,
+   "p_yes": {
+    "t0": 0.0539,
+    "t1": 0.6412
+   }
+  },
+  "bb97e189e0108e67d651f5f3102c2b0cb52c6096945d495e3202d545dc4d46a3": {
+   "cost_usd": 4.752e-05,
+   "p_yes": {
+    "t0": 0.7139
+   }
+  },
+  "bcfb3dd6e5af5a6d9091c4a36e17ce19de2e23ec6e4e30d749217d6882d068fc": {
+   "cost_usd": 4.416e-05,
+   "p_yes": {
+    "t0": 0.0683
+   }
+  },
+  "bd1db4226f8c11aa756844d319fe3b5e32bf70c509bc1ef785dd75885ece3f87": {
+   "cost_usd": 4.68e-05,
+   "p_yes": {
+    "t0": 0.2252
+   }
+  },
+  "bd3fb34a8df007d215b2374d6829e37693552e9bc205be6145bd3382c28dcd00": {
+   "cost_usd": 4.536e-05,
+   "p_yes": {
+    "t0": 0.2603
+   }
+  },
+  "bdd70a43fd485d2971d2141a0e0c4333a635ed73771a721908c468a3b5c1c509": {
+   "cost_usd": 5.1359999999999996e-05,
+   "p_yes": {
+    "t0": 0.837
+   }
+  },
+  "be888ba55a0c99e213f822650559159de8bbc411d5131745e259c8adbc02d42f": {
+   "cost_usd": 4.608e-05,
+   "p_yes": {
+    "t0": 0.9094
+   }
+  },
+  "be977f06f138fc5c7d4dc784e0d503f13854d91a57146f1ac21a7bb5e6f41c76": {
+   "cost_usd": 4.272e-05,
+   "p_yes": {
+    "t0": 0.08
+   }
+  },
+  "bf8892e54eb2de5b7020d89b6501cf26121e3cbb2cf709a66ad4eca41b0ecbf9": {
+   "cost_usd": 0.00015287999999999999,
+   "p_yes": {
+    "t0": 0.0076
+   }
+  },
+  "bff5d3fa839772b3dda52bde68b0d3ef8d4ba7fa80047c1c67c37b934a094f1a": {
+   "cost_usd": 4.608e-05,
+   "p_yes": {
+    "t0": 0.8338
+   }
+  },
+  "bff5f22e2cf206213a048458f7d3209a3cf3d666c56ba50c2fa89838d32e8e02": {
+   "cost_usd": 5.064e-05,
+   "p_yes": {
+    "t0": 0.0437
+   }
+  },
+  "c00ef9330cc49a6bff2fe0d8178977c47d53b47303818bab1e9af4efc05e2fdf": {
+   "cost_usd": 7.2e-05,
+   "p_yes": {
+    "t0": 0.1091,
+    "t1": 0.0627
+   }
+  },
+  "c06f26d9c21f389d57230b71d1ceeba8485ba434b81dee8e47b0606668e645d8": {
+   "cost_usd": 7.511999999999999e-05,
+   "p_yes": {
+    "t0": 0.0222,
+    "t1": 0.0403
+   }
+  },
+  "c094c4630e1f135173d5a8f94fac4c12699013adc58d2dae05f001bf6e5b7cf3": {
+   "cost_usd": 4.968e-05,
+   "p_yes": {
+    "t0": 0.0515
+   }
+  },
+  "c0d967045ec928dc0946fdee26a941ab682901a8a0334198abf4a4d6502f0e1e": {
+   "cost_usd": 7.464e-05,
+   "p_yes": {
+    "t0": 0.1206,
+    "t1": 0.0597
+   }
+  },
+  "c1b653f8632ce188dc76262639a783508e09e0cf2e2d4e97808bc3951fc7d03f": {
+   "cost_usd": 4.44e-05,
+   "p_yes": {
+    "t0": 0.069
+   }
+  },
+  "c1d618bbd65a9d048847011b3f1bc1cadecec84e615faebf47b1a3e217a1702c": {
+   "cost_usd": 4.728e-05,
+   "p_yes": {
+    "t0": 0.3641
+   }
+  },
+  "c29ecf68a5ea873dca5325a7d03d22c170e9f1b6a885793c686534b1ba8e7b5c": {
+   "cost_usd": 4.8e-05,
+   "p_yes": {
+    "t0": 0.0204
+   }
+  },
+  "c30888c51fcb6aea85d99050a2ae45230f8884aabbb0f720d9c15b764d108842": {
+   "cost_usd": 4.848e-05,
+   "p_yes": {
+    "t0": 0.1456
+   }
+  },
+  "c474088bfd8dbc5808861c3f426e5c00dd340109e574faaa9eebc4dcd22c6768": {
+   "cost_usd": 4.776e-05,
+   "p_yes": {
+    "t0": 0.776
+   }
+  },
+  "c4945e70239fea47285646f4c2ce2896c9f2aa51cfbe1cf5a1575211cd7f091b": {
+   "cost_usd": 5.376e-05,
+   "p_yes": {
+    "t0": 0.0284
+   }
+  },
+  "c4b2a5a40097fd9c647a53095dd5dc447246a2c5c21d37f3a391a6d9f5f475c5": {
+   "cost_usd": 4.248e-05,
+   "p_yes": {
+    "t0": 0.7983
+   }
+  },
+  "c510cb03c4e7a322903061c237b9eb92bff8172e9821cf0cc6e7e575f54032e4": {
+   "cost_usd": 4.632e-05,
+   "p_yes": {
+    "t0": 0.8176
+   }
+  },
+  "c5c1fe771b0d9b6286dcd4615dac496a8227843a40eede512ee4990425ea8b28": {
+   "cost_usd": 7.272e-05,
+   "p_yes": {
+    "t0": 0.0179,
+    "t1": 0.0398
+   }
+  },
+  "c5e2b44b83e6b9fb414b8568d3584e2d123d9cdd759e6057b5027a9b8ea52d11": {
+   "cost_usd": 4.344e-05,
+   "p_yes": {
+    "t0": 0.0756
+   }
+  },
+  "c64f11abd5b81e4dc87f084818c95964ed99134f8122e72ea1107ee54565dd34": {
+   "cost_usd": 4.68e-05,
+   "p_yes": {
+    "t0": 0.0485
+   }
+  },
+  "c74aeb29a0dd38df182d6a0bcfc02cccf8f2ab94f05dc9b140d869bb1be46ae2": {
+   "cost_usd": 4.272e-05,
+   "p_yes": {
+    "t0": 0.0861
+   }
+  },
+  "c799e9e21658d5048cccbc985fe49bb0a0e739716eb70ba38ee6fb5f7ab66543": {
+   "cost_usd": 4.5119999999999995e-05,
+   "p_yes": {
+    "t0": 0.4849
+   }
+  },
+  "c8f2f4147171dac30782bcf027331f657a96d3f80ddacd81f4e52f5428da10df": {
+   "cost_usd": 7.848000000000001e-05,
+   "p_yes": {
+    "t0": 0.051,
+    "t1": 0.0247
+   }
+  },
+  "c93d1c6823ccd0fd1cf9c64431fe221b7f3625a1c623aea7d567389eefa6a69d": {
+   "cost_usd": 4.464e-05,
+   "p_yes": {
+    "t0": 0.0614
+   }
+  },
+  "c9811d23b56f562c87f96bc1fed775a707db9537395bd62353aa2c36bf5d3275": {
+   "cost_usd": 4.416e-05,
+   "p_yes": {
+    "t0": 0.0509
+   }
+  },
+  "ca9760c98d72398dd4b8f94a996bbef371b03d1e26f35a74d9a32cd5223de4de": {
+   "cost_usd": 4.992e-05,
+   "p_yes": {
+    "t0": 0.9629
+   }
+  },
+  "cb62016d216fafbb944261ec48848767161b5c5383b4dc33617c8a478c6055ab": {
+   "cost_usd": 4.848e-05,
+   "p_yes": {
+    "t0": 0.0192
+   }
+  },
+  "cbbf7218e11f2f2a202ef508dc2819e195c81a418e1e2e21d311fcce42094612": {
+   "cost_usd": 5.04e-05,
+   "p_yes": {
+    "t0": 0.5023
+   }
+  },
+  "cc04f4048efc19741a24facdaecb21b50878cc6356bbdc66c6a65c0a4246fc9d": {
+   "cost_usd": 4.68e-05,
+   "p_yes": {
+    "t0": 0.1235
+   }
+  },
+  "cd9f7d795511b399c60b668832e15b782c1552ec789ef4d750f5c02c9c77df67": {
+   "cost_usd": 4.5839999999999995e-05,
+   "p_yes": {
+    "t0": 0.3491
+   }
+  },
+  "ce937096147af2835bdc8da6be085cb8fec3752c868447662a02579bc4452be4": {
+   "cost_usd": 7.175999999999999e-05,
+   "p_yes": {
+    "t0": 0.0238,
+    "t1": 0.0691
+   }
+  },
+  "cf9dddb3e405453a579c93f284c3f1f252d17fff34873848794c7259b1d3b9c0": {
+   "cost_usd": 4.704e-05,
+   "p_yes": {
+    "t0": 0.2359
+   }
+  },
+  "cfa9d487475f55523f1023f12db05927d127dceda5970a99913989b57039f71c": {
+   "cost_usd": 4.5600000000000004e-05,
+   "p_yes": {
+    "t0": 0.1889
+   }
+  },
+  "d093a310ae2e73aa792d20b1591f5daec3aab0030e4019cc81e29d198b28e802": {
+   "cost_usd": 4.488e-05,
+   "p_yes": {
+    "t0": 0.5552
+   }
+  },
+  "d0d43fa8152145f5dce87d8588746511b682ece16e5ae769c8180e650fe53744": {
+   "cost_usd": 7.584e-05,
+   "p_yes": {
+    "t0": 0.0564,
+    "t1": 0.0443
+   }
+  },
+  "d41e0f2cdada41dab606d18f5f629c3965fd2a8fd50d68e6303b28e6c0e9a291": {
+   "cost_usd": 5.112e-05,
+   "p_yes": {
+    "t0": 0.0217
+   }
+  },
+  "d4e719212c0e685bf7ab239db04354bd5c3d30f5ae475bb64684ca2751ab4e2a": {
+   "cost_usd": 4.368e-05,
+   "p_yes": {
+    "t0": 0.2039
+   }
+  },
+  "d5b71f03c33ea40f62fc8716d2b0705128ad1ed06a293b33fae51154ba308591": {
+   "cost_usd": 4.752e-05,
+   "p_yes": {
+    "t0": 0.1865
+   }
+  },
+  "d5c4981c34fd295a24840544aa0556f448df3bbfee3fd1c092e39cb3f747d5cc": {
+   "cost_usd": 4.752e-05,
+   "p_yes": {
+    "t0": 0.9328
+   }
+  },
+  "d61381f0f4373b72a382c8613d6cf697404282a6c19b7e5cc98a9f185988cb71": {
+   "cost_usd": 4.344e-05,
+   "p_yes": {
+    "t0": 0.2097
+   }
+  },
+  "d6531d0baeec1974555c44c3a467097c365ccc5e83a747dcd83694ebfecbb985": {
+   "cost_usd": 4.5839999999999995e-05,
+   "p_yes": {
+    "t0": 0.1467
+   }
+  },
+  "d67289cd87db7eff2ac958d19e5389bd3a984928d70f5ec305bd138599c842b7": {
+   "cost_usd": 4.608e-05,
+   "p_yes": {
+    "t0": 0.5593
+   }
+  },
+  "d70c3304ba34a88b31d65189411cc4ebcae3d11aae81115e62d5efcd89765661": {
+   "cost_usd": 4.536e-05,
+   "p_yes": {
+    "t0": 0.9304
+   }
+  },
+  "d725596511cc5a6093d083c575bde77f2c0013b57a607e45e84c47de2e94c896": {
+   "cost_usd": 4.6559999999999995e-05,
+   "p_yes": {
+    "t0": 0.2194
+   }
+  },
+  "d7576d1d1b1b630a697bbfb0c5d07affbe477103c6cf33d15aa86cea637fab4c": {
+   "cost_usd": 7.608e-05,
+   "p_yes": {
+    "t0": 0.021,
+    "t1": 0.0415
+   }
+  },
+  "d779c116c1480aa6cefe13f23aaa84a7567699bebfdb20829d9d982d4e27803b": {
+   "cost_usd": 7.248e-05,
+   "p_yes": {
+    "t0": 0.0363,
+    "t1": 0.0417
+   }
+  },
+  "d7f00c752a6bbea5cb2b4ea3eeaaa804efec80da7e3268e3d02baa84a3497f2e": {
+   "cost_usd": 4.8e-05,
+   "p_yes": {
+    "t0": 0.9606
+   }
+  },
+  "d7f5a3b48f8f0a436e1df0693c3e33ea45112c646fb8e61b1ea5baeb56a08734": {
+   "cost_usd": 4.9199999999999997e-05,
+   "p_yes": {
+    "t0": 0.1878
+   }
+  },
+  "d992ee55589e75c5812a176bb041c17f880744eeac63b43ec6f07c685457aaf9": {
+   "cost_usd": 4.488e-05,
+   "p_yes": {
+    "t0": 0.8144
+   }
+  },
+  "d9c2098dc501b73c5243d44fe6ce4f5cbb473bd6bac2fabddc79287d1fc1d1bb": {
+   "cost_usd": 7.536e-05,
+   "p_yes": {
+    "t0": 0.0368,
+    "t1": 0.0531
+   }
+  },
+  "da8ce835aadc7dcefcaf16d7f73dee1202460dbb68e986254acdca0cd38b1735": {
+   "cost_usd": 7.631999999999999e-05,
+   "p_yes": {
+    "t0": 0.0325,
+    "t1": 0.0487
+   }
+  },
+  "dabbc8a95f794c7ea68ac2f33c55f9c49309def8b43eb956b269f8f49881d3a2": {
+   "cost_usd": 7.32e-05,
+   "p_yes": {
+    "t0": 0.0322,
+    "t1": 0.0588
+   }
+  },
+  "dbf59f43a08129a63fcc5c2688e91e46ade67e7fb8fa283f96866139e3b9543a": {
+   "cost_usd": 4.392e-05,
+   "p_yes": {
+    "t0": 0.2165
+   }
+  },
+  "de39a812060619b67a8ff1bdd88f60e09208699a3363ebe8757f608b87b8492b": {
+   "cost_usd": 4.2239999999999995e-05,
+   "p_yes": {
+    "t0": 0.0741
+   }
+  },
+  "de3c6d4fea92426855cf44bd2eea5c667087d606a9cb166849c26006573f86b1": {
+   "cost_usd": 7.248e-05,
+   "p_yes": {
+    "t0": 0.1232,
+    "t1": 0.3397
+   }
+  },
+  "df4135d8771f540470a6ce32766235dc6bdd4867c2416d2b5b2ec02779c55e92": {
+   "cost_usd": 4.5839999999999995e-05,
+   "p_yes": {
+    "t0": 0.9655
+   }
+  },
+  "df66b556ac0871c56f301f10f40bfdfdf10c02880c9e674b65553d0042bf1671": {
+   "cost_usd": 4.344e-05,
+   "p_yes": {
+    "t0": 0.852
+   }
+  },
+  "df694593889c1026f8e87980b23453a479ae7a6ea99036341ef20c8a6f36d213": {
+   "cost_usd": 4.319999999999999e-05,
+   "p_yes": {
+    "t0": 0.2582
+   }
+  },
+  "e0ea59bd4e9c6f355331e0b3dbd51119ff8f11a851e2c52dc9f6e90331f6ce7f": {
+   "cost_usd": 4.68e-05,
+   "p_yes": {
+    "t0": 0.9206
+   }
+  },
+  "e140e6d5a9a3937584c70ea289d17eb3d337e0e64191423da5a817fff7978d19": {
+   "cost_usd": 4.823999999999999e-05,
+   "p_yes": {
+    "t0": 0.9359
+   }
+  },
+  "e251865b9b40392f4bdaa272c59d0d9fa1e555a9299e720c7e4f1756cb796557": {
+   "cost_usd": 4.8e-05,
+   "p_yes": {
+    "t0": 0.1126
+   }
+  },
+  "e2b598b8e3891823546da3557f559f76e5ad0749afef0164b1a0f950692c21e2": {
+   "cost_usd": 4.536e-05,
+   "p_yes": {
+    "t0": 0.0221
+   }
+  },
+  "e33405a8dffa1dc55e5a034841bebf2f71ddcb994a87281cf403f8a847a2cd80": {
+   "cost_usd": 7.439999999999999e-05,
+   "p_yes": {
+    "t0": 0.0972,
+    "t1": 0.3
+   }
+  },
+  "e363a6115f0dcc8b5472a91dd49f455089daf0a29a58afedae6914447909285d": {
+   "cost_usd": 4.464e-05,
+   "p_yes": {
+    "t0": 0.2057
+   }
+  },
+  "e3c0efd5151c0ea4b8fdc0084e418aab8833a979f6eb85197c9354137e8b8d8c": {
+   "cost_usd": 4.608e-05,
+   "p_yes": {
+    "t0": 0.1536
+   }
+  },
+  "e42457c9dab8462a59673c7900037bfdb076f276bb6e60089a3f8a55ed8e3ef9": {
+   "cost_usd": 4.44e-05,
+   "p_yes": {
+    "t0": 0.159
+   }
+  },
+  "e4bab2c5841adbeafc20ee192b1d96881072eee57b88d1f0a3a751b8e87c01ff": {
+   "cost_usd": 4.5839999999999995e-05,
+   "p_yes": {
+    "t0": 0.1735
+   }
+  },
+  "e58fca4ee30690282c4fdd44c5b7a9aa3dbd3979d589e86d52b6cb13de3ed9e7": {
+   "cost_usd": 4.632e-05,
+   "p_yes": {
+    "t0": 0.9433
+   }
+  },
+  "e5d279d25dea61a44dbd45b45427101668640e06ae737589caaf6997de0fdf9a": {
+   "cost_usd": 0.00014472,
+   "p_yes": {
+    "t0": 0.8584
+   }
+  },
+  "e6372db7a95700e3236966771a6e43f677391c6cb7a6fdfc676d2a2f253a7cc4": {
+   "cost_usd": 7.608e-05,
+   "p_yes": {
+    "t0": 0.0504,
+    "t1": 0.0758
+   }
+  },
+  "e7534c5e4c411efc57b9e77652294bd80f4f9a542cc5c7b0770d6fc2552e3063": {
+   "cost_usd": 4.368e-05,
+   "p_yes": {
+    "t0": 0.165
+   }
+  },
+  "e83afdbaaf55243ec2afb5e2d1680e9322b21c77b98172f35d93e5bf4ed5dc98": {
+   "cost_usd": 4.752e-05,
+   "p_yes": {
+    "t0": 0.0201
+   }
+  },
+  "e841e1387b9317f9db49e6cafdec23c0440599af48e84d1f7f0931958edc1404": {
+   "cost_usd": 0.00014952,
+   "p_yes": {
+    "t0": 0.0109
+   }
+  },
+  "e89002b39cf9fed4f37ac0c6c24b5f2449174193288da027c4c1a1ceff80b70e": {
+   "cost_usd": 7.32e-05,
+   "p_yes": {
+    "t0": 0.0201,
+    "t1": 0.024
+   }
+  },
+  "e99e7d4ba6e31c383b5ab3f8c056e497df85b2a66063aa6aecbcc565b90422f1": {
+   "cost_usd": 4.68e-05,
+   "p_yes": {
+    "t0": 0.0767
+   }
+  },
+  "e9fcc4246e1f862c189f8e7d3144466b115205975e2da10a7bf06e8dd29f47ca": {
+   "cost_usd": 4.632e-05,
+   "p_yes": {
+    "t0": 0.7849
+   }
+  },
+  "ea2f59d001a93dd8b4dfb4967c57a5b929aebb19313bcaf37197367c043b4cb3": {
+   "cost_usd": 4.5600000000000004e-05,
+   "p_yes": {
+    "t0": 0.1806
+   }
+  },
+  "ea345aefb42420c35b44dffa2783d60e948f4b4af88c744dd5ba4df813572c90": {
+   "cost_usd": 4.5600000000000004e-05,
+   "p_yes": {
+    "t0": 0.9288
+   }
+  },
+  "ea3fc1049069d443978ab44400a0f979a293688796fca2ad9e58b5392e49d394": {
+   "cost_usd": 4.608e-05,
+   "p_yes": {
+    "t0": 0.0727
+   }
+  },
+  "ea8ee439cde77bd9ba9f6cbbac08958986b84eec97db8df15efe78f252ecfe77": {
+   "cost_usd": 7.488e-05,
+   "p_yes": {
+    "t0": 0.023,
+    "t1": 0.0519
+   }
+  },
+  "ec282b6d9b00daf289fa6ffcb4a68888c37990ec9f7ecc709cdfe94c10581b74": {
+   "cost_usd": 4.5839999999999995e-05,
+   "p_yes": {
+    "t0": 0.0673
+   }
+  },
+  "ed3df141140629db7137d1d5f6771a9e6488dac42be5d47173e193d963f5d25d": {
+   "cost_usd": 7.439999999999999e-05,
+   "p_yes": {
+    "t0": 0.0126,
+    "t1": 0.0317
+   }
+  },
+  "edbbbfa677d37b0d6588f6de8a3abd18f8408d2eb752579f77b96135d36de439": {
+   "cost_usd": 7.224e-05,
+   "p_yes": {
+    "t0": 0.1138,
+    "t1": 0.6259
+   }
+  },
+  "ee19e1ea9dcee693e8b3d9a5bb1bf925b97f4cb4c65d414b7edd109a89c69c03": {
+   "cost_usd": 4.848e-05,
+   "p_yes": {
+    "t0": 0.0366
+   }
+  },
+  "ee8872b0b89fb26537dd6804713e99dcd5ed519fb6f4f79708ba5d61ebba2da8": {
+   "cost_usd": 4.2239999999999995e-05,
+   "p_yes": {
+    "t0": 0.0433
+   }
+  },
+  "ef0377e9ae8f33c1fdfcc54bbde992abb36f85a01e5cca6bd8d2ffa7445507fa": {
+   "cost_usd": 4.992e-05,
+   "p_yes": {
+    "t0": 0.6848
+   }
+  },
+  "f14b9ee84847c4e26882fe3e4346472f6099d601759380f20360e2f2ed5f0b7b": {
+   "cost_usd": 7.344e-05,
+   "p_yes": {
+    "t0": 0.9663,
+    "t1": 0.119
+   }
+  },
+  "f15c771320470d70a6d55f0d6f33e1b4d92e132e760d502bc55f0e7027392c21": {
+   "cost_usd": 4.8e-05,
+   "p_yes": {
+    "t0": 0.1134
+   }
+  },
+  "f1da09d36bfe8f8330d83ede8d7654bae9aa0f69418c8e437b65d40d018e5bb9": {
+   "cost_usd": 7.775999999999999e-05,
+   "p_yes": {
+    "t0": 0.0172,
+    "t1": 0.0542
+   }
+  },
+  "f3597266d3a56467c50b0372cf587b4e5e1686397a51f18693ba949ec0a956be": {
+   "cost_usd": 7.392e-05,
+   "p_yes": {
+    "t0": 0.0975,
+    "t1": 0.1974
+   }
+  },
+  "f3b24462f596885292521b2633b0bb6ae0d1b4bdedafebbad2045fcca3afb6d6": {
+   "cost_usd": 8.112e-05,
+   "p_yes": {
+    "t0": 0.0162,
+    "t1": 0.0299
+   }
+  },
+  "f4dea1523933ac9d13058df70ffb62d9a69917716851f4477d50c40395f44db7": {
+   "cost_usd": 4.392e-05,
+   "p_yes": {
+    "t0": 0.0902
+   }
+  },
+  "f55fbff5283c3d0bd9c51ad43e86320b05c4b622a1feade497df5e348739338a": {
+   "cost_usd": 4.944e-05,
+   "p_yes": {
+    "t0": 0.8449
+   }
+  },
+  "f5e52511be6c0b0c90ba7fc0b0f1089748632cf44ce16c61bdcade317ac97792": {
+   "cost_usd": 4.488e-05,
+   "p_yes": {
+    "t0": 0.305
+   }
+  },
+  "f60da335f58260770c106e9c5a79107b227da9edfe984bef0e54cc7a5e8c5b06": {
+   "cost_usd": 4.776e-05,
+   "p_yes": {
+    "t0": 0.0656
+   }
+  },
+  "f6bef57cdc2ee9a020a35ec8223a88a726869a791555c29456e949e5040076ae": {
+   "cost_usd": 4.5839999999999995e-05,
+   "p_yes": {
+    "t0": 0.1056
+   }
+  },
+  "f81aadbfe26f7f0e0d51db4424a5b6a81e8e828fa2e77a0d5aeae2290f3cc0bb": {
+   "cost_usd": 7.488e-05,
+   "p_yes": {
+    "t0": 0.0294,
+    "t1": 0.0698
+   }
+  },
+  "f82995a779e55bbc06c0f971f1400386572a4e175fea68ce1d74958ce607590d": {
+   "cost_usd": 7.368e-05,
+   "p_yes": {
+    "t0": 0.0289,
+    "t1": 0.0946
+   }
+  },
+  "f8852c928b891fcd32c4d709286a58c0e9818990f2eecba81c4be7ee924c2d35": {
+   "cost_usd": 5.04e-05,
+   "p_yes": {
+    "t0": 0.1392
+   }
+  },
+  "f9616acc6cf63f2bb8ce5e2643fff8d142feaa02dfb6a352156bee3607e65132": {
+   "cost_usd": 4.848e-05,
+   "p_yes": {
+    "t0": 0.9342
+   }
+  },
+  "fa087e077721d45db846c8b3c050751a201c20e34189e06d3cea43dfc66b91af": {
+   "cost_usd": 0.00012623999999999998,
+   "p_yes": {
+    "t0": 0.9309
+   }
+  },
+  "fa6afc465d4cb3ea9493b44a2f72234731dbf2f307f5994f5269be2b0cc63dcf": {
+   "cost_usd": 4.632e-05,
+   "p_yes": {
+    "t0": 0.0703
+   }
+  },
+  "fbf2c27e6c15ae067ef272c1f73783b213d92ba933b27ffbac61c17c6edd32c2": {
+   "cost_usd": 7.511999999999999e-05,
+   "p_yes": {
+    "t0": 0.0309,
+    "t1": 0.0366
+   }
+  },
+  "fc6665cde1824a9c504cc244eaba360920bf8bb972509e5d418afefe7aff41a6": {
+   "cost_usd": 4.44e-05,
+   "p_yes": {
+    "t0": 0.0531
+   }
+  },
+  "fcf01d7589a3026e904795a2237a54750130983ebabcb1371677494ec4a697d8": {
+   "cost_usd": 7.416e-05,
+   "p_yes": {
+    "t0": 0.0231,
+    "t1": 0.0311
+   }
+  },
+  "fe04eefa51cf5d9fe46bf695554c01c62eee056b623fb384dd6e9e41d8e7d329": {
+   "cost_usd": 4.5839999999999995e-05,
+   "p_yes": {
+    "t0": 0.0621
+   }
+  },
+  "fe1b6580bcfcea15a83746fa8c865858131fb0f29f1c9bc231dcf2e01fbbf40e": {
+   "cost_usd": 4.0799999999999996e-05,
+   "p_yes": {
+    "t0": 0.174
+   }
+  },
+  "fe5929fffebd75e755ea720493c90dcd2c225e0b055597e674fd8a794770c775": {
+   "cost_usd": 4.896e-05,
+   "p_yes": {
+    "t0": 0.1862
+   }
+  }
+ },
+ "decision_model": "clef"
+}

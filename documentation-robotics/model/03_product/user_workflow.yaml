@@ -47,7 +47,7 @@ product.userworkflow.check-benchmark-gold-workflow:
   type: userworkflow
   layer_id: product
   name: Check Benchmark Gold Workflow
-  description: Open a gold-check proposal in gold mode, judge it on the Review page and write the gold back.
+  description: Open a gold-check proposal in gold mode, judge it on the Review page and write the gold back; then check the recorded runs' spurious items against the checked gold the same way.
   attributes:
     complexity: moderate
   metadata:

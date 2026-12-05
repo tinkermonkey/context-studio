@@ -16,10 +16,10 @@ Product features, capabilities, personas, and milestones.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 119   |
-| Intra-Layer Relationships | 191   |
-| Inter-Layer Relationships | 462   |
-| Inbound Relationships     | 363   |
+| Elements                  | 120   |
+| Intra-Layer Relationships | 193   |
+| Inter-Layer Relationships | 465   |
+| Inbound Relationships     | 366   |
 | Outbound Relationships    | 99    |
 
 **Cross-Layer References**:
@@ -130,7 +130,7 @@ Product features, capabilities, personas, and milestones.
 | `product.softwarecapability.workspace-administration`                | `softwarecapability` | 2             |
 | `product.softwarecapability.workspace-sync`                          | `softwarecapability` | 1             |
 | `product.userworkflow.adjudicate-a-client-plan`                      | `userworkflow`       | 6             |
-| `product.userworkflow.check-benchmark-gold-workflow`                 | `userworkflow`       | 4             |
+| `product.userworkflow.check-benchmark-gold-workflow`                 | `userworkflow`       | 5             |
 | `product.userworkflow.connect-an-agent`                              | `userworkflow`       | 4             |
 | `product.userworkflow.extract-a-document-into-a-dataset`             | `userworkflow`       | 5             |
 | `product.userworkflow.review-and-decide-a-proposal`                  | `userworkflow`       | 6             |
@@ -138,6 +138,7 @@ Product features, capabilities, personas, and milestones.
 | `product.workflowstep.apply-the-decisions`                           | `workflowstep`       | 4             |
 | `product.workflowstep.ask-the-agent-about-the-model`                 | `workflowstep`       | 3             |
 | `product.workflowstep.check-drift-against-the-client-spec`           | `workflowstep`       | 4             |
+| `product.workflowstep.check-the-spurious-candidates`                 | `workflowstep`       | 2             |
 | `product.workflowstep.clear-mechanical-operations-by-threshold`      | `workflowstep`       | 4             |
 | `product.workflowstep.client-lands-the-decisions`                    | `workflowstep`       | 3             |
 | `product.workflowstep.copy-the-mcp-command`                          | `workflowstep`       | 3             |
@@ -151,7 +152,7 @@ Product features, capabilities, personas, and milestones.
 | `product.workflowstep.review-the-client-plan`                        | `workflowstep`       | 4             |
 | `product.workflowstep.review-the-extraction-proposal`                | `workflowstep`       | 5             |
 | `product.workflowstep.see-the-citations`                             | `workflowstep`       | 3             |
-| `product.workflowstep.write-the-gold-back`                           | `workflowstep`       | 3             |
+| `product.workflowstep.write-the-gold-back`                           | `workflowstep`       | 4             |
 
 ## Inter-Layer Dependencies
 
@@ -532,6 +533,8 @@ flowchart TB
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.fix-a-rule-before-proposing-a-delete`                         | `product.feature.warn-before-proposing-a-delete`                                             | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value`                  | `product.feature.warn-before-removing-an-attribute-or-allowed-value`                         | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                      | `product.feature.mapping-rules-at-risk`                                                      | `product`    | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.gold-notes-show-for-a-spurious-candidate`                     | `product.feature.gold-mode`                                                                  | `product`    | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.gold-page-labels-the-spurious-candidates-check`               | `product.feature.gold-mode`                                                                  | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry`               | `product.feature.apply-failures-point-to-the-fix`                                            | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule`   | `product.feature.mapping-rule-replacement-suggestions`                                       | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.owning-taxonomy-fix-proposal-is-linked-to-the-blocked-change` | `product.feature.fix-rules-on-the-owning-taxonomy`                                           | `product`    | `tests`      | many-to-many | medium   |
@@ -540,6 +543,7 @@ flowchart TB
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.rule-editor-builds-each-kinds-params`                         | `product.feature.propose-mapping-rule-changes`                                               | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.rule-of-another-taxonomy-offers-a-proposal-there`             | `product.feature.fix-rules-on-the-owning-taxonomy`                                           | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.rules-at-risk-read`                                           | `product.feature.mapping-rules-at-risk`                                                      | `product`    | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.spurious-candidates-check-is-told-by-its-candidates`          | `product.feature.gold-mode`                                                                  | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks`           | `product.feature.fix-blocked-rules-from-review`                                              | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.start-the-fix-on-the-owning-taxonomy`                         | `product.feature.fix-rules-on-the-owning-taxonomy`                                           | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`               | `product.feature.suggested-mapping-rule-fixes`                                               | `product`    | `tests`      | many-to-many | medium   |
@@ -1182,18 +1186,21 @@ Start an empty review of a source from its Extract page, with no pipeline, and a
 
 #### Relationships
 
-| Type        | Related Element                                                      | Predicate       | Direction |
-| ----------- | -------------------------------------------------------------------- | --------------- | --------- |
-| inter-layer | `api.operation.export-gold`                                          | `exposes`       | inbound   |
-| inter-layer | `api.operation.list-gold`                                            | `exposes`       | inbound   |
-| inter-layer | `motivation.requirement.proposals-record-their-pipeline-and-version` | `satisfies`     | outbound  |
-| inter-layer | `ux.view.benchmark-gold-view`                                        | `realizes`      | inbound   |
-| inter-layer | `ux.view.proposal-detail-view`                                       | `realizes`      | inbound   |
-| intra-layer | `product.softwarecapability.extraction-benchmarking`                 | `realizes`      | outbound  |
-| intra-layer | `product.milestone.review-workflow`                                  | `scheduled-for` | outbound  |
-| intra-layer | `product.persona.ontology-curator`                                   | `serves`        | outbound  |
-| intra-layer | `product.workflowstep.open-the-gold-check`                           | `uses`          | inbound   |
-| intra-layer | `product.workflowstep.write-the-gold-back`                           | `uses`          | inbound   |
+| Type        | Related Element                                                              | Predicate       | Direction |
+| ----------- | ---------------------------------------------------------------------------- | --------------- | --------- |
+| inter-layer | `api.operation.export-gold`                                                  | `exposes`       | inbound   |
+| inter-layer | `api.operation.list-gold`                                                    | `exposes`       | inbound   |
+| inter-layer | `motivation.requirement.proposals-record-their-pipeline-and-version`         | `satisfies`     | outbound  |
+| inter-layer | `testing.testcasesketch.gold-notes-show-for-a-spurious-candidate`            | `tests`         | inbound   |
+| inter-layer | `testing.testcasesketch.gold-page-labels-the-spurious-candidates-check`      | `tests`         | inbound   |
+| inter-layer | `testing.testcasesketch.spurious-candidates-check-is-told-by-its-candidates` | `tests`         | inbound   |
+| inter-layer | `ux.view.benchmark-gold-view`                                                | `realizes`      | inbound   |
+| inter-layer | `ux.view.proposal-detail-view`                                               | `realizes`      | inbound   |
+| intra-layer | `product.softwarecapability.extraction-benchmarking`                         | `realizes`      | outbound  |
+| intra-layer | `product.milestone.review-workflow`                                          | `scheduled-for` | outbound  |
+| intra-layer | `product.persona.ontology-curator`                                           | `serves`        | outbound  |
+| intra-layer | `product.workflowstep.open-the-gold-check`                                   | `uses`          | inbound   |
+| intra-layer | `product.workflowstep.write-the-gold-back`                                   | `uses`          | inbound   |
 
 ### Graph View {#graph-view}
 
@@ -3199,7 +3206,7 @@ Context Studio packaged as an installable Tauri desktop app (/app): a shell, a b
 
 **Type**: `softwarecapability`
 
-Benchmark replay, gold check and write-back, and comparing two pipelines' proposals.
+Benchmark replay, gold check and write-back (the gold itself, then the recorded runs' spurious items), and comparing two pipelines' proposals.
 
 #### Attributes
 
@@ -3478,7 +3485,7 @@ A client's plan arrives as a proposal, the curator reviews it, and the client re
 
 **Type**: `userworkflow`
 
-Open a gold-check proposal in gold mode, judge it on the Review page and write the gold back.
+Open a gold-check proposal in gold mode, judge it on the Review page and write the gold back; then check the recorded runs' spurious items against the checked gold the same way.
 
 #### Attributes
 
@@ -3492,6 +3499,7 @@ Open a gold-check proposal in gold mode, judge it on the Review page and write t
 | ----------- | ---------------------------------------------------------------- | ---------- | --------- |
 | inter-layer | `motivation.outcome.extraction-proposals-worth-a-reviewers-time` | `delivers` | outbound  |
 | inter-layer | `business.businessprocess.check-benchmark-gold`                  | `realizes` | outbound  |
+| intra-layer | `product.workflowstep.check-the-spurious-candidates`             | `composes` | outbound  |
 | intra-layer | `product.workflowstep.judge-the-gold-candidates`                 | `composes` | outbound  |
 | intra-layer | `product.workflowstep.open-the-gold-check`                       | `composes` | outbound  |
 | intra-layer | `product.workflowstep.write-the-gold-back`                       | `composes` | outbound  |
@@ -3664,6 +3672,29 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 | intra-layer | `product.workflowstep.client-lands-the-decisions` | `flows-to` | outbound  |
 | intra-layer | `product.feature.check-drift`                     | `uses`     | outbound  |
 | intra-layer | `product.workflowstep.review-the-client-plan`     | `flows-to` | inbound   |
+
+### Check the Spurious Candidates {#check-the-spurious-candidates}
+
+**ID**: `product.workflowstep.check-the-spurious-candidates`
+
+**Type**: `workflowstep`
+
+extraction_benchmark.py check --spurious proposes, in the document's gold-check dataset, what 2+ recorded runs (--min-runs) extract that matches nothing in gold, each with its earliest passage, run count and near-match gold elements; the reviewer accepts it (a new gold element), accepts it as a near match (its title becomes an alias) or rejects it (excluded), and write-gold writes the verdicts back.
+
+#### Attributes
+
+| Name     | Value                                                                                                  |
+| -------- | ------------------------------------------------------------------------------------------------------ |
+| action   | Propose the recorded runs' spurious items in the gold check, judge them and write them back            |
+| outcome  | Gold holds what the runs found and it missed, the names it lacked as aliases, and the rest as excluded |
+| sequence | 4                                                                                                      |
+
+#### Relationships
+
+| Type        | Related Element                                      | Predicate  | Direction |
+| ----------- | ---------------------------------------------------- | ---------- | --------- |
+| intra-layer | `product.userworkflow.check-benchmark-gold-workflow` | `composes` | inbound   |
+| intra-layer | `product.workflowstep.write-the-gold-back`           | `flows-to` | inbound   |
 
 ### Clear Mechanical Operations by Threshold {#clear-mechanical-operations-by-threshold}
 
@@ -3981,8 +4012,9 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 | ----------- | ---------------------------------------------------- | ---------- | --------- |
 | intra-layer | `product.userworkflow.check-benchmark-gold-workflow` | `composes` | inbound   |
 | intra-layer | `product.workflowstep.judge-the-gold-candidates`     | `flows-to` | inbound   |
+| intra-layer | `product.workflowstep.check-the-spurious-candidates` | `flows-to` | outbound  |
 | intra-layer | `product.feature.gold-mode`                          | `uses`     | outbound  |
 
 ---
 
-Generated: 2026-12-05T01:27:35.865Z | Model Version: 0.1.0
+Generated: 2026-12-05T12:53:16.355Z | Model Version: 0.1.0

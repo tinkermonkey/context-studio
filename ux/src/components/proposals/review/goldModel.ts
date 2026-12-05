@@ -67,6 +67,11 @@ export interface GoldCheck {
   elements: Record<string, GoldElement>;
   /** By the relationship operation's seq. */
   relationships: Record<string, GoldRelationship>;
+  /**
+   * Its operations are the recorded runs' spurious items, not the gold itself
+   * (`extraction_benchmark.py check --spurious`).
+   */
+  spurious: boolean;
 }
 
 export const SPLIT_CHIP: Record<Split, ChipVariant> = { dev: "cyan", holdout: "violet" };
@@ -120,6 +125,7 @@ export function goldCheckOf(proposal: ChangeProposal | undefined): GoldCheck | u
     split: meta.split === "holdout" ? "holdout" : "dev",
     elements,
     relationships,
+    spurious: Object.keys(asRecord(meta.candidates) ?? {}).length > 0,
   };
 }
 
@@ -199,6 +205,8 @@ export interface GoldRow {
   proposalId: string;
   document: string;
   split: Split;
+  /** A check of the recorded runs' spurious items, not of the gold itself. */
+  spurious: boolean;
   individuals: number;
   relationships: number;
   decided: number;
@@ -226,6 +234,7 @@ export function goldRow(proposal: ChangeProposal, gold: GoldCheck): GoldRow {
     proposalId: proposal.id,
     document: gold.document,
     split: gold.split,
+    spurious: gold.spurious,
     individuals: sum(reviewed.filter((c) => c.kind === "individual")),
     relationships: sum(reviewed.filter((c) => c.kind === "relationship")),
     decided,

@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 93    |
+| Elements                  | 96    |
 | Intra-Layer Relationships | 61    |
-| Inter-Layer Relationships | 198   |
+| Inter-Layer Relationships | 201   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 198   |
+| Outbound Relationships    | 201   |
 
 **Cross-Layer References**:
 
@@ -61,6 +61,8 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value`                               | `testcasesketch`      | 0             |
 | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                                   | `testcasesketch`      | 1             |
 | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                                       | `testcasesketch`      | 1             |
+| `testing.testcasesketch.gold-notes-show-for-a-spurious-candidate`                                  | `testcasesketch`      | 0             |
+| `testing.testcasesketch.gold-page-labels-the-spurious-candidates-check`                            | `testcasesketch`      | 0             |
 | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `testcasesketch`      | 1             |
 | `testing.testcasesketch.landed-proposal-offers-the-reversal`                                       | `testcasesketch`      | 1             |
 | `testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet`                  | `testcasesketch`      | 0             |
@@ -82,6 +84,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.seeded-errors-are-built-and-scored-offline`                                | `testcasesketch`      | 1             |
 | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `testcasesketch`      | 1             |
 | `testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits`                                | `testcasesketch`      | 1             |
+| `testing.testcasesketch.spurious-candidates-check-is-told-by-its-candidates`                       | `testcasesketch`      | 0             |
 | `testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks`                        | `testcasesketch`      | 0             |
 | `testing.testcasesketch.start-the-fix-on-the-owning-taxonomy`                                      | `testcasesketch`      | 0             |
 | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`                            | `testcasesketch`      | 0             |
@@ -202,6 +205,8 @@ flowchart TB
 | `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                                   | `ux.view.mapping-detail-view`                                                      | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                                       | `motivation.requirement.focus-by-folding-panes-to-rails`                           | `motivation`  | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.tests.ux.librarycomponent`                   | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                                       | `ux.librarycomponent.pane-rail`                                                    | `ux`          | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.gold-notes-show-for-a-spurious-candidate`                                  | `product.feature.gold-mode`                                                        | `product`     | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.gold-page-labels-the-spurious-candidates-check`                            | `product.feature.gold-mode`                                                        | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `motivation.requirement.reason-codes-for-every-reject`                             | `motivation`  | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `api.operation.reject-proposal`                                                    | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.landed-proposal-offers-the-reversal`                                       | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`        | `motivation`  | `satisfies`  | many-to-many | high     |
@@ -242,6 +247,7 @@ flowchart TB
 | `testing.testcasesketch.tests.navigation.route`                      | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `navigation.route.proposal-detail-route`                                           | `navigation`  | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `ux.subview.proposal-id-resolver`                                                  | `ux`          | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits`                                | `application.applicationfunction.split-witness`                                    | `application` | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.spurious-candidates-check-is-told-by-its-candidates`                       | `product.feature.gold-mode`                                                        | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks`                        | `application.applicationfunction.staged-mapping-fixes-apply-first`                 | `application` | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks`                        | `product.feature.fix-blocked-rules-from-review`                                    | `product`     | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.start-the-fix-on-the-owning-taxonomy`                                      | `product.feature.fix-rules-on-the-owning-taxonomy`                                 | `product`     | `tests`      | many-to-many | medium   |
@@ -998,6 +1004,46 @@ With the list folded to a rail, J/K move the selection (the notch follows) and A
 | inter-layer | `ux.librarycomponent.pane-rail`                          | `tests`     | outbound  |
 | intra-layer | `testing.testcoveragetarget.pane-rails`                  | `composes`  | inbound   |
 
+### Gold Notes Show for a Spurious Candidate {#gold-notes-show-for-a-spurious-candidate}
+
+**ID**: `testing.testcasesketch.gold-notes-show-for-a-spurious-candidate`
+
+**Type**: `testcasesketch`
+
+In gold mode the inspector shows an operation's note (its run count) for an element not in gold, a spurious candidate, and not for one in gold.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `product.feature.gold-mode` | `tests`   | outbound  |
+
+### Gold Page Labels the Spurious Candidates Check {#gold-page-labels-the-spurious-candidates-check}
+
+**ID**: `testing.testcasesketch.gold-page-labels-the-spurious-candidates-check`
+
+**Type**: `testcasesketch`
+
+The Gold page tells a check of the spurious candidates from the gold check of the same document with a 'spurious candidates' chip.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `product.feature.gold-mode` | `tests`   | outbound  |
+
 ### Keep Current Rejects an Update {#keep-current-rejects-an-update}
 
 **ID**: `testing.testcasesketch.keep-current-rejects-an-update`
@@ -1461,6 +1507,26 @@ Unit: the split witness marks 'Torx T20, T25', 'Copper water supply kits WX8X2, 
 | ----------- | ------------------------------------------------ | ---------- | --------- |
 | inter-layer | `application.applicationfunction.split-witness`  | `tests`    | outbound  |
 | intra-layer | `testing.testcoveragetarget.extraction-pipeline` | `composes` | inbound   |
+
+### Spurious Candidates Check Is Told by Its Candidates {#spurious-candidates-check-is-told-by-its-candidates}
+
+**ID**: `testing.testcasesketch.spurious-candidates-check-is-told-by-its-candidates`
+
+**Type**: `testcasesketch`
+
+goldCheckOf marks a gold check as a check of the spurious candidates when its metadata holds candidates.
+
+#### Attributes
+
+| Name   | Value     |
+| ------ | --------- |
+| status | automated |
+
+#### Relationships
+
+| Type        | Related Element             | Predicate | Direction |
+| ----------- | --------------------------- | --------- | --------- |
+| inter-layer | `product.feature.gold-mode` | `tests`   | outbound  |
 
 ### Staged fix applies ahead of the change it unblocks {#staged-fix-applies-ahead-of-the-change-it-unblocks}
 
@@ -2532,4 +2598,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-05T02:01:04.440Z | Model Version: 0.1.0
+Generated: 2026-12-05T12:53:16.355Z | Model Version: 0.1.0

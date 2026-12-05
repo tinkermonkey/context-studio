@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-05T10:45:06.019Z
+# Last updated: 2026-12-05T12:53:16.297Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -21153,4 +21153,32 @@
   predicate: accesses
   layer: application
   targetLayer: data-model
+  category: structural
+- source: product.workflowstep.write-the-gold-back
+  target: product.workflowstep.check-the-spurious-candidates
+  predicate: flows-to
+  layer: product
+  category: structural
+- source: product.userworkflow.check-benchmark-gold-workflow
+  target: product.workflowstep.check-the-spurious-candidates
+  predicate: composes
+  layer: product
+  category: structural
+- source: testing.testcasesketch.gold-notes-show-for-a-spurious-candidate
+  target: product.feature.gold-mode
+  predicate: tests
+  layer: testing
+  targetLayer: product
+  category: structural
+- source: testing.testcasesketch.gold-page-labels-the-spurious-candidates-check
+  target: product.feature.gold-mode
+  predicate: tests
+  layer: testing
+  targetLayer: product
+  category: structural
+- source: testing.testcasesketch.spurious-candidates-check-is-told-by-its-candidates
+  target: product.feature.gold-mode
+  predicate: tests
+  layer: testing
+  targetLayer: product
   category: structural
