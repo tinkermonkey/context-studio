@@ -914,3 +914,43 @@ testing.testcasesketch.a-non-english-source-is-reported-not-skipped:
     created_at: 2026-12-04T21:39:43.447Z
     updated_at: 2026-12-04T21:39:43.447Z
     version: 1
+testing.testcasesketch.a-why-lands-as-a-proposal-for-review:
+  id: 72802d82-02bb-405e-8af7-3acc5fbc1250
+  path: testing.testcasesketch.a-why-lands-as-a-proposal-for-review
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: A why lands as a proposal for review
+  description: "Route and service tests: another class gives an example to each test between the two classes with the answer its polarities call for; with none, a draft test with toward and away attachments and a yes example; none or new entity says no to the proposed class's tests; never auto-applied; refusals are 422."
+  attributes:
+    status: draft
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/routes/test_review_why_routes.py
+        symbol: test_a_why_lands_as_a_proposal_for_review
+      - file: local-server/tests/integration/versioning/test_review_why.py
+  metadata:
+    created_at: 2026-12-05T00:29:30.123Z
+    updated_at: 2026-12-05T00:29:30.123Z
+    version: 1
+testing.testcasesketch.why-proposes-from-the-inspector:
+  id: 7fbd1ccd-8792-4a0b-b877-b41545584d24
+  path: testing.testcasesketch.why-proposes-from-the-inspector
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Why? proposes from the inspector
+  description: "Component test: Why? opens the form, needs a class for 'Another class' and a line, sends the request and shows the proposal it made, with errors clearing as the reviewer types."
+  attributes:
+    status: draft
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalReview.test.tsx
+        symbol: capturing the why (#1995)
+      - file: ux/src/components/proposals/review/__tests__/CaptureWhy.test.tsx
+  metadata:
+    created_at: 2026-12-05T00:29:30.123Z
+    updated_at: 2026-12-05T00:29:30.123Z
+    version: 1

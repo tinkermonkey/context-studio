@@ -1,0 +1,442 @@
+- type: add
+  elementId: api.operation.propose-review-why
+  layerName: api
+  after:
+    id: 5dca8c94-f2d8-4d01-802e-0c78e240bfb4
+    path: api.operation.propose-review-why
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Propose Review Why
+    description: "POST /api/proposals/{proposal_id}/why: a reviewer's why on an individual create (operation_id, should_be class | new_entity | none, class_id, reason) proposed as litmus examples or a draft test; 201 with the new proposal, 404 no proposal, 422 when it doesn't fit."
+    attributes:
+      operationId: propose_review_why_api_proposals__proposal_id__why_post
+      summary: Propose Review Why
+      tags: proposals
+      http_method: POST
+      http_path: /api/proposals/{proposal_id}/why
+    metadata:
+      created_at: 2026-12-05T00:29:18.870Z
+      updated_at: 2026-12-05T00:29:18.870Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/proposals_routes.py
+          symbol: propose_review_why
+  timestamp: 2026-12-05T00:29:18.879Z
+  sequenceNumber: 0
+- type: add
+  elementId: api.responses.propose-review-why-responses
+  layerName: api
+  after:
+    id: 500b0c5b-104a-4f3b-8d30-d0030ca41fba
+    path: api.responses.propose-review-why-responses
+    spec_node_id: api.responses
+    type: responses
+    layer_id: api
+    name: propose-review-why-responses
+    description: "201: the new proposal (ChangeProposalResponse); 404 no proposal; 422 the operation isn't an individual create with an existing class, the class is missing, the same or in another taxonomy, or the reason is blank."
+    metadata:
+      created_at: 2026-12-05T00:29:18.870Z
+      updated_at: 2026-12-05T00:29:18.870Z
+      version: 1
+  timestamp: 2026-12-05T00:29:18.879Z
+  sequenceNumber: 1
+- type: add
+  elementId: ux.dataconfig.use-propose-review-why
+  layerName: ux
+  after:
+    id: 0c202d41-87b3-4610-8dd9-3ab60fd3ac4a
+    path: ux.dataconfig.use-propose-review-why
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useProposeReviewWhy
+    description: Mutation posting a reviewer's why to /api/proposals/{id}/why; caches the new proposal.
+    attributes:
+      source: api
+      target: api.operation.propose-review-why
+    metadata:
+      created_at: 2026-12-05T00:29:18.870Z
+      updated_at: 2026-12-05T00:29:18.870Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/proposals/useProposalMutations.ts
+          symbol: useProposeReviewWhy
+  timestamp: 2026-12-05T00:29:18.879Z
+  sequenceNumber: 2
+- type: add
+  elementId: ux.subview.capture-why
+  layerName: ux
+  after:
+    id: 1f331c84-c65e-4580-84a3-e8788e4218bb
+    path: ux.subview.capture-why
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Capture Why
+    description: "In the inspector, next to Accept and Reject on an extracted element: 'Why?' opens a form to pick what it should have been (another class, through the class picker; a new entity; nothing), write one line, and propose it; then links the proposal it made."
+    metadata:
+      created_at: 2026-12-05T00:29:18.870Z
+      updated_at: 2026-12-05T00:29:18.870Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/review/CaptureWhy.tsx
+          symbol: CaptureWhy
+  timestamp: 2026-12-05T00:29:18.879Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: api.operation.propose-review-why::composes::api.responses.propose-review-why-responses
+  layerName: api
+  after:
+    source: api.operation.propose-review-why
+    target: api.responses.propose-review-why-responses
+    predicate: composes
+    layer: api
+    category: structural
+  timestamp: 2026-12-05T00:29:18.879Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: ux.dataconfig.use-propose-review-why::maps-to::api.response.change-proposal-response
+  layerName: ux
+  after:
+    source: ux.dataconfig.use-propose-review-why
+    target: api.response.change-proposal-response
+    predicate: maps-to
+    layer: ux
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-05T00:29:18.879Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: ux.subview.capture-why::binds-to::ux.dataconfig.use-propose-review-why
+  layerName: ux
+  after:
+    source: ux.subview.capture-why
+    target: ux.dataconfig.use-propose-review-why
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-05T00:29:18.879Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: ux.view.proposal-detail-view::composes::ux.subview.capture-why
+  layerName: ux
+  after:
+    source: ux.view.proposal-detail-view
+    target: ux.subview.capture-why
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-05T00:29:18.879Z
+  sequenceNumber: 7
+- type: add
+  elementId: product.feature.capture-the-why-in-review
+  layerName: product
+  after:
+    id: d1e1e1b6-989a-40d0-9973-2f82f61eaea3
+    path: product.feature.capture-the-why-in-review
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Capture the Why in Review
+    description: "Next to Accept and Reject on an extracted element, 'Why?' records what it should have been (another class, a new entity the taxonomy has no class for, or nothing) and one line on why. It becomes a proposal on the class's taxonomy, held for review: an example (origin reviewer) on each litmus test between the two classes, or a draft test that tells them apart when none can take one (#1995)."
+    attributes:
+      priority: medium
+      status: developing
+    metadata:
+      created_at: 2026-12-05T00:29:30.123Z
+      updated_at: 2026-12-05T00:29:30.123Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/review/CaptureWhy.tsx
+          symbol: CaptureWhy
+  timestamp: 2026-12-05T00:29:30.131Z
+  sequenceNumber: 8
+- type: add
+  elementId: motivation.requirement.a-reviewers-why-is-proposed-never-applied-at-once
+  layerName: motivation
+  after:
+    id: 6f02b3fd-8ebc-4214-a81a-8f3336c261ec
+    path: motivation.requirement.a-reviewers-why-is-proposed-never-applied-at-once
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: A reviewer's why is proposed, never applied at once
+    description: "A why captured in review becomes a proposal a person decides, whatever the taxonomy's approval policy allows, and it never retypes or decides the element it is about: in v1 litmus tests advise only."
+    attributes:
+      requirementType: functional
+      priority: high
+    metadata:
+      created_at: 2026-12-05T00:29:30.123Z
+      updated_at: 2026-12-05T00:29:30.123Z
+      version: 1
+  timestamp: 2026-12-05T00:29:30.131Z
+  sequenceNumber: 9
+- type: add
+  elementId: application.applicationservice.review-why-service
+  layerName: application
+  after:
+    id: 6b0009c5-8bb0-451b-8f72-72b5d565f5d0
+    path: application.applicationservice.review-why-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Review Why Service
+    description: "domain/versioning/review_why.py: ReviewWhyService.propose_why reads an individual create's proposed class, picks the litmus tests between it and the class it should have been (with none or a new entity, the tests on the proposed class; retired tests and tests whose polarities disagree left out), reads each one's expected answer from its polarities, and proposes the examples (the individual's evidence quotes, else its title) or a draft test with its attachments and example, review_only, on the class's taxonomy. A drafted test is named from the class titles (risk_not_assessment, is_assessment) with a number when taken; a second why on the same classes joins the open why proposal that drafts that test (amend) instead of drafting another."
+    attributes:
+      serviceType: synchronous
+    metadata:
+      created_at: 2026-12-05T00:29:30.123Z
+      updated_at: 2026-12-05T00:29:30.123Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/review_why.py
+          symbol: ReviewWhyService
+  timestamp: 2026-12-05T00:44:47.000Z
+  sequenceNumber: 10
+- type: add
+  elementId: testing.testcasesketch.a-why-lands-as-a-proposal-for-review
+  layerName: testing
+  after:
+    id: 72802d82-02bb-405e-8af7-3acc5fbc1250
+    path: testing.testcasesketch.a-why-lands-as-a-proposal-for-review
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: A why lands as a proposal for review
+    description: "Route and service tests: another class gives an example to each test between the two classes with the answer its polarities call for; with none, a draft test with toward and away attachments and a yes example; none or new entity says no to the proposed class's tests; never auto-applied; refusals are 422."
+    attributes:
+      status: draft
+    metadata:
+      created_at: 2026-12-05T00:29:30.123Z
+      updated_at: 2026-12-05T00:29:30.123Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/tests/integration/routes/test_review_why_routes.py
+          symbol: test_a_why_lands_as_a_proposal_for_review
+        - file: local-server/tests/integration/versioning/test_review_why.py
+  timestamp: 2026-12-05T00:29:30.131Z
+  sequenceNumber: 11
+- type: add
+  elementId: testing.testcasesketch.why-proposes-from-the-inspector
+  layerName: testing
+  after:
+    id: 7fbd1ccd-8792-4a0b-b877-b41545584d24
+    path: testing.testcasesketch.why-proposes-from-the-inspector
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Why? proposes from the inspector
+    description: "Component test: Why? opens the form, needs a class for 'Another class' and a line, sends the request and shows the proposal it made, with errors clearing as the reviewer types."
+    attributes:
+      status: draft
+    metadata:
+      created_at: 2026-12-05T00:29:30.123Z
+      updated_at: 2026-12-05T00:29:30.123Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/__tests__/ProposalReview.test.tsx
+          symbol: capturing the why (#1995)
+        - file: ux/src/components/proposals/review/__tests__/CaptureWhy.test.tsx
+  timestamp: 2026-12-05T00:29:30.131Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: product.feature.capture-the-why-in-review::scheduled-for::product.milestone.extraction-you-can-trust-on-real-documents
+  layerName: product
+  after:
+    source: product.feature.capture-the-why-in-review
+    target: product.milestone.extraction-you-can-trust-on-real-documents
+    predicate: scheduled-for
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T00:29:30.131Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: application.applicationservice.review-why-service::realizes::product.feature.capture-the-why-in-review
+  layerName: application
+  after:
+    source: application.applicationservice.review-why-service
+    target: product.feature.capture-the-why-in-review
+    predicate: realizes
+    layer: application
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T00:29:30.131Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: application.applicationservice.review-why-service::satisfies::motivation.requirement.a-reviewers-why-is-proposed-never-applied-at-once
+  layerName: application
+  after:
+    source: application.applicationservice.review-why-service
+    target: motivation.requirement.a-reviewers-why-is-proposed-never-applied-at-once
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T00:29:30.131Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: application.applicationservice.review-why-service::satisfies::motivation.requirement.litmus-tests-change-only-through-proposals
+  layerName: application
+  after:
+    source: application.applicationservice.review-why-service
+    target: motivation.requirement.litmus-tests-change-only-through-proposals
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T00:29:30.131Z
+  sequenceNumber: 16
+- type: relationship-add
+  elementId: application.applicationservice.review-why-service::depends-on::application.applicationservice.proposal-service
+  layerName: application
+  after:
+    source: application.applicationservice.review-why-service
+    target: application.applicationservice.proposal-service
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-05T00:29:30.131Z
+  sequenceNumber: 17
+- type: relationship-add
+  elementId: application.applicationservice.review-why-service::depends-on::application.applicationservice.litmus-service
+  layerName: application
+  after:
+    source: application.applicationservice.review-why-service
+    target: application.applicationservice.litmus-service
+    predicate: depends-on
+    layer: application
+    category: structural
+  timestamp: 2026-12-05T00:29:30.131Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: application.applicationservice.review-why-service::accesses::business.businessobject.litmus-test
+  layerName: application
+  after:
+    source: application.applicationservice.review-why-service
+    target: business.businessobject.litmus-test
+    predicate: accesses
+    layer: application
+    targetLayer: business
+    category: structural
+  timestamp: 2026-12-05T00:29:30.131Z
+  sequenceNumber: 19
+- type: relationship-add
+  elementId: api.operation.propose-review-why::references::application.applicationservice.review-why-service
+  layerName: api
+  after:
+    source: api.operation.propose-review-why
+    target: application.applicationservice.review-why-service
+    predicate: references
+    layer: api
+    targetLayer: application
+    category: structural
+  timestamp: 2026-12-05T00:29:30.131Z
+  sequenceNumber: 20
+- type: relationship-add
+  elementId: api.operation.propose-review-why::exposes::product.feature.capture-the-why-in-review
+  layerName: api
+  after:
+    source: api.operation.propose-review-why
+    target: product.feature.capture-the-why-in-review
+    predicate: exposes
+    layer: api
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T00:29:30.131Z
+  sequenceNumber: 21
+- type: relationship-add
+  elementId: testing.testcasesketch.a-why-lands-as-a-proposal-for-review::tests::api.operation.propose-review-why
+  layerName: testing
+  after:
+    source: testing.testcasesketch.a-why-lands-as-a-proposal-for-review
+    target: api.operation.propose-review-why
+    predicate: tests
+    layer: testing
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-05T00:29:30.131Z
+  sequenceNumber: 22
+- type: relationship-add
+  elementId: testing.testcasesketch.why-proposes-from-the-inspector::tests::ux.subview.capture-why
+  layerName: testing
+  after:
+    source: testing.testcasesketch.why-proposes-from-the-inspector
+    target: ux.subview.capture-why
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-05T00:29:30.131Z
+  sequenceNumber: 23
+- type: relationship-add
+  elementId: product.feature.capture-the-why-in-review::realizes::product.softwarecapability.proposal-review-and-apply
+  layerName: product
+  after:
+    source: product.feature.capture-the-why-in-review
+    target: product.softwarecapability.proposal-review-and-apply
+    predicate: realizes
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T00:29:38.471Z
+  sequenceNumber: 24
+- type: relationship-add
+  elementId: product.feature.capture-the-why-in-review::serves::product.persona.ontology-curator
+  layerName: product
+  after:
+    source: product.feature.capture-the-why-in-review
+    target: product.persona.ontology-curator
+    predicate: serves
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T00:29:38.471Z
+  sequenceNumber: 25
+- type: relationship-add
+  elementId: ux.view.proposal-detail-view::binds-to::ux.dataconfig.use-propose-review-why
+  layerName: ux
+  after:
+    source: ux.view.proposal-detail-view
+    target: ux.dataconfig.use-propose-review-why
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-05T00:29:38.471Z
+  sequenceNumber: 26
+- type: relationship-add
+  elementId: testing.testcoveragetarget.one-review-page::covers::ux.subview.capture-why
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.one-review-page
+    target: ux.subview.capture-why
+    predicate: covers
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-05T00:29:38.471Z
+  sequenceNumber: 27
+- type: relationship-add
+  elementId: application.applicationservice.review-why-service::accesses::data-model.objectschema.litmus-test
+  layerName: application
+  after:
+    source: application.applicationservice.review-why-service
+    target: data-model.objectschema.litmus-test
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-05T00:29:38.471Z
+  sequenceNumber: 28

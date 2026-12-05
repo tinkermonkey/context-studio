@@ -18,8 +18,8 @@ Data entities, relationships, and data structure definitions.
 | ------------------------- | ----- |
 | Elements                  | 67    |
 | Intra-Layer Relationships | 11    |
-| Inter-Layer Relationships | 171   |
-| Inbound Relationships     | 82    |
+| Inter-Layer Relationships | 172   |
+| Inbound Relationships     | 83    |
 | Outbound Relationships    | 89    |
 
 **Cross-Layer References**:
@@ -213,6 +213,7 @@ flowchart TB
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.proposal-service`                           | `data-model.objectschema.operation-draft`                                            | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.proposal-service`                           | `data-model.objectschema.proposal-filter`                                            | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.proposal-service`                           | `data-model.objectschema.suggested-fix`                                              | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.review-why-service`                         | `data-model.objectschema.litmus-test`                                                | `data-model` | `accesses`  | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.advocate`                                          | `data-store.collection.advocate-versions`                                            | `data-store` | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.advocate`                                          | `data-store.collection.advocates`                                                    | `data-store` | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.advocate`                                          | `data-store.collection.taxonomy-advocates`                                           | `data-store` | `maps-to`   | many-to-many | medium   |
@@ -948,6 +949,7 @@ Lightweight snapshot descriptor of the in-memory knowledge graph state; carries 
 | inter-layer | `application.applicationcomponent.sqlite-litmus-repository` | `accesses` | inbound   |
 | inter-layer | `application.applicationservice.litmus-measurement`         | `accesses` | inbound   |
 | inter-layer | `application.applicationservice.litmus-service`             | `accesses` | inbound   |
+| inter-layer | `application.applicationservice.review-why-service`         | `accesses` | inbound   |
 | inter-layer | `data-store.collection.litmus-attachments`                  | `maps-to`  | outbound  |
 | inter-layer | `data-store.collection.litmus-examples`                     | `maps-to`  | outbound  |
 | inter-layer | `data-store.collection.litmus-tests`                        | `maps-to`  | outbound  |
@@ -1788,4 +1790,4 @@ String schema for entity identifiers — UUID v4 format, used as primary keys ac
 
 ---
 
-Generated: 2026-12-05T00:46:25.918Z | Model Version: 0.1.0
+Generated: 2026-12-05T01:08:08.295Z | Model Version: 0.1.0

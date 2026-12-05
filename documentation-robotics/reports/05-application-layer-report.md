@@ -16,11 +16,11 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 236   |
-| Intra-Layer Relationships | 522   |
-| Inter-Layer Relationships | 590   |
-| Inbound Relationships     | 296   |
-| Outbound Relationships    | 294   |
+| Elements                  | 237   |
+| Intra-Layer Relationships | 524   |
+| Inter-Layer Relationships | 596   |
+| Inbound Relationships     | 297   |
+| Outbound Relationships    | 299   |
 
 **Cross-Layer References**:
 
@@ -233,7 +233,7 @@ Application components, services, and interactions.
 | `application.applicationservice.individual-recognizer`                      | `applicationservice`       | 3             |
 | `application.applicationservice.individual-vector-index`                    | `applicationservice`       | 6             |
 | `application.applicationservice.litmus-measurement`                         | `applicationservice`       | 2             |
-| `application.applicationservice.litmus-service`                             | `applicationservice`       | 4             |
+| `application.applicationservice.litmus-service`                             | `applicationservice`       | 5             |
 | `application.applicationservice.llmprovider`                                | `applicationservice`       | 21            |
 | `application.applicationservice.metrics-collector`                          | `applicationservice`       | 3             |
 | `application.applicationservice.nlpprocessor`                               | `applicationservice`       | 4             |
@@ -250,10 +250,11 @@ Application components, services, and interactions.
 | `application.applicationservice.pipeline-selection-service`                 | `applicationservice`       | 25            |
 | `application.applicationservice.proposal-apply-rules`                       | `applicationservice`       | 3             |
 | `application.applicationservice.proposal-comparison-service`                | `applicationservice`       | 2             |
-| `application.applicationservice.proposal-service`                           | `applicationservice`       | 49            |
+| `application.applicationservice.proposal-service`                           | `applicationservice`       | 50            |
 | `application.applicationservice.reference-source`                           | `applicationservice`       | 6             |
 | `application.applicationservice.revert-service`                             | `applicationservice`       | 6             |
 | `application.applicationservice.review-value-service`                       | `applicationservice`       | 2             |
+| `application.applicationservice.review-why-service`                         | `applicationservice`       | 2             |
 | `application.applicationservice.schema-vector-index`                        | `applicationservice`       | 6             |
 | `application.applicationservice.semantic-query-engine`                      | `applicationservice`       | 2             |
 | `application.applicationservice.source-extraction-service`                  | `applicationservice`       | 15            |
@@ -473,6 +474,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice`              | `api.operation.preview-revert`                                                        | `application.applicationservice.revert-service`                                              | `application` | `references` | many-to-many | medium   |
 | `api.operation.realizes.application.applicationfunction`               | `api.operation.propose-reversal`                                                      | `application.applicationfunction.reversal-planning`                                          | `application` | `realizes`   | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.propose-reversal`                                                      | `application.applicationservice.proposal-service`                                            | `application` | `references` | many-to-many | medium   |
+| `api.operation.references.application.applicationservice`              | `api.operation.propose-review-why`                                                    | `application.applicationservice.review-why-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.propose-rule-fixes`                                                    | `application.applicationservice.proposal-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.publish-taxonomy`                                                      | `application.applicationservice.ontology-service`                                            | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.application.applicationservice`              | `api.operation.pull-changes`                                                          | `application.applicationservice.versioning-service`                                          | `application` | `references` | many-to-many | medium   |
@@ -789,6 +791,11 @@ flowchart TB
 | `application.applicationservice.realizes.business.businessservice`     | `application.applicationservice.review-value-service`                                 | `business.businessservice.pipeline-benchmarking-service`                                     | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.review-value-service`                                 | `product.feature.from-scratch-baseline-review`                                               | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.review-value-service`                                 | `product.feature.review-value`                                                               | `product`     | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.accesses.business.businessobject`      | `application.applicationservice.review-why-service`                                   | `business.businessobject.litmus-test`                                                        | `business`    | `accesses`   | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`      | `application.applicationservice.review-why-service`                                   | `data-model.objectschema.litmus-test`                                                        | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`              | `application.applicationservice.review-why-service`                                   | `product.feature.capture-the-why-in-review`                                                  | `product`     | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.review-why-service`                                   | `motivation.requirement.a-reviewers-why-is-proposed-never-applied-at-once`                   | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`      | `application.applicationservice.review-why-service`                                   | `motivation.requirement.litmus-tests-change-only-through-proposals`                          | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.realizes.business.businessservice`     | `application.applicationservice.source-extraction-service`                            | `business.businessservice.source-extraction-service`                                         | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`              | `application.applicationservice.source-extraction-service`                            | `product.feature.extraction-pre-review`                                                      | `product`     | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability`   | `application.applicationservice.source-extraction-service`                            | `product.softwarecapability.source-extraction`                                               | `product`     | `realizes`   | many-to-many | medium   |
@@ -5548,6 +5555,7 @@ domain/litmus/: LitmusService creates, updates and deletes litmus tests, their a
 | intra-layer | `application.applicationservice.litmus-measurement`                        | `depends-on` | inbound   |
 | intra-layer | `application.applicationcomponent.litmus-chat-tools`                       | `serves`     | outbound  |
 | intra-layer | `application.applicationservice.proposal-service`                          | `depends-on` | inbound   |
+| intra-layer | `application.applicationservice.review-why-service`                        | `depends-on` | inbound   |
 
 ### LLMProvider {#llmprovider}
 
@@ -6213,6 +6221,7 @@ Change proposals: create, decide, apply, reject (always with a reason code), reo
 | intra-layer | `application.applicationprocess.notes-to-claims-pipeline`                                 | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.schema-relationship-reflection-pipeline`                  | `serves`     | outbound  |
 | intra-layer | `application.applicationservice.review-value-service`                                     | `depends-on` | inbound   |
+| intra-layer | `application.applicationservice.review-why-service`                                       | `depends-on` | inbound   |
 
 ### ReferenceSource {#referencesource}
 
@@ -6298,6 +6307,33 @@ Aggregates people's decisions on individual extraction proposals by origin (impl
 | inter-layer | `product.feature.review-value`                           | `realizes`   | outbound  |
 | intra-layer | `application.applicationservice.pipeline-run-repository` | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.proposal-service`        | `depends-on` | outbound  |
+
+### Review Why Service {#review-why-service}
+
+**ID**: `application.applicationservice.review-why-service`
+
+**Type**: `applicationservice`
+
+domain/versioning/review_why.py: ReviewWhyService.propose_why reads an individual create's proposed class, picks the litmus tests between it and the class it should have been (with none or a new entity, the tests on the proposed class; retired tests and tests whose polarities disagree left out), reads each one's expected answer from its polarities, and proposes the examples (the individual's evidence quotes, else its title) or a draft test with its attachments and example, review_only, on the class's taxonomy. A drafted test is named from the class titles (risk_not_assessment, is_assessment) with a number when taken; a second why on the same classes joins the open why proposal that drafts that test (amend) instead of drafting another.
+
+#### Attributes
+
+| Name        | Value       |
+| ----------- | ----------- |
+| serviceType | synchronous |
+
+#### Relationships
+
+| Type        | Related Element                                                            | Predicate    | Direction |
+| ----------- | -------------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `api.operation.propose-review-why`                                         | `references` | inbound   |
+| inter-layer | `business.businessobject.litmus-test`                                      | `accesses`   | outbound  |
+| inter-layer | `data-model.objectschema.litmus-test`                                      | `accesses`   | outbound  |
+| inter-layer | `product.feature.capture-the-why-in-review`                                | `realizes`   | outbound  |
+| inter-layer | `motivation.requirement.a-reviewers-why-is-proposed-never-applied-at-once` | `satisfies`  | outbound  |
+| inter-layer | `motivation.requirement.litmus-tests-change-only-through-proposals`        | `satisfies`  | outbound  |
+| intra-layer | `application.applicationservice.litmus-service`                            | `depends-on` | outbound  |
+| intra-layer | `application.applicationservice.proposal-service`                          | `depends-on` | outbound  |
 
 ### SchemaVectorIndex {#schemavectorindex}
 
@@ -6680,4 +6716,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-05T00:46:25.918Z | Model Version: 0.1.0
+Generated: 2026-12-05T01:08:08.295Z | Model Version: 0.1.0

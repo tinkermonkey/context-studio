@@ -236,6 +236,7 @@ from domain.versioning.events import SyncCompleted
 from domain.versioning.ports import SyncTarget
 from domain.versioning.proposal_service import ProposalService
 from domain.versioning.proposals import ProposalSource
+from domain.versioning.review_why import ReviewWhyService
 from domain.versioning.revert_service import RevertService
 from domain.versioning.services import VersioningService
 from utils.logger import get_logger, register_otlp_handler
@@ -885,6 +886,10 @@ async def lifespan(app: FastAPI):
         app.state.mapping_service = mapping_service
         app.state.mapping_repo = mapping_repo
         app.state.litmus_service = litmus_service
+        # A reviewer's why becomes a proposed litmus example or draft test (#1995)
+        app.state.review_why_service = ReviewWhyService(
+            proposal_service, litmus_service, cast(OntologyRepository, ontology_repo)
+        )
         app.state.litmus_measurement = _litmus_measurement(
             settings, litmus_service, app.state.decision_models
         )

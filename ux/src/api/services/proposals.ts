@@ -19,6 +19,8 @@ export type ChangeProposalReopenRequest = components["schemas"]["ChangeProposalR
 export type AddIndividualRequest = components["schemas"]["AddIndividualRequest"];
 /** An individual create that names several things, split into one per part. */
 export type SplitIndividualRequest = components["schemas"]["SplitIndividualRequest"];
+/** A reviewer's why on an extracted individual: what it should have been, and one line (#1995). */
+export type ReviewWhyRequest = components["schemas"]["ReviewWhyRequest"];
 /** What a reviewer notes for benchmark gold on a decision: the tier, and also defensible classes. */
 export type ReviewAnnotation = components["schemas"]["ReviewAnnotationRequest"];
 /** Why a reviewer rejected an operation, as a code (sent with a reject, kept on the operation). */
@@ -212,6 +214,15 @@ class ProposalsService extends BaseService {
    */
   async splitIndividual(id: string, data: SplitIndividualRequest): Promise<ChangeProposal> {
     return this.post<ChangeProposal>(`/api/proposals/${id}/split`, data);
+  }
+
+  /**
+   * Propose a reviewer's why on an individual create as litmus examples, or a
+   * draft test, in a new proposal on its class's taxonomy, held for review. The
+   * element's own decision is untouched. 422 when the why doesn't fit.
+   */
+  async proposeReviewWhy(id: string, data: ReviewWhyRequest): Promise<ChangeProposal> {
+    return this.post<ChangeProposal>(`/api/proposals/${id}/why`, data);
   }
 
   async revertProposal(id: string): Promise<ChangeProposalRevertResponse> {
