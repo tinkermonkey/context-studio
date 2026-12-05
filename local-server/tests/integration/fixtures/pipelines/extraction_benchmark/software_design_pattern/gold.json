@@ -1,0 +1,730 @@
+{
+ "format": "extraction-benchmark/1",
+ "document": {
+  "id": "software_design_pattern",
+  "title": "Software design pattern",
+  "perspective": "patterns",
+  "source_url": "https://en.wikipedia.org/wiki/Software_design_pattern",
+  "revision": "1387981852",
+  "retrieved": "2026-12-05",
+  "license": "CC BY-SA 4.0",
+  "attribution": "Wikipedia contributors. Adapted: converted from the rendered HTML; navigation, infoboxes, figures, footnote markers and the See also, References, Further reading and External links sections removed.",
+  "dataset": {
+   "identifier": "bench-software-design-pattern",
+   "title": "Benchmark: Software design pattern (Wikipedia)"
+  }
+ },
+ "taxonomy": {
+  "identifier": "dr_spec",
+  "spec_version": "0.11.0",
+  "source_commit": "a06f0564a1a32dda9837e6b8053b619bc98ea22b"
+ },
+ "individuals": [
+  {
+   "key": "developer",
+   "title": "Developer",
+   "class": "motivation.stakeholder",
+   "tier": "supporting",
+   "description": "The programmer who uses design patterns and adapts a pattern's motif to a codebase.",
+   "aliases": [
+    "Programmer",
+    "Developers",
+    "Programmers"
+   ],
+   "acceptable_classes": [
+    "business.businessrole"
+   ],
+   "evidence": [
+    {
+     "quote": "A developer adapts the motif to their codebase to solve the problem described by the pattern.",
+     "start": 3689,
+     "end": 3782
+    },
+    {
+     "quote": "formalized best practices that the programmer may use to solve common problems when designing software",
+     "start": 444,
+     "end": 546
+    }
+   ]
+  },
+  {
+   "key": "faster-development",
+   "title": "Patterns speed up development",
+   "class": "motivation.value",
+   "tier": "core",
+   "description": "Design patterns speed up development by providing proven development paradigms.",
+   "aliases": [
+    "Faster development"
+   ],
+   "evidence": [
+    {
+     "quote": "Design patterns can speed up the development process by providing proven development paradigms.",
+     "start": 2212,
+     "end": 2307
+    }
+   ]
+  },
+  {
+   "key": "fewer-hidden-issues",
+   "title": "Reusing patterns helps prevent hidden issues",
+   "class": "motivation.value",
+   "tier": "core",
+   "description": "Reusing design patterns helps prevent the hidden, subtle issues of freshly written code.",
+   "evidence": [
+    {
+     "quote": "Reusing design patterns can help to prevent such issues",
+     "start": 2578,
+     "end": 2633
+    }
+   ]
+  },
+  {
+   "key": "code-readability",
+   "title": "Patterns make code more readable to those who know them",
+   "class": "motivation.value",
+   "tier": "core",
+   "description": "Reusing design patterns makes code more readable for people familiar with the patterns.",
+   "aliases": [
+    "Code readability"
+   ],
+   "evidence": [
+    {
+     "quote": "enhance code readability for those familiar with the patterns",
+     "start": 2639,
+     "end": 2700
+    }
+   ]
+  },
+  {
+   "key": "general-solutions",
+   "title": "General solutions not tied to a particular problem",
+   "class": "motivation.value",
+   "tier": "supporting",
+   "description": "Design patterns give general solutions, documented without specifics tied to one problem, usable in many contexts.",
+   "aliases": [
+    "Reusable solution"
+   ],
+   "evidence": [
+    {
+     "quote": "Design patterns provide general solutions, documented in a format that does not require specifics tied to a particular problem.",
+     "start": 2785,
+     "end": 2912
+    }
+   ]
+  },
+  {
+   "key": "flexibility",
+   "title": "Flexibility",
+   "class": "motivation.value",
+   "tier": "supporting",
+   "description": "Design patterns aim to make a design flexible, at the cost of extra indirection.",
+   "evidence": [
+    {
+     "quote": "In order to achieve flexibility",
+     "start": 19734,
+     "end": 19765
+    }
+   ]
+  },
+  {
+   "key": "hidden-issues-in-new-code",
+   "title": "Freshly written code has hidden issues that surface late",
+   "class": "motivation.driver",
+   "tier": "core",
+   "description": "New code often has hidden, subtle issues that only show up later in implementation and can cause major problems.",
+   "acceptable_classes": [
+    "motivation.assessment"
+   ],
+   "evidence": [
+    {
+     "quote": "Effective software design requires considering issues that may not become apparent until later in the implementation.",
+     "start": 2308,
+     "end": 2425
+    },
+    {
+     "quote": "Freshly written code can often have hidden, subtle issues that take time to be detected – issues that sometimes can cause major problems down the road.",
+     "start": 2426,
+     "end": 2577
+    }
+   ]
+  },
+  {
+   "key": "design-techniques-hard-to-generalize",
+   "title": "Software design techniques are hard to apply to a broad range of problems",
+   "class": "motivation.driver",
+   "tier": "supporting",
+   "description": "Software design techniques are difficult to apply beyond the problems they were made for.",
+   "acceptable_classes": [
+    "motivation.assessment"
+   ],
+   "evidence": [
+    {
+     "quote": "Software design techniques are difficult to apply to a broader range of problems.",
+     "start": 2703,
+     "end": 2784
+    }
+   ]
+  },
+  {
+   "key": "mutable-state-functional-languages",
+   "title": "Patterns that imply mutable state may not suit functional languages",
+   "class": "motivation.assessment",
+   "tier": "core",
+   "description": "Patterns that rely on mutable state may be unsuited to functional programming languages.",
+   "evidence": [
+    {
+     "quote": "Patterns that imply mutable state may be unsuited for functional programming languages.",
+     "start": 734,
+     "end": 821
+    }
+   ]
+  },
+  {
+   "key": "oo-patterns-non-oo-languages",
+   "title": "Object-oriented patterns may not suit non-object-oriented languages",
+   "class": "motivation.assessment",
+   "tier": "core",
+   "description": "Object-oriented patterns are not necessarily suitable for languages that are not object-oriented.",
+   "evidence": [
+    {
+     "quote": "object-oriented patterns are not necessarily suitable for non-object-oriented languages",
+     "start": 958,
+     "end": 1045
+    }
+   ]
+  },
+  {
+   "key": "missing-language-feature",
+   "title": "Needing a pattern may mean a language feature is missing",
+   "class": "motivation.assessment",
+   "tier": "core",
+   "description": "The need for a pattern may signal a missing language feature; built-in language support can make some patterns unnecessary.",
+   "aliases": [
+    "Patterns rendered unnecessary by built-in language support"
+   ],
+   "evidence": [
+    {
+     "quote": "Some suggest that the need for a design pattern may be a sign that a feature is missing from a programming language.",
+     "start": 18485,
+     "end": 18601
+    },
+    {
+     "quote": "Some patterns can be rendered unnecessary in languages that have built-in support for solving the problem they are trying to solve",
+     "start": 822,
+     "end": 952
+    }
+   ]
+  },
+  {
+   "key": "inappropriate-use-complexity",
+   "title": "Inappropriate use of patterns may increase complexity",
+   "class": "motivation.assessment",
+   "tier": "core",
+   "description": "Using patterns where they do not fit can add needless complexity.",
+   "data": {
+    "assessment_type": "risk"
+   },
+   "evidence": [
+    {
+     "quote": "Inappropriate use of patterns may unnecessarily increase complexity.",
+     "start": 19226,
+     "end": 19294
+    }
+   ]
+  },
+  {
+   "key": "programmed-anew",
+   "title": "A pattern must be programmed anew in each application",
+   "class": "motivation.assessment",
+   "tier": "core",
+   "description": "A pattern has to be reimplemented in every application that uses it, which some see as a step back from component reuse.",
+   "evidence": [
+    {
+     "quote": "By definition, a pattern must be programmed anew into each application that uses it.",
+     "start": 19296,
+     "end": 19380
+    },
+    {
+     "quote": "some authors see this as a step backward from software reuse as provided by components",
+     "start": 19387,
+     "end": 19473
+    }
+   ]
+  },
+  {
+   "key": "indirection-cost",
+   "title": "Patterns may add indirection that complicates the design and slows it down",
+   "class": "motivation.assessment",
+   "tier": "core",
+   "description": "Patterns can add levels of indirection that complicate the design and decrease runtime performance.",
+   "aliases": [
+    "Additional levels of indirection"
+   ],
+   "data": {
+    "assessment_type": "risk"
+   },
+   "evidence": [
+    {
+     "quote": "design patterns may introduce additional levels of indirection, which may complicate the resulting design and decrease runtime performance",
+     "start": 19767,
+     "end": 19905
+    }
+   ]
+  },
+  {
+   "key": "no-standard-format",
+   "title": "There is no single standard format for documenting patterns",
+   "class": "motivation.assessment",
+   "tier": "supporting",
+   "description": "Pattern authors use a variety of documentation formats; none is standard.",
+   "data": {
+    "assessment_type": "gap"
+   },
+   "evidence": [
+    {
+     "quote": "There is no single, standard format for documenting design patterns.",
+     "start": 16687,
+     "end": 16755
+    }
+   ]
+  },
+  {
+   "key": "pattern-documentation",
+   "title": "Pattern documentation",
+   "class": "business.businessobject",
+   "tier": "supporting",
+   "description": "The write-up of a design pattern: the context it is used in, the forces it resolves and the suggested solution.",
+   "aliases": [
+    "Design pattern documentation",
+    "Documentation for a design pattern"
+   ],
+   "acceptable_classes": [
+    "business.representation"
+   ],
+   "evidence": [
+    {
+     "quote": "The documentation for a design pattern describes the context in which the pattern is used, the forces within the context that the pattern seeks to resolve, and the suggested solution.",
+     "start": 16503,
+     "end": 16686
+    }
+   ]
+  },
+  {
+   "key": "design-patterns-documentation-format",
+   "title": "Design Patterns documentation format",
+   "class": "business.representation",
+   "tier": "supporting",
+   "description": "The commonly used layout for documenting a pattern from the Design Patterns book, with sections from Name and Intent to Related Patterns.",
+   "aliases": [
+    "Documentation format",
+    "Pattern documentation format",
+    "Pattern form",
+    "Pattern forms"
+   ],
+   "acceptable_classes": [
+    "business.businessobject"
+   ],
+   "evidence": [
+    {
+     "quote": "One example of a commonly used documentation format is the one used by Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides in their book *Design Patterns*.",
+     "start": 17020,
+     "end": 17184
+    },
+    {
+     "quote": "It contains the following sections:",
+     "start": 17185,
+     "end": 17220
+    }
+   ]
+  },
+  {
+   "key": "software-design-pattern",
+   "title": "Software design pattern",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "The document's subject: a reusable description of, and template for, solving a commonly needed behaviour in software, usable across languages and platforms.",
+   "aliases": [
+    "Design pattern",
+    "Design patterns",
+    "Pattern",
+    "Patterns"
+   ],
+   "acceptable_classes": [
+    "motivation.principle"
+   ],
+   "evidence": [
+    {
+     "quote": "A **software design pattern** describes a reusable solution to a commonly needed behavior in software.",
+     "start": 27,
+     "end": 129
+    }
+   ]
+  },
+  {
+   "key": "design-motif",
+   "title": "Design motif",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "The set of program constituents and their relationships that a pattern describes and a developer adapts to a codebase.",
+   "aliases": [
+    "Prototypical micro-architecture",
+    "Motif"
+   ],
+   "evidence": [
+    {
+     "quote": "A pattern describes a *design motif*, also known as a *prototypical micro-architecture*, as a set of program constituents (e.g., classes, methods...) and their relationships.",
+     "start": 3514,
+     "end": 3688
+    }
+   ]
+  },
+  {
+   "key": "object-oriented-design-pattern",
+   "title": "Object-oriented design pattern",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "A design pattern that shows relationships and interactions between classes or objects without fixing the final application classes or objects.",
+   "aliases": [
+    "Object-oriented design patterns",
+    "Object-oriented patterns"
+   ],
+   "evidence": [
+    {
+     "quote": "Object-oriented design patterns typically show relationships and interactions between classes or objects, without specifying the final application classes or objects that are involved.",
+     "start": 549,
+     "end": 733
+    }
+   ]
+  },
+  {
+   "key": "creational-pattern",
+   "title": "Creational pattern",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "A kind of design pattern that creates objects.",
+   "aliases": [
+    "Creational patterns"
+   ],
+   "evidence": [
+    {
+     "quote": "A creational pattern creates objects.",
+     "start": 4976,
+     "end": 5013
+    }
+   ]
+  },
+  {
+   "key": "structural-pattern",
+   "title": "Structural pattern",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "A kind of design pattern that organizes classes and objects into larger structures providing new functionality.",
+   "aliases": [
+    "Structural patterns"
+   ],
+   "evidence": [
+    {
+     "quote": "A structural pattern organizes classes and objects to form larger structures that provide new functionality.",
+     "start": 6974,
+     "end": 7082
+    }
+   ]
+  },
+  {
+   "key": "behavioral-pattern",
+   "title": "Behavioral pattern",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "A kind of design pattern that describes collaboration between objects.",
+   "aliases": [
+    "Behavioral patterns"
+   ],
+   "evidence": [
+    {
+     "quote": "A behavioral pattern describes collaboration between objects.",
+     "start": 9236,
+     "end": 9297
+    }
+   ]
+  },
+  {
+   "key": "concurrency-pattern",
+   "title": "Concurrency pattern",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "A kind of design pattern that supports concurrent processing.",
+   "aliases": [
+    "Concurrency patterns"
+   ],
+   "evidence": [
+    {
+     "quote": "A concurrency pattern supports concurrent processing.",
+     "start": 12531,
+     "end": 12584
+    }
+   ]
+  },
+  {
+   "key": "componentization",
+   "title": "Componentization",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "Using generic programming to turn patterns into reusable components, so a pattern need not be programmed anew in each application.",
+   "acceptable_classes": [
+    "motivation.principle"
+   ],
+   "evidence": [
+    {
+     "quote": "researchers have worked to use generic programming facilities to turn patterns into components, in a process called *componentization*.",
+     "start": 19475,
+     "end": 19610
+    }
+   ]
+  },
+  {
+   "key": "architecture-pattern",
+   "title": "Software architecture pattern",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "A related concept: a reusable, proven solution to a recurring system-level problem, at a higher level of abstraction than design patterns.",
+   "aliases": [
+    "Architectural pattern",
+    "Architectural patterns",
+    "Software architecture patterns"
+   ],
+   "evidence": [
+    {
+     "quote": "A reusable, proven solution to a recurring problem at the system level, addressing concerns related to the overall structure, component interactions, and quality attributes of the system.",
+     "start": 20047,
+     "end": 20234
+    }
+   ]
+  },
+  {
+   "key": "architecture-style",
+   "title": "Software architecture style",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "A related concept: the most coarse-grained structural organization of a system, saying how components are organized, how they interact and what constrains them.",
+   "aliases": [
+    "Architecture style",
+    "Architecture styles",
+    "Architectural styles"
+   ],
+   "evidence": [
+    {
+     "quote": "A high-level, structural organization that defines the overall system organization, specifying how components are organized, how they interact, and the constraints on those interactions.",
+     "start": 20593,
+     "end": 20779
+    }
+   ]
+  },
+  {
+   "key": "implementation-pattern",
+   "title": "Implementation pattern",
+   "class": "motivation.meaning",
+   "tier": "core",
+   "description": "A related concept: a programming idiom, often limited to one class, that introduces no abstraction and is usually specific to one language.",
+   "aliases": [
+    "Implementation patterns",
+    "Programming idiom"
+   ],
+   "evidence": [
+    {
+     "quote": "Iglberger (2022) defines an implementation pattern as a programming idiom which does not introduce an abstraction, and so which resides at the level of implementation details.",
+     "start": 21324,
+     "end": 21499
+    }
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "source": "fewer-hidden-issues",
+   "predicate": "associated-with",
+   "target": "hidden-issues-in-new-code",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "Reusing design patterns can help to prevent such issues",
+     "start": 2578,
+     "end": 2633
+    }
+   ]
+  },
+  {
+   "source": "general-solutions",
+   "predicate": "associated-with",
+   "target": "design-techniques-hard-to-generalize",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Design patterns provide general solutions, documented in a format that does not require specifics tied to a particular problem.",
+     "start": 2785,
+     "end": 2912
+    }
+   ]
+  },
+  {
+   "source": "design-patterns-documentation-format",
+   "predicate": "realizes",
+   "target": "pattern-documentation",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "One example of a commonly used documentation format is the one used by Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides in their book *Design Patterns*.",
+     "start": 17020,
+     "end": 17184
+    }
+   ]
+  },
+  {
+   "source": "software-design-pattern",
+   "predicate": "associated-with",
+   "target": "faster-development",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "Design patterns can speed up the development process by providing proven development paradigms.",
+     "start": 2212,
+     "end": 2307
+    }
+   ]
+  },
+  {
+   "source": "software-design-pattern",
+   "predicate": "associated-with",
+   "target": "fewer-hidden-issues",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "Reusing design patterns can help to prevent such issues",
+     "start": 2578,
+     "end": 2633
+    }
+   ]
+  },
+  {
+   "source": "software-design-pattern",
+   "predicate": "associated-with",
+   "target": "code-readability",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "enhance code readability for those familiar with the patterns",
+     "start": 2639,
+     "end": 2700
+    }
+   ]
+  },
+  {
+   "source": "software-design-pattern",
+   "predicate": "associated-with",
+   "target": "general-solutions",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Design patterns provide general solutions, documented in a format that does not require specifics tied to a particular problem.",
+     "start": 2785,
+     "end": 2912
+    }
+   ]
+  },
+  {
+   "source": "software-design-pattern",
+   "predicate": "associated-with",
+   "target": "flexibility",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "In order to achieve flexibility, design patterns may introduce additional levels of indirection",
+     "start": 19734,
+     "end": 19829
+    }
+   ]
+  },
+  {
+   "source": "design-motif",
+   "predicate": "associated-with",
+   "target": "developer",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "A developer adapts the motif to their codebase to solve the problem described by the pattern.",
+     "start": 3689,
+     "end": 3782
+    }
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "label": "Abstract factory / Builder / Dependency Injection / Factory method / Lazy initialization / Multiton / Object pool / Prototype / Resource acquisition is initialization (RAII) / Singleton",
+   "reason": "no DR class fits: a named design pattern catalogued in a table row, not defined at length; a pattern as such is not a standing rule for all decisions in a scope (motivation.principle), not a component, function or interface of any one system, and DR's only pattern classes (ux.statepattern, ux.actionpattern) are for UI state and interaction. Only the general concepts the document defines (Software design pattern, the four categories) are recorded, as motivation.meaning. Rows of the Creational table."
+  },
+  {
+   "label": "Adapter, Wrapper, or Translator / Bridge / Composite / Decorator / Delegation / Extension object / Facade / Flyweight / Front controller / Marker / Module / Proxy / Twin",
+   "reason": "no DR class fits: a named design pattern catalogued in a table row, not defined at length; a pattern as such is not a standing rule for all decisions in a scope (motivation.principle), not a component, function or interface of any one system, and DR's only pattern classes (ux.statepattern, ux.actionpattern) are for UI state and interaction. Only the general concepts the document defines (Software design pattern, the four categories) are recorded, as motivation.meaning. Rows of the Structural table."
+  },
+  {
+   "label": "Blackboard / Chain of responsibility / Command / Fluent interface / Interpreter / Iterator / Mediator / Memento / Null object / Observer or Publish/subscribe / Servant / Specification / State / Strategy / Template method / Visitor",
+   "reason": "no DR class fits: a named design pattern catalogued in a table row, not defined at length; a pattern as such is not a standing rule for all decisions in a scope (motivation.principle), not a component, function or interface of any one system, and DR's only pattern classes (ux.statepattern, ux.actionpattern) are for UI state and interaction. Only the general concepts the document defines (Software design pattern, the four categories) are recorded, as motivation.meaning. Rows of the Behavioral table."
+  },
+  {
+   "label": "Active Object / Balking / Binding properties / Compute kernel / Double-checked locking / Event-based asynchronous / Guarded suspension / Join / Lock / Messaging design pattern (MDP) / Monitor object / Reactor / Read-write lock / Scheduler / Service handler pattern / Thread-per-session / Thread pool / Thread-specific storage / Safe Concurrency with Exclusive Ownership / CPU atomic operation",
+   "reason": "no DR class fits: a named design pattern catalogued in a table row, not defined at length; a pattern as such is not a standing rule for all decisions in a scope (motivation.principle), not a component, function or interface of any one system, and DR's only pattern classes (ux.statepattern, ux.actionpattern) are for UI state and interaction. Only the general concepts the document defines (Software design pattern, the four categories) are recorded, as motivation.meaning. Rows of the Concurrency table."
+  },
+  {
+   "label": "Virtual proxy / Connection pool / Helper class / Utility class / Anti-pattern / Copy-on-write / Semaphore / Asynchronous pattern / Copy-and-swap",
+   "reason": "Patterns, idioms and mechanisms named only inside another pattern's description or as an example, without being defined; no DR class fits them either (see the catalogued patterns)."
+  },
+  {
+   "label": "Architectural patterns and styles can be hard to tell apart",
+   "reason": "A remark on the boundary between two related concepts (Software architecture pattern and Software architecture style, both recorded as motivation.meaning), not a finding about design patterns; no valid relationship type links two Meanings."
+  },
+  {
+   "label": "Circuit Breaker / Layered Architecture / Microservices / Event-Driven Architecture",
+   "reason": "no DR class fits: named only as examples of an architecture pattern or style, with nothing said about them; DR has no class for a named pattern or style as such."
+  },
+  {
+   "label": "16 of 23 patterns simplified in Lisp or Dylan (Norvig) / Aspect-oriented programming removes code-level dependencies from 17 of 23 patterns (Hannemann & Kiczales) / Two-thirds of patterns componentized (Meyer & Arnout)",
+   "reason": "Cited research results: evidence for the missing-language-feature and programmed-anew assessments, which are modelled; citations, not findings of their own."
+  },
+  {
+   "label": "Domain-specific design patterns / User interface design patterns / Information visualization / Secure design / Secure usability / Web design / Business model design",
+   "reason": "no DR class fits: patterns codified for particular domains, named with a list of example domains but not defined; DR has no class for a named family of patterns (see the catalogued patterns)."
+  },
+  {
+   "label": "Name / Intent / Also Known As / Motivation / Applicability / Structure / Participants / Collaboration / Consequences / Implementation / Sample Code / Known Uses / Related Patterns",
+   "reason": "Sections of the Design Patterns documentation format: parts of that one layout, captured by the format, not individuals of their own."
+  },
+  {
+   "label": "Class diagrams / Interaction diagrams",
+   "reason": "Diagram kinds mentioned in passing as usable in the Structure section."
+  },
+  {
+   "label": "Pattern authors / End users / Researchers",
+   "reason": "Parties mentioned in passing, with no role or concern described."
+  },
+  {
+   "label": "Christopher Alexander / Kent Beck / Ward Cunningham / Gang of Four / GoF / Erich Gamma / Richard Helm / Ralph Johnson / John Vlissides / Martin Fowler / Peter Norvig / Hannemann & Kiczales / Meyer & Arnout / Iglberger / Blackwell and Fincher / Paul Graham",
+   "reason": "Named people and authors; history and citations."
+  },
+  {
+   "label": "Design Patterns: Elements of Reusable Object-Oriented Software / A Pattern Language / The Pattern of Streets / Code Complete / POSA2 / PoEAA / J2EE Patterns / Effective Java / Revenge of the Nerds",
+   "reason": "Books, articles and essays; citations."
+  },
+  {
+   "label": "OOPSLA / Pattern Languages of Programming Conference / Portland Pattern Repository / Pattern language / Pattern languages / Patterns in Architecture",
+   "reason": "History and prior art: conferences, a repository and the architectural origin of patterns."
+  },
+  {
+   "label": "C++ / Lisp / Dylan / AspectJ / Rust / C# / x86 / Interlocked / Functional programming languages / Aspect-oriented programming / Generic programming / DSL / GPU / Object-oriented programming",
+   "reason": "Programming languages, paradigms and platforms named as examples; the document describes no system that runs on them."
+  },
+  {
+   "label": "End users should create their own programs / Formalization of design patterns languished",
+   "reason": "A cited argument about architecture and end-user programming, and a remark on the history of the idea; not statements about design patterns as the document defines them."
+  }
+ ]
+}

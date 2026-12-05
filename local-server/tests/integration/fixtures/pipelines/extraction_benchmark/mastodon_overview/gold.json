@@ -1,0 +1,557 @@
+{
+ "format": "extraction-benchmark/1",
+ "document": {
+  "id": "mastodon_overview",
+  "title": "Mastodon: Technical overview",
+  "perspective": "engineering",
+  "source_url": "https://docs.joinmastodon.org/dev/overview/",
+  "revision": "mastodon/documentation@b125bbb0919713ce2b5758f89de6da2415ecfb50 content/en/dev/overview.md",
+  "retrieved": "2026-12-05",
+  "license": "CC BY-SA 4.0",
+  "attribution": "Mastodon documentation contributors (github.com/mastodon/documentation). The site states CC BY-SA 4.0; the repository's LICENSE file is GFDL 1.3. Adapted: the upstream markdown with front matter, link targets and site shortcodes removed.",
+  "dataset": {
+   "identifier": "bench-mastodon-overview",
+   "title": "Benchmark: Mastodon technical overview"
+  }
+ },
+ "taxonomy": {
+  "identifier": "dr_spec",
+  "spec_version": "0.11.0",
+  "source_commit": "a06f0564a1a32dda9837e6b8053b619bc98ea22b"
+ },
+ "individuals": [
+  {
+   "key": "mastodon",
+   "title": "Mastodon",
+   "class": "application.applicationcomponent",
+   "tier": "core",
+   "description": "The Mastodon application: a Ruby on Rails application with a React.js front-end.",
+   "acceptable_classes": [
+    "application.applicationcollaboration"
+   ],
+   "evidence": [
+    {
+     "quote": "Mastodon is a Ruby on Rails application with a React.js front-end.",
+     "start": 39,
+     "end": 105
+    }
+   ]
+  },
+  {
+   "key": "mastodon-front-end",
+   "title": "Mastodon front-end",
+   "class": "application.applicationcomponent",
+   "tier": "core",
+   "description": "Mastodon's web front-end, written in React.js; Vite compiles its JS and CSS assets.",
+   "aliases": [
+    "front-end",
+    "React.js front-end"
+   ],
+   "acceptable_classes": [
+    "ux.uxapplication"
+   ],
+   "evidence": [
+    {
+     "quote": "a React.js front-end",
+     "start": 84,
+     "end": 104
+    }
+   ]
+  },
+  {
+   "key": "ruby-on-rails",
+   "title": "Ruby on Rails",
+   "class": "technology.systemsoftware",
+   "tier": "core",
+   "description": "The web framework the Mastodon application is built on.",
+   "aliases": [
+    "Rails"
+   ],
+   "evidence": [
+    {
+     "quote": "Mastodon is a Ruby on Rails application with a React.js front-end.",
+     "start": 39,
+     "end": 105
+    },
+    {
+     "quote": "if you are already familiar with Rails or React.js",
+     "start": 195,
+     "end": 245
+    }
+   ],
+   "acceptable_classes": [
+    "technology.artifact"
+   ]
+  },
+  {
+   "key": "react-js",
+   "title": "React.js",
+   "class": "technology.systemsoftware",
+   "tier": "core",
+   "description": "The JavaScript library Mastodon's front-end is built with.",
+   "evidence": [
+    {
+     "quote": "Mastodon is a Ruby on Rails application with a React.js front-end.",
+     "start": 39,
+     "end": 105
+    }
+   ],
+   "acceptable_classes": [
+    "technology.artifact"
+   ]
+  },
+  {
+   "key": "ruby",
+   "title": "Ruby",
+   "class": "technology.systemsoftware",
+   "tier": "core",
+   "description": "The language runtime Mastodon needs installed to run.",
+   "evidence": [
+    {
+     "quote": "You need Ruby, Node.js, PostgreSQL and Redis, which is a pretty standard set of dependencies for Rails applications.",
+     "start": 404,
+     "end": 520
+    }
+   ]
+  },
+  {
+   "key": "node-js",
+   "title": "Node.js",
+   "class": "technology.systemsoftware",
+   "tier": "core",
+   "description": "The JavaScript runtime Mastodon needs installed.",
+   "evidence": [
+    {
+     "quote": "You need Ruby, Node.js, PostgreSQL and Redis, which is a pretty standard set of dependencies for Rails applications.",
+     "start": 404,
+     "end": 520
+    }
+   ]
+  },
+  {
+   "key": "postgresql",
+   "title": "PostgreSQL",
+   "class": "technology.systemsoftware",
+   "tier": "core",
+   "description": "The database server Mastodon needs installed as a dependency.",
+   "evidence": [
+    {
+     "quote": "You need Ruby, Node.js, PostgreSQL and Redis, which is a pretty standard set of dependencies for Rails applications.",
+     "start": 404,
+     "end": 520
+    }
+   ]
+  },
+  {
+   "key": "redis",
+   "title": "Redis",
+   "class": "technology.systemsoftware",
+   "tier": "core",
+   "description": "The in-memory data store Mastodon needs installed as a dependency.",
+   "evidence": [
+    {
+     "quote": "You need Ruby, Node.js, PostgreSQL and Redis, which is a pretty standard set of dependencies for Rails applications.",
+     "start": 404,
+     "end": 520
+    }
+   ]
+  },
+  {
+   "key": "vite",
+   "title": "Vite",
+   "class": "technology.systemsoftware",
+   "tier": "core",
+   "description": "The front-end build tool; in development it runs continuously and re-compiles JS and CSS assets when front-end files change.",
+   "evidence": [
+    {
+     "quote": "Vite runs continuously and re-compiles JS and CSS assets when you change any of the front-end files",
+     "start": 1728,
+     "end": 1827
+    }
+   ]
+  },
+  {
+   "key": "docker",
+   "title": "Docker",
+   "class": "technology.systemsoftware",
+   "tier": "supporting",
+   "description": "The container platform that Mastodon's two Docker configurations are written for.",
+   "evidence": [
+    {
+     "quote": "the top-level Docker configuration distributed with Mastodon",
+     "start": 2051,
+     "end": 2111
+    }
+   ]
+  },
+  {
+   "key": "development-environment",
+   "title": "development environment",
+   "class": "technology.artifact",
+   "tier": "core",
+   "description": "The set of configuration values for changing and maintaining the application locally; the default, shipped with Mastodon.",
+   "aliases": [
+    "development",
+    "development mode"
+   ],
+   "data": {
+    "artifact_type": "configuration"
+   },
+   "evidence": [
+    {
+     "quote": "`development` -- for changing and maintaining the application locally",
+     "start": 776,
+     "end": 845
+    },
+    {
+     "quote": "The default value of `RAILS_ENV` is `development`",
+     "start": 1079,
+     "end": 1128
+    }
+   ],
+   "acceptable_classes": [
+    "technology.node"
+   ]
+  },
+  {
+   "key": "production-environment",
+   "title": "production environment",
+   "class": "technology.artifact",
+   "tier": "core",
+   "description": "The set of configuration values for real world deployment and usage; shipped with Mastodon.",
+   "aliases": [
+    "production"
+   ],
+   "data": {
+    "artifact_type": "configuration"
+   },
+   "evidence": [
+    {
+     "quote": "`production` -- for real world deployment and usage",
+     "start": 949,
+     "end": 1000
+    },
+    {
+     "quote": "Mastodon comes with configurations for development, testing and production.",
+     "start": 1002,
+     "end": 1077
+    }
+   ],
+   "acceptable_classes": [
+    "technology.node"
+   ]
+  },
+  {
+   "key": "test-environment",
+   "title": "test environment",
+   "class": "technology.artifact",
+   "tier": "supporting",
+   "description": "The set of configuration values for running the automated test suite; shipped with Mastodon.",
+   "aliases": [
+    "test",
+    "testing"
+   ],
+   "data": {
+    "artifact_type": "configuration"
+   },
+   "evidence": [
+    {
+     "quote": "`test` -- for running the automated test suite",
+     "start": 848,
+     "end": 894
+    }
+   ],
+   "acceptable_classes": [
+    "technology.node"
+   ]
+  },
+  {
+   "key": "env-file",
+   "title": ".env file",
+   "class": "technology.artifact",
+   "tier": "supporting",
+   "description": "The file that customizes Mastodon's configuration; not needed in development because the defaults are correct.",
+   "aliases": [
+    ".env"
+   ],
+   "data": {
+    "artifact_type": "file"
+   },
+   "evidence": [
+    {
+     "quote": "you do not need an `.env` file unless you need to customize something",
+     "start": 1305,
+     "end": 1374
+    }
+   ]
+  },
+  {
+   "key": "top-level-docker-configuration",
+   "title": "Top-level Docker configuration",
+   "class": "technology.artifact",
+   "tier": "core",
+   "description": "The Docker configuration at the top level of the Mastodon repository, optimized for the production environment.",
+   "data": {
+    "artifact_type": "configuration"
+   },
+   "evidence": [
+    {
+     "quote": "the top-level Docker configuration distributed with Mastodon is optimized for the production environment",
+     "start": 2051,
+     "end": 2155
+    }
+   ]
+  },
+  {
+   "key": "devcontainer-docker-configuration",
+   "title": "Devcontainer Docker configuration",
+   "class": "technology.artifact",
+   "tier": "core",
+   "description": "The Docker configuration nested in .devcontainer/, meant for development and not for production use.",
+   "aliases": [
+    ".devcontainer/",
+    "Docker configuration nested in .devcontainer/"
+   ],
+   "data": {
+    "artifact_type": "configuration"
+   },
+   "evidence": [
+    {
+     "quote": "The Docker configuration nested in `.devcontainer/` on the other hand, are meant specifically for development and not production use.",
+     "start": 2205,
+     "end": 2338
+    }
+   ]
+  },
+  {
+   "key": "development-admin-account",
+   "title": "Development admin account",
+   "class": "security.actor",
+   "tier": "supporting",
+   "description": "The admin account with the e-mail admin@localhost:3000 that is created automatically by db:seed in the development environment.",
+   "aliases": [
+    "admin account",
+    "admin@localhost:3000"
+   ],
+   "evidence": [
+    {
+     "quote": "An admin account with the e-mail `admin@localhost:3000`",
+     "start": 1899,
+     "end": 1954
+    }
+   ]
+  },
+  {
+   "key": "follow-framework-standard-practices",
+   "title": "Follow the standard practices of Rails and React.js",
+   "class": "motivation.principle",
+   "tier": "supporting",
+   "description": "Mastodon follows the standard practices of its frameworks, such as MVC architecture and REST APIs.",
+   "acceptable_classes": [
+    "motivation.constraint"
+   ],
+   "evidence": [
+    {
+     "quote": "It follows standard practices of those frameworks (MVC Architecture, REST APIs, etc)",
+     "start": 106,
+     "end": 190
+    }
+   ]
+  },
+  {
+   "key": "db-seed",
+   "title": "db:seed",
+   "class": "application.applicationprocess",
+   "tier": "supporting",
+   "acceptable_classes": [
+    "technology.technologyprocess"
+   ],
+   "description": "The database seeding task that, in development, creates an admin account automatically.",
+   "evidence": [
+    {
+     "quote": "is created automatically during `db:seed`",
+     "start": 1984,
+     "end": 2025
+    }
+   ]
+  },
+  {
+   "key": "docker-config-unfit-for-development",
+   "title": "Top-level Docker configuration is a bad fit for development",
+   "class": "motivation.assessment",
+   "tier": "supporting",
+   "description": "The finding that the production-optimized top-level Docker configuration is an extremely bad fit for development.",
+   "evidence": [
+    {
+     "quote": "is an extremely bad fit for development",
+     "start": 2164,
+     "end": 2203
+    }
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "source": "mastodon",
+   "predicate": "composes",
+   "target": "mastodon-front-end",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "Mastodon is a Ruby on Rails application with a React.js front-end.",
+     "start": 39,
+     "end": 105
+    }
+   ]
+  },
+  {
+   "source": "ruby-on-rails",
+   "predicate": "serves",
+   "target": "mastodon",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "Mastodon is a Ruby on Rails application with a React.js front-end.",
+     "start": 39,
+     "end": 105
+    }
+   ]
+  },
+  {
+   "source": "react-js",
+   "predicate": "serves",
+   "target": "mastodon-front-end",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "Mastodon is a Ruby on Rails application with a React.js front-end.",
+     "start": 39,
+     "end": 105
+    }
+   ]
+  },
+  {
+   "source": "ruby",
+   "predicate": "serves",
+   "target": "mastodon",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "You need Ruby, Node.js, PostgreSQL and Redis, which is a pretty standard set of dependencies for Rails applications.",
+     "start": 404,
+     "end": 520
+    }
+   ]
+  },
+  {
+   "source": "node-js",
+   "predicate": "serves",
+   "target": "mastodon",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "You need Ruby, Node.js, PostgreSQL and Redis, which is a pretty standard set of dependencies for Rails applications.",
+     "start": 404,
+     "end": 520
+    }
+   ]
+  },
+  {
+   "source": "postgresql",
+   "predicate": "serves",
+   "target": "mastodon",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "You need Ruby, Node.js, PostgreSQL and Redis, which is a pretty standard set of dependencies for Rails applications.",
+     "start": 404,
+     "end": 520
+    }
+   ]
+  },
+  {
+   "source": "redis",
+   "predicate": "serves",
+   "target": "mastodon",
+   "tier": "core",
+   "evidence": [
+    {
+     "quote": "You need Ruby, Node.js, PostgreSQL and Redis, which is a pretty standard set of dependencies for Rails applications.",
+     "start": 404,
+     "end": 520
+    }
+   ]
+  },
+  {
+   "source": "vite",
+   "predicate": "serves",
+   "target": "mastodon-front-end",
+   "tier": "supporting",
+   "evidence": [
+    {
+     "quote": "Vite runs continuously and re-compiles JS and CSS assets when you change any of the front-end files",
+     "start": 1728,
+     "end": 1827
+    }
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "label": "RAILS_ENV",
+   "reason": "no DR class fits: an environment variable that selects the environment; DR has no class for a single configuration setting or variable."
+  },
+  {
+   "label": "generic error page",
+   "reason": "Named only as the contrast to showing stack traces."
+  },
+  {
+   "label": "Rails server process",
+   "reason": "The running Mastodon application, named in passing; Mastodon is the individual."
+  },
+  {
+   "label": "automated test suite",
+   "reason": "Named only to say what the test environment is for."
+  },
+  {
+   "label": "end-users",
+   "reason": "Named only in the purpose of a typical staging environment, not as users of Mastodon."
+  },
+  {
+   "label": "JS and CSS assets / front-end files / Ruby code",
+   "reason": "Generic kinds of source and build files, not named elements."
+  },
+  {
+   "label": "browser",
+   "reason": "Named only as where stack traces show."
+  },
+  {
+   "label": "Setting up a dev environment page",
+   "reason": "Link text to another documentation page."
+  },
+  {
+   "label": "mastodonadmin",
+   "reason": "A password value, not an element."
+  },
+  {
+   "label": "MVC Architecture",
+   "reason": "no DR class fits: an architectural pattern given as an example of the framework practices Mastodon follows; DR has no class for a design pattern or architectural style (the practice is kept as the principle)."
+  },
+  {
+   "label": "REST APIs",
+   "reason": "Given only as an example of the framework practices Mastodon follows; the text implies but does not describe an API of Mastodon."
+  },
+  {
+   "label": "staging environment",
+   "reason": "Listed only among typical environments in general; Mastodon ships configurations for development, testing and production, not staging."
+  },
+  {
+   "label": "Code reloading / stack traces in the browser / caching disabled by default",
+   "reason": "Behaviours that distinguish the development environment from production, listed to describe that environment; kept in its description rather than as separate functions."
+  },
+  {
+   "label": "Installing all the dependencies on your system",
+   "reason": "Advice to developers on how best to set up a development environment, not a goal, principle or requirement of Mastodon."
+  }
+ ]
+}
