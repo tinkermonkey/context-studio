@@ -604,6 +604,7 @@ class DrRelationshipRules:
                 "is not an imported DR spec class"
             )
         predicate = fields.get("canonical_predicate")
+        predicate = predicate.strip() if isinstance(predicate, str) else predicate
         if not isinstance(predicate, str) or not predicate or "." in predicate:
             raise ValueError(f"predicate {predicate!r} is not a DR predicate")
         reference = ExternalReference(
