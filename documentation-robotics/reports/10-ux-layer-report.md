@@ -16,11 +16,11 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 288   |
-| Intra-Layer Relationships | 501   |
-| Inter-Layer Relationships | 427   |
+| Elements                  | 292   |
+| Intra-Layer Relationships | 506   |
+| Inter-Layer Relationships | 431   |
 | Inbound Relationships     | 103   |
-| Outbound Relationships    | 324   |
+| Outbound Relationships    | 328   |
 
 **Cross-Layer References**:
 
@@ -124,6 +124,7 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-individuals-by-ids`              | `dataconfig`        | 5             |
 | `ux.dataconfig.use-individuals-in-classes`          | `dataconfig`        | 1             |
 | `ux.dataconfig.use-inspector-model`                 | `dataconfig`        | 5             |
+| `ux.dataconfig.use-litmus-tests`                    | `dataconfig`        | 1             |
 | `ux.dataconfig.use-load-demo-dataset`               | `dataconfig`        | 1             |
 | `ux.dataconfig.use-mapping`                         | `dataconfig`        | 3             |
 | `ux.dataconfig.use-mapping-check`                   | `dataconfig`        | 1             |
@@ -132,6 +133,7 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-mapping-uses`                    | `dataconfig`        | 3             |
 | `ux.dataconfig.use-mappings`                        | `dataconfig`        | 1             |
 | `ux.dataconfig.use-mcp-connection`                  | `dataconfig`        | 1             |
+| `ux.dataconfig.use-measure-litmus-test`             | `dataconfig`        | 1             |
 | `ux.dataconfig.use-move-class`                      | `dataconfig`        | 2             |
 | `ux.dataconfig.use-move-scheme`                     | `dataconfig`        | 1             |
 | `ux.dataconfig.use-panel`                           | `dataconfig`        | 1             |
@@ -189,6 +191,7 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-sources`                         | `dataconfig`        | 1             |
 | `ux.dataconfig.use-sources-by-ids`                  | `dataconfig`        | 2             |
 | `ux.dataconfig.use-sparql-query`                    | `dataconfig`        | 1             |
+| `ux.dataconfig.use-start-from-scratch-review`       | `dataconfig`        | 1             |
 | `ux.dataconfig.use-stats-trends`                    | `dataconfig`        | 1             |
 | `ux.dataconfig.use-sync-status`                     | `dataconfig`        | 2             |
 | `ux.dataconfig.use-taxonomies`                      | `dataconfig`        | 13            |
@@ -239,6 +242,7 @@ User interface components, screens, and user experience elements.
 | `ux.subview.hierarchy-tree`                         | `subview`           | 8             |
 | `ux.subview.in-use-resolver`                        | `subview`           | 1             |
 | `ux.subview.individual-extraction-wizard`           | `subview`           | 7             |
+| `ux.subview.litmus-tests-panel`                     | `subview`           | 4             |
 | `ux.subview.llm-key-banner`                         | `subview`           | 2             |
 | `ux.subview.mapping-apply-failure`                  | `subview`           | 2             |
 | `ux.subview.mapping-rule-editor`                    | `subview`           | 2             |
@@ -270,7 +274,7 @@ User interface components, screens, and user experience elements.
 | `ux.view.benchmark-gold-view`                       | `view`              | 1             |
 | `ux.view.cascade-delete-dialog`                     | `view`              | 0             |
 | `ux.view.claims-view`                               | `view`              | 11            |
-| `ux.view.class-detail-view`                         | `view`              | 22            |
+| `ux.view.class-detail-view`                         | `view`              | 23            |
 | `ux.view.class-drawer`                              | `view`              | 18            |
 | `ux.view.classes-view`                              | `view`              | 7             |
 | `ux.view.command-palette`                           | `view`              | 0             |
@@ -284,11 +288,11 @@ User interface components, screens, and user experience elements.
 | `ux.view.datasets-view`                             | `view`              | 3             |
 | `ux.view.delete-dataset-dialog`                     | `view`              | 0             |
 | `ux.view.dr-spec-drift-dialog`                      | `view`              | 1             |
-| `ux.view.extract-source-view`                       | `view`              | 9             |
+| `ux.view.extract-source-view`                       | `view`              | 10            |
 | `ux.view.graph-view`                                | `view`              | 9             |
 | `ux.view.grounding-workflow-drawer`                 | `view`              | 5             |
 | `ux.view.grounding-workflows-view`                  | `view`              | 7             |
-| `ux.view.individual-detail-view`                    | `view`              | 11            |
+| `ux.view.individual-detail-view`                    | `view`              | 12            |
 | `ux.view.individual-drawer`                         | `view`              | 13            |
 | `ux.view.individuals-view`                          | `view`              | 5             |
 | `ux.view.mapping-detail-view`                       | `view`              | 6             |
@@ -627,6 +631,8 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-sources`                                                            | `api.response.source-response`                                               | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.requestbody`                 | `ux.dataconfig.use-sparql-query`                                                       | `api.requestbody.sparqlrequest`                                              | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-sparql-query`                                                       | `api.response.sparqlresponse`                                                | `api`        | `maps-to`    | many-to-many | medium   |
+| `ux.dataconfig.maps-to.api.requestbody`                 | `ux.dataconfig.use-start-from-scratch-review`                                          | `api.requestbody.source-from-scratch-request`                                | `api`        | `maps-to`    | many-to-many | medium   |
+| `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-start-from-scratch-review`                                          | `api.response.change-proposal-response`                                      | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-stats-trends`                                                       | `api.response.stats-trends-response`                                         | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-sync-status`                                                        | `api.response.sync-status-response`                                          | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-taxonomies-by-ids`                                                  | `api.response.taxonomy-response`                                             | `api`        | `maps-to`    | many-to-many | medium   |
@@ -691,6 +697,7 @@ flowchart TB
 | `ux.view.realizes.product.feature`                      | `ux.view.datasets-view`                                                                | `product.feature.schema-and-data-pages`                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.delete-dataset-dialog`                                                        | `product.feature.schema-and-data-pages`                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.dr-spec-drift-dialog`                                                         | `product.feature.check-drift`                                                | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                      | `ux.view.extract-source-view`                                                          | `product.feature.from-scratch-baseline-review`                               | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.extract-source-view`                                                          | `product.feature.run-cost-and-stage-progress`                                | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.extract-source-view`                                                          | `product.feature.sources-page-and-extract-flow`                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.graph-view`                                                                   | `product.feature.dataset-selector`                                           | `product`    | `realizes`   | many-to-many | medium   |
@@ -757,6 +764,7 @@ flowchart TB
 | `ux.view.realizes.product.feature`                      | `ux.view.revert-proposal-dialog`                                                       | `product.feature.proposal-queue-and-detail`                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`              | `ux.view.revert-proposal-dialog`                                                       | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`          | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.serves.business.businessrole`                  | `ux.view.revert-proposal-dialog`                                                       | `business.businessrole.reviewer`                                             | `business`   | `serves`     | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                      | `ux.view.review-value-view`                                                            | `product.feature.from-scratch-baseline-review`                               | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.review-value-view`                                                            | `product.feature.review-value`                                               | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.run-detail-drawer`                                                            | `product.feature.runs-page`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.run-wizard-view`                                                              | `product.feature.pipeline-run-wizard`                                        | `product`    | `realizes`   | many-to-many | medium   |
@@ -2959,6 +2967,27 @@ Derives the inspector's data for any operation of a proposal (pills, evidence, t
 | intra-layer | `ux.view.proposal-detail-view`          | `binds-to` | inbound   |
 | intra-layer | `ux.view.wide-diff-overlay`             | `binds-to` | inbound   |
 
+### useLitmusTests {#uselitmustests}
+
+**ID**: `ux.dataconfig.use-litmus-tests`
+
+**Type**: `dataconfig`
+
+GET /api/litmus-tests?entity_id= for each entity given.
+
+#### Attributes
+
+| Name   | Value                           |
+| ------ | ------------------------------- |
+| source | api                             |
+| target | api.operation.list-litmus-tests |
+
+#### Relationships
+
+| Type        | Related Element                 | Predicate  | Direction |
+| ----------- | ------------------------------- | ---------- | --------- |
+| intra-layer | `ux.subview.litmus-tests-panel` | `binds-to` | inbound   |
+
 ### useLoadDemoDataset {#useloaddemodataset}
 
 **ID**: `ux.dataconfig.use-load-demo-dataset`
@@ -3132,6 +3161,27 @@ GET /api/v1/admin/mcp.
 | ----------- | -------------------------------------- | ---------- | --------- |
 | inter-layer | `api.response.mcp-connection-response` | `maps-to`  | outbound  |
 | intra-layer | `ux.subview.mcp-connection-panel`      | `binds-to` | inbound   |
+
+### useMeasureLitmusTest {#usemeasurelitmustest}
+
+**ID**: `ux.dataconfig.use-measure-litmus-test`
+
+**Type**: `dataconfig`
+
+POST /api/litmus-tests/\{test_id\}/measure; refreshes the litmus test lists after.
+
+#### Attributes
+
+| Name   | Value                             |
+| ------ | --------------------------------- |
+| source | api                               |
+| target | api.operation.measure-litmus-test |
+
+#### Relationships
+
+| Type        | Related Element                 | Predicate  | Direction |
+| ----------- | ------------------------------- | ---------- | --------- |
+| intra-layer | `ux.subview.litmus-tests-panel` | `binds-to` | inbound   |
 
 ### useMoveClass {#usemoveclass}
 
@@ -4480,6 +4530,29 @@ POST /api/graph/sparql.
 | inter-layer | `api.response.sparqlresponse`   | `maps-to`  | outbound  |
 | intra-layer | `ux.subview.sparql-editor`      | `binds-to` | inbound   |
 
+### useStartFromScratchReview {#usestartfromscratchreview}
+
+**ID**: `ux.dataconfig.use-start-from-scratch-review`
+
+**Type**: `dataconfig`
+
+POST /api/sources/\{source_id\}/from-scratch.
+
+#### Attributes
+
+| Name   | Value                                   |
+| ------ | --------------------------------------- |
+| source | api                                     |
+| target | api.operation.start-from-scratch-review |
+
+#### Relationships
+
+| Type        | Related Element                               | Predicate  | Direction |
+| ----------- | --------------------------------------------- | ---------- | --------- |
+| inter-layer | `api.requestbody.source-from-scratch-request` | `maps-to`  | outbound  |
+| inter-layer | `api.response.change-proposal-response`       | `maps-to`  | outbound  |
+| intra-layer | `ux.view.extract-source-view`                 | `binds-to` | inbound   |
+
 ### useStatsTrends {#usestatstrends}
 
 **ID**: `ux.dataconfig.use-stats-trends`
@@ -5541,6 +5614,23 @@ Run wizard step set for individual extraction.
 | intra-layer | `ux.dataconfig.use-run-wizard`               | `binds-to` | outbound  |
 | intra-layer | `ux.view.run-wizard-view`                    | `composes` | inbound   |
 
+### Litmus Tests Panel {#litmus-tests-panel}
+
+**ID**: `ux.subview.litmus-tests-panel`
+
+**Type**: `subview`
+
+The litmus tests on a class or an individual (and, on an individual, on its classes): each test's question, state, which way a yes pushes, and its measured agreement on N examples, with a Measure action that measures it with the default decision model and shows the result (and which examples disagreed). Renders nothing when no test sits there.
+
+#### Relationships
+
+| Type        | Related Element                         | Predicate  | Direction |
+| ----------- | --------------------------------------- | ---------- | --------- |
+| intra-layer | `ux.dataconfig.use-litmus-tests`        | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-measure-litmus-test` | `binds-to` | outbound  |
+| intra-layer | `ux.view.class-detail-view`             | `composes` | inbound   |
+| intra-layer | `ux.view.individual-detail-view`        | `composes` | inbound   |
+
 ### LLM Key Banner {#llm-key-banner}
 
 **ID**: `ux.subview.llm-key-banner`
@@ -6219,6 +6309,7 @@ One class with attributes, individuals, relationships and in-use checks.
 | intra-layer | `ux.dataconfig.use-taxonomy`                      | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-update-class`                  | `binds-to` | outbound  |
 | intra-layer | `ux.subview.entity-navigator`                     | `composes` | outbound  |
+| intra-layer | `ux.subview.litmus-tests-panel`                   | `composes` | outbound  |
 | intra-layer | `ux.subview.mapping-used-by`                      | `composes` | outbound  |
 
 ### Class Drawer {#class-drawer}
@@ -6589,7 +6680,7 @@ Report or propose drift between the DR spec and its taxonomy (taxonomy detail).
 
 **Type**: `view`
 
-Choose a pipeline and extract one source into proposals.
+Choose a pipeline and extract one source into proposals, or start a from-scratch review of it with no pipeline.
 
 #### Attributes
 
@@ -6603,6 +6694,7 @@ Choose a pipeline and extract one source into proposals.
 | Type        | Related Element                                 | Predicate  | Direction |
 | ----------- | ----------------------------------------------- | ---------- | --------- |
 | inter-layer | `navigation.route.extract-source-route`         | `maps-to`  | inbound   |
+| inter-layer | `product.feature.from-scratch-baseline-review`  | `realizes` | outbound  |
 | inter-layer | `product.feature.run-cost-and-stage-progress`   | `realizes` | outbound  |
 | inter-layer | `product.feature.sources-page-and-extract-flow` | `realizes` | outbound  |
 | intra-layer | `ux.dataconfig.use-cancel-extraction-run`       | `binds-to` | outbound  |
@@ -6612,6 +6704,7 @@ Choose a pipeline and extract one source into proposals.
 | intra-layer | `ux.dataconfig.use-pipeline-configurations`     | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-pipeline-implementations`    | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-source`                      | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-start-from-scratch-review`   | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-taxonomy`                    | `binds-to` | outbound  |
 | intra-layer | `ux.subview.extract-run-panel`                  | `composes` | outbound  |
 
@@ -6739,6 +6832,7 @@ One individual with its classes, attributes, relationships and sources.
 | intra-layer | `ux.dataconfig.use-sources-by-ids`                 | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-taxonomy`                       | `binds-to` | outbound  |
 | intra-layer | `ux.subview.entity-navigator`                      | `composes` | outbound  |
+| intra-layer | `ux.subview.litmus-tests-panel`                    | `composes` | outbound  |
 
 ### Individual Drawer {#individual-drawer}
 
@@ -7358,7 +7452,7 @@ Confirm an in-place revert of an unlanded proposal: names the fields edited sinc
 
 **Type**: `view`
 
-Stat tiles, the by-pipeline-and-version table, the rejection-reason bars, and a 30 days / all time switch.
+Stat tiles, the by-pipeline-and-version table with the from-scratch baseline row first, the rejection-reason bars, and a 30 days / all time switch.
 
 #### Attributes
 
@@ -7369,11 +7463,12 @@ Stat tiles, the by-pipeline-and-version table, the rejection-reason bars, and a 
 
 #### Relationships
 
-| Type        | Related Element                       | Predicate  | Direction |
-| ----------- | ------------------------------------- | ---------- | --------- |
-| inter-layer | `navigation.route.review-value-route` | `maps-to`  | inbound   |
-| inter-layer | `product.feature.review-value`        | `realizes` | outbound  |
-| intra-layer | `ux.dataconfig.use-review-value`      | `binds-to` | outbound  |
+| Type        | Related Element                                | Predicate  | Direction |
+| ----------- | ---------------------------------------------- | ---------- | --------- |
+| inter-layer | `navigation.route.review-value-route`          | `maps-to`  | inbound   |
+| inter-layer | `product.feature.from-scratch-baseline-review` | `realizes` | outbound  |
+| inter-layer | `product.feature.review-value`                 | `realizes` | outbound  |
+| intra-layer | `ux.dataconfig.use-review-value`               | `binds-to` | outbound  |
 
 ### Run Detail Drawer {#run-detail-drawer}
 
@@ -7723,4 +7818,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-04T23:32:25.726Z | Model Version: 0.1.0
+Generated: 2026-12-05T00:46:25.918Z | Model Version: 0.1.0

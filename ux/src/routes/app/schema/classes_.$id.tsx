@@ -29,6 +29,7 @@ import { EntityLink } from "@/components/entity/EntityLink";
 import { EntitySources } from "@/components/entity/EntitySources";
 import { PendingProposalOperations } from "@/components/entity/PendingProposalOperations";
 import { MappingUsedBy } from "@/components/mappings/MappingUsedBy";
+import { LitmusTests } from "@/components/litmus/LitmusTests";
 import {
   EntityActions,
   EntityBody,
@@ -419,6 +420,7 @@ export function ClassPage({ id }: { id: string }) {
         {attributesResponse && (
           <MappingUsedBy entityIds={[id, ...attributesResponse.items.map((a) => a.id)]} />
         )}
+        <LitmusTests entityIds={[id]} kind="class" />
         <Panel
           title={`Individuals · ${formatCount(individualsResponse?.total)}`}
           noPadding

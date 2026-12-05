@@ -4896,6 +4896,29 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/litmus-tests/{test_id}/measure": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Measure Litmus Test
+     * @description Measure a litmus test against its examples with a decision model: record
+     *     how often it gave each example's expected answer and on how many, and make
+     *     the test kept when that meets the keep rule, else a draft (a retired test
+     *     stays retired). Answers with each example's answer. Retypes nothing.
+     */
+    post: operations["measure_litmus_test_api_litmus_tests__test_id__measure_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/advocates": {
     parameters: {
       query?: never;
@@ -9518,6 +9541,39 @@ export interface components {
       identifier?: string | null;
     };
     /**
+     * LitmusExampleAnswerResponse
+     * @description What the decision model said about one example.
+     */
+    LitmusExampleAnswerResponse: {
+      /** Example Id */
+      example_id: string;
+      /**
+       * Snippet
+       * @description The example's passage
+       */
+      snippet: string;
+      /**
+       * Expected Answer
+       * @description The answer the example expects
+       */
+      expected_answer: boolean;
+      /**
+       * P Yes
+       * @description The probability of yes (None when the model gave none)
+       */
+      p_yes?: number | null;
+      /**
+       * Answer
+       * @description p_yes of 0.5 or more (None when the model gave no p_yes)
+       */
+      answer?: boolean | null;
+      /**
+       * Agrees
+       * @description The answer is the expected one
+       */
+      agrees: boolean;
+    };
+    /**
      * LitmusExampleResponse
      * @description A passage and the answer the test should give on it.
      */
@@ -9541,6 +9597,53 @@ export interface components {
        * @description gold, reviewer or draft
        */
       origin: string;
+    };
+    /**
+     * LitmusKeepRuleResponse
+     * @description When a measured test is kept (config.json's litmus section).
+     */
+    LitmusKeepRuleResponse: {
+      /**
+       * Min Agreement
+       * @description Least agreement, 0 to 1
+       */
+      min_agreement: number;
+      /**
+       * Min Examples
+       * @description Fewest examples
+       */
+      min_examples: number;
+    };
+    /**
+     * LitmusMeasurementResponse
+     * @description A measured litmus test, with each example's answer (#1994).
+     */
+    LitmusMeasurementResponse: {
+      /** @description The test as recorded: agreement, count and the state the keep rule gave */
+      test: components["schemas"]["LitmusTestSummaryResponse"];
+      /**
+       * Decision Model
+       * @description The decision-model instance that answered
+       */
+      decision_model: string;
+      /**
+       * Agreement
+       * @description Share of examples answered as expected, 0 to 1
+       */
+      agreement: number;
+      /**
+       * Examples
+       * @description How many examples were asked
+       */
+      examples: number;
+      keep_rule: components["schemas"]["LitmusKeepRuleResponse"];
+      /** Answers */
+      answers: components["schemas"]["LitmusExampleAnswerResponse"][];
+      /**
+       * Cost Usd
+       * @description What the calls cost (None when the model has no price)
+       */
+      cost_usd?: number | null;
     };
     /**
      * LitmusTestListResponse
@@ -10017,6 +10120,17 @@ export interface components {
        * @description Bearer token to send as 'Authorization: Bearer <token>'
        */
       auth_token: string;
+    };
+    /**
+     * MeasureLitmusTestRequest
+     * @description Which decision model measures the test.
+     */
+    MeasureLitmusTestRequest: {
+      /**
+       * Decision Model
+       * @description A configured decision-model instance; left out, litmus.decision_model from config.json, else the default decision model
+       */
+      decision_model?: string | null;
     };
     /** MessageEndEvent */
     MessageEndEvent: {
@@ -20774,6 +20888,60 @@ export interface operations {
         content: {
           "application/json": components["schemas"]["HTTPValidationError"];
         };
+      };
+    };
+  };
+  measure_litmus_test_api_litmus_tests__test_id__measure_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        test_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: {
+      content: {
+        "application/json": components["schemas"]["MeasureLitmusTestRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["LitmusMeasurementResponse"];
+        };
+      };
+      /** @description No litmus test with this id */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The test has no examples, no decision model has that name, or its question changed while it was being measured */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The decision model answered with an error or unusably */
+      502: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The decision model is not configured or can't be reached */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };

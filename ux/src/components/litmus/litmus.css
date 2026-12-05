@@ -1,0 +1,65 @@
+@layer app {
+  /* ============= Litmus tests on a class or individual (#1994) ============= */
+  .litmus-tests {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .litmus-test {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgb(var(--canvas-border));
+    font-size: 12.5px;
+    color: rgb(var(--canvas-fg-1));
+  }
+
+  .litmus-test:last-child {
+    border-bottom: 0;
+  }
+
+  .litmus-test__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .litmus-test__question {
+    font-weight: 500;
+  }
+
+  .litmus-test__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    color: rgb(var(--canvas-fg-3));
+  }
+
+  .litmus-test__polarity {
+    color: rgb(var(--canvas-fg-3));
+  }
+
+  .litmus-test__result {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: rgb(var(--canvas-bg-2));
+    border: 1px solid rgb(var(--canvas-border));
+  }
+
+  .litmus-test__result--error {
+    color: rgb(var(--status-error-fg));
+  }
+
+  .litmus-test__misses {
+    margin: 0;
+    padding-left: 16px;
+    color: rgb(var(--canvas-fg-2));
+  }
+}

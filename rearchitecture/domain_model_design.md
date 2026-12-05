@@ -792,6 +792,8 @@ Each bounded context is a package under `local-server/domain/`. The arrows are t
   Litmus ──────────────► Ontology         (OntologyRepository port, to check what a
                                            test is attached to; snapshots, which its
                                            entities register with)
+  Litmus ──────────────► Decision         (DecisionModels port, to measure a test
+                                           against its examples)
 
   Interchange ─────────► Ontology, Versioning (proposal value objects)
 

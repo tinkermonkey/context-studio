@@ -47,6 +47,7 @@ from domain.extraction.services import ExtractionService
 from domain.extraction.sources import SourceService
 from domain.graph.services import GraphAnalysisService
 from domain.interchange.ports import BatchRunRepository
+from domain.litmus.measurement import LitmusMeasurement
 from domain.litmus.services import LitmusService
 from domain.mapping.ports import MappingRepository
 from domain.mapping.services import MappingService
@@ -505,6 +506,19 @@ async def get_litmus_service(request: Request) -> LitmusService:
     if service is None:
         raise RuntimeError("LitmusService not initialized in app.state")
     return service
+
+
+async def get_litmus_measurement(request: Request) -> LitmusMeasurement:
+    """
+    Extract the LitmusMeasurement from app state.
+
+    Raises:
+        RuntimeError: If it is not initialized in app.state
+    """
+    measurement = getattr(request.app.state, "litmus_measurement", None)
+    if measurement is None:
+        raise RuntimeError("LitmusMeasurement not initialized in app.state")
+    return measurement
 
 
 async def get_mapping_service(request: Request) -> MappingService:

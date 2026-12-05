@@ -3313,3 +3313,43 @@ ux.dataconfig.use-start-from-scratch-review:
     created_at: 2026-12-04T23:34:29.633Z
     updated_at: 2026-12-04T23:34:29.633Z
     version: 1
+ux.dataconfig.use-litmus-tests:
+  id: f5f35cae-bb92-4e11-abf0-a74789ffd54e
+  path: ux.dataconfig.use-litmus-tests
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useLitmusTests
+  description: GET /api/litmus-tests?entity_id= for each entity given.
+  attributes:
+    source: api
+    target: api.operation.list-litmus-tests
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/litmus/index.ts
+        symbol: useLitmusTests
+  metadata:
+    created_at: 2026-12-05T00:26:08.071Z
+    updated_at: 2026-12-05T00:26:08.071Z
+    version: 1
+ux.dataconfig.use-measure-litmus-test:
+  id: ea480afe-c1f9-4098-b40a-5a1f6d1287cf
+  path: ux.dataconfig.use-measure-litmus-test
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useMeasureLitmusTest
+  description: POST /api/litmus-tests/{test_id}/measure; refreshes the litmus test lists after.
+  attributes:
+    source: api
+    target: api.operation.measure-litmus-test
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/api/hooks/litmus/index.ts
+        symbol: useMeasureLitmusTest
+  metadata:
+    created_at: 2026-12-05T00:26:08.071Z
+    updated_at: 2026-12-05T00:26:08.071Z
+    version: 1
