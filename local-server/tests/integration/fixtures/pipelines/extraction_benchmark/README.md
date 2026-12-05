@@ -228,7 +228,8 @@ the ones a single run proposed) into the document's `gold-check-<document>` data
 checked gold elements already there: each with the title and class the runs gave it most often,
 the earliest passage they cited, and a note of which runs proposed it. Gold elements whose name
 shares most of its words, or whose passage it shares, are offered as near matches. It refuses
-while an earlier candidates proposal is still open. On the Gold page the proposal is marked
+while a gold check or candidates proposal in that dataset is still open, or reviewed but not
+written back. On the Gold page the proposal is marked
 "spurious candidates". In review:
 
 - **Accept** one gold lacks: a new individual with its passage as evidence and the tier noted
@@ -236,6 +237,8 @@ while an earlier candidates proposal is still open. On the Gold page the proposa
 - **Accept it as a near match** when it is another name for that gold element: its title
   becomes an alias of the element, so the runs that use it find the element.
 - **Reject** what is not an element: it moves to `excluded` with the note (or the reason code).
+  A title with " / " in it is not written (an excluded label reads " / " as two names), and
+  `write-gold` says so: add it by hand.
 
 Accepted or rejected, a candidate is no longer spurious, so running `check --spurious` again
 after `write-gold` proposes only the ones still undecided.

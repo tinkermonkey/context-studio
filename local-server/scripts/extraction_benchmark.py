@@ -769,7 +769,15 @@ def rewrite_gold(
             if candidate is not None:
                 if status == "rejected":
                     title = candidate["title"]
-                    if title not in excluded_labels:
+                    if " / " in title:
+                        # An excluded label's " / " separates names, so this title would
+                        # exclude its parts, not itself
+                        notes.append(
+                            f"{_origin(operation)}: rejected {title!r} is not excluded: an "
+                            "excluded label reads ' / ' as two names; add it by hand"
+                        )
+                    elif title not in excluded_labels:
+                        origins[title] = _origin(operation)
                         excluded_labels.add(title)
                         result.setdefault("excluded", []).append(
                             {"label": title, "reason": _excluded_reason(operation, decision)}
@@ -1102,8 +1110,9 @@ def check_candidates(
 
     Raises:
         SystemExit: If the gold check dataset is missing (run check, review it
-            and write it back first), a candidates proposal there still awaits
-            review, or the proposal came back with operations applied
+            and write it back first), a gold check or candidates proposal there
+            is still open or reviewed but not written back, or the proposal came
+            back with operations applied
     """
     gold_file = _gold_json(document_id)
     gold = load_gold(document_id)
@@ -1114,18 +1123,33 @@ def check_candidates(
             f"There is no dataset {identifier!r}: spurious candidates are checked against the "
             f"checked gold. Run check --document {document_id}, review it and write-gold first"
         )
+    digest = gold_digest(document_id)
     for proposal in _items(
         api.get(
             "/api/proposals",
             taxonomy_id=schema.taxonomy_id,
             dataset_id=dataset["id"],
-            status="open",
+            fields="summary",
+            limit=500,
         )
     ):
-        if ((proposal.get("client_metadata") or {}).get(GOLD_CHECK_KEY) or {}).get("candidates"):
+        metadata = proposal.get("client_metadata") or {}
+        if GOLD_CHECK_KEY not in metadata:
+            continue
+        what = "spurious candidates" if metadata[GOLD_CHECK_KEY].get("candidates") else "gold"
+        if proposal.get("status") == "open":
             raise SystemExit(
-                f"Proposal {proposal['id']} still holds spurious candidates to review: finish it "
-                "and write-gold it, or revert it, before proposing them again"
+                f"Proposal {proposal['id']} still holds {what} to review: finish it and "
+                f"write-gold it, or revert it, before proposing spurious candidates"
+            )
+        if (
+            proposal.get("status") == "done"
+            and (metadata.get("origin") or {}).get("digest") == digest
+        ):
+            raise SystemExit(
+                f"Proposal {proposal['id']} ({what}) is reviewed but not written back: "
+                f"{document_id}/gold.json is still the version it checked. Run write-gold --document "
+                f"{document_id} first"
             )
     names = {name: g.key for g in gold.individuals for name in g.names}
     entity_of: dict[str, str] = {}

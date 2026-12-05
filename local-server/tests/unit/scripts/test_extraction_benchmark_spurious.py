@@ -19,6 +19,7 @@ from scripts.extraction_benchmark import (
     GOLD_CHECK_KEY,
     candidate_operations,
     check_candidates,
+    gold_digest,
     near_matches,
     rewrite_gold,
 )
@@ -346,6 +347,29 @@ class TestWriteGoldCandidates:
         assert result["excluded"][-1] == {"label": "Puma", "reason": written}
         assert len(result["individuals"]) == 1
 
+    def test_a_rejected_title_with_a_slash_is_not_excluded_but_noted(self):
+        # An excluded label's " / " separates names: written as is, it would exclude its parts
+        proposal = candidates_proposal()
+        proposal["client_metadata"][GOLD_CHECK_KEY]["candidates"]["spurious-2"][
+            "title"
+        ] = "Puma / Unicorn"
+        decision = decide(proposal, 2, "rejected", reason="Not an element.")
+
+        result = rewrite_gold(gold_file(), proposal, [decision], CLASS_REF)
+
+        assert result.gold["excluded"] == gold_file()["excluded"]
+        assert any("'Puma / Unicorn' is not excluded" in note for note in result.notes)
+
+    def test_accepted_as_a_gold_individual_no_longer_in_the_file_is_noted(self):
+        proposal = candidates_proposal()
+        decision = decide(proposal, 1, "applied", result_entity_id="ent-gitaly")
+        without_gitaly = {**gold_file(), "individuals": []}
+
+        result = rewrite_gold(without_gitaly, proposal, [decision], CLASS_REF)
+
+        assert result.gold["individuals"] == []
+        assert any("'gitaly', which is no longer in the file" in note for note in result.notes)
+
     def test_undecided_candidates_change_nothing_and_writing_again_adds_nothing(self):
         proposal = candidates_proposal()
         assert rewrite(gold_file(), proposal, []) == gold_file()
@@ -365,9 +389,9 @@ class TestWriteGoldCandidates:
 class _FakeApi:
     """Just enough of the API for check --spurious."""
 
-    def __init__(self, dataset=True, open_candidates=False, status="pending"):
+    def __init__(self, dataset=True, proposals=(), status="pending"):
         self.dataset = dataset
-        self.open_candidates = open_candidates
+        self.proposals = list(proposals)
         self.status = status
         self.bodies = []
 
@@ -375,8 +399,7 @@ class _FakeApi:
         if path == "/api/datasets":
             return [{"id": "ds-1", "identifier": "gold-check-edit_check"}] if self.dataset else []
         if path == "/api/proposals":
-            meta = {"candidates": {"spurious-1": {}}} if self.open_candidates else {}
-            return {"items": [{"id": "proposal-0", "client_metadata": {GOLD_CHECK_KEY: meta}}]}
+            return {"items": self.proposals}
         if path == "/api/individuals":
             return {"items": [{"id": "ent-1", "title": "Edit check"}]}
         if path == "/api/sources":
@@ -391,6 +414,16 @@ class _FakeApi:
             {**o, "id": f"op-{o['seq']}", "status": self.status} for o in body["operations"]
         ]
         return {"id": "proposal-1", "operations": operations}
+
+
+def gold_check(status, candidates=False, digest="older-digest"):
+    """A gold check (or candidates) proposal in the dataset, as the list summarises it."""
+    meta = {"candidates": {"spurious-1": {}}} if candidates else {}
+    return {
+        "id": "proposal-0",
+        "status": status,
+        "client_metadata": {GOLD_CHECK_KEY: meta, "origin": {"digest": digest}},
+    }
 
 
 class _FakeSchema:
@@ -433,8 +466,33 @@ class TestCheckCandidates:
             check_candidates(_FakeApi(dataset=False), _FakeSchema(), "edit_check", 2, RUNS)
 
     def test_an_open_candidates_proposal_stops_it(self):
+        api = _FakeApi(proposals=[gold_check("open", candidates=True)])
         with pytest.raises(SystemExit, match="proposal-0 still holds spurious candidates"):
-            check_candidates(_FakeApi(open_candidates=True), _FakeSchema(), "edit_check", 2, RUNS)
+            check_candidates(api, _FakeSchema(), "edit_check", 2, RUNS)
+
+    def test_an_open_gold_check_stops_it(self):
+        # Its creates are not applied yet: there is no checked gold to compare with
+        api = _FakeApi(proposals=[gold_check("open")])
+        with pytest.raises(SystemExit, match="proposal-0 still holds gold to review"):
+            check_candidates(api, _FakeSchema(), "edit_check", 2, RUNS)
+
+    @pytest.mark.parametrize("candidates", [False, True])
+    def test_a_reviewed_check_not_written_back_stops_it(self, candidates):
+        api = _FakeApi(proposals=[gold_check("done", candidates, gold_digest("edit_check"))])
+        with pytest.raises(SystemExit, match="Run write-gold --document edit_check first"):
+            check_candidates(api, _FakeSchema(), "edit_check", 2, RUNS)
+
+    def test_checks_written_back_or_reverted_do_not_stop_it(self):
+        api = _FakeApi(
+            proposals=[
+                gold_check("done", False, "older-digest"),
+                gold_check("done", True, "older-digest"),
+                gold_check("reverted", True, gold_digest("edit_check")),
+                {"id": "other", "status": "open", "client_metadata": {}},
+            ]
+        )
+
+        assert check_candidates(api, _FakeSchema(), "edit_check", 2, RUNS)["id"] == "proposal-1"
 
     def test_an_operation_the_approval_policy_applied_stops_it(self):
         with pytest.raises(SystemExit, match="approval policy"):
