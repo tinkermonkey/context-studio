@@ -240,7 +240,10 @@ setup_links() {
       if [[ -n "$added" ]]; then
         echo "    warning: $req here asks for what the main checkout's doesn't:"
         sed 's/^/      /' <<<"$added"
-        echo "      the linked venv may lack them; install them with: $MAIN/local-server/.venv/bin/pip install -r local-server/$req"
+        # A venv uv made without --seed has no pip, so name uv's install when there is uv.
+        local install="$MAIN/local-server/.venv/bin/python -m pip install"
+        command -v uv >/dev/null 2>&1 && install="uv pip install --python $MAIN/local-server/.venv/bin/python"
+        echo "      the linked venv may lack them; install them with: $install -r local-server/$req"
       fi
     done
   fi

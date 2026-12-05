@@ -24,6 +24,7 @@ from domain.versioning.exceptions import RevertConflictError, RevertRefusedError
 from domain.versioning.value_objects import ChangeOperation
 
 if TYPE_CHECKING:
+    from domain.litmus.ports import LitmusRepository
     from domain.mapping.ports import MappingRepository
     from domain.ontology.ports import (
         IndividualVectorIndex,
@@ -34,6 +35,25 @@ if TYPE_CHECKING:
     from domain.versioning.ports import ChangeRepository
 
 _logger = logging.getLogger(__name__)
+
+# Entity types other contexts own (see EntityStore): their identifiers are unique
+# within their owner (a mapping's source taxonomy, a litmus test's taxonomy), not
+# in the ontology's namespace
+_OWN_NAMESPACE_TYPES = frozenset(
+    {"mapping", "mapping_rule", "litmus_test", "litmus_attachment", "litmus_example"}
+)
+
+
+@dataclass(frozen=True)
+class EntityStore:
+    """
+    How a revert reads, saves and deletes one entity type another context owns
+    (a mapping, a litmus test), rebuilt from its snapshot like an ontology entity.
+    """
+
+    get: Callable[[str], Any]
+    save: Callable[[Any], Any]
+    delete: Callable[[str], bool]
 
 
 def _mentions(values, entity_id: str) -> bool:
@@ -64,6 +84,7 @@ class RevertService:
         event_publisher: EventPublisher | None = None,
         transaction_scope: TransactionScope | None = None,
         mapping_repo: MappingRepository | None = None,
+        litmus_repo: LitmusRepository | None = None,
     ) -> None:
         """
         Initialize the RevertService.
@@ -84,6 +105,9 @@ class RevertService:
                 fails partway keeps what it already undid.
             mapping_repo: Mappings and their rules (#1752), for runs that
                 changed them; without it a run's mapping events can't be undone
+            litmus_repo: Litmus tests, their attachments and examples (#1993),
+                for runs that changed them; without it a run's litmus events
+                can't be undone
         """
         self._change_repo = change_repo
         self._ontology_repo = ontology_repo
@@ -92,6 +116,28 @@ class RevertService:
         self._event_publisher = event_publisher
         self._transaction_scope = transaction_scope
         self._mapping_repo = mapping_repo
+        self._litmus_repo = litmus_repo
+        # Entity types other contexts own, each with the store a revert uses
+        self._stores: dict[str, EntityStore] = {}
+        if mapping_repo is not None:
+            self._stores["mapping"] = EntityStore(
+                mapping_repo.get_mapping, mapping_repo.save_mapping, mapping_repo.delete_mapping
+            )
+            self._stores["mapping_rule"] = EntityStore(
+                mapping_repo.get_rule, mapping_repo.save_rule, mapping_repo.delete_rule
+            )
+        if litmus_repo is not None:
+            self._stores["litmus_test"] = EntityStore(
+                litmus_repo.get_test, litmus_repo.save_test, litmus_repo.delete_test
+            )
+            self._stores["litmus_attachment"] = EntityStore(
+                litmus_repo.get_attachment,
+                litmus_repo.save_attachment,
+                litmus_repo.delete_attachment,
+            )
+            self._stores["litmus_example"] = EntityStore(
+                litmus_repo.get_example, litmus_repo.save_example, litmus_repo.delete_example
+            )
 
     def revert(self, batch_run_id: str) -> int:
         """
@@ -387,18 +433,13 @@ class RevertService:
             "property_definition": self._ontology_repo.get_property_definition,
             "attribute_definition": self._ontology_repo.get_attribute_definition,
             "predicate": self._ontology_repo.get_predicate,
-            **self._mapping_getters(),
+            **self._store_getters(),
         }.get(entity_type)
         return getter(entity_id) if getter is not None else None
 
-    def _mapping_getters(self) -> dict[str, Callable[[str], Any]]:
-        """Getters for the mapping context's entity types, when it has a repository."""
-        if self._mapping_repo is None:
-            return {}
-        return {
-            "mapping": self._mapping_repo.get_mapping,
-            "mapping_rule": self._mapping_repo.get_rule,
-        }
+    def _store_getters(self) -> dict[str, Callable[[str], Any]]:
+        """Getters for the entity types other contexts own (see EntityStore)."""
+        return {entity_type: store.get for entity_type, store in self._stores.items()}
 
     def _should_skip_revert(self, event, all_events) -> bool:
         """
@@ -523,9 +564,12 @@ class RevertService:
         problems = []
         for event in pending:  # the order the inverses run
             entity_type = self._normalize_entity_type(event.entity_type)
-            if entity_type in ("mapping", "mapping_rule"):
-                # Their identifiers are unique within a source taxonomy, not in the
+            if entity_type in _OWN_NAMESPACE_TYPES:
+                # Their identifiers are unique within their owner, not in the
                 # ontology's namespace: a mapping "c4" may sit beside a taxonomy "c4".
+                problem = self._owned_slot_problem(event, entity_type)
+                if problem:
+                    problems.append(problem)
                 continue
             if entity_type in ("attribute_definition", "predicate"):
                 # Unique within their owner or catalog, not the ontology's namespace
@@ -555,6 +599,73 @@ class RevertService:
             holder_of[identifier] = event.entity_id
             identifier_of[event.entity_id] = identifier
         return problems
+
+    def _owned_slot_problem(self, event: Any, entity_type: str) -> str | None:
+        """
+        What another context owns is unique within its owner: a mapping's
+        identifier in its source taxonomy, a rule's in its mapping, a litmus
+        test's in its taxonomy, and a test sits on an entity once. Restoring
+        one after its delete, or giving back the key a change took from it,
+        must find that key free (as things stand: another change the same
+        revert undoes isn't followed).
+        """
+        slot = self._unique_slots().get(entity_type)
+        if slot is None:
+            return None
+        keys, siblings = slot
+        if event.operation == ChangeOperation.DELETE:
+            scope = self._deleted_state(event)
+        elif event.operation == ChangeOperation.UPDATE and set(keys) & set(
+            event.previous_state or {}
+        ):
+            current = self._store(entity_type).get(event.entity_id)
+            scope = {
+                **(entity_snapshot(current) if current is not None else {}),
+                **(event.previous_state or {}),
+            }
+        else:
+            return None
+        owner, value = (scope.get(key) for key in keys)
+        if not owner or not value:
+            return None
+        held_by = next(
+            (
+                e.id
+                for e in siblings(owner)
+                if getattr(e, keys[1]) == value and e.id != event.entity_id
+            ),
+            None,
+        )
+        if held_by is None:
+            return None
+        return (
+            f"{event.entity_id}: {entity_type.replace('_', ' ')} {keys[1]} '{value}' in"
+            f" {owner} is taken by {held_by} when the revert would give it back"
+        )
+
+    def _unique_slots(
+        self,
+    ) -> dict[str, tuple[tuple[str, str], Callable[[str], list[Any]]]]:
+        """Per entity type another context owns: its (owner, unique) fields and its siblings."""
+        slots: dict[str, tuple[tuple[str, str], Callable[[str], list[Any]]]] = {}
+        mappings, litmus = self._mapping_repo, self._litmus_repo
+        if mappings is not None:
+            slots["mapping"] = (
+                ("source_taxonomy_id", "identifier"),
+                lambda taxonomy_id: [
+                    m
+                    for m in mappings.list_mappings(taxonomy_id)
+                    if m.source_taxonomy_id == taxonomy_id
+                ],
+            )
+            slots["mapping_rule"] = (("mapping_id", "identifier"), mappings.list_rules)
+        if litmus is not None:
+            slots["litmus_test"] = (
+                ("taxonomy_id", "identifier"),
+                lambda taxonomy_id: list(litmus.list_tests(taxonomy_id=taxonomy_id)),
+            )
+            slots["litmus_attachment"] = (("test_id", "entity_id"), litmus.list_attachments)
+        return slots
 
     def _scoped_identifier_problem(self, event: Any, entity_type: str) -> str | None:
         """
@@ -627,6 +738,7 @@ class RevertService:
         for ref in [
             *self._ontology_repo.find_references(sorted(deleted_ids)),
             *self._mapping_references(deleted_ids),
+            *self._litmus_references(deleted_ids),
         ]:
             if ref.dependent_id not in deleted_ids:
                 outside.setdefault(ref.referenced_id, []).append(ref)
@@ -696,6 +808,39 @@ class RevertService:
                 ]
         return found
 
+    def _litmus_references(self, entity_ids: Collection[str]) -> list[EntityReference]:
+        """
+        What deleting these entities would cascade into, or orphan, in the
+        litmus context: a test's attachments and examples, a taxonomy's tests,
+        and the attachments on a class, predicate, individual or relationship.
+        """
+        repo = self._litmus_repo
+        if repo is None:
+            return []
+        found: list[EntityReference] = []
+        for entity_id in sorted(entity_ids):
+            if repo.get_test(entity_id) is not None:
+                found += [
+                    EntityReference(entity_id, a.id, "litmus_attachment")
+                    for a in repo.list_attachments(entity_id)
+                ]
+                found += [
+                    EntityReference(entity_id, e.id, "litmus_example")
+                    for e in repo.list_examples(entity_id)
+                ]
+                continue
+            found += [
+                EntityReference(entity_id, test.id, "litmus_test")
+                for test in repo.list_tests(taxonomy_id=entity_id)
+            ]
+            for test in repo.list_tests(entity_id=entity_id):
+                found += [
+                    EntityReference(entity_id, a.id, "litmus_attachment")
+                    for a in repo.list_attachments(test.id)
+                    if a.entity_id == entity_id
+                ]
+        return found
+
     def _exists(self, entity_id: str, entity_type: str) -> bool:
         return self._current_entity(entity_id, entity_type) is not None
 
@@ -715,7 +860,7 @@ class RevertService:
             "individual": self._ontology_repo.get_individual,
             "property_definition": self._ontology_repo.get_property_definition,
             "attribute_definition": self._ontology_repo.get_attribute_definition,
-            **self._mapping_getters(),
+            **self._store_getters(),
         }.get(ref.dependent_kind)
         entity = getter(ref.dependent_id) if getter is not None else None
         if entity is None:
@@ -896,6 +1041,7 @@ class RevertService:
         refs = [
             *self._ontology_repo.find_references([entity_id]),
             *self._mapping_references([entity_id]),
+            *self._litmus_references([entity_id]),
         ]
         if refs:
             raise RevertConflictError(
@@ -954,11 +1100,8 @@ class RevertService:
             if self._ontology_repo.get_predicate(entity_id):
                 self._ontology_repo.delete_predicate(entity_id)
                 return True
-        elif entity_type in ("mapping", "mapping_rule"):
-            repo = self._mappings(entity_type)
-            if entity_type == "mapping":
-                return repo.delete_mapping(entity_id)
-            return repo.delete_rule(entity_id)
+        elif entity_type in _OWN_NAMESPACE_TYPES:
+            return self._store(entity_type).delete(entity_id)
         else:
             raise ValueError(f"Unknown entity type for create revert: {entity_type}")
         return False
@@ -1037,14 +1180,12 @@ class RevertService:
                 self._restore_entity_state(predicate, previous_state)
                 self._ontology_repo.save_predicate(predicate)
                 return True
-        elif entity_type in ("mapping", "mapping_rule"):
-            current = self._current_entity(entity_id, entity_type)
+        elif entity_type in _OWN_NAMESPACE_TYPES:
+            current = self._store(entity_type).get(entity_id)
             if current is not None:
-                # Rebuilt through the entity, so restored params and settings are checked
+                # Rebuilt through the entity, so restored fields are checked
                 state = {**entity_snapshot(current), **previous_state}
-                self._save_mapping_entity(
-                    entity_type, entity_from_snapshot(entity_type, state, entity_id)
-                )
+                self._store(entity_type).save(entity_from_snapshot(entity_type, state, entity_id))
                 return True
         else:
             raise ValueError(f"Unknown entity type for update revert: {entity_type}")
@@ -1074,10 +1215,8 @@ class RevertService:
                 f"Cannot revert DELETE for {entity_type} {entity_id}: "
                 "no snapshot of the deleted entity in the change event"
             )
-        if entity_type in ("mapping", "mapping_rule"):
-            self._save_mapping_entity(
-                entity_type, entity_from_snapshot(entity_type, snapshot, entity_id)
-            )
+        if entity_type in _OWN_NAMESPACE_TYPES:
+            self._store(entity_type).save(entity_from_snapshot(entity_type, snapshot, entity_id))
             return True
         savers: dict[str, Callable[[Any], Any]] = {
             "taxonomy": self._ontology_repo.save_taxonomy,
@@ -1104,17 +1243,11 @@ class RevertService:
             _logger.error(f"Failed to recreate {entity_type} {entity_id}: {exc}", exc_info=exc)
             raise
 
-    def _mappings(self, entity_type: str) -> MappingRepository:
-        if self._mapping_repo is None:
-            raise ValueError(f"Can't revert a {entity_type}: no mapping repository")
-        return self._mapping_repo
-
-    def _save_mapping_entity(self, entity_type: str, entity: Any) -> None:
-        repo = self._mappings(entity_type)
-        if entity_type == "mapping":
-            repo.save_mapping(entity)
-        else:
-            repo.save_rule(entity)
+    def _store(self, entity_type: str) -> EntityStore:
+        store = self._stores.get(entity_type)
+        if store is None:
+            raise ValueError(f"Can't revert a {entity_type}: this server has no store for it")
+        return store
 
     def _with_default_dataset(self, individual: Individual) -> Individual:
         """

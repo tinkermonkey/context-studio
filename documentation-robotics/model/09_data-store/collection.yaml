@@ -801,3 +801,54 @@ data-store.collection.advocate-versions:
     created_at: 2026-12-03T19:22:08.492Z
     updated_at: 2026-12-03T19:22:08.492Z
     version: 1
+data-store.collection.litmus-tests:
+  id: 72528343-1cab-4270-b7ff-a7b3f3f34c60
+  path: data-store.collection.litmus-tests
+  spec_node_id: data-store.collection
+  type: collection
+  layer_id: data-store
+  name: litmus_tests
+  description: "Litmus tests (local.db): taxonomy_id (rows go with the taxonomy), identifier unique per taxonomy, question, state, measured_agreement and measured_examples (nullable), timestamps set by the domain."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/persistence/sqlite/models.py
+        symbol: LitmusTestRecord
+  metadata:
+    created_at: 2026-12-04T23:01:43.193Z
+    updated_at: 2026-12-04T23:01:43.193Z
+    version: 1
+data-store.collection.litmus-attachments:
+  id: f686ce64-8937-4c9f-bbc4-76ec40189111
+  path: data-store.collection.litmus-attachments
+  spec_node_id: data-store.collection
+  type: collection
+  layer_id: data-store
+  name: litmus_attachments
+  description: "Where each litmus test sits (local.db): test_id (rows go with the test), entity_kind, entity_id (no foreign key: it names one of four kinds), polarity; one attachment per test and entity."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/persistence/sqlite/models.py
+        symbol: LitmusAttachmentRecord
+  metadata:
+    created_at: 2026-12-04T23:01:43.193Z
+    updated_at: 2026-12-04T23:01:43.193Z
+    version: 1
+data-store.collection.litmus-examples:
+  id: 66ef5caa-e3fe-46f2-94b0-6379bd792a6e
+  path: data-store.collection.litmus-examples
+  spec_node_id: data-store.collection
+  type: collection
+  layer_id: data-store
+  name: litmus_examples
+  description: "A litmus test's examples (local.db): test_id (rows go with the test), snippet, expected_answer, reason, origin."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/adapters/persistence/sqlite/models.py
+        symbol: LitmusExampleRecord
+  metadata:
+    created_at: 2026-12-04T23:01:43.193Z
+    updated_at: 2026-12-04T23:01:43.193Z
+    version: 1

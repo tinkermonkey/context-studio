@@ -10705,6 +10705,122 @@
         }
       }
     },
+    "/api/litmus-tests": {
+      "get": {
+        "tags": [
+          "litmus-tests"
+        ],
+        "summary": "List Litmus Tests",
+        "description": "Litmus tests, by identifier: every one, a taxonomy's, or those attached to an entity.",
+        "operationId": "list_litmus_tests_api_litmus_tests_get",
+        "parameters": [
+          {
+            "name": "taxonomy_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only this taxonomy's tests",
+              "title": "Taxonomy Id"
+            },
+            "description": "Only this taxonomy's tests"
+          },
+          {
+            "name": "entity_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only the tests attached to this entity",
+              "title": "Entity Id"
+            },
+            "description": "Only the tests attached to this entity"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LitmusTestListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/litmus-tests/{test_id}": {
+      "get": {
+        "tags": [
+          "litmus-tests"
+        ],
+        "summary": "Get Litmus Test",
+        "description": "A litmus test with its attachments (each node named) and its examples.",
+        "operationId": "get_litmus_test_api_litmus_tests__test_id__get",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Test Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LitmusTestResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No litmus test with this id"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/advocates": {
       "get": {
         "tags": [
@@ -19002,6 +19118,308 @@
         ],
         "title": "ListResponse[VersioningChangeEventResponse]"
       },
+      "LitmusAttachmentResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "The attachment's id"
+          },
+          "entity_kind": {
+            "type": "string",
+            "title": "Entity Kind",
+            "description": "class, predicate, individual or relationship"
+          },
+          "entity_id": {
+            "type": "string",
+            "title": "Entity Id",
+            "description": "The node"
+          },
+          "polarity": {
+            "type": "string",
+            "title": "Polarity",
+            "description": "toward (a yes pulls toward the node) or away (a yes pushes away)"
+          },
+          "found": {
+            "type": "boolean",
+            "title": "Found",
+            "description": "False when the node no longer exists"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title",
+            "description": "The node's title (None if gone)"
+          },
+          "identifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Identifier",
+            "description": "Its identifier, for a class or predicate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "entity_kind",
+          "entity_id",
+          "polarity",
+          "found"
+        ],
+        "title": "LitmusAttachmentResponse",
+        "description": "One node a litmus test sits on."
+      },
+      "LitmusExampleResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "snippet": {
+            "type": "string",
+            "title": "Snippet"
+          },
+          "expected_answer": {
+            "type": "boolean",
+            "title": "Expected Answer",
+            "description": "True for yes, False for no"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason",
+            "description": "Why that is the answer"
+          },
+          "origin": {
+            "type": "string",
+            "title": "Origin",
+            "description": "gold, reviewer or draft"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "snippet",
+          "expected_answer",
+          "reason",
+          "origin"
+        ],
+        "title": "LitmusExampleResponse",
+        "description": "A passage and the answer the test should give on it."
+      },
+      "LitmusTestListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/LitmusTestSummaryResponse"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "LitmusTestListResponse",
+        "description": "Litmus tests, by identifier."
+      },
+      "LitmusTestResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "taxonomy_id": {
+            "type": "string",
+            "title": "Taxonomy Id"
+          },
+          "identifier": {
+            "type": "string",
+            "title": "Identifier",
+            "description": "Its name, unique in the taxonomy"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question",
+            "description": "The yes/no question a decision model answers"
+          },
+          "state": {
+            "type": "string",
+            "title": "State",
+            "description": "draft, kept or retired"
+          },
+          "measured_agreement": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measured Agreement",
+            "description": "How often the decision model gave the examples' answers, 0 to 1 (None: never measured)"
+          },
+          "measured_examples": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measured Examples",
+            "description": "How many examples that was measured on"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "last_modified": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Last Modified"
+          },
+          "attachments": {
+            "items": {
+              "$ref": "#/components/schemas/LitmusAttachmentResponse"
+            },
+            "type": "array",
+            "title": "Attachments"
+          },
+          "example_count": {
+            "type": "integer",
+            "title": "Example Count"
+          },
+          "examples": {
+            "items": {
+              "$ref": "#/components/schemas/LitmusExampleResponse"
+            },
+            "type": "array",
+            "title": "Examples"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "taxonomy_id",
+          "identifier",
+          "question",
+          "state",
+          "created_at",
+          "last_modified",
+          "attachments",
+          "example_count",
+          "examples"
+        ],
+        "title": "LitmusTestResponse",
+        "description": "A litmus test with its attachments and examples."
+      },
+      "LitmusTestSummaryResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "taxonomy_id": {
+            "type": "string",
+            "title": "Taxonomy Id"
+          },
+          "identifier": {
+            "type": "string",
+            "title": "Identifier",
+            "description": "Its name, unique in the taxonomy"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question",
+            "description": "The yes/no question a decision model answers"
+          },
+          "state": {
+            "type": "string",
+            "title": "State",
+            "description": "draft, kept or retired"
+          },
+          "measured_agreement": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measured Agreement",
+            "description": "How often the decision model gave the examples' answers, 0 to 1 (None: never measured)"
+          },
+          "measured_examples": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measured Examples",
+            "description": "How many examples that was measured on"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "last_modified": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Last Modified"
+          },
+          "attachments": {
+            "items": {
+              "$ref": "#/components/schemas/LitmusAttachmentResponse"
+            },
+            "type": "array",
+            "title": "Attachments"
+          },
+          "example_count": {
+            "type": "integer",
+            "title": "Example Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "taxonomy_id",
+          "identifier",
+          "question",
+          "state",
+          "created_at",
+          "last_modified",
+          "attachments",
+          "example_count"
+        ],
+        "title": "LitmusTestSummaryResponse",
+        "description": "A litmus test with its attachments and how many examples it has."
+      },
       "MappingCheckResponse": {
         "properties": {
           "mapping_id": {
@@ -20021,7 +20439,10 @@
           "relationship",
           "predicate",
           "mapping",
-          "mapping_rule"
+          "mapping_rule",
+          "litmus_test",
+          "litmus_attachment",
+          "litmus_example"
         ],
         "title": "OperationKind",
         "description": "The kind of ontology entity an operation targets."

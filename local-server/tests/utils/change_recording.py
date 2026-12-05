@@ -1,4 +1,4 @@
-"""Wire the ChangeEventRecorder to every ontology and mapping event it handles, as app.py does."""
+"""Wire the ChangeEventRecorder to every ontology, mapping and litmus event it handles, as app.py does."""
 
 import re
 
@@ -14,5 +14,5 @@ def wire_change_recorder(publisher, change_repo) -> None:
         handler = getattr(recorder, handler_name, None)
         if handler is not None:
             publisher.subscribe(getattr(ontology_events, name), handler)
-    for event, handler in recorder.mapping_handlers():
+    for event, handler in [*recorder.mapping_handlers(), *recorder.litmus_handlers()]:
         publisher.subscribe(event, handler)

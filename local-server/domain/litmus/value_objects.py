@@ -1,0 +1,46 @@
+"""Value objects of the litmus context."""
+
+from __future__ import annotations
+
+from enum import Enum
+
+
+class LitmusState(str, Enum):
+    """
+    Where a litmus test stands. A new test is a draft; it becomes kept only by
+    being measured reliable against its examples (#1994), never by a proposal.
+    A retired test stays in the library but is no longer asked.
+    """
+
+    DRAFT = "draft"
+    KEPT = "kept"
+    RETIRED = "retired"
+
+
+class AttachedKind(str, Enum):
+    """The kinds of node a litmus test can sit on."""
+
+    CLASS = "class"
+    PREDICATE = "predicate"
+    INDIVIDUAL = "individual"
+    RELATIONSHIP = "relationship"
+
+
+class Polarity(str, Enum):
+    """What a yes to the test does for the node it is attached to."""
+
+    # A yes pulls toward this node
+    TOWARD = "toward"
+    # A yes pushes away from this node
+    AWAY = "away"
+
+
+class ExampleOrigin(str, Enum):
+    """Where a litmus test's example came from."""
+
+    # A gold decision (a reviewed extraction)
+    GOLD = "gold"
+    # A reviewer's why, captured in review
+    REVIEWER = "reviewer"
+    # Drafted (by an LLM or a person) and not yet checked against gold
+    DRAFT = "draft"

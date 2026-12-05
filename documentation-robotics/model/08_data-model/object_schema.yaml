@@ -1288,3 +1288,22 @@ data-model.objectschema.model-price:
     created_at: 2026-12-04T17:39:11.648Z
     updated_at: 2026-12-04T17:39:11.648Z
     version: 1
+data-model.objectschema.litmus-test:
+  id: f5c2b0c7-6a68-4f18-a2ad-abf8f783eae8
+  path: data-model.objectschema.litmus-test
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Litmus Test
+  description: "{id, taxonomy_id, identifier (unique in the taxonomy), question, state (draft, kept, retired), measured_agreement?, measured_examples?, created_at, last_modified}; attachments {id, test_id, entity_kind (class, predicate, individual, relationship), entity_id, polarity (toward, away)}; examples {id, test_id, snippet, expected_answer (bool), reason, origin (gold, reviewer, draft)}."
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/litmus/entities.py
+        symbol: LitmusTest
+  metadata:
+    created_at: 2026-12-04T23:01:48.297Z
+    updated_at: 2026-12-04T23:01:48.297Z
+    version: 1

@@ -273,6 +273,21 @@ Over REST (#1780, `adapters/web/advocate_routes.py`): `/api/advocates` (DELETE r
 - `AdvocateRepository` — advocates, their kept persona versions (`advocate_versions`) and the `taxonomy_advocates` panel rows
 - `AdvocateOpinionRepository` — the `advocate_opinions` rows, by proposal and by operation
 
+### 4.9 Litmus
+
+**Responsibility:** Litmus tests (#1993, design in #1333): yes/no questions a taxonomy keeps to tell apart classes extraction confuses, such as "does the text name something that could go wrong?" between a risk and an assessment. A test sits on the classes, predicates, individuals or relationships of its taxonomy that it tells apart, each with a polarity (a yes points toward it, or away), and carries examples: a snippet, the expected answer, a one-line reason and where it came from (gold, reviewer or draft). Tests are created and changed only through proposals on their taxonomy, as `litmus_test`, `litmus_attachment` and `litmus_example` operations. A test is a draft until measuring it against its examples (#1994) makes it kept; no proposal can. In v1 tests only advise: nothing retypes anything because of one. An attachment whose entity is later deleted stays and reads as not found; deleting a taxonomy deletes its tests.
+
+**Domain Entities:**
+- `LitmusTest` — taxonomy, identifier (unique in it), question, state (draft, kept, retired), measured agreement and example count
+- `LitmusAttachment` — test, entity kind and id, polarity
+- `LitmusExample` — test, snippet, expected answer, reason, origin
+
+**Driving Ports:**
+- `LitmusService` — the write path (each write publishes a `LitmusEntity*` event the change recorder stores, so a proposal reverts), the reads, and the check that an entity is in a taxonomy
+
+**Driven Ports:**
+- `LitmusRepository` — tests, attachments and examples
+
 ---
 
 ## 5. Target Directory Structure
@@ -333,6 +348,13 @@ local-server/
 │   │   ├── events.py               # Mapping*, MappingRule* events
 │   │   ├── services.py             # MappingService
 │   │   └── ports.py                # MappingRepository
+│   │
+│   ├── litmus/                     # Bounded context: Litmus tests that tell confusable classes apart
+│   │   ├── entities.py             # LitmusTest, LitmusAttachment, LitmusExample
+│   │   ├── value_objects.py        # LitmusState, AttachedKind, Polarity, ExampleOrigin
+│   │   ├── events.py               # LitmusEntityCreated, LitmusEntityUpdated, LitmusEntityDeleted
+│   │   ├── services.py             # LitmusService
+│   │   └── ports.py                # LitmusRepository
 │   │
 │   ├── advocacy/                   # Bounded context: Advocates, taxonomy panels and opinions
 │   │   ├── entities.py             # Advocate, AdvocateVersion

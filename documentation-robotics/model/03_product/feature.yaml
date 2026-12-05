@@ -740,3 +740,23 @@ product.feature.review-value:
     created_at: 2026-12-04T21:41:06.738Z
     updated_at: 2026-12-04T21:41:06.738Z
     version: 1
+product.feature.litmus-test-library:
+  id: 5b540ffd-c463-4422-8585-8524e0fdb16b
+  path: product.feature.litmus-test-library
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Litmus Test Library
+  description: 'Each taxonomy has a library of litmus tests: polarizing yes/no questions ("Is this part of the application being modeled?") that separate near-neighbours, each attached with a polarity (a yes pulls toward the node, or pushes away) to the classes, predicates, individuals and relationships it separates, with examples (a snippet, the expected answer, a one-line reason, and where it came from: gold, reviewer or draft). Tests change only through proposals and are read over REST and MCP. In v1 they are advisory: nothing retypes on its own (#1993, design #1333).'
+  attributes:
+    priority: high
+    status: developing
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/litmus/services.py
+        symbol: LitmusService
+  metadata:
+    created_at: 2026-12-04T23:01:48.296Z
+    updated_at: 2026-12-04T23:01:48.296Z
+    version: 1

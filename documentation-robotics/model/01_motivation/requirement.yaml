@@ -973,3 +973,33 @@ motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support
     created_at: 2026-12-04T21:39:34.246Z
     updated_at: 2026-12-04T21:39:34.246Z
     version: 1
+motivation.requirement.litmus-tests-change-only-through-proposals:
+  id: 7d2f6af3-2575-476a-af9b-0041f484dbbd
+  path: motivation.requirement.litmus-tests-change-only-through-proposals
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Litmus tests change only through proposals
+  description: Litmus tests, their attachments and examples are created, changed and deleted only by applying change proposal operations (kinds litmus_test, litmus_attachment, litmus_example) on the test's taxonomy, under its approval policy; each change is recorded under the proposal's run and reverts with it.
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-04T23:01:48.296Z
+    updated_at: 2026-12-04T23:01:48.296Z
+    version: 1
+motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable:
+  id: d584cec6-a86c-4f40-a502-db2ddf2a5188
+  path: motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A litmus test is kept only when measured reliable
+  description: "A test's state is draft, kept or retired. A proposal can make a test draft or retired but never kept: kept is set by measuring the test against its examples with the configured decision model (85% agreement on at least 10 examples to start, #1994). A new test starts as a draft with no measurement."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-04T23:01:48.296Z
+    updated_at: 2026-12-04T23:01:48.296Z
+    version: 1
