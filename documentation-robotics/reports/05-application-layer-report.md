@@ -16,10 +16,10 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 239   |
-| Intra-Layer Relationships | 534   |
-| Inter-Layer Relationships | 603   |
-| Inbound Relationships     | 297   |
+| Elements                  | 236   |
+| Intra-Layer Relationships | 524   |
+| Inter-Layer Relationships | 599   |
+| Inbound Relationships     | 293   |
 | Outbound Relationships    | 306   |
 
 **Cross-Layer References**:
@@ -68,7 +68,7 @@ Application components, services, and interactions.
 | `application.applicationcomponent.json-file-config-store`                   | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.litmus-chat-tools`                        | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.llm-decision-model`                       | `applicationcomponent`     | 4             |
-| `application.applicationcomponent.llm-provider-router`                      | `applicationcomponent`     | 13            |
+| `application.applicationcomponent.llm-provider-router`                      | `applicationcomponent`     | 10            |
 | `application.applicationcomponent.local-reference-repository`               | `applicationcomponent`     | 1             |
 | `application.applicationcomponent.local-server`                             | `applicationcomponent`     | 7             |
 | `application.applicationcomponent.local-source-file-store`                  | `applicationcomponent`     | 2             |
@@ -78,9 +78,6 @@ Application components, services, and interactions.
 | `application.applicationcomponent.no-op-sync-adapter`                       | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.ontology-chat-tools`                      | `applicationcomponent`     | 6             |
 | `application.applicationcomponent.ontology-workspace-context`               | `applicationcomponent`     | 4             |
-| `application.applicationcomponent.open-ai-llm-provider`                     | `applicationcomponent`     | 3             |
-| `application.applicationcomponent.open-router-chat-model`                   | `applicationcomponent`     | 4             |
-| `application.applicationcomponent.open-router-llm-provider`                 | `applicationcomponent`     | 4             |
 | `application.applicationcomponent.owl-interchange-adapter`                  | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.pdf-text-reader`                          | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.pipeline-orchestrator-factory`            | `applicationcomponent`     | 6             |
@@ -200,8 +197,8 @@ Application components, services, and interactions.
 | `application.applicationservice.change-proposal-repository`                 | `applicationservice`       | 3             |
 | `application.applicationservice.change-record-port`                         | `applicationservice`       | 2             |
 | `application.applicationservice.change-repository`                          | `applicationservice`       | 7             |
-| `application.applicationservice.chat-model`                                 | `applicationservice`       | 6             |
-| `application.applicationservice.chat-service`                               | `applicationservice`       | 17            |
+| `application.applicationservice.chat-model`                                 | `applicationservice`       | 5             |
+| `application.applicationservice.chat-service`                               | `applicationservice`       | 16            |
 | `application.applicationservice.chat-settings`                              | `applicationservice`       | 2             |
 | `application.applicationservice.chat-tool`                                  | `applicationservice`       | 12            |
 | `application.applicationservice.claim-repository`                           | `applicationservice`       | 2             |
@@ -221,7 +218,7 @@ Application components, services, and interactions.
 | `application.applicationservice.extraction-port`                            | `applicationservice`       | 4             |
 | `application.applicationservice.extraction-repository`                      | `applicationservice`       | 2             |
 | `application.applicationservice.extraction-run-repository`                  | `applicationservice`       | 2             |
-| `application.applicationservice.extraction-service`                         | `applicationservice`       | 32            |
+| `application.applicationservice.extraction-service`                         | `applicationservice`       | 30            |
 | `application.applicationservice.extraction-usage-repository`                | `applicationservice`       | 1             |
 | `application.applicationservice.from-scratch-review-service`                | `applicationservice`       | 3             |
 | `application.applicationservice.graph-analysis-service`                     | `applicationservice`       | 11            |
@@ -236,7 +233,7 @@ Application components, services, and interactions.
 | `application.applicationservice.litmus-advice`                              | `applicationservice`       | 3             |
 | `application.applicationservice.litmus-measurement`                         | `applicationservice`       | 3             |
 | `application.applicationservice.litmus-service`                             | `applicationservice`       | 7             |
-| `application.applicationservice.llmprovider`                                | `applicationservice`       | 22            |
+| `application.applicationservice.llmprovider`                                | `applicationservice`       | 20            |
 | `application.applicationservice.metrics-collector`                          | `applicationservice`       | 3             |
 | `application.applicationservice.nlpprocessor`                               | `applicationservice`       | 4             |
 | `application.applicationservice.ontology-deserializer`                      | `applicationservice`       | 3             |
@@ -513,7 +510,6 @@ flowchart TB
 | `api.operation.references.application.applicationservice`              | `api.operation.withdraw-proposal`                                                     | `application.applicationservice.proposal-service`                                            | `application` | `references` | many-to-many | medium   |
 | `apm.span.monitors.application.applicationcomponent`                   | `apm.span.embedding-encode-span`                                                      | `application.applicationcomponent.sentence-transformer-embedding-adapter`                    | `application` | `monitors`   | many-to-many | medium   |
 | `apm.span.monitors.application.applicationcomponent`                   | `apm.span.llm-completion-span`                                                        | `application.applicationcomponent.anthropic-llm-provider`                                    | `application` | `monitors`   | many-to-many | medium   |
-| `apm.span.monitors.application.applicationcomponent`                   | `apm.span.llm-completion-span`                                                        | `application.applicationcomponent.open-ai-llm-provider`                                      | `application` | `monitors`   | many-to-many | medium   |
 | `apm.span.monitors.application.applicationcomponent`                   | `apm.span.nlp-process-span`                                                           | `application.applicationcomponent.spa-cy-nlp-processor`                                      | `application` | `monitors`   | many-to-many | medium   |
 | `apm.span.monitors.application.applicationcomponent`                   | `apm.span.sync-span`                                                                  | `application.applicationcomponent.duck-db-sync-adapter`                                      | `application` | `monitors`   | many-to-many | medium   |
 | `apm.span.monitors.application.applicationcomponent`                   | `apm.span.sync-span`                                                                  | `application.applicationcomponent.s3-sync-adapter`                                           | `application` | `monitors`   | many-to-many | medium   |
@@ -839,14 +835,11 @@ flowchart TB
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.httpx`                                                     | `application.applicationcomponent.concept-net-reference-source`                              | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.httpx`                                                     | `application.applicationcomponent.dbpedia-reference-source`                                  | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.httpx`                                                     | `application.applicationcomponent.http-page-fetcher`                                         | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.httpx`                                                     | `application.applicationcomponent.open-router-chat-model`                                    | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.httpx`                                                     | `application.applicationcomponent.open-router-llm-provider`                                  | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.httpx`                                                     | `application.applicationcomponent.schema-org-reference-source`                               | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.httpx`                                                     | `application.applicationcomponent.wikidata-reference-source`                                 | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.mcp-python-sdk`                                            | `application.applicationcomponent.mcp-server`                                                | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.network-x`                                                 | `application.applicationcomponent.network-x-graph-engine-adapter`                            | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.open-telemetry-python-sdk`                                 | `application.applicationcomponent.telemetry-lifecycle`                                       | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.openai-sdk`                                                | `application.applicationcomponent.llm-provider-router`                                       | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.pyarrow`                                                   | `application.applicationcomponent.duck-db-sync-adapter`                                      | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.pypdf`                                                     | `application.applicationcomponent.pdf-text-reader`                                           | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.python-multipart`                                          | `application.applicationcomponent.local-source-file-store`                                   | `application` | `serves`     | many-to-many | medium   |
@@ -1761,7 +1754,7 @@ DecisionModel adapter over the LLM provider router, answering yes/no, choice and
 
 **Type**: `applicationcomponent`
 
-Infrastructure adapter routing LLM completion requests to the appropriate provider — selects between OpenAI, Anthropic and OpenRouter providers based on the model and exposes the available provider list for health checks. With no key configured it is built with no providers: the app starts, and every completion or chat turn refuses with a message naming the llm.\* config fields.
+Infrastructure adapter in front of the one LLM provider, Anthropic: completions go to the Anthropic provider and chat turns to the Anthropic chat model, and the SDK's failures become the domain's errors. A rejected key, an unknown model, the rate limit or a failed answer raises a clear error; nothing falls back to another provider. With no key configured it is built with no provider: the app starts, and every completion or chat turn refuses with a message naming llm.anthropic_api_key.
 
 #### Attributes
 
@@ -1774,7 +1767,6 @@ Infrastructure adapter routing LLM completion requests to the appropriate provid
 | Type        | Related Element                                                  | Predicate     | Direction |
 | ----------- | ---------------------------------------------------------------- | ------------- | --------- |
 | inter-layer | `technology.systemsoftware.anthropic-sdk`                        | `serves`      | inbound   |
-| inter-layer | `technology.systemsoftware.openai-sdk`                           | `serves`      | inbound   |
 | intra-layer | `application.applicationcomponent.llm-decision-model`            | `uses`        | inbound   |
 | intra-layer | `application.applicationfunction.llm-provider-routing`           | `assigned-to` | outbound  |
 | intra-layer | `application.applicationservice.extraction-service`              | `realizes`    | outbound  |
@@ -1782,9 +1774,6 @@ Infrastructure adapter routing LLM completion requests to the appropriate provid
 | intra-layer | `application.applicationservice.llmprovider`                     | `realizes`    | outbound  |
 | intra-layer | `application.applicationcomponent.anthropic-chat-model`          | `uses`        | outbound  |
 | intra-layer | `application.applicationcomponent.anthropic-llm-provider`        | `uses`        | outbound  |
-| intra-layer | `application.applicationcomponent.open-ai-llm-provider`          | `uses`        | outbound  |
-| intra-layer | `application.applicationcomponent.open-router-chat-model`        | `uses`        | outbound  |
-| intra-layer | `application.applicationcomponent.open-router-llm-provider`      | `uses`        | outbound  |
 | intra-layer | `application.applicationcomponent.pipeline-orchestrator-factory` | `uses`        | inbound   |
 | intra-layer | `application.applicationservice.chat-model`                      | `serves`      | inbound   |
 | intra-layer | `application.applicationservice.llmprovider`                     | `serves`      | inbound   |
@@ -2013,77 +2002,6 @@ WorkspaceContext port over the ontology service: renders the page context a chat
 | intra-layer | `application.applicationservice.chat-settings`     | `realizes` | outbound  |
 | intra-layer | `application.applicationservice.workspace-context` | `realizes` | outbound  |
 | intra-layer | `application.applicationservice.ontology-service`  | `serves`   | inbound   |
-
-### OpenAI LLM Provider {#openai-llm-provider}
-
-**ID**: `application.applicationcomponent.open-ai-llm-provider`
-
-**Type**: `applicationcomponent`
-
-LLM provider for OpenAI models (GPT-4o, GPT-4-turbo, GPT-3.5-turbo) — implements the LLMProvider protocol to provide access to OpenAI's API for knowledge extraction and pipeline tasks
-
-#### Attributes
-
-| Name | Value             |
-| ---- | ----------------- |
-| type | service-component |
-
-#### Relationships
-
-| Type        | Related Element                                        | Predicate  | Direction |
-| ----------- | ------------------------------------------------------ | ---------- | --------- |
-| inter-layer | `apm.span.llm-completion-span`                         | `monitors` | inbound   |
-| intra-layer | `application.applicationcomponent.llm-provider-router` | `uses`     | inbound   |
-| intra-layer | `application.applicationservice.extraction-service`    | `realizes` | outbound  |
-| intra-layer | `application.applicationservice.llmprovider`           | `realizes` | outbound  |
-
-### OpenRouter Chat Model {#openrouter-chat-model}
-
-**ID**: `application.applicationcomponent.open-router-chat-model`
-
-**Type**: `applicationcomponent`
-
-ChatModel adapter for OpenRouter-hosted models, with tool calls.
-
-#### Attributes
-
-| Name | Value             |
-| ---- | ----------------- |
-| type | service-component |
-
-#### Relationships
-
-| Type        | Related Element                                             | Predicate  | Direction |
-| ----------- | ----------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `technology.systemsoftware.httpx`                           | `serves`   | inbound   |
-| intra-layer | `application.applicationcomponent.llm-provider-router`      | `uses`     | inbound   |
-| intra-layer | `application.applicationservice.chat-model`                 | `realizes` | outbound  |
-| intra-layer | `application.applicationservice.chat-service`               | `realizes` | outbound  |
-| intra-layer | `application.applicationcomponent.open-router-llm-provider` | `uses`     | outbound  |
-
-### OpenRouter LLM Provider {#openrouter-llm-provider}
-
-**ID**: `application.applicationcomponent.open-router-llm-provider`
-
-**Type**: `applicationcomponent`
-
-LLMProvider adapter for the OpenRouter API, used by the provider router for pipeline LLM calls.
-
-#### Attributes
-
-| Name | Value             |
-| ---- | ----------------- |
-| type | service-component |
-
-#### Relationships
-
-| Type        | Related Element                                           | Predicate  | Direction |
-| ----------- | --------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `technology.systemsoftware.httpx`                         | `serves`   | inbound   |
-| intra-layer | `application.applicationcomponent.llm-provider-router`    | `uses`     | inbound   |
-| intra-layer | `application.applicationcomponent.open-router-chat-model` | `uses`     | inbound   |
-| intra-layer | `application.applicationservice.extraction-service`       | `realizes` | outbound  |
-| intra-layer | `application.applicationservice.llmprovider`              | `realizes` | outbound  |
 
 ### OWL Interchange Adapter {#owl-interchange-adapter}
 
@@ -3386,7 +3304,7 @@ The pre_review stage (domain/extraction/pre_review.py review_individuals; Extrac
 
 **Type**: `applicationfunction`
 
-Application function that routes LLM requests to the appropriate provider (OpenAI, Anthropic) via the LLMProviderRouter in the llm adapter
+Application function that sends LLM requests to Anthropic, the only provider, via the LLMProviderRouter in the llm adapter, and turns its failures into domain errors
 
 #### Relationships
 
@@ -3896,7 +3814,7 @@ Fire-and-forget interaction pattern where extraction enrichment requests are dis
 
 **Type**: `applicationinteraction`
 
-Request-reply interaction pattern between the Pipeline Service and LLM providers (OpenAI, Anthropic) routed through the LLM Provider Router
+Request-reply interaction pattern between the Pipeline Service and Anthropic, the only LLM provider, through the LLM Provider Router
 
 #### Attributes
 
@@ -4670,7 +4588,6 @@ Hexagonal port: a streaming, tool-calling chat model.
 | Type        | Related Element                                           | Predicate    | Direction |
 | ----------- | --------------------------------------------------------- | ------------ | --------- |
 | intra-layer | `application.applicationcomponent.anthropic-chat-model`   | `realizes`   | inbound   |
-| intra-layer | `application.applicationcomponent.open-router-chat-model` | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.llm-provider-router`    | `serves`     | outbound  |
 | intra-layer | `application.applicationfunction.tool-loop`               | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.advocate-review-pipeline` | `serves`     | outbound  |
@@ -4709,7 +4626,6 @@ Runs chat conversations: each user turn is one run of the tool loop over the sto
 | intra-layer | `application.applicationcomponent.interchange-chat-tools`         | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.ontology-chat-tools`            | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.ontology-workspace-context`     | `realizes`   | inbound   |
-| intra-layer | `application.applicationcomponent.open-router-chat-model`         | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.proposal-chat-tools`            | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.run-chat-tools`                 | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.source-chat-tools`              | `realizes`   | inbound   |
@@ -5228,8 +5144,6 @@ Domain service orchestrating four-layer knowledge extraction pipeline (KG contex
 | intra-layer | `application.applicationcomponent.in-process-event-publisher`                        | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.llm-provider-router`                               | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.local-reference-repository`                        | `realizes`   | inbound   |
-| intra-layer | `application.applicationcomponent.open-ai-llm-provider`                              | `realizes`   | inbound   |
-| intra-layer | `application.applicationcomponent.open-router-llm-provider`                          | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.schema-org-reference-source`                       | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.sentence-transformer-embedding-adapter`            | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.sklearn-clusterer`                                 | `realizes`   | inbound   |
@@ -5640,8 +5554,6 @@ Hexagonal port: LLM completion and model introspection.
 | ----------- | ---------------------------------------------------------------------- | ------------ | --------- |
 | intra-layer | `application.applicationcomponent.anthropic-llm-provider`              | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.llm-provider-router`                 | `realizes`   | inbound   |
-| intra-layer | `application.applicationcomponent.open-ai-llm-provider`                | `realizes`   | inbound   |
-| intra-layer | `application.applicationcomponent.open-router-llm-provider`            | `realizes`   | inbound   |
 | intra-layer | `application.applicationservice.extraction-service`                    | `depends-on` | inbound   |
 | intra-layer | `application.applicationcomponent.background-run-executor`             | `serves`     | outbound  |
 | intra-layer | `application.applicationcomponent.cascade-individual-recognizer`       | `serves`     | outbound  |
@@ -6784,4 +6696,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-05T13:24:56.806Z | Model Version: 0.1.0
+Generated: 2026-12-05T14:54:51.102Z | Model Version: 0.1.0

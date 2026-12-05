@@ -18,8 +18,8 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | ------------------------- | ----- |
 | Elements                  | 108   |
 | Intra-Layer Relationships | 132   |
-| Inter-Layer Relationships | 338   |
-| Inbound Relationships     | 338   |
+| Inter-Layer Relationships | 337   |
+| Inbound Relationships     | 337   |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -460,7 +460,6 @@ flowchart TB
 | `technology.artifact.satisfies.motivation.requirement`              | `technology.artifact.desktop-runtime-payload`                                                      | `motivation.requirement.desktop-app-bundles-its-own-runtime`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `technology.node.satisfies.motivation.constraint`                   | `technology.node.local-workstation`                                                                | `motivation.constraint.mac-os-on-apple-silicon-first`                                        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `technology.systemsoftware.satisfies.motivation.constraint`         | `technology.systemsoftware.anthropic-sdk`                                                          | `motivation.constraint.external-llm-provider-required`                                       | `motivation` | `satisfies`  | many-to-many | medium   |
-| `technology.systemsoftware.satisfies.motivation.constraint`         | `technology.systemsoftware.openai-sdk`                                                             | `motivation.constraint.external-llm-provider-required`                                       | `motivation` | `satisfies`  | many-to-many | medium   |
 | `technology.systemsoftware.satisfies.motivation.constraint`         | `technology.systemsoftware.python`                                                                 | `motivation.constraint.python-and-nodejs-runtime-versions`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `technology.systemsoftware.satisfies.motivation.constraint`         | `technology.systemsoftware.reference-api-buddy`                                                    | `motivation.constraint.external-reference-source-rate-limits`                                | `motivation` | `satisfies`  | many-to-many | medium   |
 | `technology.systemsoftware.satisfies.motivation.constraint`         | `technology.systemsoftware.sqlite`                                                                 | `motivation.constraint.sqlite-only-persistence`                                              | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -624,13 +623,13 @@ Settings live in config.json (or the file CONFIG_PATH names); no environment ove
 | ----------- | --------------------------------------------------------------- | ------------ | --------- |
 | intra-layer | `motivation.requirement.secrets-stay-in-the-configuration-file` | `constrains` | outbound  |
 
-### External LLM Provider Required {#external-llm-provider-required}
+### Anthropic Key Required {#anthropic-key-required}
 
 **ID**: `motivation.constraint.external-llm-provider-required`
 
 **Type**: `constraint`
 
-Extraction, chat and refinement need an Anthropic, OpenAI or OpenRouter key (decision models optionally Cloudflare Workers AI); the default extraction costs about $0.7-1.5 per document.
+Extraction, chat and refinement need an Anthropic API key in config.json (llm.anthropic_api_key); Anthropic is the only LLM provider, with no aggregators and no fallback (decision models optionally Cloudflare Workers AI). The default extraction costs about $0.7-1.5 per document.
 
 #### Attributes
 
@@ -643,7 +642,6 @@ Extraction, chat and refinement need an Anthropic, OpenAI or OpenRouter key (dec
 | Type        | Related Element                                        | Predicate   | Direction |
 | ----------- | ------------------------------------------------------ | ----------- | --------- |
 | inter-layer | `technology.systemsoftware.anthropic-sdk`              | `satisfies` | inbound   |
-| inter-layer | `technology.systemsoftware.openai-sdk`                 | `satisfies` | inbound   |
 | intra-layer | `motivation.goal.trustworthy-extraction-into-datasets` | `influence` | outbound  |
 
 ### External Reference Source Rate Limits {#external-reference-source-rate-limits}
@@ -3247,4 +3245,4 @@ Mechanical changes clear in bulk by threshold, so the reviewer's time goes to th
 
 ---
 
-Generated: 2026-12-05T14:04:50.826Z | Model Version: 0.1.0
+Generated: 2026-12-05T14:54:51.102Z | Model Version: 0.1.0

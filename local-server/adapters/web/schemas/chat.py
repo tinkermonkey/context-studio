@@ -74,11 +74,13 @@ class ChatStatusResponse(BaseModel):
     """Whether chat can run with the configured model."""
 
     model: str = Field(..., description="Configured chat model (config.json chat.model)")
-    available: bool = Field(..., description="Whether a configured provider serves the model")
+    available: bool = Field(
+        ..., description="Whether Anthropic serves the model with the configured key"
+    )
     max_tool_rounds: int
     available_models: list[str] = Field(
         default_factory=list,
-        description="Known model ids of the configured chat providers; OpenRouter ids also work",
+        description="Claude model ids the chat can use; empty without a working Anthropic key",
     )
 
     @classmethod

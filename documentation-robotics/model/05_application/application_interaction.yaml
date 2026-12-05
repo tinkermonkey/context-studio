@@ -24,7 +24,7 @@ application.applicationinteraction.llm-provider-request:
   type: applicationinteraction
   layer_id: application
   name: LLM Provider Request
-  description: Request-reply interaction pattern between the Pipeline Service and LLM providers (OpenAI, Anthropic) routed through the LLM Provider Router
+  description: Request-reply interaction pattern between the Pipeline Service and Anthropic, the only LLM provider, through the LLM Provider Router
   attributes:
     pattern: request-reply
   source_reference:

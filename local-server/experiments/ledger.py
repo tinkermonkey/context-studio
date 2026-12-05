@@ -25,6 +25,7 @@ pair every run is selected by. An experiment entry must carry both.
 triple corpus's (entries before the 2026-11 baseline reset carry triple-corpus
 metrics in `dev`/`holdout`). The guard applies only to the target the triple
 corpus has recordings of (the two-pass implementation, id `default`, with
+`extraction-default` since #2037; entries before it name
 `extraction-openrouter-default`); for any other target the entry records
 `"guard": {"applies": false, "reason": "..."}`, never another target's
 number. A `decision: "unmeasured"` entry has all three null when the candidate

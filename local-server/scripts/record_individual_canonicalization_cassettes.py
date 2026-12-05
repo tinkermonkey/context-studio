@@ -24,8 +24,7 @@ Usage (from local-server/, venv active):
     python scripts/record_individual_canonicalization_cassettes.py                   # dry run
     python scripts/record_individual_canonicalization_cassettes.py --record --spend  # LIVE
 
-Recording requires a live LLM provider (OPENAI_API_KEY, ANTHROPIC_API_KEY, or
-OPENROUTER_API_KEY). Re-run only when the canonicalization prompt or the eval
+Recording requires an Anthropic API key (llm.anthropic_api_key in config.json). Re-run only when the canonicalization prompt or the eval
 ontology vocabulary changes.
 """
 
@@ -84,19 +83,13 @@ _SCENARIOS = (
 def _real_llm_provider() -> LLMProviderRouter:
     """Build the live provider router from configured API keys, or exit if none set."""
     llm_config = get_settings().llm
-    if not (
-        llm_config.openai_api_key or llm_config.anthropic_api_key or llm_config.openrouter_api_key
-    ):
+    if not llm_config.anthropic_api_key:
         print(
-            "ERROR: no LLM API key configured. Set OPENAI_API_KEY, ANTHROPIC_API_KEY, "
-            "or OPENROUTER_API_KEY to record canonicalization cassettes."
+            "ERROR: no Anthropic API key configured. Set llm.anthropic_api_key in "
+            "config.json to record canonicalization cassettes."
         )
         raise SystemExit(1)
-    return LLMProviderRouter(
-        openai_api_key=llm_config.openai_api_key,
-        anthropic_api_key=llm_config.anthropic_api_key,
-        openrouter_api_key=llm_config.openrouter_api_key,
-    )
+    return LLMProviderRouter(anthropic_api_key=llm_config.anthropic_api_key)
 
 
 async def _record() -> int:
@@ -115,6 +108,7 @@ async def _record() -> int:
 
     _CASSETTE_DIR.mkdir(parents=True, exist_ok=True)
     recorded = 0
+    refused = 0
     for scenario in _SCENARIOS:
         provider = RecordingLLMProvider(real_provider, cassette_path_for(scenario))
         orch = selection.implementation(
@@ -131,6 +125,15 @@ async def _record() -> int:
             input_data=selection.run_input(scenario_input(scenario)),
         )
         await orch.execute(state)
+        if provider.incomplete_count:
+            # A cut-short answer is not JSON: saved, it would stand as "no canonicalization"
+            print(
+                f"  REFUSED  {scenario}: the provider cut short or errored on "
+                f"{provider.incomplete_count} response(s); cassette not written. "
+                "Raise the configuration's max_tokens or record again."
+            )
+            refused += 1
+            continue
         if provider._recordings:
             provider.flush()
             recorded += 1
@@ -139,7 +142,7 @@ async def _record() -> int:
             print(f"  skipped  {scenario} (no canonicalization call)")
 
     print(f"\nrecorded {recorded} cassette(s) under {_CASSETTE_DIR}")
-    return 0
+    return 1 if refused else 0
 
 
 def _selection():

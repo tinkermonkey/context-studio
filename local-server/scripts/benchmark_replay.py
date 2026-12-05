@@ -27,7 +27,8 @@ the class catalog the app would offer.
 
 Offline by default: every LLM call is answered from a recorded cassette. Each
 target has its own folder under tests/integration/fixtures/cassettes/
-(`cassette_dir`): `extraction_benchmark/` for the two-pass implementation (id `default`),
+(`cassette_dir`): `extraction_benchmark/` for the two-pass implementation (id `default`,
+which has no recordings since its Gemini ones were dropped with OpenRouter, #2037),
 `extraction_benchmark_<implementation>/` for any other, and a
 `__<configuration>` suffix for a configuration other than the one the
 implementation's benchmark runs with. A document with no cassette is reported
@@ -116,8 +117,8 @@ from tests.integration.pipelines._harness.dr_spec import dr_spec_dir
 BENCHMARK_DR_SPEC_VERSION = "0.11.0"
 EMBEDDING_MODEL = "all-MiniLM-L12-v2"
 PIPELINE_TYPE = PipelineType.INDIVIDUAL_EXTRACTION
-# The folder of the two-pass implementation's recordings (id `default`); every
-# other target's folder is named after it (cassette_dir).
+# The folder of the two-pass implementation's recordings (id `default`; none
+# are committed); every other target's folder is named after it (cassette_dir).
 CASSETTE_DIR = (
     Path(__file__).resolve().parents[1]
     / "tests"
@@ -132,13 +133,10 @@ UNSUFFIXED_IMPLEMENTATION = "default"
 # The configuration each implementation's committed recordings were made with,
 # by name. The cassette key includes the model, so naming the configuration
 # keeps the recordings answering whatever the implementation's default
-# configuration becomes: the two-pass implementation (id `default`) was
-# recorded with Gemini 3 Flash, which is `extraction-openrouter-default`, not
-# its default configuration `extraction-default` (Claude Haiku 5.5 since
-# PR #1598). To measure another configuration, ask for it with
+# configuration becomes. An implementation not listed was recorded with its
+# default configuration. To measure another configuration, ask for it with
 # --configuration: it gets a cassette folder of its own.
 RECORDED_WITH: dict[str, str] = {
-    "default": "extraction-openrouter-default",
     "find_then_type": "extraction-find-then-type",
     "single_call": "extraction-single-call",
 }
@@ -625,13 +623,12 @@ async def record_document(document_id: str, target: BenchmarkTarget) -> Document
     from config import get_config_manager
 
     llm = get_config_manager().get_settings().llm
-    if not (llm.openai_api_key or llm.anthropic_api_key or llm.openrouter_api_key):
-        raise SystemExit("No LLM API key is configured (local-server/.env); nothing to record with")
-    router = LLMProviderRouter(
-        openai_api_key=llm.openai_api_key,
-        anthropic_api_key=llm.anthropic_api_key,
-        openrouter_api_key=llm.openrouter_api_key,
-    )
+    if not llm.anthropic_api_key:
+        raise SystemExit(
+            "No Anthropic API key is configured (llm.anthropic_api_key in config.json);"
+            " nothing to record with"
+        )
+    router = LLMProviderRouter(anthropic_api_key=llm.anthropic_api_key)
     path = cassette_path(document_id, target)
     path.parent.mkdir(parents=True, exist_ok=True)
     recorder = RecordingLLMProvider(router, path)

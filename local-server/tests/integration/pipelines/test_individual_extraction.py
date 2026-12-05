@@ -276,20 +276,6 @@ class TestIndividualExtractionRegistration:
         assert config.config["model"] == "claude-haiku-5-5"
         assert config.version == 1
 
-    def test_extraction_openrouter_config_registered(self, registered_extraction):
-        """'extraction-openrouter-default' configuration is registered (Gemini)."""
-        _, config_registry = registered_extraction
-
-        config = config_registry.get_latest(
-            PipelineType.INDIVIDUAL_EXTRACTION,
-            "default",
-            "extraction-openrouter-default",
-        )
-        assert config is not None
-        assert config.config["provider"] == "openrouter"
-        assert config.config["model"] == "google/gemini-3-flash-preview"
-        assert config.version == 1
-
     def test_single_call_is_the_types_default_and_default_is_only_a_name(
         self, registered_extraction
     ):
@@ -661,8 +647,8 @@ class TestIndividualExtractionRunPersistence:
             batch_run_id=create_batch_row(pipeline_run_repo._session_factory, batch_run_id),
             pipeline_type=PipelineType.INDIVIDUAL_EXTRACTION,
             implementation_id="default",
-            configuration_ref="extraction-openrouter-default:1",
-            configuration_slug="extraction-openrouter-default",
+            configuration_ref="extraction-default:1",
+            configuration_slug="extraction-default",
             configuration_version=1,
             specific_data={
                 "source_text_hash": source_text_hash,

@@ -27,7 +27,7 @@ def register_schema_node_definition_refinement(
 
     Registers:
     1. DefinitionRefinementOrchestrator as the "default" implementation
-    2. Default configuration: "definition-refinement-default" using OpenRouter + Gemini 3 Flash,
+    2. Default configuration: "definition-refinement-default" using Claude Haiku 5.5,
        also registered as "default" (a name earlier runs are pinned to)
 
     Args:

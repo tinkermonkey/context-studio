@@ -35,7 +35,7 @@ individuals it finds against hand-made gold extractions. Its dev and holdout
 rows (`benchmark_dev`, `benchmark_holdout`) are what Loop C optimises. The
 triple corpus above is Loop C's regression guard for the implementation and
 configuration it was recorded with (`default` with
-`extraction-openrouter-default`); for any other target the guard does not
+`extraction-default`); for any other target the guard does not
 apply, and the benchmark report says so (`guard.applies`) and lists the
 corpus's measure under `other_guards` instead.
 
@@ -209,8 +209,12 @@ _DEFAULT_CASSETTE_DIR = (
 _DEFAULT_CASSETTE_PREFIX = "individual_extraction_"
 
 # The implementation the `default` / `default+grounding` variants run, and the
-# triple corpus's cassettes were recorded with.
+# configuration the triple corpus's cassettes were recorded with, by name: the
+# cassette key includes the model, so naming the configuration keeps the
+# recordings answering whatever the implementation's default configuration
+# becomes.
 TRIPLE_CORPUS_IMPLEMENTATION = "default"
+TRIPLE_CORPUS_CONFIGURATION = "extraction-default"
 
 
 def scenario_input(scenario: str) -> dict[str, Any]:
@@ -228,15 +232,17 @@ def triple_corpus_target() -> benchmark_replay.BenchmarkTarget:
     """
     What the `default*` variants run: the two-pass implementation (its id is
     `default`, a name: the type's default implementation is single_call),
-    named explicitly, with the configuration its recordings were made with
-    (benchmark_replay.RECORDED_WITH).
+    named explicitly, with the configuration the corpus was recorded with
+    (TRIPLE_CORPUS_CONFIGURATION).
 
     The corpus fixtures pin claude-opus-4-7; the recorder
     (scripts/record_default_cassettes.py) and the replay here both replace it
     with this target's model. The cassette key includes the model, so the two
     MUST use the same one or every replay misses: both read it from here.
     """
-    return benchmark_replay.resolve_target(TRIPLE_CORPUS_IMPLEMENTATION)
+    return benchmark_replay.resolve_target(
+        TRIPLE_CORPUS_IMPLEMENTATION, TRIPLE_CORPUS_CONFIGURATION
+    )
 
 
 # Cassette location for the `open_v1` LLM label-canonicalization call. One file

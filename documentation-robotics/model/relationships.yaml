@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-05T14:04:50.750Z
+# Last updated: 2026-12-05T14:54:51.044Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -1558,14 +1558,6 @@
   properties:
     source_provenance: inferred
     confidence: high
-- source: application.applicationcomponent.open-ai-llm-provider
-  target: application.applicationservice.extraction-service
-  predicate: realizes
-  layer: application
-  category: structural
-  properties:
-    source_provenance: inferred
-    confidence: high
 - source: application.applicationcomponent.sqlite-ontology-repository
   target: application.applicationservice.ontology-service
   predicate: realizes
@@ -1996,11 +1988,6 @@
   layer: technology
   category: structural
 - source: technology.systemsoftware.anthropic-sdk
-  target: technology.systemsoftware.python
-  predicate: depends-on
-  layer: technology
-  category: structural
-- source: technology.systemsoftware.openai-sdk
   target: technology.systemsoftware.python
   predicate: depends-on
   layer: technology
@@ -2916,12 +2903,6 @@
   targetLayer: application
   category: structural
 - source: technology.systemsoftware.anthropic-sdk
-  target: application.applicationcomponent.llm-provider-router
-  predicate: serves
-  layer: technology
-  targetLayer: application
-  category: structural
-- source: technology.systemsoftware.openai-sdk
   target: application.applicationcomponent.llm-provider-router
   predicate: serves
   layer: technology
@@ -3899,11 +3880,6 @@
   predicate: realizes
   layer: application
   category: structural
-- source: application.applicationcomponent.open-router-chat-model
-  target: application.applicationservice.chat-service
-  predicate: realizes
-  layer: application
-  category: structural
 - source: application.applicationcomponent.ontology-workspace-context
   target: application.applicationservice.chat-service
   predicate: realizes
@@ -4079,11 +4055,6 @@
   predicate: realizes
   layer: application
   category: structural
-- source: application.applicationcomponent.open-router-llm-provider
-  target: application.applicationservice.extraction-service
-  predicate: realizes
-  layer: application
-  category: structural
 - source: application.applicationcomponent.dr-spec-reader
   target: application.applicationservice.drift-import-service
   predicate: realizes
@@ -4107,11 +4078,6 @@
 - source: application.applicationcomponent.llm-provider-router
   target: application.applicationservice.extraction-service
   predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationcomponent.llm-provider-router
-  target: application.applicationcomponent.open-router-llm-provider
-  predicate: uses
   layer: application
   category: structural
 - source: application.applicationcomponent.decision-model-registry
@@ -5103,18 +5069,6 @@
   targetLayer: application
   category: structural
 - source: technology.systemsoftware.httpx
-  target: application.applicationcomponent.open-router-llm-provider
-  predicate: serves
-  layer: technology
-  targetLayer: application
-  category: structural
-- source: technology.systemsoftware.httpx
-  target: application.applicationcomponent.open-router-chat-model
-  predicate: serves
-  layer: technology
-  targetLayer: application
-  category: structural
-- source: technology.systemsoftware.httpx
   target: application.applicationcomponent.http-page-fetcher
   predicate: serves
   layer: technology
@@ -5369,12 +5323,6 @@
   category: structural
 - source: apm.span.llm-completion-span
   target: application.applicationcomponent.anthropic-llm-provider
-  predicate: monitors
-  layer: apm
-  targetLayer: application
-  category: structural
-- source: apm.span.llm-completion-span
-  target: application.applicationcomponent.open-ai-llm-provider
   predicate: monitors
   layer: apm
   targetLayer: application
@@ -6381,21 +6329,6 @@
   category: structural
 - source: application.applicationcomponent.llm-provider-router
   target: application.applicationcomponent.anthropic-llm-provider
-  predicate: uses
-  layer: application
-  category: structural
-- source: application.applicationcomponent.llm-provider-router
-  target: application.applicationcomponent.open-ai-llm-provider
-  predicate: uses
-  layer: application
-  category: structural
-- source: application.applicationcomponent.llm-provider-router
-  target: application.applicationcomponent.open-router-chat-model
-  predicate: uses
-  layer: application
-  category: structural
-- source: application.applicationcomponent.open-router-chat-model
-  target: application.applicationcomponent.open-router-llm-provider
   predicate: uses
   layer: application
   category: structural
@@ -12787,12 +12720,6 @@
   layer: technology
   targetLayer: motivation
   category: structural
-- source: technology.systemsoftware.openai-sdk
-  target: motivation.constraint.external-llm-provider-required
-  predicate: satisfies
-  layer: technology
-  targetLayer: motivation
-  category: structural
 - source: technology.systemsoftware.uvicorn
   target: motivation.constraint.loopback-only-deployment
   predicate: satisfies
@@ -13025,11 +12952,6 @@
   predicate: realizes
   layer: application
   category: structural
-- source: application.applicationcomponent.open-router-chat-model
-  target: application.applicationservice.chat-model
-  predicate: realizes
-  layer: application
-  category: structural
 - source: application.applicationcomponent.ontology-chat-tools
   target: application.applicationservice.chat-tool
   predicate: realizes
@@ -13156,16 +13078,6 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.anthropic-llm-provider
-  target: application.applicationservice.llmprovider
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationcomponent.open-ai-llm-provider
-  target: application.applicationservice.llmprovider
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationcomponent.open-router-llm-provider
   target: application.applicationservice.llmprovider
   predicate: realizes
   layer: application
@@ -18551,17 +18463,6 @@
   predicate: tests
   layer: testing
   targetLayer: business
-  category: structural
-- source: testing.testcoveragemodel.context-studio-backend-test-coverage-model
-  target: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
-  target: technology.systemsoftware.sentence-transformers
-  predicate: references
-  layer: testing
-  targetLayer: technology
   category: structural
 - source: application.applicationservice.bundle-import-service
   target: application.applicationservice.transaction-scope

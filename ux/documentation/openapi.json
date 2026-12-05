@@ -13882,7 +13882,7 @@
           "available": {
             "type": "boolean",
             "title": "Available",
-            "description": "Whether a configured provider serves the model"
+            "description": "Whether Anthropic serves the model with the configured key"
           },
           "max_tool_rounds": {
             "type": "integer",
@@ -13894,7 +13894,7 @@
             },
             "type": "array",
             "title": "Available Models",
-            "description": "Known model ids of the configured chat providers; OpenRouter ids also work"
+            "description": "Claude model ids the chat can use; empty without a working Anthropic key"
           }
         },
         "type": "object",
@@ -21423,7 +21423,7 @@
           "provider": {
             "type": "string",
             "title": "Provider",
-            "description": "LLM provider (openai or anthropic)"
+            "description": "LLM provider (anthropic, the only one)"
           },
           "model": {
             "type": "string",
@@ -21787,7 +21787,7 @@
           "provider": {
             "type": "string",
             "title": "Provider",
-            "description": "LLM provider (openai or anthropic)"
+            "description": "LLM provider (anthropic, the only one)"
           },
           "model": {
             "type": "string",

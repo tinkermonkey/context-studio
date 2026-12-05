@@ -325,25 +325,6 @@ technology.systemsoftware.anthropic-sdk:
     created_at: 2026-05-10T11:53:40.847Z
     updated_at: 2026-05-10T11:53:40.847Z
     version: 1
-technology.systemsoftware.openai-sdk:
-  id: 07dd2577-81bf-4437-b5bb-a975cebee16d
-  path: technology.systemsoftware.openai-sdk
-  spec_node_id: technology.systemsoftware
-  type: systemsoftware
-  layer_id: technology
-  name: openai-sdk
-  description: Official OpenAI Python client library used by the OpenAI LLM provider adapter to call GPT models.
-  attributes:
-    softwareType: middleware
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/requirements.txt
-        symbol: openai
-  metadata:
-    created_at: 2026-05-10T11:53:43.755Z
-    updated_at: 2026-05-10T11:53:43.755Z
-    version: 1
 technology.systemsoftware.httpx:
   id: 81f58122-8f3e-47d0-b416-78b327c903f4
   path: technology.systemsoftware.httpx

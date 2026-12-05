@@ -6493,14 +6493,14 @@ export interface components {
       model: string;
       /**
        * Available
-       * @description Whether a configured provider serves the model
+       * @description Whether Anthropic serves the model with the configured key
        */
       available: boolean;
       /** Max Tool Rounds */
       max_tool_rounds: number;
       /**
        * Available Models
-       * @description Known model ids of the configured chat providers; OpenRouter ids also work
+       * @description Claude model ids the chat can use; empty without a working Anthropic key
        */
       available_models?: string[];
     };
@@ -10663,7 +10663,7 @@ export interface components {
       description?: string | null;
       /**
        * Provider
-       * @description LLM provider (openai or anthropic)
+       * @description LLM provider (anthropic, the only one)
        */
       provider: string;
       /**
@@ -10867,7 +10867,7 @@ export interface components {
       description?: string | null;
       /**
        * Provider
-       * @description LLM provider (openai or anthropic)
+       * @description LLM provider (anthropic, the only one)
        */
       provider: string;
       /**

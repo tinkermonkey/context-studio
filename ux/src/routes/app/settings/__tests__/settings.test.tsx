@@ -208,7 +208,7 @@ describe("Settings Page", () => {
       server.use(
         http.get("*/api/v1/admin/configuration", () =>
           HttpResponse.json(
-            createAppConfiguration({ sections: { llm: { openai_api_key: "***abcd" } } }),
+            createAppConfiguration({ sections: { llm: { anthropic_api_key: "***abcd" } } }),
           ),
         ),
         http.patch("*/api/v1/admin/configuration/llm", async ({ request }) => {
@@ -221,15 +221,18 @@ describe("Settings Page", () => {
 
       const group = await screen.findByTestId("settings-llm-keys");
       expect(group).toHaveClass("settings-llm-keys");
-      const openai = screen.getByTestId("settings-openai-api-key-input");
-      expect(openai).toHaveAttribute("type", "password");
+      // Anthropic is the only provider: one key field (#2037)
+      expect(screen.queryByTestId("settings-openai-api-key-input")).not.toBeInTheDocument();
+      expect(screen.queryByTestId("settings-openrouter-api-key-input")).not.toBeInTheDocument();
+      const anthropic = screen.getByTestId("settings-anthropic-api-key-input");
+      expect(anthropic).toHaveAttribute("type", "password");
 
       // Leaving the masked value untouched sends nothing.
-      await user.click(openai);
+      await user.click(anthropic);
       await user.tab();
       expect(patches).toHaveLength(0);
 
-      const anthropic = screen.getByTestId("settings-anthropic-api-key-input");
+      await user.clear(anthropic);
       await user.type(anthropic, "sk-ant-test");
       await user.tab();
 

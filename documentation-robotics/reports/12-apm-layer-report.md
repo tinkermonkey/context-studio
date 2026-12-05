@@ -18,9 +18,9 @@ Observability, monitoring, metrics, logging, and tracing.
 | ------------------------- | ----- |
 | Elements                  | 17    |
 | Intra-Layer Relationships | 5     |
-| Inter-Layer Relationships | 14    |
+| Inter-Layer Relationships | 13    |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 14    |
+| Outbound Relationships    | 13    |
 
 **Cross-Layer References**:
 
@@ -95,7 +95,6 @@ flowchart TB
 | `apm.span.monitors.ux.view`                                    | `apm.span.database-query-span`                                        | `ux.view.datasets-view`                                                   | `ux`          | `monitors` | many-to-many | medium   |
 | `apm.span.monitors.application.applicationcomponent`           | `apm.span.embedding-encode-span`                                      | `application.applicationcomponent.sentence-transformer-embedding-adapter` | `application` | `monitors` | many-to-many | medium   |
 | `apm.span.monitors.application.applicationcomponent`           | `apm.span.llm-completion-span`                                        | `application.applicationcomponent.anthropic-llm-provider`                 | `application` | `monitors` | many-to-many | medium   |
-| `apm.span.monitors.application.applicationcomponent`           | `apm.span.llm-completion-span`                                        | `application.applicationcomponent.open-ai-llm-provider`                   | `application` | `monitors` | many-to-many | medium   |
 | `apm.span.monitors.application.applicationcomponent`           | `apm.span.nlp-process-span`                                           | `application.applicationcomponent.spa-cy-nlp-processor`                   | `application` | `monitors` | many-to-many | medium   |
 | `apm.span.monitors.application.applicationcomponent`           | `apm.span.sync-span`                                                  | `application.applicationcomponent.duck-db-sync-adapter`                   | `application` | `monitors` | many-to-many | medium   |
 | `apm.span.monitors.application.applicationcomponent`           | `apm.span.sync-span`                                                  | `application.applicationcomponent.s3-sync-adapter`                        | `application` | `monitors` | many-to-many | medium   |
@@ -403,7 +402,7 @@ Span around sentence-transformer encoding (embedding.encode).
 
 **Type**: `span`
 
-Span around each LLM completion call (llm.complete.anthropic, llm.complete.openai) with model and token attributes.
+Span around each LLM completion call (llm.complete.anthropic) with model and token attributes.
 
 #### Attributes
 
@@ -425,7 +424,6 @@ Span around each LLM completion call (llm.complete.anthropic, llm.complete.opena
 | Type        | Related Element                                           | Predicate  | Direction |
 | ----------- | --------------------------------------------------------- | ---------- | --------- |
 | inter-layer | `application.applicationcomponent.anthropic-llm-provider` | `monitors` | outbound  |
-| inter-layer | `application.applicationcomponent.open-ai-llm-provider`   | `monitors` | outbound  |
 
 ### NLP Process Span {#nlp-process-span}
 
@@ -516,4 +514,4 @@ OpenTelemetry TracerProvider for local-server: resource, batch span processor an
 
 ---
 
-Generated: 2026-12-04T23:32:25.726Z | Model Version: 0.1.0
+Generated: 2026-12-05T14:54:51.102Z | Model Version: 0.1.0
