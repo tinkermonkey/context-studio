@@ -1,0 +1,67 @@
+- type: update
+  elementId: application.applicationservice.litmus-advice
+  layerName: application
+  before:
+    id: 75413948-86f5-4a23-817f-1d7652575812
+    path: application.applicationservice.litmus-advice
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Litmus Advice
+    description: "domain/litmus/advice.py: LitmusAdvisor asks, for each typed individual, the kept litmus tests attached to its class or a sibling class (same parent, or both top-level in one concept scheme) in one decision-model call (litmus.decision_model), its passage as the state. Each answer (p_yes of 0.5 or more is a yes) points toward or away from the classes the test is attached to; the class the tests point to most, when it is not the typed class and scores above it, is the suggestion. A failed call leaves that individual without advice and never fails the run."
+    attributes: &a1
+      serviceType: asynchronous
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: local-server/domain/litmus/advice.py
+          symbol: LitmusAdvisor
+        - file: local-server/domain/pipelines/individual_extraction/single_call.py
+          symbol: SingleCallOrchestrator._ask_litmus
+    metadata: &a3
+      created_at: 2026-12-05T01:10:08.876Z
+      updated_at: 2026-12-05T01:10:08.876Z
+      version: 1
+  after:
+    id: 75413948-86f5-4a23-817f-1d7652575812
+    path: application.applicationservice.litmus-advice
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Litmus Advice
+    description: 'domain/litmus/advice.py: LitmusAdvisor asks, for each typed individual, the kept litmus tests attached to its class or a sibling class (same parent, or both top-level in one concept scheme) in one decision-model call (litmus.decision_model), its passage as the state. Each answer (p_yes of 0.5 or more is a yes) points toward or away from the classes the test is attached to. Only answers that speak to the individual count toward the suggestion: a test attached both ways ("X rather than Y") counts only for an individual typed into one of its classes (#2033); a test attached one way also counts for a sibling''s individual. Every answer is still shown. The class the counted answers point to most, when it is not the typed class and scores above it, is the suggestion. A failed call leaves that individual without advice and never fails the run.'
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-05T13:17:07.978Z
+  sequenceNumber: 0
+- type: update
+  elementId: motivation.requirement.litmus-tests-advise-extraction-and-never-retype
+  layerName: motivation
+  before:
+    id: b7b775c6-5237-4441-9372-90b40c34f4ea
+    path: motivation.requirement.litmus-tests-advise-extraction-and-never-retype
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Litmus tests advise extraction and never retype
+    description: "When extraction types an individual, the kept litmus tests on its class and that class's siblings are asked against its passage, and their answers are shown to the reviewer with any class they point to. The answers never change the class the extraction proposed: the reviewer (or an advocate) decides."
+    attributes: &a4
+      requirementType: functional
+      priority: high
+    metadata: &a5
+      created_at: 2026-12-05T01:10:03.354Z
+      updated_at: 2026-12-05T01:10:03.354Z
+      version: 1
+  after:
+    id: b7b775c6-5237-4441-9372-90b40c34f4ea
+    path: motivation.requirement.litmus-tests-advise-extraction-and-never-retype
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Litmus tests advise extraction and never retype
+    description: "When extraction types an individual, the kept litmus tests on its class and that class's siblings are asked against its passage, and their answers are shown to the reviewer with any class they point to. A test that contrasts two classes points somewhere only for an individual typed into one of them. The answers never change the class the extraction proposed: the reviewer (or an advocate) decides."
+    attributes: *a4
+    metadata: *a5
+  timestamp: 2026-12-05T13:17:07.988Z
+  sequenceNumber: 1

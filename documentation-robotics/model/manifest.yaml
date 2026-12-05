@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-05T12:53:16.350Z
+updated: 2026-12-05T13:19:21.007Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -441,6 +441,9 @@ changeset_history:
     action: committed
   - name: spurious-items-in-gold-check
     committed_at: 2026-12-05T12:53:16.349Z
+    action: committed
+  - name: litmus-suggestions-only-from-tests-that-separate-the-typed-class
+    committed_at: 2026-12-05T13:19:21.004Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code
