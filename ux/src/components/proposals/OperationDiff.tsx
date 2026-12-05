@@ -13,6 +13,7 @@ import {
   propertyTriples,
   type Triple,
 } from "./proposalModel";
+import { kindLabel, litmusReading, litmusSubject } from "./litmusOperation";
 import type { OperationContext } from "./useOperationContext";
 import "./proposals.css";
 
@@ -126,6 +127,12 @@ export function subjectOf(operation: ProposedOperation, context: OperationContex
         ? `${end("source_id")} ${predicate ?? "?"} ${end("target_id")}`
         : subject;
     }
+    case "litmus_test":
+    case "litmus_attachment":
+    case "litmus_example": {
+      const reading = litmusReading(operation, context);
+      return (reading && litmusSubject(reading)) ?? subject;
+    }
     case "mapping_rule": {
       const name = text({ ...operation.base, ...operation.fields }.identifier);
       const { kind } = operationRule(operation);
@@ -217,9 +224,31 @@ export function OperationDiff({ operation: proposed, context }: OperationDiffPro
     return (
       <div className="op-diff" data-testid={testId} data-op={operation.op}>
         <span className={operation.op === "delete" ? "op-diff__removed" : undefined}>
-          <span className="op-diff__kind">{operation.kind}</span> {subject}
+          <span className="op-diff__kind">{kindLabel(operation)}</span> {subject}
         </span>
         <OperationRule operation={proposed} context={context} compact />
+      </div>
+    );
+  }
+  // A litmus create or delete: what it says, and a note naming its test or why.
+  const litmus = litmusReading(operation, context);
+  if (litmus && (operation.op === "create" || operation.op === "delete")) {
+    const note =
+      litmus.kind === "litmus_test"
+        ? litmus.identifier
+        : litmus.kind === "litmus_attachment"
+          ? litmus.question && `on “${litmus.question}”`
+          : litmus.reason;
+    return (
+      <div className="op-diff" data-testid={testId} data-op={operation.op}>
+        <span className={operation.op === "delete" ? "op-diff__removed" : undefined}>
+          <span className="op-diff__kind">{kindLabel(operation)}</span> {subject}
+        </span>
+        {note && (
+          <span className="op-diff__note" data-testid={`operation-diff-litmus-${operation.id}`}>
+            {clipped(note)}
+          </span>
+        )}
       </div>
     );
   }
@@ -233,7 +262,7 @@ export function OperationDiff({ operation: proposed, context }: OperationDiffPro
     return (
       <div className="op-diff" data-testid={testId} data-op={operation.op}>
         <span className={operation.op === "delete" ? "op-diff__removed" : undefined}>
-          <span className="op-diff__kind">{operation.kind}</span> {subject}
+          <span className="op-diff__kind">{kindLabel(operation)}</span> {subject}
         </span>
         {replacement && (
           <span
@@ -259,7 +288,7 @@ export function OperationDiff({ operation: proposed, context }: OperationDiffPro
   return (
     <div className="op-diff" data-testid={testId} data-op={operation.op}>
       <span>
-        <span className="op-diff__kind">{operation.kind}</span> {subject}
+        <span className="op-diff__kind">{kindLabel(operation)}</span> {subject}
       </span>
       {changed.slice(0, INLINE_FIELDS).map((row) => (
         <span key={row.field} className="op-diff__field">

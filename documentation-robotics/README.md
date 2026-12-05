@@ -4,10 +4,10 @@
 
 | Metric              | Value                    |
 | ------------------- | ------------------------ |
-| Total Elements      | 1708                     |
-| Total Relationships | 3761                     |
+| Total Elements      | 1711                     |
+| Total Relationships | 3764                     |
 | Populated Layers    | 13                       |
-| Last Updated        | 2026-12-05T01:27:35.861Z |
+| Last Updated        | 2026-12-05T02:01:04.437Z |
 | CLI Version         | 0.11.0                   |
 | Spec Version        | 0.17.0                   |
 
@@ -66,11 +66,11 @@ Each layer is independently managed but interconnected, allowing elements in hig
 | API         | 530      | [07-api-layer-report.md](./reports/07-api-layer-report.md)                 |
 | Data Model  | 68       | [08-data-model-layer-report.md](./reports/08-data-model-layer-report.md)   |
 | Data Store  | 71       | [09-data-store-layer-report.md](./reports/09-data-store-layer-report.md)   |
-| UX          | 295      | [10-ux-layer-report.md](./reports/10-ux-layer-report.md)                   |
+| UX          | 297      | [10-ux-layer-report.md](./reports/10-ux-layer-report.md)                   |
 | Navigation  | 39       | [11-navigation-layer-report.md](./reports/11-navigation-layer-report.md)   |
 | APM         | 17       | [12-apm-layer-report.md](./reports/12-apm-layer-report.md)                 |
-| Testing     | 92       | [13-testing-layer-report.md](./reports/13-testing-layer-report.md)         |
+| Testing     | 93       | [13-testing-layer-report.md](./reports/13-testing-layer-report.md)         |
 
 ---
 
-Generated: 2026-12-05T01:27:35.865Z | Model Version: 0.1.0
+Generated: 2026-12-05T02:01:04.440Z | Model Version: 0.1.0

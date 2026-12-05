@@ -16,10 +16,10 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 295   |
-| Intra-Layer Relationships | 510   |
-| Inter-Layer Relationships | 434   |
-| Inbound Relationships     | 105   |
+| Elements                  | 297   |
+| Intra-Layer Relationships | 512   |
+| Inter-Layer Relationships | 435   |
+| Inbound Relationships     | 106   |
 | Outbound Relationships    | 329   |
 
 **Cross-Layer References**:
@@ -125,6 +125,7 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-individuals-in-classes`          | `dataconfig`        | 1             |
 | `ux.dataconfig.use-inspector-model`                 | `dataconfig`        | 5             |
 | `ux.dataconfig.use-litmus-tests`                    | `dataconfig`        | 1             |
+| `ux.dataconfig.use-litmus-tests-by-ids`             | `dataconfig`        | 1             |
 | `ux.dataconfig.use-load-demo-dataset`               | `dataconfig`        | 1             |
 | `ux.dataconfig.use-mapping`                         | `dataconfig`        | 3             |
 | `ux.dataconfig.use-mapping-check`                   | `dataconfig`        | 1             |
@@ -245,6 +246,7 @@ User interface components, screens, and user experience elements.
 | `ux.subview.in-use-resolver`                        | `subview`           | 1             |
 | `ux.subview.individual-extraction-wizard`           | `subview`           | 7             |
 | `ux.subview.litmus-advice`                          | `subview`           | 1             |
+| `ux.subview.litmus-operation`                       | `subview`           | 2             |
 | `ux.subview.litmus-tests-panel`                     | `subview`           | 4             |
 | `ux.subview.llm-key-banner`                         | `subview`           | 2             |
 | `ux.subview.mapping-apply-failure`                  | `subview`           | 2             |
@@ -304,7 +306,7 @@ User interface components, screens, and user experience elements.
 | `ux.view.properties-view`                           | `view`              | 4             |
 | `ux.view.property-drawer`                           | `view`              | 21            |
 | `ux.view.proposal-compare-view`                     | `view`              | 9             |
-| `ux.view.proposal-detail-view`                      | `view`              | 48            |
+| `ux.view.proposal-detail-view`                      | `view`              | 49            |
 | `ux.view.proposals-view`                            | `view`              | 3             |
 | `ux.view.propose-delete-drawer`                     | `view`              | 3             |
 | `ux.view.propose-mapping-change-drawer`             | `view`              | 5             |
@@ -419,6 +421,7 @@ flowchart TB
 | `testing.testcasesketch.tests.ux.view`                  | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                       | `ux.view.mapping-detail-view`                                                | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.librarycomponent`      | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                           | `ux.librarycomponent.pane-rail`                                              | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.actioncomponent`       | `testing.testcasesketch.landed-proposal-offers-the-reversal`                           | `ux.actioncomponent.revert-control`                                          | `ux`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet`      | `ux.subview.litmus-operation`                                                | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry`                | `ux.subview.mapping-apply-failure`                                           | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.actioncomponent`       | `testing.testcasesketch.not-an-element-opens-the-reason-step`                          | `ux.actioncomponent.not-an-element-button`                                   | `ux`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`               | `testing.testcasesketch.not-an-element-opens-the-reason-step`                          | `ux.subview.review-inspector`                                                | `ux`         | `tests`      | many-to-many | medium   |
@@ -2993,6 +2996,27 @@ GET /api/litmus-tests?entity_id= for each entity given.
 | Type        | Related Element                 | Predicate  | Direction |
 | ----------- | ------------------------------- | ---------- | --------- |
 | intra-layer | `ux.subview.litmus-tests-panel` | `binds-to` | inbound   |
+
+### useLitmusTestsByIds {#uselitmustestsbyids}
+
+**ID**: `ux.dataconfig.use-litmus-tests-by-ids`
+
+**Type**: `dataconfig`
+
+GET /api/litmus-tests/\{test_id\} for each test id given (the tests litmus operations name by id), for their question.
+
+#### Attributes
+
+| Name   | Value                         |
+| ------ | ----------------------------- |
+| source | api                           |
+| target | /api/litmus-tests/\{test_id\} |
+
+#### Relationships
+
+| Type        | Related Element               | Predicate  | Direction |
+| ----------- | ----------------------------- | ---------- | --------- |
+| intra-layer | `ux.subview.litmus-operation` | `binds-to` | inbound   |
 
 ### useLoadDemoDataset {#useloaddemodataset}
 
@@ -5674,6 +5698,22 @@ In the review inspector of an extracted individual: each litmus test asked, its 
 | ----------- | ------------------------------ | ---------- | --------- |
 | intra-layer | `ux.view.proposal-detail-view` | `composes` | inbound   |
 
+### Litmus Operation {#litmus-operation}
+
+**ID**: `ux.subview.litmus-operation`
+
+**Type**: `subview`
+
+A litmus_test, litmus_attachment or litmus_example operation on the proposal review page, read as what it is (#2009): a test by its question (and identifier, state); an attachment as 'toward Risk' or 'away from Assessment' with its test's question; an example by its snippet, its expected answer (yes / no) and reason, with its test's question. Shown inline in a list row and as THE CHANGE in the review inspector; a test named by '$ref' reads by the question of the test the proposal creates, an existing one by a lookup.
+
+#### Relationships
+
+| Type        | Related Element                                                                   | Predicate  | Direction |
+| ----------- | --------------------------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet` | `tests`    | inbound   |
+| intra-layer | `ux.dataconfig.use-litmus-tests-by-ids`                                           | `binds-to` | outbound  |
+| intra-layer | `ux.view.proposal-detail-view`                                                    | `composes` | inbound   |
+
 ### Litmus Tests Panel {#litmus-tests-panel}
 
 **ID**: `ux.subview.litmus-tests-panel`
@@ -7232,6 +7272,7 @@ The one review surface for a proposal (ProposalDetailPage): header (its id chip 
 | intra-layer | `ux.subview.capture-why`                                                     | `composes`  | outbound  |
 | intra-layer | `ux.subview.in-use-resolver`                                                 | `composes`  | outbound  |
 | intra-layer | `ux.subview.litmus-advice`                                                   | `composes`  | outbound  |
+| intra-layer | `ux.subview.litmus-operation`                                                | `composes`  | outbound  |
 | intra-layer | `ux.subview.mapping-apply-failure`                                           | `composes`  | outbound  |
 | intra-layer | `ux.subview.mapping-rule-line`                                               | `composes`  | outbound  |
 | intra-layer | `ux.subview.operation-rule`                                                  | `composes`  | outbound  |
@@ -7881,4 +7922,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-05T01:27:35.865Z | Model Version: 0.1.0
+Generated: 2026-12-05T02:01:04.440Z | Model Version: 0.1.0

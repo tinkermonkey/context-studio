@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-05T01:27:35.861Z
+updated: 2026-12-05T02:01:04.437Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -142,11 +142,11 @@ layers:
     elements:
       actioncomponent: 7
       componentinstance: 3
-      dataconfig: 167
+      dataconfig: 168
       experiencestate: 1
       librarycomponent: 10
       statepattern: 1
-      subview: 45
+      subview: 46
       uxapplication: 1
       uxlibrary: 1
       uxspec: 1
@@ -183,7 +183,7 @@ layers:
       environmentfactor: 1
       inputspacepartition: 1
       outcomecategory: 2
-      testcasesketch: 48
+      testcasesketch: 49
       testcoveragemodel: 2
       testcoveragetarget: 33
 changeset_history:
@@ -429,6 +429,9 @@ changeset_history:
     action: committed
   - name: ask-litmus-tests-when-typing
     committed_at: 2026-12-05T01:27:35.860Z
+    action: committed
+  - name: readable-litmus-operations
+    committed_at: 2026-12-05T02:01:04.436Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

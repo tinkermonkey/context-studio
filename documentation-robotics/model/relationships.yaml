@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-05T01:27:35.811Z
+# Last updated: 2026-12-05T02:01:04.389Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -21073,4 +21073,20 @@
   target: application.applicationprocess.single-call-individual-extraction
   predicate: serves
   layer: application
+  category: structural
+- source: ux.view.proposal-detail-view
+  target: ux.subview.litmus-operation
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.subview.litmus-operation
+  target: ux.dataconfig.use-litmus-tests-by-ids
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet
+  target: ux.subview.litmus-operation
+  predicate: tests
+  layer: testing
+  targetLayer: ux
   category: structural

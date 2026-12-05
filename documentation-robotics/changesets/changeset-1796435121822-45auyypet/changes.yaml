@@ -1,0 +1,106 @@
+- type: add
+  elementId: ux.subview.litmus-operation
+  layerName: ux
+  after:
+    id: cd2d4dd1-24e6-4726-b50c-d311195e7449
+    path: ux.subview.litmus-operation
+    spec_node_id: ux.subview
+    type: subview
+    layer_id: ux
+    name: Litmus Operation
+    description: "A litmus_test, litmus_attachment or litmus_example operation on the proposal review page, read as what it is (#2009): a test by its question (and identifier, state); an attachment as 'toward Risk' or 'away from Assessment' with its test's question; an example by its snippet, its expected answer (yes / no) and reason, with its test's question. Shown inline in a list row and as THE CHANGE in the review inspector; a test named by '$ref' reads by the question of the test the proposal creates, an existing one by a lookup."
+    metadata:
+      created_at: 2026-12-05T01:45:29.344Z
+      updated_at: 2026-12-05T01:45:29.344Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/review/LitmusChange.tsx
+          symbol: LitmusChange
+        - file: ux/src/components/proposals/litmusOperation.ts
+          symbol: litmusReading
+  timestamp: 2026-12-05T01:45:29.355Z
+  sequenceNumber: 0
+- type: relationship-add
+  elementId: ux.view.proposal-detail-view::composes::ux.subview.litmus-operation
+  layerName: ux
+  after:
+    source: ux.view.proposal-detail-view
+    target: ux.subview.litmus-operation
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-05T01:45:29.355Z
+  sequenceNumber: 1
+- type: add
+  elementId: ux.dataconfig.use-litmus-tests-by-ids
+  layerName: ux
+  after:
+    id: cded946b-e932-457b-9e03-134e54c2c9be
+    path: ux.dataconfig.use-litmus-tests-by-ids
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useLitmusTestsByIds
+    description: GET /api/litmus-tests/{test_id} for each test id given (the tests litmus operations name by id), for their question.
+    attributes:
+      source: api
+      target: /api/litmus-tests/{test_id}
+    metadata:
+      created_at: 2026-12-05T01:45:34.466Z
+      updated_at: 2026-12-05T01:45:34.466Z
+      version: 1
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/api/hooks/litmus/index.ts
+          symbol: useLitmusTestsByIds
+  timestamp: 2026-12-05T01:45:34.476Z
+  sequenceNumber: 2
+- type: add
+  elementId: testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet
+  layerName: testing
+  after:
+    id: 324d9a21-5dbe-4e79-b873-69adf3d03993
+    path: testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Litmus operations read by question, direction and snippet
+    description: A why proposal's draft test, its two attachments and its example render on the review page as the question, 'toward X' / 'away from Y' and the snippet with yes/no and reason, never as raw kinds or ids; an attachment to an existing test reads by the test's looked-up question.
+    attributes:
+      status: implemented
+    metadata:
+      created_at: 2026-12-05T01:45:34.466Z
+      updated_at: 2026-12-05T01:45:34.466Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/__tests__/LitmusOperations.test.tsx
+  timestamp: 2026-12-05T01:54:21.281Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: ux.subview.litmus-operation::binds-to::ux.dataconfig.use-litmus-tests-by-ids
+  layerName: ux
+  after:
+    source: ux.subview.litmus-operation
+    target: ux.dataconfig.use-litmus-tests-by-ids
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-05T01:45:34.476Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet::tests::ux.subview.litmus-operation
+  layerName: testing
+  after:
+    source: testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet
+    target: ux.subview.litmus-operation
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-05T01:45:34.476Z
+  sequenceNumber: 5

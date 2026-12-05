@@ -3136,7 +3136,7 @@ selectors:
     description: '"stale" chip on an operation whose target changed since proposed: rose while awaiting, neutral once decided, by operation id'
   - selector: operation-diff-*
     component: src/components/proposals/OperationDiff.tsx
-    description: "An operation's change cell (triple diff or field change), by operation id; data-op holds the op"
+    description: 'An operation''s change cell (triple diff or field change), by operation id; data-op holds the op. A litmus create or delete reads as its question, its direction ("toward Risk") or its snippet with the expected answer, with a note (operation-diff-litmus-{id}): the test''s identifier, the attachment''s test question, or the example''s reason (#2009)'
   - selector: operation-stale-callout
     component: src/components/proposals/review/TypeDecision.tsx
     description: "Warn callout when the operation is stale: in the Decision section (what changed, Apply anyway), or under Change when it takes no decision"
@@ -3278,6 +3278,12 @@ selectors:
   - selector: review-litmus-no-suggestion
     component: src/components/proposals/review/LitmusAdvice.tsx
     description: '"The tests point to no other class."'
+  - selector: review-litmus-change
+    component: src/components/proposals/review/LitmusChange.tsx
+    description: "THE CHANGE of a litmus_test, litmus_attachment or litmus_example operation (#2009), a .review-diff list; data-op holds the op"
+  - selector: review-litmus-change-*
+    component: src/components/proposals/review/LitmusChange.tsx
+    description: 'One row of a litmus change: question (the test''s question, or its test''s), identifier, state, direction ("toward Risk" / "away from Assessment" and the entity kind), snippet (a blockquote), expected (.review-litmus-change__answer with data-answer yes / no), reason, origin'
   - selector: review-definition
     component: src/components/proposals/review/ReviewInspector.tsx
     description: '"WHAT <class> MEANS" with the class description'
