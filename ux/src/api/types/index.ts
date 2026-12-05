@@ -9500,6 +9500,68 @@ export interface components {
       offset: number;
     };
     /**
+     * LitmusAdviceResponse
+     * @description What the kept litmus tests said about an extracted individual (#1997):
+     *     advice for the reviewer; it never changed the individual's class.
+     */
+    LitmusAdviceResponse: {
+      /**
+       * Decision Model
+       * @description The decision-model instance that answered
+       */
+      decision_model: string;
+      /**
+       * Typed Class Id
+       * @description The class the extraction typed it with
+       */
+      typed_class_id: string;
+      /**
+       * Suggested Class Id
+       * @description Another class the answers point to, clearly ahead of the typed one; null when they point to none
+       */
+      suggested_class_id?: string | null;
+      /** Answers */
+      answers: components["schemas"]["LitmusAnswerResponse"][];
+    };
+    /**
+     * LitmusAnswerResponse
+     * @description One litmus test's answer about an extracted individual.
+     */
+    LitmusAnswerResponse: {
+      /** Test Id */
+      test_id: string;
+      /**
+       * Identifier
+       * @description The test's identifier in its taxonomy
+       */
+      identifier: string;
+      /**
+       * Question
+       * @description The test's yes/no question
+       */
+      question: string;
+      /**
+       * P Yes
+       * @description The probability of yes; null when the model gave none
+       */
+      p_yes?: number | null;
+      /**
+       * Answer
+       * @description Yes when p_yes is 0.5 or more; null without p_yes
+       */
+      answer?: boolean | null;
+      /**
+       * Toward
+       * @description Classes the answer points toward (its polarity applied: a no points the other way)
+       */
+      toward?: string[];
+      /**
+       * Away
+       * @description Classes it points away from
+       */
+      away?: string[];
+    };
+    /**
      * LitmusAttachmentResponse
      * @description One node a litmus test sits on.
      */
@@ -11659,6 +11721,8 @@ export interface components {
       };
       /** @description A schema relationship reflection operation's plan row: kind, p, the ranked answers to its sorting questions and the evidence pack. Null otherwise */
       reflection?: components["schemas"]["ReflectionResponse"] | null;
+      /** @description An extracted individual's litmus advice (#1997): each kept test's answer and the class they point to, read from its evidence. Null otherwise */
+      litmus?: components["schemas"]["LitmusAdviceResponse"] | null;
     };
     /**
      * PublishDiffStats

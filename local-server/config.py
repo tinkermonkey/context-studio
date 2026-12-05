@@ -452,15 +452,16 @@ class DecisionModelsConfig(BaseModel):
 
 class LitmusConfig(BaseModel):
     """
-    Measuring litmus tests (#1994): which decision model answers them, and the
-    keep rule. A measured test is kept at keep_agreement or better on at least
+    Litmus tests: which decision model answers them, when they are measured
+    (#1994) and when extraction types individuals (#1997), and the keep rule. A measured test is kept at keep_agreement or better on at least
     keep_min_examples examples, else it stays a draft. Both start where the
     design put them and are meant to be tuned once there are numbers.
     """
 
     decision_model: Optional[str] = Field(
         default=None,
-        description="Decision-model instance that measures tests; null uses decision_models.default",
+        description="Decision-model instance that measures tests and answers them when"
+        " extraction types individuals; null uses decision_models.default",
     )
     keep_agreement: float = Field(
         default=0.85,
