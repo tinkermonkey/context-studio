@@ -73,6 +73,9 @@ const KIND_GROUP_LABELS: Record<ProposedOperation["kind"], string> = {
   predicate: "Predicates",
   mapping: "Mappings",
   mapping_rule: "Mapping rules",
+  litmus_test: "Litmus tests",
+  litmus_attachment: "Litmus attachments",
+  litmus_example: "Litmus examples",
 };
 
 function rows(operations: ProposedOperation[]): ListItem[] {
