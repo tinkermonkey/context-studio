@@ -157,6 +157,15 @@ class TestGoldIndex:
         )
         assert [p.snippet for p in gold.passages("a")] == ["one wording"]
 
+    def test_one_passage_is_gold_once_for_a_class_however_many_individuals_quote_it(self):
+        gold = gold_index(
+            [
+                _decision("a", quote="same", result_entity_id="i1"),
+                _decision("a", quote="same", result_entity_id="i2"),
+            ]
+        )
+        assert len(gold.passages("a")) == 1
+
     def test_a_class_still_to_be_created_is_left_out(self):
         assert not gold_index([_decision("$new_class")]).by_class
 

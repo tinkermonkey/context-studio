@@ -109,9 +109,9 @@ def gold_index(
     landed as (landed_class), else, when a person kept it as proposed, the one
     proposed. A retype whose landed class is unknown is left out, never filed
     under the class the person changed. So is a class an earlier operation of
-    its proposal was to create ($ref). An individual is gold once per class,
-    however many copies of it were decided (its first passage; a retyped copy
-    marks it retyped).
+    its proposal was to create ($ref). An individual, and a passage, is gold
+    once per class, however many copies of it were decided (the first; a
+    retyped copy marks it retyped).
     """
     index = GoldIndex()
     found: dict[tuple[str, str], int] = {}
@@ -145,15 +145,19 @@ def gold_index(
             retyped_from=retyped,
         )
         passages = index.by_class.setdefault(applied, [])
-        key = (applied, decision.result_entity_id or snippet)
-        if key in found:
-            # Another copy of an individual this class already has
-            at = found[key]
+        keys = [(applied, snippet)]
+        if decision.result_entity_id:
+            keys.append((applied, decision.result_entity_id))
+        known = next((found[k] for k in keys if k in found), None)
+        if known is not None:
+            # Another copy of an individual, or the same passage, this class already has
+            at = known
             if retyped is not None and passages[at].retyped_from is None:
                 passages[at] = replace(passages[at], retyped_from=retyped)
                 index.confusions[_ordered(retyped, applied)] += 1
             continue
-        found[key] = len(passages)
+        for k in keys:
+            found[k] = len(passages)
         passages.append(gold)
         if retyped is not None:
             index.confusions[_ordered(retyped, applied)] += 1
