@@ -6,10 +6,11 @@ decision model, the keep rule, and what is recorded.
 import pytest
 
 from domain.decision.exceptions import DecisionModelUnavailableError, UnknownDecisionModelError
+from domain.litmus.entities import LitmusExample
 from domain.litmus.events import LitmusEntityUpdated
 from domain.litmus.exceptions import InvalidLitmusError, LitmusNotFoundError
 from domain.litmus.measurement import LitmusMeasurement
-from domain.litmus.value_objects import KeepRule, LitmusState
+from domain.litmus.value_objects import ExampleOrigin, KeepRule, LitmusState
 from tests.fakes.fake_decision_model import FakeDecisionModel, FakeDecisionModels
 from tests.unit.domain.litmus.test_service import World
 
@@ -282,3 +283,66 @@ async def test_a_question_changed_while_it_is_measured_records_nothing():
     stored = world.litmus.get_test(test.id)
     assert stored.measured_agreement is None
     assert stored.state is LitmusState.DRAFT
+
+
+# ------------------------------------------------------- measuring a draft
+
+
+def _draft_examples(answers):
+    return [
+        LitmusExample(
+            id=f"e{n}",
+            test_id="",
+            snippet=f"draft {n}",
+            expected_answer=expected,
+            reason="Gold.",
+            origin=ExampleOrigin.GOLD,
+        )
+        for n, expected in enumerate(answers)
+    ]
+
+
+async def test_a_draft_is_measured_without_recording_anything():
+    world = World()
+    world.events.clear()
+    examples = _draft_examples([True] * 5 + [False] * 5)
+    model = _model({f"draft {n}": 0.9 if n < 5 else 0.1 for n in range(10)}, cost_usd=0.01)
+
+    measured = await _measurement(world, model).measure_draft("Does it run?", examples)
+
+    assert (measured.agreement, measured.examples) == (1.0, 10)
+    assert measured.state is LitmusState.KEPT
+    assert measured.decision_model == "clef"
+    assert measured.cost_usd == pytest.approx(0.1)
+    assert model.calls[0][1]["litmus"].instructions == "Does it run?"
+    assert not world.events.get_events()
+    assert world.litmus.list_tests(world.dr.id) == []
+
+
+async def test_a_draft_below_the_bar_or_with_too_few_examples_stays_draft():
+    world = World()
+    low = await _measurement(world, _model({}, p_yes={"litmus": 0.9})).measure_draft(
+        "Q?", _draft_examples([True] * 8 + [False] * 4)
+    )
+    few = await _measurement(world, _model({}, p_yes={"litmus": 0.9})).measure_draft(
+        "Q?", _draft_examples([True] * 9)
+    )
+
+    assert low.agreement == pytest.approx(8 / 12)
+    assert low.state is LitmusState.DRAFT
+    assert few.state is LitmusState.DRAFT
+
+
+async def test_a_draft_with_no_examples_is_refused():
+    world = World()
+    with pytest.raises(InvalidLitmusError, match="no examples"):
+        await _measurement(world, _model({})).measure_draft("Q?", [])
+
+
+async def test_a_draft_is_measured_with_the_named_model():
+    world = World()
+    clef, jev = _model({}, name="clef"), _model({}, name="jev")
+    measured = await _measurement(world, clef, jev).measure_draft(
+        "Q?", _draft_examples([True]), "jev"
+    )
+    assert measured.decision_model == "jev"

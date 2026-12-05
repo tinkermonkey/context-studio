@@ -16,11 +16,11 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 238   |
-| Intra-Layer Relationships | 527   |
-| Inter-Layer Relationships | 599   |
+| Elements                  | 239   |
+| Intra-Layer Relationships | 534   |
+| Inter-Layer Relationships | 603   |
 | Inbound Relationships     | 297   |
-| Outbound Relationships    | 302   |
+| Outbound Relationships    | 306   |
 
 **Cross-Layer References**:
 
@@ -175,6 +175,7 @@ Application components, services, and interactions.
 | `application.applicationprocess.claim-triage-pipeline`                      | `applicationprocess`       | 8             |
 | `application.applicationprocess.find-then-type-individual-extraction`       | `applicationprocess`       | 3             |
 | `application.applicationprocess.individual-extraction-pipeline`             | `applicationprocess`       | 6             |
+| `application.applicationprocess.litmus-drafting-pipeline`                   | `applicationprocess`       | 7             |
 | `application.applicationprocess.local-server-lifecycle`                     | `applicationprocess`       | 2             |
 | `application.applicationprocess.local-server-start-up`                      | `applicationprocess`       | 4             |
 | `application.applicationprocess.no-op-pipeline`                             | `applicationprocess`       | 3             |
@@ -233,25 +234,25 @@ Application components, services, and interactions.
 | `application.applicationservice.individual-recognizer`                      | `applicationservice`       | 3             |
 | `application.applicationservice.individual-vector-index`                    | `applicationservice`       | 6             |
 | `application.applicationservice.litmus-advice`                              | `applicationservice`       | 3             |
-| `application.applicationservice.litmus-measurement`                         | `applicationservice`       | 2             |
-| `application.applicationservice.litmus-service`                             | `applicationservice`       | 6             |
-| `application.applicationservice.llmprovider`                                | `applicationservice`       | 21            |
+| `application.applicationservice.litmus-measurement`                         | `applicationservice`       | 3             |
+| `application.applicationservice.litmus-service`                             | `applicationservice`       | 7             |
+| `application.applicationservice.llmprovider`                                | `applicationservice`       | 22            |
 | `application.applicationservice.metrics-collector`                          | `applicationservice`       | 3             |
 | `application.applicationservice.nlpprocessor`                               | `applicationservice`       | 4             |
 | `application.applicationservice.ontology-deserializer`                      | `applicationservice`       | 3             |
-| `application.applicationservice.ontology-repository`                        | `applicationservice`       | 45            |
+| `application.applicationservice.ontology-repository`                        | `applicationservice`       | 46            |
 | `application.applicationservice.ontology-serializer`                        | `applicationservice`       | 3             |
 | `application.applicationservice.ontology-service`                           | `applicationservice`       | 25            |
 | `application.applicationservice.opinion-service`                            | `applicationservice`       | 0             |
 | `application.applicationservice.page-fetcher`                               | `applicationservice`       | 2             |
 | `application.applicationservice.pipeline-registry`                          | `applicationservice`       | 1             |
 | `application.applicationservice.pipeline-run-repository`                    | `applicationservice`       | 3             |
-| `application.applicationservice.pipeline-run-status-writer`                 | `applicationservice`       | 14            |
+| `application.applicationservice.pipeline-run-status-writer`                 | `applicationservice`       | 15            |
 | `application.applicationservice.pipeline-run-submitter`                     | `applicationservice`       | 2             |
-| `application.applicationservice.pipeline-selection-service`                 | `applicationservice`       | 25            |
+| `application.applicationservice.pipeline-selection-service`                 | `applicationservice`       | 26            |
 | `application.applicationservice.proposal-apply-rules`                       | `applicationservice`       | 3             |
 | `application.applicationservice.proposal-comparison-service`                | `applicationservice`       | 2             |
-| `application.applicationservice.proposal-service`                           | `applicationservice`       | 50            |
+| `application.applicationservice.proposal-service`                           | `applicationservice`       | 51            |
 | `application.applicationservice.reference-source`                           | `applicationservice`       | 6             |
 | `application.applicationservice.revert-service`                             | `applicationservice`       | 6             |
 | `application.applicationservice.review-value-service`                       | `applicationservice`       | 2             |
@@ -676,6 +677,10 @@ flowchart TB
 | `application.applicationprocess.realizes.business.businessprocess`     | `application.applicationprocess.claim-triage-pipeline`                                | `business.businessprocess.triage-claims`                                                     | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationprocess.realizes.business.businessprocess`     | `application.applicationprocess.find-then-type-individual-extraction`                 | `business.businessprocess.extract-a-source-into-a-dataset`                                   | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationprocess.realizes.business.businessprocess`     | `application.applicationprocess.individual-extraction-pipeline`                       | `business.businessprocess.extract-a-source-into-a-dataset`                                   | `business`    | `realizes`   | many-to-many | medium   |
+| `application.applicationprocess.accesses.data-model.objectschema`      | `application.applicationprocess.litmus-drafting-pipeline`                             | `data-model.objectschema.operation-draft`                                                    | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationprocess.accesses.data-model.objectschema`      | `application.applicationprocess.litmus-drafting-pipeline`                             | `data-model.objectschema.proposal-decision-entity`                                           | `data-model`  | `accesses`   | many-to-many | medium   |
+| `application.applicationprocess.satisfies.motivation.requirement`      | `application.applicationprocess.litmus-drafting-pipeline`                             | `motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable`                   | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `application.applicationprocess.satisfies.motivation.requirement`      | `application.applicationprocess.litmus-drafting-pipeline`                             | `motivation.requirement.litmus-tests-change-only-through-proposals`                          | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationprocess.accesses.data-model.objectschema`      | `application.applicationprocess.notes-to-claims-pipeline`                             | `data-model.objectschema.claim-entity`                                                       | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationprocess.accesses.data-model.objectschema`      | `application.applicationprocess.notes-to-claims-pipeline`                             | `data-model.objectschema.proposal-decision-entity`                                           | `data-model`  | `accesses`   | many-to-many | medium   |
 | `application.applicationprocess.realizes.business.businessprocess`     | `application.applicationprocess.notes-to-claims-pipeline`                             | `business.businessprocess.triage-claims`                                                     | `business`    | `realizes`   | many-to-many | medium   |
@@ -4070,6 +4075,30 @@ Default individual-extraction orchestration: mentions, typing against the taxono
 | intra-layer | `application.applicationservice.llmprovider`                | `serves`      | inbound   |
 | intra-layer | `application.applicationservice.pipeline-run-status-writer` | `serves`      | inbound   |
 
+### Litmus Drafting Pipeline {#litmus-drafting-pipeline}
+
+**ID**: `application.applicationprocess.litmus-drafting-pipeline`
+
+**Type**: `applicationprocess`
+
+The litmus_drafting pipeline type (domain/pipelines/litmus_drafting/): input \{taxonomy_id, max_pairs?, exclude_dataset_ids?\}. Finds confusable class pairs in the taxonomy: first those the reviewed gold says were mixed up (a person applied an extracted individual with another class than proposed, ranked by how often), then sibling classes (same concept scheme and parent) whose embeddings are close, ranked by cosine. A pair a non-retired test already sits on both classes of is skipped, and so is one with too few gold passages on either side. For each pair (one item each) an LLM drafts one yes/no question from both classes' definitions, distinguish-from notes, evidence signals and a few gold passages of each, saying which class a yes means. The draft is measured against held-out gold passages of both classes with the litmus decision model and keep rule (LitmusMeasurement.measure_draft, nothing recorded). The drafts the keep rule would keep are proposed as one review-only proposal on the taxonomy: per test its create, two attachments (toward the class a yes means, away from the other) and its measured gold examples (origin gold), with the agreement in the rationale. Tests advise only; the proposed tests start as drafts. The run's result lists every pair with its source, draft, agreement and outcome, and the LLM and decision-model cost.
+
+#### Relationships
+
+| Type        | Related Element                                                            | Predicate   | Direction |
+| ----------- | -------------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `data-model.objectschema.operation-draft`                                  | `accesses`  | outbound  |
+| inter-layer | `data-model.objectschema.proposal-decision-entity`                         | `accesses`  | outbound  |
+| inter-layer | `motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable` | `satisfies` | outbound  |
+| inter-layer | `motivation.requirement.litmus-tests-change-only-through-proposals`        | `satisfies` | outbound  |
+| intra-layer | `application.applicationservice.pipeline-selection-service`                | `realizes`  | outbound  |
+| intra-layer | `application.applicationservice.litmus-measurement`                        | `serves`    | inbound   |
+| intra-layer | `application.applicationservice.litmus-service`                            | `serves`    | inbound   |
+| intra-layer | `application.applicationservice.llmprovider`                               | `serves`    | inbound   |
+| intra-layer | `application.applicationservice.ontology-repository`                       | `serves`    | inbound   |
+| intra-layer | `application.applicationservice.pipeline-run-status-writer`                | `serves`    | inbound   |
+| intra-layer | `application.applicationservice.proposal-service`                          | `serves`    | inbound   |
+
 ### Local Server Lifecycle {#local-server-lifecycle}
 
 **ID**: `application.applicationprocess.local-server-lifecycle`
@@ -5556,6 +5585,7 @@ domain/litmus/measurement.py: LitmusMeasurement answers a litmus test against ea
 | inter-layer | `motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable` | `satisfies`  | outbound  |
 | intra-layer | `application.applicationservice.decision-model`                            | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.litmus-service`                            | `depends-on` | outbound  |
+| intra-layer | `application.applicationprocess.litmus-drafting-pipeline`                  | `serves`     | outbound  |
 
 ### Litmus Service {#litmus-service}
 
@@ -5586,6 +5616,7 @@ domain/litmus/: LitmusService creates, updates and deletes litmus tests, their a
 | intra-layer | `application.applicationservice.litmus-advice`                             | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.litmus-measurement`                        | `depends-on` | inbound   |
 | intra-layer | `application.applicationcomponent.litmus-chat-tools`                       | `serves`     | outbound  |
+| intra-layer | `application.applicationprocess.litmus-drafting-pipeline`                  | `serves`     | outbound  |
 | intra-layer | `application.applicationservice.proposal-service`                          | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.review-why-service`                        | `depends-on` | inbound   |
 
@@ -5620,6 +5651,7 @@ Hexagonal port: LLM completion and model introspection.
 | intra-layer | `application.applicationfunction.individual-pre-review`                | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.advocate-review-pipeline`              | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.individual-extraction-pipeline`        | `serves`     | outbound  |
+| intra-layer | `application.applicationprocess.litmus-drafting-pipeline`              | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.no-op-pipeline`                        | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.notes-to-claims-pipeline`              | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.open-individual-extraction`            | `serves`     | outbound  |
@@ -5747,6 +5779,7 @@ Hexagonal port: persists and retrieves ontology entities (taxonomies, schemes, c
 | intra-layer | `application.applicationfunction.schema-neighborhood-traversal`          | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.advocate-review-pipeline`                | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.claim-triage-pipeline`                   | `serves`     | outbound  |
+| intra-layer | `application.applicationprocess.litmus-drafting-pipeline`                | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.notes-to-claims-pipeline`                | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.open-individual-extraction`              | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.schema-definition-refinement-pipeline`   | `serves`     | outbound  |
@@ -5995,6 +6028,7 @@ Hexagonal port: writes pipeline run status; the narrow interface orchestrators u
 | intra-layer | `application.applicationprocess.advocate-review-pipeline`                | `serves`   | outbound  |
 | intra-layer | `application.applicationprocess.claim-triage-pipeline`                   | `serves`   | outbound  |
 | intra-layer | `application.applicationprocess.individual-extraction-pipeline`          | `serves`   | outbound  |
+| intra-layer | `application.applicationprocess.litmus-drafting-pipeline`                | `serves`   | outbound  |
 | intra-layer | `application.applicationprocess.no-op-pipeline`                          | `serves`   | outbound  |
 | intra-layer | `application.applicationprocess.notes-to-claims-pipeline`                | `serves`   | outbound  |
 | intra-layer | `application.applicationprocess.open-individual-extraction`              | `serves`   | outbound  |
@@ -6074,6 +6108,7 @@ Resolves a requested pipeline (type, implementation, configuration) to what runs
 | intra-layer | `application.applicationprocess.claim-triage-pipeline`                   | `realizes`   | inbound   |
 | intra-layer | `application.applicationprocess.find-then-type-individual-extraction`    | `realizes`   | inbound   |
 | intra-layer | `application.applicationprocess.individual-extraction-pipeline`          | `realizes`   | inbound   |
+| intra-layer | `application.applicationprocess.litmus-drafting-pipeline`                | `realizes`   | inbound   |
 | intra-layer | `application.applicationprocess.no-op-pipeline`                          | `realizes`   | inbound   |
 | intra-layer | `application.applicationprocess.notes-to-claims-pipeline`                | `realizes`   | inbound   |
 | intra-layer | `application.applicationprocess.open-individual-extraction`              | `realizes`   | inbound   |
@@ -6250,6 +6285,7 @@ Change proposals: create, decide, apply, reject (always with a reason code), reo
 | intra-layer | `application.applicationfunction.staged-mapping-fixes-apply-first`                        | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.advocate-review-pipeline`                                 | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.claim-triage-pipeline`                                    | `serves`     | outbound  |
+| intra-layer | `application.applicationprocess.litmus-drafting-pipeline`                                 | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.notes-to-claims-pipeline`                                 | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.schema-relationship-reflection-pipeline`                  | `serves`     | outbound  |
 | intra-layer | `application.applicationservice.review-value-service`                                     | `depends-on` | inbound   |
@@ -6748,4 +6784,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-05T10:06:41.966Z | Model Version: 0.1.0
+Generated: 2026-12-05T10:45:06.075Z | Model Version: 0.1.0

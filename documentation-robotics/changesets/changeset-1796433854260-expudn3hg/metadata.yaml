@@ -1,0 +1,19 @@
+id: changeset-1796433854260-expudn3hg
+name: extract-a169dbb..78962ac
+description: "As-built record of #1996 litmus drafting pipeline, verifying the plan draft-litmus-tests-from-confusable-pairs"
+created: 2026-12-05T01:24:14.272Z
+modified: 2026-12-05T10:45:06.106Z
+status: recorded
+baseSnapshot: v2:sha256:74f600208b9516f86e9f810d985b1030b345b5895c61957424119c0cea066448
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796433086951-d10mekr97
+scope:
+  since: origin/main
+  codeCommit: 78962ac614304014a13d3569f05901a28ec0da95
+stats:
+  additions: 4
+  modifications: 0
+  deletions: 0
+lastSequence: 3

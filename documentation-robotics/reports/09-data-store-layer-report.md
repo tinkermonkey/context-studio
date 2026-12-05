@@ -16,10 +16,10 @@ Databases, data stores, and persistence mechanisms.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 68    |
-| Intra-Layer Relationships | 92    |
-| Inter-Layer Relationships | 111   |
-| Inbound Relationships     | 82    |
+| Elements                  | 72    |
+| Intra-Layer Relationships | 93    |
+| Inter-Layer Relationships | 117   |
+| Inbound Relationships     | 88    |
 | Outbound Relationships    | 29    |
 
 **Cross-Layer References**:
@@ -56,11 +56,15 @@ Databases, data stores, and persistence mechanisms.
 | `data-store.collection.import-runs-table`                        | `collection`      | 2             |
 | `data-store.collection.individual-classes-table`                 | `collection`      | 3             |
 | `data-store.collection.individual-extraction-runs`               | `collection`      | 2             |
+| `data-store.collection.litmus-attachments`                       | `collection`      | 0             |
+| `data-store.collection.litmus-drafting-runs`                     | `collection`      | 1             |
+| `data-store.collection.litmus-examples`                          | `collection`      | 0             |
+| `data-store.collection.litmus-tests`                             | `collection`      | 0             |
 | `data-store.collection.no-op-runs`                               | `collection`      | 2             |
 | `data-store.collection.notes-to-claims-runs`                     | `collection`      | 2             |
 | `data-store.collection.ontology-entities`                        | `collection`      | 15            |
 | `data-store.collection.pipeline-configurations-table`            | `collection`      | 1             |
-| `data-store.collection.pipeline-runs`                            | `collection`      | 11            |
+| `data-store.collection.pipeline-runs`                            | `collection`      | 12            |
 | `data-store.collection.predicates`                               | `collection`      | 4             |
 | `data-store.collection.property-definitions-table`               | `collection`      | 2             |
 | `data-store.collection.proposal-decisions`                       | `collection`      | 3             |
@@ -150,6 +154,9 @@ flowchart TB
 | `application.applicationcomponent.accesses.data-store.collection` | `application.applicationcomponent.sqlite-individual-vector-index`           | `data-store.collection.ontology-entities`                                    | `data-store`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-store.collection` | `application.applicationcomponent.sqlite-interchange-repository`            | `data-store.collection.batch-runs`                                           | `data-store`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-store.collection` | `application.applicationcomponent.sqlite-interchange-repository`            | `data-store.collection.import-runs-table`                                    | `data-store`  | `accesses`   | many-to-many | medium   |
+| `application.applicationcomponent.accesses.data-store.collection` | `application.applicationcomponent.sqlite-litmus-repository`                 | `data-store.collection.litmus-attachments`                                   | `data-store`  | `accesses`   | many-to-many | medium   |
+| `application.applicationcomponent.accesses.data-store.collection` | `application.applicationcomponent.sqlite-litmus-repository`                 | `data-store.collection.litmus-examples`                                      | `data-store`  | `accesses`   | many-to-many | medium   |
+| `application.applicationcomponent.accesses.data-store.collection` | `application.applicationcomponent.sqlite-litmus-repository`                 | `data-store.collection.litmus-tests`                                         | `data-store`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-store.collection` | `application.applicationcomponent.sqlite-ontology-repository`               | `data-store.collection.attribute-definitions`                                | `data-store`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-store.collection` | `application.applicationcomponent.sqlite-ontology-repository`               | `data-store.collection.datasets`                                             | `data-store`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-store.collection` | `application.applicationcomponent.sqlite-ontology-repository`               | `data-store.collection.individual-classes-table`                             | `data-store`  | `accesses`   | many-to-many | medium   |
@@ -195,6 +202,9 @@ flowchart TB
 | `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.import-run`                                        | `data-store.collection.import-runs-table`                                    | `data-store`  | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.individual-class`                                  | `data-store.collection.individual-classes-table`                             | `data-store`  | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.individual-entity`                                 | `data-store.collection.ontology-entities`                                    | `data-store`  | `maps-to`    | many-to-many | medium   |
+| `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.litmus-test`                                       | `data-store.collection.litmus-attachments`                                   | `data-store`  | `maps-to`    | many-to-many | medium   |
+| `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.litmus-test`                                       | `data-store.collection.litmus-examples`                                      | `data-store`  | `maps-to`    | many-to-many | medium   |
+| `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.litmus-test`                                       | `data-store.collection.litmus-tests`                                         | `data-store`  | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.ontology-class-entity`                             | `data-store.collection.ontology-entities`                                    | `data-store`  | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.ontology-entity`                                   | `data-store.collection.ontology-entities`                                    | `data-store`  | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.operation-amendment`                               | `data-store.collection.proposal-operations`                                  | `data-store`  | `maps-to`    | many-to-many | medium   |
@@ -747,6 +757,65 @@ Individual-extraction pipeline runs (pipeline_runs subtype).
 | intra-layer | `data-store.collection.pipeline-runs`                         | `references` | outbound  |
 | intra-layer | `data-store.database.localdb`                                 | `composes`   | inbound   |
 
+### litmus_attachments {#litmus-attachments}
+
+**ID**: `data-store.collection.litmus-attachments`
+
+**Type**: `collection`
+
+Where each litmus test sits (local.db): test_id (rows go with the test), entity_kind, entity_id (no foreign key: it names one of four kinds), polarity; one attachment per test and entity.
+
+#### Relationships
+
+| Type        | Related Element                                             | Predicate  | Direction |
+| ----------- | ----------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationcomponent.sqlite-litmus-repository` | `accesses` | inbound   |
+| inter-layer | `data-model.objectschema.litmus-test`                       | `maps-to`  | inbound   |
+
+### litmus_drafting_runs {#litmus-drafting-runs}
+
+**ID**: `data-store.collection.litmus-drafting-runs`
+
+**Type**: `collection`
+
+The litmus_drafting run subclass table (pipeline_runs family, joined on id with ON DELETE CASCADE); what a run drafted and measured is in its result, and what it proposed is a change proposal.
+
+#### Relationships
+
+| Type        | Related Element                       | Predicate    | Direction |
+| ----------- | ------------------------------------- | ------------ | --------- |
+| intra-layer | `data-store.collection.pipeline-runs` | `references` | outbound  |
+
+### litmus_examples {#litmus-examples}
+
+**ID**: `data-store.collection.litmus-examples`
+
+**Type**: `collection`
+
+A litmus test's examples (local.db): test_id (rows go with the test), snippet, expected_answer, reason, origin.
+
+#### Relationships
+
+| Type        | Related Element                                             | Predicate  | Direction |
+| ----------- | ----------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationcomponent.sqlite-litmus-repository` | `accesses` | inbound   |
+| inter-layer | `data-model.objectschema.litmus-test`                       | `maps-to`  | inbound   |
+
+### litmus_tests {#litmus-tests}
+
+**ID**: `data-store.collection.litmus-tests`
+
+**Type**: `collection`
+
+Litmus tests (local.db): taxonomy_id (rows go with the taxonomy), identifier unique per taxonomy, question, state, measured_agreement and measured_examples (nullable), timestamps set by the domain.
+
+#### Relationships
+
+| Type        | Related Element                                             | Predicate  | Direction |
+| ----------- | ----------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationcomponent.sqlite-litmus-repository` | `accesses` | inbound   |
+| inter-layer | `data-model.objectschema.litmus-test`                       | `maps-to`  | inbound   |
+
 ### no_op_runs {#no-op-runs}
 
 **ID**: `data-store.collection.no-op-runs`
@@ -880,6 +949,7 @@ Pipeline runs (a batch_runs subtype): type, implementation, configuration versio
 | inter-layer | `data-model.objectschema.pipeline-run-entity`                  | `maps-to`    | inbound   |
 | intra-layer | `data-store.collection.claim-triage-runs`                      | `references` | inbound   |
 | intra-layer | `data-store.collection.individual-extraction-runs`             | `references` | inbound   |
+| intra-layer | `data-store.collection.litmus-drafting-runs`                   | `references` | inbound   |
 | intra-layer | `data-store.collection.no-op-runs`                             | `references` | inbound   |
 | intra-layer | `data-store.collection.notes-to-claims-runs`                   | `references` | inbound   |
 | intra-layer | `data-store.collection.batch-runs`                             | `references` | outbound  |
@@ -1829,4 +1899,4 @@ A proposal's operations have distinct sequence numbers.
 
 ---
 
-Generated: 2026-12-04T23:32:25.726Z | Model Version: 0.1.0
+Generated: 2026-12-05T10:45:06.075Z | Model Version: 0.1.0

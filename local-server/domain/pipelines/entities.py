@@ -55,6 +55,7 @@ class PipelineType(str, Enum):
     CLAIM_TRIAGE = "claim_triage"
     NOTES_TO_CLAIMS = "notes_to_claims"
     ADVOCATE_REVIEW = "advocate_review"
+    LITMUS_DRAFTING = "litmus_drafting"
 
 
 @dataclass(frozen=True)
@@ -465,6 +466,19 @@ class AdvocateReviewRun(PipelineRun):
     """
 
     pipeline_type: PipelineType = field(default=PipelineType.ADVOCATE_REVIEW, init=False)
+
+
+@dataclass(frozen=True)
+class LitmusDraftingRun(PipelineRun):
+    """
+    Domain entity for litmus drafting runs: litmus tests drafted for a
+    taxonomy's confusable class pairs, measured on gold, and the reliable ones
+    proposed as one change proposal (the run's result lists every pair).
+
+    Per-type fields: (none)
+    """
+
+    pipeline_type: PipelineType = field(default=PipelineType.LITMUS_DRAFTING, init=False)
 
 
 @dataclass(frozen=True)

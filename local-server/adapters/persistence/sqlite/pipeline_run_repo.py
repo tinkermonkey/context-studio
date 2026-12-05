@@ -18,6 +18,7 @@ from sqlalchemy.orm import Session
 
 from adapters.persistence.sqlite.models import (
     AdvocateReviewRun,
+    LitmusDraftingRun,
     BatchRun,
     ChangeEvent,
     ClaimTriageRun,
@@ -32,6 +33,7 @@ from adapters.persistence.sqlite.models import (
     SchemaRelationshipReflectionRun,
 )
 from domain.pipelines.entities import AdvocateReviewRun as DomainAdvocateReviewRun
+from domain.pipelines.entities import LitmusDraftingRun as DomainLitmusDraftingRun
 from domain.pipelines.entities import ClaimTriageRun as DomainClaimTriageRun
 from domain.pipelines.entities import (
     IndividualExtractionRun as DomainIndividualExtractionRun,
@@ -90,6 +92,7 @@ _PIPELINE_TYPE_TO_ORM = {
     PipelineType.CLAIM_TRIAGE: ClaimTriageRun,
     PipelineType.NOTES_TO_CLAIMS: NotesToClaimsRun,
     PipelineType.ADVOCATE_REVIEW: AdvocateReviewRun,
+    PipelineType.LITMUS_DRAFTING: LitmusDraftingRun,
 }
 
 
@@ -1134,6 +1137,10 @@ class PipelineRepository:
             )
         elif isinstance(orm_obj, AdvocateReviewRun):
             return DomainAdvocateReviewRun(
+                **common,
+            )
+        elif isinstance(orm_obj, LitmusDraftingRun):
+            return DomainLitmusDraftingRun(
                 **common,
             )
         else:

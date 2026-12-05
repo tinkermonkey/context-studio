@@ -14,15 +14,15 @@ from __future__ import annotations
 import asyncio
 import logging
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Sequence
 
 from domain.decision.value_objects import YesNoAnswer, YesNoQuestion
 from domain.litmus.entities import LitmusExample, LitmusTest
 from domain.litmus.exceptions import InvalidLitmusError
-from domain.litmus.value_objects import KeepRule
+from domain.litmus.value_objects import KeepRule, LitmusState
 
 if TYPE_CHECKING:
-    from domain.decision.ports import DecisionModels
+    from domain.decision.ports import DecisionModel, DecisionModels
     from domain.litmus.services import LitmusService
 
 logger = logging.getLogger(__name__)
@@ -56,6 +56,23 @@ class Measurement:
     agreement: float
     examples: int
     keep_rule: KeepRule
+    answers: list[ExampleAnswer]
+    # Summed over the examples; None when the model has no price configured
+    cost_usd: float | None
+
+
+@dataclass(frozen=True)
+class DraftMeasurement:
+    """
+    A question not yet in the library, measured against examples: nothing is
+    recorded. state is what the keep rule would give a draft test measured so.
+    """
+
+    question: str
+    decision_model: str
+    agreement: float
+    examples: int
+    state: LitmusState
     answers: list[ExampleAnswer]
     # Summed over the examples; None when the model has no price configured
     cost_usd: float | None
@@ -108,18 +125,7 @@ class LitmusMeasurement:
             raise InvalidLitmusError(
                 f"Litmus test {test.identifier} has no examples to measure it against"
             )
-        question = {QUESTION: YesNoQuestion(instructions=test.question)}
-        # Every call runs to its end, so a failure leaves none unawaited
-        results = await asyncio.gather(
-            *(model.decide_async(example.snippet, question) for example in examples),
-            return_exceptions=True,
-        )
-        for result in results:
-            if isinstance(result, BaseException):
-                raise result
-        replies = [r for r in results if not isinstance(r, BaseException)]
-        answers = [_answer(example, reply[QUESTION]) for example, reply in zip(examples, replies)]
-        agreement = sum(a.agrees for a in answers) / len(answers)
+        answers, agreement, cost = await _ask(model, test.question, examples)
         recorded = await asyncio.to_thread(
             self._service.record_measurement,
             test_id,
@@ -128,8 +134,6 @@ class LitmusMeasurement:
             examples=len(answers),
             keep_rule=self.keep_rule,
         )
-        costs = [reply[QUESTION].cost_usd for reply in replies]
-        cost = None if any(c is None for c in costs) else sum(c for c in costs if c is not None)
         logger.info(
             "Measured litmus test %s (%s) with %s: %.2f agreement on %d examples, %s -> %s",
             test.identifier,
@@ -149,6 +153,60 @@ class LitmusMeasurement:
             answers=answers,
             cost_usd=cost,
         )
+
+    async def measure_draft(
+        self,
+        question: str,
+        examples: Sequence[LitmusExample],
+        model_name: str | None = None,
+    ) -> DraftMeasurement:
+        """
+        Ask a drafted question of examples as measure() asks a test's, and say
+        what the keep rule would make of it, recording nothing: a drafted test
+        is proposed, and kept only by measuring it once it is in the library.
+
+        Raises:
+            InvalidLitmusError: if there are no examples
+            UnknownDecisionModelError: if no instance has that name
+            DecisionModelError: if the decision model can't answer one of them
+        """
+        if not examples:
+            raise InvalidLitmusError("A drafted litmus test has no examples to measure it against")
+        model = self._decision_models.get(model_name or self._default_model)
+        answers, agreement, cost = await _ask(model, question, examples)
+        return DraftMeasurement(
+            question=question,
+            decision_model=model.name,
+            agreement=agreement,
+            examples=len(answers),
+            state=self.keep_rule.state_for(agreement, len(answers), LitmusState.DRAFT),
+            answers=answers,
+            cost_usd=cost,
+        )
+
+
+async def _ask(
+    model: DecisionModel, question: str, examples: Sequence[LitmusExample]
+) -> tuple[list[ExampleAnswer], float, float | None]:
+    """
+    Each example's answer to the question, the share answered as expected, and
+    the summed cost (None when the model has no price). All calls run to their
+    end; the first failure is raised.
+    """
+    asked = {QUESTION: YesNoQuestion(instructions=question)}
+    results = await asyncio.gather(
+        *(model.decide_async(example.snippet, asked) for example in examples),
+        return_exceptions=True,
+    )
+    for result in results:
+        if isinstance(result, BaseException):
+            raise result
+    replies = [r for r in results if not isinstance(r, BaseException)]
+    answers = [_answer(example, reply[QUESTION]) for example, reply in zip(examples, replies)]
+    agreement = sum(a.agrees for a in answers) / len(answers)
+    costs = [reply[QUESTION].cost_usd for reply in replies]
+    cost = None if any(c is None for c in costs) else sum(c for c in costs if c is not None)
+    return answers, agreement, cost
 
 
 def _answer(example: LitmusExample, reply: object) -> ExampleAnswer:

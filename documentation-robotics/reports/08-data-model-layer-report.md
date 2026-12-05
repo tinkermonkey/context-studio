@@ -18,8 +18,8 @@ Data entities, relationships, and data structure definitions.
 | ------------------------- | ----- |
 | Elements                  | 68    |
 | Intra-Layer Relationships | 11    |
-| Inter-Layer Relationships | 173   |
-| Inbound Relationships     | 84    |
+| Inter-Layer Relationships | 175   |
+| Inbound Relationships     | 86    |
 | Outbound Relationships    | 89    |
 
 **Cross-Layer References**:
@@ -201,6 +201,8 @@ flowchart TB
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.reversal-planning`                         | `data-model.objectschema.proposed-operation`                                         | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.revert-preview`                            | `data-model.objectschema.change-event-entity`                                        | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.revert-preview`                            | `data-model.objectschema.revert-preview-result`                                      | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationprocess.accesses.data-model.objectschema`   | `application.applicationprocess.litmus-drafting-pipeline`                   | `data-model.objectschema.operation-draft`                                            | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationprocess.accesses.data-model.objectschema`   | `application.applicationprocess.litmus-drafting-pipeline`                   | `data-model.objectschema.proposal-decision-entity`                                   | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationprocess.accesses.data-model.objectschema`   | `application.applicationprocess.notes-to-claims-pipeline`                   | `data-model.objectschema.claim-entity`                                               | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationprocess.accesses.data-model.objectschema`   | `application.applicationprocess.notes-to-claims-pipeline`                   | `data-model.objectschema.proposal-decision-entity`                                   | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.advocate-service`                           | `data-model.objectschema.advocate`                                                   | `data-model` | `accesses`  | many-to-many | medium   |
@@ -1148,6 +1150,7 @@ One operation a pipeline or client drafts for a change proposal, before Proposal
 
 | Type        | Related Element                                                                      | Predicate   | Direction |
 | ----------- | ------------------------------------------------------------------------------------ | ----------- | --------- |
+| inter-layer | `application.applicationprocess.litmus-drafting-pipeline`                            | `accesses`  | inbound   |
 | inter-layer | `application.applicationservice.proposal-service`                                    | `accesses`  | inbound   |
 | inter-layer | `motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts` | `satisfies` | outbound  |
 
@@ -1391,6 +1394,7 @@ Domain entity: a reviewer's or policy's decision on a proposal operation, with r
 | Type        | Related Element                                                      | Predicate   | Direction |
 | ----------- | -------------------------------------------------------------------- | ----------- | --------- |
 | inter-layer | `application.applicationcomponent.sqlite-change-proposal-repository` | `accesses`  | inbound   |
+| inter-layer | `application.applicationprocess.litmus-drafting-pipeline`            | `accesses`  | inbound   |
 | inter-layer | `application.applicationprocess.notes-to-claims-pipeline`            | `accesses`  | inbound   |
 | inter-layer | `data-store.collection.proposal-decisions`                           | `maps-to`   | outbound  |
 | inter-layer | `motivation.requirement.reason-codes-for-every-reject`               | `satisfies` | outbound  |
@@ -1812,4 +1816,4 @@ String schema for entity identifiers — UUID v4 format, used as primary keys ac
 
 ---
 
-Generated: 2026-12-05T01:27:35.865Z | Model Version: 0.1.0
+Generated: 2026-12-05T10:45:06.075Z | Model Version: 0.1.0

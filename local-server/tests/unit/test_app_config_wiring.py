@@ -144,7 +144,7 @@ class TestLitmusMeasurementWiring:
     async def test_an_unknown_decision_model_falls_back_to_the_default(
         self, configured, used, caplog
     ) -> None:
-        from app import _litmus_measurement
+        from adapters.factories.litmus_factory import build_litmus_measurement
         from tests.fakes.fake_decision_model import FakeDecisionModel, FakeDecisionModels
         from tests.unit.domain.litmus.test_service import World
 
@@ -155,7 +155,7 @@ class TestLitmusMeasurementWiring:
         )
         models = FakeDecisionModels(FakeDecisionModel("clef"), FakeDecisionModel("jev"))
 
-        measurement = _litmus_measurement(self._settings(configured), world.litmus, models)
+        measurement = build_litmus_measurement(self._settings(configured), world.litmus, models)
         measured = await measurement.measure(test.id)
 
         assert measured.decision_model == (used or "clef")

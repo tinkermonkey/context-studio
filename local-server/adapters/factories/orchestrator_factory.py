@@ -17,6 +17,10 @@ from domain.pipelines.advocate_review.orchestrator import (
     AdvocateReviewOrchestrator,
     AdvocateReviewState,
 )
+from domain.pipelines.litmus_drafting.orchestrator import (
+    LitmusDraftingOrchestrator,
+    LitmusDraftingState,
+)
 from domain.pipelines.claim_triage.orchestrator import (
     ClaimTriageOrchestrator,
     ClaimTriageState,
@@ -379,6 +383,30 @@ def _advocate_parameters(app_state: Any) -> Callable[[str], dict[str, Any]] | No
     return parameters
 
 
+def _build_litmus_drafting(
+    llm_provider: LLMProvider, services: dict[str, Any]
+) -> PipelineOrchestrator:
+    ontology_repo = services.get("ontology_repo")
+    proposal_service = services.get("proposal_service")
+    litmus_service = services.get("litmus_service")
+    litmus_measurement = services.get("litmus_measurement")
+    if not ontology_repo or not proposal_service or not litmus_service or not litmus_measurement:
+        raise ValueError(
+            "ontology_repo, proposal_service, litmus_service and litmus_measurement are"
+            " required for LitmusDraftingOrchestrator"
+        )
+    return LitmusDraftingOrchestrator(
+        llm_provider=llm_provider,
+        ontology_repo=ontology_repo,
+        proposal_service=proposal_service,
+        litmus_service=litmus_service,
+        litmus_measurement=litmus_measurement,
+        config=services.get("refinement_config", {}),
+        run_id=services.get("run_id"),
+        status_writer=services.get("status_writer"),
+    )
+
+
 _ORCHESTRATOR_BUILDERS: dict[
     Type[PipelineOrchestrator],
     Callable[[LLMProvider, dict[str, Any]], PipelineOrchestrator],
@@ -399,6 +427,7 @@ _ORCHESTRATOR_BUILDERS: dict[
     ClaimTriageOrchestrator: _build_claim_triage,
     NotesToClaimsOrchestrator: _build_notes_to_claims,
     AdvocateReviewOrchestrator: _build_advocate_review,
+    LitmusDraftingOrchestrator: _build_litmus_drafting,
 }
 
 _PIPELINE_TYPE_TO_STATE: dict[PipelineType, Type[PipelineState]] = {
@@ -412,6 +441,7 @@ _PIPELINE_TYPE_TO_STATE: dict[PipelineType, Type[PipelineState]] = {
     PipelineType.CLAIM_TRIAGE: ClaimTriageState,
     PipelineType.NOTES_TO_CLAIMS: NotesToClaimsState,
     PipelineType.ADVOCATE_REVIEW: AdvocateReviewState,
+    PipelineType.LITMUS_DRAFTING: LitmusDraftingState,
 }
 
 
@@ -461,6 +491,8 @@ def build_orchestrator_services(
         "claim_service": getattr(app_state, "claim_service", None),
         "advocate_service": getattr(app_state, "advocate_service", None),
         "opinion_service": getattr(app_state, "opinion_service", None),
+        "litmus_service": getattr(app_state, "litmus_service", None),
+        "litmus_measurement": getattr(app_state, "litmus_measurement", None),
         "advocate_parameters": _advocate_parameters(app_state),
         "chat_model": getattr(app_state, "chat_model", None),
         "advocate_lookup_tools": getattr(app_state, "advocate_lookup_tools", None),

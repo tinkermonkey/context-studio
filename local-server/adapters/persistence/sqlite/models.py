@@ -1737,6 +1737,34 @@ class AdvocateReviewRun(PipelineRun):
         return f"<AdvocateReviewRun(id={self.id}, status={self.status})>"
 
 
+class LitmusDraftingRun(PipelineRun):
+    """
+    Litmus drafting runs (tests drafted for confusable class pairs, measured on
+    gold, the reliable ones proposed).
+
+    Uses joined-table inheritance from PipelineRun with discriminator
+    run_type='litmus_drafting'.
+
+    Per-type fields: (none)
+    """
+
+    __tablename__ = "litmus_drafting_runs"
+
+    id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("pipeline_runs.id", ondelete="CASCADE"),
+        primary_key=True,
+        nullable=False,
+    )
+
+    __mapper_args__: Dict[str, Any] = {
+        "polymorphic_identity": "litmus_drafting",
+    }
+
+    def __repr__(self) -> str:
+        return f"<LitmusDraftingRun(id={self.id}, status={self.status})>"
+
+
 class ChangeProposalRun(BatchRun):
     """
     A change proposal: ontology changes proposed by an agent, pipeline, bundle

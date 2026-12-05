@@ -1,0 +1,80 @@
+- type: add
+  elementId: data-store.collection.litmus-drafting-run
+  layerName: data-store
+  after:
+    id: 9dc7c8e9-783c-421c-87a4-c76af80b47b9
+    path: data-store.collection.litmus-drafting-run
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: LitmusDraftingRun
+    description: Litmus drafting runs (tests drafted for confusable class pairs, measured on gold, the reliable ones proposed).
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: LitmusDraftingRun
+    metadata:
+      created_at: 2026-12-05T01:24:40.111Z
+      updated_at: 2026-12-05T01:24:40.111Z
+      version: 1
+  timestamp: 2026-12-05T01:24:41.154Z
+  sequenceNumber: 0
+  origin:
+    by: agent
+    rule: project:decide-card-1
+- type: add
+  elementId: application.applicationprocess.litmus-drafting-orchestrator
+  layerName: application
+  after:
+    id: 9fbfd8f8-41ac-4be0-b696-1da5c15d681b
+    path: application.applicationprocess.litmus-drafting-orchestrator
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: LitmusDraftingOrchestrator
+    description: Drafts, measures and proposes litmus tests for confusable class pairs.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/domain/pipelines/litmus_drafting/orchestrator.py
+          symbol: LitmusDraftingOrchestrator
+    metadata:
+      created_at: 2026-12-05T01:24:40.111Z
+      updated_at: 2026-12-05T01:24:40.111Z
+      version: 1
+  timestamp: 2026-12-05T01:24:41.154Z
+  sequenceNumber: 1
+  origin:
+    by: agent
+    rule: project:decide-card-0
+- type: relationship-add
+  elementId: application.applicationprocess.litmus-drafting-orchestrator::accesses::data-model.objectschema.operation-draft
+  layerName: application
+  after:
+    source: application.applicationprocess.litmus-drafting-orchestrator
+    target: data-model.objectschema.operation-draft
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-05T01:25:06.818Z
+  sequenceNumber: 2
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS
+- type: relationship-add
+  elementId: application.applicationprocess.litmus-drafting-orchestrator::accesses::data-model.objectschema.proposal-decision-entity
+  layerName: application
+  after:
+    source: application.applicationprocess.litmus-drafting-orchestrator
+    target: data-model.objectschema.proposal-decision-entity
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-05T01:25:06.818Z
+  sequenceNumber: 3
+  origin:
+    by: agent
+    suggestedBy: edge:CALLS

@@ -56,6 +56,7 @@ from adapters.embedding.fake_embedding_service import FakeEmbeddingService
 from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
 from adapters.events.change_recorder import ChangeEventRecorder
 from adapters.events.in_process import InProcessEventPublisher
+from adapters.factories.litmus_factory import build_litmus_measurement, litmus_decision_model
 from adapters.graph.networkx_engine import NetworkXGraphEngine
 from adapters.graph.rdflib_engine import RDFLibQueryEngine
 from adapters.interchange.dr_drift import DrDriftPlanner
@@ -148,13 +149,7 @@ from adapters.web.request_guard import add_browser_guards
 from adapters.web.sources_routes import router as sources_router
 from adapters.web.ui_static import add_ui_fallback
 from adapters.web.versioning_routes import router as versioning_router
-from config import (
-    EmbeddingProvider,
-    Settings,
-    SyncAdapterType,
-    get_config_manager,
-    get_settings,
-)
+from config import EmbeddingProvider, SyncAdapterType, get_config_manager, get_settings
 from domain.admin.demo_dataset_service import LoadDemoDataset
 from domain.admin.exceptions import ConfigurationError
 from domain.admin.services import AdminService
@@ -169,10 +164,7 @@ from domain.graph.services import GraphAnalysisService
 from domain.interchange.bundle import BundleExporter
 from domain.interchange.mapping_export import MappingBundleExporter
 from domain.interchange.services import ImportRunService
-from domain.decision.ports import DecisionModels
 from domain.litmus.advice import LitmusAdvisor
-from domain.litmus.measurement import LitmusMeasurement
-from domain.litmus.value_objects import KeepRule
 from domain.litmus.services import LitmusService
 from domain.mapping.services import MappingService
 from domain.ontology.events import (
@@ -251,35 +243,6 @@ get_logger("domain")
 
 # MCP endpoint at /mcp: mounted below, given its session manager in the lifespan.
 mcp_endpoint = McpEndpoint()
-
-
-def _litmus_decision_model(settings: Settings) -> str | None:
-    """
-    The decision model that answers litmus tests (config.json's
-    litmus.decision_model). One naming no configured instance is reported
-    here and left out, so the decision models' default answers.
-    """
-    model = settings.litmus.decision_model
-    if model is not None and model not in settings.decision_models.models:
-        logger.warning(
-            "litmus.decision_model %r is not a configured decision model; litmus tests"
-            " are answered by the default (%r)",
-            model,
-            settings.decision_models.default,
-        )
-        return None
-    return model
-
-
-def _litmus_measurement(
-    settings: Settings, litmus_service: LitmusService, decision_models: DecisionModels
-) -> LitmusMeasurement:
-    """Measures litmus tests with config.json's litmus section (#1994)."""
-    litmus = settings.litmus
-    keep_rule = KeepRule(min_agreement=litmus.keep_agreement, min_examples=litmus.keep_min_examples)
-    return LitmusMeasurement(
-        litmus_service, decision_models, keep_rule, default_model=_litmus_decision_model(settings)
-    )
 
 
 # ==================== Event Handlers ====================
@@ -898,7 +861,7 @@ async def lifespan(app: FastAPI):
         app.state.review_why_service = ReviewWhyService(
             proposal_service, litmus_service, cast(OntologyRepository, ontology_repo)
         )
-        app.state.litmus_measurement = _litmus_measurement(
+        app.state.litmus_measurement = build_litmus_measurement(
             settings, litmus_service, app.state.decision_models
         )
         # Asks kept litmus tests when extraction types individuals (#1997)
@@ -906,7 +869,7 @@ async def lifespan(app: FastAPI):
             litmus_service,
             cast(OntologyRepository, ontology_repo),
             app.state.decision_models,
-            default_model=_litmus_decision_model(settings),
+            default_model=litmus_decision_model(settings),
         )
         app.state.proposal_comparison_service = ProposalComparisonService(
             proposal_service, cast(OntologyRepository, ontology_repo)

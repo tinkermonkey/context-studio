@@ -341,6 +341,52 @@ class PipelineTypeRegistry:
                 ),
             },
         ),
+        PipelineType.LITMUS_DRAFTING: PipelineTypeDefinition(
+            pipeline_type=PipelineType.LITMUS_DRAFTING,
+            description=(
+                "Draft litmus tests for a taxonomy's confusable class pairs (those people"
+                " retyped one into the other in review, then siblings with close embeddings),"
+                " measure each on gold passages with the litmus decision model, and propose"
+                " the ones the keep rule would keep as one proposal for review. Tests advise"
+                " only: nothing is retyped"
+            ),
+            input_contract={
+                "taxonomy_id": "str (required) — the taxonomy whose classes are paired",
+                "max_pairs": (
+                    "int (optional) — the most pairs drafted (one item each); the"
+                    " configuration's by default"
+                ),
+                "exclude_dataset_ids": (
+                    "list[str] (optional) — gold from proposals in these datasets is not"
+                    " read (a holdout benchmark document's, say)"
+                ),
+            },
+            output_contract={
+                "proposal_id": (
+                    "str | null — the proposal of the kept tests (per test its create, an"
+                    " attachment toward the class a yes means and one away from the other,"
+                    " and the gold examples it was measured on); null when none was kept"
+                ),
+                "pairs": (
+                    "list[dict] — per drafted pair: a, b, label, source (gold_confusion or"
+                    " close_siblings), confusions, similarity, outcome (proposed, not_kept"
+                    " or failed), question, yes_means, reason, agreement, examples,"
+                    " disagreed, failure_reason"
+                ),
+                "skipped": (
+                    "list[dict] — pairs not drafted, with reason already_tested or"
+                    " too_few_gold (and gold counts); skipped_count counts them all"
+                ),
+                "pairs_found": "int — confusable pairs found",
+                "pairs_drafted": "int — pairs drafted and measured",
+                "tests_proposed": "int — tests proposed",
+                "keep_rule": "dict — min_agreement and min_examples a draft had to meet",
+                "cost_usd": (
+                    "float | null — the drafting calls and the decision model together; null"
+                    " when either has no price"
+                ),
+            },
+        ),
     }
 
     @classmethod

@@ -21,13 +21,19 @@ Nothing is retyped: the reviewer still decides the individual itself.
 from __future__ import annotations
 
 import logging
-import re
 from enum import Enum
 from typing import TYPE_CHECKING, Any
 
-from domain.litmus.entities import MAX_REASON_CHARS, MAX_SNIPPET_CHARS
+from domain.litmus.drafting import (
+    class_slug,
+    evidence_quotes,
+    free_identifier,
+    pair_identifier,
+    passage,
+    with_article,
+)
+from domain.litmus.entities import MAX_REASON_CHARS
 from domain.litmus.value_objects import AttachedKind, ExampleOrigin, LitmusState, Polarity
-from domain.ontology.value_objects import validate_identifier
 from domain.versioning.proposals import (
     ChangeProposal,
     OperationDraft,
@@ -48,9 +54,6 @@ _logger = logging.getLogger(__name__)
 
 # What a why's proposal names as its source detail
 WHY_SOURCE_DETAIL = "review why"
-
-# The longest identifier a test may have (domain.ontology.value_objects)
-_MAX_IDENTIFIER = 64
 
 
 class ShouldBe(str, Enum):
@@ -311,12 +314,14 @@ class ReviewWhyService:
     ) -> list[OperationDraft]:
         """A draft test that tells the classes apart, its attachments, and the example."""
         if correct is not None:
-            base = f"{_slug(correct)}_not_{_slug(proposed)}"
-            question = f"Is this {_a(correct.title)} rather than {_a(proposed.title)}?"
+            base = pair_identifier(correct, proposed)
+            question = (
+                f"Is this {with_article(correct.title)} rather than {with_article(proposed.title)}?"
+            )
             expected = True
         else:
-            base = f"is_{_slug(proposed)}"
-            question = f"Is this {_a(proposed.title)}?"
+            base = f"is_{class_slug(proposed)}"
+            question = f"Is this {with_article(proposed.title)}?"
             expected = False
         drafts = [
             OperationDraft(
@@ -358,32 +363,7 @@ class ReviewWhyService:
 
     def _free_identifier(self, taxonomy_id: str, base: str) -> str:
         """base, or base_2, base_3... whichever no test of the taxonomy has."""
-        taken = {t.identifier for t in self._litmus.list_tests(taxonomy_id)}
-        n = 1
-        candidate = base
-        while candidate in taken:
-            n += 1
-            suffix = f"_{n}"
-            candidate = base[: _MAX_IDENTIFIER - len(suffix)] + suffix
-        return validate_identifier(candidate)
-
-
-def _slug(cls: Class) -> str:
-    """
-    A class's title as an identifier ("Application Service" is
-    "application_service"; an identifier often carries its layer too), short
-    enough to pair with another.
-    """
-    text = cls.title or cls.identifier or ""
-    slug = re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
-    if not slug or not slug[0].isalpha():
-        slug = f"c_{slug}"
-    return slug[:28].rstrip("_")
-
-
-def _a(title: str) -> str:
-    """The title with its indefinite article."""
-    return f"{'an' if title[:1].lower() in 'aeiou' else 'a'} {title}"
+        return free_identifier(base, {t.identifier for t in self._litmus.list_tests(taxonomy_id)})
 
 
 def _title_of(fields: dict[str, Any]) -> str:
@@ -396,18 +376,13 @@ def _snippet(fields: dict[str, Any], evidence: list[dict[str, Any]]) -> str:
     The passage the example is about: the individual's evidence quotes, else
     its title and description.
     """
-    quotes = [
-        item["quote"].strip()
-        for item in evidence
-        if isinstance(item, dict) and isinstance(item.get("quote"), str) and item["quote"].strip()
-    ]
+    quotes = evidence_quotes(evidence)
     if quotes:
-        text = "\n…\n".join(dict.fromkeys(quotes))
-    else:
-        description = fields.get("description")
-        text = _title_of(fields) + (
-            f": {description}" if isinstance(description, str) and description else ""
-        )
-    if len(text) > MAX_SNIPPET_CHARS:
-        text = text[: MAX_SNIPPET_CHARS - 1] + "…"
-    return text
+        return passage(quotes)
+    description = fields.get("description")
+    return passage(
+        [
+            _title_of(fields)
+            + (f": {description}" if isinstance(description, str) and description else "")
+        ]
+    )
