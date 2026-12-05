@@ -208,3 +208,34 @@ result is invalid (a new class with no relationship type for a relationship that
 it leaves the file as it was and lists the problems, each with the operation behind it to reject
 or change. Re-score after writing: the recorded runs'
 scores move with the gold, not with any new LLM call.
+
+### Checking the spurious items
+
+The recorded runs propose things that match nothing in gold, and some of them may be things gold
+missed. Once a document's gold check is written back, they are checked the same way, in the app:
+
+```bash
+python scripts/extraction_benchmark.py check --document gitlab_architecture --spurious
+# review the proposal it prints at /app/proposals/<id>
+python scripts/extraction_benchmark.py write-gold --document gitlab_architecture --proposal <id>
+```
+
+`check --spurious` scores every recorded run of the document (the committed recordings, replayed,
+and the head-to-head's saved takes: arm A takes 2 and 3, B, B-haiku, B-sonnet and R1; see
+`scripts/benchmark_spurious.py`), takes each prediction the scorer counts as spurious, and
+deduplicates them by name. It proposes the ones at least two runs agree on (`--min-runs 1` adds
+the ones a single run proposed) into the document's `gold-check-<document>` dataset, beside the
+checked gold elements already there: each with the title and class the runs gave it most often,
+the earliest passage they cited, and a note of which runs proposed it. Gold elements whose name
+shares most of its words, or whose passage it shares, are offered as near matches. It refuses
+while an earlier candidates proposal is still open. On the Gold page the proposal is marked
+"spurious candidates". In review:
+
+- **Accept** one gold lacks: a new individual with its passage as evidence and the tier noted
+  (supporting when none is), marked checked. Accept it with another class to change its class.
+- **Accept it as a near match** when it is another name for that gold element: its title
+  becomes an alias of the element, so the runs that use it find the element.
+- **Reject** what is not an element: it moves to `excluded` with the note (or the reason code).
+
+Accepted or rejected, a candidate is no longer spurious, so running `check --spurious` again
+after `write-gold` proposes only the ones still undecided.

@@ -1193,6 +1193,13 @@ export function ReviewInspector({
             Also called {gold.aliases.join(", ")}
           </span>
         )}
+        {/* Not in gold (a spurious candidate, extraction_benchmark.py check --spurious): its
+            note says how many recorded runs proposed it. */}
+        {gold && !gold.goldTier && operation.notes && (
+          <span className="review-block__subtitle" data-testid="review-gold-notes">
+            {operation.notes}
+          </span>
+        )}
       </div>
 
       <div className="review-inspector__body">

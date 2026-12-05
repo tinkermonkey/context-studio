@@ -1,0 +1,137 @@
+- type: update
+  elementId: business.businessprocess.check-benchmark-gold
+  layerName: business
+  before:
+    id: 4f6c053b-9947-4a1e-a944-ea19d6ddb327
+    path: business.businessprocess.check-benchmark-gold
+    spec_node_id: business.businessprocess
+    type: businessprocess
+    layer_id: business
+    name: Check Benchmark Gold
+    description: Open a gold-check proposal for a benchmark document, review it in the Review page's gold mode, write the gold back and replay to re-score.
+    source_reference: &a1
+      provenance: manual
+      locations:
+        - file: documentation/extraction/README.md
+    metadata: &a2
+      created_at: 2026-11-19T16:16:28.348Z
+      updated_at: 2026-11-19T16:16:28.348Z
+      version: 1
+  after:
+    id: 4f6c053b-9947-4a1e-a944-ea19d6ddb327
+    path: business.businessprocess.check-benchmark-gold
+    spec_node_id: business.businessprocess
+    type: businessprocess
+    layer_id: business
+    name: Check Benchmark Gold
+    description: Open a gold-check proposal for a benchmark document, review it in the Review page's gold mode, write the gold back and replay to re-score. Then propose the document's spurious items (what the recorded runs extract that matches nothing in gold) into the same gold-check dataset, judge them the same way (new element, another name of a gold element, or not an element) and write them back.
+    source_reference: *a1
+    metadata: *a2
+  timestamp: 2026-12-05T12:20:36.700Z
+  sequenceNumber: 0
+- type: update
+  elementId: product.userworkflow.check-benchmark-gold-workflow
+  layerName: product
+  before:
+    id: 31ed7e60-e765-47ba-b834-d7d7e4724a41
+    path: product.userworkflow.check-benchmark-gold-workflow
+    spec_node_id: product.userworkflow
+    type: userworkflow
+    layer_id: product
+    name: Check Benchmark Gold Workflow
+    description: Open a gold-check proposal in gold mode, judge it on the Review page and write the gold back.
+    attributes: &a3
+      complexity: moderate
+    metadata: &a4
+      created_at: 2026-11-19T16:21:41.308Z
+      updated_at: 2026-11-19T16:21:41.308Z
+      version: 1
+  after:
+    id: 31ed7e60-e765-47ba-b834-d7d7e4724a41
+    path: product.userworkflow.check-benchmark-gold-workflow
+    spec_node_id: product.userworkflow
+    type: userworkflow
+    layer_id: product
+    name: Check Benchmark Gold Workflow
+    description: Open a gold-check proposal in gold mode, judge it on the Review page and write the gold back; then check the recorded runs' spurious items against the checked gold the same way.
+    attributes: *a3
+    metadata: *a4
+  timestamp: 2026-12-05T12:20:36.713Z
+  sequenceNumber: 1
+- type: update
+  elementId: product.softwarecapability.extraction-benchmarking
+  layerName: product
+  before:
+    id: cbb78907-7bd6-44ea-bf90-292daec66b22
+    path: product.softwarecapability.extraction-benchmarking
+    spec_node_id: product.softwarecapability
+    type: softwarecapability
+    layer_id: product
+    name: Extraction Benchmarking
+    description: Benchmark replay, gold check and write-back, and comparing two pipelines' proposals.
+    attributes: &a5
+      status: delivered
+    metadata: &a6
+      created_at: 2026-11-19T16:21:41.306Z
+      updated_at: 2026-11-19T16:21:41.306Z
+      version: 1
+  after:
+    id: cbb78907-7bd6-44ea-bf90-292daec66b22
+    path: product.softwarecapability.extraction-benchmarking
+    spec_node_id: product.softwarecapability
+    type: softwarecapability
+    layer_id: product
+    name: Extraction Benchmarking
+    description: Benchmark replay, gold check and write-back (the gold itself, then the recorded runs' spurious items), and comparing two pipelines' proposals.
+    attributes: *a5
+    metadata: *a6
+  timestamp: 2026-12-05T12:20:36.720Z
+  sequenceNumber: 2
+- type: add
+  elementId: product.workflowstep.check-the-spurious-candidates
+  layerName: product
+  after:
+    id: 2a399c0d-230a-47dd-8afe-03397ec9c0fe
+    path: product.workflowstep.check-the-spurious-candidates
+    spec_node_id: product.workflowstep
+    type: workflowstep
+    layer_id: product
+    name: Check the Spurious Candidates
+    description: extraction_benchmark.py check --spurious proposes, in the document's gold-check dataset, what 2+ recorded runs (--min-runs) extract that matches nothing in gold, each with its earliest passage, run count and near-match gold elements; the reviewer accepts it (a new gold element), accepts it as a near match (its title becomes an alias) or rejects it (excluded), and write-gold writes the verdicts back.
+    attributes:
+      action: Propose the recorded runs' spurious items in the gold check, judge them and write them back
+      outcome: Gold holds what the runs found and it missed, the names it lacked as aliases, and the rest as excluded
+      sequence: 4
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/scripts/extraction_benchmark.py
+          symbol: check_candidates
+    metadata:
+      created_at: 2026-12-05T12:20:44.812Z
+      updated_at: 2026-12-05T12:20:44.812Z
+      version: 1
+  timestamp: 2026-12-05T12:20:44.822Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: product.workflowstep.write-the-gold-back::flows-to::product.workflowstep.check-the-spurious-candidates
+  layerName: product
+  after:
+    source: product.workflowstep.write-the-gold-back
+    target: product.workflowstep.check-the-spurious-candidates
+    predicate: flows-to
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T12:20:44.822Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: product.userworkflow.check-benchmark-gold-workflow::composes::product.workflowstep.check-the-spurious-candidates
+  layerName: product
+  after:
+    source: product.userworkflow.check-benchmark-gold-workflow
+    target: product.workflowstep.check-the-spurious-candidates
+    predicate: composes
+    layer: product
+    category: structural
+  timestamp: 2026-12-05T12:20:44.822Z
+  sequenceNumber: 5
