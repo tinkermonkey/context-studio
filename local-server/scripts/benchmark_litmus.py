@@ -185,7 +185,11 @@ class RecordedDecisionModel:
         return True
 
     def spent(self) -> float:
-        return sum(r.get("cost_usd") or 0.0 for r in self.recordings.values())
+        """What the recordings cost. A recording whose cost is unknown spends the cap."""
+        costs = [r.get("cost_usd") for r in self.recordings.values()]
+        if any(c is None for c in costs):
+            return BUDGET_USD
+        return sum(cast(float, c) for c in costs)
 
     def decide(self, state: str, questions: Mapping[str, Question]) -> dict[str, Answer]:
         raise NotImplementedError("the advisor asks asynchronously")
@@ -422,18 +426,24 @@ def oracle_typing(
     gold: Gold, predicted: list[Predicted], classes: frozenset[str]
 ) -> list[Predicted]:
     """
-    The ceiling for any retyping: every prediction that matches a gold
-    individual of `classes`, or that matches one and is typed into `classes`,
-    given that individual's gold class.
+    The ceiling for any retyping. A prediction that matches a gold individual
+    of `classes` gets that individual's gold class, which counts for recall
+    and precision. One that matches a gold individual of another class, and
+    is typed into `classes` wrongly, gets its gold class too, leaving the
+    set. One typed into `classes` that gold accepts stays as it is: it is a
+    right prediction, and moving it out would lower precision.
     """
     matches = match_individuals(gold, predicted)
+
+    def retype(i: int, p: Predicted) -> bool:
+        if i not in matches:
+            return False
+        if matches[i].class_ref in classes:
+            return True
+        return bool(classes.intersection(p.class_refs)) and not typed_correctly(matches[i], [p])
+
     return [
-        (
-            replace(p, class_refs=(matches[i].class_ref,))
-            if i in matches
-            and (matches[i].class_ref in classes or classes.intersection(p.class_refs))
-            else p
-        )
+        replace(p, class_refs=(matches[i].class_ref,)) if retype(i, p) else p
         for i, p in enumerate(predicted)
     ]
 

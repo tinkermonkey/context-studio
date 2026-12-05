@@ -13,7 +13,7 @@ reproducible: yes
 
 Paths below are under `local-server/`. Harness: `scripts/benchmark_litmus.py`.
 
-**In short:** no. With every suggestion taken, the three kept litmus tests lower typed F1 on the confusable individuals on dev (−0.030) and on the holdout (−0.014). Of the 25 suggestions, 1 was right. The tests could not have paid off on this benchmark anyway. `single_call` already types these classes right 87 to 100% of the time. A perfect retyper would lift their typed F1 by only +0.016 (dev) and +0.034 (holdout), under the +0.08 noise threshold. The run also found a defect in how the advice picks a suggestion (#2033). As built, 314 of its 333 suggestions were for individuals of a third class the test does not separate, and 3 of the 333 were right. The defect is fixed in the same pull request.
+**In short:** no. With every suggestion taken, the three kept litmus tests lower typed F1 on the confusable individuals on dev (−0.030) and on the holdout (−0.014). Of the 25 suggestions, 1 was right. The tests could not have paid off on this benchmark anyway. `single_call` already types these classes right 87 to 100% of the time. A perfect retyper would lift their typed F1 by only +0.034 on dev and on the holdout, under the +0.08 noise threshold. The run also found a defect in how the advice picks a suggestion (#2033). As built, 314 of its 333 suggestions were for individuals of a third class the test does not separate, and 3 of the 333 were right. The defect is fixed in the same pull request.
 
 ## Question
 
@@ -36,7 +36,7 @@ The confusable individuals are the gold individuals whose class is one of the si
   - TechnologyInterface / TechnologyService (`technologyinterface_not_technologyservice`)
   - TechnologyProcess / Feature (`technologyprocess_not_feature`)
 - **Advice:** the app's own advice step (`LitmusAdvisor`, #1997) wired into the replayed run. Clef (`litmus.decision_model`, else the decision models' default) answers.
-- **Arms:** *before* is the extraction as it is. *After* is the same extraction with every suggested class taken, as a reviewer who always took them would leave it. *Oracle* is the ceiling: every prediction matched to a gold individual of those classes, or typed into one of them, gets its gold class.
+- **Arms:** *before* is the extraction as it is. *After* is the same extraction with every suggested class taken, as a reviewer who always took them would leave it. *Oracle* is the ceiling for retyping. A prediction matched to a gold individual of those classes gets its gold class. A prediction typed into one of them wrongly, matched to a gold individual of another class, gets its gold class too. A prediction typed into them that gold accepts stays as it is.
 - **Measures:** typed F1 over the confusable individuals, read as the benchmark reads typing. Recall is over the gold individuals of the six classes. Precision is over the predictions typed into them. The same measure is also reported without the gold individuals the tests' examples came from ("unseen"). Each suggestion is judged against gold: right, wrong (the extraction was right), wrong (neither class), or on an individual gold doesn't hold.
 - **Documents:** `edit_check`, `gitlab_architecture` (dev), `wikimedia_enterprise` (holdout), all with person-checked gold. Confusable individuals: 15, 20 and 23. Of them, 5, 8 and 14 are not the tests' own examples.
 - **Takes:** three, paired by take index.
@@ -48,10 +48,10 @@ With the suggestion rule fixed (#2033):
 
 | split | take | confusable typed F1 before | after | Δ | oracle | unseen before | after | overall typed F1 before | after |
 |---|---|---|---|---|---|---|---|---|---|
-| dev | 1 | 0.518 | 0.492 | −0.026 | 0.562 | 0.381 | 0.370 | 0.535 | 0.527 |
-| dev | 2 | 0.561 | 0.522 | −0.039 | 0.570 | 0.391 | 0.357 | 0.557 | 0.546 |
-| dev | 3 | 0.590 | 0.565 | −0.026 | 0.584 | 0.430 | 0.377 | 0.587 | 0.577 |
-| **dev** | **mean Δ** | | | **−0.030** | **+0.016** | | **−0.033** | | **−0.010** |
+| dev | 1 | 0.518 | 0.492 | −0.026 | 0.583 | 0.381 | 0.370 | 0.535 | 0.527 |
+| dev | 2 | 0.561 | 0.522 | −0.039 | 0.583 | 0.391 | 0.357 | 0.557 | 0.546 |
+| dev | 3 | 0.590 | 0.565 | −0.026 | 0.604 | 0.430 | 0.377 | 0.587 | 0.577 |
+| **dev** | **mean Δ** | | | **−0.030** | **+0.034** | | **−0.033** | | **−0.010** |
 | holdout | 1 | 0.625 | 0.625 | 0 | 0.694 | 0.456 | 0.456 | 0.618 | 0.618 |
 | holdout | 2 | 0.769 | 0.728 | −0.042 | 0.792 | 0.673 | 0.608 | 0.634 | 0.624 |
 | holdout | 3 | 0.538 | 0.538 | 0 | 0.549 | 0.375 | 0.375 | 0.570 | 0.570 |
@@ -68,14 +68,15 @@ The suggestions, over the nine document-takes:
 | fixed rule (#2033) | 1 | 11 | 1 | 12 | 25 |
 | as built in #1997 | 3 | 133 | 23 | 174 | 333 |
 
-The wrong ones repeat across takes:
+The one right suggestion retypes "Minimize false positives, evolve heuristic per project" in `edit_check` from Principle to Goal. The rest repeat across takes:
 
-- Principles in `edit_check` ("Moderators must be empowered to configure Edit Check") and `wikimedia_enterprise` ("Democratize data…") are suggested as Goals.
-- `gitlab_architecture`'s goals "Alleviate pressure from Puma" and "Log responsibly" are suggested as Principles. "Alleviate pressure from Puma" is one of the Goal test's own examples.
+- In `edit_check`, "Moderators must be empowered to configure Edit Check", typed Principle (which gold accepts), is suggested as a Goal in every take.
+- In `wikimedia_enterprise`, "Democratize data…", typed Principle, is suggested as a Goal. Gold's class is Goal, but it accepts Principle too, so the suggestion counts as wrong where the extraction was right.
+- In `gitlab_architecture`, the goal "Alleviate pressure from Puma" is suggested as a Principle. It is one of the Goal test's own examples. "Log responsibly" is suggested as a Principle too, but gold doesn't hold it.
 - TechnologyProcess individuals (database migrations, the release process, a Rake task) are suggested as Features.
 - Features such as compressed dumps and hourly batches are suggested as TechnologyProcesses.
 
-The TechnologyProcess test answers backwards on real passages, though it agreed on 0.92 of its examples. No benchmark gold individual is a TechnologyProcess, so any suggestion toward it is wrong here.
+The TechnologyProcess test answers backwards on real passages, though it agreed on 0.92 of its examples. No benchmark gold individual has TechnologyProcess as its class. Two `gitlab_architecture` individuals accept it as an alternative, and no suggestion toward it was right.
 
 **Applying the rule:** dev mean Δ −0.030 against +0.08 needed. **Doesn't pay off.**
 
