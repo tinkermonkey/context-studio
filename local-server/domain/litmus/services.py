@@ -11,6 +11,7 @@ any other change.
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
+from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Any
 from uuid import uuid4
 
@@ -66,6 +67,10 @@ class LitmusService:
 
     def get_test(self, test_id: str) -> LitmusTest | None:
         return self._litmus.get_test(test_id)
+
+    def require_test(self, test_id: str) -> LitmusTest:
+        """The test; raises LitmusNotFoundError when there is none."""
+        return self._test(test_id)
 
     def list_tests(
         self, taxonomy_id: str | None = None, entity_id: str | None = None
@@ -198,6 +203,21 @@ class LitmusService:
             )
         return self._update(TEST, self._test(test_id), changes, self._litmus.save_test)
 
+    def record_measurement(
+        self, test_id: str, *, agreement: float, examples: int, state: LitmusState
+    ) -> LitmusTest:
+        """
+        Record how a test measured against its examples, and the state that
+        gives it (#1994). The one write that can make a test kept: callers
+        are the measurement (domain.litmus.measurement), never a proposal.
+        """
+        changes = {
+            "measured_agreement": agreement,
+            "measured_examples": examples,
+            "state": LitmusState(state),
+        }
+        return self._update(TEST, self._test(test_id), changes, self._litmus.save_test)
+
     def delete_test(self, test_id: str) -> None:
         """Delete a test: its attachments and examples first (each recorded), then the test."""
         test = self._test(test_id)
@@ -310,6 +330,7 @@ class LitmusService:
         entity = replace(entity)
         for name, value in changes.items():
             setattr(entity, name, value)
+        entity.last_modified = _now()
         try:
             entity.__post_init__()
         except ValueError as exc:
@@ -358,6 +379,10 @@ def _built(entity_cls: type, **fields: Any) -> Any:
         return entity_cls(**fields)
     except ValueError as exc:
         raise InvalidLitmusError(str(exc)) from exc
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
 
 
 def _new_id() -> str:

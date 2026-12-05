@@ -450,6 +450,29 @@ class DecisionModelsConfig(BaseModel):
     models: dict[str, DecisionModelInstanceConfig] = Field(default_factory=dict)
 
 
+class LitmusConfig(BaseModel):
+    """
+    Measuring litmus tests (#1994): which decision model answers them, and the
+    keep rule. A measured test is kept at keep_agreement or better on at least
+    keep_min_examples examples, else it stays a draft. Both start where the
+    design put them and are meant to be tuned once there are numbers.
+    """
+
+    decision_model: Optional[str] = Field(
+        default=None,
+        description="Decision-model instance that measures tests; null uses decision_models.default",
+    )
+    keep_agreement: float = Field(
+        default=0.85,
+        ge=0.0,
+        le=1.0,
+        description="Share of examples (0-1) the decision model must answer as expected",
+    )
+    keep_min_examples: int = Field(
+        default=10, ge=1, description="Fewest examples a test is kept on"
+    )
+
+
 class S3Config(BaseModel):
     """S3 synchronization configuration section"""
 
@@ -560,6 +583,7 @@ class Settings(BaseModel):
     pipelines: PipelinesConfig = Field(default_factory=PipelinesConfig)
     sources: SourcesConfig = Field(default_factory=SourcesConfig)
     decision_models: DecisionModelsConfig = Field(default_factory=DecisionModelsConfig)
+    litmus: LitmusConfig = Field(default_factory=LitmusConfig)
     mcp: McpConfig = Field(default_factory=McpConfig)
     sync: Optional[SyncConfig] = Field(default=None, description="Synchronization configuration")
     telemetry: TelemetryConfig = Field(default_factory=TelemetryConfig)

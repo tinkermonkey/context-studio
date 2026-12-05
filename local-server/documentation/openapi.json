@@ -10821,6 +10821,60 @@
         }
       }
     },
+    "/api/litmus-tests/{test_id}/measure": {
+      "post": {
+        "tags": [
+          "litmus-tests"
+        ],
+        "summary": "Measure Litmus Test",
+        "description": "Measure a litmus test against its examples with a decision model: record\nhow often it gave each example's expected answer and on how many, and make\nthe test kept when that meets the keep rule, else a draft (a retired test\nstays retired). Answers with each example's answer. Retypes nothing.",
+        "operationId": "measure_litmus_test_api_litmus_tests__test_id__measure_post",
+        "parameters": [
+          {
+            "name": "test_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Test Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MeasureLitmusTestRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LitmusMeasurementResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No litmus test with this id"
+          },
+          "422": {
+            "description": "The test has no examples, or no decision model has that name"
+          },
+          "502": {
+            "description": "The decision model answered with an error or unusably"
+          },
+          "503": {
+            "description": "The decision model is not configured or can't be reached"
+          }
+        }
+      }
+    },
     "/api/advocates": {
       "get": {
         "tags": [
@@ -19181,6 +19235,62 @@
         "title": "LitmusAttachmentResponse",
         "description": "One node a litmus test sits on."
       },
+      "LitmusExampleAnswerResponse": {
+        "properties": {
+          "example_id": {
+            "type": "string",
+            "title": "Example Id"
+          },
+          "snippet": {
+            "type": "string",
+            "title": "Snippet",
+            "description": "The example's passage"
+          },
+          "expected_answer": {
+            "type": "boolean",
+            "title": "Expected Answer",
+            "description": "The answer the example expects"
+          },
+          "p_yes": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P Yes",
+            "description": "The probability of yes (None when the model gave none)"
+          },
+          "answer": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer",
+            "description": "p_yes of 0.5 or more (None when the model gave no p_yes)"
+          },
+          "agrees": {
+            "type": "boolean",
+            "title": "Agrees",
+            "description": "The answer is the expected one"
+          }
+        },
+        "type": "object",
+        "required": [
+          "example_id",
+          "snippet",
+          "expected_answer",
+          "agrees"
+        ],
+        "title": "LitmusExampleAnswerResponse",
+        "description": "What the decision model said about one example."
+      },
       "LitmusExampleResponse": {
         "properties": {
           "id": {
@@ -19217,6 +19327,83 @@
         ],
         "title": "LitmusExampleResponse",
         "description": "A passage and the answer the test should give on it."
+      },
+      "LitmusKeepRuleResponse": {
+        "properties": {
+          "min_agreement": {
+            "type": "number",
+            "title": "Min Agreement",
+            "description": "Least agreement, 0 to 1"
+          },
+          "min_examples": {
+            "type": "integer",
+            "title": "Min Examples",
+            "description": "Fewest examples"
+          }
+        },
+        "type": "object",
+        "required": [
+          "min_agreement",
+          "min_examples"
+        ],
+        "title": "LitmusKeepRuleResponse",
+        "description": "When a measured test is kept (config.json's litmus section)."
+      },
+      "LitmusMeasurementResponse": {
+        "properties": {
+          "test": {
+            "$ref": "#/components/schemas/LitmusTestSummaryResponse",
+            "description": "The test as recorded: agreement, count and the state the keep rule gave"
+          },
+          "decision_model": {
+            "type": "string",
+            "title": "Decision Model",
+            "description": "The decision-model instance that answered"
+          },
+          "agreement": {
+            "type": "number",
+            "title": "Agreement",
+            "description": "Share of examples answered as expected, 0 to 1"
+          },
+          "examples": {
+            "type": "integer",
+            "title": "Examples",
+            "description": "How many examples were asked"
+          },
+          "keep_rule": {
+            "$ref": "#/components/schemas/LitmusKeepRuleResponse"
+          },
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/LitmusExampleAnswerResponse"
+            },
+            "type": "array",
+            "title": "Answers"
+          },
+          "cost_usd": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Usd",
+            "description": "What the calls cost (None when the model has no price)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "test",
+          "decision_model",
+          "agreement",
+          "examples",
+          "keep_rule",
+          "answers"
+        ],
+        "title": "LitmusMeasurementResponse",
+        "description": "A measured litmus test, with each example's answer (#1994)."
       },
       "LitmusTestListResponse": {
         "properties": {
@@ -20144,6 +20331,25 @@
         ],
         "title": "McpConnectionResponse",
         "description": "What an MCP client such as Claude Code needs to connect to /mcp."
+      },
+      "MeasureLitmusTestRequest": {
+        "properties": {
+          "decision_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Model",
+            "description": "A configured decision-model instance; left out, litmus.decision_model from config.json, else the default decision model"
+          }
+        },
+        "type": "object",
+        "title": "MeasureLitmusTestRequest",
+        "description": "Which decision model measures the test."
       },
       "MessageEndEvent": {
         "properties": {

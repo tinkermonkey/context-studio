@@ -70,5 +70,10 @@
         "model": "claude-sonnet-5-5"
       }
     }
+  },
+  "litmus": {
+    "decision_model": null,
+    "keep_agreement": 0.85,
+    "keep_min_examples": 10
   }
 }

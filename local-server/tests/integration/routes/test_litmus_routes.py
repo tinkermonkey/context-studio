@@ -13,6 +13,8 @@ from fastapi.testclient import TestClient
 from adapters.chat.litmus_tools import GetLitmusTestTool, ListLitmusTestsTool
 from adapters.web.litmus_routes import router as litmus_router
 from adapters.web.proposals_routes import router as proposals_router
+from domain.litmus.measurement import KeepRule, LitmusMeasurement
+from tests.fakes.fake_decision_model import FakeDecisionModel, FakeDecisionModels
 from tests.integration.versioning.test_litmus_proposals import (  # noqa: F401 - fixtures
     World,
     session_factory,
@@ -21,7 +23,12 @@ from tests.integration.versioning.test_litmus_proposals import (  # noqa: F401 -
 
 @pytest.fixture()
 def world(session_factory):  # noqa: F811
-    return World(session_factory)
+    world = World(session_factory)
+    # Answers yes to the harm examples (by snippet), no to the rest
+    world.clef = FakeDecisionModel("clef", p_yes={"litmus": 0.1}, p_yes_by_state={}, cost_usd=0.001)
+    world.down = FakeDecisionModel("down", fail=True)
+    world.decision_models = FakeDecisionModels(world.clef, world.down)
+    return world
 
 
 @pytest.fixture()
@@ -31,6 +38,9 @@ def client(world):
     app.include_router(litmus_router)
     app.state.proposal_service = world.service
     app.state.litmus_service = world.litmus
+    app.state.litmus_measurement = LitmusMeasurement(
+        world.litmus, world.decision_models, KeepRule(min_agreement=0.85, min_examples=10)
+    )
     return TestClient(app)
 
 
@@ -171,3 +181,81 @@ def test_the_read_tools_show_what_the_api_shows(world, client):
 
     missing = GetLitmusTestTool(world.litmus).run({"test_id": "nope"})
     assert missing.is_error and missing.summary == "Litmus test not found"
+
+
+# ---------------------------------------------------------------- measuring (#1994)
+
+HARMS = [f"Outage number {n} could take the service down." for n in range(8)]
+NOT_HARMS = [f"Review {n} rated the design as sound." for n in range(4)]
+
+
+def _with_twelve_examples(world, client):
+    """The proposed test, with 12 examples in all: 9 expecting yes, 3 no."""
+    test_id = _proposed_and_applied(world, client)
+    _add_eleven_examples(world, test_id)
+    return test_id
+
+
+def _add_eleven_examples(world, test_id):
+    for snippet in HARMS:
+        world.litmus.create_example(
+            test_id=test_id, snippet=snippet, expected_answer=True, reason="A harm."
+        )
+    for snippet in NOT_HARMS[:3]:
+        world.litmus.create_example(
+            test_id=test_id, snippet=snippet, expected_answer=False, reason="No harm."
+        )
+
+
+def test_measuring_keeps_a_test_that_agrees_and_records_the_change(world, client):
+    test_id = _with_twelve_examples(world, client)
+    seeded = "A regional outage could take the service down for hours."
+    world.clef._p_yes_by_state.update({s: 0.92 for s in [*HARMS, seeded]})
+
+    response = client.post(f"/api/litmus-tests/{test_id}/measure")
+
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert (body["agreement"], body["examples"], body["decision_model"]) == (1.0, 12, "clef")
+    assert body["test"]["state"] == "kept"
+    assert body["test"]["measured_agreement"] == 1.0
+    assert body["keep_rule"] == {"min_agreement": 0.85, "min_examples": 10}
+    assert body["cost_usd"] == pytest.approx(0.012)
+    assert len(body["answers"]) == 12 and all(a["agrees"] for a in body["answers"])
+
+    shown = client.get(f"/api/litmus-tests/{test_id}").json()
+    assert (shown["state"], shown["measured_examples"]) == ("kept", 12)
+    # Recorded as a change to the test, outside any proposal run
+    events = world.changes.get_changes(entity_id=test_id).events
+    measured = [e for e in events if e.new_state.get("measured_examples") == 12]
+    assert len(measured) == 1
+    assert measured[0].new_state["state"] == "kept"
+    assert measured[0].batch_run_id is None
+
+
+def test_measuring_below_the_bar_leaves_a_draft_and_shows_the_disagreements(world, client):
+    test_id = _with_twelve_examples(world, client)
+    # The model says no to everything: the 9 harms disagree
+
+    body = client.post(f"/api/litmus-tests/{test_id}/measure", json={}).json()
+
+    assert body["test"]["state"] == "draft"
+    assert body["agreement"] == pytest.approx(3 / 12)
+    assert sum(not a["agrees"] for a in body["answers"]) == 9
+
+
+def test_measure_refusals(world, client):
+    test_id = _proposed_and_applied(world, client)
+    world.litmus.delete_example(world.litmus.list_examples(test_id)[0].id)
+
+    assert client.post("/api/litmus-tests/nope/measure").status_code == 404
+    no_examples = client.post(f"/api/litmus-tests/{test_id}/measure")
+    assert no_examples.status_code == 422
+    assert "no examples" in no_examples.json()["detail"]
+
+    _add_eleven_examples(world, test_id)
+    unknown = client.post(f"/api/litmus-tests/{test_id}/measure", json={"decision_model": "x"})
+    assert unknown.status_code == 422
+    down = client.post(f"/api/litmus-tests/{test_id}/measure", json={"decision_model": "down"})
+    assert down.status_code == 503
+    assert client.get(f"/api/litmus-tests/{test_id}").json()["measured_agreement"] is None
