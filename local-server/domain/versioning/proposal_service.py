@@ -4098,7 +4098,7 @@ class ProposalService:
                 rules = self._rules_for(operation, fields)
                 if rules is not None:
                     try:
-                        rules.check(operation, fields)
+                        fields = rules.check(operation, fields)
                     except ValueError as exc:
                         raise _ApplyFailed(RULE_REFUSED, str(exc)) from exc
             if operation.kind is K.PROPERTY and operation.op is OperationType.UPDATE:

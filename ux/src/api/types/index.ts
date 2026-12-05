@@ -4070,7 +4070,8 @@ export interface paths {
      *     with "invalid_edit: ..."; it stays open, to apply again with a corrected
      *     edit or reject. For dr_spec the identifier and DR external reference follow
      *     from the triple. What was applied is returned as the operation's
-     *     applied_fields.
+     *     applied_fields. An unedited property create between DR spec classes that
+     *     gives no DR external reference gets the one its triple names.
      *
      *     resolutions lets a relationship-type delete apply although relationships
      *     still use the type (its blockers list them): "move" gives each the

@@ -502,7 +502,9 @@ class DrRelationshipRules:
     relationship id is refused. An unedited create or update that leaves a DR
     relationship id is refused when another relationship type already holds
     it (e.g. one another proposal's edit applied since), or when its
-    predicate, domain or range disagree with it.
+    predicate, domain or range disagree with it. A create between DR spec
+    classes that gives no DR reference gets the one its triple names (#2029);
+    one with only one end in the DR spec is refused.
 
     A reviewer edits a DR relationship type's triple in Context Studio fields:
     canonical_predicate (DR's predicate), domain_class_id and range_class_id
@@ -551,10 +553,12 @@ class DrRelationshipRules:
                 return True
         return False
 
-    def check(self, operation: ProposedOperation, fields: dict[str, Any]) -> None:
+    def check(self, operation: ProposedOperation, fields: dict[str, Any]) -> dict[str, Any]:
         target = (
             self._repo.get_property_definition(operation.target_id) if operation.target_id else None
         )
+        if target is None and dr_relationship_id(fields.get("external_references")) is None:
+            fields = self._with_dr_reference(fields)
         current = dr_relationship_id(target.external_references) if target else None
         after = current
         if "external_references" in fields:
@@ -563,7 +567,7 @@ class DrRelationshipRules:
             _check_cardinality(target, fields)
         triple_fields = {"canonical_predicate", "domain_class_id", "range_class_id"} & set(fields)
         if after is None or (after == current and not triple_fields):
-            return  # no DR relationship id afterwards, or its triple stays as it is
+            return fields  # no DR relationship id afterwards, or its triple stays as it is
         triple = Triple.parse(after)
         classes = dr_spec_classes(self._repo)
         spec_nodes = {class_id: node for node, class_id in classes.items()}
@@ -575,6 +579,38 @@ class DrRelationshipRules:
         holder = dr_property_definitions(self._repo).get(after)
         if holder is not None and (target is None or holder.id != target.id):
             raise ValueError(f"{after} already exists")
+        return fields
+
+    def _with_dr_reference(self, fields: dict[str, Any]) -> dict[str, Any]:
+        """
+        A create between DR spec classes that gives no DR reference, with the
+        one its triple names (#2029): DR's spec, and every client that looks a
+        relationship type up by its DR id, needs it. A create with one end
+        outside the DR spec is refused; one with neither end in it is returned
+        as it is.
+        """
+        spec_nodes = {class_id: node for node, class_id in dr_spec_classes(self._repo).items()}
+        domain, range_ = fields.get("domain_class_id"), fields.get("range_class_id")
+        source = spec_nodes.get(domain) if isinstance(domain, str) else None
+        destination = spec_nodes.get(range_) if isinstance(range_, str) else None
+        if source is None and destination is None:
+            return fields
+        if source is None or destination is None:
+            name, value = (
+                ("domain_class_id", domain) if source is None else ("range_class_id", range_)
+            )
+            raise ValueError(
+                f"it creates a relationship type on the DR spec, but its {name} {value!r} "
+                "is not an imported DR spec class"
+            )
+        predicate = fields.get("canonical_predicate")
+        if not isinstance(predicate, str) or not predicate or "." in predicate:
+            raise ValueError(f"predicate {predicate!r} is not a DR predicate")
+        reference = ExternalReference(
+            source=DR_SOURCE, identifier=Triple(source, predicate, destination).id
+        ).to_dict()
+        references = [*(fields.get("external_references") or []), reference]
+        return {**fields, "external_references": references}
 
     def prepare(
         self,
