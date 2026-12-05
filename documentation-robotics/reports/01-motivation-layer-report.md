@@ -18,8 +18,8 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | ------------------------- | ----- |
 | Elements                  | 105   |
 | Intra-Layer Relationships | 129   |
-| Inter-Layer Relationships | 327   |
-| Inbound Relationships     | 327   |
+| Inter-Layer Relationships | 329   |
+| Inbound Relationships     | 329   |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -228,6 +228,8 @@ flowchart TB
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.spec-changes-for-a-proposal`                                      | `motivation.requirement.one-unexportable-operation-never-blocks-a-dr-spec-export`            | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationprocess.satisfies.motivation.requirement`   | `application.applicationprocess.advocate-review-pipeline`                                          | `motivation.requirement.advocates-advise-and-people-decide`                                  | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationprocess.satisfies.motivation.requirement`   | `application.applicationprocess.advocate-review-pipeline`                                          | `motivation.requirement.an-advocate-can-state-its-bar-for-oppose`                            | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationprocess.satisfies.motivation.requirement`   | `application.applicationprocess.litmus-drafting-pipeline`                                          | `motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable`                   | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationprocess.satisfies.motivation.requirement`   | `application.applicationprocess.litmus-drafting-pipeline`                                          | `motivation.requirement.litmus-tests-change-only-through-proposals`                          | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.advocate-service`                                                  | `motivation.requirement.an-opinion-goes-stale-when-its-operation-changes`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.approval-policy-service`                                           | `motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule` | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.approval-policy-service`                                           | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -1407,11 +1409,12 @@ A test's state is draft, kept or retired. A proposal can make a test draft or re
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate   | Direction |
-| ----------- | --------------------------------------------------- | ----------- | --------- |
-| inter-layer | `api.operation.measure-litmus-test`                 | `satisfies` | inbound   |
-| inter-layer | `application.applicationservice.litmus-measurement` | `satisfies` | inbound   |
-| inter-layer | `application.applicationservice.litmus-service`     | `satisfies` | inbound   |
+| Type        | Related Element                                           | Predicate   | Direction |
+| ----------- | --------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `api.operation.measure-litmus-test`                       | `satisfies` | inbound   |
+| inter-layer | `application.applicationprocess.litmus-drafting-pipeline` | `satisfies` | inbound   |
+| inter-layer | `application.applicationservice.litmus-measurement`       | `satisfies` | inbound   |
+| inter-layer | `application.applicationservice.litmus-service`           | `satisfies` | inbound   |
 
 ### A long text field is proposed as anchored edits {#a-long-text-field-is-proposed-as-anchored-edits}
 
@@ -2307,10 +2310,11 @@ Litmus tests, their attachments and examples are created, changed and deleted on
 
 #### Relationships
 
-| Type        | Related Element                                     | Predicate   | Direction |
-| ----------- | --------------------------------------------------- | ----------- | --------- |
-| inter-layer | `application.applicationservice.litmus-service`     | `satisfies` | inbound   |
-| inter-layer | `application.applicationservice.review-why-service` | `satisfies` | inbound   |
+| Type        | Related Element                                           | Predicate   | Direction |
+| ----------- | --------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `application.applicationprocess.litmus-drafting-pipeline` | `satisfies` | inbound   |
+| inter-layer | `application.applicationservice.litmus-service`           | `satisfies` | inbound   |
+| inter-layer | `application.applicationservice.review-why-service`       | `satisfies` | inbound   |
 
 ### Local API Refuses Foreign Origins {#local-api-refuses-foreign-origins}
 
@@ -3153,4 +3157,4 @@ Mechanical changes clear in bulk by threshold, so the reviewer's time goes to th
 
 ---
 
-Generated: 2026-12-05T10:06:41.966Z | Model Version: 0.1.0
+Generated: 2026-12-05T10:45:06.075Z | Model Version: 0.1.0

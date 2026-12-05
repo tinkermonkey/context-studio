@@ -4,10 +4,10 @@
 
 | Metric              | Value                    |
 | ------------------- | ------------------------ |
-| Total Elements      | 1711                     |
-| Total Relationships | 3764                     |
+| Total Elements      | 1713                     |
+| Total Relationships | 3776                     |
 | Populated Layers    | 13                       |
-| Last Updated        | 2026-12-05T02:01:04.437Z |
+| Last Updated        | 2026-12-05T10:45:06.071Z |
 | CLI Version         | 0.11.0                   |
 | Spec Version        | 0.17.0                   |
 
@@ -61,11 +61,11 @@ Each layer is independently managed but interconnected, allowing elements in hig
 | Business    | 43       | [02-business-layer-report.md](./reports/02-business-layer-report.md)       |
 | Product     | 119      | [03-product-layer-report.md](./reports/03-product-layer-report.md)         |
 | Security    | 32       | [04-security-layer-report.md](./reports/04-security-layer-report.md)       |
-| Application | 238      | [05-application-layer-report.md](./reports/05-application-layer-report.md) |
+| Application | 239      | [05-application-layer-report.md](./reports/05-application-layer-report.md) |
 | Technology  | 59       | [06-technology-layer-report.md](./reports/06-technology-layer-report.md)   |
 | API         | 530      | [07-api-layer-report.md](./reports/07-api-layer-report.md)                 |
 | Data Model  | 68       | [08-data-model-layer-report.md](./reports/08-data-model-layer-report.md)   |
-| Data Store  | 71       | [09-data-store-layer-report.md](./reports/09-data-store-layer-report.md)   |
+| Data Store  | 72       | [09-data-store-layer-report.md](./reports/09-data-store-layer-report.md)   |
 | UX          | 297      | [10-ux-layer-report.md](./reports/10-ux-layer-report.md)                   |
 | Navigation  | 39       | [11-navigation-layer-report.md](./reports/11-navigation-layer-report.md)   |
 | APM         | 17       | [12-apm-layer-report.md](./reports/12-apm-layer-report.md)                 |
@@ -73,4 +73,4 @@ Each layer is independently managed but interconnected, allowing elements in hig
 
 ---
 
-Generated: 2026-12-05T02:01:04.440Z | Model Version: 0.1.0
+Generated: 2026-12-05T10:45:06.075Z | Model Version: 0.1.0

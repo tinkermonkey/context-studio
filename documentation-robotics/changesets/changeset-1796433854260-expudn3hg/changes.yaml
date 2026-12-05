@@ -58,11 +58,11 @@
     layer: application
     targetLayer: data-model
     category: structural
+  timestamp: 2026-12-05T01:25:06.818Z
+  sequenceNumber: 2
   origin:
     by: agent
     suggestedBy: edge:CALLS
-  timestamp: 2026-12-05T01:25:06.818Z
-  sequenceNumber: 2
 - type: relationship-add
   elementId: application.applicationprocess.litmus-drafting-orchestrator::accesses::data-model.objectschema.proposal-decision-entity
   layerName: application
@@ -73,8 +73,8 @@
     layer: application
     targetLayer: data-model
     category: structural
+  timestamp: 2026-12-05T01:25:06.818Z
+  sequenceNumber: 3
   origin:
     by: agent
     suggestedBy: edge:CALLS
-  timestamp: 2026-12-05T01:25:06.818Z
-  sequenceNumber: 3
