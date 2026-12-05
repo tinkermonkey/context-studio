@@ -137,7 +137,7 @@ describe("one review page", () => {
     expect(screen.queryByTestId("review-source")).not.toBeInTheDocument();
   });
 
-  it("decides a gold check here, in gold mode, without bulk", async () => {
+  it("decides a gold check here, in gold mode, without the extraction bulk", async () => {
     const origin = {
       pipeline_type: "individual_extraction",
       implementation_id: "gold_check",
@@ -165,11 +165,12 @@ describe("one review page", () => {
     // The status strip says which split it is from; a held-out check says why it matters.
     expect(screen.getByTestId("review-gold-split")).toHaveTextContent("holdout");
     expect(screen.getByTestId("review-gold-holdout")).toBeInTheDocument();
-    // Bulk decisions never apply to a gold check.
+    // The extraction bulk never applies to a gold check: rows only check to be marked
+    // correct one by one (#1978).
     expect(screen.queryByTestId("review-bulk-select")).not.toBeInTheDocument();
     expect(screen.queryByTestId("proposal-selection-bar")).not.toBeInTheDocument();
     expect(screen.queryByTestId("proposal-threshold-slider")).not.toBeInTheDocument();
-    expect(screen.queryByTestId(/^operation-check-/)).not.toBeInTheDocument();
+    expect(screen.getByTestId("operation-check-op-1")).toBeInTheDocument();
   });
 
   it("decides other proposals on this page as before", async () => {

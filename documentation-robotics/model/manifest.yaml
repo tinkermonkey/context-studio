@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-05T13:24:56.800Z
+updated: 2026-12-05T14:04:50.821Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -23,7 +23,7 @@ layers:
       meaning: 1
       outcome: 4
       principle: 8
-      requirement: 59
+      requirement: 62
       stakeholder: 6
       value: 4
   business:
@@ -140,7 +140,7 @@ layers:
     path: documentation-robotics/model/10_ux/
     enabled: true
     elements:
-      actioncomponent: 7
+      actioncomponent: 9
       componentinstance: 3
       dataconfig: 168
       experiencestate: 1
@@ -183,7 +183,7 @@ layers:
       environmentfactor: 1
       inputspacepartition: 1
       outcomecategory: 2
-      testcasesketch: 52
+      testcasesketch: 54
       testcoveragemodel: 2
       testcoveragetarget: 33
 changeset_history:
@@ -447,6 +447,9 @@ changeset_history:
     action: committed
   - name: 2029-dr-reference-on-applied-property
     committed_at: 2026-12-05T13:24:56.797Z
+    action: committed
+  - name: gold-review-usability
+    committed_at: 2026-12-05T14:04:50.818Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

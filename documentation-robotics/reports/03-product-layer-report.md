@@ -18,9 +18,9 @@ Product features, capabilities, personas, and milestones.
 | ------------------------- | ----- |
 | Elements                  | 120   |
 | Intra-Layer Relationships | 193   |
-| Inter-Layer Relationships | 465   |
+| Inter-Layer Relationships | 467   |
 | Inbound Relationships     | 366   |
-| Outbound Relationships    | 99    |
+| Outbound Relationships    | 101   |
 
 **Cross-Layer References**:
 
@@ -440,6 +440,7 @@ flowchart TB
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.export-bundle`                                                       | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.delivers.motivation.value`                          | `product.feature.extraction-pre-review`                                               | `motivation.value.reviewer-time-goes-to-judgment-calls`                                      | `motivation` | `delivers`   | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.extraction-pre-review`                                               | `motivation.requirement.pre-review-is-adopted-only-by-a-rule-set-in-advance`                 | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                   | `product.feature.gold-mode`                                                           | `motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.gold-mode`                                                           | `motivation.requirement.proposals-record-their-pipeline-and-version`                         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.installable-desktop-app`                                             | `motivation.requirement.desktop-app-bundles-its-own-runtime`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.mcp-integration-settings`                                            | `motivation.requirement.mcp-requires-a-bearer-token-on-loopback`                             | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -459,6 +460,7 @@ flowchart TB
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.proposal-review-page`                                                | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks`                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.proposal-review-page`                                                | `motivation.requirement.focus-by-folding-panes-to-rails`                                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.proposal-review-page`                                                | `motivation.requirement.reason-codes-for-every-reject`                                       | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                   | `product.feature.proposal-review-page`                                                | `motivation.requirement.review-columns-go-full-screen-together`                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.proposal-review-page`                                                | `motivation.requirement.wide-side-by-side-diff`                                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.reversal-proposals`                                                  | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.reversal-proposals`                                                  | `motivation.requirement.reversal-is-decided-like-any-proposal`                               | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -1190,6 +1192,7 @@ Start an empty review of a source from its Extract page, with no pipeline, and a
 | ----------- | ---------------------------------------------------------------------------- | --------------- | --------- |
 | inter-layer | `api.operation.export-gold`                                                  | `exposes`       | inbound   |
 | inter-layer | `api.operation.list-gold`                                                    | `exposes`       | inbound   |
+| inter-layer | `motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each`     | `satisfies`     | outbound  |
 | inter-layer | `motivation.requirement.proposals-record-their-pipeline-and-version`         | `satisfies`     | outbound  |
 | inter-layer | `testing.testcasesketch.gold-notes-show-for-a-spurious-candidate`            | `tests`         | inbound   |
 | inter-layer | `testing.testcasesketch.gold-page-labels-the-spurious-candidates-check`      | `tests`         | inbound   |
@@ -1641,6 +1644,7 @@ Proposal list with the needs-decision banner, status filters (reversed included)
 | inter-layer | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks`        | `satisfies`     | outbound  |
 | inter-layer | `motivation.requirement.focus-by-folding-panes-to-rails`                            | `satisfies`     | outbound  |
 | inter-layer | `motivation.requirement.reason-codes-for-every-reject`                              | `satisfies`     | outbound  |
+| inter-layer | `motivation.requirement.review-columns-go-full-screen-together`                     | `satisfies`     | outbound  |
 | inter-layer | `motivation.requirement.wide-side-by-side-diff`                                     | `satisfies`     | outbound  |
 | inter-layer | `testing.testcoveragetarget.one-review-page`                                        | `covers`        | inbound   |
 | inter-layer | `ux.view.proposal-detail-view`                                                      | `realizes`      | inbound   |
@@ -4017,4 +4021,4 @@ extraction_benchmark.py check --spurious proposes, in the document's gold-check 
 
 ---
 
-Generated: 2026-12-05T12:53:16.355Z | Model Version: 0.1.0
+Generated: 2026-12-05T14:04:50.826Z | Model Version: 0.1.0

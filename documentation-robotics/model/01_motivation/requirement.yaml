@@ -580,7 +580,7 @@ motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks:
   type: requirement
   layer_id: motivation
   name: Bulk Decisions on Every Proposal Except Gold Checks
-  description: Select ▾ (all ready · at threshold · all awaiting) and the bulk bar (Accept N ready, Reject all with one reason code) are available on every proposal, extractions included; only gold checks hide them.
+  description: Select ▾ (all ready · at threshold · all awaiting) and the bulk bar (Accept N ready, Reject all with one reason code) are available on every proposal, extractions included; gold checks hide them and mark checked rows correct one verdict each instead (see Gold Checks Mark Selected Rows One Verdict Each).
   attributes:
     requirementType: functional
     priority: medium
@@ -1032,4 +1032,57 @@ motivation.requirement.litmus-tests-advise-extraction-and-never-retype:
   metadata:
     created_at: 2026-12-05T01:10:03.354Z
     updated_at: 2026-12-05T01:10:03.354Z
+    version: 1
+motivation.requirement.review-columns-go-full-screen-together:
+  id: d9a8b180-384f-4a08-857d-b7a226a0ae36
+  path: motivation.requirement.review-columns-go-full-screen-together
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Review Columns Go Full Screen Together
+  description: The three columns a reviewer works in (source, operations, inspector) can cover the whole window together, so the decision buttons stay on screen on a laptop (1440x900, 1280x800). A Focus toggle in the operations pane or F enters and leaves it; Escape leaves it; focus stays on the toggle.
+  attributes:
+    requirementType: functional
+    priority: high
+    documentation: "#1978"
+  metadata:
+    created_at: 2026-12-05T13:26:42.725Z
+    updated_at: 2026-12-05T13:26:42.725Z
+    version: 1
+motivation.requirement.only-the-content-pane-scrolls:
+  id: 5436cd7b-046b-4fd6-a330-ae0cfcaff0b4
+  path: motivation.requirement.only-the-content-pane-scrolls
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Only the Content Pane Scrolls
+  description: "The app shell never scrolls as a document: what the page positions stays inside the shell's canvas, which is the one scroller for page content."
+  attributes:
+    requirementType: non-functional
+    priority: high
+    documentation: "#1978"
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/design-system/app-overrides.css
+      - file: ux/src/components/proposals/review/review.css
+  metadata:
+    created_at: 2026-12-05T13:26:42.725Z
+    updated_at: 2026-12-05T13:26:42.725Z
+    version: 1
+motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each:
+  id: 4e4ef495-b855-4fb7-8b82-732385f5a809
+  path: motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Gold Checks Mark Selected Rows One Verdict Each
+  description: On a gold check, rows can be checked and marked correct together; each is accepted on its own apply with its own review time and gold notes, the same record a click on each would write. Select ▾ and bulk reject stay off on gold checks.
+  attributes:
+    requirementType: functional
+    priority: medium
+    documentation: "#1978 (owner, 2026-12-04)"
+  metadata:
+    created_at: 2026-12-05T13:26:42.725Z
+    updated_at: 2026-12-05T13:26:42.725Z
     version: 1

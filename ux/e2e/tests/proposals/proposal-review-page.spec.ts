@@ -597,7 +597,7 @@ test.describe("Proposal review against the source", () => {
 
     await openProposal(page, proposal.id, scheme.id);
     await expect(page.getByTestId("review-source-hint")).toHaveText(
-      "Select any text to add an element the pipeline missed. Click a highlight to open it.",
+      "Select any text to add an element. Click a highlight to open it.",
     );
 
     // 1. Select "invoices" in the source text (no highlight covers it).
@@ -688,10 +688,14 @@ test.describe("Proposal review against the source", () => {
     await page.locator(".dropdown-item").filter({ hasText: "Mail Gateway" }).click();
     await form.getByRole("button", { name: "Split into 2" }).click();
 
-    // 3. Split: the element is recorded as split, the parts applied as added.
+    // 3. Split: the element is recorded as split, the parts applied as added. The split
+    // saves the element as split before it applies the parts, so wait for the parts.
     await expect
-      .poll(async () => (await operationOf(page, proposal.id, ops.gateway)).reason_code)
-      .toBe("split");
+      .poll(async () => {
+        const now = await apiRequest<ChangeProposal>(page, `/api/proposals/${proposal.id}`);
+        return now.operations.filter((o) => o.split_from === ops.gateway).map((o) => o.status);
+      })
+      .toEqual(["applied", "applied"]);
     const after = await apiRequest<ChangeProposal>(page, `/api/proposals/${proposal.id}`);
     expect(after.operations.find((o) => o.id === ops.gateway)?.status).toBe("rejected");
     const parts = after.operations.filter((o) => o.split_from === ops.gateway);
@@ -788,5 +792,53 @@ test.describe("Proposal review against the source", () => {
     await expect(page).toHaveURL(new RegExp(`/app/proposals/${proposal.id}(\\?|$)`));
     await expect(page.getByTestId("proposal-page")).toBeVisible();
     await expect(page.getByTestId("review-gold-split")).toHaveText("dev");
+  });
+
+  test("gold check on a laptop: focus mode, no app scroll, and marking writes one decision per row (#1978)", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const seed = await seedReviewProposal(page, { goldCheck: true });
+    const { proposal, ops, taxonomy, scheme } = seed;
+    await openProposal(page, proposal.id, scheme.id);
+
+    // The document never scrolls under the shell: only the canvas does.
+    const documentScrolls = () =>
+      page.evaluate(() => document.documentElement.scrollHeight > window.innerHeight);
+    await expect(page.getByTestId("review-inspector")).toBeVisible();
+    expect(await documentScrolls()).toBe(false);
+
+    // Focus mode: the three columns cover the window and Correct is on screen.
+    const review = page.getByTestId("proposal-review");
+    const toggle = page.getByTestId("review-focus-toggle");
+    await toggle.click();
+    await expect(review).toHaveClass(/\bproposal-review--focus\b/);
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
+    await expect(review).toHaveJSProperty("offsetTop", 0);
+    await expect(page.getByTestId("review-correct")).toBeInViewport();
+    expect(await documentScrolls()).toBe(false);
+    await page.keyboard.press("Escape");
+    await expect(review).not.toHaveClass(/\bproposal-review--focus\b/);
+    await page.keyboard.press("f");
+    await expect(review).toHaveClass(/\bproposal-review--focus\b/);
+
+    // Bulk marking in gold mode: no Select ▾, no bulk reject; each row its own apply.
+    await expect(page.getByTestId("review-bulk-select")).toHaveCount(0);
+    await page.getByTestId(`operation-check-${ops.billing}`).check();
+    await page.getByTestId(`operation-check-${ops.gateway}`).check();
+    await expect(page.getByTestId("proposal-selection-count")).toHaveText("2 selected");
+    await expect(page.getByTestId("proposal-selection-reject")).toHaveCount(0);
+    await page.getByTestId("proposal-selection-mark").click();
+    await expect(page.getByTestId("proposal-selection-bar")).toHaveCount(0);
+    await expect(row(page, ops.billing)).toHaveCount(0);
+    await expect(row(page, ops.gateway)).toHaveCount(0);
+
+    const gold = await apiRequest<GoldPage>(
+      page,
+      `/api/taxonomies/${taxonomy.id}/gold?proposal_id=${proposal.id}`,
+    );
+    const decided = gold.items.filter((d) => [ops.billing, ops.gateway].includes(d.operation_id));
+    expect(decided.map((d) => d.decision)).toEqual(["applied", "applied"]);
+    expect((await operationOf(page, proposal.id, ops.customers)).status).toBe("pending");
   });
 });

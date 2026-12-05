@@ -1,0 +1,477 @@
+- type: add
+  elementId: motivation.requirement.review-columns-go-full-screen-together
+  layerName: motivation
+  after:
+    id: d9a8b180-384f-4a08-857d-b7a226a0ae36
+    path: motivation.requirement.review-columns-go-full-screen-together
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Review Columns Go Full Screen Together
+    description: The three columns a reviewer works in (source, operations, inspector) can cover the whole window together, so the decision buttons stay on screen on a laptop (1440x900, 1280x800). A Focus toggle in the operations pane or F enters and leaves it; Escape leaves it; focus stays on the toggle.
+    attributes:
+      requirementType: functional
+      priority: high
+      documentation: "#1978"
+    metadata:
+      created_at: 2026-12-05T13:26:42.725Z
+      updated_at: 2026-12-05T13:26:42.725Z
+      version: 1
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 0
+- type: add
+  elementId: motivation.requirement.only-the-content-pane-scrolls
+  layerName: motivation
+  after:
+    id: 5436cd7b-046b-4fd6-a330-ae0cfcaff0b4
+    path: motivation.requirement.only-the-content-pane-scrolls
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Only the Content Pane Scrolls
+    description: "The app shell never scrolls as a document: what the page positions stays inside the shell's canvas, which is the one scroller for page content."
+    attributes:
+      requirementType: non-functional
+      priority: high
+      documentation: "#1978"
+    metadata:
+      created_at: 2026-12-05T13:26:42.725Z
+      updated_at: 2026-12-05T13:26:42.725Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/design-system/app-overrides.css
+        - file: ux/src/components/proposals/review/review.css
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 1
+- type: add
+  elementId: motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each
+  layerName: motivation
+  after:
+    id: 4e4ef495-b855-4fb7-8b82-732385f5a809
+    path: motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Gold Checks Mark Selected Rows One Verdict Each
+    description: On a gold check, rows can be checked and marked correct together; each is accepted on its own apply with its own review time and gold notes, the same record a click on each would write. Select ▾ and bulk reject stay off on gold checks.
+    attributes:
+      requirementType: functional
+      priority: medium
+      documentation: "#1978 (owner, 2026-12-04)"
+    metadata:
+      created_at: 2026-12-05T13:26:42.725Z
+      updated_at: 2026-12-05T13:26:42.725Z
+      version: 1
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 2
+- type: add
+  elementId: ux.actioncomponent.review-focus-toggle
+  layerName: ux
+  after:
+    id: 0274b5c6-4216-4fd8-8108-275868be1ba1
+    path: ux.actioncomponent.review-focus-toggle
+    spec_node_id: ux.actioncomponent
+    type: actioncomponent
+    layer_id: ux
+    name: Review Focus Toggle
+    description: "Focus / Leave focus in the operations pane header (aria-pressed, F): puts the source, operations and inspector over the whole window; Escape leaves."
+    attributes:
+      type: button
+      label: Focus
+      tooltip: Full screen (F); Esc leaves
+      style: ghost
+    metadata:
+      created_at: 2026-12-05T13:26:42.725Z
+      updated_at: 2026-12-05T13:26:42.725Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/ProposalDetailPage.tsx
+          symbol: ProposalDetailPage
+        - file: ux/src/components/proposals/review/review.css
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 3
+- type: add
+  elementId: ux.actioncomponent.gold-mark-correct
+  layerName: ux
+  after:
+    id: e4e22b08-2065-4830-b040-aa1aa22c64c9
+    path: ux.actioncomponent.gold-mark-correct
+    spec_node_id: ux.actioncomponent
+    type: actioncomponent
+    layer_id: ux
+    name: Gold Mark Correct
+    description: "The gold check's bulk bar: N selected, Clear and Mark N correct, which accepts each checked row on its own apply, elements before relationships, with its review time and gold notes."
+    attributes:
+      type: button
+      label: Mark N correct
+      style: primary
+    metadata:
+      created_at: 2026-12-05T13:26:42.725Z
+      updated_at: 2026-12-05T13:26:42.725Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/review/ReviewBulk.tsx
+          symbol: GoldBulkBar
+        - file: ux/src/components/proposals/review/useInspectorModel.ts
+          symbol: acceptEach
+        - file: ux/src/components/proposals/ProposalDetailPage.tsx
+          symbol: ProposalDetailPage
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 4
+- type: add
+  elementId: testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves
+  layerName: testing
+  after:
+    id: 72a4df56-2bc3-412e-b9f3-42520eaec5c3
+    path: testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Focus Mode Covers the Window and Escape Leaves
+    description: The Focus toggle (and F) puts the review in focus mode (class, aria-pressed); Escape leaves it; a confirmation or the add form keeps Escape for itself.
+    attributes:
+      status: draft
+      implementationFormat: automated
+    metadata:
+      created_at: 2026-12-05T13:26:42.725Z
+      updated_at: 2026-12-05T13:26:42.725Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/__tests__/ProposalReviewList.test.tsx
+          symbol: focus mode (#1978)
+        - file: ux/e2e/tests/proposals/proposal-review-page.spec.ts
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 5
+- type: add
+  elementId: testing.testcasesketch.gold-marking-writes-one-apply-per-row
+  layerName: testing
+  after:
+    id: abb8a215-35b5-4eb4-bdc8-0f0fc4f6e831
+    path: testing.testcasesketch.gold-marking-writes-one-apply-per-row
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Gold Marking Writes One Apply per Row
+    description: Checking rows on a gold check and pressing Mark N correct sends one apply per row, each with that row's operation id and review time; Select ▾ and Reject selected are absent.
+    attributes:
+      status: draft
+      implementationFormat: automated
+    metadata:
+      created_at: 2026-12-05T13:26:42.726Z
+      updated_at: 2026-12-05T13:26:42.726Z
+      version: 1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/__tests__/ProposalReviewList.test.tsx
+          symbol: bulk decisions > on a gold check mark the checked rows correct, one apply each with its own time (#1978)
+        - file: ux/e2e/tests/proposals/proposal-review-page.spec.ts
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: motivation.requirement.review-columns-go-full-screen-together::realizes::motivation.goal.one-review-surface
+  layerName: motivation
+  after:
+    source: motivation.requirement.review-columns-go-full-screen-together
+    target: motivation.goal.one-review-surface
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: motivation.requirement.only-the-content-pane-scrolls::realizes::motivation.goal.one-review-surface
+  layerName: motivation
+  after:
+    source: motivation.requirement.only-the-content-pane-scrolls
+    target: motivation.goal.one-review-surface
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each::realizes::motivation.goal.one-review-surface
+  layerName: motivation
+  after:
+    source: motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each
+    target: motivation.goal.one-review-surface
+    predicate: realizes
+    layer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: ux.view.proposal-detail-view::composes::ux.actioncomponent.review-focus-toggle
+  layerName: ux
+  after:
+    source: ux.view.proposal-detail-view
+    target: ux.actioncomponent.review-focus-toggle
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: ux.view.proposal-detail-view::composes::ux.actioncomponent.gold-mark-correct
+  layerName: ux
+  after:
+    source: ux.view.proposal-detail-view
+    target: ux.actioncomponent.gold-mark-correct
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: ux.view.proposal-detail-view::satisfies::motivation.requirement.review-columns-go-full-screen-together
+  layerName: ux
+  after:
+    source: ux.view.proposal-detail-view
+    target: motivation.requirement.review-columns-go-full-screen-together
+    predicate: satisfies
+    layer: ux
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 12
+- type: relationship-add
+  elementId: ux.view.proposal-detail-view::satisfies::motivation.requirement.only-the-content-pane-scrolls
+  layerName: ux
+  after:
+    source: ux.view.proposal-detail-view
+    target: motivation.requirement.only-the-content-pane-scrolls
+    predicate: satisfies
+    layer: ux
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 13
+- type: relationship-add
+  elementId: ux.view.proposal-detail-view::satisfies::motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each
+  layerName: ux
+  after:
+    source: ux.view.proposal-detail-view
+    target: motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each
+    predicate: satisfies
+    layer: ux
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 14
+- type: relationship-add
+  elementId: ux.actioncomponent.review-focus-toggle::satisfies::motivation.requirement.review-columns-go-full-screen-together
+  layerName: ux
+  after:
+    source: ux.actioncomponent.review-focus-toggle
+    target: motivation.requirement.review-columns-go-full-screen-together
+    predicate: satisfies
+    layer: ux
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 15
+- type: relationship-add
+  elementId: ux.actioncomponent.gold-mark-correct::satisfies::motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each
+  layerName: ux
+  after:
+    source: ux.actioncomponent.gold-mark-correct
+    target: motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each
+    predicate: satisfies
+    layer: ux
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 16
+- type: relationship-add
+  elementId: ux.actioncomponent.gold-mark-correct::triggers::api.operation.apply-proposal
+  layerName: ux
+  after:
+    source: ux.actioncomponent.gold-mark-correct
+    target: api.operation.apply-proposal
+    predicate: triggers
+    layer: ux
+    targetLayer: api
+    category: structural
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 17
+- type: relationship-add
+  elementId: ux.actioncomponent.gold-mark-correct::binds-to::ux.dataconfig.use-apply-change-proposal
+  layerName: ux
+  after:
+    source: ux.actioncomponent.gold-mark-correct
+    target: ux.dataconfig.use-apply-change-proposal
+    predicate: binds-to
+    layer: ux
+    category: structural
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 18
+- type: relationship-add
+  elementId: product.feature.gold-mode::satisfies::motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each
+  layerName: product
+  after:
+    source: product.feature.gold-mode
+    target: motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 19
+- type: relationship-add
+  elementId: product.feature.proposal-review-page::satisfies::motivation.requirement.review-columns-go-full-screen-together
+  layerName: product
+  after:
+    source: product.feature.proposal-review-page
+    target: motivation.requirement.review-columns-go-full-screen-together
+    predicate: satisfies
+    layer: product
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 20
+- type: relationship-add
+  elementId: testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves::tests::ux.actioncomponent.review-focus-toggle
+  layerName: testing
+  after:
+    source: testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves
+    target: ux.actioncomponent.review-focus-toggle
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 21
+- type: relationship-add
+  elementId: testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves::satisfies::motivation.requirement.review-columns-go-full-screen-together
+  layerName: testing
+  after:
+    source: testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves
+    target: motivation.requirement.review-columns-go-full-screen-together
+    predicate: satisfies
+    layer: testing
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 22
+- type: relationship-add
+  elementId: testing.testcasesketch.gold-marking-writes-one-apply-per-row::tests::ux.actioncomponent.gold-mark-correct
+  layerName: testing
+  after:
+    source: testing.testcasesketch.gold-marking-writes-one-apply-per-row
+    target: ux.actioncomponent.gold-mark-correct
+    predicate: tests
+    layer: testing
+    targetLayer: ux
+    category: structural
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 23
+- type: relationship-add
+  elementId: testing.testcasesketch.gold-marking-writes-one-apply-per-row::satisfies::motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each
+  layerName: testing
+  after:
+    source: testing.testcasesketch.gold-marking-writes-one-apply-per-row
+    target: motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each
+    predicate: satisfies
+    layer: testing
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 24
+- type: relationship-add
+  elementId: testing.testcoveragetarget.one-review-page::composes::testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.one-review-page
+    target: testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 25
+- type: relationship-add
+  elementId: testing.testcoveragetarget.one-review-page::composes::testing.testcasesketch.gold-marking-writes-one-apply-per-row
+  layerName: testing
+  after:
+    source: testing.testcoveragetarget.one-review-page
+    target: testing.testcasesketch.gold-marking-writes-one-apply-per-row
+    predicate: composes
+    layer: testing
+    category: structural
+  timestamp: 2026-12-05T13:26:42.746Z
+  sequenceNumber: 26
+- type: update
+  elementId: motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks
+  layerName: motivation
+  before:
+    id: ec541daf-6f11-4b44-99de-19612a59c326
+    path: motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Bulk Decisions on Every Proposal Except Gold Checks
+    description: Select ▾ (all ready · at threshold · all awaiting) and the bulk bar (Accept N ready, Reject all with one reason code) are available on every proposal, extractions included; only gold checks hide them.
+    attributes: &a1
+      requirementType: functional
+      priority: medium
+      documentation: Owner decision 3.
+    metadata: &a2
+      created_at: 2026-11-19T16:59:05.121Z
+      updated_at: 2026-11-19T16:59:05.121Z
+      version: 1
+  after:
+    id: ec541daf-6f11-4b44-99de-19612a59c326
+    path: motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks
+    spec_node_id: motivation.requirement
+    type: requirement
+    layer_id: motivation
+    name: Bulk Decisions on Every Proposal Except Gold Checks
+    description: Select ▾ (all ready · at threshold · all awaiting) and the bulk bar (Accept N ready, Reject all with one reason code) are available on every proposal, extractions included; gold checks hide them and mark checked rows correct one verdict each instead (see Gold Checks Mark Selected Rows One Verdict Each).
+    attributes: *a1
+    metadata: *a2
+  timestamp: 2026-12-05T13:26:47.451Z
+  sequenceNumber: 27
+- type: update
+  elementId: testing.testcasesketch.bulk-is-hidden-on-gold-checks
+  layerName: testing
+  before:
+    id: a5edc942-9e3f-4d92-bd82-a74f729dbb4c
+    path: testing.testcasesketch.bulk-is-hidden-on-gold-checks
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Bulk Is Hidden on Gold Checks
+    description: Select and the bulk bar render on an extraction proposal and are absent on a gold-check proposal.
+    attributes: &a3
+      status: draft
+      implementationFormat: automated
+    source_reference: &a4
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/__tests__/ProposalReviewList.test.tsx
+          symbol: "are hidden on a gold check: no Select, no checkboxes, no bulk bar"
+    metadata: &a5
+      created_at: 2026-11-19T17:01:49.996Z
+      updated_at: 2026-11-19T17:01:49.996Z
+      version: 1
+  after:
+    id: a5edc942-9e3f-4d92-bd82-a74f729dbb4c
+    path: testing.testcasesketch.bulk-is-hidden-on-gold-checks
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Bulk Is Hidden on Gold Checks
+    description: Select and the extraction bulk bar render on an extraction proposal; on a gold-check proposal Select ▾ and Reject selected are absent and the bar offers Mark N correct instead.
+    attributes: *a3
+    source_reference: *a4
+    metadata: *a5
+  timestamp: 2026-12-05T13:26:47.572Z
+  sequenceNumber: 28

@@ -3209,6 +3209,9 @@ selectors:
   - selector: review-fold-list
     component: src/components/proposals/review/ReviewElementsPane.tsx
     description: "‹ in the list's header, beside its filter: folds it to its rail (aria-keyshortcuts ]); only with a source pane"
+  - selector: review-focus-toggle
+    component: src/components/proposals/ProposalDetailPage.tsx
+    description: "Focus / Leave focus in the list's header (aria-pressed, aria-keyshortcuts F): the source, list and inspector cover the window (.proposal-review--focus, role region); Escape leaves (#1978)"
   - selector: review-source-rail
     component: src/components/proposals/ProposalDetailPage.tsx
     description: 'The folded source (Heimdall PaneRail, .pane-rail): expand button, a toolbar "Highlights in the source" of one mark per highlight in its verdict''s tone (named "<verdict>: <quote>"), the selection''s notch, the key ['
@@ -3802,6 +3805,9 @@ selectors:
   - selector: proposal-selection-accept
     component: src/components/proposals/review/ReviewBulk.tsx
     description: "Accepts the checked operations that aren't stale"
+  - selector: proposal-selection-mark
+    component: src/components/proposals/review/ReviewBulk.tsx
+    description: "A gold check's bulk bar (GoldBulkBar): Mark N correct accepts each checked row on its own apply, with its own review time and gold notes (#1978)"
   - selector: operation-decision
     component: src/components/proposals/review/TypeDecision.tsx
     description: "Inspector Decision section of an operation awaiting a decision"
