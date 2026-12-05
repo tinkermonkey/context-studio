@@ -16,10 +16,10 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 105   |
-| Intra-Layer Relationships | 129   |
-| Inter-Layer Relationships | 329   |
-| Inbound Relationships     | 329   |
+| Elements                  | 108   |
+| Intra-Layer Relationships | 132   |
+| Inter-Layer Relationships | 338   |
+| Inbound Relationships     | 338   |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -50,7 +50,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.driver.unauthenticated-local-workspace-api`                                      | `driver`      | 2             |
 | `motivation.goal.agents-ground-on-the-curated-model`                                         | `goal`        | 5             |
 | `motivation.goal.every-decision-becomes-data`                                                | `goal`        | 4             |
-| `motivation.goal.one-review-surface`                                                         | `goal`        | 16            |
+| `motivation.goal.one-review-surface`                                                         | `goal`        | 19            |
 | `motivation.goal.ontology-workbench-for-client-projects`                                     | `goal`        | 15            |
 | `motivation.goal.packaged-desktop-application`                                               | `goal`        | 5             |
 | `motivation.goal.safe-local-first-workspace`                                                 | `goal`        | 7             |
@@ -98,6 +98,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.requirement.every-applied-proposal-is-revertible`                                | `requirement` | 3             |
 | `motivation.requirement.extracted-facts-cite-their-source`                                   | `requirement` | 2             |
 | `motivation.requirement.focus-by-folding-panes-to-rails`                                     | `requirement` | 1             |
+| `motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each`                     | `requirement` | 1             |
 | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`                          | `requirement` | 3             |
 | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `requirement` | 1             |
 | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `requirement` | 7             |
@@ -111,6 +112,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.requirement.new-classes-can-name-each-other-in-one-proposal`                     | `requirement` | 1             |
 | `motivation.requirement.one-unexportable-operation-never-blocks-a-dr-spec-export`            | `requirement` | 1             |
 | `motivation.requirement.one-way-to-select-a-pipeline`                                        | `requirement` | 1             |
+| `motivation.requirement.only-the-content-pane-scrolls`                                       | `requirement` | 1             |
 | `motivation.requirement.pre-review-is-adopted-only-by-a-rule-set-in-advance`                 | `requirement` | 2             |
 | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `requirement` | 1             |
 | `motivation.requirement.proposals-link-to-each-other-through-one-link-model`                 | `requirement` | 2             |
@@ -120,6 +122,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.requirement.reversal-is-decided-like-any-proposal`                               | `requirement` | 3             |
 | `motivation.requirement.reversal-restores-deleted-entities-with-their-ids`                   | `requirement` | 2             |
 | `motivation.requirement.reversed-proposal-status`                                            | `requirement` | 2             |
+| `motivation.requirement.review-columns-go-full-screen-together`                              | `requirement` | 1             |
 | `motivation.requirement.secrets-stay-in-the-configuration-file`                              | `requirement` | 2             |
 | `motivation.requirement.starter-advocates-ship-as-demo-data`                                 | `requirement` | 1             |
 | `motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support`           | `requirement` | 1             |
@@ -360,6 +363,7 @@ flowchart TB
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.export-bundle`                                                                    | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.delivers.motivation.value`                         | `product.feature.extraction-pre-review`                                                            | `motivation.value.reviewer-time-goes-to-judgment-calls`                                      | `motivation` | `delivers`   | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.extraction-pre-review`                                                            | `motivation.requirement.pre-review-is-adopted-only-by-a-rule-set-in-advance`                 | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                  | `product.feature.gold-mode`                                                                        | `motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.gold-mode`                                                                        | `motivation.requirement.proposals-record-their-pipeline-and-version`                         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.installable-desktop-app`                                                          | `motivation.requirement.desktop-app-bundles-its-own-runtime`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.mcp-integration-settings`                                                         | `motivation.requirement.mcp-requires-a-bearer-token-on-loopback`                             | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -379,6 +383,7 @@ flowchart TB
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.proposal-review-page`                                                             | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks`                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.proposal-review-page`                                                             | `motivation.requirement.focus-by-folding-panes-to-rails`                                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.proposal-review-page`                                                             | `motivation.requirement.reason-codes-for-every-reject`                                       | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                  | `product.feature.proposal-review-page`                                                             | `motivation.requirement.review-columns-go-full-screen-together`                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.proposal-review-page`                                                             | `motivation.requirement.wide-side-by-side-diff`                                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.reversal-proposals`                                                               | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.reversal-proposals`                                                               | `motivation.requirement.reversal-is-decided-like-any-proposal`                               | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -472,7 +477,9 @@ flowchart TB
 | `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.a-second-open-reversal-is-refused`                                         | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks`                 | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `motivation.requirement.wide-side-by-side-diff`                                              | `motivation` | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves`                            | `motivation.requirement.review-columns-go-full-screen-together`                              | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.folded-list-keeps-jk-and-ax-working`                                       | `motivation.requirement.focus-by-folding-panes-to-rails`                                     | `motivation` | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.gold-marking-writes-one-apply-per-row`                                     | `motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each`                     | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `motivation.requirement.reason-codes-for-every-reject`                                       | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.landed-proposal-offers-the-reversal`                                       | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.partial-reversal-marks-the-original-reversed`                              | `motivation.requirement.reversal-is-decided-like-any-proposal`                               | `motivation` | `satisfies`  | many-to-many | high     |
@@ -485,18 +492,23 @@ flowchart TB
 | `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.url-sources-refuse-private-addresses`                                      | `motivation.requirement.url-sources-refuse-private-network-addresses`                        | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-the-network-mode-s` | `motivation.requirement.dev-server-not-reachable-from-the-lan`                               | `motivation` | `satisfies`  | many-to-many | high     |
 | `ux.actioncomponent.satisfies.motivation.requirement`               | `ux.actioncomponent.bulk-select`                                                                   | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks`                 | `motivation` | `satisfies`  | many-to-many | medium   |
+| `ux.actioncomponent.satisfies.motivation.requirement`               | `ux.actioncomponent.gold-mark-correct`                                                             | `motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.actioncomponent.satisfies.motivation.requirement`               | `ux.actioncomponent.proposal-short-id`                                                             | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.actioncomponent.satisfies.motivation.requirement`               | `ux.actioncomponent.reject-reason-picker`                                                          | `motivation.requirement.reason-codes-for-every-reject`                                       | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.actioncomponent.satisfies.motivation.requirement`               | `ux.actioncomponent.revert-control`                                                                | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `motivation` | `satisfies`  | many-to-many | medium   |
+| `ux.actioncomponent.satisfies.motivation.requirement`               | `ux.actioncomponent.review-focus-toggle`                                                           | `motivation.requirement.review-columns-go-full-screen-together`                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.actioncomponent.satisfies.motivation.requirement`               | `ux.actioncomponent.wide-diff-button`                                                              | `motivation.requirement.wide-side-by-side-diff`                                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.librarycomponent.satisfies.motivation.requirement`              | `ux.librarycomponent.pane-rail`                                                                    | `motivation.requirement.focus-by-folding-panes-to-rails`                                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.librarycomponent.satisfies.motivation.requirement`              | `ux.librarycomponent.side-by-side-diff`                                                            | `motivation.requirement.wide-side-by-side-diff`                                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`                          | `ux.view.advocates-view`                                                                           | `motivation.requirement.advocates-advise-and-people-decide`                                  | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`                          | `ux.view.proposal-detail-view`                                                                     | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks`                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`                          | `ux.view.proposal-detail-view`                                                                     | `motivation.requirement.focus-by-folding-panes-to-rails`                                     | `motivation` | `satisfies`  | many-to-many | medium   |
+| `ux.view.satisfies.motivation.requirement`                          | `ux.view.proposal-detail-view`                                                                     | `motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each`                     | `motivation` | `satisfies`  | many-to-many | medium   |
+| `ux.view.satisfies.motivation.requirement`                          | `ux.view.proposal-detail-view`                                                                     | `motivation.requirement.only-the-content-pane-scrolls`                                       | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`                          | `ux.view.proposal-detail-view`                                                                     | `motivation.requirement.reason-codes-for-every-reject`                                       | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`                          | `ux.view.proposal-detail-view`                                                                     | `motivation.requirement.reversal-is-decided-like-any-proposal`                               | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`                          | `ux.view.proposal-detail-view`                                                                     | `motivation.requirement.reversed-proposal-status`                                            | `motivation` | `satisfies`  | many-to-many | medium   |
+| `ux.view.satisfies.motivation.requirement`                          | `ux.view.proposal-detail-view`                                                                     | `motivation.requirement.review-columns-go-full-screen-together`                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.supports.motivation.goal`                                  | `ux.view.proposal-detail-view`                                                                     | `motivation.goal.one-review-surface`                                                         | `motivation` | `supports`   | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`                          | `ux.view.proposals-view`                                                                           | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`                          | `ux.view.proposals-view`                                                                           | `motivation.requirement.reversed-proposal-status`                                            | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -946,12 +958,15 @@ Accepts, rejects, edits and claim verdicts are stored as gold and used to benchm
 | intra-layer | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`      | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks` | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.focus-by-folding-panes-to-rails`                     | `realizes`        | inbound   |
+| intra-layer | `motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each`     | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`          | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`  | `realizes`        | inbound   |
+| intra-layer | `motivation.requirement.only-the-content-pane-scrolls`                       | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.reason-codes-for-every-reject`                       | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.reversal-is-decided-like-any-proposal`               | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.reversal-restores-deleted-entities-with-their-ids`   | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.reversed-proposal-status`                            | `realizes`        | inbound   |
+| intra-layer | `motivation.requirement.review-columns-go-full-screen-together`              | `realizes`        | inbound   |
 | intra-layer | `motivation.requirement.wide-side-by-side-diff`                              | `realizes`        | inbound   |
 | intra-layer | `motivation.stakeholder.ontology-owner-and-reviewer`                         | `influence`       | inbound   |
 | intra-layer | `motivation.value.reviewer-time-goes-to-judgment-calls`                      | `associated-with` | inbound   |
@@ -1887,7 +1902,7 @@ Breaking operations (deletes included), taxonomy creates, vision edits and extra
 
 **Type**: `requirement`
 
-Select ▾ (all ready · at threshold · all awaiting) and the bulk bar (Accept N ready, Reject all with one reason code) are available on every proposal, extractions included; only gold checks hide them.
+Select ▾ (all ready · at threshold · all awaiting) and the bulk bar (Accept N ready, Reject all with one reason code) are available on every proposal, extractions included; gold checks hide them and mark checked rows correct one verdict each instead (see Gold Checks Mark Selected Rows One Verdict Each).
 
 #### Attributes
 
@@ -2150,6 +2165,32 @@ Either left pane (source or list) folds to a 40 px rail showing a map of its ite
 | inter-layer | `ux.librarycomponent.pane-rail`                              | `satisfies` | inbound   |
 | inter-layer | `ux.view.proposal-detail-view`                               | `satisfies` | inbound   |
 | intra-layer | `motivation.goal.one-review-surface`                         | `realizes`  | outbound  |
+
+### Gold Checks Mark Selected Rows One Verdict Each {#gold-checks-mark-selected-rows-one-verdict-each}
+
+**ID**: `motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each`
+
+**Type**: `requirement`
+
+On a gold check, rows can be checked and marked correct together; each is accepted on its own apply with its own review time and gold notes, the same record a click on each would write. Select ▾ and bulk reject stay off on gold checks.
+
+#### Attributes
+
+| Name            | Value                     |
+| --------------- | ------------------------- |
+| documentation   | #1978 (owner, 2026-12-04) |
+| priority        | medium                    |
+| requirementType | functional                |
+
+#### Relationships
+
+| Type        | Related Element                                                | Predicate   | Direction |
+| ----------- | -------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `product.feature.gold-mode`                                    | `satisfies` | inbound   |
+| inter-layer | `testing.testcasesketch.gold-marking-writes-one-apply-per-row` | `satisfies` | inbound   |
+| inter-layer | `ux.actioncomponent.gold-mark-correct`                         | `satisfies` | inbound   |
+| inter-layer | `ux.view.proposal-detail-view`                                 | `satisfies` | inbound   |
+| intra-layer | `motivation.goal.one-review-surface`                           | `realizes`  | outbound  |
 
 ### In-Place Revert Warns of Overwritten Edits {#in-place-revert-warns-of-overwritten-edits}
 
@@ -2488,6 +2529,29 @@ Every entry point selects a pipeline by (type, implementation, configuration) th
 | inter-layer | `product.softwarecapability.pipeline-configuration-and-selection`   | `satisfies` | inbound   |
 | intra-layer | `motivation.principle.keep-several-implementations-and-garden-them` | `realizes`  | outbound  |
 
+### Only the Content Pane Scrolls {#only-the-content-pane-scrolls}
+
+**ID**: `motivation.requirement.only-the-content-pane-scrolls`
+
+**Type**: `requirement`
+
+The app shell never scrolls as a document: what the page positions stays inside the shell's canvas, which is the one scroller for page content.
+
+#### Attributes
+
+| Name            | Value          |
+| --------------- | -------------- |
+| documentation   | #1978          |
+| priority        | high           |
+| requirementType | non-functional |
+
+#### Relationships
+
+| Type        | Related Element                      | Predicate   | Direction |
+| ----------- | ------------------------------------ | ----------- | --------- |
+| inter-layer | `ux.view.proposal-detail-view`       | `satisfies` | inbound   |
+| intra-layer | `motivation.goal.one-review-surface` | `realizes`  | outbound  |
+
 ### Pre-Review Is Adopted Only by a Rule Set in Advance {#pre-review-is-adopted-only-by-a-rule-set-in-advance}
 
 **ID**: `motivation.requirement.pre-review-is-adopted-only-by-a-rule-set-in-advance`
@@ -2753,6 +2817,32 @@ A proposal moves from done to reversed once its reversal lands, including a part
 | inter-layer | `ux.view.proposals-view`                                                    | `satisfies`  | inbound   |
 | intra-layer | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal` | `aggregates` | inbound   |
 | intra-layer | `motivation.goal.one-review-surface`                                        | `realizes`   | outbound  |
+
+### Review Columns Go Full Screen Together {#review-columns-go-full-screen-together}
+
+**ID**: `motivation.requirement.review-columns-go-full-screen-together`
+
+**Type**: `requirement`
+
+The three columns a reviewer works in (source, operations, inspector) can cover the whole window together, so the decision buttons stay on screen on a laptop (1440x900, 1280x800). A Focus toggle in the operations pane or F enters and leaves it; Escape leaves it; focus stays on the toggle.
+
+#### Attributes
+
+| Name            | Value      |
+| --------------- | ---------- |
+| documentation   | #1978      |
+| priority        | high       |
+| requirementType | functional |
+
+#### Relationships
+
+| Type        | Related Element                                                         | Predicate   | Direction |
+| ----------- | ----------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `product.feature.proposal-review-page`                                  | `satisfies` | inbound   |
+| inter-layer | `testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves` | `satisfies` | inbound   |
+| inter-layer | `ux.actioncomponent.review-focus-toggle`                                | `satisfies` | inbound   |
+| inter-layer | `ux.view.proposal-detail-view`                                          | `satisfies` | inbound   |
+| intra-layer | `motivation.goal.one-review-surface`                                    | `realizes`  | outbound  |
 
 ### Secrets Stay in the Configuration File {#secrets-stay-in-the-configuration-file}
 
@@ -3157,4 +3247,4 @@ Mechanical changes clear in bulk by threshold, so the reviewer's time goes to th
 
 ---
 
-Generated: 2026-12-05T13:19:21.014Z | Model Version: 0.1.0
+Generated: 2026-12-05T14:04:50.826Z | Model Version: 0.1.0
