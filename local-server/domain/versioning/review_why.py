@@ -12,7 +12,8 @@ approval policy says):
   individual's evidence, its expected answer read from the test's polarities
   and its origin "reviewer";
 - or, when no test there can take one, a draft test that tells the two apart,
-  with that example.
+  with that example. When an open why proposal already drafts that test (the
+  same classes, the same way), the example joins it instead.
 
 Nothing is retyped: the reviewer still decides the individual itself.
 """
@@ -31,8 +32,10 @@ from domain.versioning.proposals import (
     ChangeProposal,
     OperationDraft,
     OperationKind,
+    OperationStatus,
     OperationType,
     ProposalSource,
+    ProposalStatus,
 )
 
 if TYPE_CHECKING:
@@ -42,6 +45,9 @@ if TYPE_CHECKING:
     from domain.versioning.proposal_service import ProposalService
 
 _logger = logging.getLogger(__name__)
+
+# What a why's proposal names as its source detail
+WHY_SOURCE_DETAIL = "review why"
 
 # The longest identifier a test may have (domain.ontology.value_objects)
 _MAX_IDENTIFIER = 64
@@ -91,7 +97,8 @@ class ReviewWhyService:
             class_id: The class it should have been (should_be "class" only)
 
         Returns:
-            The new proposal, on the proposed class's taxonomy, for review
+            The new proposal, on the proposed class's taxonomy, for review; or
+            the open why proposal whose draft test the example joined
 
         Raises:
             ChangeProposalNotFoundError: If the proposal does not exist
@@ -150,6 +157,18 @@ class ReviewWhyService:
                 )
             )
         if not drafts:
+            # A why on the same classes still waiting in review: its draft test
+            # takes this example too, rather than a second test asking the same
+            amended = self._add_to_open_draft(proposed, correct, example, reason)
+            if amended is not None:
+                _logger.info(
+                    "Added a review why on proposal %s seq %d to the draft test of open"
+                    " proposal %s",
+                    proposal.id,
+                    operation.seq,
+                    amended.id,
+                )
+                return amended
             drafts = self._draft_test(proposed, correct, example, reason)
         what = (
             f"{correct.title}, not {proposed.title}"
@@ -167,7 +186,7 @@ class ReviewWhyService:
                 f"A reviewer's why on seq {operation.seq} of proposal '{proposal.title}'"
                 f" ({proposal.id}): {reason}"
             ),
-            source_detail="review why",
+            source_detail=WHY_SOURCE_DETAIL,
             review_only=True,
         )
         _logger.info(
@@ -224,6 +243,65 @@ class ReviewWhyService:
                 answers.append((test.id, implied.pop()))
         return answers
 
+    def _attach(self, proposed: Class, correct: Class | None) -> list[tuple[str, Polarity]]:
+        """Where a draft test sits: toward the class it should be, away from the proposed."""
+        if correct is not None:
+            return [(correct.id, Polarity.TOWARD), (proposed.id, Polarity.AWAY)]
+        return [(proposed.id, Polarity.TOWARD)]
+
+    def _add_to_open_draft(
+        self,
+        proposed: Class,
+        correct: Class | None,
+        example: dict[str, Any],
+        reason: str,
+    ) -> ChangeProposal | None:
+        """
+        Add the example to an open why proposal on the taxonomy whose pending
+        draft test sits on the same classes the same way; None when there is none.
+        """
+        wanted = {
+            (entity_id, polarity.value) for entity_id, polarity in self._attach(proposed, correct)
+        }
+        for open_one in self._proposals.list_proposals(
+            taxonomy_id=proposed.taxonomy_id,
+            status=ProposalStatus.OPEN,
+            source=ProposalSource.USER,
+            limit=200,
+        ):
+            if open_one.source_detail != WHY_SOURCE_DETAIL:
+                continue
+            pending = [o for o in open_one.operations if o.status is OperationStatus.PENDING]
+            for test in pending:
+                if test.kind is not OperationKind.LITMUS_TEST or not test.ref:
+                    continue
+                on = {
+                    (o.fields.get("entity_id"), o.fields.get("polarity"))
+                    for o in pending
+                    if o.kind is OperationKind.LITMUS_ATTACHMENT
+                    and o.fields.get("test_id") == f"${test.ref}"
+                }
+                if on != wanted:
+                    continue
+                seq = max(o.seq for o in open_one.operations) + 1
+                return self._proposals.amend(
+                    open_one.id,
+                    add=[
+                        OperationDraft(
+                            seq=seq,
+                            op=OperationType.CREATE,
+                            kind=OperationKind.LITMUS_EXAMPLE,
+                            fields={
+                                "test_id": f"${test.ref}",
+                                "expected_answer": correct is not None,
+                                **example,
+                            },
+                            rationale=reason,
+                        )
+                    ],
+                )
+        return None
+
     def _draft_test(
         self,
         proposed: Class,
@@ -235,12 +313,10 @@ class ReviewWhyService:
         if correct is not None:
             base = f"{_slug(correct)}_not_{_slug(proposed)}"
             question = f"Is this {_a(correct.title)} rather than {_a(proposed.title)}?"
-            attach = [(correct.id, Polarity.TOWARD), (proposed.id, Polarity.AWAY)]
             expected = True
         else:
             base = f"is_{_slug(proposed)}"
             question = f"Is this {_a(proposed.title)}?"
-            attach = [(proposed.id, Polarity.TOWARD)]
             expected = False
         drafts = [
             OperationDraft(
@@ -255,7 +331,7 @@ class ReviewWhyService:
                 rationale=reason,
             )
         ]
-        for entity_id, polarity in attach:
+        for entity_id, polarity in self._attach(proposed, correct):
             drafts.append(
                 OperationDraft(
                     seq=len(drafts),
@@ -293,8 +369,12 @@ class ReviewWhyService:
 
 
 def _slug(cls: Class) -> str:
-    """A class's identifier, or its title as one, short enough to pair with another."""
-    text = cls.identifier or cls.title
+    """
+    A class's title as an identifier ("Application Service" is
+    "application_service"; an identifier often carries its layer too), short
+    enough to pair with another.
+    """
+    text = cls.title or cls.identifier or ""
     slug = re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
     if not slug or not slug[0].isalpha():
         slug = f"c_{slug}"

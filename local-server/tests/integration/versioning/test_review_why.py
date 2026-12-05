@@ -188,8 +188,11 @@ def test_the_why_is_never_applied_at_once(world):
     proposal, operation = _extraction(world)
 
     why = world.why.propose_why(proposal.id, operation.id, "class", "A harm", world.risk.id)
+    # nor is an example a later why adds to it
+    again = world.why.propose_why(proposal.id, operation.id, "class", "Still", world.risk.id)
 
-    assert all(o.status is OperationStatus.PENDING for o in why.operations)
+    assert again.id == why.id
+    assert all(o.status is OperationStatus.PENDING for o in again.operations)
 
 
 def test_the_individuals_own_decision_is_untouched(world):
@@ -233,3 +236,40 @@ def test_refuses_an_operation_that_is_not_an_individual_create(world):
         world.why.propose_why(
             proposal.id, proposal.operations[0].id, "class", "A harm", world.risk.id
         )
+
+
+def test_a_drafted_identifier_comes_from_the_titles(world):
+    world.ontology.update_class(world.risk.id, identifier="motivation_risk")
+    proposal, operation = _extraction(world)
+
+    why = world.why.propose_why(proposal.id, operation.id, "class", "A harm", world.risk.id)
+
+    assert why.operations[0].fields["identifier"] == "risk_not_assessment"
+
+
+def test_a_second_why_on_the_same_classes_joins_the_open_draft_test(world):
+    first, first_op = _extraction(world)
+    drafted = world.why.propose_why(first.id, first_op.id, "class", "A harm", world.risk.id)
+    second, second_op = _extraction(world, evidence=[{"quote": "Floods could stop it."}])
+
+    joined = world.why.propose_why(second.id, second_op.id, "class", "Also a harm", world.risk.id)
+
+    assert joined.id == drafted.id
+    examples = _examples(joined)
+    assert [e.fields["snippet"] for e in examples] == [QUOTE, "Floods could stop it."]
+    assert all(e.fields["test_id"] == "$test" for e in examples)
+    assert all(o.status is OperationStatus.PENDING for o in joined.operations)
+    # applied by a person, it is one test with both examples
+    world.apply_all(joined)
+    [test] = world.litmus.list_tests(entity_id=world.risk.id)
+    assert len(world.litmus.list_examples(test.id)) == 2
+
+
+def test_a_why_on_other_classes_drafts_its_own_test(world):
+    first, first_op = _extraction(world)
+    world.why.propose_why(first.id, first_op.id, "class", "A harm", world.risk.id)
+    second, second_op = _extraction(world)
+
+    other = world.why.propose_why(second.id, second_op.id, "none", "Not modelled")
+
+    assert other.operations[0].fields["identifier"] == "is_assessment"

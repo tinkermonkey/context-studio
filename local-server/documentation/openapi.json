@@ -8094,7 +8094,7 @@
           "proposals"
         ],
         "summary": "Propose Review Why",
-        "description": "Capture a reviewer's why on an extracted individual as a new proposal on its\nclass's taxonomy (#1995), for a person to decide (the approval policy never\napplies it at once). It gives each litmus test between the class it was\nproposed as and the one it should have been (with no other class, each test\non the proposed class) an example: the individual's evidence, the answer the\ntest's polarities call for, the reviewer's line as its reason, origin\nreviewer. When no test can take one, it drafts a test that tells the two\napart, with that example. The individual's own decision is untouched.",
+        "description": "Capture a reviewer's why on an extracted individual as a new proposal on its\nclass's taxonomy (#1995), for a person to decide (the approval policy never\napplies it at once). It gives each litmus test between the class it was\nproposed as and the one it should have been (with no other class, each test\non the proposed class) an example: the individual's evidence, the answer the\ntest's polarities call for, the reviewer's line as its reason, origin\nreviewer. When no test can take one, it drafts a test that tells the two\napart, with that example, or adds the example to an open why proposal\nalready drafting that test (that proposal is returned). The individual's\nown decision is untouched.",
         "operationId": "propose_review_why_api_proposals__proposal_id__why_post",
         "parameters": [
           {

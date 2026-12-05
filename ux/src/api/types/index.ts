@@ -4032,7 +4032,9 @@ export interface paths {
      *     on the proposed class) an example: the individual's evidence, the answer the
      *     test's polarities call for, the reviewer's line as its reason, origin
      *     reviewer. When no test can take one, it drafts a test that tells the two
-     *     apart, with that example. The individual's own decision is untouched.
+     *     apart, with that example, or adds the example to an open why proposal
+     *     already drafting that test (that proposal is returned). The individual's
+     *     own decision is untouched.
      */
     post: operations["propose_review_why_api_proposals__proposal_id__why_post"];
     delete?: never;
