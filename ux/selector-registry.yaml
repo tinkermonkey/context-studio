@@ -3516,6 +3516,9 @@ selectors:
   - selector: review-gold-aliases
     component: src/components/proposals/review/ReviewInspector.tsx
     description: 'Gold mode: the element''s gold aliases under its title ("Also called …")'
+  - selector: review-gold-notes
+    component: src/components/proposals/review/ReviewInspector.tsx
+    description: "Gold mode, an element not in gold (a spurious candidate): its note under its title (which recorded runs proposed it)"
   - selector: review-tier
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "Gold mode: Tier control (core / supporting) starting from the gold tier (an element's, or a relationship's by seq); a change is sent as annotations[op].tier. -label is a HintLabel (hover: the scorer's rule), -hint the rule in one line"
@@ -3536,7 +3539,7 @@ selectors:
     description: "Gold mode: the added element's tier (supporting to start with), sent as annotation.tier; review-add-tier-label and -hint as review-tier's"
   - selector: gold-row-*
     component: src/components/proposals/gold/BenchmarkGoldPage.tsx
-    description: "A gold check's document id in its table row, by proposal id"
+    description: "A gold check's document id in its table row, by proposal id; gold-row-spurious-<id> marks a check of the spurious candidates"
   - selector: review-definition-loading
     component: src/components/proposals/review/ReviewInspector.tsx
     description: '"Loading…" in place of the class definition until the taxonomy''s classes load (class labels show "…", the picker reads "Loading classes…" and is disabled, rows group under review-group-loading)'

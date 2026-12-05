@@ -107,6 +107,18 @@ describe("BenchmarkGoldPage", () => {
     expect(onOpen).toHaveBeenCalledWith("p-wiki");
   });
 
+  it("tells a check of the spurious candidates from the gold check of the same document", async () => {
+    const candidates = goldCheck("p-spur", "edit_check", "dev", ["pending", "pending"]);
+    const meta = candidates.client_metadata!.gold_check as Record<string, unknown>;
+    meta.candidates = { "spurious-1": { title: "Puma", runs: 2, alternatives: {} } };
+    serve([goldCheck("p-edit", "edit_check", "dev", ["applied"]), candidates]);
+    render(<BenchmarkGoldPage onOpenReview={vi.fn()} />);
+    const chip = await screen.findByTestId("gold-row-spurious-p-spur");
+    expect(chip).toHaveTextContent("spurious candidates");
+    expect(chip).toHaveClass("chip");
+    expect(screen.queryByTestId("gold-row-spurious-p-edit")).not.toBeInTheDocument();
+  });
+
   it("marks a finished check as checked, to open", async () => {
     serve([goldCheck("p-edit", "edit_check", "dev", ["applied", "rejected"])]);
     render(<BenchmarkGoldPage onOpenReview={vi.fn()} />);
