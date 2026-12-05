@@ -135,3 +135,111 @@
     category: structural
   timestamp: 2026-12-05T12:20:44.822Z
   sequenceNumber: 5
+- type: add
+  elementId: testing.testcasesketch.gold-notes-show-for-a-spurious-candidate
+  layerName: testing
+  after:
+    id: b2075e18-ea2d-4d3a-bb3b-f403d491c9e7
+    path: testing.testcasesketch.gold-notes-show-for-a-spurious-candidate
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Gold Notes Show for a Spurious Candidate
+    description: In gold mode the inspector shows an operation's note (its run count) for an element not in gold, a spurious candidate, and not for one in gold.
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/__tests__/ProposalReview.test.tsx
+          symbol: gold mode > shows the note of an element not in gold (a spurious candidate), not of one in gold
+    metadata:
+      created_at: 2026-12-05T12:27:40.890Z
+      updated_at: 2026-12-05T12:27:40.890Z
+      version: 1
+  timestamp: 2026-12-05T12:27:40.909Z
+  sequenceNumber: 6
+- type: add
+  elementId: testing.testcasesketch.gold-page-labels-the-spurious-candidates-check
+  layerName: testing
+  after:
+    id: 284f8ab8-ad65-43ff-ac48-5bd84b4ad15d
+    path: testing.testcasesketch.gold-page-labels-the-spurious-candidates-check
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Gold Page Labels the Spurious Candidates Check
+    description: The Gold page tells a check of the spurious candidates from the gold check of the same document with a 'spurious candidates' chip.
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/gold/__tests__/BenchmarkGoldPage.test.tsx
+          symbol: BenchmarkGoldPage > tells a check of the spurious candidates from the gold check of the same document
+    metadata:
+      created_at: 2026-12-05T12:27:40.891Z
+      updated_at: 2026-12-05T12:27:40.891Z
+      version: 1
+  timestamp: 2026-12-05T12:27:40.909Z
+  sequenceNumber: 7
+- type: add
+  elementId: testing.testcasesketch.spurious-candidates-check-is-told-by-its-candidates
+  layerName: testing
+  after:
+    id: e46a759a-8af2-4733-81bc-63f3bc785aca
+    path: testing.testcasesketch.spurious-candidates-check-is-told-by-its-candidates
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: Spurious Candidates Check Is Told by Its Candidates
+    description: goldCheckOf marks a gold check as a check of the spurious candidates when its metadata holds candidates.
+    attributes:
+      status: automated
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/review/__tests__/goldModel.test.ts
+          symbol: a check of the spurious candidates > is told from a gold check by its candidates
+    metadata:
+      created_at: 2026-12-05T12:27:40.891Z
+      updated_at: 2026-12-05T12:27:40.891Z
+      version: 1
+  timestamp: 2026-12-05T12:27:40.909Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: testing.testcasesketch.gold-notes-show-for-a-spurious-candidate::tests::product.feature.gold-mode
+  layerName: testing
+  after:
+    source: testing.testcasesketch.gold-notes-show-for-a-spurious-candidate
+    target: product.feature.gold-mode
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T12:27:40.909Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: testing.testcasesketch.gold-page-labels-the-spurious-candidates-check::tests::product.feature.gold-mode
+  layerName: testing
+  after:
+    source: testing.testcasesketch.gold-page-labels-the-spurious-candidates-check
+    target: product.feature.gold-mode
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T12:27:40.909Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: testing.testcasesketch.spurious-candidates-check-is-told-by-its-candidates::tests::product.feature.gold-mode
+  layerName: testing
+  after:
+    source: testing.testcasesketch.spurious-candidates-check-is-told-by-its-candidates
+    target: product.feature.gold-mode
+    predicate: tests
+    layer: testing
+    targetLayer: product
+    category: structural
+  timestamp: 2026-12-05T12:27:40.909Z
+  sequenceNumber: 11
