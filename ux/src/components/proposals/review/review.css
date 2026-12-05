@@ -1104,7 +1104,12 @@
     color: rgb(var(--canvas-fg-1));
   }
 
-  /* A litmus example's expected answer in THE CHANGE (#2009). */
+  /* A litmus operation's THE CHANGE (#2009): plain values read in the canvas's ink. */
+  .review-litmus-change .review-diff__values {
+    color: rgb(var(--canvas-fg-1));
+  }
+
+  /* A litmus example's expected answer in THE CHANGE. */
   .review-litmus-change__answer[data-answer="yes"] {
     color: rgb(var(--status-ok-fg));
   }
