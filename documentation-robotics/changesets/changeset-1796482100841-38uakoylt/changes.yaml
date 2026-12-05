@@ -1,0 +1,164 @@
+- type: delete
+  elementId: application.applicationcomponent.open-ai-llm-provider
+  layerName: application
+  before:
+    id: ddfdd760-589f-4d25-886c-f2f6430fbcf0
+    path: application.applicationcomponent.open-ai-llm-provider
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: OpenAI LLM Provider
+    description: LLM provider for OpenAI models (GPT-4o, GPT-4-turbo, GPT-3.5-turbo) — implements the LLMProvider protocol to provide access to OpenAI's API for knowledge extraction and pipeline tasks
+    attributes:
+      type: service-component
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/llm/openai_provider.py
+          symbol: OpenAIProvider
+    metadata:
+      created_at: 2026-05-08T12:19:33.013Z
+      updated_at: 2026-05-08T12:19:33.013Z
+      version: 1
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:file-deleted
+  timestamp: 2026-12-05T14:48:48.821Z
+  sequenceNumber: 0
+- type: delete
+  elementId: application.applicationcomponent.open-router-chat-model
+  layerName: application
+  before:
+    id: 8475bd74-65a4-4678-9a54-d8918b746e76
+    path: application.applicationcomponent.open-router-chat-model
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: OpenRouter Chat Model
+    description: ChatModel adapter for OpenRouter-hosted models, with tool calls.
+    attributes:
+      type: service-component
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/llm/openrouter_chat.py
+          symbol: OpenRouterChatModel
+    metadata:
+      created_at: 2026-11-19T14:51:26.963Z
+      updated_at: 2026-11-19T14:51:26.963Z
+      version: 1
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:file-deleted
+  timestamp: 2026-12-05T14:48:48.821Z
+  sequenceNumber: 1
+- type: delete
+  elementId: application.applicationcomponent.open-router-llm-provider
+  layerName: application
+  before:
+    id: 203b42a7-ce86-472f-bd9b-2a4815615421
+    path: application.applicationcomponent.open-router-llm-provider
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: OpenRouter LLM Provider
+    description: LLMProvider adapter for the OpenRouter API, used by the provider router for pipeline LLM calls.
+    attributes:
+      type: service-component
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/llm/openrouter_provider.py
+          symbol: OpenRouterProvider
+    metadata:
+      created_at: 2026-11-19T14:51:26.963Z
+      updated_at: 2026-11-19T14:51:26.963Z
+      version: 1
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:file-deleted
+  timestamp: 2026-12-05T14:48:48.821Z
+  sequenceNumber: 2
+- type: delete
+  elementId: technology.systemsoftware.openai-sdk
+  layerName: technology
+  before:
+    id: 07dd2577-81bf-4437-b5bb-a975cebee16d
+    path: technology.systemsoftware.openai-sdk
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: openai-sdk
+    description: Official OpenAI Python client library used by the OpenAI LLM provider adapter to call GPT models.
+    attributes:
+      softwareType: middleware
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/requirements.txt
+          symbol: openai
+    metadata:
+      created_at: 2026-05-10T11:53:43.755Z
+      updated_at: 2026-05-10T11:53:43.755Z
+      version: 1
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:symbol-missing
+  timestamp: 2026-12-05T14:48:48.821Z
+  sequenceNumber: 3
+- type: delete
+  elementId: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
+  layerName: testing
+  before:
+    id: a88ae403-2e15-48af-b8ee-5b67b266aa3b
+    path: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
+    spec_node_id: testing.environmentfactor
+    type: environmentfactor
+    layer_id: testing
+    name: Pinned embedding model in the Hugging Face cache
+    description: Tests marked embedding_model need the all-MiniLM-L12-v2 sentence-transformers model in the local Hugging Face cache, downloaded once with network; deselect them with -m 'not embedding_model'.
+    attributes:
+      factorType: dependency-version
+      value: all-MiniLM-L12-v2 in the local Hugging Face cache
+      testImpact: Without it the two-pass benchmark replay tests fail with a message saying how to download it; every other replay test runs offline.
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/pytest.ini
+          symbol: embedding_model
+    metadata:
+      created_at: 2026-12-03T14:51:47.615Z
+      updated_at: 2026-12-03T14:51:47.615Z
+      version: 1
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:symbol-missing
+  timestamp: 2026-12-05T14:48:48.821Z
+  sequenceNumber: 4
+- type: relationship-delete
+  elementId: testing.testcoveragemodel.context-studio-backend-test-coverage-model::composes::testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
+  layerName: testing
+  before:
+    source: testing.testcoveragemodel.context-studio-backend-test-coverage-model
+    target: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
+    predicate: composes
+    layer: testing
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:symbol-missing
+  timestamp: 2026-12-05T14:48:48.821Z
+  sequenceNumber: 5
+- type: relationship-delete
+  elementId: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache::references::technology.systemsoftware.sentence-transformers
+  layerName: testing
+  before:
+    source: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
+    target: technology.systemsoftware.sentence-transformers
+    predicate: references
+    layer: testing
+    targetLayer: technology
+  origin:
+    by: agent
+    suggestedBy: candidate-delete:symbol-missing
+  timestamp: 2026-12-05T14:48:48.821Z
+  sequenceNumber: 6
