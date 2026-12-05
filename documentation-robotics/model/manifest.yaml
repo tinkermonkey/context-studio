@@ -52,7 +52,7 @@ layers:
       persona: 2
       softwarecapability: 15
       userworkflow: 5
-      workflowstep: 18
+      workflowstep: 19
   security:
     order: 4
     name: Security
@@ -183,7 +183,7 @@ layers:
       environmentfactor: 1
       inputspacepartition: 1
       outcomecategory: 2
-      testcasesketch: 49
+      testcasesketch: 52
       testcoveragemodel: 2
       testcoveragetarget: 33
 changeset_history:
@@ -438,6 +438,9 @@ changeset_history:
     action: committed
   - name: draft-litmus-tests-from-confusable-pairs
     committed_at: 2026-12-05T10:45:06.069Z
+    action: committed
+  - name: spurious-items-in-gold-check
+    committed_at: 2026-12-05T12:53:16.349Z
     action: committed
   - name: litmus-suggestions-only-from-tests-that-separate-the-typed-class
     committed_at: 2026-12-05T13:19:21.004Z

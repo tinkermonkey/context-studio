@@ -53,7 +53,7 @@ business.businessprocess.check-benchmark-gold:
   type: businessprocess
   layer_id: business
   name: Check Benchmark Gold
-  description: Open a gold-check proposal for a benchmark document, review it in the Review page's gold mode, write the gold back and replay to re-score.
+  description: Open a gold-check proposal for a benchmark document, review it in the Review page's gold mode, write the gold back and replay to re-score. Then propose the document's spurious items (what the recorded runs extract that matches nothing in gold) into the same gold-check dataset, judge them the same way (new element, another name of a gold element, or not an element) and write them back.
   source_reference:
     provenance: manual
     locations:

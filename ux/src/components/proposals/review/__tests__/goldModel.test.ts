@@ -152,6 +152,21 @@ describe("annotations", () => {
   });
 });
 
+describe("a check of the spurious candidates", () => {
+  it("is told from a gold check by its candidates", () => {
+    const plain = goldProposal();
+    expect(goldCheckOf(plain)!.spurious).toBe(false);
+    const meta = { ...(plain.client_metadata!.gold_check as Record<string, unknown>) };
+    meta.candidates = { "spurious-1": { title: "Puma", runs: 2, alternatives: {} } };
+    const spurious = goldProposal({
+      client_metadata: { ...plain.client_metadata, gold_check: meta },
+    });
+    const gold = goldCheckOf(spurious)!;
+    expect(gold.spurious).toBe(true);
+    expect(goldRow(spurious, gold).spurious).toBe(true);
+  });
+});
+
 describe("the Gold page's rows", () => {
   it("counts the check's progress and says what to do next", () => {
     const fresh = goldRow(goldProposal(), goldCheckOf(goldProposal())!);
