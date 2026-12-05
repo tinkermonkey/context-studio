@@ -290,6 +290,8 @@ Over REST (#1780, `adapters/web/advocate_routes.py`): `/api/advocates` (DELETE r
 - `LitmusRepository` — tests, attachments and examples
 - `DecisionModels` (Decision context) — the decision model that answers a test against its examples
 
+Tests are drafted by the `litmus_drafting` pipeline (#1996, `domain/pipelines/litmus_drafting/`). It finds confusable class pairs of a taxonomy: those people retyped one into the other in gold (most first), then siblings (same scheme and parent) whose embeddings are at least `min_similarity` alike (closest first). A pair a live test already sits on is skipped, and so is one with too little gold to measure. Per pair one LLM call reads both classes (definition, the taxonomy's notes on when to use the other, evidence signals) and a few gold passages of each, and writes one yes/no question and which class a yes means. `LitmusMeasurement.measure_draft` measures it on other gold passages of both classes, recording nothing. The drafts the keep rule would keep go into one review-only proposal: per test its create, an attachment toward the class a yes means and one away from the other, and the measured passages as gold examples. Applied, a test is a draft until it is measured in the library. The input `exclude_dataset_ids` keeps a holdout's gold out.
+
 ---
 
 ## 5. Target Directory Structure
@@ -356,7 +358,8 @@ local-server/
 │   │   ├── value_objects.py        # LitmusState, AttachedKind, Polarity, ExampleOrigin
 │   │   ├── events.py               # LitmusEntityCreated, LitmusEntityUpdated, LitmusEntityDeleted
 │   │   ├── services.py             # LitmusService
-│   │   ├── measurement.py          # LitmusMeasurement, KeepRule
+│   │   ├── measurement.py          # LitmusMeasurement, KeepRule, DraftMeasurement
+│   │   ├── drafting.py             # Naming and passages shared by what drafts tests
 │   │   └── ports.py                # LitmusRepository
 │   │
 │   ├── advocacy/                   # Bounded context: Advocates, taxonomy panels and opinions

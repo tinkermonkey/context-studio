@@ -1,0 +1,28 @@
+id: changeset-1796433086951-d10mekr97
+name: draft-litmus-tests-from-confusable-pairs
+description: |-
+  A refinement pipeline drafts litmus tests from confusable class pairs (#1996, design #1333). It finds the pairs (classes the reviewed gold says were mixed up, then sibling classes whose embeddings are close), asks an LLM to draft one yes/no question per pair from both classes' definitions, distinguish-from notes and a few gold passages, measures each draft against held-out gold passages with the litmus decision model and keep rule (LitmusMeasurement, nothing recorded), and proposes the ones the keep rule would keep as one review-only proposal on the taxonomy: the test, its two attachments (toward the class a yes means, away from the other) and its gold examples. Tests advise only; nothing retypes; the proposed tests start as drafts and are kept only by measuring them once applied.
+
+  **In scope:**
+  - `application.applicationprocess.litmus-drafting-pipeline`: the `litmus_drafting` pipeline type (domain/pipelines/litmus_drafting/), its default configuration and registration
+  - `data-store.collection.litmus-drafting-runs`: its run subclass table and migration
+  - LitmusMeasurement gains a way to measure a draft question against examples without recording it
+  - The draft-test naming helpers #1995 (review why) built move to domain/litmus so both use them
+
+  **Out of scope:** a page or button to start a run (it runs through POST /api/pipelines/litmus_drafting/run and scripts/run_pipeline.py like the other refinement pipelines); asking tests during extraction (#1997).
+
+  **Done when:** a run on the DR spec taxonomy proposes measured tests; orchestrator and configuration tests pass.
+
+  **Gaps accepted:** no business process or feature link for the pipeline (the catalog has none between an application process and a feature, and the litmus feature has no business process yet); the runs table has no fields, indexes or rules modelled, as the other run subclass tables.
+created: 2026-12-05T01:11:26.960Z
+modified: 2026-12-05T01:11:53.933Z
+status: staged
+baseSnapshot: v2:sha256:74f600208b9516f86e9f810d985b1030b345b5895c61957424119c0cea066448
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 13
+  modifications: 0
+  deletions: 0
+lastSequence: 12

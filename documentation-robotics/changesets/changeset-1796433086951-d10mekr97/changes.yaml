@@ -1,0 +1,168 @@
+- type: add
+  elementId: application.applicationprocess.litmus-drafting-pipeline
+  layerName: application
+  after:
+    id: 83b3bcee-923d-4239-acda-2fef32737c99
+    path: application.applicationprocess.litmus-drafting-pipeline
+    spec_node_id: application.applicationprocess
+    type: applicationprocess
+    layer_id: application
+    name: Litmus Drafting Pipeline
+    description: "The litmus_drafting pipeline type (domain/pipelines/litmus_drafting/): input {taxonomy_id, max_pairs?, exclude_dataset_ids?}. Finds confusable class pairs in the taxonomy: first those the reviewed gold says were mixed up (a person applied an extracted individual with another class than proposed, ranked by how often), then sibling classes (same concept scheme and parent) whose embeddings are close, ranked by cosine. A pair a non-retired test already sits on both classes of is skipped, and so is one with too few gold passages on either side. For each pair (one item each) an LLM drafts one yes/no question from both classes' definitions, distinguish-from notes, evidence signals and a few gold passages of each, saying which class a yes means. The draft is measured against held-out gold passages of both classes with the litmus decision model and keep rule (LitmusMeasurement.measure_draft, nothing recorded). The drafts the keep rule would keep are proposed as one review-only proposal on the taxonomy: per test its create, two attachments (toward the class a yes means, away from the other) and its measured gold examples (origin gold), with the agreement in the rationale. Tests advise only; the proposed tests start as drafts. The run's result lists every pair with its source, draft, agreement and outcome, and the LLM and decision-model cost."
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/domain/pipelines/litmus_drafting/orchestrator.py
+          symbol: LitmusDraftingOrchestrator
+    metadata:
+      created_at: 2026-12-05T01:11:35.083Z
+      updated_at: 2026-12-05T01:11:35.083Z
+      version: 1
+  timestamp: 2026-12-05T01:11:35.090Z
+  sequenceNumber: 0
+- type: add
+  elementId: data-store.collection.litmus-drafting-runs
+  layerName: data-store
+  after:
+    id: e1b27c8f-2b39-46c3-86bb-ce6ac6ec260b
+    path: data-store.collection.litmus-drafting-runs
+    spec_node_id: data-store.collection
+    type: collection
+    layer_id: data-store
+    name: litmus_drafting_runs
+    description: The litmus_drafting run subclass table (pipeline_runs family, joined on id with ON DELETE CASCADE); what a run drafted and measured is in its result, and what it proposed is a change proposal.
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/persistence/sqlite/models.py
+          symbol: LitmusDraftingRun
+    metadata:
+      created_at: 2026-12-05T01:11:35.083Z
+      updated_at: 2026-12-05T01:11:35.083Z
+      version: 1
+  timestamp: 2026-12-05T01:11:35.090Z
+  sequenceNumber: 1
+- type: relationship-add
+  elementId: application.applicationprocess.litmus-drafting-pipeline::realizes::application.applicationservice.pipeline-selection-service
+  layerName: application
+  after:
+    source: application.applicationprocess.litmus-drafting-pipeline
+    target: application.applicationservice.pipeline-selection-service
+    predicate: realizes
+    layer: application
+    category: structural
+  timestamp: 2026-12-05T01:11:40.801Z
+  sequenceNumber: 2
+- type: relationship-add
+  elementId: application.applicationprocess.litmus-drafting-pipeline::satisfies::motivation.requirement.litmus-tests-change-only-through-proposals
+  layerName: application
+  after:
+    source: application.applicationprocess.litmus-drafting-pipeline
+    target: motivation.requirement.litmus-tests-change-only-through-proposals
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T01:11:40.801Z
+  sequenceNumber: 3
+- type: relationship-add
+  elementId: application.applicationprocess.litmus-drafting-pipeline::satisfies::motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable
+  layerName: application
+  after:
+    source: application.applicationprocess.litmus-drafting-pipeline
+    target: motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable
+    predicate: satisfies
+    layer: application
+    targetLayer: motivation
+    category: structural
+  timestamp: 2026-12-05T01:11:40.801Z
+  sequenceNumber: 4
+- type: relationship-add
+  elementId: application.applicationprocess.litmus-drafting-pipeline::accesses::data-model.objectschema.proposal-decision-entity
+  layerName: application
+  after:
+    source: application.applicationprocess.litmus-drafting-pipeline
+    target: data-model.objectschema.proposal-decision-entity
+    predicate: accesses
+    layer: application
+    targetLayer: data-model
+    category: structural
+  timestamp: 2026-12-05T01:11:40.801Z
+  sequenceNumber: 5
+- type: relationship-add
+  elementId: application.applicationservice.proposal-service::serves::application.applicationprocess.litmus-drafting-pipeline
+  layerName: application
+  after:
+    source: application.applicationservice.proposal-service
+    target: application.applicationprocess.litmus-drafting-pipeline
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-05T01:11:40.801Z
+  sequenceNumber: 6
+- type: relationship-add
+  elementId: application.applicationservice.llmprovider::serves::application.applicationprocess.litmus-drafting-pipeline
+  layerName: application
+  after:
+    source: application.applicationservice.llmprovider
+    target: application.applicationprocess.litmus-drafting-pipeline
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-05T01:11:40.801Z
+  sequenceNumber: 7
+- type: relationship-add
+  elementId: application.applicationservice.ontology-repository::serves::application.applicationprocess.litmus-drafting-pipeline
+  layerName: application
+  after:
+    source: application.applicationservice.ontology-repository
+    target: application.applicationprocess.litmus-drafting-pipeline
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-05T01:11:40.801Z
+  sequenceNumber: 8
+- type: relationship-add
+  elementId: application.applicationservice.pipeline-run-status-writer::serves::application.applicationprocess.litmus-drafting-pipeline
+  layerName: application
+  after:
+    source: application.applicationservice.pipeline-run-status-writer
+    target: application.applicationprocess.litmus-drafting-pipeline
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-05T01:11:40.801Z
+  sequenceNumber: 9
+- type: relationship-add
+  elementId: application.applicationservice.litmus-measurement::serves::application.applicationprocess.litmus-drafting-pipeline
+  layerName: application
+  after:
+    source: application.applicationservice.litmus-measurement
+    target: application.applicationprocess.litmus-drafting-pipeline
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-05T01:11:44.740Z
+  sequenceNumber: 10
+- type: relationship-add
+  elementId: application.applicationservice.litmus-service::serves::application.applicationprocess.litmus-drafting-pipeline
+  layerName: application
+  after:
+    source: application.applicationservice.litmus-service
+    target: application.applicationprocess.litmus-drafting-pipeline
+    predicate: serves
+    layer: application
+    category: structural
+  timestamp: 2026-12-05T01:11:44.740Z
+  sequenceNumber: 11
+- type: relationship-add
+  elementId: data-store.collection.litmus-drafting-runs::references::data-store.collection.pipeline-runs
+  layerName: data-store
+  after:
+    source: data-store.collection.litmus-drafting-runs
+    target: data-store.collection.pipeline-runs
+    predicate: references
+    layer: data-store
+    category: structural
+  timestamp: 2026-12-05T01:11:49.165Z
+  sequenceNumber: 12

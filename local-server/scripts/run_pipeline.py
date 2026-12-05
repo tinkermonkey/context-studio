@@ -71,6 +71,7 @@ from adapters.factories.orchestrator_factory import (
 )
 from adapters.interchange.dr_predicates import DrPredicateRules
 from adapters.interchange.dr_relationships import DrRelationshipRules
+from adapters.factories.litmus_factory import build_litmus_measurement
 from adapters.llm.provider_router import LLMProviderRouter
 from adapters.nlp.spacy_processor import SpacyNLPProcessor
 from adapters.persistence.sqlite.advocate_repo import (
@@ -80,6 +81,7 @@ from adapters.persistence.sqlite.advocate_repo import (
 from adapters.persistence.sqlite.approval_policy_repo import SQLiteApprovalPolicyRepository
 from adapters.persistence.sqlite.change_repo import SQLiteChangeRepository
 from adapters.persistence.sqlite.claim_repo import SQLiteClaimRepository
+from adapters.persistence.sqlite.litmus_repo import SQLiteLitmusRepository
 from adapters.persistence.sqlite.connection import DatabaseManager
 from adapters.persistence.sqlite.entity_source_repo import SQLiteEntitySourceRepository
 from adapters.persistence.sqlite.extraction_repo import SQLiteExtractionRepository
@@ -102,6 +104,7 @@ from domain.advocacy.opinions import OpinionService
 from domain.advocacy.services import AdvocateService
 from domain.extraction.ports import NLPProcessor, ReferenceSource
 from domain.extraction.services import ExtractionService
+from domain.litmus.services import LitmusService
 from domain.ontology.ports import EmbeddingService, OntologyRepository
 from domain.ontology.services import OntologyService
 from domain.pipelines.bootstrap import register_pipelines
@@ -398,9 +401,13 @@ def build_app_state(
         schema_index=schema_vector_index,
         individual_index=individual_vector_index,
     )
+    # Litmus tests: a litmus_drafting run proposes them, and a revert undoes them
+    litmus_repo = SQLiteLitmusRepository(shared)
+    litmus_service = LitmusService(litmus_repo, ontology_repo, event_publisher)
     revert_service = RevertService(
         change_repo=change_repo,
         ontology_repo=ontology_repo,
+        litmus_repo=litmus_repo,
         schema_index=schema_vector_index,
         individual_index=individual_vector_index,
         event_publisher=event_publisher,
@@ -417,7 +424,9 @@ def build_app_state(
         transaction_scope=transaction_scope,
         event_publisher=event_publisher,
         entity_sources=SQLiteEntitySourceRepository(shared),
+        litmus_service=litmus_service,
     )
+    decision_models = build_decision_models(settings.decision_models, llm_provider)
 
     advocate_repo = SQLiteAdvocateRepository(shared)
 
@@ -428,7 +437,9 @@ def build_app_state(
             SQLiteAdvocateOpinionRepository(shared), advocate_repo, proposal_repo
         ),
         ontology_repo=ontology_repo,
-        decision_models=build_decision_models(settings.decision_models, llm_provider),
+        decision_models=decision_models,
+        litmus_service=litmus_service,
+        litmus_measurement=build_litmus_measurement(settings, litmus_service, decision_models),
         proposal_service=proposal_service,
         claim_service=ClaimService(SQLiteClaimRepository(shared), ontology_repo),
         extraction_repo=extraction_repo,
