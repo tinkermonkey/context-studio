@@ -9,7 +9,6 @@ from domain.pipelines.entities import PipelineType
 from domain.pipelines.individual_extraction.configurations.default import (
     get_default_config,
     get_find_then_type_config,
-    get_openrouter_config,
     get_single_call_config,
 )
 from domain.pipelines.individual_extraction.configurations.open_v1 import (
@@ -56,7 +55,6 @@ def register_individual_extraction(
        - "extraction-single-call": single-call (Anthropic/Claude Opus 5.5)
        - "extraction-find-then-type": find-then-type (Anthropic/Claude Haiku 5.5)
        - "extraction-default": two-pass (Anthropic/Claude Haiku 5.5)
-       - "extraction-openrouter-default": two-pass (OpenRouter/Gemini 3 Flash)
        - "extraction-open-v1": the open spaCy-based pipeline
 
     Args:
@@ -97,14 +95,6 @@ def register_individual_extraction(
             "extraction-default",
             get_default_config(),
             default=True,
-        )
-
-        # Two-pass with OpenRouter (Gemini 3 Flash)
-        config_registry.register(
-            PipelineType.INDIVIDUAL_EXTRACTION,
-            "default",
-            "extraction-openrouter-default",
-            get_openrouter_config(),
         )
 
         # Open spaCy-based config

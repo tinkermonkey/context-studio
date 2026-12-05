@@ -168,7 +168,7 @@ class TestDeferredImports:
 
 def test_importing_the_app_does_not_load_the_heavy_libraries():
     """The deferred packages stay off the start-up path (#1721)."""
-    heavy = ["spacy", "sklearn", "openai", "anthropic", "trafilatura", "pypdf"]
+    heavy = ["spacy", "sklearn", "anthropic", "trafilatura", "pypdf"]
     code = (
         f"import sys; sys.path.insert(0, {SERVER_ROOT!r})\n"
         "import app\n"

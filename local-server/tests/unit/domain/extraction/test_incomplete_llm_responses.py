@@ -354,9 +354,9 @@ class TestRecordedConfiguration:
     def test_the_configuration_given_is_recorded(self):
         llm = _ScriptedLLM((IDENTIFIED, "stop"), (RELATED, "stop"))
 
-        _, run = _extract(llm, configuration_ref="extraction-openrouter-default")
+        _, run = _extract(llm, configuration_ref="two-pass-other")
 
-        assert run.pipeline_config_ref == "extraction-openrouter-default"
+        assert run.pipeline_config_ref == "two-pass-other"
 
     def test_a_caller_outside_a_pipeline_run_records_none(self):
         llm = _ScriptedLLM((IDENTIFIED, "stop"), (RELATED, "stop"))

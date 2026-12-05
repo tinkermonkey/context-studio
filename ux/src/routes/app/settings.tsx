@@ -10,11 +10,8 @@ import { ErrorBanner } from "@/components/ui/ErrorBanner";
 import { McpConnectionPanel } from "@/components/settings/McpConnectionPanel";
 import { COPY } from "./settings/copy";
 
-const LLM_KEY_FIELDS = [
-  { key: "openai_api_key", label: COPY.openaiKeyLabel },
-  { key: "anthropic_api_key", label: COPY.anthropicKeyLabel },
-  { key: "openrouter_api_key", label: COPY.openrouterKeyLabel },
-] as const;
+// Anthropic is the only LLM provider (#2037)
+const LLM_KEY_FIELDS = [{ key: "anthropic_api_key", label: COPY.anthropicKeyLabel }] as const;
 
 export const Route = createFileRoute("/app/settings")({
   component: SettingsPage,

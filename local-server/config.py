@@ -17,7 +17,6 @@ from pydantic import (
     ConfigDict,
     Field,
     ValidationError,
-    ValidationInfo,
     field_validator,
     model_validator,
 )
@@ -179,81 +178,68 @@ class LoggingConfig(BaseModel):
     backup_count: int = Field(default=5, description="Number of backup log files")
 
 
-# LLM key fields that fall back to an environment variable when config.json leaves them empty.
-LLM_KEY_ENV_FALLBACKS = {
-    "openai_api_key": "OPENAI_API_KEY",
-    "anthropic_api_key": "ANTHROPIC_API_KEY",
-    "openrouter_api_key": "OPENROUTER_API_KEY",
-}
-
-
-def _warn_unusable_llm_key(field_name: str, value: Any) -> None:
-    """Log that an LLM key in config.json is not a string and counts as not set."""
-    kind = "null" if value is None else f"a {type(value).__name__}, not a string"
-    _config_logger.warning(
-        f"llm.{field_name} in config.json is {kind}; treating it as not set"
-        f" (the {LLM_KEY_ENV_FALLBACKS[field_name]} environment variable applies,"
-        " if set). Features that call a model stay disabled until a key is set."
-    )
+# Keys of LLM providers Context Studio no longer uses: Anthropic is the only one (#2037)
+REMOVED_LLM_KEYS = ("openai_api_key", "openrouter_api_key")
 
 
 def _drop_unusable_llm_keys(config_data: Any) -> None:
     """
-    Warn once for each LLM key that is not a string and remove it, so it is not
-    warned about again on each validation pass.
+    Warn once for an LLM key that is not a string, or that belongs to a
+    provider no longer used, and remove it, so it is not warned about again on
+    each validation pass.
     """
     llm = config_data.get("llm") if isinstance(config_data, dict) else None
     if not isinstance(llm, dict):
         return
-    for field_name in LLM_KEY_ENV_FALLBACKS:
-        if field_name in llm and not isinstance(llm[field_name], str):
-            _warn_unusable_llm_key(field_name, llm.pop(field_name))
+    if "anthropic_api_key" in llm and not isinstance(llm["anthropic_api_key"], str):
+        _warn_unusable_llm_key(llm.pop("anthropic_api_key"))
+    for field_name in REMOVED_LLM_KEYS:
+        if field_name in llm:
+            llm.pop(field_name)
+            _config_logger.warning(
+                f"llm.{field_name} in config.json is ignored: Anthropic is the only LLM"
+                " provider, and its key is llm.anthropic_api_key. The next save of the"
+                " settings drops it."
+            )
+
+
+def _warn_unusable_llm_key(value: Any) -> None:
+    """Log that the Anthropic key in config.json is not a string and counts as not set."""
+    kind = "null" if value is None else f"a {type(value).__name__}, not a string"
+    _config_logger.warning(
+        f"llm.anthropic_api_key in config.json is {kind}; treating it as not set."
+        " Features that call a model stay disabled until a key is set."
+    )
 
 
 class LLMConfig(BaseModel):
-    """LLM provider configuration section"""
+    """
+    LLM provider configuration section. Anthropic is the only LLM provider, and
+    its key is read from config.json only: no environment variable applies.
+    """
 
-    openai_api_key: str = Field(default="", description="OpenAI API key")
-    anthropic_api_key: str = Field(default="", description="Anthropic API key")
-    openrouter_api_key: str = Field(default="", description="OpenRouter API key")
+    anthropic_api_key: str = Field(
+        default="",
+        description=(
+            "Anthropic API key, the only LLM provider's. Empty: the app runs, and"
+            " features that call a model refuse until a key is set"
+        ),
+    )
 
-    @field_validator("openai_api_key", "anthropic_api_key", "openrouter_api_key", mode="before")
+    @field_validator("anthropic_api_key", mode="before")
     @classmethod
-    def unusable_key_is_not_set(cls, value: Any, info: ValidationInfo) -> Any:
+    def unusable_key_is_not_set(cls, value: Any) -> Any:
         """
         Treat a null (or otherwise non-string) key as not set, with a warning.
 
         null is the natural way to write "no key", and an unusable key must not
-        cost the rest of config.json. The environment fallback then applies, and
-        the features that call a model stay disabled until a key is set.
+        cost the rest of config.json. The features that call a model stay
+        disabled until a key is set.
         """
         if isinstance(value, str):
             return value
-        _warn_unusable_llm_key(str(info.field_name), value)
+        _warn_unusable_llm_key(value)
         return ""
-
-    @model_validator(mode="after")
-    def apply_env_fallbacks(self) -> "LLMConfig":
-        for field_name, env_var in LLM_KEY_ENV_FALLBACKS.items():
-            if not getattr(self, field_name):
-                setattr(self, field_name, os.environ.get(env_var, ""))
-        return self
-
-
-def without_env_derived_keys(settings_dump: dict) -> dict:
-    """
-    Blank LLM keys whose value came from the environment, before writing config.json.
-
-    The env fallback fills empty keys at load time; writing those values back
-    would copy secrets from .env into config.json (which may be committed).
-    """
-    llm = settings_dump.get("llm")
-    if isinstance(llm, dict):
-        for field_name, env_var in LLM_KEY_ENV_FALLBACKS.items():
-            value = llm.get(field_name)
-            if value and value == os.environ.get(env_var):
-                llm[field_name] = ""
-    return settings_dump
 
 
 class ReferenceUpstreamConfig(BaseModel):
@@ -343,9 +329,8 @@ class ChatConfig(BaseModel):
         default="claude-sonnet-5-5",
         min_length=1,
         description=(
-            "Model the chat assistant uses. A bare Claude id routes to Anthropic"
-            " when its key works, else to OpenRouter; OpenRouter ids"
-            " ('vendor/model') route to OpenRouter."
+            "Claude model id the chat assistant uses (Anthropic is the only LLM"
+            " provider), e.g. claude-sonnet-5-5"
         ),
     )
     max_tool_rounds: int = Field(
@@ -729,7 +714,7 @@ class ConfigurationManager:
                 # Defaulted: leave it out so it keeps following server.ui_base_url
                 settings_dump["server"].pop("cors_origins", None)
             with open(self.config_file, "w") as f:
-                json.dump(without_env_derived_keys(settings_dump), f, indent=2)
+                json.dump(settings_dump, f, indent=2)
             _config_logger.info(f"Successfully saved configuration to {self.config_file}")
             return True
         except PermissionError as e:

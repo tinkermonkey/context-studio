@@ -1,0 +1,527 @@
+- type: delete
+  elementId: application.applicationcomponent.open-router-llm-provider
+  layerName: application
+  before:
+    id: 203b42a7-ce86-472f-bd9b-2a4815615421
+    path: application.applicationcomponent.open-router-llm-provider
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: OpenRouter LLM Provider
+    description: LLMProvider adapter for the OpenRouter API, used by the provider router for pipeline LLM calls.
+    attributes:
+      type: service-component
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/llm/openrouter_provider.py
+          symbol: OpenRouterProvider
+    metadata:
+      created_at: 2026-11-19T14:51:26.963Z
+      updated_at: 2026-11-19T14:51:26.963Z
+      version: 1
+  timestamp: 2026-12-05T14:09:34.913Z
+  sequenceNumber: 0
+- type: relationship-delete
+  elementId: application.applicationcomponent.open-router-llm-provider::realizes::application.applicationservice.extraction-service
+  layerName: application
+  before:
+    source: application.applicationcomponent.open-router-llm-provider
+    target: application.applicationservice.extraction-service
+    predicate: realizes
+    layer: application
+  timestamp: 2026-12-05T14:09:34.916Z
+  sequenceNumber: 1
+- type: relationship-delete
+  elementId: application.applicationcomponent.llm-provider-router::uses::application.applicationcomponent.open-router-llm-provider
+  layerName: application
+  before:
+    source: application.applicationcomponent.llm-provider-router
+    target: application.applicationcomponent.open-router-llm-provider
+    predicate: uses
+    layer: application
+  timestamp: 2026-12-05T14:09:34.918Z
+  sequenceNumber: 2
+- type: relationship-delete
+  elementId: technology.systemsoftware.httpx::serves::application.applicationcomponent.open-router-llm-provider
+  layerName: technology
+  before:
+    source: technology.systemsoftware.httpx
+    target: application.applicationcomponent.open-router-llm-provider
+    predicate: serves
+    layer: technology
+    targetLayer: application
+  timestamp: 2026-12-05T14:09:34.921Z
+  sequenceNumber: 3
+- type: relationship-delete
+  elementId: application.applicationcomponent.open-router-chat-model::uses::application.applicationcomponent.open-router-llm-provider
+  layerName: application
+  before:
+    source: application.applicationcomponent.open-router-chat-model
+    target: application.applicationcomponent.open-router-llm-provider
+    predicate: uses
+    layer: application
+  timestamp: 2026-12-05T14:09:34.923Z
+  sequenceNumber: 4
+- type: relationship-delete
+  elementId: application.applicationcomponent.open-router-llm-provider::realizes::application.applicationservice.llmprovider
+  layerName: application
+  before:
+    source: application.applicationcomponent.open-router-llm-provider
+    target: application.applicationservice.llmprovider
+    predicate: realizes
+    layer: application
+  timestamp: 2026-12-05T14:09:34.926Z
+  sequenceNumber: 5
+- type: delete
+  elementId: application.applicationcomponent.open-router-chat-model
+  layerName: application
+  before:
+    id: 8475bd74-65a4-4678-9a54-d8918b746e76
+    path: application.applicationcomponent.open-router-chat-model
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: OpenRouter Chat Model
+    description: ChatModel adapter for OpenRouter-hosted models, with tool calls.
+    attributes:
+      type: service-component
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/llm/openrouter_chat.py
+          symbol: OpenRouterChatModel
+    metadata:
+      created_at: 2026-11-19T14:51:26.963Z
+      updated_at: 2026-11-19T14:51:26.963Z
+      version: 1
+  timestamp: 2026-12-05T14:09:34.931Z
+  sequenceNumber: 6
+- type: relationship-delete
+  elementId: application.applicationcomponent.open-router-chat-model::realizes::application.applicationservice.chat-service
+  layerName: application
+  before:
+    source: application.applicationcomponent.open-router-chat-model
+    target: application.applicationservice.chat-service
+    predicate: realizes
+    layer: application
+  timestamp: 2026-12-05T14:09:34.936Z
+  sequenceNumber: 7
+- type: relationship-delete
+  elementId: technology.systemsoftware.httpx::serves::application.applicationcomponent.open-router-chat-model
+  layerName: technology
+  before:
+    source: technology.systemsoftware.httpx
+    target: application.applicationcomponent.open-router-chat-model
+    predicate: serves
+    layer: technology
+    targetLayer: application
+  timestamp: 2026-12-05T14:09:34.939Z
+  sequenceNumber: 8
+- type: relationship-delete
+  elementId: application.applicationcomponent.llm-provider-router::uses::application.applicationcomponent.open-router-chat-model
+  layerName: application
+  before:
+    source: application.applicationcomponent.llm-provider-router
+    target: application.applicationcomponent.open-router-chat-model
+    predicate: uses
+    layer: application
+  timestamp: 2026-12-05T14:09:34.943Z
+  sequenceNumber: 9
+- type: relationship-delete
+  elementId: application.applicationcomponent.open-router-chat-model::realizes::application.applicationservice.chat-model
+  layerName: application
+  before:
+    source: application.applicationcomponent.open-router-chat-model
+    target: application.applicationservice.chat-model
+    predicate: realizes
+    layer: application
+  timestamp: 2026-12-05T14:09:34.946Z
+  sequenceNumber: 10
+- type: delete
+  elementId: application.applicationcomponent.open-ai-llm-provider
+  layerName: application
+  before:
+    id: ddfdd760-589f-4d25-886c-f2f6430fbcf0
+    path: application.applicationcomponent.open-ai-llm-provider
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: OpenAI LLM Provider
+    description: LLM provider for OpenAI models (GPT-4o, GPT-4-turbo, GPT-3.5-turbo) — implements the LLMProvider protocol to provide access to OpenAI's API for knowledge extraction and pipeline tasks
+    attributes:
+      type: service-component
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/llm/openai_provider.py
+          symbol: OpenAIProvider
+    metadata:
+      created_at: 2026-05-08T12:19:33.013Z
+      updated_at: 2026-05-08T12:19:33.013Z
+      version: 1
+  timestamp: 2026-12-05T14:09:34.954Z
+  sequenceNumber: 11
+- type: relationship-delete
+  elementId: application.applicationcomponent.open-ai-llm-provider::realizes::application.applicationservice.extraction-service
+  layerName: application
+  before:
+    source: application.applicationcomponent.open-ai-llm-provider
+    target: application.applicationservice.extraction-service
+    predicate: realizes
+    layer: application
+    properties:
+      source_provenance: inferred
+      confidence: high
+  timestamp: 2026-12-05T14:09:34.961Z
+  sequenceNumber: 12
+- type: relationship-delete
+  elementId: apm.span.llm-completion-span::monitors::application.applicationcomponent.open-ai-llm-provider
+  layerName: apm
+  before:
+    source: apm.span.llm-completion-span
+    target: application.applicationcomponent.open-ai-llm-provider
+    predicate: monitors
+    layer: apm
+    targetLayer: application
+  timestamp: 2026-12-05T14:09:34.966Z
+  sequenceNumber: 13
+- type: relationship-delete
+  elementId: application.applicationcomponent.llm-provider-router::uses::application.applicationcomponent.open-ai-llm-provider
+  layerName: application
+  before:
+    source: application.applicationcomponent.llm-provider-router
+    target: application.applicationcomponent.open-ai-llm-provider
+    predicate: uses
+    layer: application
+  timestamp: 2026-12-05T14:09:34.971Z
+  sequenceNumber: 14
+- type: relationship-delete
+  elementId: application.applicationcomponent.open-ai-llm-provider::realizes::application.applicationservice.llmprovider
+  layerName: application
+  before:
+    source: application.applicationcomponent.open-ai-llm-provider
+    target: application.applicationservice.llmprovider
+    predicate: realizes
+    layer: application
+  timestamp: 2026-12-05T14:09:34.976Z
+  sequenceNumber: 15
+- type: delete
+  elementId: technology.systemsoftware.openai-sdk
+  layerName: technology
+  before:
+    id: 07dd2577-81bf-4437-b5bb-a975cebee16d
+    path: technology.systemsoftware.openai-sdk
+    spec_node_id: technology.systemsoftware
+    type: systemsoftware
+    layer_id: technology
+    name: openai-sdk
+    description: Official OpenAI Python client library used by the OpenAI LLM provider adapter to call GPT models.
+    attributes:
+      softwareType: middleware
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: local-server/requirements.txt
+          symbol: openai
+    metadata:
+      created_at: 2026-05-10T11:53:43.755Z
+      updated_at: 2026-05-10T11:53:43.755Z
+      version: 1
+  timestamp: 2026-12-05T14:09:34.988Z
+  sequenceNumber: 16
+- type: relationship-delete
+  elementId: technology.systemsoftware.openai-sdk::depends-on::technology.systemsoftware.python
+  layerName: technology
+  before:
+    source: technology.systemsoftware.openai-sdk
+    target: technology.systemsoftware.python
+    predicate: depends-on
+    layer: technology
+  timestamp: 2026-12-05T14:09:34.994Z
+  sequenceNumber: 17
+- type: relationship-delete
+  elementId: technology.systemsoftware.openai-sdk::serves::application.applicationcomponent.llm-provider-router
+  layerName: technology
+  before:
+    source: technology.systemsoftware.openai-sdk
+    target: application.applicationcomponent.llm-provider-router
+    predicate: serves
+    layer: technology
+    targetLayer: application
+  timestamp: 2026-12-05T14:09:35.000Z
+  sequenceNumber: 18
+- type: relationship-delete
+  elementId: technology.systemsoftware.openai-sdk::satisfies::motivation.constraint.external-llm-provider-required
+  layerName: technology
+  before:
+    source: technology.systemsoftware.openai-sdk
+    target: motivation.constraint.external-llm-provider-required
+    predicate: satisfies
+    layer: technology
+    targetLayer: motivation
+  timestamp: 2026-12-05T14:09:35.006Z
+  sequenceNumber: 19
+- type: update
+  elementId: motivation.constraint.external-llm-provider-required
+  layerName: motivation
+  before:
+    id: 9be80690-c775-4f4b-9b2a-f50c68715fc1
+    path: motivation.constraint.external-llm-provider-required
+    spec_node_id: motivation.constraint
+    type: constraint
+    layer_id: motivation
+    name: External LLM Provider Required
+    description: Extraction, chat and refinement need an Anthropic, OpenAI or OpenRouter key (decision models optionally Cloudflare Workers AI); the default extraction costs about $0.7-1.5 per document.
+    attributes: &a1
+      constraintType: external
+    source_reference: &a2
+      provenance: manual
+      locations:
+        - file: README.md
+    metadata: &a3
+      created_at: 2026-11-19T16:14:23.186Z
+      updated_at: 2026-11-19T16:14:23.186Z
+      version: 1
+  after:
+    id: 9be80690-c775-4f4b-9b2a-f50c68715fc1
+    path: motivation.constraint.external-llm-provider-required
+    spec_node_id: motivation.constraint
+    type: constraint
+    layer_id: motivation
+    name: Anthropic Key Required
+    description: Extraction, chat and refinement need an Anthropic API key in config.json (llm.anthropic_api_key); Anthropic is the only LLM provider, with no aggregators and no fallback (decision models optionally Cloudflare Workers AI). The default extraction costs about $0.7-1.5 per document.
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-05T14:09:40.710Z
+  sequenceNumber: 20
+- type: update
+  elementId: security.threat.workspace-data-sent-to-llm-providers
+  layerName: security
+  before:
+    id: f22d390b-c708-4255-af6c-d65597b61440
+    path: security.threat.workspace-data-sent-to-llm-providers
+    spec_node_id: security.threat
+    type: threat
+    layer_id: security
+    name: Workspace Data Sent to LLM Providers
+    description: Source text, ontology content and chat go to Anthropic, OpenAI, OpenRouter or Cloudflare during extraction, chat, refinement and triage.
+    attributes: &a4
+      threatens: data
+      likelihood: high
+      impact: moderate
+      criticality: medium
+      description: Workspace content leaves the machine for LLM calls
+    source_reference: &a5
+      provenance: manual
+      locations:
+        - file: README.md
+    accepted_gaps: &a6
+      - direction: incoming
+        predicate: mitigates
+        other_spec_node_id: security.countermeasure
+        reason: Inherent to using external LLM providers (constraint external-llm-provider-required); no technical countermeasure exists. The owner chooses the provider in config.json.
+        decided_by: agent
+        decided_at: 2026-11-19T16:36:37.056Z
+        changeset: changeset-1795099306929-dmd727eav
+    metadata: &a7
+      created_at: 2026-11-19T16:18:36.733Z
+      updated_at: 2026-11-19T16:18:36.733Z
+      version: 1
+  after:
+    id: f22d390b-c708-4255-af6c-d65597b61440
+    path: security.threat.workspace-data-sent-to-llm-providers
+    spec_node_id: security.threat
+    type: threat
+    layer_id: security
+    name: Workspace Data Sent to LLM Providers
+    description: Source text, ontology content and chat go to Anthropic (and, for a Clef decision model, Cloudflare) during extraction, chat, refinement and triage. No model aggregator sees them.
+    attributes: *a4
+    source_reference: *a5
+    accepted_gaps: *a6
+    metadata: *a7
+  timestamp: 2026-12-05T14:09:40.732Z
+  sequenceNumber: 21
+- type: update
+  elementId: application.applicationcomponent.llm-provider-router
+  layerName: application
+  before:
+    id: fb040a66-cac1-4907-8612-c8468399e183
+    path: application.applicationcomponent.llm-provider-router
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: LLM Provider Router
+    description: "Infrastructure adapter routing LLM completion requests to the appropriate provider — selects between OpenAI, Anthropic and OpenRouter providers based on the model and exposes the available provider list for health checks. With no key configured it is built with no providers: the app starts, and every completion or chat turn refuses with a message naming the llm.* config fields."
+    attributes: &a8
+      type: service-component
+    source_reference: &a9
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/llm/provider_router.py
+          symbol: LLMProviderRouter
+    metadata: &a10
+      created_at: 2026-05-07T22:15:35.396Z
+      updated_at: 2026-05-07T22:15:35.396Z
+      version: 1
+  after:
+    id: fb040a66-cac1-4907-8612-c8468399e183
+    path: application.applicationcomponent.llm-provider-router
+    spec_node_id: application.applicationcomponent
+    type: applicationcomponent
+    layer_id: application
+    name: LLM Provider Router
+    description: "Infrastructure adapter in front of the one LLM provider, Anthropic: completions go to the Anthropic provider and chat turns to the Anthropic chat model, and the SDK's failures become the domain's errors. A rejected key, an unknown model, the rate limit or a failed answer raises a clear error; nothing falls back to another provider. With no key configured it is built with no provider: the app starts, and every completion or chat turn refuses with a message naming llm.anthropic_api_key."
+    attributes: *a8
+    source_reference: *a9
+    metadata: *a10
+  timestamp: 2026-12-05T14:09:40.750Z
+  sequenceNumber: 22
+- type: update
+  elementId: application.applicationfunction.llm-provider-routing
+  layerName: application
+  before:
+    id: b42daa9e-049c-4203-b652-00acf9293b52
+    path: application.applicationfunction.llm-provider-routing
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: LLM Provider Routing
+    description: Application function that routes LLM requests to the appropriate provider (OpenAI, Anthropic) via the LLMProviderRouter in the llm adapter
+    source_reference: &a11
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/llm
+    metadata: &a12
+      created_at: 2026-03-24T09:22:53.703Z
+      updated_at: 2026-03-24T09:22:53.703Z
+      version: 1
+  after:
+    id: b42daa9e-049c-4203-b652-00acf9293b52
+    path: application.applicationfunction.llm-provider-routing
+    spec_node_id: application.applicationfunction
+    type: applicationfunction
+    layer_id: application
+    name: LLM Provider Routing
+    description: Application function that sends LLM requests to Anthropic, the only provider, via the LLMProviderRouter in the llm adapter, and turns its failures into domain errors
+    source_reference: *a11
+    metadata: *a12
+  timestamp: 2026-12-05T14:09:40.766Z
+  sequenceNumber: 23
+- type: update
+  elementId: application.applicationinteraction.llm-provider-request
+  layerName: application
+  before:
+    id: 498e559f-a922-42db-8e08-98ffedbfd842
+    path: application.applicationinteraction.llm-provider-request
+    spec_node_id: application.applicationinteraction
+    type: applicationinteraction
+    layer_id: application
+    name: LLM Provider Request
+    description: Request-reply interaction pattern between the Pipeline Service and LLM providers (OpenAI, Anthropic) routed through the LLM Provider Router
+    attributes: &a13
+      pattern: request-reply
+    source_reference: &a14
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/llm/
+          symbol: LLMProvider
+    metadata: &a15
+      created_at: 2026-05-11T12:03:41.839Z
+      updated_at: 2026-05-11T12:03:41.839Z
+      version: 1
+  after:
+    id: 498e559f-a922-42db-8e08-98ffedbfd842
+    path: application.applicationinteraction.llm-provider-request
+    spec_node_id: application.applicationinteraction
+    type: applicationinteraction
+    layer_id: application
+    name: LLM Provider Request
+    description: Request-reply interaction pattern between the Pipeline Service and Anthropic, the only LLM provider, through the LLM Provider Router
+    attributes: *a13
+    source_reference: *a14
+    metadata: *a15
+  timestamp: 2026-12-05T14:09:40.784Z
+  sequenceNumber: 24
+- type: update
+  elementId: apm.span.llm-completion-span
+  layerName: apm
+  before:
+    id: 6e1a34c0-d1fe-496d-bf45-90ae23af60c0
+    path: apm.span.llm-completion-span
+    spec_node_id: apm.span
+    type: span
+    layer_id: apm
+    name: LLM Completion Span
+    description: Span around each LLM completion call (llm.complete.anthropic, llm.complete.openai) with model and token attributes.
+    attributes: &a16
+      traceId: ""
+      spanId: ""
+      traceState: ""
+      parentSpanId: ""
+      spanKind: CLIENT
+      startTimeUnixNano: "0"
+      endTimeUnixNano: "0"
+      droppedAttributesCount: 0
+      droppedEventsCount: "0"
+      droppedLinksCount: "0"
+    source_reference: &a17
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/llm/anthropic_provider.py
+          symbol: AnthropicProvider
+    metadata: &a18
+      created_at: 2026-11-19T15:03:42.144Z
+      updated_at: 2026-11-19T15:03:42.144Z
+      version: 1
+  after:
+    id: 6e1a34c0-d1fe-496d-bf45-90ae23af60c0
+    path: apm.span.llm-completion-span
+    spec_node_id: apm.span
+    type: span
+    layer_id: apm
+    name: LLM Completion Span
+    description: Span around each LLM completion call (llm.complete.anthropic) with model and token attributes.
+    attributes: *a16
+    source_reference: *a17
+    metadata: *a18
+  timestamp: 2026-12-05T14:09:40.825Z
+  sequenceNumber: 25
+- type: update
+  elementId: testing.coverageexclusion.llm-api-live-call-tests
+  layerName: testing
+  before:
+    id: 1179430d-940f-4678-b847-78d43dbc589f
+    path: testing.coverageexclusion.llm-api-live-call-tests
+    spec_node_id: testing.coverageexclusion
+    type: coverageexclusion
+    layer_id: testing
+    name: LLM API Live Call Tests
+    description: Tests requiring live LLM API calls to OpenAI/Anthropic are excluded from the CI test suite to avoid costs and flakiness
+    attributes: &a19
+      reason: External dependency on paid LLM APIs makes these tests unreliable and costly in CI
+      riskAccepted: true
+      approvedBy: team
+      description: Live LLM API tests excluded from automated CI
+    source_reference: &a20
+      provenance: extracted
+      locations:
+        - file: local-server/tests/e2e
+    metadata: &a21
+      created_at: 2026-03-24T09:21:50.577Z
+      updated_at: 2026-03-24T09:21:50.577Z
+      version: 1
+  after:
+    id: 1179430d-940f-4678-b847-78d43dbc589f
+    path: testing.coverageexclusion.llm-api-live-call-tests
+    spec_node_id: testing.coverageexclusion
+    type: coverageexclusion
+    layer_id: testing
+    name: LLM API Live Call Tests
+    description: Tests requiring live Anthropic API calls are excluded from the CI test suite to avoid costs and flakiness; they replay recorded cassettes instead
+    attributes: *a19
+    source_reference: *a20
+    metadata: *a21
+  timestamp: 2026-12-05T14:09:40.847Z
+  sequenceNumber: 26

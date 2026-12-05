@@ -127,7 +127,7 @@ class IndividualOpenV1Config:
             # No model of its own: a run's is its configuration's or its input's
             model=str(config.get("model") or ""),
             temperature=float(config.get("temperature", 0.0)),
-            max_tokens=int(config.get("max_tokens", 1500)),
+            max_tokens=int(config.get("max_tokens", 4000)),
             nlp_grounded_typing=nlp_grounded_typing,
             nlp_typing_top_k=nlp_typing_top_k,
             nlp_typing_threshold=nlp_typing_threshold,
@@ -191,12 +191,13 @@ def get_open_v1_config() -> dict:
         "llm_canonicalization": False,
         # --- optional LLM disambiguation (llm modes; needs cassettes) ---
         "llm_disambiguation": False,
-        "provider": "openrouter",
-        "model": "google/gemini-3-flash-preview",
+        "provider": "anthropic",
+        "model": "claude-haiku-5-5",
         "temperature": 0.0,
-        "max_tokens": 1500,
+        # Claude Haiku pretty-prints the canonicalization map; 1500 cut the longest short
+        "max_tokens": 4000,
         # --- recognition (when the run's results are previewed or applied) ---
         # The model that chooses between near-equal existing individuals
-        "recognition_model": "google/gemini-3-flash-preview",
+        "recognition_model": "claude-haiku-5-5",
         "description": "Open spaCy extraction + dependency-triple individual extraction",
     }

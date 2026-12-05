@@ -123,21 +123,13 @@ def _get_llm_provider_for_cassette(cassette_path: Path, refresh_cassettes: bool)
     if refresh_cassettes:
         settings = get_settings()
         llm_config = settings.llm
-        if (
-            not llm_config.openai_api_key
-            and not llm_config.anthropic_api_key
-            and not llm_config.openrouter_api_key
-        ):
+        if not llm_config.anthropic_api_key:
             raise ValueError(
-                "No real LLM provider configured. To record cassettes, set "
-                "OPENAI_API_KEY, ANTHROPIC_API_KEY, or OPENROUTER_API_KEY."
+                "No Anthropic API key configured. To record cassettes, set "
+                "llm.anthropic_api_key in config.json."
             )
 
-        real_llm_provider = LLMProviderRouter(
-            openai_api_key=llm_config.openai_api_key,
-            anthropic_api_key=llm_config.anthropic_api_key,
-            openrouter_api_key=llm_config.openrouter_api_key,
-        )
+        real_llm_provider = LLMProviderRouter(anthropic_api_key=llm_config.anthropic_api_key)
         return RecordingLLMProvider(real_llm_provider, cassette_path)
 
     if cassette_path.exists():
@@ -764,14 +756,9 @@ class TestQualityE2EChain:
         settings = get_settings()
         llm_config = settings.llm
 
-        if (
-            not llm_config.openai_api_key
-            and not llm_config.anthropic_api_key
-            and not llm_config.openrouter_api_key
-        ):
+        if not llm_config.anthropic_api_key:
             pytest.skip(
-                "No LLM provider configured. Set OPENAI_API_KEY, ANTHROPIC_API_KEY, "
-                "or OPENROUTER_API_KEY environment variable."
+                "No Anthropic API key configured. Set llm.anthropic_api_key in config.json."
             )
 
         # Get fixtures
@@ -785,14 +772,7 @@ class TestQualityE2EChain:
         config_registry, impl_registry = registered_pipelines
 
         # Initialize real LLM provider
-        try:
-            llm_provider = LLMProviderRouter(
-                openai_api_key=llm_config.openai_api_key,
-                anthropic_api_key=llm_config.anthropic_api_key,
-                openrouter_api_key=llm_config.openrouter_api_key,
-            )
-        except ValueError as e:
-            pytest.skip(f"LLM provider initialization failed: {e}")
+        llm_provider = LLMProviderRouter(anthropic_api_key=llm_config.anthropic_api_key)
 
         # Setup ontology
         taxonomy = Taxonomy(

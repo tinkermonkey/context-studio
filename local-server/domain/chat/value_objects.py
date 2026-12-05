@@ -110,9 +110,8 @@ class ReasoningBlock:
     """
     Opaque model reasoning that must be passed back unchanged.
 
-    Providers return reasoning (Anthropic thinking blocks, OpenRouter
-    reasoning_details) that has to be replayed verbatim on later requests in the
-    same conversation. Only the adapter for `provider` reads `data`; other
+    Providers return reasoning (Anthropic thinking blocks) that has to be
+    replayed verbatim on later requests in the same conversation. Only the adapter for `provider` reads `data`; other
     adapters drop the block.
     """
 

@@ -14,16 +14,18 @@ Individual extraction has four registered implementations (`local-server/domain/
 |---|---|---|---|
 | **`single_call`** | One call reads the whole document (a document too long for one call: the fewest runs of chunks of at most 60,000 characters, one call each) and lists every individual with its class and a quote, against the whole class catalog with full definitions by layer (cached); then `find_then_type`'s relate step: relationships per chunk with the predicates each subject class allows | `extraction-single-call`: Claude Opus 5.5, effort high and 64,000 output tokens for the individuals call; relate calls at the model's default effort and 16,000 output tokens | **The default** (since 2026-11-17, [the user's decision](experiments/2026-11-17-single-call-implementation.md) on the head-to-head's evidence) |
 | `find_then_type` | Find mentions per chunk (no typing); merge them over the source; type each distinct mention once against the whole class catalog (first 260 characters of each definition, cached) with "none" allowed; derive relationships per chunk with the predicates each subject class allows | `extraction-find-then-type`: Claude Haiku 5.5, 16,000 output tokens per call | Kept selectable; the default from PR #1598 (2026-11-14) to 2026-11-17; about a tenth of `single_call`'s cost |
-| `default` | The older two-pass shape: pass 1 finds and types individuals against a shortlist of 50 class names retrieved by embedding similarity; pass 2 derives relationships. The id is only a name: it is not the default | `extraction-default`: Claude Haiku 5.5, 20,000 output tokens. Also `extraction-openrouter-default`: Gemini 3 Flash (the configuration its benchmark recordings were made with) | Kept selectable; scores far below `find_then_type` |
-| `open_v1` | spaCy parses, clustering and vector retrieval, with optional LLM synthesis | `extraction-open-v1`: Gemini 3 Flash | Research stage, below floors, recordings stale; recommended for deletion |
+| `default` | The older two-pass shape: pass 1 finds and types individuals against a shortlist of 50 class names retrieved by embedding similarity; pass 2 derives relationships. The id is only a name: it is not the default | `extraction-default`: Claude Haiku 5.5, 20,000 output tokens | Kept selectable; scores far below `find_then_type`. Has no benchmark recordings since its Gemini ones were dropped with OpenRouter (#2037) |
+| `open_v1` | spaCy parses, clustering and vector retrieval, with optional LLM synthesis | `extraction-open-v1`: Claude Haiku 5.5 (Gemini 3 Flash before #2037) | Research stage, below floors, recordings stale; recommended for deletion |
 
-All implementations share what follows extraction: recognition of extracted individuals against existing ones (exact label, then a conservative vector match; when a preview or apply finds several existing individuals about equally close, a tie-break call asks the model the run's configuration names as `recognition_model`, Gemini 3 Flash in every configuration that ships), the chunk merge, and the source proposer. A run on a source with failed chunks produces a partial proposal that supersedes no other; a whole run supersedes only earlier open proposals of the same implementation (decision 3).
+All implementations share what follows extraction: recognition of extracted individuals against existing ones (exact label, then a conservative vector match; when a preview or apply finds several existing individuals about equally close, a tie-break call asks the model the run's configuration names as `recognition_model`, Claude Haiku 5.5 in every configuration that ships), the chunk merge, and the source proposer. A run on a source with failed chunks produces a partial proposal that supersedes no other; a whole run supersedes only earlier open proposals of the same implementation (decision 3).
 
 After `single_call` types its individuals, each one whose class or a sibling class (same scheme and parent) carries kept litmus tests has them asked in one decision-model call (`litmus.decision_model`), with its passage as the state (#1997). The answers, and the class they point to when it is not the typed one, go on the individual's create operation as evidence; the review page shows them under LITMUS TESTS and offers the suggested class first under Or a better class. The tests only advise: the class stays as extracted until a reviewer picks another. The run records the calls, failures and cost under `metadata.litmus`. A test attached both ways ("X rather than Y") counts toward the suggestion only for an individual typed into one of its classes (#2033). Measured 2026-12-05 ([Litmus tests and typing](experiments/2026-12-05-litmus-typing-payoff.md)): with the three kept tests the advice doesn't pay off on the benchmark. Taking every suggestion lowers typed F1 on the confusable individuals (dev −0.030, holdout −0.014), and 1 suggestion in 25 is right. `single_call` already types those classes right 87 to 100% of the time, so even a perfect retyper gains under the noise threshold there.
 
 A run on a source counts its progress in chunks (`items_done` of `items_total`). A `single_call` or `find_then_type` run counts a chunk as done only once its relationships are read, so it also reports the stage it is in and how far through it, as `stage`, `stage_done` and `stage_total` on the run: `single_call` is in `find_individuals` (sections of the text read, one for most documents), then `derive_relationships` (chunks read); `find_then_type` in `find_mentions` (chunks searched), `type_mention` (distinct mentions typed), then `derive_relationships`. The Extract page, the sources list and the MCP `get_run` tool show it. A schema extraction run (the default pipeline) reports `candidate_identification` (chunks read), `definition_synthesis`, `placement`, `connection_proposal` and `disambiguation`, each as classes done of classes to do. The two-pass shape reports chunks only.
 
-Schema extraction has `default` (Gemini 3 Flash, configuration `schema-extraction-default`) and `open_v1`.
+Schema extraction has `default` (Claude Haiku 5.5, configuration `schema-extraction-default`) and `open_v1`.
+
+Anthropic is the only LLM provider (#2037): every configuration names a Claude model, and the key is `llm.anthropic_api_key` in `config.json`. The Gemini 3 Flash results below were measured through OpenRouter before that change and are kept as history.
 
 ## How a pipeline is selected
 
@@ -43,7 +45,6 @@ One method everywhere (PRs #1596 to #1599, #1597):
 # from local-server/, offline and free: replay recorded LLM calls
 python scripts/benchmark_replay.py                                   # the default, single_call
 python scripts/benchmark_replay.py --implementation find_then_type
-python scripts/benchmark_replay.py --implementation default      # two-pass, Gemini recordings
 python scripts/benchmark_replay.py --all
 python scripts/benchmark_external.py replay                      # the head-to-head's saved takes
 python scripts/benchmark_relationships.py report                 # the relationship experiment's
@@ -72,7 +73,7 @@ Three takes per arm, mean typed F1, from the [head-to-head](experiments/2026-11-
 | One Claude Opus 5.5 call per document, full catalog and definitions | 0.581 | 0.659 | 0.039 / 0.012 | $0.64-0.90 |
 | One Claude Sonnet 5.5 call | 0.358 | 0.449 | 0.008 / 0.006 | $0.21-0.27 |
 | One Claude Haiku 5.5 call | 0.396 | 0.442 | 0.008 / 0.018 | about $0.02 |
-| Two-pass `default`, Gemini 3 Flash (one take, [baseline](experiments/2026-11-13-two-pass-baseline-and-stronger-models.md)) | 0.101 | 0.157 | 0.018 / 0.000 | |
+| Two-pass `default`, Gemini 3 Flash (one take, [baseline](experiments/2026-11-13-two-pass-baseline-and-stronger-models.md); no longer runnable, kept as history) | 0.101 | 0.157 | 0.018 / 0.000 | |
 
 All three documents' gold is now person-checked, so every number above is scored against it.
 

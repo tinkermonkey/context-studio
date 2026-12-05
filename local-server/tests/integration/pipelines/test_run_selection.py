@@ -187,16 +187,26 @@ class TestRunApi:
         # Each extraction records the configuration it ran with
         assert extraction.calls[0]["configuration_ref"] == "extraction-default"
 
-    def test_a_named_configuration_supplies_the_runs_parameters(self, client, extraction):
+    def test_a_named_configuration_supplies_the_runs_parameters(
+        self, client, registries, extraction
+    ):
+        _, configurations = registries
+        configurations.register(
+            EXTRACTION,
+            "default",
+            "two-pass-named",
+            {"model": "claude-sonnet-5-5", "temperature": 0.2, "max_tokens": 8000},
+        )
+
         response = client.post(
-            RUN, json={**BODY, **TWO_PASS, "configuration_ref": "extraction-openrouter-default"}
+            RUN, json={**BODY, **TWO_PASS, "configuration_ref": "two-pass-named"}
         )
 
         assert response.status_code == status.HTTP_201_CREATED, response.text
-        assert response.json()["configuration_ref"] == "extraction-openrouter-default"
+        assert response.json()["configuration_ref"] == "two-pass-named"
         assert extraction.parameters() == {
-            "model": "google/gemini-3-flash-preview",
-            "temperature": 0.0,
+            "model": "claude-sonnet-5-5",
+            "temperature": 0.2,
             "max_tokens": 8000,
         }
 
@@ -279,6 +289,7 @@ class TestRunApi:
             {"model": "m", "enabled": False},
             default=True,
         )
+        configurations.register(EXTRACTION, "default", "two-pass-other", {"model": "m"})
 
         response = client.post(RUN, json={**BODY, **TWO_PASS, "async": run_async})
 
@@ -286,7 +297,7 @@ class TestRunApi:
         assert response.json()["detail"] == (
             "No configuration was named and the default one, 'extraction-default', of the"
             " 'default' implementation of individual_extraction is disabled"
-            " (enabled: extraction-openrouter-default)"
+            " (enabled: two-pass-other)"
         )
         assert app.state.pipeline_run_repo.list() == []
         assert extraction.calls == []
@@ -614,8 +625,8 @@ class TestFailedRunRecordsItsModel:
     @pytest.mark.parametrize(
         "pipeline, model",
         [
-            ("schema_extraction", "google/gemini-3-flash-preview"),
-            ("schema_node_definition_refinement", "google/gemini-3-flash-preview"),
+            ("schema_extraction", "claude-haiku-5-5"),
+            ("schema_node_definition_refinement", "claude-haiku-5-5"),
             ("individual_extraction", "claude-opus-5-5"),
         ],
     )
@@ -634,7 +645,7 @@ class TestFailedRunRecordsItsModel:
 
         run = finished(app, pending["id"])
         assert run.status == PipelineRunStatus.FAILED
-        assert run.llm_metadata == {"model": "google/gemini-3-flash-preview"}
+        assert run.llm_metadata == {"model": "claude-haiku-5-5"}
 
     def test_a_model_named_in_the_body_is_the_one_recorded(self, client, app):
         client.post("/api/pipelines/schema_extraction/run", json={"model": "named-model"})

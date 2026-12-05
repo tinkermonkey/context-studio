@@ -112,7 +112,7 @@ python scripts/run_migrations.py all upgrade head
 │   │   ├── change_repo.py          # Repository implementation for versioning context
 │   │   └── pipeline_repo.py        # Repository implementation for pipeline context
 │   ├── embedding/                  # SentenceTransformer adapter
-│   ├── llm/                        # OpenAI, Anthropic, provider router
+│   ├── llm/                        # Anthropic provider and chat model, provider router (Anthropic is the only LLM provider)
 │   ├── nlp/                        # spaCy processor adapter
 │   ├── reference/                  # ConceptNet, DBpedia, Wikidata, schema.org adapters
 │   ├── sync/                       # S3 and DuckDB sync adapters

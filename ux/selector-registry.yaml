@@ -2622,7 +2622,7 @@ selectors:
     description: Optional description input for a pipeline configuration
   - selector: config-provider-select
     component: src/components/pipeline/ConfigEditor.tsx
-    description: LLM provider selector (openai, anthropic or openrouter)
+    description: LLM provider selector (anthropic, the only provider)
   - selector: config-status-control
     component: src/components/pipeline/ConfigEditor.tsx
     description: Toggle control for enabling or disabling a pipeline configuration
@@ -4562,22 +4562,16 @@ selectors:
 
   - selector: llm-key-banner
     component: src/components/shell/LlmKeyBanner.tsx
-    description: Banner above every app page while no LLM provider key is configured
+    description: Banner above every app page while no Anthropic API key is configured
   - selector: llm-key-banner-link
     component: src/components/shell/LlmKeyBanner.tsx
     description: Link in the banner that opens Settings to add a key
   - selector: settings-llm-keys
     component: src/routes/app/settings.tsx
-    description: Group of LLM provider key fields on the Settings General tab
-  - selector: settings-openai-api-key-input
-    component: src/routes/app/settings.tsx
-    description: Password field for the OpenAI API key
+    description: The Anthropic API key field on the Settings General tab
   - selector: settings-anthropic-api-key-input
     component: src/routes/app/settings.tsx
     description: Password field for the Anthropic API key
-  - selector: settings-openrouter-api-key-input
-    component: src/routes/app/settings.tsx
-    description: Password field for the OpenRouter API key
 
   - selector: "mapping-uses"
     component: "src/components/mappings/MappingUsedBy.tsx"
