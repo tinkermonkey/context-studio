@@ -37,9 +37,14 @@ logger = get_logger(__name__)
 
 PROVIDER_NAME = "anthropic"
 
-# HTTP statuses meaning "Anthropic will not accept our API key". The SDK's
-# AuthenticationError and PermissionDeniedError carry them as `status_code`.
-_AUTH_FAILURE_STATUSES = (401, 403)
+# HTTP status meaning "Anthropic will not accept our API key" (the SDK's
+# AuthenticationError). Only it disables the router: a 403 (PermissionDeniedError)
+# is the key lacking permission for one request, such as one model, so it
+# refuses that request alone.
+_KEY_REJECTED_STATUS = 401
+_PERMISSION_DENIED_STATUS = 403
+# Every Claude model id starts with it; Anthropic answers 404 for one it does not serve
+_CLAUDE_MODEL_PREFIX = "claude-"
 
 KEY_REJECTED_MESSAGE = (
     "Anthropic rejected the API key in llm.anthropic_api_key. Set a working key in"
@@ -49,7 +54,12 @@ KEY_REJECTED_MESSAGE = (
 
 def _is_auth_failure(error: Exception) -> bool:
     """Return True if the error is Anthropic rejecting the API key."""
-    return getattr(error, "status_code", None) in _AUTH_FAILURE_STATUSES
+    return getattr(error, "status_code", None) == _KEY_REJECTED_STATUS
+
+
+def _is_claude_model(model: str) -> bool:
+    """Whether the id names a Claude model, listed or not (a dated snapshot, a newer model)."""
+    return isinstance(model, str) and model.startswith(_CLAUDE_MODEL_PREFIX)
 
 
 def _completion_error(model: str, error: Exception) -> Exception:
@@ -75,8 +85,12 @@ def _completion_error(model: str, error: Exception) -> Exception:
     if isinstance(error, LLMProviderError):
         return error
     status = getattr(error, "status_code", None)
-    if status in _AUTH_FAILURE_STATUSES:
+    if status == _KEY_REJECTED_STATUS:
         return LLMRequestRefusedError(KEY_REJECTED_MESSAGE)
+    if status == _PERMISSION_DENIED_STATUS:
+        return LLMRequestRefusedError(
+            f"Anthropic refused this request for model {model}: the API key lacks permission"
+        )
     if status == 404:
         return LLMRequestRefusedError(f"Anthropic has no model {model}")
     if status == 429:
@@ -130,7 +144,7 @@ class LLMProviderRouter:
 
     With no key it is built with no provider: the app runs (many workflows
     need no model), and every completion or chat turn raises
-    LLMNotConfiguredError. A model id Anthropic does not serve is refused with
+    LLMNotConfiguredError. A model id that is not a Claude model id is refused with
     a ValueError before a request is sent. When Anthropic rejects the key, the
     request raises LLMRequestRefusedError and so does every later one, without
     a request: nothing falls back to another provider.
@@ -159,13 +173,13 @@ class LLMProviderRouter:
         Raises:
             LLMNotConfiguredError: If no key is configured
             LLMRequestRefusedError: If Anthropic has rejected the key
-            ValueError: If the model is not one Anthropic serves
+            ValueError: If the model id is not a Claude model id
         """
         if self._provider is None:
             raise LLMNotConfiguredError()
         if self._key_rejected:
             raise LLMRequestRefusedError(KEY_REJECTED_MESSAGE)
-        if not self._provider.is_model_available(model):
+        if not _is_claude_model(model):
             raise ValueError(
                 f"No provider available for model: {model}"
                 " (Anthropic is the only LLM provider; use a Claude model id)"
@@ -201,7 +215,7 @@ class LLMProviderRouter:
 
         Raises:
             LLMNotConfiguredError: If no key is configured
-            ValueError: If the model is not one Anthropic serves
+            ValueError: If the model id is not a Claude model id
             LLMRequestRefusedError: If Anthropic rejected the key, now or in an
                 earlier call, or has no such model
             LLMRateLimitError: If the rate limit turned the request away
@@ -265,12 +279,8 @@ class LLMProviderRouter:
         return _completion_error(model, error)
 
     def supports_model(self, model: str) -> bool:
-        """Whether chat can use the model: a key is set, not rejected, and Anthropic serves it."""
-        return (
-            self._provider is not None
-            and not self._key_rejected
-            and self._provider.is_model_available(model)
-        )
+        """Whether chat can use the model: a key is set, not rejected, and the id names a Claude model."""
+        return self._provider is not None and not self._key_rejected and _is_claude_model(model)
 
     def list_models(self) -> list[str]:
         """The Claude model ids chat can use; none without a usable key."""
@@ -293,7 +303,7 @@ class LLMProviderRouter:
         Raises:
             LLMNotConfiguredError: If no key is configured
             LLMRequestRefusedError: If Anthropic has rejected the key
-            ValueError: If the model is not one Anthropic serves
+            ValueError: If the model id is not a Claude model id
             Exception: The SDK's own error for any failure of the turn; a
                 rejected key also refuses every later request
         """
@@ -325,8 +335,8 @@ class LLMProviderRouter:
         """Nothing to drop: Anthropic keeps no responses for us."""
 
     def is_model_available(self, model: str) -> bool:
-        """Whether a key is configured and Anthropic serves the model."""
-        return self._provider is not None and self._provider.is_model_available(model)
+        """Whether a key is configured and the id names a Claude model."""
+        return self._provider is not None and _is_claude_model(model)
 
     def list_available_models(self) -> list[str]:
         """The Claude model ids Anthropic serves; none without a key."""

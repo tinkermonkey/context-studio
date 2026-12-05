@@ -168,6 +168,15 @@ class TestRouting:
         assert not router.is_model_available("google/gemini-3-flash-preview")
         assert "claude-sonnet-5-5" in router.list_models()
 
+    def test_a_claude_id_the_provider_does_not_list_is_accepted(self):
+        # A dated snapshot or a newer model: Anthropic answers for it, 404 if it has none
+        router = LLMProviderRouter(anthropic_api_key="test-key")
+        unlisted = "claude-sonnet-4-5-20250929"
+
+        assert unlisted not in router.list_models()
+        assert router.is_model_available(unlisted)
+        assert router.supports_model(unlisted)
+
     @pytest.mark.parametrize("use_async", [False, True])
     @pytest.mark.parametrize("model", ["google/gemini-3-flash-preview", "gpt-4o"])
     async def test_a_model_that_is_not_claude_is_refused_before_a_request(self, use_async, model):
@@ -219,11 +228,8 @@ class TestRouting:
 
 class TestRejectedKey:
     @pytest.mark.parametrize("use_async", [False, True])
-    @pytest.mark.parametrize("status_code", [401, 403])
-    async def test_a_rejected_key_is_a_refusal_and_refuses_every_later_call(
-        self, use_async, status_code
-    ):
-        error = FakeStatusError(status_code)
+    async def test_a_rejected_key_is_a_refusal_and_refuses_every_later_call(self, use_async):
+        error = FakeStatusError(401)
         provider = FakeProvider(error)
         router = _router(provider)
 
@@ -240,6 +246,23 @@ class TestRejectedKey:
         assert provider.calls == 1
         assert router.supports_model(MODEL) is False
         assert router.list_models() == []
+
+    @pytest.mark.parametrize("use_async", [False, True])
+    async def test_permission_denied_refuses_that_request_only(self, use_async):
+        # A 403 is the key lacking permission for this request, not a rejected key
+        error = FakeStatusError(403)
+        provider = FakeProvider(error)
+        router = _router(provider)
+
+        with pytest.raises(LLMRequestRefusedError, match="lacks permission") as exc_info:
+            await _complete(router, use_async=use_async)
+
+        assert MODEL in str(exc_info.value)
+        assert exc_info.value.__cause__ is error
+        assert router.supports_model(MODEL)
+        with pytest.raises(LLMRequestRefusedError, match="lacks permission"):
+            await _complete(router, use_async=use_async)
+        assert provider.calls == 2
 
     async def test_a_chat_turn_with_a_rejected_key_raises_and_refuses_later_calls(self):
         error = FakeStatusError(401)
