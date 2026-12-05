@@ -79,6 +79,15 @@ const onExisting = createProposedOperation({
     origin: "gold",
   },
 });
+// An attachment on a relationship: read as its triple, not its id.
+const onRelationship = createProposedOperation({
+  id: "op-on-rel",
+  seq: 5,
+  op: "create",
+  kind: "litmus_attachment",
+  target_id: null,
+  fields: { test_id: "$test", entity_kind: "relationship", entity_id: "rel-1", polarity: "toward" },
+});
 
 const server = setupServer(...proposalHandlers, ...entityPageHandlers);
 let proposal: ChangeProposal;
@@ -92,7 +101,7 @@ beforeEach(() => {
     source: "user",
     source_detail: "review why",
     status: "open",
-    operations: structuredClone([test, toward, away, example, onExisting]),
+    operations: structuredClone([test, toward, away, example, onExisting, onRelationship]),
   });
   server.use(
     http.get("*/api/proposals/:id", () => HttpResponse.json(proposal)),
@@ -157,9 +166,16 @@ describe("litmus operations in the review list", () => {
       "It exposes behavior; it is not a deployable part",
     );
 
+    await waitFor(() =>
+      expect(screen.getByTestId("operation-diff-op-on-rel")).toHaveTextContent(
+        "litmus attachment toward LLM Provider Router realizes Pipeline API",
+      ),
+    );
+
     const list = screen.getByTestId("proposal-review");
     expect(list).not.toHaveTextContent("litmus_attachment");
     expect(list).not.toHaveTextContent("class-2");
+    expect(list).not.toHaveTextContent("rel-1");
     expect(list).not.toHaveTextContent("$test");
   });
 });

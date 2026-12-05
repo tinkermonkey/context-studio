@@ -129,6 +129,18 @@ export function useOperationContext(
       // Litmus tests read by their question.
       ...litmusTests.map((t) => [t.id, t.question] as const),
     ]);
+    // A relationship (one a litmus attachment sits on) reads as its triple, as its own row does.
+    for (const r of relationships) {
+      const verb = predicateById.get(r.property_definition_id);
+      titles.set(
+        r.id,
+        [
+          titles.get(r.source_id) ?? r.source_id,
+          verb ? verb.canonical_predicate || verb.identifier : "?",
+          titles.get(r.target_id) ?? r.target_id,
+        ].join(" "),
+      );
+    }
     const unknownLabel = (operation: ProposedOperation) => {
       if (!operation.target_id || propertiesFailed) return "?";
       if (!propertiesLoaded) return operation.stale ? "deleted" : "…";
