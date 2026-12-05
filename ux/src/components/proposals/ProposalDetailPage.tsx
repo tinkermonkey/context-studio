@@ -212,6 +212,8 @@ export function ProposalDetailPage({
   const [focused, setFocused] = useState(false);
   // A gold check's checked rows being marked correct, one by one.
   const [marking, setMarking] = useState<{ done: number; total: number }>();
+  // Holds a second Mark click out before the bar re-renders disabled.
+  const markingNow = useRef(false);
   const { toast } = useToasts();
   // Whether the page opened (?selected=) on an already decided operation: worked out
   // once, when the proposal loads, so deciding the linked operation keeps the filter.
@@ -612,6 +614,7 @@ export function ProposalDetailPage({
   onFocusKey.current = (event) => {
     if (event.defaultPrevented || event.repeat) return;
     if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (!proposal) return;
     if (sourcePane.adding || wideOpen || !!actions.forceRequest) return;
     if (rejecting !== null || confirmRevert || ignoresKeys(event.target)) return;
     if (event.key.toLowerCase() === "f") {
@@ -644,7 +647,8 @@ export function ProposalDetailPage({
       sourcePane.adding ||
       !!actions.forceRequest ||
       rejecting !== null ||
-      confirmRevert,
+      confirmRevert ||
+      !!marking,
     onReasons: () => setRejectPrompt((n) => n + 1),
     acceptsByKey: (operation) =>
       !isBlocked(operation) && Object.keys(picksByOperation[operation.id] ?? {}).length === 0,
@@ -779,24 +783,41 @@ export function ProposalDetailPage({
     };
   };
   const checkedList = [...checked];
+  // The checked rows a gold check's Mark would send: shown, in list order, still acceptable.
+  const markable = goldCheck
+    ? shownOrder.filter((opId) => checked.has(opId) && goldReady.has(opId))
+    : [];
   // Mark a gold check's checked rows correct, in list order, one apply each.
   const markChecked = async () => {
-    const ids = shownOrder.filter((opId) => checked.has(opId));
-    if (ids.length === 0) return;
+    const ids = markable;
+    if (ids.length === 0 || markingNow.current) return;
+    markingNow.current = true;
     setMarking({ done: 0, total: ids.length });
-    const { accepted, skipped } = await inspector.acceptEach(ids, (done) =>
-      setMarking({ done: Math.min(done, ids.length - 1), total: ids.length }),
-    );
-    setMarking(undefined);
-    setChecked([]);
-    if (accepted === 0 && skipped === 0) return; // the apply's toast says what went wrong
-    toast(
-      skipped > 0 ? "warning" : "success",
-      `Marked ${accepted} correct`,
-      skipped > 0
-        ? `${skipped} skipped: a relationship waits for its ends to be accepted first.`
-        : "Each is recorded as its own decision.",
-    );
+    try {
+      const { accepted, skipped, stopped } = await inspector.acceptEach(ids, (done) =>
+        setMarking({ done: Math.min(done, ids.length - 1), total: ids.length }),
+      );
+      // What it never reached stays checked, to mark again or decide one by one.
+      setChecked(stopped);
+      if (stopped.length > 0) {
+        toast(
+          "warning",
+          `Marked ${accepted} of ${ids.length} correct`,
+          `It stopped at a failed apply; the ${stopped.length} after it are still checked.`,
+        );
+      } else if (accepted > 0 || skipped > 0) {
+        toast(
+          skipped > 0 ? "warning" : "success",
+          `Marked ${accepted} correct`,
+          skipped > 0
+            ? `${skipped} skipped: a relationship waits for its ends to be accepted first.`
+            : "Each is recorded as its own decision.",
+        );
+      }
+    } finally {
+      markingNow.current = false;
+      setMarking(undefined);
+    }
   };
   // Held back first (near matches, then operations without a passage), as Accept selected does.
   const isHeld = (o: ProposedOperation) => nearHeld.has(o.id) || passageHeld.has(o.id);
@@ -1203,9 +1224,9 @@ export function ProposalDetailPage({
                       />
                     )}
                   </div>
-                  {bulk && goldCheck && (checked.size > 0 || marking) && (
+                  {bulk && goldCheck && (markable.length > 0 || marking) && (
                     <GoldBulkBar
-                      selected={marking?.total ?? checked.size}
+                      selected={marking?.total ?? markable.length}
                       busy={actions.busy}
                       marking={marking}
                       onClear={() => setChecked([])}
@@ -1276,6 +1297,7 @@ export function ProposalDetailPage({
             <ReviewInspector
               key={selectedOperation.id}
               {...inspector.inspectorProps(selectedOperation)}
+              {...(marking ? { busy: true } : {})}
               reverted={reverted}
               rejectPrompt={rejectPrompt}
               onShowPassage={

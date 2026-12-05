@@ -344,6 +344,34 @@ describe("bulk decisions", () => {
     );
   });
 
+  it("on a gold check a failed apply stops the marking and keeps the rest checked", async () => {
+    proposal = goldCheck();
+    server.use(
+      http.post("*/api/proposals/:id/apply", async ({ request }) => {
+        const body = (await request.json()) as ChangeProposalApplyRequest;
+        applies.push(body);
+        for (const op of proposal.operations) {
+          if (body.operation_ids.includes(op.id)) {
+            Object.assign(op, { status: "failed", error: "duplicate title" });
+          }
+        }
+        return HttpResponse.json(proposal);
+      }),
+    );
+    const user = await openPage();
+    await screen.findByTestId("review-row-op-router");
+    await user.click(screen.getByTestId("operation-check-op-router"));
+    await user.click(screen.getByTestId("operation-check-op-gateway"));
+    await user.click(screen.getByTestId("proposal-selection-mark"));
+    // It stopped at the first: the second was never sent, and stays checked to mark again.
+    await waitFor(() =>
+      expect(screen.getByTestId("proposal-selection-count")).toHaveTextContent("1 selected"),
+    );
+    expect(screen.getByTestId("proposal-selection-mark")).not.toHaveAttribute("aria-busy");
+    expect(applies.map((a) => a.operation_ids)).toEqual([["op-router"]]);
+    expect(screen.getByTestId("operation-check-op-gateway")).toBeChecked();
+  });
+
   it("on a gold check check only rows a click could accept as they are", async () => {
     proposal = goldCheck();
     proposal.operations[0] = { ...proposal.operations[0], stale: true };
