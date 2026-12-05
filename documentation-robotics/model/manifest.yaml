@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-05T14:04:50.821Z
+updated: 2026-12-05T14:54:51.098Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -74,7 +74,7 @@ layers:
     enabled: true
     elements:
       applicationcollaboration: 1
-      applicationcomponent: 87
+      applicationcomponent: 84
       applicationevent: 4
       applicationfunction: 39
       applicationinteraction: 3
@@ -91,7 +91,7 @@ layers:
       artifact: 11
       communicationnetwork: 1
       node: 1
-      systemsoftware: 39
+      systemsoftware: 38
       technologycollaboration: 1
       technologyevent: 1
       technologyinteraction: 1
@@ -180,7 +180,6 @@ layers:
       coverageexclusion: 1
       coveragegap: 1
       coveragerequirement: 3
-      environmentfactor: 1
       inputspacepartition: 1
       outcomecategory: 2
       testcasesketch: 54
@@ -450,6 +449,9 @@ changeset_history:
     action: committed
   - name: gold-review-usability
     committed_at: 2026-12-05T14:04:50.818Z
+    action: committed
+  - name: anthropic-only-llm-provider
+    committed_at: 2026-12-05T14:54:51.095Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

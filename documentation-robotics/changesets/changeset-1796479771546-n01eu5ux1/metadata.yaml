@@ -13,8 +13,8 @@ description: |-
 
   **Done when:** no OpenRouter or OpenAI element or relationship is left in the model, and the elements above describe the Anthropic-only code.
 created: 2026-12-05T14:09:31.562Z
-modified: 2026-12-05T14:48:58.360Z
-status: staged
+modified: 2026-12-05T14:54:51.095Z
+status: committed
 baseSnapshot: v2:sha256:e2dcde3f0d8e92e50d004f61fd89ad5dd2a40f13c25a9d73d84cfdd5f108f3ca
 origin:
   kind: plan

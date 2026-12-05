@@ -167,7 +167,7 @@ security.threat.workspace-data-sent-to-llm-providers:
   type: threat
   layer_id: security
   name: Workspace Data Sent to LLM Providers
-  description: Source text, ontology content and chat go to Anthropic, OpenAI, OpenRouter or Cloudflare during extraction, chat, refinement and triage.
+  description: Source text, ontology content and chat go to Anthropic (and, for a Clef decision model, Cloudflare) during extraction, chat, refinement and triage. No model aggregator sees them.
   attributes:
     threatens: data
     likelihood: high
