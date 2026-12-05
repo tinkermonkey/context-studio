@@ -1431,7 +1431,7 @@ Turns a DR reflection plan into one change proposal on the dr_spec taxonomy.
 
 **Type**: `applicationcomponent`
 
-ProposalApplyRules for the DR spec's relationship types.
+ProposalApplyRules for the DR spec's relationship types: refuses edits and unedited creates or updates whose triple, classes, predicate or cardinality the DR spec can't hold, and completes them with what the triple implies (identifier, DR external reference). A create between DR spec classes that gives no DR reference gets the one its triple names (#2029).
 
 #### Attributes
 
@@ -6129,7 +6129,7 @@ Resolves a requested pipeline (type, implementation, configuration) to what runs
 
 **Type**: `applicationservice`
 
-Hexagonal port: rules some property definitions or predicates are under (e.g. the DR spec's relationship types and predicates), checked when a proposal applies.
+Hexagonal port: rules some property definitions or predicates are under (e.g. the DR spec's relationship types and predicates), checked when a proposal applies. They refuse an operation or return the fields to apply, completed with any they derive (an edit's identifier, a create's DR reference).
 
 #### Attributes
 
@@ -6784,4 +6784,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-05T10:45:06.075Z | Model Version: 0.1.0
+Generated: 2026-12-05T13:24:56.806Z | Model Version: 0.1.0

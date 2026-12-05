@@ -1107,7 +1107,7 @@ application.applicationservice.proposal-apply-rules:
   type: applicationservice
   layer_id: application
   name: ProposalApplyRules
-  description: "Hexagonal port: rules some property definitions or predicates are under (e.g. the DR spec's relationship types and predicates), checked when a proposal applies."
+  description: "Hexagonal port: rules some property definitions or predicates are under (e.g. the DR spec's relationship types and predicates), checked when a proposal applies. They refuse an operation or return the fields to apply, completed with any they derive (an edit's identifier, a create's DR reference)."
   attributes:
     serviceType: synchronous
   source_reference:
