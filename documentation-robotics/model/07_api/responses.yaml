@@ -2065,3 +2065,15 @@ api.responses.get-review-value-responses:
     created_at: 2026-12-04T21:40:57.735Z
     updated_at: 2026-12-04T21:40:57.735Z
     version: 1
+api.responses.propose-review-why-responses:
+  id: 500b0c5b-104a-4f3b-8d30-d0030ca41fba
+  path: api.responses.propose-review-why-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: propose-review-why-responses
+  description: "201: the new proposal (ChangeProposalResponse); 404 no proposal; 422 the operation isn't an individual create with an existing class, the class is missing, the same or in another taxonomy, or the reason is blank."
+  metadata:
+    created_at: 2026-12-05T00:29:18.870Z
+    updated_at: 2026-12-05T00:29:18.870Z
+    version: 1

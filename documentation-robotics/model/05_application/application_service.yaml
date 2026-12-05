@@ -1463,3 +1463,22 @@ application.applicationservice.litmus-service:
     created_at: 2026-12-04T23:01:48.297Z
     updated_at: 2026-12-04T23:01:48.297Z
     version: 1
+application.applicationservice.review-why-service:
+  id: 6b0009c5-8bb0-451b-8f72-72b5d565f5d0
+  path: application.applicationservice.review-why-service
+  spec_node_id: application.applicationservice
+  type: applicationservice
+  layer_id: application
+  name: Review Why Service
+  description: "domain/versioning/review_why.py: ReviewWhyService.propose_why reads an individual create's proposed class, picks the litmus tests between it and the class it should have been (with none or a new entity, the tests on the proposed class; retired tests and tests whose polarities disagree left out), reads each one's expected answer from its polarities, and proposes the examples (the individual's evidence quotes, else its title) or a draft test with its attachments and example, review_only, on the class's taxonomy. A drafted test is named from the class titles (risk_not_assessment, is_assessment) with a number when taken; a second why on the same classes joins the open why proposal that drafts that test (amend) instead of drafting another."
+  attributes:
+    serviceType: synchronous
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/versioning/review_why.py
+        symbol: ReviewWhyService
+  metadata:
+    created_at: 2026-12-05T00:29:30.123Z
+    updated_at: 2026-12-05T00:29:30.123Z
+    version: 1

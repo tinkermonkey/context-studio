@@ -768,3 +768,20 @@ ux.subview.export-gold-button:
     created_at: 2026-12-04T17:25:57.907Z
     updated_at: 2026-12-04T17:25:57.907Z
     version: 1
+ux.subview.capture-why:
+  id: 1f331c84-c65e-4580-84a3-e8788e4218bb
+  path: ux.subview.capture-why
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Capture Why
+  description: "In the inspector, next to Accept and Reject on an extracted element: 'Why?' opens a form to pick what it should have been (another class, through the class picker; a new entity; nothing), write one line, and propose it; then links the proposal it made."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/review/CaptureWhy.tsx
+        symbol: CaptureWhy
+  metadata:
+    created_at: 2026-12-05T00:29:18.870Z
+    updated_at: 2026-12-05T00:29:18.870Z
+    version: 1

@@ -16,11 +16,11 @@ REST APIs, operations, endpoints, and API integrations.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 522   |
-| Intra-Layer Relationships | 391   |
-| Inter-Layer Relationships | 660   |
-| Inbound Relationships     | 246   |
-| Outbound Relationships    | 414   |
+| Elements                  | 526   |
+| Intra-Layer Relationships | 392   |
+| Inter-Layer Relationships | 668   |
+| Inbound Relationships     | 248   |
+| Outbound Relationships    | 420   |
 
 **Cross-Layer References**:
 
@@ -119,6 +119,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.get-individual-extraction-candidates`           | `operation`       | 1             |
 | `api.operation.get-individual-inherited-properties`            | `operation`       | 1             |
 | `api.operation.get-individual-sources`                         | `operation`       | 1             |
+| `api.operation.get-litmus-test`                                | `operation`       | 0             |
 | `api.operation.get-mapping`                                    | `operation`       | 1             |
 | `api.operation.get-mapping-choices`                            | `operation`       | 0             |
 | `api.operation.get-mapping-rules-at-risk`                      | `operation`       | 0             |
@@ -179,6 +180,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.list-implementations`                           | `operation`       | 1             |
 | `api.operation.list-import-runs`                               | `operation`       | 1             |
 | `api.operation.list-individuals`                               | `operation`       | 1             |
+| `api.operation.list-litmus-tests`                              | `operation`       | 0             |
 | `api.operation.list-mapping-uses`                              | `operation`       | 0             |
 | `api.operation.list-mappings`                                  | `operation`       | 1             |
 | `api.operation.list-pipeline-configurations`                   | `operation`       | 1             |
@@ -199,6 +201,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.move-class`                                     | `operation`       | 2             |
 | `api.operation.preview-revert`                                 | `operation`       | 1             |
 | `api.operation.propose-reversal`                               | `operation`       | 1             |
+| `api.operation.propose-review-why`                             | `operation`       | 1             |
 | `api.operation.propose-rule-fixes`                             | `operation`       | 0             |
 | `api.operation.publish-taxonomy`                               | `operation`       | 2             |
 | `api.operation.pull-changes`                                   | `operation`       | 1             |
@@ -526,6 +529,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.responses.preview-recognition-responses`                  | `responses`       | 1             |
 | `api.responses.preview-revert-responses`                       | `responses`       | 2             |
 | `api.responses.propose-reversal-responses`                     | `responses`       | 2             |
+| `api.responses.propose-review-why-responses`                   | `responses`       | 1             |
 | `api.responses.publish-taxonomy-responses`                     | `responses`       | 2             |
 | `api.responses.pull-changes-responses`                         | `responses`       | 2             |
 | `api.responses.push-changes-responses`                         | `responses`       | 2             |
@@ -762,6 +766,8 @@ flowchart TB
 | `api.operation.exposes.product.feature`                   | `api.operation.get-individual-sources`                                               | `product.feature.source-citations-on-entity-pages`                                      | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-individual-sources`                                               | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.get-individual-sources`                                               | `motivation.requirement.extracted-facts-cite-their-source`                              | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.get-litmus-test`                                                      | `product.feature.litmus-test-library`                                                   | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.references.application.applicationservice` | `api.operation.get-litmus-test`                                                      | `application.applicationservice.litmus-service`                                         | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-mapping-choices`                                                  | `product.feature.propose-mapping-rule-changes`                                          | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.realizes.application.applicationfunction`  | `api.operation.get-mapping-choices`                                                  | `application.applicationfunction.mapping-rule-choices`                                  | `application` | `realizes`   | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-mapping`                                                          | `product.feature.mapping-pages`                                                         | `product`     | `exposes`    | many-to-many | medium   |
@@ -888,6 +894,8 @@ flowchart TB
 | `api.operation.references.application.applicationservice` | `api.operation.list-import-runs`                                                     | `application.applicationservice.import-run-service`                                     | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-individuals`                                                     | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.list-individuals`                                                     | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.list-litmus-tests`                                                    | `product.feature.litmus-test-library`                                                   | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.references.application.applicationservice` | `api.operation.list-litmus-tests`                                                    | `application.applicationservice.litmus-service`                                         | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-mapping-uses`                                                    | `product.feature.mapping-pages`                                                         | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-mappings`                                                        | `product.feature.mapping-pages`                                                         | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-pipeline-configurations`                                         | `product.feature.run-cost-and-stage-progress`                                           | `product`     | `exposes`    | many-to-many | medium   |
@@ -934,6 +942,8 @@ flowchart TB
 | `api.operation.realizes.application.applicationfunction`  | `api.operation.propose-reversal`                                                     | `application.applicationfunction.reversal-planning`                                     | `application` | `realizes`   | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.propose-reversal`                                                     | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.propose-reversal`                                                     | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`             | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.propose-review-why`                                                   | `product.feature.capture-the-why-in-review`                                             | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.references.application.applicationservice` | `api.operation.propose-review-why`                                                   | `application.applicationservice.review-why-service`                                     | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.propose-rule-fixes`                                                   | `product.feature.fix-rules-on-the-owning-taxonomy`                                      | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.propose-rule-fixes`                                                   | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.publish-taxonomy`                                                     | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
@@ -1039,6 +1049,7 @@ flowchart TB
 | `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.a-second-open-reversal-is-refused`                           | `api.operation.propose-reversal`                                                        | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions` | `api.operation.get-proposal-document`                                                   | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions` | `api.operation.import-proposal-document`                                                | `api`         | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.a-why-lands-as-a-proposal-for-review`                        | `api.operation.propose-review-why`                                                      | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.an-edited-end-names-an-element-by-its-ref`                   | `api.operation.apply-proposal`                                                          | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.keep-current-rejects-an-update`                              | `api.operation.reject-proposal`                                                         | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.revert-preview-lists-a-later-edit`                           | `api.operation.preview-revert`                                                          | `api`         | `tests`      | many-to-many | medium   |
@@ -1184,6 +1195,7 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-proposal-comparison`                                              | `api.response.proposal-comparison-response`                                             | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-proposal-decisions`                                               | `api.response.gold-decision-response`                                                   | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-propose-reversal`                                                 | `api.response.change-proposal-response`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
+| `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-propose-review-why`                                               | `api.response.change-proposal-response`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-publish-diff-stats`                                               | `api.response.publish-diff-stats`                                                       | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.requestbody`                   | `ux.dataconfig.use-publish-taxonomy`                                                 | `api.requestbody.taxonomy-publish-request`                                              | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-publish-taxonomy`                                                 | `api.response.taxonomy-response`                                                        | `api`         | `maps-to`    | many-to-many | medium   |
@@ -3499,6 +3511,29 @@ The source passages an individual was extracted from (its provenance).
 | inter-layer | `motivation.requirement.extracted-facts-cite-their-source` | `satisfies`  | outbound  |
 | intra-layer | `api.responses.get-individual-sources-responses`           | `composes`   | outbound  |
 
+### Get Litmus Test {#get-litmus-test}
+
+**ID**: `api.operation.get-litmus-test`
+
+**Type**: `operation`
+
+GET /api/litmus-tests/\{test_id\}: one litmus test with its attachments and examples; 404 when there is none.
+
+#### Attributes
+
+| Name        | Value                             |
+| ----------- | --------------------------------- |
+| operationId | get_litmus_test                   |
+| summary     | GET /api/litmus-tests/\{test_id\} |
+| tags        | litmus-tests                      |
+
+#### Relationships
+
+| Type        | Related Element                                 | Predicate    | Direction |
+| ----------- | ----------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.litmus-test-library`           | `exposes`    | outbound  |
+| inter-layer | `application.applicationservice.litmus-service` | `references` | outbound  |
+
 ### Get Mapping {#get-mapping}
 
 **ID**: `api.operation.get-mapping`
@@ -5066,6 +5101,29 @@ GET /api/individuals — list all individuals with optional class/scheme filteri
 | inter-layer | `application.applicationservice.ontology-service` | `references` | outbound  |
 | intra-layer | `api.responses.list-individuals-responses`        | `composes`   | outbound  |
 
+### List Litmus Tests {#list-litmus-tests}
+
+**ID**: `api.operation.list-litmus-tests`
+
+**Type**: `operation`
+
+GET /api/litmus-tests: a taxonomy's litmus tests (taxonomy_id), or those attached to an entity (entity_id), each with its attachments (entity named by title and kind, found false when gone) and example count.
+
+#### Attributes
+
+| Name        | Value                 |
+| ----------- | --------------------- |
+| operationId | list_litmus_tests     |
+| summary     | GET /api/litmus-tests |
+| tags        | litmus-tests          |
+
+#### Relationships
+
+| Type        | Related Element                                 | Predicate    | Direction |
+| ----------- | ----------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.litmus-test-library`           | `exposes`    | outbound  |
+| inter-layer | `application.applicationservice.litmus-service` | `references` | outbound  |
+
 ### List Mapping Uses {#list-mapping-uses}
 
 **ID**: `api.operation.list-mapping-uses`
@@ -5598,6 +5656,33 @@ Propose the reversal of a landed proposal: a new proposal built from its run's c
 | inter-layer | `testing.testcoveragetarget.proposal-reversal`                              | `covers`     | inbound   |
 | inter-layer | `ux.actioncomponent.revert-control`                                         | `triggers`   | inbound   |
 | intra-layer | `api.responses.propose-reversal-responses`                                  | `composes`   | outbound  |
+
+### Propose Review Why {#propose-review-why}
+
+**ID**: `api.operation.propose-review-why`
+
+**Type**: `operation`
+
+POST /api/proposals/\{proposal_id\}/why: a reviewer's why on an individual create (operation_id, should_be class \| new_entity \| none, class_id, reason) proposed as litmus examples or a draft test; 201 with the new proposal, 404 no proposal, 422 when it doesn't fit.
+
+#### Attributes
+
+| Name        | Value                                                   |
+| ----------- | ------------------------------------------------------- |
+| http_method | POST                                                    |
+| http_path   | /api/proposals/\{proposal_id\}/why                      |
+| operationId | propose_review_why_api_proposals__proposal_id__why_post |
+| summary     | Propose Review Why                                      |
+| tags        | proposals                                               |
+
+#### Relationships
+
+| Type        | Related Element                                               | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.capture-the-why-in-review`                   | `exposes`    | outbound  |
+| inter-layer | `application.applicationservice.review-why-service`           | `references` | outbound  |
+| inter-layer | `testing.testcasesketch.a-why-lands-as-a-proposal-for-review` | `tests`      | inbound   |
+| intra-layer | `api.responses.propose-review-why-responses`                  | `composes`   | outbound  |
 
 ### Propose Rule Fixes {#propose-rule-fixes}
 
@@ -7610,6 +7695,7 @@ A change proposal with its operations in seq order, status (open, done, reverted
 | inter-layer | `ux.dataconfig.use-change-proposals`               | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-inspector-model`                | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-propose-reversal`               | `maps-to`  | inbound   |
+| inter-layer | `ux.dataconfig.use-propose-review-why`             | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-reject-change-proposal`         | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-reopen-proposal-operations`     | `maps-to`  | inbound   |
 | intra-layer | `api.responses.add-proposal-operations-responses`  | `composes` | inbound   |
@@ -11330,6 +11416,20 @@ Responses map of the move-class operation.
 | intra-layer | `api.operation.propose-reversal`        | `composes` | inbound   |
 | intra-layer | `api.response.change-proposal-response` | `composes` | outbound  |
 
+### propose-review-why-responses {#propose-review-why-responses}
+
+**ID**: `api.responses.propose-review-why-responses`
+
+**Type**: `responses`
+
+201: the new proposal (ChangeProposalResponse); 404 no proposal; 422 the operation isn't an individual create with an existing class, the class is missing, the same or in another taxonomy, or the reason is blank.
+
+#### Relationships
+
+| Type        | Related Element                    | Predicate  | Direction |
+| ----------- | ---------------------------------- | ---------- | --------- |
+| intra-layer | `api.operation.propose-review-why` | `composes` | inbound   |
+
 ### publish-taxonomy-responses {#publish-taxonomy-responses}
 
 **ID**: `api.responses.publish-taxonomy-responses`
@@ -11750,4 +11850,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-04T23:32:25.726Z | Model Version: 0.1.0
+Generated: 2026-12-05T00:44:51.158Z | Model Version: 0.1.0

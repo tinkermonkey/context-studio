@@ -3,7 +3,7 @@ schema: documentation-robotics-v1
 cli_version: 0.11.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-04T23:51:34.910Z
+updated: 2026-12-05T00:44:51.154Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -23,7 +23,7 @@ layers:
       meaning: 1
       outcome: 4
       principle: 8
-      requirement: 57
+      requirement: 58
       stakeholder: 6
       value: 4
   business:
@@ -47,7 +47,7 @@ layers:
     path: documentation-robotics/model/03_product/
     enabled: true
     elements:
-      feature: 45
+      feature: 46
       milestone: 32
       persona: 2
       softwarecapability: 15
@@ -80,7 +80,7 @@ layers:
       applicationinteraction: 3
       applicationinterface: 2
       applicationprocess: 19
-      applicationservice: 77
+      applicationservice: 78
       dataobject: 2
   technology:
     order: 6
@@ -106,11 +106,11 @@ layers:
     elements:
       info: 1
       openapidocument: 1
-      operation: 199
+      operation: 200
       ratelimit: 1
       requestbody: 55
       response: 90
-      responses: 176
+      responses: 177
       securityscheme: 1
   data-model:
     order: 8
@@ -142,11 +142,11 @@ layers:
     elements:
       actioncomponent: 7
       componentinstance: 3
-      dataconfig: 163
+      dataconfig: 164
       experiencestate: 1
       librarycomponent: 10
       statepattern: 1
-      subview: 42
+      subview: 43
       uxapplication: 1
       uxlibrary: 1
       uxspec: 1
@@ -183,7 +183,7 @@ layers:
       environmentfactor: 1
       inputspacepartition: 1
       outcomecategory: 2
-      testcasesketch: 46
+      testcasesketch: 48
       testcoveragemodel: 2
       testcoveragetarget: 33
 changeset_history:
@@ -417,6 +417,9 @@ changeset_history:
     action: committed
   - name: litmus-test-library
     committed_at: 2026-12-04T23:51:34.908Z
+    action: committed
+  - name: capture-review-why
+    committed_at: 2026-12-05T00:44:51.152Z
     action: committed
 reconciled:
   changeset: rebuild-model-from-code

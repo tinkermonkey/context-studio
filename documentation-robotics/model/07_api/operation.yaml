@@ -4597,3 +4597,26 @@ api.operation.get-litmus-test:
     created_at: 2026-12-04T23:01:48.297Z
     updated_at: 2026-12-04T23:01:48.297Z
     version: 1
+api.operation.propose-review-why:
+  id: 5dca8c94-f2d8-4d01-802e-0c78e240bfb4
+  path: api.operation.propose-review-why
+  spec_node_id: api.operation
+  type: operation
+  layer_id: api
+  name: Propose Review Why
+  description: "POST /api/proposals/{proposal_id}/why: a reviewer's why on an individual create (operation_id, should_be class | new_entity | none, class_id, reason) proposed as litmus examples or a draft test; 201 with the new proposal, 404 no proposal, 422 when it doesn't fit."
+  attributes:
+    operationId: propose_review_why_api_proposals__proposal_id__why_post
+    summary: Propose Review Why
+    tags: proposals
+    http_method: POST
+    http_path: /api/proposals/{proposal_id}/why
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/adapters/web/proposals_routes.py
+        symbol: propose_review_why
+  metadata:
+    created_at: 2026-12-05T00:29:18.870Z
+    updated_at: 2026-12-05T00:29:18.870Z
+    version: 1
