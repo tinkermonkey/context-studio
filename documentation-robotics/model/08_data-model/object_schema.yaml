@@ -1307,3 +1307,22 @@ data-model.objectschema.litmus-test:
     created_at: 2026-12-04T23:01:48.297Z
     updated_at: 2026-12-04T23:01:48.297Z
     version: 1
+data-model.objectschema.litmus-advice:
+  id: 93815358-8dba-4d6c-8134-86afeace7e90
+  path: data-model.objectschema.litmus-advice
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Litmus Advice
+  description: 'The litmus advice on an extracted individual''s create operation (#1997): one evidence item {"label": "Litmus tests", "litmus": "<JSON text>"} (evidence values are text, and it carries no quote, so it is never read as a passage or a snippet). The JSON holds the decision model, the typed class, each kept test''s answer (test id, identifier, question, p_yes, yes/no/none, the classes it points toward and away from) and the suggested class, if any. The proposal API parses it into the operation''s litmus field.'
+  attributes:
+    type: object
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: local-server/domain/litmus/advice.py
+        symbol: LitmusAdvice
+  metadata:
+    created_at: 2026-12-05T01:10:03.355Z
+    updated_at: 2026-12-05T01:10:03.355Z
+    version: 1

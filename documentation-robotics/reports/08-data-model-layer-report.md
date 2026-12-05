@@ -16,10 +16,10 @@ Data entities, relationships, and data structure definitions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 67    |
+| Elements                  | 68    |
 | Intra-Layer Relationships | 11    |
-| Inter-Layer Relationships | 172   |
-| Inbound Relationships     | 83    |
+| Inter-Layer Relationships | 173   |
+| Inbound Relationships     | 84    |
 | Outbound Relationships    | 89    |
 
 **Cross-Layer References**:
@@ -61,6 +61,7 @@ Data entities, relationships, and data structure definitions.
 | `data-model.objectschema.individual-class`              | `objectschema` | 0             |
 | `data-model.objectschema.individual-entity`             | `objectschema` | 0             |
 | `data-model.objectschema.knowledge-graph`               | `objectschema` | 0             |
+| `data-model.objectschema.litmus-advice`                 | `objectschema` | 0             |
 | `data-model.objectschema.litmus-test`                   | `objectschema` | 0             |
 | `data-model.objectschema.mapping-choices`               | `objectschema` | 0             |
 | `data-model.objectschema.mapping-rules-at-risk`         | `objectschema` | 0             |
@@ -208,6 +209,7 @@ flowchart TB
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.bundle-import-service`                      | `data-model.objectschema.predicate-entity`                                           | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.change-proposal-repository`                 | `data-model.objectschema.operation-count`                                            | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.change-proposal-repository`                 | `data-model.objectschema.proposal-filter`                                            | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.litmus-advice`                              | `data-model.objectschema.litmus-advice`                                              | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.litmus-measurement`                         | `data-model.objectschema.litmus-test`                                                | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.litmus-service`                             | `data-model.objectschema.litmus-test`                                                | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.proposal-service`                           | `data-model.objectschema.operation-draft`                                            | `data-model` | `accesses`  | many-to-many | medium   |
@@ -927,6 +929,26 @@ Lightweight snapshot descriptor of the in-memory knowledge graph state; carries 
 | Type        | Related Element                         | Predicate | Direction |
 | ----------- | --------------------------------------- | --------- | --------- |
 | inter-layer | `api.response.knowledge-graph-response` | `maps-to` | outbound  |
+
+### Litmus Advice {#litmus-advice}
+
+**ID**: `data-model.objectschema.litmus-advice`
+
+**Type**: `objectschema`
+
+The litmus advice on an extracted individual's create operation (#1997): one evidence item \{"label": "Litmus tests", "litmus": "&lt;JSON text&gt;"\} (evidence values are text, and it carries no quote, so it is never read as a passage or a snippet). The JSON holds the decision model, the typed class, each kept test's answer (test id, identifier, question, p_yes, yes/no/none, the classes it points toward and away from) and the suggested class, if any. The proposal API parses it into the operation's litmus field.
+
+#### Attributes
+
+| Name | Value  |
+| ---- | ------ |
+| type | object |
+
+#### Relationships
+
+| Type        | Related Element                                | Predicate  | Direction |
+| ----------- | ---------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationservice.litmus-advice` | `accesses` | inbound   |
 
 ### Litmus Test {#litmus-test}
 
@@ -1790,4 +1812,4 @@ String schema for entity identifiers — UUID v4 format, used as primary keys ac
 
 ---
 
-Generated: 2026-12-05T01:08:08.295Z | Model Version: 0.1.0
+Generated: 2026-12-05T01:27:35.865Z | Model Version: 0.1.0

@@ -16,8 +16,8 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 294   |
-| Intra-Layer Relationships | 509   |
+| Elements                  | 295   |
+| Intra-Layer Relationships | 510   |
 | Inter-Layer Relationships | 434   |
 | Inbound Relationships     | 105   |
 | Outbound Relationships    | 329   |
@@ -244,6 +244,7 @@ User interface components, screens, and user experience elements.
 | `ux.subview.hierarchy-tree`                         | `subview`           | 8             |
 | `ux.subview.in-use-resolver`                        | `subview`           | 1             |
 | `ux.subview.individual-extraction-wizard`           | `subview`           | 7             |
+| `ux.subview.litmus-advice`                          | `subview`           | 1             |
 | `ux.subview.litmus-tests-panel`                     | `subview`           | 4             |
 | `ux.subview.llm-key-banner`                         | `subview`           | 2             |
 | `ux.subview.mapping-apply-failure`                  | `subview`           | 2             |
@@ -303,7 +304,7 @@ User interface components, screens, and user experience elements.
 | `ux.view.properties-view`                           | `view`              | 4             |
 | `ux.view.property-drawer`                           | `view`              | 21            |
 | `ux.view.proposal-compare-view`                     | `view`              | 9             |
-| `ux.view.proposal-detail-view`                      | `view`              | 47            |
+| `ux.view.proposal-detail-view`                      | `view`              | 48            |
 | `ux.view.proposals-view`                            | `view`              | 3             |
 | `ux.view.propose-delete-drawer`                     | `view`              | 3             |
 | `ux.view.propose-mapping-change-drawer`             | `view`              | 5             |
@@ -5659,6 +5660,20 @@ Run wizard step set for individual extraction.
 | intra-layer | `ux.dataconfig.use-run-wizard`               | `binds-to` | outbound  |
 | intra-layer | `ux.view.run-wizard-view`                    | `composes` | inbound   |
 
+### Litmus Advice {#litmus-advice}
+
+**ID**: `ux.subview.litmus-advice`
+
+**Type**: `subview`
+
+In the review inspector of an extracted individual: each litmus test asked, its answer and probability, and which classes it points toward or away from; when the tests point to another class, that class is offered first under Or a better class, marked as the tests' suggestion.
+
+#### Relationships
+
+| Type        | Related Element                | Predicate  | Direction |
+| ----------- | ------------------------------ | ---------- | --------- |
+| intra-layer | `ux.view.proposal-detail-view` | `composes` | inbound   |
+
 ### Litmus Tests Panel {#litmus-tests-panel}
 
 **ID**: `ux.subview.litmus-tests-panel`
@@ -7216,6 +7231,7 @@ The one review surface for a proposal (ProposalDetailPage): header (its id chip 
 | intra-layer | `ux.subview.blocked-change-fixes`                                            | `composes`  | outbound  |
 | intra-layer | `ux.subview.capture-why`                                                     | `composes`  | outbound  |
 | intra-layer | `ux.subview.in-use-resolver`                                                 | `composes`  | outbound  |
+| intra-layer | `ux.subview.litmus-advice`                                                   | `composes`  | outbound  |
 | intra-layer | `ux.subview.mapping-apply-failure`                                           | `composes`  | outbound  |
 | intra-layer | `ux.subview.mapping-rule-line`                                               | `composes`  | outbound  |
 | intra-layer | `ux.subview.operation-rule`                                                  | `composes`  | outbound  |
@@ -7865,4 +7881,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-05T01:08:08.295Z | Model Version: 0.1.0
+Generated: 2026-12-05T01:27:35.865Z | Model Version: 0.1.0

@@ -802,3 +802,20 @@ ux.subview.capture-why:
     created_at: 2026-12-05T01:07:56.325Z
     updated_at: 2026-12-05T01:07:56.325Z
     version: 1
+ux.subview.litmus-advice:
+  id: 5f8d1dee-c1d3-4518-aaac-e9f942c25bb8
+  path: ux.subview.litmus-advice
+  spec_node_id: ux.subview
+  type: subview
+  layer_id: ux
+  name: Litmus Advice
+  description: "In the review inspector of an extracted individual: each litmus test asked, its answer and probability, and which classes it points toward or away from; when the tests point to another class, that class is offered first under Or a better class, marked as the tests' suggestion."
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/review/LitmusAdvice.tsx
+        symbol: LitmusAdvice
+  metadata:
+    created_at: 2026-12-05T01:09:49.434Z
+    updated_at: 2026-12-05T01:09:49.434Z
+    version: 1

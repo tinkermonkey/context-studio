@@ -7,8 +7,8 @@ description: |-
 
   **Done when:** evidence and the suggested class show on the review card; unit, integration (replayed) and component tests pass.
 created: 2026-12-05T01:09:39.465Z
-modified: 2026-12-05T01:27:13.353Z
-status: staged
+modified: 2026-12-05T01:27:35.860Z
+status: committed
 baseSnapshot: v2:sha256:74f600208b9516f86e9f810d985b1030b345b5895c61957424119c0cea066448
 origin:
   kind: plan
