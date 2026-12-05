@@ -694,33 +694,35 @@ def against_single_call() -> dict[str, Any]:
             "takes": common,
             "R1": {t: {k: round(r1[t][k], 4) for k in sc[t]} for t in common},
             "single_call": {t: {k: round(v, 4) for k, v in sc[t].items()} for t in common},
-            "R1_usd_per_document": round(mean(r1[t]["usd"] for t in common), 3),
+            "R1_usd_per_document": round(mean(r1[t]["usd"] for t in common), 3) if common else None,
             "delta": {
                 k: [round(r1[t][k] - sc[t][k], 4) for t in common]
                 for k in ("relationship_recall", "relationship_precision")
             },
         }
+    if not all(len(out["splits"][s]["takes"]) == 3 for s in ("dev", "holdout")):
+        out["checks"], out["verdict"] = {}, "incomplete: a take of either arm is missing"
+        return out
     dev, holdout = out["splits"]["dev"]["delta"], out["splits"]["holdout"]["delta"]
-    complete = all(len(out["splits"][s]["takes"]) == 3 for s in ("dev", "holdout"))
     checks = {
         "dev_recall_mean_ge_noise": mean(dev["relationship_recall"]) >= NOISE,
         "dev_recall_every_take_positive": all(d > 0 for d in dev["relationship_recall"]),
         "dev_precision_mean_ge_floor": mean(dev["relationship_precision"]) >= PRECISION_FLOOR,
         "holdout_recall_mean_ge_minus_noise": mean(holdout["relationship_recall"]) >= -NOISE,
     }
-    if not complete:
-        verdict = "incomplete"
-    elif all(checks.values()):
-        verdict = "switch to R1"
-    elif mean(dev["relationship_recall"]) <= -NOISE:
-        verdict = "keep the relate step (single_call ahead)"
-    else:
-        verdict = "keep the relate step (R1 does not win by the noise threshold)"
+    verdict = (
+        "switch to R1"
+        if all(checks.values())
+        else "keep the relate step (R1 does not win by the noise threshold)"
+    )
     out["checks"], out["verdict"] = checks, verdict
     return out
 
 
 def print_against_single_call(result: dict[str, Any]) -> None:
+    if not result["checks"]:
+        print(f"verdict: {result['verdict']}")
+        return
     print(
         "| split | take | R1 recall | single_call recall | Δ | R1 precision | single_call precision | Δ |"
     )
