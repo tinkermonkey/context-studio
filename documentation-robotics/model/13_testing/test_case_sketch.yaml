@@ -259,7 +259,7 @@ testing.testcasesketch.bulk-is-hidden-on-gold-checks:
   type: testcasesketch
   layer_id: testing
   name: Bulk Is Hidden on Gold Checks
-  description: Select and the bulk bar render on an extraction proposal and are absent on a gold-check proposal.
+  description: Select and the extraction bulk bar render on an extraction proposal; on a gold-check proposal Select ▾ and Reject selected are absent and the bar offers Mark N correct instead.
   attributes:
     status: draft
     implementationFormat: automated
@@ -1028,4 +1028,46 @@ testing.testcasesketch.spurious-candidates-check-is-told-by-its-candidates:
   metadata:
     created_at: 2026-12-05T12:27:40.891Z
     updated_at: 2026-12-05T12:27:40.891Z
+    version: 1
+testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves:
+  id: 72a4df56-2bc3-412e-b9f3-42520eaec5c3
+  path: testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Focus Mode Covers the Window and Escape Leaves
+  description: The Focus toggle (and F) puts the review in focus mode (class, aria-pressed); Escape leaves it; a confirmation or the add form keeps Escape for itself.
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalReviewList.test.tsx
+        symbol: focus mode (#1978)
+      - file: ux/e2e/tests/proposals/proposal-review-page.spec.ts
+  metadata:
+    created_at: 2026-12-05T13:26:42.725Z
+    updated_at: 2026-12-05T13:26:42.725Z
+    version: 1
+testing.testcasesketch.gold-marking-writes-one-apply-per-row:
+  id: abb8a215-35b5-4eb4-bdc8-0f0fc4f6e831
+  path: testing.testcasesketch.gold-marking-writes-one-apply-per-row
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Gold Marking Writes One Apply per Row
+  description: Checking rows on a gold check and pressing Mark N correct sends one apply per row, each with that row's operation id and review time; Select ▾ and Reject selected are absent.
+  attributes:
+    status: draft
+    implementationFormat: automated
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/__tests__/ProposalReviewList.test.tsx
+        symbol: bulk decisions > on a gold check mark the checked rows correct, one apply each with its own time (#1978)
+      - file: ux/e2e/tests/proposals/proposal-review-page.spec.ts
+  metadata:
+    created_at: 2026-12-05T13:26:42.726Z
+    updated_at: 2026-12-05T13:26:42.726Z
     version: 1
