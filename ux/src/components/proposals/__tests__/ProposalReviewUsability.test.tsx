@@ -279,7 +279,7 @@ describe("conflict cards", () => {
     );
 
     await userEvent.click(
-      within(screen.getByRole("group", { name: "Show operations" })).getByText(/^Decided/),
+      within(screen.getByRole("radiogroup", { name: "Show operations" })).getByText(/^Decided/),
     );
     const decided = await screen.findByTestId("conflict-card-c-rename");
     expect(within(decided).getByTestId("conflict-op-c-rename")).toBeInTheDocument();
@@ -291,7 +291,7 @@ describe("conflict cards", () => {
     renderPage();
     await screen.findByTestId("conflict-card-c-rename");
     await userEvent.click(
-      within(screen.getByRole("group", { name: "Show operations" })).getByText(/^Decided/),
+      within(screen.getByRole("radiogroup", { name: "Show operations" })).getByText(/^Decided/),
     );
     const card = screen.getByTestId("conflict-card-c-rename");
     expect(within(card).getByTestId("conflict-op-c-rename")).toBeInTheDocument();
@@ -306,7 +306,7 @@ describe("conflict cards", () => {
     renderPage();
     await screen.findByTestId("conflict-card-c-rename");
     await userEvent.click(
-      within(screen.getByRole("group", { name: "Show operations" })).getByText(/^All/),
+      within(screen.getByRole("radiogroup", { name: "Show operations" })).getByText(/^All/),
     );
     const card = screen.getByTestId("conflict-card-c-rename");
     expect(within(card).getByTestId("conflict-op-c-rename")).toBeInTheDocument();
