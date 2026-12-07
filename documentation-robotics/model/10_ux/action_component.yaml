@@ -158,6 +158,19 @@ ux.actioncomponent.proposal-short-id:
     created_at: 2026-12-01T14:41:08.708Z
     updated_at: 2026-12-01T14:41:08.708Z
     version: 1
+ux.actioncomponent.agree-with-my-reason:
+  id: 0a512171-9db8-4969-8136-d90cd5421a6e
+  path: ux.actioncomponent.agree-with-my-reason
+  spec_node_id: ux.actioncomponent
+  type: actioncomponent
+  layer_id: ux
+  name: Agree With My Reason
+  description: "#2023: on a claim split from the person's own decision reason, one click records their verdict as written; no verdict is recorded without it."
+  attributes:
+    type: button
+  metadata:
+    created_at: 2026-12-05T13:11:08.312Z
+    updated_at: 2026-12-05T13:11:08.312Z
 ux.actioncomponent.review-focus-toggle:
   id: 0274b5c6-4216-4fd8-8108-275868be1ba1
   path: ux.actioncomponent.review-focus-toggle

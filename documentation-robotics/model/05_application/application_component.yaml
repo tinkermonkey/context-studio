@@ -822,7 +822,7 @@ application.applicationcomponent.mcp-server:
   type: applicationcomponent
   layer_id: application
   name: MCP Server
-  description: ASGI MCP endpoint at /mcp exposing the chat tools to agent clients with a bearer token.
+  description: "ASGI MCP endpoint at /mcp exposing the chat tools to agent clients with a bearer token. Its instructions say when to record claims (#2021): a person states a problem or intent about a taxonomy -> submit_claims (source reviewer, ref conversation:<client>:<date>, their words); the person judges a claim -> judge_claim with their name; list_claims on the entity first; the agent's own observations as source agent, never as a person's verdict. After a proposal is decided, split its reasons and triage them (#2023)."
   attributes:
     type: service-component
   source_reference:
@@ -860,7 +860,7 @@ application.applicationcomponent.proposal-chat-tools:
   type: applicationcomponent
   layer_id: application
   name: Proposal Chat Tools
-  description: Chat/MCP tools to list, read, propose, land proposals and report DR spec drift.
+  description: Chat/MCP tools to list, read, propose, land proposals and report DR spec drift. propose_changes and amend take, per operation, the claims it resolves (#2022). The proposal tools' descriptions say to split a decided proposal's reasons into claims and triage them (#2023).
   attributes:
     type: internal
   source_reference:
@@ -917,7 +917,7 @@ application.applicationcomponent.claim-chat-tools:
   type: applicationcomponent
   layer_id: application
   name: Claim Chat Tools
-  description: Chat/MCP tools to submit and list a taxonomy's claims.
+  description: "Chat/MCP tools on a taxonomy's claims: submit_claims (note source maintainer, reviewer or agent; agent names the agent, #2024), list_claims (filtered by state and by proposal, #2022, #2023, #2028), and judge_claim (#2021): sets or clears a claim's verdict through ClaimService.set_verdict with adjudicated_by required, the person who judged it by name; its description says a verdict is a judgment a person gave, never the agent's own."
   attributes:
     type: internal
   source_reference:
@@ -1031,7 +1031,7 @@ application.applicationcomponent.sqlite-claim-repository:
   type: applicationcomponent
   layer_id: application
   name: SQLite Claim Repository
-  description: ClaimRepository over local.db's claims table.
+  description: ClaimRepository over local.db's claims table, with claim_notes (each note once) and claim_verdicts (verdict history) (#2028).
   attributes:
     type: service-component
   source_reference:
@@ -1531,7 +1531,7 @@ application.applicationcomponent.advocate-chat-tools:
   type: applicationcomponent
   layer_id: application
   name: Advocate Chat Tools
-  description: "adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates (the advocates, or a taxonomy's panel, each with its persona and its stated bar when it has one), ask_advocates (checks the advocates asked with AdvocateService.advocates_to_ask and the operations with the run's own check, starts an advocate_review run and returns its run id; allowed on a mirrored taxonomy, since it changes nothing) and get_opinions (a proposal's opinions grouped per operation, stale ones marked with why). PanelSummary gives get_proposal one line per operation on each advocate's latest opinion, and get_run reports how each advocate fared. Defining advocates and setting panels stay in the app."
+  description: "adapters/chat/advocate_tools.py, served in the chat and over MCP: list_advocates (the advocates, or a taxonomy's panel, each with its persona, its stated bar when it has one, and (#2025) its hit rate per persona version from judged claims with the number judged), ask_advocates (checks the advocates asked with AdvocateService.advocates_to_ask and the operations with the run's own check, starts an advocate_review run and returns its run id; allowed on a mirrored taxonomy, since it changes nothing) and get_opinions (a proposal's opinions grouped per operation, stale ones marked with why). PanelSummary gives get_proposal one line per operation on each advocate's latest opinion, and get_run reports how each advocate fared. Defining advocates and setting panels stay in the app."
   attributes:
     type: internal
   source_reference:

@@ -16,11 +16,11 @@ Test strategies, test cases, test data, and test coverage.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 97    |
+| Elements                  | 103   |
 | Intra-Layer Relationships | 62    |
-| Inter-Layer Relationships | 204   |
+| Inter-Layer Relationships | 220   |
 | Inbound Relationships     | 0     |
-| Outbound Relationships    | 204   |
+| Outbound Relationships    | 220   |
 
 **Cross-Layer References**:
 
@@ -40,12 +40,16 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.inputspacepartition.entity-node-type-discriminator`                                       | `inputspacepartition` | 1             |
 | `testing.outcomecategory.entity-creation-success`                                                  | `outcomecategory`     | 1             |
 | `testing.outcomecategory.validation-error`                                                         | `outcomecategory`     | 1             |
+| `testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims`                         | `testcasesketch`      | 0             |
 | `testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone`                         | `testcasesketch`      | 1             |
+| `testing.testcasesketch.a-forced-re-split-supersedes-judged-claims`                                | `testcasesketch`      | 0             |
 | `testing.testcasesketch.a-non-english-source-is-reported-not-skipped`                              | `testcasesketch`      | 0             |
 | `testing.testcasesketch.a-second-open-reversal-is-refused`                                         | `testcasesketch`      | 1             |
 | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions`               | `testcasesketch`      | 1             |
 | `testing.testcasesketch.a-why-lands-as-a-proposal-for-review`                                      | `testcasesketch`      | 0             |
+| `testing.testcasesketch.advocate-concerns-split-into-agent-claims`                                 | `testcasesketch`      | 0             |
 | `testing.testcasesketch.an-edited-end-names-an-element-by-its-ref`                                 | `testcasesketch`      | 0             |
+| `testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names`                        | `testcasesketch`      | 0             |
 | `testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break`                          | `testcasesketch`      | 0             |
 | `testing.testcasesketch.benchmark-replay-runs-offline-with-the-fake-embedding`                     | `testcasesketch`      | 1             |
 | `testing.testcasesketch.blocked-change-offers-rule-fixes-in-review`                                | `testcasesketch`      | 0             |
@@ -64,6 +68,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.gold-marking-writes-one-apply-per-row`                                     | `testcasesketch`      | 1             |
 | `testing.testcasesketch.gold-notes-show-for-a-spurious-candidate`                                  | `testcasesketch`      | 0             |
 | `testing.testcasesketch.gold-page-labels-the-spurious-candidates-check`                            | `testcasesketch`      | 0             |
+| `testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims`                        | `testcasesketch`      | 0             |
 | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `testcasesketch`      | 1             |
 | `testing.testcasesketch.landed-proposal-offers-the-reversal`                                       | `testcasesketch`      | 1             |
 | `testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet`                  | `testcasesketch`      | 0             |
@@ -84,6 +89,7 @@ Test strategies, test cases, test data, and test coverage.
 | `testing.testcasesketch.rules-at-risk-read`                                                        | `testcasesketch`      | 1             |
 | `testing.testcasesketch.seeded-errors-are-built-and-scored-offline`                                | `testcasesketch`      | 1             |
 | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `testcasesketch`      | 1             |
+| `testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim`                         | `testcasesketch`      | 0             |
 | `testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits`                                | `testcasesketch`      | 1             |
 | `testing.testcasesketch.spurious-candidates-check-is-told-by-its-candidates`                       | `testcasesketch`      | 0             |
 | `testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks`                        | `testcasesketch`      | 0             |
@@ -165,8 +171,14 @@ flowchart TB
 
 | Relationship ID                                                      | Source Node                                                                                        | Dest Node                                                                          | Dest Layer    | Predicate   | Cardinality  | Strength |
 | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------- | ----------- | ------------ | -------- |
+| `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims`                         | `api.operation.agree-with-claim`                                                   | `api`         | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationprocess`        | `testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims`                         | `application.applicationprocess.claim-triage-pipeline`                             | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims`                         | `product.feature.proposal-review-splits-its-reasons-into-claims`                   | `product`     | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone`                         | `ux.view.class-drawer`                                                             | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone`                         | `ux.view.property-drawer`                                                          | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.a-forced-re-split-supersedes-judged-claims`                                | `motivation.requirement.a-claim-never-loses-a-judgment`                            | `motivation`  | `satisfies` | many-to-many | high     |
+| `testing.testcasesketch.tests.application.applicationprocess`        | `testing.testcasesketch.a-forced-re-split-supersedes-judged-claims`                                | `application.applicationprocess.notes-to-claims-pipeline`                          | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.a-forced-re-split-supersedes-judged-claims`                                | `product.feature.claim-history`                                                    | `product`     | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.a-non-english-source-is-reported-not-skipped`                              | `motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support` | `motivation`  | `satisfies` | many-to-many | high     |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.a-non-english-source-is-reported-not-skipped`                              | `application.applicationfunction.boilerplate-section-skip`                         | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.a-second-open-reversal-is-refused`                                         | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`        | `motivation`  | `satisfies` | many-to-many | high     |
@@ -176,7 +188,12 @@ flowchart TB
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions`               | `application.applicationfunction.proposal-document-export`                         | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions`               | `application.applicationfunction.proposal-document-import`                         | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.a-why-lands-as-a-proposal-for-review`                                      | `api.operation.propose-review-why`                                                 | `api`         | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.advocate-concerns-split-into-agent-claims`                                 | `motivation.requirement.agent-claims-stay-apart-from-peoples`                      | `motivation`  | `satisfies` | many-to-many | high     |
+| `testing.testcasesketch.tests.application.applicationprocess`        | `testing.testcasesketch.advocate-concerns-split-into-agent-claims`                                 | `application.applicationprocess.notes-to-claims-pipeline`                          | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.advocate-concerns-split-into-agent-claims`                                 | `product.feature.advocate-concerns-become-claims`                                  | `product`     | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.an-edited-end-names-an-element-by-its-ref`                                 | `api.operation.apply-proposal`                                                     | `api`         | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationservice`        | `testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names`                        | `application.applicationservice.proposal-service`                                  | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names`                        | `product.feature.proposals-resolve-claims`                                         | `product`     | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break`                          | `product.feature.warn-before-removing-an-attribute-or-allowed-value`               | `product`     | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break`                          | `ux.subview.attribute-removals`                                                    | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.view`                               | `testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break`                          | `ux.view.propose-delete-drawer`                                                    | `ux`          | `tests`     | many-to-many | medium   |
@@ -210,6 +227,8 @@ flowchart TB
 | `testing.testcasesketch.tests.ux.actioncomponent`                    | `testing.testcasesketch.gold-marking-writes-one-apply-per-row`                                     | `ux.actioncomponent.gold-mark-correct`                                             | `ux`          | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.gold-notes-show-for-a-spurious-candidate`                                  | `product.feature.gold-mode`                                                        | `product`     | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.gold-page-labels-the-spurious-candidates-check`                            | `product.feature.gold-mode`                                                        | `product`     | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims`                        | `application.applicationfunction.advocate-hit-rate`                                | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims`                        | `product.feature.advocate-hit-rate`                                                | `product`     | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `motivation.requirement.reason-codes-for-every-reject`                             | `motivation`  | `satisfies` | many-to-many | high     |
 | `testing.testcasesketch.tests.api.operation`                         | `testing.testcasesketch.keep-current-rejects-an-update`                                            | `api.operation.reject-proposal`                                                    | `api`         | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.landed-proposal-offers-the-reversal`                                       | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`        | `motivation`  | `satisfies` | many-to-many | high     |
@@ -249,6 +268,9 @@ flowchart TB
 | `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`            | `motivation`  | `satisfies` | many-to-many | high     |
 | `testing.testcasesketch.tests.navigation.route`                      | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `navigation.route.proposal-detail-route`                                           | `navigation`  | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.ux.subview`                            | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `ux.subview.proposal-id-resolver`                                                  | `ux`          | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`            | `testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim`                         | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment`                | `motivation`  | `satisfies` | many-to-many | high     |
+| `testing.testcasesketch.tests.application.applicationcomponent`      | `testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim`                         | `application.applicationcomponent.claim-chat-tools`                                | `application` | `tests`     | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim`                         | `product.feature.claims-from-conversations`                                        | `product`     | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.split-witness-fires-on-gate-ds-four-splits`                                | `application.applicationfunction.split-witness`                                    | `application` | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.spurious-candidates-check-is-told-by-its-candidates`                       | `product.feature.gold-mode`                                                        | `product`     | `tests`     | many-to-many | medium   |
 | `testing.testcasesketch.tests.application.applicationfunction`       | `testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks`                        | `application.applicationfunction.staged-mapping-fixes-apply-first`                 | `application` | `tests`     | many-to-many | medium   |
@@ -544,6 +566,29 @@ Expected outcome for invalid inputs: missing required fields, duplicate titles, 
 | ----------- | ------------------------------------------ | ---------- | --------- |
 | intra-layer | `testing.testcoveragetarget.ontology-crud` | `composes` | inbound   |
 
+### A decided proposal's reasons become triaged claims {#a-decided-proposal-s-reasons-become-triaged-claims}
+
+**ID**: `testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims`
+
+**Type**: `testcasesketch`
+
+#2023 over MCP with a decided proposal: notes_to_claims with scope proposal_id then claim_triage stores triaged claims from its op notes and decision reasons; a claim from the reviewer's own reason has no verdict until agree is called.
+
+#### Attributes
+
+| Name                 | Value     |
+| -------------------- | --------- |
+| implementationFormat | automated |
+| status               | draft     |
+
+#### Relationships
+
+| Type        | Related Element                                                  | Predicate | Direction |
+| ----------- | ---------------------------------------------------------------- | --------- | --------- |
+| inter-layer | `api.operation.agree-with-claim`                                 | `tests`   | outbound  |
+| inter-layer | `application.applicationprocess.claim-triage-pipeline`           | `tests`   | outbound  |
+| inter-layer | `product.feature.proposal-review-splits-its-reasons-into-claims` | `tests`   | outbound  |
+
 ### A delete leaves the deleted entity's queries alone {#a-delete-leaves-the-deleted-entity-s-queries-alone}
 
 **ID**: `testing.testcasesketch.a-delete-leaves-the-deleted-entitys-queries-alone`
@@ -566,6 +611,29 @@ Regression (#1823): after a successful useDeleteProperty or useDeleteClass, the 
 | inter-layer | `ux.view.class-drawer`                           | `tests`    | outbound  |
 | inter-layer | `ux.view.property-drawer`                        | `tests`    | outbound  |
 | intra-layer | `testing.testcoveragetarget.ux-api-client-tests` | `composes` | inbound   |
+
+### A forced re-split supersedes judged claims {#a-forced-re-split-supersedes-judged-claims}
+
+**ID**: `testing.testcasesketch.a-forced-re-split-supersedes-judged-claims`
+
+**Type**: `testcasesketch`
+
+#2028: a note split into three claims, one judged; a forced re-split that produces two keeps the judged one as superseded with its verdict; changing a verdict keeps the earlier one in history; the note text is stored once; the export carries state, history and supersession.
+
+#### Attributes
+
+| Name                 | Value     |
+| -------------------- | --------- |
+| implementationFormat | automated |
+| status               | draft     |
+
+#### Relationships
+
+| Type        | Related Element                                           | Predicate   | Direction |
+| ----------- | --------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `motivation.requirement.a-claim-never-loses-a-judgment`   | `satisfies` | outbound  |
+| inter-layer | `application.applicationprocess.notes-to-claims-pipeline` | `tests`     | outbound  |
+| inter-layer | `product.feature.claim-history`                           | `tests`     | outbound  |
 
 ### A non-English source is reported, not skipped {#a-non-english-source-is-reported-not-skipped}
 
@@ -656,6 +724,29 @@ Route and service tests: another class gives an example to each test between the
 | ----------- | ---------------------------------- | --------- | --------- |
 | inter-layer | `api.operation.propose-review-why` | `tests`   | outbound  |
 
+### Advocate concerns split into agent claims {#advocate-concerns-split-into-agent-claims}
+
+**ID**: `testing.testcasesketch.advocate-concerns-split-into-agent-claims`
+
+**Type**: `testcasesketch`
+
+#2024: an advocate review with oppose, concern and support opinions; the split makes claims only from oppose and concern, with source agent naming the advocate and version, affected ids the cited ids plus the target; amending the operation leaves the claims in place.
+
+#### Attributes
+
+| Name                 | Value     |
+| -------------------- | --------- |
+| implementationFormat | automated |
+| status               | draft     |
+
+#### Relationships
+
+| Type        | Related Element                                               | Predicate   | Direction |
+| ----------- | ------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `motivation.requirement.agent-claims-stay-apart-from-peoples` | `satisfies` | outbound  |
+| inter-layer | `application.applicationprocess.notes-to-claims-pipeline`     | `tests`     | outbound  |
+| inter-layer | `product.feature.advocate-concerns-become-claims`             | `tests`     | outbound  |
+
 ### An Edited End Names An Element By Its Ref {#an-edited-end-names-an-element-by-its-ref}
 
 **ID**: `testing.testcasesketch.an-edited-end-names-an-element-by-its-ref`
@@ -676,6 +767,28 @@ A relationship create accepted with an end changed to another element of the pro
 | Type        | Related Element                | Predicate | Direction |
 | ----------- | ------------------------------ | --------- | --------- |
 | inter-layer | `api.operation.apply-proposal` | `tests`   | outbound  |
+
+### Applying an operation resolves the claims it names {#applying-an-operation-resolves-the-claims-it-names}
+
+**ID**: `testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names`
+
+**Type**: `testcasesketch`
+
+#2022: a proposal whose operation names two claims; applying it marks both resolved with the operation named; rejecting or withdrawing another leaves its claims open; list_claims filters by state resolved.
+
+#### Attributes
+
+| Name                 | Value     |
+| -------------------- | --------- |
+| implementationFormat | automated |
+| status               | draft     |
+
+#### Relationships
+
+| Type        | Related Element                                   | Predicate | Direction |
+| ----------- | ------------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationservice.proposal-service` | `tests`   | outbound  |
+| inter-layer | `product.feature.proposals-resolve-claims`        | `tests`   | outbound  |
 
 ### Attribute removal lists the rules it would break {#attribute-removal-lists-the-rules-it-would-break}
 
@@ -1069,6 +1182,28 @@ The Gold page tells a check of the spurious candidates from the gold check of th
 | Type        | Related Element             | Predicate | Direction |
 | ----------- | --------------------------- | --------- | --------- |
 | inter-layer | `product.feature.gold-mode` | `tests`   | outbound  |
+
+### Hit rate counts an advocate version's judged claims {#hit-rate-counts-an-advocate-version-s-judged-claims}
+
+**ID**: `testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims`
+
+**Type**: `testcasesketch`
+
+#2025: two persona versions with judged claims; list_advocates and the advocate read give each version's counts by validity and the number judged; unjudged claims don't count.
+
+#### Attributes
+
+| Name                 | Value     |
+| -------------------- | --------- |
+| implementationFormat | automated |
+| status               | draft     |
+
+#### Relationships
+
+| Type        | Related Element                                     | Predicate | Direction |
+| ----------- | --------------------------------------------------- | --------- | --------- |
+| inter-layer | `application.applicationfunction.advocate-hit-rate` | `tests`   | outbound  |
+| inter-layer | `product.feature.advocate-hit-rate`                 | `tests`   | outbound  |
 
 ### Keep Current Rejects an Update {#keep-current-rejects-an-update}
 
@@ -1512,6 +1647,29 @@ ProposalIdResolver.test.tsx: /app/proposals/&lt;short id&gt; redirects to the on
 | inter-layer | `navigation.route.proposal-detail-route`                                | `tests`     | outbound  |
 | inter-layer | `ux.subview.proposal-id-resolver`                                       | `tests`     | outbound  |
 | intra-layer | `testing.testcoveragetarget.ux-component-tests`                         | `composes`  | inbound   |
+
+### SME judgment over MCP lands on the existing claim {#sme-judgment-over-mcp-lands-on-the-existing-claim}
+
+**ID**: `testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim`
+
+**Type**: `testcasesketch`
+
+#2021 over MCP: submit_claims records an SME's stated problem (source reviewer, ref conversation:claude-code:&lt;date&gt;); list_claims finds it; judge_claim records their verdict with their name on that claim; judge_claim without adjudicated_by is refused.
+
+#### Attributes
+
+| Name                 | Value     |
+| -------------------- | --------- |
+| implementationFormat | automated |
+| status               | draft     |
+
+#### Relationships
+
+| Type        | Related Element                                                     | Predicate   | Direction |
+| ----------- | ------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment` | `satisfies` | outbound  |
+| inter-layer | `application.applicationcomponent.claim-chat-tools`                 | `tests`     | outbound  |
+| inter-layer | `product.feature.claims-from-conversations`                         | `tests`     | outbound  |
 
 ### Split witness fires on Gate D's four splits {#split-witness-fires-on-gate-d-s-four-splits}
 
@@ -2625,4 +2783,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-05T14:54:51.102Z | Model Version: 0.1.0
+Generated: 2026-12-07T22:00:45.749Z | Model Version: 0.1.0

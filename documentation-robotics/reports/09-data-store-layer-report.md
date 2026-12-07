@@ -16,11 +16,11 @@ Databases, data stores, and persistence mechanisms.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 72    |
-| Intra-Layer Relationships | 93    |
-| Inter-Layer Relationships | 117   |
-| Inbound Relationships     | 88    |
-| Outbound Relationships    | 29    |
+| Elements                  | 78    |
+| Intra-Layer Relationships | 103   |
+| Inter-Layer Relationships | 124   |
+| Inbound Relationships     | 93    |
+| Outbound Relationships    | 31    |
 
 **Cross-Layer References**:
 
@@ -46,8 +46,10 @@ Databases, data stores, and persistence mechanisms.
 | `data-store.collection.change-events`                            | `collection`      | 2             |
 | `data-store.collection.chat-conversations`                       | `collection`      | 2             |
 | `data-store.collection.chat-messages`                            | `collection`      | 3             |
+| `data-store.collection.claim-notes`                              | `collection`      | 3             |
 | `data-store.collection.claim-triage-runs`                        | `collection`      | 2             |
-| `data-store.collection.claims`                                   | `collection`      | 3             |
+| `data-store.collection.claim-verdicts`                           | `collection`      | 2             |
+| `data-store.collection.claims`                                   | `collection`      | 9             |
 | `data-store.collection.datasets`                                 | `collection`      | 5             |
 | `data-store.collection.entity-sources`                           | `collection`      | 2             |
 | `data-store.collection.extraction-results-table`                 | `collection`      | 1             |
@@ -62,14 +64,14 @@ Databases, data stores, and persistence mechanisms.
 | `data-store.collection.litmus-tests`                             | `collection`      | 0             |
 | `data-store.collection.no-op-runs`                               | `collection`      | 2             |
 | `data-store.collection.notes-to-claims-runs`                     | `collection`      | 2             |
-| `data-store.collection.ontology-entities`                        | `collection`      | 15            |
+| `data-store.collection.ontology-entities`                        | `collection`      | 16            |
 | `data-store.collection.pipeline-configurations-table`            | `collection`      | 1             |
 | `data-store.collection.pipeline-runs`                            | `collection`      | 12            |
 | `data-store.collection.predicates`                               | `collection`      | 4             |
 | `data-store.collection.property-definitions-table`               | `collection`      | 2             |
 | `data-store.collection.proposal-decisions`                       | `collection`      | 3             |
 | `data-store.collection.proposal-links`                           | `collection`      | 4             |
-| `data-store.collection.proposal-operations`                      | `collection`      | 7             |
+| `data-store.collection.proposal-operations`                      | `collection`      | 9             |
 | `data-store.collection.proposals-table`                          | `collection`      | 8             |
 | `data-store.collection.reference-relations`                      | `collection`      | 1             |
 | `data-store.collection.references`                               | `collection`      | 1             |
@@ -82,13 +84,17 @@ Databases, data stores, and persistence mechanisms.
 | `data-store.collection.sources`                                  | `collection`      | 3             |
 | `data-store.collection.taxonomy-advocates`                       | `collection`      | 0             |
 | `data-store.collection.workflow-runs`                            | `collection`      | 2             |
-| `data-store.database.localdb`                                    | `database`        | 32            |
+| `data-store.database.localdb`                                    | `database`        | 34            |
 | `data-store.database.operationsdb`                               | `database`        | 3             |
 | `data-store.database.reference-api-cachedb`                      | `database`        | 0             |
 | `data-store.database.referencedb`                                | `database`        | 2             |
 | `data-store.field.amended-at`                                    | `field`           | 1             |
 | `data-store.field.amendments`                                    | `field`           | 1             |
+| `data-store.field.note-id`                                       | `field`           | 1             |
+| `data-store.field.resolved-by-operation-id`                      | `field`           | 1             |
+| `data-store.field.resolves-claim-ids`                            | `field`           | 1             |
 | `data-store.field.review-only`                                   | `field`           | 1             |
+| `data-store.field.superseded-by`                                 | `field`           | 1             |
 | `data-store.field.text-edits`                                    | `field`           | 1             |
 | `data-store.index.ix-proposal-links-target-proposal-id`          | `index`           | 1             |
 | `data-store.retentionpolicy.reference-api-cache-cleanup`         | `retentionpolicy` | 0             |
@@ -144,6 +150,8 @@ flowchart TB
 | `application.applicationcomponent.accesses.data-store.collection` | `application.applicationcomponent.sqlite-change-proposal-repository`        | `data-store.collection.proposal-operations`                                  | `data-store`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-store.collection` | `application.applicationcomponent.sqlite-change-proposal-repository`        | `data-store.collection.proposals-table`                                      | `data-store`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-store.collection` | `application.applicationcomponent.sqlite-change-repository`                 | `data-store.collection.change-events`                                        | `data-store`  | `accesses`   | many-to-many | medium   |
+| `application.applicationcomponent.accesses.data-store.collection` | `application.applicationcomponent.sqlite-claim-repository`                  | `data-store.collection.claim-notes`                                          | `data-store`  | `accesses`   | many-to-many | medium   |
+| `application.applicationcomponent.accesses.data-store.collection` | `application.applicationcomponent.sqlite-claim-repository`                  | `data-store.collection.claim-verdicts`                                       | `data-store`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-store.collection` | `application.applicationcomponent.sqlite-claim-repository`                  | `data-store.collection.claims`                                               | `data-store`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-store.collection` | `application.applicationcomponent.sqlite-conversation-repository`           | `data-store.collection.chat-conversations`                                   | `data-store`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-store.collection` | `application.applicationcomponent.sqlite-conversation-repository`           | `data-store.collection.chat-messages`                                        | `data-store`  | `accesses`   | many-to-many | medium   |
@@ -178,6 +186,7 @@ flowchart TB
 | `application.applicationcomponent.accesses.data-store.collection` | `application.applicationcomponent.sqlite-pipeline-repository`               | `data-store.collection.schema-relationship-reflection-runs`                  | `data-store`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-store.collection` | `application.applicationcomponent.sqlite-schema-vector-index`               | `data-store.collection.ontology-entities`                                    | `data-store`  | `accesses`   | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-store.collection` | `application.applicationcomponent.sqlite-source-repository`                 | `data-store.collection.sources`                                              | `data-store`  | `accesses`   | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-store.collection`  | `application.applicationfunction.advocate-hit-rate`                         | `data-store.collection.claims`                                               | `data-store`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-store.collection`  | `application.applicationfunction.reversal-planning`                         | `data-store.collection.change-events`                                        | `data-store`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-store.collection`  | `application.applicationfunction.reversal-planning`                         | `data-store.collection.proposals-table`                                      | `data-store`  | `accesses`   | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-store.collection`  | `application.applicationfunction.revert-preview`                            | `data-store.collection.change-events`                                        | `data-store`  | `accesses`   | many-to-many | medium   |
@@ -192,6 +201,8 @@ flowchart TB
 | `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.change-event`                                      | `data-store.collection.change-events`                                        | `data-store`  | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.chat-message-entity`                               | `data-store.collection.chat-messages`                                        | `data-store`  | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.claim-entity`                                      | `data-store.collection.claims`                                               | `data-store`  | `maps-to`    | many-to-many | medium   |
+| `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.claim-note`                                        | `data-store.collection.claim-notes`                                          | `data-store`  | `maps-to`    | many-to-many | medium   |
+| `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.claim-verdict`                                     | `data-store.collection.claim-verdicts`                                       | `data-store`  | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.concept-scheme-entity`                             | `data-store.collection.ontology-entities`                                    | `data-store`  | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.conversation-entity`                               | `data-store.collection.chat-conversations`                                   | `data-store`  | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`           | `data-model.objectschema.dataset-entity`                                    | `data-store.collection.datasets`                                             | `data-store`  | `maps-to`    | many-to-many | medium   |
@@ -229,6 +240,8 @@ flowchart TB
 | `data-store.collection.satisfies.motivation.requirement`          | `data-store.collection.attribute-definitions`                               | `motivation.requirement.bundle-renames-re-import-as-updates`                 | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`          | `data-store.collection.change-events`                                       | `motivation.requirement.every-applied-proposal-is-revertible`                | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.references.security.dataclassification`    | `data-store.collection.chat-messages`                                       | `security.dataclassification.internal-knowledge-graph-data`                  | `security`    | `references` | many-to-many | medium   |
+| `data-store.collection.realizes.business.businessobject`          | `data-store.collection.claim-notes`                                         | `business.businessobject.claim`                                              | `business`    | `realizes`   | many-to-many | medium   |
+| `data-store.collection.satisfies.motivation.requirement`          | `data-store.collection.claim-verdicts`                                      | `motivation.requirement.a-claim-never-loses-a-judgment`                      | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.realizes.business.businessobject`          | `data-store.collection.claims`                                              | `business.businessobject.claim`                                              | `business`    | `realizes`   | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`          | `data-store.collection.datasets`                                            | `motivation.requirement.individuals-belong-to-one-dataset`                   | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`          | `data-store.collection.entity-sources`                                      | `motivation.requirement.extracted-facts-cite-their-source`                   | `motivation`  | `satisfies`  | many-to-many | medium   |
@@ -528,6 +541,25 @@ Chat messages with their content blocks (operations.db).
 | intra-layer | `data-store.collection.chat-conversations`                        | `references` | outbound  |
 | intra-layer | `data-store.database.operationsdb`                                | `composes`   | inbound   |
 
+### claim_notes {#claim-notes}
+
+**ID**: `data-store.collection.claim-notes`
+
+**Type**: `collection`
+
+#2028: each note claims were split from, once (local.db): taxonomy_id, ref (unique within the taxonomy), source, agent, subject_id, text, proposal_id; rows go with their taxonomy. claims.note_id references it in place of each claim's copy of note_text (Alembic migration moves existing note texts here).
+
+#### Relationships
+
+| Type        | Related Element                                            | Predicate    | Direction |
+| ----------- | ---------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `application.applicationcomponent.sqlite-claim-repository` | `accesses`   | inbound   |
+| inter-layer | `data-model.objectschema.claim-note`                       | `maps-to`    | inbound   |
+| inter-layer | `business.businessobject.claim`                            | `realizes`   | outbound  |
+| intra-layer | `data-store.collection.ontology-entities`                  | `references` | outbound  |
+| intra-layer | `data-store.collection.claims`                             | `references` | inbound   |
+| intra-layer | `data-store.database.localdb`                              | `composes`   | inbound   |
+
 ### claim_triage_runs {#claim-triage-runs}
 
 **ID**: `data-store.collection.claim-triage-runs`
@@ -550,13 +582,31 @@ Claim-triage pipeline runs (pipeline_runs subtype).
 | intra-layer | `data-store.collection.pipeline-runs`                         | `references` | outbound  |
 | intra-layer | `data-store.database.localdb`                                 | `composes`   | inbound   |
 
+### claim_verdicts {#claim-verdicts}
+
+**ID**: `data-store.collection.claim-verdicts`
+
+**Type**: `collection`
+
+#2028: every verdict given on a claim, oldest first (local.db): claim_id, validity (null for a clear), category, severity, fix_scope, rationale, adjudicated_by, adjudicated_at; rows go with their claim. The claims row keeps the latest verdict for filtering.
+
+#### Relationships
+
+| Type        | Related Element                                            | Predicate    | Direction |
+| ----------- | ---------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `application.applicationcomponent.sqlite-claim-repository` | `accesses`   | inbound   |
+| inter-layer | `data-model.objectschema.claim-verdict`                    | `maps-to`    | inbound   |
+| inter-layer | `motivation.requirement.a-claim-never-loses-a-judgment`    | `satisfies`  | outbound  |
+| intra-layer | `data-store.collection.claims`                             | `references` | outbound  |
+| intra-layer | `data-store.database.localdb`                              | `composes`   | inbound   |
+
 ### claims {#claims}
 
 **ID**: `data-store.collection.claims`
 
 **Type**: `collection`
 
-A taxonomy's claims, with triage answers and verdicts (local.db).
+A taxonomy's claims, with triage answers and the latest verdict (local.db). #2028: note_id references claim_notes in place of the note text copy; superseded_by and superseded_at mark a claim a re-split dropped; earlier verdicts are in claim_verdicts. #2022: resolved_by_operation_id.
 
 #### Attributes
 
@@ -569,10 +619,17 @@ A taxonomy's claims, with triage answers and verdicts (local.db).
 | Type        | Related Element                                            | Predicate    | Direction |
 | ----------- | ---------------------------------------------------------- | ------------ | --------- |
 | inter-layer | `application.applicationcomponent.sqlite-claim-repository` | `accesses`   | inbound   |
+| inter-layer | `application.applicationfunction.advocate-hit-rate`        | `accesses`   | inbound   |
 | inter-layer | `data-model.objectschema.claim-entity`                     | `maps-to`    | inbound   |
 | inter-layer | `business.businessobject.claim`                            | `realizes`   | outbound  |
+| intra-layer | `data-store.collection.claim-verdicts`                     | `references` | inbound   |
+| intra-layer | `data-store.field.note-id`                                 | `composes`   | outbound  |
+| intra-layer | `data-store.field.resolved-by-operation-id`                | `composes`   | outbound  |
+| intra-layer | `data-store.field.superseded-by`                           | `composes`   | outbound  |
 | intra-layer | `data-store.validationrule.uq-claim-taxonomy-key`          | `composes`   | outbound  |
+| intra-layer | `data-store.collection.claim-notes`                        | `references` | outbound  |
 | intra-layer | `data-store.collection.ontology-entities`                  | `references` | outbound  |
+| intra-layer | `data-store.collection.proposal-operations`                | `references` | outbound  |
 | intra-layer | `data-store.database.localdb`                              | `composes`   | inbound   |
 
 ### datasets {#datasets}
@@ -893,6 +950,7 @@ Unified table for all ontology entities (Taxonomy, ConceptScheme, Class, Individ
 | intra-layer | `data-store.accesspattern.vector-similarity-search`               | `accesses`   | inbound   |
 | intra-layer | `data-store.collection.approval-policies`                         | `references` | inbound   |
 | intra-layer | `data-store.collection.attribute-definitions`                     | `references` | inbound   |
+| intra-layer | `data-store.collection.claim-notes`                               | `references` | inbound   |
 | intra-layer | `data-store.collection.claims`                                    | `references` | inbound   |
 | intra-layer | `data-store.collection.datasets`                                  | `references` | inbound   |
 | intra-layer | `data-store.collection.individual-classes-table`                  | `references` | inbound   |
@@ -1078,9 +1136,11 @@ The ordered operations of each change proposal, with status and payload (local.d
 | inter-layer | `data-model.objectschema.proposed-operation`                             | `maps-to`    | inbound   |
 | inter-layer | `data-model.objectschema.text-edit`                                      | `maps-to`    | inbound   |
 | inter-layer | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits` | `satisfies`  | outbound  |
+| intra-layer | `data-store.collection.claims`                                           | `references` | inbound   |
 | intra-layer | `data-store.collection.proposal-decisions`                               | `references` | inbound   |
 | intra-layer | `data-store.field.amended-at`                                            | `composes`   | outbound  |
 | intra-layer | `data-store.field.amendments`                                            | `composes`   | outbound  |
+| intra-layer | `data-store.field.resolves-claim-ids`                                    | `composes`   | outbound  |
 | intra-layer | `data-store.field.text-edits`                                            | `composes`   | outbound  |
 | intra-layer | `data-store.validationrule.uq-proposal-operation-seq`                    | `composes`   | outbound  |
 | intra-layer | `data-store.collection.proposals-table`                                  | `references` | outbound  |
@@ -1384,7 +1444,9 @@ Primary workspace database (Alembic-managed SQLite) — stores ontology entities
 | intra-layer | `data-store.collection.batch-runs`                             | `composes`  | outbound  |
 | intra-layer | `data-store.collection.batches`                                | `composes`  | outbound  |
 | intra-layer | `data-store.collection.change-events`                          | `composes`  | outbound  |
+| intra-layer | `data-store.collection.claim-notes`                            | `composes`  | outbound  |
 | intra-layer | `data-store.collection.claim-triage-runs`                      | `composes`  | outbound  |
+| intra-layer | `data-store.collection.claim-verdicts`                         | `composes`  | outbound  |
 | intra-layer | `data-store.collection.claims`                                 | `composes`  | outbound  |
 | intra-layer | `data-store.collection.datasets`                               | `composes`  | outbound  |
 | intra-layer | `data-store.collection.entity-sources`                         | `composes`  | outbound  |
@@ -1522,6 +1584,66 @@ proposal_operations.amendments: the operation's earlier versions, oldest first, 
 | ----------- | ------------------------------------------- | ---------- | --------- |
 | intra-layer | `data-store.collection.proposal-operations` | `composes` | inbound   |
 
+### note_id {#note-id}
+
+**ID**: `data-store.field.note-id`
+
+**Type**: `field`
+
+claims.note_id (#2028): the claim's note in claim_notes, replacing the per-claim note_text, note_source copies.
+
+#### Attributes
+
+| Name     | Value  |
+| -------- | ------ |
+| dataType | string |
+
+#### Relationships
+
+| Type        | Related Element                | Predicate  | Direction |
+| ----------- | ------------------------------ | ---------- | --------- |
+| intra-layer | `data-store.collection.claims` | `composes` | inbound   |
+
+### resolved_by_operation_id {#resolved-by-operation-id}
+
+**ID**: `data-store.field.resolved-by-operation-id`
+
+**Type**: `field`
+
+claims.resolved_by_operation_id (#2022): the proposal operation that resolved the claim when it applied; NULL while open. The proposal is read through the operation.
+
+#### Attributes
+
+| Name     | Value  |
+| -------- | ------ |
+| dataType | string |
+
+#### Relationships
+
+| Type        | Related Element                | Predicate  | Direction |
+| ----------- | ------------------------------ | ---------- | --------- |
+| intra-layer | `data-store.collection.claims` | `composes` | inbound   |
+
+### resolves_claim_ids {#resolves-claim-ids}
+
+**ID**: `data-store.field.resolves-claim-ids`
+
+**Type**: `field`
+
+proposal_operations.resolves_claim_ids (#2022): JSON list of the claim ids the operation resolves, as the proposer named them; checked to be claims of the proposal's taxonomy.
+
+#### Attributes
+
+| Name     | Value |
+| -------- | ----- |
+| dataType | array |
+
+#### Relationships
+
+| Type        | Related Element                             | Predicate  | Direction |
+| ----------- | ------------------------------------------- | ---------- | --------- |
+| intra-layer | `data-store.collection.proposal-operations` | `composes` | inbound   |
+
 ### review_only {#review-only}
 
 **ID**: `data-store.field.review-only`
@@ -1542,6 +1664,26 @@ change_proposals.review_only: set at create time; true keeps the approval policy
 | Type        | Related Element                         | Predicate  | Direction |
 | ----------- | --------------------------------------- | ---------- | --------- |
 | intra-layer | `data-store.collection.proposals-table` | `composes` | inbound   |
+
+### superseded_by {#superseded-by}
+
+**ID**: `data-store.field.superseded-by`
+
+**Type**: `field`
+
+claims.superseded_by and superseded_at (#2028): set when a re-split of the claim's note no longer produced it: the note's new split run; NULL for a current claim.
+
+#### Attributes
+
+| Name     | Value  |
+| -------- | ------ |
+| dataType | string |
+
+#### Relationships
+
+| Type        | Related Element                | Predicate  | Direction |
+| ----------- | ------------------------------ | ---------- | --------- |
+| intra-layer | `data-store.collection.claims` | `composes` | inbound   |
 
 ### text_edits {#text-edits}
 
@@ -1899,4 +2041,4 @@ A proposal's operations have distinct sequence numbers.
 
 ---
 
-Generated: 2026-12-05T10:45:06.075Z | Model Version: 0.1.0
+Generated: 2026-12-07T20:19:03.587Z | Model Version: 0.1.0

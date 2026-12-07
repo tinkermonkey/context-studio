@@ -157,7 +157,7 @@ application.applicationservice.proposal-service:
   type: applicationservice
   layer_id: application
   name: Proposal Service
-  description: "Change proposals: create, decide, apply, reject (always with a reason code), reopen, land and read operations; applies them under a run with approval rules. Predicate create and update operations take the inverse (validated, clearable) and the OWL characteristics. Update operations may set the identifier of a class, attribute, relationship type or predicate (a predicate rename is checked against the taxonomy's catalog). A proposal records the source revision it was proposed from. Proposes the reversal of a landed proposal (one open reversal at a time), applies its restore creates with the snapshot's ids, and marks the original reversed when the reversal lands, recording how many of its changes were reversed."
+  description: "Change proposals: create, decide, apply, reject (always with a reason code), reopen, land and read operations; applies them under a run with approval rules. Predicate create and update operations take the inverse (validated, clearable) and the OWL characteristics. Update operations may set the identifier of a class, attribute, relationship type or predicate (a predicate rename is checked against the taxonomy's catalog). A proposal records the source revision it was proposed from. Proposes the reversal of a landed proposal (one open reversal at a time), applies its restore creates with the snapshot's ids, and marks the original reversed when the reversal lands, recording how many of its changes were reversed. An operation may name the claims it resolves (checked to be claims of the proposal's taxonomy); when it applies, those claims read resolved (#2022)."
   attributes:
     serviceType: synchronous
   source_reference:
@@ -195,7 +195,7 @@ application.applicationservice.claim-service:
   type: applicationservice
   layer_id: application
   name: Claim Service
-  description: "A taxonomy's claims: submit by key, triage, verdicts, export."
+  description: "A taxonomy's claims: submit by key, triage, verdicts, export. Each claim reads a state derived from its record: open (untriaged), triaged, judged, resolved (an operation naming it applied), not a defect (judged works as designed, judgment call or out of scope) or superseded; lists filter by state (default: still needing attention) and by the proposal a claim's note came from (#2022, #2023, #2028). A changed or cleared verdict keeps the earlier one in the claim's verdict history (#2028); a re-split supersedes the claims it no longer produces instead of deleting them, deleting only those never triaged or judged (#2028). A note's text is stored once (#2028). Marks claims resolved when the operation naming them applies (#2022), records a person's agree on a claim from their own decision reason (#2023), and gives advocate hit rates from judged claims (#2025)."
   attributes:
     serviceType: synchronous
   source_reference:

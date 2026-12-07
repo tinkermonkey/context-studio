@@ -16,15 +16,15 @@ Data entities, relationships, and data structure definitions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 68    |
-| Intra-Layer Relationships | 11    |
-| Inter-Layer Relationships | 175   |
-| Inbound Relationships     | 86    |
-| Outbound Relationships    | 89    |
+| Elements                  | 71    |
+| Intra-Layer Relationships | 13    |
+| Inter-Layer Relationships | 188   |
+| Inbound Relationships     | 92    |
+| Outbound Relationships    | 96    |
 
 **Cross-Layer References**:
 
-- **Upstream layers**: [Application](./05-application-layer-report.md), [Testing](./13-testing-layer-report.md)
+- **Upstream layers**: [Application](./05-application-layer-report.md), [Testing](./13-testing-layer-report.md), [UX](./10-ux-layer-report.md)
 - **Downstream layers**: [API](./07-api-layer-report.md), [Business](./02-business-layer-report.md), [Data Store](./09-data-store-layer-report.md), [Motivation](./01-motivation-layer-report.md)
 
 ## Intra-Layer Relationships
@@ -35,6 +35,7 @@ Data entities, relationships, and data structure definitions.
 | ------------------------------------------------------- | -------------- | ------------- |
 | `data-model.arrayschema.external-references-list`       | `arrayschema`  | 3             |
 | `data-model.objectschema.advocate`                      | `objectschema` | 0             |
+| `data-model.objectschema.advocate-hit-rate`             | `objectschema` | 0             |
 | `data-model.objectschema.advocate-opinion`              | `objectschema` | 0             |
 | `data-model.objectschema.app-configuration`             | `objectschema` | 0             |
 | `data-model.objectschema.approval-policy-entity`        | `objectschema` | 0             |
@@ -44,7 +45,9 @@ Data entities, relationships, and data structure definitions.
 | `data-model.objectschema.change-event`                  | `objectschema` | 3             |
 | `data-model.objectschema.change-event-entity`           | `objectschema` | 1             |
 | `data-model.objectschema.chat-message-entity`           | `objectschema` | 0             |
-| `data-model.objectschema.claim-entity`                  | `objectschema` | 0             |
+| `data-model.objectschema.claim-entity`                  | `objectschema` | 2             |
+| `data-model.objectschema.claim-note`                    | `objectschema` | 1             |
+| `data-model.objectschema.claim-verdict`                 | `objectschema` | 1             |
 | `data-model.objectschema.claims-file-claim`             | `objectschema` | 0             |
 | `data-model.objectschema.claims-file-header`            | `objectschema` | 0             |
 | `data-model.objectschema.concept-scheme-entity`         | `objectschema` | 0             |
@@ -126,6 +129,7 @@ flowchart TB
   data_model --> data_store
   data_model --> motivation
   testing --> data_model
+  ux --> data_model
   class data_model current
 ```
 
@@ -161,6 +165,8 @@ flowchart TB
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-change-repository`                 | `data-model.objectschema.change-event`                                               | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-change-repository`                 | `data-model.objectschema.change-event-entity`                                        | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-claim-repository`                  | `data-model.objectschema.claim-entity`                                               | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-claim-repository`                  | `data-model.objectschema.claim-note`                                                 | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-claim-repository`                  | `data-model.objectschema.claim-verdict`                                              | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-conversation-repository`           | `data-model.objectschema.chat-message-entity`                                        | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-conversation-repository`           | `data-model.objectschema.conversation-entity`                                        | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-entity-source-repository`          | `data-model.objectschema.entity-source-entity`                                       | `data-model` | `accesses`  | many-to-many | medium   |
@@ -187,6 +193,7 @@ flowchart TB
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-pipeline-configuration-repository` | `data-model.objectschema.pipeline-configuration-entity`                              | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-pipeline-repository`               | `data-model.objectschema.pipeline-run-entity`                                        | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationcomponent.accesses.data-model.objectschema` | `application.applicationcomponent.sqlite-source-repository`                 | `data-model.objectschema.source-entity`                                              | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.advocate-hit-rate`                         | `data-model.objectschema.advocate-hit-rate`                                          | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.anchored-text-edits`                       | `data-model.objectschema.text-edit`                                                  | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.individual-pre-review`                     | `data-model.objectschema.pipeline-configuration-entity`                              | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationfunction.accesses.data-model.objectschema`  | `application.applicationfunction.individual-pre-review`                     | `data-model.objectschema.pre-review-verdict`                                         | `data-model` | `accesses`  | many-to-many | medium   |
@@ -204,6 +211,7 @@ flowchart TB
 | `application.applicationprocess.accesses.data-model.objectschema`   | `application.applicationprocess.litmus-drafting-pipeline`                   | `data-model.objectschema.operation-draft`                                            | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationprocess.accesses.data-model.objectschema`   | `application.applicationprocess.litmus-drafting-pipeline`                   | `data-model.objectschema.proposal-decision-entity`                                   | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationprocess.accesses.data-model.objectschema`   | `application.applicationprocess.notes-to-claims-pipeline`                   | `data-model.objectschema.claim-entity`                                               | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationprocess.accesses.data-model.objectschema`   | `application.applicationprocess.notes-to-claims-pipeline`                   | `data-model.objectschema.claim-note`                                                 | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationprocess.accesses.data-model.objectschema`   | `application.applicationprocess.notes-to-claims-pipeline`                   | `data-model.objectschema.proposal-decision-entity`                                   | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.advocate-service`                           | `data-model.objectschema.advocate`                                                   | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.advocate-service`                           | `data-model.objectschema.advocate-opinion`                                           | `data-model` | `accesses`  | many-to-many | medium   |
@@ -211,6 +219,7 @@ flowchart TB
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.bundle-import-service`                      | `data-model.objectschema.predicate-entity`                                           | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.change-proposal-repository`                 | `data-model.objectschema.operation-count`                                            | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.change-proposal-repository`                 | `data-model.objectschema.proposal-filter`                                            | `data-model` | `accesses`  | many-to-many | medium   |
+| `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.claim-service`                              | `data-model.objectschema.claim-verdict`                                              | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.litmus-advice`                              | `data-model.objectschema.litmus-advice`                                              | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.litmus-measurement`                         | `data-model.objectschema.litmus-test`                                                | `data-model` | `accesses`  | many-to-many | medium   |
 | `application.applicationservice.accesses.data-model.objectschema`   | `application.applicationservice.litmus-service`                             | `data-model.objectschema.litmus-test`                                                | `data-model` | `accesses`  | many-to-many | medium   |
@@ -234,6 +243,13 @@ flowchart TB
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.chat-message-entity`                               | `data-store.collection.chat-messages`                                                | `data-store` | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.claim-entity`                                      | `data-store.collection.claims`                                                       | `data-store` | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.realizes.business.businessobject`          | `data-model.objectschema.claim-entity`                                      | `business.businessobject.claim`                                                      | `business`   | `realizes`  | many-to-many | medium   |
+| `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.claim-note`                                        | `data-store.collection.claim-notes`                                                  | `data-store` | `maps-to`   | many-to-many | medium   |
+| `data-model.objectschema.realizes.business.businessobject`          | `data-model.objectschema.claim-note`                                        | `business.businessobject.claim`                                                      | `business`   | `realizes`  | many-to-many | medium   |
+| `data-model.objectschema.satisfies.motivation.requirement`          | `data-model.objectschema.claim-note`                                        | `motivation.requirement.agent-claims-stay-apart-from-peoples`                        | `motivation` | `satisfies` | many-to-many | medium   |
+| `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.claim-verdict`                                     | `api.response.claim-response`                                                        | `api`        | `maps-to`   | many-to-many | medium   |
+| `data-model.objectschema.maps-to.data-store.collection`             | `data-model.objectschema.claim-verdict`                                     | `data-store.collection.claim-verdicts`                                               | `data-store` | `maps-to`   | many-to-many | medium   |
+| `data-model.objectschema.realizes.business.businessobject`          | `data-model.objectschema.claim-verdict`                                     | `business.businessobject.claim`                                                      | `business`   | `realizes`  | many-to-many | medium   |
+| `data-model.objectschema.satisfies.motivation.requirement`          | `data-model.objectschema.claim-verdict`                                     | `motivation.requirement.a-claim-never-loses-a-judgment`                              | `motivation` | `satisfies` | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.requestbody`                   | `data-model.objectschema.claims-file-claim`                                 | `api.requestbody.claims-submit-request`                                              | `api`        | `maps-to`   | many-to-many | medium   |
 | `data-model.objectschema.realizes.business.businessobject`          | `data-model.objectschema.claims-file-claim`                                 | `business.businessobject.claim`                                                      | `business`   | `realizes`  | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.concept-scheme-entity`                             | `api.response.concept-scheme-response`                                               | `api`        | `maps-to`   | many-to-many | medium   |
@@ -308,6 +324,7 @@ flowchart TB
 | `data-model.objectschema.satisfies.motivation.requirement`          | `data-model.objectschema.text-edit`                                         | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`             | `motivation` | `satisfies` | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`                      | `data-model.objectschema.triple-extraction-result`                          | `api.response.triples-response`                                                      | `api`        | `maps-to`   | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.data-model.objectschema`         | `testing.testcoveragetarget.reject-reason-codes`                            | `data-model.objectschema.proposal-decision-entity`                                   | `data-model` | `covers`    | many-to-many | medium   |
+| `ux.dataconfig.maps-to.data-model.objectschema`                     | `ux.dataconfig.use-advocate-hit-rates`                                      | `data-model.objectschema.advocate-hit-rate`                                          | `data-model` | `maps-to`   | many-to-many | medium   |
 
 ## Element Reference
 
@@ -358,6 +375,27 @@ Array schema for the external_references list on the Class entity — holds enri
 | inter-layer | `data-store.collection.advocate-versions`                     | `maps-to`  | outbound  |
 | inter-layer | `data-store.collection.advocates`                             | `maps-to`  | outbound  |
 | inter-layer | `data-store.collection.taxonomy-advocates`                    | `maps-to`  | outbound  |
+
+### Advocate Hit Rate {#advocate-hit-rate}
+
+**ID**: `data-model.objectschema.advocate-hit-rate`
+
+**Type**: `objectschema`
+
+#2025: \{advocate_id, advocate_version (None for the advocate's total), judged, by validity: real_defect, works_as_designed, judgment_call, out_of_scope\} from the verdicts on its claims.
+
+#### Attributes
+
+| Name | Value  |
+| ---- | ------ |
+| type | object |
+
+#### Relationships
+
+| Type        | Related Element                                     | Predicate  | Direction |
+| ----------- | --------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationfunction.advocate-hit-rate` | `accesses` | inbound   |
+| inter-layer | `ux.dataconfig.use-advocate-hit-rates`              | `maps-to`  | inbound   |
 
 ### Advocate Opinion {#advocate-opinion}
 
@@ -564,7 +602,7 @@ Domain entity: one chat message (role and content blocks: text, tool use, tool r
 
 **Type**: `objectschema`
 
-Domain entity: a claim about a taxonomy (from notes or a client), with its triage and verdict.
+Domain entity: a claim about a taxonomy (from notes or a client), with its triage and verdict. #2028: it points at its note (Claim Note) instead of copying the note's text, keeps its verdict history (Claim Verdict), and records supersession (superseded_by, superseded_at); its state (open, triaged, judged, resolved, not a defect, superseded) is derived. #2022: resolved_by_operation_id. #2024: note source agent, naming the agent.
 
 #### Attributes
 
@@ -574,12 +612,65 @@ Domain entity: a claim about a taxonomy (from notes or a client), with its triag
 
 #### Relationships
 
-| Type        | Related Element                                            | Predicate  | Direction |
-| ----------- | ---------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `application.applicationcomponent.sqlite-claim-repository` | `accesses` | inbound   |
-| inter-layer | `application.applicationprocess.notes-to-claims-pipeline`  | `accesses` | inbound   |
-| inter-layer | `data-store.collection.claims`                             | `maps-to`  | outbound  |
-| inter-layer | `business.businessobject.claim`                            | `realizes` | outbound  |
+| Type        | Related Element                                            | Predicate    | Direction |
+| ----------- | ---------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `application.applicationcomponent.sqlite-claim-repository` | `accesses`   | inbound   |
+| inter-layer | `application.applicationprocess.notes-to-claims-pipeline`  | `accesses`   | inbound   |
+| inter-layer | `data-store.collection.claims`                             | `maps-to`    | outbound  |
+| inter-layer | `business.businessobject.claim`                            | `realizes`   | outbound  |
+| intra-layer | `data-model.objectschema.claim-note`                       | `references` | outbound  |
+| intra-layer | `data-model.objectschema.claim-verdict`                    | `references` | outbound  |
+
+### Claim Note {#claim-note}
+
+**ID**: `data-model.objectschema.claim-note`
+
+**Type**: `objectschema`
+
+#2028: a note stored once per taxonomy and ref, read by every claim split from it: ref (op:&lt;id&gt;, decision:&lt;id&gt;, opinion:&lt;id&gt;, conversation:&lt;client&gt;:&lt;date&gt; or a client's own), source (maintainer, reviewer or agent), agent (for source agent: the advocate id and persona version, or a client name such as claude-code), subject, text and the proposal it came from, if any.
+
+#### Attributes
+
+| Name | Value  |
+| ---- | ------ |
+| type | object |
+
+#### Relationships
+
+| Type        | Related Element                                               | Predicate    | Direction |
+| ----------- | ------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `application.applicationcomponent.sqlite-claim-repository`    | `accesses`   | inbound   |
+| inter-layer | `application.applicationprocess.notes-to-claims-pipeline`     | `accesses`   | inbound   |
+| inter-layer | `data-store.collection.claim-notes`                           | `maps-to`    | outbound  |
+| inter-layer | `business.businessobject.claim`                               | `realizes`   | outbound  |
+| inter-layer | `motivation.requirement.agent-claims-stay-apart-from-peoples` | `satisfies`  | outbound  |
+| intra-layer | `data-model.objectschema.claim-entity`                        | `references` | inbound   |
+
+### Claim Verdict {#claim-verdict}
+
+**ID**: `data-model.objectschema.claim-verdict`
+
+**Type**: `objectschema`
+
+ClaimVerdict: a person's judgment of a claim (validity, category, severity, fix scope, rationale, adjudicated_by, adjudicated_at). #2028: a claim keeps every verdict it was given; the latest is its verdict and the earlier ones its history, a cleared verdict recorded as cleared by whom and when.
+
+#### Attributes
+
+| Name | Value  |
+| ---- | ------ |
+| type | object |
+
+#### Relationships
+
+| Type        | Related Element                                            | Predicate    | Direction |
+| ----------- | ---------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `application.applicationcomponent.sqlite-claim-repository` | `accesses`   | inbound   |
+| inter-layer | `application.applicationservice.claim-service`             | `accesses`   | inbound   |
+| inter-layer | `api.response.claim-response`                              | `maps-to`    | outbound  |
+| inter-layer | `data-store.collection.claim-verdicts`                     | `maps-to`    | outbound  |
+| inter-layer | `business.businessobject.claim`                            | `realizes`   | outbound  |
+| inter-layer | `motivation.requirement.a-claim-never-loses-a-judgment`    | `satisfies`  | outbound  |
+| intra-layer | `data-model.objectschema.claim-entity`                     | `references` | inbound   |
 
 ### Claims File Claim {#claims-file-claim}
 
@@ -1479,7 +1570,7 @@ ProposalLink (domain/versioning/proposals.py): source_proposal_id, kind (Proposa
 
 **Type**: `objectschema`
 
-ProposedOperation: one proposed change (create, update or delete of an entity), with its status and decision. Status pending, applied, rejected, failed, or withdrawn (removed by its proposer, or its proposal withdrawn: not a decision). amended_at and amendments record changes its proposer made while it was pending. A restore create names a free target id (the deleted entity's snapshot id), so a reversal recreates it with its old id; a rejection carries a RejectionReason code (incorrect, keep_current and outdated added). An update may carry text_edits (anchored edits of description, vision or standard_reference, by field): fields then holds the text they resolved to and base the text they were resolved against, both rewritten to what was applied when accepted.
+ProposedOperation: one proposed change (create, update or delete of an entity), with its status and decision. Status pending, applied, rejected, failed, or withdrawn (removed by its proposer, or its proposal withdrawn: not a decision). amended_at and amendments record changes its proposer made while it was pending. A restore create names a free target id (the deleted entity's snapshot id), so a reversal recreates it with its old id; a rejection carries a RejectionReason code (incorrect, keep_current and outdated added). An update may carry text_edits (anchored edits of description, vision or standard_reference, by field): fields then holds the text they resolved to and base the text they were resolved against, both rewritten to what was applied when accepted. resolves_claim_ids (#2022): the claims it resolves once applied.
 
 #### Attributes
 
@@ -1816,4 +1907,4 @@ String schema for entity identifiers — UUID v4 format, used as primary keys ac
 
 ---
 
-Generated: 2026-12-05T10:45:06.075Z | Model Version: 0.1.0
+Generated: 2026-12-07T20:19:03.587Z | Model Version: 0.1.0

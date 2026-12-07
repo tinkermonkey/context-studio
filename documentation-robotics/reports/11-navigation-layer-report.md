@@ -277,6 +277,8 @@ Root application layout route — renders the navigation shell, sidebar, and mai
 
 **Type**: `route`
 
+/app/claims, with the filters in the search params (taxonomy, state, proposal) so a proposal's claims can be linked to (#2023).
+
 #### Attributes
 
 | Name  | Value       |
@@ -930,4 +932,4 @@ Route for /app/taxonomies — renders Taxonomies View
 
 ---
 
-Generated: 2026-12-04T23:32:25.726Z | Model Version: 0.1.0
+Generated: 2026-12-07T20:19:03.587Z | Model Version: 0.1.0

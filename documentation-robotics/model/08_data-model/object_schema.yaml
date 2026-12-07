@@ -670,7 +670,7 @@ data-model.objectschema.proposed-operation:
   type: objectschema
   layer_id: data-model
   name: Proposed Operation
-  description: "ProposedOperation: one proposed change (create, update or delete of an entity), with its status and decision. Status pending, applied, rejected, failed, or withdrawn (removed by its proposer, or its proposal withdrawn: not a decision). amended_at and amendments record changes its proposer made while it was pending. A restore create names a free target id (the deleted entity's snapshot id), so a reversal recreates it with its old id; a rejection carries a RejectionReason code (incorrect, keep_current and outdated added). An update may carry text_edits (anchored edits of description, vision or standard_reference, by field): fields then holds the text they resolved to and base the text they were resolved against, both rewritten to what was applied when accepted."
+  description: "ProposedOperation: one proposed change (create, update or delete of an entity), with its status and decision. Status pending, applied, rejected, failed, or withdrawn (removed by its proposer, or its proposal withdrawn: not a decision). amended_at and amendments record changes its proposer made while it was pending. A restore create names a free target id (the deleted entity's snapshot id), so a reversal recreates it with its old id; a rejection carries a RejectionReason code (incorrect, keep_current and outdated added). An update may carry text_edits (anchored edits of description, vision or standard_reference, by field): fields then holds the text they resolved to and base the text they were resolved against, both rewritten to what was applied when accepted. resolves_claim_ids (#2022): the claims it resolves once applied."
   attributes:
     type: object
   source_reference:
@@ -708,7 +708,7 @@ data-model.objectschema.claim-entity:
   type: objectschema
   layer_id: data-model
   name: Claim Entity
-  description: "Domain entity: a claim about a taxonomy (from notes or a client), with its triage and verdict."
+  description: "Domain entity: a claim about a taxonomy (from notes or a client), with its triage and verdict. #2028: it points at its note (Claim Note) instead of copying the note's text, keeps its verdict history (Claim Verdict), and records supersession (superseded_by, superseded_at); its state (open, triaged, judged, resolved, not a defect, superseded) is derived. #2022: resolved_by_operation_id. #2024: note source agent, naming the agent."
   attributes:
     type: object
   source_reference:
@@ -1325,4 +1325,46 @@ data-model.objectschema.litmus-advice:
   metadata:
     created_at: 2026-12-05T01:10:03.355Z
     updated_at: 2026-12-05T01:10:03.355Z
+    version: 1
+data-model.objectschema.claim-note:
+  id: 5bba46c7-3f1d-4f80-903e-33809255062d
+  path: data-model.objectschema.claim-note
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Claim Note
+  description: "#2028: a note stored once per taxonomy and ref, read by every claim split from it: ref (op:<id>, decision:<id>, opinion:<id>, conversation:<client>:<date> or a client's own), source (maintainer, reviewer or agent), agent (for source agent: the advocate id and persona version, or a client name such as claude-code), subject, text and the proposal it came from, if any."
+  attributes:
+    type: object
+  metadata:
+    created_at: 2026-12-05T13:11:08.311Z
+    updated_at: 2026-12-05T13:11:08.311Z
+    version: 1
+data-model.objectschema.claim-verdict:
+  id: 5654f898-d03e-45a4-b2dc-c72acb463ffa
+  path: data-model.objectschema.claim-verdict
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Claim Verdict
+  description: "ClaimVerdict: a person's judgment of a claim (validity, category, severity, fix scope, rationale, adjudicated_by, adjudicated_at). #2028: a claim keeps every verdict it was given; the latest is its verdict and the earlier ones its history, a cleared verdict recorded as cleared by whom and when."
+  attributes:
+    type: object
+  metadata:
+    created_at: 2026-12-05T13:11:08.311Z
+    updated_at: 2026-12-05T13:11:08.311Z
+    version: 1
+data-model.objectschema.advocate-hit-rate:
+  id: 1e2ffb59-09e1-46d2-96ad-c8bb6de55835
+  path: data-model.objectschema.advocate-hit-rate
+  spec_node_id: data-model.objectschema
+  type: objectschema
+  layer_id: data-model
+  name: Advocate Hit Rate
+  description: "#2025: {advocate_id, advocate_version (None for the advocate's total), judged, by validity: real_defect, works_as_designed, judgment_call, out_of_scope} from the verdicts on its claims."
+  attributes:
+    type: object
+  metadata:
+    created_at: 2026-12-05T13:11:08.311Z
+    updated_at: 2026-12-05T13:11:08.311Z
     version: 1

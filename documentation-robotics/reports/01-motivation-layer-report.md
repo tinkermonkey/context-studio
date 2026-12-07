@@ -16,10 +16,10 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 108   |
-| Intra-Layer Relationships | 132   |
-| Inter-Layer Relationships | 337   |
-| Inbound Relationships     | 337   |
+| Elements                  | 112   |
+| Intra-Layer Relationships | 137   |
+| Inter-Layer Relationships | 363   |
+| Inbound Relationships     | 363   |
 | Outbound Relationships    | 0     |
 
 **Cross-Layer References**:
@@ -51,7 +51,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.goal.agents-ground-on-the-curated-model`                                         | `goal`        | 5             |
 | `motivation.goal.every-decision-becomes-data`                                                | `goal`        | 4             |
 | `motivation.goal.one-review-surface`                                                         | `goal`        | 19            |
-| `motivation.goal.ontology-workbench-for-client-projects`                                     | `goal`        | 15            |
+| `motivation.goal.ontology-workbench-for-client-projects`                                     | `goal`        | 16            |
 | `motivation.goal.packaged-desktop-application`                                               | `goal`        | 5             |
 | `motivation.goal.safe-local-first-workspace`                                                 | `goal`        | 7             |
 | `motivation.goal.trustworthy-extraction-into-datasets`                                       | `goal`        | 9             |
@@ -59,6 +59,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.outcome.agents-use-the-curated-vocabulary`                                       | `outcome`     | 3             |
 | `motivation.outcome.client-changes-land-without-hand-edited-specs`                           | `outcome`     | 5             |
 | `motivation.outcome.curated-domain-ontology`                                                 | `outcome`     | 3             |
+| `motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured`                | `outcome`     | 5             |
 | `motivation.outcome.extraction-proposals-worth-a-reviewers-time`                             | `outcome`     | 6             |
 | `motivation.principle.agents-propose-and-people-decide`                                      | `principle`   | 21            |
 | `motivation.principle.clients-drive-proposals`                                               | `principle`   | 2             |
@@ -68,6 +69,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.principle.one-tool-registry-for-every-face`                                      | `principle`   | 2             |
 | `motivation.principle.reliability-and-simplicity-first-in-review`                            | `principle`   | 3             |
 | `motivation.principle.the-repo-releases-and-context-studio-refines`                          | `principle`   | 1             |
+| `motivation.requirement.a-claim-never-loses-a-judgment`                                      | `requirement` | 1             |
 | `motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable`                   | `requirement` | 0             |
 | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                     | `requirement` | 2             |
 | `motivation.requirement.a-proposal-document-names-distinguish-from-classes-by-identifier`    | `requirement` | 1             |
@@ -78,7 +80,9 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.requirement.a-required-attribute-on-a-new-class-is-additive`                     | `requirement` | 1             |
 | `motivation.requirement.a-review-only-proposal-is-never-auto-applied`                        | `requirement` | 1             |
 | `motivation.requirement.a-reviewers-why-is-proposed-never-applied-at-once`                   | `requirement` | 0             |
+| `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment`                          | `requirement` | 1             |
 | `motivation.requirement.advocates-advise-and-people-decide`                                  | `requirement` | 4             |
+| `motivation.requirement.agent-claims-stay-apart-from-peoples`                                | `requirement` | 1             |
 | `motivation.requirement.agent-file-sources-limited-to-allowed-roots`                         | `requirement` | 1             |
 | `motivation.requirement.an-advocate-can-state-its-bar-for-oppose`                            | `requirement` | 1             |
 | `motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition`                    | `requirement` | 1             |
@@ -134,7 +138,7 @@ Goals, requirements, drivers, and strategic outcomes of the architecture.
 | `motivation.stakeholder.desktop-application-user`                                            | `stakeholder` | 1             |
 | `motivation.stakeholder.documentation-robotics-project`                                      | `stakeholder` | 3             |
 | `motivation.stakeholder.house-project`                                                       | `stakeholder` | 3             |
-| `motivation.stakeholder.ontology-owner-and-reviewer`                                         | `stakeholder` | 5             |
+| `motivation.stakeholder.ontology-owner-and-reviewer`                                         | `stakeholder` | 6             |
 | `motivation.stakeholder.platform-developer`                                                  | `stakeholder` | 2             |
 | `motivation.value.every-fact-is-traceable`                                                   | `value`       | 1             |
 | `motivation.value.knowledge-reusability`                                                     | `value`       | 2             |
@@ -177,6 +181,7 @@ flowchart TB
 
 | Relationship ID                                                     | Source Node                                                                                        | Dest Node                                                                                    | Dest Layer   | Predicate    | Cardinality  | Strength |
 | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------ | ------------ | ------------ | -------- |
+| `api.operation.satisfies.motivation.requirement`                    | `api.operation.agree-with-claim`                                                                   | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment`                          | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.amend-proposal`                                                                     | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.amend-proposal`                                                                     | `motivation.requirement.a-proposer-amends-its-open-proposal-in-place`                        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`                    | `api.operation.apply-proposal`                                                                     | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale`          | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -206,6 +211,7 @@ flowchart TB
 | `api.ratelimit.satisfies.motivation.constraint`                     | `api.ratelimit.external-reference-api-rate-limit`                                                  | `motivation.constraint.external-reference-source-rate-limits`                                | `motivation` | `satisfies`  | many-to-many | medium   |
 | `api.securityscheme.satisfies.motivation.requirement`               | `api.securityscheme.mcp-bearer-token`                                                              | `motivation.requirement.mcp-requires-a-bearer-token-on-loopback`                             | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.canon-demo-dataset-loader`                                       | `motivation.requirement.starter-advocates-ship-as-demo-data`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.claim-chat-tools`                                                | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment`                          | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.dr-spec-changes-exporter`                                        | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.dr-spec-changes-exporter`                                        | `motivation.requirement.new-classes-can-name-each-other-in-one-proposal`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.ontology-chat-tools`                                             | `motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition`                    | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -213,6 +219,7 @@ flowchart TB
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.ontology-chat-tools`                                             | `motivation.requirement.list-tools-honour-limit-up-to-their-documented-maximum`              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.owl-interchange-adapter`                                         | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationcomponent.satisfies.motivation.requirement` | `application.applicationcomponent.proposal-chat-tools`                                             | `motivation.requirement.a-proposal-operation-never-drops-a-key-silently`                     | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.advocate-hit-rate`                                                | `motivation.requirement.agent-claims-stay-apart-from-peoples`                                | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.anchored-text-edits`                                              | `motivation.requirement.a-long-text-field-is-proposed-as-anchored-edits`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.anchored-text-edits`                                              | `motivation.requirement.an-anchored-edit-applies-to-the-current-text-or-goes-stale`          | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationfunction.satisfies.motivation.requirement`  | `application.applicationfunction.boilerplate-section-skip`                                         | `motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support`           | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -233,6 +240,8 @@ flowchart TB
 | `application.applicationprocess.satisfies.motivation.requirement`   | `application.applicationprocess.advocate-review-pipeline`                                          | `motivation.requirement.an-advocate-can-state-its-bar-for-oppose`                            | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationprocess.satisfies.motivation.requirement`   | `application.applicationprocess.litmus-drafting-pipeline`                                          | `motivation.requirement.a-litmus-test-is-kept-only-when-measured-reliable`                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationprocess.satisfies.motivation.requirement`   | `application.applicationprocess.litmus-drafting-pipeline`                                          | `motivation.requirement.litmus-tests-change-only-through-proposals`                          | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationprocess.satisfies.motivation.requirement`   | `application.applicationprocess.notes-to-claims-pipeline`                                          | `motivation.requirement.a-claim-never-loses-a-judgment`                                      | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationprocess.satisfies.motivation.requirement`   | `application.applicationprocess.notes-to-claims-pipeline`                                          | `motivation.requirement.agent-claims-stay-apart-from-peoples`                                | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.advocate-service`                                                  | `motivation.requirement.an-opinion-goes-stale-when-its-operation-changes`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.approval-policy-service`                                           | `motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule` | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.approval-policy-service`                                           | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -245,6 +254,8 @@ flowchart TB
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.change-proposal-repository`                                        | `motivation.requirement.the-proposals-list-filters-in-the-query-and-has-a-summary-form`      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.change-proposal-repository`                                        | `motivation.requirement.unlanded-lists-only-proposals-with-something-to-land`                | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.change-record-port`                                                | `motivation.requirement.every-applied-proposal-is-revertible`                                | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.claim-service`                                                     | `motivation.requirement.a-claim-never-loses-a-judgment`                                      | `motivation` | `satisfies`  | many-to-many | medium   |
+| `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.claim-service`                                                     | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment`                          | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.drift-import-service`                                              | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client`    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.extraction-service`                                                | `motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts`         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `application.applicationservice.satisfies.motivation.requirement`   | `application.applicationservice.import-run-service`                                                | `motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts`         | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -289,6 +300,9 @@ flowchart TB
 | `business.businessprocess.realizes.motivation.outcome`              | `business.businessprocess.client-round-trip`                                                       | `motivation.outcome.client-changes-land-without-hand-edited-specs`                           | `motivation` | `realizes`   | many-to-many | medium   |
 | `business.businessprocess.realizes.motivation.outcome`              | `business.businessprocess.extract-a-source-into-a-dataset`                                         | `motivation.outcome.extraction-proposals-worth-a-reviewers-time`                             | `motivation` | `realizes`   | many-to-many | medium   |
 | `business.businessprocess.satisfies.motivation.requirement`         | `business.businessprocess.extract-a-source-into-a-dataset`                                         | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
+| `business.businessprocess.realizes.motivation.outcome`              | `business.businessprocess.triage-claims`                                                           | `motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured`                | `motivation` | `realizes`   | many-to-many | medium   |
+| `business.businessprocess.satisfies.motivation.requirement`         | `business.businessprocess.triage-claims`                                                           | `motivation.requirement.a-claim-never-loses-a-judgment`                                      | `motivation` | `satisfies`  | many-to-many | medium   |
+| `business.businessprocess.satisfies.motivation.requirement`         | `business.businessprocess.triage-claims`                                                           | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment`                          | `motivation` | `satisfies`  | many-to-many | medium   |
 | `business.businessrole.references.motivation.stakeholder`           | `business.businessrole.client-lander`                                                              | `motivation.stakeholder.documentation-robotics-project`                                      | `motivation` | `references` | many-to-many | medium   |
 | `business.businessrole.references.motivation.stakeholder`           | `business.businessrole.client-lander`                                                              | `motivation.stakeholder.house-project`                                                       | `motivation` | `references` | many-to-many | medium   |
 | `business.businessrole.references.motivation.stakeholder`           | `business.businessrole.proposer`                                                                   | `motivation.stakeholder.agent-claude-code-and-in-app-chat`                                   | `motivation` | `references` | many-to-many | medium   |
@@ -316,6 +330,8 @@ flowchart TB
 | `business.businessservice.satisfies.motivation.requirement`         | `business.businessservice.source-extraction-service`                                               | `motivation.requirement.extracted-facts-cite-their-source`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `business.businessservice.satisfies.motivation.requirement`         | `business.businessservice.source-extraction-service`                                               | `motivation.requirement.relationships-limited-to-allowed-types`                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-model.objectschema.satisfies.motivation.requirement`          | `data-model.objectschema.advocate-opinion`                                                         | `motivation.requirement.an-opinion-goes-stale-when-its-operation-changes`                    | `motivation` | `satisfies`  | many-to-many | medium   |
+| `data-model.objectschema.satisfies.motivation.requirement`          | `data-model.objectschema.claim-note`                                                               | `motivation.requirement.agent-claims-stay-apart-from-peoples`                                | `motivation` | `satisfies`  | many-to-many | medium   |
+| `data-model.objectschema.satisfies.motivation.requirement`          | `data-model.objectschema.claim-verdict`                                                            | `motivation.requirement.a-claim-never-loses-a-judgment`                                      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-model.objectschema.satisfies.motivation.requirement`          | `data-model.objectschema.operation-amendment`                                                      | `motivation.requirement.an-amended-operation-shows-what-it-replaced`                         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-model.objectschema.satisfies.motivation.requirement`          | `data-model.objectschema.operation-draft`                                                          | `motivation.requirement.contexts-depend-on-each-other-only-through-public-contracts`         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-model.objectschema.satisfies.motivation.requirement`          | `data-model.objectschema.predicate-entity`                                                         | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -328,6 +344,7 @@ flowchart TB
 | `data-store.collection.satisfies.motivation.requirement`            | `data-store.collection.approval-policies`                                                          | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`            | `data-store.collection.attribute-definitions`                                                      | `motivation.requirement.bundle-renames-re-import-as-updates`                                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`            | `data-store.collection.change-events`                                                              | `motivation.requirement.every-applied-proposal-is-revertible`                                | `motivation` | `satisfies`  | many-to-many | medium   |
+| `data-store.collection.satisfies.motivation.requirement`            | `data-store.collection.claim-verdicts`                                                             | `motivation.requirement.a-claim-never-loses-a-judgment`                                      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`            | `data-store.collection.datasets`                                                                   | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`            | `data-store.collection.entity-sources`                                                             | `motivation.requirement.extracted-facts-cite-their-source`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-store.collection.satisfies.motivation.requirement`            | `data-store.collection.predicates`                                                                 | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`                    | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -349,6 +366,8 @@ flowchart TB
 | `data-store.validationrule.satisfies.motivation.requirement`        | `data-store.validationrule.uk-relationship-triple`                                                 | `motivation.requirement.relationships-limited-to-allowed-types`                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `navigation.route.satisfies.motivation.requirement`                 | `navigation.route.proposal-detail-route`                                                           | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                      | `motivation` | `satisfies`  | many-to-many | medium   |
 | `navigation.route.satisfies.motivation.requirement`                 | `navigation.route.proposal-detail-route`                                                           | `motivation.requirement.wide-side-by-side-diff`                                              | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                  | `product.feature.advocate-concerns-become-claims`                                                  | `motivation.requirement.agent-claims-stay-apart-from-peoples`                                | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                  | `product.feature.advocate-hit-rate`                                                                | `motivation.requirement.agent-claims-stay-apart-from-peoples`                                | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.advocate-opinions-in-review`                                                      | `motivation.requirement.an-opinion-goes-stale-when-its-operation-changes`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.advocates-page`                                                                   | `motivation.requirement.advocates-advise-and-people-decide`                                  | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.advocates-page`                                                                   | `motivation.requirement.an-advocate-can-state-its-bar-for-oppose`                            | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -356,6 +375,8 @@ flowchart TB
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.approval-policy`                                                                  | `motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule` | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.approval-policy`                                                                  | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.check-drift`                                                                      | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client`    | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                  | `product.feature.claim-history`                                                                    | `motivation.requirement.a-claim-never-loses-a-judgment`                                      | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                  | `product.feature.claims-from-conversations`                                                        | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment`                          | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.configuration-settings`                                                           | `motivation.requirement.secrets-stay-in-the-configuration-file`                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.dataset-selector`                                                                 | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.delivers.motivation.value`                         | `product.feature.export-bundle`                                                                    | `motivation.value.knowledge-reusability`                                                     | `motivation` | `delivers`   | many-to-many | medium   |
@@ -385,6 +406,7 @@ flowchart TB
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.proposal-review-page`                                                             | `motivation.requirement.reason-codes-for-every-reject`                                       | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.proposal-review-page`                                                             | `motivation.requirement.review-columns-go-full-screen-together`                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.proposal-review-page`                                                             | `motivation.requirement.wide-side-by-side-diff`                                              | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                  | `product.feature.proposal-review-splits-its-reasons-into-claims`                                   | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment`                          | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.reversal-proposals`                                                               | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.reversal-proposals`                                                               | `motivation.requirement.reversal-is-decided-like-any-proposal`                               | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                  | `product.feature.reversal-proposals`                                                               | `motivation.requirement.reversal-restores-deleted-entities-with-their-ids`                   | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -399,6 +421,9 @@ flowchart TB
 | `product.milestone.satisfies.motivation.requirement`                | `product.milestone.agents-propose-spec-changes-without-workarounds`                                | `motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.milestone.satisfies.motivation.requirement`                | `product.milestone.agents-propose-spec-changes-without-workarounds`                                | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.milestone.satisfies.motivation.requirement`                | `product.milestone.agents-propose-spec-changes-without-workarounds`                                | `motivation.requirement.new-classes-can-name-each-other-in-one-proposal`                     | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.milestone.satisfies.motivation.requirement`                | `product.milestone.review-keeps-its-reasons-as-judged-claims`                                      | `motivation.requirement.a-claim-never-loses-a-judgment`                                      | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.milestone.satisfies.motivation.requirement`                | `product.milestone.review-keeps-its-reasons-as-judged-claims`                                      | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment`                          | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.milestone.satisfies.motivation.requirement`                | `product.milestone.review-keeps-its-reasons-as-judged-claims`                                      | `motivation.requirement.agent-claims-stay-apart-from-peoples`                                | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.persona.references.motivation.stakeholder`                 | `product.persona.client-maintainer`                                                                | `motivation.stakeholder.documentation-robotics-project`                                      | `motivation` | `references` | many-to-many | medium   |
 | `product.persona.references.motivation.stakeholder`                 | `product.persona.client-maintainer`                                                                | `motivation.stakeholder.house-project`                                                       | `motivation` | `references` | many-to-many | medium   |
 | `product.persona.references.motivation.stakeholder`                 | `product.persona.ontology-curator`                                                                 | `motivation.stakeholder.desktop-application-user`                                            | `motivation` | `references` | many-to-many | medium   |
@@ -441,6 +466,7 @@ flowchart TB
 | `product.userworkflow.delivers.motivation.outcome`                  | `product.userworkflow.connect-an-agent`                                                            | `motivation.outcome.agents-use-the-curated-vocabulary`                                       | `motivation` | `delivers`   | many-to-many | medium   |
 | `product.userworkflow.delivers.motivation.outcome`                  | `product.userworkflow.extract-a-document-into-a-dataset`                                           | `motivation.outcome.extraction-proposals-worth-a-reviewers-time`                             | `motivation` | `delivers`   | many-to-many | medium   |
 | `product.userworkflow.delivers.motivation.outcome`                  | `product.userworkflow.review-and-decide-a-proposal`                                                | `motivation.outcome.curated-domain-ontology`                                                 | `motivation` | `delivers`   | many-to-many | medium   |
+| `product.userworkflow.delivers.motivation.outcome`                  | `product.userworkflow.review-and-decide-a-proposal`                                                | `motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured`                | `motivation` | `delivers`   | many-to-many | medium   |
 | `security.countermeasure.satisfies.motivation.requirement`          | `security.countermeasure.connect-time-address-check-for-url-sources`                               | `motivation.requirement.url-sources-refuse-private-network-addresses`                        | `motivation` | `satisfies`  | many-to-many | medium   |
 | `security.countermeasure.satisfies.motivation.requirement`          | `security.countermeasure.human-review-gate-for-agent-writes`                                       | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `security.countermeasure.satisfies.motivation.requirement`          | `security.countermeasure.loopback-only-mcp-startup`                                                | `motivation.requirement.mcp-requires-a-bearer-token-on-loopback`                             | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -472,8 +498,10 @@ flowchart TB
 | `technology.technologyprocess.satisfies.motivation.requirement`     | `technology.technologyprocess.build-desktop-release`                                               | `motivation.requirement.desktop-size-and-start-up-budget`                                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `technology.technologyservice.realizes.motivation.goal`             | `technology.technologyservice.desktop-application-runtime`                                         | `motivation.goal.packaged-desktop-application`                                               | `motivation` | `realizes`   | many-to-many | medium   |
 | `technology.technologyservice.satisfies.motivation.requirement`     | `technology.technologyservice.desktop-application-runtime`                                         | `motivation.requirement.desktop-size-and-start-up-budget`                                    | `motivation` | `satisfies`  | many-to-many | medium   |
+| `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.a-forced-re-split-supersedes-judged-claims`                                | `motivation.requirement.a-claim-never-loses-a-judgment`                                      | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.a-non-english-source-is-reported-not-skipped`                              | `motivation.requirement.the-boilerplate-skip-reports-a-language-it-doesnt-support`           | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.a-second-open-reversal-is-refused`                                         | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `motivation` | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.advocate-concerns-split-into-agent-claims`                                 | `motivation.requirement.agent-claims-stay-apart-from-peoples`                                | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.bulk-is-hidden-on-gold-checks`                                             | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks`                 | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.esc-closes-the-wide-diff-and-returns-focus`                                | `motivation.requirement.wide-side-by-side-diff`                                              | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves`                            | `motivation.requirement.review-columns-go-full-screen-together`                              | `motivation` | `satisfies`  | many-to-many | high     |
@@ -488,8 +516,10 @@ flowchart TB
 | `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.revert-preview-lists-a-later-edit`                                         | `motivation.requirement.in-place-revert-warns-of-overwritten-edits`                          | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.seeded-errors-are-built-and-scored-offline`                                | `motivation.requirement.pre-review-is-adopted-only-by-a-rule-set-in-advance`                 | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.short-id-route-opens-the-one-matching-proposal`                            | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                      | `motivation` | `satisfies`  | many-to-many | high     |
+| `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim`                         | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment`                          | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.url-sources-refuse-private-addresses`                                      | `motivation.requirement.url-sources-refuse-private-network-addresses`                        | `motivation` | `satisfies`  | many-to-many | high     |
 | `testing.testcasesketch.satisfies.motivation.requirement`           | `testing.testcasesketch.vite-config-does-not-open-the-dev-server-or-preview-to-the-network-mode-s` | `motivation.requirement.dev-server-not-reachable-from-the-lan`                               | `motivation` | `satisfies`  | many-to-many | high     |
+| `ux.actioncomponent.satisfies.motivation.requirement`               | `ux.actioncomponent.agree-with-my-reason`                                                          | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment`                          | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.actioncomponent.satisfies.motivation.requirement`               | `ux.actioncomponent.bulk-select`                                                                   | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks`                 | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.actioncomponent.satisfies.motivation.requirement`               | `ux.actioncomponent.gold-mark-correct`                                                             | `motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.actioncomponent.satisfies.motivation.requirement`               | `ux.actioncomponent.proposal-short-id`                                                             | `motivation.requirement.a-proposal-is-found-and-opened-by-its-short-id`                      | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -985,31 +1015,32 @@ Context Studio is the ontology workbench for its client projects (DR, House): cl
 
 #### Relationships
 
-| Type        | Related Element                                                           | Predicate         | Direction |
-| ----------- | ------------------------------------------------------------------------- | ----------------- | --------- |
-| inter-layer | `business.businessservice.proposal-adjudication-service`                  | `realizes`        | inbound   |
-| inter-layer | `product.softwarecapability.claims-triage`                                | `supports`        | inbound   |
-| inter-layer | `product.softwarecapability.client-interchange`                           | `supports`        | inbound   |
-| inter-layer | `product.softwarecapability.graph-exploration`                            | `supports`        | inbound   |
-| inter-layer | `product.softwarecapability.proposal-review-and-apply`                    | `supports`        | inbound   |
-| inter-layer | `product.softwarecapability.reference-grounding`                          | `supports`        | inbound   |
-| inter-layer | `product.softwarecapability.schema-and-data-curation`                     | `supports`        | inbound   |
-| inter-layer | `product.softwarecapability.workspace-sync`                               | `supports`        | inbound   |
-| intra-layer | `motivation.driver.client-ontologies-refined-by-hand`                     | `influence`       | inbound   |
-| intra-layer | `motivation.goal.one-review-surface`                                      | `aggregates`      | outbound  |
-| intra-layer | `motivation.meaning.knowledge-as-infrastructure`                          | `associated-with` | inbound   |
-| intra-layer | `motivation.outcome.client-changes-land-without-hand-edited-specs`        | `realizes`        | inbound   |
-| intra-layer | `motivation.outcome.curated-domain-ontology`                              | `realizes`        | inbound   |
-| intra-layer | `motivation.principle.agents-propose-and-people-decide`                   | `influence`       | inbound   |
-| intra-layer | `motivation.principle.clients-drive-proposals`                            | `influence`       | inbound   |
-| intra-layer | `motivation.principle.the-repo-releases-and-context-studio-refines`       | `influence`       | inbound   |
-| intra-layer | `motivation.requirement.bundle-import-records-its-source-revision`        | `realizes`        | inbound   |
-| intra-layer | `motivation.requirement.bundle-renames-re-import-as-updates`              | `realizes`        | inbound   |
-| intra-layer | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics` | `realizes`        | inbound   |
-| intra-layer | `motivation.stakeholder.documentation-robotics-project`                   | `influence`       | inbound   |
-| intra-layer | `motivation.stakeholder.house-project`                                    | `influence`       | inbound   |
-| intra-layer | `motivation.stakeholder.ontology-owner-and-reviewer`                      | `influence`       | inbound   |
-| intra-layer | `motivation.value.reviewer-time-goes-to-judgment-calls`                   | `associated-with` | inbound   |
+| Type        | Related Element                                                               | Predicate         | Direction |
+| ----------- | ----------------------------------------------------------------------------- | ----------------- | --------- |
+| inter-layer | `business.businessservice.proposal-adjudication-service`                      | `realizes`        | inbound   |
+| inter-layer | `product.softwarecapability.claims-triage`                                    | `supports`        | inbound   |
+| inter-layer | `product.softwarecapability.client-interchange`                               | `supports`        | inbound   |
+| inter-layer | `product.softwarecapability.graph-exploration`                                | `supports`        | inbound   |
+| inter-layer | `product.softwarecapability.proposal-review-and-apply`                        | `supports`        | inbound   |
+| inter-layer | `product.softwarecapability.reference-grounding`                              | `supports`        | inbound   |
+| inter-layer | `product.softwarecapability.schema-and-data-curation`                         | `supports`        | inbound   |
+| inter-layer | `product.softwarecapability.workspace-sync`                                   | `supports`        | inbound   |
+| intra-layer | `motivation.driver.client-ontologies-refined-by-hand`                         | `influence`       | inbound   |
+| intra-layer | `motivation.goal.one-review-surface`                                          | `aggregates`      | outbound  |
+| intra-layer | `motivation.meaning.knowledge-as-infrastructure`                              | `associated-with` | inbound   |
+| intra-layer | `motivation.outcome.client-changes-land-without-hand-edited-specs`            | `realizes`        | inbound   |
+| intra-layer | `motivation.outcome.curated-domain-ontology`                                  | `realizes`        | inbound   |
+| intra-layer | `motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured` | `realizes`        | inbound   |
+| intra-layer | `motivation.principle.agents-propose-and-people-decide`                       | `influence`       | inbound   |
+| intra-layer | `motivation.principle.clients-drive-proposals`                                | `influence`       | inbound   |
+| intra-layer | `motivation.principle.the-repo-releases-and-context-studio-refines`           | `influence`       | inbound   |
+| intra-layer | `motivation.requirement.bundle-import-records-its-source-revision`            | `realizes`        | inbound   |
+| intra-layer | `motivation.requirement.bundle-renames-re-import-as-updates`                  | `realizes`        | inbound   |
+| intra-layer | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`     | `realizes`        | inbound   |
+| intra-layer | `motivation.stakeholder.documentation-robotics-project`                       | `influence`       | inbound   |
+| intra-layer | `motivation.stakeholder.house-project`                                        | `influence`       | inbound   |
+| intra-layer | `motivation.stakeholder.ontology-owner-and-reviewer`                          | `influence`       | inbound   |
+| intra-layer | `motivation.value.reviewer-time-goes-to-judgment-calls`                       | `associated-with` | inbound   |
 
 ### Packaged Desktop Application {#packaged-desktop-application}
 
@@ -1187,6 +1218,32 @@ Reviewed, versioned schemas and datasets for the client projects (the DR spec as
 | intra-layer | `motivation.stakeholder.ontology-owner-and-reviewer`     | `associated-with` | outbound  |
 | intra-layer | `motivation.goal.ontology-workbench-for-client-projects` | `realizes`        | outbound  |
 | intra-layer | `motivation.value.reduced-manual-curation-effort`        | `associated-with` | inbound   |
+
+### Every reason given in review is kept, judged and measured {#every-reason-given-in-review-is-kept-judged-and-measured}
+
+**ID**: `motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured`
+
+**Type**: `outcome`
+
+The reasons people and agents give about a taxonomy (decision reasons, proposers' notes, advocates' concerns, what a subject-matter expert says in a conversation) become claims that are triaged, judged and closed by the proposal that fixes them, instead of ending with the proposal or conversation that prompted them.
+
+#### Attributes
+
+| Name   | Value   |
+| ------ | ------- |
+| status | planned |
+
+#### Relationships
+
+| Type        | Related Element                                                     | Predicate         | Direction |
+| ----------- | ------------------------------------------------------------------- | ----------------- | --------- |
+| inter-layer | `business.businessprocess.triage-claims`                            | `realizes`        | inbound   |
+| inter-layer | `product.userworkflow.review-and-decide-a-proposal`                 | `delivers`        | inbound   |
+| intra-layer | `motivation.stakeholder.ontology-owner-and-reviewer`                | `associated-with` | outbound  |
+| intra-layer | `motivation.goal.ontology-workbench-for-client-projects`            | `realizes`        | outbound  |
+| intra-layer | `motivation.requirement.a-claim-never-loses-a-judgment`             | `realizes`        | inbound   |
+| intra-layer | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment` | `realizes`        | inbound   |
+| intra-layer | `motivation.requirement.agent-claims-stay-apart-from-peoples`       | `realizes`        | inbound   |
 
 ### Extraction Proposals Worth a Reviewer's Time {#extraction-proposals-worth-a-reviewer-s-time}
 
@@ -1404,6 +1461,35 @@ Client specs ship from their own repos, gated by their own evals; CS keeps claim
 | Type        | Related Element                                          | Predicate   | Direction |
 | ----------- | -------------------------------------------------------- | ----------- | --------- |
 | intra-layer | `motivation.goal.ontology-workbench-for-client-projects` | `influence` | outbound  |
+
+### A claim never loses a judgment {#a-claim-never-loses-a-judgment}
+
+**ID**: `motivation.requirement.a-claim-never-loses-a-judgment`
+
+**Type**: `requirement`
+
+#2028: a claim's verdicts are kept as a history (who, when, what) when a verdict is changed or cleared; a re-split of its note marks a claim it no longer produces superseded, pointing at the note's new split, instead of deleting it. Only a claim never triaged or judged may be deleted outright. Triage keeps only its latest answer, since it can be re-run.
+
+#### Attributes
+
+| Name            | Value      |
+| --------------- | ---------- |
+| priority        | high       |
+| requirementType | functional |
+
+#### Relationships
+
+| Type        | Related Element                                                               | Predicate   | Direction |
+| ----------- | ----------------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `application.applicationprocess.notes-to-claims-pipeline`                     | `satisfies` | inbound   |
+| inter-layer | `application.applicationservice.claim-service`                                | `satisfies` | inbound   |
+| inter-layer | `business.businessprocess.triage-claims`                                      | `satisfies` | inbound   |
+| inter-layer | `data-model.objectschema.claim-verdict`                                       | `satisfies` | inbound   |
+| inter-layer | `data-store.collection.claim-verdicts`                                        | `satisfies` | inbound   |
+| inter-layer | `product.feature.claim-history`                                               | `satisfies` | inbound   |
+| inter-layer | `product.milestone.review-keeps-its-reasons-as-judged-claims`                 | `satisfies` | inbound   |
+| inter-layer | `testing.testcasesketch.a-forced-re-split-supersedes-judged-claims`           | `satisfies` | inbound   |
+| intra-layer | `motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured` | `realizes`  | outbound  |
 
 ### A litmus test is kept only when measured reliable {#a-litmus-test-is-kept-only-when-measured-reliable}
 
@@ -1653,6 +1739,36 @@ A why captured in review becomes a proposal a person decides, whatever the taxon
 | ----------- | --------------------------------------------------- | ----------- | --------- |
 | inter-layer | `application.applicationservice.review-why-service` | `satisfies` | inbound   |
 
+### A verdict on a claim is a person's judgment {#a-verdict-on-a-claim-is-a-person-s-judgment}
+
+**ID**: `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment`
+
+**Type**: `requirement`
+
+#2021, #2023: a verdict names the person who gave it (adjudicated_by required, by name). An agent records a verdict only as a person stated it in the conversation, never its own; its own observations are claims with note source agent. Claims split from Austin's own decision reasons are not judged automatically: they wait on the Claims page for a one-click agree (decided by Austin 2026-12-05).
+
+#### Attributes
+
+| Name            | Value      |
+| --------------- | ---------- |
+| priority        | high       |
+| requirementType | functional |
+
+#### Relationships
+
+| Type        | Related Element                                                               | Predicate   | Direction |
+| ----------- | ----------------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `api.operation.agree-with-claim`                                              | `satisfies` | inbound   |
+| inter-layer | `application.applicationcomponent.claim-chat-tools`                           | `satisfies` | inbound   |
+| inter-layer | `application.applicationservice.claim-service`                                | `satisfies` | inbound   |
+| inter-layer | `business.businessprocess.triage-claims`                                      | `satisfies` | inbound   |
+| inter-layer | `product.feature.claims-from-conversations`                                   | `satisfies` | inbound   |
+| inter-layer | `product.feature.proposal-review-splits-its-reasons-into-claims`              | `satisfies` | inbound   |
+| inter-layer | `product.milestone.review-keeps-its-reasons-as-judged-claims`                 | `satisfies` | inbound   |
+| inter-layer | `testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim`    | `satisfies` | inbound   |
+| inter-layer | `ux.actioncomponent.agree-with-my-reason`                                     | `satisfies` | inbound   |
+| intra-layer | `motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured` | `realizes`  | outbound  |
+
 ### Advocates advise and people decide {#advocates-advise-and-people-decide}
 
 **ID**: `motivation.requirement.advocates-advise-and-people-decide`
@@ -1679,6 +1795,34 @@ An advocate's opinion changes nothing: it is not a decision, the approval policy
 | intra-layer | `motivation.requirement.an-opinion-goes-stale-when-its-operation-changes` | `aggregates` | outbound  |
 | intra-layer | `motivation.principle.agents-propose-and-people-decide`                   | `realizes`   | outbound  |
 | intra-layer | `motivation.requirement.starter-advocates-ship-as-demo-data`              | `aggregates` | inbound   |
+
+### Agent claims stay apart from people's {#agent-claims-stay-apart-from-people-s}
+
+**ID**: `motivation.requirement.agent-claims-stay-apart-from-peoples`
+
+**Type**: `requirement`
+
+#2024: a claim from an agent (an advocate and its persona version, or a client such as Claude Code) carries note source agent and names the agent, so agent concerns never mix with human ones in gold and measures, and any measure can include or exclude them.
+
+#### Attributes
+
+| Name            | Value      |
+| --------------- | ---------- |
+| priority        | medium     |
+| requirementType | functional |
+
+#### Relationships
+
+| Type        | Related Element                                                               | Predicate   | Direction |
+| ----------- | ----------------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `application.applicationfunction.advocate-hit-rate`                           | `satisfies` | inbound   |
+| inter-layer | `application.applicationprocess.notes-to-claims-pipeline`                     | `satisfies` | inbound   |
+| inter-layer | `data-model.objectschema.claim-note`                                          | `satisfies` | inbound   |
+| inter-layer | `product.feature.advocate-concerns-become-claims`                             | `satisfies` | inbound   |
+| inter-layer | `product.feature.advocate-hit-rate`                                           | `satisfies` | inbound   |
+| inter-layer | `product.milestone.review-keeps-its-reasons-as-judged-claims`                 | `satisfies` | inbound   |
+| inter-layer | `testing.testcasesketch.advocate-concerns-split-into-agent-claims`            | `satisfies` | inbound   |
+| intra-layer | `motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured` | `realizes`  | outbound  |
 
 ### Agent File Sources Limited to Allowed Roots {#agent-file-sources-limited-to-allowed-roots}
 
@@ -3120,16 +3264,17 @@ The person who writes taxonomy visions, adjudicates proposals (accept, edit, rej
 
 #### Relationships
 
-| Type        | Related Element                                                  | Predicate         | Direction |
-| ----------- | ---------------------------------------------------------------- | ----------------- | --------- |
-| inter-layer | `business.businessactor.ontology-maintainer`                     | `references`      | inbound   |
-| inter-layer | `business.businessrole.reviewer`                                 | `references`      | inbound   |
-| inter-layer | `product.persona.ontology-curator`                               | `references`      | inbound   |
-| intra-layer | `motivation.outcome.curated-domain-ontology`                     | `associated-with` | inbound   |
-| intra-layer | `motivation.outcome.extraction-proposals-worth-a-reviewers-time` | `associated-with` | inbound   |
-| intra-layer | `motivation.driver.review-is-the-normal-workflow`                | `associated-with` | outbound  |
-| intra-layer | `motivation.goal.one-review-surface`                             | `influence`       | outbound  |
-| intra-layer | `motivation.goal.ontology-workbench-for-client-projects`         | `influence`       | outbound  |
+| Type        | Related Element                                                               | Predicate         | Direction |
+| ----------- | ----------------------------------------------------------------------------- | ----------------- | --------- |
+| inter-layer | `business.businessactor.ontology-maintainer`                                  | `references`      | inbound   |
+| inter-layer | `business.businessrole.reviewer`                                              | `references`      | inbound   |
+| inter-layer | `product.persona.ontology-curator`                                            | `references`      | inbound   |
+| intra-layer | `motivation.outcome.curated-domain-ontology`                                  | `associated-with` | inbound   |
+| intra-layer | `motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured` | `associated-with` | inbound   |
+| intra-layer | `motivation.outcome.extraction-proposals-worth-a-reviewers-time`              | `associated-with` | inbound   |
+| intra-layer | `motivation.driver.review-is-the-normal-workflow`                             | `associated-with` | outbound  |
+| intra-layer | `motivation.goal.one-review-surface`                                          | `influence`       | outbound  |
+| intra-layer | `motivation.goal.ontology-workbench-for-client-projects`                      | `influence`       | outbound  |
 
 ### Platform Developer {#platform-developer}
 
@@ -3245,4 +3390,4 @@ Mechanical changes clear in bulk by threshold, so the reviewer's time goes to th
 
 ---
 
-Generated: 2026-12-05T14:54:51.102Z | Model Version: 0.1.0
+Generated: 2026-12-07T22:00:45.749Z | Model Version: 0.1.0

@@ -972,6 +972,95 @@ testing.testcasesketch.litmus-operations-read-by-question-direction-and-snippet:
     created_at: 2026-12-05T01:45:34.466Z
     updated_at: 2026-12-05T01:45:34.466Z
     version: 1
+testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim:
+  id: 4c9991d1-23c7-472a-b777-e2dec7ad51a2
+  path: testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: SME judgment over MCP lands on the existing claim
+  description: "#2021 over MCP: submit_claims records an SME's stated problem (source reviewer, ref conversation:claude-code:<date>); list_claims finds it; judge_claim records their verdict with their name on that claim; judge_claim without adjudicated_by is refused."
+  attributes:
+    status: draft
+    implementationFormat: automated
+  metadata:
+    created_at: 2026-12-05T13:11:08.313Z
+    updated_at: 2026-12-05T13:11:08.313Z
+    version: 1
+testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names:
+  id: 7e8cca0a-5463-477b-9ea0-a0d16c369196
+  path: testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Applying an operation resolves the claims it names
+  description: "#2022: a proposal whose operation names two claims; applying it marks both resolved with the operation named; rejecting or withdrawing another leaves its claims open; list_claims filters by state resolved."
+  attributes:
+    status: draft
+    implementationFormat: automated
+  metadata:
+    created_at: 2026-12-05T13:11:08.313Z
+    updated_at: 2026-12-05T13:11:08.313Z
+    version: 1
+testing.testcasesketch.a-forced-re-split-supersedes-judged-claims:
+  id: 560f48de-0cd9-46f6-b811-4b308a7e1ed1
+  path: testing.testcasesketch.a-forced-re-split-supersedes-judged-claims
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: A forced re-split supersedes judged claims
+  description: "#2028: a note split into three claims, one judged; a forced re-split that produces two keeps the judged one as superseded with its verdict; changing a verdict keeps the earlier one in history; the note text is stored once; the export carries state, history and supersession."
+  attributes:
+    status: draft
+    implementationFormat: automated
+  metadata:
+    created_at: 2026-12-05T13:11:08.313Z
+    updated_at: 2026-12-05T13:11:08.313Z
+    version: 1
+testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims:
+  id: b2cfc911-01d0-4aab-a06d-8f8fbe3f1ad0
+  path: testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: A decided proposal's reasons become triaged claims
+  description: "#2023 over MCP with a decided proposal: notes_to_claims with scope proposal_id then claim_triage stores triaged claims from its op notes and decision reasons; a claim from the reviewer's own reason has no verdict until agree is called."
+  attributes:
+    status: draft
+    implementationFormat: automated
+  metadata:
+    created_at: 2026-12-05T13:11:08.313Z
+    updated_at: 2026-12-05T13:11:08.313Z
+    version: 1
+testing.testcasesketch.advocate-concerns-split-into-agent-claims:
+  id: 887a36ee-744d-4bf4-865b-2f0cf1e95b40
+  path: testing.testcasesketch.advocate-concerns-split-into-agent-claims
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Advocate concerns split into agent claims
+  description: "#2024: an advocate review with oppose, concern and support opinions; the split makes claims only from oppose and concern, with source agent naming the advocate and version, affected ids the cited ids plus the target; amending the operation leaves the claims in place."
+  attributes:
+    status: draft
+    implementationFormat: automated
+  metadata:
+    created_at: 2026-12-05T13:11:08.314Z
+    updated_at: 2026-12-05T13:11:08.314Z
+    version: 1
+testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims:
+  id: 6b4a6844-3686-4cea-9b80-5833c2a60d38
+  path: testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims
+  spec_node_id: testing.testcasesketch
+  type: testcasesketch
+  layer_id: testing
+  name: Hit rate counts an advocate version's judged claims
+  description: "#2025: two persona versions with judged claims; list_advocates and the advocate read give each version's counts by validity and the number judged; unjudged claims don't count."
+  attributes:
+    status: draft
+    implementationFormat: automated
+  metadata:
+    created_at: 2026-12-05T13:11:08.314Z
+    updated_at: 2026-12-05T13:11:08.314Z
 testing.testcasesketch.gold-notes-show-for-a-spurious-candidate:
   id: b2075e18-ea2d-4d3a-bb3b-f403d491c9e7
   path: testing.testcasesketch.gold-notes-show-for-a-spurious-candidate
