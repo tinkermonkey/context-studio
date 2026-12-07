@@ -1,0 +1,20 @@
+id: changeset-1796473231811-nq7q5vpxd
+name: spurious-items-in-gold-check
+description: |-
+  The extraction benchmark's spurious items (what recorded runs extract that matches nothing in gold) are reviewed in Context Studio's gold check, not a one-off page (#1982).
+
+  **In scope:** `business.businessprocess.check-benchmark-gold`, `product.userworkflow.check-benchmark-gold-workflow` and `product.softwarecapability.extraction-benchmarking` say it; a new step `product.workflowstep.check-the-spurious-candidates` after writing the gold back. Code: `local-server/scripts/benchmark_spurious.py` (the candidate list from the 17 recorded runs), `extraction_benchmark.py check --spurious [--min-runs N]` (multi-run by default) and `write-gold` (accepted → new gold individual; accepted as a near match → alias; rejected → excluded).
+
+  **Done when:** a person can review a document's multi-run spurious items on its proposal page in gold mode, and write-gold writes the verdicts to gold.json.
+created: 2026-12-05T12:20:31.824Z
+modified: 2026-12-05T12:53:16.349Z
+status: committed
+baseSnapshot: v2:sha256:97f0b5b5877d2b0a402f5bb2bf5dacfb93942142a3edc056651a4badc4800dd5
+origin:
+  kind: plan
+purpose: plan
+stats:
+  additions: 9
+  modifications: 3
+  deletions: 0
+lastSequence: 11

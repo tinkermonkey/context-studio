@@ -24,7 +24,6 @@ networkx>=3.1
 rdflib
 duckdb
 pyarrow
-openai
 # anthropic SDK pinned to the version AnthropicProvider is verified against. 1.x
 # removed `temperature` from messages.create() (the provider sends it via
 # extra_body); re-check the provider's request kwargs before bumping.

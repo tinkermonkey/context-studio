@@ -1,7 +1,7 @@
 """
 Default configuration for Schema Node Grounding pipeline.
 
-Uses OpenRouter with google/gemini-3-flash-preview for semantic scoring,
+Uses Claude Haiku 5.5 through Anthropic for semantic scoring,
 queries DBpedia, Wikidata and ConceptNet, and applies weighted scoring strategy.
 """
 
@@ -10,7 +10,7 @@ def get_default_config() -> dict:
     """
     Return the default schema node grounding configuration.
 
-    Uses OpenRouter + Gemini 3 Flash for semantic similarity scoring,
+    Uses Claude Haiku 5.5 for semantic similarity scoring,
     queries DBpedia, Wikidata and ConceptNet in parallel, and combines scores
     using weighted average (0.3 source + 0.3 label_match + 0.4 semantic_sim).
 
@@ -18,9 +18,9 @@ def get_default_config() -> dict:
         Configuration dict with LLM settings, source preferences, and scoring weights
     """
     return {
-        "description": "Default schema node grounding with OpenRouter Gemini 3 Flash",
-        "llm_provider": "openrouter",
-        "model": "google/gemini-3-flash-preview",
+        "description": "Default schema node grounding with Claude Haiku 5.5",
+        "llm_provider": "anthropic",
+        "model": "claude-haiku-5-5",
         "temperature": 0.0,
         "max_tokens": 500,
         "sources": ["DBpedia", "Wikidata", "ConceptNet"],

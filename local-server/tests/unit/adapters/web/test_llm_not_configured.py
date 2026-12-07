@@ -43,8 +43,8 @@ class TestWebAnswer:
         assert response.json() == {"detail": LLM_NOT_CONFIGURED_MESSAGE}
 
     def test_the_message_names_the_settings_to_fill_in(self):
-        for field in ("llm.openai_api_key", "llm.anthropic_api_key", "llm.openrouter_api_key"):
-            assert field in LLM_NOT_CONFIGURED_MESSAGE
+        assert "llm.anthropic_api_key" in LLM_NOT_CONFIGURED_MESSAGE
+        assert "openrouter" not in LLM_NOT_CONFIGURED_MESSAGE.lower()
 
 
 class TestPipelineRoutes:

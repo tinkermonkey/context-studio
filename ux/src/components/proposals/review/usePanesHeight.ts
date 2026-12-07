@@ -7,12 +7,14 @@ const PANES_MIN_HEIGHT = 480;
 
 /**
  * The height that makes the panes fill the window below where they start,
- * worked out when the page lays out and whenever the window resizes.
+ * worked out when the page lays out and whenever the window resizes. Not while
+ * `paused` (focus mode: the panes cover the window, and CSS sizes them).
  */
-export function usePanesHeight(ready: boolean) {
+export function usePanesHeight(ready: boolean, paused = false) {
   const ref = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState<number>();
   useLayoutEffect(() => {
+    if (paused) return;
     const measure = () => {
       const panes = ref.current;
       if (!panes) return;
@@ -45,6 +47,6 @@ export function usePanesHeight(ready: boolean) {
       window.removeEventListener("resize", measure);
       observer?.disconnect();
     };
-  }, [ready]);
+  }, [ready, paused]);
   return { ref, height };
 }

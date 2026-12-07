@@ -171,4 +171,51 @@ ux.actioncomponent.agree-with-my-reason:
   metadata:
     created_at: 2026-12-05T13:11:08.312Z
     updated_at: 2026-12-05T13:11:08.312Z
+ux.actioncomponent.review-focus-toggle:
+  id: 0274b5c6-4216-4fd8-8108-275868be1ba1
+  path: ux.actioncomponent.review-focus-toggle
+  spec_node_id: ux.actioncomponent
+  type: actioncomponent
+  layer_id: ux
+  name: Review Focus Toggle
+  description: "Focus / Leave focus in the operations pane header (aria-pressed, F): puts the source, operations and inspector over the whole window; Escape leaves."
+  attributes:
+    type: button
+    label: Focus
+    tooltip: Full screen (F); Esc leaves
+    style: ghost
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/ProposalDetailPage.tsx
+        symbol: ProposalDetailPage
+      - file: ux/src/components/proposals/review/review.css
+  metadata:
+    created_at: 2026-12-05T13:26:42.725Z
+    updated_at: 2026-12-05T13:26:42.725Z
+    version: 1
+ux.actioncomponent.gold-mark-correct:
+  id: e4e22b08-2065-4830-b040-aa1aa22c64c9
+  path: ux.actioncomponent.gold-mark-correct
+  spec_node_id: ux.actioncomponent
+  type: actioncomponent
+  layer_id: ux
+  name: Gold Mark Correct
+  description: "The gold check's bulk bar: N selected, Clear and Mark N correct, which accepts each checked row on its own apply, elements before relationships, with its review time and gold notes."
+  attributes:
+    type: button
+    label: Mark N correct
+    style: primary
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/ReviewBulk.tsx
+        symbol: GoldBulkBar
+      - file: ux/src/components/proposals/review/useInspectorModel.ts
+        symbol: acceptEach
+      - file: ux/src/components/proposals/ProposalDetailPage.tsx
+        symbol: ProposalDetailPage
+  metadata:
+    created_at: 2026-12-05T13:26:42.725Z
+    updated_at: 2026-12-05T13:26:42.725Z
     version: 1

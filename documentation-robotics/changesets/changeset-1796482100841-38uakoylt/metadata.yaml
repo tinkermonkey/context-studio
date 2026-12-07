@@ -1,0 +1,19 @@
+id: changeset-1796482100841-38uakoylt
+name: asbuilt-2037-anthropic-only
+description: "As-built record of #2037 (Anthropic as the only LLM provider), verifying the anthropic-only-llm-provider plan"
+created: 2026-12-05T14:48:20.852Z
+modified: 2026-12-05T14:54:51.141Z
+status: recorded
+baseSnapshot: v2:sha256:e2dcde3f0d8e92e50d004f61fd89ad5dd2a40f13c25a9d73d84cfdd5f108f3ca
+origin:
+  kind: extract
+purpose: verification
+verifies: changeset-1796479771546-n01eu5ux1
+scope:
+  since: origin/main
+  codeCommit: 550b27d0f824b26920699122c226db7012524183
+stats:
+  additions: 0
+  modifications: 0
+  deletions: 7
+lastSequence: 6

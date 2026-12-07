@@ -62,7 +62,7 @@ application.applicationcomponent.llm-provider-router:
   type: applicationcomponent
   layer_id: application
   name: LLM Provider Router
-  description: "Infrastructure adapter routing LLM completion requests to the appropriate provider — selects between OpenAI, Anthropic and OpenRouter providers based on the model and exposes the available provider list for health checks. With no key configured it is built with no providers: the app starts, and every completion or chat turn refuses with a message naming the llm.* config fields."
+  description: "Infrastructure adapter in front of the one LLM provider, Anthropic: completions go to the Anthropic provider and chat turns to the Anthropic chat model, and the SDK's failures become the domain's errors. A rejected key, an unknown model, the rate limit or a failed answer raises a clear error; nothing falls back to another provider. With no key configured it is built with no provider: the app starts, and every completion or chat turn refuses with a message naming llm.anthropic_api_key."
   attributes:
     type: service-component
   source_reference:
@@ -359,25 +359,6 @@ application.applicationcomponent.anthropic-llm-provider:
     created_at: 2026-05-08T12:19:32.101Z
     updated_at: 2026-05-08T12:19:32.101Z
     version: 1
-application.applicationcomponent.open-ai-llm-provider:
-  id: ddfdd760-589f-4d25-886c-f2f6430fbcf0
-  path: application.applicationcomponent.open-ai-llm-provider
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: OpenAI LLM Provider
-  description: LLM provider for OpenAI models (GPT-4o, GPT-4-turbo, GPT-3.5-turbo) — implements the LLMProvider protocol to provide access to OpenAI's API for knowledge extraction and pipeline tasks
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/llm/openai_provider.py
-        symbol: OpenAIProvider
-  metadata:
-    created_at: 2026-05-08T12:19:33.013Z
-    updated_at: 2026-05-08T12:19:33.013Z
-    version: 1
 application.applicationcomponent.sqlite-ontology-repository:
   id: 9f9cf90a-869f-4daa-b77e-f9bd606e4b72
   path: application.applicationcomponent.sqlite-ontology-repository
@@ -545,44 +526,6 @@ application.applicationcomponent.anthropic-chat-model:
     locations:
       - file: local-server/adapters/llm/anthropic_chat.py
         symbol: AnthropicChatModel
-  metadata:
-    created_at: 2026-11-19T14:51:26.963Z
-    updated_at: 2026-11-19T14:51:26.963Z
-    version: 1
-application.applicationcomponent.open-router-chat-model:
-  id: 8475bd74-65a4-4678-9a54-d8918b746e76
-  path: application.applicationcomponent.open-router-chat-model
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: OpenRouter Chat Model
-  description: ChatModel adapter for OpenRouter-hosted models, with tool calls.
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/llm/openrouter_chat.py
-        symbol: OpenRouterChatModel
-  metadata:
-    created_at: 2026-11-19T14:51:26.963Z
-    updated_at: 2026-11-19T14:51:26.963Z
-    version: 1
-application.applicationcomponent.open-router-llm-provider:
-  id: 203b42a7-ce86-472f-bd9b-2a4815615421
-  path: application.applicationcomponent.open-router-llm-provider
-  spec_node_id: application.applicationcomponent
-  type: applicationcomponent
-  layer_id: application
-  name: OpenRouter LLM Provider
-  description: LLMProvider adapter for the OpenRouter API, used by the provider router for pipeline LLM calls.
-  attributes:
-    type: service-component
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/adapters/llm/openrouter_provider.py
-        symbol: OpenRouterProvider
   metadata:
     created_at: 2026-11-19T14:51:26.963Z
     updated_at: 2026-11-19T14:51:26.963Z
@@ -784,7 +727,7 @@ application.applicationcomponent.dr-relationship-rules:
   type: applicationcomponent
   layer_id: application
   name: DR Relationship Rules
-  description: ProposalApplyRules for the DR spec's relationship types.
+  description: "ProposalApplyRules for the DR spec's relationship types: refuses edits and unedited creates or updates whose triple, classes, predicate or cardinality the DR spec can't hold, and completes them with what the triple implies (identifier, DR external reference). A create between DR spec classes that gives no DR reference gets the one its triple names (#2029)."
   attributes:
     type: internal
   source_reference:

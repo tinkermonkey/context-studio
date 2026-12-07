@@ -333,7 +333,8 @@ class ProposalApplyRules(Protocol):
     the proposal's lock, after earlier operations of the same apply have run).
     The rules may refuse the edit or complete it with fields they derive (e.g.
     an identifier). Unedited creates and updates they govern are checked too,
-    as they apply: what was valid when proposed may not be any more.
+    as they apply: what was valid when proposed may not be any more, and the
+    rules may complete them the same way.
     """
 
     def governs(self, operation: ProposedOperation, fields: dict[str, Any]) -> bool:
@@ -368,9 +369,11 @@ class ProposalApplyRules(Protocol):
         """
         ...
 
-    def check(self, operation: ProposedOperation, fields: dict[str, Any]) -> None:
+    def check(self, operation: ProposedOperation, fields: dict[str, Any]) -> dict[str, Any]:
         """
-        Refuse an unedited create or update the rules forbid as it applies now.
+        Refuse an unedited create or update the rules forbid as it applies now,
+        else return the fields to apply: the proposed ones, completed with any
+        the rules derive (e.g. a create's external reference).
 
         Args:
             operation: A property-definition or predicate create or update, applied as

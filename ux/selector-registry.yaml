@@ -2622,7 +2622,7 @@ selectors:
     description: Optional description input for a pipeline configuration
   - selector: config-provider-select
     component: src/components/pipeline/ConfigEditor.tsx
-    description: LLM provider selector (openai, anthropic or openrouter)
+    description: LLM provider selector (anthropic, the only provider)
   - selector: config-status-control
     component: src/components/pipeline/ConfigEditor.tsx
     description: Toggle control for enabling or disabling a pipeline configuration
@@ -3209,6 +3209,9 @@ selectors:
   - selector: review-fold-list
     component: src/components/proposals/review/ReviewElementsPane.tsx
     description: "‹ in the list's header, beside its filter: folds it to its rail (aria-keyshortcuts ]); only with a source pane"
+  - selector: review-focus-toggle
+    component: src/components/proposals/ProposalDetailPage.tsx
+    description: "Focus / Leave focus in the list's header (aria-pressed, aria-keyshortcuts F): the source, list and inspector cover the window (.proposal-review--focus, role region); Escape leaves (#1978)"
   - selector: review-source-rail
     component: src/components/proposals/ProposalDetailPage.tsx
     description: 'The folded source (Heimdall PaneRail, .pane-rail): expand button, a toolbar "Highlights in the source" of one mark per highlight in its verdict''s tone (named "<verdict>: <quote>"), the selection''s notch, the key ['
@@ -3516,6 +3519,9 @@ selectors:
   - selector: review-gold-aliases
     component: src/components/proposals/review/ReviewInspector.tsx
     description: 'Gold mode: the element''s gold aliases under its title ("Also called …")'
+  - selector: review-gold-notes
+    component: src/components/proposals/review/ReviewInspector.tsx
+    description: "Gold mode, an element not in gold (a spurious candidate): its note under its title (which recorded runs proposed it)"
   - selector: review-tier
     component: src/components/proposals/review/ReviewInspector.tsx
     description: "Gold mode: Tier control (core / supporting) starting from the gold tier (an element's, or a relationship's by seq); a change is sent as annotations[op].tier. -label is a HintLabel (hover: the scorer's rule), -hint the rule in one line"
@@ -3536,7 +3542,7 @@ selectors:
     description: "Gold mode: the added element's tier (supporting to start with), sent as annotation.tier; review-add-tier-label and -hint as review-tier's"
   - selector: gold-row-*
     component: src/components/proposals/gold/BenchmarkGoldPage.tsx
-    description: "A gold check's document id in its table row, by proposal id"
+    description: "A gold check's document id in its table row, by proposal id; gold-row-spurious-<id> marks a check of the spurious candidates"
   - selector: review-definition-loading
     component: src/components/proposals/review/ReviewInspector.tsx
     description: '"Loading…" in place of the class definition until the taxonomy''s classes load (class labels show "…", the picker reads "Loading classes…" and is disabled, rows group under review-group-loading)'
@@ -3799,6 +3805,9 @@ selectors:
   - selector: proposal-selection-accept
     component: src/components/proposals/review/ReviewBulk.tsx
     description: "Accepts the checked operations that aren't stale"
+  - selector: proposal-selection-mark
+    component: src/components/proposals/review/ReviewBulk.tsx
+    description: "A gold check's bulk bar (GoldBulkBar): Mark N correct accepts each checked row on its own apply, with its own review time and gold notes (#1978)"
   - selector: operation-decision
     component: src/components/proposals/review/TypeDecision.tsx
     description: "Inspector Decision section of an operation awaiting a decision"
@@ -4559,22 +4568,16 @@ selectors:
 
   - selector: llm-key-banner
     component: src/components/shell/LlmKeyBanner.tsx
-    description: Banner above every app page while no LLM provider key is configured
+    description: Banner above every app page while no Anthropic API key is configured
   - selector: llm-key-banner-link
     component: src/components/shell/LlmKeyBanner.tsx
     description: Link in the banner that opens Settings to add a key
   - selector: settings-llm-keys
     component: src/routes/app/settings.tsx
-    description: Group of LLM provider key fields on the Settings General tab
-  - selector: settings-openai-api-key-input
-    component: src/routes/app/settings.tsx
-    description: Password field for the OpenAI API key
+    description: The Anthropic API key field on the Settings General tab
   - selector: settings-anthropic-api-key-input
     component: src/routes/app/settings.tsx
     description: Password field for the Anthropic API key
-  - selector: settings-openrouter-api-key-input
-    component: src/routes/app/settings.tsx
-    description: Password field for the OpenRouter API key
 
   - selector: "mapping-uses"
     component: "src/components/mappings/MappingUsedBy.tsx"

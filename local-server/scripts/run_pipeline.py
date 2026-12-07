@@ -42,7 +42,7 @@ Examples:
     python scripts/run_pipeline.py \\
         --type individual_extraction \\
         --implementation default \\
-        --configuration extraction-openrouter-default \\
+        --configuration extraction-default \\
         --input examples/input.json \\
         --output /tmp/output.json
 """
@@ -239,20 +239,8 @@ def main() -> int:
             operations_db_url=f"sqlite:///{settings.database.operations_db_path}",
         )
 
-        # Initialize LLM provider router with configured API keys
-        try:
-            llm_provider = LLMProviderRouter(
-                openrouter_api_key=settings.llm.openrouter_api_key,
-                anthropic_api_key=settings.llm.anthropic_api_key,
-                openai_api_key=settings.llm.openai_api_key,
-            )
-        except ValueError as e:
-            _logger.error(
-                f"No LLM provider could be initialized: {e}. "
-                "Please configure at least one LLM provider API key in config.json "
-                "(openrouter_api_key, anthropic_api_key, or openai_api_key)"
-            )
-            return 1
+        # The LLM provider: Anthropic, with the key from config.json
+        llm_provider = LLMProviderRouter(anthropic_api_key=settings.llm.anthropic_api_key)
 
         # Reference calls go through the caching, rate-limiting reference proxy
         reference_proxy = ReferenceProxy(settings.reference.proxy)

@@ -65,7 +65,7 @@ RECOGNITION_MODEL = "recognition_model"
 # client refuses above about 21,000; the provider now streams a request asking
 # for more. 64,000 is what one call that reads a whole document with thinking
 # may need (single_call), and within what the current Claude models (128,000)
-# and Gemini 3 Flash (65,536) produce. A model that produces less refuses a
+# produce. A model that produces less refuses a
 # larger limit, and the call fails saying so.
 MAX_OUTPUT_TOKENS = 64000
 

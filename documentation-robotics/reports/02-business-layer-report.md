@@ -718,7 +718,7 @@ A person in the review surface, or an agent over MCP, asks a taxonomy's panel (o
 
 **Type**: `businessprocess`
 
-Open a gold-check proposal for a benchmark document, review it in the Review page's gold mode, write the gold back and replay to re-score.
+Open a gold-check proposal for a benchmark document, review it in the Review page's gold mode, write the gold back and replay to re-score. Then propose the document's spurious items (what the recorded runs extract that matches nothing in gold) into the same gold-check dataset, judge them the same way (new element, another name of a gold element, or not an element) and write them back.
 
 #### Relationships
 
@@ -1092,4 +1092,4 @@ The versioned context-studio-proposal JSON document (version 1): a taxonomy, its
 
 ---
 
-Generated: 2026-12-07T20:19:03.587Z | Model Version: 0.1.0
+Generated: 2026-12-07T21:59:59.651Z | Model Version: 0.1.0

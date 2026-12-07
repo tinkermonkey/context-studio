@@ -9,8 +9,13 @@ class, another top-level class of the same concept scheme.
 Each answer points toward or away from the classes its test is attached to: a
 yes (p_yes of 0.5 or more) goes the way each attachment's polarity says, a no
 the other way. Over the answers each attached class scores one for every
-answer pointing toward it and minus one for every answer pointing away. The
-class that scores highest, when it is not the typed class, scores above zero
+answer pointing toward it and minus one for every answer pointing away. Only
+the answers that speak to the individual count: a test attached both ways
+("X rather than Y") speaks only to an individual typed into one of its
+classes, since its question presumes the thing is one of them (#2033: when
+their answers counted for every sibling, 314 of 333 suggestions on the
+benchmark were for a third class, and 3 of the 333 were right). The class
+that scores highest, when it is not the typed class, scores above zero
 and above the typed class, and no other class ties it, is the suggestion.
 
 The advice is evidence for the reviewer: nothing is retyped because of it
@@ -387,6 +392,8 @@ def _suggestion(
     """The class the answers point to, when it is another class and clearly ahead."""
     scores: dict[str, int] = {}
     for answer in answers:
+        if not _speaks_to(answer, typed_class_id):
+            continue
         for class_id in answer.toward:
             scores[class_id] = scores.get(class_id, 0) + 1
         for class_id in answer.away:
@@ -406,6 +413,19 @@ def _suggestion(
     if best <= 0 or best <= scores.get(typed_class_id, 0):
         return None
     return leaders[0]
+
+
+def _speaks_to(answer: TestAnswer, typed_class_id: str) -> bool:
+    """
+    Whether an answer says anything about an individual of the typed class. A
+    test attached both ways ("X rather than Y") presumes the thing is one of
+    its classes, so it speaks only to an individual typed into one of them; a
+    test attached one way ("is it X?") speaks to a sibling's individual too.
+    Its answers are still shown either way.
+    """
+    if not (answer.toward and answer.away):
+        return True
+    return typed_class_id in answer.toward or typed_class_id in answer.away
 
 
 def _class_aliases(classes: dict[str, Class]) -> dict[str, Class]:

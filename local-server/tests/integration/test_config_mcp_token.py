@@ -42,7 +42,7 @@ ORIGINAL = """{
     "port": 8000
   },
   "llm": {
-    "openai_api_key": ""
+    "anthropic_api_key": ""
   },
   "recognition": {
     "individual_match_threshold": 0.95

@@ -1558,14 +1558,6 @@
   properties:
     source_provenance: inferred
     confidence: high
-- source: application.applicationcomponent.open-ai-llm-provider
-  target: application.applicationservice.extraction-service
-  predicate: realizes
-  layer: application
-  category: structural
-  properties:
-    source_provenance: inferred
-    confidence: high
 - source: application.applicationcomponent.sqlite-ontology-repository
   target: application.applicationservice.ontology-service
   predicate: realizes
@@ -1996,11 +1988,6 @@
   layer: technology
   category: structural
 - source: technology.systemsoftware.anthropic-sdk
-  target: technology.systemsoftware.python
-  predicate: depends-on
-  layer: technology
-  category: structural
-- source: technology.systemsoftware.openai-sdk
   target: technology.systemsoftware.python
   predicate: depends-on
   layer: technology
@@ -2916,12 +2903,6 @@
   targetLayer: application
   category: structural
 - source: technology.systemsoftware.anthropic-sdk
-  target: application.applicationcomponent.llm-provider-router
-  predicate: serves
-  layer: technology
-  targetLayer: application
-  category: structural
-- source: technology.systemsoftware.openai-sdk
   target: application.applicationcomponent.llm-provider-router
   predicate: serves
   layer: technology
@@ -3899,11 +3880,6 @@
   predicate: realizes
   layer: application
   category: structural
-- source: application.applicationcomponent.open-router-chat-model
-  target: application.applicationservice.chat-service
-  predicate: realizes
-  layer: application
-  category: structural
 - source: application.applicationcomponent.ontology-workspace-context
   target: application.applicationservice.chat-service
   predicate: realizes
@@ -4079,11 +4055,6 @@
   predicate: realizes
   layer: application
   category: structural
-- source: application.applicationcomponent.open-router-llm-provider
-  target: application.applicationservice.extraction-service
-  predicate: realizes
-  layer: application
-  category: structural
 - source: application.applicationcomponent.dr-spec-reader
   target: application.applicationservice.drift-import-service
   predicate: realizes
@@ -4107,11 +4078,6 @@
 - source: application.applicationcomponent.llm-provider-router
   target: application.applicationservice.extraction-service
   predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationcomponent.llm-provider-router
-  target: application.applicationcomponent.open-router-llm-provider
-  predicate: uses
   layer: application
   category: structural
 - source: application.applicationcomponent.decision-model-registry
@@ -5103,18 +5069,6 @@
   targetLayer: application
   category: structural
 - source: technology.systemsoftware.httpx
-  target: application.applicationcomponent.open-router-llm-provider
-  predicate: serves
-  layer: technology
-  targetLayer: application
-  category: structural
-- source: technology.systemsoftware.httpx
-  target: application.applicationcomponent.open-router-chat-model
-  predicate: serves
-  layer: technology
-  targetLayer: application
-  category: structural
-- source: technology.systemsoftware.httpx
   target: application.applicationcomponent.http-page-fetcher
   predicate: serves
   layer: technology
@@ -5369,12 +5323,6 @@
   category: structural
 - source: apm.span.llm-completion-span
   target: application.applicationcomponent.anthropic-llm-provider
-  predicate: monitors
-  layer: apm
-  targetLayer: application
-  category: structural
-- source: apm.span.llm-completion-span
-  target: application.applicationcomponent.open-ai-llm-provider
   predicate: monitors
   layer: apm
   targetLayer: application
@@ -6381,21 +6329,6 @@
   category: structural
 - source: application.applicationcomponent.llm-provider-router
   target: application.applicationcomponent.anthropic-llm-provider
-  predicate: uses
-  layer: application
-  category: structural
-- source: application.applicationcomponent.llm-provider-router
-  target: application.applicationcomponent.open-ai-llm-provider
-  predicate: uses
-  layer: application
-  category: structural
-- source: application.applicationcomponent.llm-provider-router
-  target: application.applicationcomponent.open-router-chat-model
-  predicate: uses
-  layer: application
-  category: structural
-- source: application.applicationcomponent.open-router-chat-model
-  target: application.applicationcomponent.open-router-llm-provider
   predicate: uses
   layer: application
   category: structural
@@ -12787,12 +12720,6 @@
   layer: technology
   targetLayer: motivation
   category: structural
-- source: technology.systemsoftware.openai-sdk
-  target: motivation.constraint.external-llm-provider-required
-  predicate: satisfies
-  layer: technology
-  targetLayer: motivation
-  category: structural
 - source: technology.systemsoftware.uvicorn
   target: motivation.constraint.loopback-only-deployment
   predicate: satisfies
@@ -13025,11 +12952,6 @@
   predicate: realizes
   layer: application
   category: structural
-- source: application.applicationcomponent.open-router-chat-model
-  target: application.applicationservice.chat-model
-  predicate: realizes
-  layer: application
-  category: structural
 - source: application.applicationcomponent.ontology-chat-tools
   target: application.applicationservice.chat-tool
   predicate: realizes
@@ -13156,16 +13078,6 @@
   layer: application
   category: structural
 - source: application.applicationcomponent.anthropic-llm-provider
-  target: application.applicationservice.llmprovider
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationcomponent.open-ai-llm-provider
-  target: application.applicationservice.llmprovider
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationcomponent.open-router-llm-provider
   target: application.applicationservice.llmprovider
   predicate: realizes
   layer: application
@@ -18552,17 +18464,6 @@
   layer: testing
   targetLayer: business
   category: structural
-- source: testing.testcoveragemodel.context-studio-backend-test-coverage-model
-  target: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
-  predicate: composes
-  layer: testing
-  category: structural
-- source: testing.environmentfactor.pinned-embedding-model-in-the-hugging-face-cache
-  target: technology.systemsoftware.sentence-transformers
-  predicate: references
-  layer: testing
-  targetLayer: technology
-  category: structural
 - source: application.applicationservice.bundle-import-service
   target: application.applicationservice.transaction-scope
   predicate: depends-on
@@ -21541,6 +21442,95 @@
   layer: ux
   targetLayer: api
   category: structural
+- source: product.workflowstep.write-the-gold-back
+  target: product.workflowstep.check-the-spurious-candidates
+  predicate: flows-to
+  layer: product
+  category: structural
+- source: product.userworkflow.check-benchmark-gold-workflow
+  target: product.workflowstep.check-the-spurious-candidates
+  predicate: composes
+  layer: product
+  category: structural
+- source: testing.testcasesketch.gold-notes-show-for-a-spurious-candidate
+  target: product.feature.gold-mode
+  predicate: tests
+  layer: testing
+  targetLayer: product
+  category: structural
+- source: testing.testcasesketch.gold-page-labels-the-spurious-candidates-check
+  target: product.feature.gold-mode
+  predicate: tests
+  layer: testing
+  targetLayer: product
+  category: structural
+- source: testing.testcasesketch.spurious-candidates-check-is-told-by-its-candidates
+  target: product.feature.gold-mode
+  predicate: tests
+  layer: testing
+  targetLayer: product
+  category: structural
+- source: motivation.requirement.review-columns-go-full-screen-together
+  target: motivation.goal.one-review-surface
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: motivation.requirement.only-the-content-pane-scrolls
+  target: motivation.goal.one-review-surface
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each
+  target: motivation.goal.one-review-surface
+  predicate: realizes
+  layer: motivation
+  category: structural
+- source: ux.view.proposal-detail-view
+  target: ux.actioncomponent.review-focus-toggle
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.proposal-detail-view
+  target: ux.actioncomponent.gold-mark-correct
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.proposal-detail-view
+  target: motivation.requirement.review-columns-go-full-screen-together
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.view.proposal-detail-view
+  target: motivation.requirement.only-the-content-pane-scrolls
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.view.proposal-detail-view
+  target: motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.actioncomponent.review-focus-toggle
+  target: motivation.requirement.review-columns-go-full-screen-together
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.actioncomponent.gold-mark-correct
+  target: motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each
+  predicate: satisfies
+  layer: ux
+  targetLayer: motivation
+  category: structural
+- source: ux.actioncomponent.gold-mark-correct
+  target: api.operation.apply-proposal
+  predicate: triggers
+  layer: ux
+  targetLayer: api
+  category: structural
 - source: ux.actioncomponent.agree-with-my-reason
   target: ux.dataconfig.use-agree-with-claim
   predicate: binds-to
@@ -21599,6 +21589,35 @@
   layer: testing
   targetLayer: motivation
   category: structural
+- source: ux.actioncomponent.gold-mark-correct
+  target: ux.dataconfig.use-apply-change-proposal
+  predicate: binds-to
+  layer: ux
+  category: structural
+- source: product.feature.gold-mode
+  target: motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: product.feature.proposal-review-page
+  target: motivation.requirement.review-columns-go-full-screen-together
+  predicate: satisfies
+  layer: product
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves
+  target: ux.actioncomponent.review-focus-toggle
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves
+  target: motivation.requirement.review-columns-go-full-screen-together
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
 - source: testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names
   target: application.applicationservice.proposal-service
   predicate: tests
@@ -21625,6 +21644,18 @@
   category: structural
 - source: testing.testcasesketch.a-forced-re-split-supersedes-judged-claims
   target: motivation.requirement.a-claim-never-loses-a-judgment
+  predicate: satisfies
+  layer: testing
+  targetLayer: motivation
+  category: structural
+- source: testing.testcasesketch.gold-marking-writes-one-apply-per-row
+  target: ux.actioncomponent.gold-mark-correct
+  predicate: tests
+  layer: testing
+  targetLayer: ux
+  category: structural
+- source: testing.testcasesketch.gold-marking-writes-one-apply-per-row
+  target: motivation.requirement.gold-checks-mark-selected-rows-one-verdict-each
   predicate: satisfies
   layer: testing
   targetLayer: motivation
@@ -21876,4 +21907,14 @@
   predicate: exposes
   layer: api
   targetLayer: product
+  category: structural
+- source: testing.testcoveragetarget.one-review-page
+  target: testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves
+  predicate: composes
+  layer: testing
+  category: structural
+- source: testing.testcoveragetarget.one-review-page
+  target: testing.testcasesketch.gold-marking-writes-one-apply-per-row
+  predicate: composes
+  layer: testing
   category: structural

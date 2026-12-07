@@ -2225,7 +2225,7 @@ body.dark-canvas .hierarchy-row--has-individuals .hierarchy-row__meta {
   text-align: right;
 }
 
-/* Shown above every page while no LLM provider key is configured. */
+/* Shown above every page while no Anthropic API key is configured. */
 .llm-key-banner {
   display: flex;
   align-items: center;

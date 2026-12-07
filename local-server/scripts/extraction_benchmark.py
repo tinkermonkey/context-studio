@@ -11,7 +11,9 @@ The gold extractions live in tests/integration/fixtures/pipelines/extraction_ben
                creates, each with its passages, applied.
     check      Load a gold extraction for a person to check: one unapplied proposal of
                its individuals and relationships, in a new dataset gold-check-<document>,
-               to review on its proposal page (gold mode).
+               to review on its proposal page (gold mode). With --spurious, once that
+               check is written back: what the recorded runs extract that matches
+               nothing in gold, proposed in the same dataset to accept, alias or reject.
     write-gold Write the decisions taken on a gold check's proposal back to gold.json.
     score      Score a proposal an extraction run produced against the gold extraction.
     run        Extract a benchmark document with a pipeline configuration, in a fresh
@@ -21,7 +23,7 @@ The gold extractions live in tests/integration/fixtures/pipelines/extraction_ben
 Usage (from local-server/, venv active; the server on http://127.0.0.1:8000):
     python scripts/extraction_benchmark.py validate
     python scripts/extraction_benchmark.py load [--document ID] [--replace]
-    python scripts/extraction_benchmark.py check --document ID
+    python scripts/extraction_benchmark.py check --document ID [--spurious [--min-runs N]]
     python scripts/extraction_benchmark.py write-gold --document ID --proposal PROPOSAL_ID
     python scripts/extraction_benchmark.py score --document ID --proposal PROPOSAL_ID
     python scripts/extraction_benchmark.py run --document ID [--configuration REF] --spend
@@ -47,10 +49,17 @@ from typing import Any, TypeGuard
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from scripts.benchmark_spurious import (
+    Candidate,
+    RecordedRun,
+    recorded_runs,
+    spurious_candidates,
+)
 from tests.integration.pipelines._harness.benchmark import (
     BENCHMARK_DIR,
     HOLDOUT_DOCUMENTS,
     BenchmarkScore,
+    Gold,
     Passage,
     Predicted,
     PredictedRelationship,
@@ -395,6 +404,13 @@ GOLD_CHECK_KEY = "gold_check"
 GOLD_INDENT = 1
 # The tier of an element a reviewer added without giving one
 ADDED_TIER = "supporting"
+# check --spurious: the fewest recorded runs that must have proposed a spurious item for it
+# to be proposed (#1982's done-when covers the ones 2+ runs agree on), and the near matches
+# each is offered: at most this many, each at least this similar (shared words of the
+# names, or shared share of a passage)
+SPURIOUS_MIN_RUNS = 2
+MAX_ALTERNATIVES = 3
+MIN_ALTERNATIVE_SIMILARITY = 0.5
 # What a rejection's reason code says in `excluded`, when the reviewer left no note
 REASON_LABELS = {
     "not_in_text": "Not in the text.",
@@ -694,6 +710,10 @@ def rewrite_gold(
     edited one (its evidence kept), marked checked, when each edited end is an
     individual of the gold check and the type's predicate is known (else it is
     left as it is, noted).
+    Spurious candidates (check --spurious): accepted as proposed or edited, a
+    new individual as one the reviewer added; accepted as one of its near
+    matches, its title becomes an alias of that gold individual; rejected, it
+    goes to `excluded` with the note (else the reason code's label).
     Pending and failed operations change nothing, so a proposal nobody reviewed
     gives the gold back unchanged; and writing the same review again changes
     nothing more.
@@ -714,6 +734,7 @@ def rewrite_gold(
     proposal_id = proposal["id"]
     meta = (proposal.get("client_metadata") or {}).get(GOLD_CHECK_KEY) or {}
     elements, gold_relationships = meta.get("elements", {}), meta.get("relationships", {})
+    candidates = meta.get("candidates", {})
     by_operation = {d["operation_id"]: d for d in decisions if not d.get("superseded_at")}
     items = {item["key"]: item for item in result["individuals"]}
     taken = set(items)
@@ -743,6 +764,48 @@ def rewrite_gold(
                     added.append(new_item)
                     if operation.get("result_entity_id"):
                         key_of[operation["result_entity_id"]] = new_item["key"]
+                continue
+            candidate = candidates.get(operation.get("ref"))
+            if candidate is not None:
+                if status == "rejected":
+                    title = candidate["title"]
+                    if " / " in title:
+                        # An excluded label's " / " separates names, so this title would
+                        # exclude its parts, not itself
+                        notes.append(
+                            f"{_origin(operation)}: rejected {title!r} is not excluded: an "
+                            "excluded label reads ' / ' as two names; add it by hand"
+                        )
+                    elif title not in excluded_labels:
+                        origins[title] = _origin(operation)
+                        excluded_labels.add(title)
+                        result.setdefault("excluded", []).append(
+                            {"label": title, "reason": _excluded_reason(operation, decision)}
+                        )
+                elif status == "applied" and operation.get("result_entity_id") in (
+                    candidate.get("alternatives") or {}
+                ):
+                    key = candidate["alternatives"][operation["result_entity_id"]]
+                    matched = items.get(key)
+                    if matched is None or matched["key"] in removed:
+                        notes.append(
+                            f"{_origin(operation)}: was accepted as gold individual {key!r}, "
+                            "which is no longer in the file; not written"
+                        )
+                        continue
+                    origins[key] = _origin(operation)
+                    names = {name_key(n) for n in (matched["title"], *matched.get("aliases", ()))}
+                    if name_key(candidate["title"]) not in names:
+                        _extend(matched, "aliases", [candidate["title"]], set())
+                elif status == "applied":
+                    new_item = _added_individual(
+                        operation, decision, class_ref, taken, proposal_id, notes
+                    )
+                    if _already_there(new_item, result["individuals"] + added):
+                        continue
+                    taken.add(new_item["key"])
+                    origins[new_item["key"]] = _origin(operation)
+                    added.append(new_item)
                 continue
             element = elements.get(operation.get("ref"))
             item = items.get(element["key"]) if element else None
@@ -914,14 +977,262 @@ def check_document(api: Any, schema: Any, document_id: str) -> dict[str, Any]:
     return proposal
 
 
+def near_matches(
+    candidate: Candidate, gold: Gold, entity_of: Mapping[str, str]
+) -> list[tuple[str, str, float]]:
+    """
+    The gold individuals a spurious candidate may be another name of: those
+    whose name shares most of its words with the candidate's title, or whose
+    evidence shares most of a passage with the candidate's. Only individuals of
+    the check's dataset (in entity_of, gold key -> entity id) can be offered.
+
+    Returns:
+        (entity id, gold key, similarity) for each, most similar first, at most
+        MAX_ALTERNATIVES of them, each at least MIN_ALTERNATIVE_SIMILARITY
+    """
+    words = set(name_key(candidate.title).split())
+    found = []
+    for individual in gold.individuals:
+        entity_id = entity_of.get(individual.key)
+        if entity_id is None:
+            continue
+        by_name = max(
+            (len(words & set(n.split())) / len(words | set(n.split())) for n in individual.names),
+            default=0.0,
+        )
+        by_passage = max(
+            (candidate.passage.overlap(e) for e in individual.evidence if candidate.passage),
+            default=0.0,
+        )
+        similarity = round(max(by_name, by_passage), 2)
+        if similarity >= MIN_ALTERNATIVE_SIMILARITY:
+            found.append((entity_id, individual.key, similarity))
+    found.sort(key=lambda match: (-match[2], match[1]))
+    return found[:MAX_ALTERNATIVES]
+
+
+def candidate_operations(
+    candidates: list[Candidate],
+    total_runs: int,
+    class_id: Mapping[str, str],
+    source_id: str,
+    gold: Gold,
+    entity_of: Mapping[str, str],
+) -> tuple[list[dict[str, Any]], dict[str, Any], list[str]]:
+    """
+    Spurious candidates as the individual creates of a proposal to review: the
+    class the runs gave most often (of those the schema has), the earliest
+    passage they cited as evidence, the runs in the note, and the gold
+    individuals each may be as near-match alternatives.
+
+    Returns:
+        The operations; the gold check's candidates mapping, {ref: {title,
+        runs, alternatives: {entity id: gold key}}}, for write-gold; and the
+        candidates left out because the schema has none of their classes
+    """
+    operations: list[dict[str, Any]] = []
+    mapping: dict[str, Any] = {}
+    skipped = []
+    for candidate in candidates:
+        classes = [c for c in candidate.classes if c in class_id]
+        if not classes:
+            skipped.append(f"{candidate.title!r} ({', '.join(candidate.classes) or 'no class'})")
+            continue
+        ref = f"spurious-{len(operations) + 1}"
+        matches = near_matches(candidate, gold, entity_of)
+        others = f"; also typed {', '.join(classes[1:])}" if classes[1:] else ""
+        passage = candidate.passage
+        operations.append(
+            {
+                "seq": len(operations) + 1,
+                "op": "create",
+                "kind": "individual",
+                "ref": ref,
+                "fields": {"title": candidate.title, "class_ids": [class_id[classes[0]]]},
+                "notes": (
+                    f"spurious candidate: proposed by {len(candidate.runs)} of {total_runs} "
+                    f"recorded runs ({', '.join(candidate.runs)}){others}"
+                ),
+                "evidence": (
+                    _evidence(
+                        [{"start": passage.start, "end": passage.end, "quote": passage.quote}],
+                        source_id,
+                    )
+                    if passage and passage.quote
+                    else []
+                ),
+                "alternatives": [
+                    {"kind": "existing", "entity_id": entity_id, "similarity": similarity}
+                    for entity_id, _, similarity in matches
+                ],
+            }
+        )
+        mapping[ref] = {
+            "title": candidate.title,
+            "runs": len(candidate.runs),
+            "alternatives": {entity_id: key for entity_id, key, _ in matches},
+        }
+    return operations, mapping, skipped
+
+
+def _check_source(api: Any, schema: Any, identifier: str, document_id: str) -> dict[str, Any]:
+    """The gold check dataset's copy of source.md, which the gold's offsets fit."""
+    expected = (BENCHMARK_DIR / document_id / "source.md").read_text(encoding="utf-8")
+    sources = _items(api.get("/api/sources", taxonomy_id=schema.taxonomy_id, dataset=identifier))
+    for source in sources:
+        if source.get("status") != "ready":
+            continue
+        text = api.get(f"/api/sources/{source['id']}/text")
+        if (text["text"] if isinstance(text, dict) else text) == expected:
+            return source
+    raise SystemExit(
+        f"Dataset {identifier!r} has no source whose text is {document_id}'s source.md"
+    )
+
+
+def check_candidates(
+    api: Any,
+    schema: Any,
+    document_id: str,
+    min_runs: int,
+    runs: list[RecordedRun] | None = None,
+) -> dict[str, Any]:
+    """
+    Propose a document's spurious candidates for a person to check, in its
+    gold check dataset, beside the gold individuals already there: a person
+    accepts one gold lacks, accepts one as an existing gold individual (it was
+    another name for it), or rejects one that is not an element.
+
+    Args:
+        min_runs: Propose only the candidates at least this many recorded runs proposed
+        runs: The recorded runs (by default the document's, replayed: see
+            scripts/benchmark_spurious.py)
+
+    Raises:
+        SystemExit: If the gold check dataset is missing (run check, review it
+            and write it back first), a gold check or candidates proposal there
+            is still open or reviewed but not written back, or the proposal came
+            back with operations applied
+    """
+    gold_file = _gold_json(document_id)
+    gold = load_gold(document_id)
+    identifier = f"gold-check-{document_id}"
+    dataset = _dataset(api, schema.taxonomy_id, identifier)
+    if dataset is None:
+        raise SystemExit(
+            f"There is no dataset {identifier!r}: spurious candidates are checked against the "
+            f"checked gold. Run check --document {document_id}, review it and write-gold first"
+        )
+    digest = gold_digest(document_id)
+    for proposal in _items(
+        api.get(
+            "/api/proposals",
+            taxonomy_id=schema.taxonomy_id,
+            dataset_id=dataset["id"],
+            fields="summary",
+            limit=500,
+        )
+    ):
+        metadata = proposal.get("client_metadata") or {}
+        if GOLD_CHECK_KEY not in metadata:
+            continue
+        what = "spurious candidates" if metadata[GOLD_CHECK_KEY].get("candidates") else "gold"
+        if proposal.get("status") == "open":
+            raise SystemExit(
+                f"Proposal {proposal['id']} still holds {what} to review: finish it and "
+                f"write-gold it, or revert it, before proposing spurious candidates"
+            )
+        if (
+            proposal.get("status") == "done"
+            and (metadata.get("origin") or {}).get("digest") == digest
+        ):
+            raise SystemExit(
+                f"Proposal {proposal['id']} ({what}) is reviewed but not written back: "
+                f"{document_id}/gold.json is still the version it checked. Run write-gold --document "
+                f"{document_id} first"
+            )
+    names = {name: g.key for g in gold.individuals for name in g.names}
+    entity_of: dict[str, str] = {}
+    for individual in _items(
+        api.get("/api/individuals", dataset_id=dataset["id"], limit=LIST_LIMIT)
+    ):
+        key = names.get(name_key(individual["title"]))
+        if key is not None:
+            entity_of.setdefault(key, individual["id"])
+    unmatched = len(gold.individuals) - len(entity_of)
+    if unmatched:
+        print(
+            f"  note: {unmatched} gold individuals are not in dataset {identifier!r} under a "
+            "gold name, so no candidate is offered them as a near match"
+        )
+    runs = recorded_runs(document_id) if runs is None else runs
+    candidates = [c for c in spurious_candidates(gold, runs) if len(c.runs) >= min_runs]
+    if not candidates:
+        raise SystemExit(f"{document_id}: no spurious item was proposed by {min_runs}+ runs")
+    source = _check_source(api, schema, identifier, document_id)
+    operations, mapping, skipped = candidate_operations(
+        candidates, len(runs), schema.class_id, source["id"], gold, entity_of
+    )
+    for item in skipped:
+        print(f"  note: left out {item}: the workspace schema has none of its classes")
+    title = gold_file["document"]["title"]
+    body = {
+        "taxonomy_id": schema.taxonomy_id,
+        "title": f"Spurious candidates: {title}",
+        "rationale": (
+            f"What the {len(runs)} recorded runs of {document_id} propose that matches nothing in "
+            f"its gold extraction, proposed by {min_runs} or more of them. Accept one gold lacks "
+            "(note its tier; supporting when none is), accept it as one of its near matches when "
+            "it is another name for that gold individual (the title becomes an alias), or reject "
+            "what is not an element (it goes to excluded with the note). "
+            "scripts/extraction_benchmark.py write-gold writes the verdicts back."
+        ),
+        "source": "pipeline",
+        "source_detail": f"extraction-benchmark:{document_id}:spurious",
+        "dataset_id": dataset["id"],
+        # A person decides every candidate: no approval policy applies any of it (#1628)
+        "review_only": True,
+        "operations": operations,
+        "client_metadata": {
+            "source_id": source["id"],
+            "origin": {
+                "pipeline_type": "individual_extraction",
+                "implementation_id": GOLD_CHECK_IMPLEMENTATION,
+                "configuration_ref": "spurious",
+                "configuration_version": 1,
+                "digest": gold_digest(document_id),
+            },
+            GOLD_CHECK_KEY: {
+                "document": document_id,
+                "split": split_of(document_id),
+                "elements": {},
+                "relationships": {},
+                "candidates": mapping,
+            },
+        },
+    }
+    api.post("/api/proposals", body, dry_run="true")
+    proposal = api.post("/api/proposals", body)
+    problem = _created(proposal, {"dataset": identifier})
+    if problem is not None:
+        raise SystemExit(f"{document_id}: {problem}")
+    return proposal
+
+
 def cmd_check(args: argparse.Namespace) -> int:
     document_id = _documents([args.document])[0]
     if validate_gold(document_id):
         raise SystemExit(f"{document_id}: gold file has problems; run validate")
     api = Api(args.base_url)
-    proposal = check_document(api, Schema(api, args.taxonomy), document_id)
+    schema = Schema(api, args.taxonomy)
+    if args.spurious:
+        proposal = check_candidates(api, schema, document_id, args.min_runs)
+        what = "spurious candidates proposal"
+    else:
+        proposal = check_document(api, schema, document_id)
+        what = "gold check proposal"
     print(
-        f"{document_id}: gold check proposal {proposal['id']} with "
+        f"{document_id}: {what} {proposal['id']} with "
         f"{len(proposal['operations'])} operations in dataset 'gold-check-{document_id}'"
     )
     print(f"Review it at /app/proposals/{proposal['id']}")
@@ -1268,6 +1579,23 @@ def main() -> int:
     )
     common(check)
     check.add_argument("--document", required=True)
+    check.add_argument(
+        "--spurious",
+        action="store_true",
+        help=(
+            "Instead, propose what the recorded runs extract that matches nothing in gold, in"
+            " the document's gold check dataset (after its gold check is written back)"
+        ),
+    )
+    check.add_argument(
+        "--min-runs",
+        type=int,
+        default=SPURIOUS_MIN_RUNS,
+        help=(
+            f"With --spurious: only what at least this many recorded runs proposed"
+            f" (default {SPURIOUS_MIN_RUNS}; 1 adds the ones a single run proposed)"
+        ),
+    )
     check.set_defaults(func=cmd_check)
 
     write_gold = commands.add_parser(

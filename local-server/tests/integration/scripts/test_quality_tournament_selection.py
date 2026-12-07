@@ -46,6 +46,8 @@ from tests.fixtures.pipeline_fixtures import load_fixture
 from tests.integration.pipelines._harness.report import MetricsEmitter
 
 TWO_PASS = "default"
+# A configuration of the two-pass implementation the triple corpus was not recorded with
+OTHER_CONFIGURATION = "two-pass-other"
 
 
 class _Resolver:
@@ -75,8 +77,8 @@ def _row(variant: str, strict_f1: float = 0.93, **ran: str) -> dict:
     return {
         "variant": variant,
         "implementation": ran.get("implementation", TWO_PASS),
-        "configuration": ran.get("configuration", "extraction-openrouter-default"),
-        "model": ran.get("model", "google/gemini-3-flash-preview"),
+        "configuration": ran.get("configuration", "extraction-default"),
+        "model": ran.get("model", "claude-haiku-5-5"),
         "tuned_knobs": {},
         "error_report_json": "report.json",
         **{group: dict(metrics) for group in _GROUPS},
@@ -102,11 +104,11 @@ class TestWhatTheVariantsRun:
         target = triple_corpus_target()
         implementations, configurations = benchmark_replay.pipeline_registries()
         registered = configurations.get_latest(
-            benchmark_replay.PIPELINE_TYPE, TWO_PASS, "extraction-openrouter-default"
+            benchmark_replay.PIPELINE_TYPE, TWO_PASS, "extraction-default"
         )
 
         assert target.implementation == TWO_PASS
-        assert target.configuration == "extraction-openrouter-default"
+        assert target.configuration == "extraction-default"
         assert target.model == registered.config["model"]
         for grounding, name in ((False, "default"), (True, "default+grounding")):
             variant = _make_default_variant(None, grounding=grounding)
@@ -124,7 +126,7 @@ class TestWhatTheVariantsRun:
         assert stripped["text"] == fixture["text"]
         for target in (triple_corpus_target(),):
             run_input = target.run_input(stripped)
-            assert run_input["model"] == "google/gemini-3-flash-preview"
+            assert run_input["model"] == "claude-haiku-5-5"
 
     async def test_the_open_v1_variant_runs_with_its_configurations_model(self, monkeypatch):
         seen: list[dict] = []
@@ -167,7 +169,7 @@ class TestGuard:
         assert (guard["variant"], guard["status"]) == ("default", "scored")
         assert guard["strict_f1"] == 0.93
         assert guard["soft_f1"] == pytest.approx(0.94)
-        assert guard["model"] == "google/gemini-3-flash-preview"
+        assert guard["model"] == "claude-haiku-5-5"
 
     def test_the_guard_does_not_apply_to_an_implementation_no_variant_runs(self):
         """The `default` row is there to be read, and is not taken for find_then_type's."""
@@ -181,24 +183,24 @@ class TestGuard:
         self,
     ):
         """The triple corpus was recorded with one configuration; its row is that one's."""
-        target = resolve_target(TWO_PASS, "extraction-default")
+        target = replace(resolve_target(TWO_PASS), configuration=OTHER_CONFIGURATION)
         guard = _guard([_row("default", 0.93)], {}, target)
 
         assert guard["applies"] is False
+        assert OTHER_CONFIGURATION in guard["reason"]
         assert "extraction-default" in guard["reason"]
-        assert "extraction-openrouter-default" in guard["reason"]
         assert "strict_f1" not in guard
 
     def test_the_corpus_measure_is_reported_under_its_own_name_when_it_is_not_the_targets(self):
         results = [_row("default", 0.93)]
         for target in (
             resolve_target(FIND_THEN_TYPE),
-            resolve_target(TWO_PASS, "extraction-default"),
+            replace(resolve_target(TWO_PASS), configuration=OTHER_CONFIGURATION),
         ):
             (other,) = _other_guards(results, {}, target)
             assert (other["implementation"], other["configuration"]) == (
                 TWO_PASS,
-                "extraction-openrouter-default",
+                "extraction-default",
             )
             assert (other["status"], other["strict_f1"]) == ("scored", 0.93)
         assert _other_guards(results, {}, resolve_target(TWO_PASS)) == []
@@ -218,10 +220,8 @@ class TestGuard:
 
 class TestStaleGate:
     VARIANTS = {
-        "default": _variant("default", TWO_PASS, "extraction-openrouter-default"),
-        "default+grounding": _variant(
-            "default+grounding", TWO_PASS, "extraction-openrouter-default"
-        ),
+        "default": _variant("default", TWO_PASS, "extraction-default"),
+        "default+grounding": _variant("default+grounding", TWO_PASS, "extraction-default"),
         "open_v1": _variant("open_v1", "open_v1", "extraction-open-v1"),
     }
 
@@ -234,9 +234,9 @@ class TestStaleGate:
         assert _stale_for_target(stale, self.VARIANTS, resolve_target(FIND_THEN_TYPE)) == []
 
     def test_a_variant_of_the_implementation_with_another_configuration_does_not_gate(self):
-        """Two-pass with extraction-default is not what the triple-corpus variants run."""
+        """Two-pass with another configuration is not what the triple-corpus variants run."""
         stale = {"default": {"calls": 17, "misses": 3}}
-        target = resolve_target(TWO_PASS, "extraction-default")
+        target = replace(resolve_target(TWO_PASS), configuration=OTHER_CONFIGURATION)
         assert _stale_for_target(stale, self.VARIANTS, target) == []
         assert _stale_for_target(stale, self.VARIANTS, resolve_target(TWO_PASS)) == ["default"]
 
@@ -289,8 +289,8 @@ class TestLabels:
         variant_row, benchmark_row = (
             json.loads(line) for line in metrics_file.read_text().splitlines()
         )
-        assert variant_row["model"] == "google/gemini-3-flash-preview"
-        assert variant_row["config_ref"] == "extraction-openrouter-default"
+        assert variant_row["model"] == "claude-haiku-5-5"
+        assert variant_row["config_ref"] == "extraction-default"
         assert variant_row["implementation"] == TWO_PASS
         assert variant_row["variant"] == "default+grounding"
         assert variant_row["fixture_id"] == "dev"
@@ -321,7 +321,7 @@ class TestLabels:
         assert "## What each variant ran" in digest
         assert (
             "- **default**: implementation `default`, configuration "
-            "`extraction-openrouter-default`, model `google/gemini-3-flash-preview`"
+            "`extraction-default`, model `claude-haiku-5-5`"
         ) in digest
         assert "- **open_v1**: implementation `open_v1`" in digest
         assert "A/B Evaluation" not in digest and "grounded_v1" not in digest

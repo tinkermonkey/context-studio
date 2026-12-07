@@ -18,8 +18,8 @@ REST APIs, operations, endpoints, and API integrations.
 | ------------------------- | ----- |
 | Elements                  | 532   |
 | Intra-Layer Relationships | 397   |
-| Inter-Layer Relationships | 691   |
-| Inbound Relationships     | 254   |
+| Inter-Layer Relationships | 692   |
+| Inbound Relationships     | 255   |
 | Outbound Relationships    | 437   |
 
 **Cross-Layer References**:
@@ -1101,6 +1101,7 @@ flowchart TB
 | `ux.actioncomponent.triggers.api.operation`               | `ux.actioncomponent.agree-with-my-reason`                                            | `api.operation.agree-with-claim`                                                        | `api`         | `triggers`   | many-to-many | medium   |
 | `ux.actioncomponent.triggers.api.operation`               | `ux.actioncomponent.bulk-select`                                                     | `api.operation.apply-proposal`                                                          | `api`         | `triggers`   | many-to-many | medium   |
 | `ux.actioncomponent.triggers.api.operation`               | `ux.actioncomponent.bulk-select`                                                     | `api.operation.reject-proposal`                                                         | `api`         | `triggers`   | many-to-many | medium   |
+| `ux.actioncomponent.triggers.api.operation`               | `ux.actioncomponent.gold-mark-correct`                                               | `api.operation.apply-proposal`                                                          | `api`         | `triggers`   | many-to-many | medium   |
 | `ux.actioncomponent.triggers.api.operation`               | `ux.actioncomponent.reject-reason-picker`                                            | `api.operation.reject-proposal`                                                         | `api`         | `triggers`   | many-to-many | medium   |
 | `ux.actioncomponent.triggers.api.operation`               | `ux.actioncomponent.revert-control`                                                  | `api.operation.propose-reversal`                                                        | `api`         | `triggers`   | many-to-many | medium   |
 | `ux.actioncomponent.triggers.api.operation`               | `ux.actioncomponent.revert-control`                                                  | `api.operation.revert-proposal`                                                         | `api`         | `triggers`   | many-to-many | medium   |
@@ -1589,6 +1590,7 @@ Apply the chosen operations in seq order under the proposal's run.
 | inter-layer | `testing.testcasesketch.an-edited-end-names-an-element-by-its-ref`                  | `tests`      | inbound   |
 | inter-layer | `testing.testcoveragetarget.anchored-text-edits`                                    | `covers`     | inbound   |
 | inter-layer | `ux.actioncomponent.bulk-select`                                                    | `triggers`   | inbound   |
+| inter-layer | `ux.actioncomponent.gold-mark-correct`                                              | `triggers`   | inbound   |
 | intra-layer | `api.requestbody.change-proposal-apply-request`                                     | `composes`   | outbound  |
 | intra-layer | `api.responses.apply-proposal-responses`                                            | `composes`   | outbound  |
 
@@ -12014,4 +12016,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-07T20:19:03.587Z | Model Version: 0.1.0
+Generated: 2026-12-07T22:00:45.749Z | Model Version: 0.1.0

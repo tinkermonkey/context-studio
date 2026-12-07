@@ -136,6 +136,18 @@ The default approval policy has no auto-apply rules, so all four operations stay
 - **Selectors Used**: `proposal-page`, `review-group-*`, `review-row-*`, `review-mark`, `review-correct`, `proposal-tally`, `proposal-decided-counts`, `proposal-operation-filter`, `review-inspector-title`, `review-inspector-eyebrow`, `review-inspector-status`, `review-inspector-class`, `review-relationships`, `review-relationship-*`, `review-better-class`, `review-class-picker`, `review-note`, `review-reasons`, `review-reason-*`, `review-decided`, `review-decided-note`, `review-ends-callout`
 - **Invariants Verified**: I1, I3, I4, I6, I7, I8, I9, I10
 
+### Test Case 3: A gold check on a laptop: focus mode, no app scroll, marking one decision per row (#1978)
+
+- **Preconditions**: viewport 1280x800; `seedReviewProposal(page, { goldCheck: true })`; navigate to `/app/proposals/${proposal.id}`; wait for `review-group-${scheme.id}`.
+- **Steps**:
+  1. `document.documentElement.scrollHeight` is not above `window.innerHeight`: only the canvas scrolls.
+  2. Click `review-focus-toggle`: `proposal-review` gets class `proposal-review--focus` and `offsetTop` 0; the toggle has `aria-pressed="true"`; `review-correct` is in the viewport; the document still doesn't scroll.
+  3. Press Escape: the class goes. Press `f`: it is back.
+  4. `review-bulk-select` has count 0. Check `operation-check-${ops.billing}` and `operation-check-${ops.gateway}`: `proposal-selection-count` has text `2 selected`; `proposal-selection-reject` has count 0. Click `proposal-selection-mark`: the bar goes, and both rows leave Needs decision.
+  5. API: `GET /api/taxonomies/{taxonomy}/gold?proposal_id=…` has an `applied` decision for each of the two; the customers operation is still `pending`.
+- **Expected Result**: Focus mode keeps the decision buttons on screen; Mark N correct writes one decision per row, as clicking each would.
+- **Selectors Used**: `proposal-review`, `review-focus-toggle`, `review-correct`, `review-bulk-select`, `operation-check-*`, `proposal-selection-count`, `proposal-selection-reject`, `proposal-selection-mark`, `proposal-selection-bar`, `review-row-*`
+
 ## Invariants
 
 `ux/e2e/documentation/app-context.md` does not exist in this tree (only `legacy/legacy_ux/e2e/documentation/app-context.md`, which predates this page). The invariants below come from issues #1611 ("Build" and "Done when") and #1664, and the page's own model (`reviewModel.ts`, `decisionModel.ts`, `ReviewInspector.tsx`, `ProposalDetailPage.tsx`).

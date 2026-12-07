@@ -28,7 +28,6 @@ from domain.pipelines.registry import (
 from scripts import benchmark_replay
 from scripts.benchmark_replay import (
     DEV_DOCUMENTS,
-    EMBEDDING_MODEL,
     HOLDOUT_DOCUMENTS,
     PIPELINE_TYPE,
     RECORDED_WITH,
@@ -58,9 +57,10 @@ from tests.integration.pipelines._harness.benchmark import (
 
 DOCUMENT = "wikimedia_enterprise"
 ACTOR = "business.businessactor"
-# The implementations with committed recordings, by their registry ids. The
-# two-pass implementation's id is `default`, a name only: the type's default
-# implementation is single_call.
+# Implementations by their registry ids. find_then_type and single_call have
+# committed recordings; the two-pass implementation has none since its Gemini
+# recordings were dropped with OpenRouter (#2037). Its id is `default`, a name
+# only: the type's default implementation is single_call.
 TWO_PASS = "default"
 FIND_THEN_TYPE = "find_then_type"
 SINGLE_CALL = "single_call"
@@ -124,34 +124,10 @@ class StubProvider:
         return []
 
 
-# Tests that need the pinned embedding model itself, not only the ontology: the
-# two-pass recordings answer prompts whose offered classes the schema index
-# found with that model. The model is read from the local Hugging Face cache, so
-# they need it downloaded once, with network; CI's pipeline quality workflow
-# does that before the run. Everything else here runs offline.
-needs_embedding_model = pytest.mark.embedding_model
-
-
 @pytest.fixture(scope="module")
 def ontology():
     """The benchmark ontology embedded with the fake: no model, no network."""
     return benchmark_ontology(embedding_model=None)
-
-
-@pytest.fixture(scope="module")
-def model_ontology():
-    """The benchmark ontology embedded with the pinned model, as the recordings were made."""
-    try:
-        return benchmark_ontology()
-    except Exception as exc:
-        pytest.fail(
-            f"This test needs the {EMBEDDING_MODEL} embedding model, which could not be "
-            f"loaded ({exc}). Download it once with network access: python -c "
-            f'"from sentence_transformers import SentenceTransformer; '
-            f"SentenceTransformer('{EMBEDDING_MODEL}')\". Run the tests that don't need it "
-            "with -m 'not embedding_model'.",
-            pytrace=False,
-        )
 
 
 def test_the_offline_ontology_embeds_without_the_model(ontology):
@@ -403,35 +379,13 @@ def test_the_run_input_is_the_resolvers():
         assert filled["max_tokens"] == target.config["max_tokens"]
 
 
-def test_the_default_benchmark_runs_with_the_configuration_its_recordings_were_made_with():
+def test_an_implementation_without_recordings_runs_with_its_default_configuration_by_default():
+    """The two-pass implementation has no recordings, so nothing pins its configuration."""
     target = resolve_target(TWO_PASS)
 
-    assert RECORDED_WITH[TWO_PASS] == "extraction-openrouter-default"
-    assert target.configuration == "extraction-openrouter-default"
-    assert target.configuration != default_configuration(TWO_PASS), "pinned by name, not by default"
+    assert TWO_PASS not in RECORDED_WITH
+    assert target.configuration == default_configuration(TWO_PASS) == "extraction-default"
     assert cassette_dir(target).name == "extraction_benchmark"
-
-
-def test_a_new_default_configuration_does_not_move_the_default_benchmark(monkeypatch):
-    """`extraction-default` changing model leaves the recorded target as it was."""
-    before = resolve_target(TWO_PASS)
-    implementations = PipelineImplementationRegistry()
-    configurations = PipelineConfigurationRegistry()
-    register_individual_extraction(implementations, configurations)
-    moved = {**configurations.get_latest(PIPELINE_TYPE, TWO_PASS, "extraction-default").config}
-    moved["model"] = "another-model"
-    configurations.register(PIPELINE_TYPE, TWO_PASS, "extraction-default", moved)
-    monkeypatch.setattr(
-        "scripts.benchmark_replay.pipeline_registries", lambda: (implementations, configurations)
-    )
-
-    after = resolve_target(TWO_PASS)
-    assert (after.configuration, after.model) == (before.configuration, before.model)
-    assert cassette_dir(after) == cassette_dir(before)
-    # Asked for by name, the moved configuration is another target with its own folder
-    asked = resolve_target(TWO_PASS, "extraction-default")
-    assert asked.model == "another-model"
-    assert cassette_dir(asked).name == "extraction_benchmark__extraction-default"
 
 
 def test_every_recorded_implementation_is_pinned_to_the_configuration_it_was_recorded_with():
@@ -488,7 +442,7 @@ def test_a_configuration_asked_for_by_name_is_the_one_run():
     registered = configurations.get_latest(PIPELINE_TYPE, TWO_PASS, "extraction-default")
     assert target.config == registered.config
     assert target.flags == "--implementation default --configuration extraction-default"
-    assert cassette_dir(target).name == "extraction_benchmark__extraction-default"
+    assert cassette_dir(target).name == "extraction_benchmark"
     other = replace(resolve_target(FIND_THEN_TYPE), configuration="extraction-other")
     assert cassette_dir(other).name == "extraction_benchmark_find_then_type__extraction-other"
 
@@ -512,20 +466,17 @@ def test_a_target_the_benchmark_cannot_run_is_refused(implementation, configurat
 def test_each_committed_recording_belongs_to_a_registered_target():
     recorded = {(t.implementation, t.configuration) for t in recorded_targets()}
     assert recorded == {
-        (TWO_PASS, "extraction-openrouter-default"),
         (FIND_THEN_TYPE, "extraction-find-then-type"),
         (SINGLE_CALL, "extraction-single-call"),
     }
-    two_pass, find_then_type, single_call = (
-        cassette_path(DOCUMENT, resolve_target(TWO_PASS)),
+    find_then_type, single_call = (
         cassette_path(DOCUMENT, resolve_target(FIND_THEN_TYPE)),
         cassette_path(DOCUMENT),
     )
-    assert two_pass.parent.name == "extraction_benchmark"
     assert find_then_type.parent.name == "extraction_benchmark_find_then_type"
     assert single_call.parent.name == "extraction_benchmark_single_call"
-    assert two_pass.parent.parent == find_then_type.parent.parent == single_call.parent.parent
-    assert two_pass.exists() and find_then_type.exists() and single_call.exists()
+    assert find_then_type.parent.parent == single_call.parent.parent
+    assert find_then_type.exists() and single_call.exists()
 
 
 async def test_the_run_uses_its_configurations_model_temperature_and_stage_prompts(
@@ -583,10 +534,9 @@ def test_a_summary_says_what_was_run():
 # typed F1 and found F1, holdout typed F1): what experiments/README.md and the
 # ledger's 2026-11-14 baseline_reset entry state.
 # Dev scores since 2026-11-18 are against edit_check's human-checked gold
-# (before: two-pass 0.1138 / 0.4112, find_then_type 0.4648 / 0.5343,
-# single_call 0.5762 / 0.6107 typed / found F1).
+# (before: find_then_type 0.4648 / 0.5343, single_call 0.5762 / 0.6107 typed /
+# found F1).
 COMMITTED_SCORES = {
-    TWO_PASS: {"dev": {"typed_f1": 0.1006, "f1": 0.3999}, "holdout": {"typed_f1": 0.1571}},
     FIND_THEN_TYPE: {"dev": {"typed_f1": 0.4456, "f1": 0.5267}, "holdout": {"typed_f1": 0.4839}},
     # One take (2026-11-17), stated on its experiment page; the loop has no
     # backlog for it, so no ledger baseline
@@ -603,29 +553,12 @@ async def replayed(implementation: str, document: str, ontology) -> DocumentResu
     return _REPLAYED[key]
 
 
-@needs_embedding_model
-@pytest.mark.parametrize("document", ALL_DOCUMENTS)
-async def test_default_recordings_replay(model_ontology, document):
-    """
-    The recorded runs of the two-pass implementation (id `default`) answer today's prompts
-    with the model of the configuration they were recorded with. A change to
-    the two-pass prompts, to what feeds them, or to that configuration's model
-    fails here until they are recorded again
-    (`python scripts/benchmark_replay.py --record --spend --implementation default`).
-    """
-    result = await replayed(TWO_PASS, document, model_ontology)
-
-    assert result.status == "scored", result
-    assert result.misses == 0
-    assert result.calls > 0
-    assert result.score.metrics["recall"] > 0
-
-
 @pytest.mark.parametrize("document", ALL_DOCUMENTS)
 async def test_find_then_type_recordings_replay_and_keep_their_gain(ontology, document):
     """
     The recorded find-then-type runs answer today's prompts, and score well
-    above the two-pass baseline's typed F1 (0.07 to 0.16 on these documents).
+    above the two-pass baseline's typed F1 (0.07 to 0.16 on these documents,
+    recorded with Gemini 3 Flash before #2037).
     """
     result = await replayed(FIND_THEN_TYPE, document, ontology)
 
@@ -648,22 +581,13 @@ async def test_single_call_recordings_replay(ontology, document):
     assert result.score.metrics["typed_f1"] > 0.3
 
 
-@pytest.mark.parametrize(
-    "implementation",
-    [
-        pytest.param(i, marks=needs_embedding_model) if i == TWO_PASS else i
-        for i in sorted(COMMITTED_SCORES)
-    ],
-)
-async def test_committed_recordings_score_what_the_baselines_state(request, implementation):
+@pytest.mark.parametrize("implementation", sorted(COMMITTED_SCORES))
+async def test_committed_recordings_score_what_the_baselines_state(ontology, implementation):
     """
     A change that leaves every prompt as it was (merging, planning,
     recognition, scoring) replays without a stale cassette and can still move
     the scores. This pins them.
     """
-    ontology = request.getfixturevalue(
-        "model_ontology" if implementation == TWO_PASS else "ontology"
-    )
     target = resolve_target(implementation)
     results = [await replayed(implementation, document, ontology) for document in ALL_DOCUMENTS]
     summary = summarize(results, target)
@@ -728,10 +652,6 @@ def test_main_runs_the_target_its_flags_name(monkeypatch, capsys):
     assert "cassettes: extraction_benchmark_find_then_type/" in capsys.readouterr().out
 
     _, seen = _run_main(monkeypatch, ["--implementation", TWO_PASS])
-    assert [(i, c) for i, c, _ in seen] == [(TWO_PASS, "extraction-openrouter-default")]
-    _, seen = _run_main(
-        monkeypatch, ["--implementation", TWO_PASS, "--configuration", "extraction-default"]
-    )
     assert [(i, c) for i, c, _ in seen] == [(TWO_PASS, "extraction-default")]
 
 
@@ -772,18 +692,16 @@ def test_main_all_replays_every_recorded_target(monkeypatch, capsys):
     assert [(i, c) for i, c, _ in seen] == [
         (SINGLE_CALL, "extraction-single-call"),
         (FIND_THEN_TYPE, "extraction-find-then-type"),
-        (TWO_PASS, "extraction-openrouter-default"),
     ]
     assert [(t["implementation"], t["status"]) for t in targets] == [
         (SINGLE_CALL, "scored"),
         (FIND_THEN_TYPE, "scored"),
-        (TWO_PASS, "scored"),
     ]
-    assert captured.err.count("target: implementation") == 3
+    assert captured.err.count("target: implementation") == 2
 
 
 def test_main_all_exits_non_zero_when_any_target_is_not_scored(monkeypatch, capsys):
-    exit_code, _ = _run_main(monkeypatch, ["--all"], {TWO_PASS: "stale"})
+    exit_code, _ = _run_main(monkeypatch, ["--all"], {FIND_THEN_TYPE: "stale"})
     out = capsys.readouterr().out
 
     assert exit_code == 2

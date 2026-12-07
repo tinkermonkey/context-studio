@@ -21,7 +21,7 @@ recording machinery verbatim -- the `RecordingLLMProvider` and the
 `tests/integration/pipelines/_harness/cassettes.py` -- but writes to a
 DEDICATED directory (`cassettes/individual_extraction_default/`), separate from
 the quality suite's own `cassettes/individual_extraction/` set, because this
-recorder overrides the model to the phase-1 default (OpenRouter Gemini Flash)
+recorder overrides the model to the `default` implementation's (Claude Haiku 5.5)
 while the quality suite records against each fixture's pinned model, and
 `RecordingLLMProvider.flush()` overwrites rather than merges.
 
@@ -31,8 +31,8 @@ model id, and the total call count. Live recording -- which spends real money --
 requires the explicit `--record` flag. The corpus fixtures pin
 `model=claude-opus-4-7`, but recording overrides it to the model of
 `quality_tournament.triple_corpus_target()`: the `default` implementation's
-configuration `extraction-openrouter-default` (OpenRouter Gemini Flash), read
-from the pipeline registry. The tournament's `default`-variant replay applies the
+default configuration `extraction-default` (Claude Haiku 5.5), read from the
+pipeline registry. The tournament's `default`-variant replay applies the
 SAME override so the cassette keys (which include the model) match.
 
 Usage (from local-server/, venv active):
@@ -63,8 +63,8 @@ from tests.integration.pipelines._harness.dataset_split import (
 # A dedicated directory, SEPARATE from the quality suite's own
 # `cassettes/individual_extraction/` set. The two must not share files: the
 # quality suite records against each fixture's pinned model (claude-opus-4-7),
-# while this recorder overrides the model to the phase-1 default
-# (OpenRouter Gemini Flash), and RecordingLLMProvider.flush() overwrites rather
+# while this recorder overrides the model to the `default` implementation's
+# (Claude Haiku 5.5), and RecordingLLMProvider.flush() overwrites rather
 # than merges — so a shared path would clobber the quality suite's cassettes.
 _CASSETTE_DIR = (
     Path(__file__).parent.parent
@@ -97,7 +97,7 @@ def print_plan(scenarios: list[str]) -> None:
     Print the dry-run plan: no LLM calls, no ontology builds, no network.
 
     Lists each scenario, its ontology context, the model that WOULD be used
-    (the phase-1 override, not the fixture-pinned model), and the cassette path
+    (the target's, not the fixture-pinned model), and the cassette path
     that WOULD be written, then the total live-call count.
     """
     from scripts.quality_tournament import triple_corpus_target
@@ -168,26 +168,14 @@ def record_all(scenarios: list[str]) -> int:
     target = triple_corpus_target()
     settings = get_settings()
     llm_config = settings.llm
-    if (
-        not llm_config.openai_api_key
-        and not llm_config.anthropic_api_key
-        and not llm_config.openrouter_api_key
-    ):
+    if not llm_config.anthropic_api_key:
         print(
-            "ERROR: no LLM provider configured. Set an API key in config.json "
-            "(OpenAI, Anthropic, or OpenRouter) before recording."
+            "ERROR: no Anthropic API key configured. Set llm.anthropic_api_key in "
+            "config.json before recording."
         )
         return 1
 
-    try:
-        real_llm_provider = LLMProviderRouter(
-            openai_api_key=llm_config.openai_api_key,
-            anthropic_api_key=llm_config.anthropic_api_key,
-            openrouter_api_key=llm_config.openrouter_api_key,
-        )
-    except ValueError as exc:
-        print(f"ERROR: LLM provider initialization failed: {exc}")
-        return 1
+    real_llm_provider = LLMProviderRouter(anthropic_api_key=llm_config.anthropic_api_key)
 
     # Build each required ontology context at most once via the SHARED resolver
     # the tournament replay also uses (scripts/default_pipeline_ontology), so the

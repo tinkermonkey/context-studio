@@ -18,6 +18,7 @@ import { useTaxonomyPredicates } from "@/api/hooks/ontology/usePredicates";
 import { ApiError } from "@/api/client/interceptors";
 import type { ProposedOperation, RejectionReason } from "@/api/services/proposals";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { useToasts } from "@/components/ui/Toast";
 import { ErrorBanner } from "@/components/ui/ErrorBanner";
 import { usePageBreadcrumbs } from "@/hooks/usePageBreadcrumbs";
 import { linkPath } from "@/lib/entityPaths";
@@ -74,7 +75,7 @@ import { nearMatchHeldIds, nearMatchHeldNote, noPassageHeldIds } from "./sourceM
 import { ProposalLink } from "./ProposalLink";
 import { ProposalOriginChip } from "./ProposalOrigin";
 import { ConflictCard } from "./review/ConflictCard";
-import { BulkBar, BulkSelect, type BulkPick } from "./review/ReviewBulk";
+import { BulkBar, BulkSelect, GoldBulkBar, type BulkPick } from "./review/ReviewBulk";
 import { ReviewElementsPane, type ElementRow } from "./review/ReviewElementsPane";
 import { RowFlags } from "./review/RowFlags";
 import { AdvocatePanel, OpinionChips } from "./review/AdvocateOpinions";
@@ -164,8 +165,9 @@ interface ProposalDetailPageProps {
  * (grouped by layer, change kind or sequence, conflicts as cards), and the
  * selected operation in the inspector. Until it is reverted, the reviewer
  * decides here: one at a time in the inspector or by key (A, X, J / K), or in
- * bulk (Select ▾ and the bulk bar, on every proposal but a gold check); edit a
- * DR triple before accepting it; and revert what the proposal applied.
+ * bulk (Select ▾ and the bulk bar; a gold check marks checked rows correct one
+ * by one instead); edit a DR triple before accepting it; and revert what the
+ * proposal applied. The three review columns can cover the window (focus, F / Esc).
  */
 export function ProposalDetailPage({
   id,
@@ -206,6 +208,13 @@ export function ProposalDetailPage({
   const [rejectPrompt, setRejectPrompt] = useState(0);
   // Reflection answers the reviewer picked over the plan's, by operation.
   const [picksByOperation, setPicksByOperation] = useState<Record<string, Picks>>({});
+  // Focus mode (#1978): the source, list and inspector cover the whole window.
+  const [focused, setFocused] = useState(false);
+  // A gold check's checked rows being marked correct, one by one.
+  const [marking, setMarking] = useState<{ done: number; total: number }>();
+  // Holds a second Mark click out before the bar re-renders disabled.
+  const markingNow = useRef(false);
+  const { toast } = useToasts();
   // Whether the page opened (?selected=) on an already decided operation: worked out
   // once, when the proposal loads, so deciding the linked operation keeps the filter.
   const openOnAll = useRef<boolean | undefined>(undefined);
@@ -214,7 +223,8 @@ export function ProposalDetailPage({
   }
 
   const deciding = !!proposal && takesDecisions(proposal);
-  // A benchmark gold check: decided here in gold mode (tier, also defensible, the note), never in bulk.
+  // A benchmark gold check: decided here in gold mode (tier, also defensible, the note), never with
+  // the extraction bulk accept; checked rows are marked correct one verdict each (#1978).
   const goldCheck = !!goldCheckOf(proposal);
   // Gold checks are decided here too (#1664): tier, also defensible and the note are the inspector's.
   const decidesHere = deciding;
@@ -369,8 +379,11 @@ export function ProposalDetailPage({
   const bulkReady = bulkOps.filter(
     (o) => !o.stale && !isBlocked(o) && !passageHeld.has(o.id) && !failing.has(o.id),
   );
-  // Bulk decisions on every proposal decided here (extractions included), never on a gold check.
-  const bulk = decidesHere && !goldCheck && awaitingOps.length > 0;
+  // Bulk decisions on every proposal decided here (extractions included); a gold check
+  // only checks rows to mark them correct one by one (no Select ▾, no bulk reject).
+  const bulk = decidesHere && awaitingOps.length > 0;
+  // A gold check checks only the rows a click could accept as they are.
+  const goldReady = new Set(bulkReady.map((o) => o.id));
   // Select ▾ picks only from what the filters show, so it never checks hidden rows.
   const shownBulk = bulkOps.filter((o) => shownIds.has(o.id));
   const shownReady = bulkReady.filter((o) => shownIds.has(o.id));
@@ -582,7 +595,7 @@ export function ProposalDetailPage({
     [shownOrder, operationById, reverted, inspector.names, context],
   );
   const selectedIndex = selectedId ? shownOrder.indexOf(selectedId) : -1;
-  const panes = usePanesHeight(!!proposal && sourcePane.shown);
+  const panes = usePanesHeight(!!proposal && sourcePane.shown, focused);
   // While the add form is open, keys are its own; Escape closes it wherever focus went.
   const onAddingKey = useRef<(event: KeyboardEvent) => void>(() => {});
   onAddingKey.current = (event) => {
@@ -592,6 +605,28 @@ export function ProposalDetailPage({
   };
   useEffect(() => {
     const listener = (event: KeyboardEvent) => onAddingKey.current(event);
+    window.addEventListener("keydown", listener);
+    return () => window.removeEventListener("keydown", listener);
+  }, []);
+  // Focus mode: F enters or leaves it, Escape leaves it. Not while the add form, the wide
+  // diff, a confirmation or a text field has the keys (they take Escape first).
+  const onFocusKey = useRef<(event: KeyboardEvent) => void>(() => {});
+  onFocusKey.current = (event) => {
+    if (event.defaultPrevented || event.repeat) return;
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (!proposal) return;
+    if (sourcePane.adding || wideOpen || !!actions.forceRequest) return;
+    if (rejecting !== null || confirmRevert || ignoresKeys(event.target)) return;
+    if (event.key.toLowerCase() === "f") {
+      event.preventDefault();
+      setFocused((on) => !on);
+    } else if (event.key === "Escape" && focused) {
+      event.preventDefault();
+      setFocused(false);
+    }
+  };
+  useEffect(() => {
+    const listener = (event: KeyboardEvent) => onFocusKey.current(event);
     window.addEventListener("keydown", listener);
     return () => window.removeEventListener("keydown", listener);
   }, []);
@@ -612,7 +647,8 @@ export function ProposalDetailPage({
       sourcePane.adding ||
       !!actions.forceRequest ||
       rejecting !== null ||
-      confirmRevert,
+      confirmRevert ||
+      !!marking,
     onReasons: () => setRejectPrompt((n) => n + 1),
     acceptsByKey: (operation) =>
       !isBlocked(operation) && Object.keys(picksByOperation[operation.id] ?? {}).length === 0,
@@ -747,6 +783,42 @@ export function ProposalDetailPage({
     };
   };
   const checkedList = [...checked];
+  // The checked rows a gold check's Mark would send: shown, in list order, still acceptable.
+  const markable = goldCheck
+    ? shownOrder.filter((opId) => checked.has(opId) && goldReady.has(opId))
+    : [];
+  // Mark a gold check's checked rows correct, in list order, one apply each.
+  const markChecked = async () => {
+    const ids = markable;
+    if (ids.length === 0 || markingNow.current) return;
+    markingNow.current = true;
+    setMarking({ done: 0, total: ids.length });
+    try {
+      const { accepted, skipped, stopped } = await inspector.acceptEach(ids, (done) =>
+        setMarking({ done: Math.min(done, ids.length - 1), total: ids.length }),
+      );
+      // What it never reached stays checked, to mark again or decide one by one.
+      setChecked(stopped);
+      if (stopped.length > 0) {
+        toast(
+          "warning",
+          `Marked ${accepted} of ${ids.length} correct`,
+          `It stopped at a failed apply; the ${stopped.length} after it are still checked.`,
+        );
+      } else if (accepted > 0 || skipped > 0) {
+        toast(
+          skipped > 0 ? "warning" : "success",
+          `Marked ${accepted} correct`,
+          skipped > 0
+            ? `${skipped} skipped: a relationship waits for its ends to be accepted first.`
+            : "Each is recorded as its own decision.",
+        );
+      }
+    } finally {
+      markingNow.current = false;
+      setMarking(undefined);
+    }
+  };
   // Held back first (near matches, then operations without a passage), as Accept selected does.
   const isHeld = (o: ProposedOperation) => nearHeld.has(o.id) || passageHeld.has(o.id);
   // A blocked delete counts as blocked even when stale too: Accept selected skips it either way.
@@ -950,12 +1022,19 @@ export function ProposalDetailPage({
       <ReviewPillsProvider value={inspector.pills}>
         <div
           ref={panes.ref}
-          className={
-            sourcePane.shown ? "proposal-review proposal-review--source" : "proposal-review"
-          }
+          className={[
+            "proposal-review",
+            sourcePane.shown && "proposal-review--source",
+            focused && "proposal-review--focus",
+          ]
+            .filter(Boolean)
+            .join(" ")}
+          role={focused ? "region" : undefined}
+          aria-label={focused ? "Review, full window" : undefined}
+          data-focused={focused || undefined}
           // With a source, the panes fill the window below them (measured at run time).
           style={
-            sourcePane.shown && panes.height
+            !focused && sourcePane.shown && panes.height
               ? ({ "--review-panes-height": `${panes.height}px` } as CSSProperties)
               : undefined
           }
@@ -1048,21 +1127,36 @@ export function ProposalDetailPage({
               link={inspectorLink}
               emptyMessage={emptyMessage}
               header={
-                <div data-testid="proposal-operation-filter">
-                  <SegmentedControl
-                    value={filter}
-                    onChange={(value) => chooseFilter(value as OperationFilter)}
-                    aria-label="Show operations"
-                    options={[
-                      { value: "needs", label: `Needs decision · ${progress.awaiting}` },
-                      {
-                        value: "decided",
-                        label: `Decided · ${progress.total - progress.awaiting}`,
-                      },
-                      { value: "all", label: `All · ${operations.length}` },
-                    ]}
-                  />
-                </div>
+                <>
+                  <div data-testid="proposal-operation-filter">
+                    <SegmentedControl
+                      value={filter}
+                      onChange={(value) => chooseFilter(value as OperationFilter)}
+                      aria-label="Show operations"
+                      options={[
+                        { value: "needs", label: `Needs decision · ${progress.awaiting}` },
+                        {
+                          value: "decided",
+                          label: `Decided · ${progress.total - progress.awaiting}`,
+                        },
+                        { value: "all", label: `All · ${operations.length}` },
+                      ]}
+                    />
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="review-focus-toggle"
+                    aria-pressed={focused}
+                    aria-keyshortcuts={focused ? "F Escape" : "F"}
+                    title={focused ? "Leave full window (F or Esc)" : "Full window (F)"}
+                    onClick={() => setFocused((on) => !on)}
+                    data-testid="review-focus-toggle"
+                  >
+                    <Icon name={focused ? "fullscreenExit" : "fullscreen"} size={13} />
+                    {focused ? "Leave focus" : "Focus"}
+                  </Button>
+                </>
               }
               toolbar={
                 <>
@@ -1117,7 +1211,7 @@ export function ProposalDetailPage({
                         />
                       </div>
                     )}
-                    {bulk && (
+                    {bulk && !goldCheck && (
                       <BulkSelect
                         ready={shownReady.length}
                         awaiting={shownBulk.length}
@@ -1130,7 +1224,16 @@ export function ProposalDetailPage({
                       />
                     )}
                   </div>
-                  {bulk && checked.size > 0 && (
+                  {bulk && goldCheck && (markable.length > 0 || marking) && (
+                    <GoldBulkBar
+                      selected={marking?.total ?? markable.length}
+                      busy={actions.busy}
+                      marking={marking}
+                      onClear={() => setChecked([])}
+                      onMark={() => void markChecked()}
+                    />
+                  )}
+                  {bulk && !goldCheck && checked.size > 0 && (
                     <BulkBar
                       selected={checked.size}
                       stale={checkedStale}
@@ -1170,7 +1273,9 @@ export function ProposalDetailPage({
                           ids.includes(opId) ? ids.filter((i) => i !== opId) : [...ids, opId],
                         ),
                       eligible: (operation) =>
-                        isAwaiting(operation) && isBulkEligible(operation, conflicted),
+                        goldCheck
+                          ? goldReady.has(operation.id)
+                          : isAwaiting(operation) && isBulkEligible(operation, conflicted),
                     }
                   : undefined
               }
@@ -1192,6 +1297,7 @@ export function ProposalDetailPage({
             <ReviewInspector
               key={selectedOperation.id}
               {...inspector.inspectorProps(selectedOperation)}
+              {...(marking ? { busy: true } : {})}
               reverted={reverted}
               rejectPrompt={rejectPrompt}
               onShowPassage={

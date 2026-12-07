@@ -27,7 +27,7 @@ def register_schema_node_connection_refinement(
 
     Registers:
     1. ConnectionRefinementOrchestrator as the "default" implementation
-    2. Default configuration: "connection-refinement-default" using OpenRouter + Gemini 3 Flash
+    2. Default configuration: "connection-refinement-default" using Claude Haiku 5.5
 
     Args:
         impl_registry: PipelineImplementationRegistry instance (optional)

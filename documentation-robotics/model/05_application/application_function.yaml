@@ -53,7 +53,7 @@ application.applicationfunction.llm-provider-routing:
   type: applicationfunction
   layer_id: application
   name: LLM Provider Routing
-  description: Application function that routes LLM requests to the appropriate provider (OpenAI, Anthropic) via the LLMProviderRouter in the llm adapter
+  description: Application function that sends LLM requests to Anthropic, the only provider, via the LLMProviderRouter in the llm adapter, and turns its failures into domain errors
   source_reference:
     provenance: extracted
     locations:
