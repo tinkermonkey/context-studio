@@ -620,7 +620,7 @@ technology.systemsoftware.heimdall-ui:
   description: "@tinkermonkey/heimdall-ui design system: shell, navigation, inputs, overlays, data display, graph and chat components for the UX."
   attributes:
     softwareType: middleware
-    documentation: "@tinkermonkey/heimdall-ui 0.14.0 (Heimdall main), installed from github:tinkermonkey/heimdall and pinned by commit in ux/package-lock.json. ESM only, one module per source file; dropdown panels (RowMenu, Select, FilterDropdown, EntityPicker) render in a portal on document.body."
+    documentation: "@tinkermonkey/heimdall-ui 0.19.1, installed from the npm registry and pinned exactly in ux/package.json. ESM only, one module per source file; dropdown panels (RowMenu, Select, FilterDropdown, EntityPicker) render in a portal on document.body."
   source_reference:
     provenance: extracted
     locations:
