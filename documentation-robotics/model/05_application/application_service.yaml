@@ -165,6 +165,8 @@ application.applicationservice.proposal-service:
     locations:
       - file: local-server/domain/versioning/proposal_service.py
         symbol: ProposalService
+      - file: local-server/domain/versioning/proposal_service.py
+        symbol: ProposalService._check_resolves_claims
   metadata:
     created_at: 2026-11-19T14:52:22.372Z
     updated_at: 2026-11-19T14:52:22.372Z
@@ -203,6 +205,8 @@ application.applicationservice.claim-service:
     locations:
       - file: local-server/domain/versioning/claims.py
         symbol: ClaimService
+      - file: local-server/domain/versioning/claims.py
+        symbol: ClaimState
   metadata:
     created_at: 2026-11-19T14:52:22.372Z
     updated_at: 2026-11-19T14:52:22.372Z

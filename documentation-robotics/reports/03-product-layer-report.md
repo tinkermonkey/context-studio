@@ -1852,14 +1852,14 @@ Proposal list with the needs-decision banner, status filters (reversed included)
 
 **Type**: `feature`
 
-#2022: a proposal's operation names the claims it resolves (REST create and amend, MCP propose_changes); once that operation applies, each claim reads resolved with the proposal and operation named. Rejected or withdrawn, the claims stay open.
+#2022: a proposal's operation names the claims it resolves (resolves_claim_ids: REST create and amend, MCP propose_changes); once that operation applies, each claim reads resolved with the operation and its proposal named (resolved_by_operation_id, resolved_by_proposal_id, derived on read from the applied operation, not stored on the claim). Rejected, withdrawn or reverted, the claims stay or return to open. list_claims and the Claims page show the state (open, resolved, not a defect) and filter by it.
 
 #### Attributes
 
-| Name     | Value   |
-| -------- | ------- |
-| priority | high    |
-| status   | planned |
+| Name     | Value     |
+| -------- | --------- |
+| priority | high      |
+| status   | delivered |
 
 #### Relationships
 
@@ -4288,4 +4288,4 @@ extraction_benchmark.py check --spurious proposes, in the document's gold-check 
 
 ---
 
-Generated: 2026-12-07T21:59:59.651Z | Model Version: 0.1.0
+Generated: 2026-12-07T23:46:24.172Z | Model Version: 0.1.0

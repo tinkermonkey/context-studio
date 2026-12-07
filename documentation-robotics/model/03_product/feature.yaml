@@ -817,9 +817,9 @@ product.feature.proposals-resolve-claims:
   type: feature
   layer_id: product
   name: Proposals resolve claims
-  description: "#2022: a proposal's operation names the claims it resolves (REST create and amend, MCP propose_changes); once that operation applies, each claim reads resolved with the proposal and operation named. Rejected or withdrawn, the claims stay open."
+  description: "#2022: a proposal's operation names the claims it resolves (resolves_claim_ids: REST create and amend, MCP propose_changes); once that operation applies, each claim reads resolved with the operation and its proposal named (resolved_by_operation_id, resolved_by_proposal_id, derived on read from the applied operation, not stored on the claim). Rejected, withdrawn or reverted, the claims stay or return to open. list_claims and the Claims page show the state (open, resolved, not a defect) and filter by it."
   attributes:
-    status: planned
+    status: delivered
     priority: high
   metadata:
     created_at: 2026-12-05T13:11:13.829Z

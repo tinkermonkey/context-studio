@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-07T20:18:38.821Z
+# Last updated: 2026-12-07T23:46:23.914Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -21354,11 +21354,6 @@
 - source: data-store.collection.claims
   target: data-store.collection.proposal-operations
   predicate: references
-  layer: data-store
-  category: structural
-- source: data-store.collection.claims
-  target: data-store.field.resolved-by-operation-id
-  predicate: composes
   layer: data-store
   category: structural
 - source: data-store.collection.claims
