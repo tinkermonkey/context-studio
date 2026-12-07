@@ -1100,11 +1100,11 @@ vi.mock("@tinkermonkey/heimdall-ui", () => ({
         {
           ref,
           className: ["filterbar", className].filter(Boolean).join(" "),
+          role: "search",
           ...props,
         },
         React.createElement("input", {
           type: "text",
-          role: "search",
           "aria-label": "Search",
           placeholder: searchPlaceholder,
           onChange: (e: any) => onSearchChange?.(e.target.value),
