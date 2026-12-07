@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-07T20:18:38.821Z
+# Last updated: 2026-12-07T22:44:23.628Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -4050,11 +4050,6 @@
   predicate: realizes
   layer: application
   category: structural
-- source: application.applicationcomponent.sklearn-clusterer
-  target: application.applicationservice.extraction-service
-  predicate: realizes
-  layer: application
-  category: structural
 - source: application.applicationcomponent.dr-spec-reader
   target: application.applicationservice.drift-import-service
   predicate: realizes
@@ -4225,32 +4220,12 @@
   predicate: realizes
   layer: application
   category: structural
-- source: application.applicationprocess.open-individual-extraction
-  target: application.applicationservice.source-extraction-service
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationprocess.open-individual-extraction
-  target: application.applicationservice.pipeline-selection-service
-  predicate: realizes
-  layer: application
-  category: structural
 - source: application.applicationprocess.schema-extraction-pipeline
   target: application.applicationservice.source-extraction-service
   predicate: realizes
   layer: application
   category: structural
 - source: application.applicationprocess.schema-extraction-pipeline
-  target: application.applicationservice.pipeline-selection-service
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationprocess.open-schema-extraction
-  target: application.applicationservice.source-extraction-service
-  predicate: realizes
-  layer: application
-  category: structural
-- source: application.applicationprocess.open-schema-extraction
   target: application.applicationservice.pipeline-selection-service
   predicate: realizes
   layer: application
@@ -5010,12 +4985,6 @@
   category: structural
 - source: technology.systemsoftware.mcp-python-sdk
   target: application.applicationcomponent.mcp-server
-  predicate: serves
-  layer: technology
-  targetLayer: application
-  category: structural
-- source: technology.systemsoftware.scikit-learn
-  target: application.applicationcomponent.sklearn-clusterer
   predicate: serves
   layer: technology
   targetLayer: application
@@ -12576,19 +12545,7 @@
   layer: application
   targetLayer: business
   category: structural
-- source: application.applicationprocess.open-individual-extraction
-  target: business.businessprocess.extract-a-source-into-a-dataset
-  predicate: realizes
-  layer: application
-  targetLayer: business
-  category: structural
 - source: application.applicationprocess.schema-extraction-pipeline
-  target: business.businessprocess.extract-a-source-into-a-dataset
-  predicate: realizes
-  layer: application
-  targetLayer: business
-  category: structural
-- source: application.applicationprocess.open-schema-extraction
   target: business.businessprocess.extract-a-source-into-a-dataset
   predicate: realizes
   layer: application
@@ -13212,11 +13169,6 @@
   predicate: realizes
   layer: application
   category: structural
-- source: application.applicationcomponent.sklearn-clusterer
-  target: application.applicationservice.clustering-port
-  predicate: realizes
-  layer: application
-  category: structural
 - source: application.applicationcomponent.concept-net-reference-source
   target: application.applicationservice.reference-source
   predicate: realizes
@@ -13593,22 +13545,12 @@
   layer: application
   category: structural
 - source: application.applicationservice.llmprovider
-  target: application.applicationprocess.open-individual-extraction
-  predicate: serves
-  layer: application
-  category: structural
-- source: application.applicationservice.llmprovider
   target: application.applicationprocess.notes-to-claims-pipeline
   predicate: serves
   layer: application
   category: structural
 - source: application.applicationservice.llmprovider
   target: application.applicationprocess.no-op-pipeline
-  predicate: serves
-  layer: application
-  category: structural
-- source: application.applicationservice.llmprovider
-  target: application.applicationprocess.open-schema-extraction
   predicate: serves
   layer: application
   category: structural
@@ -13643,11 +13585,6 @@
   layer: application
   category: structural
 - source: application.applicationservice.pipeline-run-status-writer
-  target: application.applicationprocess.open-individual-extraction
-  predicate: serves
-  layer: application
-  category: structural
-- source: application.applicationservice.pipeline-run-status-writer
   target: application.applicationprocess.individual-extraction-pipeline
   predicate: serves
   layer: application
@@ -13659,11 +13596,6 @@
   category: structural
 - source: application.applicationservice.pipeline-run-status-writer
   target: application.applicationprocess.no-op-pipeline
-  predicate: serves
-  layer: application
-  category: structural
-- source: application.applicationservice.pipeline-run-status-writer
-  target: application.applicationprocess.open-schema-extraction
   predicate: serves
   layer: application
   category: structural
@@ -13703,11 +13635,6 @@
   layer: application
   category: structural
 - source: application.applicationservice.ontology-repository
-  target: application.applicationprocess.open-individual-extraction
-  predicate: serves
-  layer: application
-  category: structural
-- source: application.applicationservice.ontology-repository
   target: application.applicationprocess.notes-to-claims-pipeline
   predicate: serves
   layer: application
@@ -13732,21 +13659,6 @@
   predicate: serves
   layer: application
   category: structural
-- source: application.applicationservice.embedding-service
-  target: application.applicationprocess.open-individual-extraction
-  predicate: serves
-  layer: application
-  category: structural
-- source: application.applicationservice.embedding-service
-  target: application.applicationprocess.open-schema-extraction
-  predicate: serves
-  layer: application
-  category: structural
-- source: application.applicationservice.schema-vector-index
-  target: application.applicationprocess.open-individual-extraction
-  predicate: serves
-  layer: application
-  category: structural
 - source: application.applicationservice.decision-model
   target: application.applicationprocess.claim-triage-pipeline
   predicate: serves
@@ -13764,26 +13676,6 @@
   category: structural
 - source: application.applicationservice.decision-models
   target: application.applicationprocess.schema-relationship-reflection-pipeline
-  predicate: serves
-  layer: application
-  category: structural
-- source: application.applicationservice.nlpprocessor
-  target: application.applicationprocess.open-individual-extraction
-  predicate: serves
-  layer: application
-  category: structural
-- source: application.applicationservice.nlpprocessor
-  target: application.applicationprocess.open-schema-extraction
-  predicate: serves
-  layer: application
-  category: structural
-- source: application.applicationservice.clustering-port
-  target: application.applicationprocess.open-schema-extraction
-  predicate: serves
-  layer: application
-  category: structural
-- source: application.applicationservice.reference-source
-  target: application.applicationprocess.open-schema-extraction
   predicate: serves
   layer: application
   category: structural
@@ -13969,11 +13861,6 @@
   category: structural
 - source: application.applicationservice.change-repository
   target: application.applicationcomponent.duck-db-sync-adapter
-  predicate: serves
-  layer: application
-  category: structural
-- source: application.applicationservice.clustering-port
-  target: application.applicationcomponent.sqlite-schema-vector-index
   predicate: serves
   layer: application
   category: structural

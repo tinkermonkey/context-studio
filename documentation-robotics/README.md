@@ -4,10 +4,10 @@
 
 | Metric              | Value                    |
 | ------------------- | ------------------------ |
-| Total Elements      | 1751                     |
-| Total Relationships | 3912                     |
+| Total Elements      | 1747                     |
+| Total Relationships | 3890                     |
 | Populated Layers    | 13                       |
-| Last Updated        | 2026-12-07T20:18:38.914Z |
+| Last Updated        | 2026-12-07T22:44:23.683Z |
 | CLI Version         | 0.13.0                   |
 | Spec Version        | 0.17.0                   |
 
@@ -61,7 +61,7 @@ Each layer is independently managed but interconnected, allowing elements in hig
 | Business    | 43       | [02-business-layer-report.md](./reports/02-business-layer-report.md)       |
 | Product     | 127      | [03-product-layer-report.md](./reports/03-product-layer-report.md)         |
 | Security    | 32       | [04-security-layer-report.md](./reports/04-security-layer-report.md)       |
-| Application | 237      | [05-application-layer-report.md](./reports/05-application-layer-report.md) |
+| Application | 233      | [05-application-layer-report.md](./reports/05-application-layer-report.md) |
 | Technology  | 58       | [06-technology-layer-report.md](./reports/06-technology-layer-report.md)   |
 | API         | 532      | [07-api-layer-report.md](./reports/07-api-layer-report.md)                 |
 | Data Model  | 71       | [08-data-model-layer-report.md](./reports/08-data-model-layer-report.md)   |
@@ -73,4 +73,4 @@ Each layer is independently managed but interconnected, allowing elements in hig
 
 ---
 
-Generated: 2026-12-07T21:59:59.651Z | Model Version: 0.1.0
+Generated: 2026-12-07T22:44:23.689Z | Model Version: 0.1.0

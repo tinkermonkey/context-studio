@@ -229,15 +229,6 @@ class TestPipelineImplementationEndpoints:
                 "source_configuration": "extraction-find-then-type",
             },
             {
-                "id": "open_v1",
-                "pipeline_type": "individual_extraction",
-                "is_default": False,
-                "default_configuration": "extraction-open-v1",
-                "extracts_sources": False,
-                # Kept for the Extract page: null where no source can be extracted
-                "source_configuration": None,
-            },
-            {
                 "id": "single_call",
                 "pipeline_type": "individual_extraction",
                 "is_default": True,
@@ -251,6 +242,13 @@ class TestPipelineImplementationEndpoints:
         """The capability is the implementation's, whatever the pipeline type."""
         register_schema_extraction(
             registries["implementation_registry"], registries["config_registry"]
+        )
+        # Stands in for an implementation that reads pasted text only
+        registries["implementation_registry"].register_impl(
+            PipelineType.SCHEMA_EXTRACTION, "text_only", NoOpPipelineOrchestrator
+        )
+        registries["config_registry"].register(
+            PipelineType.SCHEMA_EXTRACTION, "text_only", "text-only", {}, default=True
         )
 
         response = client.get("/api/pipelines/types/schema_extraction/implementations")
@@ -266,8 +264,9 @@ class TestPipelineImplementationEndpoints:
             for i in response.json()
         } == {
             "default": (True, "schema-extraction-default", True, "schema-extraction-default"),
-            # It has a default configuration, and cannot extract a source
-            "open_v1": (False, "schema-extraction-open-v1", False, None),
+            # It has a default configuration, and cannot extract a source: null is
+            # kept for the Extract page
+            "text_only": (False, "text-only", False, None),
         }
 
     def test_the_configurations_listing_marks_the_default(self, client, registries):

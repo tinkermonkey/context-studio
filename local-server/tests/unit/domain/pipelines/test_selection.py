@@ -616,7 +616,6 @@ class TestRegisteredPipelines:
 
         assert defaults == {
             "default": "extraction-default",
-            "open_v1": "extraction-open-v1",
             "find_then_type": "extraction-find-then-type",
             "single_call": "extraction-single-call",
         }

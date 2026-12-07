@@ -395,11 +395,8 @@ class TestExtractRoute:
             schema_implementation_id="default",
             schema_configuration_ref="schema-extraction-default",
         )
-        another_implementations = extract(
-            client, source["id"], schema=True, schema_configuration_ref="schema-extraction-open-v1"
-        )
         cannot_extract = extract(
-            client, source["id"], schema=True, schema_implementation_id="open_v1"
+            client, source["id"], schema=True, schema_implementation_id="no_such"
         )
 
         assert named.status_code == 202, named.text
@@ -408,10 +405,6 @@ class TestExtractRoute:
             "default",
             "schema-extraction-default",
         )
-        assert another_implementations.status_code == 422
-        assert "is a configuration of the open_v1 implementation" in (
-            another_implementations.json()["detail"]
-        )
         assert cannot_extract.status_code == 422
         assert "can extract a source (one of: default)" in cannot_extract.json()["detail"]
 
@@ -419,13 +412,6 @@ class TestExtractRoute:
         "body, names",
         [
             ({"implementation_id": "no_such"}, "no_such"),
-            # Registered for individual extraction, but it cannot extract a source
-            ({"implementation_id": "open_v1"}, "open_v1"),
-            # Naming its own configuration does not let it through
-            (
-                {"implementation_id": "open_v1", "configuration_ref": "extraction-open-v1"},
-                "'open_v1' is not an individual-extraction implementation that can extract",
-            ),
             (
                 {"implementation_id": "no_such", "configuration_ref": "extraction-default"},
                 "'no_such' is not an individual-extraction implementation that can extract a"

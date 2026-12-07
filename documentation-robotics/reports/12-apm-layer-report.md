@@ -431,7 +431,7 @@ Span around each LLM completion call (llm.complete.anthropic) with model and tok
 
 **Type**: `span`
 
-Span around spaCy processing (nlp.process, nlp.process_open).
+Span around spaCy processing (nlp.process).
 
 #### Attributes
 
@@ -514,4 +514,4 @@ OpenTelemetry TracerProvider for local-server: resource, batch span processor an
 
 ---
 
-Generated: 2026-12-05T14:54:51.102Z | Model Version: 0.1.0
+Generated: 2026-12-07T22:44:23.689Z | Model Version: 0.1.0

@@ -126,6 +126,17 @@ class TestIterElementsAndLoadRelationships:
         elements = iter_elements(tmp_path)
         assert [el["path"] for el in elements] == ["motivation.goal.a"]
 
+    def test_iter_elements_skips_the_landed_changeset_records(self, tmp_path):
+        element = _element("a.b.c", "C", "a.b", "extracted", ["README.md"])
+        _write_layer(tmp_path, "01_motivation", "goals.yaml", [element])
+        landings = tmp_path / "documentation-robotics" / "model" / "landings"
+        landings.mkdir()
+        (landings / "20261207T000000000Z-committed-x.yaml").write_text(
+            yaml.safe_dump({"name": "x", "action": "committed"})
+        )
+
+        assert iter_elements(tmp_path) == [element]
+
     def test_load_relationships_missing_file_returns_empty(self, tmp_path):
         (tmp_path / "documentation-robotics" / "model").mkdir(parents=True)
         assert load_relationships(tmp_path) == []

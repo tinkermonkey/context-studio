@@ -36,11 +36,17 @@ from tests.integration.pipelines._harness.dr_spec import (
 MODEL_DIR = DEFAULT_VIEWER_DIR / "documentation-robotics" / "model"
 
 
-def _manifest_layer_counts() -> dict[str, int]:
-    """Element count per layer, as declared by the model's manifest.yaml."""
+def _model_layer_counts() -> dict[str, int]:
+    """
+    Element count per layer, counted in the layer's files (the folder its
+    manifest.yaml entry names); the manifest no longer carries counts.
+    """
     manifest = yaml.safe_load((MODEL_DIR / "manifest.yaml").read_text())
     return {
-        layer: sum((spec.get("elements") or {}).values())
+        layer: sum(
+            len(yaml.safe_load(path.read_text()) or {})
+            for path in (DEFAULT_VIEWER_DIR / spec["path"]).glob("*.yaml")
+        )
         for layer, spec in manifest["layers"].items()
     }
 
@@ -53,7 +59,7 @@ def _model_relationship_count() -> int:
 # The model as committed in documentation-robotics/model/, read from its own
 # files: every landed DR plan changes it, so fixed numbers here broke CI on each
 # landing. The import must create exactly what the model declares.
-EXPECTED_INDIVIDUALS = sum(_manifest_layer_counts().values())
+EXPECTED_INDIVIDUALS = sum(_model_layer_counts().values())
 EXPECTED_RELATIONSHIPS = _model_relationship_count()
 
 
@@ -112,7 +118,7 @@ class TestDrModelImportAgainstModelSpec:
         created = {
             layer: counts.individuals_created for layer, counts in imported["first"].layers.items()
         }
-        expected = {layer: n for layer, n in _manifest_layer_counts().items() if n}
+        expected = {layer: n for layer, n in _model_layer_counts().items() if n}
         assert created == expected
         assert sum(expected.values()) == EXPECTED_INDIVIDUALS
 

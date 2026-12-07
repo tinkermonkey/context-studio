@@ -10,7 +10,7 @@ defaulting through the pipeline registry.
 
 Two modes:
 1. Lightweight (default): the cassette files exist and are valid JSON
-2. Full (--full): additionally builds the variant registry (loads the models)
+2. Full (--full): additionally builds the variant registry
 
 A cassette that exists but no longer answers the pipeline's prompts is not
 caught here: the tournament itself reports that (STALE CASSETTES, exit 3).
@@ -44,7 +44,7 @@ from scripts.quality_tournament import (  # noqa: E402
 from tests.integration.pipelines._harness.benchmark import benchmark_documents  # noqa: E402
 
 # The variants the tournament registers when their recordings are present
-EXPECTED_VARIANTS = ("open_v1", "default", "default+grounding")
+EXPECTED_VARIANTS = ("default", "default+grounding")
 
 
 def check_cassettes(label: str, paths: dict[str, Path]) -> bool:
@@ -89,22 +89,11 @@ def validate_benchmark_cassettes(target: benchmark_replay.BenchmarkTarget) -> bo
 
 
 def validate_variants() -> bool:
-    """Load the models and check that every expected tournament variant registers."""
+    """Check that every expected tournament variant registers."""
     print("\n=== Variant registration ===\n")
 
-    from adapters.embedding.caching_embedding_service import CachingEmbeddingService
-    from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
-    from adapters.nlp.spacy_processor import SpacyNLPProcessor
-
-    nlp = SpacyNLPProcessor()
-    if not nlp.is_ready():
-        print("✗ spaCy model not loaded (required for variant registration)")
-        print("  Run: python -m spacy download en_core_web_sm")
-        return False
-
     try:
-        embedding = CachingEmbeddingService(SentenceTransformerEmbedding())
-        registry = build_registry(nlp, embedding)
+        registry = build_registry()
     except Exception as exc:
         print(f"✗ Failed to build registry: {exc}")
         return False
@@ -170,7 +159,7 @@ def main() -> int:
     print("\n✓ Recordings are in place. Run the tournament with:")
     print(f"  python scripts/quality_tournament.py --pipeline individual {target.flags}")
     if not args.full:
-        print("Pass --full to also check that the variants register and the models load.")
+        print("Pass --full to also check that the variants register.")
     return 0
 
 

@@ -33,6 +33,7 @@ from adapters.web.pipelines_routes import router
 from domain.pipelines.bootstrap import register_pipelines
 from domain.pipelines.entities import PipelineRunStatus, PipelineType
 from domain.pipelines.exceptions import PipelineExecutionError
+from domain.pipelines.orchestration.noop import NoOpPipelineOrchestrator
 from domain.pipelines.registry import (
     PipelineConfigurationRegistry,
     PipelineImplementationRegistry,
@@ -254,7 +255,7 @@ class TestRunApi:
         assert response.status_code == status.HTTP_404_NOT_FOUND
         assert response.json()["detail"] == (
             "'no_such' is not an implementation of individual_extraction"
-            " (one of: default, find_then_type, open_v1, single_call)"
+            " (one of: default, find_then_type, single_call)"
         )
 
     @pytest.mark.parametrize("run_async", [False, True])
@@ -486,9 +487,9 @@ class TestBatchRoute:
             json={
                 "runs": [
                     {
-                        "pipeline_type": "schema_extraction",
-                        "implementation_id": "open_v1",
-                        "configuration_ref": "schema-extraction-default",
+                        "pipeline_type": "individual_extraction",
+                        "implementation_id": "find_then_type",
+                        "configuration_ref": "extraction-default",
                     }
                 ]
             },
@@ -539,12 +540,16 @@ class TestRunRefinementTool:
         assert run.configuration_ref == configuration
 
     def test_a_configuration_of_another_implementation_is_refused(self, tool, app):
+        # schema extraction ships one implementation; a second one to name
+        app.state.implementation_registry.register_impl(
+            PipelineType.SCHEMA_EXTRACTION, "text_only", NoOpPipelineOrchestrator
+        )
         outcome = tool._run_safely(
             {
                 "taxonomy_id": "tax-1",
                 "pipeline": "schema_extraction",
                 "options": {
-                    "implementation_id": "open_v1",
+                    "implementation_id": "text_only",
                     "configuration_ref": "schema-extraction-default",
                 },
             }

@@ -7,7 +7,7 @@ named **variant registry** maps a variant name to (an evaluation seam over its
 orchestrator, its base config, its knob space). For every registered variant,
 this script:
 
-  1. Runs Phase 3's Loop A (coordinate ascent, `scripts/quality_loop.py`) to
+  1. Runs Loop A (coordinate ascent, `scripts/loop_a.py`) to
      tune the variant's knobs on the dev split, maximizing soft-F1 without
      regressing strict-F1 (§4.1).
   2. Re-evaluates the tuned variant across the full corpus (dev + holdout) and
@@ -20,12 +20,11 @@ Once every variant has been tuned and scored, the variants are ranked by mean
 dev soft-F1 (the hill-climbing signal; holdout is advisory only — see §3.3/§6:
 it is two scenarios, too few to be authoritative) into a scoreboard: a
 telemetry JSONL row per variant (same
-`_metrics/<pipeline_type>.jsonl` schema `quality_loop.py` uses, with the new
+`_metrics/<pipeline_type>.jsonl` schema Loop A writes, with the new
 diagnostic keys) plus a markdown digest under `experiments/reports/`.
 
 Loop A/B never make live LLM calls (§4.1/§5) — every variant here must be
-fully replayable from recorded cassettes or, like `open_v1`, use no LLM at
-all. See `build_registry()` for which variants are registered today and why.
+fully replayable from recorded cassettes. See `build_registry()` for which variants are registered today and why.
 
 The run ends with the benchmark pass (`scripts/benchmark_replay.py`): one
 target, an implementation of the pipeline type with one of its configurations
@@ -73,7 +72,6 @@ from uuid import uuid4
 from adapters.embedding.caching_embedding_service import CachingEmbeddingService
 from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
 from adapters.events.in_process import InProcessEventPublisher
-from adapters.nlp.spacy_processor import SpacyNLPProcessor
 from adapters.persistence.sqlite.connection import (
     create_local_db_engine,
     create_session_factory,
@@ -96,13 +94,7 @@ from scripts.default_pipeline_ontology import (
     DefaultPipelineOntologyResolver,
     dr_spec_available,
 )
-from scripts.eval_ontology import build_eval_ontology
-from scripts.quality_loop import (
-    _INDIVIDUAL_SPACE,
-    _METRICS_DIR,
-    _make_embed_fn,
-    coordinate_ascent,
-)
+from scripts.loop_a import _METRICS_DIR, _make_embed_fn, coordinate_ascent
 from tests.fakes.fake_embedding_service import FakeEmbeddingService
 from tests.fakes.fake_nlp_processor import FakeNLPProcessor
 from tests.fakes.fake_reference_source import FakeReferenceSource
@@ -150,7 +142,7 @@ from tests.integration.pipelines.test_quality_individual_extraction import (
 # local-server/experiments/reports/ — see local-server/experiments/README.md
 _EXPERIMENTS_REPORTS_DIR = Path(__file__).parent.parent / "experiments" / "reports"
 
-# Scoreboard telemetry: same _metrics/ directory quality_loop.py writes to,
+# Scoreboard telemetry: same _metrics/ directory Loop A writes to,
 # under its own pipeline_type file (tests/integration/fixtures/pipelines/_metrics/
 # quality_tournament_individual_extraction.jsonl).
 _TOURNAMENT_PIPELINE_TAG = "quality_tournament_individual_extraction"
@@ -165,8 +157,7 @@ EXIT_STALE_CASSETTES = 3
 EXIT_BENCHMARK_NOT_SCORED = 4
 
 # Every cassette provider a variant replayed from. The pipelines catch a missing
-# recording (the extraction service returns no triples, open_v1 skips its label
-# canonicalization), so without counting each provider's misses a stale cassette
+# recording (the extraction service returns no triples), so without counting each provider's misses a stale cassette
 # set reads as a pipeline scoring low.
 _REPLAY_PROVIDERS: dict[str, list[CassetteLLMProvider]] = {}
 
@@ -245,24 +236,6 @@ def triple_corpus_target() -> benchmark_replay.BenchmarkTarget:
     )
 
 
-# Cassette location for the `open_v1` LLM label-canonicalization call. One file
-# per scenario named `individual_canon_<scenario>.json`, recorded by
-# scripts/record_individual_canonicalization_cassettes.py against the same
-# eval ontology this tournament grounds against. The canonicalization prompt is
-# built only from scenario-fixed inputs (spaCy mentions + their vector-retrieved
-# candidate titles), so one recording per scenario replays across the whole knob
-# sweep. When a scenario has no cassette the provider is None and the
-# canonicalization stage self-skips.
-_CANON_CASSETTE_DIR = (
-    Path(__file__).parent.parent
-    / "tests"
-    / "integration"
-    / "fixtures"
-    / "cassettes"
-    / "individual_canonicalization"
-)
-_CANON_CASSETTE_PREFIX = "individual_canon_"
-
 # Recognition episode fixtures (issue #1142 Phase 1/2): one directory per
 # episode under here, each holding ordered doc_NN.json fixtures, an
 # expected_entities.json coreference gold file, and a cassettes/ subdirectory
@@ -279,17 +252,6 @@ _RECOGNITION_EPISODES_DIR = (
 # JSONL emission tag for recognition diagnostics -- MetricsEmitter writes to
 # _metrics/<pipeline_type>.jsonl, so this determines the file name.
 _RECOGNITION_PIPELINE_TAG = "individual_recognition"
-
-
-def _canon_cassette_path(scenario: str) -> Path:
-    """Return the recorded-cassette path for one `open_v1` canonicalization scenario."""
-    return _CANON_CASSETTE_DIR / f"{_CANON_CASSETTE_PREFIX}{scenario}.json"
-
-
-def _canon_cassette_provider(scenario: str) -> CassetteLLMProvider | None:
-    """Cassette provider for a scenario's canonicalization call, or None if unrecorded."""
-    path = _canon_cassette_path(scenario)
-    return _track("open_v1", CassetteLLMProvider(path)) if path.exists() else None
 
 
 # Every scenario the `default` variant is asked to replay across a full
@@ -333,7 +295,7 @@ class Variant:
 
     `knob_space` must cover every key of `base_config` that Loop A is allowed
     to tune — `coordinate_ascent`'s random-restart jitter replaces the config
-    wholesale from `knob_space` (see `scripts/quality_loop.py`), so a knob
+    wholesale from `knob_space` (see `scripts/loop_a.py`), so a knob
     present in `base_config` but absent from `knob_space` would silently drop
     out of jittered restarts. A variant with no tunable knobs (e.g. a pure
     LLM-prompt variant with nothing for Loop A to sweep) should pass an empty
@@ -371,50 +333,6 @@ def register_variant(variant: Variant) -> None:
 def registered_variants() -> dict[str, Variant]:
     """Return a snapshot of the current variant registry."""
     return dict(_REGISTRY)
-
-
-def _make_open_v1_variant(nlp, embedding, eval_repo=None, eval_index=None) -> Variant:
-    """Build the `open_v1` variant: the rule-mode spaCy dependency-triple pipeline.
-
-    `eval_repo`/`eval_index` wire the imported ontology (scripts/eval_ontology.py)
-    into the grounding stage so the schema-grounding knobs move the metric;
-    grounding self-skips per scenario when the ontology can't be resolved.
-    """
-    implementation = "open_v1"
-    selection = benchmark_replay.pipeline_resolver().resolve(
-        benchmark_replay.PIPELINE_TYPE, implementation
-    )
-    orchestrator = selection.implementation
-
-    async def run_scenario(config: dict[str, Any], scenario: str) -> list[dict]:
-        orch = orchestrator(
-            llm_provider=_canon_cassette_provider(scenario),
-            nlp_processor=nlp,
-            embedding_service=embedding,
-            schema_index=eval_index,
-            config=config,
-            ontology_repo=eval_repo,
-        )
-        state = IndividualExtractionState(
-            run_id=str(uuid4()),
-            pipeline_type=PipelineType.INDIVIDUAL_EXTRACTION,
-            input_data=selection.run_input(scenario_input(scenario)),
-        )
-        result_state = await orch.execute(state)
-        return (result_state.result or {}).get("triples", [])
-
-    # Enable LLM label canonicalization in the variant baseline so Loop A tunes
-    # it from ON; `_INDIVIDUAL_SPACE` still offers False so the floor gate can
-    # switch it back off if it fails to help.
-    return Variant(
-        name="open_v1",
-        base_config={**selection.config, "llm_canonicalization": True},
-        knob_space=dict(_INDIVIDUAL_SPACE),
-        run_scenario=run_scenario,
-        implementation=implementation,
-        configuration=selection.configuration_ref,
-        model=str(selection.parameters.get("model") or ""),
-    )
 
 
 def _make_default_variant(
@@ -510,15 +428,12 @@ def _make_default_variant(
     )
 
 
-def build_registry(nlp, embedding, eval_repo=None, eval_index=None) -> dict[str, Variant]:
+def build_registry() -> dict[str, Variant]:
     """
     Seed today's variant registry (karpathy_loop_design.md §4.2).
 
     Only variants that both exist in code *and* can be evaluated entirely
     offline (Loop A/B never make live LLM calls — §4.1/§5) are registered:
-
-    - 'open_v1': the rule-mode spaCy dependency-triple pipeline. Makes no LLM
-      calls at all, so it always qualifies.
 
     - 'default' / 'default+grounding': the LLM pipeline
       (`IndividualExtractionOrchestrator`), admitted under a GUARD. The default
@@ -547,8 +462,6 @@ def build_registry(nlp, embedding, eval_repo=None, eval_index=None) -> dict[str,
     last scored result was a clear STAY, recorded in
     individual_extraction_refinement_learnings.md.
     """
-    register_variant(_make_open_v1_variant(nlp, embedding, eval_repo, eval_index))
-
     if _default_cassettes_present() and dr_spec_available():
         # One resolver shared by both variants builds each scenario's ontology
         # via the same conftest builders the recorder used, so the replayed
@@ -895,6 +808,7 @@ async def _run_variant(
         floor_key="strict_f1",
         restarts=restarts,
         rng=random.Random(seed),
+        model=variant.model,
     )
     print(
         f"   baseline soft_f1={base_primary:.3f}  tuned soft_f1={best_primary:.3f}  "
@@ -1080,7 +994,7 @@ def _render_scoreboard_digest(
         f"Cross-document entity-recognition (dedup) quality over {len(RECOGNITION_EPISODES)} "
         "episode(s) (issue #1142), run once per tournament invocation through the full "
         "extraction+apply+recognition pipeline (`episode_runner.run_full_pipeline_episode`) -- "
-        "independent of the open_v1/default variant sweep above, since recognition has no "
+        "independent of the variant sweep above, since recognition has no "
         "`Variant.run_scenario` seam. Scored by pairwise dedup precision/recall/F1 and "
         "node-count ratio (`_harness/metrics.py::recognition_metrics`); separate from, and never "
         "gating, the strict/soft-F1 dev/holdout accept/reject decision."
@@ -1168,10 +1082,8 @@ def _render_stale_section(
     if stale:
         lines += [
             "",
-            "Re-record before reading any number for these variants (both call the live LLM): "
-            "`python scripts/record_default_cassettes.py --record` for `default*`, "
-            "`python scripts/record_individual_canonicalization_cassettes.py --record --spend` "
-            "for `open_v1`.",
+            "Re-record before reading any number for these variants (it calls the live LLM): "
+            "`python scripts/record_default_cassettes.py --record`.",
         ]
     lines.append("")
     return "\n".join(lines)
@@ -1387,10 +1299,6 @@ async def _amain(args) -> int:
     except benchmark_replay.UnknownTargetError as exc:
         print(f"ERROR: {exc}")
         return 1
-    nlp = SpacyNLPProcessor()
-    if not nlp.is_ready():
-        print("ERROR: spaCy model not loaded. Run: python -m spacy download en_core_web_sm")
-        return 1
     embedding: EmbeddingService = SentenceTransformerEmbedding()
     try:
         embedding.embed_batch(["probe"])
@@ -1401,18 +1309,14 @@ async def _amain(args) -> int:
             "or a dtype mismatch -- see the exception above for the actual cause."
         )
         return 1
-    # Memoize .embed(label) across the whole sweep: every variant's Loop A
-    # coordinate ascent re-runs the same open_v1 pipeline with only the config
-    # knobs changed, so the candidate labels grounding embeds are identical
-    # across evals. Wrapping the single shared embedding service means the
+    # Memoize .embed(label) across the whole sweep: the soft metric embeds the
+    # same gold and extracted labels in every evaluation, so the
     # SentenceTransformer forward pass for each distinct label runs once, not
     # once per eval. embed_batch (reindex_all) passes through unchanged.
     embedding = CachingEmbeddingService(embedding)
     embed_fn = _make_embed_fn(embedding)
 
-    eval_repo, eval_index = build_eval_ontology(embedding)
-
-    registry = build_registry(nlp, embedding, eval_repo, eval_index)
+    registry = build_registry()
     if not registry:
         print("ERROR: no variants registered")
         return 1

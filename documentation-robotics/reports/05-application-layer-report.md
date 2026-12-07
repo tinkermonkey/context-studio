@@ -16,11 +16,11 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 237   |
-| Intra-Layer Relationships | 531   |
-| Inter-Layer Relationships | 628   |
-| Inbound Relationships     | 300   |
-| Outbound Relationships    | 328   |
+| Elements                  | 233   |
+| Intra-Layer Relationships | 512   |
+| Inter-Layer Relationships | 625   |
+| Inbound Relationships     | 299   |
+| Outbound Relationships    | 326   |
 
 **Cross-Layer References**:
 
@@ -90,7 +90,6 @@ Application components, services, and interactions.
 | `application.applicationcomponent.s3-sync-adapter`                          | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.schema-org-reference-source`              | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.sentence-transformer-embedding-adapter`   | `applicationcomponent`     | 4             |
-| `application.applicationcomponent.sklearn-clusterer`                        | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.skos-interchange-adapter`                 | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.source-chat-tools`                        | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.spa-cy-nlp-processor`                     | `applicationcomponent`     | 3             |
@@ -110,7 +109,7 @@ Application components, services, and interactions.
 | `application.applicationcomponent.sqlite-ontology-repository`               | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.sqlite-pipeline-configuration-repository` | `applicationcomponent`     | 1             |
 | `application.applicationcomponent.sqlite-pipeline-repository`               | `applicationcomponent`     | 5             |
-| `application.applicationcomponent.sqlite-schema-vector-index`               | `applicationcomponent`     | 4             |
+| `application.applicationcomponent.sqlite-schema-vector-index`               | `applicationcomponent`     | 3             |
 | `application.applicationcomponent.sqlite-source-repository`                 | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.sqlite-transaction-scope`                 | `applicationcomponent`     | 2             |
 | `application.applicationcomponent.system-metrics-collector-adapter`         | `applicationcomponent`     | 5             |
@@ -178,8 +177,6 @@ Application components, services, and interactions.
 | `application.applicationprocess.local-server-start-up`                      | `applicationprocess`       | 4             |
 | `application.applicationprocess.no-op-pipeline`                             | `applicationprocess`       | 3             |
 | `application.applicationprocess.notes-to-claims-pipeline`                   | `applicationprocess`       | 9             |
-| `application.applicationprocess.open-individual-extraction`                 | `applicationprocess`       | 8             |
-| `application.applicationprocess.open-schema-extraction`                     | `applicationprocess`       | 8             |
 | `application.applicationprocess.reference-data-import-process`              | `applicationprocess`       | 1             |
 | `application.applicationprocess.schema-connection-refinement-pipeline`      | `applicationprocess`       | 4             |
 | `application.applicationprocess.schema-definition-refinement-pipeline`      | `applicationprocess`       | 6             |
@@ -205,7 +202,6 @@ Application components, services, and interactions.
 | `application.applicationservice.claim-repository`                           | `applicationservice`       | 2             |
 | `application.applicationservice.claim-service`                              | `applicationservice`       | 14            |
 | `application.applicationservice.claim-triage-categories`                    | `applicationservice`       | 3             |
-| `application.applicationservice.clustering-port`                            | `applicationservice`       | 3             |
 | `application.applicationservice.configuration-store`                        | `applicationservice`       | 3             |
 | `application.applicationservice.conversation-repository`                    | `applicationservice`       | 2             |
 | `application.applicationservice.decision-model`                             | `applicationservice`       | 6             |
@@ -214,12 +210,12 @@ Application components, services, and interactions.
 | `application.applicationservice.demo-dataset-service`                       | `applicationservice`       | 2             |
 | `application.applicationservice.drift-import-service`                       | `applicationservice`       | 4             |
 | `application.applicationservice.drift-planner`                              | `applicationservice`       | 2             |
-| `application.applicationservice.embedding-service`                          | `applicationservice`       | 11            |
+| `application.applicationservice.embedding-service`                          | `applicationservice`       | 9             |
 | `application.applicationservice.entity-source-repository`                   | `applicationservice`       | 2             |
 | `application.applicationservice.extraction-port`                            | `applicationservice`       | 4             |
 | `application.applicationservice.extraction-repository`                      | `applicationservice`       | 2             |
 | `application.applicationservice.extraction-run-repository`                  | `applicationservice`       | 2             |
-| `application.applicationservice.extraction-service`                         | `applicationservice`       | 30            |
+| `application.applicationservice.extraction-service`                         | `applicationservice`       | 29            |
 | `application.applicationservice.extraction-usage-repository`                | `applicationservice`       | 1             |
 | `application.applicationservice.from-scratch-review-service`                | `applicationservice`       | 3             |
 | `application.applicationservice.graph-analysis-service`                     | `applicationservice`       | 11            |
@@ -234,30 +230,30 @@ Application components, services, and interactions.
 | `application.applicationservice.litmus-advice`                              | `applicationservice`       | 3             |
 | `application.applicationservice.litmus-measurement`                         | `applicationservice`       | 3             |
 | `application.applicationservice.litmus-service`                             | `applicationservice`       | 7             |
-| `application.applicationservice.llmprovider`                                | `applicationservice`       | 20            |
+| `application.applicationservice.llmprovider`                                | `applicationservice`       | 18            |
 | `application.applicationservice.metrics-collector`                          | `applicationservice`       | 3             |
-| `application.applicationservice.nlpprocessor`                               | `applicationservice`       | 4             |
+| `application.applicationservice.nlpprocessor`                               | `applicationservice`       | 2             |
 | `application.applicationservice.ontology-deserializer`                      | `applicationservice`       | 3             |
-| `application.applicationservice.ontology-repository`                        | `applicationservice`       | 46            |
+| `application.applicationservice.ontology-repository`                        | `applicationservice`       | 45            |
 | `application.applicationservice.ontology-serializer`                        | `applicationservice`       | 3             |
 | `application.applicationservice.ontology-service`                           | `applicationservice`       | 25            |
 | `application.applicationservice.opinion-service`                            | `applicationservice`       | 1             |
 | `application.applicationservice.page-fetcher`                               | `applicationservice`       | 2             |
 | `application.applicationservice.pipeline-registry`                          | `applicationservice`       | 1             |
 | `application.applicationservice.pipeline-run-repository`                    | `applicationservice`       | 3             |
-| `application.applicationservice.pipeline-run-status-writer`                 | `applicationservice`       | 15            |
+| `application.applicationservice.pipeline-run-status-writer`                 | `applicationservice`       | 13            |
 | `application.applicationservice.pipeline-run-submitter`                     | `applicationservice`       | 2             |
-| `application.applicationservice.pipeline-selection-service`                 | `applicationservice`       | 26            |
+| `application.applicationservice.pipeline-selection-service`                 | `applicationservice`       | 24            |
 | `application.applicationservice.proposal-apply-rules`                       | `applicationservice`       | 3             |
 | `application.applicationservice.proposal-comparison-service`                | `applicationservice`       | 2             |
 | `application.applicationservice.proposal-service`                           | `applicationservice`       | 52            |
-| `application.applicationservice.reference-source`                           | `applicationservice`       | 6             |
+| `application.applicationservice.reference-source`                           | `applicationservice`       | 5             |
 | `application.applicationservice.revert-service`                             | `applicationservice`       | 6             |
 | `application.applicationservice.review-value-service`                       | `applicationservice`       | 2             |
 | `application.applicationservice.review-why-service`                         | `applicationservice`       | 2             |
-| `application.applicationservice.schema-vector-index`                        | `applicationservice`       | 6             |
+| `application.applicationservice.schema-vector-index`                        | `applicationservice`       | 5             |
 | `application.applicationservice.semantic-query-engine`                      | `applicationservice`       | 2             |
-| `application.applicationservice.source-extraction-service`                  | `applicationservice`       | 15            |
+| `application.applicationservice.source-extraction-service`                  | `applicationservice`       | 13            |
 | `application.applicationservice.source-file-store`                          | `applicationservice`       | 2             |
 | `application.applicationservice.source-reader`                              | `applicationservice`       | 5             |
 | `application.applicationservice.source-repository`                          | `applicationservice`       | 5             |
@@ -693,8 +689,6 @@ flowchart TB
 | `application.applicationprocess.realizes.business.businessprocess`     | `application.applicationprocess.notes-to-claims-pipeline`                             | `business.businessprocess.triage-claims`                                                     | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationprocess.satisfies.motivation.requirement`      | `application.applicationprocess.notes-to-claims-pipeline`                             | `motivation.requirement.a-claim-never-loses-a-judgment`                                      | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `application.applicationprocess.satisfies.motivation.requirement`      | `application.applicationprocess.notes-to-claims-pipeline`                             | `motivation.requirement.agent-claims-stay-apart-from-peoples`                                | `motivation`  | `satisfies`  | many-to-many | medium   |
-| `application.applicationprocess.realizes.business.businessprocess`     | `application.applicationprocess.open-individual-extraction`                           | `business.businessprocess.extract-a-source-into-a-dataset`                                   | `business`    | `realizes`   | many-to-many | medium   |
-| `application.applicationprocess.realizes.business.businessprocess`     | `application.applicationprocess.open-schema-extraction`                               | `business.businessprocess.extract-a-source-into-a-dataset`                                   | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationprocess.realizes.business.businessprocess`     | `application.applicationprocess.schema-extraction-pipeline`                           | `business.businessprocess.extract-a-source-into-a-dataset`                                   | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationprocess.realizes.business.businessprocess`     | `application.applicationprocess.single-call-individual-extraction`                    | `business.businessprocess.extract-a-source-into-a-dataset`                                   | `business`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability`   | `application.applicationservice.admin-service`                                        | `product.softwarecapability.workspace-administration`                                        | `product`     | `realizes`   | many-to-many | medium   |
@@ -870,7 +864,6 @@ flowchart TB
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.python`                                                    | `application.applicationcomponent.local-server`                                              | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.rdflib`                                                    | `application.applicationcomponent.rdflib-query-engine-adapter`                               | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.reference-api-buddy`                                       | `application.applicationcomponent.cached-reference-source`                                   | `application` | `serves`     | many-to-many | medium   |
-| `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.scikit-learn`                                              | `application.applicationcomponent.sklearn-clusterer`                                         | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.sentence-transformers`                                     | `application.applicationcomponent.sentence-transformer-embedding-adapter`                    | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.spa-cy`                                                    | `application.applicationcomponent.sentence-transformer-embedding-adapter`                    | `application` | `serves`     | many-to-many | medium   |
 | `technology.systemsoftware.serves.application.applicationcomponent`    | `technology.systemsoftware.spa-cy`                                                    | `application.applicationcomponent.spa-cy-nlp-processor`                                      | `application` | `serves`     | many-to-many | medium   |
@@ -2324,28 +2317,6 @@ Infrastructure adapter wrapping the sentence-transformers library — provides l
 | intra-layer | `application.applicationservice.extraction-service`         | `realizes`    | outbound  |
 | intra-layer | `application.applicationservice.health-checkable-embedding` | `realizes`    | outbound  |
 
-### Sklearn Clusterer {#sklearn-clusterer}
-
-**ID**: `application.applicationcomponent.sklearn-clusterer`
-
-**Type**: `applicationcomponent`
-
-ClusteringPort adapter backed by scikit-learn, used to group candidate concepts.
-
-#### Attributes
-
-| Name | Value             |
-| ---- | ----------------- |
-| type | service-component |
-
-#### Relationships
-
-| Type        | Related Element                                     | Predicate  | Direction |
-| ----------- | --------------------------------------------------- | ---------- | --------- |
-| inter-layer | `technology.systemsoftware.scikit-learn`            | `serves`   | inbound   |
-| intra-layer | `application.applicationservice.clustering-port`    | `realizes` | outbound  |
-| intra-layer | `application.applicationservice.extraction-service` | `realizes` | outbound  |
-
 ### SKOS Interchange Adapter {#skos-interchange-adapter}
 
 **ID**: `application.applicationcomponent.skos-interchange-adapter`
@@ -2866,7 +2837,6 @@ SchemaVectorIndex port: vector index over schema entities (classes, predicates) 
 | inter-layer | `data-store.collection.ontology-entities`            | `accesses` | outbound  |
 | intra-layer | `application.applicationservice.ontology-service`    | `realizes` | outbound  |
 | intra-layer | `application.applicationservice.schema-vector-index` | `realizes` | outbound  |
-| intra-layer | `application.applicationservice.clustering-port`     | `serves`   | inbound   |
 | intra-layer | `application.applicationservice.embedding-service`   | `serves`   | inbound   |
 
 ### SQLite Source Repository {#sqlite-source-repository}
@@ -4167,50 +4137,6 @@ Splits notes into claims against the taxonomy and stores them. Entity names reso
 | intra-layer | `application.applicationservice.pipeline-run-status-writer`         | `serves`     | inbound   |
 | intra-layer | `application.applicationservice.proposal-service`                   | `serves`     | inbound   |
 
-### Open Individual Extraction {#open-individual-extraction}
-
-**ID**: `application.applicationprocess.open-individual-extraction`
-
-**Type**: `applicationprocess`
-
-spaCy-driven open individual extraction (open_v1) without a fixed catalog.
-
-#### Relationships
-
-| Type        | Related Element                                             | Predicate  | Direction |
-| ----------- | ----------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `business.businessprocess.extract-a-source-into-a-dataset`  | `realizes` | outbound  |
-| intra-layer | `application.applicationservice.pipeline-selection-service` | `realizes` | outbound  |
-| intra-layer | `application.applicationservice.source-extraction-service`  | `realizes` | outbound  |
-| intra-layer | `application.applicationservice.embedding-service`          | `serves`   | inbound   |
-| intra-layer | `application.applicationservice.llmprovider`                | `serves`   | inbound   |
-| intra-layer | `application.applicationservice.nlpprocessor`               | `serves`   | inbound   |
-| intra-layer | `application.applicationservice.ontology-repository`        | `serves`   | inbound   |
-| intra-layer | `application.applicationservice.pipeline-run-status-writer` | `serves`   | inbound   |
-| intra-layer | `application.applicationservice.schema-vector-index`        | `serves`   | inbound   |
-
-### Open Schema Extraction {#open-schema-extraction}
-
-**ID**: `application.applicationprocess.open-schema-extraction`
-
-**Type**: `applicationprocess`
-
-spaCy-driven open schema extraction (open_v1).
-
-#### Relationships
-
-| Type        | Related Element                                             | Predicate  | Direction |
-| ----------- | ----------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `business.businessprocess.extract-a-source-into-a-dataset`  | `realizes` | outbound  |
-| intra-layer | `application.applicationservice.pipeline-selection-service` | `realizes` | outbound  |
-| intra-layer | `application.applicationservice.source-extraction-service`  | `realizes` | outbound  |
-| intra-layer | `application.applicationservice.clustering-port`            | `serves`   | inbound   |
-| intra-layer | `application.applicationservice.embedding-service`          | `serves`   | inbound   |
-| intra-layer | `application.applicationservice.llmprovider`                | `serves`   | inbound   |
-| intra-layer | `application.applicationservice.nlpprocessor`               | `serves`   | inbound   |
-| intra-layer | `application.applicationservice.pipeline-run-status-writer` | `serves`   | inbound   |
-| intra-layer | `application.applicationservice.reference-source`           | `serves`   | inbound   |
-
 ### Reference Data Import Process {#reference-data-import-process}
 
 **ID**: `application.applicationprocess.reference-data-import-process`
@@ -4859,28 +4785,6 @@ The categories a claim's verdict may take, as its triage was configured: the cat
 | intra-layer | `application.applicationservice.pipeline-run-repository`    | `depends-on` | outbound  |
 | intra-layer | `application.applicationservice.pipeline-selection-service` | `depends-on` | outbound  |
 
-### ClusteringPort {#clusteringport}
-
-**ID**: `application.applicationservice.clustering-port`
-
-**Type**: `applicationservice`
-
-Hexagonal port: clusters embedding vectors.
-
-#### Attributes
-
-| Name        | Value       |
-| ----------- | ----------- |
-| serviceType | synchronous |
-
-#### Relationships
-
-| Type        | Related Element                                               | Predicate  | Direction |
-| ----------- | ------------------------------------------------------------- | ---------- | --------- |
-| intra-layer | `application.applicationcomponent.sklearn-clusterer`          | `realizes` | inbound   |
-| intra-layer | `application.applicationcomponent.sqlite-schema-vector-index` | `serves`   | outbound  |
-| intra-layer | `application.applicationprocess.open-schema-extraction`       | `serves`   | outbound  |
-
 ### ConfigurationStore {#configurationstore}
 
 **ID**: `application.applicationservice.configuration-store`
@@ -5091,8 +4995,6 @@ Hexagonal port: embeds text into vector space.
 | intra-layer | `application.applicationcomponent.ontology-chat-tools`                    | `serves`     | outbound  |
 | intra-layer | `application.applicationcomponent.sqlite-individual-vector-index`         | `serves`     | outbound  |
 | intra-layer | `application.applicationcomponent.sqlite-schema-vector-index`             | `serves`     | outbound  |
-| intra-layer | `application.applicationprocess.open-individual-extraction`               | `serves`     | outbound  |
-| intra-layer | `application.applicationprocess.open-schema-extraction`                   | `serves`     | outbound  |
 | intra-layer | `application.applicationservice.extraction-service`                       | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.ontology-service`                         | `depends-on` | inbound   |
 
@@ -5228,7 +5130,6 @@ Domain service orchestrating four-layer knowledge extraction pipeline (KG contex
 | intra-layer | `application.applicationcomponent.local-reference-repository`                        | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.schema-org-reference-source`                       | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.sentence-transformer-embedding-adapter`            | `realizes`   | inbound   |
-| intra-layer | `application.applicationcomponent.sklearn-clusterer`                                 | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.spa-cy-nlp-processor`                              | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.sqlite-extraction-repository`                      | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.wikidata-reference-source`                         | `realizes`   | inbound   |
@@ -5648,8 +5549,6 @@ Hexagonal port: LLM completion and model introspection.
 | intra-layer | `application.applicationprocess.litmus-drafting-pipeline`              | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.no-op-pipeline`                        | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.notes-to-claims-pipeline`              | `serves`     | outbound  |
-| intra-layer | `application.applicationprocess.open-individual-extraction`            | `serves`     | outbound  |
-| intra-layer | `application.applicationprocess.open-schema-extraction`                | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.schema-connection-refinement-pipeline` | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.schema-definition-refinement-pipeline` | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.schema-extraction-pipeline`            | `serves`     | outbound  |
@@ -5694,12 +5593,10 @@ Hexagonal port: natural language processing (entities, tokens, noun chunks).
 
 #### Relationships
 
-| Type        | Related Element                                             | Predicate    | Direction |
-| ----------- | ----------------------------------------------------------- | ------------ | --------- |
-| intra-layer | `application.applicationcomponent.spa-cy-nlp-processor`     | `realizes`   | inbound   |
-| intra-layer | `application.applicationservice.extraction-service`         | `depends-on` | inbound   |
-| intra-layer | `application.applicationprocess.open-individual-extraction` | `serves`     | outbound  |
-| intra-layer | `application.applicationprocess.open-schema-extraction`     | `serves`     | outbound  |
+| Type        | Related Element                                         | Predicate    | Direction |
+| ----------- | ------------------------------------------------------- | ------------ | --------- |
+| intra-layer | `application.applicationcomponent.spa-cy-nlp-processor` | `realizes`   | inbound   |
+| intra-layer | `application.applicationservice.extraction-service`     | `depends-on` | inbound   |
 
 ### OntologyDeserializer {#ontologydeserializer}
 
@@ -5775,7 +5672,6 @@ Hexagonal port: persists and retrieves ontology entities (taxonomies, schemes, c
 | intra-layer | `application.applicationprocess.claim-triage-pipeline`                   | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.litmus-drafting-pipeline`                | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.notes-to-claims-pipeline`                | `serves`     | outbound  |
-| intra-layer | `application.applicationprocess.open-individual-extraction`              | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.schema-definition-refinement-pipeline`   | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.schema-extraction-pipeline`              | `serves`     | outbound  |
 | intra-layer | `application.applicationprocess.schema-node-grounding-pipeline`          | `serves`     | outbound  |
@@ -6031,8 +5927,6 @@ Hexagonal port: writes pipeline run status; the narrow interface orchestrators u
 | intra-layer | `application.applicationprocess.litmus-drafting-pipeline`                | `serves`   | outbound  |
 | intra-layer | `application.applicationprocess.no-op-pipeline`                          | `serves`   | outbound  |
 | intra-layer | `application.applicationprocess.notes-to-claims-pipeline`                | `serves`   | outbound  |
-| intra-layer | `application.applicationprocess.open-individual-extraction`              | `serves`   | outbound  |
-| intra-layer | `application.applicationprocess.open-schema-extraction`                  | `serves`   | outbound  |
 | intra-layer | `application.applicationprocess.schema-connection-refinement-pipeline`   | `serves`   | outbound  |
 | intra-layer | `application.applicationprocess.schema-definition-refinement-pipeline`   | `serves`   | outbound  |
 | intra-layer | `application.applicationprocess.schema-extraction-pipeline`              | `serves`   | outbound  |
@@ -6111,8 +6005,6 @@ Resolves a requested pipeline (type, implementation, configuration) to what runs
 | intra-layer | `application.applicationprocess.litmus-drafting-pipeline`                | `realizes`   | inbound   |
 | intra-layer | `application.applicationprocess.no-op-pipeline`                          | `realizes`   | inbound   |
 | intra-layer | `application.applicationprocess.notes-to-claims-pipeline`                | `realizes`   | inbound   |
-| intra-layer | `application.applicationprocess.open-individual-extraction`              | `realizes`   | inbound   |
-| intra-layer | `application.applicationprocess.open-schema-extraction`                  | `realizes`   | inbound   |
 | intra-layer | `application.applicationprocess.schema-connection-refinement-pipeline`   | `realizes`   | inbound   |
 | intra-layer | `application.applicationprocess.schema-definition-refinement-pipeline`   | `realizes`   | inbound   |
 | intra-layer | `application.applicationprocess.schema-extraction-pipeline`              | `realizes`   | inbound   |
@@ -6318,7 +6210,6 @@ Hexagonal port: an external reference knowledge source (search, relations, avail
 | intra-layer | `application.applicationcomponent.schema-org-reference-source`  | `realizes`   | inbound   |
 | intra-layer | `application.applicationcomponent.wikidata-reference-source`    | `realizes`   | inbound   |
 | intra-layer | `application.applicationservice.extraction-service`             | `depends-on` | inbound   |
-| intra-layer | `application.applicationprocess.open-schema-extraction`         | `serves`     | outbound  |
 
 ### Revert Service {#revert-service}
 
@@ -6429,7 +6320,6 @@ Hexagonal port: semantic vector search over existing schema entities.
 | intra-layer | `application.applicationservice.ontology-service`             | `depends-on` | inbound   |
 | intra-layer | `application.applicationservice.revert-service`               | `depends-on` | inbound   |
 | intra-layer | `application.applicationcomponent.ontology-chat-tools`        | `serves`     | outbound  |
-| intra-layer | `application.applicationprocess.open-individual-extraction`   | `serves`     | outbound  |
 
 ### SemanticQueryEngine {#semanticqueryengine}
 
@@ -6482,8 +6372,6 @@ Extracts a ready source into proposals in the background, and reports each sourc
 | intra-layer | `application.applicationfunction.individual-pre-review`               | `realizes`   | inbound   |
 | intra-layer | `application.applicationprocess.find-then-type-individual-extraction` | `realizes`   | inbound   |
 | intra-layer | `application.applicationprocess.individual-extraction-pipeline`       | `realizes`   | inbound   |
-| intra-layer | `application.applicationprocess.open-individual-extraction`           | `realizes`   | inbound   |
-| intra-layer | `application.applicationprocess.open-schema-extraction`               | `realizes`   | inbound   |
 | intra-layer | `application.applicationprocess.schema-extraction-pipeline`           | `realizes`   | inbound   |
 | intra-layer | `application.applicationprocess.single-call-individual-extraction`    | `realizes`   | inbound   |
 | intra-layer | `application.applicationservice.change-proposal-repository`           | `depends-on` | outbound  |
@@ -6787,4 +6675,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-07T21:59:59.651Z | Model Version: 0.1.0
+Generated: 2026-12-07T22:44:23.689Z | Model Version: 0.1.0

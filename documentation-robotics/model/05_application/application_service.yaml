@@ -1138,25 +1138,6 @@ application.applicationservice.nlpprocessor:
     created_at: 2026-11-19T16:26:38.991Z
     updated_at: 2026-11-19T16:26:38.991Z
     version: 1
-application.applicationservice.clustering-port:
-  id: b45ad8a0-bf79-4bb9-9e53-dce00aa3c488
-  path: application.applicationservice.clustering-port
-  spec_node_id: application.applicationservice
-  type: applicationservice
-  layer_id: application
-  name: ClusteringPort
-  description: "Hexagonal port: clusters embedding vectors."
-  attributes:
-    serviceType: synchronous
-  source_reference:
-    provenance: extracted
-    locations:
-      - file: local-server/domain/extraction/ports.py
-        symbol: ClusteringPort
-  metadata:
-    created_at: 2026-11-19T16:26:38.991Z
-    updated_at: 2026-11-19T16:26:38.991Z
-    version: 1
 application.applicationservice.reference-source:
   id: e74d06b6-62e1-4a11-bb55-5f6a0ee64763
   path: application.applicationservice.reference-source

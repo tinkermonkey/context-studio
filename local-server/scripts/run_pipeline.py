@@ -60,7 +60,6 @@ from typing import Any, cast
 # Add local-server to path so we can import domain modules
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from adapters.clustering.sklearn_clusterer import SklearnClusterer
 from adapters.decision.registry import build_decision_models
 from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
 from adapters.events.change_recorder import ChangeEventRecorder
@@ -334,7 +333,7 @@ def build_app_state(
             decision models
         llm_provider: The LLM provider runs and decision models call
         embedding_service: Embeds text for the vector indexes and grounding
-        nlp_processor: The spaCy processor the open_v1 implementations parse with
+        nlp_processor: The spaCy processor extraction's NLP layer parses with
         reference_proxy: Where reference sources send their requests (their
             own APIs when it is not running)
     """
@@ -438,11 +437,6 @@ def build_app_state(
             schema_org=schema_org_source,
         ),
         grounding_scorer=GroundingScorer(embedding_service=embedding_service),
-        nlp_processor=nlp_processor,
-        embedding_service=embedding_service,
-        clusterer=SklearnClusterer(),
-        schema_vector_index=schema_vector_index,
-        conceptnet_source=conceptnet_source,
     )
 
 

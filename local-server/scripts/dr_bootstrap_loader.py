@@ -39,6 +39,8 @@ import yaml
 
 MODEL_SUBDIR = Path("documentation-robotics") / "model"
 _EXCLUDED_MODEL_FILES = {"manifest.yaml", "relationships.yaml"}
+# DR writes a record of each landed changeset here; they are not elements
+_LANDINGS_DIR = "landings"
 
 
 @dataclass(frozen=True)
@@ -76,12 +78,15 @@ def _load_yaml(path: Path) -> Any:
 def iter_elements(viewer_dir: Path) -> list[dict[str, Any]]:
     """
     Load every element from every layer YAML file under the viewer's model
-    directory (excluding `manifest.yaml` and `relationships.yaml`).
+    directory (excluding `manifest.yaml`, `relationships.yaml` and the
+    changeset records under `landings/`).
     """
     model_dir = _require_model_dir(viewer_dir)
     elements: list[dict[str, Any]] = []
     for yaml_path in sorted(model_dir.rglob("*.yaml")):
         if yaml_path.name in _EXCLUDED_MODEL_FILES:
+            continue
+        if yaml_path.relative_to(model_dir).parts[0] == _LANDINGS_DIR:
             continue
         data = _load_yaml(yaml_path) or {}
         for element in data.values():

@@ -125,8 +125,7 @@ QUALITY_SCENARIOS = [
 # installation sheet (a three-page source) and a water heater care page. Their
 # gold also says where each class belongs among the seeded `existing_classes`,
 # which measurements are attributes, and which labels must not be classes (see
-# compute_structure_metrics). Kept out of QUALITY_SCENARIOS, which the open_v1
-# baseline and scripts/quality_loop.py also iterate. Diagnostic until the
+# compute_structure_metrics). Kept out of QUALITY_SCENARIOS. Diagnostic until the
 # placement and sense-collapsing work lands and their gold is reviewed; with no
 # cassette recorded yet, cassette mode skips them (quality_llm_provider_factory).
 APPLIANCE_SCENARIOS = [
