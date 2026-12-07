@@ -92,6 +92,17 @@ PROPOSE_INSTRUCTIONS = (
     " ask_advocates asks them about a proposal (follow the run with get_run): weigh"
     " their opinions before amending it."
 )
+CLAIM_INSTRUCTIONS = (
+    " Record what people say about a taxonomy as claims, so it outlives the"
+    " conversation. When a person states a problem or an intent about a taxonomy,"
+    " call submit_claims with note_source reviewer, note_ref conversation:<client>:<date>"
+    " (your client's name and today's date) and note_text the person's own words."
+    " When a person judges a claim, including saying it works as designed, call"
+    " judge_claim with their name as adjudicated_by. Call list_claims on the entity"
+    " first, so a judgment lands on the existing claim and not a duplicate. A verdict"
+    " is a judgment a person gave: never record your own observation as a person's"
+    " verdict or claim; judge_claim refuses without a name."
+)
 
 
 def build_mcp_server(
@@ -116,6 +127,8 @@ def build_mcp_server(
     """
     tools = [*tools, *write_tools]
     instructions = INSTRUCTIONS + (PROPOSE_INSTRUCTIONS if write_tools else READ_ONLY_INSTRUCTIONS)
+    if any(tool.spec.name == "judge_claim" for tool in write_tools):
+        instructions += CLAIM_INSTRUCTIONS
     server: Server = Server(SERVER_NAME, instructions=instructions)
     by_name = {tool.spec.name: tool for tool in tools}
 

@@ -1021,10 +1021,10 @@ Compare the mirrored dr_spec taxonomy with the DR spec on disk and propose the d
 
 #### Attributes
 
-| Name     | Value   |
-| -------- | ------- |
-| priority | high    |
-| status   | planned |
+| Name     | Value     |
+| -------- | --------- |
+| priority | high      |
+| status   | delivered |
 
 #### Relationships
 
@@ -4288,4 +4288,4 @@ extraction_benchmark.py check --spurious proposes, in the document's gold-check 
 
 ---
 
-Generated: 2026-12-07T21:59:59.651Z | Model Version: 0.1.0
+Generated: 2026-12-07T22:11:54.756Z | Model Version: 0.1.0

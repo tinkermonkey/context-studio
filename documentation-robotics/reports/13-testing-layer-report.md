@@ -1658,10 +1658,9 @@ ProposalIdResolver.test.tsx: /app/proposals/&lt;short id&gt; redirects to the on
 
 #### Attributes
 
-| Name                 | Value     |
-| -------------------- | --------- |
-| implementationFormat | automated |
-| status               | draft     |
+| Name   | Value       |
+| ------ | ----------- |
+| status | implemented |
 
 #### Relationships
 
@@ -2783,4 +2782,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-07T22:00:45.749Z | Model Version: 0.1.0
+Generated: 2026-12-07T22:11:54.756Z | Model Version: 0.1.0

@@ -981,8 +981,12 @@ testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim:
   name: SME judgment over MCP lands on the existing claim
   description: "#2021 over MCP: submit_claims records an SME's stated problem (source reviewer, ref conversation:claude-code:<date>); list_claims finds it; judge_claim records their verdict with their name on that claim; judge_claim without adjudicated_by is refused."
   attributes:
-    status: draft
-    implementationFormat: automated
+    status: implemented
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/tests/integration/mcp/test_mcp_claim_tools.py
+        symbol: test_an_smes_stated_problem_becomes_a_claim_and_their_judgment_a_verdict
   metadata:
     created_at: 2026-12-05T13:11:08.313Z
     updated_at: 2026-12-05T13:11:08.313Z
