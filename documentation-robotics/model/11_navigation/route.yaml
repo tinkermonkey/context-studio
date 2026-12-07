@@ -184,6 +184,7 @@ navigation.route.claims-route:
   type: route
   layer_id: navigation
   name: Claims Route
+  description: /app/claims, with the filters in the search params (taxonomy, state, proposal) so a proposal's claims can be linked to (#2023).
   attributes:
     type: public
     title: /app/claims

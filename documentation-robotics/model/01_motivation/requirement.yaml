@@ -1033,6 +1033,50 @@ motivation.requirement.litmus-tests-advise-extraction-and-never-retype:
     created_at: 2026-12-05T01:10:03.354Z
     updated_at: 2026-12-05T01:10:03.354Z
     version: 1
+motivation.requirement.a-claim-never-loses-a-judgment:
+  id: da20558e-e4c0-48ce-a2d8-3815deff068e
+  path: motivation.requirement.a-claim-never-loses-a-judgment
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A claim never loses a judgment
+  description: "#2028: a claim's verdicts are kept as a history (who, when, what) when a verdict is changed or cleared; a re-split of its note marks a claim it no longer produces superseded, pointing at the note's new split, instead of deleting it. Only a claim never triaged or judged may be deleted outright. Triage keeps only its latest answer, since it can be re-run."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-05T13:11:08.309Z
+    updated_at: 2026-12-05T13:11:08.309Z
+    version: 1
+motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment:
+  id: e8c50fd4-c776-41e4-aad4-72787a2d5170
+  path: motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: A verdict on a claim is a person's judgment
+  description: "#2021, #2023: a verdict names the person who gave it (adjudicated_by required, by name). An agent records a verdict only as a person stated it in the conversation, never its own; its own observations are claims with note source agent. Claims split from Austin's own decision reasons are not judged automatically: they wait on the Claims page for a one-click agree (decided by Austin 2026-12-05)."
+  attributes:
+    requirementType: functional
+    priority: high
+  metadata:
+    created_at: 2026-12-05T13:11:08.310Z
+    updated_at: 2026-12-05T13:11:08.310Z
+    version: 1
+motivation.requirement.agent-claims-stay-apart-from-peoples:
+  id: d2867277-c6b0-4e23-9d4e-25bd9f305f00
+  path: motivation.requirement.agent-claims-stay-apart-from-peoples
+  spec_node_id: motivation.requirement
+  type: requirement
+  layer_id: motivation
+  name: Agent claims stay apart from people's
+  description: "#2024: a claim from an agent (an advocate and its persona version, or a client such as Claude Code) carries note source agent and names the agent, so agent concerns never mix with human ones in gold and measures, and any measure can include or exclude them."
+  attributes:
+    requirementType: functional
+    priority: medium
+  metadata:
+    created_at: 2026-12-05T13:11:08.310Z
+    updated_at: 2026-12-05T13:11:08.310Z
 motivation.requirement.review-columns-go-full-screen-together:
   id: d9a8b180-384f-4a08-857d-b7a226a0ae36
   path: motivation.requirement.review-columns-go-full-screen-together

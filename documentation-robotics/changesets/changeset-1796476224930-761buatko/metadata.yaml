@@ -1,0 +1,22 @@
+id: changeset-1796476224930-761buatko
+name: review-keeps-its-reasons-as-judged-claims
+description: |-
+  Milestone **Review keeps its reasons as judged claims** (workstream Use claims in review, #2026): the reasons people and agents give about a taxonomy in review and in conversation are split into claims, triaged, judged by a person, closed by the proposal that fixes them, and never lose a judgment. Issues #2021, #2022, #2023, #2024, #2025, #2028. Design: https://claude.ai/artifact/Ej1KVNh4UFjF81DiFcfB6Q
+
+  **In scope:**
+  - #2021 `judge_claim` MCP tool (verdict, `adjudicated_by` required) and MCP server instructions on when to record claims from SME conversations (`application.applicationcomponent.claim-chat-tools`, `application.applicationcomponent.mcp-server`); the practice rule lives in tinkermonkey/claude-plugins (not modelled)
+  - #2022 operations name the claims they resolve; a claim reads resolved on apply (`data-store.field.resolves-claim-ids`, `application.applicationservice.proposal-service`, `api.operation.create-proposal`)
+  - #2028 claim states, supersede instead of delete on re-split, verdict history, note text stored once, export carries them (`data-store.collection.claim-notes`, `data-store.collection.claim-verdicts`, `application.applicationservice.claim-service`)
+  - #2023 proposal review runs `notes_to_claims` (scope `proposal_id`) and `claim_triage` over MCP after decisions; one-click agree on the Claims page for claims from Austin's own decision reasons (no automatic verdicts); Claims page filters by proposal (`ux.view.claims-view`)
+  - #2024 `notes_to_claims` reads advocate opinions (`opinion:<id>`); note source `agent` names the agent (`application.applicationprocess.notes-to-claims-pipeline`)
+  - #2025 hit rate per advocate version from judged claims, in the app and `list_advocates` (`application.applicationfunction.advocate-hit-rate`)
+
+  **Done when:** each issue's done-when holds, and the model describes what was built (this plan verified against the as-built and landed with the last PR of the milestone).
+created: 2026-12-05T13:10:24.996Z
+modified: 2026-12-07T20:18:39.038Z
+status: committed
+baseSnapshot: v2:sha256:97f0b5b5877d2b0a402f5bb2bf5dacfb93942142a3edc056651a4badc4800dd5
+origin:
+  kind: plan
+purpose: plan
+lastSequence: 191

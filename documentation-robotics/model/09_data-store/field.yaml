@@ -78,3 +78,59 @@ data-store.field.text-edits:
     created_at: 2026-11-25T02:12:36.073Z
     updated_at: 2026-11-25T02:12:36.073Z
     version: 1
+data-store.field.resolved-by-operation-id:
+  id: 30a2a076-073c-47d6-a3e1-7ba81ba9599f
+  path: data-store.field.resolved-by-operation-id
+  spec_node_id: data-store.field
+  type: field
+  layer_id: data-store
+  name: resolved_by_operation_id
+  description: "claims.resolved_by_operation_id (#2022): the proposal operation that resolved the claim when it applied; NULL while open. The proposal is read through the operation."
+  attributes:
+    dataType: string
+  metadata:
+    created_at: 2026-12-05T13:11:08.311Z
+    updated_at: 2026-12-05T13:11:08.311Z
+    version: 1
+data-store.field.superseded-by:
+  id: ad186e66-c5d0-4fcc-8d09-d758f8f901e4
+  path: data-store.field.superseded-by
+  spec_node_id: data-store.field
+  type: field
+  layer_id: data-store
+  name: superseded_by
+  description: "claims.superseded_by and superseded_at (#2028): set when a re-split of the claim's note no longer produced it: the note's new split run; NULL for a current claim."
+  attributes:
+    dataType: string
+  metadata:
+    created_at: 2026-12-05T13:11:08.312Z
+    updated_at: 2026-12-05T13:11:08.312Z
+    version: 1
+data-store.field.note-id:
+  id: 11f9cb7b-f7e9-4eb8-9caf-dd6a42464b87
+  path: data-store.field.note-id
+  spec_node_id: data-store.field
+  type: field
+  layer_id: data-store
+  name: note_id
+  description: "claims.note_id (#2028): the claim's note in claim_notes, replacing the per-claim note_text, note_source copies."
+  attributes:
+    dataType: string
+  metadata:
+    created_at: 2026-12-05T13:11:08.312Z
+    updated_at: 2026-12-05T13:11:08.312Z
+    version: 1
+data-store.field.resolves-claim-ids:
+  id: 5692b3aa-238e-4c35-b3e3-fa35e1d6cc73
+  path: data-store.field.resolves-claim-ids
+  spec_node_id: data-store.field
+  type: field
+  layer_id: data-store
+  name: resolves_claim_ids
+  description: "proposal_operations.resolves_claim_ids (#2022): JSON list of the claim ids the operation resolves, as the proposer named them; checked to be claims of the proposal's taxonomy."
+  attributes:
+    dataType: array
+  metadata:
+    created_at: 2026-12-05T13:11:08.312Z
+    updated_at: 2026-12-05T13:11:08.312Z
+    version: 1

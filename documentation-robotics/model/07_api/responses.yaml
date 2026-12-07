@@ -2088,3 +2088,14 @@ api.responses.propose-review-why-responses:
     created_at: 2026-12-05T01:07:56.325Z
     updated_at: 2026-12-05T01:07:56.325Z
     version: 1
+api.responses.agree-with-claim-responses:
+  id: 17d84c2a-5490-4637-9e55-7c598a477b6c
+  path: api.responses.agree-with-claim-responses
+  spec_node_id: api.responses
+  type: responses
+  layer_id: api
+  name: agree-with-claim-responses
+  metadata:
+    created_at: 2026-12-05T13:12:59.437Z
+    updated_at: 2026-12-05T13:12:59.437Z
+    version: 1

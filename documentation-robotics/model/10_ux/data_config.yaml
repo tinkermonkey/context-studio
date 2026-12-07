@@ -3393,3 +3393,41 @@ ux.dataconfig.use-litmus-tests-by-ids:
     created_at: 2026-12-05T01:45:34.466Z
     updated_at: 2026-12-05T01:45:34.466Z
     version: 1
+ux.dataconfig.use-agree-with-claim:
+  id: 65e796f8-ec71-4a15-987c-05a64a41217f
+  path: ux.dataconfig.use-agree-with-claim
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useAgreeWithClaim
+  description: POST /api/claims/{claim_id}/agree.
+  attributes:
+    source: api
+    target: claim
+  accepted_gaps:
+    - direction: incoming
+      predicate: binds-to
+      other_spec_node_id: ux.view
+      reason: Agree is offered in the claim inspector (a subview) for the selected claim; the Claims view itself does not call it.
+      decided_by: agent
+      decided_at: 2026-12-05T13:13:10.434Z
+      changeset: changeset-1796476224930-761buatko
+  metadata:
+    created_at: 2026-12-05T13:11:08.313Z
+    updated_at: 2026-12-05T13:11:08.313Z
+    version: 1
+ux.dataconfig.use-advocate-hit-rates:
+  id: 5de7285a-2c5a-4488-8260-5f961ffe3bee
+  path: ux.dataconfig.use-advocate-hit-rates
+  spec_node_id: ux.dataconfig
+  type: dataconfig
+  layer_id: ux
+  name: useAdvocateHitRates
+  description: "#2025: an advocate's hit rate per persona version, from the advocate read."
+  attributes:
+    source: api
+    target: advocate.hit_rate
+  metadata:
+    created_at: 2026-12-05T13:11:08.313Z
+    updated_at: 2026-12-05T13:11:08.313Z
+    version: 1

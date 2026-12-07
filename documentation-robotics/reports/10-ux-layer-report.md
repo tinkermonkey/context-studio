@@ -16,16 +16,16 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 299   |
-| Intra-Layer Relationships | 515   |
-| Inter-Layer Relationships | 443   |
+| Elements                  | 302   |
+| Intra-Layer Relationships | 519   |
+| Inter-Layer Relationships | 450   |
 | Inbound Relationships     | 108   |
-| Outbound Relationships    | 335   |
+| Outbound Relationships    | 342   |
 
 **Cross-Layer References**:
 
 - **Upstream layers**: [APM](./12-apm-layer-report.md), [Navigation](./11-navigation-layer-report.md), [Testing](./13-testing-layer-report.md)
-- **Downstream layers**: [API](./07-api-layer-report.md), [Business](./02-business-layer-report.md), [Motivation](./01-motivation-layer-report.md), [Product](./03-product-layer-report.md), [Security](./04-security-layer-report.md), [Technology](./06-technology-layer-report.md)
+- **Downstream layers**: [API](./07-api-layer-report.md), [Business](./02-business-layer-report.md), [Data Model](./08-data-model-layer-report.md), [Motivation](./01-motivation-layer-report.md), [Product](./03-product-layer-report.md), [Security](./04-security-layer-report.md), [Technology](./06-technology-layer-report.md)
 
 ## Intra-Layer Relationships
 
@@ -33,6 +33,7 @@ User interface components, screens, and user experience elements.
 
 | Element                                             | Type                | Relationships |
 | --------------------------------------------------- | ------------------- | ------------- |
+| `ux.actioncomponent.agree-with-my-reason`           | `actioncomponent`   | 2             |
 | `ux.actioncomponent.bulk-select`                    | `actioncomponent`   | 3             |
 | `ux.actioncomponent.gold-mark-correct`              | `actioncomponent`   | 2             |
 | `ux.actioncomponent.not-an-element-button`          | `actioncomponent`   | 1             |
@@ -50,7 +51,9 @@ User interface components, screens, and user experience elements.
 | `ux.dataconfig.use-add-class-to-individual`         | `dataconfig`        | 1             |
 | `ux.dataconfig.use-add-proposal-individual`         | `dataconfig`        | 1             |
 | `ux.dataconfig.use-add-source`                      | `dataconfig`        | 1             |
+| `ux.dataconfig.use-advocate-hit-rates`              | `dataconfig`        | 1             |
 | `ux.dataconfig.use-advocates`                       | `dataconfig`        | 2             |
+| `ux.dataconfig.use-agree-with-claim`                | `dataconfig`        | 2             |
 | `ux.dataconfig.use-all-change-proposals`            | `dataconfig`        | 1             |
 | `ux.dataconfig.use-amend-change-proposal`           | `dataconfig`        | 3             |
 | `ux.dataconfig.use-apply-change-proposal`           | `dataconfig`        | 3             |
@@ -226,14 +229,14 @@ User interface components, screens, and user experience elements.
 | `ux.librarycomponent.type-to-confirm-dialog`        | `librarycomponent`  | 1             |
 | `ux.statepattern.crud-entity-pattern`               | `statepattern`      | 1             |
 | `ux.subview.add-source-panel`                       | `subview`           | 2             |
-| `ux.subview.advocate-inspector`                     | `subview`           | 1             |
+| `ux.subview.advocate-inspector`                     | `subview`           | 2             |
 | `ux.subview.advocate-panel`                         | `subview`           | 3             |
 | `ux.subview.attribute-removals`                     | `subview`           | 4             |
 | `ux.subview.blocked-change-fixes`                   | `subview`           | 5             |
 | `ux.subview.capture-why`                            | `subview`           | 2             |
 | `ux.subview.change-history-list`                    | `subview`           | 2             |
 | `ux.subview.chat-panel`                             | `subview`           | 5             |
-| `ux.subview.claim-inspector`                        | `subview`           | 7             |
+| `ux.subview.claim-inspector`                        | `subview`           | 8             |
 | `ux.subview.connection-refinement-review`           | `subview`           | 1             |
 | `ux.subview.connection-refinement-wizard`           | `subview`           | 7             |
 | `ux.subview.definition-refinement-review`           | `subview`           | 1             |
@@ -280,7 +283,7 @@ User interface components, screens, and user experience elements.
 | `ux.view.batch-detail-view`                         | `view`              | 0             |
 | `ux.view.benchmark-gold-view`                       | `view`              | 1             |
 | `ux.view.cascade-delete-dialog`                     | `view`              | 0             |
-| `ux.view.claims-view`                               | `view`              | 11            |
+| `ux.view.claims-view`                               | `view`              | 12            |
 | `ux.view.class-detail-view`                         | `view`              | 23            |
 | `ux.view.class-drawer`                              | `view`              | 18            |
 | `ux.view.classes-view`                              | `view`              | 7             |
@@ -356,6 +359,7 @@ flowchart TB
   testing --> ux
   ux --> api
   ux --> business
+  ux --> data_model
   ux --> motivation
   ux --> product
   ux --> security
@@ -475,6 +479,8 @@ flowchart TB
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.versioning-workflow`                                       | `ux.view.datasets-view`                                                      | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.librarycomponent` | `testing.testcoveragetarget.wide-diff-overlay`                                         | `ux.librarycomponent.side-by-side-diff`                                      | `ux`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.ux.view`             | `testing.testcoveragetarget.wide-diff-overlay`                                         | `ux.view.wide-diff-overlay`                                                  | `ux`         | `covers`     | many-to-many | medium   |
+| `ux.actioncomponent.satisfies.motivation.requirement`   | `ux.actioncomponent.agree-with-my-reason`                                              | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment`          | `motivation` | `satisfies`  | many-to-many | medium   |
+| `ux.actioncomponent.triggers.api.operation`             | `ux.actioncomponent.agree-with-my-reason`                                              | `api.operation.agree-with-claim`                                             | `api`        | `triggers`   | many-to-many | medium   |
 | `ux.actioncomponent.satisfies.motivation.requirement`   | `ux.actioncomponent.bulk-select`                                                       | `motivation.requirement.bulk-decisions-on-every-proposal-except-gold-checks` | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.actioncomponent.triggers.api.operation`             | `ux.actioncomponent.bulk-select`                                                       | `api.operation.apply-proposal`                                               | `api`        | `triggers`   | many-to-many | medium   |
 | `ux.actioncomponent.triggers.api.operation`             | `ux.actioncomponent.bulk-select`                                                       | `api.operation.reject-proposal`                                              | `api`        | `triggers`   | many-to-many | medium   |
@@ -496,6 +502,8 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-add-proposal-individual`                                            | `api.response.change-proposal-response`                                      | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.requestbody`                 | `ux.dataconfig.use-add-source`                                                         | `api.requestbody.add-source-request`                                         | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-add-source`                                                         | `api.response.source-response`                                               | `api`        | `maps-to`    | many-to-many | medium   |
+| `ux.dataconfig.maps-to.data-model.objectschema`         | `ux.dataconfig.use-advocate-hit-rates`                                                 | `data-model.objectschema.advocate-hit-rate`                                  | `data-model` | `maps-to`    | many-to-many | medium   |
+| `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-agree-with-claim`                                                   | `api.response.claim-response`                                                | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-all-change-proposals`                                               | `api.response.change-proposal-response`                                      | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.requestbody`                 | `ux.dataconfig.use-apply-change-proposal`                                              | `api.requestbody.change-proposal-apply-request`                              | `api`        | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                    | `ux.dataconfig.use-apply-change-proposal`                                              | `api.response.change-proposal-response`                                      | `api`        | `maps-to`    | many-to-many | medium   |
@@ -675,6 +683,7 @@ flowchart TB
 | `ux.librarycomponent.satisfies.motivation.requirement`  | `ux.librarycomponent.pane-rail`                                                        | `motivation.requirement.focus-by-folding-panes-to-rails`                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.librarycomponent.satisfies.motivation.requirement`  | `ux.librarycomponent.side-by-side-diff`                                                | `motivation.requirement.wide-side-by-side-diff`                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.advocate-form-modal`                                                          | `product.feature.advocates-page`                                             | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                      | `ux.view.advocates-view`                                                               | `product.feature.advocate-hit-rate`                                          | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.advocates-view`                                                               | `product.feature.advocates-page`                                             | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.satisfies.motivation.requirement`              | `ux.view.advocates-view`                                                               | `motivation.requirement.advocates-advise-and-people-decide`                  | `motivation` | `satisfies`  | many-to-many | medium   |
 | `ux.view.depends-on.technology.systemsoftware`          | `ux.view.app-shell-view`                                                               | `technology.systemsoftware.axios`                                            | `technology` | `depends-on` | many-to-many | medium   |
@@ -689,7 +698,9 @@ flowchart TB
 | `ux.view.realizes.product.feature`                      | `ux.view.batch-detail-view`                                                            | `product.feature.runs-page`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.benchmark-gold-view`                                                          | `product.feature.gold-mode`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.cascade-delete-dialog`                                                        | `product.feature.schema-and-data-pages`                                      | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                      | `ux.view.claims-view`                                                                  | `product.feature.claim-history`                                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.claims-view`                                                                  | `product.feature.claims-page`                                                | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                      | `ux.view.claims-view`                                                                  | `product.feature.proposal-review-splits-its-reasons-into-claims`             | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.class-detail-view`                                                            | `product.feature.mapping-pages`                                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.class-detail-view`                                                            | `product.feature.pending-changes-on-entity-pages`                            | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                      | `ux.view.class-detail-view`                                                            | `product.feature.schema-and-data-pages`                                      | `product`    | `realizes`   | many-to-many | medium   |
@@ -812,6 +823,29 @@ flowchart TB
 | `ux.view.serves.business.businessrole`                  | `ux.view.wide-diff-overlay`                                                            | `business.businessrole.reviewer`                                             | `business`   | `serves`     | many-to-many | medium   |
 
 ## Element Reference
+
+### Agree With My Reason {#agree-with-my-reason}
+
+**ID**: `ux.actioncomponent.agree-with-my-reason`
+
+**Type**: `actioncomponent`
+
+#2023: on a claim split from the person's own decision reason, one click records their verdict as written; no verdict is recorded without it.
+
+#### Attributes
+
+| Name | Value  |
+| ---- | ------ |
+| type | button |
+
+#### Relationships
+
+| Type        | Related Element                                                     | Predicate   | Direction |
+| ----------- | ------------------------------------------------------------------- | ----------- | --------- |
+| inter-layer | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment` | `satisfies` | outbound  |
+| inter-layer | `api.operation.agree-with-claim`                                    | `triggers`  | outbound  |
+| intra-layer | `ux.dataconfig.use-agree-with-claim`                                | `binds-to`  | outbound  |
+| intra-layer | `ux.view.claims-view`                                               | `composes`  | inbound   |
 
 ### Bulk Select {#bulk-select}
 
@@ -1219,6 +1253,28 @@ POST /api/sources. Refreshes sources and datasets after it: the first source of 
 | inter-layer | `api.response.source-response`       | `maps-to`  | outbound  |
 | intra-layer | `ux.subview.add-source-panel`        | `binds-to` | inbound   |
 
+### useAdvocateHitRates {#useadvocatehitrates}
+
+**ID**: `ux.dataconfig.use-advocate-hit-rates`
+
+**Type**: `dataconfig`
+
+#2025: an advocate's hit rate per persona version, from the advocate read.
+
+#### Attributes
+
+| Name   | Value             |
+| ------ | ----------------- |
+| source | api               |
+| target | advocate.hit_rate |
+
+#### Relationships
+
+| Type        | Related Element                             | Predicate  | Direction |
+| ----------- | ------------------------------------------- | ---------- | --------- |
+| inter-layer | `data-model.objectschema.advocate-hit-rate` | `maps-to`  | outbound  |
+| intra-layer | `ux.subview.advocate-inspector`             | `binds-to` | inbound   |
+
 ### useAdvocates {#useadvocates}
 
 **ID**: `ux.dataconfig.use-advocates`
@@ -1240,6 +1296,29 @@ GET /api/advocates (include_retired when asked).
 | ----------- | ---------------------------------- | ---------- | --------- |
 | intra-layer | `ux.subview.taxonomy-panel-editor` | `binds-to` | inbound   |
 | intra-layer | `ux.view.advocates-view`           | `binds-to` | inbound   |
+
+### useAgreeWithClaim {#useagreewithclaim}
+
+**ID**: `ux.dataconfig.use-agree-with-claim`
+
+**Type**: `dataconfig`
+
+POST /api/claims/\{claim_id\}/agree.
+
+#### Attributes
+
+| Name   | Value |
+| ------ | ----- |
+| source | api   |
+| target | claim |
+
+#### Relationships
+
+| Type        | Related Element                           | Predicate  | Direction |
+| ----------- | ----------------------------------------- | ---------- | --------- |
+| inter-layer | `api.response.claim-response`             | `maps-to`  | outbound  |
+| intra-layer | `ux.actioncomponent.agree-with-my-reason` | `binds-to` | inbound   |
+| intra-layer | `ux.subview.claim-inspector`              | `binds-to` | inbound   |
 
 ### useAllChangeProposals {#useallchangeproposals}
 
@@ -5364,7 +5443,7 @@ Add a file, web page or text as a source.
 
 **Type**: `subview`
 
-The selected advocate: who it speaks for, its perspective, its stated bar for oppose when it has one, its configuration, version and digest, the panels it sits on, and edit and retire actions.
+The selected advocate: who it speaks for, its perspective, its stated bar for oppose when it has one, its configuration, version and digest, its hit rate per persona version from judged claims (#2025), the panels it sits on, and edit and retire actions.
 
 #### Attributes
 
@@ -5374,9 +5453,10 @@ The selected advocate: who it speaks for, its perspective, its stated bar for op
 
 #### Relationships
 
-| Type        | Related Element          | Predicate  | Direction |
-| ----------- | ------------------------ | ---------- | --------- |
-| intra-layer | `ux.view.advocates-view` | `composes` | inbound   |
+| Type        | Related Element                        | Predicate  | Direction |
+| ----------- | -------------------------------------- | ---------- | --------- |
+| intra-layer | `ux.dataconfig.use-advocate-hit-rates` | `binds-to` | outbound  |
+| intra-layer | `ux.view.advocates-view`               | `composes` | inbound   |
 
 ### Advocate panel {#advocate-panel}
 
@@ -5503,12 +5583,13 @@ Chat with the workspace assistant: streamed turns, tool calls and page context.
 
 **Type**: `subview`
 
-Inspector for one claim: triage answers and verdict form. The verdict form offers the categories the claim's triage run used (from its triage probabilities) plus the neutral default categories, not a client's list.
+Inspector for one claim: state, triage answers, verdict form and verdict history, the proposal that resolved it or the split that superseded it (#2022, #2028), and Agree for a claim from the person's own decision reason (#2023). The verdict form offers the categories the claim's triage run used (from its triage probabilities) plus the neutral default categories, not a client's list.
 
 #### Relationships
 
 | Type        | Related Element                         | Predicate  | Direction |
 | ----------- | --------------------------------------- | ---------- | --------- |
+| intra-layer | `ux.dataconfig.use-agree-with-claim`    | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-claim-categories`    | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-classes-by-ids`      | `binds-to` | outbound  |
 | intra-layer | `ux.dataconfig.use-clear-claim-verdict` | `binds-to` | outbound  |
@@ -6277,6 +6358,7 @@ The Advocates page: the workspace's advocates (active, or with retired ones) wit
 | ----------- | ----------------------------------------------------------- | ----------- | --------- |
 | inter-layer | `navigation.route.advocates-route`                          | `maps-to`   | inbound   |
 | inter-layer | `testing.testcoveragetarget.advocates`                      | `covers`    | inbound   |
+| inter-layer | `product.feature.advocate-hit-rate`                         | `realizes`  | outbound  |
 | inter-layer | `product.feature.advocates-page`                            | `realizes`  | outbound  |
 | inter-layer | `motivation.requirement.advocates-advise-and-people-decide` | `satisfies` | outbound  |
 | intra-layer | `ux.dataconfig.use-advocates`                               | `binds-to`  | outbound  |
@@ -6400,7 +6482,7 @@ Confirm a delete that cascades to dependent entities.
 
 **Type**: `view`
 
-A taxonomy's claims with triage and verdicts.
+A taxonomy's claims with triage and verdicts, filtered by state (default those still needing attention) and by proposal (?proposal), each row with its state (#2022, #2023, #2028).
 
 #### Attributes
 
@@ -6411,21 +6493,24 @@ A taxonomy's claims with triage and verdicts.
 
 #### Relationships
 
-| Type        | Related Element                       | Predicate  | Direction |
-| ----------- | ------------------------------------- | ---------- | --------- |
-| inter-layer | `navigation.route.claims-route`       | `maps-to`  | inbound   |
-| inter-layer | `product.feature.claims-page`         | `realizes` | outbound  |
-| intra-layer | `ux.dataconfig.use-claim`             | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-claim-categories`  | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-claims`            | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-classes-by-ids`    | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-entities-by-id`    | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-entity-type-query` | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-export-claims`     | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-properties-by-ids` | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-schemes-by-ids`    | `binds-to` | outbound  |
-| intra-layer | `ux.dataconfig.use-taxonomies`        | `binds-to` | outbound  |
-| intra-layer | `ux.subview.claim-inspector`          | `composes` | outbound  |
+| Type        | Related Element                                                  | Predicate  | Direction |
+| ----------- | ---------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `navigation.route.claims-route`                                  | `maps-to`  | inbound   |
+| inter-layer | `product.feature.claim-history`                                  | `realizes` | outbound  |
+| inter-layer | `product.feature.claims-page`                                    | `realizes` | outbound  |
+| inter-layer | `product.feature.proposal-review-splits-its-reasons-into-claims` | `realizes` | outbound  |
+| intra-layer | `ux.dataconfig.use-claim`                                        | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-claim-categories`                             | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-claims`                                       | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-classes-by-ids`                               | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-entities-by-id`                               | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-entity-type-query`                            | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-export-claims`                                | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-properties-by-ids`                            | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-schemes-by-ids`                               | `binds-to` | outbound  |
+| intra-layer | `ux.dataconfig.use-taxonomies`                                   | `binds-to` | outbound  |
+| intra-layer | `ux.actioncomponent.agree-with-my-reason`                        | `composes` | outbound  |
+| intra-layer | `ux.subview.claim-inspector`                                     | `composes` | outbound  |
 
 ### Class Detail View {#class-detail-view}
 
@@ -7989,4 +8074,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-05T14:04:50.826Z | Model Version: 0.1.0
+Generated: 2026-12-07T22:00:45.749Z | Model Version: 0.1.0
