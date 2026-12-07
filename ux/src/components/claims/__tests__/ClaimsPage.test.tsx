@@ -110,6 +110,21 @@ describe("ClaimsPage", () => {
     const verdict = screen.getByRole("radiogroup", { name: "Verdict" });
     await user.click(within(verdict).getByRole("radio", { name: "With verdict" }));
     expect(onSearchChange).toHaveBeenLastCalledWith({ taxonomy: "tax-1", verdict: "with" });
+
+    const state = screen.getByRole("radiogroup", { name: "State" });
+    expect(state).toHaveAttribute("data-testid", "claims-state-filter");
+    await user.click(within(state).getByRole("radio", { name: "resolved" }));
+    expect(onSearchChange).toHaveBeenLastCalledWith({ taxonomy: "tax-1", state: "resolved" });
+  });
+
+  it("shows each claim's state and sends the URL's state filter to the claims API", async () => {
+    renderPage({ taxonomy: "tax-1", state: "resolved" });
+
+    await screen.findByTestId("claim-row-claim-1");
+    expect(screen.getByTestId("claim-state-cell-claim-1")).toHaveTextContent("open");
+    expect(screen.getByTestId("claim-state-cell-claim-1")).toHaveClass("chip--amber");
+    expect(screen.getByTestId("claim-state-cell-claim-2")).toHaveTextContent("not a defect");
+    expect(requests.lists.at(-1)!.get("state")).toBe("resolved");
   });
 
   it("selects a claim on row click", async () => {

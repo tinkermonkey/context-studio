@@ -2979,6 +2979,21 @@ selectors:
   - selector: claims-validity-filter
     component: src/components/claims/ClaimsPage.tsx
     description: "Triage validity FilterDropdown trigger (any, or one validity the triage chose)"
+  - selector: claims-state-filter
+    component: src/components/claims/ClaimsPage.tsx
+    description: 'State SegmentedControl (radiogroup "State"): all, open, resolved, not a defect'
+  - selector: claim-state-cell-*
+    component: src/components/claims/ClaimsPage.tsx
+    description: "A claim row's state chip: open, resolved or not a defect"
+  - selector: claim-state
+    component: src/components/claims/ClaimInspector.tsx
+    description: "The selected claim's state chip"
+  - selector: claim-resolved-by
+    component: src/components/claims/ClaimInspector.tsx
+    description: "Line naming the proposal that resolved the claim; only on a resolved claim"
+  - selector: claim-resolved-by-link
+    component: src/components/claims/ClaimInspector.tsx
+    description: "Link to the resolving proposal's review page, on the resolving operation"
   - selector: claims-triage-filter
     component: src/components/claims/ClaimsPage.tsx
     description: 'Triage SegmentedControl (radiogroup "Triage"): all, triaged, untriaged'

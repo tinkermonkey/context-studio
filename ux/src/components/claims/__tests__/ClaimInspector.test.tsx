@@ -37,6 +37,32 @@ afterAll(() => server.close());
 const taxonomy = { id: "tax-1", label: "dr_spec" };
 
 describe("ClaimInspector", () => {
+  it("shows an open claim's state, and for a resolved one the proposal that resolved it", () => {
+    const { rerender } = render(
+      <ClaimInspector claim={claimOne} taxonomy={taxonomy} onClose={vi.fn()} />,
+    );
+    expect(screen.getByTestId("claim-state")).toHaveTextContent("open");
+    expect(screen.queryByTestId("claim-resolved-by")).not.toBeInTheDocument();
+
+    rerender(
+      <ClaimInspector
+        claim={{
+          ...claimOne,
+          state: "resolved",
+          resolved_by_proposal_id: "prop-9",
+          resolved_by_operation_id: "op-3",
+        }}
+        taxonomy={taxonomy}
+        onClose={vi.fn()}
+      />,
+    );
+    expect(screen.getByTestId("claim-state")).toHaveTextContent("resolved");
+    expect(screen.getByTestId("claim-resolved-by-link")).toHaveAttribute(
+      "href",
+      "/app/proposals/prop-9?selected=op-3",
+    );
+  });
+
   it("shows the claim, its source note and the entities it names", async () => {
     const onClose = vi.fn();
     const user = userEvent.setup();

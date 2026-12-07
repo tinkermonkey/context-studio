@@ -27,6 +27,7 @@ export const claimOne: Claim = {
   affected_ids: ["cls-actor", "attr-name", "prop-serves"],
   unresolved_refs: ["business.businessactor.nickname"],
   proposed_change: null,
+  state: "open",
   triage: {
     validity: "real_defect",
     validity_probabilities: {
@@ -62,6 +63,7 @@ export const claimTwo: Claim = {
   subject_id: "cls-actor",
   affected_ids: [],
   unresolved_refs: [],
+  state: "not_a_defect",
   triage: null,
   verdict: {
     validity: "works_as_designed",

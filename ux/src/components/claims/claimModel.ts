@@ -1,4 +1,4 @@
-import type { Claim, ClaimFilters, Validity } from "@/api/services/claims";
+import type { Claim, ClaimFilters, ClaimState, Validity } from "@/api/services/claims";
 
 export const VALIDITIES: Validity[] = [
   "real_defect",
@@ -21,6 +21,25 @@ export const VALIDITY_VARIANT: Record<Validity, "rose" | "emerald" | "amber" | "
   judgment_call: "amber",
   out_of_scope: "neutral",
 };
+
+export const CLAIM_STATES: ClaimState[] = ["open", "resolved", "not_a_defect"];
+
+export const STATE_LABELS: Record<ClaimState, string> = {
+  open: "open",
+  resolved: "resolved",
+  not_a_defect: "not a defect",
+};
+
+/** Open claims need work; resolved ones are done; not-a-defect ones need none. */
+export const STATE_VARIANT: Record<ClaimState, "amber" | "emerald" | "neutral"> = {
+  open: "amber",
+  resolved: "emerald",
+  not_a_defect: "neutral",
+};
+
+export function isClaimState(value: unknown): value is ClaimState {
+  return CLAIM_STATES.includes(value as ClaimState);
+}
 
 /** Severity 0 to 3. */
 export const SEVERITY_LABELS = ["cosmetic", "minor", "significant", "blocking"] as const;
@@ -78,6 +97,7 @@ export interface ClaimsSearch {
   validity?: Validity;
   triage?: TriageFilter;
   verdict?: VerdictFilter;
+  state?: ClaimState;
   /** The selected claim's id. */
   selected?: string;
 }
@@ -89,5 +109,6 @@ export function apiFilters(search: ClaimsSearch): ClaimFilters {
     validity: search.validity,
     triaged: search.triage === undefined ? undefined : search.triage === "triaged",
     has_verdict: search.verdict === undefined ? undefined : search.verdict === "with",
+    state: search.state,
   };
 }

@@ -20,14 +20,18 @@ import { ErrorBanner } from "@/components/ui/ErrorBanner";
 import { useToasts } from "@/components/ui/Toast";
 import { downloadText } from "@/lib/download";
 import {
+  CLAIM_STATES,
   FIX_SCOPE_LABELS,
   SEVERITY_LABELS,
+  STATE_LABELS,
+  STATE_VARIANT,
   VALIDITIES,
   VALIDITY_LABELS,
   VALIDITY_VARIANT,
   apiFilters,
   formatProbability,
   formatScore,
+  isClaimState,
   isValidity,
   triageConfidence,
   type ClaimsSearch,
@@ -40,6 +44,11 @@ import "./claims.css";
 
 const ALL = "all";
 const DEFAULT_PAGE_SIZE: number = LIST_PAGE_SIZES[0];
+
+const STATE_OPTIONS = [
+  { value: ALL, label: "All" },
+  ...CLAIM_STATES.map((state) => ({ value: state, label: STATE_LABELS[state] })),
+];
 
 const TRIAGE_OPTIONS = [
   { value: ALL, label: "All" },
@@ -58,6 +67,7 @@ interface ClaimRow {
   id: string;
   claim: Claim;
   subject?: ClaimEntity;
+  state: Claim["state"];
   triage: Claim["triage"];
   severity: string;
   fixScope: string;
@@ -90,6 +100,16 @@ const columns: Column<ClaimRow>[] = [
       ) : (
         <span className="entity-muted-cell">—</span>
       ),
+  },
+  {
+    key: "state",
+    label: "State",
+    width: "130px",
+    render: (_, { claim }) => (
+      <Chip variant={STATE_VARIANT[claim.state]} data-testid={`claim-state-cell-${claim.id}`}>
+        {STATE_LABELS[claim.state]}
+      </Chip>
+    ),
   },
   {
     key: "triage",
@@ -210,6 +230,7 @@ export function ClaimsPage({ search, onSearchChange }: ClaimsPageProps) {
     id: claim.id,
     claim,
     subject: claim.subject_id ? subjects.get(claim.subject_id) : undefined,
+    state: claim.state,
     triage: claim.triage,
     severity: formatScore(claim.triage?.severity, SEVERITY_LABELS),
     fixScope: formatScore(claim.triage?.fix_scope, FIX_SCOPE_LABELS),
@@ -302,6 +323,14 @@ export function ClaimsPage({ search, onSearchChange }: ClaimsPageProps) {
             </FilterDropdown.Panel>
           </FilterDropdown>
 
+          <SegmentedControl
+            value={search.state ?? ALL}
+            onChange={(value) => update({ state: isClaimState(value) ? value : undefined })}
+            options={STATE_OPTIONS}
+            disabled={!taxonomyId}
+            aria-label="State"
+            data-testid="claims-state-filter"
+          />
           <SegmentedControl
             value={search.triage ?? ALL}
             onChange={(value) =>
