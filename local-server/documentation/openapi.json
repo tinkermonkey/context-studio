@@ -9437,6 +9437,24 @@
               "title": "Validity"
             },
             "description": "Only claims triaged as this"
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ClaimState"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only open claims, resolved ones (an applied proposal operation names them) or those judged not a defect",
+              "title": "State"
+            },
+            "description": "Only open claims, resolved ones (an applied proposal operation names them) or those judged not a defect"
           }
         ],
         "responses": {
@@ -9624,6 +9642,24 @@
               "title": "Validity"
             },
             "description": "Only claims triaged as this"
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ClaimState"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only open claims, resolved ones (an applied proposal operation names them) or those judged not a defect",
+              "title": "State"
+            },
+            "description": "Only open claims, resolved ones (an applied proposal operation names them) or those judged not a defect"
           }
         ],
         "responses": {
@@ -14191,6 +14227,34 @@
             ],
             "title": "Source Run Id"
           },
+          "state": {
+            "$ref": "#/components/schemas/ClaimState",
+            "description": "resolved once an applied proposal operation names the claim, else not_a_defect once a person judged it something other than a real defect, else open"
+          },
+          "resolved_by_operation_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved By Operation Id",
+            "description": "The applied operation that resolved it; null while none has"
+          },
+          "resolved_by_proposal_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved By Proposal Id",
+            "description": "The proposal of that operation"
+          },
           "triage": {
             "anyOf": [
               {
@@ -14230,11 +14294,22 @@
           "note_source",
           "id",
           "taxonomy_id",
+          "state",
           "created_at",
           "updated_at"
         ],
         "title": "ClaimResponse",
         "description": "A stored claim, with its triage and verdict once given."
+      },
+      "ClaimState": {
+        "type": "string",
+        "enum": [
+          "open",
+          "resolved",
+          "not_a_defect"
+        ],
+        "title": "ClaimState",
+        "description": "Where a claim stands.\n\nDerived, never stored: `resolved` when an applied proposal operation names\nthe claim (a rejected, withdrawn or reverted one leaves it open),\n`not_a_defect` when a person judged it something other than a real defect,\nelse `open`."
       },
       "ClaimTriageSchema": {
         "properties": {
@@ -23126,6 +23201,14 @@
             ],
             "title": "Replacement",
             "description": "A property (relationship type) or class delete only: what replaces it, by id, identifier or \"$<ref>\" of an earlier create of the same kind. A relationship type's domain and range are compared with the deleted type's (see replacement_check); a class's replacement tells a mirroring client what to migrate its elements to"
+          },
+          "resolves_claim_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Resolves Claim Ids",
+            "description": "Ids of the taxonomy's claims this operation resolves: once it applies they read resolved, with the operation and its proposal named. While it is pending, rejected or withdrawn they stay as they were. Each must be a claim of the proposal's taxonomy"
           }
         },
         "type": "object",
@@ -23447,6 +23530,14 @@
             "type": "array",
             "title": "Amendments",
             "description": "Its earlier versions, oldest first, each {fields, base, rationale, probability, evidence, amended_at}: what each amendment replaced"
+          },
+          "resolves_claim_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Resolves Claim Ids",
+            "description": "Ids of the taxonomy's claims this operation resolves: once it applies they read resolved, with the operation and its proposal named. While it is pending, rejected or withdrawn they stay as they were"
           },
           "text_edits": {
             "additionalProperties": {

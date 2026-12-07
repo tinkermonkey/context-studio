@@ -22,7 +22,7 @@ from adapters.chat.tools import (
 from adapters.web.schemas.claims import ClaimInput, ClaimResponse
 from domain.chat.value_objects import ToolOutcome
 from domain.ontology.exceptions import EntityNotFoundError
-from domain.versioning.claims import ClaimFilter, ClaimService, Validity
+from domain.versioning.claims import ClaimFilter, ClaimService, ClaimState, Validity
 
 _CLAIM_SCHEMA = {
     "type": "object",
@@ -113,8 +113,10 @@ class ListClaimsTool(ToolBase):
     description = (
         "List a taxonomy's claims, oldest first, with each one's triage (a decision"
         " model's validity, category, severity and fix scope) and verdict (a person's"
-        " judgment) when it has them. Filter by subject_id, note_ref, triaged,"
-        " has_verdict or validity."
+        " judgment) when it has them, and its state: open, resolved (an applied proposal"
+        " operation named it in resolves_claim_ids; resolved_by_proposal_id says which)"
+        " or not_a_defect (a person judged it something other than a real defect)."
+        " Filter by subject_id, note_ref, triaged, has_verdict, validity or state."
     )
     input_schema = {
         "type": "object",
@@ -125,6 +127,7 @@ class ListClaimsTool(ToolBase):
             "triaged": {"type": "boolean"},
             "has_verdict": {"type": "boolean"},
             "validity": {"type": "string", "enum": [v.value for v in Validity]},
+            "state": {"type": "string", "enum": [s.value for s in ClaimState]},
             "limit": {"type": "integer", "minimum": 1, "maximum": 500, "default": 50},
             "offset": {"type": "integer", "minimum": 0, "default": 0},
         },
@@ -136,6 +139,7 @@ class ListClaimsTool(ToolBase):
 
     def run(self, args: dict[str, Any]) -> ToolOutcome:
         validity = optional_str(args, "validity")
+        state = optional_str(args, "state")
         for name in ("triaged", "has_verdict"):
             if args.get(name) is not None and not isinstance(args[name], bool):
                 raise ToolArgumentError(f"'{name}' must be true or false")
@@ -147,6 +151,7 @@ class ListClaimsTool(ToolBase):
                 triaged=args.get("triaged"),
                 has_verdict=args.get("has_verdict"),
                 validity=Validity(validity) if validity else None,
+                state=ClaimState(state) if state else None,
             )
         except ValueError as exc:
             raise ToolArgumentError(str(exc)) from None

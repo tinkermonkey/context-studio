@@ -557,7 +557,8 @@ class OperationDraft:
     create; it is stored, resolved, as `proposed_replacement_id`. `base` and
     `status` are not submitted: the service captures and tracks them.
     `alternatives` are an individual create's near matches (see
-    ProposedOperation).
+    ProposedOperation). `resolves_claim_ids` are the claims of the proposal's
+    taxonomy the operation resolves once it applies.
     """
 
     seq: int
@@ -573,6 +574,7 @@ class OperationDraft:
     claimed_scope: ChangeScope | str | None = None
     replacement: str | None = None
     alternatives: list[dict[str, Any]] = field(default_factory=list)
+    resolves_claim_ids: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -635,6 +637,9 @@ class ProposedOperation:
         amendments: Its earlier versions, oldest first, each {"fields",
             "base", "rationale", "probability", "evidence", "amended_at"}: what
             an amendment replaced (#1624)
+        resolves_claim_ids: Ids of the taxonomy's claims this operation resolves:
+            once it applies they read resolved, with it named; while it is
+            pending, rejected or withdrawn they stay as they were
         split_from: Made by a reviewer's split (ProposalService.split): for a
             part, the individual create it was split from; for a relationship
             carried over to a part, the relationship create it copies. None
@@ -673,6 +678,7 @@ class ProposedOperation:
     amended_at: datetime | None = None
     amendments: list[dict[str, Any]] = field(default_factory=list)
     text_edits: dict[str, list[dict[str, str]]] = field(default_factory=dict)
+    resolves_claim_ids: list[str] = field(default_factory=list)
     split_from: str | None = None
     id: str = field(default_factory=lambda: str(uuid4()))
 

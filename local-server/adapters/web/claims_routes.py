@@ -27,7 +27,7 @@ from adapters.web.schemas.claims import (
 from adapters.web.schemas.ontology import ListResponse
 from domain.ontology.exceptions import EntityNotFoundError
 from domain.pipelines.claim_triage.categories import ClaimTriageCategories
-from domain.versioning.claims import ClaimFilter, ClaimService, Validity
+from domain.versioning.claims import ClaimFilter, ClaimService, ClaimState, Validity
 from domain.versioning.gold import DECIDED_BY_USER
 from utils.async_executor import run_sync_in_executor
 from utils.logger import get_logger
@@ -57,6 +57,11 @@ def _claim_filter(
     triaged: Optional[bool] = Query(None, description="Only triaged (true) or untriaged (false)"),
     has_verdict: Optional[bool] = Query(None, description="Only with (true) or without a verdict"),
     validity: Optional[Validity] = Query(None, description="Only claims triaged as this"),
+    state: Optional[ClaimState] = Query(
+        None,
+        description="Only open claims, resolved ones (an applied proposal operation names "
+        "them) or those judged not a defect",
+    ),
 ) -> ClaimFilter:
     """The list and export routes' filters."""
     return ClaimFilter(
@@ -66,6 +71,7 @@ def _claim_filter(
         triaged=triaged,
         has_verdict=has_verdict,
         validity=validity,
+        state=state,
     )
 
 

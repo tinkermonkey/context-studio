@@ -641,6 +641,7 @@ async def lifespan(app: FastAPI):
             source_repo=SQLiteSourceRepository(local_session_factory),
             mapping_service=mapping_service,
             litmus_service=litmus_service,
+            claims=SQLiteClaimRepository(shared_session_factory),
         )
         approval_policy_service = ApprovalPolicyService(
             approval_policy_repo, cast(OntologyRepository, ontology_repo)

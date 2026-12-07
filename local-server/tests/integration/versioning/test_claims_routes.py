@@ -134,6 +134,26 @@ def test_filters(client, service):
     assert client.get(f"/api/taxonomies/{T}/claims", params={"validity": "nope"}).status_code == 422
 
 
+def test_state_is_shown_and_filters(client):
+    stored = client.post(f"/api/taxonomies/{T}/claims", json=body("n1#1", "n2#1")).json()
+    assert [c["state"] for c in stored] == ["open", "open"]
+    assert stored[0]["resolved_by_operation_id"] is None
+    client.put(f"/api/claims/{stored[0]['id']}/verdict", json={"validity": "works_as_designed"})
+    client.put(f"/api/claims/{stored[1]['id']}/verdict", json={"validity": "real_defect"})
+
+    def keys(**params):
+        return [
+            c["key"]
+            for c in client.get(f"/api/taxonomies/{T}/claims", params=params).json()["items"]
+        ]
+
+    assert keys(state="not_a_defect") == ["n1#1"]
+    assert keys(state="open") == ["n2#1"]
+    assert keys(state="resolved") == []
+    assert client.get(f"/api/claims/{stored[0]['id']}").json()["state"] == "not_a_defect"
+    assert client.get(f"/api/taxonomies/{T}/claims", params={"state": "nope"}).status_code == 422
+
+
 def test_verdict_set_and_clear(client):
     claim_id = client.post(f"/api/taxonomies/{T}/claims", json=body("n1#1")).json()[0]["id"]
 

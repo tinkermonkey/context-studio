@@ -332,6 +332,15 @@ OPERATION_SCHEMA: dict[str, Any] = {
                 " (0 included), pipelines' operations too; a person decides it"
             ),
         },
+        "resolves_claim_ids": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": (
+                "Ids of the taxonomy's claims (list_claims) this change resolves: once it"
+                " applies they read resolved, with this proposal named. While it is pending,"
+                " rejected or withdrawn they stay open"
+            ),
+        },
         "replacement": {
             "type": "string",
             "description": (
@@ -753,6 +762,7 @@ def _merged(item: dict[str, Any], operation: Any) -> dict[str, Any]:
         "probability": operation.probability,
         "replacement": operation.proposed_replacement_id,
         "alternatives": operation.alternatives,
+        "resolves_claim_ids": operation.resolves_claim_ids,
     }
     merged = {**kept, **item}
     if isinstance(item.get("fields"), dict):
@@ -874,6 +884,7 @@ def _drafts(raw: Sequence[Any]) -> tuple[list[OperationDraft], list[OperationErr
                 probability=item.get("probability"),
                 replacement=item.get("replacement"),
                 alternatives=item.get("alternatives") or [],
+                resolves_claim_ids=item.get("resolves_claim_ids") or [],
             )
         )
     return drafts, errors

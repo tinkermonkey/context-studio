@@ -530,6 +530,7 @@ def _drafts(operations: list[ProposedOperationRequest]) -> list[OperationDraft]:
             claimed_scope=o.scope,
             replacement=o.replacement,
             alternatives=[a.model_dump() for a in o.alternatives],
+            resolves_claim_ids=o.resolves_claim_ids,
         )
         for o in operations
     ]
