@@ -693,3 +693,15 @@ application.applicationfunction.boilerplate-section-skip:
     created_at: 2026-12-04T21:39:34.246Z
     updated_at: 2026-12-04T21:39:34.246Z
     version: 1
+application.applicationfunction.advocate-hit-rate:
+  id: 0481a519-4ada-429f-86df-ff8d5204c4c5
+  path: application.applicationfunction.advocate-hit-rate
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Advocate Hit Rate
+  description: "#2025: counts an advocate's judged claims (note source agent, naming the advocate) by verdict validity, per advocate and per persona version, with the number judged; read by list_advocates, the advocates API and the Advocates page."
+  metadata:
+    created_at: 2026-12-05T13:11:08.311Z
+    updated_at: 2026-12-05T13:11:08.311Z
+    version: 1

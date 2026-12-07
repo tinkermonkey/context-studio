@@ -13,38 +13,10 @@ description: |-
 
   **Done when:** each issue's done-when holds, and the model describes what was built (this plan verified against the as-built and landed with the last PR of the milestone).
 created: 2026-12-05T13:10:24.996Z
-modified: 2026-12-05T13:13:10.533Z
-status: staged
+modified: 2026-12-07T20:18:39.038Z
+status: committed
 baseSnapshot: v2:sha256:97f0b5b5877d2b0a402f5bb2bf5dacfb93942142a3edc056651a4badc4800dd5
 origin:
   kind: plan
 purpose: plan
-stats:
-  additions: 161
-  modifications: 27
-  deletions: 0
-lastSequence: 188
-unstaged:
-  - sequence: 16
-    removedAt: 188
-    change:
-      type: add
-      elementId: ux.dataconfig.use-agree-with-claim
-      layerName: ux
-      after:
-        id: 65e796f8-ec71-4a15-987c-05a64a41217f
-        path: ux.dataconfig.use-agree-with-claim
-        spec_node_id: ux.dataconfig
-        type: dataconfig
-        layer_id: ux
-        name: useAgreeWithClaim
-        description: POST /api/claims/{claim_id}/agree.
-        attributes:
-          source: api
-          target: claim
-        metadata:
-          created_at: 2026-12-05T13:11:08.313Z
-          updated_at: 2026-12-05T13:11:08.313Z
-          version: 1
-      timestamp: 2026-12-05T13:11:08.379Z
-    rewritten: true
+lastSequence: 191

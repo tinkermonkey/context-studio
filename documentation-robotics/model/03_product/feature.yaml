@@ -200,7 +200,7 @@ product.feature.claims-page:
   type: feature
   layer_id: product
   name: Claims Page
-  description: "/app/claims: filter, claim inspector, verdicts and export."
+  description: "/app/claims: filter (by state, default those still needing attention, and by the proposal a claim's note came from), claim inspector (state, verdict history, the resolving proposal, supersession), verdicts, a one-click agree on claims from the person's own decision reasons, and export (#2022, #2023, #2028)."
   attributes:
     priority: medium
     status: delivered
@@ -673,7 +673,7 @@ product.feature.advocates-page:
   type: feature
   layer_id: product
   name: Advocates page
-  description: Define, edit and retire advocates, and assign a panel of them to each taxonomy.
+  description: Define, edit and retire advocates, and assign a panel of them to each taxonomy. Each advocate shows its hit rate per persona version from judged claims (#2025).
   attributes:
     priority: medium
     status: proposed
@@ -794,4 +794,94 @@ product.feature.capture-the-why-in-review:
   metadata:
     created_at: 2026-12-05T01:07:56.325Z
     updated_at: 2026-12-05T01:07:56.325Z
+    version: 1
+product.feature.claims-from-conversations:
+  id: 90c9de63-f5ba-4924-81f4-67d92df07c15
+  path: product.feature.claims-from-conversations
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Claims from conversations
+  description: "#2021: when a subject-matter expert works through a taxonomy with Claude Code or another MCP client, a problem or intent they state becomes a claim (submit_claims, note source reviewer, note ref conversation:<client>:<date>, note text their words) and their judgment a verdict (judge_claim, adjudicated_by their name). The agent checks list_claims on the entity first so a judgment lands on the existing claim. The MCP server's instructions say when to record; the practice's rules (tinkermonkey/claude-plugins) say the same for Claude Code sessions."
+  attributes:
+    status: planned
+    priority: high
+  metadata:
+    created_at: 2026-12-05T13:11:13.829Z
+    updated_at: 2026-12-05T13:11:13.829Z
+    version: 1
+product.feature.proposals-resolve-claims:
+  id: 70e7816b-2dea-428b-b7ed-3fe14ad101c5
+  path: product.feature.proposals-resolve-claims
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Proposals resolve claims
+  description: "#2022: a proposal's operation names the claims it resolves (REST create and amend, MCP propose_changes); once that operation applies, each claim reads resolved with the proposal and operation named. Rejected or withdrawn, the claims stay open."
+  attributes:
+    status: planned
+    priority: high
+  metadata:
+    created_at: 2026-12-05T13:11:13.829Z
+    updated_at: 2026-12-05T13:11:13.829Z
+    version: 1
+product.feature.claim-history:
+  id: d519d664-af7e-4b21-89e2-cc49930d2383
+  path: product.feature.claim-history
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Claim history
+  description: "#2028: a claim reads open, triaged, judged, resolved, not a defect or superseded; lists and the Claims page default to those still needing attention. A re-split supersedes instead of deleting, verdicts keep their history, a note's text is stored once, and the claims export carries states, verdict history and supersession."
+  attributes:
+    status: planned
+    priority: high
+  metadata:
+    created_at: 2026-12-05T13:11:13.829Z
+    updated_at: 2026-12-05T13:11:13.829Z
+    version: 1
+product.feature.proposal-review-splits-its-reasons-into-claims:
+  id: 7a0a46bb-a132-4fb3-af99-3297f3ec8b04
+  path: product.feature.proposal-review-splits-its-reasons-into-claims
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Proposal review splits its reasons into claims
+  description: "#2023: once a proposal's operations are decided, an agent runs notes_to_claims with scope proposal_id (proposers' op:<operation id> notes and decision:<decision id> reasons, and advocates' opinions) and then claim_triage on the claims it stored, over MCP (so it works for a mirrored taxonomy such as dr_spec); the proposal tools' descriptions and the practice's proposal review (practice:pr-review, /review-and-merge) say to. Claims split from Austin's own decision reasons wait for his verdict, with a one-click agree on the Claims page; the Claims page filters by the proposal a claim's note came from."
+  attributes:
+    status: planned
+    priority: high
+  metadata:
+    created_at: 2026-12-05T13:11:13.829Z
+    updated_at: 2026-12-05T13:11:13.829Z
+    version: 1
+product.feature.advocate-concerns-become-claims:
+  id: 564b313d-b938-4e2b-857c-b5a4ac7c3a98
+  path: product.feature.advocate-concerns-become-claims
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Advocate concerns become claims
+  description: "#2024: notes_to_claims reads an advocate's oppose and concern opinions as notes (note ref opinion:<opinion id>, text the rationale, affected entities the cited ids plus the operation's target, proposed change the suggested change); support and no view are skipped. The claims carry note source agent naming the advocate and persona version. An amended operation leaves its claims in place. advocate_review can end with the split and a triage when asked."
+  attributes:
+    status: planned
+    priority: high
+  metadata:
+    created_at: 2026-12-05T13:11:13.830Z
+    updated_at: 2026-12-05T13:11:13.830Z
+    version: 1
+product.feature.advocate-hit-rate:
+  id: 2a5cc531-a3ca-4ca3-82ae-58865a8f94cf
+  path: product.feature.advocate-hit-rate
+  spec_node_id: product.feature
+  type: feature
+  layer_id: product
+  name: Advocate hit rate
+  description: "#2025: per advocate and per persona version, of its judged claims how many were real defects, works as designed, judgment calls or out of scope, with the number of judged claims behind it; shown on the Advocates page and in list_advocates."
+  attributes:
+    status: planned
+    priority: medium
+  metadata:
+    created_at: 2026-12-05T13:11:13.830Z
+    updated_at: 2026-12-05T13:11:13.830Z
     version: 1

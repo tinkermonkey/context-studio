@@ -18,9 +18,9 @@ Business processes, functions, roles, and services.
 | ------------------------- | ----- |
 | Elements                  | 43    |
 | Intra-Layer Relationships | 65    |
-| Inter-Layer Relationships | 108   |
-| Inbound Relationships     | 76    |
-| Outbound Relationships    | 32    |
+| Inter-Layer Relationships | 114   |
+| Inbound Relationships     | 79    |
+| Outbound Relationships    | 35    |
 
 **Cross-Layer References**:
 
@@ -156,6 +156,9 @@ flowchart TB
 | `business.businessprocess.realizes.motivation.outcome`               | `business.businessprocess.client-round-trip`                                   | `motivation.outcome.client-changes-land-without-hand-edited-specs`                        | `motivation` | `realizes`   | many-to-many | medium   |
 | `business.businessprocess.realizes.motivation.outcome`               | `business.businessprocess.extract-a-source-into-a-dataset`                     | `motivation.outcome.extraction-proposals-worth-a-reviewers-time`                          | `motivation` | `realizes`   | many-to-many | medium   |
 | `business.businessprocess.satisfies.motivation.requirement`          | `business.businessprocess.extract-a-source-into-a-dataset`                     | `motivation.requirement.individuals-belong-to-one-dataset`                                | `motivation` | `satisfies`  | many-to-many | medium   |
+| `business.businessprocess.realizes.motivation.outcome`               | `business.businessprocess.triage-claims`                                       | `motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured`             | `motivation` | `realizes`   | many-to-many | medium   |
+| `business.businessprocess.satisfies.motivation.requirement`          | `business.businessprocess.triage-claims`                                       | `motivation.requirement.a-claim-never-loses-a-judgment`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
+| `business.businessprocess.satisfies.motivation.requirement`          | `business.businessprocess.triage-claims`                                       | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment`                       | `motivation` | `satisfies`  | many-to-many | medium   |
 | `business.businessrole.references.motivation.stakeholder`            | `business.businessrole.client-lander`                                          | `motivation.stakeholder.documentation-robotics-project`                                   | `motivation` | `references` | many-to-many | medium   |
 | `business.businessrole.references.motivation.stakeholder`            | `business.businessrole.client-lander`                                          | `motivation.stakeholder.house-project`                                                    | `motivation` | `references` | many-to-many | medium   |
 | `business.businessrole.references.motivation.stakeholder`            | `business.businessrole.proposer`                                               | `motivation.stakeholder.agent-claude-code-and-in-app-chat`                                | `motivation` | `references` | many-to-many | medium   |
@@ -183,8 +186,11 @@ flowchart TB
 | `business.businessservice.satisfies.motivation.requirement`          | `business.businessservice.source-extraction-service`                           | `motivation.requirement.extracted-facts-cite-their-source`                                | `motivation` | `satisfies`  | many-to-many | medium   |
 | `business.businessservice.satisfies.motivation.requirement`          | `business.businessservice.source-extraction-service`                           | `motivation.requirement.relationships-limited-to-allowed-types`                           | `motivation` | `satisfies`  | many-to-many | medium   |
 | `data-model.objectschema.realizes.business.businessobject`           | `data-model.objectschema.claim-entity`                                         | `business.businessobject.claim`                                                           | `business`   | `realizes`   | many-to-many | medium   |
+| `data-model.objectschema.realizes.business.businessobject`           | `data-model.objectschema.claim-note`                                           | `business.businessobject.claim`                                                           | `business`   | `realizes`   | many-to-many | medium   |
+| `data-model.objectschema.realizes.business.businessobject`           | `data-model.objectschema.claim-verdict`                                        | `business.businessobject.claim`                                                           | `business`   | `realizes`   | many-to-many | medium   |
 | `data-model.objectschema.realizes.business.businessobject`           | `data-model.objectschema.claims-file-claim`                                    | `business.businessobject.claim`                                                           | `business`   | `realizes`   | many-to-many | medium   |
 | `data-model.objectschema.realizes.business.businessobject`           | `data-model.objectschema.litmus-test`                                          | `business.businessobject.litmus-test`                                                     | `business`   | `realizes`   | many-to-many | medium   |
+| `data-store.collection.realizes.business.businessobject`             | `data-store.collection.claim-notes`                                            | `business.businessobject.claim`                                                           | `business`   | `realizes`   | many-to-many | medium   |
 | `data-store.collection.realizes.business.businessobject`             | `data-store.collection.claims`                                                 | `business.businessobject.claim`                                                           | `business`   | `realizes`   | many-to-many | medium   |
 | `product.persona.references.business.businessrole`                   | `product.persona.client-maintainer`                                            | `business.businessrole.client-lander`                                                     | `business`   | `references` | many-to-many | medium   |
 | `product.persona.references.business.businessrole`                   | `product.persona.ontology-curator`                                             | `business.businessrole.reviewer`                                                          | `business`   | `references` | many-to-many | medium   |
@@ -564,14 +570,17 @@ Pending typed operations with source, rationale, evidence, probability, scope, d
 
 **Type**: `businessobject`
 
-An atomic review note with a triage result and a reviewer verdict.
+An atomic point someone raised about a taxonomy, split from a note (a proposer's note, a decision reason, an advocate's concern, an SME's words in a conversation, or a client's note), with a triage result, a person's verdict and its earlier verdicts, and the proposal that resolved it. It reads open, triaged, judged, resolved, not a defect or superseded, and never loses a judgment (#2028).
 
 #### Relationships
 
 | Type        | Related Element                               | Predicate    | Direction |
 | ----------- | --------------------------------------------- | ------------ | --------- |
 | inter-layer | `data-model.objectschema.claim-entity`        | `realizes`   | inbound   |
+| inter-layer | `data-model.objectschema.claim-note`          | `realizes`   | inbound   |
+| inter-layer | `data-model.objectschema.claim-verdict`       | `realizes`   | inbound   |
 | inter-layer | `data-model.objectschema.claims-file-claim`   | `realizes`   | inbound   |
+| inter-layer | `data-store.collection.claim-notes`           | `realizes`   | inbound   |
 | inter-layer | `data-store.collection.claims`                | `realizes`   | inbound   |
 | inter-layer | `security.secureresource.workspace-databases` | `references` | inbound   |
 | intra-layer | `business.businessprocess.triage-claims`      | `accesses`   | inbound   |
@@ -801,18 +810,21 @@ Optionally push the workspace's change events to S3 or DuckDB/Parquet (and pull 
 
 **Type**: `businessprocess`
 
-Notes become atomic claims, a decision model triages them, the reviewer gives a verdict, and fixes go back as proposals.
+Notes become atomic claims, a decision model triages them, a person gives a verdict, and fixes go back as proposals that resolve them. It runs after a proposal is decided (its notes, decision reasons and advocates' concerns, #2023, #2024) and as an SME talks a taxonomy through with an agent (#2021).
 
 #### Relationships
 
-| Type        | Related Element                                           | Predicate     | Direction |
-| ----------- | --------------------------------------------------------- | ------------- | --------- |
-| inter-layer | `application.applicationprocess.claim-triage-pipeline`    | `realizes`    | inbound   |
-| inter-layer | `application.applicationprocess.notes-to-claims-pipeline` | `realizes`    | inbound   |
-| intra-layer | `business.businessobject.claim`                           | `accesses`    | outbound  |
-| intra-layer | `business.contract.claims-file-v1-contract`               | `accesses`    | outbound  |
-| intra-layer | `business.businessservice.proposal-adjudication-service`  | `realizes`    | outbound  |
-| intra-layer | `business.businessrole.reviewer`                          | `assigned-to` | inbound   |
+| Type        | Related Element                                                               | Predicate     | Direction |
+| ----------- | ----------------------------------------------------------------------------- | ------------- | --------- |
+| inter-layer | `application.applicationprocess.claim-triage-pipeline`                        | `realizes`    | inbound   |
+| inter-layer | `application.applicationprocess.notes-to-claims-pipeline`                     | `realizes`    | inbound   |
+| inter-layer | `motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured` | `realizes`    | outbound  |
+| inter-layer | `motivation.requirement.a-claim-never-loses-a-judgment`                       | `satisfies`   | outbound  |
+| inter-layer | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment`           | `satisfies`   | outbound  |
+| intra-layer | `business.businessobject.claim`                                               | `accesses`    | outbound  |
+| intra-layer | `business.contract.claims-file-v1-contract`                                   | `accesses`    | outbound  |
+| intra-layer | `business.businessservice.proposal-adjudication-service`                      | `realizes`    | outbound  |
+| intra-layer | `business.businessrole.reviewer`                                              | `assigned-to` | inbound   |
 
 ### Client Lander {#client-lander}
 
@@ -1080,4 +1092,4 @@ The versioned context-studio-proposal JSON document (version 1): a taxonomy, its
 
 ---
 
-Generated: 2026-12-05T01:08:08.295Z | Model Version: 0.1.0
+Generated: 2026-12-07T20:19:03.587Z | Model Version: 0.1.0

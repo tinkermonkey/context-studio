@@ -1,9 +1,8 @@
 version: 0.1.0
 schema: documentation-robotics-v1
-cli_version: 0.11.0
+cli_version: 0.13.0
 spec_version: 0.17.0
 created: 2026-03-23T12:18:08.630Z
-updated: 2026-12-05T10:45:06.071Z
 project:
   name: Context Studio
   description: Local-first knowledge graph application for RAG and communication
@@ -15,432 +14,63 @@ layers:
     name: Motivation
     path: documentation-robotics/model/01_motivation/
     enabled: true
-    elements:
-      assessment: 4
-      constraint: 8
-      driver: 4
-      goal: 7
-      meaning: 1
-      outcome: 4
-      principle: 8
-      requirement: 59
-      stakeholder: 6
-      value: 4
   business:
     order: 2
     name: Business
     path: documentation-robotics/model/02_business/
     enabled: true
-    elements:
-      businessactor: 3
-      businesscollaboration: 1
-      businessevent: 9
-      businessfunction: 2
-      businessobject: 9
-      businessprocess: 7
-      businessrole: 3
-      businessservice: 5
-      contract: 4
   product:
     order: 3
     name: Product
     path: documentation-robotics/model/03_product/
     enabled: true
-    elements:
-      feature: 47
-      milestone: 32
-      persona: 2
-      softwarecapability: 15
-      userworkflow: 5
-      workflowstep: 18
   security:
     order: 4
     name: Security
     path: documentation-robotics/model/04_security/
     enabled: true
-    elements:
-      actor: 2
-      authenticationconfig: 1
-      countermeasure: 10
-      dataclassification: 2
-      role: 2
-      secureresource: 5
-      securitymodel: 1
-      threat: 9
   application:
     order: 5
     name: Application
     path: documentation-robotics/model/05_application/
     enabled: true
-    elements:
-      applicationcollaboration: 1
-      applicationcomponent: 87
-      applicationevent: 4
-      applicationfunction: 39
-      applicationinteraction: 3
-      applicationinterface: 2
-      applicationprocess: 20
-      applicationservice: 81
-      dataobject: 2
   technology:
     order: 6
     name: Technology
     path: documentation-robotics/model/06_technology/
     enabled: true
-    elements:
-      artifact: 11
-      communicationnetwork: 1
-      node: 1
-      systemsoftware: 39
-      technologycollaboration: 1
-      technologyevent: 1
-      technologyinteraction: 1
-      technologyinterface: 1
-      technologyprocess: 2
-      technologyservice: 1
   api:
     order: 7
     name: Api
     path: documentation-robotics/model/07_api/
     enabled: true
-    elements:
-      info: 1
-      openapidocument: 1
-      operation: 202
-      ratelimit: 1
-      requestbody: 56
-      response: 90
-      responses: 178
-      securityscheme: 1
   data-model:
     order: 8
     name: Data model
     path: documentation-robotics/model/08_data-model/
     enabled: true
-    elements:
-      arrayschema: 1
-      objectschema: 65
-      stringschema: 2
   data-store:
     order: 9
     name: Data store
     path: documentation-robotics/model/09_data-store/
     enabled: true
-    elements:
-      accesspattern: 2
-      collection: 47
-      database: 4
-      field: 4
-      index: 1
-      retentionpolicy: 1
-      validationrule: 13
   ux:
     order: 10
     name: Ux
     path: documentation-robotics/model/10_ux/
     enabled: true
-    elements:
-      actioncomponent: 7
-      componentinstance: 3
-      dataconfig: 168
-      experiencestate: 1
-      librarycomponent: 10
-      statepattern: 1
-      subview: 46
-      uxapplication: 1
-      uxlibrary: 1
-      uxspec: 1
-      view: 58
   navigation:
     order: 11
     name: Navigation
     path: documentation-robotics/model/11_navigation/
     enabled: true
-    elements:
-      navigationflow: 1
-      route: 38
   apm:
     order: 12
     name: Apm
     path: documentation-robotics/model/12_apm/
     enabled: true
-    elements:
-      exporterconfig: 3
-      instrumentationconfig: 1
-      logconfiguration: 1
-      logprocessor: 2
-      span: 8
-      traceconfiguration: 2
   testing:
     order: 13
     name: Testing
     path: documentation-robotics/model/13_testing/
     enabled: true
-    elements:
-      coverageexclusion: 1
-      coveragegap: 1
-      coveragerequirement: 3
-      environmentfactor: 1
-      inputspacepartition: 1
-      outcomecategory: 2
-      testcasesketch: 49
-      testcoveragemodel: 2
-      testcoveragetarget: 33
-changeset_history:
-  - name: restore-upgrade-drops
-    committed_at: 2026-11-17T18:49:10.641Z
-    action: committed
-  - name: rebuild-model-from-code
-    committed_at: 2026-11-19T16:49:34.437Z
-    action: committed
-  - name: extraction-pre-review-stage
-    committed_at: 2026-11-24T12:27:09.951Z
-    action: committed
-  - name: heimdall-upgrade-0-14
-    committed_at: 2026-11-24T14:26:46.065Z
-    action: committed
-  - name: vite-dev-server-loopback-only
-    committed_at: 2026-11-24T14:28:53.395Z
-    action: committed
-  - name: statusbar-real-sync-state
-    committed_at: 2026-11-24T14:52:26.929Z
-    action: committed
-  - name: api-spec-check-flag
-    committed_at: 2026-11-24T14:52:48.167Z
-    action: committed
-  - name: not-an-element-opens-reasons
-    committed_at: 2026-11-24T15:56:29.360Z
-    action: committed
-  - name: drop-reference-proxy-workarounds
-    committed_at: 2026-11-24T15:59:03.882Z
-    action: committed
-  - name: url-sources-refuse-private-addresses
-    committed_at: 2026-11-24T15:59:46.529Z
-    action: committed
-  - name: grounding-wizard-batch
-    committed_at: 2026-11-24T15:59:58.226Z
-    action: committed
-  - name: config-bad-field-falls-back
-    committed_at: 2026-11-24T16:00:09.814Z
-    action: committed
-  - name: cross-context-rule
-    committed_at: 2026-11-24T17:42:23.225Z
-    action: committed
-  - name: proposal-list-filters
-    committed_at: 2026-11-24T17:47:27.512Z
-    action: committed
-  - name: dr-spec-export-missing-reference
-    committed_at: 2026-11-24T17:48:35.837Z
-    action: committed
-  - name: migrations-follow-the-config
-    committed_at: 2026-11-24T17:49:07.642Z
-    action: committed
-  - name: relationship-end-search-and-reverse
-    committed_at: 2026-11-24T17:51:04.664Z
-    action: committed
-  - name: review-only-proposals
-    committed_at: 2026-11-24T18:01:11.520Z
-    action: committed
-  - name: python-314-everywhere
-    committed_at: 2026-11-24T18:01:31.677Z
-    action: committed
-  - name: drop-spec-0-14-only-relationships
-    committed_at: 2026-11-24T18:23:42.950Z
-    action: committed
-  - name: proposal-links
-    committed_at: 2026-11-24T18:43:49.867Z
-    action: committed
-  - name: one-review-surface
-    committed_at: 2026-11-24T21:17:13.771Z
-    action: committed
-  - name: restore-spec-0-14-relationships
-    committed_at: 2026-11-24T21:43:16.425Z
-    action: committed
-  - name: anchored-text-edits
-    committed_at: 2026-11-25T10:04:41.930Z
-    action: committed
-  - name: proposal-short-id
-    committed_at: 2026-12-01T14:45:32.628Z
-    action: committed
-  - name: desktop-start-up-from-app-data
-    committed_at: 2026-12-01T17:56:29.489Z
-    action: committed
-  - name: loopback-sockets-with-port-fallback
-    committed_at: 2026-12-01T20:24:18.208Z
-    action: committed
-  - name: server-serves-the-built-ui
-    committed_at: 2026-12-01T20:54:02.982Z
-    action: committed
-  - name: desktop-shell
-    committed_at: 2026-12-01T21:26:34.385Z
-    action: committed
-  - name: bundled-runtime-build
-    committed_at: 2026-12-01T21:57:21.960Z
-    action: committed
-  - name: dev-builds-own-identity
-    committed_at: 2026-12-02T10:24:23.665Z
-    action: committed
-  - name: mappings-bundle-and-sssom-export
-    committed_at: 2026-12-02T10:47:38.711Z
-    action: committed
-  - name: first-run-without-llm-key
-    committed_at: 2026-12-02T10:48:10.166Z
-    action: committed
-  - name: mapping-rules-survive-deletes
-    committed_at: 2026-12-02T10:54:52.056Z
-    action: committed
-  - name: mappings-import-from-a-bundle
-    committed_at: 2026-12-02T10:55:11.030Z
-    action: committed
-  - name: mapping-pages
-    committed_at: 2026-12-02T10:55:28.741Z
-    action: committed
-  - name: desktop-release-build
-    committed_at: 2026-12-02T11:08:46.028Z
-    action: committed
-  - name: desktop-packaging
-    committed_at: 2026-12-02T11:35:46.072Z
-    action: committed
-  - name: drop-desktop-size-budget
-    committed_at: 2026-12-02T15:55:14.541Z
-    action: committed
-  - name: house-milestones-2026-12-03
-    committed_at: 2026-12-03T13:48:03.167Z
-    action: committed
-  - name: 1887-migrations-hold-up
-    committed_at: 2026-12-03T14:51:02.652Z
-    action: committed
-  - name: claims-file-format
-    committed_at: 2026-12-03T14:55:44.452Z
-    action: committed
-  - name: close-model-gaps-found-reviewing-pr-1917
-    committed_at: 2026-12-03T14:55:47.009Z
-    action: committed
-  - name: reopen-contradicted-security-gaps
-    committed_at: 2026-12-03T14:56:12.356Z
-    action: committed
-  - name: fix-failing-tests
-    committed_at: 2026-12-03T14:56:59.617Z
-    action: committed
-  - name: 1844 bundle dry runs validate a new taxonomy
-    committed_at: 2026-12-03T14:58:18.989Z
-    action: committed
-  - name: proposal-document
-    committed_at: 2026-12-03T15:08:25.731Z
-    action: committed
-  - name: verdict-form-configured-categories
-    committed_at: 2026-12-03T16:01:39.776Z
-    action: committed
-  - name: suggested-mapping-rule-fixes
-    committed_at: 2026-12-03T16:11:57.055Z
-    action: committed
-  - name: mapping-rule-replacements
-    committed_at: 2026-12-03T16:46:42.768Z
-    action: committed
-  - name: predicate-characteristics
-    committed_at: 2026-12-03T15:08:16.577Z
-    action: committed
-  - name: propose-rule-changes-from-the-mapping-page
-    committed_at: 2026-12-03T17:02:50.331Z
-    action: committed
-  - name: mapping-rules-at-risk
-    committed_at: 2026-12-03T19:24:27.840Z
-    action: committed
-  - name: fix-blocked-rules-from-review
-    committed_at: 2026-12-03T19:45:01.765Z
-    action: committed
-  - name: warn-before-proposing-a-delete
-    committed_at: 2026-12-03T20:44:20.930Z
-    action: committed
-  - name: apply-failures-point-to-the-fix
-    committed_at: 2026-12-03T20:52:38.485Z
-    action: committed
-  - name: bundle-previous-identifiers-and-revision
-    committed_at: 2026-12-03T21:11:12.520Z
-    action: committed
-  - name: warn-before-attribute-removal
-    committed_at: 2026-12-03T22:00:31.304Z
-    action: committed
-  - name: fix-rules-on-the-owning-taxonomy
-    committed_at: 2026-12-04T14:35:43.792Z
-    action: committed
-  - name: advocates
-    committed_at: 2026-12-04T15:04:07.141Z
-    action: committed
-  - name: advocate-stated-bar
-    committed_at: 2026-12-04T15:17:57.473Z
-    action: committed
-  - name: house-milestones-2026-12-04
-    committed_at: 2026-12-04T16:14:09.689Z
-    action: committed
-  - name: dev-sh-pinned-python
-    committed_at: 2026-12-04T17:04:21.968Z
-    action: committed
-  - name: house-milestones-2026-12-04-tests-and-tooling
-    committed_at: 2026-12-04T17:26:59.024Z
-    action: committed
-  - name: gold-records-the-model
-    committed_at: 2026-12-04T18:53:53.107Z
-    action: committed
-  - name: propose-changes-without-workarounds
-    committed_at: 2026-12-04T19:02:28.227Z
-    action: committed
-  - name: mapping-rule-position-on-create
-    committed_at: 2026-12-04T19:19:53.666Z
-    action: committed
-  - name: attribute-ids-and-list-limits
-    committed_at: 2026-12-04T19:40:15.010Z
-    action: committed
-  - name: run-cost-and-progress
-    committed_at: 2026-12-04T20:45:19.613Z
-    action: committed
-  - name: list-predicates-query
-    committed_at: 2026-12-04T21:36:40.702Z
-    action: committed
-  - name: new-classes-name-each-other
-    committed_at: 2026-12-04T21:53:06.510Z
-    action: committed
-  - name: document-classes-name-each-other
-    committed_at: 2026-12-04T22:14:44.433Z
-    action: committed
-  - name: class-provenance-and-phase-d-fixes
-    committed_at: 2026-12-04T21:47:40.579Z
-    action: committed
-  - name: milestone-reached-agents-propose-spec-changes
-    committed_at: 2026-12-04T22:29:13.122Z
-    action: committed
-  - name: review-value-by-pipeline
-    committed_at: 2026-12-04T22:03:05.781Z
-    action: committed
-  - name: english-check-before-boilerplate-skip
-    committed_at: 2026-12-04T22:06:10.683Z
-    action: committed
-  - name: litmus-test-library
-    committed_at: 2026-12-04T23:51:34.908Z
-    action: committed
-  - name: from-scratch-baseline-review
-    committed_at: 2026-12-04T23:48:14.785Z
-    action: committed
-  - name: measure-litmus-tests
-    committed_at: 2026-12-05T00:46:25.909Z
-    action: committed
-  - name: capture-review-why-on-main
-    committed_at: 2026-12-05T01:08:08.290Z
-    action: committed
-  - name: ask-litmus-tests-when-typing
-    committed_at: 2026-12-05T01:27:35.860Z
-    action: committed
-  - name: readable-litmus-operations
-    committed_at: 2026-12-05T02:01:04.436Z
-    action: committed
-  - name: r1-against-single-call
-    committed_at: 2026-12-05T10:06:41.961Z
-    action: committed
-  - name: draft-litmus-tests-from-confusable-pairs
-    committed_at: 2026-12-05T10:45:06.069Z
-    action: committed
-reconciled:
-  changeset: rebuild-model-from-code
-  changeset_id: changeset-1795099306929-dmd727eav
-  landed_at: 2026-11-19T16:49:34.437Z
-  code_commit: 2594d7a48b7f067b4cbb6780fc38b54a00839648

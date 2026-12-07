@@ -16,11 +16,11 @@ Product features, capabilities, personas, and milestones.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 119   |
-| Intra-Layer Relationships | 191   |
-| Inter-Layer Relationships | 462   |
-| Inbound Relationships     | 363   |
-| Outbound Relationships    | 99    |
+| Elements                  | 126   |
+| Intra-Layer Relationships | 212   |
+| Inter-Layer Relationships | 498   |
+| Inbound Relationships     | 390   |
+| Outbound Relationships    | 108   |
 
 **Cross-Layer References**:
 
@@ -33,6 +33,8 @@ Product features, capabilities, personas, and milestones.
 
 | Element                                                              | Type                 | Relationships |
 | -------------------------------------------------------------------- | -------------------- | ------------- |
+| `product.feature.advocate-concerns-become-claims`                    | `feature`            | 3             |
+| `product.feature.advocate-hit-rate`                                  | `feature`            | 3             |
 | `product.feature.advocate-opinions-in-review`                        | `feature`            | 2             |
 | `product.feature.advocates-page`                                     | `feature`            | 1             |
 | `product.feature.apply-failures-point-to-the-fix`                    | `feature`            | 3             |
@@ -41,6 +43,8 @@ Product features, capabilities, personas, and milestones.
 | `product.feature.change-history-and-sync`                            | `feature`            | 2             |
 | `product.feature.chat-panel`                                         | `feature`            | 3             |
 | `product.feature.check-drift`                                        | `feature`            | 4             |
+| `product.feature.claim-history`                                      | `feature`            | 3             |
+| `product.feature.claims-from-conversations`                          | `feature`            | 4             |
 | `product.feature.claims-page`                                        | `feature`            | 3             |
 | `product.feature.compare-two-pipelines`                              | `feature`            | 4             |
 | `product.feature.configuration-settings`                             | `feature`            | 2             |
@@ -67,6 +71,8 @@ Product features, capabilities, personas, and milestones.
 | `product.feature.proposal-document`                                  | `feature`            | 3             |
 | `product.feature.proposal-queue-and-detail`                          | `feature`            | 7             |
 | `product.feature.proposal-review-page`                               | `feature`            | 9             |
+| `product.feature.proposal-review-splits-its-reasons-into-claims`     | `feature`            | 3             |
+| `product.feature.proposals-resolve-claims`                           | `feature`            | 4             |
 | `product.feature.propose-mapping-rule-changes`                       | `feature`            | 4             |
 | `product.feature.reference-sources-and-grounding-workflows`          | `feature`            | 2             |
 | `product.feature.reversal-proposals`                                 | `feature`            | 6             |
@@ -80,7 +86,7 @@ Product features, capabilities, personas, and milestones.
 | `product.feature.system-health-and-background-tasks`                 | `feature`            | 2             |
 | `product.feature.warn-before-proposing-a-delete`                     | `feature`            | 3             |
 | `product.feature.warn-before-removing-an-attribute-or-allowed-value` | `feature`            | 3             |
-| `product.milestone.advocates-review-proposals`                       | `milestone`          | 2             |
+| `product.milestone.advocates-review-proposals`                       | `milestone`          | 3             |
 | `product.milestone.agents-propose-spec-changes-without-workarounds`  | `milestone`          | 1             |
 | `product.milestone.agents-work-smoothly-in-context-studio`           | `milestone`          | 2             |
 | `product.milestone.chat-with-schema-and-data`                        | `milestone`          | 1             |
@@ -110,20 +116,21 @@ Product features, capabilities, personas, and milestones.
 | `product.milestone.real-document-review-fixes`                       | `milestone`          | 0             |
 | `product.milestone.reference-proxy-on-reference-api-buddy`           | `milestone`          | 0             |
 | `product.milestone.refinement-pipelines`                             | `milestone`          | 1             |
+| `product.milestone.review-keeps-its-reasons-as-judged-claims`        | `milestone`          | 7             |
 | `product.milestone.review-workflow`                                  | `milestone`          | 3             |
 | `product.milestone.security-gaps-closed`                             | `milestone`          | 0             |
 | `product.persona.client-maintainer`                                  | `persona`            | 9             |
-| `product.persona.ontology-curator`                                   | `persona`            | 46            |
-| `product.softwarecapability.agent-access-over-mcp`                   | `softwarecapability` | 1             |
+| `product.persona.ontology-curator`                                   | `persona`            | 52            |
+| `product.softwarecapability.agent-access-over-mcp`                   | `softwarecapability` | 2             |
 | `product.softwarecapability.chat-assistant`                          | `softwarecapability` | 1             |
-| `product.softwarecapability.claims-triage`                           | `softwarecapability` | 2             |
+| `product.softwarecapability.claims-triage`                           | `softwarecapability` | 8             |
 | `product.softwarecapability.client-interchange`                      | `softwarecapability` | 4             |
 | `product.softwarecapability.decision-models`                         | `softwarecapability` | 1             |
 | `product.softwarecapability.desktop-application-packaging`           | `softwarecapability` | 1             |
 | `product.softwarecapability.extraction-benchmarking`                 | `softwarecapability` | 4             |
 | `product.softwarecapability.graph-exploration`                       | `softwarecapability` | 1             |
 | `product.softwarecapability.pipeline-configuration-and-selection`    | `softwarecapability` | 3             |
-| `product.softwarecapability.proposal-review-and-apply`               | `softwarecapability` | 18            |
+| `product.softwarecapability.proposal-review-and-apply`               | `softwarecapability` | 19            |
 | `product.softwarecapability.reference-grounding`                     | `softwarecapability` | 2             |
 | `product.softwarecapability.schema-and-data-curation`                | `softwarecapability` | 3             |
 | `product.softwarecapability.source-extraction`                       | `softwarecapability` | 3             |
@@ -190,6 +197,8 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.add-proposal-operations`                                               | `product.feature.proposal-queue-and-detail`                                                  | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.add-proposal-operations`                                               | `product.feature.proposal-review-page`                                                       | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.add-source`                                                            | `product.feature.sources-page-and-extract-flow`                                              | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.agree-with-claim`                                                      | `product.feature.claims-page`                                                                | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.agree-with-claim`                                                      | `product.feature.proposal-review-splits-its-reasons-into-claims`                             | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.amend-proposal`                                                        | `product.feature.fix-blocked-rules-from-review`                                              | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.amend-proposal`                                                        | `product.feature.proposal-queue-and-detail`                                                  | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.apply-proposal`                                                        | `product.feature.apply-failures-point-to-the-fix`                                            | `product`    | `exposes`    | many-to-many | medium   |
@@ -213,6 +222,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.create-individual`                                                     | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.create-property-definition`                                            | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.create-proposal`                                                       | `product.feature.proposal-queue-and-detail`                                                  | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.create-proposal`                                                       | `product.feature.proposals-resolve-claims`                                                   | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.create-proposal`                                                       | `product.feature.warn-before-proposing-a-delete`                                             | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.create-proposal`                                                       | `product.feature.warn-before-removing-an-attribute-or-allowed-value`                         | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.decide-comparison-pair`                                                | `product.feature.compare-two-pipelines`                                                      | `product`    | `exposes`    | many-to-many | medium   |
@@ -230,11 +240,13 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.enqueue-batch-runs`                                                    | `product.feature.runs-page`                                                                  | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.execute-sparql`                                                        | `product.feature.graph-view`                                                                 | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.export-bundle`                                                         | `product.feature.export-bundle`                                                              | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.export-claims`                                                         | `product.feature.claim-history`                                                              | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.export-claims`                                                         | `product.feature.claims-page`                                                                | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.export-gold`                                                           | `product.feature.gold-mode`                                                                  | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.export-mapping-sssom`                                                  | `product.feature.export-bundle`                                                              | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.export-ontology`                                                       | `product.feature.owl-skos-and-graph-ml-import-and-export`                                    | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.extract-source`                                                        | `product.feature.sources-page-and-extract-flow`                                              | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.get-advocate`                                                          | `product.feature.advocate-hit-rate`                                                          | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-advocate`                                                          | `product.feature.advocates-page`                                                             | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-all-paths`                                                         | `product.feature.graph-view`                                                                 | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.get-approval-policy`                                                   | `product.feature.approval-policy`                                                            | `product`    | `exposes`    | many-to-many | medium   |
@@ -311,8 +323,10 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.get-taxonomy-scheme-counts`                                            | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.import-ontology`                                                       | `product.feature.owl-skos-and-graph-ml-import-and-export`                                    | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.import-proposal-document`                                              | `product.feature.proposal-document`                                                          | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.list-advocates`                                                        | `product.feature.advocate-hit-rate`                                                          | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-advocates`                                                        | `product.feature.advocates-page`                                                             | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-background-tasks`                                                 | `product.feature.system-health-and-background-tasks`                                         | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.list-claims`                                                           | `product.feature.claim-history`                                                              | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-claims`                                                           | `product.feature.claims-page`                                                                | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-class-attribute-definitions`                                      | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.list-classes`                                                          | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
@@ -342,6 +356,9 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.list-workflow-runs`                                                    | `product.feature.reference-sources-and-grounding-workflows`                                  | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.load-demo-dataset`                                                     | `product.feature.demo-dataset-loader`                                                        | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.mark-proposal-landed`                                                  | `product.feature.proposal-queue-and-detail`                                                  | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.mcp-endpoint`                                                          | `product.feature.advocate-concerns-become-claims`                                            | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.mcp-endpoint`                                                          | `product.feature.claims-from-conversations`                                                  | `product`    | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                              | `api.operation.mcp-endpoint`                                                          | `product.feature.proposal-review-splits-its-reasons-into-claims`                             | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.measure-litmus-test`                                                   | `product.feature.litmus-test-library`                                                        | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.preview-revert`                                                        | `product.feature.proposal-queue-and-detail`                                                  | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.propose-reversal`                                                      | `product.feature.reversal-proposals`                                                         | `product`    | `exposes`    | many-to-many | medium   |
@@ -376,6 +393,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                              | `api.operation.update-property-definition`                                            | `product.feature.schema-and-data-pages`                                                      | `product`    | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                              | `api.operation.withdraw-proposal`                                                     | `product.feature.proposal-queue-and-detail`                                                  | `product`    | `exposes`    | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.admin-service`                                        | `product.softwarecapability.workspace-administration`                                        | `product`    | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`            | `application.applicationservice.advocate-service`                                     | `product.feature.advocate-hit-rate`                                                          | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.approval-policy-service`                              | `product.feature.approval-policy`                                                            | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.bundle-export-service`                                | `product.feature.export-bundle`                                                              | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.bundle-import-service`                                | `product.softwarecapability.client-interchange`                                              | `product`    | `realizes`   | many-to-many | medium   |
@@ -383,7 +401,13 @@ flowchart TB
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.chat-settings`                                        | `product.softwarecapability.chat-assistant`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.chat-tool`                                            | `product.softwarecapability.agent-access-over-mcp`                                           | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.claim-repository`                                     | `product.softwarecapability.claims-triage`                                                   | `product`    | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`            | `application.applicationservice.claim-service`                                        | `product.feature.advocate-concerns-become-claims`                                            | `product`    | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`            | `application.applicationservice.claim-service`                                        | `product.feature.advocate-hit-rate`                                                          | `product`    | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`            | `application.applicationservice.claim-service`                                        | `product.feature.claim-history`                                                              | `product`    | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`            | `application.applicationservice.claim-service`                                        | `product.feature.claims-from-conversations`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.claim-service`                                        | `product.feature.import-claims-file`                                                         | `product`    | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`            | `application.applicationservice.claim-service`                                        | `product.feature.proposal-review-splits-its-reasons-into-claims`                             | `product`    | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`            | `application.applicationservice.claim-service`                                        | `product.feature.proposals-resolve-claims`                                                   | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.claim-service`                                        | `product.softwarecapability.claims-triage`                                                   | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.claim-triage-categories`                              | `product.feature.claims-page`                                                                | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.configuration-store`                                  | `product.softwarecapability.workspace-administration`                                        | `product`    | `realizes`   | many-to-many | medium   |
@@ -408,6 +432,7 @@ flowchart TB
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.pipeline-selection-service`                           | `product.softwarecapability.pipeline-configuration-and-selection`                            | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.proposal-comparison-service`                          | `product.feature.compare-two-pipelines`                                                      | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.proposal-service`                                     | `product.feature.mapping-rules-at-risk`                                                      | `product`    | `realizes`   | many-to-many | medium   |
+| `application.applicationservice.realizes.product.feature`            | `application.applicationservice.proposal-service`                                     | `product.feature.proposals-resolve-claims`                                                   | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.proposal-service`                                     | `product.feature.reversal-proposals`                                                         | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.proposal-service`                                     | `product.softwarecapability.proposal-review-and-apply`                                       | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.reference-source`                                     | `product.softwarecapability.reference-grounding`                                             | `product`    | `realizes`   | many-to-many | medium   |
@@ -425,6 +450,8 @@ flowchart TB
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.sync-target`                                          | `product.softwarecapability.workspace-sync`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.versioning-service`                                   | `product.softwarecapability.workspace-sync`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.workspace-context`                                    | `product.softwarecapability.chat-assistant`                                                  | `product`    | `realizes`   | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                   | `product.feature.advocate-concerns-become-claims`                                     | `motivation.requirement.agent-claims-stay-apart-from-peoples`                                | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                   | `product.feature.advocate-hit-rate`                                                   | `motivation.requirement.agent-claims-stay-apart-from-peoples`                                | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.advocate-opinions-in-review`                                         | `motivation.requirement.an-opinion-goes-stale-when-its-operation-changes`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.advocates-page`                                                      | `motivation.requirement.advocates-advise-and-people-decide`                                  | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.advocates-page`                                                      | `motivation.requirement.an-advocate-can-state-its-bar-for-oppose`                            | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -432,6 +459,8 @@ flowchart TB
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.approval-policy`                                                     | `motivation.requirement.an-operation-without-a-probability-never-meets-the-probability-rule` | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.approval-policy`                                                     | `motivation.requirement.breaking-changes-never-auto-apply`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.check-drift`                                                         | `motivation.requirement.mirrored-taxonomies-accept-schema-changes-only-from-their-client`    | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                   | `product.feature.claim-history`                                                       | `motivation.requirement.a-claim-never-loses-a-judgment`                                      | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                   | `product.feature.claims-from-conversations`                                           | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment`                          | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.configuration-settings`                                              | `motivation.requirement.secrets-stay-in-the-configuration-file`                              | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.dataset-selector`                                                    | `motivation.requirement.individuals-belong-to-one-dataset`                                   | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.delivers.motivation.value`                          | `product.feature.export-bundle`                                                       | `motivation.value.knowledge-reusability`                                                     | `motivation` | `delivers`   | many-to-many | medium   |
@@ -459,6 +488,7 @@ flowchart TB
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.proposal-review-page`                                                | `motivation.requirement.focus-by-folding-panes-to-rails`                                     | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.proposal-review-page`                                                | `motivation.requirement.reason-codes-for-every-reject`                                       | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.proposal-review-page`                                                | `motivation.requirement.wide-side-by-side-diff`                                              | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.feature.satisfies.motivation.requirement`                   | `product.feature.proposal-review-splits-its-reasons-into-claims`                      | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment`                          | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.reversal-proposals`                                                  | `motivation.requirement.landed-proposals-are-undone-by-a-reversal-proposal`                  | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.reversal-proposals`                                                  | `motivation.requirement.reversal-is-decided-like-any-proposal`                               | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.feature.satisfies.motivation.requirement`                   | `product.feature.reversal-proposals`                                                  | `motivation.requirement.reversal-restores-deleted-entities-with-their-ids`                   | `motivation` | `satisfies`  | many-to-many | medium   |
@@ -473,6 +503,9 @@ flowchart TB
 | `product.milestone.satisfies.motivation.requirement`                 | `product.milestone.agents-propose-spec-changes-without-workarounds`                   | `motivation.requirement.an-agent-finds-a-predicate-by-name-or-definition`                    | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.milestone.satisfies.motivation.requirement`                 | `product.milestone.agents-propose-spec-changes-without-workarounds`                   | `motivation.requirement.new-classes-can-distinguish-from-each-other-in-one-proposal`         | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.milestone.satisfies.motivation.requirement`                 | `product.milestone.agents-propose-spec-changes-without-workarounds`                   | `motivation.requirement.new-classes-can-name-each-other-in-one-proposal`                     | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.milestone.satisfies.motivation.requirement`                 | `product.milestone.review-keeps-its-reasons-as-judged-claims`                         | `motivation.requirement.a-claim-never-loses-a-judgment`                                      | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.milestone.satisfies.motivation.requirement`                 | `product.milestone.review-keeps-its-reasons-as-judged-claims`                         | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment`                          | `motivation` | `satisfies`  | many-to-many | medium   |
+| `product.milestone.satisfies.motivation.requirement`                 | `product.milestone.review-keeps-its-reasons-as-judged-claims`                         | `motivation.requirement.agent-claims-stay-apart-from-peoples`                                | `motivation` | `satisfies`  | many-to-many | medium   |
 | `product.persona.references.business.businessrole`                   | `product.persona.client-maintainer`                                                   | `business.businessrole.client-lander`                                                        | `business`   | `references` | many-to-many | medium   |
 | `product.persona.references.motivation.stakeholder`                  | `product.persona.client-maintainer`                                                   | `motivation.stakeholder.documentation-robotics-project`                                      | `motivation` | `references` | many-to-many | medium   |
 | `product.persona.references.motivation.stakeholder`                  | `product.persona.client-maintainer`                                                   | `motivation.stakeholder.house-project`                                                       | `motivation` | `references` | many-to-many | medium   |
@@ -523,8 +556,13 @@ flowchart TB
 | `product.userworkflow.delivers.motivation.outcome`                   | `product.userworkflow.extract-a-document-into-a-dataset`                              | `motivation.outcome.extraction-proposals-worth-a-reviewers-time`                             | `motivation` | `delivers`   | many-to-many | medium   |
 | `product.userworkflow.realizes.business.businessprocess`             | `product.userworkflow.extract-a-document-into-a-dataset`                              | `business.businessprocess.extract-a-source-into-a-dataset`                                   | `business`   | `realizes`   | many-to-many | medium   |
 | `product.userworkflow.delivers.motivation.outcome`                   | `product.userworkflow.review-and-decide-a-proposal`                                   | `motivation.outcome.curated-domain-ontology`                                                 | `motivation` | `delivers`   | many-to-many | medium   |
+| `product.userworkflow.delivers.motivation.outcome`                   | `product.userworkflow.review-and-decide-a-proposal`                                   | `motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured`                | `motivation` | `delivers`   | many-to-many | medium   |
 | `product.userworkflow.realizes.business.businessprocess`             | `product.userworkflow.review-and-decide-a-proposal`                                   | `business.businessprocess.adjudicate-a-proposal`                                             | `business`   | `realizes`   | many-to-many | medium   |
 | `technology.technologyservice.realizes.product.softwarecapability`   | `technology.technologyservice.desktop-application-runtime`                            | `product.softwarecapability.desktop-application-packaging`                                   | `product`    | `realizes`   | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims`            | `product.feature.proposal-review-splits-its-reasons-into-claims`                             | `product`    | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.a-forced-re-split-supersedes-judged-claims`                   | `product.feature.claim-history`                                                              | `product`    | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.advocate-concerns-split-into-agent-claims`                    | `product.feature.advocate-concerns-become-claims`                                            | `product`    | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names`           | `product.feature.proposals-resolve-claims`                                                   | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.attribute-removal-lists-the-rules-it-would-break`             | `product.feature.warn-before-removing-an-attribute-or-allowed-value`                         | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.blocked-change-offers-rule-fixes-in-review`                   | `product.feature.fix-blocked-rules-from-review`                                              | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.delete-drawer-lists-the-rules-a-delete-would-break`           | `product.feature.warn-before-proposing-a-delete`                                             | `product`    | `tests`      | many-to-many | medium   |
@@ -532,6 +570,7 @@ flowchart TB
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.fix-a-rule-before-proposing-a-delete`                         | `product.feature.warn-before-proposing-a-delete`                                             | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.fix-a-rule-before-removing-an-allowed-value`                  | `product.feature.warn-before-removing-an-attribute-or-allowed-value`                         | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.flag-a-rule-at-risk-on-the-mapping-page`                      | `product.feature.mapping-rules-at-risk`                                                      | `product`    | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims`           | `product.feature.advocate-hit-rate`                                                          | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.mapping-apply-failure-offers-its-fix-and-retry`               | `product.feature.apply-failures-point-to-the-fix`                                            | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.merge-rename-and-split-surface-a-replacement-for-each-rule`   | `product.feature.mapping-rule-replacement-suggestions`                                       | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.owning-taxonomy-fix-proposal-is-linked-to-the-blocked-change` | `product.feature.fix-rules-on-the-owning-taxonomy`                                           | `product`    | `tests`      | many-to-many | medium   |
@@ -540,6 +579,7 @@ flowchart TB
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.rule-editor-builds-each-kinds-params`                         | `product.feature.propose-mapping-rule-changes`                                               | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.rule-of-another-taxonomy-offers-a-proposal-there`             | `product.feature.fix-rules-on-the-owning-taxonomy`                                           | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.rules-at-risk-read`                                           | `product.feature.mapping-rules-at-risk`                                                      | `product`    | `tests`      | many-to-many | medium   |
+| `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim`            | `product.feature.claims-from-conversations`                                                  | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.staged-fix-applies-ahead-of-the-change-it-unblocks`           | `product.feature.fix-blocked-rules-from-review`                                              | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.start-the-fix-on-the-owning-taxonomy`                         | `product.feature.fix-rules-on-the-owning-taxonomy`                                           | `product`    | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.product.feature`                       | `testing.testcasesketch.suggested-fix-lets-an-orphaning-change-through`               | `product.feature.suggested-mapping-rule-fixes`                                               | `product`    | `tests`      | many-to-many | medium   |
@@ -550,13 +590,16 @@ flowchart TB
 | `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.one-review-page`                                          | `product.feature.proposal-review-page`                                                       | `product`    | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.product.feature`                  | `testing.testcoveragetarget.proposal-reversal`                                        | `product.feature.reversal-proposals`                                                         | `product`    | `covers`     | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.advocate-form-modal`                                                         | `product.feature.advocates-page`                                                             | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                                   | `ux.view.advocates-view`                                                              | `product.feature.advocate-hit-rate`                                                          | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.advocates-view`                                                              | `product.feature.advocates-page`                                                             | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.app-shell-view`                                                              | `product.feature.chat-panel`                                                                 | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.app-shell-view`                                                              | `product.feature.system-health-and-background-tasks`                                         | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.batch-detail-view`                                                           | `product.feature.runs-page`                                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.benchmark-gold-view`                                                         | `product.feature.gold-mode`                                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.cascade-delete-dialog`                                                       | `product.feature.schema-and-data-pages`                                                      | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                                   | `ux.view.claims-view`                                                                 | `product.feature.claim-history`                                                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.claims-view`                                                                 | `product.feature.claims-page`                                                                | `product`    | `realizes`   | many-to-many | medium   |
+| `ux.view.realizes.product.feature`                                   | `ux.view.claims-view`                                                                 | `product.feature.proposal-review-splits-its-reasons-into-claims`                             | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.class-detail-view`                                                           | `product.feature.mapping-pages`                                                              | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.class-detail-view`                                                           | `product.feature.pending-changes-on-entity-pages`                                            | `product`    | `realizes`   | many-to-many | medium   |
 | `ux.view.realizes.product.feature`                                   | `ux.view.class-detail-view`                                                           | `product.feature.schema-and-data-pages`                                                      | `product`    | `realizes`   | many-to-many | medium   |
@@ -650,6 +693,63 @@ flowchart TB
 
 ## Element Reference
 
+### Advocate concerns become claims {#advocate-concerns-become-claims}
+
+**ID**: `product.feature.advocate-concerns-become-claims`
+
+**Type**: `feature`
+
+#2024: notes_to_claims reads an advocate's oppose and concern opinions as notes (note ref opinion:&lt;opinion id&gt;, text the rationale, affected entities the cited ids plus the operation's target, proposed change the suggested change); support and no view are skipped. The claims carry note source agent naming the advocate and persona version. An amended operation leaves its claims in place. advocate_review can end with the split and a triage when asked.
+
+#### Attributes
+
+| Name     | Value   |
+| -------- | ------- |
+| priority | high    |
+| status   | planned |
+
+#### Relationships
+
+| Type        | Related Element                                                    | Predicate       | Direction |
+| ----------- | ------------------------------------------------------------------ | --------------- | --------- |
+| inter-layer | `api.operation.mcp-endpoint`                                       | `exposes`       | inbound   |
+| inter-layer | `application.applicationservice.claim-service`                     | `realizes`      | inbound   |
+| inter-layer | `motivation.requirement.agent-claims-stay-apart-from-peoples`      | `satisfies`     | outbound  |
+| inter-layer | `testing.testcasesketch.advocate-concerns-split-into-agent-claims` | `tests`         | inbound   |
+| intra-layer | `product.softwarecapability.claims-triage`                         | `realizes`      | outbound  |
+| intra-layer | `product.milestone.review-keeps-its-reasons-as-judged-claims`      | `scheduled-for` | outbound  |
+| intra-layer | `product.persona.ontology-curator`                                 | `serves`        | outbound  |
+
+### Advocate hit rate {#advocate-hit-rate}
+
+**ID**: `product.feature.advocate-hit-rate`
+
+**Type**: `feature`
+
+#2025: per advocate and per persona version, of its judged claims how many were real defects, works as designed, judgment calls or out of scope, with the number of judged claims behind it; shown on the Advocates page and in list_advocates.
+
+#### Attributes
+
+| Name     | Value   |
+| -------- | ------- |
+| priority | medium  |
+| status   | planned |
+
+#### Relationships
+
+| Type        | Related Element                                                             | Predicate       | Direction |
+| ----------- | --------------------------------------------------------------------------- | --------------- | --------- |
+| inter-layer | `api.operation.get-advocate`                                                | `exposes`       | inbound   |
+| inter-layer | `api.operation.list-advocates`                                              | `exposes`       | inbound   |
+| inter-layer | `application.applicationservice.advocate-service`                           | `realizes`      | inbound   |
+| inter-layer | `application.applicationservice.claim-service`                              | `realizes`      | inbound   |
+| inter-layer | `motivation.requirement.agent-claims-stay-apart-from-peoples`               | `satisfies`     | outbound  |
+| inter-layer | `testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims` | `tests`         | inbound   |
+| inter-layer | `ux.view.advocates-view`                                                    | `realizes`      | inbound   |
+| intra-layer | `product.softwarecapability.claims-triage`                                  | `realizes`      | outbound  |
+| intra-layer | `product.milestone.review-keeps-its-reasons-as-judged-claims`               | `scheduled-for` | outbound  |
+| intra-layer | `product.persona.ontology-curator`                                          | `serves`        | outbound  |
+
 ### Advocate opinions in review {#advocate-opinions-in-review}
 
 **ID**: `product.feature.advocate-opinions-in-review`
@@ -681,7 +781,7 @@ The proposal review surface shows each operation's opinions (stance per advocate
 
 **Type**: `feature`
 
-Define, edit and retire advocates, and assign a panel of them to each taxonomy.
+Define, edit and retire advocates, and assign a panel of them to each taxonomy. Each advocate shows its hit rate per persona version from judged claims (#2025).
 
 #### Attributes
 
@@ -876,13 +976,70 @@ Compare the mirrored dr_spec taxonomy with the DR spec on disk and propose the d
 | intra-layer | `product.persona.ontology-curator`                                                        | `serves`    | outbound  |
 | intra-layer | `product.workflowstep.check-drift-against-the-client-spec`                                | `uses`      | inbound   |
 
+### Claim history {#claim-history}
+
+**ID**: `product.feature.claim-history`
+
+**Type**: `feature`
+
+#2028: a claim reads open, triaged, judged, resolved, not a defect or superseded; lists and the Claims page default to those still needing attention. A re-split supersedes instead of deleting, verdicts keep their history, a note's text is stored once, and the claims export carries states, verdict history and supersession.
+
+#### Attributes
+
+| Name     | Value   |
+| -------- | ------- |
+| priority | high    |
+| status   | planned |
+
+#### Relationships
+
+| Type        | Related Element                                                     | Predicate       | Direction |
+| ----------- | ------------------------------------------------------------------- | --------------- | --------- |
+| inter-layer | `api.operation.export-claims`                                       | `exposes`       | inbound   |
+| inter-layer | `api.operation.list-claims`                                         | `exposes`       | inbound   |
+| inter-layer | `application.applicationservice.claim-service`                      | `realizes`      | inbound   |
+| inter-layer | `motivation.requirement.a-claim-never-loses-a-judgment`             | `satisfies`     | outbound  |
+| inter-layer | `testing.testcasesketch.a-forced-re-split-supersedes-judged-claims` | `tests`         | inbound   |
+| inter-layer | `ux.view.claims-view`                                               | `realizes`      | inbound   |
+| intra-layer | `product.softwarecapability.claims-triage`                          | `realizes`      | outbound  |
+| intra-layer | `product.milestone.review-keeps-its-reasons-as-judged-claims`       | `scheduled-for` | outbound  |
+| intra-layer | `product.persona.ontology-curator`                                  | `serves`        | outbound  |
+
+### Claims from conversations {#claims-from-conversations}
+
+**ID**: `product.feature.claims-from-conversations`
+
+**Type**: `feature`
+
+#2021: when a subject-matter expert works through a taxonomy with Claude Code or another MCP client, a problem or intent they state becomes a claim (submit_claims, note source reviewer, note ref conversation:&lt;client&gt;:&lt;date&gt;, note text their words) and their judgment a verdict (judge_claim, adjudicated_by their name). The agent checks list_claims on the entity first so a judgment lands on the existing claim. The MCP server's instructions say when to record; the practice's rules (tinkermonkey/claude-plugins) say the same for Claude Code sessions.
+
+#### Attributes
+
+| Name     | Value   |
+| -------- | ------- |
+| priority | high    |
+| status   | planned |
+
+#### Relationships
+
+| Type        | Related Element                                                            | Predicate       | Direction |
+| ----------- | -------------------------------------------------------------------------- | --------------- | --------- |
+| inter-layer | `api.operation.mcp-endpoint`                                               | `exposes`       | inbound   |
+| inter-layer | `application.applicationservice.claim-service`                             | `realizes`      | inbound   |
+| inter-layer | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment`        | `satisfies`     | outbound  |
+| inter-layer | `testing.testcasesketch.sme-judgment-over-mcp-lands-on-the-existing-claim` | `tests`         | inbound   |
+| intra-layer | `product.softwarecapability.agent-access-over-mcp`                         | `realizes`      | outbound  |
+| intra-layer | `product.softwarecapability.claims-triage`                                 | `realizes`      | outbound  |
+| intra-layer | `product.milestone.review-keeps-its-reasons-as-judged-claims`              | `scheduled-for` | outbound  |
+| intra-layer | `product.persona.ontology-curator`                                         | `serves`        | outbound  |
+
 ### Claims Page {#claims-page}
 
 **ID**: `product.feature.claims-page`
 
 **Type**: `feature`
 
-/app/claims: filter, claim inspector, verdicts and export.
+/app/claims: filter (by state, default those still needing attention, and by the proposal a claim's note came from), claim inspector (state, verdict history, the resolving proposal, supersession), verdicts, a one-click agree on claims from the person's own decision reasons, and export (#2022, #2023, #2028).
 
 #### Attributes
 
@@ -895,6 +1052,7 @@ Compare the mirrored dr_spec taxonomy with the DR spec on disk and propose the d
 
 | Type        | Related Element                                          | Predicate  | Direction |
 | ----------- | -------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `api.operation.agree-with-claim`                         | `exposes`  | inbound   |
 | inter-layer | `api.operation.clear-claim-verdict`                      | `exposes`  | inbound   |
 | inter-layer | `api.operation.export-claims`                            | `exposes`  | inbound   |
 | inter-layer | `api.operation.get-claim-categories`                     | `exposes`  | inbound   |
@@ -1648,6 +1806,63 @@ Proposal list with the needs-decision banner, status filters (reversed included)
 | intra-layer | `product.workflowstep.review-the-client-plan`                                       | `uses`          | inbound   |
 | intra-layer | `product.workflowstep.review-the-extraction-proposal`                               | `uses`          | inbound   |
 
+### Proposal review splits its reasons into claims {#proposal-review-splits-its-reasons-into-claims}
+
+**ID**: `product.feature.proposal-review-splits-its-reasons-into-claims`
+
+**Type**: `feature`
+
+#2023: once a proposal's operations are decided, an agent runs notes_to_claims with scope proposal_id (proposers' op:&lt;operation id&gt; notes and decision:&lt;decision id&gt; reasons, and advocates' opinions) and then claim_triage on the claims it stored, over MCP (so it works for a mirrored taxonomy such as dr_spec); the proposal tools' descriptions and the practice's proposal review (practice:pr-review, /review-and-merge) say to. Claims split from Austin's own decision reasons wait for his verdict, with a one-click agree on the Claims page; the Claims page filters by the proposal a claim's note came from.
+
+#### Attributes
+
+| Name     | Value   |
+| -------- | ------- |
+| priority | high    |
+| status   | planned |
+
+#### Relationships
+
+| Type        | Related Element                                                            | Predicate       | Direction |
+| ----------- | -------------------------------------------------------------------------- | --------------- | --------- |
+| inter-layer | `api.operation.agree-with-claim`                                           | `exposes`       | inbound   |
+| inter-layer | `api.operation.mcp-endpoint`                                               | `exposes`       | inbound   |
+| inter-layer | `application.applicationservice.claim-service`                             | `realizes`      | inbound   |
+| inter-layer | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment`        | `satisfies`     | outbound  |
+| inter-layer | `testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims` | `tests`         | inbound   |
+| inter-layer | `ux.view.claims-view`                                                      | `realizes`      | inbound   |
+| intra-layer | `product.softwarecapability.claims-triage`                                 | `realizes`      | outbound  |
+| intra-layer | `product.milestone.review-keeps-its-reasons-as-judged-claims`              | `scheduled-for` | outbound  |
+| intra-layer | `product.persona.ontology-curator`                                         | `serves`        | outbound  |
+
+### Proposals resolve claims {#proposals-resolve-claims}
+
+**ID**: `product.feature.proposals-resolve-claims`
+
+**Type**: `feature`
+
+#2022: a proposal's operation names the claims it resolves (REST create and amend, MCP propose_changes); once that operation applies, each claim reads resolved with the proposal and operation named. Rejected or withdrawn, the claims stay open.
+
+#### Attributes
+
+| Name     | Value   |
+| -------- | ------- |
+| priority | high    |
+| status   | planned |
+
+#### Relationships
+
+| Type        | Related Element                                                             | Predicate       | Direction |
+| ----------- | --------------------------------------------------------------------------- | --------------- | --------- |
+| inter-layer | `api.operation.create-proposal`                                             | `exposes`       | inbound   |
+| inter-layer | `application.applicationservice.claim-service`                              | `realizes`      | inbound   |
+| inter-layer | `application.applicationservice.proposal-service`                           | `realizes`      | inbound   |
+| inter-layer | `testing.testcasesketch.applying-an-operation-resolves-the-claims-it-names` | `tests`         | inbound   |
+| intra-layer | `product.softwarecapability.claims-triage`                                  | `realizes`      | outbound  |
+| intra-layer | `product.softwarecapability.proposal-review-and-apply`                      | `realizes`      | outbound  |
+| intra-layer | `product.milestone.review-keeps-its-reasons-as-judged-claims`               | `scheduled-for` | outbound  |
+| intra-layer | `product.persona.ontology-curator`                                          | `serves`        | outbound  |
+
 ### Propose Mapping-Rule Changes {#propose-mapping-rule-changes}
 
 **ID**: `product.feature.propose-mapping-rule-changes`
@@ -2138,6 +2353,7 @@ Reached 2026-12-04. |
 | ----------- | -------------------------------------------------------------- | ---------- | --------- |
 | intra-layer | `product.milestone.extraction-you-can-trust-on-real-documents` | `precedes` | outbound  |
 | intra-layer | `product.milestone.notarized-public-release`                   | `precedes` | outbound  |
+| intra-layer | `product.milestone.review-keeps-its-reasons-as-judged-claims`  | `precedes` | outbound  |
 
 ### Agents propose spec changes without workarounds {#agents-propose-spec-changes-without-workarounds}
 
@@ -2894,6 +3110,42 @@ Reached 2026-11-07.
 | ----------- | --------------------------------------------- | ---------- | --------- |
 | intra-layer | `product.milestone.decision-model-groundwork` | `precedes` | inbound   |
 
+### Review keeps its reasons as judged claims {#review-keeps-its-reasons-as-judged-claims}
+
+**ID**: `product.milestone.review-keeps-its-reasons-as-judged-claims`
+
+**Type**: `milestone`
+
+Context Studio's claims are used in its own review loop: proposal review and advocate review split their reasons into triaged claims, SME conversations record claims and verdicts over MCP, a proposal closes the claims it resolves, claims never lose a judgment, and advocates get a hit rate from verdicts. Workstream Use claims in review (#2026), GitHub milestone 27.
+
+#### Attributes
+
+| Name          | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | Criteria:
+- An SME's stated problem in a conversation becomes a claim and their judgment a verdict with their name; judge_claim refuses a verdict without adjudicated_by (#2021)
+- A proposal sent with claims it resolves marks them resolved on apply; the Claims page and list_claims show and filter the state (#2022)
+- A forced re-split leaves judged claims in place as superseded, a changed verdict keeps the old one, notes are stored once, and the export carries states, history and supersession (#2028)
+- After a proposal is decided, its reasons are claims with triage; claims from Austin's own reasons wait for a one-click agree (#2023)
+- An advocate review's oppose and concern opinions become triaged claims with source agent naming the advocate version (#2024)
+- An advocate with judged claims shows its hit rate per version in the app and over MCP (#2025) |
+| status        | planned                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+
+#### Relationships
+
+| Type        | Related Element                                                     | Predicate       | Direction |
+| ----------- | ------------------------------------------------------------------- | --------------- | --------- |
+| inter-layer | `motivation.requirement.a-claim-never-loses-a-judgment`             | `satisfies`     | outbound  |
+| inter-layer | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment` | `satisfies`     | outbound  |
+| inter-layer | `motivation.requirement.agent-claims-stay-apart-from-peoples`       | `satisfies`     | outbound  |
+| intra-layer | `product.feature.advocate-concerns-become-claims`                   | `scheduled-for` | inbound   |
+| intra-layer | `product.feature.advocate-hit-rate`                                 | `scheduled-for` | inbound   |
+| intra-layer | `product.feature.claim-history`                                     | `scheduled-for` | inbound   |
+| intra-layer | `product.feature.claims-from-conversations`                         | `scheduled-for` | inbound   |
+| intra-layer | `product.feature.proposal-review-splits-its-reasons-into-claims`    | `scheduled-for` | inbound   |
+| intra-layer | `product.feature.proposals-resolve-claims`                          | `scheduled-for` | inbound   |
+| intra-layer | `product.milestone.advocates-review-proposals`                      | `precedes`      | inbound   |
+
 ### Review workflow {#review-workflow}
 
 **ID**: `product.milestone.review-workflow`
@@ -2998,6 +3250,8 @@ Expert who designs schemas, writes taxonomy visions and adjudicates proposals; w
 | inter-layer | `business.businessrole.reviewer`                                     | `references` | outbound  |
 | inter-layer | `motivation.stakeholder.desktop-application-user`                    | `references` | outbound  |
 | inter-layer | `motivation.stakeholder.ontology-owner-and-reviewer`                 | `references` | outbound  |
+| intra-layer | `product.feature.advocate-concerns-become-claims`                    | `serves`     | inbound   |
+| intra-layer | `product.feature.advocate-hit-rate`                                  | `serves`     | inbound   |
 | intra-layer | `product.feature.advocate-opinions-in-review`                        | `serves`     | inbound   |
 | intra-layer | `product.feature.advocates-page`                                     | `serves`     | inbound   |
 | intra-layer | `product.feature.apply-failures-point-to-the-fix`                    | `serves`     | inbound   |
@@ -3005,6 +3259,8 @@ Expert who designs schemas, writes taxonomy visions and adjudicates proposals; w
 | intra-layer | `product.feature.change-history-and-sync`                            | `serves`     | inbound   |
 | intra-layer | `product.feature.chat-panel`                                         | `serves`     | inbound   |
 | intra-layer | `product.feature.check-drift`                                        | `serves`     | inbound   |
+| intra-layer | `product.feature.claim-history`                                      | `serves`     | inbound   |
+| intra-layer | `product.feature.claims-from-conversations`                          | `serves`     | inbound   |
 | intra-layer | `product.feature.claims-page`                                        | `serves`     | inbound   |
 | intra-layer | `product.feature.compare-two-pipelines`                              | `serves`     | inbound   |
 | intra-layer | `product.feature.configuration-settings`                             | `serves`     | inbound   |
@@ -3026,6 +3282,8 @@ Expert who designs schemas, writes taxonomy visions and adjudicates proposals; w
 | intra-layer | `product.feature.pipeline-run-wizard`                                | `serves`     | inbound   |
 | intra-layer | `product.feature.proposal-queue-and-detail`                          | `serves`     | inbound   |
 | intra-layer | `product.feature.proposal-review-page`                               | `serves`     | inbound   |
+| intra-layer | `product.feature.proposal-review-splits-its-reasons-into-claims`     | `serves`     | inbound   |
+| intra-layer | `product.feature.proposals-resolve-claims`                           | `serves`     | inbound   |
 | intra-layer | `product.feature.propose-mapping-rule-changes`                       | `serves`     | inbound   |
 | intra-layer | `product.feature.reference-sources-and-grounding-workflows`          | `serves`     | inbound   |
 | intra-layer | `product.feature.reversal-proposals`                                 | `serves`     | inbound   |
@@ -3067,6 +3325,7 @@ MCP tools and resources behind a bearer token, from the same registry the chat u
 | inter-layer | `business.businessfunction.semantic-search`                      | `realizes`  | outbound  |
 | inter-layer | `motivation.requirement.mcp-requires-a-bearer-token-on-loopback` | `satisfies` | outbound  |
 | inter-layer | `motivation.goal.agents-ground-on-the-curated-model`             | `supports`  | outbound  |
+| intra-layer | `product.feature.claims-from-conversations`                      | `realizes`  | inbound   |
 | intra-layer | `product.feature.mcp-integration-settings`                       | `realizes`  | inbound   |
 
 ### Chat Assistant {#chat-assistant}
@@ -3110,13 +3369,19 @@ Notes to atomic claims, decision-model triage and reviewer verdicts.
 
 #### Relationships
 
-| Type        | Related Element                                          | Predicate  | Direction |
-| ----------- | -------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `application.applicationservice.claim-repository`        | `realizes` | inbound   |
-| inter-layer | `application.applicationservice.claim-service`           | `realizes` | inbound   |
-| inter-layer | `motivation.goal.ontology-workbench-for-client-projects` | `supports` | outbound  |
-| intra-layer | `product.feature.claims-page`                            | `realizes` | inbound   |
-| intra-layer | `product.feature.import-claims-file`                     | `realizes` | inbound   |
+| Type        | Related Element                                                  | Predicate  | Direction |
+| ----------- | ---------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `application.applicationservice.claim-repository`                | `realizes` | inbound   |
+| inter-layer | `application.applicationservice.claim-service`                   | `realizes` | inbound   |
+| inter-layer | `motivation.goal.ontology-workbench-for-client-projects`         | `supports` | outbound  |
+| intra-layer | `product.feature.advocate-concerns-become-claims`                | `realizes` | inbound   |
+| intra-layer | `product.feature.advocate-hit-rate`                              | `realizes` | inbound   |
+| intra-layer | `product.feature.claim-history`                                  | `realizes` | inbound   |
+| intra-layer | `product.feature.claims-from-conversations`                      | `realizes` | inbound   |
+| intra-layer | `product.feature.claims-page`                                    | `realizes` | inbound   |
+| intra-layer | `product.feature.import-claims-file`                             | `realizes` | inbound   |
+| intra-layer | `product.feature.proposal-review-splits-its-reasons-into-claims` | `realizes` | inbound   |
+| intra-layer | `product.feature.proposals-resolve-claims`                       | `realizes` | inbound   |
 
 ### Client Interchange {#client-interchange}
 
@@ -3308,6 +3573,7 @@ Tiered review, edit-then-accept, reject with reason, apply, revert and gold reco
 | intra-layer | `product.feature.pending-changes-on-entity-pages`                           | `realizes`  | inbound   |
 | intra-layer | `product.feature.proposal-queue-and-detail`                                 | `realizes`  | inbound   |
 | intra-layer | `product.feature.proposal-review-page`                                      | `realizes`  | inbound   |
+| intra-layer | `product.feature.proposals-resolve-claims`                                  | `realizes`  | inbound   |
 | intra-layer | `product.feature.propose-mapping-rule-changes`                              | `realizes`  | inbound   |
 | intra-layer | `product.feature.reversal-proposals`                                        | `realizes`  | inbound   |
 | intra-layer | `product.feature.suggested-mapping-rule-fixes`                              | `realizes`  | inbound   |
@@ -3563,16 +3829,17 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 #### Relationships
 
-| Type        | Related Element                                                 | Predicate  | Direction |
-| ----------- | --------------------------------------------------------------- | ---------- | --------- |
-| inter-layer | `motivation.outcome.curated-domain-ontology`                    | `delivers` | outbound  |
-| inter-layer | `business.businessprocess.adjudicate-a-proposal`                | `realizes` | outbound  |
-| intra-layer | `product.workflowstep.apply-the-decisions`                      | `composes` | outbound  |
-| intra-layer | `product.workflowstep.clear-mechanical-operations-by-threshold` | `composes` | outbound  |
-| intra-layer | `product.workflowstep.judge-the-remaining-operations`           | `composes` | outbound  |
-| intra-layer | `product.workflowstep.open-the-proposal-from-the-queue`         | `composes` | outbound  |
-| intra-layer | `product.workflowstep.revert-an-applied-proposal`               | `composes` | outbound  |
-| intra-layer | `product.persona.ontology-curator`                              | `serves`   | outbound  |
+| Type        | Related Element                                                               | Predicate  | Direction |
+| ----------- | ----------------------------------------------------------------------------- | ---------- | --------- |
+| inter-layer | `motivation.outcome.curated-domain-ontology`                                  | `delivers` | outbound  |
+| inter-layer | `motivation.outcome.every-reason-given-in-review-is-kept-judged-and-measured` | `delivers` | outbound  |
+| inter-layer | `business.businessprocess.adjudicate-a-proposal`                              | `realizes` | outbound  |
+| intra-layer | `product.workflowstep.apply-the-decisions`                                    | `composes` | outbound  |
+| intra-layer | `product.workflowstep.clear-mechanical-operations-by-threshold`               | `composes` | outbound  |
+| intra-layer | `product.workflowstep.judge-the-remaining-operations`                         | `composes` | outbound  |
+| intra-layer | `product.workflowstep.open-the-proposal-from-the-queue`                       | `composes` | outbound  |
+| intra-layer | `product.workflowstep.revert-an-applied-proposal`                             | `composes` | outbound  |
+| intra-layer | `product.persona.ontology-curator`                                            | `serves`   | outbound  |
 
 ### Add a Source {#add-a-source}
 
@@ -3985,4 +4252,4 @@ Open a proposal, clear the mechanical tier by threshold, judge the rest, apply, 
 
 ---
 
-Generated: 2026-12-05T01:27:35.865Z | Model Version: 0.1.0
+Generated: 2026-12-07T20:19:03.587Z | Model Version: 0.1.0

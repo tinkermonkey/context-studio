@@ -16,11 +16,11 @@ REST APIs, operations, endpoints, and API integrations.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 530   |
-| Intra-Layer Relationships | 395   |
-| Inter-Layer Relationships | 675   |
-| Inbound Relationships     | 250   |
-| Outbound Relationships    | 425   |
+| Elements                  | 532   |
+| Intra-Layer Relationships | 397   |
+| Inter-Layer Relationships | 691   |
+| Inbound Relationships     | 254   |
+| Outbound Relationships    | 437   |
 
 **Cross-Layer References**:
 
@@ -39,6 +39,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.operation.add-parent-class-to-individual`                 | `operation`       | 2             |
 | `api.operation.add-proposal-operations`                        | `operation`       | 2             |
 | `api.operation.add-source`                                     | `operation`       | 2             |
+| `api.operation.agree-with-claim`                               | `operation`       | 1             |
 | `api.operation.amend-proposal`                                 | `operation`       | 2             |
 | `api.operation.analyze-text`                                   | `operation`       | 2             |
 | `api.operation.apply-pipeline-run`                             | `operation`       | 2             |
@@ -311,7 +312,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.response.change-proposal-revert-response`                 | `response`        | 1             |
 | `api.response.chat-status-response`                            | `response`        | 1             |
 | `api.response.claim-categories-response`                       | `response`        | 1             |
-| `api.response.claim-response`                                  | `response`        | 5             |
+| `api.response.claim-response`                                  | `response`        | 6             |
 | `api.response.class-counts-response`                           | `response`        | 1             |
 | `api.response.class-response`                                  | `response`        | 6             |
 | `api.response.communities-response`                            | `response`        | 1             |
@@ -388,6 +389,7 @@ REST APIs, operations, endpoints, and API integrations.
 | `api.responses.add-parent-class-to-individual-responses`       | `responses`       | 2             |
 | `api.responses.add-proposal-operations-responses`              | `responses`       | 2             |
 | `api.responses.add-source-responses`                           | `responses`       | 2             |
+| `api.responses.agree-with-claim-responses`                     | `responses`       | 2             |
 | `api.responses.amend-proposal-responses`                       | `responses`       | 1             |
 | `api.responses.analyze-text-responses`                         | `responses`       | 2             |
 | `api.responses.apply-pipeline-run-responses`                   | `responses`       | 2             |
@@ -606,6 +608,10 @@ flowchart TB
 | `api.operation.exposes.product.feature`                   | `api.operation.add-source`                                                           | `product.feature.sources-page-and-extract-flow`                                         | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.add-source`                                                           | `application.applicationservice.source-service`                                         | `application` | `references` | many-to-many | medium   |
 | `api.operation.references.security.threat`                | `api.operation.add-source`                                                           | `security.threat.server-side-request-forgery-via-url-sources`                           | `security`    | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.agree-with-claim`                                                     | `product.feature.claims-page`                                                           | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.agree-with-claim`                                                     | `product.feature.proposal-review-splits-its-reasons-into-claims`                        | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.references.application.applicationservice` | `api.operation.agree-with-claim`                                                     | `application.applicationservice.claim-service`                                          | `application` | `references` | many-to-many | medium   |
+| `api.operation.satisfies.motivation.requirement`          | `api.operation.agree-with-claim`                                                     | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment`                     | `motivation`  | `satisfies`  | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.amend-proposal`                                                       | `product.feature.fix-blocked-rules-from-review`                                         | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.amend-proposal`                                                       | `product.feature.proposal-queue-and-detail`                                             | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.amend-proposal`                                                       | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
@@ -657,6 +663,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                   | `api.operation.create-property-definition`                                           | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.create-property-definition`                                           | `application.applicationservice.ontology-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.create-proposal`                                                      | `product.feature.proposal-queue-and-detail`                                             | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.create-proposal`                                                      | `product.feature.proposals-resolve-claims`                                              | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.create-proposal`                                                      | `product.feature.warn-before-proposing-a-delete`                                        | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.create-proposal`                                                      | `product.feature.warn-before-removing-an-attribute-or-allowed-value`                    | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.create-proposal`                                                      | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
@@ -698,6 +705,7 @@ flowchart TB
 | `api.operation.exposes.product.feature`                   | `api.operation.export-bundle`                                                        | `product.feature.export-bundle`                                                         | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.export-bundle`                                                        | `application.applicationservice.bundle-export-service`                                  | `application` | `references` | many-to-many | medium   |
 | `api.operation.satisfies.motivation.requirement`          | `api.operation.export-bundle`                                                        | `motivation.requirement.predicates-carry-inverse-and-owl-characteristics`               | `motivation`  | `satisfies`  | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.export-claims`                                                        | `product.feature.claim-history`                                                         | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.export-claims`                                                        | `product.feature.claims-page`                                                           | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.export-claims`                                                        | `application.applicationservice.claim-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.export-gold`                                                          | `product.feature.gold-mode`                                                             | `product`     | `exposes`    | many-to-many | medium   |
@@ -710,6 +718,7 @@ flowchart TB
 | `api.operation.references.application.applicationservice` | `api.operation.extract-entities`                                                     | `application.applicationservice.extraction-service`                                     | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.extract-source`                                                       | `product.feature.sources-page-and-extract-flow`                                         | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.extract-source`                                                       | `application.applicationservice.source-extraction-service`                              | `application` | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.get-advocate`                                                         | `product.feature.advocate-hit-rate`                                                     | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-advocate`                                                         | `product.feature.advocates-page`                                                        | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.get-advocate`                                                         | `application.applicationservice.advocate-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.get-all-paths`                                                        | `product.feature.graph-view`                                                            | `product`     | `exposes`    | many-to-many | medium   |
@@ -868,10 +877,12 @@ flowchart TB
 | `api.operation.exposes.product.feature`                   | `api.operation.import-proposal-document`                                             | `product.feature.proposal-document`                                                     | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.realizes.application.applicationfunction`  | `api.operation.import-proposal-document`                                             | `application.applicationfunction.proposal-document-import`                              | `application` | `realizes`   | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.import-proposal-document`                                             | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.list-advocates`                                                       | `product.feature.advocate-hit-rate`                                                     | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-advocates`                                                       | `product.feature.advocates-page`                                                        | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.list-advocates`                                                       | `application.applicationservice.advocate-service`                                       | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-background-tasks`                                                | `product.feature.system-health-and-background-tasks`                                    | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.list-background-tasks`                                                | `application.applicationservice.admin-service`                                          | `application` | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.list-claims`                                                          | `product.feature.claim-history`                                                         | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-claims`                                                          | `product.feature.claims-page`                                                           | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.list-claims`                                                          | `application.applicationservice.claim-service`                                          | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.list-class-attribute-definitions`                                     | `product.feature.schema-and-data-pages`                                                 | `product`     | `exposes`    | many-to-many | medium   |
@@ -935,6 +946,9 @@ flowchart TB
 | `api.operation.references.application.applicationservice` | `api.operation.load-demo-dataset`                                                    | `application.applicationservice.demo-dataset-service`                                   | `application` | `references` | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.mark-proposal-landed`                                                 | `product.feature.proposal-queue-and-detail`                                             | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.application.applicationservice` | `api.operation.mark-proposal-landed`                                                 | `application.applicationservice.proposal-service`                                       | `application` | `references` | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.mcp-endpoint`                                                         | `product.feature.advocate-concerns-become-claims`                                       | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.mcp-endpoint`                                                         | `product.feature.claims-from-conversations`                                             | `product`     | `exposes`    | many-to-many | medium   |
+| `api.operation.exposes.product.feature`                   | `api.operation.mcp-endpoint`                                                         | `product.feature.proposal-review-splits-its-reasons-into-claims`                        | `product`     | `exposes`    | many-to-many | medium   |
 | `api.operation.references.security.secureresource`        | `api.operation.mcp-endpoint`                                                         | `security.secureresource.mcp-endpoint`                                                  | `security`    | `references` | many-to-many | medium   |
 | `api.operation.uses.application.applicationinterface`     | `api.operation.mcp-endpoint`                                                         | `application.applicationinterface.mcp-interface`                                        | `application` | `uses`       | many-to-many | medium   |
 | `api.operation.exposes.product.feature`                   | `api.operation.measure-litmus-test`                                                  | `product.feature.litmus-test-library`                                                   | `product`     | `exposes`    | many-to-many | medium   |
@@ -1024,6 +1038,7 @@ flowchart TB
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.app-configuration`                                          | `api.response.app-configuration-response`                                               | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.background-task`                                            | `api.response.background-task-response`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.change-event-entity`                                        | `api.response.change-history-response`                                                  | `api`         | `maps-to`    | many-to-many | medium   |
+| `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.claim-verdict`                                              | `api.response.claim-response`                                                           | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.requestbody`         | `data-model.objectschema.claims-file-claim`                                          | `api.requestbody.claims-submit-request`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.concept-scheme-entity`                                      | `api.response.concept-scheme-response`                                                  | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.extracted-entity`                                           | `api.response.extraction-result-schema`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
@@ -1055,6 +1070,7 @@ flowchart TB
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.system-health`                                              | `api.response.database-health-response`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.taxonomy-entity`                                            | `api.response.taxonomy-response`                                                        | `api`         | `maps-to`    | many-to-many | medium   |
 | `data-model.objectschema.maps-to.api.response`            | `data-model.objectschema.triple-extraction-result`                                   | `api.response.triples-response`                                                         | `api`         | `maps-to`    | many-to-many | medium   |
+| `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims`           | `api.operation.agree-with-claim`                                                        | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.a-second-open-reversal-is-refused`                           | `api.operation.propose-reversal`                                                        | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions` | `api.operation.get-proposal-document`                                                   | `api`         | `tests`      | many-to-many | medium   |
 | `testing.testcasesketch.tests.api.operation`              | `testing.testcasesketch.a-submitted-proposal-document-comes-back-with-its-decisions` | `api.operation.import-proposal-document`                                                | `api`         | `tests`      | many-to-many | medium   |
@@ -1082,6 +1098,7 @@ flowchart TB
 | `testing.testcoveragetarget.covers.api.operation`         | `testing.testcoveragetarget.reject-reason-codes`                                     | `api.operation.reject-proposal`                                                         | `api`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.api.operation`         | `testing.testcoveragetarget.revert-preview`                                          | `api.operation.preview-revert`                                                          | `api`         | `covers`     | many-to-many | medium   |
 | `testing.testcoveragetarget.covers.api.operation`         | `testing.testcoveragetarget.route-integration-tests`                                 | `api.operation.get-claim-categories`                                                    | `api`         | `covers`     | many-to-many | medium   |
+| `ux.actioncomponent.triggers.api.operation`               | `ux.actioncomponent.agree-with-my-reason`                                            | `api.operation.agree-with-claim`                                                        | `api`         | `triggers`   | many-to-many | medium   |
 | `ux.actioncomponent.triggers.api.operation`               | `ux.actioncomponent.bulk-select`                                                     | `api.operation.apply-proposal`                                                          | `api`         | `triggers`   | many-to-many | medium   |
 | `ux.actioncomponent.triggers.api.operation`               | `ux.actioncomponent.bulk-select`                                                     | `api.operation.reject-proposal`                                                         | `api`         | `triggers`   | many-to-many | medium   |
 | `ux.actioncomponent.triggers.api.operation`               | `ux.actioncomponent.reject-reason-picker`                                            | `api.operation.reject-proposal`                                                         | `api`         | `triggers`   | many-to-many | medium   |
@@ -1095,6 +1112,7 @@ flowchart TB
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-add-proposal-individual`                                          | `api.response.change-proposal-response`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.requestbody`                   | `ux.dataconfig.use-add-source`                                                       | `api.requestbody.add-source-request`                                                    | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-add-source`                                                       | `api.response.source-response`                                                          | `api`         | `maps-to`    | many-to-many | medium   |
+| `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-agree-with-claim`                                                 | `api.response.claim-response`                                                           | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-all-change-proposals`                                             | `api.response.change-proposal-response`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.requestbody`                   | `ux.dataconfig.use-apply-change-proposal`                                            | `api.requestbody.change-proposal-apply-request`                                         | `api`         | `maps-to`    | many-to-many | medium   |
 | `ux.dataconfig.maps-to.api.response`                      | `ux.dataconfig.use-apply-change-proposal`                                            | `api.response.change-proposal-response`                                                 | `api`         | `maps-to`    | many-to-many | medium   |
@@ -1428,6 +1446,34 @@ Add a source: a multipart file (PDF, Markdown, HTML or plain text), or JSON URL/
 | intra-layer | `api.requestbody.add-source-request`                          | `composes`   | outbound  |
 | intra-layer | `api.responses.add-source-responses`                          | `composes`   | outbound  |
 
+### Agree With Claim {#agree-with-claim}
+
+**ID**: `api.operation.agree-with-claim`
+
+**Type**: `operation`
+
+#2023: POST /api/claims/\{claim_id\}/agree records the person's verdict on a claim split from their own decision reason as written (validity real defect unless the reason said otherwise, rationale the reason, adjudicated_by the person); refused for a claim from any other note. Built in #2023; the exact verdict an agree records is settled in that build.
+
+#### Attributes
+
+| Name        | Value                                         |
+| ----------- | --------------------------------------------- |
+| operationId | agree_with_claim                              |
+| summary     | Agree with a claim split from your own reason |
+| tags        | claims                                        |
+
+#### Relationships
+
+| Type        | Related Element                                                            | Predicate    | Direction |
+| ----------- | -------------------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.claims-page`                                              | `exposes`    | outbound  |
+| inter-layer | `product.feature.proposal-review-splits-its-reasons-into-claims`           | `exposes`    | outbound  |
+| inter-layer | `application.applicationservice.claim-service`                             | `references` | outbound  |
+| inter-layer | `motivation.requirement.a-verdict-on-a-claim-is-a-persons-judgment`        | `satisfies`  | outbound  |
+| inter-layer | `testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims` | `tests`      | inbound   |
+| inter-layer | `ux.actioncomponent.agree-with-my-reason`                                  | `triggers`   | inbound   |
+| intra-layer | `api.responses.agree-with-claim-responses`                                 | `composes`   | outbound  |
+
 ### Amend Proposal {#amend-proposal}
 
 **ID**: `api.operation.amend-proposal`
@@ -1705,6 +1751,8 @@ GET /api/mappings/\{mapping_id\}/check — report broken references, disallowed 
 **ID**: `api.operation.clear-claim-verdict`
 
 **Type**: `operation`
+
+Clear a claim's verdict; the cleared verdict stays in its history, with who cleared it and when (#2028).
 
 #### Attributes
 
@@ -2069,7 +2117,7 @@ POST /api/properties — define a new relationship type (object property) in the
 
 **Type**: `operation`
 
-Propose changes to a taxonomy; every operation starts pending.
+Propose changes to a taxonomy; every operation starts pending. An operation may name the claims it resolves (#2022).
 
 #### Attributes
 
@@ -2086,6 +2134,7 @@ Propose changes to a taxonomy; every operation starts pending.
 | Type        | Related Element                                                                      | Predicate    | Direction |
 | ----------- | ------------------------------------------------------------------------------------ | ------------ | --------- |
 | inter-layer | `product.feature.proposal-queue-and-detail`                                          | `exposes`    | outbound  |
+| inter-layer | `product.feature.proposals-resolve-claims`                                           | `exposes`    | outbound  |
 | inter-layer | `product.feature.warn-before-proposing-a-delete`                                     | `exposes`    | outbound  |
 | inter-layer | `product.feature.warn-before-removing-an-attribute-or-allowed-value`                 | `exposes`    | outbound  |
 | inter-layer | `application.applicationservice.proposal-service`                                    | `references` | outbound  |
@@ -2619,7 +2668,7 @@ Export one taxonomy as a Context Studio bundle (v3), with the mappings it owns.
 
 **Type**: `operation`
 
-The taxonomy's claims as JSONL.
+The taxonomy's claims as JSONL, each with its state, verdict history, supersession and resolving operation (#2028), so a taxonomy's claims travel and back up as one file.
 
 #### Attributes
 
@@ -2635,6 +2684,7 @@ The taxonomy's claims as JSONL.
 
 | Type        | Related Element                                | Predicate    | Direction |
 | ----------- | ---------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.claim-history`                | `exposes`    | outbound  |
 | inter-layer | `product.feature.claims-page`                  | `exposes`    | outbound  |
 | inter-layer | `application.applicationservice.claim-service` | `references` | outbound  |
 
@@ -2775,7 +2825,7 @@ Extract a ready source into proposals, in the background.
 
 **Type**: `operation`
 
-GET /api/advocates/\{advocate_id\} — one advocate, retired or not, with its version and persona digest; 404 when there is none.
+GET /api/advocates/\{advocate_id\} — one advocate, retired or not, with its version, persona digest and hit rate per persona version (#2025); 404 when there is none.
 
 #### Attributes
 
@@ -2791,6 +2841,7 @@ GET /api/advocates/\{advocate_id\} — one advocate, retired or not, with its ve
 
 | Type        | Related Element                                   | Predicate    | Direction |
 | ----------- | ------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.advocate-hit-rate`               | `exposes`    | outbound  |
 | inter-layer | `product.feature.advocates-page`                  | `exposes`    | outbound  |
 | inter-layer | `application.applicationservice.advocate-service` | `references` | outbound  |
 | inter-layer | `testing.testcoveragetarget.advocates`            | `covers`     | inbound   |
@@ -4706,7 +4757,7 @@ POST /api/proposals/document: propose a context-studio-proposal document's opera
 
 **Type**: `operation`
 
-GET /api/advocates — the workspace's advocates by name; retired ones with include_retired=true.
+GET /api/advocates — the workspace's advocates by name; retired ones with include_retired=true. Each carries its hit rate per persona version from judged claims (#2025).
 
 #### Attributes
 
@@ -4722,6 +4773,7 @@ GET /api/advocates — the workspace's advocates by name; retired ones with incl
 
 | Type        | Related Element                                   | Predicate    | Direction |
 | ----------- | ------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.advocate-hit-rate`               | `exposes`    | outbound  |
 | inter-layer | `product.feature.advocates-page`                  | `exposes`    | outbound  |
 | inter-layer | `application.applicationservice.advocate-service` | `references` | outbound  |
 | inter-layer | `testing.testcoveragetarget.advocates`            | `covers`     | inbound   |
@@ -4758,7 +4810,7 @@ GET /api/v1/admin/tasks — list all background tasks with status
 
 **Type**: `operation`
 
-The taxonomy's claims, oldest first.
+The taxonomy's claims, oldest first. Filters by state (open, triaged, judged, resolved, not a defect, superseded; default those still needing attention, #2028) and by the proposal a claim's note came from (#2023); each claim carries its state.
 
 #### Attributes
 
@@ -4774,6 +4826,7 @@ The taxonomy's claims, oldest first.
 
 | Type        | Related Element                                | Predicate    | Direction |
 | ----------- | ---------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.claim-history`                | `exposes`    | outbound  |
 | inter-layer | `product.feature.claims-page`                  | `exposes`    | outbound  |
 | inter-layer | `application.applicationservice.claim-service` | `references` | outbound  |
 | intra-layer | `api.responses.list-claims-responses`          | `composes`   | outbound  |
@@ -5575,11 +5628,14 @@ Streamable-HTTP MCP endpoint mounted on the FastAPI app; agent clients (DR, Hous
 
 #### Relationships
 
-| Type        | Related Element                                  | Predicate    | Direction |
-| ----------- | ------------------------------------------------ | ------------ | --------- |
-| inter-layer | `security.secureresource.mcp-endpoint`           | `references` | outbound  |
-| inter-layer | `application.applicationinterface.mcp-interface` | `uses`       | outbound  |
-| intra-layer | `api.securityscheme.mcp-bearer-token`            | `uses`       | outbound  |
+| Type        | Related Element                                                  | Predicate    | Direction |
+| ----------- | ---------------------------------------------------------------- | ------------ | --------- |
+| inter-layer | `product.feature.advocate-concerns-become-claims`                | `exposes`    | outbound  |
+| inter-layer | `product.feature.claims-from-conversations`                      | `exposes`    | outbound  |
+| inter-layer | `product.feature.proposal-review-splits-its-reasons-into-claims` | `exposes`    | outbound  |
+| inter-layer | `security.secureresource.mcp-endpoint`                           | `references` | outbound  |
+| inter-layer | `application.applicationinterface.mcp-interface`                 | `uses`       | outbound  |
+| intra-layer | `api.securityscheme.mcp-bearer-token`                            | `uses`       | outbound  |
 
 ### Measure Litmus Test {#measure-litmus-test}
 
@@ -6205,7 +6261,7 @@ Replace the taxonomy's approval policy.
 
 **Type**: `operation`
 
-Record a person's verdict on a claim, replacing any earlier one.
+Record a person's verdict on a claim; an earlier verdict is kept in the claim's verdict history (#2028).
 
 #### Attributes
 
@@ -7863,10 +7919,13 @@ A change proposal with its operations in seq order, status (open, done, reverted
 
 | Type        | Related Element                               | Predicate  | Direction |
 | ----------- | --------------------------------------------- | ---------- | --------- |
+| inter-layer | `data-model.objectschema.claim-verdict`       | `maps-to`  | inbound   |
+| inter-layer | `ux.dataconfig.use-agree-with-claim`          | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-claim`                     | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-claims`                    | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-clear-claim-verdict`       | `maps-to`  | inbound   |
 | inter-layer | `ux.dataconfig.use-set-claim-verdict`         | `maps-to`  | inbound   |
+| intra-layer | `api.responses.agree-with-claim-responses`    | `composes` | inbound   |
 | intra-layer | `api.responses.clear-claim-verdict-responses` | `composes` | inbound   |
 | intra-layer | `api.responses.get-claim-responses`           | `composes` | inbound   |
 | intra-layer | `api.responses.list-claims-responses`         | `composes` | inbound   |
@@ -9493,6 +9552,19 @@ Responses map of the add-parent-class-to-individual operation.
 | ----------- | ------------------------------ | ---------- | --------- |
 | intra-layer | `api.operation.add-source`     | `composes` | inbound   |
 | intra-layer | `api.response.source-response` | `composes` | outbound  |
+
+### agree-with-claim-responses {#agree-with-claim-responses}
+
+**ID**: `api.responses.agree-with-claim-responses`
+
+**Type**: `responses`
+
+#### Relationships
+
+| Type        | Related Element                  | Predicate  | Direction |
+| ----------- | -------------------------------- | ---------- | --------- |
+| intra-layer | `api.operation.agree-with-claim` | `composes` | inbound   |
+| intra-layer | `api.response.claim-response`    | `composes` | outbound  |
 
 ### Amend Proposal Responses {#amend-proposal-responses}
 
@@ -11942,4 +12014,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-05T01:08:08.295Z | Model Version: 0.1.0
+Generated: 2026-12-07T20:19:03.587Z | Model Version: 0.1.0
