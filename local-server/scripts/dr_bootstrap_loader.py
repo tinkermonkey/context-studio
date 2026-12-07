@@ -39,6 +39,8 @@ import yaml
 
 MODEL_SUBDIR = Path("documentation-robotics") / "model"
 _EXCLUDED_MODEL_FILES = {"manifest.yaml", "relationships.yaml"}
+# Records of landed changesets, not layer files
+_EXCLUDED_MODEL_DIRS = {"landings"}
 
 
 @dataclass(frozen=True)
@@ -81,7 +83,7 @@ def iter_elements(viewer_dir: Path) -> list[dict[str, Any]]:
     model_dir = _require_model_dir(viewer_dir)
     elements: list[dict[str, Any]] = []
     for yaml_path in sorted(model_dir.rglob("*.yaml")):
-        if yaml_path.name in _EXCLUDED_MODEL_FILES:
+        if yaml_path.name in _EXCLUDED_MODEL_FILES or yaml_path.parent.name in _EXCLUDED_MODEL_DIRS:
             continue
         data = _load_yaml(yaml_path) or {}
         for element in data.values():
