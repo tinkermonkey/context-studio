@@ -1,0 +1,15 @@
+id: changeset-1796681070061-p3ygwrlbo
+name: 1925-heimdall-ui-0-19-1
+description: |-
+  The UX takes `@tinkermonkey/heimdall-ui` 0.19.1 from npm, pinned exactly, instead of 0.14.0 from a git commit (#1925).
+
+  **In scope:** `technology.systemsoftware.heimdall-ui`, `ux.uxlibrary.heimdall-ui-library` (version and install source).
+
+  **Done when:** both elements name 0.19.1 from the npm registry.
+created: 2026-12-07T22:04:30.075Z
+modified: 2026-12-07T22:04:35.778Z
+status: committed
+baseSnapshot: v2:sha256:dac79eb74dd7bd96a0abb9002ab0e57ac4abe8a4883e0bf9349c7e712bffbdea
+origin:
+  kind: plan
+purpose: plan

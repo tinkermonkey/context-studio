@@ -218,7 +218,9 @@ import { KanbanBoard, type KanbanCard, type KanbanColumn } from '@tinkermonkey/h
 | ---- | ---- | ------- | ----------- |
 | `columns` | `KanbanColumn[]` | required | Columns in display order |
 | `cards` | `KanbanCard[]` | required | All cards; grouped by `columnId`, kept in array order |
-| `onMoveCard` | `(cardId: string, toColumnId: string, index: number) => void` | required | Pointer drop or keyboard commit/cancel |
+| `onMoveCard` | `(cardId: string, toColumnId: string, index: number) => void` | — | Pointer drop or keyboard commit/cancel. Omit it for a read-only board |
+| `readOnly` | `boolean` | `false` | No drag, no keyboard grab; cards stay selectable. Implied when `onMoveCard` is omitted |
+| `emptyLabel` | `string` | `'Drop cards here'` (`'No cards'` when read-only) | Text for an empty column |
 | `selectedId` | `string` | — | Card shown with the selected ring |
 | `onSelectCard` | `(cardId: string) => void` | — | Card clicked |
 | `renderCard` | `(card: KanbanCard, isSelected: boolean) => ReactNode` | — | Replaces default card content |
