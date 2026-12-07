@@ -687,10 +687,10 @@ Git CLI, launched by the DR spec reader to read the spec checkout's source revis
 
 #### Attributes
 
-| Name          | Value                                                                                                                                                                                                                                                                                  |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| documentation | @tinkermonkey/heimdall-ui 0.14.0 (Heimdall main), installed from github:tinkermonkey/heimdall and pinned by commit in ux/package-lock.json. ESM only, one module per source file; dropdown panels (RowMenu, Select, FilterDropdown, EntityPicker) render in a portal on document.body. |
-| softwareType  | middleware                                                                                                                                                                                                                                                                             |
+| Name          | Value                                                                                                                                                                                                                                               |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| documentation | @tinkermonkey/heimdall-ui 0.19.1, installed from the npm registry and pinned exactly in ux/package.json. ESM only, one module per source file; dropdown panels (RowMenu, Select, FilterDropdown, EntityPicker) render in a portal on document.body. |
+| softwareType  | middleware                                                                                                                                                                                                                                          |
 
 #### Relationships
 
@@ -1484,4 +1484,4 @@ What the installed app offers the workstation: one process tree (the Tauri shell
 
 ---
 
-Generated: 2026-12-05T14:54:51.102Z | Model Version: 0.1.0
+Generated: 2026-12-07T22:04:35.798Z | Model Version: 0.1.0

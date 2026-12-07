@@ -19,7 +19,7 @@ from adapters.chat.tools import (
     optional_str,
     required_str,
 )
-from adapters.web.schemas.claims import ClaimInput, ClaimResponse
+from adapters.web.schemas.claims import ClaimInput, ClaimResponse, ClaimVerdictRequest
 from domain.chat.value_objects import ToolOutcome
 from domain.ontology.exceptions import EntityNotFoundError
 from domain.versioning.claims import ClaimFilter, ClaimService, ClaimState, Validity
@@ -168,6 +168,71 @@ class ListClaimsTool(ToolBase):
         )
 
 
+class JudgeClaimTool(ToolBase):
+    """Record or clear the verdict a person gave on a claim."""
+
+    name = "judge_claim"
+    description = (
+        "Record a person's verdict on a claim, or clear it. A verdict is a judgment a"
+        " person gave, never your own: adjudicated_by is that person's name and is"
+        " required (the tool refuses without it); never put your own name or a"
+        " model's there. Use it when the person says whether a claim is a real"
+        " defect, works as designed (validity works_as_designed), a judgment call or"
+        " out of scope. Look the claim up with list_claims first, so the verdict lands"
+        " on the existing claim. A verdict replaces any earlier one; set clear to true"
+        " to remove it. Your own observations are not verdicts."
+    )
+    input_schema = {
+        "type": "object",
+        "properties": {
+            "claim_id": {"type": "string", "description": "The claim's id, from list_claims"},
+            "adjudicated_by": {
+                "type": "string",
+                "description": "The name of the person who gave this judgment",
+            },
+            "validity": {"type": "string", "enum": [v.value for v in Validity]},
+            "rationale": {"type": "string", "description": "Why, in the person's words"},
+            "category": {"type": "string"},
+            "severity": {"type": "integer", "minimum": 0, "maximum": 3},
+            "fix_scope": {"type": "integer", "minimum": 0, "maximum": 3},
+            "clear": {"type": "boolean", "description": "Remove the claim's verdict instead"},
+        },
+        "required": ["claim_id", "adjudicated_by"],
+    }
+
+    def __init__(self, service: ClaimService) -> None:
+        self._service = service
+
+    def run(self, args: dict[str, Any]) -> ToolOutcome:
+        claim_id = required_str(args, "claim_id")
+        person = required_str(args, "adjudicated_by")
+        clear = args.get("clear", False)
+        if not isinstance(clear, bool):
+            raise ToolArgumentError("'clear' must be true or false")
+        try:
+            verdict = None
+            if not clear:
+                fields = {k: v for k, v in args.items() if k in ClaimVerdictRequest.model_fields}
+                if "validity" not in fields:
+                    raise ToolArgumentError("'validity' is required unless 'clear' is true")
+                verdict = ClaimVerdictRequest.model_validate(fields).to_domain(person)
+            claim = self._service.set_verdict(claim_id, verdict)
+        except ValidationError as exc:
+            raise ToolArgumentError(str(exc)) from None
+        except EntityNotFoundError as exc:
+            return error_outcome(str(exc), "Not found")
+        except ValueError as exc:
+            raise ToolArgumentError(str(exc)) from None
+        return ToolOutcome(
+            content=dumps(_claim_payload(claim)),
+            summary=(
+                f"Cleared the verdict on {claim.key}"
+                if clear
+                else f"Recorded {person}'s verdict on {claim.key}"
+            ),
+        )
+
+
 def build_claim_tools(service: ClaimService) -> Sequence[ToolBase]:
     """The claim tools, for MCP clients."""
-    return [SubmitClaimsTool(service), ListClaimsTool(service)]
+    return [SubmitClaimsTool(service), ListClaimsTool(service), JudgeClaimTool(service)]

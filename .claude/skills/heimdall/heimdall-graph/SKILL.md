@@ -1,6 +1,6 @@
 ---
 name: heimdall-graph
-description: Heimdall component guide for Graph: GraphCanvas (layout modes, popovers, tooltips, custom node and edge renderers), GraphNode, GraphEdge, GraphEdgeShape, GraphToolbar, GraphCollapseControl, GraphInspector, GraphEdgeInspector, DetailDrawer, TopologyNode, HierarchyRow, HierarchyTree, LayeredGraphContext, LayerStack, AdjacencyMatrix, HivePlot, FollowControl, PredicateLabelControl, PlaneLayoutControl, LinkCategoryFilter, LayerList, LayerPairList, BridgeNodeList, ReachInspector, LayeredGraphExplorer, ViewSwitcher, CameraControls, plus useGraphCanvas, usePanZoom, useLayeredGraph, the headless layout engines, the edge geometry utilities and the layered graph framework
+description: Heimdall component guide for Graph: GraphCanvas (layout modes, popovers, tooltips, custom node and edge renderers), GraphNode, GraphNodeCard, GraphEdge, GraphEdgeShape, GraphToolbar, GraphCollapseControl, GraphInspector, GraphEdgeInspector, DetailDrawer, TopologyNode, HierarchyRow, HierarchyTree, LayeredGraphContext, LayerStack, AdjacencyMatrix, HivePlot, BranchMap, FollowControl, PredicateLabelControl, PlaneLayoutControl, LinkCategoryFilter, LayerList, LayerPairList, BridgeNodeList, ReachInspector, LayeredGraphExplorer, ViewSwitcher, CameraControls, plus useGraphCanvas, usePanZoom, useLayeredGraph, the headless layout engines, the edge geometry utilities and the layered graph framework
 ---
 
 Import all components from `@tinkermonkey/heimdall-ui`. Import the CSS once at your app entry point:
@@ -27,7 +27,7 @@ The edge data type is declared as `GraphEdge` in `GraphCanvas.tsx` but exported 
 | ---- | ---- | ------- | ----------- |
 | `nodes` | `GraphNodeData[]` | required | Nodes to render. Optional under `layout="layer-lanes"` with a `layeredGraph` prop or a `LayeredGraphContext` |
 | `edges` | `GraphEdgeData[]` | `[]` | Edges to render. Under `layer-lanes` with shared state, only adds each link's source edge fields (for `edgeTooltip`, `renderEdge`) |
-| `layout` | `'manual' \| 'force' \| 'organic' \| 'orthogonal' \| 'galaxy' \| 'force-clustered' \| 'radial-tree' \| 'ux-navigation' \| 'layer-lanes'` | `'manual'` | Layout engine. See [Choosing a layout](#choosing-a-layout) |
+| `layout` | `'manual' \| 'force' \| 'organic' \| 'orthogonal' \| 'galaxy' \| 'force-clustered' \| 'radial-tree' \| 'ux-navigation' \| 'layer-lanes' \| 'compound'` | `'manual'` | Layout engine. See [Choosing a layout](#choosing-a-layout) |
 | `selectedNodeId` | `string` | — | Controlled selected node ID |
 | `onNodeSelect` | `(nodeId: string) => void` | — | Called when a node is clicked or activated with Enter/Space |
 | `selectedEdgeId` | `string` | — | Controlled selected edge ID; drawn in the accent color |
@@ -63,6 +63,14 @@ The edge data type is declared as `GraphEdge` in `GraphCanvas.tsx` but exported 
 | `nodeMargin` | `number` | per engine | `force`, `force-clustered`, `organic`, `galaxy` | Extra clear space around each node. See each layout below |
 | `showClusterBoundaries` | `boolean` | `true` (`false` for `galaxy`) | `galaxy`, `force-clustered`, `radial-tree` | Circle around each top-level group |
 | `showHierarchyRings` | `boolean` | `false` | `radial-tree` | Ring per occupied depth around each trunk. Visual only |
+| `showGroups` | `boolean` | `true` | `compound` | Draw each open group's rectangle and label. Off to draw them yourself from `onGroupRects` |
+| `compoundDirection` | `'down' \| 'right'` | `'down'` | `compound` | Flow of the layers |
+| `onGroupRects` | `(rects: ReadonlyMap<string, GraphGroupRect>) => void` | — | `compound` | Every open group's rectangle (centre `x`/`y`, `width`, `height`, `depth`, world coordinates) each time a layout lands. Also `groupRects` from `useGraphCanvas()` |
+| `groupTabStopId` | `string \| null` | — | `compound` | Roving focus for group label strips (keyboard targets when `onNodeSelect` is set). Unset: every strip is its own Tab stop. Set: only that group's strip is (`null`: none), the others take focus by arrow key or `focusGroup` |
+| `onGroupFocus` | `(groupId: string \| null) => void` | — | `compound` | A group strip took keyboard focus (its id) or lost it (`null`). Keep the app's roving-focus state here |
+| `onGroupKeyDown` | `(groupId: string, event: React.KeyboardEvent<SVGElement>) => void` | — | `compound` | A key other than Enter/Space on a focused group strip. `event.preventDefault()` marks it handled, so the canvas doesn't also pan on an arrow key |
+| `groupsRef` | `React.Ref<GraphGroupsHandle>` | — | `compound` | Receives `{ focusGroup(id) }`, which focuses a group's strip from outside the canvas. Also `focusGroup` on `useGraphCanvas()` |
+| `edgeLabelMaxWidth` | `number` | — | all | Wrap edge labels to this outer width in px (padding included). A long label breaks after a space or `- _ / . :` and the pill grows taller, not wider; label placement, collision avoidance and the layouts that reserve room for labels (`organic`) use the wrapped size. Unset: labels stay on one line |
 | `isPageNode` | `(node) => boolean` | — | `ux-navigation`, `orthogonal` | `true` = page, `false` = view. Omitted = every node is a page |
 | `isNavigationRoute` | `(edge) => boolean` | — | `ux-navigation`, `orthogonal` | Marks user-flow route edges. Omitted = no routes |
 
@@ -108,6 +116,7 @@ The edge data type is declared as `GraphEdge` in `GraphCanvas.tsx` but exported 
 | `kind` | `string` | Type badge on the default node (e.g. `'C'`) |
 | `domainColor` | `string` | Domain color key (`'life'`, `'climate'`, `'software'`, `'default'`) |
 | `x`, `y` | `number` | Required for `layout="manual"`. Pins the node under every other layout |
+| `parentId` | `string` | `layout="compound"` only: the containing group's id. A node with children is a group |
 | `weight` | `number` | `layout="galaxy"` only: body area grows with weight. Ignored elsewhere |
 | `attributes` | `Record<string, GraphAttributeValue \| GraphAttributeValue[]>` | Free-form data. GraphCanvas ignores it; the layered graph framework reads one attribute as the node's layer (`layerBy`) and `description` as inspector text |
 
@@ -164,6 +173,7 @@ Viewport types, all in world coordinates (the space node `x`/`y` live in), so th
 | `force-clustered` | Graphs with real community structure | — | Stable |
 | `radial-tree` | Strict trees or forests, up to about 35 nodes per trunk | `isStructuralEdge` | Stable |
 | `ux-navigation` | App screen maps: pages, views, navigation routes | `isStructuralEdge`, `isPageNode`, `isNavigationRoute` | Stable |
+| `compound` | Nested graphs: groups holding nodes and other groups, edges across the boundaries (C4, architecture diagrams) | `parentId` on child nodes | Proof of concept |
 | `layer-lanes` | Layered graphs (a layering attribute on every node): how layers connect | `layering` or a `LayeredGraphContext` | Proof of concept |
 
 Every engine layout pins nodes that have both `x` and `y`. Nodes without them are placed by the engine.
@@ -194,6 +204,15 @@ Cell-grid placement with axis-parallel edge routes that never cross a node or sh
 - `nodeMargin` has no effect.
 - Pass `showAllRelations` when `isStructuralEdge` is set: routing every edge is the point of this layout, and non-structural edges are otherwise hidden until hovered.
 - Limits (proof of concept): best on sparse, mostly-tree graphs of 15-60 nodes. No edge bundling or incremental routing; trunk sharing (`busTreeEdges`) is available from `orthogonalLayout()` only.
+
+#### `compound`
+
+Nested groups: a node with children (`GraphNodeData.parentId`) is a group, drawn as a labelled rectangle sized to fit them, at any depth. Children are laid out in layers (flow set by `compoundDirection`); an edge between nodes in different groups orders the groups where they meet. Edges are orthogonal routes that cross a group's border only where an endpoint is inside it, and go around groups that hold neither end when a way around exists. An edge may name a group itself as an endpoint.
+
+- Put a group id in `collapsedNodeIds` to draw it as a single node; its descendants hide and edges to them end on it. Pass `onToggleCollapse` for the collapse button in each group's label strip.
+- Groups are not nodes: they are never measured or passed to `renderNode`. Click a group's label strip, or focus it and press Enter or Space, to `onNodeSelect` its id. With `onNodeSelect` set the strip is a `role="button"` named by the group's label, `aria-pressed` when it is `selectedNodeId`, with a focus ring. To fold groups into your own arrow-key scheme over cards, set `groupTabStopId` (one Tab stop for cards and groups together), track `onGroupFocus`, and move focus from `onGroupKeyDown` with `groupsRef.current.focusGroup(id)` or onto one of your cards; the canvas does not do arrow navigation between groups and cards itself, because it cannot see inside `renderNode` cards. `onGroupRects` reports every open group's rectangle.
+- Nodes are not draggable and `x`/`y` are ignored; the layout places everything.
+- Limits (proof of concept): routes of edges leaving one node can share a segment, and the route search is capped (past about 250k grid vertices, an edge falls back to a straight clipped segment).
 
 #### `galaxy`
 
@@ -563,6 +582,52 @@ useEffect(() => {
 
 ---
 
+## GraphNodeCard
+
+A titled card for `GraphCanvas` `renderNode`: a title, an optional subtitle (mono eyebrow) and an optional wrapped body under a divider. The width is fixed (`width`, default `GRAPH_NODE_CARD_WIDTH` = 220) and the height follows the text, so GraphCanvas measures the real card and every layout spaces it by that size: nothing clips and cards do not overlap. Use it when a node needs more than a label, such as a C4 element with a technology and a description.
+
+```tsx
+import { GraphNodeCard, GRAPH_NODE_CARD_WIDTH, type GraphNodeCardProps } from '@tinkermonkey/heimdall-ui'
+```
+
+### Usage
+
+```tsx
+<GraphCanvas
+  layout="compound"
+  nodes={nodes}
+  edges={edges}
+  renderNode={(node, selected, _hierarchy, props) => (
+    <GraphNodeCard
+      title={node.label}
+      subtitle={node.kind}
+      body={node.description}
+      selected={selected}
+      onSelect={props?.onSelect ? () => props.onSelect?.(node.id) : undefined}
+    />
+  )}
+/>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `title` | `string` | required | Heading. Wraps; never truncated |
+| `subtitle` | `string` | — | Mono uppercase line under the title |
+| `body` | `string` | — | Wrapped text under a divider |
+| `width` | `number` | `220` | Card width in px |
+| `selected` | `boolean` | `false` | Selected border |
+| `onSelect` | `() => void` | — | Makes the card a focusable button (click, Enter, Space) |
+| `...divProps` | | | Remaining props spread onto the root `<div>` |
+
+### Gotchas
+
+- `onSelect` takes no argument: bind the node id yourself. It does not open popovers; for that use `GraphNode` or call `props.onPopoverOpen` from your own handler.
+- It draws no collapse toggle. Under `layout="compound"` groups are not nodes, so their toggle is the group's label strip; for a collapsed group drawn as a node, wire `hierarchy.onToggleCollapse` yourself.
+
+---
+
 ## GraphNode
 
 Node card (or round body) drawn by `GraphCanvas` by default, and the usual building block for `renderNode`.
@@ -648,6 +713,7 @@ import { GraphEdge } from '@tinkermonkey/heimdall-ui'
 | `sourceLabel` | `string` | `sourceId` | Source node's name in the interactive edge's `aria-label` |
 | `targetLabel` | `string` | `targetId` | Target node's name in the interactive edge's `aria-label` |
 | `label` | `string` | — | Label pill, placed clear of nearby nodes |
+| `labelMaxWidth` | `number` | — | Wrap the label to this outer width in px; it grows taller instead of wider. Unset: one line |
 | `variant` | `'default' \| 'hot' \| 'irrelevant'` | `'default'` | Neutral gray, amber accent, or rose dashed |
 | `weight` | `number` | — | 0-100 → 1-8 px stroke; unset = variant default |
 | `opacity` | `number` | — | 0-1 on line and arrow, not the label |
@@ -722,6 +788,7 @@ import { GraphEdgeShape } from '@tinkermonkey/heimdall-ui'
 | `mid` | `{ x: number; y: number }` | required | Label center |
 | `variant` | `'default' \| 'hot' \| 'irrelevant'` | required | Selects the arrow marker color |
 | `label` | `string` | — | Label pill text |
+| `labelMaxWidth` | `number` | — | Wrap the label to this outer width in px (`wrapEdgeLabel`); pass the same value to whatever places the label. Unset: one line |
 | `labelHidden` | `'no-room' \| 'drag'` | — | Hides the label pill. It stays in the DOM with `visibility: hidden` and `data-label-state` set to the reason. GraphCanvas sets `'no-room'` for a label with no clear spot until the edge or an endpoint is in focus, and `'drag'` while a node drag moves its route |
 | `weight` | `number` | — | 0-100 → 1-8 px stroke; marker scales with it |
 | `opacity` | `number` | — | 0-1 on line and arrow |
@@ -753,10 +820,10 @@ const mid = findClearLabelPosition(points, edgeLabelSize('writes'), [])
 
 ## GraphToolbar
 
-Floating zoom in / zoom out / zoom to fit / lock / fullscreen controls for a `GraphCanvas`, plus a live-simulation toggle under `layout="galaxy"`. GraphCanvas renders one itself; configure it with `showToolbar` and `toolbarPosition`.
+Floating zoom in / zoom out / zoom to fit / lock / fullscreen controls, plus a live-simulation toggle under `layout="galaxy"`. GraphCanvas renders one itself; configure it with `showToolbar` and `toolbarPosition`. A custom diagram built on `usePanZoom` renders it with `controls`.
 
 ```tsx
-import { GraphToolbar, type GraphToolbarPosition } from '@tinkermonkey/heimdall-ui'
+import { GraphToolbar, type GraphToolbarControls, type GraphToolbarPosition } from '@tinkermonkey/heimdall-ui'
 ```
 
 ### Props
@@ -764,7 +831,10 @@ import { GraphToolbar, type GraphToolbarPosition } from '@tinkermonkey/heimdall-
 | Prop | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
 | `position` | `GraphToolbarPosition` | `'bottom-right'` | Corner or edge center; side centers stack vertically |
+| `controls` | `GraphToolbarControls` | — | The actions to drive, for a toolbar outside a `GraphCanvas`. Wins over the canvas's own when both exist. Without a canvas the live-simulation toggle is left out |
 | `...divProps` | | | Remaining props spread onto the root `<div>` |
+
+`GraphToolbarControls` is `{ zoomBy(factor), zoomToFit(), locked, setLocked(locked), isFullscreen, toggleFullscreen(), zoomDisabled? }`. The zoom buttons call `zoomBy` with 1.3 and 1/1.3.
 
 `GraphToolbarPosition` is `'top-left' | 'top-center' | 'top-right' | 'right-center' | 'bottom-right' | 'bottom-center' | 'bottom-left' | 'left-center'`.
 
@@ -780,9 +850,27 @@ import { GraphToolbar, type GraphToolbarPosition } from '@tinkermonkey/heimdall-
 <GraphCanvas nodes={nodes} edges={edges} showToolbar={false} draggable={false} fitView style={{ width: 320, height: 200 }} />
 ```
 
+```tsx
+// A custom diagram on usePanZoom, with the same toolbar
+const containerRef = useRef<HTMLDivElement>(null)
+const [locked, setLocked] = useState(false)
+const pz = usePanZoom({ containerRef, locked })
+// ...inside the positioned container:
+<GraphToolbar
+  controls={{
+    zoomBy: (factor) => pz.zoomTo(pz.getViewport().zoom * factor),
+    zoomToFit: fitMyDiagram,
+    locked,
+    setLocked,
+    isFullscreen,
+    toggleFullscreen,
+  }}
+/>
+```
+
 ### Gotchas
 
-- Reads `useGraphCanvas()` and throws outside a canvas. GraphCanvas renders no `children`, so a standalone `GraphToolbar` can only appear in content the canvas renders itself; in practice use `showToolbar`/`toolbarPosition`.
+- Inside a `GraphCanvas` it reads the canvas's own controls; outside one, it needs `controls` and throws a clear error without it. GraphCanvas renders no `children`, so for a custom placement inside a canvas use `showToolbar`/`toolbarPosition`.
 - Zoom buttons step by ×1.3 anchored at the canvas center. Fit uses `fitPadding`.
 - Lock freezes wheel zoom, drag-to-pan and keyboard pan/zoom, and pauses automatic viewport moves (`centerOnSelect`, the fit on entering fullscreen). Node dragging, background clicks and the toolbar's own zoom and fit buttons still work.
 - Zoom in/out count as user moves (`onViewportDwell` on GraphCanvas); zoom to fit reports `onViewportNavigate` with `{ kind: 'fit', reason: 'toolbar' }`.
@@ -840,7 +928,7 @@ import { GraphCollapseControl } from '@tinkermonkey/heimdall-ui'
 
 ## GraphInspector
 
-Detail panel for a selected graph node: kind and domain badges, title, ID, description, metadata and relationship links.
+Detail panel for a selected graph node: kind and domain chips, title, ID, description, metadata and relationship links.
 
 ```tsx
 import { GraphInspector, type GraphNodeMetadata, type RelationshipLink } from '@tinkermonkey/heimdall-ui'
@@ -853,7 +941,9 @@ import { GraphInspector, type GraphNodeMetadata, type RelationshipLink } from '@
 | `node` | `GraphNodeMetadata \| null` | — | Node to inspect; `null`/omitted shows the empty state |
 | `relationships` | `RelationshipLink[]` | `[]` | Incoming and outgoing links |
 | `onNodeSelect` | `(nodeId: string) => void` | — | Called when a relationship target is clicked |
+| `domainVariants` | `Record<string, ChipVariant>` | — | Chip color for the domain label, keyed by domain; a domain with no entry renders neutral |
 | `emptyStateText` | `string` | `'Select a node to inspect.'` | Empty state message |
+| `layerNoun` | `string` | `'layer'` | What a relationship's `layer` is called in the row's accessible name ("Navigate to Web app, API layer"); `type` for a by-type view. Match the layering's `layerNoun` |
 | `...divProps` | | | Remaining props spread onto the root `<div>` |
 
 ### Data types
@@ -1285,6 +1375,8 @@ Options: `containerRef` (required; element that receives wheel events), `minZoom
 
 Returns: `transform` (a `matrix(...)` string), `viewport: { x, y, zoom }`, `bind: { onPointerDown, onKeyDown, tabIndex: 0, role: 'region' }`, `zoomTo(zoom, cx?, cy?)` (anchored at container point when given), `panTo(x, y)`, `reset()`, `getViewport()` (current `{ x, y, zoom }`, up to date before the next render).
 
+`zoomTo` and `panTo` take effect when called from a layout effect on mount, like at any other time (the test-app's `?example=pan-zoom-mount` does it). They clamp: the zoom to `minZoom`..`maxZoom`, the pan to `bounds` as given in that render. A fit for a large diagram that comes out at a smaller zoom than `minZoom` (0.25) needs a lower `minZoom`; a pan that depends on bounds measured after mount has to be made again once they are known.
+
 ```tsx
 function FloorPlan() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -1323,6 +1415,7 @@ The engines behind GraphCanvas are exported for use outside it: precomputing pos
 import {
   organicLayout,
   orthogonalLayout,
+  compoundLayout,
   radialTreeLayout,
   uxNavLayout,
   galaxyLayout,
@@ -1338,6 +1431,7 @@ Nodes are `LayoutNode`: `{ id, x, y, width, height, pinned? }`. `width`/`height`
 | -------- | --------- | ------- |
 | `organicLayout` | `(nodes, edges: { source, target, length?, label? }[], options?: OrganicLayoutOptions)` | `{ positions, stressHistory, stats }` |
 | `orthogonalLayout` | `(nodes, edges: { source, target, structural?, navigationRoute? }[], options?: OrthogonalLayoutOptions)` | `{ positions, routes, groups, cell, origin, stats }` |
+| `compoundLayout` | `(nodes: { id, parentId?, width, height }[], edges: { source, target }[], options?: CompoundLayoutOptions)` | `{ positions, groups, routes }` |
 | `radialTreeLayout` | `(nodes, edges: HierarchyEdge[], dims, forest: StructuralForest, options?: RadialTreeLayoutOptions)` | `{ positions, trunkBoundaries, ringGeometry }` |
 | `uxNavLayout` | `(nodes, edges: HierarchyEdge[], dims, isPageNode: (node) => boolean, options?: UxNavLayoutOptions)` | `Map<id, { x, y }>` |
 | `galaxyLayout` | `(nodes: GalaxyLayoutNode[], edges: GalaxyLayoutEdge[], options?: GalaxyLayoutOptions)` | `Map<id, { x, y }>` |
@@ -1350,6 +1444,7 @@ Options:
 
 - **`OrganicLayoutOptions`**: `preferredEdgeLength` (160), `minimumNodeDistance` (24), `compactness` 0-1 (0.5), `componentSpacing` (40), `maxIterations` (300), `tolerance` (1e-4), `scope` (`'auto' | 'all' | 'affected'`), `affectedIds`. An edge `label` is the label box `{ width, height, offset? }`, reserved between its endpoints. Re-running on its own output is a no-op; after changing the graph, name the nodes to re-settle in `affectedIds` or pass `scope: 'all'`.
 - **`OrthogonalLayoutOptions`**: `clearance` (10), `laneSpacing` (16), `lanes` (4), `bendPenalty`, `crossingPenalty`, `componentGap` (1 cell), `orderingSweeps` (6), `isPageNode: (id) => boolean`, `busTreeEdges` (false), `scope` (`'auto' | 'cold' | 'sketch'`). `routes[i]` is the polyline for `edges[i]`, from source box boundary to target box boundary.
+- **`CompoundLayoutOptions`**: `collapsed` (`Set` of group ids drawn as one node), `direction` (`'down' | 'right'`), `padding` (20), `headerHeight` (28), `nodeGap` (32), `layerGap` (64), `maxPerLayer` (6). `width`/`height` is a leaf's box, and the smallest an open group may be. `positions` holds leaf and collapsed-group centres; `groups` is each open group's `{ id, x, y, width, height, depth }` (centre); `routes[i]` is the polyline for `edges[i]`, empty when it has none.
 - **`RadialTreeLayoutOptions`**: `ringSpacing` (80), `nodeSeparationGap` (12), `trunkPadding` (6). Build `forest` with `buildStructuralForest(allNodeIds, edges)` over the full node list, so collapsed nodes keep their slots.
 - **`UxNavLayoutOptions`**: `rowSpacing` (80), `columnSpacing` (60), `viewFanGap` (40), `viewSpacing` (20), `trunkSpacing` (120), `maxRowWidth` (1024). A view with several parent pages appears once per parent, keyed `viewId:parentId`.
 - **`GalaxyLayoutOptions`**: `nodeSpread` (0.6, a multiple of the median body radius, at least 12 px), `nodeMargin` (px; replaces that gap), `startAngle` (π, 9 o'clock), `aspectRatio`, `homeStrength`. `settleCycles`, `separateGroups` and `resolvedAspectScale` are deprecated and ignored.
@@ -1410,7 +1505,9 @@ Pure functions GraphCanvas uses to draw edges. Points are `{ x, y }`; rectangles
 | `rectEdgePoint` | `(cx, cy, w, h, tx, ty)` | Point where the line from the box center toward `(tx, ty)` leaves the box |
 | `rectEdgeDirection` | `(cx, cy, w, h, tx, ty)` | Outward unit axis vector of that side (`{ x: ±1, y: 0 }` or `{ x: 0, y: ±1 }`) |
 | `bezierPath` | `(p1, p2, curvature = 0.22)` | `{ d, mid, angle, points }` for a quadratic curve bowed left of p1→p2 (offset capped at 80 px) |
-| `edgeLabelSize` | `(label: string)` | `{ width, height }` of the label pill GraphEdgeShape draws |
+| `edgeLabelSize` | `(label: string, maxWidth?: number)` | `{ width, height }` of the label pill GraphEdgeShape draws; with `maxWidth`, of the wrapped label |
+| `wrapEdgeLabel` | `(label: string, maxWidth?: number)` | The label's lines, broken after a space or `- _ / . :` to fit `maxWidth` (a word longer than a line is split). One line with no `maxWidth` |
+| `edgeLabelLineOffset` | `(index: number, lineCount: number)` | Where line `index` sits, in px below the pill's centre, for drawing wrapped lines yourself |
 | `findClearLabelPosition` | `(points, size, obstacles: { x, y, width, height }[], margin = 6, isPolyline?)` | Label center clear of every obstacle, else the midpoint |
 
 `findClearLabelPosition` samples the curve described by `points` (3 points = quadratic, 4 = cubic, or a polyline with `isPolyline`) from the middle outward and returns the first spot where a label of `size` clears every obstacle box by `margin`.
@@ -1474,7 +1571,7 @@ const graph = useLayeredGraph({ nodes, edges, layering, defaultFollow: 1 })
 
 ### Vocabulary
 
-- **Layer**: a distinct value of the `layerBy` attribute, as a string. `layers` sets order, label and color for known values; unlisted values follow in first-appearance order. Colors default to the `--graph-layer-1…12` palette by rank (`layerPaletteColor`, `LAYER_PALETTE_SIZE`).
+- **Layer**: a distinct value of the `layerBy` attribute, as a string. Accessible names (and the reach inspector's labels) call it a "layer"; set `layerNoun: 'type'` when the layering is by node type, and they say "type", "cross-type links" and so on instead. `layers` sets order, label and color for known values; unlisted values follow in first-appearance order. Colors default to the `--graph-layer-1…12` palette by rank (`layerPaletteColor`, `LAYER_PALETTE_SIZE`).
 - **Link**: every edge between the same two node instances in the same direction, bundled. An edge's `label` is its predicate, read source to target. A→B and B→A stay separate links.
 - **Cross-layer link**: ends on different layers. `pairKey` names the unordered layer pair (`layerPairKey`).
 - **Reach**: what a selection lights up. Hop 1 is every link of the selected node; with `follow` > 0 it continues from nodes reached over cross-layer links, along cross-layer links, into any layer but the selected node's own ("away from the clicked layer").
@@ -1486,7 +1583,7 @@ const graph = useLayeredGraph({ nodes, edges, layering, defaultFollow: 1 })
 | Option | Type | Description |
 | ------ | ---- | ----------- |
 | `nodes`, `edges` | `GraphNodeData[]`, `GraphEdgeData[]` | Same data as GraphCanvas |
-| `layering` | `BuildLayeredIndexOptions` | `layerBy` (required), `multiValue`, `missingValue`, `missingLayerLabel`, `layers`, `linkCategoryBy`, `catalog`, `fallbackCategory`, `categoryOrder`, `maxLabelLength` |
+| `layering` | `BuildLayeredIndexOptions` | `layerBy` (required), `multiValue`, `missingValue`, `missingLayerLabel`, `layerNoun`, `layers`, `linkCategoryBy`, `catalog`, `fallbackCategory`, `categoryOrder`, `maxLabelLength` |
 | `layout` | `LayerLayoutOptions \| false` | In-layer layout options; `false` skips layout |
 | `asyncLayoutMinNodes` | `number \| false` | Opt-in asynchronous layout (`layoutLayersAsync`) from this many nodes. Default `false` (synchronous, as before); `ASYNC_LAYOUT_MIN_NODES` (200) is the recommended value, `0` always. Requires memoized `nodes`, `edges`, `layering` and `layout`, including any `nodeSize`: a `layout` or `nodeSize` rebuilt every render restarts the run forever (dev warning). Without a custom `nodeSize`, an index rebuilt with equal content reuses the landed result (dev warning); with one, only the same index does. `layoutPending` is true while a run is in flight. `layout` is null until the first run lands, then keeps the last landed result while a newer run is pending. On first load the views draw their fallbacks (circles in `LayerStack`, `degree` order in `AdjacencyMatrix` and lanes) and reorder once the layout lands |
 | `selectedId` / `defaultSelectedId` / `onSelect` | `string \| null` | Selected node instance: the single-select path. With several selected, the primary (first of `selectedIds`); `onSelect` fires on every `select` and `restore`. The other selection and filter actions (`setSelectedIds`, `toggleSelected`, `toggleLayer`, `setFilters`, …) fire it when they change the visible primary (the first selected node in the graph and not on a hidden layer), with that node. A parent changing a controlled `filters` or `selectedIds` prop is not reported back |
@@ -1744,6 +1841,85 @@ const graph = useLayeredGraph({ nodes, edges, layering, layout: false })
 | `startAngle` | `number` | `-90` | First axis angle, degrees clockwise from the right (−90 = up) |
 | `interactions` | `HivePlotInteractions` | both on | `{ select?: boolean; hover?: boolean }`: node selection (click, Enter, Space, Escape) and hover lift |
 | `onLinkSelect` | `(link: IndexedLink) => void` | — | Link click handler. Unset: selects the link's source. Unchanged for now; only `AdjacencyMatrix.onLinkSelect` is deprecated (for `onCellSelect`) |
+
+## BranchMap
+
+A vertical branch map, drawn as Metro bands: how groups of work are organized, read like a subway map or a `git log --graph`. Each group is a column with a trunk running down from its start marker; lines (branches) fork off at 45°, run along their own lane and rejoin at the station they deliver to; stations sit in dependency-rank bands with their labels beside them; links cross between groups. It interprets the metro map metaphor for project plans (Nesbitt, IV 2004; Stott et al., IV 2005) and commit-graph lane assignment.
+
+The model is vocabulary-free: groups, stations (`stop` or `decision`), lines and links (`dependency` or `provides`). Mapping a source such as a project tracker onto `BranchMapData` is the consuming app's job. It is a scene component without chrome: put toolbars, legends and an inspector around it.
+
+- **Layout:** the map runs `branchMapScene(data, options)` (memoized on `data` and the layout props). The headless stages are exported for custom renderers and tests: `layoutBranchMap(data, options)` places groups, stations, lines, bundles and label boxes (`BranchMapLayout`, with `issues` for duplicate ids, dangling references, cycles and invalid trunks, never thrown); `routeBranchMap(layout)` adds line, trunk and link geometry from the layout alone (`BranchMapScene`). `resolveBranchMapOptions(options)` fills in `BRANCH_MAP_DEFAULTS`. Input issues are logged once per scene as a dev-mode warning.
+- **Trunk:** each group's trunk is the heaviest chain of stops in rank order (weighted by the lines arriving at each). `group.trunk` names waypoints the trunk must pass through, top to bottom, for stations that matter whatever their weight (what a group promises other groups, say); the rest of the trunk is still derived around them. Waypoints that put a later rank before an earlier one are an `invalid-trunk` issue.
+- **Glyphs:** a circle per stop, a diamond per decision, both in the group's `--graph-layer-<n>` colour (`group.color`, else group order). Done is filled, planned has a dashed outline, set aside and dropped are grey, and blocked adds an amber dot. Lines are solid, dashed or dotted (`style`); done lines are faded, set-aside lines dotted grey, and a dropped line ends with a bar. `marks` draws ticks along a line's run, the first `emphasized` in amber. Dependency links are dashed arrows; provides links are violet dotted arches to a group's start. Links are orthogonal routes that leave and arrive vertically and keep clear of every label box (station and line names, group headers); where no clear route exists, a plain step or arch is drawn instead. A group's column is at least as wide as its header: the name, and the meta line (counts) with its toggle.
+- **Labels:** drawn where the layout placed them (`BranchMapLayout.labels`), with a canvas halo. A label the layout could not place is still the item's tooltip and accessible name. Label widths are measured with a 2D canvas in the map's fonts (re-measured once web fonts load); pass `measureText` to supply your own.
+- **Selection:** controlled with `selectedId` and `onSelect` (uncontrolled when `selectedId` is unset). Click, Enter or Space selects a station, line, link or group name; again clears; Escape or a click on empty canvas clears. Everything unrelated to the selection is dimmed: a station keeps the lines that start, end or stop at it, its links and the stations it follows or that follow it; a line keeps its end stations; a group keeps all of its items. An input line drawn inside a bundle selects that bundle.
+- **Bundles:** past `maxLanes`, the layout bundles lines with the same fork and destination and then folds the lightest into one "N more" line; both carry a count badge. Clicking (or Enter on) a bundle or "N more" adds its id to `expanded`, which draws its lines ("N more" draws them past the lane budget). A group's header shows EXPAND (draw every line) or COLLAPSE (bundle again, removing the group's id and the bundles expanded in it). `expanded` is controlled with `onExpandedChange`, or seeded with `defaultExpanded`.
+- **Pan and zoom:** `usePanZoom`: drag to pan, wheel or pinch to zoom, and with the map focused, arrow keys pan and plus and minus zoom. A press that moves more than 4 px is a pan, not a click.
+- **Keyboard:** stations and lines are one tab stop (the last focused, else the selection, else the first). Arrow Up and Down move through a group's items top to bottom, Home and End jump to its ends, Arrow Left and Right move to the nearest item in the next group. Focus pans the map to keep the item on screen. Focus also sets the hovered item.
+- **Hover and tooltips:** hover (or focus) sets `hoveredId` (controlled with `onHoverChange`) and lifts the item a neutral step. Without `renderTooltip`, each item's SVG `<title>` is its native tooltip; with it, the returned node is drawn in a floating box beside the item.
+- **Sizing:** the map fills its container; give the container a height.
+
+```tsx
+import { BranchMap, type BranchMapData, type BranchMapItem } from '@tinkermonkey/heimdall-ui'
+
+const data: BranchMapData = useMemo(() => toBranchMap(snapshot), [snapshot])
+const [selected, setSelected] = useState<string | null>(null)
+const [expanded, setExpanded] = useState<string[]>([])
+
+<div style={{ height: 640 }}>
+  <BranchMap
+    data={data}
+    startLabel="NOW"
+    selectedId={selected}
+    onSelect={(id) => setSelected(id)}
+    expanded={expanded}
+    onExpandedChange={setExpanded}
+    renderTooltip={(item: BranchMapItem) => (item.kind === 'station' ? item.station.station.label : item.id)}
+  />
+</div>
+```
+
+### Props
+
+| Prop | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `data` | `BranchMapData` | — | `groups`, `stations`, `lines` and optional `links`. Memoize it: a new object re-runs the layout |
+| `selectedId` | `string \| null` | uncontrolled | Selected station, line, link or group id. An input line inside a bundle selects the bundle |
+| `onSelect` | `(id: string \| null, item: BranchMapItem \| null) => void` | — | Click, Enter or Space selects (again clears); Escape and an empty-canvas click clear |
+| `hoveredId` | `string \| null` | uncontrolled | Hovered or keyboard-focused item |
+| `onHoverChange` | `(id: string \| null, item: BranchMapItem \| null) => void` | — | Called as the pointer or focus moves between items |
+| `expanded` | `readonly string[]` | uncontrolled | Group and bundle ids drawn whole |
+| `defaultExpanded` | `readonly string[]` | `[]` | Initial `expanded` when uncontrolled |
+| `onExpandedChange` | `(expanded: string[]) => void` | — | Called when a bundle is clicked or a group toggled |
+| `renderTooltip` | `(item: BranchMapItem) => ReactNode` | native `<title>` | Hover detail in a floating box beside the item |
+| `startLabel` | `string` | — | Text beside each group's start marker, e.g. `NOW` |
+| `initialView` | `'top' \| 'start' \| 'fit'` | `'top'` | Where the map opens: the top, scrolled to the start markers when history is drawn above them, or `'fit'` (the whole map in the view, never magnified past 1:1, fitted again when the set of groups changes) |
+| `showToolbar` | `boolean` | `true` | The built-in `GraphToolbar`: zoom in, zoom out, zoom to fit (the same fit as `initialView: 'fit'`), lock, fullscreen |
+| `toolbarPosition` | `GraphToolbarPosition` | `'bottom-right'` | Any of the 4 corners or 4 edge-centers |
+| `fullscreenContainerRef` | `RefObject<HTMLElement \| null>` | the map's root | Ancestor to fullscreen instead, so chrome around the map stays visible |
+| `locked` | `boolean` | uncontrolled | Freezes pan and zoom by wheel, drag, touch and keyboard. The toolbar's buttons still zoom |
+| `defaultLocked` | `boolean` | `false`, or `true` with `autoHeight` | Initial `locked` when uncontrolled |
+| `autoHeight` | `boolean` | `false` | For a map in a scrolling page: fits the container's width (never past 1:1) and takes the content's height at that zoom, plus a 60px band below for the toolbar. Opens locked; locked, wheel and touch scroll the page and the toolbar's zoom in and out are disabled. Refits on width, group, expand and collapse and font changes. Unlocking keeps the height; locking again snaps back to the fit. `initialView` has no effect |
+| `onLockedChange` | `(locked: boolean) => void` | — | The lock button was toggled |
+| `rowGap` | `number` | `BRANCH_MAP_DEFAULTS` (26) | Layout: between the sub-rows of one rank band |
+| `rankGap` | `number` | `18` | Layout: between rank bands |
+| `laneGap` | `number` | `24` | Layout: between lanes |
+| `groupGap` | `number` | `40` | Layout: between groups |
+| `minBranchRanks` | `number` | `2` | Layout: ranks a line spans at least |
+| `maxLanes` | `number` | `8` | Layout: branch lanes per group before lines bundle |
+| `width` | `'off' \| 'weight'` | `'off'` | Layout: `'weight'` widens lines and the trunk by the square root of weight |
+| `maxLabelWidth` | `number` | `180` | Layout: labels wrap to two lines at this width, then end with an ellipsis |
+| `measureText` | `(text: string, role: BranchMapLabelRole) => number` | canvas measure | Layout: label width in px |
+| `looseStations` | `'spur'` | `'spur'` | Layout: stations no line leads to sit on one dotted planned line per group |
+
+`BranchMapItem` is `{ kind: 'station', id, station: BranchMapStationLayout } | { kind: 'line', id, line: BranchMapRoutedLine } | { kind: 'link', id, link: BranchMapRoutedLink } | { kind: 'group', id, group: BranchMapGroupLayout }`. The input record is on `station.station` and, for an unbundled line, `line.line`; `data` passes through untouched.
+
+### Gotchas
+
+- Ids are unique across groups, stations, lines and links. Bundle and "N more" ids are generated by the layout; they are stable for the same input and usable in `expanded`.
+- Links are clickable but not in the keyboard order; group names are clickable, and the EXPAND and COLLAPSE toggles are focusable.
+- Rows come from dependency rank (`after`, line `from` and `to`, and dependency links), not dates; only done stations with a `date` sit above the start marker, in date order.
+- `autoHeight` opens locked, so a map that should be pannable in a page needs `defaultLocked={false}` (or a controlled `locked`). The map's height comes from its content: give it no height of its own.
 
 ## FollowControl
 

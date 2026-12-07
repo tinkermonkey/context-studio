@@ -24,6 +24,7 @@ from adapters.persistence.sqlite.change_repo import SQLiteChangeRepository
 from adapters.persistence.sqlite.connection import create_local_db_engine, create_session_factory
 from adapters.persistence.sqlite.models import Base
 from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
+from scripts.dr_bootstrap_loader import iter_elements
 from scripts.dr_model_loader import ModelImportSummary, import_dr_model
 from scripts.dr_ontology_loader import DR_SOURCE, import_dr_ontology
 from scripts.import_dr_model import DEFAULT_VIEWER_DIR, build_import_service
@@ -36,13 +37,9 @@ from tests.integration.pipelines._harness.dr_spec import (
 MODEL_DIR = DEFAULT_VIEWER_DIR / "documentation-robotics" / "model"
 
 
-def _manifest_layer_counts() -> dict[str, int]:
-    """Element count per layer, as declared by the model's manifest.yaml."""
-    manifest = yaml.safe_load((MODEL_DIR / "manifest.yaml").read_text())
-    return {
-        layer: sum((spec.get("elements") or {}).values())
-        for layer, spec in manifest["layers"].items()
-    }
+def _model_layer_counts() -> dict[str, int]:
+    """Element count per layer, counted from the layer files (the manifest keeps no counts)."""
+    return dict(Counter(element["layer_id"] for element in iter_elements(DEFAULT_VIEWER_DIR)))
 
 
 def _model_relationship_count() -> int:
@@ -53,7 +50,7 @@ def _model_relationship_count() -> int:
 # The model as committed in documentation-robotics/model/, read from its own
 # files: every landed DR plan changes it, so fixed numbers here broke CI on each
 # landing. The import must create exactly what the model declares.
-EXPECTED_INDIVIDUALS = sum(_manifest_layer_counts().values())
+EXPECTED_INDIVIDUALS = sum(_model_layer_counts().values())
 EXPECTED_RELATIONSHIPS = _model_relationship_count()
 
 
@@ -108,11 +105,11 @@ class TestDrModelImportAgainstModelSpec:
         assert totals["relationships_created"] == EXPECTED_RELATIONSHIPS
         assert totals["individuals_skipped"] == totals["relationships_skipped"] == 0
 
-    def test_per_layer_counts_match_the_model_manifest(self, imported):
+    def test_per_layer_counts_match_the_model_files(self, imported):
         created = {
             layer: counts.individuals_created for layer, counts in imported["first"].layers.items()
         }
-        expected = {layer: n for layer, n in _manifest_layer_counts().items() if n}
+        expected = {layer: n for layer, n in _model_layer_counts().items() if n}
         assert created == expected
         assert sum(expected.values()) == EXPECTED_INDIVIDUALS
 

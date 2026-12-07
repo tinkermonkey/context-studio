@@ -10,7 +10,10 @@ from domain.versioning.proposals import ProposalSource
 from adapters.persistence.sqlite.claim_repo import SQLiteClaimRepository
 from domain.versioning.claims import ClaimService
 from tests.integration.chat.conftest import OPERATION_ID, TAXONOMY_ID
-from tests.integration.mcp.test_mcp_server import mcp_client, result_of
+from adapters.mcp.server import CLAIM_INSTRUCTIONS
+from tests.integration.mcp.test_mcp_server import INITIALIZE, mcp_client, result_of
+
+SPLIT = "\n\nPages in Context Studio:\n"
 
 
 @pytest.fixture
@@ -172,3 +175,90 @@ async def test_a_proposal_names_the_claims_it_resolves_and_applying_it_resolves_
             },
         )
         assert "claim_not_found" in text
+
+
+async def test_an_smes_stated_problem_becomes_a_claim_and_their_judgment_a_verdict(
+    dr_workspace, claim_tools
+):
+    """The conversation flow: submit_claims, list_claims on the entity, judge_claim."""
+    async with mcp_client(dr_workspace, write_tools=claim_tools) as client:
+        init = await result_of(client, "initialize", INITIALIZE)
+        assert init["instructions"].endswith(CLAIM_INSTRUCTIONS)
+        assert "judge_claim" in init["instructions"]
+
+        await call(
+            client,
+            "submit_claims",
+            {
+                "taxonomy_id": TAXONOMY_ID,
+                "claims": [
+                    {
+                        "key": "conversation:claude-code:2026-12-07#1",
+                        "text": "operation overlaps endpoint",
+                        "note_ref": "conversation:claude-code:2026-12-07",
+                        "note_source": "reviewer",
+                        "note_text": "Operation and endpoint look the same to me.",
+                        "subject_id": OPERATION_ID,
+                    }
+                ],
+            },
+        )
+        _, text = await call(
+            client, "list_claims", {"taxonomy_id": TAXONOMY_ID, "subject_id": OPERATION_ID}
+        )
+        claim = json.loads(text.split(SPLIT)[0])["claims"][0]
+
+        result, text = await call(
+            client,
+            "judge_claim",
+            {
+                "claim_id": claim["id"],
+                "adjudicated_by": "Dana Reyes",
+                "validity": "works_as_designed",
+                "rationale": "They are meant to overlap.",
+            },
+        )
+        assert result["isError"] is False, text
+        verdict = json.loads(text.split(SPLIT)[0])["verdict"]
+        assert verdict["adjudicated_by"] == "Dana Reyes"
+        assert verdict["validity"] == "works_as_designed"
+
+        _, text = await call(
+            client, "list_claims", {"taxonomy_id": TAXONOMY_ID, "has_verdict": True}
+        )
+        assert json.loads(text.split(SPLIT)[0])["total"] == 1
+
+        result, text = await call(
+            client,
+            "judge_claim",
+            {"claim_id": claim["id"], "adjudicated_by": "Dana Reyes", "clear": True},
+        )
+        assert result["isError"] is False
+        assert "verdict" not in json.loads(text.split(SPLIT)[0])
+
+
+async def test_judge_claim_refuses_a_verdict_without_a_person(dr_workspace, claim_tools):
+    async with mcp_client(dr_workspace, write_tools=claim_tools) as client:
+        _, text = await call(
+            client,
+            "submit_claims",
+            {
+                "taxonomy_id": TAXONOMY_ID,
+                "claims": [{"key": "k", "text": "t", "note_ref": "n", "note_source": "reviewer"}],
+            },
+        )
+        claim_id = json.loads(text.split(SPLIT)[0])["claims"][0]["id"]
+        for arguments, message in (
+            ({"claim_id": claim_id, "validity": "real_defect"}, "adjudicated_by"),
+            (
+                {"claim_id": claim_id, "adjudicated_by": "  ", "validity": "real_defect"},
+                "adjudicated_by",
+            ),
+            ({"claim_id": claim_id, "adjudicated_by": "Dana"}, "validity"),
+            ({"claim_id": "nope", "adjudicated_by": "Dana", "validity": "real_defect"}, "nope"),
+        ):
+            result, text = await call(client, "judge_claim", arguments)
+            assert result["isError"] is True, text
+            assert message in text
+        _, text = await call(client, "list_claims", {"taxonomy_id": TAXONOMY_ID})
+        assert "verdict" not in json.loads(text.split(SPLIT)[0])["claims"][0]

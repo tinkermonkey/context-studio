@@ -6279,7 +6279,7 @@ React single-page application for knowledge graph management — the shared fron
 | Name        | Value                          |
 | ----------- | ------------------------------ |
 | description | Heimdall design system (React) |
-| version     | 0.14.0                         |
+| version     | 0.19.1                         |
 
 #### Relationships
 
@@ -8074,4 +8074,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-07T22:00:45.749Z | Model Version: 0.1.0
+Generated: 2026-12-07T22:04:35.798Z | Model Version: 0.1.0

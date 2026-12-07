@@ -804,7 +804,7 @@ product.feature.claims-from-conversations:
   name: Claims from conversations
   description: "#2021: when a subject-matter expert works through a taxonomy with Claude Code or another MCP client, a problem or intent they state becomes a claim (submit_claims, note source reviewer, note ref conversation:<client>:<date>, note text their words) and their judgment a verdict (judge_claim, adjudicated_by their name). The agent checks list_claims on the entity first so a judgment lands on the existing claim. The MCP server's instructions say when to record; the practice's rules (tinkermonkey/claude-plugins) say the same for Claude Code sessions."
   attributes:
-    status: planned
+    status: delivered
     priority: high
   metadata:
     created_at: 2026-12-05T13:11:13.829Z
