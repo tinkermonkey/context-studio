@@ -5986,7 +5986,7 @@ export interface components {
        * @description The entities the plan deletes, described
        */
       deletes?: string[];
-      /** @description The proposal (not stored on a dry run); None when the workspace already matches the bundle, or on a dry run that would create the taxonomy */
+      /** @description The proposal (not stored on a dry run); None when the workspace already matches the bundle, on a dry run that would create the taxonomy, or when `summary=true` asked for the counts alone */
       proposal?: components["schemas"]["ChangeProposalResponse"] | null;
     };
     /**
@@ -20778,6 +20778,8 @@ export interface operations {
         apply?: boolean;
         /** @description Plan and validate only; store nothing */
         dry_run?: boolean;
+        /** @description Answer with the counts, operation count and deletes only, leaving the proposal (every operation) out */
+        summary?: boolean;
         /** @description The file the bundle came from, for the rationale */
         file_name?: string | null;
         /** @description The dataset (identifier or id) to import the data into; defaults to the one the bundle's `dataset` names, else the taxonomy's only dataset */

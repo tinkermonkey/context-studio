@@ -10494,6 +10494,18 @@
             "description": "Plan and validate only; store nothing"
           },
           {
+            "name": "summary",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Answer with the counts, operation count and deletes only, leaving the proposal (every operation) out",
+              "default": false,
+              "title": "Summary"
+            },
+            "description": "Answer with the counts, operation count and deletes only, leaving the proposal (every operation) out"
+          },
+          {
             "name": "file_name",
             "in": "query",
             "required": false,
@@ -13071,7 +13083,7 @@
                 "type": "null"
               }
             ],
-            "description": "The proposal (not stored on a dry run); None when the workspace already matches the bundle, or on a dry run that would create the taxonomy"
+            "description": "The proposal (not stored on a dry run); None when the workspace already matches the bundle, on a dry run that would create the taxonomy, or when `summary=true` asked for the counts alone"
           }
         },
         "type": "object",

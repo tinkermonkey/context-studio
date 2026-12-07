@@ -5,7 +5,8 @@ POST /api/v1/interchange/bundles takes a bundle (JSON body), plans it against
 the workspace and proposes the plan (source=bundle) for review. The taxonomy's
 approval policy applies what it allows; `apply=true` applies every other
 non-breaking operation too; `dry_run=true` plans and validates without storing
-anything. A bundle that matches the workspace proposes nothing.
+anything; `summary=true` leaves the proposal out of the answer, so a large plan
+answers with its counts alone. A bundle that matches the workspace proposes nothing.
 """
 
 from typing import Any
@@ -30,7 +31,9 @@ from utils.async_executor import run_sync_in_executor
 router = APIRouter(prefix="/api/v1/interchange", tags=["interchange"])
 
 
-def _response(service: ProposalService, result: BundleImportResult) -> BundleImportResponse:
+def _response(
+    service: ProposalService, result: BundleImportResult, summary: bool = False
+) -> BundleImportResponse:
     plan, proposal = result.plan, result.proposal
     return BundleImportResponse(
         source=plan.source,
@@ -47,7 +50,7 @@ def _response(service: ProposalService, result: BundleImportResult) -> BundleImp
         deletes=plan.deletes,
         proposal=(
             proposal_response(service, proposal, dry_run=result.dry_run)
-            if proposal is not None
+            if proposal is not None and not summary
             else None
         ),
     )
@@ -72,6 +75,11 @@ async def import_bundle(
     ),
     apply: bool = Query(False, description="Also apply every non-breaking operation"),
     dry_run: bool = Query(False, description="Plan and validate only; store nothing"),
+    summary: bool = Query(
+        False,
+        description="Answer with the counts, operation count and deletes only, leaving the"
+        " proposal (every operation) out",
+    ),
     file_name: str | None = Query(
         None, max_length=255, description="The file the bundle came from, for the rationale"
     ),
@@ -94,7 +102,7 @@ async def import_bundle(
             file_name=file_name,
             dataset=dataset,
         )
-        return await run_sync_in_executor(_response, proposals, result)
+        return await run_sync_in_executor(_response, proposals, result, summary)
     except (IntegrityError, IdentifierConflictError, DuplicateEntityError) as exc:
         # Another import (or edit) wrote the same entity meanwhile: retry the import.
         raise HTTPException(
