@@ -159,7 +159,7 @@ All imports point inward. `domain/` has **zero imports** from `adapters/`, `data
 ## Code Style
 
 - All markdown reports and summaries other than README.md should be placed in `documentation/claudes_thoughts/`
-- Always place all import statements at the top of the file. One exception (owner decision on #1721): an adapter in `adapters/` may import a heavy third-party package (spaCy, scikit-learn, the openai and anthropic SDKs, the PDF and HTML readers) that only it needs in the method that first uses it, with a one-line comment, as `adapters/embedding/sentence_transformer.py` does. Never in `domain/`. The allowed deferrals are named in `DEFERRED_IMPORTS` in `scripts/check_domain_imports.py`, and any other import below the top of a module fails that check; add a package to the list only for a measured start-up cost.
+- Always place all import statements at the top of the file. One exception (owner decision on #1721): an adapter in `adapters/` may import a heavy third-party package (spaCy, the anthropic SDK, the PDF and HTML readers) that only it needs in the method that first uses it, with a one-line comment, as `adapters/embedding/sentence_transformer.py` does. Never in `domain/`. The allowed deferrals are named in `DEFERRED_IMPORTS` in `scripts/check_domain_imports.py`, and any other import below the top of a module fails that check; add a package to the list only for a measured start-up cost.
 - Use snake_case for variable and function names
 - Use CamelCase for class names
 - Use triple double quotes for docstrings
