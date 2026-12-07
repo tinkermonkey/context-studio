@@ -15,7 +15,7 @@ from alembic.autogenerate import compare_metadata
 from alembic.command import downgrade, upgrade
 from alembic.config import Config
 from alembic.runtime.migration import MigrationContext
-from sqlalchemy import create_engine
+from sqlalchemy import Column, create_engine, text
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
@@ -51,12 +51,50 @@ def _differences(db_path: str, metadata) -> list:
 DATABASES = [("local", Base.metadata), ("operations", OperationsBase.metadata)]
 
 
+def _expression_indexes(metadata) -> dict[str, str]:
+    """Indexes on an expression, by name, with their table: autogenerate can't see these."""
+    return {
+        index.name: table.name
+        for table in metadata.tables.values()
+        for index in table.indexes
+        if any(not isinstance(expression, Column) for expression in index.expressions)
+    }
+
+
+def _indexes_in(db_path: str) -> dict[str, str]:
+    engine = create_engine(f"sqlite:///{db_path}")
+    try:
+        with engine.connect() as connection:
+            rows = connection.execute(
+                text("SELECT name, tbl_name FROM sqlite_master WHERE type = 'index'")
+            )
+            return {name: table for name, table in rows}
+    finally:
+        engine.dispose()
+
+
 @pytest.mark.parametrize("database,metadata", DATABASES)
 def test_head_matches_the_models(tmp_path, database, metadata):
     db = str(tmp_path / f"{database}.db")
     upgrade(_config(database, db), "head")
 
     assert _differences(db, metadata) == []
+
+
+@pytest.mark.parametrize("database,metadata", DATABASES)
+def test_head_has_the_models_expression_indexes(tmp_path, database, metadata):
+    # compare_metadata skips expression indexes (SQLite can't reflect them), so
+    # check by name that the hand-written migration for each one exists.
+    db = str(tmp_path / f"{database}.db")
+    upgrade(_config(database, db), "head")
+    in_db = _indexes_in(db)
+
+    missing = {
+        name: table
+        for name, table in _expression_indexes(metadata).items()
+        if in_db.get(name) != table
+    }
+    assert missing == {}, f"expression indexes in the models with no migration: {missing}"
 
 
 def test_downgrading_shows_a_difference_and_upgrading_again_matches_the_models(tmp_path):

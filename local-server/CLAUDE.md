@@ -79,9 +79,9 @@ python scripts/run_migrations.py all upgrade head
 
 `python app.py` checks both databases against head and refuses to start when one is behind, naming the command above; it never migrates a developer's database. The desktop entry (`desktop_entry.py`) upgrades its databases, after a backup, before the server starts. A request that hits a missing table or column answers with a 500 that says the schema is behind and how to upgrade it (`adapters/web/database_errors.py`).
 
-`tests/integration/test_migrations_match_models.py` migrates empty databases to head and fails when autogenerate would find a difference, so a model change without its migration fails CI.
+`tests/integration/test_migrations_match_models.py` migrates empty databases to head and fails when autogenerate would find a difference, so a model change without its migration fails CI. It also checks, by name, that every expression index in the models (an `Index` on `text(...)`, such as `json_extract(...)`) exists at head, because autogenerate can't see those.
 
-**Never write migration SQL by hand.** Always use autogenerate. The `--version-path` flag is required when using multiple `version_locations` to specify which directory receives the generated migration script.
+**Start every migration from autogenerate; don't hand-write what it can generate.** Hand-write only what autogenerate can't see or express, inside the generated script: an expression index (declare it in the model too, and give `op.create_index` `if_not_exists=True` and the downgrade's `op.drop_index` `if_exists=True`), and data changes such as a backfill. Leave a one-line comment in the migration saying why it is hand-written. The `--version-path` flag is required when using multiple `version_locations` to specify which directory receives the generated migration script.
 
 ## Code Structure
 
@@ -166,7 +166,7 @@ All imports point inward. `domain/` has **zero imports** from `adapters/`, `data
 
 ## Best Practices
 
-- **Schema Management**: Use Alembic autogenerate — never hand-write migration SQL. Alembic configuration is at `adapters/persistence/sqlite/alembic.ini` with separate environments for `local.db` and `operations.db`
+- **Schema Management**: Use Alembic autogenerate; hand-write only what it can't see (expression indexes, data backfills), as "Schema Management" says. Alembic configuration is at `adapters/persistence/sqlite/alembic.ini` with separate environments for `local.db` and `operations.db`
 - **Domain purity**: Domain entities use Python dataclasses, not Pydantic or SQLAlchemy. Pydantic lives in `adapters/web/schemas/` only
 - **Code Quality**: Follow PEP 8 style guide for Python code
 - **Testing**: Write domain unit tests first (using fake port implementations), then adapter tests, then route tests
