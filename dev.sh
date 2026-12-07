@@ -16,7 +16,8 @@
 #       Link the venv, local-server/.env and node_modules from the main
 #       checkout, create migrated databases in .qa-instance/ (with
 #       --from-workspace: snapshots of the main checkout's workspace), write
-#       .qa-instance/config.json, start both servers in the background on
+#       .qa-instance/config.json (from the main checkout's config.json with
+#       --from-workspace, else this worktree's), start both servers in the background on
 #       8000+N and 3100+N (default N: the first free of 10, 20, ...) and print
 #       the URLs. The main checkout's databases are only ever read.
 #   ./dev.sh --worktree --setup [--backend-only]
@@ -342,13 +343,26 @@ migrate_copies() {
 
 # Write .qa-instance/config.json from this worktree's config.json, else the
 # main checkout's, else config.example.json, pointing everything the instance
-# writes into .qa-instance/.
+# writes into .qa-instance/. With --from-workspace the main checkout's comes
+# first: the instance runs on the workspace's data, so it takes the workspace's
+# configuration too (decision models, LLM settings), not a stale worktree copy.
 write_config() {
-  local base
-  for base in "$SERVER_DIR/config.json" "$MAIN/local-server/config.json" "$SERVER_DIR/config.example.json"; do
+  local base candidates
+  if $from_workspace; then
+    candidates=("$MAIN/local-server/config.json" "$SERVER_DIR/config.json" "$SERVER_DIR/config.example.json")
+  else
+    candidates=("$SERVER_DIR/config.json" "$MAIN/local-server/config.json" "$SERVER_DIR/config.example.json")
+  fi
+  for base in "${candidates[@]}"; do
     [[ -s "$base" ]] && break
   done
-  echo "==> Writing .qa-instance/config.json (from ${base#"$MAIN"/})"
+  echo "==> Writing .qa-instance/config.json (from $base)"
+  local other
+  for other in "$SERVER_DIR/config.json" "$MAIN/local-server/config.json"; do
+    if [[ "$other" != "$base" && -s "$other" ]] && ! cmp -s "$base" "$other"; then
+      echo "    note: $other differs and was not used"
+    fi
+  done
   "$SERVER_DIR/.venv/bin/python" - "$base" "$STATE_DIR" "$1" "$2" <<'PY'
 import json, os, sys
 base, state_dir, backend_port, frontend_port = sys.argv[1:]
