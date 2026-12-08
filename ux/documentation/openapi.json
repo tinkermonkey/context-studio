@@ -8143,7 +8143,7 @@
           "proposals"
         ],
         "summary": "Apply Proposal",
-        "description": "Apply the chosen operations in seq order under the proposal's run. A chosen\nmapping-rule fix whose seq comes after the change it unblocks\n(mapping_in_use) runs just ahead of that change.\n\nEach operation records its own outcome; one that fails (e.g. \"target_changed\")\ndoes not undo the others. Pass a stale operation in force_stale to apply it\nanyway (edited ones too).\n\nedits corrects property-definition updates and deletes before they apply:\neach replaces the operation's proposed fields, applied as an update. A field\nproblem, or a breach of the taxonomy's rules (for dr_spec: both classes are\nDR spec classes, the predicate is in its predicate catalog, and no other\nrelationship type or operation has the triple), fails only that operation\nwith \"invalid_edit: ...\"; it stays open, to apply again with a corrected\nedit or reject. For dr_spec the identifier and DR external reference follow\nfrom the triple. What was applied is returned as the operation's\napplied_fields. (An unedited property create between DR spec classes that\ngives no DR external reference is created with the one its triple names;\nit has no applied_fields.)\n\nresolutions lets a relationship-type delete apply although relationships\nstill use the type (its blockers list them): \"move\" gives each the\nreplacement type instead (all must fit its domain and range, inheritance-\naware, and allow their attributes, or nothing moves), \"delete\" deletes them\ntoo. The relationships and the type change in one transaction tagged with\nthe proposal's run, so Revert restores them together; a failure fails only\nthat operation (\"unresolvable: ...\" for a misfit) and changes nothing.\nWithout a resolution such a delete fails as in use. A property update that\nretargets a type relationships use (another domain and range pair) needs\none the same way (its blockers list them); a retarget of an unused type\nneeds none. What was moved or deleted is returned as the operation's\nresolution.\n\nA property update that reverses the type (domain and range swapped) swaps\nthe ends of every relationship using it in place (each keeps its id), and\na rename keeps them, in one transaction with the update; Revert undoes both.\n\nedits also corrects an individual create's title and/or class_ids: the\nindividual is created with the proposed fields overridden by the edit\n(recorded as applied_fields, decided applied_with_edits). A class that\ndoesn't exist or isn't in the proposal's taxonomy, or proposed\ndata_properties the edited classes don't define, fails only that operation\nwith \"invalid_edit: ...\".\n\nedits also corrects a relationship create's type and ends: any of\nproperty_definition_id, source_id and target_id (ids of existing entities,\nnot \"$ref\"s) replaces the proposed one (recorded as applied_fields, decided\napplied_with_edits). An end that doesn't exist or is in another dataset\nfails only that operation with \"invalid_edit: ...\"; ends that don't fit\nthe type's domain and range with \"domain_range_mismatch: ...\".\n\nreview_ms records, in each applied operation's decision, the milliseconds\nthe reviewer spent on it.\n\nchosen_alternatives records, in each applied operation's decision, the\nalternative the reviewer chose over the proposal's pick (gold's\nchosen_alternative), e.g. a reflection's answers when accepted with an edit.\nFor an individual create with near matches, {\"kind\": \"existing\",\n\"entity_id\"} applies it as that existing individual: nothing is created,\nand relationships that name it by \"$ref\" point at the existing one.",
+        "description": "Apply the chosen operations in seq order under the proposal's run. A chosen\nmapping-rule fix whose seq comes after the change it unblocks\n(mapping_in_use) runs just ahead of that change.\n\nEach operation records its own outcome; one that fails (e.g. \"target_changed\")\ndoes not undo the others. Pass a stale operation in force_stale to apply it\nanyway (edited ones too).\n\nedits corrects property-definition updates and deletes before they apply:\neach replaces the operation's proposed fields, applied as an update. A field\nproblem, or a breach of the taxonomy's rules (for dr_spec: both classes are\nDR spec classes, the predicate is in its predicate catalog, and no other\nrelationship type or operation has the triple), fails only that operation\nwith \"invalid_edit: ...\"; it stays open, to apply again with a corrected\nedit or reject. For dr_spec the identifier and DR external reference follow\nfrom the triple. What was applied is returned as the operation's\napplied_fields. (An unedited property create between DR spec classes that\ngives no DR external reference is created with the one its triple names;\nit has no applied_fields.)\n\nresolutions lets a relationship-type delete apply although relationships\nstill use the type (its blockers list them): \"move\" gives each the\nreplacement type instead (all must fit its domain and range, inheritance-\naware, and allow their attributes, or nothing moves), \"delete\" deletes them\ntoo. The relationships and the type change in one transaction tagged with\nthe proposal's run, so Revert restores them together; a failure fails only\nthat operation (\"unresolvable: ...\" for a misfit) and changes nothing.\nWithout a resolution such a delete fails as in use. A property update that\nretargets a type relationships use (another domain and range pair) needs\none the same way (its blockers list them); a retarget of an unused type\nneeds none. What was moved or deleted is returned as the operation's\nresolution.\n\nA property update that reverses the type (domain and range swapped) swaps\nthe ends of every relationship using it in place (each keeps its id), and\na rename keeps them, in one transaction with the update; Revert undoes both.\n\nedits also corrects an individual create's title and/or class_ids: the\nindividual is created with the proposed fields overridden by the edit\n(recorded as applied_fields, decided applied_with_edits). A class that\ndoesn't exist or isn't in the proposal's taxonomy, or proposed\ndata_properties the edited classes don't define, fails only that operation\nwith \"invalid_edit: ...\".\n\nedits also corrects a relationship create's type and ends: any of\nproperty_definition_id, source_id and target_id (ids of existing entities,\nnot \"$ref\"s) replaces the proposed one (recorded as applied_fields, decided\napplied_with_edits). An end that doesn't exist or is in another dataset\nfails only that operation with \"invalid_edit: ...\"; ends that don't fit\nthe type's domain and range with \"domain_range_mismatch: ...\".\n\nreview_ms records, in each applied operation's decision, the milliseconds\nthe reviewer spent on it.\n\nchosen_alternatives records, in each applied operation's decision, the\nalternative the reviewer chose over the proposal's pick (gold's\nchosen_alternative), e.g. a reflection's answers when accepted with an edit.\nFor an individual create with near matches, {\"kind\": \"existing\",\n\"entity_id\"} applies it as that existing individual: nothing is created,\nand relationships that name it by \"$ref\" point at the existing one. The\nindividual may be one of its possible_duplicates (found since it was\nproposed) as well as a near match. An individual create is still created\nwhen it has possible duplicates nobody chose; the response shows them on\nits operation, and a create that fails on an exact title clash lists the\nclashing individual there (matched_by title, same_class).",
         "operationId": "apply_proposal_api_proposals__proposal_id__apply_post",
         "parameters": [
           {
@@ -16805,6 +16805,16 @@
         "title": "DriftResponse",
         "description": "The drift between a mirrored taxonomy and its source, and its proposal."
       },
+      "DuplicateMatch": {
+        "type": "string",
+        "enum": [
+          "title",
+          "key",
+          "similarity"
+        ],
+        "title": "DuplicateMatch",
+        "description": "How an individual create was found to resemble one already in its dataset."
+      },
       "EdgeEndResponse": {
         "properties": {
           "id": {
@@ -22640,6 +22650,111 @@
         "title": "PipelineTypeResponse",
         "description": "Response containing pipeline type metadata."
       },
+      "PossibleDuplicateResponse": {
+        "properties": {
+          "individual_id": {
+            "type": "string",
+            "title": "Individual Id",
+            "description": "The existing individual"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Its title"
+          },
+          "class_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Class Ids",
+            "description": "Its classes"
+          },
+          "class_titles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Class Titles",
+            "description": "Their titles, in the same order"
+          },
+          "matched_by": {
+            "$ref": "#/components/schemas/DuplicateMatch",
+            "description": "Why it was flagged: title (the same title, ignoring case, in any class of the dataset), key (the same individual_key among the create's classes: 'Mastodon' and 'Mastodon Inc.') or similarity (a title embedding at least as close as the recognition threshold)"
+          },
+          "similarity": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Similarity",
+            "description": "The title similarity, 0 to 1, when matched_by is similarity"
+          },
+          "same_class": {
+            "type": "boolean",
+            "title": "Same Class",
+            "description": "It is in one of the create's classes; with matched_by title, applying the create as proposed fails (duplicate title)"
+          },
+          "offered": {
+            "type": "boolean",
+            "title": "Offered",
+            "description": "It was among the create's alternatives (near matches) when proposed; false when it is new since"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At",
+            "description": "When it was created"
+          },
+          "proposal_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposal Id",
+            "description": "The proposal whose apply created it, when the history says"
+          },
+          "proposal_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposal Title",
+            "description": "That proposal's title"
+          }
+        },
+        "type": "object",
+        "required": [
+          "individual_id",
+          "title",
+          "class_ids",
+          "class_titles",
+          "matched_by",
+          "same_class",
+          "offered"
+        ],
+        "title": "PossibleDuplicateResponse",
+        "description": "An individual already in the dataset that an individual create may duplicate."
+      },
       "PredicateReference": {
         "properties": {
           "kind": {
@@ -23746,6 +23861,14 @@
             "type": "array",
             "title": "Alternatives",
             "description": "An individual create only: its near matches, individuals already in the dataset it may be. Choose one at apply with chosen_alternatives {\"kind\": \"existing\", \"entity_id\"}"
+          },
+          "possible_duplicates": {
+            "items": {
+              "$ref": "#/components/schemas/PossibleDuplicateResponse"
+            },
+            "type": "array",
+            "title": "Possible Duplicates",
+            "description": "An individual create that is pending or failed, or was applied by this call: the individuals already in the dataset, as it is now, that it may duplicate, strongest first, with how each matched and where it came from. Evidence only: applying the create still creates it, and nothing merges or rejects it. To use an existing one instead, apply with chosen_alternatives {\"kind\": \"existing\", \"entity_id\"} (an individual flagged since the proposal was made is accepted too). Empty when a read leaves it out (a list) and for a decided create"
           },
           "scope": {
             "$ref": "#/components/schemas/ChangeScope"

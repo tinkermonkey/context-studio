@@ -35,9 +35,11 @@ from domain.versioning.in_use import (
 from domain.versioning.proposals import (
     ChangeProposal,
     ChangeScope,
+    DuplicateMatch,
     OperationKind,
     OperationStatus,
     OperationType,
+    PossibleDuplicate,
     ProposalSource,
     ProposalStatus,
     ProposedOperation,
@@ -88,7 +90,9 @@ class FakeProposalService:
         checks=None,
         blockers=None,
         auto=(),
+        duplicates=None,
     ):
+        self.duplicates = duplicates or {}
         self.proposal = proposal
         self.checks = checks or {}
         self.blockers = blockers or {}
@@ -151,6 +155,12 @@ class FakeProposalService:
         return {}
 
     def alternative_titles(self, proposal):
+        return {}
+
+    def possible_duplicates(self, proposal):
+        return self.duplicates
+
+    def get_many(self, proposal_ids, with_operations=True):
         return {}
 
     def auto_apply_operation_ids(self, proposal):
@@ -563,6 +573,48 @@ class TestProposeChanges:
 # ============================================================================
 # get_proposal
 # ============================================================================
+
+
+class TestPossibleDuplicates:
+    async def test_get_proposal_shows_what_a_create_may_duplicate_for_the_reviewer(self):
+        create = make_operation(
+            1,
+            op=OperationType.CREATE,
+            kind=OperationKind.INDIVIDUAL,
+            target_id=None,
+            ref="study",
+            fields={"title": "Study", "class_ids": ["room"]},
+        )
+        flag = PossibleDuplicate(
+            individual_id="ind-1",
+            title="Study room",
+            class_ids=("room",),
+            class_titles=("Room",),
+            matched_by=DuplicateMatch.KEY,
+            similarity=None,
+            same_class=True,
+            offered=False,
+            created_at=CREATED,
+            proposal_id="prop-0",
+        )
+        service = FakeProposalService(
+            proposal=make_proposal([create]), duplicates={create.id: [flag]}
+        )
+
+        _, result = await call(service, "get_proposal", id="prop-1")
+
+        [shown] = result["operations"][0]["possible_duplicates"]
+        assert shown["individual_id"] == "ind-1"
+        assert (shown["matched_by"], shown["same_class"], shown["offered"]) == ("key", True, False)
+        assert shown["proposal_id"] == "prop-0"
+        assert "similarity" not in shown  # null is left out
+
+    async def test_an_operation_without_any_has_no_key(self):
+        service = FakeProposalService(proposal=make_proposal([make_operation(1)]))
+
+        _, result = await call(service, "get_proposal", id="prop-1")
+
+        assert "possible_duplicates" not in result["operations"][0]
 
 
 class TestReplacements:

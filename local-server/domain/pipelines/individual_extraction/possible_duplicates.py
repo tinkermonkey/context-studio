@@ -65,8 +65,8 @@ class IndividualDuplicateFinder:
             i.id: i for i in self._repo.list_individuals(limit=None, dataset_id=dataset_id)
         }
         by_title: dict[str, list[Individual]] = {}
-        for individual in individuals.values():
-            by_title.setdefault(individual.title.casefold(), []).append(individual)
+        for existing in individuals.values():
+            by_title.setdefault(existing.title.casefold(), []).append(existing)
         keys = ExistingKeys(self._repo, dataset_id)
         similar = self._similar(dataset_id, creates)
 
@@ -74,14 +74,14 @@ class IndividualDuplicateFinder:
         origins: dict[str, tuple[datetime | None, str | None]] = {}
         for create_id, (title, class_ids, offered) in creates.items():
             matches: dict[str, tuple[DuplicateMatch, float | None]] = {}
-            for individual in by_title.get(title.casefold(), []):
-                matches[individual.id] = (DuplicateMatch.TITLE, None)
+            for same_title in by_title.get(title.casefold(), []):
+                matches[same_title.id] = (DuplicateMatch.TITLE, None)
             real_classes = [c for c in class_ids if not c.startswith("$")]
             key = LabelKeys([title]).key(title)
             for individual_id in keys.matches(key, real_classes):
                 matches.setdefault(individual_id, (DuplicateMatch.KEY, None))
-            for individual_id, score in similar.get(create_id, []):
-                matches.setdefault(individual_id, (DuplicateMatch.SIMILARITY, score))
+            for individual_id, closeness in similar.get(create_id, []):
+                matches.setdefault(individual_id, (DuplicateMatch.SIMILARITY, closeness))
             flags = []
             for individual_id, (how, score) in matches.items():
                 individual = individuals.get(individual_id)
