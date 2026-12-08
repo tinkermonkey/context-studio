@@ -530,24 +530,31 @@ class ClaimService:
     def agree_with_reason(self, claim_id: str, person: str) -> Claim:
         """
         Record a person's verdict on a claim split from their own decision
-        reason, as written: a real defect, the reason as the rationale. It is
-        the one-click form of judging the claim, and the only verdict recorded
-        without the person choosing its validity.
+        reason, following the claim's triage: its validity, category, severity
+        and fix scope, with the reason as the rationale. It is the one-click
+        form of judging the claim, and the person chooses nothing in it, so it
+        needs a triage to follow.
 
         Raises:
             EntityNotFoundError: If there is no such claim
             ValueError: If the claim was not split from a reason the person
-                gave when deciding an operation
+                gave when deciding an operation, or has not been triaged
         """
         claim = self.get(claim_id)
         if claim.note_decided_by != DECIDED_BY_USER:
             raise ValueError(
                 f"Claim {claim.key} was not split from a decision reason the person gave"
             )
+        triage = claim.triage
+        if triage is None:
+            raise ValueError(f"Claim {claim.key} has not been triaged: triage it first")
         verdict = ClaimVerdict(
-            validity=Validity.REAL_DEFECT,
+            validity=triage.validity,
             adjudicated_by=person,
             rationale=claim.note_text or claim.text,
+            category=triage.category,
+            severity=triage.severity,
+            fix_scope=triage.fix_scope,
         )
         return self.set_verdict(claim_id, verdict)
 

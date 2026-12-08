@@ -11,7 +11,7 @@ from fastapi.testclient import TestClient
 
 from adapters.persistence.sqlite.claim_repo import SQLiteClaimRepository
 from adapters.web.claims_routes import router
-from domain.versioning.claims import Claim, ClaimService, NoteSource
+from domain.versioning.claims import Claim, ClaimService, ClaimTriage, NoteSource
 from domain.versioning.gold import DecisionFilter
 from domain.versioning.proposals import OperationDraft, ProposalSource
 from tests.integration.chat.conftest import (  # noqa: F401 - shared fixtures
@@ -92,7 +92,7 @@ def world(dr_workspace, proposals):
     app = FastAPI()
     app.include_router(router)
     app.state.claim_service = claims
-    return SimpleNamespace(client=TestClient(app), proposal=proposal)
+    return SimpleNamespace(client=TestClient(app), proposal=proposal, claims=claims)
 
 
 def claims_of(world, **params):
@@ -112,26 +112,58 @@ def test_claims_are_listed_by_the_proposal_their_note_came_from(world):
     assert claims_of(world, proposal_id="another-proposal") == {}
 
 
-def test_agreeing_records_the_reason_as_written_as_a_real_defect(world):
+def triage(world, claim_id, **fields):
+    world.claims.save_triage(claim_id, ClaimTriage(model="clef", **fields))
+
+
+def test_agreeing_records_the_triage_with_the_reason_as_written(world):
     claim = claims_of(world, proposal_id=world.proposal.id)["decision"]
     assert claim["verdict"] is None
+    triage(
+        world,
+        claim["id"],
+        validity="works_as_designed",
+        category="naming",
+        severity=1,
+        fix_scope=2,
+    )
 
     response = world.client.post(f"/api/claims/{claim['id']}/agree")
 
     assert response.status_code == 200
     verdict = response.json()["verdict"]
-    assert (verdict["validity"], verdict["rationale"], verdict["adjudicated_by"]) == (
-        "real_defect",
-        REASON,
-        "user",
-    )
+    assert verdict["validity"] == "works_as_designed"
+    assert (verdict["category"], verdict["severity"], verdict["fix_scope"]) == ("naming", 1, 2)
+    assert (verdict["rationale"], verdict["adjudicated_by"]) == (REASON, "user")
+    assert response.json()["state"] == "not_a_defect"
+
+
+def test_agreeing_follows_a_real_defect_triage(world):
+    claim = claims_of(world, proposal_id=world.proposal.id)["decision"]
+    triage(world, claim["id"], validity="real_defect")
+
+    response = world.client.post(f"/api/claims/{claim['id']}/agree")
+
+    assert response.status_code == 200
+    assert response.json()["verdict"]["validity"] == "real_defect"
     assert response.json()["state"] == "judged"
+
+
+def test_agreeing_is_refused_for_an_untriaged_claim(world):
+    claim = claims_of(world, proposal_id=world.proposal.id)["decision"]
+
+    response = world.client.post(f"/api/claims/{claim['id']}/agree")
+
+    assert response.status_code == 422
+    assert "triage it first" in response.json()["detail"]
+    assert world.client.get(f"/api/claims/{claim['id']}").json()["verdict"] is None
 
 
 def test_agreeing_is_refused_for_a_claim_from_another_note(world):
     by_note = claims_of(world)
     for note in ("op", "api.operation"):
         claim_id = by_note[note]["id"]
+        triage(world, claim_id, validity="real_defect")
         response = world.client.post(f"/api/claims/{claim_id}/agree")
         assert response.status_code == 422
         assert "decision reason" in response.json()["detail"]
