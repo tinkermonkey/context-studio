@@ -183,7 +183,7 @@ ux.actioncomponent.review-focus-toggle:
   type: actioncomponent
   layer_id: ux
   name: Review Focus Toggle
-  description: "Focus / Leave focus in the operations pane header (aria-pressed, F): puts the source, operations and inspector over the whole window; Escape leaves."
+  description: "Focus / Leave focus in the operations pane header (aria-pressed, F): puts the source, operations and inspector over the whole window; Escape leaves. The choice is remembered per viewer in local storage, so the next proposal opens focused (#2063)."
   attributes:
     type: button
     label: Focus
@@ -195,6 +195,8 @@ ux.actioncomponent.review-focus-toggle:
       - file: ux/src/components/proposals/ProposalDetailPage.tsx
         symbol: ProposalDetailPage
       - file: ux/src/components/proposals/review/review.css
+      - file: ux/src/components/proposals/review/focusMode.ts
+        symbol: useFocusMode
   metadata:
     created_at: 2026-12-05T13:26:42.725Z
     updated_at: 2026-12-05T13:26:42.725Z
@@ -223,4 +225,27 @@ ux.actioncomponent.gold-mark-correct:
   metadata:
     created_at: 2026-12-05T13:26:42.725Z
     updated_at: 2026-12-05T13:26:42.725Z
+    version: 1
+ux.actioncomponent.review-focus-enter:
+  id: 57e4b440-516d-4ab1-b97d-f861751f146a
+  path: ux.actioncomponent.review-focus-enter
+  spec_node_id: ux.actioncomponent
+  type: actioncomponent
+  layer_id: ux
+  name: Review Focus Enter
+  description: "Focused review in the proposal page header (F): enters focus mode, so the source, operations and details fill the window without scrolling past the summary and advocate panels first (#2063)."
+  attributes:
+    type: button
+    label: Focused review
+    icon: fullscreen
+    style: ghost
+    channel: web
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/ProposalDetailPage.tsx
+        symbol: ProposalDetailPage
+  metadata:
+    created_at: 2026-12-08T13:51:58.304Z
+    updated_at: 2026-12-08T13:51:58.304Z
     version: 1

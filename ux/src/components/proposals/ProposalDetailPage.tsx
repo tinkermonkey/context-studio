@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import Markdown from "react-markdown";
 import {
   Button,
   Chip,
@@ -21,6 +22,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { useToasts } from "@/components/ui/Toast";
 import { ErrorBanner } from "@/components/ui/ErrorBanner";
 import { usePageBreadcrumbs } from "@/hooks/usePageBreadcrumbs";
+import { markdownComponents } from "@/components/entity/IntentPanel";
 import { linkPath } from "@/lib/entityPaths";
 import { ApplyResults } from "./ApplyResults";
 import { OperationDiff, operationTitle } from "./OperationDiff";
@@ -99,6 +101,7 @@ import {
   verdictOf,
 } from "./review/reviewModel";
 import { usePaneFold, type PaneFold } from "./review/paneFold";
+import { useFocusMode } from "./review/focusMode";
 import { ReviewElapsed } from "./review/ReviewElapsed";
 import { usePanesHeight } from "./review/usePanesHeight";
 import { useReviewClock } from "./review/useReviewClock";
@@ -208,8 +211,9 @@ export function ProposalDetailPage({
   const [rejectPrompt, setRejectPrompt] = useState(0);
   // Reflection answers the reviewer picked over the plan's, by operation.
   const [picksByOperation, setPicksByOperation] = useState<Record<string, Picks>>({});
-  // Focus mode (#1978): the source, list and inspector cover the whole window.
-  const [focused, setFocused] = useState(false);
+  // Focus mode (#1978): the source, list and inspector cover the whole window;
+  // remembered from one proposal to the next (#2063).
+  const [focused, setFocused] = useFocusMode();
   // A gold check's checked rows being marked correct, one by one.
   const [marking, setMarking] = useState<{ done: number; total: number }>();
   // Holds a second Mark click out before the bar re-renders disabled.
@@ -681,9 +685,7 @@ export function ProposalDetailPage({
   const taxonomyLabel = taxonomy?.identifier ?? proposal.taxonomy_id;
   const isDr = taxonomy?.identifier === DR_TAXONOMY_IDENTIFIER;
   const proposedBy = proposal.source_detail ? ` by ${proposal.source_detail}` : "";
-  const subtitle = [proposal.rationale, `Proposed ${formatAgo(proposal.created_at)}${proposedBy}.`]
-    .filter(Boolean)
-    .join(" ");
+  const subtitle = `Proposed ${formatAgo(proposal.created_at)}${proposedBy}.`;
   const emptyMessage =
     operations.length === 0
       ? proposal.origin?.implementation_id === FROM_SCRATCH_IMPLEMENTATION
@@ -848,7 +850,35 @@ export function ProposalDetailPage({
         title={proposal.title}
         idChip={shortProposalId(proposal.id)}
         subtitle={subtitle}
+        actions={
+          <Button
+            variant="ghost"
+            size="sm"
+            className="review-focus-toggle"
+            aria-keyshortcuts="F"
+            title="Focused review: the source, operations and details fill the window (F)"
+            onClick={() => setFocused(true)}
+            data-testid="review-focus-enter"
+          >
+            <Icon name="fullscreen" size={13} />
+            Focused review
+          </Button>
+        }
       />
+
+      {proposal.rationale && (
+        // The proposal's explanation, as markdown (#2064): agents write it with code
+        // spans, lists and emphasis. Long ones scroll inside the block.
+        <div
+          className="intent-markdown proposal-rationale"
+          role="region"
+          aria-label="Rationale"
+          tabIndex={0}
+          data-testid="proposal-rationale"
+        >
+          <Markdown components={markdownComponents}>{proposal.rationale}</Markdown>
+        </div>
+      )}
 
       <div
         className={[

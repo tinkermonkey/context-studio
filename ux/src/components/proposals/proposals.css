@@ -1017,4 +1017,13 @@
     color: rgb(var(--canvas-fg-3));
     overflow-wrap: anywhere;
   }
+
+  /* The proposal's rationale under the page header, as markdown (#2064): a short
+     block, so the review panes stay near the top; a long one scrolls. */
+  .intent-markdown.proposal-rationale {
+    max-height: 160px;
+    max-width: 960px;
+    font-size: 13px;
+    color: rgb(var(--canvas-fg-2));
+  }
 }

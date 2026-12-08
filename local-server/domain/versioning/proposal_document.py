@@ -15,7 +15,7 @@ bundle.
     {
       "format": "context-studio-proposal", "version": 1,
       "taxonomy": "<taxonomy identifier>",
-      "title": "...", "rationale": "...", "source_detail": "...",
+      "title": "...", "rationale": "<markdown>", "source_detail": "...",
       "base_revision": {"repo", "commit", "spec_version"} | null,
       "operations": [
         {"seq": 1, "op": "create" | "update" | "move" | "delete",

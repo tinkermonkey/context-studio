@@ -3275,6 +3275,12 @@ selectors:
   - selector: review-focus-toggle
     component: src/components/proposals/ProposalDetailPage.tsx
     description: "Focus / Leave focus in the list's header (aria-pressed, aria-keyshortcuts F): the source, list and inspector cover the window (.proposal-review--focus, role region); Escape leaves (#1978)"
+  - selector: review-focus-enter
+    component: src/components/proposals/ProposalDetailPage.tsx
+    description: "Focused review in the page header (aria-keyshortcuts F): enters focus mode; the choice is remembered across proposals (#2063)"
+  - selector: proposal-rationale
+    component: src/components/proposals/ProposalDetailPage.tsx
+    description: "The proposal's rationale under the header, rendered as markdown (.intent-markdown.proposal-rationale, role region, name Rationale) (#2064)"
   - selector: review-source-rail
     component: src/components/proposals/ProposalDetailPage.tsx
     description: 'The folded source (Heimdall PaneRail, .pane-rail): expand button, a toolbar "Highlights in the source" of one mark per highlight in its verdict''s tone (named "<verdict>: <quote>"), the selection''s notch, the key ['

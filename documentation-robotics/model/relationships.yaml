@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-08T02:40:50.187Z
+# Last updated: 2026-12-08T13:52:08.203Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -21911,4 +21911,14 @@
   target: application.applicationfunction.advocate-hit-rate
   predicate: assigned-to
   layer: application
+  category: structural
+- source: ux.view.proposal-detail-view
+  target: ux.actioncomponent.review-focus-enter
+  predicate: composes
+  layer: ux
+  category: structural
+- source: ux.view.proposal-detail-view
+  target: ux.componentinstance.proposal-rationale
+  predicate: composes
+  layer: ux
   category: structural

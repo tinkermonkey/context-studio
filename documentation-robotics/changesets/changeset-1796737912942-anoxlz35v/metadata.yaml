@@ -1,0 +1,17 @@
+id: changeset-1796737912942-anoxlz35v
+name: review-focus-and-markdown-rationale
+description: |-
+  Two proposal review page nits from Austin (2026-12-08).
+
+  **In scope:**
+  - `ux.actioncomponent.review-focus-toggle`: focus mode can be entered from the page header (Focused review) and the choice is remembered across proposals (#2063).
+  - A new `Proposal Rationale` component on `ux.view.proposal-detail-view`: the proposal's rationale rendered as markdown under the header, capped in height (#2064). The proposal API and the chat/MCP tools that write a rationale say it is markdown.
+
+  **Done when:** both behave as above in the app, with unit tests.
+created: 2026-12-08T13:51:52.957Z
+modified: 2026-12-08T13:52:08.257Z
+status: committed
+baseSnapshot: v2:sha256:47295e3928ab991371fd751af21f5404bc45cdfb713c504d100febd2148d0e84
+origin:
+  kind: plan
+purpose: plan

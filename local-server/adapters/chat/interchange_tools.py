@@ -113,7 +113,7 @@ class SubmitReflectionPlanTool(ToolBase):
             "plan": {
                 "type": "object",
                 "description": (
-                    f"The {PLAN_FORMAT} plan: format, layer, title, rationale,"
+                    f"The {PLAN_FORMAT} plan: format, layer, title, rationale (markdown),"
                     " source_revision, operations, predicate_retirements"
                 ),
             },
@@ -226,7 +226,8 @@ class SubmitProposalDocumentTool(ToolBase):
         " change proposal on the taxonomy it names, exactly as"
         " scripts/import_proposal_document.py proposes it. The document names everything"
         " by identifier, in the bundle's vocabulary: taxonomy (its identifier), title,"
-        " rationale, base_revision ({repo, commit, spec_version} of your source), and"
+        " rationale (markdown: the review page renders it), base_revision ({repo,"
+        " commit, spec_version} of your source), and"
         " operations, each {seq, op: create|update|move|delete, kind: scheme|class|"
         "attribute|property|predicate, target (the identifier; an attribute is"
         " owner.attribute), fields (a class's scheme/parent, a property's predicate/"
