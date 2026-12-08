@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "changesetId": "changeset-1796766323057-ihcew3ttk",
+  "changesetName": "extract-254eeb6..b2be8f3",
+  "gitHead": "b2be8f32e931c90ba01cf31fbe115b45663b685c",
+  "since": "origin/main",
+  "layers": null,
+  "writtenAt": "2026-12-08T21:45:23.601Z",
+  "staged": [],
+  "updated": [],
+  "candidateDeletes": [],
+  "suggestedLinks": [
+    "application.applicationprocess.find-then-type-individual-extraction::flows-to::application.applicationprocess.individual-extraction-pipeline",
+    "application.applicationprocess.single-call-individual-extraction::flows-to::application.applicationprocess.find-then-type-individual-extraction",
+    "application.applicationservice.proposal-service::serves::application.applicationprocess.schema-definition-refinement-pipeline"
+  ],
+  "suggestedDeletes": []
+}
