@@ -88,6 +88,7 @@ from .value_objects import (
     DatasetDeletion,
     DataType,
     ExternalReference,
+    IndividualMerge,
     SchemeCounts,
     SourceRevision,
     Status,
@@ -2057,6 +2058,44 @@ class OntologyService:
             )
         )
 
+    def repoint_relationship(
+        self,
+        relationship_id: str,
+        source_id: str | None = None,
+        target_id: str | None = None,
+    ) -> Relationship:
+        """
+        Move one or both ends of a relationship to other entities, in place: it
+        keeps its id, type, attributes and provenance, so reverting the run that
+        made it still removes it. Emits RelationshipUpdated with the old and new
+        ends, which revert inverts. The caller checks that the new ends fit the
+        type and that no relationship of the same triple is there already.
+
+        Raises:
+            EntityNotFoundError: If the relationship does not exist
+        """
+        relationship = self._repository.get_relationship(relationship_id)
+        if relationship is None:
+            raise EntityNotFoundError("Relationship", relationship_id)
+        new = {
+            "source_id": source_id or relationship.source_id,
+            "target_id": target_id or relationship.target_id,
+        }
+        old = {"source_id": relationship.source_id, "target_id": relationship.target_id}
+        changed = tuple(name for name in new if new[name] != old[name])
+        if not changed:
+            return relationship
+        saved = self._repository.save_relationship(replace(relationship, **new))
+        self._publish_or_warn(
+            RelationshipUpdated(
+                relationship_id=relationship_id,
+                changed_fields=changed,
+                old_values={name: old[name] for name in changed},
+                new_values={name: new[name] for name in changed},
+            )
+        )
+        return saved
+
     def _publish_or_warn(self, event: Any) -> None:
         failures = self._event_publisher.publish(event)
         if failures:
@@ -3468,10 +3507,11 @@ class OntologyService:
         description: str | None = None,
         external_references: list[ExternalReference] | None = None,
         data_properties: list[DataPropertyValue] | None = None,
+        alternative_labels: list[str] | None = None,
     ) -> Individual:
         """
-        Update an individual's title, description, external references and/or
-        data property (attribute) values.
+        Update an individual's title, description, external references,
+        alternative labels and/or data property (attribute) values.
 
         Validates that:
         - The individual exists
@@ -3488,6 +3528,8 @@ class OntologyService:
             data_properties: Replacement list of attribute values (optional),
                 like external_references; not checked against the classes'
                 attribute definitions here (callers validate)
+            alternative_labels: Replacement list of other names (optional),
+                like external_references
 
         Returns:
             The updated Individual
@@ -3506,6 +3548,7 @@ class OntologyService:
         old_description = individual.description
         old_external_references = list(individual.external_references)
         old_data_properties = list(individual.data_properties)
+        old_alternative_labels = list(individual.alternative_labels)
 
         # Track what actually changed
         title_changed = title is not None and title != individual.title
@@ -3516,6 +3559,10 @@ class OntologyService:
         )
         data_changed = (
             data_properties is not None and list(data_properties) != individual.data_properties
+        )
+        labels_changed = (
+            alternative_labels is not None
+            and list(alternative_labels) != individual.alternative_labels
         )
 
         # If title is provided, validate emptiness first, then uniqueness
@@ -3543,9 +3590,11 @@ class OntologyService:
             individual.external_references = list(external_references or [])
         if data_changed:
             individual.data_properties = list(data_properties or [])
+        if labels_changed:
+            individual.alternative_labels = list(alternative_labels or [])
 
         # Guard against no-op updates
-        if not (title_changed or desc_changed or refs_changed or data_changed):
+        if not (title_changed or desc_changed or refs_changed or data_changed or labels_changed):
             return individual
 
         # Update timestamp and save only if something actually changed
@@ -3564,6 +3613,7 @@ class OntologyService:
                 ("description", desc_changed),
                 ("external_references", refs_changed),
                 ("data_properties", data_changed),
+                ("alternative_labels", labels_changed),
             ]
             if was_changed
         )
@@ -3586,6 +3636,9 @@ class OntologyService:
         if data_changed:
             old_values["data_properties"] = _serialize_data_properties(old_data_properties)
             new_values["data_properties"] = _serialize_data_properties(individual.data_properties)
+        if labels_changed:
+            old_values["alternative_labels"] = old_alternative_labels
+            new_values["alternative_labels"] = list(individual.alternative_labels)
 
         failures = self._event_publisher.publish(
             IndividualUpdated(
@@ -3622,6 +3675,135 @@ class OntologyService:
                 )
 
         return individual
+
+    def merge_individuals(self, survivor_id: str, merged_ids: list[str]) -> IndividualMerge:
+        """
+        Merge individuals into one that survives, as one atomic change that
+        records each step like any other, so reverting its run restores them all:
+
+        - each relationship of a merged individual runs to or from the survivor
+          instead (in place, keeping its id);
+        - one that would then equal a relationship the survivor has (same source,
+          type and target) is deleted, the survivor's kept;
+        - one that would then run from the survivor to itself is deleted;
+        - the survivor gains each merged title and alternative label (its own
+          title and repeats left out) and each external reference it lacks;
+        - the merged individuals are deleted.
+
+        Nothing changes unless every moved relationship fits its type's domain and range.
+
+        Args:
+            survivor_id: The individual that stays
+            merged_ids: The individuals merged into it: at least one, distinct,
+                none the survivor, all in its dataset
+
+        Raises:
+            EntityNotFoundError: If an individual does not exist
+            ValueError: If merged_ids is empty, repeats an individual or names the survivor
+            DatasetMismatchError: If a merged individual is in another dataset
+            DomainRangeMismatchError: If the survivor doesn't fit a moved relationship's type
+        """
+        survivor = self.get_individual(survivor_id)
+        if not merged_ids:
+            raise ValueError("A merge needs at least one individual to merge")
+        if len(set(merged_ids)) != len(merged_ids) or survivor_id in merged_ids:
+            raise ValueError("The merged individuals must be distinct and not the survivor")
+        merged = [self.get_individual(individual_id) for individual_id in merged_ids]
+        for individual in merged:
+            if individual.dataset_id != survivor.dataset_id:
+                raise DatasetMismatchError(
+                    f"'{individual.title}' is in another dataset than '{survivor.title}'; only"
+                    " individuals of one dataset merge"
+                )
+        scope = self._transaction_scope.atomic() if self._transaction_scope else nullcontext()
+        with scope:
+            return self._merge(survivor, merged)
+
+    def _merge(self, survivor: Individual, merged: list[Individual]) -> IndividualMerge:
+        """`merge_individuals`, once its individuals are checked, inside its transaction."""
+        gone = {individual.id for individual in merged}
+        fit = RelationshipFit(self._repository)
+        moves: dict[str, Relationship] = {}
+        for individual in merged:
+            for relationship in self._repository.list_relationships(
+                source_id=individual.id, limit=None
+            ) + self._repository.list_relationships(target_id=individual.id, limit=None):
+                moves[relationship.id] = relationship
+        repointed: list[str] = []
+        folded: list[str] = []
+        dropped: list[str] = []
+        taken: set[tuple[str, str, str]] = set()  # triples the moves leave on the survivor
+        for relationship in moves.values():
+            source = survivor.id if relationship.source_id in gone else relationship.source_id
+            target = survivor.id if relationship.target_id in gone else relationship.target_id
+            triple = (source, target, relationship.property_definition_id)
+            if source == target:
+                dropped.append(relationship.id)
+            elif triple in taken or self._repository.list_relationships(
+                source_id=source,
+                target_id=target,
+                property_id=relationship.property_definition_id,
+                limit=None,
+            ):
+                folded.append(relationship.id)
+            else:
+                taken.add(triple)
+                repointed.append(relationship.id)
+                prop_def = self._repository.get_property_definition(
+                    relationship.property_definition_id
+                )
+                if prop_def is not None:
+                    misfit = fit.misfit(
+                        prop_def,
+                        (
+                            tuple(survivor.class_ids)
+                            if source == survivor.id
+                            else fit.end_class_ids(source) or ()
+                        ),
+                        (
+                            tuple(survivor.class_ids)
+                            if target == survivor.id
+                            else fit.end_class_ids(target) or ()
+                        ),
+                    )
+                    if misfit is not None:
+                        raise DomainRangeMismatchError(prop_def.identifier, misfit)
+        for relationship_id in [*dropped, *folded]:
+            self.delete_relationship(relationship_id)
+        for relationship_id in repointed:
+            relationship = moves[relationship_id]
+            self.repoint_relationship(
+                relationship_id,
+                source_id=survivor.id if relationship.source_id in gone else None,
+                target_id=survivor.id if relationship.target_id in gone else None,
+            )
+        labels = list(survivor.alternative_labels)
+        references = list(survivor.external_references)
+        for individual in merged:
+            for label in [individual.title, *individual.alternative_labels]:
+                if label != survivor.title and label not in labels:
+                    labels.append(label)
+            for reference in individual.external_references:
+                if all(
+                    (reference.source, reference.identifier) != (r.source, r.identifier)
+                    for r in references
+                ):
+                    references.append(reference)
+        self.update_individual(
+            survivor.id,
+            external_references=references,
+            alternative_labels=labels,
+        )
+        for individual in merged:
+            self.delete_individual(individual.id)
+        return IndividualMerge(
+            survivor_id=survivor.id,
+            merged_ids=tuple(individual.id for individual in merged),
+            repointed=tuple(repointed),
+            folded=tuple(folded),
+            dropped=tuple(dropped),
+            alternative_labels=tuple(labels[len(survivor.alternative_labels) :]),
+        )
 
     def delete_individual(self, individual_id: str) -> None:
         """

@@ -98,6 +98,7 @@ class OntologyEntity(Base):
         external_references: JSON list of external knowledge base links
         lexical_senses: JSON list of word sense disambiguation entries
         data_properties: JSON list of data property values
+        alternative_labels: JSON list of other names for an individual
         embedding: Binary blob of embedding vector (for class, optional)
         is_indexed: Whether this entity is included in semantic indexes
         identifier: Machine-readable identifier (unique, for property_definition only)
@@ -299,6 +300,13 @@ class OntologyEntity(Base):
         nullable=False,
         default=list,
         doc="JSON list of {property_identifier, value, datatype}",
+    )
+    alternative_labels: Mapped[Any] = mapped_column(
+        JSON,
+        nullable=False,
+        default=list,
+        server_default=text("'[]'"),
+        doc="JSON list of other names for an individual (text)",
     )
 
     # Embeddings and indexing

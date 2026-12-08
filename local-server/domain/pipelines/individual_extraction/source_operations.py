@@ -391,7 +391,7 @@ def _fold_head_words(
 class ExistingKeys:
     """
     The dataset's existing individuals of each class by their `LabelKeys` key
-    among the class's titles, read once a class.
+    among the class's titles and alternative labels, read once a class.
     """
 
     def __init__(self, repo: OntologyRepository, dataset_id: str | None) -> None:
@@ -421,10 +421,14 @@ class ExistingKeys:
             individuals = self._repo.list_individuals(
                 class_id=class_id, limit=None, dataset_id=self._dataset_id
             )
-            keys = LabelKeys(individual.title for individual in individuals)
-            self._by_class[class_id] = [
-                (keys.key(individual.title), individual.id) for individual in individuals
+            # Each alternative label counts like the title
+            names = [
+                (name, individual.id)
+                for individual in individuals
+                for name in (individual.title, *individual.alternative_labels)
             ]
+            keys = LabelKeys(name for name, _ in names)
+            self._by_class[class_id] = [(keys.key(name), entity_id) for name, entity_id in names]
         return self._by_class[class_id]
 
 
