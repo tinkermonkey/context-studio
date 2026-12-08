@@ -228,7 +228,7 @@ build_main_venv() {
 main_node_modules_intact() {
   local main_nm="$1" empty
   [[ -f "$main_nm/.package-lock.json" ]] || return 1
-  empty="$(find "$main_nm" -mindepth 1 -maxdepth 2 -type d -empty -not -name .bin -not -path "$main_nm/.bin/*" 2>/dev/null | head -1)"
+  empty="$(find "$main_nm" -mindepth 1 -maxdepth 2 -type d -empty -not -name ".*" 2>/dev/null | head -1)"
   [[ -z "$empty" ]]
 }
 
