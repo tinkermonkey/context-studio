@@ -1840,6 +1840,28 @@
     padding-left: 16px;
   }
 
+  /* A create's possible duplicates (#2067): the match and why, then its button */
+  .review-duplicates {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .review-duplicates__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .review-duplicates__text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
   /* ============= Fixes for a change mapping rules block (#1865) ============= */
   .review-blocked-fixes,
   .review-blocked-fixes__list,

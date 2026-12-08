@@ -1009,6 +1009,36 @@ describe("the review page", () => {
     });
   });
 
+  it("applies a create as the individual it may duplicate, found since it was proposed", async () => {
+    Object.assign(proposal.operations.find((o) => o.id === "op-edit")!, {
+      possible_duplicates: [
+        {
+          individual_id: "ind-9",
+          title: "Edit Checker",
+          class_ids: ["cls-feature"],
+          class_titles: ["Feature"],
+          matched_by: "key",
+          similarity: null,
+          same_class: true,
+          offered: false,
+          created_at: "2026-11-10T12:00:00Z",
+          proposal_id: null,
+          proposal_title: null,
+        },
+      ],
+    });
+    const user = await renderPage();
+
+    expect(screen.getByTestId("review-possible-duplicates")).toHaveTextContent("Edit Checker");
+    await user.click(screen.getByTestId("review-use-possible-duplicate-ind-9"));
+
+    await waitFor(() => expect(applies).toHaveLength(1));
+    expect(applies[0]).toMatchObject({
+      operation_ids: ["op-edit"],
+      chosen_alternatives: { "op-edit": { kind: "existing", entity_id: "ind-9" } },
+    });
+  });
+
   it("creates a near match as new when chosen, with a class change", async () => {
     Object.assign(proposal.operations.find((o) => o.id === "op-edit")!, {
       alternatives: [
