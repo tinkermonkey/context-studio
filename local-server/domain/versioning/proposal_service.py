@@ -317,7 +317,9 @@ _INT_FIELDS = frozenset(
 _OBJECT_FIELDS = frozenset({"params", "curation", "settings"})
 # A relationship type's structure (see PropertyDefinition)
 _STRUCTURE_FIELDS = frozenset(STRUCTURE_FIELDS)
-_TEXT_LIST_FIELDS = frozenset({"allowed_values", "class_ids", "evidence_signals"})
+_TEXT_LIST_FIELDS = frozenset(
+    {"allowed_values", "class_ids", "evidence_signals", "alternative_labels", "merged_ids"}
+)
 # An individual's attribute values: identifier -> value (see the module docstring).
 DATA_FIELD = "data_properties"
 # The operation kinds that act on a dataset's data.
@@ -375,6 +377,8 @@ ID_FIELDS: dict[str, tuple[OperationKind, ...]] = {
     "test_id": (K.LITMUS_TEST,),
     # A litmus attachment's entity; _check_attached_entity checks it is the kind named
     "entity_id": (K.CLASS, K.PREDICATE, K.INDIVIDUAL, K.RELATIONSHIP),
+    # The individuals a merge folds into its target
+    "merged_ids": (K.INDIVIDUAL,),
 }
 
 # The operation kind of each entity kind a mapping rule names, for "$ref" ids
@@ -547,7 +551,16 @@ OPERATION_FIELDS: dict[OperationKind, OperationFields] = {
     K.INDIVIDUAL: OperationFields(
         create=frozenset({"class_ids", "title", "description", "external_references", DATA_FIELD}),
         required=frozenset({"class_ids", "title"}),
-        update=frozenset({"title", "description", "external_references", "class_ids", DATA_FIELD}),
+        update=frozenset(
+            {
+                "title",
+                "description",
+                "external_references",
+                "alternative_labels",
+                "class_ids",
+                DATA_FIELD,
+            }
+        ),
         clearable=frozenset({"description"}),
     ),
     K.RELATIONSHIP: OperationFields(
@@ -1409,6 +1422,7 @@ class ProposalService:
         referenced: list[Any] = []
         if operation.kind is K.INDIVIDUAL:
             referenced.append(operation.target_id)
+            referenced += operation.fields.get("merged_ids") or []
         else:
             if operation.target_id:
                 existing = self._repo.get_relationship(operation.target_id)
@@ -1797,6 +1811,8 @@ class ProposalService:
 
         if op is OperationType.DELETE:
             operation.base = entity_snapshot(target)
+        elif op is OperationType.MERGE:
+            operation.base = {}  # the survivor may gain labels before it applies: not stale
         elif ref_target:
             # The class doesn't exist yet: what its create sets, read again when it applies.
             create = (created or {}).get(str(operation.target_id)[1:])
@@ -2660,6 +2676,18 @@ class ProposalService:
             return None
         if target in deleted:
             return deleted[target], f"seq {deleted[target]} already deletes {target}"
+        if operation.op is OperationType.MERGE:
+            # The merged individuals are deleted by it: nothing earlier changes them, nothing later does
+            for merged_id in operation.fields["merged_ids"]:
+                earlier = sorted({seq for (t, _), seq in touched.items() if t == merged_id})
+                if merged_id in deleted:
+                    return (
+                        deleted[merged_id],
+                        f"seq {deleted[merged_id]} already deletes {merged_id}",
+                    )
+                if earlier:
+                    return earlier[0], f"{merged_id} is also changed by seq {earlier[0]}"
+                deleted[merged_id] = operation.seq
         if operation.op is OperationType.DELETE:
             earlier = sorted({seq for (t, _), seq in touched.items() if t == target})
             if earlier:
@@ -2925,6 +2953,8 @@ class ProposalService:
                 sources = []
                 if operation.status is OperationStatus.APPLIED and operation.result_entity_id:
                     sources = [replace(p, entity_id=operation.result_entity_id) for p in passages]
+                    if operation.op is OperationType.MERGE:
+                        sources += self._merged_sources(proposal.id, operation)
                 if sources and self._sources is not None:
                     # The outcome and the provenance it records commit together.
                     with self._atomic():
@@ -3692,6 +3722,34 @@ class ProposalService:
             datetime.now(timezone.utc),
         )
 
+    def _merged_sources(self, proposal_id: str, operation: ProposedOperation) -> list[EntitySource]:
+        """
+        The source passages of the individuals an applied merge folded in, as rows
+        of the survivor written by the merge (the originals stay with the merged
+        ids, so reverting the proposal, which removes what it wrote, restores each
+        individual with its sources). A passage the survivor already has is left out.
+        """
+        if self._sources is None:
+            return []
+        survivor = str(operation.result_entity_id)
+        held = {(s.source_id, s.start, s.end) for s in self._sources.list_for_entity(survivor)}
+        moved = []
+        for merged_id in operation.fields["merged_ids"]:
+            for passage in self._sources.list_for_entity(merged_id):
+                key = (passage.source_id, passage.start, passage.end)
+                if key not in held:
+                    held.add(key)
+                    moved.append(
+                        replace(
+                            passage,
+                            id=str(uuid4()),
+                            entity_id=survivor,
+                            proposal_id=proposal_id,
+                            op_seq=operation.seq,
+                        )
+                    )
+        return moved
+
     def sources_of(self, entity_id: str) -> list[EntitySource]:
         """The source passages behind an entity, oldest first (none without a repository)."""
         return self._sources.list_for_entity(entity_id) if self._sources is not None else []
@@ -4226,12 +4284,22 @@ class ProposalService:
         covered: Mapping[str, int] | None = None,
     ) -> None:
         run_id = proposal.id
+        if operation.kind is K.INDIVIDUAL and operation.op is OperationType.UPDATE:
+            # An update of an individual merged since it was proposed lands on its survivor
+            # (not stored: the operation keeps the target it was proposed with).
+            operation.target_id = self._survivor(operation.target_id)
 
         def run() -> str:
             fields = {
                 name: self._resolved(value, refs) if name in ID_FIELDS else value
                 for name, value in operation.fields.items()
             }
+            if operation.kind is K.RELATIONSHIP and operation.op is OperationType.CREATE:
+                # An end merged since it was proposed is its survivor
+                fields = {
+                    name: self._survivor(value) if name in _ENDS else value
+                    for name, value in fields.items()
+                }
             self._resolve_mapping_ids(operation, fields, refs)
             if fields.get("distinguish_from"):
                 fields["distinguish_from"] = [
@@ -4466,6 +4534,28 @@ class ProposalService:
             seq = f" (seq {source.seq})" if source is not None else ""
             raise _ApplyFailed(UNRESOLVED_REF, f"{value}{seq} is {state}, not applied")
         return source.result_entity_id
+
+    def _survivor(self, entity_id: Any) -> Any:
+        """
+        The individual an individual merged away (by a merge that still stands)
+        became, as the merge recorded it (its fields' merged_ids and its
+        result_entity_id); the id itself when it is still there, or isn't
+        known to be merged, or its survivor is gone.
+        """
+        if (
+            not isinstance(entity_id, str)
+            or _is_ref(entity_id)
+            or self._repo.get_individual(entity_id) is not None
+            or self._repo.get_class(entity_id) is not None
+        ):
+            return entity_id
+        survivors = self._proposals.merge_survivors()
+        found = entity_id
+        for _ in range(len(survivors)):  # a survivor may itself have been merged since
+            if found not in survivors:
+                break
+            found = survivors[found]
+        return found if found != entity_id and self._repo.get_individual(found) else entity_id
 
     def _resolve_mapping_ids(
         self,
@@ -6695,6 +6785,11 @@ class ProposalService:
         if kind in _LITMUS_KINDS:
             return self._dispatch_litmus(kind, op, target, values, proposal)
 
+        if op is OperationType.MERGE:
+            assert target is not None  # a merge names its survivor
+            svc.merge_individuals(target, list(values["merged_ids"]))
+            return target
+
         if op is OperationType.DELETE:
             delete = {
                 K.TAXONOMY: svc.delete_taxonomy,
@@ -6866,7 +6961,9 @@ class ProposalService:
     def _update_individual(self, target: str, v: dict[str, Any]) -> str:
         svc = self._ontology
         text: dict[str, Any] = {
-            name: v[name] for name in ("title", "external_references") if name in v
+            name: v[name]
+            for name in ("title", "external_references", "alternative_labels")
+            if name in v
         }
         if "description" in v:
             text["description"] = v["description"] if v["description"] is not None else ""

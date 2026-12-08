@@ -103,6 +103,26 @@ class TestFinder:
             None,
         )
 
+    def test_an_alternative_label_is_matched_like_the_title(self, finder, ontology, graph, repo):
+        ontology.update_individual(graph["den"], alternative_labels=["The cave"])
+
+        found = finder.find(dataset_of(repo, graph), {"op": ("the cave", [graph["place"]], [])})
+
+        [flag] = found["op"]
+        assert (flag.individual_id, flag.title, flag.matched_by) == (
+            graph["den"],
+            "Den",
+            DuplicateMatch.TITLE,
+        )
+
+    def test_an_alternative_label_counts_in_the_key_match(self, finder, ontology, graph, repo):
+        ontology.update_individual(graph["den"], alternative_labels=["Mastodon"])
+
+        found = finder.find(dataset_of(repo, graph), {"op": ("Mastodon Inc.", [graph["room"]], [])})
+
+        [flag] = found["op"]
+        assert (flag.individual_id, flag.matched_by) == (graph["den"], DuplicateMatch.KEY)
+
     def test_a_close_title_embedding_is_found_with_its_score(self, finder, graph, repo):
         found = finder.find(dataset_of(repo, graph), {"op": ("Burrow", [graph["room"]], [])})
 

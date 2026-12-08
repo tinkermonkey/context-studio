@@ -2077,15 +2077,20 @@ class OntologyService:
         relationship = self._repository.get_relationship(relationship_id)
         if relationship is None:
             raise EntityNotFoundError("Relationship", relationship_id)
-        new = {
+        new: dict[str, str] = {
             "source_id": source_id or relationship.source_id,
             "target_id": target_id or relationship.target_id,
         }
-        old = {"source_id": relationship.source_id, "target_id": relationship.target_id}
+        old: dict[str, str] = {
+            "source_id": relationship.source_id,
+            "target_id": relationship.target_id,
+        }
         changed = tuple(name for name in new if new[name] != old[name])
         if not changed:
             return relationship
-        saved = self._repository.save_relationship(replace(relationship, **new))
+        saved = self._repository.save_relationship(
+            replace(relationship, source_id=new["source_id"], target_id=new["target_id"])
+        )
         self._publish_or_warn(
             RelationshipUpdated(
                 relationship_id=relationship_id,

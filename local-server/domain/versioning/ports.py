@@ -167,6 +167,15 @@ class ChangeProposalRepository(Protocol):
         """How many operations each of these proposals has (missing ones are left out)."""
         ...
 
+    def merge_survivors(self) -> dict[str, str]:
+        """
+        Each individual an applied merge folded into another, by id, with the
+        survivor's id: from the merge operations of proposals that still stand
+        (not reverted, withdrawn or reversed). A later apply reads it to
+        redirect what still names a merged individual.
+        """
+        ...
+
     def set_landed(self, proposal_id: str, landed: Optional[Landing]) -> None:
         """Record where the proposal landed, or clear it (None)."""
         ...

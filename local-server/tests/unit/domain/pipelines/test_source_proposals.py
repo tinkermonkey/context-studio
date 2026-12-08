@@ -373,6 +373,12 @@ class TestIndividualOperations:
         )
         assert result.operations == []
 
+    def test_an_alternative_label_is_recognized_like_a_title(self, repo, house, ontology):
+        # "Whirlpool" was a title merged into the business, now one of its labels (#2068)
+        ontology.update_individual(house["whirlpool"], alternative_labels=["Whirlpool"])
+        result = plan(repo, house, [typing("whirlpool", "house_business")])
+        assert result.operations == []
+
     def test_an_id_from_another_dataset_is_not_recognized(self, repo, house):
         result = plan(
             repo, house, [typing("Cabin fridge", "house_appliance", entity_id=house["elsewhere"])]

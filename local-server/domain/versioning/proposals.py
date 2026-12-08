@@ -163,6 +163,10 @@ class OperationType(str, Enum):
     UPDATE = "update"
     MOVE = "move"
     DELETE = "delete"
+    # Individuals only: merge the individuals in fields["merged_ids"] into the
+    # target (the survivor), which takes over their relationships, sources,
+    # references and titles (as alternative labels), and delete them
+    MERGE = "merge"
 
 
 class OperationKind(str, Enum):
@@ -330,7 +334,7 @@ EDITORIAL_FIELDS = frozenset(
 )
 # List fields where a superset of the current value only adds.
 ADDITIVE_LIST_FIELDS = frozenset(
-    {"allowed_values", "class_ids", "external_references", "lexical_senses"}
+    {"allowed_values", "class_ids", "external_references", "lexical_senses", "alternative_labels"}
 )
 # Map fields where keeping every current key and value only adds.
 ADDITIVE_MAP_FIELDS = frozenset({"attributes"})
@@ -373,7 +377,7 @@ def classify_scope(
 
 
 def _computed_scope(op: OperationType, fields: dict[str, Any], base: dict[str, Any]) -> ChangeScope:
-    if op in (OperationType.DELETE, OperationType.MOVE):
+    if op in (OperationType.DELETE, OperationType.MOVE, OperationType.MERGE):
         return ChangeScope.BREAKING
     if op is OperationType.CREATE:
         # A required attribute makes every existing individual of its class invalid.
@@ -770,6 +774,8 @@ class ProposedOperation:
                 raise ValueError(
                     f"A {self.kind.value} move sets only {', '.join(sorted(move_fields))}"
                 )
+        if self.op is OperationType.MERGE:
+            self._check_merge()
         if self.ref is not None and self.op is not OperationType.CREATE:
             raise ValueError("Only a create can carry a ref")
         if self.probability is not None and not 0.0 <= self.probability <= 1.0:
@@ -787,6 +793,20 @@ class ProposedOperation:
                 "Only a property (relationship type), class or predicate delete can name a"
                 " replacement"
             )
+
+    def _check_merge(self) -> None:
+        """A merge is of individuals, and names the ones merged: distinct, not its survivor."""
+        if self.kind is not OperationKind.INDIVIDUAL:
+            raise ValueError("Only individuals can be merged")
+        merged = self.fields.get("merged_ids")
+        if set(self.fields) != {"merged_ids"} or not isinstance(merged, list) or not merged:
+            raise ValueError("A merge sets only merged_ids: the individuals merged into the target")
+        if not all(isinstance(item, str) and item for item in merged):
+            raise ValueError("merged_ids must be individual ids")
+        if any(item.startswith("$") for item in [*merged, self.target_id or ""]):
+            raise ValueError("A merge names existing individuals, not a $ref of this proposal")
+        if len(set(merged)) != len(merged) or self.target_id in merged:
+            raise ValueError("merged_ids must be distinct and not the target it merges into")
 
     @property
     def restore(self) -> bool:

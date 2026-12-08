@@ -11,6 +11,8 @@ from domain.versioning.proposals import (
     ChangeProposal,
     Landing,
     OperationCount,
+    OperationStatus,
+    OperationType,
     ProposalFilter,
     ProposalLink,
     ProposalStatus,
@@ -72,6 +74,19 @@ class FakeChangeProposalRepository:
             proposal_id: count_operations(self._proposals[proposal_id].operations)
             for proposal_id in proposal_ids
             if proposal_id in self._proposals
+        }
+
+    def merge_survivors(self) -> dict[str, str]:
+        standing = (ProposalStatus.OPEN, ProposalStatus.DONE)
+        return {
+            merged_id: operation.result_entity_id
+            for proposal in sorted(self._proposals.values(), key=lambda p: p.created_at)
+            if proposal.status in standing
+            for operation in proposal.operations
+            if operation.op is OperationType.MERGE
+            and operation.status is OperationStatus.APPLIED
+            and operation.result_entity_id
+            for merged_id in operation.fields["merged_ids"]
         }
 
     def operation_counts(self, proposal_ids: Sequence[str]) -> dict[str, int]:

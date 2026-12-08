@@ -181,6 +181,27 @@ class SQLiteChangeProposalRepository:
             )
             return {proposal_id: count for proposal_id, count in rows}
 
+    def merge_survivors(self) -> dict[str, str]:
+        standing = [ProposalStatus.OPEN.value, ProposalStatus.DONE.value]
+        with self._session_factory() as session:
+            rows = (
+                session.query(ProposalOperation.fields, ProposalOperation.result_entity_id)
+                .join(ChangeProposalRun, ChangeProposalRun.id == ProposalOperation.proposal_id)
+                .filter(
+                    ProposalOperation.op == OperationType.MERGE.value,
+                    ProposalOperation.status == OperationStatus.APPLIED.value,
+                    ChangeProposalRun.status.in_(standing),
+                )
+                .order_by(ChangeProposalRun.created_at, ProposalOperation.seq)
+                .all()
+            )
+        return {
+            merged_id: survivor_id
+            for fields, survivor_id in rows
+            if survivor_id
+            for merged_id in (fields or {}).get("merged_ids") or []
+        }
+
     def set_landed(self, proposal_id: str, landed: Optional[Landing]) -> None:
         with self._session_factory() as session:
             proposal = session.get(ChangeProposalRun, proposal_id)
