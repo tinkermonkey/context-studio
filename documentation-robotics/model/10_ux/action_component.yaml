@@ -165,7 +165,7 @@ ux.actioncomponent.agree-with-my-reason:
   type: actioncomponent
   layer_id: ux
   name: Agree With My Reason
-  description: "#2023: on a claim split from the person's own decision reason, one click records their verdict as written; no verdict is recorded without it."
+  description: "#2023, #2058: on a claim split from the person's own decision reason, one click records the claim's triage as their verdict, with their reason as rationale; the button names the validity it records (e.g. 'Agree: works as designed'), is disabled with a note to triage first when the claim is untriaged, and no verdict is recorded without the click."
   attributes:
     type: button
   source_reference:

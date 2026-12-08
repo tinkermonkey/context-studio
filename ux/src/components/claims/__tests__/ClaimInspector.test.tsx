@@ -220,7 +220,8 @@ describe("ClaimVerdictForm", () => {
     rerender(<ClaimInspector claim={claimFromMyReason} taxonomy={taxonomy} onClose={vi.fn()} />);
     // Once the page reloads the claim with its verdict the offer is gone
     const agree = screen.getByTestId("claim-agree-button");
-    expect(agree).toHaveTextContent("Agree with my reason");
+    expect(agree).toHaveTextContent("Agree: real defect");
+    expect(agree).toBeEnabled();
     expect(requests.agreed).toEqual([]);
     await user.click(agree);
 
@@ -244,6 +245,33 @@ describe("ClaimVerdictForm", () => {
       />,
     );
     expect(screen.queryByTestId("claim-agree")).not.toBeInTheDocument();
+  });
+
+  it("names the triage's validity on the agree button, and disables it for an untriaged claim", () => {
+    const { rerender } = render(
+      <ClaimInspector
+        claim={{
+          ...claimFromMyReason,
+          triage: { ...claimFromMyReason.triage!, validity: "works_as_designed" },
+        }}
+        taxonomy={taxonomy}
+        onClose={vi.fn()}
+      />,
+    );
+    expect(screen.getByTestId("claim-agree-button")).toHaveTextContent(
+      "Agree: works as designed",
+    );
+    expect(screen.getByTestId("claim-agree-button")).toBeEnabled();
+
+    rerender(
+      <ClaimInspector
+        claim={{ ...claimFromMyReason, triage: null, state: "open" }}
+        taxonomy={taxonomy}
+        onClose={vi.fn()}
+      />,
+    );
+    expect(screen.getByTestId("claim-agree-button")).toBeDisabled();
+    expect(screen.getByTestId("claim-agree")).toHaveTextContent("Triage it first");
   });
 
   it("names the proposal a claim's note came from and filters to its claims", async () => {

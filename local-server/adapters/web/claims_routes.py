@@ -258,7 +258,7 @@ async def set_claim_verdict(
     response_model=ClaimResponse,
     responses={
         **_NOT_FOUND,
-        422: {"description": "The claim is not from your own decision reason"},
+        422: {"description": "The claim is not from your own decision reason, or is not triaged"},
     },
 )
 async def agree_with_claim(
@@ -266,8 +266,9 @@ async def agree_with_claim(
 ) -> ClaimResponse:
     """
     Agree with a claim split from your own decision reason, as written: records
-    your verdict (a real defect, the reason as the rationale), replacing any
-    earlier one. Refused for a claim from any other note.
+    your verdict as the claim's triage read it (its validity, category, severity
+    and fix scope, the reason as the rationale), replacing any earlier one.
+    Refused for a claim from any other note, and for one not yet triaged.
     """
     try:
         claim = await run_sync_in_executor(service.agree_with_reason, claim_id, DECIDED_BY_USER)

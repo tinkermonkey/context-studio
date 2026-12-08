@@ -1,0 +1,10 @@
+id: changeset-1796698906069-flwl184us
+name: agree-records-triage
+description: One-click agree on a claim from the person's own decision reason records the claim's triage (validity, category, severity, fix scope) with the reason as rationale; untriaged is refused (#2058).
+created: 2026-12-08T03:01:46.083Z
+modified: 2026-12-08T03:02:02.194Z
+status: committed
+baseSnapshot: v2:sha256:4bb3599de5ec15975a233bf67dbb678eefcd291d825081048a2fca5adba2da6d
+origin:
+  kind: plan
+purpose: plan

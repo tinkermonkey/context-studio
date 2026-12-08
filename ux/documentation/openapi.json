@@ -9945,7 +9945,7 @@
           "claims"
         ],
         "summary": "Agree With Claim",
-        "description": "Agree with a claim split from your own decision reason, as written: records\nyour verdict (a real defect, the reason as the rationale), replacing any\nearlier one. Refused for a claim from any other note.",
+        "description": "Agree with a claim split from your own decision reason, as written: records\nyour verdict as the claim's triage read it (its validity, category, severity\nand fix scope, the reason as the rationale), replacing any earlier one.\nRefused for a claim from any other note, and for one not yet triaged.",
         "operationId": "agree_with_claim_api_claims__claim_id__agree_post",
         "parameters": [
           {
@@ -9973,7 +9973,7 @@
             "description": "Taxonomy or claim not found"
           },
           "422": {
-            "description": "The claim is not from your own decision reason"
+            "description": "The claim is not from your own decision reason, or is not triaged"
           }
         }
       }

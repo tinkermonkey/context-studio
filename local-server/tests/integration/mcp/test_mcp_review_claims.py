@@ -165,13 +165,20 @@ async def test_a_decided_proposals_reasons_become_triaged_claims(dr_workspace, r
     assert by_source["reviewer"]["note_decided_by"] == "user"
     assert json.loads(other.split("\n\nPages in Context Studio:\n")[0])["total"] == 0
 
-    # Nothing records a verdict for the person; agreeing does, as written
+    # Nothing records a verdict for the person; agreeing does, as the triage read it
     reviewer_claim = review_setup.claims.get(by_source["reviewer"]["id"])
     agreed = review_setup.claims.agree_with_reason(reviewer_claim.id, "user")
     assert agreed.verdict is not None
     assert (agreed.verdict.validity, agreed.verdict.rationale) == (
         Validity.REAL_DEFECT,
         REVIEW_NOTE,
+    )
+    triage = reviewer_claim.triage
+    assert triage is not None
+    assert (agreed.verdict.category, agreed.verdict.severity, agreed.verdict.fix_scope) == (
+        triage.category,
+        triage.severity,
+        triage.fix_scope,
     )
     # An operation's maintainer note is the proposer's, not the person's to agree with
     maintainer_claim = review_setup.claims.get(by_source["maintainer"]["id"])

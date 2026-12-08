@@ -1453,7 +1453,7 @@ Add a source: a multipart file (PDF, Markdown, HTML or plain text), or JSON URL/
 
 **Type**: `operation`
 
-#2023: POST /api/claims/\{claim_id\}/agree records the person's verdict on a claim split from their own decision reason (note_decided_by user), as written: validity real_defect, rationale the reason's text, adjudicated_by user; 422 for a claim from any other note, 404 for none.
+#2023, #2058: POST /api/claims/\{claim_id\}/agree records the person's verdict on a claim split from their own decision reason (note_decided_by user), following the claim's triage: its validity, category, severity and fix scope, with the reason's text as rationale and adjudicated_by user; 422 for a claim from any other note and for an untriaged claim (triage it first), 404 for none.
 
 #### Attributes
 
@@ -12016,4 +12016,4 @@ Bearer token required on the /mcp endpoint (Authorization: Bearer &lt;auth_token
 
 ---
 
-Generated: 2026-12-08T02:01:09.909Z | Model Version: 0.1.0
+Generated: 2026-12-08T03:02:02.201Z | Model Version: 0.1.0

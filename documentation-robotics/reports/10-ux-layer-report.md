@@ -830,7 +830,7 @@ flowchart TB
 
 **Type**: `actioncomponent`
 
-#2023: on a claim split from the person's own decision reason, one click records their verdict as written; no verdict is recorded without it.
+#2023, #2058: on a claim split from the person's own decision reason, one click records the claim's triage as their verdict, with their reason as rationale; the button names the validity it records (e.g. 'Agree: works as designed'), is disabled with a note to triage first when the claim is untriaged, and no verdict is recorded without the click.
 
 #### Attributes
 
@@ -8074,4 +8074,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-08T02:40:50.259Z | Model Version: 0.1.0
+Generated: 2026-12-08T03:02:02.201Z | Model Version: 0.1.0

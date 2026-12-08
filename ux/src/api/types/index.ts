@@ -4584,8 +4584,9 @@ export interface paths {
     /**
      * Agree With Claim
      * @description Agree with a claim split from your own decision reason, as written: records
-     *     your verdict (a real defect, the reason as the rationale), replacing any
-     *     earlier one. Refused for a claim from any other note.
+     *     your verdict as the claim's triage read it (its validity, category, severity
+     *     and fix scope, the reason as the rationale), replacing any earlier one.
+     *     Refused for a claim from any other note, and for one not yet triaged.
      */
     post: operations["agree_with_claim_api_claims__claim_id__agree_post"];
     delete?: never;
@@ -20587,7 +20588,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description The claim is not from your own decision reason */
+      /** @description The claim is not from your own decision reason, or is not triaged */
       422: {
         headers: {
           [name: string]: unknown;
