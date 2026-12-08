@@ -2,10 +2,13 @@ import { useMemo } from "react";
 import { Button, Chip, Icon, InspectorPanel, KVGrid, ProgressBar } from "@tinkermonkey/heimdall-ui";
 import type { Claim, ClaimTriage } from "@/api/services/claims";
 import { EntityLink } from "@/components/entity/EntityLink";
+import { ProposalLink } from "@/components/proposals/ProposalLink";
 import { formatDate } from "@/utils/dateFormatting";
 import {
   FIX_SCOPE_LABELS,
   SEVERITY_LABELS,
+  STATE_LABELS,
+  STATE_VARIANT,
   VALIDITY_LABELS,
   VALIDITY_VARIANT,
   formatProbability,
@@ -195,11 +198,26 @@ export function ClaimInspector({ claim, taxonomy, onClose }: ClaimInspectorProps
               </p>
             )}
             <div className="claim-chips">
+              <Chip variant={STATE_VARIANT[claim.state]} data-testid="claim-state">
+                {STATE_LABELS[claim.state]}
+              </Chip>
               <Chip variant={claim.note_source === "maintainer" ? "violet" : "cyan"}>
                 {claim.note_source}
               </Chip>
               {claim.category_hint && <Chip form="inferred">{claim.category_hint}</Chip>}
             </div>
+            {claim.resolved_by_proposal_id && (
+              <p className="claim-note" data-testid="claim-resolved-by">
+                <span className="claim-label">Resolved by</span>{" "}
+                <ProposalLink
+                  proposalId={claim.resolved_by_proposal_id}
+                  operationId={claim.resolved_by_operation_id ?? undefined}
+                  data-testid="claim-resolved-by-link"
+                >
+                  its proposal
+                </ProposalLink>
+              </p>
+            )}
           </div>
         </InspectorPanel.Section>
 

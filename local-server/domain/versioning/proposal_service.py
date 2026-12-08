@@ -177,6 +177,7 @@ if TYPE_CHECKING:
     from domain.versioning.ports import (
         ApprovalPolicyRepository,
         ChangeProposalRepository,
+        ClaimRepository,
         EntitySourceRepository,
         ProposalApplyRules,
     )
@@ -740,6 +741,17 @@ def _refuse_amended_since(
         )
 
 
+def _claim_ids(value: Any) -> list[str]:
+    """The claim ids an operation names, each once, in the order given."""
+    if value is None:
+        return []
+    if not isinstance(value, (list, tuple)) or not all(
+        isinstance(item, str) and item.strip() for item in value
+    ):
+        raise ValueError("resolves_claim_ids must be a list of claim ids")
+    return list(dict.fromkeys(item.strip() for item in value))
+
+
 def _text(value: Any) -> str | None:
     """A field value as the text anchored edits apply to (None when it isn't text)."""
     return value if isinstance(value, str) else None
@@ -762,6 +774,7 @@ def _version_of(operation: ProposedOperation, replaced_at: datetime) -> dict[str
         "replacement": operation.proposed_replacement_id,
         "alternatives": operation.alternatives,
         "text_edits": operation.text_edits,
+        "resolves_claim_ids": operation.resolves_claim_ids,
         "amended_at": replaced_at.isoformat(),
     }
 
@@ -943,6 +956,7 @@ class ProposalService:
         source_repo: SourceRepository | None = None,
         mapping_service: MappingService | None = None,
         litmus_service: LitmusService | None = None,
+        claims: ClaimRepository | None = None,
     ) -> None:
         """
         Args:
@@ -971,6 +985,9 @@ class ProposalService:
                 (#1752); without it mapping operations are refused
             litmus_service: The write path for litmus tests, their attachments
                 and examples (#1993); without it litmus operations are refused
+            claims: Reads the taxonomy's claims, to check that the ones an
+                operation says it resolves (#2022) are claims of the proposal's
+                taxonomy; without it an operation can't name claims
         """
         self._proposals = proposals
         self._ontology = ontology_service
@@ -984,6 +1001,7 @@ class ProposalService:
         self._source_repo = source_repo
         self._mappings = mapping_service
         self._litmus = litmus_service
+        self._claims = claims
         # One lock per proposal: a desktop app runs one process, so two requests
         # deciding on the same proposal are serialized here.
         self._locks: dict[str, threading.Lock] = {}
@@ -1132,6 +1150,7 @@ class ProposalService:
                 operation = self._validated(draft, refs, created)
                 self._check_dataset(operation, dataset_id)
                 self._check_alternatives(operation, taxonomy_id, dataset_id)
+                self._check_resolves_claims(operation, taxonomy_id)
                 self._check_predicate(operation, taxonomy_id, planned)
                 self._check_predicate_op(operation, taxonomy_id, planned, deleted)
                 self._check_mapping_op(operation, taxonomy_id, refs, mapping_plan)
@@ -1400,6 +1419,22 @@ class ProposalService:
                     f"Individual '{individual.title}' is in another dataset than the"
                     " proposal's; an operation can't reach across datasets",
                 )
+
+    def _check_resolves_claims(self, operation: ProposedOperation, taxonomy_id: str) -> None:
+        """
+        The claims an operation says it resolves (#2022) must be claims of the
+        proposal's taxonomy.
+        """
+        if not operation.resolves_claim_ids:
+            return
+        if self._claims is None:
+            raise _Invalid(
+                "invalid", "This service can't check claims, so no operation can name any"
+            )
+        for claim_id in operation.resolves_claim_ids:
+            claim = self._claims.get(claim_id)
+            if claim is None or claim.taxonomy_id != taxonomy_id:
+                raise _Invalid("claim_not_found", f"No claim {claim_id} in the proposal's taxonomy")
 
     def _check_alternatives(
         self, operation: ProposedOperation, taxonomy_id: str, dataset_id: str | None
@@ -1719,6 +1754,7 @@ class ProposalService:
                 evidence=list(draft.evidence or []),
                 probability=probability,
                 alternatives=_alternatives(draft.alternatives),
+                resolves_claim_ids=_claim_ids(draft.resolves_claim_ids),
             )
             # A rename's identifier is checked as a create's is (a predicate's
             # with the catalog, in _check_predicate_op)
@@ -5127,6 +5163,7 @@ class ProposalService:
                 operation = self._validated(draft, refs, created)
                 self._check_dataset(operation, dataset_id)
                 self._check_alternatives(operation, taxonomy_id, dataset_id)
+                self._check_resolves_claims(operation, taxonomy_id)
                 self._check_predicate(operation, taxonomy_id, planned)
                 self._check_predicate_op(operation, taxonomy_id, planned, deleted)
                 self._check_mapping_op(operation, taxonomy_id, refs, mapping_plan)

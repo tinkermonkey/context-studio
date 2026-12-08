@@ -6,12 +6,19 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 from typing import Any, Optional, Sequence
 
-from sqlalchemy import func
+from sqlalchemy import and_, exists, func, not_, select, true
 from sqlalchemy.orm import Query, Session
 
-from adapters.persistence.sqlite.models import ClaimRecord
+from adapters.persistence.sqlite.models import ChangeProposalRun, ClaimRecord, ProposalOperation
 from adapters.persistence.sqlite.transaction import SessionFactory
-from domain.versioning.claims import Claim, ClaimFilter, ClaimTriage, ClaimVerdict
+from domain.versioning.claims import (
+    Claim,
+    ClaimFilter,
+    ClaimState,
+    ClaimTriage,
+    ClaimVerdict,
+    Validity,
+)
 
 
 def _utc(value: datetime) -> datetime:
@@ -45,7 +52,49 @@ def verdict_from_json(data: dict[str, Any]) -> ClaimVerdict:
     )
 
 
-def _to_domain(row: ClaimRecord) -> Claim:
+# Proposal statuses (ProposalStatus) whose applied operations no longer stand
+_UNDONE_PROPOSALS = ("reverted", "withdrawn", "reversed")
+
+
+def _applied_namings():
+    """
+    One row per (applied operation, claim it names): the operation's id and
+    proposal, and the claim id. A claim is resolved while such a row names it,
+    so a pending, rejected or withdrawn operation leaves it open, and so does
+    an applied one whose proposal was later reverted, withdrawn or reversed.
+    """
+    names = func.json_each(ProposalOperation.resolves_claim_ids).table_valued("value")
+    return (
+        select(
+            ProposalOperation.id.label("operation_id"),
+            ProposalOperation.proposal_id.label("proposal_id"),
+            names.c.value.label("claim_id"),
+        )
+        .select_from(ProposalOperation)
+        .join(names, true())
+        .join(ChangeProposalRun, ChangeProposalRun.id == ProposalOperation.proposal_id)
+        .where(
+            ProposalOperation.status == "applied",
+            ChangeProposalRun.status.notin_(_UNDONE_PROPOSALS),
+        )
+    )
+
+
+def _resolvers(session: Session, claim_ids: Sequence[str]) -> dict[str, tuple[str, str]]:
+    """Claim id -> (operation id, proposal id) of the applied operation that names it."""
+    namings = _applied_namings().subquery()
+    rows = session.execute(
+        select(namings.c.claim_id, namings.c.operation_id, namings.c.proposal_id)
+        .where(namings.c.claim_id.in_(list(claim_ids)))
+        .order_by(namings.c.operation_id)
+    )
+    found: dict[str, tuple[str, str]] = {}
+    for claim_id, operation_id, proposal_id in rows:
+        found.setdefault(str(claim_id), (str(operation_id), str(proposal_id)))
+    return found
+
+
+def _to_domain(row: ClaimRecord, resolver: Optional[tuple[str, str]] = None) -> Claim:
     return Claim(
         id=str(row.id),
         taxonomy_id=str(row.taxonomy_id),
@@ -62,6 +111,8 @@ def _to_domain(row: ClaimRecord) -> Claim:
         source_run_id=row.source_run_id,
         triage=triage_from_json(row.triage) if row.triage else None,
         verdict=verdict_from_json(row.verdict) if row.verdict else None,
+        resolved_by_operation_id=resolver[0] if resolver else None,
+        resolved_by_proposal_id=resolver[1] if resolver else None,
         created_at=_utc(row.created_at),
         updated_at=_utc(row.updated_at),
     )
@@ -124,7 +175,8 @@ class SQLiteClaimRepository:
             rows = {
                 str(r.id): r for r in session.query(ClaimRecord).filter(ClaimRecord.id.in_(ids))
             }
-            return [_to_domain(rows[i]) for i in ids]
+            resolvers = _resolvers(session, ids)
+            return [_to_domain(rows[i], resolvers.get(i)) for i in ids]
 
     def delete_for_note(
         self, taxonomy_id: str, note_ref: str, keep_keys: Sequence[str] = ()
@@ -142,7 +194,9 @@ class SQLiteClaimRepository:
     def get(self, claim_id: str) -> Optional[Claim]:
         with self._session_factory() as session:
             row = session.get(ClaimRecord, str(claim_id))
-            return _to_domain(row) if row else None
+            if row is None:
+                return None
+            return _to_domain(row, _resolvers(session, [str(row.id)]).get(str(row.id)))
 
     def list_claims(
         self, filters: ClaimFilter, limit: Optional[int] = None, offset: int = 0
@@ -155,7 +209,9 @@ class SQLiteClaimRepository:
                 query = query.offset(offset)
             if limit is not None:
                 query = query.limit(limit)
-            return [_to_domain(row) for row in query]
+            rows = list(query)
+            resolvers = _resolvers(session, [str(row.id) for row in rows])
+            return [_to_domain(row, resolvers.get(str(row.id))) for row in rows]
 
     def count_claims(self, filters: ClaimFilter) -> int:
         with self._session_factory() as session:
@@ -202,4 +258,21 @@ class SQLiteClaimRepository:
             query = query.filter(
                 func.json_extract(ClaimRecord.triage, "$.validity") == filters.validity.value
             )
+        if filters.state is not None:
+            query = query.filter(_in_state(filters.state))
         return query
+
+
+def _in_state(state: ClaimState):
+    """The condition for a claim's derived state (see ClaimState)."""
+    namings = _applied_namings().subquery()
+    resolved = exists().where(namings.c.claim_id == ClaimRecord.id)
+    judged_not_a_defect = and_(
+        ClaimRecord.verdict.isnot(None),
+        func.json_extract(ClaimRecord.verdict, "$.validity") != Validity.REAL_DEFECT.value,
+    )
+    if state is ClaimState.RESOLVED:
+        return resolved
+    if state is ClaimState.NOT_A_DEFECT:
+        return and_(not_(resolved), judged_not_a_defect)
+    return and_(not_(resolved), not_(judged_not_a_defect))

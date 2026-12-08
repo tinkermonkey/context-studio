@@ -12,6 +12,7 @@ from domain.versioning.claims import (
     Claim,
     ClaimTriage,
     ClaimVerdict,
+    ClaimState,
     NoteSource,
     Validity,
 )
@@ -113,6 +114,17 @@ class ClaimResponse(ClaimInput):
     id: str
     taxonomy_id: str
     source_run_id: Optional[str] = None
+    state: ClaimState = Field(
+        ...,
+        description="resolved once an applied proposal operation names the claim, else "
+        "not_a_defect once a person judged it something other than a real defect, else open",
+    )
+    resolved_by_operation_id: Optional[str] = Field(
+        default=None, description="The applied operation that resolved it; null while none has"
+    )
+    resolved_by_proposal_id: Optional[str] = Field(
+        default=None, description="The proposal of that operation"
+    )
     triage: Optional[ClaimTriageSchema] = None
     verdict: Optional[ClaimVerdictSchema] = None
     created_at: datetime
@@ -134,6 +146,9 @@ class ClaimResponse(ClaimInput):
             unresolved_refs=claim.unresolved_refs,
             proposed_change=claim.proposed_change,
             source_run_id=claim.source_run_id,
+            state=claim.state,
+            resolved_by_operation_id=claim.resolved_by_operation_id,
+            resolved_by_proposal_id=claim.resolved_by_proposal_id,
             triage=ClaimTriageSchema.from_domain(claim.triage) if claim.triage else None,
             verdict=ClaimVerdictSchema.from_domain(claim.verdict) if claim.verdict else None,
             created_at=claim.created_at,

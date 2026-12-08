@@ -6634,6 +6634,18 @@ export interface components {
       taxonomy_id: string;
       /** Source Run Id */
       source_run_id?: string | null;
+      /** @description resolved once an applied proposal operation names the claim, else not_a_defect once a person judged it something other than a real defect, else open */
+      state: components["schemas"]["ClaimState"];
+      /**
+       * Resolved By Operation Id
+       * @description The applied operation that resolved it; null while none has
+       */
+      resolved_by_operation_id?: string | null;
+      /**
+       * Resolved By Proposal Id
+       * @description The proposal of that operation
+       */
+      resolved_by_proposal_id?: string | null;
       triage?: components["schemas"]["ClaimTriageSchema"] | null;
       verdict?: components["schemas"]["ClaimVerdictSchema"] | null;
       /**
@@ -6647,6 +6659,17 @@ export interface components {
        */
       updated_at: string;
     };
+    /**
+     * ClaimState
+     * @description Where a claim stands.
+     *
+     *     Derived, never stored: `resolved` when an applied proposal operation names
+     *     the claim (a rejected, withdrawn or reverted one leaves it open),
+     *     `not_a_defect` when a person judged it something other than a real defect,
+     *     else `open`.
+     * @enum {string}
+     */
+    ClaimState: "open" | "resolved" | "not_a_defect";
     /**
      * ClaimTriageSchema
      * @description A decision model's answers about a claim.
@@ -11601,6 +11624,11 @@ export interface components {
        * @description A property (relationship type) or class delete only: what replaces it, by id, identifier or "$<ref>" of an earlier create of the same kind. A relationship type's domain and range are compared with the deleted type's (see replacement_check); a class's replacement tells a mirroring client what to migrate its elements to
        */
       replacement?: string | null;
+      /**
+       * Resolves Claim Ids
+       * @description Ids of the taxonomy's claims this operation resolves: once it applies they read resolved, with the operation and its proposal named. While it is pending, rejected or withdrawn they stay as they were. Each must be a claim of the proposal's taxonomy
+       */
+      resolves_claim_ids?: string[];
     };
     /**
      * ProposedOperationResponse
@@ -11741,6 +11769,11 @@ export interface components {
       amendments?: {
         [key: string]: unknown;
       }[];
+      /**
+       * Resolves Claim Ids
+       * @description Ids of the taxonomy's claims this operation resolves: once it applies they read resolved, with the operation and its proposal named. While it is pending, rejected or withdrawn they stay as they were
+       */
+      resolves_claim_ids?: string[];
       /**
        * Text Edits
        * @description An update only: the anchored edits it was proposed with, by field (description, vision or standard_reference). fields holds the text they make and base the text they were applied to; applying it applies them again to the text as it is then, and it is stale only when an anchor no longer matches. Empty otherwise
@@ -20031,6 +20064,8 @@ export interface operations {
         has_verdict?: boolean | null;
         /** @description Only claims triaged as this */
         validity?: components["schemas"]["Validity"] | null;
+        /** @description Only open claims, resolved ones (an applied proposal operation names them) or those judged not a defect */
+        state?: components["schemas"]["ClaimState"] | null;
       };
       header?: never;
       path: {
@@ -20120,6 +20155,8 @@ export interface operations {
         has_verdict?: boolean | null;
         /** @description Only claims triaged as this */
         validity?: components["schemas"]["Validity"] | null;
+        /** @description Only open claims, resolved ones (an applied proposal operation names them) or those judged not a defect */
+        state?: components["schemas"]["ClaimState"] | null;
       };
       header?: never;
       path: {

@@ -5,6 +5,8 @@ import json
 import pytest
 
 from adapters.chat.claim_tools import build_claim_tools
+from adapters.chat.proposal_tools import build_proposal_tools
+from domain.versioning.proposals import ProposalSource
 from adapters.persistence.sqlite.claim_repo import SQLiteClaimRepository
 from domain.versioning.claims import ClaimService
 from tests.integration.chat.conftest import OPERATION_ID, TAXONOMY_ID
@@ -91,6 +93,88 @@ async def test_bad_claims_are_reported_as_errors(dr_workspace, claim_tools):
 
         result, text = await call(client, "list_claims", {"taxonomy_id": "missing"})
         assert result["isError"] is True
+
+
+async def test_a_proposal_names_the_claims_it_resolves_and_applying_it_resolves_them(
+    dr_workspace, claim_tools, proposals
+):
+    claims = {
+        key: {
+            "key": key,
+            "text": f"Claim {key}",
+            "note_ref": "api.operation",
+            "note_source": "maintainer",
+            "subject_id": OPERATION_ID,
+        }
+        for key in ("api.operation#1", "api.operation#2")
+    }
+    tools = [*claim_tools, *build_proposal_tools(proposals.service, ProposalSource.MCP)]
+    async with mcp_client(dr_workspace, write_tools=tools) as client:
+        _, text = await call(
+            client,
+            "submit_claims",
+            {"taxonomy_id": TAXONOMY_ID, "claims": list(claims.values())},
+        )
+        ids = {c["key"]: c["id"] for c in json.loads(text)["claims"]}
+
+        result, text = await call(
+            client,
+            "propose_changes",
+            {
+                "taxonomy_id": TAXONOMY_ID,
+                "title": "Define Operation",
+                "operations": [
+                    {
+                        "seq": 1,
+                        "op": "update",
+                        "kind": "class",
+                        "target_id": OPERATION_ID,
+                        "fields": {"description": "One endpoint and method"},
+                        "resolves_claim_ids": [ids["api.operation#1"]],
+                    }
+                ],
+            },
+        )
+        assert result["isError"] is False, text
+        proposal = proposals.service.get(json.loads(text.split("\n\n")[0])["id"])
+        operation = proposal.operations[0]
+        assert operation.resolves_claim_ids == [ids["api.operation#1"]]
+
+        async def listed(**filters):
+            _, text = await call(client, "list_claims", {"taxonomy_id": TAXONOMY_ID, **filters})
+            return json.loads(text.split("\n\nPages in Context Studio:\n")[0])["claims"]
+
+        assert [c["state"] for c in await listed()] == ["open", "open"]
+        assert await listed(state="resolved") == []
+
+        proposals.service.apply(proposal.id, [operation.id])
+
+        resolved = await listed(state="resolved")
+        assert [c["key"] for c in resolved] == ["api.operation#1"]
+        assert resolved[0]["resolved_by_operation_id"] == operation.id
+        assert resolved[0]["resolved_by_proposal_id"] == proposal.id
+        assert [c["key"] for c in await listed(state="open")] == ["api.operation#2"]
+
+        # A bad claim id is refused with the code that says what to fix
+        result, text = await call(
+            client,
+            "propose_changes",
+            {
+                "taxonomy_id": TAXONOMY_ID,
+                "title": "Again",
+                "operations": [
+                    {
+                        "seq": 1,
+                        "op": "update",
+                        "kind": "class",
+                        "target_id": OPERATION_ID,
+                        "fields": {"description": "Another"},
+                        "resolves_claim_ids": ["no-such-claim"],
+                    }
+                ],
+            },
+        )
+        assert "claim_not_found" in text
 
 
 async def test_an_smes_stated_problem_becomes_a_claim_and_their_judgment_a_verdict(

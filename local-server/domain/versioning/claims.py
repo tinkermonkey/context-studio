@@ -48,6 +48,21 @@ class Validity(str, Enum):
     OUT_OF_SCOPE = "out_of_scope"
 
 
+class ClaimState(str, Enum):
+    """
+    Where a claim stands.
+
+    Derived, never stored: `resolved` when an applied proposal operation names
+    the claim (a rejected, withdrawn or reverted one leaves it open),
+    `not_a_defect` when a person judged it something other than a real defect,
+    else `open`.
+    """
+
+    OPEN = "open"
+    RESOLVED = "resolved"
+    NOT_A_DEFECT = "not_a_defect"
+
+
 def _now() -> datetime:
     return datetime.now(timezone.utc)
 
@@ -145,6 +160,10 @@ class Claim:
         source_run_id: The run that split it, if one did
         triage: The decision model's answers, once triaged
         verdict: A person's judgment, once given
+        resolved_by_operation_id: The applied proposal operation that names the
+            claim in resolves_claim_ids; None while no such operation applied.
+            Set when the claim is read (the proposal's operations own it)
+        resolved_by_proposal_id: That operation's proposal
         id, created_at, updated_at: Identity and timestamps
     """
 
@@ -162,9 +181,20 @@ class Claim:
     source_run_id: Optional[str] = None
     triage: Optional[ClaimTriage] = None
     verdict: Optional[ClaimVerdict] = None
+    resolved_by_operation_id: Optional[str] = None
+    resolved_by_proposal_id: Optional[str] = None
     id: str = field(default_factory=lambda: str(uuid4()))
     created_at: datetime = field(default_factory=_now)
     updated_at: datetime = field(default_factory=_now)
+
+    @property
+    def state(self) -> ClaimState:
+        """Resolved once an applied operation names it, else judged not a defect, else open."""
+        if self.resolved_by_operation_id is not None:
+            return ClaimState.RESOLVED
+        if self.verdict is not None and self.verdict.validity is not Validity.REAL_DEFECT:
+            return ClaimState.NOT_A_DEFECT
+        return ClaimState.OPEN
 
     def __post_init__(self) -> None:
         self.note_source = NoteSource(self.note_source)
@@ -187,6 +217,7 @@ class ClaimFilter:
         triaged: Only triaged (True) or untriaged (False) claims
         has_verdict: Only claims with (True) or without (False) a verdict
         validity: Only claims whose triage found this validity
+        state: Only claims in this state (see ClaimState)
         keys: Only these claim keys
     """
 
@@ -196,6 +227,7 @@ class ClaimFilter:
     triaged: Optional[bool] = None
     has_verdict: Optional[bool] = None
     validity: Optional[Validity] = None
+    state: Optional[ClaimState] = None
     keys: Optional[tuple[str, ...]] = None
 
 

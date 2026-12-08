@@ -1870,6 +1870,9 @@ class ProposalOperation(Base):
             {kind: "existing", entity_id, similarity}; [] otherwise
         added_by_reviewer: Added by the proposal's reviewer (an element the
             extraction missed), not proposed
+        resolves_claim_ids: JSON list of the ids of the claims the operation
+            resolves once it applies (#2022); a claim reads resolved while an
+            applied operation names it
         split_from: Made by a reviewer's split (#1679): a part's, the individual
             create it was split from; a carried relationship's, the relationship
             create it copies; null otherwise
@@ -1930,6 +1933,13 @@ class ProposalOperation(Base):
         server_default="{}",
         doc="An update's anchored edits by field ({field: [edit, ...]}); fields holds the"
         " text they resolved to (#1630)",
+    )
+    resolves_claim_ids: Mapped[Any] = mapped_column(
+        JSON,
+        nullable=False,
+        default=list,
+        server_default="[]",
+        doc="Ids of the claims the operation resolves once it applies (#2022)",
     )
     split_from: Mapped[str | None] = mapped_column(String(36), nullable=True)
 

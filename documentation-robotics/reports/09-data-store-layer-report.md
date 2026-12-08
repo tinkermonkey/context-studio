@@ -16,8 +16,8 @@ Databases, data stores, and persistence mechanisms.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 78    |
-| Intra-Layer Relationships | 103   |
+| Elements                  | 77    |
+| Intra-Layer Relationships | 102   |
 | Inter-Layer Relationships | 124   |
 | Inbound Relationships     | 93    |
 | Outbound Relationships    | 31    |
@@ -49,7 +49,7 @@ Databases, data stores, and persistence mechanisms.
 | `data-store.collection.claim-notes`                              | `collection`      | 3             |
 | `data-store.collection.claim-triage-runs`                        | `collection`      | 2             |
 | `data-store.collection.claim-verdicts`                           | `collection`      | 2             |
-| `data-store.collection.claims`                                   | `collection`      | 9             |
+| `data-store.collection.claims`                                   | `collection`      | 8             |
 | `data-store.collection.datasets`                                 | `collection`      | 5             |
 | `data-store.collection.entity-sources`                           | `collection`      | 2             |
 | `data-store.collection.extraction-results-table`                 | `collection`      | 1             |
@@ -91,7 +91,6 @@ Databases, data stores, and persistence mechanisms.
 | `data-store.field.amended-at`                                    | `field`           | 1             |
 | `data-store.field.amendments`                                    | `field`           | 1             |
 | `data-store.field.note-id`                                       | `field`           | 1             |
-| `data-store.field.resolved-by-operation-id`                      | `field`           | 1             |
 | `data-store.field.resolves-claim-ids`                            | `field`           | 1             |
 | `data-store.field.review-only`                                   | `field`           | 1             |
 | `data-store.field.superseded-by`                                 | `field`           | 1             |
@@ -624,7 +623,6 @@ A taxonomy's claims, with triage answers and the latest verdict (local.db). #202
 | inter-layer | `business.businessobject.claim`                            | `realizes`   | outbound  |
 | intra-layer | `data-store.collection.claim-verdicts`                     | `references` | inbound   |
 | intra-layer | `data-store.field.note-id`                                 | `composes`   | outbound  |
-| intra-layer | `data-store.field.resolved-by-operation-id`                | `composes`   | outbound  |
 | intra-layer | `data-store.field.superseded-by`                           | `composes`   | outbound  |
 | intra-layer | `data-store.validationrule.uq-claim-taxonomy-key`          | `composes`   | outbound  |
 | intra-layer | `data-store.collection.claim-notes`                        | `references` | outbound  |
@@ -1604,33 +1602,13 @@ claims.note_id (#2028): the claim's note in claim_notes, replacing the per-claim
 | ----------- | ------------------------------ | ---------- | --------- |
 | intra-layer | `data-store.collection.claims` | `composes` | inbound   |
 
-### resolved_by_operation_id {#resolved-by-operation-id}
-
-**ID**: `data-store.field.resolved-by-operation-id`
-
-**Type**: `field`
-
-claims.resolved_by_operation_id (#2022): the proposal operation that resolved the claim when it applied; NULL while open. The proposal is read through the operation.
-
-#### Attributes
-
-| Name     | Value  |
-| -------- | ------ |
-| dataType | string |
-
-#### Relationships
-
-| Type        | Related Element                | Predicate  | Direction |
-| ----------- | ------------------------------ | ---------- | --------- |
-| intra-layer | `data-store.collection.claims` | `composes` | inbound   |
-
 ### resolves_claim_ids {#resolves-claim-ids}
 
 **ID**: `data-store.field.resolves-claim-ids`
 
 **Type**: `field`
 
-proposal_operations.resolves_claim_ids (#2022): JSON list of the claim ids the operation resolves, as the proposer named them; checked to be claims of the proposal's taxonomy.
+proposal_operations.resolves_claim_ids (#2022): JSON list of the claim ids the operation resolves, as the proposer named them (duplicates dropped); each checked to be a claim of the proposal's taxonomy on propose and amend. A claim reads resolved while an applied operation of a proposal that is not reverted, withdrawn or reversed names it: the claim keeps no copy, so a rejected, withdrawn or reverted operation leaves it open.
 
 #### Attributes
 
@@ -2041,4 +2019,4 @@ A proposal's operations have distinct sequence numbers.
 
 ---
 
-Generated: 2026-12-07T20:19:03.587Z | Model Version: 0.1.0
+Generated: 2026-12-07T23:46:24.172Z | Model Version: 0.1.0

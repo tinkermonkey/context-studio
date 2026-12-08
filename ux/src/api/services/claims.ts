@@ -9,6 +9,8 @@ export type ClaimTriage = components["schemas"]["ClaimTriageSchema"];
 export type ClaimVerdict = components["schemas"]["ClaimVerdictSchema"];
 export type ClaimVerdictRequest = components["schemas"]["ClaimVerdictRequest"];
 export type Validity = components["schemas"]["Validity"];
+/** Where a claim stands: open, resolved by an applied proposal operation, or judged not a defect. */
+export type ClaimState = components["schemas"]["ClaimState"];
 type ClaimList = components["schemas"]["ListResponse_ClaimResponse_"];
 /** The categories a claim's verdict may take: those its triage was configured with. */
 export type ClaimCategories = components["schemas"]["ClaimCategoriesResponse"];
@@ -25,6 +27,8 @@ export interface ClaimFilters {
   has_verdict?: boolean;
   /** Only claims triaged as this. */
   validity?: Validity;
+  /** Only claims in this state. */
+  state?: ClaimState;
 }
 
 export interface ClaimListParams extends ClaimFilters {
