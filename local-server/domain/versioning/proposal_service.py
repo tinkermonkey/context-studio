@@ -2852,7 +2852,7 @@ class ProposalService:
         resolutions = dict(resolutions or {})
         self._check_resolutions_placed(proposal, chosen, edits, resolutions)
         alternatives = dict(chosen_alternatives or {})
-        self._check_alternatives_placed(chosen, edits, alternatives)
+        self._check_alternatives_placed(proposal, chosen, edits, alternatives)
         flagged = self._duplicates_before_apply(proposal, chosen, edits, alternatives)
         times = _checked_review_ms(chosen, review_ms, "applied")
         notes = self._checked_annotations(chosen, annotations, proposal.taxonomy_id, "applied")
@@ -3401,6 +3401,7 @@ class ProposalService:
 
     def _check_alternatives_placed(
         self,
+        proposal: ChangeProposal,
         chosen: list[ProposedOperation],
         edits: dict[str, dict[str, Any]],
         alternatives: dict[str, dict[str, Any]],
@@ -3409,7 +3410,7 @@ class ProposalService:
         Each chosen alternative is non-empty, for an operation being applied:
         an "existing" one names one of the operation's near matches, or an
         individual that came to resemble it since (see `possible_duplicates`),
-        which must exist; any other comes with the edit that applies it.
+        which must exist in the proposal's dataset; any other comes with the edit that applies it.
         """
         by_id = {o.id: o for o in chosen}
         misplaced = sorted(set(alternatives) - set(by_id))
@@ -3421,8 +3422,8 @@ class ProposalService:
             if _is_existing(alternative):
                 operation = by_id[operation_id]
                 entity_id = alternative.get("entity_id")
-                if operation.alternative(entity_id) is None and (
-                    not isinstance(entity_id, str) or self._repo.get_individual(entity_id) is None
+                if operation.alternative(entity_id) is None and not self._in_dataset(
+                    entity_id, proposal.dataset_id
                 ):
                     raise ValueError(
                         f"seq {operation.seq} has no near match"
@@ -3435,6 +3436,11 @@ class ProposalService:
                 raise ValueError(
                     f"The chosen alternative for {operation_id} needs the edit that applies it"
                 )
+
+    def _in_dataset(self, entity_id: Any, dataset_id: str | None) -> bool:
+        """An individual exists and, when the proposal has a dataset, is in it."""
+        individual = self._repo.get_individual(entity_id) if isinstance(entity_id, str) else None
+        return individual is not None and dataset_id in (None, individual.dataset_id)
 
     @staticmethod
     def _check_resolutions_placed(
@@ -3701,16 +3707,22 @@ class ProposalService:
         operations have none; operations with no match are absent.
         """
         found = {o.id: o.possible_duplicates for o in proposal.operations if o.possible_duplicates}
-        checked = self._duplicates_of_creates(
-            proposal,
-            [
-                o
-                for o in proposal.operations
-                if o.status in (OperationStatus.PENDING, OperationStatus.FAILED)
-                and o.id not in found
-            ],
-        )
-        found.update(checked)
+        try:
+            found.update(
+                self._duplicates_of_creates(
+                    proposal,
+                    [
+                        o
+                        for o in proposal.operations
+                        if o.status in (OperationStatus.PENDING, OperationStatus.FAILED)
+                        and o.id not in found
+                    ],
+                )
+            )
+        except Exception:  # noqa: BLE001 - a hint never fails a read
+            _logger.warning(
+                "Possible duplicates of proposal %s unreadable", proposal.id, exc_info=True
+            )
         return found
 
     def _duplicates_of_creates(
@@ -3731,7 +3743,7 @@ class ProposalService:
             fields = {**operation.fields, **(edits or {}).get(operation.id, {})}
             title, class_ids = fields.get("title"), fields.get("class_ids")
             if isinstance(title, str) and title.strip() and isinstance(class_ids, list):
-                offered = [a["entity_id"] for a in operation.alternatives]
+                offered = [a["entity_id"] for a in operation.alternatives if a.get("entity_id")]
                 creates[operation.id] = (title.strip(), class_ids, offered)
         if not creates:
             return {}
@@ -3743,7 +3755,12 @@ class ProposalService:
         )
         return {
             operation_id: [
-                d if d.proposal_id in known else replace(d, proposal_id=None) for d in flags
+                (
+                    replace(d, proposal_title=known[d.proposal_id].title)
+                    if d.proposal_id in known
+                    else replace(d, proposal_id=None)
+                )
+                for d in flags
             ]
             for operation_id, flags in found.items()
         }

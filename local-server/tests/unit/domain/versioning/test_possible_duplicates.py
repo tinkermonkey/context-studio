@@ -287,3 +287,63 @@ class TestApply:
                 [operation.id],
                 chosen_alternatives={operation.id: {"kind": "existing", "entity_id": "nope"}},
             )
+
+
+class TestChoosingAndReading:
+    def test_choosing_an_individual_of_another_dataset_is_refused_and_persists_nothing(
+        self, service, ontology, repo, proposals, graph
+    ):
+        proposal = propose(service, graph, create(graph, "Study", ref="study"))
+        other = ontology.create_dataset(graph["taxonomy"], "other", "Other")
+        elsewhere = ontology.create_individual(graph["room"], "Annex", dataset_id=other.id)
+        operation = proposal.operations[0]
+
+        with pytest.raises(ValueError, match="no near match"):
+            service.apply(
+                proposal.id,
+                [operation.id],
+                chosen_alternatives={operation.id: {"kind": "existing", "entity_id": elsewhere.id}},
+            )
+
+        stored = service.get(proposal.id).operations[0]
+        assert stored.alternatives == []
+        assert stored.status is OperationStatus.PENDING
+
+    def test_a_finder_that_raises_never_fails_a_read(
+        self, proposals, ontology, repo, reverter, graph
+    ):
+        class Broken:
+            def find(self, dataset_id, creates):
+                raise RuntimeError("index offline")
+
+        service = ProposalService(proposals, ontology, repo, reverter, duplicates=Broken())
+        proposal = propose(service, graph, create(graph, "Study"))
+
+        assert service.possible_duplicates(proposal) == {}
+
+    def test_origins_are_read_in_one_query_and_class_titles_once(
+        self, finder, changes, ontology, graph, repo, monkeypatch
+    ):
+        for title in ("Study", "Annex", "Loft"):
+            ontology.create_individual(graph["room"], title)
+        reads = {"runs": 0, "classes": 0}
+        runs = changes.creation_runs
+        get_class = repo.get_class
+        monkeypatch.setattr(
+            changes,
+            "creation_runs",
+            lambda ids: (reads.update(runs=reads["runs"] + 1), runs(ids))[1],
+        )
+        monkeypatch.setattr(
+            repo,
+            "get_class",
+            lambda i: (reads.update(classes=reads["classes"] + 1), get_class(i))[1],
+        )
+
+        found = finder.find(
+            dataset_of(repo, graph),
+            {f"op{i}": (t, [graph["place"]], []) for i, t in enumerate(("Study", "Annex", "Loft"))},
+        )
+
+        assert len(found) == 3
+        assert reads == {"runs": 1, "classes": 1}
