@@ -3138,7 +3138,7 @@ Context Studio's claims are used in its own review loop: proposal review and adv
 - After a proposal is decided, its reasons are claims with triage; claims from Austin's own reasons wait for a one-click agree (#2023)
 - An advocate review's oppose and concern opinions become triaged claims with source agent naming the advocate version (#2024)
 - An advocate with judged claims shows its hit rate per version in the app and over MCP (#2025) |
-| status        | planned                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| status        | completed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 
 #### Relationships
 
@@ -4286,4 +4286,4 @@ extraction_benchmark.py check --spurious proposes, in the document's gold-check 
 
 ---
 
-Generated: 2026-12-08T02:40:50.259Z | Model Version: 0.1.0
+Generated: 2026-12-08T12:45:47.544Z | Model Version: 0.1.0

@@ -729,7 +729,7 @@ product.milestone.review-keeps-its-reasons-as-judged-claims:
   name: Review keeps its reasons as judged claims
   description: "Context Studio's claims are used in its own review loop: proposal review and advocate review split their reasons into triaged claims, SME conversations record claims and verdicts over MCP, a proposal closes the claims it resolves, claims never lose a judgment, and advocates get a hit rate from verdicts. Workstream Use claims in review (#2026), GitHub milestone 27."
   attributes:
-    status: planned
+    status: completed
     documentation: |-
       Criteria:
       - An SME's stated problem in a conversation becomes a claim and their judgment a verdict with their name; judge_claim refuses a verdict without adjudicated_by (#2021)
