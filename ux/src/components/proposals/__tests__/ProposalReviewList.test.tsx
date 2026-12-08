@@ -8,7 +8,7 @@
  */
 import { useState } from "react";
 import { describe, it, expect, beforeAll, beforeEach, afterEach, afterAll } from "vitest";
-import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
@@ -26,6 +26,7 @@ import type {
 } from "@/api/services/proposals";
 import type { Source, SourceText } from "@/api/services/sources";
 import { ProposalDetailPage } from "../ProposalDetailPage";
+import { FOCUS_MODE_KEY } from "../review/focusMode";
 
 const server = setupServer(...proposalHandlers, ...entityPageHandlers);
 
@@ -385,6 +386,27 @@ describe("bulk decisions", () => {
 describe("focus mode (#1978)", () => {
   const review = () => screen.getByTestId("proposal-review");
   const toggle = () => screen.getByTestId("review-focus-toggle");
+
+  beforeEach(() => window.localStorage.removeItem(FOCUS_MODE_KEY));
+  afterEach(() => window.localStorage.removeItem(FOCUS_MODE_KEY));
+
+  it("the header's Focused review button enters it, and the choice is remembered (#2063)", async () => {
+    const user = await openPage();
+    const enter = screen.getByTestId("review-focus-enter");
+    expect(enter).toHaveTextContent("Focused review");
+    expect(enter).toHaveAttribute("aria-keyshortcuts", "F");
+    await user.click(enter);
+    expect(review()).toHaveClass("proposal-review--focus");
+    expect(window.localStorage.getItem(FOCUS_MODE_KEY)).toBe("on");
+    cleanup();
+
+    // The next proposal opens focused; leaving forgets it.
+    await openPage();
+    expect(review()).toHaveClass("proposal-review--focus");
+    await user.keyboard("{Escape}");
+    expect(review()).not.toHaveClass("proposal-review--focus");
+    expect(window.localStorage.getItem(FOCUS_MODE_KEY)).toBeNull();
+  });
 
   it("the toggle puts the three columns over the window, and back", async () => {
     const user = await openPage();

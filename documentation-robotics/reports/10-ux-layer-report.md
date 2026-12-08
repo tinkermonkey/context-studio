@@ -16,8 +16,8 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 302   |
-| Intra-Layer Relationships | 519   |
+| Elements                  | 304   |
+| Intra-Layer Relationships | 521   |
 | Inter-Layer Relationships | 450   |
 | Inbound Relationships     | 108   |
 | Outbound Relationships    | 342   |
@@ -41,9 +41,11 @@ User interface components, screens, and user experience elements.
 | `ux.actioncomponent.reject-reason-picker`           | `actioncomponent`   | 2             |
 | `ux.actioncomponent.reverse-relationship-button`    | `actioncomponent`   | 1             |
 | `ux.actioncomponent.revert-control`                 | `actioncomponent`   | 4             |
+| `ux.actioncomponent.review-focus-enter`             | `actioncomponent`   | 1             |
 | `ux.actioncomponent.review-focus-toggle`            | `actioncomponent`   | 1             |
 | `ux.actioncomponent.wide-diff-button`               | `actioncomponent`   | 3             |
 | `ux.componentinstance.list-rail`                    | `componentinstance` | 3             |
+| `ux.componentinstance.proposal-rationale`           | `componentinstance` | 1             |
 | `ux.componentinstance.source-rail`                  | `componentinstance` | 3             |
 | `ux.componentinstance.wide-field-diff`              | `componentinstance` | 2             |
 | `ux.dataconfig.pane-rail-preference`                | `dataconfig`        | 3             |
@@ -311,7 +313,7 @@ User interface components, screens, and user experience elements.
 | `ux.view.properties-view`                           | `view`              | 4             |
 | `ux.view.property-drawer`                           | `view`              | 21            |
 | `ux.view.proposal-compare-view`                     | `view`              | 9             |
-| `ux.view.proposal-detail-view`                      | `view`              | 51            |
+| `ux.view.proposal-detail-view`                      | `view`              | 53            |
 | `ux.view.proposals-view`                            | `view`              | 3             |
 | `ux.view.propose-delete-drawer`                     | `view`              | 3             |
 | `ux.view.propose-mapping-change-drawer`             | `view`              | 5             |
@@ -1023,13 +1025,37 @@ Header control: 'Revert proposal' while unlanded (its dialog's confirm calls the
 | intra-layer | `ux.view.revert-proposal-dialog`                                            | `navigates-to` | outbound  |
 | intra-layer | `ux.view.proposal-detail-view`                                              | `composes`     | inbound   |
 
+### Review Focus Enter {#review-focus-enter}
+
+**ID**: `ux.actioncomponent.review-focus-enter`
+
+**Type**: `actioncomponent`
+
+Focused review in the proposal page header (F): enters focus mode, so the source, operations and details fill the window without scrolling past the summary and advocate panels first (#2063).
+
+#### Attributes
+
+| Name    | Value          |
+| ------- | -------------- |
+| channel | web            |
+| icon    | fullscreen     |
+| label   | Focused review |
+| style   | ghost          |
+| type    | button         |
+
+#### Relationships
+
+| Type        | Related Element                | Predicate  | Direction |
+| ----------- | ------------------------------ | ---------- | --------- |
+| intra-layer | `ux.view.proposal-detail-view` | `composes` | inbound   |
+
 ### Review Focus Toggle {#review-focus-toggle}
 
 **ID**: `ux.actioncomponent.review-focus-toggle`
 
 **Type**: `actioncomponent`
 
-Focus / Leave focus in the operations pane header (aria-pressed, F): puts the source, operations and inspector over the whole window; Escape leaves.
+Focus / Leave focus in the operations pane header (aria-pressed, F): puts the source, operations and inspector over the whole window; Escape leaves. The choice is remembered per viewer in local storage, so the next proposal opens focused (#2063).
 
 #### Attributes
 
@@ -1094,6 +1120,20 @@ The list folded (\]): rows in list order with the position (5 / 37). Only when t
 | intra-layer | `ux.dataconfig.pane-rail-preference` | `binds-to` | outbound  |
 | intra-layer | `ux.librarycomponent.pane-rail`      | `realizes` | outbound  |
 | intra-layer | `ux.view.proposal-detail-view`       | `composes` | inbound   |
+
+### Proposal Rationale {#proposal-rationale}
+
+**ID**: `ux.componentinstance.proposal-rationale`
+
+**Type**: `componentinstance`
+
+The proposal's rationale under the page header, rendered as markdown (code spans, lists, emphasis, safe links; images as alt text) and capped in height so a long one scrolls in place (#2064). The subtitle keeps who proposed it and when.
+
+#### Relationships
+
+| Type        | Related Element                | Predicate  | Direction |
+| ----------- | ------------------------------ | ---------- | --------- |
+| intra-layer | `ux.view.proposal-detail-view` | `composes` | inbound   |
 
 ### Source Rail {#source-rail}
 
@@ -7415,9 +7455,11 @@ The one review surface for a proposal (ProposalDetailPage): header (its id chip 
 | intra-layer | `ux.actioncomponent.reject-reason-picker`                                    | `composes`  | outbound  |
 | intra-layer | `ux.actioncomponent.reverse-relationship-button`                             | `composes`  | outbound  |
 | intra-layer | `ux.actioncomponent.revert-control`                                          | `composes`  | outbound  |
+| intra-layer | `ux.actioncomponent.review-focus-enter`                                      | `composes`  | outbound  |
 | intra-layer | `ux.actioncomponent.review-focus-toggle`                                     | `composes`  | outbound  |
 | intra-layer | `ux.actioncomponent.wide-diff-button`                                        | `composes`  | outbound  |
 | intra-layer | `ux.componentinstance.list-rail`                                             | `composes`  | outbound  |
+| intra-layer | `ux.componentinstance.proposal-rationale`                                    | `composes`  | outbound  |
 | intra-layer | `ux.componentinstance.source-rail`                                           | `composes`  | outbound  |
 | intra-layer | `ux.subview.advocate-panel`                                                  | `composes`  | outbound  |
 | intra-layer | `ux.subview.blocked-change-fixes`                                            | `composes`  | outbound  |
@@ -8074,4 +8116,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-08T03:02:02.201Z | Model Version: 0.1.0
+Generated: 2026-12-08T13:52:08.265Z | Model Version: 0.1.0

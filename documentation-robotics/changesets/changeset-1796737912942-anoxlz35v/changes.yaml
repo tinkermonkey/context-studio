@@ -1,0 +1,123 @@
+- type: add
+  elementId: ux.actioncomponent.review-focus-enter
+  layerName: ux
+  after:
+    id: 57e4b440-516d-4ab1-b97d-f861751f146a
+    path: ux.actioncomponent.review-focus-enter
+    spec_node_id: ux.actioncomponent
+    type: actioncomponent
+    layer_id: ux
+    name: Review Focus Enter
+    description: "Focused review in the proposal page header (F): enters focus mode, so the source, operations and details fill the window without scrolling past the summary and advocate panels first (#2063)."
+    attributes:
+      type: button
+      label: Focused review
+      icon: fullscreen
+      style: ghost
+      channel: web
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/ProposalDetailPage.tsx
+          symbol: ProposalDetailPage
+    metadata:
+      created_at: 2026-12-08T13:51:58.304Z
+      updated_at: 2026-12-08T13:51:58.304Z
+      version: 1
+  timestamp: 2026-12-08T13:51:58.315Z
+  sequenceNumber: 0
+
+- type: add
+  elementId: ux.componentinstance.proposal-rationale
+  layerName: ux
+  after:
+    id: 7f9d2bd8-f312-458a-8e35-7814396ea7e3
+    path: ux.componentinstance.proposal-rationale
+    spec_node_id: ux.componentinstance
+    type: componentinstance
+    layer_id: ux
+    name: Proposal Rationale
+    description: The proposal's rationale under the page header, rendered as markdown (code spans, lists, emphasis, safe links; images as alt text) and capped in height so a long one scrolls in place (#2064). The subtitle keeps who proposed it and when.
+    source_reference:
+      provenance: extracted
+      locations:
+        - file: ux/src/components/proposals/ProposalDetailPage.tsx
+          symbol: ProposalDetailPage
+    metadata:
+      created_at: 2026-12-08T13:51:58.305Z
+      updated_at: 2026-12-08T13:51:58.305Z
+      version: 1
+  timestamp: 2026-12-08T13:51:58.315Z
+  sequenceNumber: 1
+
+- type: relationship-add
+  elementId: ux.view.proposal-detail-view::composes::ux.actioncomponent.review-focus-enter
+  layerName: ux
+  after:
+    source: ux.view.proposal-detail-view
+    target: ux.actioncomponent.review-focus-enter
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-08T13:51:58.315Z
+  sequenceNumber: 2
+
+- type: relationship-add
+  elementId: ux.view.proposal-detail-view::composes::ux.componentinstance.proposal-rationale
+  layerName: ux
+  after:
+    source: ux.view.proposal-detail-view
+    target: ux.componentinstance.proposal-rationale
+    predicate: composes
+    layer: ux
+    category: structural
+  timestamp: 2026-12-08T13:51:58.315Z
+  sequenceNumber: 3
+
+- type: update
+  elementId: ux.actioncomponent.review-focus-toggle
+  layerName: ux
+  before:
+    id: 0274b5c6-4216-4fd8-8108-275868be1ba1
+    path: ux.actioncomponent.review-focus-toggle
+    spec_node_id: ux.actioncomponent
+    type: actioncomponent
+    layer_id: ux
+    name: Review Focus Toggle
+    description: "Focus / Leave focus in the operations pane header (aria-pressed, F): puts the source, operations and inspector over the whole window; Escape leaves."
+    attributes: &a1
+      type: button
+      label: Focus
+      tooltip: Full screen (F); Esc leaves
+      style: ghost
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/ProposalDetailPage.tsx
+          symbol: ProposalDetailPage
+        - file: ux/src/components/proposals/review/review.css
+    metadata: &a2
+      created_at: 2026-12-05T13:26:42.725Z
+      updated_at: 2026-12-05T13:26:42.725Z
+      version: 1
+  after:
+    id: 0274b5c6-4216-4fd8-8108-275868be1ba1
+    path: ux.actioncomponent.review-focus-toggle
+    spec_node_id: ux.actioncomponent
+    type: actioncomponent
+    layer_id: ux
+    name: Review Focus Toggle
+    description: "Focus / Leave focus in the operations pane header (aria-pressed, F): puts the source, operations and inspector over the whole window; Escape leaves. The choice is remembered per viewer in local storage, so the next proposal opens focused (#2063)."
+    attributes: *a1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/proposals/ProposalDetailPage.tsx
+          symbol: ProposalDetailPage
+        - file: ux/src/components/proposals/review/review.css
+        - file: ux/src/components/proposals/review/focusMode.ts
+          symbol: useFocusMode
+    metadata: *a2
+  timestamp: 2026-12-08T13:52:01.333Z
+  sequenceNumber: 4
+

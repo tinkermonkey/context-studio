@@ -88,6 +88,7 @@ PROPOSE_INSTRUCTIONS = (
     " person accepts or rejects each operation (the taxonomy's approval policy may"
     " apply some at once); nothing pending changes the workspace. If any operation"
     " is invalid nothing is stored: fix what the result lists and propose again."
+    " Write a proposal's rationale in markdown; the review page renders it."
     " Follow proposals with get_proposal and list_proposals; share the review link."
     " get_proposal gives one line per operation on what the advocates think;"
     " ask_advocates asks them about a proposal (follow the run with get_run): weigh"

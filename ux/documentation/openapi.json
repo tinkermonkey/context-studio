@@ -13452,7 +13452,7 @@
               }
             ],
             "title": "Rationale",
-            "description": "Why these changes, as a whole"
+            "description": "Why these changes, as a whole, in markdown: the review page renders it"
           },
           "source": {
             "$ref": "#/components/schemas/ProposalSource",
@@ -13688,7 +13688,8 @@
                 "type": "null"
               }
             ],
-            "title": "Rationale"
+            "title": "Rationale",
+            "description": "Why these changes, in markdown"
           },
           "source": {
             "$ref": "#/components/schemas/ProposalSource"

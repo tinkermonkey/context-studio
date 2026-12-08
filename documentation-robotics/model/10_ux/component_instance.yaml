@@ -55,3 +55,20 @@ ux.componentinstance.wide-field-diff:
     created_at: 2026-11-19T17:00:51.604Z
     updated_at: 2026-11-19T17:00:51.604Z
     version: 1
+ux.componentinstance.proposal-rationale:
+  id: 7f9d2bd8-f312-458a-8e35-7814396ea7e3
+  path: ux.componentinstance.proposal-rationale
+  spec_node_id: ux.componentinstance
+  type: componentinstance
+  layer_id: ux
+  name: Proposal Rationale
+  description: The proposal's rationale under the page header, rendered as markdown (code spans, lists, emphasis, safe links; images as alt text) and capped in height so a long one scrolls in place (#2064). The subtitle keeps who proposed it and when.
+  source_reference:
+    provenance: extracted
+    locations:
+      - file: ux/src/components/proposals/ProposalDetailPage.tsx
+        symbol: ProposalDetailPage
+  metadata:
+    created_at: 2026-12-08T13:51:58.305Z
+    updated_at: 2026-12-08T13:51:58.305Z
+    version: 1

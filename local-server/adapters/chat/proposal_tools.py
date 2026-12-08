@@ -548,7 +548,13 @@ class ProposeChangesTool(_ProposalTool):
                 ),
             },
             "title": {"type": "string", "description": "A short summary of the proposal"},
-            "rationale": {"type": "string", "description": "Why these changes, as a whole"},
+            "rationale": {
+                "type": "string",
+                "description": (
+                    "Why these changes, as a whole, in markdown (code spans, lists,"
+                    " emphasis, links): the review page renders it above the operations"
+                ),
+            },
             "operations": {
                 "type": "array",
                 "minItems": 1,

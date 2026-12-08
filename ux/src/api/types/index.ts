@@ -6215,7 +6215,7 @@ export interface components {
       title: string;
       /**
        * Rationale
-       * @description Why these changes, as a whole
+       * @description Why these changes, as a whole, in markdown: the review page renders it
        */
       rationale?: string | null;
       /**
@@ -6337,7 +6337,10 @@ export interface components {
       taxonomy_id: string;
       /** Title */
       title: string;
-      /** Rationale */
+      /**
+       * Rationale
+       * @description Why these changes, in markdown
+       */
       rationale?: string | null;
       source: components["schemas"]["ProposalSource"];
       /** Source Detail */

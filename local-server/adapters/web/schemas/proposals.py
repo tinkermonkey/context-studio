@@ -162,7 +162,10 @@ class ChangeProposalCreateRequest(BaseModel):
 
     taxonomy_id: str = Field(..., description="The taxonomy the changes are about")
     title: str = Field(..., min_length=1, description="A short summary")
-    rationale: Optional[str] = Field(default=None, description="Why these changes, as a whole")
+    rationale: Optional[str] = Field(
+        default=None,
+        description="Why these changes, as a whole, in markdown: the review page renders it",
+    )
     source: ProposalSource = Field(ProposalSource.USER, description="Who or what proposed them")
     source_detail: Optional[str] = Field(
         default=None, description="More about the source (MCP client, conversation id, bundle file)"
@@ -1061,7 +1064,7 @@ class ChangeProposalResponse(BaseModel):
     id: str = Field(..., description="Also the batch run id its applied changes are tagged with")
     taxonomy_id: str
     title: str
-    rationale: Optional[str] = None
+    rationale: Optional[str] = Field(default=None, description="Why these changes, in markdown")
     source: ProposalSource
     source_detail: Optional[str] = None
     created_at: datetime
