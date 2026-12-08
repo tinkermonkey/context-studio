@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-08T02:01:09.845Z
+# Last updated: 2026-12-08T02:40:50.187Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -21255,11 +21255,6 @@
   predicate: serves
   layer: application
   category: structural
-- source: application.applicationservice.claim-service
-  target: application.applicationfunction.advocate-hit-rate
-  predicate: serves
-  layer: application
-  category: structural
 - source: application.applicationfunction.advocate-hit-rate
   target: data-model.objectschema.advocate-hit-rate
   predicate: accesses
@@ -21721,12 +21716,6 @@
   layer: application
   targetLayer: product
   category: structural
-- source: application.applicationservice.claim-service
-  target: product.feature.advocate-hit-rate
-  predicate: realizes
-  layer: application
-  targetLayer: product
-  category: structural
 - source: application.applicationservice.advocate-service
   target: product.feature.advocate-hit-rate
   predicate: realizes
@@ -21917,4 +21906,9 @@
   target: data-store.field.claim-notes-agent
   predicate: composes
   layer: data-store
+  category: structural
+- source: application.applicationcomponent.sqlite-advocate-repository
+  target: application.applicationfunction.advocate-hit-rate
+  predicate: assigned-to
+  layer: application
   category: structural

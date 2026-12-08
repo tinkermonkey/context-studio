@@ -18,8 +18,8 @@ Product features, capabilities, personas, and milestones.
 | ------------------------- | ----- |
 | Elements                  | 127   |
 | Intra-Layer Relationships | 214   |
-| Inter-Layer Relationships | 503   |
-| Inbound Relationships     | 393   |
+| Inter-Layer Relationships | 502   |
+| Inbound Relationships     | 392   |
 | Outbound Relationships    | 110   |
 
 **Cross-Layer References**:
@@ -403,7 +403,6 @@ flowchart TB
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.chat-tool`                                            | `product.softwarecapability.agent-access-over-mcp`                                           | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.softwarecapability` | `application.applicationservice.claim-repository`                                     | `product.softwarecapability.claims-triage`                                                   | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.claim-service`                                        | `product.feature.advocate-concerns-become-claims`                                            | `product`    | `realizes`   | many-to-many | medium   |
-| `application.applicationservice.realizes.product.feature`            | `application.applicationservice.claim-service`                                        | `product.feature.advocate-hit-rate`                                                          | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.claim-service`                                        | `product.feature.claim-history`                                                              | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.claim-service`                                        | `product.feature.claims-from-conversations`                                                  | `product`    | `realizes`   | many-to-many | medium   |
 | `application.applicationservice.realizes.product.feature`            | `application.applicationservice.claim-service`                                        | `product.feature.import-claims-file`                                                         | `product`    | `realizes`   | many-to-many | medium   |
@@ -732,14 +731,14 @@ flowchart TB
 
 **Type**: `feature`
 
-#2025: per advocate and per persona version, of its judged claims how many were real defects, works as designed, judgment calls or out of scope, with the number of judged claims behind it; shown on the Advocates page and in list_advocates.
+#2025: each advocate shows its hit rate (real defects over the claims from its opinions that a person judged), overall and per persona version, with the judged claims behind it by verdict; on the Advocates page (table column and inspector) and in list_advocates and the advocates API.
 
 #### Attributes
 
-| Name     | Value   |
-| -------- | ------- |
-| priority | medium  |
-| status   | planned |
+| Name     | Value     |
+| -------- | --------- |
+| priority | medium    |
+| status   | delivered |
 
 #### Relationships
 
@@ -748,7 +747,6 @@ flowchart TB
 | inter-layer | `api.operation.get-advocate`                                                | `exposes`       | inbound   |
 | inter-layer | `api.operation.list-advocates`                                              | `exposes`       | inbound   |
 | inter-layer | `application.applicationservice.advocate-service`                           | `realizes`      | inbound   |
-| inter-layer | `application.applicationservice.claim-service`                              | `realizes`      | inbound   |
 | inter-layer | `motivation.requirement.agent-claims-stay-apart-from-peoples`               | `satisfies`     | outbound  |
 | inter-layer | `testing.testcasesketch.hit-rate-counts-an-advocate-versions-judged-claims` | `tests`         | inbound   |
 | inter-layer | `ux.view.advocates-view`                                                    | `realizes`      | inbound   |
@@ -4288,4 +4286,4 @@ extraction_benchmark.py check --spurious proposes, in the document's gold-check 
 
 ---
 
-Generated: 2026-12-08T02:01:09.909Z | Model Version: 0.1.0
+Generated: 2026-12-08T02:40:50.259Z | Model Version: 0.1.0

@@ -382,13 +382,14 @@ Array schema for the external_references list on the Class entity — holds enri
 
 **Type**: `objectschema`
 
-#2025: \{advocate_id, advocate_version (None for the advocate's total), judged, by validity: real_defect, works_as_designed, judgment_call, out_of_scope\} from the verdicts on its claims.
+#2025: HitRate, a frozen dataclass of judged-claim counts by verdict validity (real_defect, works_as_designed, judgment_call, out_of_scope); judged is their sum and rate is real_defect / judged, None until one is judged. Given per advocate version, summed for the advocate.
 
 #### Attributes
 
-| Name | Value  |
-| ---- | ------ |
-| type | object |
+| Name       | Value                                                                                                                                            |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| properties | `{"real_defect":{"type":"integer"},"works_as_designed":{"type":"integer"},"judgment_call":{"type":"integer"},"out_of_scope":{"type":"integer"}}` |
+| type       | object                                                                                                                                           |
 
 #### Relationships
 
@@ -1907,4 +1908,4 @@ String schema for entity identifiers — UUID v4 format, used as primary keys ac
 
 ---
 
-Generated: 2026-12-08T02:01:09.909Z | Model Version: 0.1.0
+Generated: 2026-12-08T02:40:50.259Z | Model Version: 0.1.0
