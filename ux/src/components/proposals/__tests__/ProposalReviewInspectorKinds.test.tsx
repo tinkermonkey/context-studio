@@ -125,6 +125,7 @@ const merge = createProposedOperation({
   target_id: "ind-1",
   base: {},
   fields: { merged_ids: ["ind-2", "ind-3"] },
+  merged_titles: { "ind-2": "Router A", "ind-3": "Router B" },
   rationale: "The same router under three names.",
   scope: "breaking",
 });
@@ -393,7 +394,7 @@ describe("a merge in the review inspector", () => {
     );
     expect(screen.getByTestId("review-merge-survivor")).toHaveTextContent(/\S/);
     const merged = screen.getByTestId("review-merge-merged");
-    expect(merged.textContent?.split(",")).toHaveLength(2);
+    expect(merged).toHaveTextContent("Router A, Router B");
     expect(screen.getByTestId("review-merge")).toHaveTextContent(
       "relationships, sources and external references move to the survivor",
     );

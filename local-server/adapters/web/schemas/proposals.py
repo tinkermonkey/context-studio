@@ -884,6 +884,11 @@ class ProposedOperationResponse(BaseModel):
         'dataset it may be. Choose one at apply with chosen_alternatives {"kind": "existing", '
         '"entity_id"}',
     )
+    merged_titles: dict[str, str] = Field(
+        default_factory=dict,
+        description="A merge only: the title of each merged individual by id, from the "
+        "individual or, once deleted, from its delete change event",
+    )
     possible_duplicates: list[PossibleDuplicateResponse] = Field(
         default_factory=list,
         description="An individual create that is pending or failed, or was applied by this "
@@ -1184,6 +1189,7 @@ class ChangeProposalResponse(BaseModel):
         type_usage: Optional[dict[str, DeleteBlockers]] = None,
         dataset_impacts: Optional[dict[str, list[DatasetImpact]]] = None,
         alternative_titles: Optional[dict[str, str]] = None,
+        merged_titles: Optional[dict[str, str]] = None,
         domain_range_mismatches: Optional[dict[str, str]] = None,
         links: Collection[ProposalLinkResponse] = (),
         mapping_uses: Optional[dict[str, list[MappingUse]]] = None,
@@ -1250,6 +1256,11 @@ class ChangeProposalResponse(BaseModel):
             operation.possible_duplicates = [
                 PossibleDuplicateResponse.model_validate(d) for d in flags.get(operation.id, [])
             ]
+        named = merged_titles or {}
+        for operation in response.operations:
+            operation.merged_titles = {
+                i: named[i] for i in operation.fields.get("merged_ids") or [] if i in named
+            }
         titles = alternative_titles or {}
         for operation in response.operations:
             for alternative in operation.alternatives:

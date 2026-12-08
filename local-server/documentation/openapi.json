@@ -23886,6 +23886,14 @@
             "title": "Alternatives",
             "description": "An individual create only: its near matches, individuals already in the dataset it may be. Choose one at apply with chosen_alternatives {\"kind\": \"existing\", \"entity_id\"}"
           },
+          "merged_titles": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Merged Titles",
+            "description": "A merge only: the title of each merged individual by id, from the individual or, once deleted, from its delete change event"
+          },
           "possible_duplicates": {
             "items": {
               "$ref": "#/components/schemas/PossibleDuplicateResponse"

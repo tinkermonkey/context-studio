@@ -63,6 +63,7 @@ def parts(factory):
         RevertService(change_repo=change_repo, ontology_repo=repo, transaction_scope=scope),
         transaction_scope=scope,
         entity_sources=sources,
+        changes=change_repo,
     )
     return ontology, repo, service, sources
 
@@ -439,3 +440,14 @@ def test_a_merge_the_survivor_does_not_fit_changes_nothing(parts, world):
     assert "domain_range_mismatch" in operation.reason
     assert repo.get_individual(world["twin"]) is not None
     assert triples(repo) == before
+
+
+def test_a_merged_individual_is_named_while_pending_and_after_it_is_deleted(parts, world):
+    _, repo, service, _ = parts
+    proposal = merge(service, world)
+    assert service.merged_titles(proposal) == {world["twin"]: "Mastodon server"}
+
+    applied = apply_all(service, proposal)
+
+    assert repo.get_individual(world["twin"]) is None
+    assert service.merged_titles(applied) == {world["twin"]: "Mastodon server"}

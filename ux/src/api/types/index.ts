@@ -11938,6 +11938,13 @@ export interface components {
        */
       alternatives?: components["schemas"]["AlternativeResponse"][];
       /**
+       * Merged Titles
+       * @description A merge only: the title of each merged individual by id, from the individual or, once deleted, from its delete change event
+       */
+      merged_titles?: {
+        [key: string]: string;
+      };
+      /**
        * Possible Duplicates
        * @description An individual create that is pending or failed, or was applied by this call: the individuals already in the dataset, as it is now, that it may duplicate, strongest first, with how each matched and where it came from. Evidence only: applying the create still creates it, and nothing merges or rejects it. To use an existing one instead, apply with chosen_alternatives {"kind": "existing", "entity_id"} (an individual flagged since the proposal was made is accepted too). Empty when a read leaves it out (a list) and for a decided create
        */

@@ -170,7 +170,7 @@ export function useOperationContext(
         if (!id) return undefined;
         const opRefs = refs?.get(operation.id);
         const resolved = resolveRef(id, opRefs);
-        return titles.get(resolved) ?? opRefs?.get(id)?.title;
+        return titles.get(resolved) ?? opRefs?.get(id)?.title ?? operation.merged_titles?.[id];
       },
       predicateOf: (id) => {
         const property = id ? predicateById.get(id) : undefined;

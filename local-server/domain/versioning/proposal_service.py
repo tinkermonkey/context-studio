@@ -152,6 +152,7 @@ from domain.versioning.provenance import (
 )
 from domain.versioning.reversal import plan_reversal
 from domain.versioning.rule_replacements import replacements_for, rule_effect
+from domain.versioning.value_objects import ChangeOperation
 from domain.versioning.text_edits import (
     TEXT_EDIT_FIELDS,
     TextEditError,
@@ -178,6 +179,7 @@ if TYPE_CHECKING:
     from domain.versioning.ports import (
         ApprovalPolicyRepository,
         ChangeProposalRepository,
+        ChangeRepository,
         ClaimRepository,
         EntitySourceRepository,
         PossibleDuplicateFinder,
@@ -973,6 +975,7 @@ class ProposalService:
         litmus_service: LitmusService | None = None,
         claims: ClaimRepository | None = None,
         duplicates: PossibleDuplicateFinder | None = None,
+        changes: ChangeRepository | None = None,
     ) -> None:
         """
         Args:
@@ -1021,6 +1024,7 @@ class ProposalService:
         self._litmus = litmus_service
         self._claims = claims
         self._duplicates = duplicates
+        self._changes = changes
         # One lock per proposal: a desktop app runs one process, so two requests
         # deciding on the same proposal are serialized here.
         self._locks: dict[str, threading.Lock] = {}
@@ -3844,6 +3848,36 @@ class ProposalService:
                 "Possible duplicates of proposal %s unreadable", proposal.id, exc_info=True
             )
             return {}
+
+    def merged_titles(self, proposal: ChangeProposal) -> dict[str, str]:
+        """
+        The title of each individual a merge of the proposal names, by id: the
+        individual's own while it exists, else the title in the snapshot its delete
+        change event kept under the proposal's run. Never raises: it only informs.
+        """
+        titles: dict[str, str] = {}
+        try:
+            for operation in proposal.operations:
+                if operation.op is not OperationType.MERGE:
+                    continue
+                for entity_id in operation.fields.get("merged_ids") or []:
+                    if entity_id in titles:
+                        continue
+                    individual = self._repo.get_individual(entity_id)
+                    if individual is not None:
+                        titles[entity_id] = individual.title
+                    elif self._changes is not None:
+                        found = self._changes.get_changes(
+                            entity_id=entity_id, batch_run_id=proposal.id, limit=None
+                        )
+                        for event in found.events:
+                            title = (event.previous_state or {}).get("title")
+                            if event.operation is ChangeOperation.DELETE and title:
+                                titles[entity_id] = title
+                                break
+        except Exception:  # noqa: BLE001 - a name never stops a read
+            _logger.warning("Merged titles of proposal %s unreadable", proposal.id, exc_info=True)
+        return titles
 
     def alternative_titles(self, proposal: ChangeProposal) -> dict[str, str]:
         """The current title of each individual the proposal's near matches name, by id."""
