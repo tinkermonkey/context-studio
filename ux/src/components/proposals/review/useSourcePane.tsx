@@ -232,6 +232,7 @@ export function useSourcePane({
         return operation ? model.names.titleOf(operation) : opId;
       }}
       selectedId={selectedId}
+      selectedStart={selectedSpan?.start ?? undefined}
       onSelect={select}
       focus={focus}
       textRef={textRef}
