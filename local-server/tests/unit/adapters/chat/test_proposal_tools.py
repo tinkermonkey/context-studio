@@ -157,6 +157,9 @@ class FakeProposalService:
     def alternative_titles(self, proposal):
         return {}
 
+    def merged_titles(self, proposal):
+        return {}
+
     def possible_duplicates(self, proposal):
         return self.duplicates
 

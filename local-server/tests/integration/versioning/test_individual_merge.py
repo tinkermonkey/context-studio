@@ -26,7 +26,7 @@ from adapters.persistence.sqlite.ontology_repo import SQLiteOntologyRepository
 from adapters.persistence.sqlite.proposal_repo import SQLiteChangeProposalRepository
 from adapters.persistence.sqlite.transaction import SharedSessionFactory, SqliteTransactionScope
 from domain.ontology.services import OntologyService
-from domain.ontology.value_objects import ExternalReference
+from domain.ontology.value_objects import DataPropertyValue, ExternalReference
 from domain.versioning.exceptions import ProposalValidationError
 from domain.versioning.proposal_service import ProposalService
 from domain.versioning.proposals import OperationDraft, OperationKind as K
@@ -382,7 +382,7 @@ def test_a_pending_update_of_a_merged_individual_lands_on_the_survivor(parts, wo
     pending = service.propose(world["taxonomy"], "Tidy", drafts, ProposalSource.USER)
     apply_all(service, merge(service, world))
 
-    applied = apply_all(service, pending, force_stale=[pending.operations[0].id])
+    applied = apply_all(service, pending)
 
     [operation] = applied.operations
     assert operation.status is OperationStatus.APPLIED, operation.reason
@@ -451,3 +451,105 @@ def test_a_merged_individual_is_named_while_pending_and_after_it_is_deleted(part
 
     assert repo.get_individual(world["twin"]) is None
     assert service.merged_titles(applied) == {world["twin"]: "Mastodon server"}
+
+
+def test_merges_carry_values_and_a_description_the_survivor_lacks(parts, world):
+    ontology, repo, service, _ = parts
+    for identifier in ("brand", "color"):
+        ontology.create_attribute_definition(world["thing"], identifier, identifier, "string")
+    ontology.update_individual(
+        world["survivor"], data_properties=[DataPropertyValue("brand", "Mine", "string")]
+    )
+    ontology.update_individual(
+        world["twin"],
+        description="The twin's words",
+        data_properties=[
+            DataPropertyValue("brand", "Theirs", "string"),
+            DataPropertyValue("color", "green", "string"),
+            DataPropertyValue("not_an_attribute", "x", "string"),
+        ],
+    )
+    proposal = merge(service, world)
+    apply_all(service, proposal)
+
+    survivor = repo.get_individual(world["survivor"])
+    assert {v.property_identifier: v.value for v in survivor.data_properties} == {
+        "brand": "Mine",
+        "color": "green",
+    }
+    assert survivor.description == "The twin's words"
+
+    service.revert(proposal.id)
+
+    survivor = repo.get_individual(world["survivor"])
+    assert [(v.property_identifier, v.value) for v in survivor.data_properties] == [
+        ("brand", "Mine")
+    ]
+    assert not survivor.description
+    twin = repo.get_individual(world["twin"])
+    assert twin.description == "The twin's words"
+
+
+def test_the_survivors_description_stays(parts, world):
+    ontology, repo, service, _ = parts
+    ontology.update_individual(world["survivor"], description="Mine")
+    ontology.update_individual(world["twin"], description="Theirs")
+
+    apply_all(service, merge(service, world))
+
+    assert repo.get_individual(world["survivor"]).description == "Mine"
+
+
+def test_labels_are_compared_ignoring_case_and_space_keeping_the_first_spelling(parts, world):
+    ontology, repo, service, _ = parts
+    ontology.update_individual(world["survivor"], alternative_labels=["Mastodon Instance"])
+    ontology.update_individual(
+        world["twin"], alternative_labels=[" mastodon instance ", "MASTODON", "Toot"]
+    )
+
+    apply_all(service, merge(service, world))
+
+    assert repo.get_individual(world["survivor"]).alternative_labels == [
+        "Mastodon Instance",
+        "Mastodon server",
+        "Toot",
+    ]
+
+
+def test_two_merges_into_one_survivor_in_one_proposal(parts, world):
+    ontology, repo, service, _ = parts
+    other = ontology.create_individual(world["thing"], "Mastodon app")
+    drafts = [
+        OperationDraft(
+            seq,
+            T.MERGE,
+            K.INDIVIDUAL,
+            target_id=world["survivor"],
+            fields={"merged_ids": [merged]},
+        )
+        for seq, merged in ((1, world["twin"]), (2, other.id))
+    ]
+    proposal = service.propose(world["taxonomy"], "Two", drafts, ProposalSource.USER)
+
+    applied = apply_all(service, proposal)
+
+    assert [o.status for o in applied.operations] == [OperationStatus.APPLIED] * 2
+    assert repo.get_individual(world["twin"]) is None and repo.get_individual(other.id) is None
+
+
+def test_two_merges_of_the_same_individual_still_conflict(parts, world):
+    ontology, _, service, _ = parts
+    other = ontology.create_individual(world["thing"], "Mastodon app")
+    drafts = [
+        OperationDraft(
+            seq,
+            T.MERGE,
+            K.INDIVIDUAL,
+            target_id=target,
+            fields={"merged_ids": [world["twin"]]},
+        )
+        for seq, target in ((1, world["survivor"]), (2, other.id))
+    ]
+
+    with pytest.raises(ProposalValidationError):
+        service.propose(world["taxonomy"], "Two", drafts, ProposalSource.USER)
