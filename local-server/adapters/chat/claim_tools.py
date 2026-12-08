@@ -116,7 +116,8 @@ class ListClaimsTool(ToolBase):
         " judgment) when it has them, and its state: open, resolved (an applied proposal"
         " operation named it in resolves_claim_ids; resolved_by_proposal_id says which)"
         " or not_a_defect (a person judged it something other than a real defect)."
-        " Filter by subject_id, note_ref, triaged, has_verdict, validity or state."
+        " Filter by subject_id, note_ref, proposal_id (claims split from a proposal's"
+        " notes and decision reasons), triaged, has_verdict, validity or state."
     )
     input_schema = {
         "type": "object",
@@ -124,6 +125,7 @@ class ListClaimsTool(ToolBase):
             "taxonomy_id": {"type": "string"},
             "subject_id": {"type": "string"},
             "note_ref": {"type": "string"},
+            "proposal_id": {"type": "string"},
             "triaged": {"type": "boolean"},
             "has_verdict": {"type": "boolean"},
             "validity": {"type": "string", "enum": [v.value for v in Validity]},
@@ -148,6 +150,7 @@ class ListClaimsTool(ToolBase):
                 taxonomy_id=required_str(args, "taxonomy_id"),
                 subject_id=optional_str(args, "subject_id"),
                 note_ref=optional_str(args, "note_ref"),
+                proposal_id=optional_str(args, "proposal_id"),
                 triaged=args.get("triaged"),
                 has_verdict=args.get("has_verdict"),
                 validity=Validity(validity) if validity else None,

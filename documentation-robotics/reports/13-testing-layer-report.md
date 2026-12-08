@@ -576,10 +576,10 @@ Expected outcome for invalid inputs: missing required fields, duplicate titles, 
 
 #### Attributes
 
-| Name                 | Value     |
-| -------------------- | --------- |
-| implementationFormat | automated |
-| status               | draft     |
+| Name                 | Value       |
+| -------------------- | ----------- |
+| implementationFormat | automated   |
+| status               | implemented |
 
 #### Relationships
 
@@ -2782,4 +2782,4 @@ The wide side-by-side diff: opening from the row or W, field tabs and arrows, J/
 
 ---
 
-Generated: 2026-12-07T22:11:54.756Z | Model Version: 0.1.0
+Generated: 2026-12-08T00:13:21.223Z | Model Version: 0.1.0

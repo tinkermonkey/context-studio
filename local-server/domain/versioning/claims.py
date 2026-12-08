@@ -21,6 +21,7 @@ from uuid import uuid4
 
 from domain.ontology.exceptions import EntityNotFoundError
 from domain.ontology.ports import OntologyRepository
+from domain.versioning.gold import DECIDED_BY_USER
 
 if TYPE_CHECKING:
     # The port module imports the entities below
@@ -164,6 +165,12 @@ class Claim:
             claim in resolves_claim_ids; None while no such operation applied.
             Set when the claim is read (the proposal's operations own it)
         resolved_by_proposal_id: That operation's proposal
+        note_proposal_id: The proposal the claim's note came from, when the note is
+            an operation's ("op:<id>") or a decision's ("decision:<id>"); None for
+            a client's note. Set when the claim is read
+        note_decided_by: Who made the decision the note is the reason for ("user",
+            "policy", an agent source); None unless the note is a decision's.
+            Set when the claim is read
         id, created_at, updated_at: Identity and timestamps
     """
 
@@ -183,6 +190,8 @@ class Claim:
     verdict: Optional[ClaimVerdict] = None
     resolved_by_operation_id: Optional[str] = None
     resolved_by_proposal_id: Optional[str] = None
+    note_proposal_id: Optional[str] = None
+    note_decided_by: Optional[str] = None
     id: str = field(default_factory=lambda: str(uuid4()))
     created_at: datetime = field(default_factory=_now)
     updated_at: datetime = field(default_factory=_now)
@@ -218,6 +227,8 @@ class ClaimFilter:
         has_verdict: Only claims with (True) or without (False) a verdict
         validity: Only claims whose triage found this validity
         state: Only claims in this state (see ClaimState)
+        proposal_id: Only claims split from a note of this proposal: its
+            operations' notes and its decisions' reasons
         keys: Only these claim keys
     """
 
@@ -228,6 +239,7 @@ class ClaimFilter:
     has_verdict: Optional[bool] = None
     validity: Optional[Validity] = None
     state: Optional[ClaimState] = None
+    proposal_id: Optional[str] = None
     keys: Optional[tuple[str, ...]] = None
 
 
@@ -359,6 +371,30 @@ class ClaimService:
         self.get(claim_id)
         self._claims.set_verdict(claim_id, verdict)
         return self.get(claim_id)
+
+    def agree_with_reason(self, claim_id: str, person: str) -> Claim:
+        """
+        Record a person's verdict on a claim split from their own decision
+        reason, as written: a real defect, the reason as the rationale. It is
+        the one-click form of judging the claim, and the only verdict recorded
+        without the person choosing its validity.
+
+        Raises:
+            EntityNotFoundError: If there is no such claim
+            ValueError: If the claim was not split from a reason the person
+                gave when deciding an operation
+        """
+        claim = self.get(claim_id)
+        if claim.note_decided_by != DECIDED_BY_USER:
+            raise ValueError(
+                f"Claim {claim.key} was not split from a decision reason the person gave"
+            )
+        verdict = ClaimVerdict(
+            validity=Validity.REAL_DEFECT,
+            adjudicated_by=person,
+            rationale=claim.note_text or claim.text,
+        )
+        return self.set_verdict(claim_id, verdict)
 
     def _require_taxonomy(self, taxonomy_id: str) -> None:
         if self._repo.get_taxonomy(taxonomy_id) is None:

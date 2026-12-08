@@ -42,7 +42,7 @@ PredicateCatalogLookup = Callable[[str], Optional[Mapping[str, Mapping[str, Any]
 MAX_REPORTED_ERRORS = 20
 # The fields of a class update that change its definition
 DEFINITION_FIELDS = ("description",)
-SCOPE_KEYS = ("keys", "note_ref", "subject_ids", "concept_scheme_id", "untriaged")
+SCOPE_KEYS = ("keys", "note_ref", "proposal_id", "subject_ids", "concept_scheme_id", "untriaged")
 
 
 @dataclass
@@ -179,6 +179,7 @@ class ClaimTriageOrchestrator(PipelineOrchestrator):
     def _scope(self, taxonomy_id: str, scope: Any) -> list[Claim]:
         """
         The claims to triage: claim keys (a list, or {keys}), {note_ref},
+        {proposal_id} (the claims split from its notes and decision reasons),
         {subject_ids}, {concept_scheme_id} (its classes' claims), optionally
         with {untriaged: true}; no scope means every untriaged claim.
         """
@@ -196,6 +197,8 @@ class ClaimTriageOrchestrator(PipelineOrchestrator):
             base = replace(base, keys=tuple(_strings(scope["keys"], "keys")))
         if scope.get("note_ref") is not None:
             base = replace(base, note_ref=str(scope["note_ref"]))
+        if scope.get("proposal_id") is not None:
+            base = replace(base, proposal_id=str(scope["proposal_id"]))
         subjects: Optional[list[str]] = None
         if scope.get("subject_ids") is not None:
             subjects = _strings(scope["subject_ids"], "subject_ids")

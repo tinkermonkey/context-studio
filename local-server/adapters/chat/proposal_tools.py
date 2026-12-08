@@ -360,6 +360,19 @@ OPERATION_SCHEMA: dict[str, Any] = {
 OPERATION_KEYS = frozenset(OPERATION_SCHEMA["properties"])
 
 
+# What to do once a proposal's operations are decided (#2023); the server's
+# instructions and get_proposal say it the same way
+SPLIT_REASONS_STEP = (
+    " Once its operations are decided, split its reasons into claims: run_refinement with"
+    ' pipeline "notes_to_claims" and scope {"proposal_id": <this id>} (it reads the'
+    " operations' notes and the reviewers' reasons), follow it with get_run, then"
+    ' run_refinement with pipeline "claim_triage" and scope {"proposal_id": <this id>,'
+    ' "untriaged": true}; list_claims with proposal_id then lists them with their triage.'
+    " A claim split from a person's own decision reason waits for their verdict on the"
+    " Claims page: never record one for them."
+)
+
+
 class _ProposalTool(ToolBase):
     """Base for proposal tools: a missing proposal is an error outcome."""
 
@@ -1123,6 +1136,7 @@ class GetProposalTool(_ProposalTool):
         " When advocates gave opinions, an operation has panel, one line on each"
         " advocate's latest opinion (e.g. 2 support, 1 concern (1 stale)), and the"
         " proposal has panel for opinions on it as a whole; get_opinions has them in full."
+        + SPLIT_REASONS_STEP
     )
     input_schema = {
         "type": "object",

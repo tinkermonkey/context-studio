@@ -125,6 +125,16 @@ class ClaimResponse(ClaimInput):
     resolved_by_proposal_id: Optional[str] = Field(
         default=None, description="The proposal of that operation"
     )
+    note_proposal_id: Optional[str] = Field(
+        default=None,
+        description="The proposal the claim's note came from (an operation's note or a "
+        "decision's reason); null for a client's note",
+    )
+    note_decided_by: Optional[str] = Field(
+        default=None,
+        description='Who made the decision whose reason the claim was split from ("user" when '
+        "a person did, so they may agree with it); null for any other note",
+    )
     triage: Optional[ClaimTriageSchema] = None
     verdict: Optional[ClaimVerdictSchema] = None
     created_at: datetime
@@ -149,6 +159,8 @@ class ClaimResponse(ClaimInput):
             state=claim.state,
             resolved_by_operation_id=claim.resolved_by_operation_id,
             resolved_by_proposal_id=claim.resolved_by_proposal_id,
+            note_proposal_id=claim.note_proposal_id,
+            note_decided_by=claim.note_decided_by,
             triage=ClaimTriageSchema.from_domain(claim.triage) if claim.triage else None,
             verdict=ClaimVerdictSchema.from_domain(claim.verdict) if claim.verdict else None,
             created_at=claim.created_at,

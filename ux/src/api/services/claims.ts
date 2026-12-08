@@ -29,6 +29,8 @@ export interface ClaimFilters {
   validity?: Validity;
   /** Only claims in this state. */
   state?: ClaimState;
+  /** Only claims split from this proposal's operation notes and decision reasons. */
+  proposal_id?: string;
 }
 
 export interface ClaimListParams extends ClaimFilters {
@@ -69,6 +71,14 @@ class ClaimsService extends BaseService {
   /** Record a person's verdict, replacing any earlier one. */
   async setVerdict(id: string, data: ClaimVerdictRequest): Promise<Claim> {
     return this.put<Claim>(`/api/claims/${id}/verdict`, data);
+  }
+
+  /**
+   * Agree with a claim split from your own decision reason, as written: records
+   * your verdict (a real defect, the reason as the rationale).
+   */
+  async agreeWithClaim(id: string): Promise<Claim> {
+    return this.post<Claim>(`/api/claims/${id}/agree`);
   }
 
   async clearVerdict(id: string): Promise<Claim> {

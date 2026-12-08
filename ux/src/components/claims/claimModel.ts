@@ -98,6 +98,8 @@ export interface ClaimsSearch {
   triage?: TriageFilter;
   verdict?: VerdictFilter;
   state?: ClaimState;
+  /** Only claims split from this proposal's notes and decision reasons. */
+  proposal?: string;
   /** The selected claim's id. */
   selected?: string;
 }
@@ -110,5 +112,6 @@ export function apiFilters(search: ClaimsSearch): ClaimFilters {
     triaged: search.triage === undefined ? undefined : search.triage === "triaged",
     has_verdict: search.verdict === undefined ? undefined : search.verdict === "with",
     state: search.state,
+    proposal_id: search.proposal,
   };
 }

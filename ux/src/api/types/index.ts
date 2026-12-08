@@ -4567,6 +4567,28 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/api/claims/{claim_id}/agree": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /**
+     * Agree With Claim
+     * @description Agree with a claim split from your own decision reason, as written: records
+     *     your verdict (a real defect, the reason as the rationale), replacing any
+     *     earlier one. Refused for a claim from any other note.
+     */
+    post: operations["agree_with_claim_api_claims__claim_id__agree_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/api/sources": {
     parameters: {
       query?: never;
@@ -6646,6 +6668,16 @@ export interface components {
        * @description The proposal of that operation
        */
       resolved_by_proposal_id?: string | null;
+      /**
+       * Note Proposal Id
+       * @description The proposal the claim's note came from (an operation's note or a decision's reason); null for a client's note
+       */
+      note_proposal_id?: string | null;
+      /**
+       * Note Decided By
+       * @description Who made the decision whose reason the claim was split from ("user" when a person did, so they may agree with it); null for any other note
+       */
+      note_decided_by?: string | null;
       triage?: components["schemas"]["ClaimTriageSchema"] | null;
       verdict?: components["schemas"]["ClaimVerdictSchema"] | null;
       /**
@@ -20064,6 +20096,8 @@ export interface operations {
         has_verdict?: boolean | null;
         /** @description Only claims triaged as this */
         validity?: components["schemas"]["Validity"] | null;
+        /** @description Only claims split from a note of this proposal: its operations' notes and its decisions' reasons */
+        proposal_id?: string | null;
         /** @description Only open claims, resolved ones (an applied proposal operation names them) or those judged not a defect */
         state?: components["schemas"]["ClaimState"] | null;
       };
@@ -20155,6 +20189,8 @@ export interface operations {
         has_verdict?: boolean | null;
         /** @description Only claims triaged as this */
         validity?: components["schemas"]["Validity"] | null;
+        /** @description Only claims split from a note of this proposal: its operations' notes and its decisions' reasons */
+        proposal_id?: string | null;
         /** @description Only open claims, resolved ones (an applied proposal operation names them) or those judged not a defect */
         state?: components["schemas"]["ClaimState"] | null;
       };
@@ -20346,6 +20382,42 @@ export interface operations {
         content: {
           "application/json": components["schemas"]["HTTPValidationError"];
         };
+      };
+    };
+  };
+  agree_with_claim_api_claims__claim_id__agree_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        claim_id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ClaimResponse"];
+        };
+      };
+      /** @description Taxonomy or claim not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description The claim is not from your own decision reason */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };

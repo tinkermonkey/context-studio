@@ -108,7 +108,10 @@ class RunRefinementTool(ToolBase):
         " finishes. scope says what to refine (passed to the pipeline as is); options"
         " holds the pipeline's other inputs, plus implementation_id (the pipeline's"
         " default implementation when omitted) and configuration_ref (that"
-        " implementation's default configuration when omitted). A taxonomy that mirrors a"
+        " implementation's default configuration when omitted). notes_to_claims and"
+        " claim_triage change nothing and make no proposal: their scope can be"
+        ' {"proposal_id": ...}, the claims split from that proposal\'s notes and decision'
+        " reasons. A taxonomy that mirrors a"
         " client's source only accepts passes its client starts over MCP. "
         + INDIVIDUAL_EXTRACTION_REFUSED
     )

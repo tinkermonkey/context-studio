@@ -79,6 +79,21 @@ export const claimTwo: Claim = {
 };
 
 /**
+ * A claim split from the reason the person gave when they decided an operation
+ * of proposal "prop-9": no verdict until they agree.
+ */
+export const claimFromMyReason: Claim = {
+  ...claimOne,
+  id: "claim-3",
+  key: "decision:dec-1#1",
+  text: "Business services are not renamed this way.",
+  note_ref: "decision:dec-1",
+  note_text: "Business services are not renamed this way.",
+  note_proposal_id: "prop-9",
+  note_decided_by: "user",
+};
+
+/**
  * The categories the claims' triage run was configured with: more than the
  * triage of claim-1 returned probabilities for.
  */
@@ -118,12 +133,14 @@ export interface ClaimRequests {
   lists: URLSearchParams[];
   exports: URLSearchParams[];
   verdicts: Array<{ method: string; id: string; body?: unknown }>;
+  /** Ids of the claims agreed with (POST /api/claims/{id}/agree). */
+  agreed: string[];
   /** Ids looked up as concept schemes. */
   schemes: string[];
 }
 
 export function claimHandlers(claims: Claim[] = [claimOne, claimTwo]) {
-  const requests: ClaimRequests = { lists: [], exports: [], verdicts: [], schemes: [] };
+  const requests: ClaimRequests = { lists: [], exports: [], verdicts: [], agreed: [], schemes: [] };
   const handlers = [
     http.get("*/api/taxonomies", () =>
       HttpResponse.json({ items: claimTaxonomies, total: 2, limit: 500, offset: 0 }),
@@ -155,6 +172,19 @@ export function claimHandlers(claims: Claim[] = [claimOne, claimTwo]) {
       return HttpResponse.json({
         ...claim,
         verdict: { ...body, adjudicated_by: "user", adjudicated_at: "2026-11-09T12:00:00Z" },
+      });
+    }),
+    http.post("*/api/claims/:claimId/agree", ({ params }) => {
+      requests.agreed.push(params.claimId as string);
+      const claim = claims.find((c) => c.id === params.claimId)!;
+      return HttpResponse.json({
+        ...claim,
+        verdict: {
+          validity: "real_defect",
+          rationale: claim.note_text,
+          adjudicated_by: "user",
+          adjudicated_at: "2026-11-09T12:00:00Z",
+        },
       });
     }),
     http.delete("*/api/claims/:claimId/verdict", ({ params }) => {

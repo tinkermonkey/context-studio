@@ -1,0 +1,265 @@
+- type: update
+  elementId: api.operation.agree-with-claim
+  layerName: api
+  before:
+    id: 09efd7fc-1551-4389-b2cf-46e2be09486e
+    path: api.operation.agree-with-claim
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Agree With Claim
+    description: "#2023: POST /api/claims/{claim_id}/agree records the person's verdict on a claim split from their own decision reason as written (validity real defect unless the reason said otherwise, rationale the reason, adjudicated_by the person); refused for a claim from any other note. Built in #2023; the exact verdict an agree records is settled in that build."
+    attributes: &a1
+      operationId: agree_with_claim
+      summary: Agree with a claim split from your own reason
+      tags: claims
+    metadata: &a2
+      created_at: 2026-12-05T13:11:08.312Z
+      updated_at: 2026-12-05T13:11:08.312Z
+      version: 1
+  after:
+    id: 09efd7fc-1551-4389-b2cf-46e2be09486e
+    path: api.operation.agree-with-claim
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: Agree With Claim
+    description: "#2023: POST /api/claims/{claim_id}/agree records the person's verdict on a claim split from their own decision reason (note_decided_by user), as written: validity real_defect, rationale the reason's text, adjudicated_by user; 422 for a claim from any other note, 404 for none."
+    attributes: *a1
+    metadata: *a2
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/adapters/web/claims_routes.py
+          symbol: agree_with_claim
+  timestamp: 2026-12-08T00:13:13.981Z
+  sequenceNumber: 0
+
+- type: update
+  elementId: ux.dataconfig.use-agree-with-claim
+  layerName: ux
+  before:
+    id: 65e796f8-ec71-4a15-987c-05a64a41217f
+    path: ux.dataconfig.use-agree-with-claim
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useAgreeWithClaim
+    description: POST /api/claims/{claim_id}/agree.
+    attributes: &a1
+      source: api
+      target: claim
+    accepted_gaps: &a2
+      - direction: incoming
+        predicate: binds-to
+        other_spec_node_id: ux.view
+        reason: Agree is offered in the claim inspector (a subview) for the selected claim; the Claims view itself does not call it.
+        decided_by: agent
+        decided_at: 2026-12-05T13:13:10.434Z
+        changeset: changeset-1796476224930-761buatko
+    metadata: &a3
+      created_at: 2026-12-05T13:11:08.313Z
+      updated_at: 2026-12-05T13:11:08.313Z
+      version: 1
+  after:
+    id: 65e796f8-ec71-4a15-987c-05a64a41217f
+    path: ux.dataconfig.use-agree-with-claim
+    spec_node_id: ux.dataconfig
+    type: dataconfig
+    layer_id: ux
+    name: useAgreeWithClaim
+    description: POST /api/claims/{claim_id}/agree.
+    attributes: *a1
+    accepted_gaps: *a2
+    metadata: *a3
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/api/hooks/claims/useClaimMutations.ts
+          symbol: useAgreeWithClaim
+  timestamp: 2026-12-08T00:13:13.985Z
+  sequenceNumber: 1
+
+- type: update
+  elementId: ux.actioncomponent.agree-with-my-reason
+  layerName: ux
+  before:
+    id: 0a512171-9db8-4969-8136-d90cd5421a6e
+    path: ux.actioncomponent.agree-with-my-reason
+    spec_node_id: ux.actioncomponent
+    type: actioncomponent
+    layer_id: ux
+    name: Agree With My Reason
+    description: "#2023: on a claim split from the person's own decision reason, one click records their verdict as written; no verdict is recorded without it."
+    attributes: &a1
+      type: button
+    metadata: &a2
+      created_at: 2026-12-05T13:11:08.312Z
+      updated_at: 2026-12-05T13:11:08.312Z
+  after:
+    id: 0a512171-9db8-4969-8136-d90cd5421a6e
+    path: ux.actioncomponent.agree-with-my-reason
+    spec_node_id: ux.actioncomponent
+    type: actioncomponent
+    layer_id: ux
+    name: Agree With My Reason
+    description: "#2023: on a claim split from the person's own decision reason, one click records their verdict as written; no verdict is recorded without it."
+    attributes: *a1
+    metadata: *a2
+    source_reference:
+      provenance: manual
+      locations:
+        - file: ux/src/components/claims/AgreeWithReason.tsx
+          symbol: AgreeWithReason
+  timestamp: 2026-12-08T00:13:13.989Z
+  sequenceNumber: 2
+
+- type: update
+  elementId: application.applicationservice.claim-service
+  layerName: application
+  before:
+    id: fca425d5-8b9d-4c65-8cbe-8070d8fa79d6
+    path: application.applicationservice.claim-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Claim Service
+    description: "A taxonomy's claims: submit by key, triage, verdicts, export. Each claim reads a state derived from its record: open (untriaged), triaged, judged, resolved (an operation naming it applied), not a defect (judged works as designed, judgment call or out of scope) or superseded; lists filter by state (default: still needing attention) and by the proposal a claim's note came from (#2022, #2023, #2028). A changed or cleared verdict keeps the earlier one in the claim's verdict history (#2028); a re-split supersedes the claims it no longer produces instead of deleting them, deleting only those never triaged or judged (#2028). A note's text is stored once (#2028). Marks claims resolved when the operation naming them applies (#2022), records a person's agree on a claim from their own decision reason (#2023), and gives advocate hit rates from judged claims (#2025)."
+    attributes: &a1
+      serviceType: synchronous
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/domain/versioning/claims.py
+          symbol: ClaimService
+        - file: local-server/domain/versioning/claims.py
+          symbol: ClaimState
+    metadata: &a3
+      created_at: 2026-11-19T14:52:22.372Z
+      updated_at: 2026-11-19T14:52:22.372Z
+      version: 1
+  after:
+    id: fca425d5-8b9d-4c65-8cbe-8070d8fa79d6
+    path: application.applicationservice.claim-service
+    spec_node_id: application.applicationservice
+    type: applicationservice
+    layer_id: application
+    name: Claim Service
+    description: "A taxonomy's claims: submit by key, triage, verdicts, export, agree_with_reason (#2023: a person's verdict on a claim split from their own decision reason, as written). Claims read with the proposal their note came from (note_proposal_id) and who decided (note_decided_by)."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-08T00:13:13.993Z
+  sequenceNumber: 3
+
+- type: update
+  elementId: api.operation.list-claims
+  layerName: api
+  before:
+    id: c101123f-d8c1-4d00-971f-fde76ec73eac
+    path: api.operation.list-claims
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: List Claims
+    description: "The taxonomy's claims, oldest first. Filters by state (open, triaged, judged, resolved, not a defect, superseded; default those still needing attention, #2028) and by the proposal a claim's note came from (#2023); each claim carries its state."
+    attributes: &a1
+      operationId: list_claims_api_taxonomies__taxonomy_id__claims_get
+      summary: List Claims
+      tags: claims
+      http_method: GET
+      http_path: /api/taxonomies/{taxonomy_id}/claims
+    source_reference: &a2
+      provenance: extracted
+      locations:
+        - file: local-server/adapters/web/claims_routes.py
+          symbol: list_claims
+    metadata: &a3
+      created_at: 2026-11-19T14:46:21.105Z
+      updated_at: 2026-11-19T14:46:21.105Z
+      version: 1
+  after:
+    id: c101123f-d8c1-4d00-971f-fde76ec73eac
+    path: api.operation.list-claims
+    spec_node_id: api.operation
+    type: operation
+    layer_id: api
+    name: List Claims
+    description: "The taxonomy's claims, oldest first; filters include proposal_id (#2023: claims split from a proposal's operation notes and decision reasons)."
+    attributes: *a1
+    source_reference: *a2
+    metadata: *a3
+  timestamp: 2026-12-08T00:13:14.003Z
+  sequenceNumber: 4
+
+- type: update
+  elementId: testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims
+  layerName: testing
+  before:
+    id: b2cfc911-01d0-4aab-a06d-8f8fbe3f1ad0
+    path: testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: A decided proposal's reasons become triaged claims
+    description: "#2023 over MCP with a decided proposal: notes_to_claims with scope proposal_id then claim_triage stores triaged claims from its op notes and decision reasons; a claim from the reviewer's own reason has no verdict until agree is called."
+    attributes:
+      status: draft
+      implementationFormat: automated
+    metadata: &a1
+      created_at: 2026-12-05T13:11:08.313Z
+      updated_at: 2026-12-05T13:11:08.313Z
+      version: 1
+  after:
+    id: b2cfc911-01d0-4aab-a06d-8f8fbe3f1ad0
+    path: testing.testcasesketch.a-decided-proposals-reasons-become-triaged-claims
+    spec_node_id: testing.testcasesketch
+    type: testcasesketch
+    layer_id: testing
+    name: A decided proposal's reasons become triaged claims
+    description: "#2023 over MCP with a decided proposal: notes_to_claims with scope proposal_id then claim_triage stores triaged claims from its op notes and decision reasons; a claim from the reviewer's own reason has no verdict until agree is called."
+    attributes:
+      status: implemented
+      implementationFormat: automated
+    metadata: *a1
+    source_reference:
+      provenance: manual
+      locations:
+        - file: local-server/tests/integration/mcp/test_mcp_review_claims.py
+          symbol: test_a_decided_proposals_reasons_become_triaged_claims
+  timestamp: 2026-12-08T00:13:14.018Z
+  sequenceNumber: 5
+
+- type: update
+  elementId: product.feature.proposal-review-splits-its-reasons-into-claims
+  layerName: product
+  before:
+    id: 7a0a46bb-a132-4fb3-af99-3297f3ec8b04
+    path: product.feature.proposal-review-splits-its-reasons-into-claims
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Proposal review splits its reasons into claims
+    description: "#2023: once a proposal's operations are decided, an agent runs notes_to_claims with scope proposal_id (proposers' op:<operation id> notes and decision:<decision id> reasons, and advocates' opinions) and then claim_triage on the claims it stored, over MCP (so it works for a mirrored taxonomy such as dr_spec); the proposal tools' descriptions and the practice's proposal review (practice:pr-review, /review-and-merge) say to. Claims split from Austin's own decision reasons wait for his verdict, with a one-click agree on the Claims page; the Claims page filters by the proposal a claim's note came from."
+    attributes:
+      status: planned
+      priority: high
+    metadata: &a1
+      created_at: 2026-12-05T13:11:13.829Z
+      updated_at: 2026-12-05T13:11:13.829Z
+      version: 1
+  after:
+    id: 7a0a46bb-a132-4fb3-af99-3297f3ec8b04
+    path: product.feature.proposal-review-splits-its-reasons-into-claims
+    spec_node_id: product.feature
+    type: feature
+    layer_id: product
+    name: Proposal review splits its reasons into claims
+    description: "#2023: once a proposal's operations are decided, an agent runs notes_to_claims with scope proposal_id (proposers' op:<operation id> notes and decision:<decision id> reasons, and advocates' opinions) and then claim_triage on the claims it stored, over MCP (so it works for a mirrored taxonomy such as dr_spec); the proposal tools' descriptions and the practice's proposal review (practice:pr-review, /review-and-merge) say to. Claims split from Austin's own decision reasons wait for his verdict, with a one-click agree on the Claims page; the Claims page filters by the proposal a claim's note came from."
+    attributes:
+      status: delivered
+      priority: high
+    metadata: *a1
+  timestamp: 2026-12-08T00:13:16.581Z
+  sequenceNumber: 6
+
