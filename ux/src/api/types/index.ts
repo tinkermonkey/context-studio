@@ -4113,7 +4113,12 @@ export interface paths {
      *     chosen_alternative), e.g. a reflection's answers when accepted with an edit.
      *     For an individual create with near matches, {"kind": "existing",
      *     "entity_id"} applies it as that existing individual: nothing is created,
-     *     and relationships that name it by "$ref" point at the existing one.
+     *     and relationships that name it by "$ref" point at the existing one. The
+     *     individual may be one of its possible_duplicates (found since it was
+     *     proposed) as well as a near match. An individual create is still created
+     *     when it has possible duplicates nobody chose; the response shows them on
+     *     its operation, and a create that fails on an exact title clash lists the
+     *     clashing individual there (matched_by title, same_class).
      */
     post: operations["apply_proposal_api_proposals__proposal_id__apply_post"];
     delete?: never;
@@ -7988,6 +7993,12 @@ export interface components {
       proposal?: components["schemas"]["ChangeProposalResponse"] | null;
     };
     /**
+     * DuplicateMatch
+     * @description How an individual create was found to resemble one already in its dataset.
+     * @enum {string}
+     */
+    DuplicateMatch: "title" | "key" | "similarity";
+    /**
      * EdgeEndResponse
      * @description One end of a relationship, with the classes it is typed by.
      */
@@ -11276,6 +11287,64 @@ export interface components {
       };
     };
     /**
+     * PossibleDuplicateResponse
+     * @description An individual already in the dataset that an individual create may duplicate.
+     */
+    PossibleDuplicateResponse: {
+      /**
+       * Individual Id
+       * @description The existing individual
+       */
+      individual_id: string;
+      /**
+       * Title
+       * @description Its title
+       */
+      title: string;
+      /**
+       * Class Ids
+       * @description Its classes
+       */
+      class_ids: string[];
+      /**
+       * Class Titles
+       * @description Their titles, in the same order
+       */
+      class_titles: string[];
+      /** @description Why it was flagged: title (the same title, ignoring case, in any class of the dataset), key (the same individual_key among the create's classes: 'Mastodon' and 'Mastodon Inc.') or similarity (a title embedding at least as close as the recognition threshold) */
+      matched_by: components["schemas"]["DuplicateMatch"];
+      /**
+       * Similarity
+       * @description The title similarity, 0 to 1, when matched_by is similarity
+       */
+      similarity?: number | null;
+      /**
+       * Same Class
+       * @description It is in one of the create's classes; with matched_by title, applying the create as proposed fails (duplicate title)
+       */
+      same_class: boolean;
+      /**
+       * Offered
+       * @description It was among the create's alternatives (near matches) when proposed; false when it is new since
+       */
+      offered: boolean;
+      /**
+       * Created At
+       * @description When it was created
+       */
+      created_at?: string | null;
+      /**
+       * Proposal Id
+       * @description The proposal whose apply created it, when the history says
+       */
+      proposal_id?: string | null;
+      /**
+       * Proposal Title
+       * @description That proposal's title
+       */
+      proposal_title?: string | null;
+    };
+    /**
      * PredicateReference
      * @description Reference to a property/predicate in individual extraction.
      *
@@ -11858,6 +11927,11 @@ export interface components {
        * @description An individual create only: its near matches, individuals already in the dataset it may be. Choose one at apply with chosen_alternatives {"kind": "existing", "entity_id"}
        */
       alternatives?: components["schemas"]["AlternativeResponse"][];
+      /**
+       * Possible Duplicates
+       * @description An individual create that is pending or failed, or was applied by this call: the individuals already in the dataset, as it is now, that it may duplicate, strongest first, with how each matched and where it came from. Evidence only: applying the create still creates it, and nothing merges or rejects it. To use an existing one instead, apply with chosen_alternatives {"kind": "existing", "entity_id"} (an individual flagged since the proposal was made is accepted too). Empty when a read leaves it out (a list) and for a decided create
+       */
+      possible_duplicates?: components["schemas"]["PossibleDuplicateResponse"][];
       scope: components["schemas"]["ChangeScope"];
       status: components["schemas"]["OperationStatus"];
       /**

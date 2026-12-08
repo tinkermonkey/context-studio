@@ -36,6 +36,7 @@ import { EvidencePack, TypeQuestions } from "./TypeQuestions";
 import type { OperationContext } from "../useOperationContext";
 import { CaptionedEvidence, ChangeBlock, ClassRefs, WhyBlock, newInProposal } from "./ReviewChange";
 import { NearMatchChoice } from "../SourcePassage";
+import { PossibleDuplicates } from "./PossibleDuplicates";
 import {
   CREATE_NEW,
   isNearMatch,
@@ -177,6 +178,8 @@ export interface ReviewInspectorProps {
   /** Accept it with a corrected title and, when picked, another class (#2069). */
   onAcceptWithTitle?: (title: string, classId?: string) => void;
   onCorrect: () => void;
+  /** Accept an individual create as an existing individual it may duplicate (#2067). */
+  onUseExisting?: (individualId: string) => void;
   onPickClass: (classId: string) => void;
   /** Accept a relationship with another predicate, source or target. */
   onAcceptEdited: (edit: Record<string, string>) => void;
@@ -543,6 +546,7 @@ export function ReviewInspector({
   titlePrompt = 0,
   onAcceptWithTitle,
   onCorrect,
+  onUseExisting,
   onPickClass,
   onAcceptEdited,
   onReject,
@@ -780,6 +784,9 @@ export function ReviewInspector({
           </FormCallout>
         )
       )}
+      {element && canDecide && onUseExisting && (
+        <PossibleDuplicates operation={operation} onUse={onUseExisting} busy={busy} />
+      )}
       {nearMatch && (
         <NearMatchChoice
           operation={operation}
@@ -969,8 +976,7 @@ export function ReviewInspector({
       <Eyebrow>OR ANOTHER TITLE</Eyebrow>
       {usingExisting && (
         <span className="review-muted" data-testid="review-title-locked">
-          The existing individual keeps its title. Choose Create new to give this one another
-          title.
+          The existing individual keeps its title. Choose Create new to give this one another title.
         </span>
       )}
       <AcceptWithTitle

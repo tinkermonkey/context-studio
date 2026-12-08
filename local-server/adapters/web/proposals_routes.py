@@ -936,7 +936,12 @@ async def apply_proposal(
     chosen_alternative), e.g. a reflection's answers when accepted with an edit.
     For an individual create with near matches, {"kind": "existing",
     "entity_id"} applies it as that existing individual: nothing is created,
-    and relationships that name it by "$ref" point at the existing one.
+    and relationships that name it by "$ref" point at the existing one. The
+    individual may be one of its possible_duplicates (found since it was
+    proposed) as well as a near match. An individual create is still created
+    when it has possible duplicates nobody chose; the response shows them on
+    its operation, and a create that fails on an exact title clash lists the
+    clashing individual there (matched_by title, same_class).
     """
 
     def run() -> ChangeProposalResponse:

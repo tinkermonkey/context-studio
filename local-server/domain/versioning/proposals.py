@@ -203,6 +203,55 @@ class AlternativeKind(str, Enum):
     EXISTING = "existing"
 
 
+class DuplicateMatch(str, Enum):
+    """How an individual create was found to resemble one already in its dataset."""
+
+    # The same title (ignoring case), in any class of the dataset
+    TITLE = "title"
+    # The same `individual_key` among the individuals of its classes ("Mastodon" and "Mastodon Inc.")
+    KEY = "key"
+    # A title embedding at least as close as recognition's threshold
+    SIMILARITY = "similarity"
+
+
+@dataclass(frozen=True)
+class PossibleDuplicate:
+    """
+    An individual already in the dataset that a pending individual create may
+    duplicate, found when the proposal is read or applied (the dataset as it
+    is then). Evidence for a reviewer: nothing acts on it.
+
+    Attributes:
+        individual_id: The existing individual
+        title: Its title
+        class_ids: Its classes
+        class_titles: Their titles, in the same order
+        matched_by: How the create resembles it
+        similarity: The title similarity (0 to 1) when matched_by is similarity
+        same_class: It is in one of the create's classes (an exact title there
+            is what makes the create fail)
+        offered: It was already among the create's near matches (`alternatives`)
+            when the proposal was made, so the card showed it; False means it
+            came into the dataset, or was first matched, since
+        created_at: When the individual was created
+        proposal_id: The proposal whose apply created it, when the change history
+            records one and that still exists
+        proposal_title: That proposal's title
+    """
+
+    individual_id: str
+    title: str
+    class_ids: tuple[str, ...]
+    class_titles: tuple[str, ...]
+    matched_by: DuplicateMatch
+    similarity: float | None
+    same_class: bool
+    offered: bool
+    created_at: datetime | None = None
+    proposal_id: str | None = None
+    proposal_title: str | None = None
+
+
 class RejectionReason(str, Enum):
     """
     Why a reviewer rejected an operation, as a code (beside the free-text note).
@@ -680,6 +729,9 @@ class ProposedOperation:
     text_edits: dict[str, list[dict[str, str]]] = field(default_factory=dict)
     resolves_claim_ids: list[str] = field(default_factory=list)
     split_from: str | None = None
+    # Not stored: set on the proposal an apply returns, for an individual create it
+    # applied, from just before it applied (see ProposalService.possible_duplicates)
+    possible_duplicates: list[PossibleDuplicate] = field(default_factory=list)
     id: str = field(default_factory=lambda: str(uuid4()))
 
     def __post_init__(self) -> None:

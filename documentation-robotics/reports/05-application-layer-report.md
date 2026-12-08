@@ -16,11 +16,11 @@ Application components, services, and interactions.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 237   |
-| Intra-Layer Relationships | 531   |
-| Inter-Layer Relationships | 627   |
-| Inbound Relationships     | 300   |
-| Outbound Relationships    | 327   |
+| Elements                  | 234   |
+| Intra-Layer Relationships | 513   |
+| Inter-Layer Relationships | 624   |
+| Inbound Relationships     | 299   |
+| Outbound Relationships    | 325   |
 
 **Cross-Layer References**:
 
@@ -144,6 +144,7 @@ Application components, services, and interactions.
 | `application.applicationfunction.mapping-rule-replacement-candidates`       | `applicationfunction`      | 4             |
 | `application.applicationfunction.mapping-rules-at-risk`                     | `applicationfunction`      | 2             |
 | `application.applicationfunction.network-metrics-function`                  | `applicationfunction`      | 2             |
+| `application.applicationfunction.possible-duplicate-finder`                 | `applicationfunction`      | 1             |
 | `application.applicationfunction.proposal-amendment`                        | `applicationfunction`      | 2             |
 | `application.applicationfunction.proposal-document-export`                  | `applicationfunction`      | 3             |
 | `application.applicationfunction.proposal-document-import`                  | `applicationfunction`      | 4             |
@@ -246,7 +247,7 @@ Application components, services, and interactions.
 | `application.applicationservice.pipeline-selection-service`                 | `applicationservice`       | 24            |
 | `application.applicationservice.proposal-apply-rules`                       | `applicationservice`       | 3             |
 | `application.applicationservice.proposal-comparison-service`                | `applicationservice`       | 2             |
-| `application.applicationservice.proposal-service`                           | `applicationservice`       | 52            |
+| `application.applicationservice.proposal-service`                           | `applicationservice`       | 53            |
 | `application.applicationservice.reference-source`                           | `applicationservice`       | 5             |
 | `application.applicationservice.revert-service`                             | `applicationservice`       | 6             |
 | `application.applicationservice.review-value-service`                       | `applicationservice`       | 2             |
@@ -3479,6 +3480,20 @@ Application function that computes graph network metrics (centrality, density, c
 | intra-layer | `application.applicationcomponent.network-x-graph-engine-adapter` | `assigned-to` | inbound   |
 | intra-layer | `application.applicationservice.graph-analysis-service`           | `realizes`    | outbound  |
 
+### Possible Duplicate Finder {#possible-duplicate-finder}
+
+**ID**: `application.applicationfunction.possible-duplicate-finder`
+
+**Type**: `applicationfunction`
+
+Finds what a pending or failed individual create may duplicate in its dataset as it is now: the same title in any class, the same individual_key in its classes, or a title embedding at or above the recognition threshold; each match says how it matched and the proposal that landed it. Evidence only: it never merges, rejects or redirects a create (#2067).
+
+#### Relationships
+
+| Type        | Related Element                                   | Predicate  | Direction |
+| ----------- | ------------------------------------------------- | ---------- | --------- |
+| intra-layer | `application.applicationservice.proposal-service` | `realizes` | outbound  |
+
 ### Proposal amendment {#proposal-amendment}
 
 **ID**: `application.applicationfunction.proposal-amendment`
@@ -6145,6 +6160,7 @@ Change proposals: create, decide, apply, reject (always with a reason code), reo
 | intra-layer | `application.applicationfunction.mapping-rule-fix-suggestions`                            | `realizes`   | inbound   |
 | intra-layer | `application.applicationfunction.mapping-rule-replacement-candidates`                     | `realizes`   | inbound   |
 | intra-layer | `application.applicationfunction.mapping-rules-at-risk`                                   | `realizes`   | inbound   |
+| intra-layer | `application.applicationfunction.possible-duplicate-finder`                               | `realizes`   | inbound   |
 | intra-layer | `application.applicationfunction.proposal-amendment`                                      | `realizes`   | inbound   |
 | intra-layer | `application.applicationfunction.proposal-linking`                                        | `realizes`   | inbound   |
 | intra-layer | `application.applicationfunction.proposal-withdrawal`                                     | `realizes`   | inbound   |
@@ -6673,4 +6689,4 @@ datafiles/starter_advocates.json: the five starter advocates' personas (name, co
 
 ---
 
-Generated: 2026-12-08T03:02:02.201Z | Model Version: 0.1.0
+Generated: 2026-12-08T18:27:43.835Z | Model Version: 0.1.0

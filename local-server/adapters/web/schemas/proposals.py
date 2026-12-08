@@ -26,11 +26,13 @@ from domain.versioning.proposals import (
     RUN_METADATA_KEYS,
     ChangeProposal,
     ChangeScope,
+    DuplicateMatch,
     Landing,
     OperationCount,
     OperationKind,
     OperationStatus,
     OperationType,
+    PossibleDuplicate,
     ProposalOrigin,
     ProposalSource,
     ProposalStatus,
@@ -810,6 +812,42 @@ class AlternativeResponse(BaseModel):
     )
 
 
+class PossibleDuplicateResponse(BaseModel):
+    """An individual already in the dataset that an individual create may duplicate."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    individual_id: str = Field(..., description="The existing individual")
+    title: str = Field(..., description="Its title")
+    class_ids: list[str] = Field(..., description="Its classes")
+    class_titles: list[str] = Field(..., description="Their titles, in the same order")
+    matched_by: DuplicateMatch = Field(
+        ...,
+        description="Why it was flagged: title (the same title, ignoring case, in any class "
+        "of the dataset), key (the same individual_key among the create's classes: "
+        "'Mastodon' and 'Mastodon Inc.') or similarity (a title embedding at least as close "
+        "as the recognition threshold)",
+    )
+    similarity: Optional[float] = Field(
+        default=None, description="The title similarity, 0 to 1, when matched_by is similarity"
+    )
+    same_class: bool = Field(
+        ...,
+        description="It is in one of the create's classes; with matched_by title, applying "
+        "the create as proposed fails (duplicate title)",
+    )
+    offered: bool = Field(
+        ...,
+        description="It was among the create's alternatives (near matches) when proposed; "
+        "false when it is new since",
+    )
+    created_at: Optional[datetime] = Field(default=None, description="When it was created")
+    proposal_id: Optional[str] = Field(
+        default=None, description="The proposal whose apply created it, when the history says"
+    )
+    proposal_title: Optional[str] = Field(default=None, description="That proposal's title")
+
+
 class ProposedOperationResponse(BaseModel):
     """One proposed operation and its outcome."""
 
@@ -838,6 +876,16 @@ class ProposedOperationResponse(BaseModel):
         description="An individual create only: its near matches, individuals already in the "
         'dataset it may be. Choose one at apply with chosen_alternatives {"kind": "existing", '
         '"entity_id"}',
+    )
+    possible_duplicates: list[PossibleDuplicateResponse] = Field(
+        default_factory=list,
+        description="An individual create that is pending or failed, or was applied by this "
+        "call: the individuals already in the dataset, as it is now, that it may duplicate, "
+        "strongest first, with how each matched and where it came from. Evidence only: "
+        "applying the create still creates it, and nothing merges or rejects it. To use an "
+        'existing one instead, apply with chosen_alternatives {"kind": "existing", '
+        '"entity_id"} (an individual flagged since the proposal was made is accepted too). '
+        "Empty when a read leaves it out (a list) and for a decided create",
     )
     scope: ChangeScope
     status: OperationStatus
@@ -1132,6 +1180,7 @@ class ChangeProposalResponse(BaseModel):
         domain_range_mismatches: Optional[dict[str, str]] = None,
         links: Collection[ProposalLinkResponse] = (),
         mapping_uses: Optional[dict[str, list[MappingUse]]] = None,
+        possible_duplicates: Optional[dict[str, list[PossibleDuplicate]]] = None,
     ) -> "ChangeProposalResponse":
         """
         Build the response, flagging the operations in stale_ids, with their blockers.
@@ -1145,6 +1194,7 @@ class ChangeProposalResponse(BaseModel):
             alternative_titles: See ProposalService.alternative_titles
             domain_range_mismatches: See ProposalService.domain_range_mismatches
             mapping_uses: See ProposalService.mapping_uses
+            possible_duplicates: See ProposalService.possible_duplicates
         """
         blockers = blockers or {}
         checks = replacement_checks or {}
@@ -1188,6 +1238,11 @@ class ChangeProposalResponse(BaseModel):
                 operation.mapping_in_use = MappingInUseResponse.from_domain(
                     found, proposal.taxonomy_id
                 )
+        flags = possible_duplicates or {}
+        for operation in response.operations:
+            operation.possible_duplicates = [
+                PossibleDuplicateResponse.model_validate(d) for d in flags.get(operation.id, [])
+            ]
         titles = alternative_titles or {}
         for operation in response.operations:
             for alternative in operation.alternatives:

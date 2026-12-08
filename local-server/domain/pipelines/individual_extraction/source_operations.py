@@ -172,7 +172,7 @@ def plan_individual_operations(
         for key, individual in individuals.items()
     }
     folded = _fold_head_words(individuals, existing_ids)
-    existing_keys = _ExistingKeys(repo, dataset_id)
+    existing_keys = ExistingKeys(repo, dataset_id)
     # Individual key -> "$ref" of its create, or the existing individual's id
     resolved: dict[str, str] = {}
     # "$ref" of an individual create -> its classes
@@ -388,7 +388,7 @@ def _fold_head_words(
     return folded
 
 
-class _ExistingKeys:
+class ExistingKeys:
     """
     The dataset's existing individuals of each class by their `LabelKeys` key
     among the class's titles, read once a class.

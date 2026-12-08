@@ -1,6 +1,6 @@
 # Intra-layer relationships
 # Format: source_id -> predicate -> target_id
-# Last updated: 2026-12-08T17:02:49.404Z
+# Last updated: 2026-12-08T17:39:24.464Z
 
 - source: motivation.meaning.knowledge-as-infrastructure
   target: motivation.value.knowledge-reusability
@@ -21811,6 +21811,16 @@
   category: structural
 - source: ux.view.proposal-detail-view
   target: ux.actioncomponent.accept-with-another-title
+  predicate: composes
+  layer: ux
+  category: structural
+- source: application.applicationfunction.possible-duplicate-finder
+  target: application.applicationservice.proposal-service
+  predicate: realizes
+  layer: application
+  category: structural
+- source: ux.view.proposal-detail-view
+  target: ux.actioncomponent.use-possible-duplicate
   predicate: composes
   layer: ux
   category: structural

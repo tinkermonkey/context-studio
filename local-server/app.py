@@ -51,6 +51,7 @@ from adapters.chat.tools import ToolBase, build_chat_tools
 from adapters.config.json_store import JSONFileConfigStore
 from adapters.decision.registry import build_decision_models
 from adapters.demo import CanonDemoDatasetLoader
+from adapters.embedding.caching_embedding_service import CachingEmbeddingService
 from adapters.embedding.fake_embedding_service import FakeEmbeddingService
 from adapters.embedding.sentence_transformer import SentenceTransformerEmbedding
 from adapters.events.change_recorder import ChangeEventRecorder
@@ -200,6 +201,7 @@ from domain.ontology.ports import OntologyRepository
 from domain.ontology.services import OntologyService
 from domain.pipelines.bootstrap import register_pipelines
 from domain.pipelines.claim_triage.categories import ClaimTriageCategories
+from domain.pipelines.individual_extraction.possible_duplicates import IndividualDuplicateFinder
 from domain.pipelines.proposal_comparison import ProposalComparisonService
 from domain.pipelines.from_scratch import FromScratchReviewService
 from domain.pipelines.review_value import ReviewValueService
@@ -637,6 +639,13 @@ async def lifespan(app: FastAPI):
             mapping_service=mapping_service,
             litmus_service=litmus_service,
             claims=SQLiteClaimRepository(shared_session_factory),
+            duplicates=IndividualDuplicateFinder(
+                cast(OntologyRepository, ontology_repo),
+                individual_index=individual_vector_index,
+                embedding_service=CachingEmbeddingService(embedding_service),
+                threshold=settings.recognition.individual_match_threshold,
+                changes=change_repo,
+            ),
         )
         approval_policy_service = ApprovalPolicyService(
             approval_policy_repo, cast(OntologyRepository, ontology_repo)

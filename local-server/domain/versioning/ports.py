@@ -21,6 +21,7 @@ from domain.versioning.proposals import (
     OperationCount,
     ProposalFilter,
     ProposalLink,
+    PossibleDuplicate,
     ProposalStatus,
     ProposedOperation,
 )
@@ -58,6 +59,14 @@ class ChangeRepository(Protocol):
         limit: Optional[int] = 100,
     ) -> ChangeHistoryResult:
         """Get change events with optional filters, returning paginated results with total count."""
+        ...
+
+    def creation_runs(self, entity_ids: Sequence[str]) -> dict[str, Optional[str]]:
+        """
+        For each of these entities that has a create event, the batch run (a
+        proposal's id, an import's) of its earliest one; None when that event
+        has no batch run. Entities with no create event are absent. One read.
+        """
         ...
 
     def mark_processed(self, event_ids: list[str]) -> None:
@@ -401,5 +410,25 @@ class ProposalApplyRules(Protocol):
 
         Raises:
             ValueError: With the reason, when it is refused
+        """
+        ...
+
+
+class PossibleDuplicateFinder(Protocol):
+    """Port for finding the individuals of a dataset that individual creates may duplicate."""
+
+    def find(
+        self, dataset_id: str, creates: Mapping[str, tuple[str, Sequence[str], Sequence[str]]]
+    ) -> dict[str, list[PossibleDuplicate]]:
+        """
+        The dataset as it is now, searched for what each create may duplicate.
+
+        Args:
+            dataset_id: The dataset the creates would go into
+            creates: Key (an operation id) -> (title, class ids, the ids of the near
+                matches it already offers)
+
+        Returns:
+            Key -> its possible duplicates, best match first; a key without any is absent
         """
         ...

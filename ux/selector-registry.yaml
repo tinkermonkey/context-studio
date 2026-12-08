@@ -4136,6 +4136,18 @@ selectors:
   - selector: operation-near-match-option-*
     component: src/components/proposals/SourcePassage.tsx
     description: 'Near-match choice: one option by existing individual id, or "new" for Create new'
+  - selector: review-possible-duplicates
+    component: src/components/proposals/review/PossibleDuplicates.tsx
+    description: '"Possible duplicate" callout (#2067) on an individual create awaiting its decision (pending or failed) that matches individuals already in the dataset as it is now: each match, why it matched and where it came from; evidence only'
+  - selector: review-possible-duplicate-*
+    component: src/components/proposals/review/PossibleDuplicates.tsx
+    description: "One possible duplicate, by existing individual id (its title, how it matched, the origin line, the use button)"
+  - selector: review-possible-duplicate-origin-*
+    component: src/components/proposals/review/PossibleDuplicates.tsx
+    description: '"landed 10m ago from proposal <link>" for a possible duplicate, by individual id; the link opens that proposal'
+  - selector: review-use-possible-duplicate-*
+    component: src/components/proposals/review/PossibleDuplicates.tsx
+    description: '"Use this one" (or "Use the existing one" on an exact title clash that failed the create), by individual id: applies the create as that individual with chosen_alternatives, so relationships follow it'
   - selector: operation-near-match-chip-*
     component: src/components/proposals/review/RowFlags.tsx
     description: 'Operations table status cell: "near match" on an individual create with alternatives, "used existing" once it applied as one'

@@ -16,8 +16,8 @@ User interface components, screens, and user experience elements.
 
 | Metric                    | Count |
 | ------------------------- | ----- |
-| Elements                  | 305   |
-| Intra-Layer Relationships | 522   |
+| Elements                  | 306   |
+| Intra-Layer Relationships | 523   |
 | Inter-Layer Relationships | 450   |
 | Inbound Relationships     | 108   |
 | Outbound Relationships    | 342   |
@@ -44,6 +44,7 @@ User interface components, screens, and user experience elements.
 | `ux.actioncomponent.revert-control`                 | `actioncomponent`   | 4             |
 | `ux.actioncomponent.review-focus-enter`             | `actioncomponent`   | 1             |
 | `ux.actioncomponent.review-focus-toggle`            | `actioncomponent`   | 1             |
+| `ux.actioncomponent.use-possible-duplicate`         | `actioncomponent`   | 1             |
 | `ux.actioncomponent.wide-diff-button`               | `actioncomponent`   | 3             |
 | `ux.componentinstance.list-rail`                    | `componentinstance` | 3             |
 | `ux.componentinstance.proposal-rationale`           | `componentinstance` | 1             |
@@ -314,7 +315,7 @@ User interface components, screens, and user experience elements.
 | `ux.view.properties-view`                           | `view`              | 4             |
 | `ux.view.property-drawer`                           | `view`              | 21            |
 | `ux.view.proposal-compare-view`                     | `view`              | 9             |
-| `ux.view.proposal-detail-view`                      | `view`              | 54            |
+| `ux.view.proposal-detail-view`                      | `view`              | 55            |
 | `ux.view.proposals-view`                            | `view`              | 3             |
 | `ux.view.propose-delete-drawer`                     | `view`              | 3             |
 | `ux.view.propose-mapping-change-drawer`             | `view`              | 5             |
@@ -1097,6 +1098,29 @@ Focus / Leave focus in the operations pane header (aria-pressed, F): puts the so
 | inter-layer | `testing.testcasesketch.focus-mode-covers-the-window-and-escape-leaves` | `tests`     | inbound   |
 | inter-layer | `motivation.requirement.review-columns-go-full-screen-together`         | `satisfies` | outbound  |
 | intra-layer | `ux.view.proposal-detail-view`                                          | `composes`  | inbound   |
+
+### Use Possible Duplicate {#use-possible-duplicate}
+
+**ID**: `ux.actioncomponent.use-possible-duplicate`
+
+**Type**: `actioncomponent`
+
+Possible duplicate callout in the review inspector, on an individual create awaiting a decision: each match found since the proposal was made, why it matched and the proposal that landed it, with Use this one, which applies the create as that individual through chosen_alternatives so its relationships follow it. A create that failed on an exact title clash offers the clashing one as Use the existing one (#2067).
+
+#### Attributes
+
+| Name    | Value        |
+| ------- | ------------ |
+| channel | web          |
+| label   | Use this one |
+| style   | secondary    |
+| type    | button       |
+
+#### Relationships
+
+| Type        | Related Element                | Predicate  | Direction |
+| ----------- | ------------------------------ | ---------- | --------- |
+| intra-layer | `ux.view.proposal-detail-view` | `composes` | inbound   |
 
 ### Wide Diff Button {#wide-diff-button}
 
@@ -7482,6 +7506,7 @@ The one review surface for a proposal (ProposalDetailPage): header (its id chip 
 | intra-layer | `ux.actioncomponent.revert-control`                                          | `composes`  | outbound  |
 | intra-layer | `ux.actioncomponent.review-focus-enter`                                      | `composes`  | outbound  |
 | intra-layer | `ux.actioncomponent.review-focus-toggle`                                     | `composes`  | outbound  |
+| intra-layer | `ux.actioncomponent.use-possible-duplicate`                                  | `composes`  | outbound  |
 | intra-layer | `ux.actioncomponent.wide-diff-button`                                        | `composes`  | outbound  |
 | intra-layer | `ux.componentinstance.list-rail`                                             | `composes`  | outbound  |
 | intra-layer | `ux.componentinstance.proposal-rationale`                                    | `composes`  | outbound  |
@@ -8141,4 +8166,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-08T17:02:49.467Z | Model Version: 0.1.0
+Generated: 2026-12-08T17:39:24.524Z | Model Version: 0.1.0
