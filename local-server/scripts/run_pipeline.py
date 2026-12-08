@@ -14,6 +14,10 @@ the implementation as the app's background worker hands them
 (build_orchestrator_services). Proposals a run makes land in the workspace for
 review, as they do from the app.
 
+A run ends with a one-screen summary (summarize_run): what ran, its status, the
+counts, the proposal id and the cost. It goes to stdout when --output names a
+file, and to stderr when stdout carries the result.
+
 Usage (from local-server/, venv active):
     python scripts/run_pipeline.py \\
         --type individual_extraction \\
@@ -278,6 +282,12 @@ def main() -> int:
             # Print to stdout
             print(json.dumps(result, indent=2))
 
+        # The summary shares stdout with the result only when no --output is given
+        print(
+            summarize_run(selection, result_state),
+            file=sys.stdout if args.output else sys.stderr,
+        )
+
         # Log iteration if requested
         if args.log_iteration is not None:
             _append_iteration_log(
@@ -294,6 +304,7 @@ def main() -> int:
 
     except Exception as exc:
         _logger.error(f"Pipeline execution failed: {exc}", exc_info=exc)
+        print(f"status: failed\nerror: {exc}", file=sys.stderr)
 
         # Log the error if iteration logging is enabled and required variables are available
         if args.log_iteration is not None and ptype is not None and input_data is not None:
@@ -311,6 +322,35 @@ def main() -> int:
                 _logger.error(f"Failed to log iteration: {log_exc}")
 
         return 1
+
+
+def summarize_run(selection: PipelineSelection, state: PipelineState) -> str:
+    """
+    The one-screen summary a run ends with: what ran, its status, the single
+    values of its result (counts, the proposal id, cost; a list or mapping as
+    its size) and the run's LLM usage that the result does not already carry.
+    """
+    result = state.result or {}
+    lines = [
+        f"pipeline: {selection.pipeline_type.value}",
+        f"implementation: {selection.implementation_id}",
+        f"configuration: {selection.configuration_ref}",
+        f"status: {result.get('status', state.current_status.value)}",
+    ]
+    for key, value in result.items():
+        if key == "status":
+            continue
+        if isinstance(value, list):
+            value = f"{len(value)} items"
+        elif isinstance(value, dict):
+            value = f"{len(value)} entries"
+        lines.append(f"{key}: {value}")
+    for key in ("model", "tokens_in", "tokens_out", "cost_usd", "wall_ms"):
+        if key not in result and state.llm_metadata.get(key) is not None:
+            lines.append(f"{key}: {state.llm_metadata[key]}")
+    if state.parse_warnings:
+        lines.append(f"warnings: {len(state.parse_warnings)}")
+    return "\n".join(lines)
 
 
 def build_app_state(
