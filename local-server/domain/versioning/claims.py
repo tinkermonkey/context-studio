@@ -359,15 +359,17 @@ class ClaimService:
         `unresolved_refs`. A replaced claim keeps its id and creation time. When
         its text changes, a claim never triaged or judged is rewritten in place;
         one that was is superseded (kept, with its answers) and the new text is
-        a new claim under the same key.
+        a new claim under the same key. A claim that carries `superseded_at` is
+        stored as it is, superseded, with its verdict and history (an export read
+        back in); it is not matched by key.
 
         Raises:
             EntityNotFoundError: If the taxonomy doesn't exist
             ValueError: If a claim names another taxonomy or a subject outside
-                this one, or two claims share a key
+                this one, or two current claims share a key
         """
         self._require_taxonomy(taxonomy_id)
-        keys = [c.key for c in claims]
+        keys = [c.key for c in claims if c.superseded_at is None]
         duplicates = sorted({k for k in keys if keys.count(k) > 1})
         if duplicates:
             raise ValueError(f"Claim keys repeat: {', '.join(duplicates)}")

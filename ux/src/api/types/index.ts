@@ -6611,6 +6611,23 @@ export interface components {
       unresolved_refs?: string[];
       /** Proposed Change */
       proposed_change?: string | null;
+      /**
+       * Superseded At
+       * @description When a re-split of the claim's note dropped it; null while current. A claim that carries it is stored as superseded, with its verdict and history
+       */
+      superseded_at?: string | null;
+      /**
+       * Superseded By
+       * @description The run of that re-split, if a run did it
+       */
+      superseded_by?: string | null;
+      /** @description Kept only on a claim stored new (its first verdict) */
+      verdict?: components["schemas"]["ClaimVerdictSchema"] | null;
+      /**
+       * Verdict History
+       * @description Every verdict given on the claim and every clearing of one, oldest first; kept only on a claim stored new
+       */
+      verdict_history?: components["schemas"]["ClaimVerdictEntrySchema"][];
     };
     /**
      * ClaimResponse
@@ -6655,14 +6672,6 @@ export interface components {
       unresolved_refs?: string[];
       /** Proposed Change */
       proposed_change?: string | null;
-      /** Id */
-      id: string;
-      /** Taxonomy Id */
-      taxonomy_id: string;
-      /** Source Run Id */
-      source_run_id?: string | null;
-      /** @description superseded once a re-split of its note no longer produced it, else resolved once an applied proposal operation names it, else not_a_defect or judged once a person judged it (not a real defect, or a real one), else triaged once a decision model answered about it, else open */
-      state: components["schemas"]["ClaimState"];
       /**
        * Superseded At
        * @description When a re-split of the claim's note dropped it; null while current
@@ -6673,11 +6682,20 @@ export interface components {
        * @description The run of that re-split, if a run did it
        */
       superseded_by?: string | null;
+      verdict?: components["schemas"]["ClaimVerdictSchema"] | null;
       /**
        * Verdict History
        * @description Every verdict given on the claim and every clearing of one, oldest first
        */
       verdict_history?: components["schemas"]["ClaimVerdictEntrySchema"][];
+      /** Id */
+      id: string;
+      /** Taxonomy Id */
+      taxonomy_id: string;
+      /** Source Run Id */
+      source_run_id?: string | null;
+      /** @description superseded once a re-split of its note no longer produced it, else resolved once an applied proposal operation names it, else not_a_defect or judged once a person judged it (not a real defect, or a real one), else triaged once a decision model answered about it, else open */
+      state: components["schemas"]["ClaimState"];
       /**
        * Resolved By Operation Id
        * @description The applied operation that resolved it; null while none has
@@ -6699,7 +6717,6 @@ export interface components {
        */
       note_decided_by?: string | null;
       triage?: components["schemas"]["ClaimTriageSchema"] | null;
-      verdict?: components["schemas"]["ClaimVerdictSchema"] | null;
       /**
        * Created At
        * Format: date-time

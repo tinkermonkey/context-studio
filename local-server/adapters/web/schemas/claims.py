@@ -21,33 +21,6 @@ from domain.versioning.claims import (
 SCORE = Field(default=None, ge=0, le=3, description="0 to 3")
 
 
-class ClaimInput(BaseModel):
-    """One claim to add, or to replace by key."""
-
-    key: str = Field(..., min_length=1, max_length=255, description='"<note_ref>#<n>"')
-    text: str = Field(..., min_length=1, description="The claim, in a sentence or two")
-    note_ref: str = Field(..., min_length=1, max_length=255, description="The note it came from")
-    note_source: NoteSource = Field(..., description="maintainer or reviewer")
-    note_text: Optional[str] = Field(default=None, description="The note's full text")
-    subject_id: Optional[str] = Field(default=None, description="The entity the note was about")
-    category_hint: Optional[str] = Field(default=None, max_length=100)
-    affected_ids: list[str] = Field(
-        default_factory=list,
-        description="Entities the claim names; ids that match none move to unresolved_refs",
-    )
-    unresolved_refs: list[str] = Field(default_factory=list)
-    proposed_change: Optional[str] = None
-
-    def to_domain(self, taxonomy_id: str, source_run_id: Optional[str] = None) -> Claim:
-        return Claim(taxonomy_id=taxonomy_id, source_run_id=source_run_id, **self.model_dump())
-
-
-class ClaimsSubmitRequest(BaseModel):
-    """Claims to add or replace, matched by key within the taxonomy."""
-
-    claims: list[ClaimInput] = Field(..., min_length=1, max_length=1000)
-
-
 class ClaimTriageSchema(BaseModel):
     """A decision model's answers about a claim."""
 
@@ -112,6 +85,57 @@ class ClaimVerdictEntrySchema(BaseModel):
     @classmethod
     def from_domain(cls, entry: ClaimVerdictEntry) -> "ClaimVerdictEntrySchema":
         return cls(**asdict(entry))
+
+
+class ClaimInput(BaseModel):
+    """One claim to add, or to replace by key."""
+
+    key: str = Field(..., min_length=1, max_length=255, description='"<note_ref>#<n>"')
+    text: str = Field(..., min_length=1, description="The claim, in a sentence or two")
+    note_ref: str = Field(..., min_length=1, max_length=255, description="The note it came from")
+    note_source: NoteSource = Field(..., description="maintainer or reviewer")
+    note_text: Optional[str] = Field(default=None, description="The note's full text")
+    subject_id: Optional[str] = Field(default=None, description="The entity the note was about")
+    category_hint: Optional[str] = Field(default=None, max_length=100)
+    affected_ids: list[str] = Field(
+        default_factory=list,
+        description="Entities the claim names; ids that match none move to unresolved_refs",
+    )
+    unresolved_refs: list[str] = Field(default_factory=list)
+    proposed_change: Optional[str] = None
+    # What an export carries, so it can be submitted back (see ClaimService.submit)
+    superseded_at: Optional[datetime] = Field(
+        default=None,
+        description="When a re-split of the claim's note dropped it; null while current. A "
+        "claim that carries it is stored as superseded, with its verdict and history",
+    )
+    superseded_by: Optional[str] = Field(
+        default=None, description="The run of that re-split, if a run did it"
+    )
+    verdict: Optional[ClaimVerdictSchema] = Field(
+        default=None, description="Kept only on a claim stored new (its first verdict)"
+    )
+    verdict_history: list[ClaimVerdictEntrySchema] = Field(
+        default_factory=list,
+        description="Every verdict given on the claim and every clearing of one, oldest "
+        "first; kept only on a claim stored new",
+    )
+
+    def to_domain(self, taxonomy_id: str, source_run_id: Optional[str] = None) -> Claim:
+        fields = self.model_dump(exclude={"verdict", "verdict_history"})
+        return Claim(
+            taxonomy_id=taxonomy_id,
+            source_run_id=source_run_id,
+            verdict=ClaimVerdict(**self.verdict.model_dump()) if self.verdict else None,
+            verdict_history=[ClaimVerdictEntry(**e.model_dump()) for e in self.verdict_history],
+            **fields,
+        )
+
+
+class ClaimsSubmitRequest(BaseModel):
+    """Claims to add or replace, matched by key within the taxonomy."""
+
+    claims: list[ClaimInput] = Field(..., min_length=1, max_length=1000)
 
 
 class ClaimCategoriesResponse(BaseModel):

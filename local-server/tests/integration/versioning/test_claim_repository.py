@@ -4,6 +4,7 @@ keys enforced; the in-memory fake must behave the same.
 """
 
 import tempfile
+from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -27,6 +28,8 @@ from domain.versioning.claims import (
     ClaimStateFilter,
     ClaimTriage,
     ClaimVerdict,
+    ClaimVerdictEntry,
+    NoteSource,
     Validity,
 )
 from tests.fakes.fake_claim_repository import FakeClaimRepository
@@ -337,3 +340,42 @@ def test_a_note_is_one_row_and_its_verdicts_go_with_the_claim(session_factory, o
     with session_factory() as session:
         # a was judged once, though its verdict is cleared: superseded, its history stays
         assert session.query(ClaimVerdictRecord).count() == 2
+
+
+def test_a_superseded_claim_is_stored_as_it_was_with_its_history(repo, ontology_repo):
+    verdict = ClaimVerdict(
+        validity=Validity.REAL_DEFECT, adjudicated_by="user", adjudicated_at=WHEN
+    )
+    history = [
+        ClaimVerdictEntry(
+            validity=Validity.REAL_DEFECT, adjudicated_by="user", adjudicated_at=WHEN
+        ),
+        ClaimVerdictEntry(validity=None, adjudicated_by="user", adjudicated_at=WHEN),
+        ClaimVerdictEntry(
+            validity=Validity.REAL_DEFECT, adjudicated_by="user", adjudicated_at=WHEN
+        ),
+    ]
+    old = Claim(
+        taxonomy_id=TAXONOMY,
+        key="n1#1",
+        text="Old",
+        note_ref="n1",
+        note_source=NoteSource.MAINTAINER,
+        verdict=verdict,
+        verdict_history=history,
+        superseded_at=WHEN,
+        superseded_by="run-1",
+    )
+    current = replace(old, text="New", verdict=None, verdict_history=[], superseded_at=None)
+
+    first = repo.upsert([old, current])
+    again = repo.upsert([old, current])
+
+    assert [c.state for c in first] == [ClaimState.SUPERSEDED, ClaimState.OPEN]
+    assert first[0].superseded_by == "run-1"
+    assert [(e.validity, e.adjudicated_at) for e in first[0].verdict_history] == [
+        (e.validity, WHEN) for e in history
+    ]
+    assert [c.id for c in again] == [c.id for c in first]
+    everything = ClaimFilter(taxonomy_id=TAXONOMY, states=ClaimStateFilter.ALL.states())
+    assert repo.count_claims(everything) == 2

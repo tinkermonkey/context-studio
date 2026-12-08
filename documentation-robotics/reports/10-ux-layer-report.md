@@ -5583,7 +5583,7 @@ Chat with the workspace assistant: streamed turns, tool calls and page context.
 
 **Type**: `subview`
 
-Inspector for one claim: state, triage answers, verdict form and verdict history, the proposal that resolved it or the split that superseded it (#2022, #2028), and Agree for a claim from the person's own decision reason (#2023). The verdict form offers the categories the claim's triage run used (from its triage probabilities) plus the neutral default categories, not a client's list.
+Inspector for one claim: state, triage answers, verdict form and verdict history (every earlier verdict and clearing: who, when, what), the proposal that resolved it (#2022) or the re-split that superseded it (claim-superseded line, #2028), and Agree for a claim from the person's own decision reason (#2023). The verdict form offers the categories the claim's triage run used (from its triage probabilities) plus the neutral default categories, not a client's list.
 
 #### Relationships
 
@@ -6482,7 +6482,7 @@ Confirm a delete that cascades to dependent entities.
 
 **Type**: `view`
 
-A taxonomy's claims with triage and verdicts, filtered by state (default those still needing attention) and by proposal (?proposal), each row with its state (#2022, #2023, #2028).
+A taxonomy's claims with triage and verdicts, filtered by state (a radio dropdown: needs attention is the default and is left out of the URL; all and each of the six states are the others) and by proposal (?proposal), each row with its state (#2022, #2023, #2028).
 
 #### Attributes
 
@@ -8074,4 +8074,4 @@ Wide side-by-side diff over the source and list panes (the inspector stays besid
 
 ---
 
-Generated: 2026-12-07T22:04:35.798Z | Model Version: 0.1.0
+Generated: 2026-12-08T01:12:38.502Z | Model Version: 0.1.0

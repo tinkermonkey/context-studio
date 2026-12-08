@@ -268,6 +268,22 @@ def _note_for(session: Session, claim: Claim, now: datetime) -> ClaimNoteRecord:
     return note
 
 
+def _log_entry(session: Session, claim_id: str, entry: ClaimVerdictEntry) -> None:
+    """Add a verdict history entry as it is (a restored claim keeps its history)."""
+    session.add(
+        ClaimVerdictRecord(
+            claim_id=claim_id,
+            validity=entry.validity.value if entry.validity else None,
+            category=entry.category,
+            severity=entry.severity,
+            fix_scope=entry.fix_scope,
+            rationale=entry.rationale,
+            adjudicated_by=entry.adjudicated_by,
+            adjudicated_at=entry.adjudicated_at,
+        )
+    )
+
+
 def _log_verdict(
     session: Session, claim_id: str, verdict: Optional[ClaimVerdict], cleared_by: str = ""
 ) -> None:
@@ -306,6 +322,51 @@ def _is_answered(session: Session, row: ClaimRecord) -> bool:
     )
 
 
+def _log_new_claim(session: Session, row: ClaimRecord, claim: Claim) -> None:
+    """A new claim's verdict history: the one it carries, else its verdict as the first line."""
+    if claim.verdict_history:
+        for entry in claim.verdict_history:
+            _log_entry(session, str(row.id), entry)
+    elif claim.verdict:
+        _log_verdict(session, str(row.id), claim.verdict)
+
+
+def _restore_superseded(
+    session: Session, claim: Claim, note: ClaimNoteRecord, now: datetime
+) -> str:
+    """
+    Store a claim that was superseded elsewhere (an export read back in), with its
+    verdict and history, unless this taxonomy already has that superseded claim.
+    Returns its id.
+    """
+    existing = (
+        session.query(ClaimRecord)
+        .filter_by(taxonomy_id=claim.taxonomy_id, key=claim.key, text=claim.text)
+        .filter(ClaimRecord.superseded_at == claim.superseded_at)
+        .first()
+    )
+    if existing is not None:
+        return str(existing.id)
+    taken = session.get(ClaimRecord, claim.id) is not None
+    row = ClaimRecord(
+        id=str(uuid4()) if taken else claim.id,
+        taxonomy_id=claim.taxonomy_id,
+        key=claim.key,
+        note_id=note.id,
+        triage=triage_to_json(claim.triage) if claim.triage else None,
+        verdict=verdict_to_json(claim.verdict) if claim.verdict else None,
+        superseded_at=claim.superseded_at,
+        superseded_by=claim.superseded_by,
+        created_at=claim.created_at,
+        updated_at=now,
+        **_content(claim),
+    )
+    session.add(row)
+    session.flush()
+    _log_new_claim(session, row, claim)
+    return str(row.id)
+
+
 class SQLiteClaimRepository:
     """ClaimRepository over local.db's claims, claim_notes and claim_verdicts tables."""
 
@@ -318,6 +379,9 @@ class SQLiteClaimRepository:
             ids = []
             for claim in claims:
                 note = _note_for(session, claim, now)
+                if claim.superseded_at is not None:
+                    ids.append(_restore_superseded(session, claim, note, now))
+                    continue
                 row = (
                     session.query(ClaimRecord)
                     .filter_by(taxonomy_id=claim.taxonomy_id, key=claim.key)
@@ -344,8 +408,7 @@ class SQLiteClaimRepository:
                     )
                     session.add(row)
                     session.flush()
-                    if claim.verdict:
-                        _log_verdict(session, str(row.id), claim.verdict)
+                    _log_new_claim(session, row, claim)
                 else:
                     for name, value in _content(claim).items():
                         setattr(row, name, value)

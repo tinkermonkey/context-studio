@@ -1959,7 +1959,7 @@ At most one relationship per (source, target, property definition) triple.
 
 **Type**: `validationrule`
 
-A claim's key is unique within its taxonomy (resubmitting a claim updates it).
+A current claim's key is unique within its taxonomy (resubmitting a claim updates it): a partial unique index on (taxonomy_id, key) where superseded_at is null, so superseded claims may repeat a key (#2028).
 
 #### Attributes
 
@@ -2019,4 +2019,4 @@ A proposal's operations have distinct sequence numbers.
 
 ---
 
-Generated: 2026-12-08T00:45:08.875Z | Model Version: 0.1.0
+Generated: 2026-12-08T01:12:38.502Z | Model Version: 0.1.0

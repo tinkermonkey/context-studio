@@ -124,7 +124,14 @@ The claims API exports a taxonomy's claims as JSONL too
 its ids, state, triage, verdict, verdict history and supersession. It carries
 every claim, superseded ones included, unless `state` says otherwise, so a
 taxonomy's claims travel and back up as one file. That export is a record of
-the workspace, not a claims file.
+the workspace, not a claims file. It submits back as it is
+(`POST /api/taxonomies/{id}/claims` with `{"claims": [...]}`): a line with
+`superseded_at` is restored as a superseded claim with its verdict and verdict
+history, a claim new to the workspace keeps the history it carries, and a claim
+already there is left as it is, so submitting an export again changes nothing.
+Triage and resolution belong to the workspace and do not travel, and a line's
+entity ids are the source workspace's: a subject id this taxonomy lacks is
+refused, and an affected id it lacks moves to the claim's unresolved refs.
 
 ## Categories
 

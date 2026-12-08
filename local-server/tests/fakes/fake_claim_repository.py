@@ -27,6 +27,23 @@ class FakeClaimRepository:
         now = datetime.now(timezone.utc)
         stored = []
         for claim in claims:
+            if claim.superseded_at is not None:
+                twin = next(
+                    (
+                        c
+                        for c in self.claims.values()
+                        if (c.taxonomy_id, c.key, c.text, c.superseded_at)
+                        == (claim.taxonomy_id, claim.key, claim.text, claim.superseded_at)
+                    ),
+                    None,
+                )
+                saved = twin or replace(claim, id=self._free_id(claim.id), updated_at=now)
+                if twin is None and saved.verdict is not None and not saved.verdict_history:
+                    saved = replace(saved, verdict_history=[self._entry(saved.verdict)])
+                self.claims[saved.id] = saved
+                self._share_note(saved)
+                stored.append(saved)
+                continue
             existing = self._by_key(claim.taxonomy_id, claim.key)
             if existing is not None and existing.text != claim.text and self._answered(existing):
                 self.claims[existing.id] = replace(
@@ -35,7 +52,7 @@ class FakeClaimRepository:
                 existing = None
             if existing is None:
                 saved = replace(claim, id=self._free_id(claim.id), updated_at=now)
-                if saved.verdict is not None:
+                if saved.verdict is not None and not saved.verdict_history:
                     saved = replace(saved, verdict_history=[self._entry(saved.verdict)])
             else:
                 saved = replace(

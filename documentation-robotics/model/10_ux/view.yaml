@@ -160,7 +160,7 @@ ux.view.claims-view:
   type: view
   layer_id: ux
   name: Claims View
-  description: "A taxonomy's claims with triage and verdicts, filtered by state (default those still needing attention) and by proposal (?proposal), each row with its state (#2022, #2023, #2028)."
+  description: "A taxonomy's claims with triage and verdicts, filtered by state (a radio dropdown: needs attention is the default and is left out of the URL; all and each of the six states are the others) and by proposal (?proposal), each row with its state (#2022, #2023, #2028)."
   attributes:
     type: page
     routable: true
