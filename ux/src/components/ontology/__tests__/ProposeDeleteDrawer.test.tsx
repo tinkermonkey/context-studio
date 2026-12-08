@@ -12,7 +12,7 @@ import { render } from "@/test/test-utils";
 import type { Mapping, MappingChoices, MappingUse, SuggestedFix } from "@/api/services/mappings";
 import type {
   ChangeProposalCreateRequest,
-  ProposedOperationRequest,
+  NewProposedOperationRequest,
 } from "@/api/services/proposals";
 import {
   createChangeProposal,
@@ -117,10 +117,10 @@ function dryRun(request: ChangeProposalCreateRequest) {
     id: "preview",
     taxonomy_id: "tax-1",
     title: request.title,
-    operations: request.operations.map((o: ProposedOperationRequest) =>
+    operations: request.operations.map((o: NewProposedOperationRequest) =>
       createProposedOperation({
         id: `op-${o.seq}`,
-        seq: o.seq,
+        seq: o.seq ?? undefined,
         op: o.op,
         kind: o.kind,
         target_id: o.target_id,

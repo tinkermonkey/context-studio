@@ -8,6 +8,7 @@ export type OperationCount = components["schemas"]["OperationCountResponse"];
 export type ChangeProposalCreateRequest = components["schemas"]["ChangeProposalCreateRequest"];
 export type ChangeProposalAmendRequest = components["schemas"]["ChangeProposalAmendRequest"];
 export type ProposedOperationRequest = components["schemas"]["ProposedOperationRequest"];
+export type NewProposedOperationRequest = components["schemas"]["NewProposedOperationRequest"];
 export type RuleFixOperationRequest = components["schemas"]["RuleFixOperationRequest"];
 export type RuleFixesRequest = components["schemas"]["RuleFixesRequest"];
 export type RuleFixesResponse = components["schemas"]["RuleFixesResponse"];

@@ -143,6 +143,7 @@ from domain.versioning.proposals import (
     SchemaChangeAction,
     TypeChange,
     classify_scope,
+    id_prefix_of,
 )
 from domain.versioning.provenance import (
     SOURCE_ID,
@@ -954,6 +955,12 @@ def latest_decisions(
     return by_operation(
         proposals.list_decisions(DecisionFilter(proposal_id=proposal_id, include_superseded=True))
     )
+
+
+# Said when a short id finds no single proposal
+_FULL_ID_HINT = "pass the full id (list_proposals has them)"
+# A short id is matched among this many proposals of the list search
+MAX_PREFIX_CANDIDATES = 50
 
 
 class ProposalService:
@@ -5758,8 +5765,31 @@ class ProposalService:
             raise EntityNotFoundError("Taxonomy", filters.taxonomy_id)
 
     def get(self, proposal_id: str) -> ChangeProposal:
-        """The proposal, or ChangeProposalNotFoundError."""
-        return self._get(proposal_id)
+        """
+        The proposal, by its id or by the start of it (4 or more characters, as the
+        UI shows it), or ChangeProposalNotFoundError. A start several proposals share
+        is not found either: the error says to pass the full id.
+        """
+        proposal = self._proposals.get(proposal_id)
+        if proposal is not None:
+            return proposal
+        prefix = id_prefix_of(proposal_id)
+        if prefix is None:
+            raise ChangeProposalNotFoundError(proposal_id, _FULL_ID_HINT)
+        found = [
+            p
+            for p in self._proposals.list_proposals(
+                ProposalFilter(query=prefix), limit=MAX_PREFIX_CANDIDATES, with_operations=False
+            )
+            if p.id.lower().startswith(prefix)
+        ]
+        if len(found) == 1:
+            return self._get(found[0].id)
+        if found:
+            raise ChangeProposalNotFoundError(
+                proposal_id, f"{len(found)} proposals start with it; {_FULL_ID_HINT}"
+            )
+        raise ChangeProposalNotFoundError(proposal_id, _FULL_ID_HINT)
 
     def _lock(self, proposal_id: str) -> threading.Lock:
         """

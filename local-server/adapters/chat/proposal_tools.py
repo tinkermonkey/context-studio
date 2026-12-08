@@ -384,10 +384,8 @@ class _ProposalTool(ToolBase):
     def _run_safely(self, args: dict[str, Any]) -> ToolOutcome:
         try:
             return super()._run_safely(args)
-        except ChangeProposalNotFoundError:
-            return error_outcome(
-                f"No proposal found with id {args.get('id')!r}.", "Proposal not found"
-            )
+        except ChangeProposalNotFoundError as exc:
+            return error_outcome(f"{exc}.", "Proposal not found")
 
 
 class ProposeChangesTool(_ProposalTool):
@@ -1155,7 +1153,10 @@ class GetProposalTool(_ProposalTool):
     input_schema = {
         "type": "object",
         "properties": {
-            "id": {"type": "string", "description": "Proposal id"},
+            "id": {
+                "type": "string",
+                "description": "Proposal id, or its first 4 or more characters if they are unique",
+            },
             "offset": {
                 "type": "integer",
                 "minimum": 0,

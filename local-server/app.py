@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import cast
 
 import uvicorn
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from sqlalchemy.exc import OperationalError
 
 from adapters.chat.advocate_tools import (
@@ -145,6 +145,7 @@ from adapters.web.proposal_comparison_routes import router as proposal_compariso
 from adapters.web.review_value_routes import router as review_value_router
 from adapters.web.proposals_routes import router as proposals_router
 from adapters.web.reference_routes import router as reference_router
+from adapters.web.query_params import refuse_unknown_query_params
 from adapters.web.request_guard import add_browser_guards
 from adapters.web.sources_routes import router as sources_router
 from adapters.web.ui_static import add_ui_fallback
@@ -856,6 +857,7 @@ async def lifespan(app: FastAPI):
         app.state.versioning_service = versioning_service
         app.state.revert_service = revert_service
         app.state.proposal_service = proposal_service
+        app.state.ui_base_url = settings.server.ui_base_url
         app.state.mapping_service = mapping_service
         app.state.mapping_repo = mapping_repo
         app.state.litmus_service = litmus_service
@@ -1106,7 +1108,13 @@ async def lifespan(app: FastAPI):
         logger.info("Cleanup completed")
 
 
-app = FastAPI(lifespan=lifespan, title="Context Studio", version="1.0.0")
+# An undeclared query parameter answers 422 instead of being silently ignored (#2027)
+app = FastAPI(
+    lifespan=lifespan,
+    title="Context Studio",
+    version="1.0.0",
+    dependencies=[Depends(refuse_unknown_query_params)],
+)
 
 # Get settings for middleware configuration from global singleton
 settings = get_settings()

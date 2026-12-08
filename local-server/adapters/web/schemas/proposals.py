@@ -8,7 +8,7 @@ import logging
 from datetime import datetime
 from typing import Annotated, Any, Collection, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from adapters.web.schemas.mappings import MappingInUseResponse
 from adapters.web.schemas.ontology import SourceRevisionSchema
@@ -134,6 +134,18 @@ class ProposedOperationRequest(BaseModel):
     )
 
 
+class NewProposedOperationRequest(ProposedOperationRequest):
+    """An operation of a new proposal: its seq may be left out."""
+
+    seq: Optional[int] = Field(  # type: ignore[assignment]  # optional on create only
+        default=None,
+        description=(
+            "Position in the proposal; operations apply in this order. Left out, it is the "
+            "operation's position in the list, counting from 1"
+        ),
+    )
+
+
 class ChangeProposalLandedRequest(BaseModel):
     """Where the client landed a decided proposal in its source."""
 
@@ -186,7 +198,7 @@ class ChangeProposalCreateRequest(BaseModel):
             " against; defaults to the revision the taxonomy was last imported at"
         ),
     )
-    operations: list[ProposedOperationRequest] = Field(..., description="The operations")
+    operations: list[NewProposedOperationRequest] = Field(..., description="The operations")
     dataset_id: Optional[str] = Field(
         default=None,
         description="The dataset its individual and relationship operations are in; may be "
@@ -211,6 +223,14 @@ class ChangeProposalCreateRequest(BaseModel):
         description="Open proposals on the same taxonomy this one replaces: once it is "
         "stored, each is withdrawn (what it applied rolled back) and linked to it",
     )
+
+    @model_validator(mode="after")
+    def _number_operations(self) -> "ChangeProposalCreateRequest":
+        """An operation with no seq gets its position in the list, counting from 1."""
+        for position, operation in enumerate(self.operations, start=1):
+            if operation.seq is None:
+                operation.seq = position
+        return self
 
     @field_validator("client_metadata")
     @classmethod
@@ -1122,6 +1142,13 @@ class ChangeProposalResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: str = Field(..., description="Also the batch run id its applied changes are tagged with")
+    review_url: Optional[str] = Field(
+        default=None,
+        description=(
+            "The proposal's review page; set on the answer to a create (not a dry run), and "
+            "left out when server.ui_base_url is null"
+        ),
+    )
     taxonomy_id: str
     title: str
     rationale: Optional[str] = Field(default=None, description="Why these changes, in markdown")
