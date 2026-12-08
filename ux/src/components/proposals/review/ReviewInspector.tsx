@@ -967,6 +967,12 @@ export function ReviewInspector({
   const anotherTitle = canDecide && element && onAcceptWithTitle && (
     <Block label="Or another title" data-testid="review-another-title">
       <Eyebrow>OR ANOTHER TITLE</Eyebrow>
+      {usingExisting && (
+        <span className="review-muted" data-testid="review-title-locked">
+          The existing individual keeps its title. Choose Create new to give this one another
+          title.
+        </span>
+      )}
       <AcceptWithTitle
         title={shownFields(operation).title as string}
         classes={pickable}

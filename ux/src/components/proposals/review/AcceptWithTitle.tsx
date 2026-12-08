@@ -40,9 +40,11 @@ export function AcceptWithTitle({
     seenSignal.current = openSignal;
     setOpen(true);
   }, [openSignal]);
-  // Opening the form starts in the title field.
+  // Opening the form starts in the title field, with the whole form in view.
   useEffect(() => {
-    if (open) inputRef.current?.focus();
+    if (!open) return;
+    inputRef.current?.focus();
+    inputRef.current?.closest("form")?.scrollIntoView?.({ block: "nearest" });
   }, [open]);
 
   const close = () => {
