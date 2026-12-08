@@ -127,6 +127,7 @@ export const OP_VARIANT: Record<ProposedOperation["op"], ChipVariant> = {
   create: "emerald",
   update: "cyan",
   move: "violet",
+  merge: "amber",
   delete: "rose",
 };
 
@@ -893,4 +894,10 @@ export function operationSubject(operation: ProposedOperation): string {
     operation.target_id ??
     operation.kind
   );
+}
+
+/** The ids a merge folds into its target. */
+export function mergedIds(operation: ProposedOperation): string[] {
+  const ids = operation.fields?.merged_ids;
+  return Array.isArray(ids) ? ids.filter((id): id is string => typeof id === "string") : [];
 }

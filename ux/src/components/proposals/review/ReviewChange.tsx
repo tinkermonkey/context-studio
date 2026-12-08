@@ -12,6 +12,7 @@ import {
   planKind,
   type ChangeRow,
 } from "../proposalModel";
+import { mergedIds } from "../proposalModel";
 import { matchedAlternative, plainEvidenceOf } from "../sourceModel";
 import { showsAsTextDiff, wordDiff, type WordSegment } from "../textDiff";
 import type { OperationContext } from "../useOperationContext";
@@ -350,6 +351,35 @@ function ChangeRowView({
  * text as an inline word diff, a list as what it gains and loses); a create
  * lists what it sets, a delete what it removes.
  */
+/** A merge of individuals: who survives, who is folded in, and what moves. */
+function MergeChange({
+  operation,
+  context,
+}: {
+  operation: ProposedOperation;
+  context: OperationContext;
+}) {
+  const name = (id: string) => context.nameOf(id, operation) ?? id;
+  const merged = mergedIds(operation);
+  return (
+    <div className="review-merge" data-testid="review-merge">
+      <p>
+        Keeps <strong data-testid="review-merge-survivor">{name(operation.target_id ?? "")}</strong>
+      </p>
+      <p>
+        Merges{" "}
+        <span data-testid="review-merge-merged">{merged.map(name).join(", ") || "nothing"}</span>{" "}
+        into it, then deletes {merged.length === 1 ? "it" : "them"}
+      </p>
+      <span className="review-block__subtitle">
+        Their relationships, sources and external references move to the survivor (identical
+        relationships fold into its own), and their titles stay as its alternative labels. Reverting
+        restores them.
+      </span>
+    </div>
+  );
+}
+
 export function ChangeBlock({
   operation,
   operations,
@@ -367,6 +397,7 @@ export function ChangeBlock({
   /** Fields shown elsewhere (a mapping rule's params, as chips). */
   omit?: string[];
 }) {
+  if (operation.op === "merge") return <MergeChange operation={operation} context={context} />;
   const wide = onWide ? longChangeFields(operation) : [];
   const shown = changeRows(operation).filter((row) => !omit.includes(row.field));
   const rows = shown.filter((row) => operation.op !== "update" || row.changed);

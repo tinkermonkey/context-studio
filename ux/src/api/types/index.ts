@@ -1012,7 +1012,7 @@ export interface paths {
     get: operations["get_individual_api_individuals__individual_id__get"];
     /**
      * Update Individual
-     * @description Update an individual's title and/or description.
+     * @description Update an individual's title, description and/or alternative labels.
      *
      *     Note: class membership changes use dedicated endpoints; this endpoint is for data updates only.
      *
@@ -9161,6 +9161,11 @@ export interface components {
       /** External References */
       external_references?: components["schemas"]["ExternalReferenceResponse"][];
       /**
+       * Alternative Labels
+       * @description Other names for the individual; the duplicate checks match them like the title
+       */
+      alternative_labels?: string[];
+      /**
        * Created At
        * @description Creation timestamp
        */
@@ -9199,6 +9204,11 @@ export interface components {
        * @description New description
        */
       description?: string | null;
+      /**
+       * Alternative Labels
+       * @description The complete new list of other names (replaces the current one)
+       */
+      alternative_labels?: string[] | null;
     };
     /**
      * InterchangeChangeEventResponse
@@ -10640,7 +10650,7 @@ export interface components {
      * @description What an operation does to its target.
      * @enum {string}
      */
-    OperationType: "create" | "update" | "move" | "delete";
+    OperationType: "create" | "update" | "move" | "delete" | "merge";
     /**
      * OpinionResponse
      * @description One advocate's opinion, marked stale when what it was given on has changed.
@@ -11819,13 +11829,13 @@ export interface components {
        * @description Position in the proposal; operations apply in this order
        */
       seq: number;
-      /** @description create, update, move or delete */
+      /** @description create, update, move, delete, or merge (individuals only: fold the individuals in fields.merged_ids into the target) */
       op: components["schemas"]["OperationType"];
       /** @description The kind of entity targeted */
       kind: components["schemas"]["OperationKind"];
       /**
        * Target Id
-       * @description The existing entity (update, move, delete); omit for a create
+       * @description The existing entity (update, move, delete); for a merge, the individual that survives; omit for a create
        */
       target_id?: string | null;
       /**
@@ -11835,7 +11845,7 @@ export interface components {
       ref?: string | null;
       /**
        * Fields
-       * @description For a create, every field; for an update, only the changed ones; for a move, the new parent, scheme or taxonomy. An update may give description, vision or standard_reference as anchored edits instead of a whole value: {"edits": [{"after": anchor, "insert": text} | {"replace": anchor, "with": text} | {"delete": anchor}, ...]}, applied in order; each anchor must appear exactly once in the current text. An operation read back has the text they made in fields and the edits in text_edits: to keep them as edits on amend, send them here again
+       * @description For a create, every field; for an update, only the changed ones; for a move, the new parent, scheme or taxonomy; for a merge, only merged_ids (a list of existing individual ids of the target's dataset). An update may give description, vision or standard_reference as anchored edits instead of a whole value: {"edits": [{"after": anchor, "insert": text} | {"replace": anchor, "with": text} | {"delete": anchor}, ...]}, applied in order; each anchor must appear exactly once in the current text. An operation read back has the text they made in fields and the edits in text_edits: to keep them as edits on amend, send them here again
        */
       fields?: {
         [key: string]: unknown;
