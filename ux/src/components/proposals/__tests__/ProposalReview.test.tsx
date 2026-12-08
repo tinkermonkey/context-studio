@@ -593,6 +593,36 @@ describe("the review page", () => {
     expect(applies[1].edits).toEqual({ "op-region": { class_ids: ["cls-feature"] } });
   });
 
+  it("accepts with a corrected title from key T, and the decision line says both titles (#2069)", async () => {
+    const user = await renderPage();
+    const proposedTitle = inspectorTitle().textContent;
+    await user.keyboard("t");
+    const input = await screen.findByTestId("review-title-input");
+    await waitFor(() => expect(input).toHaveFocus());
+    expect(input).toHaveValue(proposedTitle);
+    // Unchanged, there is nothing to send.
+    expect(screen.getByTestId("review-title-submit")).toBeDisabled();
+    await user.clear(input);
+    await user.type(input, "Corrected title{Enter}");
+    await waitFor(() => expect(applies).toHaveLength(1));
+    expect(applies[0].edits).toEqual({ "op-edit": { title: "Corrected title" } });
+    await waitFor(() => expect(markFor("op-edit")).toHaveClass("review-mark--changed"));
+    await showAll(user);
+    await user.click(screen.getByTestId("review-row-op-edit"));
+    expect(await screen.findByTestId("review-decided-title")).toHaveTextContent("Corrected title");
+    expect(screen.getByTestId("review-decided-proposed-title")).toHaveTextContent(
+      proposedTitle ?? "",
+    );
+  });
+
+  it("closes the title form on Escape without deciding", async () => {
+    const user = await renderPage();
+    await user.click(screen.getByTestId("review-title-open"));
+    await user.keyboard("{Escape}");
+    expect(screen.queryByTestId("review-title-form")).not.toBeInTheDocument();
+    expect(applies).toHaveLength(0);
+  });
+
   it("lists the current class's layer-mates first in the picker", async () => {
     const user = await renderPage();
     await user.click(screen.getByTestId("review-row-op-region"));

@@ -115,6 +115,22 @@ class TestEditedIndividualCreate:
         assert decision.proposed["fields"]["title"] == "Study"
         assert decision.applied_fields == {"class_ids": [graph["room"]], "title": "Library"}
 
+    def test_a_title_another_individual_has_fails_with_the_servers_reason(
+        self, service, graph, proposals
+    ):
+        first = propose(service, graph, create_study(graph))
+        service.apply(first.id, [first.operations[0].id])
+        other = propose(service, graph, create_study(graph))
+        op = other.operations[0]
+
+        [outcome] = service.apply(
+            other.id, [op.id], edits={op.id: {"title": "Study", "class_ids": [graph["room"]]}}
+        ).operations
+
+        assert outcome.status is OperationStatus.FAILED
+        assert "Study" in outcome.reason
+        assert len(proposals.decisions) == 1  # only the first one's decision
+
     def test_its_passages_are_recorded_as_for_an_unedited_create(self, service, graph, sources):
         proposal = propose(service, graph, create_study(graph))
         op = proposal.operations[0]

@@ -86,6 +86,13 @@ export function classChanged(operation: ProposedOperation): boolean {
   return applied.length !== proposed.length || applied.some((id, i) => id !== proposed[i]);
 }
 
+/** Applied with another title than proposed (#2069). */
+export function titleChanged(operation: ProposedOperation): boolean {
+  if (operation.status !== "applied") return false;
+  const applied = operation.applied_fields?.title;
+  return typeof applied === "string" && applied !== operation.fields?.title;
+}
+
 /** A relationship create's type and ends, as an edit can change them. */
 export const RELATIONSHIP_FIELDS = ["property_definition_id", "source_id", "target_id"] as const;
 
@@ -116,7 +123,7 @@ export function verdictOf(operation: ProposedOperation): Verdict {
   if (operation.status === "rejected") return "rejected";
   if (operation.added_by_reviewer) return "added";
   if (isRelationship(operation)) return relationshipEdited(operation) ? "changed" : "correct";
-  return classChanged(operation) ? "changed" : "correct";
+  return classChanged(operation) || titleChanged(operation) ? "changed" : "correct";
 }
 
 /** A verdict's label for this operation: a relationship is "edited" or "not a relationship". */
