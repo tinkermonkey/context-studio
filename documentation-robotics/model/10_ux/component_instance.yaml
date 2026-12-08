@@ -72,3 +72,20 @@ ux.componentinstance.proposal-rationale:
     created_at: 2026-12-08T13:51:58.305Z
     updated_at: 2026-12-08T13:51:58.305Z
     version: 1
+ux.componentinstance.merge-change:
+  id: d6a8795b-1632-41f0-822c-c328f58864e6
+  path: ux.componentinstance.merge-change
+  spec_node_id: ux.componentinstance
+  type: componentinstance
+  layer_id: ux
+  name: Merge Change
+  description: "The review page's rendering of a merge operation: the survivor, the merged individuals by title (while pending, and after they're deleted, from merged_titles), and what moves; the operations list reads 'merge <survivor>, absorbs <names>' (#2068)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: ux/src/components/proposals/review/ReviewChange.tsx
+        symbol: MergeChange
+  metadata:
+    created_at: 2026-12-08T19:15:27.536Z
+    updated_at: 2026-12-08T19:15:27.536Z
+    version: 1

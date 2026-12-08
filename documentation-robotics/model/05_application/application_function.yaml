@@ -727,3 +727,20 @@ application.applicationfunction.possible-duplicate-finder:
     created_at: 2026-12-08T17:39:21.098Z
     updated_at: 2026-12-08T17:39:21.098Z
     version: 1
+application.applicationfunction.merge-individuals:
+  id: e2f8cd92-3cb6-4b98-84b4-709b3a4e478f
+  path: application.applicationfunction.merge-individuals
+  spec_node_id: application.applicationfunction
+  type: applicationfunction
+  layer_id: application
+  name: Merge Individuals
+  description: "OntologyService.merge_individuals, applied for a proposal's merge operation: repoints the merged individuals' relationships to the survivor (dropping self-loops and ones identical to the survivor's), unions external references, adds their titles and alternative labels to the survivor's alternative_labels, copies their source passages under the merge, then deletes them, all as change events of the proposal's run so revert restores them. Refuses as a whole when a repointed relationship would leave its type's domain or range (#2068)."
+  source_reference:
+    provenance: manual
+    locations:
+      - file: local-server/domain/ontology/services.py
+        symbol: merge_individuals
+  metadata:
+    created_at: 2026-12-08T19:15:21.901Z
+    updated_at: 2026-12-08T19:15:21.901Z
+    version: 1
