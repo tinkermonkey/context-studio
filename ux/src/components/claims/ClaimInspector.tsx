@@ -224,8 +224,19 @@ export function ClaimInspector({ claim, taxonomy, onShowProposal, onClose }: Cla
               <Chip variant={STATE_VARIANT[claim.state]} data-testid="claim-state">
                 {STATE_LABELS[claim.state]}
               </Chip>
-              <Chip variant={claim.note_source === "maintainer" ? "violet" : "cyan"}>
-                {claim.note_source}
+              <Chip
+                variant={
+                  claim.note_source === "maintainer"
+                    ? "violet"
+                    : claim.note_source === "agent"
+                      ? "amber"
+                      : "cyan"
+                }
+                data-testid="claim-note-source"
+              >
+                {claim.note_source === "agent" && claim.note_agent
+                  ? `agent: ${claim.note_agent}`
+                  : claim.note_source}
               </Chip>
               {claim.category_hint && <Chip form="inferred">{claim.category_hint}</Chip>}
             </div>

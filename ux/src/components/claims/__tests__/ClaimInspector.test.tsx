@@ -315,6 +315,19 @@ describe("ClaimVerdictForm", () => {
     expect(screen.getByTestId("claim-verdict-recorded")).toHaveTextContent("works as designed");
   });
 
+  it("names the agent that wrote an agent's note, which stays apart from a person's", () => {
+    const concern = {
+      ...claimOne,
+      note_source: "agent" as const,
+      note_agent: "Newcomer v2",
+      note_ref: "opinion:o-1",
+    };
+    render(<ClaimInspector claim={concern} taxonomy={taxonomy} onClose={vi.fn()} />);
+
+    expect(screen.getByTestId("claim-note-source")).toHaveTextContent("agent: Newcomer v2");
+    expect(screen.getByTestId("claim-inspector")).toHaveTextContent("agent note");
+  });
+
   it("starts from the recorded verdict and can clear it", async () => {
     const user = userEvent.setup();
     render(<ClaimInspector claim={claimTwo} taxonomy={taxonomy} onClose={vi.fn()} />);
