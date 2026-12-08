@@ -81,7 +81,7 @@ python scripts/run_migrations.py all upgrade head
 
 `tests/integration/test_migrations_match_models.py` migrates empty databases to head and fails when autogenerate would find a difference, so a model change without its migration fails CI. It also checks, by name, that every expression index in the models (an `Index` on `text(...)`, such as `json_extract(...)`) exists at head, because autogenerate can't see those.
 
-**Start every migration from autogenerate; don't hand-write what it can generate.** Hand-write only what autogenerate can't see or express, inside the generated script: an expression index (declare it in the model too, and give `op.create_index` `if_not_exists=True` and the downgrade's `op.drop_index` `if_exists=True`), and data changes such as a backfill. Leave a one-line comment in the migration saying why it is hand-written. The `--version-path` flag is required when using multiple `version_locations` to specify which directory receives the generated migration script.
+**Start every migration from autogenerate; don't hand-write what it can generate.** Hand-write only what autogenerate can't see or express, inside the generated script: an expression index (declare it in the model too, and give `op.create_index` `if_not_exists=True` and the downgrade's `op.drop_index` `if_exists=True`), and data changes such as a backfill. Leave a one-line comment in the migration saying why it is hand-written. Autogenerate is configured for SQLite (`adapters/persistence/sqlite/migration_options.py`, constraint names in `naming.py`): it renders every alter in `batch_alter_table` (SQLite copies the table, so constraints and NOT NULL change), the models' unique and foreign key constraints get conventional names (give a new `UniqueConstraint`/`ForeignKey` no name of your own unless you need one) so a later migration can drop them by name, and `UtcDateTime` is rendered as `sa.DateTime(timezone=True)` so a migration imports no app code. Autogenerate can't see what the table holds, so by hand: a new `nullable=False` column on a table that has rows is added nullable, backfilled, then altered to NOT NULL in a second batch step (or given a `server_default`); and any data move is yours to write. Check the generated script against the models by running `tests/integration/test_migrations_match_models.py`. The `--version-path` flag is required when using multiple `version_locations` to specify which directory receives the generated migration script.
 
 ## Code Structure
 
@@ -101,6 +101,8 @@ python scripts/run_migrations.py all upgrade head
 │   ├── persistence/sqlite/         # SQLAlchemy models, repository implementations, Alembic
 │   │   ├── alembic.ini             # Alembic configuration for both databases
 │   │   ├── env.py                  # Alembic environment for local.db
+│   │   ├── migration_options.py    # Autogenerate options for SQLite (batch mode, UtcDateTime rendering)
+│   │   ├── naming.py               # Constraint naming convention for both databases' metadata
 │   │   ├── script.py.mako          # Alembic migration template
 │   │   ├── models.py               # SQLAlchemy ORM models (source of truth for local.db schema)
 │   │   ├── versions/               # Auto-generated Alembic migration scripts for local.db

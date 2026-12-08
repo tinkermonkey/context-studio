@@ -21,7 +21,9 @@ property_definitions (optimized queries)
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING, Any, Dict, Tuple
 
+from adapters.persistence.sqlite.naming import NAMING_CONVENTION
 from sqlalchemy import (
+    MetaData,
     JSON,
     Boolean,
     CheckConstraint,
@@ -45,6 +47,8 @@ from sqlalchemy.types import TypeDecorator
 
 class Base(DeclarativeBase):
     """Declarative base of the local.db models."""
+
+    metadata = MetaData(naming_convention=NAMING_CONVENTION)
 
 
 class UtcDateTime(TypeDecorator[datetime]):
