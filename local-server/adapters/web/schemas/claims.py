@@ -12,6 +12,7 @@ from domain.versioning.claims import (
     Claim,
     ClaimTriage,
     ClaimVerdict,
+    ClaimVerdictEntry,
     ClaimState,
     NoteSource,
     Validity,
@@ -95,6 +96,24 @@ class ClaimVerdictSchema(ClaimVerdictRequest):
         return cls(**asdict(verdict))
 
 
+class ClaimVerdictEntrySchema(BaseModel):
+    """One line of a claim's verdict history: a verdict a person gave, or their clearing of one."""
+
+    validity: Optional[Validity] = Field(
+        default=None, description="What the person judged; null when they cleared the verdict"
+    )
+    adjudicated_by: str = Field(..., description="Who gave or cleared the verdict")
+    adjudicated_at: datetime
+    rationale: str = ""
+    category: Optional[str] = None
+    severity: Optional[int] = None
+    fix_scope: Optional[int] = None
+
+    @classmethod
+    def from_domain(cls, entry: ClaimVerdictEntry) -> "ClaimVerdictEntrySchema":
+        return cls(**asdict(entry))
+
+
 class ClaimCategoriesResponse(BaseModel):
     """The categories a claim's verdict may take: those its triage was configured with."""
 
@@ -116,8 +135,21 @@ class ClaimResponse(ClaimInput):
     source_run_id: Optional[str] = None
     state: ClaimState = Field(
         ...,
-        description="resolved once an applied proposal operation names the claim, else "
-        "not_a_defect once a person judged it something other than a real defect, else open",
+        description="superseded once a re-split of its note no longer produced it, else "
+        "resolved once an applied proposal operation names it, else not_a_defect or judged "
+        "once a person judged it (not a real defect, or a real one), else triaged once a "
+        "decision model answered about it, else open",
+    )
+    superseded_at: Optional[datetime] = Field(
+        default=None,
+        description="When a re-split of the claim's note dropped it; null while current",
+    )
+    superseded_by: Optional[str] = Field(
+        default=None, description="The run of that re-split, if a run did it"
+    )
+    verdict_history: list[ClaimVerdictEntrySchema] = Field(
+        default_factory=list,
+        description="Every verdict given on the claim and every clearing of one, oldest first",
     )
     resolved_by_operation_id: Optional[str] = Field(
         default=None, description="The applied operation that resolved it; null while none has"
@@ -157,6 +189,9 @@ class ClaimResponse(ClaimInput):
             proposed_change=claim.proposed_change,
             source_run_id=claim.source_run_id,
             state=claim.state,
+            superseded_at=claim.superseded_at,
+            superseded_by=claim.superseded_by,
+            verdict_history=[ClaimVerdictEntrySchema.from_domain(e) for e in claim.verdict_history],
             resolved_by_operation_id=claim.resolved_by_operation_id,
             resolved_by_proposal_id=claim.resolved_by_proposal_id,
             note_proposal_id=claim.note_proposal_id,

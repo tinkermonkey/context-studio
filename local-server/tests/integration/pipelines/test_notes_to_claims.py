@@ -156,3 +156,36 @@ def test_a_background_run_stores_each_notes_claims_and_a_rerun_keeps_verdicts(wo
     kept = world.claims.list_claims(ClaimFilter(taxonomy_id=T))
     assert [c.key for c in kept] == ["n1#1"]
     assert kept[0].id == stored[0].id and kept[0].verdict is not None
+
+
+def test_a_forced_resplit_leaves_judged_claims_in_place_as_superseded(world):
+    first = FakeNoteSplitter(
+        {
+            "floor area": [
+                claim_split("room.floor_area has no unit.", "room.floor_area"),
+                claim_split("room and space overlap.", "room", "space"),
+            ]
+        }
+    )
+    split_in_background(world, first)
+    judged = world.claims.list_claims(ClaimFilter(taxonomy_id=T))[1]
+    world.claims.set_verdict(judged.id, ClaimVerdict(validity="real_defect", adjudicated_by="user"))
+    world.claims.set_verdict(
+        judged.id, ClaimVerdict(validity="works_as_designed", adjudicated_by="user")
+    )
+
+    resplit = FakeNoteSplitter(
+        {"floor area": [claim_split("room.floor_area has no unit.", "room.floor_area")]}
+    )
+    again = split_in_background(world, resplit, force=True)
+
+    assert again.status == PipelineRunStatus.COMPLETED, again.failure_reason
+    assert again.output_summary["claims_removed"] == 0
+    assert again.output_summary["claims_superseded"] == 1
+    assert [c.key for c in world.claims.list_claims(ClaimFilter(taxonomy_id=T))] == ["n1#1"]
+    kept = world.claims.get(judged.id)
+    assert kept.state.value == "superseded" and kept.superseded_by == again.id
+    assert kept.verdict.validity.value == "works_as_designed"
+    assert [e.validity.value for e in kept.verdict_history] == ["real_defect", "works_as_designed"]
+    # The note is stored once, however many claims were split from it
+    assert {c.note_text for c in world.claims.list_claims(ClaimFilter(taxonomy_id=T))} == {NOTE}

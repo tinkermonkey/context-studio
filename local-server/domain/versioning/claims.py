@@ -51,17 +51,54 @@ class Validity(str, Enum):
 
 class ClaimState(str, Enum):
     """
-    Where a claim stands.
+    Where a claim stands, from the first matching line:
 
-    Derived, never stored: `resolved` when an applied proposal operation names
-    the claim (a rejected, withdrawn or reverted one leaves it open),
-    `not_a_defect` when a person judged it something other than a real defect,
-    else `open`.
+    - `superseded`: a re-split of its note no longer produced it (stored)
+    - `resolved`: an applied proposal operation names it (a rejected, withdrawn
+      or reverted one leaves it standing)
+    - `not_a_defect`: a person judged it something other than a real defect
+    - `judged`: a person judged it a real defect
+    - `triaged`: a decision model answered about it
+    - `open`: none of the above
+
+    Only superseded is stored; the rest are derived when a claim is read.
     """
 
     OPEN = "open"
+    TRIAGED = "triaged"
+    JUDGED = "judged"
     RESOLVED = "resolved"
     NOT_A_DEFECT = "not_a_defect"
+    SUPERSEDED = "superseded"
+
+
+# The states a claim is still waiting on someone in
+NEEDS_ATTENTION = (ClaimState.OPEN, ClaimState.TRIAGED, ClaimState.JUDGED)
+
+
+class ClaimStateFilter(str, Enum):
+    """
+    Which claims a list shows: the claims in one state, those still needing
+    attention (open, triaged and judged: the default of the Claims page and the
+    list routes), or all of them, superseded ones included.
+    """
+
+    NEEDS_ATTENTION = "needs_attention"
+    ALL = "all"
+    OPEN = "open"
+    TRIAGED = "triaged"
+    JUDGED = "judged"
+    RESOLVED = "resolved"
+    NOT_A_DEFECT = "not_a_defect"
+    SUPERSEDED = "superseded"
+
+    def states(self) -> tuple[ClaimState, ...]:
+        """The claim states this filter lets through."""
+        if self is ClaimStateFilter.NEEDS_ATTENTION:
+            return NEEDS_ATTENTION
+        if self is ClaimStateFilter.ALL:
+            return tuple(ClaimState)
+        return (ClaimState(self.value),)
 
 
 def _now() -> datetime:
@@ -140,6 +177,46 @@ class ClaimVerdict:
         if not self.adjudicated_by.strip():
             raise ValueError("adjudicated_by is required")
 
+    def same_judgment_as(self, other: ClaimVerdict) -> bool:
+        """Whether the same person gave the same answer (the time aside)."""
+        return (
+            self.validity,
+            self.category,
+            self.severity,
+            self.fix_scope,
+            self.rationale,
+            self.adjudicated_by,
+        ) == (
+            other.validity,
+            other.category,
+            other.severity,
+            other.fix_scope,
+            other.rationale,
+            other.adjudicated_by,
+        )
+
+
+@dataclass
+class ClaimVerdictEntry:
+    """
+    One line of a claim's verdict history: a verdict a person gave, or (with no
+    validity) the clearing of the verdict before it.
+
+    Attributes:
+        validity: What the person judged; None when they cleared the verdict
+        adjudicated_by: Who gave or cleared it
+        adjudicated_at: When
+        rationale, category, severity, fix_scope: As in ClaimVerdict
+    """
+
+    validity: Optional[Validity]
+    adjudicated_by: str
+    adjudicated_at: datetime = field(default_factory=_now)
+    rationale: str = ""
+    category: Optional[str] = None
+    severity: Optional[int] = None
+    fix_scope: Optional[int] = None
+
 
 @dataclass
 class Claim:
@@ -152,7 +229,8 @@ class Claim:
         text: The claim, in one sentence or two
         note_ref: The note it came from (a client's note id, an operation or a decision)
         note_source: A maintainer's or a reviewer's note
-        note_text: The note's full text
+        note_text: The note's full text (stored once, with the note, and read
+            into each claim split from it)
         subject_id: The entity the note was about, if any
         category_hint: The splitter's guess at a category
         affected_ids: The entities the claim names
@@ -160,7 +238,12 @@ class Claim:
         proposed_change: The change the note suggests, if it suggests one
         source_run_id: The run that split it, if one did
         triage: The decision model's answers, once triaged
-        verdict: A person's judgment, once given
+        verdict: A person's judgment, once given (the latest; None once cleared)
+        verdict_history: Every verdict given on the claim and every clearing of
+            one, oldest first. Set when the claim is read
+        superseded_at: When a re-split of the claim's note no longer produced it;
+            None for a current claim
+        superseded_by: The run of that re-split, if a run did it
         resolved_by_operation_id: The applied proposal operation that names the
             claim in resolves_claim_ids; None while no such operation applied.
             Set when the claim is read (the proposal's operations own it)
@@ -188,6 +271,9 @@ class Claim:
     source_run_id: Optional[str] = None
     triage: Optional[ClaimTriage] = None
     verdict: Optional[ClaimVerdict] = None
+    verdict_history: list[ClaimVerdictEntry] = field(default_factory=list)
+    superseded_at: Optional[datetime] = None
+    superseded_by: Optional[str] = None
     resolved_by_operation_id: Optional[str] = None
     resolved_by_proposal_id: Optional[str] = None
     note_proposal_id: Optional[str] = None
@@ -198,11 +284,17 @@ class Claim:
 
     @property
     def state(self) -> ClaimState:
-        """Resolved once an applied operation names it, else judged not a defect, else open."""
+        """See ClaimState."""
+        if self.superseded_at is not None:
+            return ClaimState.SUPERSEDED
         if self.resolved_by_operation_id is not None:
             return ClaimState.RESOLVED
-        if self.verdict is not None and self.verdict.validity is not Validity.REAL_DEFECT:
+        if self.verdict is not None:
+            if self.verdict.validity is Validity.REAL_DEFECT:
+                return ClaimState.JUDGED
             return ClaimState.NOT_A_DEFECT
+        if self.triage is not None:
+            return ClaimState.TRIAGED
         return ClaimState.OPEN
 
     def __post_init__(self) -> None:
@@ -226,7 +318,8 @@ class ClaimFilter:
         triaged: Only triaged (True) or untriaged (False) claims
         has_verdict: Only claims with (True) or without (False) a verdict
         validity: Only claims whose triage found this validity
-        state: Only claims in this state (see ClaimState)
+        states: Only claims in one of these states; unset, every state but
+            superseded (a superseded claim is listed only when asked for)
         proposal_id: Only claims split from a note of this proposal: its
             operations' notes and its decisions' reasons
         keys: Only these claim keys
@@ -238,9 +331,17 @@ class ClaimFilter:
     triaged: Optional[bool] = None
     has_verdict: Optional[bool] = None
     validity: Optional[Validity] = None
-    state: Optional[ClaimState] = None
+    states: Optional[tuple[ClaimState, ...]] = None
     proposal_id: Optional[str] = None
     keys: Optional[tuple[str, ...]] = None
+
+
+@dataclass(frozen=True)
+class RetiredClaims:
+    """What retiring a note's claims did: how many were deleted and how many superseded."""
+
+    deleted: int = 0
+    superseded: int = 0
 
 
 class ClaimService:
@@ -255,8 +356,10 @@ class ClaimService:
         Add or replace claims, matched by key within the taxonomy.
 
         An `affected_ids` entry that names nothing in the taxonomy moves to
-        `unresolved_refs`. A replaced claim keeps its id and creation time; it
-        keeps its triage and verdict only if its text is unchanged.
+        `unresolved_refs`. A replaced claim keeps its id and creation time. When
+        its text changes, a claim never triaged or judged is rewritten in place;
+        one that was is superseded (kept, with its answers) and the new text is
+        a new claim under the same key.
 
         Raises:
             EntityNotFoundError: If the taxonomy doesn't exist
@@ -295,24 +398,27 @@ class ClaimService:
         ]
         return self._claims.upsert(resolved)
 
-    def delete_note_claims(
-        self, taxonomy_id: str, note_ref: str, keep_keys: Sequence[str] = ()
-    ) -> int:
+    def retire_note_claims(
+        self,
+        taxonomy_id: str,
+        note_ref: str,
+        keep_keys: Sequence[str] = (),
+        superseded_by: Optional[str] = None,
+    ) -> RetiredClaims:
         """
-        Delete a note's claims, except those whose keys are in keep_keys.
+        Retire a note's current claims, except those whose keys are in keep_keys.
 
-        A re-split submits its claims first and then deletes the keys it no
+        A re-split submits its claims first and then retires the keys it no
         longer produced, so a claim it keeps (same key, same text) keeps its
-        triage and verdict.
-
-        Returns:
-            How many claims were deleted
+        triage and verdict. A retired claim that was triaged, judged or
+        resolved by a proposal is superseded, pointing at the run of the
+        re-split; one that never was is deleted.
 
         Raises:
             EntityNotFoundError: If the taxonomy doesn't exist
         """
         self._require_taxonomy(taxonomy_id)
-        return self._claims.delete_for_note(taxonomy_id, note_ref, keep_keys)
+        return self._claims.retire_for_note(taxonomy_id, note_ref, keep_keys, superseded_by)
 
     def in_taxonomy(self, taxonomy_id: str, ids: set[str]) -> set[str]:
         """
@@ -361,15 +467,36 @@ class ClaimService:
         self._claims.save_triage(claim_id, triage)
         return self.get(claim_id)
 
-    def set_verdict(self, claim_id: str, verdict: Optional[ClaimVerdict]) -> Claim:
+    def set_verdict(self, claim_id: str, verdict: ClaimVerdict) -> Claim:
         """
-        Record (or, with None, clear) a person's verdict on a claim.
+        Record a person's verdict on a claim. An earlier verdict stays in the
+        claim's history. The same person giving the same answer again changes
+        nothing.
 
         Raises:
             EntityNotFoundError: If there is no such claim
         """
-        self.get(claim_id)
+        claim = self.get(claim_id)
+        if claim.verdict is not None and verdict.same_judgment_as(claim.verdict):
+            return claim
         self._claims.set_verdict(claim_id, verdict)
+        return self.get(claim_id)
+
+    def clear_verdict(self, claim_id: str, cleared_by: str) -> Claim:
+        """
+        Clear a claim's verdict. The cleared verdict stays in the claim's
+        history, with who cleared it and when.
+
+        Raises:
+            EntityNotFoundError: If there is no such claim
+            ValueError: If cleared_by is empty
+        """
+        if not cleared_by.strip():
+            raise ValueError("cleared_by is required")
+        claim = self.get(claim_id)
+        if claim.verdict is None:
+            return claim
+        self._claims.clear_verdict(claim_id, cleared_by)
         return self.get(claim_id)
 
     def agree_with_reason(self, claim_id: str, person: str) -> Claim:

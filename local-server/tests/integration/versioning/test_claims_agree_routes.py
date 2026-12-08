@@ -125,7 +125,7 @@ def test_agreeing_records_the_reason_as_written_as_a_real_defect(world):
         REASON,
         "user",
     )
-    assert response.json()["state"] == "open"
+    assert response.json()["state"] == "judged"
 
 
 def test_agreeing_is_refused_for_a_claim_from_another_note(world):

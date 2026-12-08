@@ -125,8 +125,9 @@ def test_applying_an_operation_resolves_the_claims_it_names(world):
     assert claims.get(three.id).state is ClaimState.OPEN
 
     def keys(state):
-        found = claims.list_claims(ClaimFilter(taxonomy_id=taxonomy.id, state=state))
-        assert claims.count_claims(ClaimFilter(taxonomy_id=taxonomy.id, state=state)) == len(found)
+        filters = ClaimFilter(taxonomy_id=taxonomy.id, states=(state,))
+        found = claims.list_claims(filters)
+        assert claims.count_claims(filters) == len(found)
         return [c.key for c in found]
 
     assert keys(ClaimState.RESOLVED) == ["n#1", "n#2"]
@@ -189,15 +190,15 @@ def test_a_claim_judged_not_a_defect_reads_so_until_a_proposal_resolves_it(world
     claims.set_verdict(one.id, ClaimVerdict(Validity.WORKS_AS_DESIGNED, "user"))
     claims.set_verdict(two.id, ClaimVerdict(Validity.REAL_DEFECT, "user"))
     assert claims.get(one.id).state is ClaimState.NOT_A_DEFECT
-    assert claims.get(two.id).state is ClaimState.OPEN
+    assert claims.get(two.id).state is ClaimState.JUDGED
 
     def keys(state):
-        return [
-            c.key for c in claims.list_claims(ClaimFilter(taxonomy_id=taxonomy.id, state=state))
-        ]
+        filters = ClaimFilter(taxonomy_id=taxonomy.id, states=(state,))
+        return [c.key for c in claims.list_claims(filters)]
 
     assert keys(ClaimState.NOT_A_DEFECT) == ["n#1"]
-    assert keys(ClaimState.OPEN) == ["n#2", "n#3"]
+    assert keys(ClaimState.JUDGED) == ["n#2"]
+    assert keys(ClaimState.OPEN) == ["n#3"]
 
     proposal = proposals.propose(
         taxonomy.id, "Rename", [retitle(1, room, "Chamber", [one.id])], ProposalSource.MCP

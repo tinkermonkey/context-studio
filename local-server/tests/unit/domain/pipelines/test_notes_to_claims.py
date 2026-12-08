@@ -21,6 +21,7 @@ from domain.versioning.claims import (
     Claim,
     ClaimFilter,
     ClaimService,
+    ClaimState,
     ClaimVerdict,
     NoteSource,
 )
@@ -441,6 +442,31 @@ class TestRerun:
         assert got["n#1"].verdict is not None and got["n#1"].id == ids["n#1"]
         assert got["n#2"].verdict is None and got["n#2"].text == "New wording."
         assert (state.result["claims"], state.result["claims_removed"]) == (2, 1)
+
+    def test_a_forced_resplit_leaves_judged_claims_in_place_as_superseded(self, repo, claims):
+        notes = {"notes": [{"ref": "n", "text": "note one"}], "force": True}
+        run(
+            make(
+                repo,
+                claims,
+                FakeNoteSplitter({"note one": [split("One."), split("Two."), split("Three.")]}),
+            ),
+            notes,
+        )
+        verdict = ClaimVerdict(validity="real_defect", adjudicated_by="user")
+        claims.set_verdict(stored(claims)["n#3"].id, verdict)
+        judged_id = stored(claims)["n#3"].id
+
+        state = run(
+            make(repo, claims, FakeNoteSplitter({"note one": [split("One."), split("Two.")]})),
+            notes,
+        )
+
+        assert sorted(stored(claims)) == ["n#1", "n#2"]
+        kept = claims.get(judged_id)
+        assert kept.state is ClaimState.SUPERSEDED
+        assert kept.verdict == verdict and kept.superseded_by == "run-1"
+        assert (state.result["claims_removed"], state.result["claims_superseded"]) == (0, 1)
 
     def test_a_forced_rerun_with_the_same_split_changes_nothing(self, repo, claims):
         notes = {"notes": [{"ref": "n", "text": "note"}], "force": True}

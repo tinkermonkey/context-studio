@@ -25,8 +25,9 @@ unresolved subject leaves the claim without one and leads its unresolved refs.
 
 Importing. Claims are matched by `key` within the taxonomy, so importing a
 file again replaces its claims rather than adding them, and a replaced claim
-keeps its triage and verdict only if its text is unchanged (ClaimService.
-submit). A line's `verdict` is about that line's text and is recorded on the
+keeps its triage and verdict only if its text is unchanged; if it changed, a
+claim that was triaged or judged is kept as superseded (ClaimService.submit).
+A note's text is stored once, with the note, however many lines carry it. A line's `verdict` is about that line's text and is recorded on the
 claim, except over a verdict someone else gave (a different `adjudicated_by`,
 such as a person's "user").
 
