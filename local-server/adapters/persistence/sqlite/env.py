@@ -10,7 +10,7 @@ local_server_root = Path(__file__).parent.parent.parent.parent
 if str(local_server_root) not in sys.path:
     sys.path.insert(0, str(local_server_root))
 
-from adapters.persistence.sqlite.migration_options import MIGRATION_OPTIONS  # noqa: E402
+from adapters.persistence.sqlite.migration_options import render_item  # noqa: E402
 from adapters.persistence.sqlite.models import Base  # noqa: E402
 
 # this is the Alembic Config object, which provides
@@ -77,7 +77,8 @@ def run_migrations_offline() -> None:
         target_metadata=target_metadata,
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
-        **MIGRATION_OPTIONS,
+        render_as_batch=True,
+        render_item=render_item,
     )
 
     with context.begin_transaction():
@@ -107,7 +108,10 @@ def run_migrations_online() -> None:
         # end SQLAlchemy's autobegun transaction before Alembic's (the 1.4 stubs lack commit)
         connection.commit()
         context.configure(
-            connection=connection, target_metadata=target_metadata, **MIGRATION_OPTIONS
+            connection=connection,
+            target_metadata=target_metadata,
+            render_as_batch=True,
+            render_item=render_item,
         )
 
         with context.begin_transaction():
